@@ -32,3 +32,11 @@ test('Given the Off-line list, when I compare it with the Lines table, then it n
   const notListed = [...new Set(regionIds)].filter((id) => !onLine.has(id) && !off.includes(id));
   assert.deepEqual(notListed, [], 'on no line but not listed');
 });
+
+// Map start block (#580). "First code" beside "First codes" read as one line twice, so the software line is "First program".
+test('Given the Lines table, when I compare line names, then no two differ only by a trailing s', () => {
+  const names = lineRows.map(([name]) => name.toLowerCase());
+  assert.equal(new Set(names.map((n) => n.replace(/s$/, ''))).size, names.length);
+  assert.ok(names.includes('first program') && !names.includes('first code'));
+  assert.deepEqual(lines.find((l) => l.name === 'First program')?.stops.slice(0, 2), ['software-stack', 'hello-quantum']);
+});

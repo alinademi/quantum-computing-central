@@ -653,7 +653,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | Road to fault tolerance | repeated-rounds, decoders, real-time-decoding, threshold, logical-qubits, fault-tolerance, transversal-gates, lattice-surgery, magic-states, resource-estimation, ftqc-architecture |
 | New codes | color-codes, qldpc, floquet-codes, biased-noise, erasure, bosonic-codes |
 | Mitigate, not correct | error-suppression, error-mitigation, readout-mitigation, zne, pec, twirling, mitigation-zoo, mitigation-limits |
-| First code | software-stack, hello-quantum, shots, qiskit, run-on-hardware, hybrid-loops |
+| First program | software-stack, hello-quantum, shots, qiskit, run-on-hardware, hybrid-loops |
 | Inside the compiler | openqasm, transpilation, gate-synthesis, qubit-routing, circuit-optimization, pulse-control, qir |
 | Simulate it | simulators, statevector-sim, density-matrix-sim, stabilizer-sim, tensor-network-sim, gpu-sim |
 | The advantage story | advantage, rcs, boson-sampling, sycamore-2019, ustc-advantage, utility-2023, willow-2024, annealing-claims, verifiable-advantage, classical-pushback |

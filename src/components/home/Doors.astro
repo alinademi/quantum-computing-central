@@ -1,5 +1,5 @@
 ---
-// Three ways in: The Map (with the first line as a track), Words, and the newest blog post.
+// Three ways in: The Map (with the first line as a track), the Glossary, and the newest blog post.
 import { getCollection } from 'astro:content';
 import SectionHead from './SectionHead.astro';
 import { stops, regions, lines, stop as get, isOpen } from '../../lib/curriculum.ts';
@@ -23,7 +23,7 @@ const day = (d: Date) => d.toLocaleDateString('en', { month: 'short', day: 'nume
         <div class="mini-tiles" aria-hidden="true"><span>Am</span><span>Bs</span><span>En</span><span>Gr</span><span>H</span><span>Qb</span></div>
         <div>
           <p class="label">A to Z</p>
-          <h3><a href="/words/">Words</a></h3>
+          <h3><a href="/words/">Glossary</a></h3>
           <p>A glossary of curriculum terms, linked to the relevant lessons.</p>
         </div>
       </article>

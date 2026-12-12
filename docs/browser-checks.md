@@ -29,7 +29,7 @@ The 36 tests exercise each of these nine pages at 320, 390, 768 and 1280 CSS pix
 |---|---|
 | Home | Tab to the skip link and activate it |
 | Map | Search with no results, then locate Hadamard |
-| Words, blog index and blog entry | Load built pages |
+| Glossary (`/words/`), blog index and blog entry | Load built pages; on the Glossary also the menu link, search ("dens" gives two terms and a count, a miss says "No term matches.", accents ignored), keyboard Clear, and the seven merged duplicates showing once (#581) |
 | Binary | Valid XOR, invalid-input stale result removal, reset |
 | CNOT | Keyboard Next/Back, concurrence 0 → 1 → 0 and back |
 | Hadamard | Independent wrong and right Guess, answer reveal, keyboard slider and preset, deterministic reduced-motion batch result |

@@ -34,8 +34,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 | Piece | Status |
 |---|---|
-| Three reading levels (kid, student, engineer) with a depth dial | Built |
-| Answer and myth (claim, then the truth) | Built |
+| Three reading levels (kid, student, engineer) with a depth dial right after the title block | Built |
+| Answer and myth (claim, then the truth); the myth box comes after the lesson text | Built |
 | Lab with a model badge and a "Not shown" line | Built |
 | Step through a circuit (GateLab Back and Next) | Built |
 | Learn more links | Built; free, exact reader access is a verification requirement, not a site-wide pass |

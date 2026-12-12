@@ -40,6 +40,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | Step through a circuit (GateLab Back and Next) | Built |
 | Learn more links | Built; free, exact reader access is a verification requirement, not a site-wide pass |
 | Map of regions and lines | Built |
+| Next step at the end of the lesson text: one Next button with the step count, smaller links for other lines, an end-of-line note with a Map link | Built |
 | Four ways to see one state (words, ket, matrix, circuit) | Planned |
 | Guess then run (predict before the lab answers) | Built: all 340 built lessons |
 | Gate golf (reach a target with the fewest gates) | Planned |

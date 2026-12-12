@@ -89,6 +89,10 @@ async function visit(width, route, body, { status = 200, ...options } = {}) {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main').count(), 1, 'One main landmark');
     assert.equal(await page.locator('h1').count(), 1, 'One page title');
+    // #577: one clear start, the same on every page.
+    const start = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Start learning', exact: true });
+    assert.equal(await start.count(), 1, 'Header start button says Start learning');
+    assert.equal(await start.getAttribute('href'), '/learn/probabilistic-bits/');
     assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), options.reducedMotion !== 'no-preference');
     await page.evaluate(axe.source); // not addScriptTag: the CSP blocks injected inline scripts
     await body(page);
@@ -307,6 +311,9 @@ for (const width of widths) {
     await checkLayout(page);
     await checkAxe(page, `${width}px ${route}`);
     if (route === '/') {
+      const hero = page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true });
+      assert.equal(await hero.count(), 1, 'Home button says Start learning');
+      assert.equal(await hero.getAttribute('href'), '/learn/probabilistic-bits/');
       await page.keyboard.press('Tab');
       assert(await page.getByRole('link', { name: 'Skip to content' }).evaluate(el => el === document.activeElement));
       await page.keyboard.press('Enter');
@@ -611,6 +618,39 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   await checkLayout(page);
   await checkAxe(page, `map contrast ${width} ${colorScheme}`);
 }));
+
+// One clear start (#577). Bits and coins opens First steps with Qubit next and never says its path ends.
+for (const width of widths) test(`${width}px /learn/probabilistic-bits/ is the start of First steps`, { timeout: 180_000 }, () => visit(width, '/learn/probabilistic-bits/', async page => {
+  const bar = page.locator('.lines-here').filter({ hasText: 'First steps line' });
+  assert.equal(await bar.count(), 1);
+  assert.equal(await bar.locator('b').innerText(), 'Bits and coins');
+  assert.equal(await bar.locator('a').count(), 1, 'Only a next link, no previous');
+  assert.match(await bar.locator('a').innerText(), /^Qubit/);
+  assert.equal(await bar.locator('a').getAttribute('href'), '/learn/qubit/');
+  const text = await page.locator('main').innerText();
+  assert.doesNotMatch(text, /The end of this path/);
+  assert.doesNotMatch(text, /Start here/);
+  await checkLayout(page);
+  await checkAxe(page, `${width}px probabilistic-bits start`);
+}));
+
+// Same issue, every built page: no "Start here" (only a link to Bits and coins may say it), "No prerequisites." for a stop with no Needs,
+// and no "The end of this path" on a stop that has a next stop on a line. The lines are read here from docs/curriculum.md, not from the site code.
+test('built pages: Start here only points at Bits and coins, and no path ends before its next stop', () => {
+  const files = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(resolve(dir, e.name)) : e.name.endsWith('.html') ? [resolve(dir, e.name)] : []);
+  const lineRows = readFileSync(resolve('docs/curriculum.md'), 'utf8').split('\n## Lines\n')[1].split('\n## ')[0].split('\n')
+    .filter(r => r.startsWith('|') && !r.startsWith('|---')).slice(1).map(r => r.split('|').map(c => c.trim()).filter(Boolean)[1].split(',').map(x => x.trim()));
+  const hasNext = new Set(lineRows.flatMap(seq => seq.slice(0, -1)));
+  assert(hasNext.has('probabilistic-bits') && hasNext.size > 100, 'The lines were read');
+  const pages = files(resolve('dist')).map(file => ({ file, html: readFileSync(file, 'utf8') }));
+  assert(pages.length > 300);
+  const startHere = pages.filter(p => /Start here/.test(p.html.replace(/<a [^>]*href="\/learn\/probabilistic-bits\/"[^>]*>[\s\S]*?<\/a>/g, '')));
+  assert.deepEqual(startHere.map(p => p.file), [], 'Start here outside a link to Bits and coins');
+  const endsEarly = [...hasNext].filter(id => existsSync(resolve('dist/learn', id, 'index.html')) && /The end of this path/.test(readFileSync(resolve('dist/learn', id, 'index.html'), 'utf8')));
+  assert.deepEqual(endsEarly, [], 'End of path shown before the next stop on a line');
+  assert(/No prerequisites\./.test(readFileSync(resolve('dist/map/index.html'), 'utf8')), 'Map tile says No prerequisites.');
+  assert(/No prerequisites\./.test(readFileSync(resolve('dist/learn/qubit/index.html'), 'utf8')), 'Qubit page says No prerequisites.');
+});
 
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
 for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {

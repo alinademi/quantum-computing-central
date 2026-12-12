@@ -1,18 +1,20 @@
 ---
 // Learn first, this stop, leads to. Built from docs/curriculum.md.
+// A stop with a next stop on a line is not the end of its path, so with nothing that needs it we show no Leads to.
 import LinkFold from './LinkFold.astro';
-import { stop as get, leadsTo, best, type Stop } from '../../lib/curriculum.ts';
+import { stop as get, leadsTo, best, lines, type Stop } from '../../lib/curriculum.ts';
 interface Props { stop: Stop }
 const { stop } = Astro.props;
 const needs = stop.needs.map(get);
 const leads = best(stop.id, leadsTo(stop.id));
+const hasNext = stop.lines.some((i) => lines[i].stops.at(-1) !== stop.id);
 ---
 <section class="near" aria-labelledby="near-title">
   <h2 id="near-title">Where this stop sits</h2>
   <ol>
-    <li><span class="label">Learn first</span>{needs.length ? <LinkFold stops={needs} pills /> : <p>Nothing. Start here.</p>}</li>
+    <li><span class="label">Learn first</span>{needs.length ? <LinkFold stops={needs} pills /> : <p>No prerequisites.</p>}</li>
     <li><span class="label">This stop</span><b>{stop.name}</b></li>
-    <li><span class="label">Leads to</span>{leads.length ? <LinkFold stops={leads} pills /> : <p>The end of this path, for now.</p>}</li>
+    {(leads.length > 0 || !hasNext) && <li><span class="label">Leads to</span>{leads.length ? <LinkFold stops={leads} pills /> : <p>The end of this path, for now.</p>}</li>}
   </ol>
 </section>
 

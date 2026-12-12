@@ -248,6 +248,63 @@ async function privateCapacityLab(page) {
   assert.equal(await input.inputValue(), '0.25');
 }
 const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab, 'private-capacity': privateCapacityLab };
+async function glossaryPage(page, width) {
+  // #581: menu name, search with a live count and a clear button, one entry per term.
+  assert.match(await page.title(), /^Glossary /);
+  assert.equal(await page.locator('h1').innerText(), 'Glossary');
+  const main = page.getByRole('navigation', { name: 'Main' });
+  assert.equal(await main.getByRole('link', { name: 'Glossary' }).getAttribute('href'), '/words/');
+  assert.equal(await main.getByRole('link', { name: 'Words' }).count(), 0);
+  const terms = () => page.$$eval('.letters li', els => els.filter(el => !el.hidden).map(el => el.firstChild.textContent.trim()));
+  const letters = () => page.locator('.jump a:visible').allInnerTexts();
+  const all = await terms();
+  const total = all.length;
+  const search = page.getByRole('searchbox', { name: 'Search the glossary' });
+  const live = page.locator('#found');
+  const clear = page.getByRole('button', { name: 'Clear search' });
+  assert(await search.isVisible(), 'Search shows once the script runs');
+  assert(!(await clear.isVisible()), 'No clear button while the box is empty');
+  // One entry per term: the seven extra words that name a stop show once, as the stop (hand-checked list).
+  for (const name of ['Clifford gates', 'Controlled gates', 'Density matrices', 'Expectation values', 'Observables', 'Tensor product', 'Threshold']) {
+    assert.equal(all.filter(t => t === name).length, 1, `${name} shows once`);
+    assert.equal(await page.locator('.letters li:not(.plain)').filter({ has: page.getByRole('link', { name, exact: true }) }).count(), 1, `${name} links to its stop`);
+  }
+  for (const name of ['Controlled gate', 'Density matrix', 'Expectation value', 'Observable']) assert(!all.includes(name), `${name} is not listed beside its plural`);
+  assert.equal(await page.getByText('Word page coming').count(), 0);
+  assert.equal(await page.locator('.plain .label').first().textContent(), 'No page yet');
+  // Search "dens": only matching terms, the count, only the letters that still have terms.
+  await search.fill('dens');
+  assert.deepEqual(await terms(), ['Density matrices', 'Superdense coding']);
+  assert.equal(await live.innerText(), `2 of ${total} terms`);
+  assert.deepEqual(await letters(), ['D', 'S']);
+  assert.equal(await page.locator('.letters section:visible').count(), 2);
+  await checkLayout(page);
+  // Accents do not matter.
+  await search.fill('schrodinger');
+  assert.deepEqual(await terms(), ['Schrödinger and Heisenberg pictures']);
+  // Nothing matches: the live region says so and no letter is left.
+  await search.fill('zzzz');
+  assert.equal(await live.innerText(), 'No term matches.');
+  assert.deepEqual(await terms(), []);
+  assert.deepEqual(await letters(), []);
+  await checkLayout(page);
+  // Keyboard: type, Tab to Clear, press Enter. Everything is back and the box has focus.
+  await search.fill('');
+  await search.focus();
+  await page.keyboard.type('bell');
+  assert.deepEqual(await terms(), ['Bell measurement with photons', 'Bell states', 'Bell test (CHSH)']);
+  await page.keyboard.press('Tab');
+  assert(await clear.evaluate(el => el === document.activeElement), 'Tab reaches Clear');
+  assert(await clear.evaluate(el => el.getBoundingClientRect().height >= 24));
+  await page.keyboard.press('Enter');
+  assert.equal(await search.inputValue(), '');
+  assert(await search.evaluate(el => el === document.activeElement), 'Focus returns to the box');
+  assert.equal((await terms()).length, total);
+  assert.equal(await live.innerText(), `${total} terms`);
+  assert(!(await clear.isVisible()));
+  await checkLayout(page);
+  await checkAxe(page, `${width}px /words/ after search`);
+}
 
 for (const width of widths) {
   for (const route of routes) test(`${width}px ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
@@ -261,7 +318,11 @@ for (const width of widths) {
       assert(await page.getByRole('link', { name: 'Skip to content' }).evaluate(el => el === document.activeElement));
       await page.keyboard.press('Enter');
       await page.waitForURL(url => new URL(url).hash === '#main', { timeout: 5000 });
+      // #581: the menu says Glossary and opens /words/.
+      await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Glossary' }).click();
+      await page.waitForURL(url => new URL(url).pathname === '/words/', { timeout: 5000 });
     }
+    if (route === '/words/') await glossaryPage(page, width);
     if (route === '/map/') {
       const search = page.getByRole('searchbox', { name: 'Search stops' });
       await search.fill('definitely-not-a-quantum-stop-63');

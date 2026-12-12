@@ -69,7 +69,7 @@ export const leadsTo = (id: string) => [...stops.values()].filter((s) => s.needs
 // Best first: the next stop on a shared line, then the easiest, then curriculum order.
 const rank: Record<string, number> = { Beginner: 0, Intermediate: 1, Advanced: 2 };
 const order = new Map([...stops.keys()].map((id, i) => [id, i]));
-export const nextOnLine = new Map<string, Set<string>>();
+const nextOnLine = new Map<string, Set<string>>();
 for (const l of lines) l.stops.forEach((id, i) => { if (l.stops[i + 1]) nextOnLine.set(id, (nextOnLine.get(id) ?? new Set()).add(l.stops[i + 1])); });
 export const best = (id: string, xs: Stop[]) =>
   [...xs].sort((a, b) => Number(!nextOnLine.get(id)?.has(a.id)) - Number(!nextOnLine.get(id)?.has(b.id)) || rank[a.level] - rank[b.level] || order.get(a.id)! - order.get(b.id)!);

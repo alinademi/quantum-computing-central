@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lines, nextOnLine, stop, stops } from './curriculum.ts';
+import { lines, stop, stops } from './curriculum.ts';
 
 const md = readFileSync('docs/curriculum.md', 'utf8');
 const ids = (v: string) => v.split(',').map((x) => x.trim()).filter(Boolean);
@@ -19,7 +19,7 @@ test('Given the parsed curriculum, when I look at Bits and coins, then it sits o
   assert.ok(i >= 0);
   assert.deepEqual(lines[i].stops, firstSteps);
   assert.ok(stop('probabilistic-bits').lines.includes(i));
-  assert.deepEqual([...nextOnLine.get('probabilistic-bits')!], ['qubit']);
+  assert.equal(lines[i].stops[lines[i].stops.indexOf('probabilistic-bits') + 1], 'qubit');
 });
 
 test('Given the Off-line list, when I compare it with the Lines table, then it names exactly the stops on no line', () => {

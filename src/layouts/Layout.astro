@@ -45,7 +45,10 @@ const full = title ? `${title} · ${site}` : site;
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={image.alt} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Tab icon: the PNG for browsers without SVG icons, the SVG (sizes="any" so Chrome takes it over the PNG), and the 180px home-screen icon. -->
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b).replaceAll('<', '\\u003c')} />)}
     <slot name="head" />
   </head>

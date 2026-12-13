@@ -952,6 +952,37 @@ test('built pages: every lesson on a line ends with the right Next block, and a 
   assert.deepEqual(wrong, []);
 });
 
+// Level switch first (#579). Lesson order: head, level switch, lesson text, Myth box, Next step, Where this stop sits.
+// Checked on a plain lesson, the first stop and one with a lab: document order, keyboard Tab order, and the level choice kept on the next lesson.
+for (const width of widths) for (const id of ['qubit', 'probabilistic-bits', 'hadamard']) test(`${width}px /learn/${id}/ level switch comes before the Myth box`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const order = ['.level', 'fieldset.dial', '#what', '.body', '.myth', 'section.next-step', '.near'];
+  for (const sel of order) assert.equal(await page.locator(`main ${sel}`).count(), 1, `${sel} is on the page once`);
+  const wrong = await page.evaluate(order => order.slice(1).map((sel, i) => [order[i], sel])
+    .filter(([a, b]) => !(document.querySelector(`main ${a}`).compareDocumentPosition(document.querySelector(`main ${b}`)) & Node.DOCUMENT_POSITION_FOLLOWING)).map(p => p.join(' before ')), order);
+  assert.deepEqual(wrong, [], 'Order: head, level switch, lesson text, Myth, Next step, Where this stop sits');
+  // The level switch is the first control after the title block, and the Myth box is on screen below the lesson text.
+  const y = sel => page.locator(`main ${sel}`).first().evaluate(el => el.getBoundingClientRect().top + scrollY);
+  assert(await y('fieldset.dial') < await y('.body'), 'Level switch is above the lesson text');
+  assert(await y('.body') < await y('.myth'), 'Myth box is below the lesson text');
+  assert(await page.locator('main .myth').isVisible(), 'Myth box still shows');
+  // Keyboard: Tab from the end of the title block lands on the level switch, then moves on into the lesson text (or past it when it has no control).
+  await page.locator('main .level').evaluate(el => { el.tabIndex = -1; el.focus(); });
+  await page.keyboard.press('Tab');
+  assert(await page.evaluate(() => document.activeElement.matches('fieldset.dial input[name="depth"]')), 'First Tab after the title block reaches the level switch');
+  assert(await page.evaluate(() => document.activeElement.checked), 'Tab enters the group at the chosen level');
+  await page.keyboard.press('Tab');
+  const next = await page.evaluate(() => document.activeElement.closest('.body') ? 'body' : document.activeElement.closest('section.next-step') ? 'next' : 'other');
+  assert.equal(next, id === 'hadamard' ? 'body' : await page.locator('main .body a, main .body button, main .body input').count() ? 'body' : 'next', 'Second Tab goes into the lesson text, not back up');
+  await checkLayout(page);
+  await checkAxe(page, `${width}px ${id} level switch first`);
+  if (id === 'qubit') {
+    // The chosen level stays chosen on the next lesson, as before.
+    await pickLevel(page, 'kid');
+    await page.goto(`${origin}/learn/probabilistic-bits/`, { waitUntil: 'load' });
+    assert(await page.locator('input[name="depth"][value="kid"]').isChecked(), 'Kid stays chosen on the next lesson');
+  }
+}));
+
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
 for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {
   assert.equal(await page.locator('h1').innerText(), 'Page not found');

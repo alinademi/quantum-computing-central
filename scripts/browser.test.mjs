@@ -1471,9 +1471,11 @@ for (const width of phoneWidths) test(`${width}px the header stays while the men
   assert(await headerShown(page));
   await page.locator('body > header summary').click();
   assert(await menuOpen(page));
+  // Focus in the header would keep it shown by itself (#582), and Safari does not focus a button on a tap: so take focus away, and only the open menu is left to hold it.
+  await page.evaluate(() => document.activeElement.blur());
   await scroll(page, 800);
   await scroll(page, 400);
-  assert(await headerShown(page), 'Still shown after a scroll down with the menu open');
+  assert(await headerShown(page), 'Still shown after a scroll down with the menu open and no focus in the header');
   const links = page.locator('body > header details a').filter({ visible: true });
   assert.equal(await links.count(), 4);
   const reachable = await links.evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));

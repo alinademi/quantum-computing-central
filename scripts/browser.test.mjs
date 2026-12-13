@@ -1729,13 +1729,13 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
     const li = page.locator(`.track:visible ${selector}:visible`).first();
     assert(await li.count() > 0, `The Map has a visible ${selector}`);
     return li.evaluate(el => {
-      const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el.closest('ol'), '::before'), a = el.querySelector('a');
+      const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el, '::after'), a = el.querySelector('a');
       const lh = parseFloat(getComputedStyle(a).lineHeight);
       return {
         size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor,
         line: { width: line.width, image: line.backgroundImage, bg: line.backgroundColor, position: line.position },
-        // Horizontal centres, measured from the list's left edge: the dot sits in its item, the line in the list.
-        dotX: el.getBoundingClientRect().left - el.closest('ol').getBoundingClientRect().left + parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
+        // Horizontal centres, measured from the item's left edge: the dot and the line segment both sit in the item.
+        dotX: parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
         // The dot centre against the middle of the first line of text.
         dotY: parseFloat(dot.top) + parseFloat(dot.height) / 2, textY: a.getBoundingClientRect().top - el.getBoundingClientRect().top + lh / 2,
       };
@@ -1743,7 +1743,7 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   };
   const open = await probe('li.open:not(.x)'), openShared = await probe('li.open.x'), planned = await probe('li:not(.open):not(.x)'), plannedShared = await probe('li.x:not(.open)');
   for (const d of [open, openShared, planned, plannedShared]) {
-    assert.deepEqual(d.size, [14, 14], 'Dots are 0.875rem');
+    assert.deepEqual(d.size, [12, 12], 'Dots are 0.75rem');
     assert.deepEqual(d.line, { width: '1px', image: 'none', bg: c.ink2, position: 'absolute' }, 'One solid 1px line in the muted ink, no dots in it');
     assert(Math.abs(d.dotX - d.lineX) <= .01, `Line is centred on the dots: dot ${d.dotX}, line ${d.lineX}`);
     assert(Math.abs(d.dotY - d.textY) <= 2, `Dot is on the first line of text: dot ${d.dotY}, text ${d.textY}`);
@@ -1754,6 +1754,19 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   assert.equal(planned.bg, c.paper, 'A planned stop is hollow');
   assert.notEqual(planned.border[1], c.ink, 'A planned stop keeps its region colour');
   await checkLayout(page);
+}));
+
+// #586: a Map track draws no line below its last visible dot, with planned stops hidden or shown.
+for (const planned of [false, true]) test(`map track line ends at the last visible dot, planned ${planned ? 'shown' : 'hidden'} (#586)`, { timeout: 180_000 }, () => visit(1280, '/map/', async page => {
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  if (planned) { await page.locator('#show-planned').focus(); await page.keyboard.press('Space'); }
+  const r = await page.locator('.track:visible').evaluateAll(trs => trs.map(tr => {
+    const lis = [...tr.querySelectorAll('li')].filter(li => li.getClientRects().length > 0);
+    return lis.map((li, i) => [i === lis.length - 1, getComputedStyle(li, '::after').content]);
+  }));
+  assert(r.length > 1, 'Several tracks are shown');
+  for (const lis of r) for (const [last, content] of lis) assert.equal(content === 'none' || content === 'normal', last, 'Only the last visible stop has no line segment');
 }));
 
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.

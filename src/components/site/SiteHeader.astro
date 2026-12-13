@@ -55,8 +55,10 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
 
 <style>
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); padding-block: .375rem }
-  /* Phone and tablet: one row (logo, Start learning, Menu), stuck to the top on an opaque paper (no script: it just stays). Without room it stays put like any block (data-tall). */
-  .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); transition: transform .2s ease-out }
+  /* Phone and tablet: one row (logo, Start learning, Menu), stuck to the top (no script: it just stays). Without room it stays put like any block (data-tall).
+     The glass is its own layer behind the content, so the open Menu below can blur the page itself (a backdrop filter inside another one sees only that one). The bar stays square with its 1px bottom border. */
+  .bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--rule); transition: transform .2s ease-out }
+  .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--g-bar); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur) }
   .bar[data-tall] { position: relative } /* still the anchor of the open menu */
   .bar[data-away]:not(:focus-within) { transform: translateY(-100%) }
   /* Focus brings it back at once: sliding in would leave the link off screen when the browser scrolls it into view, and the page would jump. */
@@ -73,11 +75,17 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
   details[open] > summary { background: var(--plate) }
   details[open] > summary::after { transform: translateY(.1em) rotate(-135deg) }
   /* The panel hangs under the bar and covers the page (nothing moves). A long one scrolls inside the window and keeps the wheel and the touch to itself. */
-  .panel { position: absolute; inset-inline: 0; top: 100%; z-index: 1; display: flex; flex-direction: column; max-height: calc(100dvh - var(--bar-h, 4rem)); overflow-y: auto; overscroll-behavior: contain; padding: var(--s2) var(--gut); background: var(--paper); border-bottom: 1px solid var(--rule) }
+  .panel { position: absolute; inset-inline: 0; top: 100%; z-index: 1; display: flex; flex-direction: column; max-height: calc(100dvh - var(--bar-h, 4rem)); overflow-y: auto; overscroll-behavior: contain; padding: var(--s2) var(--gut); background: var(--g-panel); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border-bottom: 1px solid var(--rule) }
   .panel a[aria-current] { text-decoration: underline } /* marks the current page (the nav [aria-current] rule above loses to nav a:not(.btn)) */
+
+  /* Reduced transparency: both are opaque paper. */
+  @media (prefers-reduced-transparency: reduce) {
+    .bar::before, .panel { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none }
+  }
 
   @media (min-width: 64rem) {
     .bar, .bar[data-away]:not(:focus-within) { position: static; transform: none; border-bottom: 0; padding-block: var(--s3); gap: var(--s3) }
+    .bar::before { content: none }
     nav { justify-content: flex-start; gap: var(--s1) var(--s4) }
     .links { display: contents } /* the inline links join the row as before */
     .menu { display: none }

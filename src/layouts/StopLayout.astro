@@ -1,9 +1,10 @@
 ---
-// The page kit every stop uses: head, myth trap, depth dial, the stop's own text and labs, where it sits, learn more.
+// The page kit every stop uses: head, myth trap, depth dial, the stop's own text and labs, next step, where it sits, learn more.
 import Layout from './Layout.astro';
 import StopHead from '../components/stop/StopHead.astro';
 import Myth from '../components/stop/Myth.astro';
 import DepthDial from '../components/stop/DepthDial.astro';
+import NextStep from '../components/stop/NextStep.astro';
 import WhereItSits from '../components/stop/WhereItSits.astro';
 import LearnMore from '../components/stop/LearnMore.astro';
 import Rail from '../components/stop/Rail.astro';
@@ -45,6 +46,7 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
         <DepthDial />
         <h2 id="what" class="visually-hidden">What it is</h2>
         <div class="body"><slot /></div>
+        <NextStep stop={stop} />
         <WhereItSits stop={stop} />
         <LearnMore id={stop.id} />
         <section class="questions" aria-labelledby="faq-title">

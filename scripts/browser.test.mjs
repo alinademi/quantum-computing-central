@@ -871,6 +871,87 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
   assert(/No prerequisites\./.test(readFileSync(resolve('dist/learn/qubit/index.html'), 'utf8')), 'Qubit page says No prerequisites.');
 });
 
+// Next step (#578). The block after the lesson text: one big Next button on the first line that goes on, smaller links for the other lines,
+// a note for each line the stop ends. Expectations below are counted by hand from the Lines table in docs/curriculum.md, not taken from the site code.
+const nextCases = {
+  qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'You are on step 2 of 11 on First steps.', also: [], finished: null },
+  'no-cloning': { button: 'Next on Secret keys: BB84 (Planned) →', href: '/map/#bb84', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action line.' },
+  oracles: { button: 'Next on Classical inside quantum: Quantum arithmetic →', href: '/learn/quantum-arithmetic/', label: 'You are on step 7 of 8 on Classical inside quantum.',
+    also: ['Also on Oracle problems (step 1 of 7): next Phase kickback', 'Also on Search (step 1 of 10): next Phase kickback'], finished: null },
+  universal: { button: null, also: [], finished: 'You finished the Circuit builder line.' },
+  'stochastic-matrices': { button: null, none: true },
+};
+for (const width of widths) for (const [id, want] of Object.entries(nextCases)) test(`${width}px /learn/${id}/ end of the lesson: Next step`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const block = page.locator('main section.next-step');
+  if (want.none) {
+    assert.equal(await block.count(), 0, 'A stop on no line has no Next block');
+    assert.doesNotMatch(await page.locator('main').innerText(), /You finished|Next on /);
+  } else {
+    assert.equal(await block.count(), 1);
+    const text = await block.innerText();
+    const buttons = block.locator('.btn');
+    assert.equal(await buttons.count(), want.button ? 1 : 0, 'Exactly one big Next button, or none when every line ends here');
+    if (want.button) {
+      assert.equal((await buttons.innerText()).replace(/\s+/g, ' ').trim(), want.button);
+      assert.equal(await buttons.getAttribute('href'), want.href);
+      assert(text.includes(want.label), `${text} shows "${want.label}"`);
+    }
+    for (const line of want.also) assert(text.replace(/\s+/g, ' ').includes(line), `${text} has "${line}"`);
+    assert.equal(await block.locator('ul.also li').count(), want.also?.length ?? 0);
+    if (want.finished) {
+      assert(text.replace(/\s+/g, ' ').includes(want.finished), `${text} says "${want.finished}"`);
+      assert.equal(await block.getByRole('link', { name: 'See all lines on The Map' }).getAttribute('href'), '/map/');
+    } else assert.doesNotMatch(text, /You finished/);
+    // The block sits right after the lesson text and before "Where this stop sits".
+    assert(await page.evaluate(() => {
+      const next = document.querySelector('main section.next-step'), body = document.querySelector('main .body'), near = document.querySelector('main .near');
+      return !!(body.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(next.compareDocumentPosition(near) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }), 'Order: lesson text, Next step, Where this stop sits');
+  }
+  await checkLayout(page);
+  await checkAxe(page, `${width}px ${id} next step`);
+  if (want.button) {
+    // Keyboard: Tab onto the button shows a focus ring, Enter follows it (a planned stop goes to its Map tile).
+    const button = page.locator('main section.next-step .btn');
+    await button.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    assert(await button.evaluate(el => el === document.activeElement), 'Tab reaches the Next button');
+    assert.deepEqual(await button.evaluate(el => { const s = getComputedStyle(el); return [s.outlineStyle, parseFloat(s.outlineWidth)]; }), ['solid', 3], 'Focus ring is visible');
+    const box = await button.boundingBox();
+    assert(box.height >= 44 && box.width >= 44, `Target is big enough: ${box.width}x${box.height}`);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(url => new URL(url).pathname + new URL(url).hash === want.href, { timeout: 5000 });
+  }
+}));
+
+// Same issue, every built lesson, read from the built HTML: the lines come from docs/curriculum.md, not from the site code.
+test('built pages: every lesson on a line ends with the right Next block, and a stop on no line has none', () => {
+  const rows = readFileSync(resolve('docs/curriculum.md'), 'utf8').split('\n## Lines\n')[1].split('\n## ')[0].split('\n')
+    .filter(r => r.startsWith('|') && !r.startsWith('|---')).slice(1).map(r => { const [name, seq] = r.split('|').map(c => c.trim()).filter(Boolean); return { name, ids: seq.split(',').map(x => x.trim()) }; });
+  assert(rows.length > 50);
+  const built = readdirSync(resolve('dist/learn'), { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(resolve('dist/learn', d.name, 'index.html'))).map(d => d.name);
+  assert(built.length > 300);
+  const wrong = [];
+  for (const id of built) {
+    const html = readFileSync(resolve('dist/learn', id, 'index.html'), 'utf8');
+    const on = rows.filter(r => r.ids.includes(id)), goesOn = on.filter(r => r.ids.at(-1) !== id);
+    const count = re => (html.match(re) ?? []).length;
+    const got = { block: count(/<section class="next-step\b/g), buttons: count(/class="btn next-btn\b/g), also: count(/Also on /g), finished: count(/You finished the /g) };
+    const want = { block: on.length ? 1 : 0, buttons: goesOn.length ? 1 : 0, also: Math.max(goesOn.length - 1, 0), finished: goesOn.length < on.length ? 1 : 0 };
+    if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push(`${id}: got ${JSON.stringify(got)} want ${JSON.stringify(want)}`);
+    if (goesOn.length) {
+      const k = goesOn[0].ids.indexOf(id);
+      if (!html.includes(`You are on step ${k + 1} of ${goesOn[0].ids.length} on ${goesOn[0].name}.`)) wrong.push(`${id}: step count text missing`);
+      if (!html.includes(`Next on ${goesOn[0].name}: `)) wrong.push(`${id}: Next on ${goesOn[0].name} missing`);
+      const next = goesOn[0].ids[k + 1], to = built.includes(next) ? `/learn/${next}/` : `/map/#${next}`;
+      if (!html.includes(`class="btn next-btn" href="${to}"`)) wrong.push(`${id}: Next button should go to ${to}`);
+      if (!built.includes(next) !== html.includes(' (Planned) ')) wrong.push(`${id}: Planned label does not match whether ${next} is built`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+});
+
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
 for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {
   assert.equal(await page.locator('h1').innerText(), 'Page not found');

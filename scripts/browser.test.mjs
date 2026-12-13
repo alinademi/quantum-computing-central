@@ -1632,15 +1632,15 @@ test('320px at 300% text: the tall header does not stick and its open Menu hangs
 
 // Logo (#584): the gold sphere with three orbits is the header mark and the tab icon. Expectations come from the issue (32 to 36px, a 60px phone header,
 // no black square, one accessible name), not from the markup. Pixels are read back from the image the browser actually drew.
-const drawn = (page, src, size) => page.evaluate(async ([src, size]) => {
+const drawn = (page, src, size, height = size) => page.evaluate(async ([src, w, h]) => {
   const img = new Image(); img.src = src; await img.decode();
-  const c = document.createElement('canvas'); c.width = c.height = size;
-  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, size, size);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
   const at = (x, y) => [...g.getImageData(x, y, 1, 1).data];
-  const all = g.getImageData(0, 0, size, size).data; let warm = 0;
+  const all = g.getImageData(0, 0, w, h).data; let warm = 0;
   for (let i = 0; i < all.length; i += 4) if (all[i + 3] > 200 && all[i] - all[i + 2] >= 40) warm++; // gold, brown or cream, and opaque
-  return { natural: [img.naturalWidth, img.naturalHeight], corners: [at(0, 0), at(size - 1, 0), at(0, size - 1), at(size - 1, size - 1)], warm, pixels: size * size };
-}, [src, size]);
+  return { natural: [img.naturalWidth, img.naturalHeight], corners: [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)], warm, pixels: w * h };
+}, [src, size, height]);
 
 // Scenario 1: the new mark in the header, not the old dots, at every width in both themes.
 for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px header shows the new logo ${colorScheme} (#584)`, { timeout: 180_000 }, () => visit(width, '/', async page => {
@@ -1703,6 +1703,14 @@ test('the PNG icons draw the logo at the right size (#584)', { timeout: 180_000 
     assert(art.corners.every(c => clear ? c[3] === 0 : c[3] === 255), `${src} corners ${JSON.stringify(art.corners)}`);
     assert(art.warm > art.pixels * .05, `${src} is the gold art (${art.warm} of ${art.pixels} pixels are warm)`);
   }
+}));
+// The share image and the Organization logo (meta tags and JSON-LD in Layout.astro) keep their pixel size and carry the new mark; the old files had no warm pixels.
+test('og.png and logo.png keep their size and show the new logo (#584)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  const og = await drawn(page, '/og.png', 1200, 630), logo = await drawn(page, '/logo.png', 512);
+  assert.deepEqual(og.natural, [1200, 630], 'og.png is 1200x630');
+  assert.deepEqual(logo.natural, [512, 512], 'logo.png is 512x512');
+  assert(og.warm > 1000, `og.png shows the gold logo (${og.warm} warm pixels)`);
+  assert(logo.warm > logo.pixels * .05, `logo.png is the gold art (${logo.warm} of ${logo.pixels} pixels are warm)`);
 }));
 
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.

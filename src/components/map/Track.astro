@@ -29,7 +29,7 @@ const line = lines[index];
   li:not(:has(~ li:not(.off)))::after { content: none }
   li::before { content: ""; position: absolute; z-index: 1; left: -1.9rem; top: .475rem; width: .75rem; height: .75rem; border: 2px solid var(--c); border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px var(--paper) }
   li.x::before { border-width: 3px; border-color: var(--ink) }
-  li.open::before { background: var(--signal); border-color: var(--signal) }
+  li.open::before { background: var(--bead); border: 1px solid var(--bead-rim) } /* a built stop: a gold bead, like the logo's */
   a { text-decoration: none }
   li.open a { text-decoration: underline }
   li:not(.open) a { color: var(--ink-2) }

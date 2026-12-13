@@ -1007,13 +1007,15 @@ const jump = async (page, y) => { await page.evaluate(y => window.scrollTo(0, y)
 const scroll = async (page, dy) => { await page.evaluate(dy => window.scrollBy(0, dy), dy); await frames(page); };
 const headerStyle = page => page.evaluate(() => {
   const h = document.querySelector('body > header'), s = getComputedStyle(h), r = h.getBoundingClientRect();
-  return { position: s.position, top: s.top, transform: s.transform, background: s.backgroundColor, page: getComputedStyle(document.body).backgroundColor, height: r.height, padding: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, vh: innerHeight, duration: s.transitionDuration };
+  return { position: s.position, top: s.top, transform: s.transform, background: s.backgroundColor, glass: getComputedStyle(h, '::before').backgroundColor, blur: getComputedStyle(h, '::before').backdropFilter, page: getComputedStyle(document.body).backgroundColor, height: r.height, padding: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, vh: innerHeight, duration: s.transitionDuration };
 });
 
 for (const width of phoneWidths) test(`${width}px header sticks, hides on scroll down and shows on scroll up (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
   const s = await headerStyle(page);
   assert.deepEqual([s.position, s.top], ['sticky', '0px'], 'Sticky at the top');
-  assert.equal(s.background, s.page, 'Opaque: the page paper, no alpha');
+  // #589: the bar is glass, a layer behind its content: the page paper at 72% alpha with a blur. It is square with its 1px bottom border.
+  assert.equal(s.background, 'rgba(0, 0, 0, 0)', 'The bar itself is clear');
+  assert(/ \/ 0\.72\)$/.test(s.glass) && s.blur.includes('blur(14px)'), `Glass: translucent paper with a blur, got ${s.glass} ${s.blur}`);
   assert(await headerShown(page), 'Shown at the top');
   // Inside its own height the header stays (scenario 2); past it, a scroll down hides it.
   await scroll(page, 20);
@@ -1025,7 +1027,7 @@ for (const width of phoneWidths) test(`${width}px header sticks, hides on scroll
   // A scroll up of 10px shows it at the top of the window, opaque.
   await scroll(page, -10);
   assert(await headerShown(page), 'Shown again after a scroll up of 10px');
-  assert.equal((await headerStyle(page)).background, s.page);
+  assert.equal((await headerStyle(page)).glass, s.glass);
   // No flicker: moves of 3px are ignored in both states.
   await scroll(page, 3);
   assert(await headerShown(page), 'A 3px move down does not hide it');
@@ -1547,16 +1549,19 @@ for (const colorScheme of ['light', 'dark']) for (const width of phoneWidths) te
   const button = page.locator('body > header summary');
   await button.click();
   const m = await page.evaluate(() => {
-    const luminance = rgb => { const v = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    // #589: the bar and the panel are glass (translucent paper). Text is checked against the paper laid over the worst page behind it: the page ink.
+    const parse = c => { const n = c.match(/[\d.]+/g).map(Number), k = c.startsWith('color(') ? 255 : 1; return { rgb: n.slice(0, 3).map(x => x * k), a: n.length > 3 ? n[3] : 1 }; };
+    const luminance = rgb => { const v = rgb.map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
     const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
+    const worst = parse(getComputedStyle(document.body).color).rgb, over = c => { const f = parse(c); return f.rgb.map((x, i) => x * f.a + worst[i] * (1 - f.a)); };
     const header = document.querySelector('body > header'), summary = header.querySelector('summary'), panel = header.querySelector('details > :not(summary)'), link = panel.querySelector('a');
-    const bg = getComputedStyle(header).backgroundColor, panelBg = getComputedStyle(panel).backgroundColor;
+    const bgCss = getComputedStyle(header, '::before').backgroundColor, panelCss = getComputedStyle(panel).backgroundColor, bg = over(bgCss), panelBg = over(panelCss);
     const size = e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
     const motion = e => [getComputedStyle(e).transitionDuration, getComputedStyle(e).animationName, getComputedStyle(e, '::after').transitionDuration, getComputedStyle(e, '::after').animationName];
     return {
       sizes: { summary: size(summary), start: size([...header.querySelectorAll('a.btn')].find(e => e.checkVisibility())), brand: size(header.querySelector('.brand')), links: [...panel.querySelectorAll('a')].map(size) },
       motion: [motion(summary), motion(panel), motion(link)],
-      contrast: { text: ratio(getComputedStyle(summary).color, bg), border: ratio(getComputedStyle(summary).borderTopColor, bg), link: ratio(getComputedStyle(link).color, panelBg), panelBg, bg },
+      contrast: { text: ratio(parse(getComputedStyle(summary).color).rgb, bg), border: ratio(parse(getComputedStyle(summary).borderTopColor).rgb, bg), link: ratio(parse(getComputedStyle(link).color).rgb, panelBg), alpha: [parse(bgCss).a, parse(panelCss).a], bgCss, panelCss },
     };
   });
   for (const [name, [w, h]] of Object.entries({ summary: m.sizes.summary, start: m.sizes.start, brand: m.sizes.brand })) assert(w >= 44 && h >= 44, `${name} target is ${w}x${h}`);
@@ -1564,7 +1569,7 @@ for (const colorScheme of ['light', 'dark']) for (const width of phoneWidths) te
   for (const motion of m.motion) assert.deepEqual(motion, ['0s', 'none', '0s', 'none'], 'No transition or animation with reduced motion');
   assert(m.contrast.text >= 4.5 && m.contrast.link >= 4.5, `Text contrast ${JSON.stringify(m.contrast)}`);
   assert(m.contrast.border >= 3, `Button boundary contrast ${JSON.stringify(m.contrast)}`);
-  assert.equal(m.contrast.panelBg, m.contrast.bg, 'The panel is as opaque as the bar');
+  assert(m.contrast.alpha[1] >= m.contrast.alpha[0], `The panel is at least as opaque as the bar ${JSON.stringify(m.contrast)}`);
   // Visible keyboard focus on the button and on a link: Escape returns to the button, Enter opens again, Tab moves into the links.
   await page.keyboard.press('Escape');
   await page.keyboard.press('Enter');
@@ -1715,8 +1720,8 @@ test('og.png and logo.png keep their size and show the new logo (#584)', { timeo
 
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
 const trackColours = {
-  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(36, 56, 240)', paper: 'rgb(242, 242, 239)' },
-  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', signal: 'rgb(130, 145, 255)', paper: 'rgb(12, 13, 15)' },
+  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', beadRim: 'rgb(107, 66, 8)', paper: 'rgb(242, 242, 239)' },
+  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', beadRim: 'rgb(210, 154, 41)', paper: 'rgb(12, 13, 15)' },
 };
 for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) test(`map track is a solid 1px line through small dots ${width}px ${colorScheme} (#582)`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   await page.emulateMedia({ colorScheme });
@@ -1732,7 +1737,7 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
       const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el, '::after'), a = el.querySelector('a');
       const lh = parseFloat(getComputedStyle(a).lineHeight);
       return {
-        size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor,
+        size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor, image: dot.backgroundImage,
         line: { width: line.width, image: line.backgroundImage, bg: line.backgroundColor, position: line.position },
         // Horizontal centres, measured from the item's left edge: the dot and the line segment both sit in the item.
         dotX: parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
@@ -1748,9 +1753,9 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
     assert(Math.abs(d.dotX - d.lineX) <= .01, `Line is centred on the dots: dot ${d.dotX}, line ${d.lineX}`);
     assert(Math.abs(d.dotY - d.textY) <= 2, `Dot is on the first line of text: dot ${d.dotY}, text ${d.textY}`);
   }
-  assert.deepEqual([open.border[0], planned.border[0], openShared.border[0], plannedShared.border[0]], [2, 2, 3, 3], 'Borders: 2px, shared 3px');
+  assert.deepEqual([open.border[0], planned.border[0], openShared.border[0], plannedShared.border[0]], [1, 2, 1, 3], 'Borders: an open stop is a 1px-rimmed bead, a planned one 2px, shared planned 3px');
   assert.equal(plannedShared.border[1], c.ink, 'A shared planned stop has an ink ring');
-  assert.equal(open.bg, c.signal, 'An open stop is filled');
+  for (const d of [open, openShared]) { assert.match(d.image, /^radial-gradient/, 'An open stop is a gold bead (radial gradient)'); assert.equal(d.border[1], c.beadRim, 'An open stop has the gold rim'); }
   assert.equal(planned.bg, c.paper, 'A planned stop is hollow');
   assert.notEqual(planned.border[1], c.ink, 'A planned stop keeps its region colour');
   await checkLayout(page);

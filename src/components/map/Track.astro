@@ -24,9 +24,10 @@ const line = lines[index];
   h3 { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s4); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem) }
   .count { font: 500 .8125rem var(--mono); letter-spacing: .04em; color: var(--ink-2); overflow-wrap: normal }
   ol { position: relative; display: grid; gap: var(--s3); padding-left: 1.9rem }
-  ol::before { content: ""; position: absolute; left: calc(.4375rem - .5px); top: .7rem; bottom: .7rem; width: 1px; background: var(--ink-2) }
   li { position: relative; display: grid; gap: .1rem; font-weight: 600 }
-  li::before { content: ""; position: absolute; left: -1.9rem; top: .4rem; width: .875rem; height: .875rem; border: 2px solid var(--c); border-radius: 50%; background: var(--paper) }
+  li::after { content: ""; position: absolute; left: calc(-1.525rem - .5px); top: .85rem; height: calc(100% + var(--s3)); width: 1px; background: var(--ink-2) }
+  li:last-child::after { content: none }
+  li::before { content: ""; position: absolute; z-index: 1; left: -1.9rem; top: .475rem; width: .75rem; height: .75rem; border: 2px solid var(--c); border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px var(--paper) }
   li.x::before { border-width: 3px; border-color: var(--ink) }
   li.open::before { background: var(--signal); border-color: var(--signal) }
   a { text-decoration: none }

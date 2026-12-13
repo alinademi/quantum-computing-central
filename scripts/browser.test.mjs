@@ -820,6 +820,24 @@ for (const width of widths) test(`map new-here link shows the First steps line $
   await checkLayout(page);
 }));
 
+// Without JavaScript nothing is filtered, so planned stops show too, region counts are the full numbers, and the controls that need script stay hidden.
+test('map without JavaScript shows every stop and no dead controls (#580)', { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  try {
+    await applyHeaders(page);
+    await page.goto(`${origin}/map/`, { waitUntil: 'load' });
+    const total = await page.locator('.tile').count();
+    assert(total > 500);
+    assert.equal(await page.locator('.tile:visible').count(), total);
+    assert.equal(await page.locator('#show-planned').isVisible(), false);
+    assert.equal(await page.locator('#clear-filters').isVisible(), false);
+    assert.equal(await page.locator('.empty').isVisible(), false);
+    assert.equal(await page.locator('#reg-math .count').innerText(), String(await page.locator('.region[data-region="math"] .tile').count()));
+    assert.equal(await page.locator('#found').innerText(), `${total} stops`);
+    assert.equal(await page.locator('.start a.btn').getAttribute('href'), `/learn/${firstSteps[0]}/`);
+  } finally { await page.close(); }
+});
+
 // One clear start (#577). Bits and coins opens First steps with Qubit next and never says its path ends.
 for (const width of widths) test(`${width}px /learn/probabilistic-bits/ is the start of First steps`, { timeout: 180_000 }, () => visit(width, '/learn/probabilistic-bits/', async page => {
   const bar = page.locator('.lines-here').filter({ hasText: 'First steps line' });

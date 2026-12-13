@@ -11,8 +11,41 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
   </nav>
 </header>
 
+<script>
+  import { headerScroll } from '../../lib/header-scroll.ts';
+  // Below 64rem the header sticks, hides on a scroll down and shows on a scroll up (rules in header-scroll.ts, CSS below).
+  // It is never hidden from assistive tech: it only slides away, and shows again while focus is inside it.
+  const bar = document.querySelector<HTMLElement>('body > header');
+  if (bar) {
+    const wide = matchMedia('(min-width: 64rem)'), root = document.documentElement;
+    let away = false, last = scrollY, queued = false;
+    const update = () => {
+      queued = false;
+      const h = Math.ceil(bar.getBoundingClientRect().height);
+      // shortcut: a header over 40% of the window (big text, a very short window) stops sticking, as it would leave no room to read; use a real measure if this bites.
+      const tall = h > innerHeight * 0.4;
+      root.style.setProperty('--bar-h', (tall ? 0 : h) + 'px'); // base.css keeps jumps and focus clear of it
+      bar.toggleAttribute('data-tall', tall);
+      if (wide.matches || tall) { away = false; last = scrollY; }
+      else ({ away, last } = headerScroll(away, last, scrollY, root.scrollHeight - innerHeight, h));
+      bar.toggleAttribute('data-away', away);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    wide.addEventListener('change', () => { away = false; last = scrollY; update(); });
+    new ResizeObserver(queue).observe(bar); // the header wraps to more rows as the window narrows or the text grows
+    update();
+  }
+</script>
+
 <style>
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding-block: var(--s3) }
+  /* Phone and tablet: sticks to the top on an opaque paper (no script: it just stays). Without room it stays put like any block (data-tall). */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); transition: transform .2s ease-out }
+  .bar[data-tall] { position: static }
+  .bar[data-away]:not(:focus-within) { transform: translateY(-100%) }
+  @media (min-width: 64rem) { .bar, .bar[data-away]:not(:focus-within) { position: static; transform: none; border-bottom: 0 } }
   nav { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4) }
   nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 500 }
   nav a:not(.btn):hover, nav [aria-current] { text-decoration: underline }

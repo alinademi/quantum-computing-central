@@ -983,6 +983,234 @@ for (const width of widths) for (const id of ['qubit', 'probabilistic-bits', 'ha
   }
 }));
 
+// Phone header (#582). Below 64rem the header sticks, hides while the reader scrolls down and shows on a scroll up.
+// The numbers here come from the issue (64rem = 1024px, a few px up, 24px Rail offset), not from the page script. The scroll rule itself, with
+// bounce past the top and bottom, is in src/lib/header-scroll.test.ts: a desktop browser cannot bounce.
+const phoneWidths = [320, 390, 768];
+const labRoute = '/learn/qubit/#lab-half-flip-a-bit-and-a-qubit';
+const headerBox = page => page.evaluate(() => { const r = document.querySelector('body > header').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height }; });
+const headerShown = async page => { const b = await headerBox(page); return Math.abs(b.top) < .5 && b.bottom > 0; };
+const headerAway = async page => (await headerBox(page)).bottom <= .5;
+const frames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60)))));
+const jump = async (page, y) => { await page.evaluate(y => window.scrollTo(0, y), y); await frames(page); };
+const scroll = async (page, dy) => { await page.evaluate(dy => window.scrollBy(0, dy), dy); await frames(page); };
+const headerStyle = page => page.evaluate(() => {
+  const h = document.querySelector('body > header'), s = getComputedStyle(h), r = h.getBoundingClientRect();
+  return { position: s.position, top: s.top, transform: s.transform, background: s.backgroundColor, page: getComputedStyle(document.body).backgroundColor, height: r.height, padding: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, vh: innerHeight, duration: s.transitionDuration };
+});
+
+for (const width of phoneWidths) test(`${width}px header sticks, hides on scroll down and shows on scroll up (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  const s = await headerStyle(page);
+  assert.deepEqual([s.position, s.top], ['sticky', '0px'], 'Sticky at the top');
+  assert.equal(s.background, s.page, 'Opaque: the page paper, no alpha');
+  assert(await headerShown(page), 'Shown at the top');
+  // Inside its own height the header stays (scenario 2); past it, a scroll down hides it.
+  await scroll(page, 20);
+  assert(await headerShown(page), 'Still shown 20px down');
+  await scroll(page, 600);
+  assert(await headerAway(page), 'Hidden after a scroll down past it');
+  await scroll(page, 300);
+  assert(await headerAway(page), 'Stays hidden while reading down');
+  // A scroll up of 10px shows it at the top of the window, opaque.
+  await scroll(page, -10);
+  assert(await headerShown(page), 'Shown again after a scroll up of 10px');
+  assert.equal((await headerStyle(page)).background, s.page);
+  // No flicker: moves of 3px are ignored in both states.
+  await scroll(page, 3);
+  assert(await headerShown(page), 'A 3px move down does not hide it');
+  await scroll(page, 400);
+  assert(await headerAway(page));
+  await scroll(page, -3);
+  await scroll(page, 3);
+  assert(await headerAway(page), 'A 3px move up does not show it');
+  await scroll(page, -10);
+  assert(await headerShown(page));
+  // Back at the top it shows, and it was never taken out of the accessibility tree.
+  await scroll(page, 800);
+  assert(await headerAway(page));
+  const tree = await page.evaluate(() => {
+    const h = document.querySelector('body > header'), s = getComputedStyle(h);
+    return { visibility: s.visibility, display: s.display, hiddenAround: !!h.closest('[aria-hidden="true"], [inert], [hidden]'), hiddenLinks: [...h.querySelectorAll('a')].filter(a => a.closest('[aria-hidden="true"], [inert], [hidden]')).length, toggles: h.querySelectorAll('button, [aria-expanded], [role="dialog"]').length };
+  });
+  assert.deepEqual(tree, { visibility: 'visible', display: 'flex', hiddenAround: false, hiddenLinks: 0, toggles: 0 }, 'No hidden menu, no toggle, no aria-hidden or inert');
+  await checkAxe(page, `${width}px header hidden`);
+  await jump(page, 0);
+  assert(await headerShown(page), 'Always shown at the top');
+  await checkLayout(page);
+  await checkAxe(page, `${width}px header at the top`);
+}));
+
+// Scenario 3: focus into a hidden header shows it, in the DOM order the links always had, and the focused link is on screen.
+for (const width of phoneWidths) test(`${width}px keyboard focus shows a hidden header (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  await scroll(page, 900);
+  assert(await headerAway(page));
+  const links = page.locator('body > header a');
+  assert.equal(await links.count(), 6);
+  // Focus moves in with no scroll at all: only :focus-within can show it, and it hides again when focus leaves.
+  await links.first().evaluate(el => el.focus({ preventScroll: true }));
+  assert(await headerShown(page), 'Focus inside shows it');
+  await page.evaluate(() => document.activeElement.blur());
+  await frames(page);
+  assert(await headerAway(page), 'It hides again when focus is gone');
+  // Real keys: Shift+Tab from the first control in the lesson walks back through the header, last link first.
+  await page.evaluate(() => document.querySelector('main').querySelector('a, button, input, summary, [tabindex="0"]').focus({ preventScroll: true }));
+  assert(await headerAway(page), 'Focus in the lesson does not show it');
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Shift+Tab');
+    await frames(page);
+    const f = await page.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(); return { inHeader: document.querySelector('body > header').contains(a), href: a.getAttribute('href'), top: r.top, bottom: r.bottom, vh: innerHeight }; });
+    assert(f.inHeader, `Shift+Tab ${i + 1} is in the header`);
+    assert(f.top >= 0 && f.bottom <= f.vh, `Focused link ${f.href} is on screen: ${f.top}..${f.bottom}`);
+    assert(await headerShown(page), 'Shown while focus is in it');
+    seen.push(f.href);
+  }
+  assert.deepEqual(seen, ['/learn/probabilistic-bits/', '/blog/', '/timeline/', '/words/', '/map/', '/']);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/map/', 'Tab goes forward in the same order');
+  await checkAxe(page, `${width}px header with focus`);
+}));
+
+// Scenario 4: a jump or focus never lands under the header (WCAG 2.4.11). scroll-padding-top is at least the header, which wraps to 2 or 3 rows.
+for (const width of phoneWidths) test(`${width}px jumps and focus land below the header (#582)`, { timeout: 180_000 }, async () => {
+  const clear = page => page.evaluate(() => { const h = document.querySelector('body > header').getBoundingClientRect().height, p = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop); return p >= h && p < h + 1; });
+  await visit(width, '/map/#qubit', async page => {
+    await frames(page);
+    assert(await clear(page), 'scroll-padding-top equals the measured header height');
+    const h = (await headerBox(page)).height;
+    assert((await page.locator('#qubit').evaluate(el => el.getBoundingClientRect().top)) >= h, 'The Map tile is below the header');
+    await scroll(page, -10);
+    assert(await headerShown(page));
+    assert((await page.locator('#qubit').evaluate(el => el.getBoundingClientRect().top)) >= (await headerBox(page)).bottom, 'And still, with the header shown');
+  });
+  await visit(width, labRoute, async page => {
+    await frames(page);
+    assert(await clear(page));
+    const top = await page.locator('#lab-half-flip-a-bit-and-a-qubit').evaluate(el => el.getBoundingClientRect().top);
+    assert(top >= (await headerBox(page)).height, `The lab heading is below the header, top ${top}`);
+  });
+  await visit(width, '/learn/qubit/', async page => {
+    // A control sits 60px from the top of the window, under the header once it shows. Focusing it must scroll it clear (or leave the header hidden).
+    const button = page.locator('main section.next-step .btn');
+    await page.evaluate(() => scrollTo(0, document.querySelector('main section.next-step .btn').getBoundingClientRect().top + scrollY - 60));
+    await frames(page);
+    await scroll(page, -10);
+    const setup = await headerBox(page), before = await button.evaluate(el => el.getBoundingClientRect().top);
+    assert(setup.top === 0 && before < setup.bottom, `Setup: the control (top ${before}) is under the shown header (bottom ${setup.bottom})`);
+    await button.focus();
+    await frames(page);
+    const top = await button.evaluate(el => el.getBoundingClientRect().top), bar = await headerBox(page);
+    assert(top >= Math.max(bar.bottom, 0), `Focused control top ${top} is not under the header (bottom ${bar.bottom})`);
+  });
+});
+
+// Scenario 5: nothing to open. Same markup, same links, in the same order, with the skip link first.
+test('header has no menu or toggle, and its links keep their order (#582)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  const h = await page.evaluate(() => { const hd = document.querySelector('body > header'); return { links: [...hd.querySelectorAll('a')].map(a => a.getAttribute('href')), others: hd.querySelectorAll('button, input, select, [aria-expanded], [aria-controls], [popover], details').length, nav: hd.querySelectorAll('nav[aria-label="Main"]').length, before: [...document.body.children].map(e => e.tagName).filter(t => t !== 'SCRIPT').slice(0, 3) }; });
+  assert.deepEqual(h.links, ['/', '/map/', '/words/', '/timeline/', '/blog/', '/learn/probabilistic-bits/']);
+  assert.deepEqual([h.others, h.nav], [0, 1]);
+  assert.deepEqual(h.before, ['A', 'HEADER', 'MAIN'], 'Skip link, header, main');
+}));
+
+// Scenario 6: with reduced motion there is no slide, otherwise it slides.
+test('header slides only when motion is allowed (#582)', { timeout: 180_000 }, async () => {
+  await visit(390, '/learn/qubit/', async page => {
+    assert.equal((await headerStyle(page)).duration, '0s');
+    await scroll(page, 800);
+    assert(await headerAway(page), 'Reduced motion: gone at once, no slide to wait for');
+  }, { reducedMotion: 'reduce' });
+  await visit(390, '/learn/qubit/', async page => {
+    assert(parseFloat((await headerStyle(page)).duration) > 0, 'Motion allowed: it slides');
+    await page.evaluate(() => scrollBy(0, 800));
+    await page.waitForFunction(() => document.querySelector('body > header').getBoundingClientRect().bottom <= .5);
+    await page.evaluate(() => scrollBy(0, -10));
+    await page.waitForFunction(() => document.querySelector('body > header').getBoundingClientRect().top >= -.5);
+  }, { reducedMotion: 'no-preference' });
+});
+
+// Scenario 7: no script, so it just sticks and shows, and a jump still clears it (the 12rem guess covers the tallest wrap, 184px at 320px).
+for (const width of phoneWidths) test(`${width}px header without JavaScript stays sticky and shown (#582)`, { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+  try {
+    await applyHeaders(page);
+    await page.goto(origin + labRoute, { waitUntil: 'load' });
+    const header = page.locator('body > header');
+    const box = async () => header.boundingBox();
+    assert.equal((await box()).y, 0, 'Shown at the top of the window, far down the page');
+    const heading = await page.locator('#lab-half-flip-a-bit-and-a-qubit').boundingBox();
+    assert(heading.y >= (await box()).height, `Jump target ${heading.y} is below the header ${(await box()).height}`);
+    for (const dy of [900, -300, 600]) {
+      await page.mouse.wheel(0, dy);
+      await delay(300);
+      assert.deepEqual([(await box()).y, (await box()).height > 40], [0, true], `Header stays after scrolling by ${dy}`);
+    }
+  } finally { await page.close(); }
+});
+
+// Scenarios 8 and 9: at 64rem (1024px) and above nothing changes; the Rail sticks as before. Resizing across the line leaves no stale state.
+for (const [width, sticky] of [[1023, true], [1024, false], [1280, false]]) test(`${width}px header is ${sticky ? 'sticky' : 'static'} (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  const s = await headerStyle(page);
+  assert.equal(s.position, sticky ? 'sticky' : 'static');
+  if (sticky) assert(s.padding >= s.height, `Scroll padding ${s.padding} covers the header ${s.height}`);
+  else assert.equal(s.padding, 0, 'No scroll padding when the header is static');
+  await scroll(page, 900);
+  await scroll(page, -10);
+  assert.equal(await headerShown(page), sticky, sticky ? 'A scroll up shows it' : 'Static: it stays where the page left it');
+  if (!sticky) {
+    assert.equal((await headerStyle(page)).transform, 'none');
+    const rail = page.locator('.rail');
+    assert.equal(await rail.evaluate(el => getComputedStyle(el).position), 'sticky', 'The lesson Rail still sticks');
+    const top = await rail.evaluate(el => el.getBoundingClientRect().top);
+    assert(Math.abs(top - 24) < 1, `Rail stays 24px (1.5rem) from the top, top ${top}`);
+  }
+  await checkLayout(page);
+}));
+
+test('header resets when the window crosses 64rem (#582)', { timeout: 180_000 }, () => visit(390, '/learn/qubit/', async page => {
+  await scroll(page, 900);
+  assert(await headerAway(page));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await frames(page);
+  const wide = await headerStyle(page);
+  assert.deepEqual([wide.position, wide.transform], ['static', 'none'], 'Wide: static, not slid away');
+  await page.setViewportSize({ width: 390, height: 900 });
+  await frames(page);
+  assert(await headerShown(page), 'Narrow again: shown, not stuck hidden');
+  await scroll(page, 500);
+  assert(await headerAway(page), 'And it works again');
+  await checkLayout(page);
+}));
+
+// Scenario 10, with larger text: a header taller than 40% of the window would leave too little room to read and to land a focus,
+// so it stops sticking (it is 635px at 320px wide with root text at 200%). At every size the rule holds: sticky only if it leaves room, and padding matches.
+for (const width of phoneWidths) for (const size of ['100%', '150%', '200%']) test(`${width}px header with text at ${size} leaves room to read (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  await page.evaluate(size => { document.documentElement.style.fontSize = size; return document.fonts.ready; }, size);
+  await frames(page);
+  const s = await headerStyle(page);
+  if (s.position === 'sticky') {
+    assert(s.height <= s.vh * .4 + 1, `Sticky header ${s.height}px in a ${s.vh}px window`);
+    assert(s.padding >= s.height, `Padding ${s.padding} covers the header ${s.height}`);
+  } else {
+    assert(s.height > s.vh * .4, `A short header ${s.height}px should stick in a ${s.vh}px window`);
+    assert.equal(s.padding, 0);
+    await scroll(page, 900);
+    await scroll(page, -10);
+    assert.equal(await headerShown(page), false, 'A header that is too tall scrolls away like before');
+  }
+  if (width === 320 && size === '200%') assert.equal(s.position, 'static', 'At 320px with 200% text the header is far taller than 40% of the window');
+  await checkLayout(page);
+  await checkAxe(page, `${width}px header text ${size}`);
+}));
+
+// A very short window (400% browser zoom on a 1280x1024 screen is 320x256 CSS px): the header does not stick.
+test('header does not stick in a 320x256 window (#582)', { timeout: 180_000 }, () => visit(320, '/learn/qubit/', async page => {
+  await page.setViewportSize({ width: 320, height: 256 });
+  await frames(page);
+  const s = await headerStyle(page);
+  assert.deepEqual([s.position, s.padding], ['static', 0]);
+  await checkLayout(page);
+}));
+
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
 for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {
   assert.equal(await page.locator('h1').innerText(), 'Page not found');

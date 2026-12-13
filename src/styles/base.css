@@ -7,6 +7,8 @@ html { -webkit-text-size-adjust: 100% }
 /* Under 64rem the header sticks (SiteHeader.astro), so a jump or a focus must land below it. The script puts its height in --bar-h; with no script 12rem covers its tallest wrap. */
 html { scroll-padding-top: var(--bar-h, 12rem) }
 @media (min-width: 64rem) { html { scroll-padding-top: auto } }
+/* Not while focus is in the header itself: it is already on screen, and the padding would make the browser scroll the page to move its links out of that zone. */
+html:has(> body > header:focus-within) { scroll-padding-top: 0 }
 body { overflow-wrap: anywhere; margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); font-feature-settings: "ss01" }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0 }
 ul, ol { padding: 0; list-style: none }

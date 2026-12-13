@@ -1071,6 +1071,57 @@ for (const width of phoneWidths) test(`${width}px keyboard focus shows a hidden 
   await checkAxe(page, `${width}px header with focus`);
 }));
 
+// Review finding on #582: scroll-padding-top keeps content clear of the header, and must not push the page when focus goes to the header itself
+// (it once scrolled the page up about 416px). Focus in the header never moves the reader's place, shown or away, with or without motion.
+for (const width of phoneWidths) for (const reducedMotion of ['reduce', 'no-preference']) test(`${width}px focus in the header does not move the page, ${reducedMotion} motion (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  const y = () => page.evaluate(() => scrollY);
+  const settle = state => page.waitForFunction(state => { const b = document.querySelector('body > header').getBoundingClientRect(); return state === 'shown' ? Math.abs(b.top) < .5 && b.bottom > 0 : b.bottom <= .5; }, state);
+  const links = page.locator('body > header a');
+  assert.equal(await links.count(), 6);
+  const firstInLesson = () => page.evaluate(() => document.querySelector('main').querySelector('a, button, input, summary, [tabindex="0"]').focus({ preventScroll: true }));
+  await jump(page, 2500);
+  await scroll(page, -10);
+  await settle('shown');
+  const deep = await y();
+  assert(deep > 2000, `Setup: deep in the lesson, y ${deep}`);
+  // The header is shown: focus() on every link, then real keys from the lesson (Shift+Tab walks back through the header), keep the page where it is.
+  for (let i = 0; i < 6; i++) {
+    await links.nth(i).evaluate(el => el.focus());
+    await frames(page);
+    assert.equal(await y(), deep, `focus() on header link ${i} moved the page`);
+  }
+  await firstInLesson();
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Shift+Tab');
+    await frames(page);
+    assert(await page.evaluate(() => !!document.activeElement.closest('body > header')), `Shift+Tab ${i + 1} is in the header`);
+    assert.equal(await y(), deep, `Shift+Tab ${i + 1} into the header moved the page`);
+  }
+  // The header is away: focus brings it back, and the page stays put.
+  await page.evaluate(() => document.activeElement.blur());
+  await scroll(page, 300);
+  await settle('away');
+  const away = await y();
+  await links.nth(2).evaluate(el => el.focus());
+  await frames(page);
+  assert.equal(await y(), away, 'focus() on a link of the away header moved the page');
+  await settle('shown');
+  await page.evaluate(() => document.activeElement.blur());
+  await settle('away');
+  await firstInLesson();
+  await page.keyboard.press('Shift+Tab');
+  await frames(page);
+  assert.equal(await y(), away, 'Shift+Tab into the away header moved the page');
+  await settle('shown');
+  // And focus going back out to the lesson (Tab from the last header link) still lands clear of the header.
+  await page.keyboard.press('Tab');
+  await frames(page);
+  const out = await page.evaluate(() => { const h = document.querySelector('body > header').getBoundingClientRect(); return { inHeader: !!document.activeElement.closest('body > header'), top: document.activeElement.getBoundingClientRect().top, covered: Math.max(h.bottom, 0) }; });
+  assert.equal(out.inHeader, false, 'Tab from the last header link goes back into the lesson');
+  assert(out.top >= out.covered, `The control (top ${out.top}) is below the header (bottom ${out.covered})`);
+  await checkAxe(page, `${width}px focus in the header ${reducedMotion}`);
+}, { reducedMotion }));
+
 // Scenario 4: a jump or focus never lands under the header (WCAG 2.4.11). scroll-padding-top is at least the header, which wraps to 2 or 3 rows.
 for (const width of phoneWidths) test(`${width}px jumps and focus land below the header (#582)`, { timeout: 180_000 }, async () => {
   const clear = page => page.evaluate(() => { const h = document.querySelector('body > header').getBoundingClientRect().height, p = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop); return p >= h && p < h + 1; });
@@ -1101,6 +1152,17 @@ for (const width of phoneWidths) test(`${width}px jumps and focus land below the
     await frames(page);
     const top = await button.evaluate(el => el.getBoundingClientRect().top), bar = await headerBox(page);
     assert(top >= Math.max(bar.bottom, 0), `Focused control top ${top} is not under the header (bottom ${bar.bottom})`);
+  });
+  await visit(width, '/', async page => {
+    // The skip link lands on main below the header (without the padding the page would scroll main under it), and shows over the header while focused.
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    assert(await skip.evaluate(el => el === document.activeElement && el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight), 'The skip link is on screen when focused');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(url => new URL(url).hash === '#main', { timeout: 5000 });
+    await frames(page);
+    const top = await page.locator('main').evaluate(el => el.getBoundingClientRect().top), bar = await headerBox(page);
+    assert(top >= Math.max(bar.bottom, 0), `main (top ${top}) is not under the header (bottom ${bar.bottom})`);
   });
 });
 

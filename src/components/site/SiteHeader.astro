@@ -45,6 +45,8 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
   .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); transition: transform .2s ease-out }
   .bar[data-tall] { position: static }
   .bar[data-away]:not(:focus-within) { transform: translateY(-100%) }
+  /* Focus brings it back at once: sliding in would leave the link off screen when the browser scrolls it into view, and the page would jump. */
+  .bar:focus-within { transition: none }
   @media (min-width: 64rem) { .bar, .bar[data-away]:not(:focus-within) { position: static; transform: none; border-bottom: 0 } }
   nav { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4) }
   nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 500 }

@@ -1,4 +1,7 @@
-# Applicable checks against a verified green main baseline. Unknown scope runs all.
+# Branch pushes run the fast `check` job: the applicable checks against a verified
+# green main baseline. Unknown scope runs all.
+# The `heavy` job (browser, accessibility and reproducible-build suites) runs on
+# pushes to main and in the weekly run, not on branches.
 # Weekly, run the complete suite and full mechanical reference replay.
 name: Check
 
@@ -52,15 +55,6 @@ jobs:
       - name: Build the site
         if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: npx astro build
-      - name: Install Chromium
-        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
-        run: npx playwright install --with-deps chromium
-      - name: Browser and automated accessibility checks
-        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
-        run: npm run test:browser
-      - name: Reproducible build and unique ids
-        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
-        run: npm run test:repro
       - name: Reference checker tests
         if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: python3 -B -m unittest discover -s scripts -p test_check_ref.py
@@ -88,3 +82,54 @@ jobs:
       - name: Global mechanical reference link replay
         if: github.event_name == 'schedule'
         run: sudo apt-get install -y poppler-utils tesseract-ocr && python3 scripts/check-ref.py docs/references.md --links
+
+  # Slow suites, off the branch path. On main, skip them only when the pushed
+  # change is docs only (same classifier as scripts/ci_scope.py). Weekly always runs.
+  heavy:
+    if: github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # The push classifier needs the previous main commit.
+          persist-credentials: false
+      - name: Decide whether app inputs changed
+        id: scope
+        run: |
+          python3 -B - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, 'scripts')
+          import ci_scope
+          run = True  # Anything unknown runs the suites.
+          try:
+              if os.environ['GITHUB_EVENT_NAME'] == 'push':
+                  with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
+                      before = json.load(stream)['before']
+                  if ci_scope.SHA.fullmatch(before):
+                      files = ci_scope.changes(ci_scope.git, before, 'HEAD')
+                      run = ci_scope.mode_for_changes(files) != 'docs'
+          except Exception as error:
+              print(f'Could not classify the push, so the suites run: {error}')
+          print(f'Heavy suites run: {run}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              stream.write(f'run={str(run).lower()}\n')
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.scope.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.scope.outputs.run == 'true'
+      - name: Build the site
+        if: steps.scope.outputs.run == 'true'
+        run: npx astro build
+      - name: Install Chromium
+        if: steps.scope.outputs.run == 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Browser and automated accessibility checks
+        if: steps.scope.outputs.run == 'true'
+        run: npm run test:browser
+      - name: Reproducible build and unique ids
+        if: steps.scope.outputs.run == 'true'
+        run: npm run test:repro

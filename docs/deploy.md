@@ -25,7 +25,7 @@ Done 2026-12-12.
 
 ## Release
 
-- A release fast-forwards `deploy` to a reviewed `main` commit whose CI is green:
+- A release fast-forwards `deploy` to a reviewed `main` commit whose Check run is green, heavy job included:
   `git fetch origin && git push origin <full-sha>:deploy`
 - `deploy` never gets its own commits and is never force-pushed.
 - Only the owner, or an agent the owner asks, moves `deploy`.

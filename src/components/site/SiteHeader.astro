@@ -74,7 +74,6 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
   details[open] > summary::after { transform: translateY(.1em) rotate(-135deg) }
   /* The panel hangs under the bar and covers the page (nothing moves). A long one scrolls inside the window and keeps the wheel and the touch to itself. */
   .panel { position: absolute; inset-inline: 0; top: 100%; z-index: 1; display: flex; flex-direction: column; max-height: calc(100dvh - var(--bar-h, 4rem)); overflow-y: auto; overscroll-behavior: contain; padding: var(--s2) var(--gut); background: var(--paper); border-bottom: 1px solid var(--rule) }
-  .panel a { padding-inline: var(--s2) }
   .panel a[aria-current] { text-decoration: underline } /* marks the current page (the nav [aria-current] rule above loses to nav a:not(.btn)) */
 
   @media (min-width: 64rem) {

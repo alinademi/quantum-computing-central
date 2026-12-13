@@ -1756,6 +1756,19 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   await checkLayout(page);
 }));
 
+// #586: a Map track draws no line below its last visible dot, with planned stops hidden or shown.
+for (const planned of [false, true]) test(`map track line ends at the last visible dot, planned ${planned ? 'shown' : 'hidden'} (#586)`, { timeout: 180_000 }, () => visit(1280, '/map/', async page => {
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  if (planned) { await page.locator('#show-planned').focus(); await page.keyboard.press('Space'); }
+  const r = await page.locator('.track:visible').evaluateAll(trs => trs.map(tr => {
+    const lis = [...tr.querySelectorAll('li')].filter(li => li.getClientRects().length > 0);
+    return lis.map((li, i) => [i === lis.length - 1, getComputedStyle(li, '::after').content]);
+  }));
+  assert(r.length > 1, 'Several tracks are shown');
+  for (const lis of r) for (const [last, content] of lis) assert.equal(content === 'none' || content === 'normal', last, 'Only the last visible stop has no line segment');
+}));
+
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
 for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {
   assert.equal(await page.locator('h1').innerText(), 'Page not found');

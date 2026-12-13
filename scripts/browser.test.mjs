@@ -104,6 +104,13 @@ async function checkLayout(page) {
   const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   assert(size[0] <= size[1] + 1, `Page overflows: ${size.join(' > ')}`);
 }
+// axe judges target size and spacing in page coordinates, so a control that a test happened to scroll to the top edge has the sticky header
+// (shown over it, or slid away just above it) as its neighbour. Where that scroll offset is incidental, check from the top, where nothing sits under the header.
+async function checkAxeFromTop(page, location) {
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60)))));
+  await checkAxe(page, location);
+}
 async function checkAxe(page, location) {
   const result = await page.evaluate(async tags => {
     const { violations, passes, incomplete } = await window.axe.run(document, { runOnly: { type: 'tag', values: tags } });
@@ -247,11 +254,14 @@ async function privateCapacityLab(page) {
   await lab.getByRole('button', { name: 'Reset' }).press('Enter');
   assert.equal(await input.inputValue(), '0.25');
 }
+// Below 64rem the main links wait in the Menu (#583): open it, then they are the visible copy.
+const openMenuIfNarrow = async page => { const button = page.locator('body > header summary'); if (await button.isVisible()) await button.click(); };
 const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab, 'private-capacity': privateCapacityLab };
 async function glossaryPage(page, width) {
   // #581: menu name, search with a live count and a clear button, one entry per term.
   assert.match(await page.title(), /^Glossary /);
   assert.equal(await page.locator('h1').innerText(), 'Glossary');
+  await openMenuIfNarrow(page);
   const main = page.getByRole('navigation', { name: 'Main' });
   assert.equal(await main.getByRole('link', { name: 'Glossary' }).getAttribute('href'), '/words/');
   assert.equal(await main.getByRole('link', { name: 'Words' }).count(), 0);
@@ -319,6 +329,7 @@ for (const width of widths) {
       await page.keyboard.press('Enter');
       await page.waitForURL(url => new URL(url).hash === '#main', { timeout: 5000 });
       // #581: the menu says Glossary and opens /words/.
+      await openMenuIfNarrow(page);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Glossary' }).click();
       await page.waitForURL(url => new URL(url).pathname === '/words/', { timeout: 5000 });
     }
@@ -336,7 +347,7 @@ for (const width of widths) {
     await checkLevels(page, width, lesson);
     await labChecks[lesson](page);
     await checkLayout(page);
-    await checkAxe(page, `${width}px ${lesson} after lab interaction`);
+    await checkAxeFromTop(page, `${width}px ${lesson} after lab interaction`);
   }));
 }
 
@@ -427,7 +438,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`d
     await canvas.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
     await checkLayout(page);
-    await checkAxe(page, `double slit lesson pause ${width} ${colorScheme}`);
+    await checkAxeFromTop(page, `double slit lesson pause ${width} ${colorScheme}`);
   }, { reducedMotion: 'no-preference', colorScheme });
   await visit(width, route, async page => {
     const tool = page.locator('qce-double-slit');
@@ -774,7 +785,7 @@ for (const width of widths) test(`map Learn more links say they leave the site $
   assert.match(await first.innerText(), new RegExp(host.replaceAll('.', '\\.')));
   assert.match((await tile.getByRole('link', { name: /opens another site/ }).first().textContent()), new RegExp(host.replaceAll('.', '\\.')));
   await checkLayout(page);
-  await checkAxe(page, `map learn more ${width}`);
+  await checkAxeFromTop(page, `map learn more ${width}`);
 }));
 
 for (const width of widths) test(`map region chips ${width < 640 ? 'scroll in one row' : 'wrap'} ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
@@ -1032,7 +1043,7 @@ for (const width of phoneWidths) test(`${width}px header sticks, hides on scroll
     const h = document.querySelector('body > header'), s = getComputedStyle(h);
     return { visibility: s.visibility, display: s.display, hiddenAround: !!h.closest('[aria-hidden="true"], [inert], [hidden]'), hiddenLinks: [...h.querySelectorAll('a')].filter(a => a.closest('[aria-hidden="true"], [inert], [hidden]')).length, toggles: h.querySelectorAll('button, [aria-expanded], [role="dialog"]').length };
   });
-  assert.deepEqual(tree, { visibility: 'visible', display: 'flex', hiddenAround: false, hiddenLinks: 0, toggles: 0 }, 'No hidden menu, no toggle, no aria-hidden or inert');
+  assert.deepEqual(tree, { visibility: 'visible', display: 'flex', hiddenAround: false, hiddenLinks: 0, toggles: 0 }, 'No script-made toggle (the Menu is a native details), no aria-hidden or inert');
   await checkAxe(page, `${width}px header hidden`);
   await jump(page, 0);
   assert(await headerShown(page), 'Always shown at the top');
@@ -1044,8 +1055,9 @@ for (const width of phoneWidths) test(`${width}px header sticks, hides on scroll
 for (const width of phoneWidths) test(`${width}px keyboard focus shows a hidden header (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
   await scroll(page, 900);
   assert(await headerAway(page));
-  const links = page.locator('body > header a');
-  assert.equal(await links.count(), 6);
+  // One row (#583): the controls a keyboard reaches are the logo, Start learning and the Menu button.
+  const links = page.locator('body > header :is(a, summary)').filter({ visible: true });
+  assert.equal(await links.count(), 3);
   // Focus moves in with no scroll at all: only :focus-within can show it, and it hides again when focus leaves.
   await links.first().evaluate(el => el.focus({ preventScroll: true }));
   assert(await headerShown(page), 'Focus inside shows it');
@@ -1056,7 +1068,7 @@ for (const width of phoneWidths) test(`${width}px keyboard focus shows a hidden 
   await page.evaluate(() => document.querySelector('main').querySelector('a, button, input, summary, [tabindex="0"]').focus({ preventScroll: true }));
   assert(await headerAway(page), 'Focus in the lesson does not show it');
   const seen = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
     await page.keyboard.press('Shift+Tab');
     await frames(page);
     const f = await page.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(); return { inHeader: document.querySelector('body > header').contains(a), href: a.getAttribute('href'), top: r.top, bottom: r.bottom, vh: innerHeight }; });
@@ -1065,9 +1077,9 @@ for (const width of phoneWidths) test(`${width}px keyboard focus shows a hidden 
     assert(await headerShown(page), 'Shown while focus is in it');
     seen.push(f.href);
   }
-  assert.deepEqual(seen, ['/learn/probabilistic-bits/', '/blog/', '/timeline/', '/words/', '/map/', '/']);
+  assert.deepEqual(seen, [null, '/learn/probabilistic-bits/', '/'], 'Menu button (no href), Start learning, logo');
   await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/map/', 'Tab goes forward in the same order');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/learn/probabilistic-bits/', 'Tab goes forward in the same order');
   await checkAxe(page, `${width}px header with focus`);
 }));
 
@@ -1076,8 +1088,8 @@ for (const width of phoneWidths) test(`${width}px keyboard focus shows a hidden 
 for (const width of phoneWidths) for (const reducedMotion of ['reduce', 'no-preference']) test(`${width}px focus in the header does not move the page, ${reducedMotion} motion (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
   const y = () => page.evaluate(() => scrollY);
   const settle = state => page.waitForFunction(state => { const b = document.querySelector('body > header').getBoundingClientRect(); return state === 'shown' ? Math.abs(b.top) < .5 && b.bottom > 0 : b.bottom <= .5; }, state);
-  const links = page.locator('body > header a');
-  assert.equal(await links.count(), 6);
+  const links = page.locator('body > header :is(a, summary)').filter({ visible: true });
+  assert.equal(await links.count(), 3);
   const firstInLesson = () => page.evaluate(() => document.querySelector('main').querySelector('a, button, input, summary, [tabindex="0"]').focus({ preventScroll: true }));
   await jump(page, 2500);
   await scroll(page, -10);
@@ -1085,13 +1097,13 @@ for (const width of phoneWidths) for (const reducedMotion of ['reduce', 'no-pref
   const deep = await y();
   assert(deep > 2000, `Setup: deep in the lesson, y ${deep}`);
   // The header is shown: focus() on every link, then real keys from the lesson (Shift+Tab walks back through the header), keep the page where it is.
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
     await links.nth(i).evaluate(el => el.focus());
     await frames(page);
     assert.equal(await y(), deep, `focus() on header link ${i} moved the page`);
   }
   await firstInLesson();
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
     await page.keyboard.press('Shift+Tab');
     await frames(page);
     assert(await page.evaluate(() => !!document.activeElement.closest('body > header')), `Shift+Tab ${i + 1} is in the header`);
@@ -1102,7 +1114,7 @@ for (const width of phoneWidths) for (const reducedMotion of ['reduce', 'no-pref
   await scroll(page, 300);
   await settle('away');
   const away = await y();
-  await links.nth(2).evaluate(el => el.focus());
+  await links.nth(1).evaluate(el => el.focus());
   await frames(page);
   assert.equal(await y(), away, 'focus() on a link of the away header moved the page');
   await settle('shown');
@@ -1141,9 +1153,9 @@ for (const width of phoneWidths) test(`${width}px jumps and focus land below the
     assert(top >= (await headerBox(page)).height, `The lab heading is below the header, top ${top}`);
   });
   await visit(width, '/learn/qubit/', async page => {
-    // A control sits 60px from the top of the window, under the header once it shows. Focusing it must scroll it clear (or leave the header hidden).
+    // A control sits 20px from the top of the window, under the header (57px, one row) once it shows. Focusing it must scroll it clear (or leave the header hidden).
     const button = page.locator('main section.next-step .btn');
-    await page.evaluate(() => scrollTo(0, document.querySelector('main section.next-step .btn').getBoundingClientRect().top + scrollY - 60));
+    await page.evaluate(() => scrollTo(0, document.querySelector('main section.next-step .btn').getBoundingClientRect().top + scrollY - 20));
     await frames(page);
     await scroll(page, -10);
     const setup = await headerBox(page), before = await button.evaluate(el => el.getBoundingClientRect().top);
@@ -1151,7 +1163,8 @@ for (const width of phoneWidths) test(`${width}px jumps and focus land below the
     await button.focus();
     await frames(page);
     const top = await button.evaluate(el => el.getBoundingClientRect().top), bar = await headerBox(page);
-    assert(top >= Math.max(bar.bottom, 0), `Focused control top ${top} is not under the header (bottom ${bar.bottom})`);
+    // 1px of slack: the browser snaps the scroll offset to a whole pixel, so a control can land 0.2px short of the padding line.
+    assert(top >= Math.max(bar.bottom, 0) - 1, `Focused control top ${top} is not under the header (bottom ${bar.bottom})`);
   });
   await visit(width, '/', async page => {
     // The skip link lands on main below the header (without the padding the page would scroll main under it), and shows over the header while focused.
@@ -1166,11 +1179,11 @@ for (const width of phoneWidths) test(`${width}px jumps and focus land below the
   });
 });
 
-// Scenario 5: nothing to open. Same markup, same links, in the same order, with the skip link first.
-test('header has no menu or toggle, and its links keep their order (#582)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+// Scenario 5: no script-made toggle (#583 adds one native details, the Menu). Same links in the same order, then the same links in the Menu, with the skip link first.
+test('header has one native Menu and no custom toggle, and its links keep their order (#582, #583)', { timeout: 180_000 }, () => visit(390, '/', async page => {
   const h = await page.evaluate(() => { const hd = document.querySelector('body > header'); return { links: [...hd.querySelectorAll('a')].map(a => a.getAttribute('href')), others: hd.querySelectorAll('button, input, select, [aria-expanded], [aria-controls], [popover], details').length, nav: hd.querySelectorAll('nav[aria-label="Main"]').length, before: [...document.body.children].map(e => e.tagName).filter(t => t !== 'SCRIPT').slice(0, 3) }; });
-  assert.deepEqual(h.links, ['/', '/map/', '/words/', '/timeline/', '/blog/', '/learn/probabilistic-bits/']);
-  assert.deepEqual([h.others, h.nav], [0, 1]);
+  assert.deepEqual(h.links, ['/', '/map/', '/words/', '/timeline/', '/blog/', '/learn/probabilistic-bits/', '/map/', '/words/', '/timeline/', '/blog/']);
+  assert.deepEqual([h.others, h.nav], [1, 1], 'Only the one details; no button, input, aria-expanded, aria-controls or popover');
   assert.deepEqual(h.before, ['A', 'HEADER', 'MAIN'], 'Skip link, header, main');
 }));
 
@@ -1244,8 +1257,8 @@ test('header resets when the window crosses 64rem (#582)', { timeout: 180_000 },
 }));
 
 // Scenario 10, with larger text: a header taller than 40% of the window would leave too little room to read and to land a focus,
-// so it stops sticking (it is 635px at 320px wide with root text at 200%). At every size the rule holds: sticky only if it leaves room, and padding matches.
-for (const width of phoneWidths) for (const size of ['100%', '150%', '200%']) test(`${width}px header with text at ${size} leaves room to read (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+// so it stops sticking (one row is 57px; it wraps to 229px at 320px wide with root text at 150%, 457px at 300%). At every size the rule holds: sticky only if it leaves room, and padding matches.
+for (const width of phoneWidths) for (const size of ['100%', '150%', '200%', '300%']) test(`${width}px header with text at ${size} leaves room to read (#582)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
   await page.evaluate(size => { document.documentElement.style.fontSize = size; return document.fonts.ready; }, size);
   await frames(page);
   const s = await headerStyle(page);
@@ -1259,17 +1272,361 @@ for (const width of phoneWidths) for (const size of ['100%', '150%', '200%']) te
     await scroll(page, -10);
     assert.equal(await headerShown(page), false, 'A header that is too tall scrolls away like before');
   }
-  if (width === 320 && size === '200%') assert.equal(s.position, 'static', 'At 320px with 200% text the header is far taller than 40% of the window');
+  if (width === 320 && size === '300%') assert.equal(s.position, 'relative', 'At 320px with 300% text the header is taller than 40% of the window (relative, not static: it still anchors the open Menu)');
   await checkLayout(page);
   await checkAxe(page, `${width}px header text ${size}`);
 }));
 
-// A very short window (400% browser zoom on a 1280x1024 screen is 320x256 CSS px): the header does not stick.
-test('header does not stick in a 320x256 window (#582)', { timeout: 180_000 }, () => visit(320, '/learn/qubit/', async page => {
+// A very short window (400% browser zoom on a 1280x1024 screen is 320x256 CSS px). The one row (57px) is 22% of it, so it sticks (#583);
+// it did not when it was 185px. The open Menu then scrolls inside what is left.
+test('header sticks in a 320x256 window and its open Menu fits (#582, #583)', { timeout: 180_000 }, () => visit(320, '/learn/qubit/', async page => {
   await page.setViewportSize({ width: 320, height: 256 });
   await frames(page);
   const s = await headerStyle(page);
-  assert.deepEqual([s.position, s.padding], ['static', 0]);
+  assert.equal(s.position, 'sticky');
+  assert(s.height <= s.vh * .4 && s.padding >= s.height, `Header ${s.height}px, padding ${s.padding}px, window ${s.vh}px`);
+  await page.locator('body > header summary').click();
+  const panel = await page.locator('body > header .panel').evaluate(el => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
+  assert(panel.bottom <= s.vh + .5, `The panel (bottom ${panel.bottom}) fits the ${s.vh}px window`);
+  await checkLayout(page);
+}));
+
+// Phone menu (#583). Below 64rem the header is one row (logo, Start learning, Menu) and the links sit in a native <details> panel under it.
+// Expectations come from the issue (60px, 44px targets, the four links of src/components/site/nav.ts), not from the page script.
+const menuHrefs = ['/map/', '/words/', '/timeline/', '/blog/'];
+const startHref = '/learn/probabilistic-bits/';
+const menuOpen = page => page.evaluate(() => document.querySelector('body > header details').open);
+const headerStops = page => page.evaluate(() => [...document.querySelectorAll('body > header a, body > header summary')].filter(e => e.checkVisibility()).map(e => e.tagName === 'SUMMARY' ? 'summary' : e.getAttribute('href')));
+const focusAt = page => page.evaluate(() => {
+  const a = document.activeElement;
+  return a === document.body ? 'body' : a.tagName === 'SUMMARY' ? 'summary' : a.closest('body > header') ? `header ${a.getAttribute('href')}` : a.closest('main') ? 'main' : a.tagName;
+});
+// What a screen reader is told: the role and the expanded state of the Menu control, from Chromium's accessibility tree.
+async function menuAccessibility(page) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const node = nodes.find(n => !n.ignored && n.name?.value === 'Menu' && n.properties?.some(p => p.name === 'expanded'));
+    return node && { role: node.role.value, expanded: node.properties.find(p => p.name === 'expanded')?.value.value };
+  } finally { await cdp.detach(); }
+}
+
+// Scenario 1: one row of 60px or less at 320, 390 and 768px, Start learning and Menu both on it.
+for (const width of phoneWidths) test(`${width}px header is one row of 60px or less with a Menu button (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  const row = await page.evaluate(() => {
+    const h = document.querySelector('body > header'), box = e => { const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, width: r.width }; };
+    return { header: box(h), brand: box(h.querySelector('.brand')), start: box([...h.querySelectorAll('a.btn')].find(e => e.checkVisibility())), menu: box(h.querySelector('summary')), menuText: h.querySelector('summary').textContent.trim(), vw: innerWidth };
+  });
+  assert(row.header.height <= 60, `Header is ${row.header.height}px tall`);
+  const mid = b => (b.top + b.bottom) / 2;
+  assert(Math.abs(mid(row.brand) - mid(row.start)) < 2 && Math.abs(mid(row.start) - mid(row.menu)) < 2, 'Logo, Start learning and Menu share one row');
+  assert(row.brand.right <= row.start.left && row.start.right <= row.menu.left, 'In order: logo, Start learning, Menu');
+  assert(row.brand.left >= 0 && row.menu.right <= row.vw, 'Inside the window');
+  assert.equal(row.menuText, 'Menu');
+  // The logo keeps its name even where only the picture shows.
+  assert.equal(await page.getByRole('banner').getByRole('link', { name: 'Quantum Computing Central', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('banner').getByRole('link', { name: 'Start learning', exact: true }).count(), 1);
+  await checkLayout(page);
+  await checkAxe(page, `${width}px one-row header`);
+}));
+
+// Scenario 1, text enlarged: it may wrap, never overflow.
+for (const width of phoneWidths) test(`${width}px header with text at 200% does not overflow (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await frames(page);
+  const edges = await page.evaluate(() => [...document.querySelectorAll('body > header a, body > header summary')].filter(e => e.checkVisibility()).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), innerWidth]; }));
+  assert.equal(edges.length, 3);
+  for (const [left, right, vw] of edges) assert(left >= 0 && right <= vw, `Control at ${left}..${right} runs off a ${vw}px window`);
+  await page.locator('body > header summary').click();
+  assert(await menuOpen(page));
+  await checkLayout(page);
+  await checkAxe(page, `${width}px menu open, text 200%`);
+}));
+
+// Scenario 2: closed, the links are not shown and Tab skips them. The button is named Menu and reads collapsed.
+for (const width of phoneWidths) test(`${width}px closed menu hides its links from sight and Tab (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  for (const href of menuHrefs) assert.equal(await page.locator(`body > header a[href="${href}"]`).filter({ visible: true }).count(), 0, `${href} is hidden while closed`);
+  assert.deepEqual(await headerStops(page), ['/', startHref, 'summary']);
+  await page.keyboard.press('Tab'); // the skip link
+  const seen = [];
+  for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); seen.push(await focusAt(page)); }
+  assert.deepEqual(seen, ['header /', `header ${startHref}`, 'summary', 'main'], 'Tab order: logo, Start learning, Menu, then the lesson');
+  const state = await menuAccessibility(page);
+  assert.equal(state?.expanded, false, `Menu reads collapsed: ${JSON.stringify(state)}`);
+  assert.equal(await page.locator('body > header summary').getAttribute('aria-expanded'), null, 'The native state is enough, no hand-set aria-expanded to disagree with it');
+  assert.equal(await page.locator('body > header summary').getAttribute('role'), null);
+}));
+
+// Scenario 3: click, tap, Enter and Space open it; every link shows, in order, and the state reads expanded; Tab goes from the button into the links.
+for (const width of phoneWidths) test(`${width}px Menu opens with click, tap, Enter and Space (#583)`, { timeout: 180_000 }, async () => {
+  await visit(width, '/learn/qubit/', async page => {
+    const button = page.locator('body > header summary');
+    await button.click();
+    assert(await menuOpen(page), 'Click opens');
+    const links = await page.locator('body > header details a').filter({ visible: true }).evaluateAll(as => as.map(a => a.getAttribute('href')));
+    assert.deepEqual(links, menuHrefs, 'Every nav link shows, in order');
+    const state = await menuAccessibility(page);
+    assert.equal(state?.expanded, true, `Menu reads expanded: ${JSON.stringify(state)}`);
+    await checkLayout(page);
+    await checkAxe(page, `${width}px menu open`);
+    await button.click();
+    assert.equal(await menuOpen(page), false, 'Click closes');
+    assert.equal((await menuAccessibility(page))?.expanded, false);
+    await button.focus();
+    await page.keyboard.press('Enter');
+    assert(await menuOpen(page), 'Enter opens');
+    await page.keyboard.press('Enter');
+    assert.equal(await menuOpen(page), false, 'Enter closes');
+    await page.keyboard.press('Space');
+    assert(await menuOpen(page), 'Space opens');
+    assert.equal(await focusAt(page), 'summary', 'Focus stays on the button');
+    const order = [];
+    for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); order.push(await focusAt(page)); }
+    assert.deepEqual(order, menuHrefs.map(h => `header ${h}`), 'Tab goes from the button into the links in order');
+    assert(await menuOpen(page), 'Tabbing through the links keeps it open');
+  });
+  await visit(width, '/learn/qubit/', async page => {
+    await page.touchscreen.tap(...await page.locator('body > header summary').evaluate(el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }));
+    assert(await menuOpen(page), 'A tap opens it');
+  }, { hasTouch: true });
+});
+
+// Scenario 4: Escape closes it and puts focus back on the button, from a link or from the button.
+for (const width of phoneWidths) test(`${width}px Escape closes the menu and returns focus to Menu (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  const button = page.locator('body > header summary');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  assert.equal(await focusAt(page), `header ${menuHrefs[1]}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await menuOpen(page), false, 'Escape from a link closes');
+  assert.equal(await focusAt(page), 'summary', 'and focus goes back to the button');
+  await page.keyboard.press('Enter');
+  assert(await menuOpen(page));
+  await page.keyboard.press('Escape');
+  assert.equal(await menuOpen(page), false, 'Escape from the button closes');
+  assert.equal(await focusAt(page), 'summary');
+  await page.keyboard.press('Escape');
+  assert.equal(await focusAt(page), 'summary', 'Escape on a closed menu changes nothing');
+  await checkAxe(page, `${width}px menu after Escape`);
+}));
+
+// Scenario 5: a link tap, a tap or click outside, or Tab leaving closes it, and focus is not stolen.
+for (const width of phoneWidths) test(`${width}px the menu closes on a link tap, an outside tap or Tab leaving (#583)`, { timeout: 180_000 }, async () => {
+  const open = async page => { await page.locator('body > header summary').click(); assert(await menuOpen(page), 'Setup: open'); };
+  await visit(width, '/learn/qubit/', async page => {
+    // A link: the click closes it (the page then goes to the link; here the move is stopped so the closed state can be read).
+    await open(page);
+    await page.evaluate(() => document.querySelector('body > header details a').addEventListener('click', e => e.preventDefault()));
+    await page.locator('body > header details a').first().click();
+    assert.equal(await menuOpen(page), false, 'A link click closes it');
+    // Outside, on the page margin (nothing there takes focus): closes.
+    await open(page);
+    await page.mouse.click(6, 700);
+    assert.equal(await menuOpen(page), false, 'A click on the page closes it');
+    // Outside, on a control: closes, and that control keeps the focus.
+    await open(page);
+    const control = page.locator('main section.next-step a.next-btn');
+    await control.evaluate(el => el.addEventListener('click', e => e.preventDefault()));
+    await control.scrollIntoViewIfNeeded();
+    await control.click();
+    assert.equal(await menuOpen(page), false, 'A click on a control closes it');
+    assert(await control.evaluate(el => el === document.activeElement), 'The control keeps focus: the menu does not steal it');
+    // Tab leaving, forward from the last link and back from the button.
+    await page.evaluate(() => scrollTo(0, 0));
+    await open(page);
+    await page.locator('body > header summary').focus();
+    for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
+    assert.equal(await menuOpen(page), false, 'Tab past the last link closes it');
+    assert.equal(await focusAt(page), 'main', 'and focus is where Tab put it');
+    await page.locator('body > header summary').focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await menuOpen(page), false, 'Shift+Tab off the button closes it');
+    assert.equal(await focusAt(page), `header ${startHref}`);
+  });
+  await visit(width, '/learn/qubit/', async page => {
+    await page.touchscreen.tap(...await page.locator('body > header summary').evaluate(el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }));
+    assert(await menuOpen(page));
+    await page.touchscreen.tap(6, 700);
+    assert.equal(await menuOpen(page), false, 'A tap outside closes it');
+  }, { hasTouch: true });
+});
+
+// Scenario 6: at 64rem and up it closes, and the inline links show as before.
+test('menu closes when the window reaches 64rem and the inline links show (#583)', { timeout: 180_000 }, () => visit(390, '/learn/qubit/', async page => {
+  await page.locator('body > header summary').click();
+  assert(await menuOpen(page));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await frames(page);
+  assert.equal(await menuOpen(page), false, 'Closed on reaching 64rem');
+  assert.deepEqual(await headerStops(page), ['/', ...menuHrefs, startHref], 'Wide: the inline links, then Start learning, as before');
+  assert.equal(await page.locator('body > header summary').isVisible(), false, 'No Menu button when wide');
+  assert.equal(await page.locator('body > header details').filter({ visible: true }).count(), 0);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await frames(page);
+  assert.equal(await menuOpen(page), false, 'Still closed when narrow again');
+  assert.deepEqual(await headerStops(page), ['/', startHref, 'summary']);
+  await checkLayout(page);
+}));
+test('at 1023px the Menu shows, at 1024px the inline links (#583)', { timeout: 180_000 }, async () => {
+  await visit(1023, '/', async page => assert.deepEqual(await headerStops(page), ['/', startHref, 'summary']));
+  await visit(1024, '/', async page => assert.deepEqual(await headerStops(page), ['/', ...menuHrefs, startHref]));
+});
+
+// Scenario 7: the header never hides while the menu is open; closed, it hides again on a scroll down.
+for (const width of phoneWidths) test(`${width}px the header stays while the menu is open (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  await jump(page, 1500);
+  await scroll(page, -10);
+  assert(await headerShown(page));
+  await page.locator('body > header summary').click();
+  assert(await menuOpen(page));
+  // Focus in the header would keep it shown by itself (#582), and Safari does not focus a button on a tap: so take focus away, and only the open menu is left to hold it.
+  await page.evaluate(() => document.activeElement.blur());
+  await scroll(page, 800);
+  await scroll(page, 400);
+  assert(await headerShown(page), 'Still shown after a scroll down with the menu open and no focus in the header');
+  const links = page.locator('body > header details a').filter({ visible: true });
+  assert.equal(await links.count(), 4);
+  const reachable = await links.evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
+  assert.deepEqual(reachable, [true, true, true, true], 'Every link is on screen and usable');
+  await page.locator('body > header summary').focus();
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => document.activeElement.blur()); // focus in the header would keep it shown (#582)
+  await scroll(page, 200);
+  assert(await headerAway(page), 'Closed and with focus gone, it hides again on a scroll down');
+}));
+
+// Scenario 8: with JavaScript off the button still opens and closes the menu (native details), with the pointer or the keyboard.
+for (const width of phoneWidths) test(`${width}px Menu works without JavaScript (#583)`, { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+  try {
+    await applyHeaders(page);
+    await page.goto(origin + '/learn/qubit/', { waitUntil: 'load' });
+    const button = page.locator('body > header summary'), link = page.locator('body > header details a[href="/map/"]');
+    assert.equal(await link.isVisible(), false, 'Closed to start with');
+    await button.click();
+    assert.equal(await link.isVisible(), true, 'A click opens it');
+    assert.equal(await page.locator('body > header details a').filter({ visible: true }).count(), 4);
+    await button.click();
+    assert.equal(await link.isVisible(), false, 'A second click closes it');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await link.isVisible(), true, 'Enter opens it');
+    await page.keyboard.press('Tab');
+    assert(await link.evaluate(el => el === document.activeElement), 'Tab reaches the first link');
+    await link.click();
+    await page.waitForURL(url => new URL(url).pathname === '/map/', { timeout: 5000 });
+    assert.equal(await page.locator('body > header details a[href="/words/"]').isVisible(), false, 'The next page starts closed');
+  } finally { await page.close(); }
+});
+
+// Scenario 9: the current page keeps aria-current="page"; the footer nav is unchanged.
+test('Menu keeps aria-current and the footer is unchanged (#583)', { timeout: 180_000 }, async () => {
+  await visit(390, '/map/', async page => {
+    await page.locator('body > header summary').click();
+    const current = await page.locator('body > header details a').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]));
+    assert.deepEqual(current, [['/map/', 'page'], ['/words/', null], ['/timeline/', null], ['/blog/', null]]);
+    const lines = await page.locator('body > header .panel a').evaluateAll(as => as.map(a => getComputedStyle(a).textDecorationLine));
+    assert.deepEqual(lines, ['underline', 'none', 'none', 'none'], 'The current page is marked, not only announced');
+    assert.equal(await page.locator('body > header a[aria-current]').filter({ visible: true }).count(), 1);
+    const footer = await page.locator('footer nav a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+    assert.deepEqual(footer, [...menuHrefs, '/faq/']);
+    assert.equal(await page.locator('footer details, footer summary').count(), 0);
+  });
+  await visit(1280, '/blog/why-learn-quantum-now/', async page => {
+    const current = await page.locator('body > header a[aria-current]').filter({ visible: true }).evaluateAll(as => as.map(a => a.getAttribute('href')));
+    assert.deepEqual(current, ['/blog/'], 'Wide: the inline link keeps it too');
+  });
+});
+
+// Scenario 10: no animation with reduced motion, targets of 44px, visible focus, contrast (light and dark).
+for (const colorScheme of ['light', 'dark']) for (const width of phoneWidths) test(`${width}px Menu targets, focus, motion and contrast ${colorScheme} (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const button = page.locator('body > header summary');
+  await button.click();
+  const m = await page.evaluate(() => {
+    const luminance = rgb => { const v = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
+    const header = document.querySelector('body > header'), summary = header.querySelector('summary'), panel = header.querySelector('details > :not(summary)'), link = panel.querySelector('a');
+    const bg = getComputedStyle(header).backgroundColor, panelBg = getComputedStyle(panel).backgroundColor;
+    const size = e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
+    const motion = e => [getComputedStyle(e).transitionDuration, getComputedStyle(e).animationName, getComputedStyle(e, '::after').transitionDuration, getComputedStyle(e, '::after').animationName];
+    return {
+      sizes: { summary: size(summary), start: size([...header.querySelectorAll('a.btn')].find(e => e.checkVisibility())), brand: size(header.querySelector('.brand')), links: [...panel.querySelectorAll('a')].map(size) },
+      motion: [motion(summary), motion(panel), motion(link)],
+      contrast: { text: ratio(getComputedStyle(summary).color, bg), border: ratio(getComputedStyle(summary).borderTopColor, bg), link: ratio(getComputedStyle(link).color, panelBg), panelBg, bg },
+    };
+  });
+  for (const [name, [w, h]] of Object.entries({ summary: m.sizes.summary, start: m.sizes.start, brand: m.sizes.brand })) assert(w >= 44 && h >= 44, `${name} target is ${w}x${h}`);
+  for (const [w, h] of m.sizes.links) assert(w >= 44 && h >= 44, `Menu link target is ${w}x${h}`);
+  for (const motion of m.motion) assert.deepEqual(motion, ['0s', 'none', '0s', 'none'], 'No transition or animation with reduced motion');
+  assert(m.contrast.text >= 4.5 && m.contrast.link >= 4.5, `Text contrast ${JSON.stringify(m.contrast)}`);
+  assert(m.contrast.border >= 3, `Button boundary contrast ${JSON.stringify(m.contrast)}`);
+  assert.equal(m.contrast.panelBg, m.contrast.bg, 'The panel is as opaque as the bar');
+  // Visible keyboard focus on the button and on a link: Escape returns to the button, Enter opens again, Tab moves into the links.
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Enter');
+  assert.equal(await focusAt(page), 'summary');
+  const ring = el => el.evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, parseFloat(s.outlineWidth)]; });
+  assert.deepEqual(await ring(button), ['solid', 3], 'The button shows a focus ring');
+  await page.keyboard.press('Tab');
+  assert.deepEqual(await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, parseFloat(s.outlineWidth)]; }), ['solid', 3], 'A link shows a focus ring');
+  await checkAxe(page, `${width}px menu ${colorScheme}`);
+}, { colorScheme }));
+test('the menu itself has no animation, with or without reduced motion (#583)', { timeout: 180_000 }, () => visit(390, '/learn/qubit/', async page => {
+  // The panel and the button open and close at once; only the bar's own slide (#582) is animated, and not the menu inside it.
+  await page.locator('body > header summary').click();
+  const motion = await page.evaluate(() => [...document.querySelectorAll('body > header details, body > header details *')].map(e => [getComputedStyle(e).animationName, getComputedStyle(e).transitionDuration, getComputedStyle(e, '::after').transitionDuration]));
+  assert(motion.length >= 6);
+  for (const m of motion) assert.deepEqual(m, ['none', '0s', '0s']);
+}, { reducedMotion: 'no-preference' }));
+
+// Scenario 11: a long panel (12 links; a landscape phone is 844x390) scrolls inside the window and never runs off it, and focusing its links does not move the page.
+for (const [width, height] of [[320, 568], [844, 390], [768, 400]]) test(`${width}x${height} a long menu scrolls inside the window (#583)`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+  await page.setViewportSize({ width, height });
+  await page.evaluate(() => {
+    const panel = document.querySelector('body > header details > :not(summary)');
+    for (let i = 5; i <= 12; i++) { const a = panel.querySelector('a').cloneNode(true); a.href = `/extra-${i}/`; a.textContent = `Extra link ${i}`; a.removeAttribute('aria-current'); panel.append(a); }
+  });
+  await jump(page, 900);
+  await scroll(page, -10);
+  await page.locator('body > header summary').click();
+  const y = await page.evaluate(() => scrollY);
+  const panelStyle = () => page.evaluate(() => { const p = document.querySelector('body > header details > :not(summary)'), r = p.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, overflowY: getComputedStyle(p).overflowY, scroll: p.scrollHeight, client: p.clientHeight, scrollTop: p.scrollTop, vh: innerHeight }; });
+  const before = await panelStyle();
+  assert(before.bottom <= before.vh + .5, `The panel (bottom ${before.bottom}) fits the ${before.vh}px window`);
+  assert.equal(before.overflowY, 'auto');
+  assert(before.scroll > before.client, `12 links need scrolling: ${before.scroll} > ${before.client}`);
+  // Wheel over the panel scrolls the panel, not the page.
+  await page.mouse.move(width / 2, before.top + 40);
+  await page.mouse.wheel(0, 300);
+  await page.waitForFunction(() => document.querySelector('body > header details > :not(summary)').scrollTop > 0);
+  assert.equal(await page.evaluate(() => scrollY), y, 'The page did not scroll');
+  // Tab to the last link: it scrolls into view inside the panel, and the page stays put.
+  await page.locator('body > header summary').focus();
+  for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Extra link 12');
+  const last = await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(), p = document.querySelector('body > header details > :not(summary)').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, panelTop: p.top, panelBottom: p.bottom, vh: innerHeight }; });
+  assert(last.top >= last.panelTop - .5 && last.bottom <= last.panelBottom + .5 && last.bottom <= last.vh, `The last link is inside the panel: ${JSON.stringify(last)}`);
+  assert.equal(await page.evaluate(() => scrollY), y, 'Tabbing the links did not move the page');
+  assert(await headerShown(page));
+  await checkLayout(page);
+  await checkAxe(page, `${width}x${height} long menu`);
+}));
+
+// Scenario 11, large text: a header taller than 40% of the window stops sticking (#582) but still anchors the open panel right under it.
+test('320px at 300% text: the tall header does not stick and its open Menu hangs right under it (#583)', { timeout: 180_000 }, () => visit(320, '/learn/qubit/', async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '300%'; return document.fonts.ready; });
+  await frames(page);
+  assert.equal((await headerStyle(page)).position, 'relative');
+  await page.locator('body > header summary').click();
+  const m = await page.evaluate(() => { const h = document.querySelector('body > header').getBoundingClientRect(), p = document.querySelector('body > header .panel').getBoundingClientRect(); return { headerBottom: h.bottom, panelTop: p.top, panelHeight: p.height, links: document.querySelectorAll('body > header .panel a').length }; });
+  assert(Math.abs(m.panelTop - m.headerBottom) <= 2, `Panel top ${m.panelTop} is under the header bottom ${m.headerBottom}`);
+  assert(m.panelHeight > 100 && m.links === 4);
+  await scroll(page, 900);
+  assert(await headerAway(page), 'Tall: it scrolls away like any block, menu open or not');
   await checkLayout(page);
 }));
 

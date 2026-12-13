@@ -1715,8 +1715,8 @@ test('og.png and logo.png keep their size and show the new logo (#584)', { timeo
 
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
 const trackColours = {
-  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(36, 56, 240)', paper: 'rgb(242, 242, 239)' },
-  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', signal: 'rgb(130, 145, 255)', paper: 'rgb(12, 13, 15)' },
+  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(31, 79, 224)', paper: 'rgb(242, 242, 239)' },
+  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', signal: 'rgb(111, 155, 255)', paper: 'rgb(12, 13, 15)' },
 };
 for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) test(`map track is a solid 1px line through small dots ${width}px ${colorScheme} (#582)`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   await page.emulateMedia({ colorScheme });

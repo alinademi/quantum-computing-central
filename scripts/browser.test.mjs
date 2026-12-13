@@ -561,6 +561,24 @@ for (const [route, width] of atomicCases) test(`default text keeps short values 
   await checkLayout(page);
 }));
 
+// Map (#580): planned stops start hidden. Built stops are the lessons in dist/learn; the expected values below come from there
+// and from docs/curriculum.md, not from the Map's own data attributes.
+const builtIds = new Set(lessonRoutes.map(r => r.split('/')[2]));
+const firstSteps = readFileSync(resolve('docs/curriculum.md'), 'utf8').split('\n## Lines\n')[1].split('\n## ')[0].split('\n')
+  .find(r => r.startsWith('| First steps |')).split('|')[2].split(',').map(x => x.trim());
+const mapState = page => page.evaluate(built => {
+  const tiles = [...document.querySelectorAll('.tile')];
+  const visible = tiles.filter(t => t.offsetParent !== null).map(t => t.id);
+  const countMismatch = [...document.querySelectorAll('.region')]
+    .filter(r => Number(r.querySelector('.count').textContent) !== visible.filter(id => r.contains(document.getElementById(id))).length).map(r => r.dataset.region);
+  return {
+    all: tiles.length, openIds: tiles.filter(t => built.includes(t.id)).map(t => t.id), planned: tiles.filter(t => !built.includes(t.id)).map(t => t.id),
+    visible, countMismatch, found: document.querySelector('#found').textContent, q: document.querySelector('#q').value,
+    line: document.querySelector('#line-pick').value, pressed: document.querySelectorAll('.chips [aria-pressed="true"]').length,
+    plannedOn: document.querySelector('#show-planned').checked, focus: document.activeElement?.id,
+  };
+}, [...builtIds]);
+
 for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map view counts ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   await page.emulateMedia({ colorScheme });
   const search = page.getByRole('searchbox', { name: 'Search stops' });
@@ -575,8 +593,8 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   const ids = await entries.evaluateAll(es => es.map(e => e.dataset.stop));
   assert(ids.length > 0);
   const unique = new Set(ids).size;
-  const total = await page.locator('.tile').count();
-  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} stops (${ids.length} line entries)`);
+  const total = (await mapState(page)).openIds.length;
+  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} open stops (${ids.length} line entries)`);
   assert.equal(await page.locator('.empty').isVisible(), false);
   await search.fill('definitely-not-a-quantum-stop-63');
   assert.equal(await entries.count(), 0);
@@ -590,7 +608,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   assert.equal(await math.getAttribute('aria-pressed'), 'true');
   const visible = await page.locator('.tile:visible').count();
   assert(visible > 0 && visible < total);
-  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} stops`);
+  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} open stops`);
   await checkLayout(page);
   await checkAxe(page, `map filtering ${width} ${colorScheme}`);
 }));
@@ -618,6 +636,207 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   await checkLayout(page);
   await checkAxe(page, `map contrast ${width} ${colorScheme}`);
 }));
+
+// Map start block, clear filters, built stops first (#580).
+for (const width of widths) test(`map new-here block and built stops first ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const block = page.locator('.start');
+  assert.equal(await block.count(), 1);
+  assert.match(await block.innerText(), /^New here\?/);
+  assert.match(await block.innerText(), /First steps/);
+  assert.equal(await block.locator('a.btn').getAttribute('href'), `/learn/${firstSteps[0]}/`);
+  assert(await page.evaluate(() => document.querySelector('.start').compareDocumentPosition(document.querySelector('.finder')) & Node.DOCUMENT_POSITION_FOLLOWING), 'New here comes before the Finder');
+  assert.equal(await page.evaluate(() => document.querySelector('.page-head').compareDocumentPosition(document.querySelector('.start')) & Node.DOCUMENT_POSITION_FOLLOWING), 4, 'and after the page head');
+  const s = await mapState(page);
+  assert(s.planned.length > 0 && s.openIds.length > 100, 'The curriculum has built and planned stops');
+  assert.equal(s.plannedOn, false);
+  assert.deepEqual([...s.visible].sort(), [...s.openIds].sort(), 'Only built stops show by default');
+  assert.equal(s.found, `${s.openIds.length} of ${s.openIds.length} open stops`);
+  assert.deepEqual(s.countMismatch, []);
+  assert.equal(await page.locator('#clear-filters').isVisible(), false, 'No filter, no Clear filters');
+  assert.equal(await page.locator('#show-planned').isVisible(), true);
+  assert.equal(await page.getByLabel('Show planned stops').count(), 1);
+  await checkLayout(page);
+  await checkAxe(page, `map default ${width}`);
+}));
+
+for (const width of widths) test(`map clear filters, region counts and planned switch ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const search = page.getByRole('searchbox', { name: 'Search stops' });
+  const clear = page.locator('#clear-filters'), planned = page.locator('#show-planned'), foundations = page.locator('.chips [data-region="foundations"]');
+  const base = await mapState(page);
+  // Search "qiskit" plus region Foundations: zero results, and both Clear filters buttons offer the way out.
+  await foundations.click();
+  await search.fill('qiskit');
+  let s = await mapState(page);
+  assert.deepEqual(s.visible, []);
+  assert(await page.locator('.empty').isVisible() && await clear.isVisible());
+  const emptyClear = page.locator('.empty button', { hasText: 'Clear filters' });
+  assert(await emptyClear.isVisible());
+  assert.match(await page.locator('#found').innerText(), /^0 of /);
+  await checkAxe(page, `map empty ${width}`);
+  await emptyClear.click();
+  s = await mapState(page);
+  assert.deepEqual([...s.visible].sort(), [...base.openIds].sort(), 'Clear filters shows all built stops');
+  assert.equal(`${s.q}|${s.line}|${s.pressed}|${s.plannedOn}`, '|-1|0|false', 'search, line, region cleared; planned switch kept');
+  assert.notEqual(s.focus, 'q', 'A pointer click leaves focus alone, so a phone keeps its keyboard closed');
+  assert.equal(await clear.isVisible(), false);
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  // A region filter: every region count equals its visible cards (built only), and the numbers add up.
+  await foundations.click();
+  s = await mapState(page);
+  assert(s.visible.length > 0 && s.visible.length < base.openIds.length);
+  assert.deepEqual(s.countMismatch, []);
+  const foundationsOpen = await page.locator('.region[data-region="foundations"] .tile').evaluateAll((els, built) => els.filter(e => built.includes(e.id)).length, [...builtIds]);
+  assert.equal(await page.locator('#reg-foundations .count').innerText(), String(foundationsOpen));
+  assert.equal(s.found, `${s.visible.length} of ${base.openIds.length} open stops`);
+  assert(await clear.isVisible());
+  // The planned switch (keyboard): planned stops join in, counts follow, the text drops "open".
+  await planned.focus();
+  await page.keyboard.press('Space');
+  s = await mapState(page);
+  assert.equal(s.plannedOn, true);
+  assert.deepEqual(s.countMismatch, []);
+  assert.equal(s.found, `${s.visible.length} of ${base.all} stops`);
+  assert(Number(await page.locator('#reg-foundations .count').innerText()) >= foundationsOpen);
+  // A search that only a planned stop answers: no result while planned are hidden, a result once shown.
+  await page.locator('.chips [data-region="foundations"]').press('Enter'); // unpress the region
+  const target = base.planned[0];
+  const name = await page.locator(`#${target} h4`).innerText();
+  await search.fill(name);
+  assert(await page.locator(`#${target}`).isVisible());
+  await planned.press('Space');
+  s = await mapState(page);
+  assert.equal(s.plannedOn, false);
+  assert(!s.visible.includes(target) && s.visible.every(id => base.openIds.includes(id)));
+  assert.deepEqual(s.countMismatch, []);
+  // Clear filters by keyboard leaves the planned switch as set.
+  await planned.press('Space');
+  await clear.press('Enter');
+  s = await mapState(page);
+  assert.equal(`${s.q}|${s.pressed}|${s.plannedOn}|${s.focus}`, '|0|true|q');
+  assert.equal(s.visible.length, base.all);
+  assert.equal(s.found, `${base.all} of ${base.all} stops`);
+  assert.deepEqual(s.countMismatch, []);
+  await checkLayout(page);
+  await checkAxe(page, `map planned on ${width}`);
+}));
+
+for (const width of widths) test(`map link to a planned stop shows and focuses its tile ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const { planned, openIds } = await mapState(page);
+  const [id, id2] = planned;
+  assert.equal(await page.locator(`#${id}`).isVisible(), false);
+  const focused = async want => {
+    await page.waitForFunction(w => document.activeElement?.id === w, want);
+    const s = await mapState(page);
+    assert.equal(s.plannedOn, true, 'switch turned on');
+    assert(s.visible.includes(want), 'tile shows');
+    assert.deepEqual(s.countMismatch, []);
+    const top = await page.locator(`#${want}`).evaluate(el => el.getBoundingClientRect().top);
+    assert(top >= -1 && top < 900, `tile is in view, top ${top}`);
+  };
+  await page.evaluate(h => { location.hash = h; }, id); // hashchange on the open page
+  await focused(id);
+  // From the By line view the same link switches to By region, and a filter that hides the tile is cleared.
+  await page.locator('#q').fill('zzz-nothing');
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  assert(await page.locator('[name="view"][value="line"]').isChecked());
+  await page.evaluate(h => { location.hash = h; }, id2);
+  await focused(id2);
+  assert(await page.locator('[name="view"][value="region"]').isChecked());
+  assert.equal((await mapState(page)).q, '');
+  // A fresh load with the hash does the same, and a built stop's hash leaves the switch off.
+  await page.goto(`${origin}/map/?fresh#${id}`);
+  await focused(id);
+  await page.goto(`${origin}/map/?built#${openIds[0]}`);
+  await page.waitForFunction(w => document.activeElement?.id === w, openIds[0]);
+  assert.equal((await mapState(page)).plannedOn, false);
+  await checkLayout(page);
+  await page.evaluate(axe.source);
+  await checkAxe(page, `map tile focus ${width}`);
+}));
+
+for (const width of widths) test(`map Learn more links say they leave the site ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const links = await page.locator('.refs a').evaluateAll(as => as.map(a => ({ href: a.href, text: a.textContent, target: a.getAttribute('target'), mark: a.querySelector('[aria-hidden="true"]')?.textContent ?? '', hidden: a.querySelector('.visually-hidden')?.textContent ?? '' })));
+  assert(links.length > 100, 'Built tiles carry Learn more links');
+  for (const l of links) {
+    const host = new URL(l.href).hostname.replace(/^www\./, '');
+    assert(l.text.includes(host), `${l.href}: link text names ${host}`);
+    assert.equal(l.hidden.trim(), '(opens another site)');
+    assert.equal(l.mark.trim(), '↗');
+    assert.equal(l.target, null, 'same tab');
+  }
+  const tile = page.locator('.tile:visible', { has: page.locator('.refs') }).first();
+  await tile.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  const first = tile.locator('.refs a').first();
+  assert(await first.isVisible());
+  const host = new URL(await first.evaluate(a => a.href)).hostname.replace(/^www\./, '');
+  assert.match(await first.innerText(), new RegExp(host.replaceAll('.', '\\.')));
+  assert.match((await tile.getByRole('link', { name: /opens another site/ }).first().textContent()), new RegExp(host.replaceAll('.', '\\.')));
+  await checkLayout(page);
+  await checkAxe(page, `map learn more ${width}`);
+}));
+
+for (const width of widths) test(`map region chips ${width < 640 ? 'scroll in one row' : 'wrap'} ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const chips = () => page.evaluate(() => {
+    const box = document.querySelector('.chips'), b = [...box.querySelectorAll('button')];
+    return { rows: new Set(b.map(x => Math.round(x.getBoundingClientRect().top))).size, scrolls: box.scrollWidth > box.clientWidth + 1, overflowX: getComputedStyle(box).overflowX, minHeight: Math.min(...b.map(x => x.getBoundingClientRect().height)) };
+  });
+  const c = await chips();
+  assert(c.minHeight >= 24, `Chip target height ${c.minHeight}`);
+  if (width < 640) assert.deepEqual([c.rows, c.scrolls, c.overflowX], [1, true, 'auto']);
+  else assert.deepEqual([c.rows > 1, c.scrolls], [true, false]);
+  const last = page.locator('.chips button').last();
+  await last.focus();
+  const inside = await page.evaluate(() => {
+    const box = document.querySelector('.chips').getBoundingClientRect(), r = document.activeElement.getBoundingClientRect();
+    return r.left >= box.left - 1 && r.right <= box.right + 1;
+  });
+  assert(inside, 'A focused chip scrolls into view inside its row');
+  await checkLayout(page);
+  await checkAxe(page, `map chips ${width}`);
+}));
+
+for (const width of widths) test(`map new-here link shows the First steps line ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const expected = firstSteps.filter(id => builtIds.has(id));
+  const check = async () => {
+    const s = await mapState(page);
+    assert(await page.locator('[name="view"][value="line"]').isChecked());
+    assert.equal(await page.locator('#line-pick option:checked').innerText(), 'First steps');
+    assert.deepEqual(await page.locator('.track:visible li:visible').evaluateAll(es => es.map(e => e.dataset.stop)), expected);
+    assert.equal(await page.locator('.track:visible').count(), 1);
+    assert.equal(await page.locator('.track:visible .count').innerText(), `${expected.length} stops`);
+    assert.equal(s.found, `${expected.length} of ${s.openIds.length} open stops (${expected.length} line entries)`);
+    assert(await page.locator('#clear-filters').isVisible());
+  };
+  await page.locator('.start a[data-show-line]').click();
+  await check();
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H3', 'focus moves to the line');
+  await page.locator('#clear-filters').click();
+  assert.equal(await page.locator('#line-pick').inputValue(), '-1');
+  assert(await page.locator('.track:visible').count() > 1, 'Clear filters shows the other lines again');
+  await page.goto(`${origin}/map/?line=First+steps`); // the same link on a fresh load
+  await check();
+  await checkLayout(page);
+}));
+
+// Without JavaScript nothing is filtered, so planned stops show too, region counts are the full numbers, and the controls that need script stay hidden.
+test('map without JavaScript shows every stop and no dead controls (#580)', { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  try {
+    await applyHeaders(page);
+    await page.goto(`${origin}/map/`, { waitUntil: 'load' });
+    const total = await page.locator('.tile').count();
+    assert(total > 500);
+    assert.equal(await page.locator('.tile:visible').count(), total);
+    assert.equal(await page.locator('#show-planned').isVisible(), false);
+    assert.equal(await page.locator('#clear-filters').isVisible(), false);
+    assert.equal(await page.locator('.empty').isVisible(), false);
+    assert.equal(await page.locator('#reg-math .count').innerText(), String(await page.locator('.region[data-region="math"] .tile').count()));
+    assert.equal(await page.locator('#found').innerText(), `${total} stops`);
+    assert.equal(await page.locator('.start a.btn').getAttribute('href'), `/learn/${firstSteps[0]}/`);
+  } finally { await page.close(); }
+});
 
 // One clear start (#577). Bits and coins opens First steps with Qubit next and never says its path ends.
 for (const width of widths) test(`${width}px /learn/probabilistic-bits/ is the start of First steps`, { timeout: 180_000 }, () => visit(width, '/learn/probabilistic-bits/', async page => {

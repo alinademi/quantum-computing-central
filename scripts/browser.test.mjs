@@ -1632,6 +1632,49 @@ test('320px at 300% text: the tall header does not stick and its open Menu hangs
 
 // Logo (#584): the gold sphere with three orbits is the header mark and the tab icon. Expectations come from the issue (32 to 36px, a 60px phone header,
 // no black square, one accessible name), not from the markup. Pixels are read back from the image the browser actually drew.
+const drawn = (page, src, size) => page.evaluate(async ([src, size]) => {
+  const img = new Image(); img.src = src; await img.decode();
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, size, size);
+  const at = (x, y) => [...g.getImageData(x, y, 1, 1).data];
+  const all = g.getImageData(0, 0, size, size).data; let warm = 0;
+  for (let i = 0; i < all.length; i += 4) if (all[i + 3] > 200 && all[i] - all[i + 2] >= 40) warm++; // gold, brown or cream, and opaque
+  return { natural: [img.naturalWidth, img.naturalHeight], corners: [at(0, 0), at(size - 1, 0), at(0, size - 1), at(size - 1, size - 1)], warm, pixels: size * size };
+}, [src, size]);
+
+// Scenario 1: the new mark in the header, not the old dots, at every width in both themes.
+for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px header shows the new logo ${colorScheme} (#584)`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const brand = page.locator('body > header .brand');
+  assert.equal(await brand.locator('svg').count(), 0, 'The old inline dots mark is gone');
+  const logo = brand.locator('img');
+  assert.equal(await logo.count(), 1, 'One logo image in the brand link');
+  const box = await logo.boundingBox();
+  assert(box.width >= 32 && box.width <= 36 && Math.abs(box.width - box.height) < .5, `Logo is ${box.width}x${box.height}px`);
+  const art = await drawn(page, await logo.getAttribute('src'), 64);
+  assert(art.natural[0] > 0 && art.natural[0] === art.natural[1], 'The logo loads and is square');
+  assert(art.corners.every(c => c[3] === 0), `No black square behind it: corners ${JSON.stringify(art.corners)}`);
+  assert(art.warm > art.pixels * .05, `It is the gold art (${art.warm} of ${art.pixels} pixels are warm)`);
+  const h = (await page.locator('body > header').boundingBox()).height;
+  if (width < 1024) assert(h <= 60, `Header is ${h}px tall`);
+  await checkLayout(page);
+  await checkAxe(page, `${width}px logo ${colorScheme}`);
+}, { colorScheme }));
+
+// Scenario 2: a screen reader hears the link name once, and no picture text.
+for (const width of widths) test(`${width}px brand link is named once and its picture is silent (#584)`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  const brand = page.getByRole('banner').getByRole('link', { name: 'Quantum Computing Central', exact: true });
+  assert.equal(await brand.count(), 1, 'One link named Quantum Computing Central');
+  assert.equal(await page.locator('body > header .brand img').getAttribute('alt'), '', 'Empty alt: decorative');
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const heard = nodes.filter(n => !n.ignored);
+    assert.deepEqual(heard.filter(n => n.role?.value === 'link' && /Quantum Computing Central/i.test(n.name?.value ?? '')).map(n => n.name.value), ['Quantum Computing Central'], 'The link name is exactly the site name');
+    assert.deepEqual(heard.filter(n => ['image', 'img'].includes(n.role?.value) || /emblem|sphere|orbit/i.test(n.name?.value ?? '')).map(n => n.name?.value), [], 'No picture is announced');
+  } finally { await cdp.detach(); }
+}));
+
 // Scenario 3: the tab icon is the new logo, with PNG fallbacks that every page links.
 test('favicon.svg is the new logo with no background and scales (#584)', async () => {
   const response = await fetch(`${origin}/favicon.svg`);

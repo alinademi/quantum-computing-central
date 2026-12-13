@@ -1688,6 +1688,23 @@ test('favicon.svg is the new logo with no background and scales (#584)', async (
   assert.equal((svg.match(/<use [^>]*href="#bead"/g) ?? []).length, 4, 'Four beads');
   assert(!svg.includes('—'), 'No em dash in the icon file');
 });
+test('every page links the SVG icon, a 32px PNG and a 180px apple-touch-icon (#584)', () => {
+  const links = ['<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"', '<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"'];
+  for (const file of [...builtPages(), 'dist/404.html']) {
+    const html = readFileSync(resolve(file), 'utf8');
+    for (const link of links) assert(html.includes(link), `${file} has ${link}`);
+  }
+});
+test('the PNG icons draw the logo at the right size (#584)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  for (const [src, size, clear] of [['/favicon-32.png', 32, true], ['/apple-touch-icon.png', 180, false]]) {
+    const art = await drawn(page, src, size);
+    assert.deepEqual(art.natural, [size, size], `${src} is ${size}x${size}`);
+    // The tab icon keeps the clear corners of the SVG; the home-screen icon is opaque (iOS fills a clear one with black anyway).
+    assert(art.corners.every(c => clear ? c[3] === 0 : c[3] === 255), `${src} corners ${JSON.stringify(art.corners)}`);
+    assert(art.warm > art.pixels * .05, `${src} is the gold art (${art.warm} of ${art.pixels} pixels are warm)`);
+  }
+}));
+
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
 const trackColours = {
   light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(36, 56, 240)', paper: 'rgb(242, 242, 239)' },

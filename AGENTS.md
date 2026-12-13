@@ -36,6 +36,17 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite another agent's work. Fetch the latest `main` before merging; never force push. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
 
+## Light work (owner decision, 2026-12-13)
+
+Light work is a change to layout, styling, navigation, page chrome, assets (logos, icons, images), tooling or non-science copy. It is never light if it changes lesson text, a science claim, a sim or its tests, a lab's model, `docs/curriculum.md`, `docs/references.md`, an audit or claim record, or a file the audit-evidence check tracks, or a checker or CI file under `scripts/` or `.github/`. When unsure, use the full process.
+
+For light work, these replace the matching steps in this file. Everything else in this file still applies.
+- One issue may hold several small related asks, with short acceptance criteria. Several light issues may share one candidate and one closing merge under the batch rule in Git.
+- When only one writer is active on the repo, skip the `Lock:` comment and the in-progress label. Move the issue from ready straight to review. Keep the `Unlock:` and `Review:` markers, because the review gate needs them.
+- The writer runs `npm test`, the type check, `npx astro build`, and only the browser tests that cover the changed pages or components. The full browser suite runs in branch CI. Push early, so CI runs while the review happens.
+- The independent reviewer reads the diff and checks the changed pages in a real browser at 320, 390, 768 and 1280px, plus the theme or state the change touches.
+- Still required: an issue, an independent unqualified PASS on the exact SHA, green branch CI before merge, deploy only from a green main, and the accessibility rules in Labs and Done means.
+
 ## Roles
 
 - The owner decides scope and order.

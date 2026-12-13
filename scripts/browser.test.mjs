@@ -104,6 +104,13 @@ async function checkLayout(page) {
   const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   assert(size[0] <= size[1] + 1, `Page overflows: ${size.join(' > ')}`);
 }
+// axe judges target size and spacing in page coordinates, so a control that a test happened to scroll to the top edge has the sticky header
+// (shown over it, or slid away just above it) as its neighbour. Where that scroll offset is incidental, check from the top, where nothing sits under the header.
+async function checkAxeFromTop(page, location) {
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60)))));
+  await checkAxe(page, location);
+}
 async function checkAxe(page, location) {
   const result = await page.evaluate(async tags => {
     const { violations, passes, incomplete } = await window.axe.run(document, { runOnly: { type: 'tag', values: tags } });
@@ -247,11 +254,14 @@ async function privateCapacityLab(page) {
   await lab.getByRole('button', { name: 'Reset' }).press('Enter');
   assert.equal(await input.inputValue(), '0.25');
 }
+// Below 64rem the main links wait in the Menu (#583): open it, then they are the visible copy.
+const openMenuIfNarrow = async page => { const button = page.locator('body > header summary'); if (await button.isVisible()) await button.click(); };
 const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab, 'private-capacity': privateCapacityLab };
 async function glossaryPage(page, width) {
   // #581: menu name, search with a live count and a clear button, one entry per term.
   assert.match(await page.title(), /^Glossary /);
   assert.equal(await page.locator('h1').innerText(), 'Glossary');
+  await openMenuIfNarrow(page);
   const main = page.getByRole('navigation', { name: 'Main' });
   assert.equal(await main.getByRole('link', { name: 'Glossary' }).getAttribute('href'), '/words/');
   assert.equal(await main.getByRole('link', { name: 'Words' }).count(), 0);
@@ -319,6 +329,7 @@ for (const width of widths) {
       await page.keyboard.press('Enter');
       await page.waitForURL(url => new URL(url).hash === '#main', { timeout: 5000 });
       // #581: the menu says Glossary and opens /words/.
+      await openMenuIfNarrow(page);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Glossary' }).click();
       await page.waitForURL(url => new URL(url).pathname === '/words/', { timeout: 5000 });
     }
@@ -336,7 +347,7 @@ for (const width of widths) {
     await checkLevels(page, width, lesson);
     await labChecks[lesson](page);
     await checkLayout(page);
-    await checkAxe(page, `${width}px ${lesson} after lab interaction`);
+    await checkAxeFromTop(page, `${width}px ${lesson} after lab interaction`);
   }));
 }
 
@@ -427,7 +438,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`d
     await canvas.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
     await checkLayout(page);
-    await checkAxe(page, `double slit lesson pause ${width} ${colorScheme}`);
+    await checkAxeFromTop(page, `double slit lesson pause ${width} ${colorScheme}`);
   }, { reducedMotion: 'no-preference', colorScheme });
   await visit(width, route, async page => {
     const tool = page.locator('qce-double-slit');
@@ -774,7 +785,7 @@ for (const width of widths) test(`map Learn more links say they leave the site $
   assert.match(await first.innerText(), new RegExp(host.replaceAll('.', '\\.')));
   assert.match((await tile.getByRole('link', { name: /opens another site/ }).first().textContent()), new RegExp(host.replaceAll('.', '\\.')));
   await checkLayout(page);
-  await checkAxe(page, `map learn more ${width}`);
+  await checkAxeFromTop(page, `map learn more ${width}`);
 }));
 
 for (const width of widths) test(`map region chips ${width < 640 ? 'scroll in one row' : 'wrap'} ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {

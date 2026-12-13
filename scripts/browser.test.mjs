@@ -1715,8 +1715,8 @@ test('og.png and logo.png keep their size and show the new logo (#584)', { timeo
 
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
 const trackColours = {
-  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(31, 79, 224)', paper: 'rgb(242, 242, 239)' },
-  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', signal: 'rgb(111, 155, 255)', paper: 'rgb(12, 13, 15)' },
+  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', beadRim: 'rgb(107, 66, 8)', paper: 'rgb(242, 242, 239)' },
+  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', beadRim: 'rgb(210, 154, 41)', paper: 'rgb(12, 13, 15)' },
 };
 for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) test(`map track is a solid 1px line through small dots ${width}px ${colorScheme} (#582)`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   await page.emulateMedia({ colorScheme });
@@ -1732,7 +1732,7 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
       const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el, '::after'), a = el.querySelector('a');
       const lh = parseFloat(getComputedStyle(a).lineHeight);
       return {
-        size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor,
+        size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor, image: dot.backgroundImage,
         line: { width: line.width, image: line.backgroundImage, bg: line.backgroundColor, position: line.position },
         // Horizontal centres, measured from the item's left edge: the dot and the line segment both sit in the item.
         dotX: parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
@@ -1748,9 +1748,9 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
     assert(Math.abs(d.dotX - d.lineX) <= .01, `Line is centred on the dots: dot ${d.dotX}, line ${d.lineX}`);
     assert(Math.abs(d.dotY - d.textY) <= 2, `Dot is on the first line of text: dot ${d.dotY}, text ${d.textY}`);
   }
-  assert.deepEqual([open.border[0], planned.border[0], openShared.border[0], plannedShared.border[0]], [2, 2, 3, 3], 'Borders: 2px, shared 3px');
+  assert.deepEqual([open.border[0], planned.border[0], openShared.border[0], plannedShared.border[0]], [1, 2, 1, 3], 'Borders: an open stop is a 1px-rimmed bead, a planned one 2px, shared planned 3px');
   assert.equal(plannedShared.border[1], c.ink, 'A shared planned stop has an ink ring');
-  assert.equal(open.bg, c.signal, 'An open stop is filled');
+  for (const d of [open, openShared]) { assert.match(d.image, /^radial-gradient/, 'An open stop is a gold bead (radial gradient)'); assert.equal(d.border[1], c.beadRim, 'An open stop has the gold rim'); }
   assert.equal(planned.bg, c.paper, 'A planned stop is hollow');
   assert.notEqual(planned.border[1], c.ink, 'A planned stop keeps its region colour');
   await checkLayout(page);

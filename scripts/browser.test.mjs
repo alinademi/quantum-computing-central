@@ -1630,6 +1630,89 @@ test('320px at 300% text: the tall header does not stick and its open Menu hangs
   await checkLayout(page);
 }));
 
+// Logo (#584): the gold sphere with three orbits is the header mark and the tab icon. Expectations come from the issue (32 to 36px, a 60px phone header,
+// no black square, one accessible name), not from the markup. Pixels are read back from the image the browser actually drew.
+const drawn = (page, src, size, height = size) => page.evaluate(async ([src, w, h]) => {
+  const img = new Image(); img.src = src; await img.decode();
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+  const at = (x, y) => [...g.getImageData(x, y, 1, 1).data];
+  const all = g.getImageData(0, 0, w, h).data; let warm = 0;
+  for (let i = 0; i < all.length; i += 4) if (all[i + 3] > 200 && all[i] - all[i + 2] >= 40) warm++; // gold, brown or cream, and opaque
+  return { natural: [img.naturalWidth, img.naturalHeight], corners: [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)], warm, pixels: w * h };
+}, [src, size, height]);
+
+// Scenario 1: the new mark in the header, not the old dots, at every width in both themes.
+for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px header shows the new logo ${colorScheme} (#584)`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const brand = page.locator('body > header .brand');
+  assert.equal(await brand.locator('svg').count(), 0, 'The old inline dots mark is gone');
+  const logo = brand.locator('img');
+  assert.equal(await logo.count(), 1, 'One logo image in the brand link');
+  const box = await logo.boundingBox();
+  assert(box.width >= 32 && box.width <= 36 && Math.abs(box.width - box.height) < .5, `Logo is ${box.width}x${box.height}px`);
+  const art = await drawn(page, await logo.getAttribute('src'), 64);
+  assert(art.natural[0] > 0 && art.natural[0] === art.natural[1], 'The logo loads and is square');
+  assert(art.corners.every(c => c[3] === 0), `No black square behind it: corners ${JSON.stringify(art.corners)}`);
+  assert(art.warm > art.pixels * .05, `It is the gold art (${art.warm} of ${art.pixels} pixels are warm)`);
+  const h = (await page.locator('body > header').boundingBox()).height;
+  if (width < 1024) assert(h <= 60, `Header is ${h}px tall`);
+  await checkLayout(page);
+  await checkAxe(page, `${width}px logo ${colorScheme}`);
+}, { colorScheme }));
+
+// Scenario 2: a screen reader hears the link name once, and no picture text.
+for (const width of widths) test(`${width}px brand link is named once and its picture is silent (#584)`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  const brand = page.getByRole('banner').getByRole('link', { name: 'Quantum Computing Central', exact: true });
+  assert.equal(await brand.count(), 1, 'One link named Quantum Computing Central');
+  assert.equal(await page.locator('body > header .brand img').getAttribute('alt'), '', 'Empty alt: decorative');
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const heard = nodes.filter(n => !n.ignored);
+    assert.deepEqual(heard.filter(n => n.role?.value === 'link' && /Quantum Computing Central/i.test(n.name?.value ?? '')).map(n => n.name.value), ['Quantum Computing Central'], 'The link name is exactly the site name');
+    assert.deepEqual(heard.filter(n => ['image', 'img'].includes(n.role?.value) || /emblem|sphere|orbit/i.test(n.name?.value ?? '')).map(n => n.name?.value), [], 'No picture is announced');
+  } finally { await cdp.detach(); }
+}));
+
+// Scenario 3: the tab icon is the new logo, with PNG fallbacks that every page links.
+test('favicon.svg is the new logo with no background and scales (#584)', async () => {
+  const response = await fetch(`${origin}/favicon.svg`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^image\/svg\+xml/);
+  const svg = await response.text();
+  assert(!/id="background"/.test(svg) && !/fill="url\(#back\)"/.test(svg), 'No background path');
+  assert(svg.includes('viewBox="0 0 400 400"'), 'Keeps its viewBox');
+  assert(!/<svg[^>]*\s(width|height)=/.test(svg), 'No fixed width or height');
+  for (const id of ['outer-ring', 'orbits', 'core', 'orbiting-spheres']) assert(svg.includes(`id="${id}"`), `Keeps ${id}`);
+  assert.equal((svg.match(/<use [^>]*href="#bead"/g) ?? []).length, 4, 'Four beads');
+  assert(!svg.includes('—'), 'No em dash in the icon file');
+});
+test('every page links the SVG icon, a 32px PNG and a 180px apple-touch-icon (#584)', () => {
+  const links = ['<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"', '<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"'];
+  for (const file of [...builtPages(), 'dist/404.html']) {
+    const html = readFileSync(resolve(file), 'utf8');
+    for (const link of links) assert(html.includes(link), `${file} has ${link}`);
+  }
+});
+test('the PNG icons draw the logo at the right size (#584)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  for (const [src, size, clear] of [['/favicon-32.png', 32, true], ['/apple-touch-icon.png', 180, false]]) {
+    const art = await drawn(page, src, size);
+    assert.deepEqual(art.natural, [size, size], `${src} is ${size}x${size}`);
+    // The tab icon keeps the clear corners of the SVG; the home-screen icon is opaque (iOS fills a clear one with black anyway).
+    assert(art.corners.every(c => clear ? c[3] === 0 : c[3] === 255), `${src} corners ${JSON.stringify(art.corners)}`);
+    assert(art.warm > art.pixels * .05, `${src} is the gold art (${art.warm} of ${art.pixels} pixels are warm)`);
+  }
+}));
+// The share image and the Organization logo (meta tags and JSON-LD in Layout.astro) keep their pixel size and carry the new mark; the old files had no warm pixels.
+test('og.png and logo.png keep their size and show the new logo (#584)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  const og = await drawn(page, '/og.png', 1200, 630), logo = await drawn(page, '/logo.png', 512);
+  assert.deepEqual(og.natural, [1200, 630], 'og.png is 1200x630');
+  assert.deepEqual(logo.natural, [512, 512], 'logo.png is 512x512');
+  assert(og.warm > 1000, `og.png shows the gold logo (${og.warm} warm pixels)`);
+  assert(logo.warm > logo.pixels * .05, `logo.png is the gold art (${logo.warm} of ${logo.pixels} pixels are warm)`);
+}));
+
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
 const trackColours = {
   light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(36, 56, 240)', paper: 'rgb(242, 242, 239)' },
@@ -1646,13 +1729,13 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
     const li = page.locator(`.track:visible ${selector}:visible`).first();
     assert(await li.count() > 0, `The Map has a visible ${selector}`);
     return li.evaluate(el => {
-      const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el.closest('ol'), '::before'), a = el.querySelector('a');
+      const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el, '::after'), a = el.querySelector('a');
       const lh = parseFloat(getComputedStyle(a).lineHeight);
       return {
         size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor,
         line: { width: line.width, image: line.backgroundImage, bg: line.backgroundColor, position: line.position },
-        // Horizontal centres, measured from the list's left edge: the dot sits in its item, the line in the list.
-        dotX: el.getBoundingClientRect().left - el.closest('ol').getBoundingClientRect().left + parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
+        // Horizontal centres, measured from the item's left edge: the dot and the line segment both sit in the item.
+        dotX: parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
         // The dot centre against the middle of the first line of text.
         dotY: parseFloat(dot.top) + parseFloat(dot.height) / 2, textY: a.getBoundingClientRect().top - el.getBoundingClientRect().top + lh / 2,
       };
@@ -1660,7 +1743,7 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   };
   const open = await probe('li.open:not(.x)'), openShared = await probe('li.open.x'), planned = await probe('li:not(.open):not(.x)'), plannedShared = await probe('li.x:not(.open)');
   for (const d of [open, openShared, planned, plannedShared]) {
-    assert.deepEqual(d.size, [14, 14], 'Dots are 0.875rem');
+    assert.deepEqual(d.size, [12, 12], 'Dots are 0.75rem');
     assert.deepEqual(d.line, { width: '1px', image: 'none', bg: c.ink2, position: 'absolute' }, 'One solid 1px line in the muted ink, no dots in it');
     assert(Math.abs(d.dotX - d.lineX) <= .01, `Line is centred on the dots: dot ${d.dotX}, line ${d.lineX}`);
     assert(Math.abs(d.dotY - d.textY) <= 2, `Dot is on the first line of text: dot ${d.dotY}, text ${d.textY}`);
@@ -1671,6 +1754,19 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   assert.equal(planned.bg, c.paper, 'A planned stop is hollow');
   assert.notEqual(planned.border[1], c.ink, 'A planned stop keeps its region colour');
   await checkLayout(page);
+}));
+
+// #586: a Map track draws no line below its last visible dot, with planned stops hidden or shown.
+for (const planned of [false, true]) test(`map track line ends at the last visible dot, planned ${planned ? 'shown' : 'hidden'} (#586)`, { timeout: 180_000 }, () => visit(1280, '/map/', async page => {
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  if (planned) { await page.locator('#show-planned').focus(); await page.keyboard.press('Space'); }
+  const r = await page.locator('.track:visible').evaluateAll(trs => trs.map(tr => {
+    const lis = [...tr.querySelectorAll('li')].filter(li => li.getClientRects().length > 0);
+    return lis.map((li, i) => [i === lis.length - 1, getComputedStyle(li, '::after').content]);
+  }));
+  assert(r.length > 1, 'Several tracks are shown');
+  for (const lis of r) for (const [last, content] of lis) assert.equal(content === 'none' || content === 'normal', last, 'Only the last visible stop has no line segment');
 }));
 
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.

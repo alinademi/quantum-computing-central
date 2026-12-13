@@ -1211,6 +1211,49 @@ test('header does not stick in a 320x256 window (#582)', { timeout: 180_000 }, (
   await checkLayout(page);
 }));
 
+// Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
+const trackColours = {
+  light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(36, 56, 240)', paper: 'rgb(242, 242, 239)' },
+  dark: { ink2: 'rgb(162, 167, 174)', ink: 'rgb(236, 237, 232)', signal: 'rgb(130, 145, 255)', paper: 'rgb(12, 13, 15)' },
+};
+for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) test(`map track is a solid 1px line through small dots ${width}px ${colorScheme} (#582)`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const c = trackColours[colorScheme];
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.locator('#show-planned').focus();
+  await page.keyboard.press('Space');
+  const probe = async selector => {
+    const li = page.locator(`.track:visible ${selector}:visible`).first();
+    assert(await li.count() > 0, `The Map has a visible ${selector}`);
+    return li.evaluate(el => {
+      const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el.closest('ol'), '::before'), a = el.querySelector('a');
+      const lh = parseFloat(getComputedStyle(a).lineHeight);
+      return {
+        size: [parseFloat(dot.width), parseFloat(dot.height)], border: [parseFloat(dot.borderTopWidth), dot.borderTopColor], bg: dot.backgroundColor,
+        line: { width: line.width, image: line.backgroundImage, bg: line.backgroundColor, position: line.position },
+        // Horizontal centres, measured from the list's left edge: the dot sits in its item, the line in the list.
+        dotX: el.getBoundingClientRect().left - el.closest('ol').getBoundingClientRect().left + parseFloat(dot.left) + parseFloat(dot.width) / 2, lineX: parseFloat(line.left) + parseFloat(line.width) / 2,
+        // The dot centre against the middle of the first line of text.
+        dotY: parseFloat(dot.top) + parseFloat(dot.height) / 2, textY: a.getBoundingClientRect().top - el.getBoundingClientRect().top + lh / 2,
+      };
+    });
+  };
+  const open = await probe('li.open:not(.x)'), openShared = await probe('li.open.x'), planned = await probe('li:not(.open):not(.x)'), plannedShared = await probe('li.x:not(.open)');
+  for (const d of [open, openShared, planned, plannedShared]) {
+    assert.deepEqual(d.size, [14, 14], 'Dots are 0.875rem');
+    assert.deepEqual(d.line, { width: '1px', image: 'none', bg: c.ink2, position: 'absolute' }, 'One solid 1px line in the muted ink, no dots in it');
+    assert(Math.abs(d.dotX - d.lineX) <= .01, `Line is centred on the dots: dot ${d.dotX}, line ${d.lineX}`);
+    assert(Math.abs(d.dotY - d.textY) <= 2, `Dot is on the first line of text: dot ${d.dotY}, text ${d.textY}`);
+  }
+  assert.deepEqual([open.border[0], planned.border[0], openShared.border[0], plannedShared.border[0]], [2, 2, 3, 3], 'Borders: 2px, shared 3px');
+  assert.equal(plannedShared.border[1], c.ink, 'A shared planned stop has an ink ring');
+  assert.equal(open.bg, c.signal, 'An open stop is filled');
+  assert.equal(planned.bg, c.paper, 'A planned stop is hollow');
+  assert.notEqual(planned.border[1], c.ink, 'A planned stop keeps its region colour');
+  await checkLayout(page);
+}));
+
 // 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
 for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {
   assert.equal(await page.locator('h1').innerText(), 'Page not found');

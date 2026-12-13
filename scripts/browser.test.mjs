@@ -1630,6 +1630,21 @@ test('320px at 300% text: the tall header does not stick and its open Menu hangs
   await checkLayout(page);
 }));
 
+// Logo (#584): the gold sphere with three orbits is the header mark and the tab icon. Expectations come from the issue (32 to 36px, a 60px phone header,
+// no black square, one accessible name), not from the markup. Pixels are read back from the image the browser actually drew.
+// Scenario 3: the tab icon is the new logo, with PNG fallbacks that every page links.
+test('favicon.svg is the new logo with no background and scales (#584)', async () => {
+  const response = await fetch(`${origin}/favicon.svg`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^image\/svg\+xml/);
+  const svg = await response.text();
+  assert(!/id="background"/.test(svg) && !/fill="url\(#back\)"/.test(svg), 'No background path');
+  assert(svg.includes('viewBox="0 0 400 400"'), 'Keeps its viewBox');
+  assert(!/<svg[^>]*\s(width|height)=/.test(svg), 'No fixed width or height');
+  for (const id of ['outer-ring', 'orbits', 'core', 'orbiting-spheres']) assert(svg.includes(`id="${id}"`), `Keeps ${id}`);
+  assert.equal((svg.match(/<use [^>]*href="#bead"/g) ?? []).length, 4, 'Four beads');
+  assert(!svg.includes('—'), 'No em dash in the icon file');
+});
 // Map track (#582): one solid 1px line through the centres of smaller dots. Colours are the tokens in src/styles/tokens.css.
 const trackColours = {
   light: { ink2: 'rgb(75, 80, 88)', ink: 'rgb(17, 19, 22)', signal: 'rgb(36, 56, 240)', paper: 'rgb(242, 242, 239)' },

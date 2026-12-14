@@ -1,5 +1,5 @@
 ---
-// The page kit every stop uses: head, depth dial, the stop's own text and labs, myth trap, next step, where it sits, learn more.
+// The page kit every stop uses: a First steps line (beginner path stops only), head, depth dial, the stop's own text and labs, myth trap, next step, where it sits, learn more.
 import Layout from './Layout.astro';
 import StopHead from '../components/stop/StopHead.astro';
 import Myth from '../components/stop/Myth.astro';
@@ -9,11 +9,13 @@ import WhereItSits from '../components/stop/WhereItSits.astro';
 import LearnMore from '../components/stop/LearnMore.astro';
 import Rail from '../components/stop/Rail.astro';
 import Faq from '../components/site/Faq.astro';
-import type { Stop } from '../lib/curriculum.ts';
+import { href, type Stop } from '../lib/curriculum.ts';
+import { beginnerStep } from '../lib/line-steps.ts';
 import { lessonFaq } from '../lib/faq.ts';
 
 interface Props { stop: Stop; description: string; answer: string; myth: { claim: string; truth: string } }
 const { stop, description, answer, myth } = Astro.props;
+const first = beginnerStep(stop.id);
 const faq = lessonFaq(stop.name, answer, myth);
 const home = new URL('/', Astro.site).href;
 const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
@@ -39,6 +41,12 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
   mainEntity: faq.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
 }]}>
   <div class="wrap">
+    {first && (
+      <p class="first-steps">
+        <span>First steps · Step {first.step} of {first.total}</span>
+        {first.step > 1 && <a href={href(first.start)}>Back to step 1</a>}
+      </p>
+    )}
     <StopHead stop={stop} answer={answer} />
     <div class="lesson">
       <article>
@@ -60,6 +68,9 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
 </Layout>
 
 <style>
+  .first-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); min-height: 2.75rem; padding-top: var(--s4); font-size: .9375rem; color: var(--ink-2) }
+  .first-steps span { font-weight: 600; color: var(--ink) }
+  .first-steps a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-weight: 600 }
   .lesson { padding-bottom: var(--s6) }
   article { min-width: 0 }
   .questions { display: grid; gap: var(--s4); margin-top: var(--s6); max-width: var(--read) }

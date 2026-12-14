@@ -7,6 +7,7 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/measurement.ts';
 import MeasureAgain from '../../components/tools/MeasureAgain.astro';
@@ -53,5 +54,10 @@ To estimate $p = |\beta|^2$, prepare $n$ identical, independent copies and count
 
 <Lab title="Measure, then measure again" intro="Set the amplitude of 1 and run. Check the first results against the Born rule odds, then see if the repeats match the first result." model="Sampled from ideal model">
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "|+⟩". Both results now have a 50% chance.',
+    'Keep "the same qubit twice more" chosen and press "Run 10 times". "Repeats that matched" shows 20 of 20.',
+    'Choose "two fresh copies" and press "Run 10 times". Look at "Repeats that matched". Does every repeat still match?',
+  ]} />
   <MeasureAgain />
 </Lab>

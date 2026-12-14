@@ -2127,6 +2127,25 @@ test('Superposition: only the Four ways lab has steps, not Guess, then run (#591
   assert.equal(await run.getByText('Try this').count(), 0);
 }));
 
+// measurement
+labs591['measurement'] = {
+  tag: 'qce-measure-again', fold: [],
+  labels: { '|+⟩': 'control', 'the same qubit twice more': 'control', 'Run 10 times': 'control', 'Repeats that matched': 'text', 'two fresh copies': 'control' },
+  before: ['slider Amplitude of 1', 'button |0⟩ , amplitude of 1 is 0', 'button |+⟩ , amplitude of 1 is 0.707', 'button |−⟩ , amplitude of 1 is minus 0.707', 'button |1⟩ , amplitude of 1 is 1',
+    'radio the same qubit twice more', 'radio two fresh copies', 'button Run once', 'button Run 10 times', 'button Clear'],
+};
+drive591['measurement'] = async (page, tool) => {
+  await tool.getByRole('button', { name: /^\|\+⟩/ }).press('Enter');
+  assert.equal(await tool.locator('[data-odds]').innerText(), 'Chance of 0: |0.707|² ≈ 50%. Chance of 1: |0.707|² ≈ 50%.');
+  const run = tool.getByRole('button', { name: 'Run 10 times' });
+  await run.press('Enter');
+  assert.equal(await tool.locator('[data-m]').innerText(), '20 of 20', 'The same qubit repeats its result');
+  await tool.getByRole('radio', { name: 'two fresh copies' }).press('Space');
+  await run.press('Enter');
+  assert.match(await tool.locator('[data-m]').innerText(), /^\d+ of 20$/);
+  assert.equal(await tool.locator('[data-em]').innerText(), 'expected about 50%');
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

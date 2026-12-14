@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/probabilistic-bits.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import RandomBit from '../../components/tools/RandomBit.astro';
 
 <Depth level="kid">
@@ -61,5 +62,10 @@ Same odds do not mean same state. Started as $|0\rangle$, a Hadamard gate gives 
 
 <Lab title="Flip a random bit" intro="Set the chance of 1 and flip once to see your vector change when you look, then flip hundreds and watch the counts close in on the dashed lines." model={["Classical demo", "Sampled from ideal model"]}>
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "Flip once". In "Last flip, after you look", one chance is now 1 and the other is 0.',
+    'Press "Flip 100" a few times.',
+    'Look at each pile and its dashed line. How close do they get?',
+  ]} />
   <RandomBit />
 </Lab>

@@ -2067,6 +2067,21 @@ const readyLab = async (page, lab) => {
 
 // What each lab's steps promise, driven by keyboard with every fold closed. Only exact results: a sure chance (0 or 1), an ideal figure, or a count that cannot change.
 
+// probabilistic-bits
+labs591['probabilistic-bits'] = {
+  tag: 'qce-random-bit', fold: ['button Always 0', 'button ¾ zeros', 'button Fair coin', 'button Always 1'], first: /^Always 0/,
+  labels: { 'Flip once': 'control', 'Last flip, after you look': 'text', 'Flip 100': 'control' },
+  before: ['slider Chance of 1', 'button Always 0', 'button ¾ zeros', 'button Fair coin', 'button Always 1', 'button Flip once', 'button Flip 100', 'button Clear'],
+};
+drive591['probabilistic-bits'] = async (page, tool) => {
+  await tool.getByRole('button', { name: 'Flip once' }).press('Enter');
+  assert.deepEqual([await tool.locator('[data-a0]').innerText(), await tool.locator('[data-a1]').innerText()].sort(), ['0', '1'], 'After a look one chance is 1 and the other is 0');
+  const hundred = tool.getByRole('button', { name: 'Flip 100' });
+  await hundred.press('Enter');
+  await hundred.press('Enter');
+  assert.equal(Number(await tool.locator('[data-n0]').innerText()) + Number(await tool.locator('[data-n1]').innerText()), 201, '1 + 100 + 100 flips');
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

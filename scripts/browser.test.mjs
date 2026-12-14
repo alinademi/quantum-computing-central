@@ -16,6 +16,7 @@ import { guess as superpositionGuess } from '../src/lib/sims/superposition.ts';
 import { guess as randomGuess } from '../src/lib/sims/quantum-random.ts';
 import { guess as blochGuess } from '../src/lib/sims/bloch.ts';
 import { guess as phaseGuess } from '../src/lib/sims/phase.ts';
+import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2382,6 +2383,15 @@ const why595 = {
       // The readout speaks a moment after the sliders settle.
       await page.waitForFunction(() => /Hadamard gate, then measure: always 1\./.test(document.querySelector('qce-phase-dials .tool-readout').textContent));
       assert.deepEqual([await tool.locator('[data-z="h"]').innerText(), await tool.locator('[data-o="h"]').innerText()], ['0', '100'], 'The Hadamard batch is all 1');
+    },
+  },
+  'interference': {
+    guess: interferenceGuess, labels: { 'Phase φ on the way through 1': 'control', '180°': 'control' },
+    shows: async (page, tool) => {
+      await tool.getByRole('group', { name: 'Set the phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+      const readout = await tool.locator('.tool-readout').innerText();
+      assert.match(readout, /Result 0: the arrows at 0° and 180° point opposite ways and cancel, to length 0\.00, chance 0%\./);
+      assert.match(readout, /Result 1: both arrows point the same way, at \d+°, and add, to length 1\.00, chance 100%\./);
     },
   },
 };

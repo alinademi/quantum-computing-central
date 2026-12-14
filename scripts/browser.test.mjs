@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 // The Guess of seven First steps sims, for the why test (#595).
 import { guess as bitsGuess } from '../src/lib/sims/probabilistic-bits.ts';
+import { guess as qubitGuess } from '../src/lib/sims/qubit.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2326,6 +2327,17 @@ const why595 = {
       await tool.getByRole('button', { name: 'Flip 100' }).press('Enter');
       assert.match(await tool.locator('.tool-readout').innerText(), /^Flipped 100 more\. 100 flips so far: .* The vector predicts about 75 zeros and 25 ones, give or take 4\.3 each\.$/);
       assert.equal(Number(await tool.locator('[data-n0]').innerText()) + Number(await tool.locator('[data-n1]').innerText()), 100, 'The two piles hold the 100 flips');
+    },
+  },
+  'qubit': {
+    guess: qubitGuess, labels: { 'Half flip': 'control', Odds: 'text' },
+    shows: async (page, tool) => {
+      const half = tool.getByRole('button', { name: 'Half flip', exact: true });
+      const odds = lane => tool.locator(`[data-lane="${lane}"] [data-odds]`).innerText();
+      await half.press('Enter');
+      await half.press('Enter');
+      assert.equal(await odds('qubit'), '0% for 0, 100% for 1');
+      assert.equal(await odds('bit'), '50% for 0, 50% for 1');
     },
   },
 };

@@ -2146,6 +2146,18 @@ drive591['measurement'] = async (page, tool) => {
   assert.equal(await tool.locator('[data-em]').innerText(), 'expected about 50%');
 };
 
+// quantum-random
+labs591['quantum-random'] = {
+  tag: 'qce-quantum-coins', fold: [],
+  labels: { 'Generate 32 more bits': 'control', 'Generate again': 'control' },
+  before: ['button Generate 32 more bits', 'button Generate again', 'slider Exposed LCG seed'],
+};
+drive591['quantum-random'] = async (page, tool) => {
+  await tool.getByRole('button', { name: 'Generate 32 more bits' }).press('Enter');
+  await tool.getByRole('button', { name: 'Generate again' }).press('Enter');
+  assert.match(await tool.locator('.tool-readout').innerText(), /^Generate again, 64 bits\. Weak LCG, seed 42: all 64 bits are the same as last time/);
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

@@ -2158,6 +2158,30 @@ drive591['quantum-random'] = async (page, tool) => {
   assert.match(await tool.locator('.tool-readout').innerText(), /^Generate again, 64 bits\. Weak LCG, seed 42: all 64 bits are the same as last time/);
 };
 
+// bloch
+labs591['bloch'] = {
+  tag: 'qce-bloch-sphere', fold: ['slider Tilt'], first: /^Tilt/,
+  labels: { '|+⟩': 'control', 'Named states': 'text', 'φ, around from |+⟩ toward |+i⟩': 'control', 'θ, down from |0⟩': 'control' },
+  before: ['slider θ, down from |0⟩', 'slider φ, around from |+⟩ toward |+i⟩', 'button |0⟩ : θ 0°, φ 0°', 'button |1⟩ : θ 180°, φ 0°', 'button |+⟩ : θ 90°, φ 0°', 'button |−⟩ : θ 90°, φ 180°',
+    'button |+i⟩ : θ 90°, φ 90°', 'button |−i⟩ : θ 90°, φ 270°', 'slider Turn', 'slider Tilt', 'button Measure 100 new copies'],
+};
+drive591['bloch'] = async (page, tool) => {
+  const readout = () => tool.locator('.tool-readout').innerText();
+  const batch = async () => (await readout()).match(/Of 100 fresh copies, each measured once, [^.]*\./)?.[0];
+  await tool.getByRole('button', { name: /^\|\+⟩ :/ }).press('Enter');
+  assert.match(await readout(), /the state \|\+⟩\./);
+  const first = await batch();
+  assert(first, 'The readout counts the copies');
+  await tool.getByRole('slider', { name: /^φ, around from/ }).press('End');
+  assert.equal(await tool.locator('[data-out="phi"]').innerText(), '359°');
+  assert.equal(await batch(), first, 'Turning φ on the equator moves no dot');
+  const theta = tool.getByRole('slider', { name: /^θ, down from/ });
+  await theta.press('Home');
+  assert.match(await readout(), /all 100 gave 0\./);
+  await theta.press('End');
+  assert.match(await readout(), /all 100 gave 1\./);
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);
@@ -2182,7 +2206,7 @@ for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: p
   for (const label of quoted) {
     let found;
     if (lab.labels[label] === 'control') {
-      const name = new RegExp(`^${rx(label)}(?: ?,|$)`);
+      const name = new RegExp(`^${rx(label)}(?: ?[,:]|$)`);
       for (const role of ['button', 'slider', 'radio']) if (!found || !(await found.count())) found = tool.getByRole(role, { name });
     } else found = tool.getByText(label);
     assert(await found.count() > 0 && await found.first().isVisible(), `"${label}" is visible in the lab`);

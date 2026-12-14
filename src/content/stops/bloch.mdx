@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/bloch.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import BlochSphere from '../../components/tools/BlochSphere.astro';
 
 <Depth level="kid">
@@ -66,5 +67,10 @@ The surface holds pure states only. A mixed state is $\rho = \tfrac12(I + \vec r
 
 <Lab title="Place a state, turn the sphere" intro="Set θ and φ or pick a named state, then drag the sphere to turn it, and see that only θ, the height, changes how often the copies give 0." model={["Ideal probabilities", "Sampled from ideal model"]}>
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "|+⟩" under "Named states". The point goes halfway down the sphere.',
+    'Move "φ, around from |+⟩ toward |+i⟩". The point goes around the sphere, but the dots below it stay the same.',
+    'Move "θ, down from |0⟩". What happens to the dots?',
+  ]} />
   <BlochSphere />
 </Lab>

@@ -13,6 +13,7 @@ import axe from 'axe-core';
 import { guess as bitsGuess } from '../src/lib/sims/probabilistic-bits.ts';
 import { guess as qubitGuess } from '../src/lib/sims/qubit.ts';
 import { guess as superpositionGuess } from '../src/lib/sims/superposition.ts';
+import { guess as randomGuess } from '../src/lib/sims/quantum-random.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2350,6 +2351,14 @@ const why595 = {
       assert.equal(await tool.locator('output').innerText(), '90°');
       assert.equal(await tool.locator('[data-words]').innerText(), '50% chance of 0, 50% chance of 1.');
       assert.equal(await tool.locator('[data-ket]').innerText(), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+    },
+  },
+  'quantum-random': {
+    guess: randomGuess, labels: { 'Generate again': 'control', 'Exposed LCG seed': 'control' },
+    shows: async (page, tool) => {
+      assert.equal(await tool.getByRole('slider', { name: 'Exposed LCG seed' }).inputValue(), '42', 'The seed starts at 42');
+      await tool.getByRole('button', { name: 'Generate again' }).press('Enter');
+      assert.match(await tool.locator('.tool-readout').innerText(), /^Generate again, 32 bits\. Weak LCG, seed 42: all 32 bits are the same as last time, because the seed fixes them\. Browser crypto: \d+ of 32 match last time\./);
     },
   },
 };

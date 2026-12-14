@@ -66,4 +66,4 @@ export const slot = (k: number, cols: number, pitch: number): [number, number] =
 export const fillHeight = (count: number, cols: number, pitch: number): number => (count / cols) * pitch;
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "If the chance of 1 is 25%, what is the expected count of 1s in 100 independent flips?", choices: ["25", "50", "75"], answer: Math.round(expected(fromPercent(25),100)[1])===25 ? 0 : 1, why: "The expected count is 100 times 0.25, not a guarantee."});
+export const guess = makeGuess({question: "If the chance of 1 is 25%, what is the expected count of 1s in 100 independent flips?", choices: ["25", "50", "75"], answer: Math.round(expected(fromPercent(25),100)[1])===25 ? 0 : 1, why: 'With "Chance of 1" at 25%, press "Flip 100". The dashed line in the "Gave 1" pile marks the expected count, 100 times 0.25 = 25; your count is random, so it lands near the line but is not promised to touch it.'});

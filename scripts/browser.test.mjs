@@ -9,6 +9,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { before, after, test } from 'node:test';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
+// The Guess of seven First steps sims, for the why test (#595).
+import { guess as bitsGuess } from '../src/lib/sims/probabilistic-bits.ts';
+import { guess as qubitGuess } from '../src/lib/sims/qubit.ts';
+import { guess as superpositionGuess } from '../src/lib/sims/superposition.ts';
+import { guess as randomGuess } from '../src/lib/sims/quantum-random.ts';
+import { guess as blochGuess } from '../src/lib/sims/bloch.ts';
+import { guess as phaseGuess } from '../src/lib/sims/phase.ts';
+import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2311,6 +2319,108 @@ test('a stop not in the beginner labs has no Try this and no fold (#591)', { tim
   assert.equal(await tryList(page).count(), 0);
   assert.equal(await page.locator('summary', { hasText: 'More controls' }).count(), 0);
   assert.equal(await page.locator('.try').count(), 0);
+}));
+
+// Guess why names the lab setting that shows the answer (#595), on the seven First steps stops that named none.
+// `guess` is the sim's own Guess. `labels` are the quoted names in its why: 'control' is a visible button, slider or radio of the tool, 'text' is visible text in it.
+// `shows` does what the why says with every fold closed and checks the answer on the page. Only exact results: no sampled count is asserted.
+const why595 = {
+  'probabilistic-bits': {
+    guess: bitsGuess, labels: { 'Chance of 1': 'control', 'Flip 100': 'control', 'Gave 1': 'text' },
+    shows: async (page, tool) => {
+      assert.equal(await tool.locator('output').innerText(), '25%', 'The chance of 1 starts at 25%');
+      await tool.getByRole('button', { name: 'Flip 100' }).press('Enter');
+      assert.match(await tool.locator('.tool-readout').innerText(), /^Flipped 100 more\. 100 flips so far: .* The vector predicts about 75 zeros and 25 ones, give or take 4\.3 each\.$/);
+      assert.equal(Number(await tool.locator('[data-n0]').innerText()) + Number(await tool.locator('[data-n1]').innerText()), 100, 'The two piles hold the 100 flips');
+    },
+  },
+  'qubit': {
+    guess: qubitGuess, labels: { 'Half flip': 'control', Odds: 'text' },
+    shows: async (page, tool) => {
+      const half = tool.getByRole('button', { name: 'Half flip', exact: true });
+      const odds = lane => tool.locator(`[data-lane="${lane}"] [data-odds]`).innerText();
+      await half.press('Enter');
+      await half.press('Enter');
+      assert.equal(await odds('qubit'), '0% for 0, 100% for 1');
+      assert.equal(await odds('bit'), '50% for 0, 50% for 1');
+    },
+  },
+  'superposition': {
+    guess: superpositionGuess, labels: { 'Rotate the qubit': 'control', Words: 'text', Ket: 'text' },
+    shows: async (page, tool) => {
+      const slider = tool.getByRole('slider', { name: 'Rotate the qubit' });
+      await slider.press('Home');
+      for (let i = 0; i < 90; i++) await page.keyboard.press('ArrowRight');
+      assert.equal(await tool.locator('output').innerText(), '90°');
+      assert.equal(await tool.locator('[data-words]').innerText(), '50% chance of 0, 50% chance of 1.');
+      assert.equal(await tool.locator('[data-ket]').innerText(), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+    },
+  },
+  'quantum-random': {
+    guess: randomGuess, labels: { 'Generate again': 'control', 'Exposed LCG seed': 'control' },
+    shows: async (page, tool) => {
+      assert.equal(await tool.getByRole('slider', { name: 'Exposed LCG seed' }).inputValue(), '42', 'The seed starts at 42');
+      await tool.getByRole('button', { name: 'Generate again' }).press('Enter');
+      assert.match(await tool.locator('.tool-readout').innerText(), /^Generate again, 32 bits\. Weak LCG, seed 42: all 32 bits are the same as last time, because the seed fixes them\. Browser crypto: \d+ of 32 match last time\./);
+    },
+  },
+  'bloch': {
+    guess: blochGuess, labels: { '|+⟩': 'control', 'Named states': 'text', 'φ, around from |+⟩ toward |+i⟩': 'control' },
+    shows: async (page, tool) => {
+      const readout = () => tool.locator('.tool-readout').innerText();
+      const equator = /on the equator[^.]*\. Its height is z = 0\.00, so the odds are 50% for 0 and 50% for 1\./;
+      await tool.getByRole('group', { name: 'Named states' }).getByRole('button', { name: /^\|\+⟩ :/ }).press('Enter');
+      assert.match(await readout(), equator);
+      await tool.getByRole('slider', { name: /^φ, around from/ }).press('End');
+      assert.equal(await tool.locator('[data-out="phi"]').innerText(), '359°');
+      assert.match(await readout(), equator, 'Turning φ leaves the odds at 50%');
+    },
+  },
+  'phase': {
+    guess: phaseGuess, labels: { 'Relative phase: turn only the amplitude of 1': 'control', '180°': 'control', 'Hadamard gate, then measure': 'text' },
+    shows: async (page, tool) => {
+      await tool.getByRole('group', { name: 'Set the relative phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+      // The readout speaks a moment after the sliders settle.
+      await page.waitForFunction(() => /Hadamard gate, then measure: always 1\./.test(document.querySelector('qce-phase-dials .tool-readout').textContent));
+      assert.deepEqual([await tool.locator('[data-z="h"]').innerText(), await tool.locator('[data-o="h"]').innerText()], ['0', '100'], 'The Hadamard batch is all 1');
+    },
+  },
+  'interference': {
+    guess: interferenceGuess, labels: { 'Phase φ on the way through 1': 'control', '180°': 'control' },
+    shows: async (page, tool) => {
+      await tool.getByRole('group', { name: 'Set the phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+      const readout = await tool.locator('.tool-readout').innerText();
+      assert.match(readout, /Result 0: the arrows at 0° and 180° point opposite ways and cancel, to length 0\.00, chance 0%\./);
+      assert.match(readout, /Result 1: both arrows point the same way, at \d+°, and add, to length 1\.00, chance 100%\./);
+    },
+  },
+};
+
+// A quoted name of a why: a visible control by its accessible name, or visible text that starts with it.
+const named595 = async (tool, label, kind) => {
+  if (kind !== 'control') return tool.getByText(new RegExp(`^${rx(label)}`)).first().isVisible();
+  const name = new RegExp(`^${rx(label)}(?: ?[,:]|$)`);
+  for (const role of ['button', 'slider', 'radio']) {
+    const found = tool.getByRole(role, { name });
+    if (await found.count()) return found.first().isVisible();
+  }
+  return false;
+};
+
+for (const width of widths) for (const [id, w] of Object.entries(why595)) test(`${width}px /learn/${id}/ Guess why: the sim's text is shown, its quoted names are on the page, and doing it shows the answer (#595)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const why = w.guess.why;
+  assert.doesNotMatch(why, /[—–]/, 'No dashes');
+  assert(why.split(/(?<=[.!?])\s+/).length <= 2, 'One or two sentences');
+  const quoted = [...new Set((why.match(/"[^"]+"/g) ?? []).map(q => q.slice(1, -1)))];
+  assert.deepEqual(quoted.sort(), Object.keys(w.labels).sort(), 'The quoted names are the ones this test expects');
+  const guess = page.locator('qce-guess');
+  assert.equal(await guess.count(), 1, 'One Guess');
+  await guess.locator('summary').click();
+  assert.equal(await guess.locator('details p').last().innerText(), why, 'The Guess shows the why of the sim');
+  const tool = await readyLab(page, labs591[id]);
+  for (const [label, kind] of Object.entries(w.labels)) assert(await named595(tool, label, kind), `"${label}" is visible in the lab`);
+  await w.shows(page, tool);
+  await checkLayout(page);
 }));
 
 // SEO tags and structured data over dist/ (#566): importing registers its tests in this run.

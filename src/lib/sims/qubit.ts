@@ -88,4 +88,4 @@ export function describe(steps: Step[], bit1: number, qubit1: number, shots: num
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "On the ideal qubit, what do two half flips from 0 give, with no measurement between?", choices: ["Always 0", "Always 1", "50/50"], answer: qubitOdds(["half","half"])[1]>0.99 ? 1 : 2, why: "The square of the half flip is NOT."});
+export const guess = makeGuess({question: "On the ideal qubit, what do two half flips from 0 give, with no measurement between?", choices: ["Always 0", "Always 1", "50/50"], answer: qubitOdds(["half","half"])[1]>0.99 ? 1 : 2, why: 'Press "Half flip" twice. The Qubit "Odds" read 0% for 0 and 100% for 1, because two half flips make one full flip, while the Bit "Odds" stay 50% for 0 and 50% for 1.'});

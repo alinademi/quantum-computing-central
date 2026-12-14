@@ -157,4 +157,4 @@ export function pileGrid(w: number, h: number, n: number): { cols: number; rows:
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "With phase 180° in this coherent circuit, which result is certain?", choices: ["0", "1", "Neither"], answer: chances(180)[1]>0.99 ? 1 : 2, why: "The two paths to 0 cancel."});
+export const guess = makeGuess({question: "With phase 180° in this coherent circuit, which result is certain?", choices: ["0", "1", "Neither"], answer: chances(180)[1]>0.99 ? 1 : 2, why: 'Press "180°" under "Phase φ on the way through 1": the readout shows the two arrows for Result 0 cancel, so its chance is 0% and Result 1 is certain.'});

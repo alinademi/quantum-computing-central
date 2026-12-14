@@ -1,5 +1,6 @@
 ---
 import { stableId } from '../../lib/uid.ts';
+import MoreControls from '../stop/MoreControls.astro';
 // One qubit, started as 0 and turned by RY, shown as words, ket, vector and circuit, plus 100 Born-rule measurements on fresh copies.
 import { DOTS, rotated, probZero, words, ket, amp } from '../../lib/sims/superposition.ts';
 const uid = stableId('fw-', Astro.url.pathname);
@@ -14,11 +15,13 @@ const presets = [['|0⟩', 0], ['|+⟩', 90], ['|1⟩', 180]] as const;
     </div>
     <p class="hint" id={`${uid}-hint`}>This is the gate angle. The vector turns half as far.</p>
     <input id={`${uid}-ry`} aria-describedby={`${uid}-hint`} type="range" min="0" max="180" step="1" value="90" aria-valuetext={`90 degrees. ${words(p0)}`} />
-    <div class="tool-controls" role="group" aria-label="Preset states">
-      {presets.map(([name, deg]) => (
-        <button type="button" data-deg={deg} aria-pressed={deg === 90 ? 'true' : 'false'}>{name}<span class="visually-hidden">, {deg} degrees</span></button>
-      ))}
-    </div>
+    <MoreControls>
+      <div class="tool-controls" role="group" aria-label="Preset states">
+        {presets.map(([name, deg]) => (
+          <button type="button" data-deg={deg} aria-pressed={deg === 90 ? 'true' : 'false'}>{name}<span class="visually-hidden">, {deg} degrees</span></button>
+        ))}
+      </div>
+    </MoreControls>
   </div>
 
   <dl class="views">

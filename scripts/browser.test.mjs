@@ -2046,5 +2046,258 @@ test('SEO: every JSON-LD block is valid JSON with a type', () => {
   }
 });
 
+// Beginner labs (#591): a "Try this" list on 8 labs, and a closed "More controls" fold on 3 of them.
+// `before` is each tool's control list (role and name, in page order) at a8124481, main before #591, read from the accessibility tree.
+// `fold` lists the controls that moved into the fold; `first` is the first of them. `labels` are the quoted names in the steps:
+// 'control' must be a visible button, slider or radio of the tool, 'text' must be visible text in it.
+const labs591 = {}, drive591 = {};
+const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const tryList = page => page.getByRole('list', { name: 'Try this' });
+// Role and name of every control the tool shows, in page order. A closed fold hides its controls from the accessibility tree.
+const controlList = async tool => (await tool.ariaSnapshot()).split('\n')
+  .map(line => line.match(/^\s*- '?(button|slider|radio|checkbox|link|combobox|textbox|switch|spinbutton) "([^"]*)"/))
+  .filter(m => m && m[2] !== 'More controls').map(m => `${m[1]} ${m[2]}`);
+const foldOf = tool => tool.locator('details', { has: tool.page().locator('summary', { hasText: 'More controls' }) });
+const readyLab = async (page, lab) => {
+  const tool = page.locator(lab.tag);
+  await page.waitForFunction(tag => customElements.get(tag), lab.tag);
+  await tool.scrollIntoViewIfNeeded();
+  return tool;
+};
+
+// What each lab's steps promise, driven by keyboard with every fold closed. Only exact results: a sure chance (0 or 1), an ideal figure, or a count that cannot change.
+
+// probabilistic-bits
+labs591['probabilistic-bits'] = {
+  tag: 'qce-random-bit', fold: ['button Always 0', 'button ¾ zeros', 'button Fair coin', 'button Always 1'], first: /^Always 0/,
+  labels: { 'Flip once': 'control', 'Last flip, after you look': 'text', 'Flip 100': 'control' },
+  before: ['slider Chance of 1', 'button Always 0', 'button ¾ zeros', 'button Fair coin', 'button Always 1', 'button Flip once', 'button Flip 100', 'button Clear'],
+};
+drive591['probabilistic-bits'] = async (page, tool) => {
+  await tool.getByRole('button', { name: 'Flip once' }).press('Enter');
+  assert.deepEqual([await tool.locator('[data-a0]').innerText(), await tool.locator('[data-a1]').innerText()].sort(), ['0', '1'], 'After a look one chance is 1 and the other is 0');
+  const hundred = tool.getByRole('button', { name: 'Flip 100' });
+  await hundred.press('Enter');
+  await hundred.press('Enter');
+  assert.equal(Number(await tool.locator('[data-n0]').innerText()) + Number(await tool.locator('[data-n1]').innerText()), 201, '1 + 100 + 100 flips');
+};
+
+// qubit
+labs591['qubit'] = {
+  tag: 'qce-qubit-vs-bit', fold: [],
+  labels: { 'Half flip': 'control', Odds: 'text' },
+  before: ['button Half flip', 'button Flip', 'button Read 100 new copies', 'button Start over'],
+};
+drive591['qubit'] = async (page, tool) => {
+  const half = tool.getByRole('button', { name: 'Half flip', exact: true });
+  const odds = lane => tool.locator(`[data-lane="${lane}"] [data-odds]`).innerText();
+  await half.press('Enter');
+  assert.equal(await odds('bit'), '50% for 0, 50% for 1');
+  assert.equal(await odds('qubit'), '50% for 0, 50% for 1');
+  await half.press('Enter');
+  assert.equal(await odds('bit'), '50% for 0, 50% for 1', 'Two coin tosses are still a coin');
+  assert.match(await tool.locator('.tool-readout').innerText(), /Qubit: all 100 read 1, odds of 1 are 100%\./, 'Two half flips make a full flip');
+  assert.deepEqual(await tool.locator('[data-lane="qubit"] [data-n]').allInnerTexts(), ['0', '100']);
+};
+
+// superposition
+labs591['superposition'] = {
+  tag: 'qce-four-ways', fold: ['button |0⟩ , 0 degrees', 'button |+⟩ , 90 degrees', 'button |1⟩ , 180 degrees'], first: /^\|0⟩/,
+  labels: { 'Rotate the qubit': 'control', Words: 'text', Ket: 'text', Vector: 'text', Circuit: 'text' },
+  before: ['slider Rotate the qubit', 'button |0⟩ , 0 degrees', 'button |+⟩ , 90 degrees', 'button |1⟩ , 180 degrees'],
+};
+drive591['superposition'] = async (page, tool) => {
+  const slider = tool.getByRole('slider', { name: 'Rotate the qubit' });
+  const say = async () => [await tool.locator('[data-words]').innerText(), await tool.locator('[data-z]').innerText(), await tool.locator('[data-o]').innerText(), await tool.locator('output').innerText()];
+  await slider.press('End');
+  assert.deepEqual(await say(), ['Always 1.', '0', '100', '180°']);
+  await slider.press('Home');
+  assert.deepEqual(await say(), ['Always 0.', '100', '0', '0°']);
+  for (let i = 0; i < 90; i++) await page.keyboard.press('ArrowRight');
+  const middle = await say();
+  assert.deepEqual([middle[0], middle[3]], ['50% chance of 0, 50% chance of 1.', '90°']);
+  assert.equal(await tool.locator('[data-ket]').innerText(), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+  assert.deepEqual([await tool.locator('[data-a]').innerText(), await tool.locator('[data-b]').innerText()], ['0.71', '0.71'], 'The Vector view agrees');
+  assert.equal(await tool.locator('[data-gate]').textContent(), 'RY 90°');
+};
+
+test('Superposition: only the Four ways lab has steps, not Guess, then run (#591)', { timeout: 180_000 }, () => visit(390, '/learn/superposition/', async page => {
+  assert.equal(await tryList(page).count(), 1);
+  const run = page.locator('section.lab', { has: page.locator('qce-guess-run') });
+  assert.equal(await run.count(), 1);
+  assert.equal(await run.getByText('Try this').count(), 0);
+}));
+
+// measurement
+labs591['measurement'] = {
+  tag: 'qce-measure-again', fold: [],
+  labels: { '|+⟩': 'control', 'the same qubit twice more': 'control', 'Run 10 times': 'control', 'Repeats that matched': 'text', 'two fresh copies': 'control' },
+  before: ['slider Amplitude of 1', 'button |0⟩ , amplitude of 1 is 0', 'button |+⟩ , amplitude of 1 is 0.707', 'button |−⟩ , amplitude of 1 is minus 0.707', 'button |1⟩ , amplitude of 1 is 1',
+    'radio the same qubit twice more', 'radio two fresh copies', 'button Run once', 'button Run 10 times', 'button Clear'],
+};
+drive591['measurement'] = async (page, tool) => {
+  await tool.getByRole('button', { name: /^\|\+⟩/ }).press('Enter');
+  assert.equal(await tool.locator('[data-odds]').innerText(), 'Chance of 0: |0.707|² ≈ 50%. Chance of 1: |0.707|² ≈ 50%.');
+  const run = tool.getByRole('button', { name: 'Run 10 times' });
+  await run.press('Enter');
+  assert.equal(await tool.locator('[data-m]').innerText(), '20 of 20', 'The same qubit repeats its result');
+  await tool.getByRole('radio', { name: 'two fresh copies' }).press('Space');
+  await run.press('Enter');
+  assert.match(await tool.locator('[data-m]').innerText(), /^\d+ of 20$/);
+  assert.equal(await tool.locator('[data-em]').innerText(), 'expected about 50%');
+};
+
+// quantum-random
+labs591['quantum-random'] = {
+  tag: 'qce-quantum-coins', fold: [],
+  labels: { 'Generate 32 more bits': 'control', 'Generate again': 'control' },
+  before: ['button Generate 32 more bits', 'button Generate again', 'slider Exposed LCG seed'],
+};
+drive591['quantum-random'] = async (page, tool) => {
+  await tool.getByRole('button', { name: 'Generate 32 more bits' }).press('Enter');
+  await tool.getByRole('button', { name: 'Generate again' }).press('Enter');
+  assert.match(await tool.locator('.tool-readout').innerText(), /^Generate again, 64 bits\. Weak LCG, seed 42: all 64 bits are the same as last time/);
+};
+
+// bloch
+labs591['bloch'] = {
+  tag: 'qce-bloch-sphere', fold: ['slider Tilt'], first: /^Tilt/,
+  labels: { '|+⟩': 'control', 'Named states': 'text', 'φ, around from |+⟩ toward |+i⟩': 'control', 'θ, down from |0⟩': 'control' },
+  before: ['slider θ, down from |0⟩', 'slider φ, around from |+⟩ toward |+i⟩', 'button |0⟩ : θ 0°, φ 0°', 'button |1⟩ : θ 180°, φ 0°', 'button |+⟩ : θ 90°, φ 0°', 'button |−⟩ : θ 90°, φ 180°',
+    'button |+i⟩ : θ 90°, φ 90°', 'button |−i⟩ : θ 90°, φ 270°', 'slider Turn', 'slider Tilt', 'button Measure 100 new copies'],
+};
+drive591['bloch'] = async (page, tool) => {
+  const readout = () => tool.locator('.tool-readout').innerText();
+  const batch = async () => (await readout()).match(/Of 100 fresh copies, each measured once, [^.]*\./)?.[0];
+  await tool.getByRole('button', { name: /^\|\+⟩ :/ }).press('Enter');
+  assert.match(await readout(), /the state \|\+⟩\./);
+  const first = await batch();
+  assert(first, 'The readout counts the copies');
+  await tool.getByRole('slider', { name: /^φ, around from/ }).press('End');
+  assert.equal(await tool.locator('[data-out="phi"]').innerText(), '359°');
+  assert.equal(await batch(), first, 'Turning φ on the equator moves no dot');
+  const theta = tool.getByRole('slider', { name: /^θ, down from/ });
+  await theta.press('Home');
+  assert.match(await readout(), /all 100 gave 0\./);
+  await theta.press('End');
+  assert.match(await readout(), /all 100 gave 1\./);
+};
+
+// phase
+labs591['phase'] = {
+  tag: 'qce-phase-dials', fold: [],
+  labels: { 'Global phase: turn both amplitudes': 'control', '180°': 'control', 'Relative phase: turn only the amplitude of 1': 'control', 'Measure now': 'text', 'Hadamard gate, then measure': 'text' },
+  before: ['slider Global phase: turn both amplitudes', 'button 0°', 'button 90°', 'button 180°', 'button 270°', 'slider Relative phase: turn only the amplitude of 1', 'button 0°', 'button 90°', 'button 180°', 'button 270°', 'button New batch of shots'],
+};
+drive591['phase'] = async (page, tool) => {
+  const n = async (key, kind) => tool.locator(`[data-${kind}="${key}"]`).innerText();
+  const piles = async () => [await n('now', 'z'), await n('h', 'z'), await n('h', 'o')];
+  const [now0, h0, h1] = await piles();
+  assert.deepEqual([h0, h1], ['100', '0'], 'Relative phase 0: a Hadamard gate then reads 0 every time');
+  await tool.getByRole('group', { name: 'Set the global phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+  assert.deepEqual(await piles(), [now0, h0, h1], 'A global phase moves no dot');
+  await tool.getByRole('group', { name: 'Set the relative phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+  assert.deepEqual(await piles(), [now0, '0', '100'], 'Relative phase 180° flips only the Hadamard batch');
+};
+
+// interference
+labs591['interference'] = {
+  tag: 'qce-two-ways', fold: [],
+  labels: { '90°': 'control', '180°': 'control' },
+  before: ['slider Phase φ on the way through 1', 'button 0°', 'button 90°', 'button 180°', 'button Run 200 new shots'],
+};
+drive591['interference'] = async (page, tool) => {
+  const chances = () => tool.locator('[data-p]').allInnerTexts();
+  const shots = () => tool.locator('[data-n]').allInnerTexts();
+  await tool.getByRole('button', { name: '90°', exact: true }).press('Enter');
+  assert.deepEqual(await chances(), ['50%', '50%']);
+  await tool.getByRole('button', { name: '180°', exact: true }).press('Enter');
+  assert.deepEqual(await chances(), ['0%', '100%']);
+  await page.waitForFunction(() => [...document.querySelectorAll('qce-two-ways [data-n]')].reduce((t, e) => t + Number(e.textContent), 0) === 200);
+  assert.deepEqual(await shots(), ['0', '200']);
+};
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(labs591)) test(`${width}px ${colorScheme} /learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const tool = await readyLab(page, lab);
+  const list = tryList(page);
+  assert.equal(await list.count(), 1, 'One Try this list');
+  const steps = await list.locator('li').allInnerTexts();
+  assert(steps.length >= 2 && steps.length <= 3, `2 or 3 steps, got ${steps.length}`);
+  // After the Guess, before the tool, in the same lab; a label, not a heading.
+  const placed = await list.evaluate((ol, tag) => {
+    const lab = ol.closest('section.lab'), after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return [lab?.contains(document.querySelector(tag)), after(lab.querySelector('qce-guess'), ol), after(ol, document.querySelector(tag)), ol.parentElement.querySelectorAll('h1,h2,h3,h4,h5,h6').length, ol.parentElement.firstElementChild.textContent];
+  }, lab.tag);
+  assert.deepEqual(placed, [true, true, true, 0, 'Try this']);
+  // Plain, short words for Kid level: no dashes, and shots are never called measured or sampled in a step.
+  for (const step of steps) {
+    assert.doesNotMatch(step, /[—–]/, step);
+    assert.doesNotMatch(step, /\b(measured|observed|sampled)\b/i, step);
+    assert(step.length <= 130, `Short step: ${step}`);
+  }
+  // Every quoted name is a visible control or visible text of this tool.
+  const quoted = [...new Set(steps.join(' ').match(/"[^"]+"/g).map(q => q.slice(1, -1)))];
+  assert.deepEqual(quoted.sort(), Object.keys(lab.labels).sort(), 'The quoted names are the ones this test expects');
+  for (const label of quoted) {
+    let found;
+    if (lab.labels[label] === 'control') {
+      const name = new RegExp(`^${rx(label)}(?: ?[,:]|$)`);
+      for (const role of ['button', 'slider', 'radio']) if (!found || !(await found.count())) found = tool.getByRole(role, { name });
+    } else found = tool.getByText(label);
+    assert(await found.count() > 0 && await found.first().isVisible(), `"${label}" is visible in the lab`);
+  }
+  await drive591[id](page, tool);
+  await checkLayout(page);
+}, { colorScheme }));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(labs591)) test(`${width}px ${colorScheme} /learn/${id}/ controls: same list with the fold open, axe and no overflow (#591)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const tool = await readyLab(page, lab);
+  const folds = foldOf(tool);
+  assert.equal(await folds.count(), lab.fold.length ? 1 : 0, 'A fold only where the issue says');
+  assert.deepEqual(await controlList(tool), lab.before.filter(c => !lab.fold.includes(c)), 'Closed: every control but the folded ones');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} ${id} fold closed`);
+  if (lab.fold.length) {
+    assert.equal(await folds.evaluate(el => el.open), false, 'Closed by default');
+    await folds.locator('summary').click();
+    assert.equal(await folds.evaluate(el => el.open), true);
+  }
+  assert.deepEqual(await controlList(tool), lab.before, 'Open: the same role and name list as before #591');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} ${id} fold open`);
+}, { colorScheme }));
+
+for (const [id, lab] of Object.entries(labs591)) if (lab.fold.length) test(`/learn/${id}/ More controls: out of the Tab order until opened, 24px summary, visible focus, no motion (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
+  const tool = await readyLab(page, lab);
+  const fold = foldOf(tool), summary = fold.locator('summary');
+  assert.equal(await summary.innerText(), 'More controls');
+  const box = await summary.boundingBox();
+  assert(box.height >= 24 && box.width >= 24, `Summary is at least 24px: ${box.width} x ${box.height}`);
+  const inFold = () => page.evaluate(() => !!document.activeElement.closest('details'));
+  const name = () => page.evaluate(() => { const el = document.activeElement; return el.labels?.[0]?.textContent ?? el.textContent; });
+  await page.keyboard.press('Tab'); // keyboard use first, so :focus-visible applies
+  await summary.focus();
+  const style = await summary.evaluate(el => ({ visible: el.matches(':focus-visible'), outline: getComputedStyle(el).outlineStyle, width: parseFloat(getComputedStyle(el).outlineWidth), transition: getComputedStyle(el).transitionDuration, animation: getComputedStyle(el).animationName }));
+  assert(style.visible && style.outline !== 'none' && style.width > 0, 'Summary has a visible keyboard focus');
+  assert.deepEqual([style.transition, style.animation], ['0s', 'none'], 'No motion in the fold');
+  await page.keyboard.press('Tab');
+  assert.equal(await inFold(), false, 'Closed: Tab skips the folded controls');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await fold.evaluate(el => el.open), true, 'Enter opens it');
+  await page.keyboard.press('Tab');
+  assert(await inFold(), 'Open: Tab reaches the folded controls');
+  assert.match(await name(), lab.first);
+  await summary.focus();
+  await page.keyboard.press('Space');
+  assert.equal(await fold.evaluate(el => el.open), false, 'Space closes it');
+}));
+
+test('a stop not in the beginner labs has no Try this and no fold (#591)', { timeout: 180_000 }, () => visit(390, '/learn/bases/', async page => {
+  assert.equal(await tryList(page).count(), 0);
+  assert.equal(await page.locator('summary', { hasText: 'More controls' }).count(), 0);
+  assert.equal(await page.locator('.try').count(), 0);
+}));
+
 // SEO tags and structured data over dist/ (#566): importing registers its tests in this run.
 import './seo.test.mjs';

@@ -1,0 +1,19 @@
+---
+// "Try this": 2 or 3 short steps for a lab, set after its Guess. A step names a control by its visible label, in quotes. Not a heading, so the page outline stays as it was.
+import { stableId } from '../../lib/uid.ts';
+interface Props { steps: string[] }
+const { steps } = Astro.props;
+if (steps.length < 2 || steps.length > 3) throw new Error('TrySteps needs 2 or 3 steps');
+const id = stableId('try-', Astro.url.pathname);
+---
+<div class="try">
+  <p class="label" id={id}>Try this</p>
+  <ol aria-labelledby={id}>{steps.map((s) => <li>{s}</li>)}</ol>
+</div>
+
+<style>
+  .try { display: grid; gap: var(--s2); min-width: 0; padding-left: var(--s3); border-left: 3px solid var(--signal) }
+  ol { display: grid; gap: var(--s2); padding-left: 1.5rem; list-style: decimal; max-width: 52ch }
+  li { padding-left: .25rem; font-size: 1.0625rem; overflow-wrap: anywhere }
+  li::marker { font-weight: 600; font-family: var(--mono) }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { stableId } from '../../lib/uid.ts';
+import MoreControls from '../stop/MoreControls.astro';
 // One qubit state set by two angles, drawn as the point its amplitudes give on the Bloch sphere, plus 100 Born-rule measurements on fresh copies.
 import { NAMED, COPIES, ket, vecText, pointOf, describe, odds, percents } from '../../lib/sims/bloch.ts';
 const uid = stableId('bs-', Astro.url.pathname);
@@ -45,10 +46,12 @@ const [p0] = percents(odds(T0, P0)[0]);
           <div class="row"><label for={`${uid}-y`}>Turn</label><output for={`${uid}-y`} data-out="yaw">{YAW}°</output></div>
           <input id={`${uid}-y`} name="yaw" type="range" min="0" max="359" step="1" value={YAW} />
         </div>
-        <div class="slider">
-          <div class="row"><label for={`${uid}-l`}>Tilt</label><output for={`${uid}-l`} data-out="tilt">{TILT}°</output></div>
-          <input id={`${uid}-l`} name="tilt" type="range" min="-90" max="90" step="1" value={TILT} />
-        </div>
+        <MoreControls>
+          <div class="slider">
+            <div class="row"><label for={`${uid}-l`}>Tilt</label><output for={`${uid}-l`} data-out="tilt">{TILT}°</output></div>
+            <input id={`${uid}-l`} name="tilt" type="range" min="-90" max="90" step="1" value={TILT} />
+          </div>
+        </MoreControls>
       </fieldset>
 
       <button type="button" class="btn btn-sm btn-line again">Measure {COPIES} new copies</button>

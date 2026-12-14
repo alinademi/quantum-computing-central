@@ -7,7 +7,7 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
   <Brand />
   <nav aria-label="Main">
     <div class="links">{nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
-    <a class="btn btn-sm" href="/learn/probabilistic-bits/">Start learning</a>
+    <a class="btn btn-sm" href="/learn/probabilistic-bits/" data-start>Start learning</a>
     <!-- Narrow: the links wait in a native disclosure, so it opens and closes with no script. The script only adds Escape, outside taps and the rest. -->
     <details class="menu">
       <summary>Menu</summary>
@@ -51,6 +51,11 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { close(); button.focus(); } });
     addEventListener('pageshow', (e) => { if (e.persisted) close(); }); // Back must not bring a page back with its menu open
   }
+
+  // Every [data-start] link (this header's and the home hero's) opens the Kid level when no level is stored (#590). The key is the level switch's own (DepthDial.astro).
+  // auxclick: a middle or right click may open the lesson in a new tab, and then click never fires.
+  const startKid = () => { try { if (localStorage.getItem('qce-depth') === null) localStorage.setItem('qce-depth', 'kid'); } catch {} };
+  document.querySelectorAll('[data-start]').forEach((a) => ['click', 'auxclick'].forEach((type) => a.addEventListener(type, startKid)));
 </script>
 
 <style>

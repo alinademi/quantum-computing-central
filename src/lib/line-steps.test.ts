@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lineSteps, nextBlock } from './line-steps.ts';
+import { lineSteps, nextBlock, beginnerStep } from './line-steps.ts';
 
 test('Given Bits and coins, when I ask for its steps, then it is step 1 of 11 on First steps and Qubit is next', () => {
   assert.deepEqual(lineSteps('probabilistic-bits'), [{ lineIndex: 3, name: 'First steps', step: 1, total: 11, next: 'qubit' }]);
@@ -129,4 +129,20 @@ test('Given every stop on a line, when I build its block, then there is exactly 
     assert.equal(b.done.length, entries.length - goesOn.length, id);
     if (b.main) assert.equal(b.main.name, goesOn[0].name, `${id}: the main button is on the first line that goes on`);
   }
+});
+
+// The beginner path (#590) is the First steps row of the Lines table, read again here from the raw file.
+const first = rows.find((r) => r.name === 'First steps')!;
+
+test('Given each stop on the First steps row, when I ask for its beginner step, then I get its place, the length and the first stop', () => {
+  assert.equal(first.ids.length, 11);
+  first.ids.forEach((id, k) => {
+    assert.deepEqual(beginnerStep(id), { step: k + 1, total: 11, start: first.ids[0], next: first.ids[k + 1] ?? null }, id);
+  });
+});
+
+test('Given a stop that is not on First steps, when I ask for its beginner step, then I get null', () => {
+  assert.equal(beginnerStep('grover'), null);
+  assert.equal(beginnerStep('universal'), null);
+  assert.equal(beginnerStep('not-a-stop'), null);
 });

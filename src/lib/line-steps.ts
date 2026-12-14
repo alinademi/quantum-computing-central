@@ -10,6 +10,12 @@ export const lineSteps = (id: string): LineStep[] =>
     return k < 0 ? [] : [{ lineIndex, name: l.name, step: k + 1, total: l.stops.length, next: l.stops[k + 1] ?? null }];
   });
 
+/** The beginner path (#590) is the First steps line. A stop's place on it and the first stop of the path, or null for a stop not on it. */
+export const beginnerStep = (id: string) => {
+  const s = lineSteps(id).find((x) => x.name === 'First steps');
+  return s ? { step: s.step, total: s.total, start: lines[s.lineIndex].stops[0], next: s.next } : null;
+};
+
 /**
  * What the end of a lesson shows: one main button on the first line that goes on,
  * smaller links for the other lines that go on, and a note for each line the stop ends.

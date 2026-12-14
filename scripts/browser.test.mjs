@@ -885,7 +885,7 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
 // Next step (#578). The block after the lesson text: one big Next button on the first line that goes on, smaller links for the other lines,
 // a note for each line the stop ends. Expectations below are counted by hand from the Lines table in docs/curriculum.md, not taken from the site code.
 const nextCases = {
-  qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'You are on step 2 of 11 on First steps.', also: [], finished: null },
+  qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'Step 2 of 11 done.', also: [], finished: null },
   'no-cloning': { button: 'Next on Secret keys: BB84 (Planned) →', href: '/map/#bb84', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action line.' },
   oracles: { button: 'Next on Classical inside quantum: Quantum arithmetic →', href: '/learn/quantum-arithmetic/', label: 'You are on step 7 of 8 on Classical inside quantum.',
     also: ['Also on Oracle problems (step 1 of 7): next Phase kickback', 'Also on Search (step 1 of 10): next Phase kickback'], finished: null },
@@ -907,7 +907,8 @@ for (const width of widths) for (const [id, want] of Object.entries(nextCases)) 
       assert.equal(await buttons.getAttribute('href'), want.href);
       assert(text.includes(want.label), `${text} shows "${want.label}"`);
     }
-    for (const line of want.also) assert(text.replace(/\s+/g, ' ').includes(line), `${text} has "${line}"`);
+    const whole = (await block.textContent()).replace(/\s+/g, ' '); // textContent: a folded list is still there
+    for (const line of want.also) assert(whole.includes(line), `${whole} has "${line}"`);
     assert.equal(await block.locator('ul.also li').count(), want.also?.length ?? 0);
     if (want.finished) {
       assert(text.replace(/\s+/g, ' ').includes(want.finished), `${text} says "${want.finished}"`);
@@ -953,7 +954,11 @@ test('built pages: every lesson on a line ends with the right Next block, and a 
     if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push(`${id}: got ${JSON.stringify(got)} want ${JSON.stringify(want)}`);
     if (goesOn.length) {
       const k = goesOn[0].ids.indexOf(id);
-      if (!html.includes(`You are on step ${k + 1} of ${goesOn[0].ids.length} on ${goesOn[0].name}.`)) wrong.push(`${id}: step count text missing`);
+      // #590: a stop on First steps says "Step N of 11 done." for that line (also at its end, Entanglement) instead of "You are on step".
+      const fs = on.find(r => r.name === 'First steps');
+      const say = fs ? `Step ${fs.ids.indexOf(id) + 1} of ${fs.ids.length} done.` : `You are on step ${k + 1} of ${goesOn[0].ids.length} on ${goesOn[0].name}.`;
+      if (fs && html.includes('You are on step')) wrong.push(`${id}: a First steps page keeps the "You are on step" line`);
+      if (!html.includes(say)) wrong.push(`${id}: step count text missing`);
       if (!html.includes(`Next on ${goesOn[0].name}: `)) wrong.push(`${id}: Next on ${goesOn[0].name} missing`);
       const next = goesOn[0].ids[k + 1], to = built.includes(next) ? `/learn/${next}/` : `/map/#${next}`;
       if (!html.includes(`class="btn next-btn" href="${to}"`)) wrong.push(`${id}: Next button should go to ${to}`);
@@ -961,6 +966,150 @@ test('built pages: every lesson on a line ends with the right Next block, and a 
     }
   }
   assert.deepEqual(wrong, []);
+});
+
+// Beginner start (#590). The First steps line is the beginner path. Expectations are written out by hand from the issue and the First steps row
+// of docs/curriculum.md (names in the Name column), not taken from the site code.
+const beginnerPath = ['probabilistic-bits', 'qubit', 'superposition', 'measurement', 'quantum-random', 'bloch', 'phase', 'interference', 'bases', 'multi-qubit', 'entanglement'];
+test('the First steps row of docs/curriculum.md is the 11 steps this suite expects (#590)', () => assert.deepEqual(firstSteps, beginnerPath));
+const stepNames = ['Bits and coins', 'Qubit', 'Superposition', 'Measurement', 'Quantum coin flips', 'Bloch sphere', 'Phase', 'Interference', 'Measuring in other bases', 'Many qubits', 'Entanglement'];
+const tidy = text => text.replace(/\s+/g, ' ').trim();
+
+test('home at 390px: the first screen has the beginner promise and the button, and no counts (#590)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const text = tidy(await page.locator('.hero .hero-in').innerText());
+  assert(text.toLowerCase().includes('free. no account. no math to start.'), text); // the label style shows it in capitals
+  assert.doesNotMatch(text, /\d|planned|regions?|lines?|stops?|built/i, 'No counts in the hero');
+  const button = page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true });
+  assert.equal(await button.getAttribute('href'), '/learn/probabilistic-bits/');
+  const box = await button.boundingBox();
+  assert(box.y + box.height <= 844, `The button is on the first screen: bottom ${box.y + box.height}`);
+  assert(box.height >= 44, `Target is big enough: ${box.height}`);
+  await checkLayout(page);
+}));
+
+// The button saves Kid only when nothing is stored. Key and values are the level switch's own (qce-depth: kid, student, engineer).
+for (const [saved, want] of [[null, 'kid'], ['engineer', 'engineer'], ['student', 'student'], ['kid', 'kid']]) for (const keyboard of [false, true]) {
+  test(`home button with ${saved ? `saved ${saved}` : 'no saved level'} opens Bits and coins at ${want}, by ${keyboard ? 'keyboard' : 'click'} (#590)`, { timeout: 180_000 }, () => visit(390, '/', async page => {
+    if (saved) await page.evaluate(v => localStorage.setItem('qce-depth', v), saved);
+    const button = page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true });
+    if (keyboard) { await button.focus(); await page.keyboard.press('Enter'); } else await button.click();
+    await page.waitForURL(url => new URL(url).pathname === '/learn/probabilistic-bits/', { timeout: 5000 });
+    assert(await page.locator(`input[name="depth"][value="${want}"]`).isChecked(), `Level switch shows ${want}`);
+    for (const level of levels) assert.equal(await page.locator(`.body [data-depth="${level}"]`).first().isVisible(), level === want, `Only ${want} text shows`);
+    assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), want);
+  }));
+}
+
+// The header "Start learning" link is the same start, so it saves Kid too (review of #590), on every page, by click, keyboard and middle click (a new tab).
+for (const [saved, want] of [[null, 'kid'], ['engineer', 'engineer']]) for (const route of ['/', '/learn/qubit/']) for (const how of ['click', 'keyboard', 'middle']) {
+  test(`header Start learning on ${route} with ${saved ? `saved ${saved}` : 'no saved level'} gives ${want}, by ${how} (#590)`, { timeout: 180_000 }, () => visit(390, route, async page => {
+    if (saved) await page.evaluate(v => localStorage.setItem('qce-depth', v), saved);
+    const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Start learning', exact: true });
+    if (how === 'middle') {
+      await link.click({ button: 'middle' });
+      assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), want, 'Saved before the new tab opens');
+      for (const other of page.context().pages()) if (other !== page) await other.close();
+      return;
+    }
+    if (how === 'keyboard') { await link.focus(); await page.keyboard.press('Enter'); } else await link.click();
+    await page.waitForURL(url => new URL(url).pathname === '/learn/probabilistic-bits/', { timeout: 5000 });
+    assert(await page.locator(`input[name="depth"][value="${want}"]`).isChecked(), `Level switch shows ${want}`);
+    assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), want);
+  }));
+}
+
+test('home button saves Kid on a middle click too (#590)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  await page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true }).click({ button: 'middle' });
+  assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), 'kid');
+  for (const other of page.context().pages()) if (other !== page) await other.close();
+}));
+
+test('home button without JavaScript still opens step 1, and storage that throws does not break it (#590)', { timeout: 180_000 }, async () => {
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await plain.goto(origin + '/', { waitUntil: 'load' });
+    await plain.locator('.hero').getByRole('link', { name: 'Start learning', exact: true }).click();
+    await plain.waitForURL(url => new URL(url).pathname === '/learn/probabilistic-bits/', { timeout: 5000 });
+    assert.match(await plain.locator('h1').innerText(), /Bits and coins/i);
+  } finally { await plain.close(); }
+  await visit(390, '/', async page => {
+    await page.evaluate(() => { Storage.prototype.getItem = () => { throw new Error('blocked'); }; Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
+    await page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true }).click();
+    await page.waitForURL(url => new URL(url).pathname === '/learn/probabilistic-bits/', { timeout: 5000 });
+  });
+});
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} /learn/superposition/ top line and end of lesson on the beginner path (#590)`, { timeout: 180_000 }, () => visit(width, '/learn/superposition/', async page => {
+  const top = page.locator('main p.first-steps');
+  assert.equal(await top.count(), 1);
+  assert.equal(await top.locator('span').innerText(), 'First steps · Step 3 of 11');
+  const back = top.getByRole('link', { name: 'Back to step 1' });
+  assert.equal(await back.getAttribute('href'), '/learn/probabilistic-bits/');
+  assert((await back.boundingBox()).height >= 24, 'Link target is at least 24px');
+  assert.equal(await top.locator('h1, h2, h3, [role="heading"]').count(), 0, 'The top line is not a heading');
+  assert(await page.evaluate(() => !!(document.querySelector('main p.first-steps').compareDocumentPosition(document.querySelector('main h1')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'The top line comes before the title');
+  const block = page.locator('main section.next-step');
+  assert((await block.innerText()).includes('Step 3 of 11 done.'));
+  assert.equal(await block.locator('.btn').count(), 1, 'Exactly one Next button');
+  assert.equal(tidy(await block.locator('.btn').innerText()), 'Next on First steps: Measurement →');
+  assert.equal(await block.locator('details').count(), 0, 'Nothing to fold on this page');
+  assert.doesNotMatch(await block.innerText(), /You are on step/);
+  assert(await page.evaluate(() => {
+    const done = [...document.querySelectorAll('main section.next-step p')].find(p => /done\./.test(p.textContent));
+    return !!(done.compareDocumentPosition(document.querySelector('main .next-btn')) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), 'Step done comes before the Next button');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} superposition beginner path`);
+}, { colorScheme }));
+
+// Every step of the path, at 390px: the right top line, the right end, and the other lines folded.
+for (const [i, id] of beginnerPath.entries()) test(`/learn/${id}/ is step ${i + 1} of 11 at the top and at the end (#590)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
+  const top = page.locator('main p.first-steps');
+  assert.equal(await top.locator('span').innerText(), `First steps · Step ${i + 1} of 11`);
+  assert.equal(await top.getByRole('link', { name: 'Back to step 1' }).count(), i ? 1 : 0, 'Back link on every step but the first');
+  const block = page.locator('main section.next-step');
+  const text = tidy(await block.textContent());
+  assert(text.includes(`Step ${i + 1} of 11 done.`), text);
+  const button = tidy(await block.locator('.btn').innerText());
+  assert.equal(await block.locator('.btn').count(), 1, 'Exactly one Next button');
+  if (id === 'entanglement') {
+    assert(text.includes('The beginner path is done.'));
+    assert.equal(await block.getByRole('link', { name: 'See all lines on The Map' }).getAttribute('href'), '/map/');
+    assert.equal(button, 'Next on Spooky action: EPR paradox →');
+    assert(text.includes('Also on Quantum communication'));
+  } else {
+    assert(!text.includes('beginner path is done'));
+    assert.equal(button, `Next on First steps: ${stepNames[i + 1]} →`);
+  }
+  const fold = block.locator('details');
+  const folded = ['quantum-random', 'entanglement'].includes(id);
+  assert.equal(await fold.count(), folded ? 1 : 0);
+  if (folded) {
+    assert.equal(await fold.evaluate(el => el.open), false, 'Folded at first');
+    assert(await fold.locator('summary').isVisible());
+    assert(!(await fold.locator('summary').textContent()).includes('Also on'), 'The summary is not an "Also on" line');
+    assert.equal(await fold.locator('li').first().isVisible(), false, 'The other lines are hidden');
+    assert((await fold.locator('summary').boundingBox()).height >= 24, 'Summary target is at least 24px');
+    await fold.locator('summary').click();
+    assert(await fold.locator('li').first().isVisible(), 'Opening shows them');
+    assert((await fold.locator('li').first().innerText()).startsWith('Also on '), 'Opened list keeps the Also on lines');
+  }
+  await checkLayout(page);
+  await checkAxe(page, `390px ${id} beginner step`);
+}));
+
+test('a stop not on First steps has no top line, no step done and its other lines in the open (#590)', { timeout: 180_000 }, async () => {
+  await visit(390, '/learn/grover/', async page => {
+    assert.equal(await page.locator('main .first-steps').count(), 0);
+    assert.doesNotMatch(await page.locator('main section.next-step').innerText(), /Step \d+ of \d+ done/);
+  });
+  await visit(390, '/learn/oracles/', async page => {
+    assert.equal(await page.locator('main .first-steps').count(), 0);
+    assert.equal(await page.locator('main section.next-step details').count(), 0, 'No fold off the beginner path');
+    assert(await page.locator('main section.next-step ul.also li').first().isVisible(), 'Other lines show');
+    assert((await page.locator('main section.next-step .pos').innerText()).startsWith('You are on step 7 of 8 on Classical inside quantum.'));
+  });
 });
 
 // Level switch first (#579). Lesson order: head, level switch, lesson text, Myth box, Next step, Where this stop sits.

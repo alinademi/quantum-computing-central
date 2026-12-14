@@ -2117,6 +2117,7 @@ drive591['superposition'] = async (page, tool) => {
   const middle = await say();
   assert.deepEqual([middle[0], middle[3]], ['50% chance of 0, 50% chance of 1.', '90°']);
   assert.equal(await tool.locator('[data-ket]').innerText(), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+  assert.deepEqual([await tool.locator('[data-a]').innerText(), await tool.locator('[data-b]').innerText()], ['0.71', '0.71'], 'The Vector view agrees');
   assert.equal(await tool.locator('[data-gate]').textContent(), 'RY 90°');
 };
 

@@ -15,6 +15,7 @@ import { guess as qubitGuess } from '../src/lib/sims/qubit.ts';
 import { guess as superpositionGuess } from '../src/lib/sims/superposition.ts';
 import { guess as randomGuess } from '../src/lib/sims/quantum-random.ts';
 import { guess as blochGuess } from '../src/lib/sims/bloch.ts';
+import { guess as phaseGuess } from '../src/lib/sims/phase.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2372,6 +2373,15 @@ const why595 = {
       await tool.getByRole('slider', { name: /^φ, around from/ }).press('End');
       assert.equal(await tool.locator('[data-out="phi"]').innerText(), '359°');
       assert.match(await readout(), equator, 'Turning φ leaves the odds at 50%');
+    },
+  },
+  'phase': {
+    guess: phaseGuess, labels: { 'Relative phase: turn only the amplitude of 1': 'control', '180°': 'control', 'Hadamard gate, then measure': 'text' },
+    shows: async (page, tool) => {
+      await tool.getByRole('group', { name: 'Set the relative phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+      // The readout speaks a moment after the sliders settle.
+      await page.waitForFunction(() => /Hadamard gate, then measure: always 1\./.test(document.querySelector('qce-phase-dials .tool-readout').textContent));
+      assert.deepEqual([await tool.locator('[data-z="h"]').innerText(), await tool.locator('[data-o="h"]').innerText()], ['0', '100'], 'The Hadamard batch is all 1');
     },
   },
 };

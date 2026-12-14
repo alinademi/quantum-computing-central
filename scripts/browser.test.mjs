@@ -2216,7 +2216,7 @@ drive591['interference'] = async (page, tool) => {
   assert.deepEqual(await shots(), ['0', '200']);
 };
 
-for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(labs591)) test(`${width}px ${colorScheme} /learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);
   assert.equal(await list.count(), 1, 'One Try this list');
@@ -2247,7 +2247,7 @@ for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: p
   }
   await drive591[id](page, tool);
   await checkLayout(page);
-}));
+}, { colorScheme }));
 
 for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(labs591)) test(`${width}px ${colorScheme} /learn/${id}/ controls: same list with the fold open, axe and no overflow (#591)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);

@@ -1001,6 +1001,30 @@ for (const [saved, want] of [[null, 'kid'], ['engineer', 'engineer'], ['student'
   }));
 }
 
+// The header "Start learning" link is the same start, so it saves Kid too (review of #590), on every page, by click, keyboard and middle click (a new tab).
+for (const [saved, want] of [[null, 'kid'], ['engineer', 'engineer']]) for (const route of ['/', '/learn/qubit/']) for (const how of ['click', 'keyboard', 'middle']) {
+  test(`header Start learning on ${route} with ${saved ? `saved ${saved}` : 'no saved level'} gives ${want}, by ${how} (#590)`, { timeout: 180_000 }, () => visit(390, route, async page => {
+    if (saved) await page.evaluate(v => localStorage.setItem('qce-depth', v), saved);
+    const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Start learning', exact: true });
+    if (how === 'middle') {
+      await link.click({ button: 'middle' });
+      assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), want, 'Saved before the new tab opens');
+      for (const other of page.context().pages()) if (other !== page) await other.close();
+      return;
+    }
+    if (how === 'keyboard') { await link.focus(); await page.keyboard.press('Enter'); } else await link.click();
+    await page.waitForURL(url => new URL(url).pathname === '/learn/probabilistic-bits/', { timeout: 5000 });
+    assert(await page.locator(`input[name="depth"][value="${want}"]`).isChecked(), `Level switch shows ${want}`);
+    assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), want);
+  }));
+}
+
+test('home button saves Kid on a middle click too (#590)', { timeout: 180_000 }, () => visit(390, '/', async page => {
+  await page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true }).click({ button: 'middle' });
+  assert.equal(await page.evaluate(() => localStorage.getItem('qce-depth')), 'kid');
+  for (const other of page.context().pages()) if (other !== page) await other.close();
+}));
+
 test('home button without JavaScript still opens step 1, and storage that throws does not break it (#590)', { timeout: 180_000 }, async () => {
   const plain = await browser.newPage({ javaScriptEnabled: false });
   try {

@@ -17,13 +17,6 @@ import DoubleSlit from '../tools/DoubleSlit.astro';
   <div class="wrap plate"><DoubleSlit start={9000} /></div>
 </section>
 
-<script>
-  // First visit only: open the Kid level when no level is stored. The key is the level switch's own (DepthDial.astro).
-  document.querySelector('[data-start]')?.addEventListener('click', () => {
-    try { if (localStorage.getItem('qce-depth') === null) localStorage.setItem('qce-depth', 'kid'); } catch {}
-  });
-</script>
-
 <style>
   .hero { padding-top: var(--s5) }
   .eyebrow { margin-bottom: var(--s4) }

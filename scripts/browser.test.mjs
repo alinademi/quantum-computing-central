@@ -2100,6 +2100,33 @@ drive591['qubit'] = async (page, tool) => {
   assert.deepEqual(await tool.locator('[data-lane="qubit"] [data-n]').allInnerTexts(), ['0', '100']);
 };
 
+// superposition
+labs591['superposition'] = {
+  tag: 'qce-four-ways', fold: ['button |0⟩ , 0 degrees', 'button |+⟩ , 90 degrees', 'button |1⟩ , 180 degrees'], first: /^\|0⟩/,
+  labels: { 'Rotate the qubit': 'control', Words: 'text', Ket: 'text', Vector: 'text', Circuit: 'text' },
+  before: ['slider Rotate the qubit', 'button |0⟩ , 0 degrees', 'button |+⟩ , 90 degrees', 'button |1⟩ , 180 degrees'],
+};
+drive591['superposition'] = async (page, tool) => {
+  const slider = tool.getByRole('slider', { name: 'Rotate the qubit' });
+  const say = async () => [await tool.locator('[data-words]').innerText(), await tool.locator('[data-z]').innerText(), await tool.locator('[data-o]').innerText(), await tool.locator('output').innerText()];
+  await slider.press('End');
+  assert.deepEqual(await say(), ['Always 1.', '0', '100', '180°']);
+  await slider.press('Home');
+  assert.deepEqual(await say(), ['Always 0.', '100', '0', '0°']);
+  for (let i = 0; i < 90; i++) await page.keyboard.press('ArrowRight');
+  const middle = await say();
+  assert.deepEqual([middle[0], middle[3]], ['50% chance of 0, 50% chance of 1.', '90°']);
+  assert.equal(await tool.locator('[data-ket]').innerText(), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+  assert.equal(await tool.locator('[data-gate]').textContent(), 'RY 90°');
+};
+
+test('Superposition: only the Four ways lab has steps, not Guess, then run (#591)', { timeout: 180_000 }, () => visit(390, '/learn/superposition/', async page => {
+  assert.equal(await tryList(page).count(), 1);
+  const run = page.locator('section.lab', { has: page.locator('qce-guess-run') });
+  assert.equal(await run.count(), 1);
+  assert.equal(await run.getByText('Try this').count(), 0);
+}));
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

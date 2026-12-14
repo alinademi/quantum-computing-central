@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/superposition.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import FourWays from '../../components/tools/FourWays.astro';
 import GuessRun from '../../components/tools/GuessRun.astro';
 
@@ -52,6 +53,11 @@ Global phase cannot be seen: $e^{i\gamma}|\psi\rangle$ gives the same statistics
 
 <Lab title="See one state, four ways" intro="Move the slider to rotate a qubit that starts as 0, and see that all four views show the same state." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Move "Rotate the qubit" all the way to the right (180°). "Words" now says Always 1.',
+    'Move it all the way to the left (0°). "Words" now says Always 0.',
+    'Move it to the middle. Do "Words", "Ket", "Vector" and "Circuit" tell the same story?',
+  ]} />
   <FourWays />
 </Lab>
 

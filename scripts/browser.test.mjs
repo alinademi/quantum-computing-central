@@ -2182,6 +2182,23 @@ drive591['bloch'] = async (page, tool) => {
   assert.match(await readout(), /all 100 gave 1\./);
 };
 
+// phase
+labs591['phase'] = {
+  tag: 'qce-phase-dials', fold: [],
+  labels: { 'Global phase: turn both amplitudes': 'control', '180°': 'control', 'Relative phase: turn only the amplitude of 1': 'control', 'Measure now': 'text', 'Hadamard gate, then measure': 'text' },
+  before: ['slider Global phase: turn both amplitudes', 'button 0°', 'button 90°', 'button 180°', 'button 270°', 'slider Relative phase: turn only the amplitude of 1', 'button 0°', 'button 90°', 'button 180°', 'button 270°', 'button New batch of shots'],
+};
+drive591['phase'] = async (page, tool) => {
+  const n = async (key, kind) => tool.locator(`[data-${kind}="${key}"]`).innerText();
+  const piles = async () => [await n('now', 'z'), await n('h', 'z'), await n('h', 'o')];
+  const [now0, h0, h1] = await piles();
+  assert.deepEqual([h0, h1], ['100', '0'], 'Relative phase 0: a Hadamard gate then reads 0 every time');
+  await tool.getByRole('group', { name: 'Set the global phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+  assert.deepEqual(await piles(), [now0, h0, h1], 'A global phase moves no dot');
+  await tool.getByRole('group', { name: 'Set the relative phase to' }).getByRole('button', { name: '180°' }).press('Enter');
+  assert.deepEqual(await piles(), [now0, '0', '100'], 'Relative phase 180° flips only the Hadamard batch');
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

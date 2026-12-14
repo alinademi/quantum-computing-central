@@ -2199,6 +2199,23 @@ drive591['phase'] = async (page, tool) => {
   assert.deepEqual(await piles(), [now0, '0', '100'], 'Relative phase 180° flips only the Hadamard batch');
 };
 
+// interference
+labs591['interference'] = {
+  tag: 'qce-two-ways', fold: [],
+  labels: { '90°': 'control', '180°': 'control' },
+  before: ['slider Phase φ on the way through 1', 'button 0°', 'button 90°', 'button 180°', 'button Run 200 new shots'],
+};
+drive591['interference'] = async (page, tool) => {
+  const chances = () => tool.locator('[data-p]').allInnerTexts();
+  const shots = () => tool.locator('[data-n]').allInnerTexts();
+  await tool.getByRole('button', { name: '90°', exact: true }).press('Enter');
+  assert.deepEqual(await chances(), ['50%', '50%']);
+  await tool.getByRole('button', { name: '180°', exact: true }).press('Enter');
+  assert.deepEqual(await chances(), ['0%', '100%']);
+  await page.waitForFunction(() => [...document.querySelectorAll('qce-two-ways [data-n]')].reduce((t, e) => t + Number(e.textContent), 0) === 200);
+  assert.deepEqual(await shots(), ['0', '200']);
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

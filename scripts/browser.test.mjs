@@ -2046,5 +2046,108 @@ test('SEO: every JSON-LD block is valid JSON with a type', () => {
   }
 });
 
+// Beginner labs (#591): a "Try this" list on 8 labs, and a closed "More controls" fold on 3 of them.
+// `before` is each tool's control list (role and name, in page order) at a8124481, main before #591, read from the accessibility tree.
+// `fold` lists the controls that moved into the fold; `first` is the first of them. `labels` are the quoted names in the steps:
+// 'control' must be a visible button, slider or radio of the tool, 'text' must be visible text in it.
+const labs591 = {}, drive591 = {};
+const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const tryList = page => page.getByRole('list', { name: 'Try this' });
+// Role and name of every control the tool shows, in page order. A closed fold hides its controls from the accessibility tree.
+const controlList = async tool => (await tool.ariaSnapshot()).split('\n')
+  .map(line => line.match(/^\s*- '?(button|slider|radio|checkbox|link|combobox|textbox|switch|spinbutton) "([^"]*)"/))
+  .filter(m => m && m[2] !== 'More controls').map(m => `${m[1]} ${m[2]}`);
+const foldOf = tool => tool.locator('details', { has: tool.page().locator('summary', { hasText: 'More controls' }) });
+const readyLab = async (page, lab) => {
+  const tool = page.locator(lab.tag);
+  await page.waitForFunction(tag => customElements.get(tag), lab.tag);
+  await tool.scrollIntoViewIfNeeded();
+  return tool;
+};
+
+// What each lab's steps promise, driven by keyboard with every fold closed. Only exact results: a sure chance (0 or 1), an ideal figure, or a count that cannot change.
+
+for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
+  const tool = await readyLab(page, lab);
+  const list = tryList(page);
+  assert.equal(await list.count(), 1, 'One Try this list');
+  const steps = await list.locator('li').allInnerTexts();
+  assert(steps.length >= 2 && steps.length <= 3, `2 or 3 steps, got ${steps.length}`);
+  // After the Guess, before the tool, in the same lab; a label, not a heading.
+  const placed = await list.evaluate((ol, tag) => {
+    const lab = ol.closest('section.lab'), after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return [lab?.contains(document.querySelector(tag)), after(lab.querySelector('qce-guess'), ol), after(ol, document.querySelector(tag)), ol.parentElement.querySelectorAll('h1,h2,h3,h4,h5,h6').length, ol.parentElement.firstElementChild.textContent];
+  }, lab.tag);
+  assert.deepEqual(placed, [true, true, true, 0, 'Try this']);
+  // Plain, short words for Kid level: no dashes, and shots are never called measured or sampled in a step.
+  for (const step of steps) {
+    assert.doesNotMatch(step, /[—–]/, step);
+    assert.doesNotMatch(step, /\b(measured|observed|sampled)\b/i, step);
+    assert(step.length <= 130, `Short step: ${step}`);
+  }
+  // Every quoted name is a visible control or visible text of this tool.
+  const quoted = [...new Set(steps.join(' ').match(/"[^"]+"/g).map(q => q.slice(1, -1)))];
+  assert.deepEqual(quoted.sort(), Object.keys(lab.labels).sort(), 'The quoted names are the ones this test expects');
+  for (const label of quoted) {
+    let found;
+    if (lab.labels[label] === 'control') {
+      const name = new RegExp(`^${rx(label)}(?: ?,|$)`);
+      for (const role of ['button', 'slider', 'radio']) if (!found || !(await found.count())) found = tool.getByRole(role, { name });
+    } else found = tool.getByText(label);
+    assert(await found.count() > 0 && await found.first().isVisible(), `"${label}" is visible in the lab`);
+  }
+  await drive591[id](page, tool);
+  await checkLayout(page);
+}));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(labs591)) test(`${width}px ${colorScheme} /learn/${id}/ controls: same list with the fold open, axe and no overflow (#591)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const tool = await readyLab(page, lab);
+  const folds = foldOf(tool);
+  assert.equal(await folds.count(), lab.fold.length ? 1 : 0, 'A fold only where the issue says');
+  assert.deepEqual(await controlList(tool), lab.before.filter(c => !lab.fold.includes(c)), 'Closed: every control but the folded ones');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} ${id} fold closed`);
+  if (lab.fold.length) {
+    assert.equal(await folds.evaluate(el => el.open), false, 'Closed by default');
+    await folds.locator('summary').click();
+    assert.equal(await folds.evaluate(el => el.open), true);
+  }
+  assert.deepEqual(await controlList(tool), lab.before, 'Open: the same role and name list as before #591');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} ${id} fold open`);
+}, { colorScheme }));
+
+for (const [id, lab] of Object.entries(labs591)) if (lab.fold.length) test(`/learn/${id}/ More controls: out of the Tab order until opened, 24px summary, visible focus, no motion (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
+  const tool = await readyLab(page, lab);
+  const fold = foldOf(tool), summary = fold.locator('summary');
+  assert.equal(await summary.innerText(), 'More controls');
+  const box = await summary.boundingBox();
+  assert(box.height >= 24 && box.width >= 24, `Summary is at least 24px: ${box.width} x ${box.height}`);
+  const inFold = () => page.evaluate(() => !!document.activeElement.closest('details'));
+  const name = () => page.evaluate(() => { const el = document.activeElement; return el.labels?.[0]?.textContent ?? el.textContent; });
+  await page.keyboard.press('Tab'); // keyboard use first, so :focus-visible applies
+  await summary.focus();
+  const style = await summary.evaluate(el => ({ visible: el.matches(':focus-visible'), outline: getComputedStyle(el).outlineStyle, width: parseFloat(getComputedStyle(el).outlineWidth), transition: getComputedStyle(el).transitionDuration, animation: getComputedStyle(el).animationName }));
+  assert(style.visible && style.outline !== 'none' && style.width > 0, 'Summary has a visible keyboard focus');
+  assert.deepEqual([style.transition, style.animation], ['0s', 'none'], 'No motion in the fold');
+  await page.keyboard.press('Tab');
+  assert.equal(await inFold(), false, 'Closed: Tab skips the folded controls');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await fold.evaluate(el => el.open), true, 'Enter opens it');
+  await page.keyboard.press('Tab');
+  assert(await inFold(), 'Open: Tab reaches the folded controls');
+  assert.match(await name(), lab.first);
+  await summary.focus();
+  await page.keyboard.press('Space');
+  assert.equal(await fold.evaluate(el => el.open), false, 'Space closes it');
+}));
+
+test('a stop not in the beginner labs has no Try this and no fold (#591)', { timeout: 180_000 }, () => visit(390, '/learn/bases/', async page => {
+  assert.equal(await tryList(page).count(), 0);
+  assert.equal(await page.locator('summary', { hasText: 'More controls' }).count(), 0);
+  assert.equal(await page.locator('.try').count(), 0);
+}));
+
 // SEO tags and structured data over dist/ (#566): importing registers its tests in this run.
 import './seo.test.mjs';

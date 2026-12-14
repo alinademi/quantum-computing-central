@@ -9,6 +9,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { before, after, test } from 'node:test';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
+// The Guess of seven First steps sims, for the why test (#595).
+import { guess as bitsGuess } from '../src/lib/sims/probabilistic-bits.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2311,6 +2313,48 @@ test('a stop not in the beginner labs has no Try this and no fold (#591)', { tim
   assert.equal(await tryList(page).count(), 0);
   assert.equal(await page.locator('summary', { hasText: 'More controls' }).count(), 0);
   assert.equal(await page.locator('.try').count(), 0);
+}));
+
+// Guess why names the lab setting that shows the answer (#595), on the seven First steps stops that named none.
+// `guess` is the sim's own Guess. `labels` are the quoted names in its why: 'control' is a visible button, slider or radio of the tool, 'text' is visible text in it.
+// `shows` does what the why says with every fold closed and checks the answer on the page. Only exact results: no sampled count is asserted.
+const why595 = {
+  'probabilistic-bits': {
+    guess: bitsGuess, labels: { 'Chance of 1': 'control', 'Flip 100': 'control', 'Gave 1': 'text' },
+    shows: async (page, tool) => {
+      assert.equal(await tool.locator('output').innerText(), '25%', 'The chance of 1 starts at 25%');
+      await tool.getByRole('button', { name: 'Flip 100' }).press('Enter');
+      assert.match(await tool.locator('.tool-readout').innerText(), /^Flipped 100 more\. 100 flips so far: .* The vector predicts about 75 zeros and 25 ones, give or take 4\.3 each\.$/);
+      assert.equal(Number(await tool.locator('[data-n0]').innerText()) + Number(await tool.locator('[data-n1]').innerText()), 100, 'The two piles hold the 100 flips');
+    },
+  },
+};
+
+// A quoted name of a why: a visible control by its accessible name, or visible text that starts with it.
+const named595 = async (tool, label, kind) => {
+  if (kind !== 'control') return tool.getByText(new RegExp(`^${rx(label)}`)).first().isVisible();
+  const name = new RegExp(`^${rx(label)}(?: ?[,:]|$)`);
+  for (const role of ['button', 'slider', 'radio']) {
+    const found = tool.getByRole(role, { name });
+    if (await found.count()) return found.first().isVisible();
+  }
+  return false;
+};
+
+for (const width of widths) for (const [id, w] of Object.entries(why595)) test(`${width}px /learn/${id}/ Guess why: the sim's text is shown, its quoted names are on the page, and doing it shows the answer (#595)`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+  const why = w.guess.why;
+  assert.doesNotMatch(why, /[—–]/, 'No dashes');
+  assert(why.split(/(?<=[.!?])\s+/).length <= 2, 'One or two sentences');
+  const quoted = [...new Set((why.match(/"[^"]+"/g) ?? []).map(q => q.slice(1, -1)))];
+  assert.deepEqual(quoted.sort(), Object.keys(w.labels).sort(), 'The quoted names are the ones this test expects');
+  const guess = page.locator('qce-guess');
+  assert.equal(await guess.count(), 1, 'One Guess');
+  await guess.locator('summary').click();
+  assert.equal(await guess.locator('details p').last().innerText(), why, 'The Guess shows the why of the sim');
+  const tool = await readyLab(page, labs591[id]);
+  for (const [label, kind] of Object.entries(w.labels)) assert(await named595(tool, label, kind), `"${label}" is visible in the lab`);
+  await w.shows(page, tool);
+  await checkLayout(page);
 }));
 
 // SEO tags and structured data over dist/ (#566): importing registers its tests in this run.

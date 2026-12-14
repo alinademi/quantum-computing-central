@@ -2082,6 +2082,24 @@ drive591['probabilistic-bits'] = async (page, tool) => {
   assert.equal(Number(await tool.locator('[data-n0]').innerText()) + Number(await tool.locator('[data-n1]').innerText()), 201, '1 + 100 + 100 flips');
 };
 
+// qubit
+labs591['qubit'] = {
+  tag: 'qce-qubit-vs-bit', fold: [],
+  labels: { 'Half flip': 'control', Odds: 'text' },
+  before: ['button Half flip', 'button Flip', 'button Read 100 new copies', 'button Start over'],
+};
+drive591['qubit'] = async (page, tool) => {
+  const half = tool.getByRole('button', { name: 'Half flip', exact: true });
+  const odds = lane => tool.locator(`[data-lane="${lane}"] [data-odds]`).innerText();
+  await half.press('Enter');
+  assert.equal(await odds('bit'), '50% for 0, 50% for 1');
+  assert.equal(await odds('qubit'), '50% for 0, 50% for 1');
+  await half.press('Enter');
+  assert.equal(await odds('bit'), '50% for 0, 50% for 1', 'Two coin tosses are still a coin');
+  assert.match(await tool.locator('.tool-readout').innerText(), /Qubit: all 100 read 1, odds of 1 are 100%\./, 'Two half flips make a full flip');
+  assert.deepEqual(await tool.locator('[data-lane="qubit"] [data-n]').allInnerTexts(), ['0', '100']);
+};
+
 for (const [id, lab] of Object.entries(labs591)) test(`/learn/${id}/ Try this: place, wording, labels and exact results by keyboard (#591)`, { timeout: 180_000 }, () => visit(390, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
   const list = tryList(page);

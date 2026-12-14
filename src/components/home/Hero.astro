@@ -9,13 +9,20 @@ import DoubleSlit from '../tools/DoubleSlit.astro';
     <div class="side">
       <p class="lead">New to quantum? Start here. Short lessons in plain words. You begin at the Kid level and can go deeper any time.</p>
       <p class="actions">
-        <a class="btn" href="/learn/probabilistic-bits/">Start learning <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/learn/probabilistic-bits/" data-start>Start learning <span aria-hidden="true">→</span></a>
         <a class="link" href="/map/">Open The Map</a>
       </p>
     </div>
   </div>
   <div class="wrap plate"><DoubleSlit start={9000} /></div>
 </section>
+
+<script>
+  // First visit only: open the Kid level when no level is stored. The key is the level switch's own (DepthDial.astro).
+  document.querySelector('[data-start]')?.addEventListener('click', () => {
+    try { if (localStorage.getItem('qce-depth') === null) localStorage.setItem('qce-depth', 'kid'); } catch {}
+  });
+</script>
 
 <style>
   .hero { padding-top: var(--s5) }

@@ -12,6 +12,7 @@ import axe from 'axe-core';
 // The Guess of seven First steps sims, for the why test (#595).
 import { guess as bitsGuess } from '../src/lib/sims/probabilistic-bits.ts';
 import { guess as qubitGuess } from '../src/lib/sims/qubit.ts';
+import { guess as superpositionGuess } from '../src/lib/sims/superposition.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2338,6 +2339,17 @@ const why595 = {
       await half.press('Enter');
       assert.equal(await odds('qubit'), '0% for 0, 100% for 1');
       assert.equal(await odds('bit'), '50% for 0, 50% for 1');
+    },
+  },
+  'superposition': {
+    guess: superpositionGuess, labels: { 'Rotate the qubit': 'control', Words: 'text', Ket: 'text' },
+    shows: async (page, tool) => {
+      const slider = tool.getByRole('slider', { name: 'Rotate the qubit' });
+      await slider.press('Home');
+      for (let i = 0; i < 90; i++) await page.keyboard.press('ArrowRight');
+      assert.equal(await tool.locator('output').innerText(), '90°');
+      assert.equal(await tool.locator('[data-words]').innerText(), '50% chance of 0, 50% chance of 1.');
+      assert.equal(await tool.locator('[data-ket]').innerText(), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
     },
   },
 };

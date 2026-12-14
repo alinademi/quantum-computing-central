@@ -168,4 +168,4 @@ export function spherePoints(n: number): Vec[] {
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "What is the chance of 0 for a pure state on the equator?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(90,0)[0]*100)===50 ? 1 : 0, why: "The height is zero and the two squared amplitudes are equal."});
+export const guess = makeGuess({question: "What is the chance of 0 for a pure state on the equator?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(90,0)[0]*100)===50 ? 1 : 0, why: 'Press "|+⟩" under "Named states": the readout says the point is on the equator, so its height is z = 0.00 and the odds are 50% for 0 and 50% for 1. Then move "φ, around from |+⟩ toward |+i⟩": the odds stay 50%.'});

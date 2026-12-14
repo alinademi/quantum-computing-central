@@ -14,6 +14,7 @@ import { guess as bitsGuess } from '../src/lib/sims/probabilistic-bits.ts';
 import { guess as qubitGuess } from '../src/lib/sims/qubit.ts';
 import { guess as superpositionGuess } from '../src/lib/sims/superposition.ts';
 import { guess as randomGuess } from '../src/lib/sims/quantum-random.ts';
+import { guess as blochGuess } from '../src/lib/sims/bloch.ts';
 
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
@@ -2359,6 +2360,18 @@ const why595 = {
       assert.equal(await tool.getByRole('slider', { name: 'Exposed LCG seed' }).inputValue(), '42', 'The seed starts at 42');
       await tool.getByRole('button', { name: 'Generate again' }).press('Enter');
       assert.match(await tool.locator('.tool-readout').innerText(), /^Generate again, 32 bits\. Weak LCG, seed 42: all 32 bits are the same as last time, because the seed fixes them\. Browser crypto: \d+ of 32 match last time\./);
+    },
+  },
+  'bloch': {
+    guess: blochGuess, labels: { '|+⟩': 'control', 'Named states': 'text', 'φ, around from |+⟩ toward |+i⟩': 'control' },
+    shows: async (page, tool) => {
+      const readout = () => tool.locator('.tool-readout').innerText();
+      const equator = /on the equator[^.]*\. Its height is z = 0\.00, so the odds are 50% for 0 and 50% for 1\./;
+      await tool.getByRole('group', { name: 'Named states' }).getByRole('button', { name: /^\|\+⟩ :/ }).press('Enter');
+      assert.match(await readout(), equator);
+      await tool.getByRole('slider', { name: /^φ, around from/ }).press('End');
+      assert.equal(await tool.locator('[data-out="phi"]').innerText(), '359°');
+      assert.match(await readout(), equator, 'Turning φ leaves the odds at 50%');
     },
   },
 };

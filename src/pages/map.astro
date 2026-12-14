@@ -4,19 +4,20 @@ import Layout from '../layouts/Layout.astro';
 import Finder from '../components/map/Finder.astro';
 import Tile from '../components/map/Tile.astro';
 import Track from '../components/map/Track.astro';
-import { regions, stops, lines, stop, href } from '../lib/curriculum.ts';
+import { regions, stops, lines, stop, href, isOpen } from '../lib/curriculum.ts';
 const all = [...stops.values()];
+const built = all.filter((s) => isOpen(s.id)).length;
 // The start block reads the First steps line, so the first stop is never written here by hand.
 const start = lines.find((l) => l.name === 'First steps');
 const first = start && stop(start.stops[0]), last = start && stop(start.stops[start.stops.length - 1]);
-const description = `Everything in quantum computing in one place: ${stops.size} stops in ${regions.length} regions, with lines that show the order to learn them.`;
+const description = `Everything in quantum computing in one place: ${stops.size} stops (${built} built) in ${regions.length} regions, with lines that show the order to learn them.`;
 ---
 <Layout title="The Map" description={description}>
   <div class="wrap">
     <header class="page-head">
       <p class="label">The Map</p>
       <h1>Everything in quantum computing, in one place.</h1>
-      <p class="answer">{stops.size} stops in {regions.length} regions, joined by {lines.length} lines. Regions say what a topic is. Lines show the order to learn it.</p>
+      <p class="answer">{stops.size} stops ({built} built) in {regions.length} regions, joined by {lines.length} lines. Regions say what a topic is. Lines show the order to learn it.</p>
     </header>
     {start && first && last && (
       <section class="start" aria-labelledby="new-here">

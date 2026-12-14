@@ -671,6 +671,18 @@ for (const width of widths) test(`map new-here block and built stops first ${wid
   await checkAxe(page, `map default ${width}`);
 }));
 
+// Map heading (#593): the answer line and meta description say how many stops are built, and that number is what the default list shows.
+for (const width of widths) test(`map heading says how many stops are built ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  const s = await mapState(page);
+  assert.equal(s.visible.length, builtIds.size, 'The default Map shows exactly the built lessons');
+  const regions = await page.locator('.region').count();
+  const answer = await page.locator('.page-head .answer').innerText();
+  assert.match(answer, new RegExp(`^${s.all} stops \\(${s.visible.length} built\\) in ${regions} regions, joined by \\d+ lines\\.`));
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  assert(description.includes(`${s.all} stops (${s.visible.length} built) in ${regions} regions`), description);
+  await checkLayout(page);
+}));
+
 for (const width of widths) test(`map clear filters, region counts and planned switch ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   const search = page.getByRole('searchbox', { name: 'Search stops' });
   const clear = page.locator('#clear-filters'), planned = page.locator('#show-planned'), foundations = page.locator('.chips [data-region="foundations"]');

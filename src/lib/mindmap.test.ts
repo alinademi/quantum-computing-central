@@ -2,8 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { IPureNode } from 'markmap-common';
-import { regions, stops, isOpen } from './curriculum.ts';
-import { courseName, mindmapTree } from './mindmap.ts';
+import { courseName, mindmapTree, regions, stops, isOpen } from './mindmap.ts';
 
 const tree = mindmapTree();
 const all = [...stops.values()];

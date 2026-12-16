@@ -344,7 +344,7 @@ for (const width of widths) {
     }
     if (route === '/words/') await glossaryPage(page, width);
     if (route === '/map/') {
-      const search = page.getByRole('searchbox', { name: 'Search stops' });
+      const search = page.getByRole('searchbox', { name: 'Search lessons' });
       await search.fill('definitely-not-a-quantum-stop-63');
       assert.equal(await page.locator('.tile:visible').count(), 0);
       await search.fill('hadamard');
@@ -470,7 +470,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) for (co
     await page.keyboard.press('ArrowRight');
     assert(await page.locator('[name="view"][value="line"]').isChecked());
     await checkLayout(page);
-    await page.getByRole('searchbox', { name: 'Search stops' }).fill('Grover');
+    await page.getByRole('searchbox', { name: 'Search lessons' }).fill('Grover');
     await checkLayout(page);
   }
   await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
@@ -601,7 +601,7 @@ const mapState = page => page.evaluate(built => {
 
 for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map view counts ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   await page.emulateMedia({ colorScheme });
-  const search = page.getByRole('searchbox', { name: 'Search stops' });
+  const search = page.getByRole('searchbox', { name: 'Search lessons' });
   const math = page.locator('.chips [data-region="math"]');
   await math.press('Enter');
   assert.equal(await math.getAttribute('aria-pressed'), 'true');
@@ -614,7 +614,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   assert(ids.length > 0);
   const unique = new Set(ids).size;
   const total = (await mapState(page)).openIds.length;
-  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} open stops (${ids.length} line entries)`);
+  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} open lessons (${ids.length} path entries)`);
   assert.equal(await page.locator('.empty').isVisible(), false);
   await search.fill('definitely-not-a-quantum-stop-63');
   assert.equal(await entries.count(), 0);
@@ -628,7 +628,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   assert.equal(await math.getAttribute('aria-pressed'), 'true');
   const visible = await page.locator('.tile:visible').count();
   assert(visible > 0 && visible < total);
-  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} open stops`);
+  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} open lessons`);
   await checkLayout(page);
   await checkAxe(page, `map filtering ${width} ${colorScheme}`);
 }));
@@ -670,11 +670,11 @@ for (const width of widths) test(`map new-here block and built stops first ${wid
   assert(s.planned.length > 0 && s.openIds.length > 100, 'The curriculum has built and planned stops');
   assert.equal(s.plannedOn, false);
   assert.deepEqual([...s.visible].sort(), [...s.openIds].sort(), 'Only built stops show by default');
-  assert.equal(s.found, `${s.openIds.length} of ${s.openIds.length} open stops`);
+  assert.equal(s.found, `${s.openIds.length} of ${s.openIds.length} open lessons`);
   assert.deepEqual(s.countMismatch, []);
   assert.equal(await page.locator('#clear-filters').isVisible(), false, 'No filter, no Clear filters');
   assert.equal(await page.locator('#show-planned').isVisible(), true);
-  assert.equal(await page.getByLabel('Show planned stops').count(), 1);
+  assert.equal(await page.getByLabel('Show planned lessons').count(), 1);
   await checkLayout(page);
   await checkAxe(page, `map default ${width}`);
 }));
@@ -685,14 +685,14 @@ for (const width of widths) test(`map heading says how many stops are built ${wi
   assert.equal(s.visible.length, builtIds.size, 'The default Map shows exactly the built lessons');
   const regions = await page.locator('.region').count();
   const answer = await page.locator('.page-head .answer').innerText();
-  assert.match(answer, new RegExp(`^${s.all} stops \\(${s.visible.length} built\\) in ${regions} regions, joined by \\d+ lines\\.`));
+  assert.match(answer, new RegExp(`^${s.all} lessons \\(${s.visible.length} built\\) in ${regions} topics, joined by \\d+ paths\\.`));
   const description = await page.locator('meta[name="description"]').getAttribute('content');
-  assert(description.includes(`${s.all} stops (${s.visible.length} built) in ${regions} regions`), description);
+  assert(description.includes(`${s.all} lessons (${s.visible.length} built) in ${regions} topics`), description);
   await checkLayout(page);
 }));
 
 for (const width of widths) test(`map clear filters, region counts and planned switch ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
-  const search = page.getByRole('searchbox', { name: 'Search stops' });
+  const search = page.getByRole('searchbox', { name: 'Search lessons' });
   const clear = page.locator('#clear-filters'), planned = page.locator('#show-planned'), foundations = page.locator('.chips [data-region="foundations"]');
   const base = await mapState(page);
   // Search "qiskit" plus region Foundations: zero results, and both Clear filters buttons offer the way out.
@@ -719,7 +719,7 @@ for (const width of widths) test(`map clear filters, region counts and planned s
   assert.deepEqual(s.countMismatch, []);
   const foundationsOpen = await page.locator('.region[data-region="foundations"] .tile').evaluateAll((els, built) => els.filter(e => built.includes(e.id)).length, [...builtIds]);
   assert.equal(await page.locator('#reg-foundations .count').innerText(), String(foundationsOpen));
-  assert.equal(s.found, `${s.visible.length} of ${base.openIds.length} open stops`);
+  assert.equal(s.found, `${s.visible.length} of ${base.openIds.length} open lessons`);
   assert(await clear.isVisible());
   // The planned switch (keyboard): planned stops join in, counts follow, the text drops "open".
   await planned.focus();
@@ -727,7 +727,7 @@ for (const width of widths) test(`map clear filters, region counts and planned s
   s = await mapState(page);
   assert.equal(s.plannedOn, true);
   assert.deepEqual(s.countMismatch, []);
-  assert.equal(s.found, `${s.visible.length} of ${base.all} stops`);
+  assert.equal(s.found, `${s.visible.length} of ${base.all} lessons`);
   assert(Number(await page.locator('#reg-foundations .count').innerText()) >= foundationsOpen);
   // A search that only a planned stop answers: no result while planned are hidden, a result once shown.
   await page.locator('.chips [data-region="foundations"]').press('Enter'); // unpress the region
@@ -746,7 +746,7 @@ for (const width of widths) test(`map clear filters, region counts and planned s
   s = await mapState(page);
   assert.equal(`${s.q}|${s.pressed}|${s.plannedOn}|${s.focus}`, '|0|true|q');
   assert.equal(s.visible.length, base.all);
-  assert.equal(s.found, `${base.all} of ${base.all} stops`);
+  assert.equal(s.found, `${base.all} of ${base.all} lessons`);
   assert.deepEqual(s.countMismatch, []);
   await checkLayout(page);
   await checkAxe(page, `map planned on ${width}`);
@@ -838,7 +838,7 @@ for (const width of widths) test(`map new-here link shows the First steps line $
     assert.deepEqual(await page.locator('.track:visible li:visible').evaluateAll(es => es.map(e => e.dataset.stop)), expected);
     assert.equal(await page.locator('.track:visible').count(), 1);
     assert.equal(await page.locator('.track:visible .count').innerText(), `${expected.length} stops`);
-    assert.equal(s.found, `${expected.length} of ${s.openIds.length} open stops (${expected.length} line entries)`);
+    assert.equal(s.found, `${expected.length} of ${s.openIds.length} open lessons (${expected.length} path entries)`);
     assert(await page.locator('#clear-filters').isVisible());
   };
   await page.locator('.start a[data-show-line]').click();
@@ -907,10 +907,10 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
 // a note for each line the stop ends. Expectations below are counted by hand from the Lines table in docs/curriculum.md, not taken from the site code.
 const nextCases = {
   qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'Step 2 of 11 done.', also: [], finished: null },
-  'no-cloning': { button: 'Next on Secret keys: BB84 (Planned) →', href: '/map/#bb84', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action line.' },
+  'no-cloning': { button: 'Next on Secret keys: BB84 (Planned) →', href: '/map/#bb84', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action path.' },
   oracles: { button: 'Next on Classical inside quantum: Quantum arithmetic →', href: '/learn/quantum-arithmetic/', label: 'You are on step 7 of 8 on Classical inside quantum.',
     also: ['Also on Oracle problems (step 1 of 7): next Phase kickback', 'Also on Search (step 1 of 10): next Phase kickback'], finished: null },
-  universal: { button: null, also: [], finished: 'You finished the Circuit builder line.' },
+  universal: { button: null, also: [], finished: 'You finished the Circuit builder path.' },
   'stochastic-matrices': { button: null, none: true },
 };
 for (const width of widths) for (const [id, want] of Object.entries(nextCases)) test(`${width}px /learn/${id}/ end of the lesson: Next step`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
@@ -933,13 +933,13 @@ for (const width of widths) for (const [id, want] of Object.entries(nextCases)) 
     assert.equal(await block.locator('ul.also li').count(), want.also?.length ?? 0);
     if (want.finished) {
       assert(text.replace(/\s+/g, ' ').includes(want.finished), `${text} says "${want.finished}"`);
-      assert.equal(await block.getByRole('link', { name: 'See all lines on The Map' }).getAttribute('href'), '/map/');
+      assert.equal(await block.getByRole('link', { name: 'See all paths in All lessons' }).getAttribute('href'), '/map/');
     } else assert.doesNotMatch(text, /You finished/);
-    // The block sits right after the lesson text and before "Where this stop sits".
+    // The block sits right after the lesson text and before "Where this lesson sits".
     assert(await page.evaluate(() => {
       const next = document.querySelector('main section.next-step'), body = document.querySelector('main .body'), near = document.querySelector('main .near');
       return !!(body.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(next.compareDocumentPosition(near) & Node.DOCUMENT_POSITION_FOLLOWING);
-    }), 'Order: lesson text, Next step, Where this stop sits');
+    }), 'Order: lesson text, Next step, Where this lesson sits');
   }
   await checkLayout(page);
   await checkAxe(page, `${width}px ${id} next step`);
@@ -1096,7 +1096,7 @@ for (const [i, id] of beginnerPath.entries()) test(`/learn/${id}/ is step ${i + 
   assert.equal(await block.locator('.btn').count(), 1, 'Exactly one Next button');
   if (id === 'entanglement') {
     assert(text.includes('The beginner path is done.'));
-    assert.equal(await block.getByRole('link', { name: 'See all lines on The Map' }).getAttribute('href'), '/map/');
+    assert.equal(await block.getByRole('link', { name: 'See all paths in All lessons' }).getAttribute('href'), '/map/');
     assert.equal(button, 'Next on Spooky action: EPR paradox →');
     assert(text.includes('Also on Quantum communication'));
   } else {
@@ -1133,14 +1133,14 @@ test('a stop not on First steps has no top line, no step done and its other line
   });
 });
 
-// Level switch first (#579). Lesson order: head, level switch, lesson text, Myth box, Next step, Where this stop sits.
+// Level switch first (#579). Lesson order: head, level switch, lesson text, Myth box, Next step, Where this lesson sits.
 // Checked on a plain lesson, the first stop and one with a lab: document order, keyboard Tab order, and the level choice kept on the next lesson.
 for (const width of widths) for (const id of ['qubit', 'probabilistic-bits', 'hadamard']) test(`${width}px /learn/${id}/ level switch comes before the Myth box`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
   const order = ['.level', 'fieldset.dial', '#what', '.body', '.myth', 'section.next-step', '.near'];
   for (const sel of order) assert.equal(await page.locator(`main ${sel}`).count(), 1, `${sel} is on the page once`);
   const wrong = await page.evaluate(order => order.slice(1).map((sel, i) => [order[i], sel])
     .filter(([a, b]) => !(document.querySelector(`main ${a}`).compareDocumentPosition(document.querySelector(`main ${b}`)) & Node.DOCUMENT_POSITION_FOLLOWING)).map(p => p.join(' before ')), order);
-  assert.deepEqual(wrong, [], 'Order: head, level switch, lesson text, Myth, Next step, Where this stop sits');
+  assert.deepEqual(wrong, [], 'Order: head, level switch, lesson text, Myth, Next step, Where this lesson sits');
   // The level switch is the first control after the title block, and the Myth box is on screen below the lesson text.
   const y = sel => page.locator(`main ${sel}`).first().evaluate(el => el.getBoundingClientRect().top + scrollY);
   assert(await y('fieldset.dial') < await y('.body'), 'Level switch is above the lesson text');

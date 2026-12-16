@@ -18,15 +18,15 @@ Quantum Computing Central teaches quantum computing from A to Z: principles, alg
 
 ## Positioning
 
-Learn by doing, not reading: lessons come with interactive labs in the browser, each lab says honestly what it is (exact simulation, ideal odds, math calculation, classical demo, resource model), three reading levels retell the same lesson, and a map shows how topics connect.
+Learn by doing, not reading: lessons come with interactive labs in the browser, each lab says honestly what it is (exact simulation, ideal odds, math calculation, classical demo, resource model), three reading levels retell the same lesson, and the All lessons page shows how lessons connect.
 
 ## Current product
 
 - [Curriculum](docs/curriculum.md): 12 regions, 62 lines, 530 planned stops.
 - Built: 340 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (27), Quantum information (33), Protocols and crypto (6), Hardware and machines (9), Error correction and fault tolerance (31), Industry and business (1). The other 190 are planned on the map.
 - All 340 built stops have their immediate Needs built. First stop: probabilistic-bits.
-- All 340 built stops include a Guess activity and a model-labelled lab. A blog sits beside the courses. A Mindmap page shows the whole course as a mind map, folded by region, with each built stop linked to its lesson. A timeline page and home section list 30 sourced events, each linked to its lesson. A FAQ page answers five questions about the site, and each lesson ends with two questions built from its answer and its myth.
-- The curriculum and reference registry drive the map, prerequisites and Learn more picks. Lesson and post files live in `src/content/`.
+- All 340 built stops include a Guess activity and a model-labelled lab. A blog sits beside the courses. A Mindmap page shows the whole course as a mind map, folded by topic, with each built lesson linked. A timeline page and home section list 30 sourced events, each linked to its lesson. A FAQ page answers five questions about the site, and each lesson ends with two questions built from its answer and its myth.
+- The curriculum and reference registry drive the All lessons page, prerequisites and Learn more picks. Lesson and post files live in `src/content/`.
 - Scientific evidence and release status are separate from built counts. See the [audit standard and evidence index](docs/audits/README.md), [coverage inventory](docs/audits/coverage.json) and [live GitHub issues](https://github.com/alinademi/quantum-algos/issues). A fingerprint match is not a proof or certification.
 - [Previous operating and repair history (pinned)](https://github.com/alinademi/quantum-algos/blob/d88bd2a824250565870addf944d621617d5c5bc7/PRODUCT.md) is preserved in Git; old audit verdicts refer only to their recorded revisions and scope.
 
@@ -39,8 +39,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | Lab with a model badge and a "Not shown" line | Built |
 | Step through a circuit (GateLab Back and Next) | Built |
 | Learn more links | Built; free, exact reader access is a verification requirement, not a site-wide pass |
-| Map of regions and lines | Built |
-| Next step at the end of the lesson text: one Next button with the step count, smaller links for other lines, an end-of-line note with a Map link | Built |
+| All lessons page: topics and paths | Built |
+| Next step at the end of the lesson text: one Next button with the step count, smaller links for other paths, an end-of-path note with an All lessons link | Built |
 | Four ways to see one state (words, ket, matrix, circuit) | Planned |
 | Guess then run (predict before the lab answers) | Built: all 340 built lessons |
 | Gate golf (reach a target with the fewest gates) | Planned |

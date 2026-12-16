@@ -9,14 +9,14 @@ const day = (d: Date) => d.toLocaleDateString('en', { month: 'short', day: 'nume
 ---
 <section class="section" aria-labelledby="doors-title">
   <div class="wrap">
-    <SectionHead id="doors-title" title="Start anywhere">Fly through The Map, look up a word, or read the blog. Every page links to the others.</SectionHead>
+    <SectionHead id="doors-title" title="Start anywhere">Browse all lessons, look up a word, or read the blog. Every page links to the others.</SectionHead>
     <div class="doors">
       <article class="door door-map">
         <ol class="mini-track" aria-hidden="true">{first.map((s) => <li class:list={{ open: isOpen(s.id) }} style={`--c: var(--r-${s.region})`}>{s.name}</li>)}</ol>
         <div>
-          <p class="label">{stops.size} stops · {regions.length} regions · {lines.length} lines</p>
-          <h3><a href="/map/">The Map</a></h3>
-          <p>Explore the quantum computing curriculum. Regions group topics; lines show suggested learning paths.</p>
+          <p class="label">{stops.size} lessons · {regions.length} topics · {lines.length} paths</p>
+          <h3><a href="/map/">All lessons</a></h3>
+          <p>Explore the quantum computing curriculum. Topics group the lessons; paths show the order to learn them.</p>
         </div>
       </article>
       <article class="door">

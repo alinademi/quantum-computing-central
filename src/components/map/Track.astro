@@ -6,7 +6,7 @@ const { index } = Astro.props;
 const line = lines[index];
 ---
 <section class="track" data-line={index} aria-labelledby={`line-${index}`}>
-  <h3 id={`line-${index}`}>{line.name} <span class="count">{line.stops.length} stops</span></h3>
+  <h3 id={`line-${index}`}>{line.name} <span class="count">{line.stops.length} lessons</span></h3>
   <ol>
     {line.stops.map(get).map((s) => {
       const other = s.lines.filter((j) => j !== index).map((j) => lines[j].name);

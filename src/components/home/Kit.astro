@@ -3,7 +3,7 @@
 import SectionHead from './SectionHead.astro';
 import Glyph from './Glyph.astro';
 const kit = [
-  { glyph: 'depth', title: 'Depth dial', text: 'Kid, Student or Engineer. Same stop, told at your level.' },
+  { glyph: 'depth', title: 'Depth dial', text: 'Kid, Student or Engineer. Same lesson, told at your level.' },
   { glyph: 'myth', title: 'Myth trap', text: 'Each built lesson opens by breaking one common myth.' },
   { glyph: 'four', title: 'A live tool', text: 'Built lessons include an interactive lab with its model clearly labeled.' },
   { glyph: 'guess', title: 'Guess, then run', text: 'In the superposition lesson, predict the result of 1,000 simulated shots.' },
@@ -11,7 +11,7 @@ const kit = [
 ---
 <section class="section" aria-labelledby="kit-title">
   <div class="wrap">
-    <SectionHead id="kit-title" title="How a stop works">You try the idea first and read about it second.</SectionHead>
+    <SectionHead id="kit-title" title="How a lesson works">You try the idea first and read about it second.</SectionHead>
     <ul class="kit">{kit.map((k) => <li><Glyph name={k.glyph} /><h3>{k.title}</h3><p>{k.text}</p></li>)}</ul>
   </div>
 </section>

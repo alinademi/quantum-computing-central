@@ -3,18 +3,18 @@
 import { regions, lines, stops } from '../../lib/curriculum.ts';
 ---
 <div class="finder">
-  <div class="search" hidden><label class="label" for="q">Search stops</label><input id="q" type="search" placeholder="Try: Grover, entanglement, crypto" autocomplete="off" /></div>
+  <div class="search" hidden><label class="label" for="q">Search lessons</label><input id="q" type="search" placeholder="Try: Grover, entanglement, crypto" autocomplete="off" /></div>
   <fieldset class="view"><legend class="label">View</legend><div>
-    <label><input type="radio" name="view" value="region" checked />By region</label>
-    <label><input type="radio" name="view" value="line" />By line</label>
+    <label><input type="radio" name="view" value="region" checked />By topic</label>
+    <label><input type="radio" name="view" value="line" />By path</label>
   </div></fieldset>
-  <div class="chips" role="group" aria-label="Show one region">
+  <div class="chips" role="group" aria-label="Show one topic">
     {regions.map((r) => <button type="button" data-region={r.id} aria-pressed="false" style={`--c: var(--r-${r.id})`}>{r.name}</button>)}
   </div>
-  <label class="line-pick" for="line-pick">Only stops on <select id="line-pick"><option value="-1">any line</option>{lines.map((l, i) => <option value={i}>{l.name}</option>)}</select></label>
-  <label class="planned" hidden><input type="checkbox" id="show-planned" />Show planned stops</label>
+  <label class="line-pick" for="line-pick">Only lessons on <select id="line-pick"><option value="-1">any path</option>{lines.map((l, i) => <option value={i}>{l.name}</option>)}</select></label>
+  <label class="planned" hidden><input type="checkbox" id="show-planned" />Show planned lessons</label>
   <button type="button" class="btn btn-sm btn-line clear" id="clear-filters" data-clear hidden>Clear filters</button>
-  <p class="hint" id="found" aria-live="polite">{stops.size} stops</p>
+  <p class="hint" id="found" aria-live="polite">{stops.size} lessons</p>
 </div>
 
 <script>
@@ -41,13 +41,13 @@ import { regions, lines, stops } from '../../lib/curriculum.ts';
     tracks.forEach((tr) => {
       const n = tr.querySelectorAll('li:not(.off)').length;
       tr.classList.toggle('off', (line !== '-1' && tr.dataset.line !== line) || !n);
-      tr.querySelector('.count')!.textContent = `${n} ${n === 1 ? 'stop' : 'stops'}`;
+      tr.querySelector('.count')!.textContent = `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
     });
-    const outOf = `of ${pool} ${withPlanned ? 'stops' : 'open stops'}`;
+    const outOf = `of ${pool} ${withPlanned ? 'lessons' : 'open lessons'}`;
     if (byLine.checked) {
       const visible = items.filter(el => !el.classList.contains('off') && !el.closest<HTMLElement>('.track')!.classList.contains('off'));
       shown = new Set(visible.map(el => el.dataset.stop)).size;
-      found.textContent = `${shown} ${outOf} (${visible.length} line entries)`;
+      found.textContent = `${shown} ${outOf} (${visible.length} path entries)`;
     } else {
       found.textContent = `${shown} ${outOf}`;
     }

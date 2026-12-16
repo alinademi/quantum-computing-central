@@ -28,7 +28,7 @@ const q = [stop.name, regionName(stop.region), ...stop.lines.map((i) => lines[i]
       <ol>{picks.map((p) => <li><a href={p.link}>{p.source.title} <span class="host">{host(p.link)} <span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens another site)</span></a><span class="part">{p.part}</span><span class="label">{p.source.level}</span></li>)}</ol>
     </details>
   )}
-  <ul class="badges" aria-label="Lines">{stop.lines.map((i) => <li>{lines[i].name}</li>)}</ul>
+  <ul class="badges" aria-label="Paths">{stop.lines.map((i) => <li>{lines[i].name}</li>)}</ul>
 </article>
 
 <style>

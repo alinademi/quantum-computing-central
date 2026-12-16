@@ -837,7 +837,7 @@ for (const width of widths) test(`map new-here link shows the First steps line $
     assert.equal(await page.locator('#line-pick option:checked').innerText(), 'First steps');
     assert.deepEqual(await page.locator('.track:visible li:visible').evaluateAll(es => es.map(e => e.dataset.stop)), expected);
     assert.equal(await page.locator('.track:visible').count(), 1);
-    assert.equal(await page.locator('.track:visible .count').innerText(), `${expected.length} stops`);
+    assert.equal(await page.locator('.track:visible .count').innerText(), `${expected.length} lessons`);
     assert.equal(s.found, `${expected.length} of ${s.openIds.length} open lessons (${expected.length} path entries)`);
     assert(await page.locator('#clear-filters').isVisible());
   };
@@ -865,7 +865,7 @@ test('map without JavaScript shows every stop and no dead controls (#580)', { ti
     assert.equal(await page.locator('#clear-filters').isVisible(), false);
     assert.equal(await page.locator('.empty').isVisible(), false);
     assert.equal(await page.locator('#reg-math .count').innerText(), String(await page.locator('.region[data-region="math"] .tile').count()));
-    assert.equal(await page.locator('#found').innerText(), `${total} stops`);
+    assert.equal(await page.locator('#found').innerText(), `${total} lessons`);
     assert.equal(await page.locator('.start a.btn').getAttribute('href'), `/learn/${firstSteps[0]}/`);
   } finally { await page.close(); }
 });

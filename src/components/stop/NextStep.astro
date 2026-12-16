@@ -31,10 +31,10 @@ const first = beginnerStep(stop.id);
           })}
         </ul>
       );
-      return first ? <details class="fold"><summary>Other lines for this lesson</summary>{list}</details> : list;
+      return first ? <details class="fold"><summary>Other paths for this lesson</summary>{list}</details> : list;
     })()}
     {done.length > 0 && (
-      <p class="done">You finished the {finished} {done.length > 1 ? 'lines' : 'line'}. <a href="/map/">See all lines on The Map</a></p>
+      <p class="done">You finished the {finished} {done.length > 1 ? 'paths' : 'path'}. <a href="/map/">See all paths in All lessons</a></p>
     )}
   </section>
 )}

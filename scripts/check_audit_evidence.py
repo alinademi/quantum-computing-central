@@ -1,4 +1,7 @@
-"""Inventory and fingerprint scientific audit evidence, not scientific truth."""
+"""Inventory and fingerprint scientific audit evidence, not scientific truth.
+
+Each record has two fingerprints: science inputs ("fingerprint", a change fails a
+reviewed record) and page layout ("layout_fingerprint", a change only warns)."""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
@@ -21,6 +24,9 @@ SHARED = (
     "src/components/stop/DepthDial.astro",
     "src/components/stop/LearnMore.astro",
 )
+# Page layout (menus, headings, boxes around the lesson). A file is layout when
+# only these files reach it; a change there warns instead of blocking.
+LAYOUT = "src/components/stop/"
 # Match relative static imports/re-exports, including multiline declarations,
 # and literal dynamic import(). The lazy per-stop glob loaders are covered by
 # their Astro source and the actual selected simulator, not every glob member.
@@ -132,7 +138,8 @@ class Inventory:
         self._imports[path] = found
         return found
 
-    def closure(self, paths):
+    def closure(self, paths, skip=()):
+        """Paths plus what they import; skip is a prefix never imported into."""
         found = set()
         pending = list(paths)
         while pending:
@@ -140,10 +147,11 @@ class Inventory:
             if path not in found:
                 found.add(path)
                 if (self.root / path).is_file() and Path(path).suffix in (".ts", ".js", ".mjs", ".astro", ".mdx"):
-                    pending.extend(self.imports(path) - found)
+                    pending.extend(p for p in self.imports(path) - found if not skip or not p.startswith(skip))
         return found
 
-    def snapshot(self, id, extras=()):
+    def split(self, id, extras=()):
+        """(science, layout) inputs. Together they are the whole tracked set."""
         if id not in self.built or id not in self.curriculum:
             raise ValueError(f"unknown built curriculum stop: {id}")
         paths = {f"src/content/stops/{id}.mdx", *SHARED, *extras}
@@ -152,26 +160,46 @@ class Inventory:
             paths.add(sim)
         paths = self.closure(paths)
         core = paths.copy()
+        # What the lesson, its sim, its lab tools and explicit dependencies
+        # reach without going through the layout.
+        roots = [f"src/content/stops/{id}.mdx", *extras,
+                 *(p for p in core if p.startswith("src/components/tools/"))]
+        if (self.root / sim).is_file():
+            roots.append(sim)
+        science = self.closure(roots, skip=LAYOUT)
+        science_core = science.copy()
         other_sims = {f"src/lib/sims/{other}.ts" for other in self.built if other != id}
         for test, named, imports in self.tests:
-            selected = (id in named or (not named and bool(imports & core))
-                        or test == "src/lib/math-syntax.test.ts"
-                        or (test == "src/lib/math-lab-loader.test.ts" and "src/components/tools/MathLab.astro" in core)
-                        or (test == "src/lib/sims/shadow-records-ui.test.ts" and "src/components/tools/ShadowRecords.astro" in core))
-            if selected:
+            for_science = (id in named or (not named and bool(imports & science_core))
+                           or test == "src/lib/math-syntax.test.ts"
+                           or (test == "src/lib/math-lab-loader.test.ts" and "src/components/tools/MathLab.astro" in core)
+                           or (test == "src/lib/sims/shadow-records-ui.test.ts" and "src/components/tools/ShadowRecords.astro" in core))
+            if for_science or (not named and bool(imports & core)):
                 paths.add(test)
                 # Hash shared test helpers too, without pulling unrelated
                 # stops into the dependency set from a grouped regression.
                 paths.update(self.closure(imports - other_sims) - other_sims)
-        result = {path: sha(self.file_bytes(path)) if (self.root / path).is_file() else "missing"
-                  for path in sorted(paths)}
+            if for_science:
+                helpers = [p for p in imports - other_sims if not p.startswith(LAYOUT)]
+                science.add(test)
+                science.update(self.closure(helpers, skip=LAYOUT) - other_sims)
+
+        def hashes(selection):
+            return {path: sha(self.file_bytes(path)) if (self.root / path).is_file() else "missing"
+                    for path in sorted(selection)}
+
+        result = hashes(paths & science)
         result[f"docs/curriculum.md#stop:{id}"] = sha(self.curriculum[id].encode("utf-8"))
         result[f"docs/references.md#picks:{id}"] = json_digest([row for _, row in self.picks[id]])
         result[f"docs/references.md#gaps:{id}"] = json_digest(self.gaps[id])
         for key, _ in self.picks[id]:
             result[f"docs/references.md#source:{key}"] = (
                 sha(self.sources[key].encode("utf-8")) if key in self.sources else "missing")
-        return dict(sorted(result.items()))
+        return dict(sorted(result.items())), hashes(paths - science)
+
+    def snapshot(self, id, extras=()):
+        science, layout = self.split(id, extras)
+        return dict(sorted({**science, **layout}.items()))
 
 
 def report_path(inventory, id, path):
@@ -197,11 +225,12 @@ def inputs_valid(extras):
 def verify(inventory, manifest):
     errors = list(inventory.errors)
     stale = []
+    layout_stale = []
     counts = Counter()
-    if (not isinstance(manifest, dict) or manifest.get("schema") != 1
+    if (not isinstance(manifest, dict) or manifest.get("schema") != 2
             or not isinstance(manifest.get("records"), list)
             or not REVISION.fullmatch(str(manifest.get("baseline_revision", "")))):
-        return ["invalid coverage manifest schema or baseline revision"], stale, counts
+        return ["invalid coverage manifest schema or baseline revision"], stale, layout_stale, counts
     # Preserve the original batch assignment independently of current record
     # state: passing mention of a prerequisite in another batch is not evidence
     # that the batch audited it. The historical map is a fixed provenance index,
@@ -211,7 +240,7 @@ def verify(inventory, manifest):
             not SLUG.fullmatch(id) or not isinstance(path, str) or
             not re.fullmatch(r"docs/audits/batch-(?:0[1-9]|1[0-2])\.md", path)
             for id, path in assignments.items())):
-        return ["invalid historical batch assignments"], stale, counts
+        return ["invalid historical batch assignments"], stale, layout_stale, counts
     seen = set()
     issues = set()
     checked_revisions = {}
@@ -266,22 +295,26 @@ def verify(inventory, manifest):
             errors.append(f"{id}: invalid explicit dependencies")
             continue
         fingerprint = record.get("fingerprint")
-        if not isinstance(fingerprint, str) or not DIGEST.fullmatch(fingerprint):
+        layout_fingerprint = record.get("layout_fingerprint")
+        if not all(isinstance(f, str) and DIGEST.fullmatch(f) for f in (fingerprint, layout_fingerprint)):
             errors.append(f"{id}: invalid input fingerprint")
             continue
-        snapshot = inventory.snapshot(id, extras)
+        science, layout = inventory.split(id, extras)
         # Pin the cited report itself; edits to its evidence require review too.
         if kind != "queued":
-            snapshot[report] = sha(inventory.file_bytes(report))
-        if "missing" in snapshot.values():
-            errors.append(f"{id}: missing dependency: " + ", ".join(p for p, h in snapshot.items() if h == "missing"))
-        if json_digest(snapshot) != fingerprint:
+            science[report] = sha(inventory.file_bytes(report))
+        missing = [p for p, h in (*science.items(), *layout.items()) if h == "missing"]
+        if missing:
+            errors.append(f"{id}: missing dependency: " + ", ".join(missing))
+        if json_digest(science) != fingerprint:
             stale.append((id, kind))
             if kind == "reviewed":
                 errors.append(f"{id}: reviewed evidence needs review (tracked input changed)")
+        if json_digest(layout) != layout_fingerprint:
+            layout_stale.append((id, kind))
     for id in sorted(inventory.built - seen):
         errors.append(f"missing coverage ID: {id}")
-    return errors, sorted(stale), counts
+    return errors, sorted(stale), sorted(layout_stale), counts
 
 
 def main():
@@ -296,19 +329,21 @@ def main():
         if args.snapshot:
             if not inputs_valid(sorted(args.extra_file)) or any(not (inventory.root / p).resolve().is_relative_to(inventory.root) for p in args.extra_file):
                 raise ValueError("invalid explicit dependency")
-            snapshot = inventory.snapshot(args.snapshot, sorted(args.extra_file))
+            science, layout = inventory.split(args.snapshot, sorted(args.extra_file))
             if args.report:
                 if not report_path(inventory, args.snapshot, args.report):
                     raise ValueError("invalid evidence report link")
-                snapshot[args.report] = sha(inventory.file_bytes(args.report))
-            if "missing" in snapshot.values():
+                science[args.report] = sha(inventory.file_bytes(args.report))
+            if "missing" in (*science.values(), *layout.values()):
                 raise ValueError("missing dependency in snapshot")
-            print(json.dumps({"inputs": snapshot, "fingerprint": json_digest(snapshot)}, indent=2, sort_keys=True))
+            print(json.dumps({"inputs": science, "fingerprint": json_digest(science),
+                              "layout_inputs": layout, "layout_fingerprint": json_digest(layout)},
+                             indent=2, sort_keys=True))
             return 0
         if args.report or args.extra_file:
             parser.error("--report and --extra-file require --snapshot")
         manifest = json.loads(inventory.read(MANIFEST))
-        errors, stale, counts = verify(inventory, manifest)
+        errors, stale, layout_stale, counts = verify(inventory, manifest)
     except (OSError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -318,6 +353,12 @@ def main():
         changed = [id for id, status in stale if status == kind]
         if changed:
             print(f"REVIEW NEEDED ({kind}, {len(changed)}): {', '.join(changed)}")
+    for kind in ("historical", "queued", "reviewed"):
+        changed = [id for id, status in layout_stale if status == kind]
+        if changed:
+            print(f"WARNING: page layout changed ({kind}, {len(changed)}): {', '.join(changed)}")
+    if layout_stale:
+        print("A layout warning alone does not fail this check.")
     for error in errors:
         print(f"ERROR: {error}", file=sys.stderr)
     print("Fingerprint match is not scientific correctness or release certification.")

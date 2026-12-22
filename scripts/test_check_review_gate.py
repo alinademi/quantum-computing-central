@@ -29,6 +29,10 @@ def approved():
             comment(3, f"Review: Claude, PASS, {SHA}\nEvidence checked.")]
 
 
+def branch(name, sha, kind="commit"):
+    return {"ref": "refs/heads/" + name, "object": {"type": kind, "sha": sha}}
+
+
 class FakeAPI:
     def __init__(self):
         self.comments = approved()
@@ -52,7 +56,8 @@ class FakeAPI:
         if "/git/ref/heads/" in path:
             return {"object": {"type": "commit", "sha": self.default_head}}
         if "/git/matching-refs/" in path:
-            return self.refs if "/heads/issue-" in path else []
+            prefix = "refs/" + path.split("/git/matching-refs/")[1]
+            return [ref for ref in self.refs if ref["ref"].startswith(prefix)]
         if "/git/commits/" in path:
             return {"tree": {"sha": TREE}}
         if "/compare/" in path:
@@ -128,13 +133,26 @@ class ReviewGateTests(unittest.TestCase):
         self.api.comments[-1]["id"] = 4
         self.reject()
 
-    def test_branch_changed_or_missing(self):
-        for refs in ([], [{"ref": "refs/heads/issue-10-proof",
-                           "object": {"type": "commit", "sha": OTHER}}],
-                     self.api.refs * 2):
+    def test_legacy_branch_next_to_reviewed_branch_is_accepted(self):
+        for reviewed, stale in (("issue-10-proof", "fix/10-old"), ("fix/10-proof", "issue-10-old"),
+                                ("audit/10-proof", "issue-10-old")):
+            with self.subTest(reviewed=reviewed):
+                self.api.refs = [branch(stale, OTHER), branch(reviewed, SHA)]
+                self.assertEqual(check_completed(self.event, self.api), SHA)
+
+    def test_two_branches_at_the_reviewed_sha_are_accepted(self):
+        self.api.refs = [branch("issue-10-proof", SHA), branch("issue-10-batch", SHA)]
+        self.assertEqual(check_completed(self.event, self.api), SHA)
+
+    def test_no_branch_at_the_reviewed_sha_is_rejected(self):
+        for refs in ([], [branch("issue-10-proof", OTHER)],
+                     [branch("issue-10-proof", OTHER), branch("fix/10-old", OTHER)],
+                     [branch("issue-100-proof", SHA)],
+                     [branch("issue-10-proof", SHA, "tag")]):
             with self.subTest(refs=refs):
                 self.api.refs = refs
-                self.reject()
+                with self.assertRaisesRegex(GateRejected, "No issue branch points to the reviewed SHA"):
+                    check_completed(self.event, self.api)
 
     def test_candidate_not_integrated(self):
         for status in ("behind", "diverged", "identical"):

@@ -71,9 +71,10 @@ def check_completed(event, api):
         refs.extend(api.get(f"repos/{repo}/git/matching-refs/heads/{prefix}"))
     prefixes = tuple("refs/heads/" + prefix for prefix in branch_prefixes(number))
     matching = [ref for ref in refs if ref["ref"].startswith(prefixes)]
-    if (len(matching) != 1 or matching[0]["object"]["type"] != "commit"
-            or matching[0]["object"]["sha"] != candidate):
-        raise GateRejected("Exactly one issue branch must still point to the reviewed SHA.")
+    # A leftover legacy branch is fine; the reviewed commit must still be on one.
+    if not any(ref["object"]["type"] == "commit" and ref["object"]["sha"] == candidate
+               for ref in matching):
+        raise GateRejected("No issue branch points to the reviewed SHA.")
 
     default = quote(event["repository"]["default_branch"], safe="")
     head = api.get(f"repos/{repo}/git/ref/heads/{default}")["object"]["sha"]

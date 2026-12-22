@@ -810,12 +810,19 @@ class ArxivApiRefused(unittest.TestCase):
         ids = [f'2001.{n:05d}' for n in range(60)]
         found = self.lookup(ids, self.REFUSED)
         self.assertEqual(self.pages(), [])
-        self.assertEqual([at for _, at in self.asked], [0, 3, 6, 9])  # 2 batches, each tried twice
+        self.assertEqual([at for _, at in self.asked], [0, 3])  # the second batch is not asked
         self.assertEqual(set(found), set(ids))
         for record in found.values():
             self.assertIn('arXiv API did not answer; run again', str(record))
         row = {'link': 'https://arxiv.org/abs/2001.00000', 'where': 'test', 'part': ''}
         self.assertIn('run again', refs.arxiv_record_problem(row, found['2001.00000']))
+
+    def test_after_a_dead_batch_a_small_lookup_still_uses_the_pages(self):
+        # One paper in two versions makes two batches.
+        ids = ['2001.00550', '2001.00550v1']
+        found = self.lookup(ids, self.REFUSED)
+        self.assertEqual(len(self.asked) - len(self.pages()), 2)
+        self.assertEqual([found[i]['title'] for i in ids], ['T', 'T'])
 
     def test_the_limit_is_20_ids_in_the_whole_lookup(self):
         for count, pages in ((2, 2), (20, 20), (21, 0)):

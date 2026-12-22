@@ -380,9 +380,12 @@ def arxiv(ids):
     for identifier in ids:
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
+    silent = False
     for batch in [group[i:i + 50] for group in rounds.values() for i in range(0, len(group), 50)]:
-        x = arxiv_api(batch)
+        # A batch that failed both tries ends the asking: a hanging API costs 90 s a try.
+        x = None if silent else arxiv_api(batch)
         if x is None:
+            silent = True
             # Some networks deny the API but allow official abstract pages. Pages are 15 s
             # apart, so only a small lookup may use them: a large one would stall CI.
             # Fail closed either way: missing/invalid metadata never passes.

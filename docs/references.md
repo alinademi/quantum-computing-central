@@ -860,7 +860,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | fuchs-2014-qbism | Fuchs, Mermin and Schack | 2014 | An Introduction to QBism with an Application to the Locality of Quantum Mechanics | American Journal of Physics | Paper | Research | - | arXiv:1311.5253 | https://arxiv.org/abs/1311.5253v1 | QBism authors’ own formulation pp. 1–2 |
 | dvorak-2025-uncertainty | Dvorak et al. | 2025 | Tight qubit uncertainty relations studied through weak values in neutron interferometry | Physical Review Research | Paper | Research | - | arXiv:2505.22221 | https://arxiv.org/abs/2505.22221 | §III, neutron interferometry and separate error definitions |
 | everett-1957-relative | Everett | 1957 | Relative State Formulation of Quantum Mechanics | Reviews of Modern Physics | Paper | Research | - | - | https://www.informationphilosopher.com/solutions/scientists/everett/Relative_State.pdf#page=7 | Original scan, relative records and squared-amplitude measure |
-| hoeffding-1963-bounds | Hoeffding | 1963 | Probability inequalities for sums of bounded random variables | Journal of the American Statistical Association | Paper | Research | - | - | https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=4 | Independent bounded-variable tail bound |
+| hoeffding-1963-bounds | Hoeffding | 1963 | Probability inequalities for sums of bounded random variables | Journal of the American Statistical Association | Paper | Research | - | - | https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=5 | Independent bounded-variable tail bound |
 | nist-2022-codata | CODATA | 2022 | Recommended values of the fundamental physical constants | NIST | Reference | University | - | - | https://physics.nist.gov/cuu/pdf/all.pdf#page=2 | Electron moment p. 2; proton moment p. 3 (signed) |
 | pan-2000-ghz | Pan et al. | 2000 | Experimental test of quantum nonlocality in three-photon Greenberger–Horne–Zeilinger entanglement | Nature | Paper | Research | - | - | https://web.physics.ucsb.edu/~quopt/ghz.pdf#page=4 | Postselected fourfold experiment, measured visibility and limitations |
 | bohm-1952-hidden | Bohm | 1952 | A suggested interpretation of the quantum theory in terms of hidden variables. I | Physical Review | Paper | Research | - | - | https://cqi.inf.usi.ch/qic/bohm1.pdf#page=5 | Eq. 5, 7 and explicit assumptions for empirical equivalence |
@@ -1251,7 +1251,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | single-qubit-unitary | cross-2022-openqasm | Section 4.1, equations 1–2, phase convention (PDF p. 12) | https://arxiv.org/abs/2104.14722v2 |
 | single-qubit-unitary | openqasm-3-spec | Built-in single-qubit gate U (current online phase convention differs from the paper) | https://openqasm.com/versions/3.0/language/gates.html#built-in-single-qubit-gate-u |
 | shots | illowsky-2023-stats | Section 4.3, Binomial Distribution | https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution |
-| shots | hoeffding-1963-bounds | Theorem 2, independent bounded-variable tail bound | https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=4 |
+| shots | hoeffding-1963-bounds | Theorem 2, independent bounded-variable tail bound | https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=5 |
 | cnot | watrous-2025-understanding | Controlled-unitary operations | https://arxiv.org/pdf/2507.11536v1#page=67 |
 | cnot | dewolf-notes | Section 1.4, CNOT | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22 |
 | cnot | aaronson-2018-qclec | Section 5.3.1, Multi-Qubit Operations | https://www.scottaaronson.com/qclec.pdf#page=38 |
@@ -2042,10 +2042,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | connectivity | chamberland-2020-heavy | Full paper, heavy hexagon lattice | https://arxiv.org/abs/1907.09528 |
 | calibration | kelly-2018-optimus | Full paper: calibration as a graph | https://arxiv.org/abs/1803.03226 |
 | calibration | krantz-2019-guide | Section IV.D.3, The DRAG scheme | https://arxiv.org/abs/1904.06560 |
-| superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
+| superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | superconducting | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | superconducting | kjaergaard-2020-superconducting | Section 2, The hardware of superconducting qubits | https://arxiv.org/abs/1905.13641 |
-| josephson-junction | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
+| josephson-junction | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | josephson-junction | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |
 | transmon | koch-2007-transmon | Full paper: the transmon | https://arxiv.org/abs/cond-mat/0703002 |
 | transmon | blais-2021-cqed | Section II.D, The transmon artificial atom | https://arxiv.org/abs/2005.12667 |
@@ -2059,7 +2059,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cryogenics | krinner-2019-cryogenic | Section 2, Sources of heat loads | https://arxiv.org/abs/1806.07862 |
 | control-electronics | bravyi-2022-future | Section III.B, Supporting hardware | https://arxiv.org/abs/2209.06841 |
 | control-electronics | krinner-2019-cryogenic | Section 3.2, Drive line configuration | https://arxiv.org/abs/1806.07862 |
-| control-electronics | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
+| control-electronics | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | trapped-ions | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | trapped-ions | bruzewicz-2019-ions | Section I.A, Trapped ions for quantum computing | https://arxiv.org/abs/1904.04178 |
 | trapped-ions | linke-2017-architectures | Full paper: ions vs superconducting links | https://arxiv.org/abs/1702.01852 |
@@ -2185,7 +2185,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | magic-states | gottesman-2009-intro | Section 4.5, Gate teleportation and universal fault-tolerant quantum computation | https://arxiv.org/pdf/0904.2557v1#page=30 |
 | magic-states | bravyi-2005-magic | Full paper: magic state distillation | https://arxiv.org/abs/quant-ph/0403025 |
 | color-codes | watrous-2025-understanding | Other code families: Color codes | https://arxiv.org/pdf/2507.11536v1#page=466 |
-| color-codes | eczoo | 2D color code: Description | https://errorcorrectionzoo.org/c/color#description |
+| color-codes | eczoo | Color code: Description | https://errorcorrectionzoo.org/c/color#description |
 | color-codes | bombin-2006-color | Full paper: color codes | https://arxiv.org/abs/quant-ph/0605138 |
 | qldpc | panteleev-2022-good | Full paper: asymptotically good qLDPC codes | https://arxiv.org/abs/2111.03654 |
 | qldpc | breuckmann-2021-ldpc | Full paper: qLDPC review | https://arxiv.org/abs/2103.06309 |

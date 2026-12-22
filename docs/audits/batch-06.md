@@ -808,3 +808,44 @@ Stops: deferred-measurement, parity-measurement, hadamard-test, swap-test, rever
 - Fable observer found one defect this review missed; fixed on this branch: P3 `swap-test.mdx:22, 34`: "Equal Bloch directions give overlap 1; ... perpendicular directions give 1/2" and the lab intro "estimate the overlap" hold only for the squared overlap (the overlap itself is 1/√2 at right angles). Both now say "squared overlap".
 - After the fix: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page says "squared overlap 1".
 - Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. Out of scope, noted by the observer: reversible.mdx links Bennett 1973 at dna.caltech.edu, while uncomputation.mdx and docs/references.md use worrydream.com.
+
+## Certification, 2026-12-22 (#330)
+
+Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
+
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains merges of main (tickets 5 and 347), which change only files under docs/research and docs/audits.
+
+Audited: lessons 1 to 10 at `3d9e4e201e881ad623b24dd6cba33c6529ab951c`, lessons 11 to 20 at `ef42f4806a3e927983f6b9245e8a459810302a69`.
+
+| Lesson | What changed | Check | Commits | Evidence |
+|---|---|---|---|---|
+| fredkin | Reading row wording only | Page checked in the link repair | `15d5c8fd10dc` (reading row) | docs/audits/reference-links-523.md |
+| reversible | Landauer 1961 has no reader link now (paywalled); the lesson says so | Claim unchanged. The gap is in the landauer-1961-heat row of the Sources table in docs/references.md | `c98f35b8d335` | ticket 67 and that Sources row |
+| quantum-parallelism | Reading row now de Wolf notes, Section 15.2 | Page checked in the link repair | `d414ac890843` (reading row) | docs/audits/reference-links-523.md |
+
+Unchanged (17): circuits, bell-states, controlled-gates, toffoli, multi-controlled, two-qubit-gates, circuit-identities, phase-kickback, mid-circuit, deferred-measurement, parity-measurement, hadamard-test, swap-test, oracles, ancillas, uncomputation, quantum-arithmetic.
+
+"Unchanged" means the lesson text, its own sim, its curriculum row and its reading rows did not change. Lab components used by these lessons did change; those changes are the shared ones below.
+
+### Shared code
+
+Shared code changed after the audits under closed tickets, each with a recorded PASS: input checks in the math code (383 to 387), the Guess and lab frame (389, 524, 570), stable ids (570), Try this steps and More controls (591), large-text layout and table scrolling (539, 549), pause of sampling and reflow (537, 538), line steps (578, 590), timeline (556), lab output checks (608). The shared math audit (docs/audits/shared-math-312/) rechecked the math code at `f6f5185e26aab65071b75a80f7162737382f89c6`. After it, only gate-lab-checks.ts and its test changed in shared code (608). It did not cover browser runs or matrices above 4 qubits.
+
+### Source and reader links
+
+- Full link replay: weekly-links run 50975493481 at `07da43ca9a646ab53c14bca42551c9a8da7357bb`, 2026-12-22. It failed with 52 problems across the site. It flags no reading row or inline link of these 20 lessons.
+- This batch has 51 reading rows and 24 inline links. The links not listed here were checked by the replay only, not opened by hand again.
+- This is a scoped check of this batch, not a site-wide pass (#9). The replay also lists URLs from the Sources table; those are not part of this check.
+
+### Checks
+
+- On the certified revision: npm test 3420 pass, 0 fail; typecheck 0 errors; astro build 349 pages; check-ref offline 930 sources, 1740 lesson links, 0 problems; check_audit_evidence.py and check_claim_records.py exit 0. coverage.json is unchanged.
+- No page of this batch changed in this candidate, so no browser run here.
+
+### Findings
+
+None open.
+
+### Not run
+
+Screen-reader check: not run, see #587.

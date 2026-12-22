@@ -486,7 +486,14 @@ async function pickLevel(page, level) {
 // Every lesson route at root 200% (text-enlargement proxy, not browser zoom), each depth level: no page overflow.
 // Several pages per test keep the run to minutes. Wide tables and formulas scroll in their own box.
 const lessonRoutes = readdirSync(resolve('dist/learn'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `/learn/${d.name}/`);
-for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`enlarged text, all lessons ${width}px ${colorScheme}`, { timeout: 900_000 }, async () => {
+// A push to main sweeps light only (#602); the weekly and local runs sweep both.
+const sweepColors = event => event === 'push' ? ['light'] : ['light', 'dark'];
+test('all-lessons sweep: light only on a push to main, both colors otherwise', () => {
+  assert.deepEqual(sweepColors('push'), ['light']);
+  assert.deepEqual(sweepColors('schedule'), ['light', 'dark']);
+  assert.deepEqual(sweepColors(undefined), ['light', 'dark']); // a local run
+});
+for (const width of widths) for (const colorScheme of sweepColors(process.env.GITHUB_EVENT_NAME)) test(`enlarged text, all lessons ${width}px ${colorScheme}`, { timeout: 900_000 }, async () => {
   assert(lessonRoutes.length > 300, 'Lesson routes come from dist/learn');
   const failures = [], queue = [...lessonRoutes];
   await Promise.all(Array.from({ length: 6 }, async () => {

@@ -77,7 +77,7 @@ Review: <who>, FAIL, <full SHA>
 
 ## Git
 
-- One branch per issue, `issue-N-short-name`, pushed to GitHub. Never commit straight to `main`: it gets only reviewed merges. No pull requests unless asked; then one ticket per PR, with the same review and gate.
+- One branch per issue, `issue-N-short-name`, pushed to GitHub. Never commit straight to `main`: it gets only reviewed merges, except a tiny edit, see Tiny edits. No pull requests unless asked; then one ticket per PR, with the same review and gate.
 - Small, surgical, meaningful commits: one lesson or one fix each. A ticket can have several; each references its issue number, with `Refs #N` on branch commits.
 - Never overwrite another agent's work. Never force push.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
@@ -91,6 +91,13 @@ For light work, these replace the matching steps in this file. Everything else i
 - One issue may hold several small related asks, with short acceptance criteria.
 - The writer runs `npm test`, the type check, `npx astro build`, and only the browser tests that cover the changed pages or components. Push early, so the fast CI runs during review.
 - The independent reviewer reads the diff and checks the changed pages in a real browser at 320, 390, 768 and 1280px, plus the theme or state the change touches.
+
+## Tiny edits (owner decision, 2026-12-22)
+
+A tiny edit changes only line breaks, blank lines or spaces between words in Markdown or MDX prose, for example splitting a long paragraph. It goes straight to `main` in one commit: no ticket, branch, reviewer or wait for CI. This overrides the other rules in this file.
+- Never tiny: any change to a word, number, symbol, link or code, or to spacing inside code, math, a table, a component tag or frontmatter. A typo fix is not tiny. When unsure, it is not tiny.
+- Before pushing: sync with `main`, check that the text is the same when all whitespace is treated as one space, and run `check_claim_records.py` and `check_audit_evidence.py`. If a check fails, use the normal process.
+- Never touch a file that another writer holds. Deploy still needs a green Check run on `main`.
 
 ## Roles
 

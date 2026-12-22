@@ -60,7 +60,7 @@ class ScopeTests(unittest.TestCase):
                                ('package-lock.json', 'full'), ('.github/workflows/check.yml', 'full'),
                                ('unknown.conf', 'full'), ('docs/unknown.md', 'full'),
                                ('docs/deploy.md', 'docs'), ('docs/repo-settings.md', 'docs'),
-                               ('docs/blog-strategy.md', 'docs'),
+                               ('docs/blog-strategy.md', 'docs'), ('docs/science-rules.md', 'docs'),
                                ('docs/audits/check.ts', 'full'), ('docs/audits/source.jsonl', 'docs'),
                                ('LICENSE', 'docs'), ('LICENSE-CONTENT.md', 'docs'),
                                ('LICENSES.md', 'docs'), ('CONTRIBUTING.md', 'docs'),

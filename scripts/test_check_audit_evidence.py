@@ -32,14 +32,25 @@ class AuditGuardTests(unittest.TestCase):
 """)
         for path in SHARED:
             self.write(path, "<p>Scientific page furniture.</p>")
+        # Page layout: components/stop and what only they import. guess.ts is
+        # imported by the layout and by the sims, so it is science.
+        self.write("src/components/stop/LearnMore.astro", "import { map } from '../../lib/curriculum.ts';")
+        self.write("src/components/stop/Lab.astro",
+                   "import { badge } from '../../lib/lab-model.ts';\nimport { guess } from '../../lib/guess.ts';")
+        self.write("src/lib/curriculum.ts", "export const map = 'regions';")
+        self.write("src/lib/lab-model.ts", "export const badge = 'Ideal probabilities';")
+        self.write("src/lib/lab-model.test.ts", "import { badge } from './lab-model.ts';\nassert(badge);")
+        self.write("src/lib/guess.ts", "export const guess = 1;")
+        self.write("src/lib/math-syntax.test.ts", "assert(renders);")
         self.write("src/components/tools/GateLab.astro",
                    "import { gate } from '../../lib/sims/gate-lab.ts';")
         self.write("src/lib/quantum.ts", "export const X = [[0, 1], [1, 0]];")
         self.write("src/lib/sims/gate-lab.ts", "import { X } from '../quantum.ts';")
         self.write("src/lib/sims/binary.ts", "export const binary = 2;")
         for id in ("cnot", "teleportation"):
-            self.write(f"src/lib/sims/{id}.ts", "import { X } from '../quantum.ts';")
-            self.write(f"src/content/stops/{id}.mdx", f"""import GateLab from '../../components/tools/GateLab.astro';
+            self.write(f"src/lib/sims/{id}.ts", "import { X } from '../quantum.ts';\nimport { guess } from '../guess.ts';")
+            self.write(f"src/content/stops/{id}.mdx", f"""import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
 import {{ lab }} from '../../lib/sims/{id}.ts';
 The ideal {id} preserves normalization.
 """)
@@ -59,15 +70,25 @@ The ideal {id} preserves normalization.
             {"id": "cnot", "kind": "reviewed", "report": "docs/audits/stops/cnot.md", "revision": self.revision},
             {"id": "teleportation", "kind": "queued", "issue": "https://github.com/alinademi/quantum-algos/issues/75"},
         ]
-        inv = Inventory(self.root)
         for record in self.records:
-            snapshot = inv.snapshot(record["id"])
-            if "report" in record:
-                snapshot[record["report"]] = sha(inv.file_bytes(record["report"]))
-            record["fingerprint"] = json_digest(snapshot)
-        self.manifest = {"schema": 1, "baseline_revision": self.revision,
+            self.pin(record)
+        self.manifest = {"schema": 2, "baseline_revision": self.revision,
                          "historical_assignments": {"binary": "docs/audits/batch-01.md"},
                          "records": self.records}
+
+    def pin(self, record):
+        inv = Inventory(self.root)
+        science, layout = inv.split(record["id"], record.get("extra_files", []))
+        if "report" in record:
+            science[record["report"]] = sha(inv.file_bytes(record["report"]))
+        record["fingerprint"] = json_digest(science)
+        record["layout_fingerprint"] = json_digest(layout)
+
+    def cli(self, *args):
+        self.write(MANIFEST, json.dumps(self.manifest))
+        script = Path(__file__).with_name("check_audit_evidence.py")
+        return subprocess.run([sys.executable, "-B", str(script), "--root", str(self.root), *args],
+                              capture_output=True, text=True, check=False)
 
     def write(self, path, content):
         file = self.root / path
@@ -83,8 +104,8 @@ The ideal {id} preserves normalization.
         return verify(Inventory(self.root), self.manifest if manifest is None else manifest)
 
     def test_clean_inventory_and_path_set(self):
-        errors, stale, counts = self.check()
-        self.assertEqual((errors, stale), ([], []))
+        errors, stale, layout, counts = self.check()
+        self.assertEqual((errors, stale, layout), ([], [], []))
         self.assertEqual(dict(counts), {"historical": 1, "reviewed": 1, "queued": 1})
         inv = Inventory(self.root)
         paths = inv.snapshot("cnot")
@@ -99,19 +120,19 @@ The ideal {id} preserves normalization.
 
     def test_changed_historical_claim_warns_but_not_certifies(self):
         self.replace("src/content/stops/binary.mdx", "base two", "base ten")
-        errors, stale, _ = self.check()
+        errors, stale, _, _ = self.check()
         self.assertEqual(errors, [])
         self.assertEqual(stale, [("binary", "historical")])
 
     def test_changed_reviewed_claim_is_error(self):
         self.replace("src/content/stops/cnot.mdx", "preserves", "destroys")
-        errors, stale, _ = self.check()
+        errors, stale, _, _ = self.check()
         self.assertIn("cnot: reviewed evidence needs review (tracked input changed)", errors)
         self.assertEqual(stale, [("cnot", "reviewed")])
 
     def test_shared_kernel_change_propagates_to_consumers_not_unrelated_stop(self):
         self.replace("src/lib/quantum.ts", "[[0, 1], [1, 0]]", "[[1, 0], [0, 1]]")
-        errors, stale, _ = self.check()
+        errors, stale, _, _ = self.check()
         self.assertTrue(errors)
         self.assertEqual(stale, [("cnot", "reviewed"), ("teleportation", "queued")])
 
@@ -138,14 +159,14 @@ The ideal {id} preserves normalization.
         self.write("src/components/home/Unrelated.astro", "<p>new navigation</p>")
         self.replace("docs/curriculum.md", "Not built.", "Still not built.")
         self.replace("docs/references.md", "| planned | bits-book | Ch. 4 |", "| planned | bits-book | Ch. 5 |")
-        self.assertEqual(self.check()[:2], ([], []))
+        self.assertEqual(self.check()[:3], ([], [], []))
 
     def test_missing_duplicate_unknown_ids(self):
         manifest = copy.deepcopy(self.manifest)
         manifest["records"].pop(0)
         manifest["records"].append(copy.deepcopy(manifest["records"][0]))
         manifest["records"].append({"id": "planned", "kind": "queued"})
-        errors, _, _ = self.check(manifest)
+        errors, _, _, _ = self.check(manifest)
         for expected in ("missing coverage ID: binary", "duplicate coverage ID: cnot", "unknown coverage ID: planned"):
             self.assertIn(expected, errors)
 
@@ -154,7 +175,7 @@ The ideal {id} preserves normalization.
         manifest["records"][0]["report"] = "docs/audits/does-not-exist.md"
         manifest["records"][1]["report"] = "docs/audits/batch-01.md"
         manifest["records"][2]["issue"] = "https://example.org/issues/75"
-        errors, _, _ = self.check(manifest)
+        errors, _, _, _ = self.check(manifest)
         self.assertIn("binary: invalid evidence report link", errors)
         self.assertIn("cnot: invalid evidence report link", errors)
         self.assertIn("teleportation: invalid or duplicate queued issue link", errors)
@@ -187,31 +208,101 @@ The ideal {id} preserves normalization.
         fake = "2" * 40
         record["revision"] = fake
         self.write(record["report"], f"# cnot review\nPinned at {fake}")
-        inv = Inventory(self.root)
-        snapshot = inv.snapshot("cnot")
-        snapshot[record["report"]] = sha(inv.file_bytes(record["report"]))
-        record["fingerprint"] = json_digest(snapshot)
+        self.pin(record)
         self.assertTrue(any("not a Git commit" in error for error in self.check()[0]))
 
     def test_explicit_dependency_and_cli_exit(self):
         self.write("proof/extra.txt", "independent calculation")
         record = self.records[1]
         record["extra_files"] = ["proof/extra.txt"]
-        inv = Inventory(self.root)
-        snap = inv.snapshot("cnot", record["extra_files"])
-        snap[record["report"]] = sha(inv.file_bytes(record["report"]))
-        record["fingerprint"] = json_digest(snap)
-        self.write(MANIFEST, json.dumps(self.manifest))
-        script = Path(__file__).with_name("check_audit_evidence.py")
-        command = [sys.executable, "-B", str(script), "--root", str(self.root)]
-        clean = subprocess.run(command, capture_output=True, text=True, check=False)
+        self.pin(record)
+        clean = self.cli()
         self.assertEqual(clean.returncode, 0, clean.stderr)
         self.assertIn("not scientific correctness", clean.stdout)
+        self.assertNotIn("LAYOUT", clean.stdout)
         self.replace("proof/extra.txt", "calculation", "assumption")
-        stale = subprocess.run(command, capture_output=True, text=True, check=False)
+        stale = self.cli()
         self.assertEqual(stale.returncode, 1)
         self.assertIn("REVIEW NEEDED (reviewed, 1): cnot", stale.stdout)
 
+    def test_layout_only_change_warns_and_passes(self):
+        self.write("src/components/stop/DepthDial.astro", "<p>New menu link.</p>")
+        errors, stale, layout, _ = self.check()
+        self.assertEqual((errors, stale), ([], []))
+        self.assertEqual(layout, [("binary", "historical"), ("cnot", "reviewed"), ("teleportation", "queued")])
+        result = self.cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("WARNING: page layout changed (reviewed, 1): cnot", result.stdout)
+        self.assertNotIn("REVIEW NEEDED", result.stdout)
+
+    def test_code_reached_only_through_layout_warns(self):
+        self.replace("src/lib/curriculum.ts", "regions", "lines")
+        errors, stale, layout, _ = self.check()
+        self.assertEqual((errors, stale), ([], []))
+        self.assertIn(("cnot", "reviewed"), layout)
+
+    def test_test_selected_only_for_layout_files_warns(self):
+        self.replace("src/lib/lab-model.test.ts", "assert(badge)", "assert(true)")
+        errors, stale, layout, _ = self.check()
+        self.assertEqual((errors, stale), ([], []))
+        self.assertEqual(layout, [("cnot", "reviewed"), ("teleportation", "queued")])
+
+    def test_file_reached_by_layout_and_science_is_science(self):
+        self.replace("src/lib/guess.ts", "guess = 1", "guess = 2")
+        errors, stale, layout, _ = self.check()
+        self.assertIn("cnot: reviewed evidence needs review (tracked input changed)", errors)
+        self.assertEqual((stale, layout), ([("cnot", "reviewed"), ("teleportation", "queued")], []))
+
+    def test_each_science_input_change_is_error(self):
+        for path, old, new in [
+                ("src/lib/quantum.ts", "[[0, 1], [1, 0]]", "[[1, 0], [0, 1]]"),
+                ("src/components/tools/GateLab.astro", "gate }", "gate as other }"),
+                ("src/content/stops/cnot.mdx", "preserves", "destroys"),
+                ("src/lib/sims/cnot.ts", "import { guess }", "import { guess as g }"),
+                ("src/lib/sims/cnot.test.ts", "assert(lab)", "assert(true)"),
+                ("src/lib/math-syntax.test.ts", "renders", "true"),
+                ("docs/references.md", "| Gates | Book |", "| Revised | Book |"),
+                ("docs/curriculum.md", "Flip target.", "Flip both."),
+                ("docs/audits/stops/cnot.md", "review", "amended review")]:
+            with self.subTest(path=path):
+                before = (self.root / path).read_text(encoding="utf-8")
+                self.replace(path, old, new)
+                errors, stale, layout, _ = self.check()
+                self.assertIn("cnot: reviewed evidence needs review (tracked input changed)", errors)
+                self.assertIn(("cnot", "reviewed"), stale)
+                self.assertEqual(layout, [])
+                self.write(path, before)
+
+    def test_explicit_dependency_is_science_even_in_layout(self):
+        record = self.records[1]
+        record["extra_files"] = ["src/components/stop/Myth.astro"]
+        self.pin(record)
+        self.write("src/components/stop/Myth.astro", "<p>Changed myth box.</p>")
+        self.assertIn("cnot: reviewed evidence needs review (tracked input changed)", self.check()[0])
+
+    def test_split_covers_exactly_the_tracked_set(self):
+        inv = Inventory(self.root)
+        science, layout = inv.split("cnot")
+        self.assertFalse(science.keys() & layout.keys())
+        self.assertEqual({**science, **layout}, inv.snapshot("cnot"))
+        self.assertEqual(sorted(layout), sorted([*SHARED, "src/components/stop/Lab.astro", "src/lib/curriculum.ts",
+                                                 "src/lib/lab-model.test.ts", "src/lib/lab-model.ts"]))
+
+    def test_missing_layout_fingerprint_and_old_schema(self):
+        manifest = copy.deepcopy(self.manifest)
+        del manifest["records"][1]["layout_fingerprint"]
+        self.assertIn("cnot: invalid input fingerprint", self.check(manifest)[0])
+        manifest = copy.deepcopy(self.manifest)
+        manifest["schema"] = 1
+        self.assertIn("invalid coverage manifest schema or baseline revision", self.check(manifest)[0])
+
+    def test_snapshot_prints_both_fingerprints(self):
+        out = json.loads(self.cli("--snapshot", "cnot", "--report", "docs/audits/stops/cnot.md").stdout)
+        record = self.records[1]
+        self.assertEqual((out["fingerprint"], out["layout_fingerprint"]),
+                         (record["fingerprint"], record["layout_fingerprint"]))
+        self.assertIn("src/content/stops/cnot.mdx", out["inputs"])
+        self.assertIn("src/components/stop/Lab.astro", out["layout_inputs"])
 
 if __name__ == "__main__":
     unittest.main()

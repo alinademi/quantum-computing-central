@@ -8,7 +8,7 @@ for (const label of ['Braid relation gap', 'Maximum entry difference', 'Gap PQ v
     assert.throws(() => checkRow({ label, value: '0.5' }));
   });
 
-for (const value of ['NaN', '-Infinity', 'NaN%', 'NaN + NaNi', '0 + NaNi', '1.000NaNi', 'NaNNaNi', 'NaN°', 'error Infinity at step 2'])
+for (const value of ['NaN', '-Infinity', 'NaN%', 'NaN + NaNi', '0 + NaNi', '1.000NaNi', 'NaNNaNi', 'NaN°', 'error Infinity at step 2', 'NaNdB', 'InfinityHz', 'xNaN'])
   test('Given the row value "' + value + '", when checked, then it fails', () => {
     assert.throws(() => checkRow({ label: 'Result', value }));
   });

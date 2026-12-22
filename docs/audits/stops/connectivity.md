@@ -40,3 +40,27 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** No confirmed defect; routing count correctly limited to the modeled construction. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin, and the earlier ledger has no open row. The earlier rows stand. Shared code did change (`MathLab.astro`, `guess.ts`, `quantum.ts`), so the tests and browser checks below were run again.
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| linke-2017-architectures | https://arxiv.org/pdf/1702.01852v1 | v1 | 200 | 2026-12-22 | `bd5dad60ac0a366b527dea222e17efc82b7379c25d8f01c5b7812661b8f7a34d` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Full paper: star-connected superconducting device against a fully connected ion device. Supports. |
+| bluvstein-2022-transport | https://arxiv.org/pdf/2112.03923v1 | v1 | 200 | 2026-12-22 | `3919736de8a1705bb4948959568642fca461ad90260b795ac2aa6a9e97434111` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Full paper: coherent transport of entangled atoms, Rydberg gates. Supports. |
+| chamberland-2020-heavy | https://arxiv.org/pdf/1907.09528v2 | v2 | 200 | 2026-12-22 | `96e01f3eeecf511711a4317e1b31d6221bb675e3ab71c07305313db8964b6356` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Heavy hexagon lattice, frequency collisions, crosstalk, low degree. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/connectivity.test.ts`: 3 of 3 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 396 valid settings for this stop.
+- Recomputed: 13 CNOTs, heavy-hexagon example distance 6, 10 SWAPs.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

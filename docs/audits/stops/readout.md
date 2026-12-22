@@ -51,3 +51,32 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** No confirmed numerical/physics defect in stated model. Gambetta SNR and Walter fidelity definitions explicitly separated. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin, and the earlier ledger has no open row. The earlier rows stand. Shared code did change (`MathLab.astro`, `guess.ts`, `quantum.ts`), so the tests and browser checks below were run again.
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| krantz-2019-guide | https://arxiv.org/pdf/1904.06560v5 | v5 | 200 | 2026-12-22 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §V, qubit readout. Supports. |
+| bruzewicz-2019-ions | https://arxiv.org/pdf/1904.04178v1 | v1 | 200 | 2026-12-22 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §III.C, state detection, PDF pp.22–23 (Poisson counts, about 20 bright and 1 dark, Fig. 7). Supports. |
+| blais-2021-cqed | https://arxiv.org/pdf/2005.12667v1 | v1 | 200 | 2026-12-22 | `abb05ed2a9b721fd62273833d2a7bea638ddfbbbced78c082455c5263ddb6f95` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §V.C, dispersive readout, PDF p.29. Supports. |
+| bluvstein-2023-logical | https://arxiv.org/pdf/2312.03982v1 | v1 | 200 | 2026-12-22 | `e6fb70bbc2fc6976a148fec30c592a336e60fe0e56f2b5ef54d26c6e1766acac` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Methods, PDF p.14 (push out F=2 then image, about 50 photons, fit over 99.9%, about 99.8% conservative, 500 µs); p.2 (p about 1e-3 on data qubits). Supports. |
+| walter-2017-readout | https://arxiv.org/pdf/1701.06933v2 | v2 | 200 | 2026-12-22 | `bcc0ec2c85c64eafa54f3bbbf6daa9ddb5e5333e811b4f8558a77d47c9e89c26` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | F = 1 − P(e|g) − P(g|e); 98.42% in 56 ns, average assignment fidelity 99.2%; 98.25 ± 0.05% in 48 ns; T1 7.6 µs; g, Δ, α, χ values; Fig. 4. Supports. |
+| gambetta-2007-readout | https://arxiv.org/pdf/cond-mat/0701078v2 | v2 | 200 | 2026-12-22 | `32c027cd3f99de15d82e921b591cf6288183a5cf3c461e4faf28ac4ddacad7d7` | http://arxiv.org/licenses/assumed-1991-2003/ | Linear about 30 against non-linear about 18 (signal to noise in T1; 29.9 and 18 at 90%). Supports. |
+| sank-2016-mist | https://arxiv.org/pdf/1606.05721v2 | v2 | 200 | 2026-12-22 | `bb3edf88806f12373dcf542930b40378c84ef365748b2a0a927c5879d4222796` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Transitions out of the two-level space at particular photon numbers, Jaynes–Cummings ladder, terms the rotating-wave approximation drops. Supports. |
+| harty-2014-spam | https://arxiv.org/pdf/1403.1524v3 | v3 | 200 | 2026-12-22 | `8d88e7612333ed801a1789ce37124973956686d77f87fa9312c56e12a5e70478` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | T2* 50(10) s, room-temperature surface trap, state preparation and readout error 6.8(5)e-4, 150 000 preparations each, budget 2e-4 and 5e-4, shelving. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/readout.test.ts`: 8 of 8 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 21 valid settings for this stop.
+- Recomputed: error rates 8.324e-5 and 2.551e-4; Q(3)=0.0013499; decay probability 0.009950 at 0.01 T1, first half 0.004988; 98.42% gives average 99.21%; χ = −7.729 MHz; n_crit = 14.0625; fidelities 81.95%, 99.23%, 99.00%, 86.07%.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

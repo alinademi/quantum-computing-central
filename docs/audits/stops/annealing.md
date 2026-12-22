@@ -47,3 +47,37 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** Ising and scoped adiabatic limit proven; universal equivalence proof still explicitly open #434. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin.
+
+**Old open row.**
+
+| Row | Current lines | How it is settled | Status |
+|---|---|---|---|
+| annealing-05 | `mdx:24`, `mdx:40` general ideal adiabatic computation is polynomially equivalent to the circuit model; restricted annealers are not that construction | [batch-19-adiabatic.md](../proofs/batch-19-adiabatic.md) (#434, closed), for bounded-local, efficiently described, smooth evolution without noise | PROVEN |
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| aaronson-2018-notes | https://www.scottaaronson.com/qclec.pdf | - | 200 | 2026-12-22 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | not established | §26.2 starts at PDF p.223; D-Wave discussion at p.231, the linked page. Supports. |
+| preskill-nisq | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/ | - | 200 | 2026-12-22 | `06fd0388985b6b9903ba585b07fb145b9ffe43a53f4e723f85e43fab93843d3b` | not established | §6.3, quantum annealing, PDF p.8 (no convincing speedup evidence). Supports. |
+| hauke-2020-annealing | https://arxiv.org/pdf/1903.06559v1 | v1 | 200 | 2026-12-22 | `42253f015063ec65bf1c76207c134b04c4d8409109ecceefaec8cdd963727950` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §2.1, §2.2 (adiabatic), §4.1 (superconducting qubits). Supports. |
+| kadowaki-1998-annealing | https://arxiv.org/pdf/cond-mat/9804280v1 | v1 | 200 | 2026-12-22 | `ac2d0a4f9cd693e7526b0b311e278baec43fcadc67a28bdbb9d2562be5bf42bd` | http://arxiv.org/licenses/assumed-1991-2003/ | Transverse-field Ising model annealing. Supports. |
+| munoz-bauza-2025-annealing | https://arxiv.org/pdf/2401.07184v1 | v1 | 200 | 2026-12-22 | `3668c41a48f7cb714b4ab8c18c3459dfb055697d63b56f0166962be38ce414b5` | http://creativecommons.org/licenses/by/4.0/ | Annealing correction against parallel tempering with cluster moves on 2D spin glasses, optimality gap at least 1.0%. Supports. |
+
+Named in the text without a link: Aharonov et al. (`mdx:40`). It was not downloaded in this run; the proof file above cites quant-ph/0405098v2.
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/annealing.test.ts`: 3 of 3 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 6,859 valid settings for this stop.
+- The lab energies are all checked over the 6,859 settings by the batch checker.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

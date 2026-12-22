@@ -42,3 +42,25 @@ An independent observer challenged prework on assumptions and matched evidence a
 ## Proof and reference follow-up
 
 See [Batch 19 proof and reference follow-up](batch-19-proof-reference-followup.md) for the completed scoped derivations and exact metadata/reader evidence, including remaining direct-access and global checker limitations. It supersedes the original proof handoffs above without changing the historical pin. Lesson repairs, native accessibility and the global gates remain separate; no closure or main merge.
+
+## Status, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer. The text above is the record of 2026-12-04 and is not changed; its links point at that pin or at commit `04c61739`. Each stop report now ends with a section on the current text. This table has no verdict; the reviewer gives it.
+
+| Stop | Issue | Report | State on the current text |
+|---|---|---|---|
+| qubit-control | #80 | [qubit-control](stops/qubit-control.md) | No open row |
+| noise-sources | #81 | [noise-sources](stops/noise-sources.md) | Rows 03, 04, 11 settled; no open row |
+| connectivity | #82 | [connectivity](stops/connectivity.md) | No open row |
+| readout | #83 | [readout](stops/readout.md) | No open row |
+| neutral-atoms | #84 | [neutral-atoms](stops/neutral-atoms.md) | No open row |
+| annealing | #85 | [annealing](stops/annealing.md) | Row 05 settled; no open row |
+| nisq | #86 | [nisq](stops/nisq.md) | No open row |
+| photonic | #87 | [photonic](stops/photonic.md) | Row 05 settled for ideal components; no open row |
+| error-mitigation | #88 | [error-mitigation](stops/error-mitigation.md) | Rows 01, 02, 08, 09, 10 settled; **row 12 open**: `mdx:56` states the threshold theorem without its noise model |
+| classical-codes | #90 | [classical-codes](stops/classical-codes.md) | No open row |
+
+- Fix and proof tickets named above and now closed: #401, #507, #511, #434, #506, #508, #509.
+- Checks on this revision's lessons: `npm test` 3,420 pass; type check 0 errors; build 349 pages; the batch checker passes with 75,975 valid settings; 80 browser visits (ten lessons, 320, 390, 768, 1280px, light and dark), five with an axe target-size flag on the Guess radio dot, each inside a label of at least 188 by 44 px.
+- Not run: screen reader (#587); Safari and Firefox; the full live link replay (#7, #9).
+- One source is blocked for scripted reading: the PMC page of Kim et al. (reCAPTCHA). The publisher PDF was read instead.

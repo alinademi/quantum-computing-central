@@ -53,3 +53,61 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** P1 existing #401 confirmed, P2 taxonomy/analogy #507, required proof scope #509. No duplicate #401 created. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+Since the pin, the lesson changed at lines 3, 6, 16–56 and 60, and the lab wording in `error-mitigation.ts` (#401, #507, #330).
+
+| Row | Current claim (lines) | Proof or source | Status |
+|---|---|---|---|
+| 01 (new wording) | `mdx:3`, `mdx:26`, `mdx:40` no full fault-tolerant correction needed; the two lab methods use no encoding; other mitigation may use encoded checks | Cai §III.D | SOURCE-VERIFIED |
+| 02 (new wording) | `mdx:16`, `mdx:18` the guess may be better or worse; the two methods do not repair a single run | A quadratic fit to an exponential can overshoot or undershoot; earlier row 02 gives the counterexample | PROVEN |
+| 08 (new wording) | `mdx:3`, `mdx:6`, `mdx:32`, `mdx:34`, `mdx:52`, lab Guess: γ^(2L) is a sufficient budget factor, not a necessary count | For independent shots in [−γ_tot, γ_tot], Hoeffding gives P(error ≥ ε) ≤ 2·exp(−Nε²/(2γ_tot²)), so N ≥ 2γ_tot² ln(2/δ)/ε² is enough | PROVEN |
+| new | `mdx:52` for a ±1 Pauli, a PEC shot has second moment γ_tot² and variance γ_tot² − μ²; noiseless variance 1 − μ² = 0 here | The shot is ±γ_tot, so its square is γ_tot²; its mean is μ because the estimator is unbiased; with μ = 1 the noiseless variance is 0 | PROVEN |
+| 09 (new wording) | `mdx:54` Takagi: lower bound on maximum spread, bounds a sufficient budget, not the shot count | [batch-19-mitigation.md](../proofs/batch-19-mitigation.md); Takagi Theorem 3 | PROVEN |
+| 10 (new wording) | `mdx:54` Quek: worst-case copies s⁻¹p^(−Ω_p(rℓ)), retention p, 2-design layers, all Z_i, input-state agnostic | [batch-19-mitigation.md](../proofs/batch-19-mitigation.md) with its 2026-12-11 follow-up; Quek Theorem 1 | PROVEN |
+
+**Old open rows.**
+
+| Row | How it is settled | Status |
+|---|---|---|
+| 01, 02 | #507 changed the lines; rows above | FIXED |
+| 08 | #401 changed the lines; row above | FIXED |
+| 09 | #401 changed the line, proof from #509; row above | FIXED, PROVEN |
+| 10 | #509; the lesson now states p as retention and the setting | PROVEN |
+| 12 | `mdx:56`. The theorem is proved for local stochastic noise in [batch-19-threshold.md](../proofs/batch-19-threshold.md) and Gottesman Theorem 10. **The lesson sentence does not name the noise model.** | **OPEN, blocker** |
+
+**Finding, not fixed here (suggested P2: a theorem without its assumption).** `mdx:56` says "below threshold, error correction can reach any target error $\epsilon$ with qubit and time overhead $\mathrm{polylog}(|C|/\epsilon)$". This is not proved for every noise model. Proposed words: "below threshold, for local stochastic noise, error correction can reach any target error $\epsilon$ ...".
+
+**Smaller note.** The inline link for Kim et al. at `mdx:56` points at PMC, which answers a script with a reCAPTCHA page. The publisher PDF (row in the table below) opens without it.
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| ibm-course-useqc | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-computing-context | - | 200 | 2026-12-22 | `fa9cf7d7cfb3fb33bb2b78f6cd75ea1338695daa4d3bddfa73d0e3fda18e4e63` | not established | HTTP 200 (403 in the earlier audit), anchor present, section on error correction against mitigation read. Supports. |
+| ibm-course-toolsadvantage | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation | - | 200 | 2026-12-22 | `2c4d40a11991e408f9973cb69ae61dab16bfe6b80c4c699b79b2ad77847574c2` | not established | HTTP 200 (403 earlier), anchor present, overview of mitigation techniques read. Supports. |
+| cai-2023-mitigation | https://arxiv.org/pdf/2210.00921v3 | v3 | 200 | 2026-12-22 | `0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §II.A (PDF p.3); §III.D, symmetry constraints, from p.11, encoded stabiliser checks on p.13; §IV.D, comparison with error correction, pp.25–26. Supports. |
+| gottesman-2009-intro | https://arxiv.org/pdf/0904.2557v1 | v1 | 200 | 2026-12-22 | `2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Theorem 10, PDF p.41 (local stochastic model). Supports only with that model; see row 12. |
+| li-2017-zne | https://arxiv.org/pdf/1611.09301v5 | v5 | 200 | 2026-12-22 | `da22e24754fe8215ce95e0ba9b9002155bf573d790feb5a174a8356be231a3c8` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Zero-noise extrapolation. Supports. |
+| endo-2018-practical | https://arxiv.org/pdf/1712.09271v2 | v2 | 200 | 2026-12-22 | `6911d403c4bf7ec58c8dade31dfb949dd3b31bdeee17d4a1f85bb8f80e504bb7` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Quasi-probability cancellation. Supports. |
+| vandenberg-2023-pec | https://arxiv.org/pdf/2201.09866v2 | v2 | 200 | 2026-12-22 | `8d2592b60d8ad60cd7f0845210cc4b2f8ba882af8e70277145aea4ee90ae0632` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Sparse Pauli–Lindblad model, correlated noise, superconducting processor. Supports. |
+| wallman-2016-twirling | https://arxiv.org/pdf/1512.01098v3 | v3 | 200 | 2026-12-22 | `3523cd63a507d09ae4c3ef49674b216e2fe5c26f7e4e841b76288e9e8b8509fb` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Pauli tailoring. The words "process fidelity" were not found by text search; row 05 rests on its own proof. |
+| takagi-2022-limits | https://arxiv.org/pdf/2109.04457v5 | v5 | 200 | 2026-12-22 | `44266677a90d898c4af2c45998ed2dfe006726774fa7d2b12d781460261d7def` | http://creativecommons.org/licenses/by/4.0/ | Theorem 3, PDF p.6 (lower bound on maximum spread). Supports. |
+| quek-2024-limits | https://arxiv.org/pdf/2210.11505v3 | v3 | 200 | 2026-12-22 | `de6ce80ffdedca13a02eb958b84e74529eb05759f1f40be5dff6bed4967446e0` | http://creativecommons.org/licenses/by/4.0/ | Theorem 1, PDF p.3; input-state agnostic, collective measurements, 2-designs. Supports. |
+| temme-2017-mitigation | https://arxiv.org/pdf/1612.02058v3 | v3 | 200 | 2026-12-22 | `1bb069492859f97df6674a403f0f1bbc0b7d979ad5cbb3483ac2eded787886e2` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Extrapolation and quasi-probability methods. Supports. |
+| Kim et al. 2023 (inline) | https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/ | - | 200 | 2026-12-22 | `5bea89c8c52f6f1e5f6ff91d8f82998dc034cbf1a9ea2ea9eefa0a6c6acd3190` | not established | BLOCKED for scripted reading: the body is a "Checking your browser - reCAPTCHA" page. Not worked around. Claim checked in the publisher PDF below. |
+| tindall-2024-kicked | https://arxiv.org/pdf/2306.14887v3 | v3 | 200 | 2026-12-22 | `eb93b5d42ffb80173fe618b431e35521be8feab2615800eb34113f8cc8d150a5` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Tensor-network simulation of the 127-qubit experiment. Supports. |
+| Kim et al. 2023, publisher PDF | https://www.nature.com/articles/s41586-023-06096-3.pdf | published | 200 | 2026-12-22 | `029c31154909275d84d7dff8d8c63adef50ae31c846583c40b3fc496ceeea2e2` | CC BY 4.0 (stated in the PDF) | Title and abstract: 127-qubit superconducting processor, utility before fault tolerance; Fig. 2: zero-noise extrapolation with probabilistic error amplification of a learned noise model. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/error-mitigation.test.ts`: 12 of 12 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 30 valid settings for this stop.
+- Recomputed: 0.81, 0.531441, 0.348678; extrapolated 0.985203 (error −0.0148, unmitigated −0.19); sum of squared weights 334/64; γ(0.1)=1.16667, γ⁴=1.8526; budget factors 1.825, 20.24, 409.6 at L = 20, 100, 200; at 100 layers noisy 0.36603, extrapolated 0.62747.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. Axe 4.14.1 flags the 20px radio dot of the Guess (rule target-size) at 768px, dark. Each dot sits inside its label, which is at least 188 by 44 px, so the clickable target meets 24 px. Reported for the reviewer, not changed.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

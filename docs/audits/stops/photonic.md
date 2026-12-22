@@ -43,3 +43,33 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** Toy and passive no-go proven under scope; KLM scalable theorem proof unresolved #506. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin.
+
+**Old open row.**
+
+| Row | Current lines | How it is settled | Status |
+|---|---|---|---|
+| photonic-05 | `mdx:28`, `mdx:50` heralded gates; success approaches one; auxiliary photons, linear optics, measurement and feed-forward can support scalable computation | [batch-19-klm.md](../proofs/batch-19-klm.md) with [batch-19-threshold.md](../proofs/batch-19-threshold.md) (#506, closed), for ideal photons, detectors and components. `mdx:50` says loss and imperfect parts reduce performance | PROVEN for ideal components |
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| obrien-2007-optical | https://arxiv.org/pdf/0803.1554v1 | v1 | 200 | 2026-12-22 | `809f7a0c870a366f50d5c818257ff1a50bc8c52050632551a66c633716c282a3` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Full paper, optical quantum computing. Supports. |
+| slussarenko-2019-photonic | https://arxiv.org/pdf/1907.06331v2 | v2 | 200 | 2026-12-22 | `05f15e504690e892a30bc06c6243cb3a60120ddcf4627d192d764b1fcb86e023` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Dual rail and polarization encoding; PDF p.3 superconducting nanowire detectors need 0.8 to 3 K and the input fiber sits at room temperature. No sentence says in so many words that passive waveguides work at room temperature; the earlier row photonic-02 keeps its status. |
+| knill-2001-linear | https://arxiv.org/pdf/quant-ph/0006088v1 | v1 | 200 | 2026-12-22 | `bc7bdf8a6a294b54a203ed6f74a0bd07033abce662a062c2c6236493acee6221` | http://arxiv.org/licenses/assumed-1991-2003/ | Feedback from detectors, scalable computation. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/photonic.test.ts`: 3 of 3 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 175 valid settings for this stop.
+- Recomputed: 0.25, 0.125, 0.75.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

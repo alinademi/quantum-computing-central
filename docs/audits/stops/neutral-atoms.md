@@ -41,3 +41,27 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** No confirmed defect; ideal conditional target result is not called an entangling gate error. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin, and the earlier ledger has no open row. The earlier rows stand. Shared code did change (`MathLab.astro`, `guess.ts`, `quantum.ts`), so the tests and browser checks below were run again.
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| henriet-2020-neutral | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/ | - | 200 | 2026-12-22 | `05a6a117dd838acd2d52610770b0dd8beec3125a318fec82b7bd1798b40820ef` | not established | §2.1 at PDF p.4; C6 van der Waals and Box 2 pp.13–14; hyperfine ground states. Supports. |
+| saffman-2010-rydberg | https://arxiv.org/pdf/0909.4777v3 | v3 | 200 | 2026-12-22 | `fc506bf193e9d1fcf433c4a5524fbc8a92568db3ce174f56f2c4d57d61fa0500` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §I, blockade, van der Waals 1/R^6. Supports. |
+| manetsch-2024-tweezer | https://arxiv.org/pdf/2403.12021v4 | v4 | 200 | 2026-12-22 | `abd0eef3e6be178d68037230a4e8ec8b43e88c93881d5771377cc825ea78bb70` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Over 6,100 caesium atoms in 11,998 sites; two-qubit gates not shown. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/neutral-atoms.test.ts`: 3 of 3 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 10 valid settings for this stop.
+- Recomputed: 64 and 1/4097.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

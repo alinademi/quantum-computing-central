@@ -39,3 +39,27 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** No confirmed science defect; retained RWA as effective, not exact, under appropriate drive-bandwidth assumptions. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin, and the earlier ledger has no open row. The earlier rows stand. Shared code did change (`MathLab.astro`, `guess.ts`, `quantum.ts`), so the tests and browser checks below were run again.
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| krantz-2019-guide | https://arxiv.org/pdf/1904.06560v5 | v5 | 200 | 2026-12-22 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §IV.D and §IV.D.1, single-qubit gates. Supports. |
+| bruzewicz-2019-ions | https://arxiv.org/pdf/1904.04178v1 | v1 | 200 | 2026-12-22 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §III.B.1–2, gate types and single-qubit gates. Supports. |
+| blais-2021-cqed | https://arxiv.org/pdf/2005.12667v1 | v1 | 200 | 2026-12-22 | `abb05ed2a9b721fd62273833d2a7bea638ddfbbbced78c082455c5263ddb6f95` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §VII.A, single-qubit control, PDF p.42. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/qubit-control.test.ts`: 3 of 3 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 288 valid settings for this stop.
+- The lesson's numbers did not change since the earlier audit. The checker rechecked the lab values and the Guess answer on current code.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

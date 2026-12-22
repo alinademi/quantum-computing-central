@@ -56,3 +56,45 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** P2 #511 strict scaling; unresolved proof dependencies #508. Other audited toy formulas and examples proven under stated assumptions. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+Since the pin, `git diff 10ee8dd1..68a25e54` shows two changed lesson lines, 73 and 77, and one new text test (#511, #508).
+
+| Row | Current claim (lines) | Proof or source | Status |
+|---|---|---|---|
+| noise-sources-04 (new wording) | `mdx:73` n̄, κ, χ defined, 2χ shift per photon; Γ_φ = η(4χ²/κ)n̄ to first order for n̄ ≪ 1; effective spectrum flat to about κ | [batch-19-noise.md](../proofs/batch-19-noise.md), thermal photons; Krantz Eqs. (51)–(52) | PROVEN |
+| noise-sources-11 (new wording) | `mdx:77` disjoint one- and two-qubit regions; O(n³ log n) settings, O(n² log n) local; shots, low weight, faithfulness limits | [batch-19-noise.md](../proofs/batch-19-noise.md), crosstalk; Sarovar §§6.2–6.3.1 | PROVEN at the stated model; SOURCE-VERIFIED |
+
+**Old open rows.**
+
+| Row | Current lines | How it is settled | Status |
+|---|---|---|---|
+| noise-sources-03 | `mdx:32`, `mdx:73` | Koch Eq. (2.5), sign and prefactor, derived in [batch-19-noise.md](../proofs/batch-19-noise.md) (#508, closed). The lesson says exponentially small in √(E_J/E_C), often negligible near 60, not zero | PROVEN |
+| noise-sources-04 | `mdx:34`, `mdx:73` | Same proof file; the low-occupation condition is now in the lesson | PROVEN |
+| noise-sources-11 | `mdx:77` | The "at most cubic" text is gone (#511, closed) | FIXED; new row above |
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| krantz-2019-guide | https://arxiv.org/pdf/1904.06560v5 | v5 | 200 | 2026-12-22 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §III.B.2 PDF pp.14–16 (1/f often matters most for dephasing); §III.C.1 p.18 (charge and flux noise numbers, ranges, E_J/E_C about 60); §III.C.3 p.19 Eqs. (51)–(52); §III.C.4 (quasiparticle densities). Supports. |
+| bruzewicz-2019-ions | https://arxiv.org/pdf/1904.04178v1 | v1 | 200 | 2026-12-22 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §II.C.2 PDF p.14 (two orders of magnitude on cooling to about 4 K); §VI.B.3 p.45 Eq. (10). Supports. |
+| sarovar-2020-crosstalk | https://quantum-journal.org/papers/q-2020-09-11-321/pdf/ | - | 200 | 2026-12-22 | `9a9434dae9e1f2a277b9e1513d3c2788dcbd8659ce2756cb2ef71d1c59678bfc` | not established | §6.2 Theorem 1 PDF p.13; §6.3.1; p.16 O(n³ log n) general, O(n² log n) local. Supports. |
+| cywinski-2008-filter | https://arxiv.org/pdf/0712.2225v2 | v2 | 200 | 2026-12-22 | `e855ea861258c7372062f8c0ec395b873a84c0fc00b0add8ef5ec65dc362d9b5` | http://arxiv.org/licenses/assumed-1991-2003/ | §IV.A Eq. (21), PDF p.5: χ ≈ (A₀t)²/(2π) · ln(1/(ω_ir t)) for S = A₀²/ω. Same as the lesson with K = A₀². Supports. |
+| clerk-2010-noise | https://arxiv.org/pdf/0810.4729v2 | v2 | 200 | 2026-12-22 | `1cce1492df1940404923b55ff20a01d862d611d8f25f5f47b73e93d0abf0583d` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Eqs. (2.6)–(2.7) PDF p.7; Appendix B, golden rule rates, pp.56–57. Supports. |
+| koch-2007-transmon | https://arxiv.org/pdf/cond-mat/0703002v2 | v2 | 200 | 2026-12-22 | `d46c9a6a9e5a1c09d2026c1a8f7e289223d71882ac7e5203702dde4846bc2b77` | http://arxiv.org/licenses/assumed-1991-2003/ | §II.B Eq. (2.5) PDF pp.4–5 (stated for E_J/E_C ≫ 1); §V.A charge noise, p.15. Supports. |
+
+Named in the text without a link and not downloaded this time: Müller, Cole and Lisenfeld (`mdx:30`) and Paladino et al. (`mdx:71`). Those lines did not change, so the earlier audit stands. Harty et al. (`mdx:37`) is in the source table of [readout](readout.md).
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/noise-sources.test.ts`: 6 of 6 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 20 valid settings for this stop.
+- Recomputed: at τ=10, σ=1 the Ramsey variance is 0.967484 and the echo variance 0.016056 (coherences 0.6165, 0.9920); at τ=0.01, σ=10 they are 1.98 and 1.94 (0.3716, 0.3791). At E_J/E_C = 60 the factor e^(−√480) is 3.06e-10.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. Axe 4.14.1 flags the 20px radio dot of the Guess (rule target-size) at 320px, light and dark. Each dot sits inside its label, which is at least 188 by 44 px, so the clickable target meets 24 px. Reported for the reviewer, not changed.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

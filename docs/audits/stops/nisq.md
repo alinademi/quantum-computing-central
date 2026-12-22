@@ -41,3 +41,29 @@ Historical Preskill scale is dated, not a claimed cutoff. Physical count and pro
 - [Scoped link results](https://github.com/alinademi/quantum-algos/blob/issue-415-audit-batch-19/docs/audits/batch-19-link-results.txt): 43/46 requests 200, 1 PMC 203, 2 IBM 403 (curl; not proof of broken reader links). Actual body citations verified separately. Global canonical/reference access [#7](https://github.com/alinademi/quantum-algos/issues/7), [#9](https://github.com/alinademi/quantum-algos/issues/9); full `check-ref.py docs/references.md` hit its 180-second timeout, exit 124, not PASS.
 
 **Disposition:** No confirmed defect; named examples and fault probabilities correctly scoped. Pending independent review; no self-approval or unconditional release PASS.
+
+## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
+
+Claude Sonnet writer, ticket #415. The ledger above stays as written against pin `10ee8dd14d3e0d76305aea35b7ac527e53d7603a`. Its curriculum row is unchanged at this revision. This section has no verdict; the reviewer gives it.
+
+No lesson or sim line of this stop changed since the pin, and the earlier ledger has no open row. The earlier rows stand. Shared code did change (`MathLab.astro`, `guess.ts`, `quantum.ts`), so the tests and browser checks below were run again.
+
+### Sources
+
+Each reading-list row and inline link of the lesson, fetched logged out on 2026-12-22 with one script, 15 seconds between arXiv requests. Downloaded bodies are kept outside Git.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| manetsch-2024-tweezer | https://arxiv.org/pdf/2403.12021v4 | v4 | 200 | 2026-12-22 | `abd0eef3e6be178d68037230a4e8ec8b43e88c93881d5771377cc825ea78bb70` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | Over 6,100 atoms; two-qubit gates not shown. Supports. |
+| preskill-nisq | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/ | - | 200 | 2026-12-22 | `06fd0388985b6b9903ba585b07fb145b9ffe43a53f4e723f85e43fab93843d3b` | not established | §4.1, "50 to a few hundred" qubits, PDF pp.4–5. Supports. |
+| hagar-2024-quantcomp | https://plato.stanford.edu/entries/qt-quantcomp/ | - | 200 | 2026-12-22 | `d37c669232d38147fec5cc11d57dc7f1db512ab4febb1a97e9a1e351497d4783` | not established | Anchor #Real exists, §4 Realisations. Supports. |
+| google-2024-threshold | https://arxiv.org/pdf/2408.13687v1 | v1 | 200 | 2026-12-22 | `9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368` | http://creativecommons.org/licenses/by/4.0/ | Memory below threshold. Supports. |
+| arute-2019-sycamore | https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/ | - | 200 | 2026-12-22 | `bc7131667983fdd091afe677bc6fc742cc64fdbca8af3db2e4052e75cf165d4f` | not established | Publisher page: 53 qubits, 2019. Supports. |
+
+### Lab, numbers and browser
+
+- `node --test src/lib/sims/nisq.test.ts`: 3 of 3 pass.
+- The batch checker `batch-19-check.mjs` from commit `04c61739`, run against current code (only its import paths changed): pass, 80 valid settings for this stop.
+- Recomputed: 0.999^1000 = 0.367695.
+- Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. No axe WCAG A/AA violation.
+- Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).

@@ -2042,10 +2042,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | connectivity | chamberland-2020-heavy | Full paper, heavy hexagon lattice | https://arxiv.org/abs/1907.09528 |
 | calibration | kelly-2018-optimus | Full paper: calibration as a graph | https://arxiv.org/abs/1803.03226 |
 | calibration | krantz-2019-guide | Section IV.D.3, The DRAG scheme | https://arxiv.org/abs/1904.06560 |
-| superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
+| superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | superconducting | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | superconducting | kjaergaard-2020-superconducting | Section 2, The hardware of superconducting qubits | https://arxiv.org/abs/1905.13641 |
-| josephson-junction | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
+| josephson-junction | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | josephson-junction | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |
 | transmon | koch-2007-transmon | Full paper: the transmon | https://arxiv.org/abs/cond-mat/0703002 |
 | transmon | blais-2021-cqed | Section II.D, The transmon artificial atom | https://arxiv.org/abs/2005.12667 |
@@ -2059,7 +2059,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cryogenics | krinner-2019-cryogenic | Section 2, Sources of heat loads | https://arxiv.org/abs/1806.07862 |
 | control-electronics | bravyi-2022-future | Section III.B, Supporting hardware | https://arxiv.org/abs/2209.06841 |
 | control-electronics | krinner-2019-cryogenic | Section 3.2, Drive line configuration | https://arxiv.org/abs/1806.07862 |
-| control-electronics | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
+| control-electronics | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | trapped-ions | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | trapped-ions | bruzewicz-2019-ions | Section I.A, Trapped ions for quantum computing | https://arxiv.org/abs/1904.04178 |
 | trapped-ions | linke-2017-architectures | Full paper: ions vs superconducting links | https://arxiv.org/abs/1702.01852 |

@@ -40,12 +40,9 @@ FALSE and UNRESOLVED records visible.
 
 ## Claim-by-claim ledger
 
-The full claim ledger and source manifest are required for new lessons, for
-claims that change (including claims that depend on the change) and for claims
-never audited. Claims audited earlier and unchanged keep their earlier audit:
-link it and do not redo the paperwork. These older audits may have no saved
-source copies. An UNRESOLVED or FALSE claim stays open. A reported or
-suspected error in any lesson is always checked in full.
+Which claims need a ledger row and a manifest entry: AGENTS.md, Audit. For an
+unchanged claim audited earlier, link that audit instead. An UNRESOLVED or
+FALSE claim stays open.
 
 In a ledger, one row per distinct claim, including descriptions, answer, myth, all three
 levels, examples, lab text, figures, numerical readouts, costs and sources.

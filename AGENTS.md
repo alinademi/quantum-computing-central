@@ -34,14 +34,14 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 
 ## Review and merge
 
-- A separate observer that did not write the work (another agent, a fresh sub-agent or the owner) challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before merge. No one signs off their own work.
+- A separate observer that did not write the work (another agent, a fresh sub-agent or the owner) challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before merge. The reviewer is never the writer: no one signs off their own work.
 - The observer never passes incomplete work. It reviews the actual proofs, source evidence, corrected lesson and actual check results on the exact candidate revision, and returns FAIL or blocked when anything required is missing. A PASS never rests on report quality, linked fixes, partial science or unverified gates.
 - Review findings are P1, P2 or P3. **P1:** wrong or misleading. **P2:** missing Scope fact, overclaim, or a lab or test that does not do what it says. **P3:** small wording, with nothing wrong, missing or misleading. When unsure if it is P3, it is P2.
 - Any P1 or P2, failed gate or missing required proof or evidence = FAIL. P3 only = PASS: the reviewer lists the P3s in the PASS comment, on the lines after the marker, and they are fixed later in one light batch. A fix that touches anything on the never-light list in Light work uses the full process (many fixes may still share that batch). Resolve every P1 and P2, or document why it is invalid.
 - When the work is pushed to its branch, set review and comment `Unlock: <agent>, commit <full SHA>`. The observer comments `Review: <who>, PASS, <full SHA>` or `Review: <who>, FAIL, <full SHA>` with findings on following lines, and names itself there, for example `Review: GPT sub-agent, PASS, <full SHA>`. FAIL sends the issue back to the writer, as `status:in-progress` (with one writer it stays `status:review`); repeat until PASS.
 - A reviewer who takes over a repair becomes a writer: wait for the old writer's Unlock, take over the same issue branch (with a Lock when there are several writers), then use a new independent observer.
-- Only a reviewed issue closes as completed. The review gate checks the authenticated owner account, distinct named writer/reviewer, exact full SHA, that at least one of the issue's branches points at that SHA, and the closing merge. It trusts only this personal repository's authenticated owner account (OWNER association). GPT and Claude share that account: distinct agent names are required but cannot prove separate model identity. The owner and agents remain responsible for actual independent review; an untrusted account or a self-review is not approval.
-- Use the exact marker as the first line. The PASS marker line must be unqualified: exactly `Review: <who>, PASS, <full SHA>`, with nothing added; listed P3s go below it. It must follow the last Unlock as the next review marker. Any later Lock, Unlock or Review invalidates it until a new valid pair is posted. A scoped review is not a PASS for closure.
+- Only a reviewed issue closes as completed. The review gate checks the authenticated owner account (it trusts only this personal repository's owner, OWNER association), distinct named writer/reviewer, exact full SHA, that at least one of the issue's branches points at that SHA, and the closing merge. GPT and Claude share that account: distinct agent names are required but cannot prove separate model identity. The owner and agents remain responsible for actual independent review; an untrusted account or a self-review is not approval.
+- Use the exact marker as the first line. The PASS marker line must be unqualified: exactly `Review: <who>, PASS, <full SHA>`, with nothing added. It must follow the last Unlock as the next review marker. Any later Lock, Unlock or Review invalidates it until a new valid pair is posted. A scoped review is not a PASS for closure.
 - After PASS and green applicable CI on the exact branch candidate, merge it into `main` with `git merge --no-ff` and a message with `Closes #N`. Opening a PR is not completion. Verify closure; the review gate removes the status label. Keep the issue branch until the gate succeeds, then it may be deleted.
 - Before merging, fetch and sync with the latest `main`. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review (after a sync, as below). CI must be green on the new SHA. The closing merge tree must equal the reviewed tree.
 - Re-review after a sync with `main`:
@@ -55,7 +55,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - Small, surgical, meaningful commits: one lesson or one fix each. A ticket can have several; each references its issue number, with `Refs #N` on branch commits.
 - Never overwrite another agent's work. Never force push.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
-- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket may share one candidate SHA and one closing merge. Each issue still gets its own Lock (with several writers) and Unlock, its own `issue-N-` branch pointing at that SHA, and its own unqualified Review PASS on it; each lesson is reviewed on its own. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
+- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket may share one candidate SHA and one closing merge. Each issue still gets its own Lock (with several writers) and Unlock, its own `issue-N-` branch pointing at that SHA, and its own unqualified Review PASS on it. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
 
 ## Light work (owner decision, 2026-12-13)
 
@@ -63,7 +63,7 @@ Light work is a change to layout, styling, navigation, page chrome, assets (logo
 
 For light work, these replace the matching steps in this file. Everything else in this file still applies.
 - One issue may hold several small related asks, with short acceptance criteria. Several light issues may share one candidate and one closing merge under the batch rule in Git.
-- The writer runs `npm test`, the type check, `npx astro build`, and only the browser tests that cover the changed pages or components. The full browser suite does not run in branch CI. It runs on main after the merge. Push early, so the fast CI runs while the review happens.
+- The writer runs `npm test`, the type check, `npx astro build`, and only the browser tests that cover the changed pages or components. The full browser suite runs on main after the merge (Done means). Push early, so the fast CI runs while the review happens.
 - The independent reviewer reads the diff and checks the changed pages in a real browser at 320, 390, 768 and 1280px, plus the theme or state the change touches.
 - Still required: an issue, an independent unqualified PASS on the exact SHA, green branch CI before merge, deploy only from a green main, and the accessibility rules in Labs and Done means.
 
@@ -71,7 +71,6 @@ For light work, these replace the matching steps in this file. Everything else i
 
 - The owner decides scope and order, and assigns who builds and who reviews.
 - Current (2026-12-21): Sonnet writes, the main Opus session reviews. GPT reviews and locks do not block Claude until the owner says so.
-- The reviewer is never the writer.
 - For P1 science claims, prefer an observer from a different model.
 
 ## Order of work
@@ -166,12 +165,12 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 - In the audit-evidence check, a change to shared page layout only warns. A change to a science input still blocks.
 - A main merge may reuse green branch CI only when the exact tested tree is unchanged; missing proof of a green baseline or a changed CI policy forces full checks. A green Check run on the exact candidate SHA counts for every issue branch pointing at that SHA. Independent review and all scoped scientific, source and manual browser/accessibility requirements still apply.
 - Owner decision (2026-12-11): if the fast branch `check` job is queued more than 5 minutes, the writer or observer may run the same applicable steps of that job from check.yml locally on the exact candidate SHA in a fresh worktree, and record each step and its result in the issue; that counts as green CI. Weekly CI still runs.
-- Branch CI is the fast check: the `check` job runs the CI scope, type check, unit tests, build, reference, evidence, claim-record and review-gate checks. The browser, accessibility-automation and repro suites run in the `heavy` job, on main and weekly. On main it is skipped only when the pushed change is docs only.
+- Branch CI is the fast check: the `check` job runs the CI scope, type check, unit tests, build, reference, evidence, claim-record and review-gate checks. The browser, accessibility-automation and repro suites run in the `heavy` job, on main and weekly, not on branches. On main it is skipped only when the pushed change is docs only.
 - Deploy only from a main commit whose Check run is green, heavy job included. If the main heavy job fails, fixing main comes first and nothing deploys.
 - References: every source and reader link the work relies on must pass the [source and reference gate](docs/audits/README.md#reference-gate-and-local-source-copies-519). Verify provenance, free logged-out full body and exact location, keep the lawful local body and manifest (for new, changed and never audited claims, see Audit), and record the full registry `--links` replay and any unrelated failures separately. An unresolved in-scope access, identity or evidence failure means blocked, not done. Global failures stay open under #9; do not call a scoped pass a global pass.
 - Native assistive-technology (screen-reader) checks live only in the accessibility pass issue #587. Other issues record them as not run, name #587, and may close without them. Automated, keyboard and real-browser checks stay required. (Owner decision, 2026-12-11.)
 - In a real browser: every changed or audited page loads, every control works, no console errors, no overflow at 320, 390, 768 and 1280px, no unresolved WCAG 2.2 AA issues in scope. Use a fresh build and a dedicated loopback preview port with `astro preview --ignore-lock`. Verify the served content matches the candidate, never reuse an unknown server, and stop your own server after the run.
-- Each lesson is reviewed on its own against this file before it is merged.
+- Each lesson is reviewed on its own against this file before it is merged, also inside a batch.
 
 ## Audit
 

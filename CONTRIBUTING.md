@@ -17,7 +17,7 @@ Blank issues are off. Please use a form.
 
 ## How we handle a report
 
-A report is a claim. We check it against the source and the proof, as [AGENTS.md](AGENTS.md) says. We do not promise a fix. If the claim is wrong, we may close the issue and say why.
+A report is a claim. We check it against the source and the proof, as [the science rules](docs/science-rules.md) say. We do not promise a fix. If the claim is wrong, we may close the issue and say why.
 
 A report needs the exact words, where they are, and a source at the exact place or a proof. Reports without these, or copied from a tool without a person checking them, may be closed without a full answer.
 
@@ -28,6 +28,6 @@ Paths and exclusions are in [LICENSES.md](LICENSES.md).
 
 ## Collaborators
 
-Follow [AGENTS.md](AGENTS.md) and [docs/audits/README.md](docs/audits/README.md).
+Follow [AGENTS.md](AGENTS.md). For science work, also read [docs/science-rules.md](docs/science-rules.md) and [docs/audits/README.md](docs/audits/README.md).
 
 Repository settings and how to check them: [docs/repo-settings.md](docs/repo-settings.md).

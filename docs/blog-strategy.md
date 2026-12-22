@@ -44,7 +44,7 @@ Each type is tied to lessons. A post links only to built lessons (files in `src/
 3. **Ticket ready.** One GitHub issue per post: scope, acceptance criteria, sources, linked lessons, target date.
 4. **Pre-work challenge.** The independent observer checks the claim list, the science and the sources before writing starts.
 5. **Draft.** The AI writer agent writes `src/content/posts/<slug>.md`. Answer first. Every fact has a primary-source link at the exact place. Preprints marked. Recent results dated. No hype.
-6. **Science check by the writer.** Each theorem, formula or number is proved or checked against the source body, as in AGENTS.md Science. A claim we cannot source is cut, not guessed.
+6. **Science check by the writer.** Each theorem, formula or number is proved or checked against the source body, as in [the science rules](science-rules.md), Science. A claim we cannot source is cut, not guessed.
 7. **References.** Every source goes in `docs/references.md` and passes the reference gate (free, exact location, no doi.org or home page).
 8. **Independent review.** An observer that did not write the post reviews the exact commit: science, sources, links to lessons, tone, no invented users or press. PASS or FAIL on the full SHA, as in AGENTS.md.
 9. **Checks.** `npm test`, `npx astro build`, reference check, real-browser check of the post page.
@@ -87,7 +87,7 @@ Why these: each topic has built lessons that cover the idea in depth, and each c
 
 ## Who writes and who approves
 
-- **Writer:** the AI writer agent. Per AGENTS.md Roles, Claude builds and fixes by default. The owner can assign it differently.
+- **Writer:** the AI writer agent. The owner assigns who writes and who reviews (AGENTS.md, Roles).
 - **Observer:** an independent reviewer that did not write the post (another agent, a fresh sub-agent or the owner). For P1 science claims, prefer an observer from a different model. It names itself in the review comment.
 - **Owner:** approved the cadence, the 10 topics and the author on 2026-12-11. Approves later topics and each new topic's date, and may reorder. Decides scope and order.
 - No one signs off their own work.

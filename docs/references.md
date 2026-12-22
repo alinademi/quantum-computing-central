@@ -2,7 +2,7 @@
 
 Learn more links for every stop in `docs/curriculum.md`: Sources, then the picks for each stop, best first.
 
-Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519)):
+Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519)):
 
 - Free to read: no paywall, no login, no paid books.
 - Each link opens at the topic: a chapter, section or lecture page, a PDF at `#page=N`, or a paper about exactly that stop. `Part` says where to look.

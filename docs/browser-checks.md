@@ -39,7 +39,7 @@ Every route checks the HTTP result, landmarks, real browser console/page errors 
 
 Axe runs on the **whole document**, with WCAG 2 A/AA, 2.1 A/AA and 2.2 AA rule tags (84 total scans: 20 site and 64 lesson-state scans). It fails on any violation and logs the IDs of rules that need manual review. All contexts request reduced motion, and Hadamard checks the actual immediate lab result and disabled CSS transition. The assertions use independently known outcomes (XOR and the CNOT/H identities), not the component's answer data attribute.
 
-Limits: this is a representative Chromium regression gate, not full coverage of all lessons, controls, screen sizes, browsers, visual states or WCAG 2.2 AA criteria. An axe incomplete/manual review result is not evidence of conformance. Native assistive-technology and manual accessibility work remains separate under #8 and #10–#19.
+Limits: this is a representative Chromium regression gate, not full coverage of all lessons, controls, screen sizes, browsers, visual states or WCAG 2.2 AA criteria. An axe incomplete/manual review result is not evidence of conformance. Native assistive-technology and manual accessibility work remains separate under #587.
 
 ## Dependency choice
 

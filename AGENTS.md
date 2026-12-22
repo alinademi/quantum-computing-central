@@ -25,8 +25,8 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - Each triaged open issue has exactly one label per group: `status:backlog|ready|in-progress|review|blocked`, `priority:p0|p1|p2|p3` (urgent, high, normal, low), `type:feature|bug|chore|research`. Create missing labels if needed. Remove the status label on closure; no Done label. Use the correct closure reason; not-planned and duplicate issues are not completed work.
 - New-lesson build tickets stay at `priority:p3` while the owner prioritizes scientific audits and corrections of existing lessons. Raise their priority only when the owner changes that order.
 - Read the issue, comments, linked changes and dependencies before starting or resuming. Select the highest-priority ready issue with dependencies satisfied; tie-break oldest first unless the owner directs otherwise. Respect curriculum prerequisites.
-- Status moves ready → in-progress → review → closed.
-- One writer at a time: before editing, set in-progress and comment `Lock: <agent>` (for example `Lock: GPT`), then recheck the comments; the earliest lock not yet unlocked wins. Comment `Unlock: <agent>, commit <full 40-character SHA>` when done or pausing. A lock covers that agent's sub-agents. Others may read and review a locked issue, never edit it.
+- Status moves ready → in-progress → review → closed. When only one writer is active on the repo, for all work: no `Lock:` comment and no in-progress label; move the issue from ready straight to review. Keep the `Unlock:` and `Review:` markers, because the review gate needs them.
+- One writer at a time. With several writers: before editing, set in-progress and comment `Lock: <agent>` (for example `Lock: GPT`), then recheck the comments; the earliest lock not yet unlocked wins. Comment `Unlock: <agent>, commit <full 40-character SHA>` when done or pausing. A lock covers that agent's sub-agents. Others may read and review a locked issue, never edit it.
 - Blocked means a real missing dependency, evidence, access, or owner decision prevents completion. Set blocked status, record the reason and the specific next action; continue other owner-approved ready work.
 - Never call incomplete or unverified work done.
 - Update the issue at blockers, pause or handoff, review and completion. Include progress, remaining work, relevant commit/PR links, actual check results and independent review findings. Keep updates concise; no duplicate tracking or routine polling.
@@ -34,14 +34,19 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 ## Review and merge
 
 - A separate observer that did not write the work (another agent, a fresh sub-agent or the owner) challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before merge. No one signs off their own work.
-- The observer never passes incomplete work. It reviews the actual proofs, source evidence, corrected lesson and actual check results on the exact candidate revision, and returns FAIL (in-progress) or blocked when anything required is missing. A PASS never rests on report quality, linked fixes, partial science or unverified gates.
-- **P1:** wrong or misleading. **P2:** missing Scope fact, overclaim, or a lab or test that does not do what it says. **P3:** small wording. Resolve findings or document why they are invalid.
-- When the work is pushed to its branch, set review and comment `Unlock: <agent>, commit <full SHA>`. The observer comments `Review: <who>, PASS, <full SHA>` or `Review: <who>, FAIL, <full SHA>` with findings on following lines, and names itself there, for example `Review: GPT sub-agent, PASS, <full SHA>`. FAIL sends the issue back to in-progress; repeat until PASS.
-- A reviewer who takes over a repair becomes a writer: wait for the old writer's Unlock, acquire the lock on the same issue branch, then use a new independent observer.
+- The observer never passes incomplete work. It reviews the actual proofs, source evidence, corrected lesson and actual check results on the exact candidate revision, and returns FAIL or blocked when anything required is missing. A PASS never rests on report quality, linked fixes, partial science or unverified gates.
+- Review findings are P1, P2 or P3. **P1:** wrong or misleading. **P2:** missing Scope fact, overclaim, or a lab or test that does not do what it says. **P3:** small wording, with nothing wrong, missing or misleading. When unsure if it is P3, it is P2.
+- Any P1 or P2, failed gate or missing required proof or evidence = FAIL. P3 only = PASS: the reviewer lists the P3s in the PASS comment, on the lines after the marker, and they are fixed later in one light batch. A fix that touches anything on the never-light list in Light work uses the full process (many fixes may still share that batch). Resolve every P1 and P2, or document why it is invalid.
+- When the work is pushed to its branch, set review and comment `Unlock: <agent>, commit <full SHA>`. The observer comments `Review: <who>, PASS, <full SHA>` or `Review: <who>, FAIL, <full SHA>` with findings on following lines, and names itself there, for example `Review: GPT sub-agent, PASS, <full SHA>`. FAIL sends the issue back to the writer, as `status:in-progress` (with one writer it stays `status:review`); repeat until PASS.
+- A reviewer who takes over a repair becomes a writer: wait for the old writer's Unlock, take over the same issue branch (with a Lock when there are several writers), then use a new independent observer.
 - Only a reviewed issue closes as completed. The review gate checks the authenticated owner account, distinct named writer/reviewer, exact full SHA, current issue branch and closing merge. It trusts only this personal repository's authenticated owner account (OWNER association). GPT and Claude share that account: distinct agent names are required but cannot prove separate model identity. The owner and agents remain responsible for actual independent review; an untrusted account or a self-review is not approval.
-- PASS must be unqualified and follow the last Unlock as the next review marker. Any later Lock, Unlock or Review invalidates it until a new valid pair is posted. Use the exact marker as the first line; a scoped review is not a PASS for closure.
+- The PASS marker line must be unqualified: the first line is exactly `Review: <who>, PASS, <full SHA>`, with nothing added. Listed P3s go below it. The PASS must follow the last Unlock as the next review marker. Any later Lock, Unlock or Review invalidates it until a new valid pair is posted. Use the exact marker as the first line; a scoped review is not a PASS for closure.
 - After PASS and green applicable CI on the exact branch candidate, merge it into `main` with `git merge --no-ff` and a message with `Closes #N`. Opening a PR is not completion. Verify closure; the review gate removes the status label. Keep the issue branch until the gate succeeds, then it may be deleted.
-- Before merging, fetch and sync with the latest `main`. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review. The closing merge tree must equal the reviewed tree.
+- Before merging, fetch and sync with the latest `main`. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review. CI must be green on the new SHA. The closing merge tree must equal the reviewed tree.
+- Re-review after a sync with `main`:
+  - No conflict, and `main` changed none of the candidate's files or what they depend on: the reviewer checks only the merge diff and the overlap, then posts a new PASS on the new SHA.
+  - Conflict or overlap: re-review the affected parts.
+  - Either way the writer posts a new Unlock on the new SHA first, because the gate needs the Unlock and PASS pair.
 
 ## Git
 
@@ -49,7 +54,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - Small, surgical, meaningful commits: one lesson or one fix each. A ticket can have several; each references its issue number, with `Refs #N` on branch commits.
 - Never overwrite another agent's work. Never force push.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
-- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket may share one candidate SHA and one closing merge. Each issue still gets its own Lock and Unlock, its own `issue-N-` branch pointing at that SHA, and its own unqualified Review PASS on it; each lesson is reviewed on its own. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
+- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket may share one candidate SHA and one closing merge. Each issue still gets its own Lock (with several writers) and Unlock, its own `issue-N-` branch pointing at that SHA, and its own unqualified Review PASS on it; each lesson is reviewed on its own. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
 
 ## Light work (owner decision, 2026-12-13)
 
@@ -57,15 +62,15 @@ Light work is a change to layout, styling, navigation, page chrome, assets (logo
 
 For light work, these replace the matching steps in this file. Everything else in this file still applies.
 - One issue may hold several small related asks, with short acceptance criteria. Several light issues may share one candidate and one closing merge under the batch rule in Git.
-- When only one writer is active on the repo, skip the `Lock:` comment and the in-progress label. Move the issue from ready straight to review. Keep the `Unlock:` and `Review:` markers, because the review gate needs them.
 - The writer runs `npm test`, the type check, `npx astro build`, and only the browser tests that cover the changed pages or components. The full browser suite does not run in branch CI. It runs on main after the merge. Push early, so the fast CI runs while the review happens.
 - The independent reviewer reads the diff and checks the changed pages in a real browser at 320, 390, 768 and 1280px, plus the theme or state the change touches.
 - Still required: an issue, an independent unqualified PASS on the exact SHA, green branch CI before merge, deploy only from a green main, and the accessibility rules in Labs and Done means.
 
 ## Roles
 
-- The owner decides scope and order.
-- Claude builds and fixes by default; GPT audits. The owner can assign roles differently.
+- The owner decides scope and order, and assigns who builds and who reviews.
+- Current (2026-12-21): Sonnet writes, the main Opus session reviews. GPT reviews and locks do not block Claude until the owner says so.
+- The reviewer is never the writer.
 - For P1 science claims, prefer an observer from a different model.
 
 ## Order of work

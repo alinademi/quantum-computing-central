@@ -272,18 +272,18 @@ Ranges below refer to the pinned curriculum, not future shifted line numbers.
 
 | Existing evidence | Curriculum rows | Latest scoped disposition / residual evidence |
 |---|---|---|
-| [Batch 01](batch-01.md) | 11–30 | Scoped science PASS; separate manual accessibility / deployment limits |
-| [Batch 02](batch-02.md) | 31–50 | Scoped science PASS; separate manual accessibility / deployment limits |
-| [Batch 03](batch-03.md) | 56–75 | Scoped science PASS; separate manual accessibility / deployment limits |
-| [Batch 04](batch-04.md) | 76–95 | Scoped science PASS; automated release evidence, not universal AT certification |
-| [Batch 05](batch-05.md) | 96–106, 112–120 | Scoped science PASS; tested release gates, manual AT limits |
-| [Batch 06](batch-06.md) | 121–140 | Confirmed findings repaired; remaining manual access and historical release limits |
-| [Batch 07](batch-07.md) | 141–160 | Four specific proof gaps closed; external SDK and manual accessibility limits |
-| [Batch 08](batch-08.md) | 161–163, 169–185 | Required lesson-level proof gaps closed under stated hypotheses; refined Pell wording and manual access checks |
-| [Batch 09](batch-09.md) | 186–205 | GQ3 and specific registry/accessibility findings closed; native assistive-technology certification remains outside actual evidence |
-| [Batch 10](batch-10.md) | 206–225 | Scoped regulated results proven; original Liu nonnormal claim refuted and corrected; JLP interacting continuum theorem still unresolved outside the proven regulated scope |
-| [Batch 11](batch-11.md) | 226–245 | Full current-lesson claim inventory and corrections complete; native/manual AT and canonical online-command limitations recorded; removed TDA estimate not a current theorem |
-| [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed |
+| [Batch 01](batch-01.md) | 11–30 | Scoped science PASS; separate manual accessibility / deployment limits; certified 2026-12-22 (#330) |
+| [Batch 02](batch-02.md) | 31–50 | Scoped science PASS; separate manual accessibility / deployment limits; certified 2026-12-22 (#330) |
+| [Batch 03](batch-03.md) | 56–75 | Scoped science PASS; separate manual accessibility / deployment limits; certified 2026-12-22 (#330) |
+| [Batch 04](batch-04.md) | 76–95 | Scoped science PASS; automated release evidence, not universal AT certification; certified 2026-12-22 (#330) |
+| [Batch 05](batch-05.md) | 96–106, 112–120 | Scoped science PASS; tested release gates, manual AT limits; certified 2026-12-22 (#330) |
+| [Batch 06](batch-06.md) | 121–140 | Confirmed findings repaired; remaining manual access and historical release limits; certified 2026-12-22 (#330) |
+| [Batch 07](batch-07.md) | 141–160 | Four specific proof gaps closed; external SDK and manual accessibility limits; certified 2026-12-22 (#330) |
+| [Batch 08](batch-08.md) | 161–163, 169–185 | Required lesson-level proof gaps closed under stated hypotheses; refined Pell wording and manual access checks; certified 2026-12-22 (#330) |
+| [Batch 09](batch-09.md) | 186–205 | GQ3 and specific registry/accessibility findings closed; native assistive-technology certification remains outside actual evidence; certified 2026-12-22 (#330) |
+| [Batch 10](batch-10.md) | 206–225 | Scoped regulated results proven; original Liu nonnormal claim refuted and corrected; JLP interacting continuum theorem still unresolved outside the proven regulated scope; certified 2026-12-22 (#330) |
+| [Batch 11](batch-11.md) | 226–245 | Full current-lesson claim inventory and corrections complete; native/manual AT and canonical online-command limitations recorded; removed TDA estimate not a current theorem; certified 2026-12-22 (#330) |
+| [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed; certified 2026-12-22 (#330) |
 | [Batch 13](batch-13.md) | 271–280 | 10 stop reports independently reviewed (#409); repairs #426, #427, #428, #431, #435; gates #429, #430, #432, #433, #434 closed (#430 and #434 with UNRESOLVED parts, see the re-verification table) |
 | [Batch 14](batch-14.md) | 281–290 | 10 stop reports re-verified under #519 and #526 (#410); repairs #438–#444, #527, #528, #529, #530; gates #437, #441, #523 closed |
 | [Batch 15](batch-15.md) | 296–305 | 10 stop reports re-verified under #519 and #526 (#411); repairs #469–#473, #394, #541; gates #474, #475, #476 closed (#476 records the original-article gaps and legal routes) |

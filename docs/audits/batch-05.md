@@ -1071,3 +1071,52 @@ Stops: tomography, classical-gates, gates, pauli, hadamard, phase-gates, rotatio
 - All 10 Guess answers match their questions.
 - `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 161 passed, 0 failed. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Certification, 2026-12-22 (#330)
+
+Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
+
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits.
+
+Audited: lessons 1 to 10 at `7e31e11dbdfb078c6bc7f09745a09bf9b4a3d98a`, lessons 11 to 20 at `1f0c8baeb2786d9ff251ed7f1259989c4627334a`.
+
+| Lesson | What changed | Check | Commits | Evidence |
+|---|---|---|---|---|
+| purification | Set the weights with the first gate, then change the basis | See the repair record | `67f1a8220a1b` | docs/audits/repairs/388.md |
+| distance-measures | The example names the measurement axis angle on the Bloch sphere (315° in the lab) | See the reports | `29c1f4250c2c` | docs/audits/batch-05-distance-395-2026-12-06.md and batch-05-sources-395-2026-12-06.md |
+| shots | Reading row: the Hoeffding 1963 link now opens PDF page 5, where Theorem 2 is (it opened page 4, which shows Theorem 1) | Both pages opened and read; the link and the source row changed, the lesson text did not | `5e6239b2cb5a` | docs/references.md; hand check below |
+
+Unchanged (17): schmidt, entanglement-entropy, separability, monogamy, locc, povm, channels, channel-representations, tomography, classical-gates, gates, pauli, hadamard, phase-gates, rotations, single-qubit-unitary, cnot.
+
+"Unchanged" means the lesson text, its own sim, its curriculum row and its reading rows did not change. Lab components used by these lessons did change; those changes are the shared ones below.
+
+- single-qubit-unitary: only a registry note changed (the Gaps list in docs/references.md, ticket 545).
+- pauli and rotations import the bloch sim, where only the Guess "why" text changed (595).
+
+### Shared code
+
+Shared code changed after the audits under closed tickets, each with a recorded PASS: input checks in the math code (383 to 387), the Guess and lab frame (389, 524, 570), stable ids (570), Try this steps and More controls (591), large-text layout and table scrolling (539, 549), pause of sampling and reflow (537, 538), line steps (578, 590), timeline (556), lab output checks (608). The shared math audit (docs/audits/shared-math-312/) rechecked the math code at `f6f5185e26aab65071b75a80f7162737382f89c6`. After it, only gate-lab-checks.ts and its test changed in shared code (608). It did not cover browser runs or matrices above 4 qubits.
+
+### Source and reader links
+
+- Full link replay: weekly-links run 50975493481 at `07da43ca9a646ab53c14bca42551c9a8da7357bb`, 2026-12-22. It failed with 52 problems across the site. It flags 1 reading row of this batch (causes: checker time, byte or HTTPS limits). Each was opened by hand, logged out, 2026-12-22 22:54 to 22:55 UTC:
+
+| Lesson and link | HTTP | SHA-256 of the body | What it shows |
+|---|---|---|---|
+| shots: https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=5 (new) | 200 | `3021bcc097ef23a99a84d0eef8dcce2fd835c71df79a105727d3e03f8f0b8930` | Theorem 2 (journal page 16). Page 4, the old link, shows Theorem 1. |
+
+- This batch has 56 reading rows and 0 inline links. The links not listed here were checked by the replay only, not opened by hand again.
+- This is a scoped check of this batch, not a site-wide pass (#9). The replay also lists URLs from the Sources table; those are not part of this check.
+
+### Checks
+
+- On the certified revision: npm test 3420 pass, 0 fail; typecheck 0 errors; astro build 349 pages; check-ref offline 930 sources, 1740 lesson links, 0 problems; check_audit_evidence.py and check_claim_records.py exit 0. coverage.json is unchanged.
+- /learn/shots/ in Chromium at 320, 390, 768 and 1280 px: HTTP 200, no overflow, no console errors, new link present.
+
+### Findings
+
+One new finding, the shots reading row. Fixed in commit 5e6239b2cb5a of this candidate. No other finding is open.
+
+### Not run
+
+Screen-reader check: not run, see #587.

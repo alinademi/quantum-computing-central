@@ -731,3 +731,42 @@ Stops: szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-qu
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The 2026 preprints cited in triangle-finding were not reopened here.
+
+## Certification, 2026-12-22 (#330)
+
+Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
+
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits.
+
+Audited: lessons 1 to 10 at `18dc0697984e880c5ac01e81dc07fd3e5317d123`, lessons 11 to 20 at `db6961ebd639b1b4d1f3435305a28b7449d20479`.
+
+| Lesson | What changed | Check | Commits | Evidence |
+|---|---|---|---|---|
+| simulation | Text, sim and curriculum row: fixed Hamiltonian; time order when H changes; reading row wording | See the repair record | `1fab3c1ea93b`, `15d5c8fd10dc` (reading row) | docs/audits/repairs/397.md, reference-links-523.md |
+
+Unchanged (19): amplitude-amplification, quantum-counting, amplitude-estimation, minimum-finding, collision-finding, backtracking, quantum-walks, ctqw, spatial-search, glued-trees, szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-queries, analog-simulation, trotter, qdrift, lcu.
+
+"Unchanged" means the lesson text, its own sim, its curriculum row and its reading rows did not change. Lab components used by these lessons did change; those changes are the shared ones below.
+
+### Shared code
+
+Shared code changed after the audits under closed tickets, each with a recorded PASS: input checks in the math code (383 to 387), the Guess and lab frame (389, 524, 570), stable ids (570), Try this steps and More controls (591), large-text layout and table scrolling (539, 549), pause of sampling and reflow (537, 538), line steps (578, 590), timeline (556), lab output checks (608). The shared math audit (docs/audits/shared-math-312/) rechecked the math code at `f6f5185e26aab65071b75a80f7162737382f89c6`. After it, only gate-lab-checks.ts and its test changed in shared code (608). It did not cover browser runs or matrices above 4 qubits.
+
+### Source and reader links
+
+- Full link replay: weekly-links run 50975493481 at `07da43ca9a646ab53c14bca42551c9a8da7357bb`, 2026-12-22. It failed with 52 problems across the site. It flags no reading row or inline link of these 20 lessons.
+- This batch has 55 reading rows and 37 inline links. The links not listed here were checked by the replay only, not opened by hand again.
+- This is a scoped check of this batch, not a site-wide pass (#9). The replay also lists URLs from the Sources table; those are not part of this check.
+
+### Checks
+
+- On the certified revision: npm test 3420 pass, 0 fail; typecheck 0 errors; astro build 349 pages; check-ref offline 930 sources, 1740 lesson links, 0 problems; check_audit_evidence.py and check_claim_records.py exit 0. coverage.json is unchanged.
+- No page of this batch changed in this candidate, so no browser run here.
+
+### Findings
+
+None open.
+
+### Not run
+
+Screen-reader check: not run, see #587.

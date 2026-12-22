@@ -27,7 +27,7 @@ A positive semidefinite (PSD) matrix is a finite square complex Hermitian matrix
 
 The Hermitian matrix with rows (1, -1) and (-1, 1) has eigenvalues 2 and 0, so it is PSD but not positive definite. The matrix with rows (1, 2) and (2, 1) has eigenvalues 3 and -1, so it is not PSD even though all its entries are positive.
 
-A useful test is that $v^\dagger Av$ must be a nonnegative real number for every complex column $v$ of matching size. The second matrix gives $v^\dagger Av=-2$ on $v=(1,-1)^T$, so it fails. A PSD matrix of trace one is a density matrix. Every quantum measurement effect $E$ must be PSD and fit within the identity: $I-E$ must also be PSD so the remaining effects can supply the other probabilities.
+A useful test is that $v^\dagger Av$ must be a nonnegative real number for every complex column $v$ of matching size. The second matrix gives $v^\dagger Av=-2$ on $v=(1,-1)^T$, so it fails. A PSD matrix of [trace](/learn/trace/) one (its diagonal entries add to one) is a density matrix. Every quantum measurement effect $E$ must be PSD and fit within the identity: $I-E$ must also be PSD so the remaining effects can supply the other probabilities.
 
 </Depth>
 
@@ -45,7 +45,7 @@ $$
 
 Necessity comes from the coordinate vectors and the determinant (the product of both eigenvalues). For sufficiency, the eigenvalues are real, their sum $a+b$ is nonnegative, and their product $ab-|z|^2$ is nonnegative. Thus neither can be negative. Over the real numbers, testing only real vectors does not force symmetry: $A=\begin{pmatrix}1&1\\-1&1\end{pmatrix}$ has $x^TAx=x_1^2+x_2^2>0$ for every real $x\ne0$, yet it is not Hermitian and $v^\dagger Av=2+2i$ for $v=(1,i)^T$. Hermiticity is essential: $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has only eigenvalue zero but is not Hermitian, and gives $v^\dagger Nv=i$ on $v=(1,i)^T$.
 
-A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$. A nonzero PSD matrix can be divided by its positive trace to satisfy both. In a POVM (positive operator-valued measure), each effect $E_j\succeq0$ and their sum is $I$, so $E_j\preceq I$. Positivity alone is not enough: $2I$ is PSD but would give $\operatorname{tr}(\rho\,2I)=2$, outside the allowed probability range.
+A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$, where the [trace](/learn/trace/) tr adds the diagonal entries. A nonzero PSD matrix can be divided by its positive trace to satisfy both. In a POVM (positive operator-valued measure), each effect $E_j\succeq0$ and their sum is $I$, so $E_j\preceq I$. Positivity alone is not enough: $2I$ is PSD but would give $\operatorname{tr}(\rho\,2I)=2$, outside the allowed probability range.
 
 </Depth>
 

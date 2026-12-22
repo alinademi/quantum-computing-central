@@ -23,7 +23,7 @@ The picture breaks because quantum turns can tilt around different axes, and rev
 
 The [Clifford and T](/learn/clifford-t/) gate set can approximate any one-qubit gate up to global phase. Solovay–Kitaev says that a fixed, suitably universal set with inverses needs only a power of the logarithm of the inverse error. For error 1/1000 to 1/10000, the base-ten logarithm grows from 3 to 4. The illustrative log-power expression grows by (4/3)ᶜ, about 3.1 for c = 3.97, rather than tenfold. This compares the expressions, not actual required sequence lengths; the bound is asymptotic and has constants. The theorem gives a bound, not the shortest possible sequence.
 
-The lab searches H, T and T† words using a rounded key to try not to count equivalent gates twice. Its [matrix distance](/learn/matrix-norms/) measures the error of the whole operation, not one input.
+The lab searches H, T and T† words using a rounded key to try not to count equivalent gates twice. Its [matrix distance](/learn/matrix-norms/) measures the error of the whole operation, not one input. The distance the lab uses is the Frobenius distance: turn the word's matrix by the global phase that brings it closest to the target, then take the square root of the sum of the squared sizes of all entries of the difference. The linked lesson teaches other matrix norms, such as the operator norm.
 
 </Depth>
 

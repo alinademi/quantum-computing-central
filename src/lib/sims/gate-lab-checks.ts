@@ -13,6 +13,13 @@ function* combinations(controls:g.Control[],i=0,v:g.Values={}):Generator<g.Value
  if(i===controls.length){yield {...v};return;}
  const c=controls[i];for(const o of c.options){v[c.key]=o.value;yield* combinations(controls,i+1,v);}
 }
+// One readout row: the value must not contain "NaN" or "Infinity" anywhere (case matters),
+// and a matrix equality readout is zero.
+export function checkRow(r:g.Row){
+ assert.doesNotMatch(r.value,/NaN|Infinity/);
+ if(/(?:unitary check error|matrix gap|matrix error|matrix entry gap|matrix entry difference|matrix check|entry error|probability gap|reconstruction error|full matrix vs|braid relation gap|maximum entry difference|gap pq vs)/i.test(r.label)&&!r.label.startsWith('Reverse-order'))close(Number(r.value),0,1e-8);
+}
+
 // Every legal setting, not just defaults, is checked for normalized states and valid
 // probability distributions. Matrix equality readouts are checked over all settings.
 export async function checkLabs(ids:string[]){
@@ -31,10 +38,7 @@ export async function checkLabs(ids:string[]){
    for(const readout of [g.stepDistribution(s),g.stepDistribution(s,true)]) if(readout) {
     assert.doesNotThrow(()=>q.draw(readout.p,()=>.5),id+': sampleable readout for '+JSON.stringify(v)+' / '+s.title);
    }
-   for(const r of s.rows??[]){
-    assert.doesNotMatch(r.value,/^(?:NaN|[-+]?Infinity)$/);
-    if(/(?:unitary check error|matrix gap|matrix error|matrix entry gap|matrix entry difference|matrix check|entry error|probability gap|reconstruction error|full matrix vs)/i.test(r.label)&&!r.label.startsWith('Reverse-order'))close(Number(r.value),0,1e-8);
-   }
+   for(const r of s.rows??[])checkRow(r);
   }
  }
 });

@@ -1,6 +1,6 @@
 ---
 description: "Multiply matrices in both orders, compare their sum and difference, and explore shared eigenvectors."
-answer: "The commutator AB − BA vanishes exactly when two square matrices of the same size commute; the anticommutator AB + BA vanishes exactly when they anticommute. Commuting Hermitian matrices have a common orthonormal eigenbasis."
+answer: "The commutator AB − BA vanishes exactly when two square matrices of the same size commute; the anticommutator AB + BA vanishes exactly when they anticommute. Commuting Hermitian matrices have a common orthonormal eigenbasis: a full set of shared eigenvectors, each of length one and at right angles to the others."
 myth:
   claim: "Any two matrices that commute must have a full common set of eigenvectors."
   truth: "Commuting Hermitian matrices do, but the identity commutes with every square matrix, including matrices with no full eigenbasis."
@@ -34,7 +34,7 @@ $$
 
 So $[X,Z]=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$ and $\{X,Z\}=0$. Each Pauli squares to the identity. The ordered products are $XY=iZ$, $YZ=iX$ and $ZX=iY$; reversing the order changes the sign.
 
-Two Hermitian matrices of equal size have a common orthonormal basis of [eigenvectors](/learn/eigen/) exactly when they commute. Hermitian means equal to the conjugate transpose. The identity and X have such a basis, in the directions (1,1) and (1,−1), after normalization. The identity also commutes with $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, but N has only one independent eigenvector, so there is no complete common basis. Finding one shared eigenvector alone is not enough to conclude that the matrices commute.
+Two Hermitian matrices of equal size have a common orthonormal basis of [eigenvectors](/learn/eigen/) exactly when they commute. Orthonormal means each vector has length one and any two of them have [inner product](/learn/inner-product/) zero. Hermitian means equal to the conjugate transpose. The identity and X have such a basis, in the directions (1,1) and (1,−1), after normalization. The identity also commutes with $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, but N has only one independent eigenvector, so there is no complete common basis. Finding one shared eigenvector alone is not enough to conclude that the matrices commute.
 
 </Depth>
 

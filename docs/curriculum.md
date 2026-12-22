@@ -26,7 +26,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | conjugate-transpose | Conjugate transpose (dagger) | matrices, complex-numbers | - | Intermediate | - | Flip and conjugate a matrix to get A† (the adjoint in orthonormal bases), and use (AB)† = B†A†. | N&C 2.1.6; MS Katas linear_algebra |
 | eigen | Eigenvalues and eigenvectors | matrices, complex-numbers | - | Intermediate | - | Find the vectors a matrix only scales, and the scale factors, starting with 2 by 2 cases. | N&C 2.1.5; MS Katas linear_algebra; MIT 18.06 |
 | unitary-matrices | Unitary matrices | conjugate-transpose, inner-product | - | Intermediate | - | Show that U†U = I keeps lengths and angles, so every unitary can be undone. | N&C 2.1.6; Watrous U1 Single systems |
-| hermitian-matrices | Hermitian matrices | conjugate-transpose, eigen | - | Intermediate | - | Show that H = H† has real eigenvalues and orthogonal eigenvectors for distinct eigenvalues. | N&C 2.1.6 |
+| hermitian-matrices | Hermitian matrices | conjugate-transpose, eigen, inner-product | - | Intermediate | - | Show that H = H† has real eigenvalues and orthogonal eigenvectors for distinct eigenvalues. | N&C 2.1.6 |
 | projectors | Projectors | outer-product, hermitian-matrices | - | Intermediate | - | Use P = P² = P† to keep only the part of a vector that lies in a subspace. | N&C 2.1.6; Watrous U1 Quantum circuits |
 | spectral-theorem | Spectral decomposition | eigen, unitary-matrices, projectors | - | Intermediate | - | Write a normal matrix as eigenvalues times projectors, and diagonalize it with a unitary. | N&C 2.1.6 (Thm 2.1); de Wolf App. A |
 | matrix-functions | Functions of matrices | spectral-theorem, euler-formula | - | Intermediate | - | Apply a function through the eigenvalues, mainly e^{-iHt}, and show e^{iθX} = cos θ I + i sin θ X. | N&C 2.1.8, Ex. 2.35 |
@@ -45,7 +45,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | discrete-fourier | Discrete Fourier transform | roots-of-unity, unitary-matrices | - | Intermediate | - | Turn a list into its frequencies with the DFT matrix, see that it is unitary, and meet the FFT. | de Wolf ch. 4; N&C 5.1 |
 | big-o | Big-O and cost | powers-and-logs | - | Beginner | - | Compare how cost grows with input size, and tell polynomial from exponential growth. | N&C 3.2.1; de Wolf App. B |
 | derivatives | Derivatives and gradients | powers-and-logs | - | Intermediate | - | Rates of change and gradients, the tool behind training variational circuits. | Any calculus text; Strang, Calculus (MIT OCW) |
-| calculus-odes | Equations of change | derivatives, complex-numbers | - | Intermediate | - | Equations of change, enough to read the Schrodinger equation as e^{-iHt} acting on a state. | Strang, Differential Equations and Linear Algebra |
+| calculus-odes | Equations of change | derivatives, complex-numbers, hermitian-matrices, dirac-notation | - | Intermediate | - | Equations of change, enough to read the Schrodinger equation as e^{-iHt} acting on a state. | Strang, Differential Equations and Linear Algebra |
 | numerical-optimization | Numerical optimization | derivatives | - | Intermediate | - | Gradient descent, local minima and noisy cost functions, as used by VQE and QAOA. | Nocedal and Wright, Numerical Optimization |
 | statistics | Statistics for experiments | probability | - | Intermediate | - | Sampling error, confidence intervals and hypothesis tests, to read shot counts and benchmark results. | Wasserman, All of Statistics |
 

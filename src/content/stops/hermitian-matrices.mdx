@@ -25,7 +25,7 @@ An easy example is the table with rows (2, 1) and (1, 2). It satisfies the mirro
 
 A square matrix H of complex numbers is Hermitian when taking its [dagger](/learn/conjugate-transpose/) leaves it unchanged: $H=H^\dagger$. Its diagonal entries must be real, and entries on opposite sides of the diagonal must be complex conjugates.
 
-For example, $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ is Hermitian. Its eigenvectors $(1,1)^T$ and $(1,-1)^T$ have the real eigenvalues 3 and 1. Their inner product is $1-1=0$, so they are orthogonal.
+For example, $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ is Hermitian. Its eigenvectors $(1,1)^T$ and $(1,-1)^T$ have the real eigenvalues 3 and 1. The [inner product](/learn/inner-product/) of two columns conjugates the first vector: $\langle u|v\rangle=\sum_j\overline{u_j}v_j$. Here it is $1-1=0$, so they are orthogonal.
 
 Every eigenvalue of a Hermitian matrix is real, and eigenvectors belonging to distinct eigenvalues have inner product zero. Eigenvectors belonging to the same eigenvalue need not be orthogonal: the identity matrix acts as multiplication by 1 on every vector, including $(1,0)^T$ and $(1,1)^T$.
 

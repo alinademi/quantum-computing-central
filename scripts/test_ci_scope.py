@@ -318,6 +318,18 @@ class HeavyTests(unittest.TestCase):
         self.commit('AGENTS.md', 'docs')
         self.assertTrue(self.needed())
 
+    def test_later_red_or_running_run_on_a_skipped_commit_is_not_walked_past(self):
+        # site passes, docs skips, weekly on the docs commit does not pass, next docs runs.
+        for browser, repro, job in [('failure', 'skipped', 'failure'), (None, None, None)]:
+            with self.subTest(job=job):
+                self.git('reset', '--hard', self.proven)
+                del self.runs[1:]
+                docs = self.commit('AGENTS.md', 'docs')
+                self.ran(docs, 'skipped', 'skipped')
+                self.ran(docs, browser, repro, job, event='schedule')
+                self.commit('PRODUCT.md', 'next docs')
+                self.assertTrue(self.needed())
+
     def test_weekly_pass_counts_as_proof(self):
         site = self.commit('src/b.ts', 'more')
         self.ran(site, event='schedule')

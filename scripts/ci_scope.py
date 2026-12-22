@@ -150,8 +150,8 @@ def heavy_suites(jobs):
 
 
 def heavy_needed(kind, event, git=git, runs=main_runs, jobs=run_jobs, current=None):
-    """(run the heavy suites?, why). A push to main may skip them only when nothing that
-    reaches the site differs from the last main commit where they really ran and passed."""
+    """(run the heavy suites?, why). A push to main may skip them only when they passed where
+    they last ran (or started) on main, and nothing that reaches the site differs from there."""
     if kind != 'push':
         return True, 'not a push'
     try:
@@ -164,10 +164,13 @@ def heavy_needed(kind, event, git=git, runs=main_runs, jobs=run_jobs, current=No
                 by_commit.setdefault(run['head_sha'], []).append(run['id'])
         history = git('rev-list', '--first-parent', 'HEAD').splitlines()
         for sha in history:
-            # The newest run that executed the suites on a commit decides for that commit.
+            # The newest commit where the suites ran (its newest such run) decides, pass or not.
             states = (heavy_suites(jobs(repo, run_id)) for run_id in sorted(by_commit.get(sha, ()), reverse=True))
-            if next((state for state in states if state != 'not run'), None) != 'passed':
+            state = next((state for state in states if state != 'not run'), None)
+            if state is None:
                 continue
+            if state != 'passed':
+                return True, f'the suites failed or are still running on {sha}'
             if all(leaves_site_alone(*change) for change in changes(git, sha, history[0])):
                 return False, f'only docs and check scripts changed since {sha}, where the suites passed'
             return True, f'the site may differ from {sha}, where the suites last passed'

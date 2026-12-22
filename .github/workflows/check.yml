@@ -81,37 +81,22 @@ jobs:
         if: steps.scope.outputs.mode != 'app' && steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: python3 scripts/check-ref.py docs/references.md
 
-  # Slow suites, off the branch path. On main, skip them only when the pushed
-  # change is docs only (same classifier as scripts/ci_scope.py). Weekly always runs.
+  # Slow suites, off the branch path. On main, skip them only when nothing that can
+  # reach the site changed since the last main commit where they ran and passed
+  # (heavy_needed in scripts/ci_scope.py). Weekly always runs.
   heavy:
     if: github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 0 # The push classifier needs the previous main commit.
+          fetch-depth: 0 # The decision walks main history.
           persist-credentials: false
-      - name: Decide whether app inputs changed
+      - name: Decide whether the suites must run
         id: scope
-        run: |
-          python3 -B - <<'PY'
-          import json, os, sys
-          sys.path.insert(0, 'scripts')
-          import ci_scope
-          run = True  # Anything unknown runs the suites.
-          try:
-              if os.environ['GITHUB_EVENT_NAME'] == 'push':
-                  with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
-                      before = json.load(stream)['before']
-                  if ci_scope.SHA.fullmatch(before):
-                      files = ci_scope.changes(ci_scope.git, before, 'HEAD')
-                      run = ci_scope.mode_for_changes(files) != 'docs'
-          except Exception as error:
-              print(f'Could not classify the push, so the suites run: {error}')
-          print(f'Heavy suites run: {run}')
-          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
-              stream.write(f'run={str(run).lower()}\n')
-          PY
+        env:
+          GH_TOKEN: ${{ github.token }} # Reads run results (actions: read above).
+        run: python3 -B scripts/ci_scope.py heavy
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: steps.scope.outputs.run == 'true'
         with:

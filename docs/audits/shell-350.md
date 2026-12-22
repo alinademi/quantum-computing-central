@@ -96,9 +96,9 @@ The console showed no errors apart from the expected 404 load of the missing pag
 - Screen reader names, reading order and live messages: not run, see #587.
 - Real zoom on a phone, other browsers, high contrast mode and text spacing (1.4.12) were not tested.
 
-## Chip repair, 2026-12-22, revision 6adc5a298ed63e3e0eb97f61f915baedcc1482a8
+## Chip repair, 2026-12-22, revision eef33fb01afe8ae22c05350fd5c8f2920c818a61
 
-This part covers only the chip label finding above (#609). Text above is left as written.
+This part covers the chip label finding above (#609) and a keyboard focus fault on the same chips, found in the review of that fix (#350, WCAG 2.4.7). Text above is left as written.
 
 Fix in `src/components/map/Finder.astro`: a phone chip may wrap its label when the label is wider than the chip row. Other chips stay at the top of the row. The colour dot no longer shrinks. Vertical padding is 4 px and the corner radius 1.25rem, so wrapped text stays inside the rounded border.
 
@@ -119,7 +119,10 @@ Setup: fresh `npx astro build`, `astro preview` on `127.0.0.1:4361`, Chromium 15
 - At normal text size, at 320, 390, 640, 768 and 1280, every chip that fitted before kept its size and place. The long chip at 320 is now two lines, 46 px high instead of 40.
 - At 200% some chips are taller than before (for example 90 px instead of 80), because they now wrap.
 - No document overflow, no console errors, the phone row still scrolls sideways.
-- Tab reaches all 12 chips. The wrapped chip keeps its focus outline whole. But on the sideways row some focused chips are cut by the edge of the scroll box, because the browser does not scroll a chip that is already partly in view: 6 of 12 at 320 and 5 at 390 at normal text size, 2 at 390 at 200%, the least with 5% of its width showing. The count was the same before the fix. This is not changed here.
+- Keyboard focus, before: the browser does not scroll a chip that is already partly in view. On the sideways row 6 of 12 focused chips at 320 and 5 at 390 were cut at normal text size, and 2 at 390 at 200%; the least showed 5% of its width. It was the same before the label fix.
+- Keyboard focus, after: a chip that gets keyboard focus is scrolled wholly into the row, with no smooth scrolling. With Tab and Shift+Tab, 0 focused chips are cut, at 320, 390, 640, 768 and 1280, light and dark, normal, 200% and browser font 32 px.
+- A mouse click (320 and 390, both text sizes) and a touch tap (320 at normal, 390 at normal and 200%) on a partly shown chip moved neither the row nor the page.
+- Browser test "map focused chips are wholly in view" (320 and 390, normal and 200%): 3 of 4 failed before the focus fix, all 4 pass after.
 - Browser test "map chip labels stay inside their chips" (320 and 390, normal and 200%): 3 of 4 failed before the fix, all 4 pass after.
 
 Not run: screen reader, see #587. Real phones and other browsers were not tested.

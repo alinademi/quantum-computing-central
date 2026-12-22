@@ -354,21 +354,41 @@ def arxiv_abstract(identifier):
     return {'year': year, 'title': title, 'venue': 'arXiv', 'authors': authors}
 
 
+def arxiv_api(batch):
+    """One API call for a batch, tried twice. None when the API does not answer."""
+    url = 'https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))
+    for attempt in (1, 2):
+        try:
+            return ET.fromstring(get(url, tries=1))
+        except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+            if attempt == 2:
+                return None
+            headers = getattr(exc, 'headers', None) or {}
+            try:
+                time.sleep(retry_delay(headers.get('Retry-After'), attempt))  # get() adds the pace
+            except urllib.error.URLError:
+                return None  # asked to wait longer than the cap
+
+
 def arxiv(ids):
     """Look up many arXiv ids at once, with or without a version. Returns {id as asked: record
     or the exception}; missing ids are left out. get() paces the calls."""
     out, ns = {}, {'a': 'http://www.w3.org/2005/Atom'}
     # One paper at most once per call, so each entry answers exactly one asked id.
     rounds, seen = {}, {}
-    for identifier in dict.fromkeys(ids):
+    ids = list(dict.fromkeys(ids))
+    for identifier in ids:
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
     for batch in [group[i:i + 50] for group in rounds.values() for i in range(0, len(group), 50)]:
-        try:
-            x = ET.fromstring(get('https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))))
-        except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError):
-            # Some networks deny the API but allow official abstract pages.
-            # Preserve fail-closed behavior: missing/invalid metadata never passes.
+        x = arxiv_api(batch)
+        if x is None:
+            # Some networks deny the API but allow official abstract pages. Pages are 15 s
+            # apart, so only a small lookup may use them: a large one would stall CI.
+            # Fail closed either way: missing/invalid metadata never passes.
+            if len(ids) > 20:
+                out.update((i, LookupError('arXiv API did not answer; run again')) for i in batch)
+                continue
             def lookup(identifier):
                 try:
                     return identifier, arxiv_abstract(identifier)

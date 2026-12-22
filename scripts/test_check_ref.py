@@ -197,7 +197,7 @@ class ArxivFallback(unittest.TestCase):
     def test_api_denied_uses_official_metadata(self):
         denied = refs.urllib.error.HTTPError('https://export.arxiv.org', 403, 'Forbidden', {}, None)
         page = b'<meta name="citation_title" content="A &amp; B"><meta name="citation_arxiv_id" content="2001.00550"><meta name="citation_date" content="2020/01/02"><meta name="citation_author" content="Doe, Jane">'
-        with patch.object(refs, 'get', side_effect=[denied, page]) as get:
+        with patch.object(refs, 'get', side_effect=[denied, denied, page]) as get, patch.object(refs.time, 'sleep'):
             self.assertEqual(refs.arxiv(['2001.00550'])['2001.00550'],
                              {'title': 'A & B', 'year': '2020', 'venue': 'arXiv', 'authors': 'Doe'})
             self.assertEqual(get.call_args.args[0], 'https://arxiv.org/abs/2001.00550')
@@ -618,12 +618,12 @@ class SourceCoverage(unittest.TestCase):
     def test_arxiv_abstract_requires_actual_pdf(self):
         row = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': ''}
         record = feed(('2001.00550v2', 'Quantum theorem'))
-        def fetch(url):
+        def fetch(url, tries=None):
             return record if 'export' in url else b'<title>Sign in</title>'
         with patch.object(refs, 'get', side_effect=fetch) as get:
             self.assertTrue(refs.check_links([row]))
         self.assertIn('https://arxiv.org/pdf/2001.00550v2', [x.args[0] for x in get.call_args_list])
-        with patch.object(refs, 'get', side_effect=lambda url: record if 'export' in url else b'%PDF sample') as get, patch.object(
+        with patch.object(refs, 'get', side_effect=lambda url, tries=None: record if 'export' in url else b'%PDF sample') as get, patch.object(
             refs, 'pdf_page_text', return_value='Quantum theorem'):
             self.assertEqual(refs.check_links([row, {**row, 'where': 'second use'}]), [])
         self.assertCountEqual([x.args[0] for x in get.call_args_list], [
@@ -747,7 +747,7 @@ class ArxivPace(unittest.TestCase):
         self.assertEqual(fetched[1][1] - fetched[0][1], 15)
 
     def test_each_version_gets_its_own_answer(self):
-        def get(url):
+        def get(url, tries=None):
             asked = url.split('id_list=')[1].split(',')
             return feed(*[(i if 'v' in i else i + 'v3', 'Old' if i.endswith('v1') else 'New') for i in asked])
         with patch.object(refs, 'get', side_effect=get):
@@ -778,13 +778,81 @@ class ArxivPace(unittest.TestCase):
         self.assertEqual(waited, [True] * 6)
 
 
+class ArxivApiRefused(unittest.TestCase):
+    """A refused API must not become a page crawl of hours at 15 s a page."""
+    REFUSED = CompletedProcess([], 1, b'', b'{"status":403}')
+
+    def setUp(self):
+        refs.last_start.clear()
+        self.clock, self.asked = FakeClock(), []
+        clock = patch.object(refs, 'time', self.clock)
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def lookup(self, ids, *api):
+        """Run arxiv(ids). api: the worker's answers to API calls, the last one repeats."""
+        answers = list(api)
+        def worker(cmd, input, capture_output, timeout):
+            url = refs.json.loads(input)[0]
+            self.asked.append((url, self.clock.now - 1000.0))
+            if 'export' in url:
+                return answers.pop(0) if len(answers) > 1 else answers[0]
+            page = ('<meta name="citation_title" content="T"><meta name="citation_arxiv_id" content="%s">'
+                    '<meta name="citation_date" content="2020/01/02">' % url.rsplit('/', 1)[1])
+            return CompletedProcess(cmd, 0, page.encode(), b'')
+        with patch.object(refs.subprocess, 'run', side_effect=worker):
+            return refs.arxiv(ids)
+
+    def pages(self):
+        return [url for url, _ in self.asked if '/abs/' in url]
+
+    def test_more_than_20_ids_fail_closed_without_a_page_crawl(self):
+        ids = [f'2001.{n:05d}' for n in range(60)]
+        found = self.lookup(ids, self.REFUSED)
+        self.assertEqual(self.pages(), [])
+        self.assertEqual([at for _, at in self.asked], [0, 3, 6, 9])  # 2 batches, each tried twice
+        self.assertEqual(set(found), set(ids))
+        for record in found.values():
+            self.assertIn('arXiv API did not answer; run again', str(record))
+        row = {'link': 'https://arxiv.org/abs/2001.00000', 'where': 'test', 'part': ''}
+        self.assertIn('run again', refs.arxiv_record_problem(row, found['2001.00000']))
+
+    def test_the_limit_is_20_ids_in_the_whole_lookup(self):
+        for count, pages in ((2, 2), (20, 20), (21, 0)):
+            with self.subTest(count=count):
+                self.asked = []
+                found = self.lookup([f'2001.{n:05d}' for n in range(count)], self.REFUSED)
+                self.assertEqual(len(self.pages()), pages)
+                self.assertEqual(sum(isinstance(r, dict) for r in found.values()), pages)
+                self.assertEqual(len(self.asked) - pages, 2)
+
+    def test_one_refusal_then_an_answer_passes(self):
+        good = CompletedProcess([], 0, feed(('2001.00550v1', 'T')), b'')
+        for name, refusal, at in (
+                ('denied', self.REFUSED, 3),
+                ('429 with Retry-After', CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"8"}'), 8),
+                ('not XML', CompletedProcess([], 0, b'busy', b''), 3)):
+            with self.subTest(name):
+                refs.last_start.clear()
+                self.asked, self.clock.now = [], 1000.0
+                self.assertEqual(self.lookup(['2001.00550'], refusal, good)['2001.00550']['title'], 'T')
+                self.assertEqual([when for _, when in self.asked], [0, at])
+
+    def test_retry_after_over_the_cap_is_not_retried(self):
+        late = CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"86400"}')
+        found = self.lookup([f'2001.{n:05d}' for n in range(21)], late)
+        self.assertEqual(len(self.asked), 1)
+        self.assertEqual(len(found), 21)
+        self.assertEqual(self.clock.now, 1000.0)
+
+
 class ArxivAbstractByApi(unittest.TestCase):
     ROW = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': '',
            'source': {'arxiv': 'arXiv:2001.00550', 'doi': '-', 'title': 'Quantum theorem'}}
 
     def check(self, answer=feed(('2001.00550v2', 'Quantum theorem')), pdf=b'%PDF sample', row=None):
         asked = []
-        def get(url):
+        def get(url, tries=None):
             asked.append(url)
             body = answer if url.startswith('https://export.arxiv.org/') else pdf
             if '/abs/' in url:
@@ -830,7 +898,7 @@ class ArxivAbstractByApi(unittest.TestCase):
 |---|---|---|---|
 """
         asked = []
-        def get(url):
+        def get(url, tries=None):
             asked.append(url)
             return feed(('2001.00550v2', 'Quantum theorem')) if 'export' in url else b'%PDF sample'
         with tempfile.TemporaryDirectory() as d:

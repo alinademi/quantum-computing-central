@@ -91,6 +91,8 @@ import { regions, lines, stops } from '../../lib/curriculum.ts';
     region = on ? c.dataset.region! : null;
     run();
   }));
+  // The phone row scrolls sideways and a partly shown chip stays partly shown on focus: bring a keyboard-focused one wholly in (#350).
+  chips.forEach((c) => c.addEventListener('focus', () => { if (c.matches(':focus-visible')) c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }));
   // detail 0 is a keyboard click: only then move focus, so a phone keeps its keyboard closed.
   $$('[data-clear]').forEach((b) => b.addEventListener('click', (e) => { clearFilters(); if (e.detail === 0) q.focus(); }));
   emptyPlanned.addEventListener('click', () => { planned.checked = true; run(); planned.focus(); });

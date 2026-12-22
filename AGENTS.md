@@ -110,6 +110,7 @@ For light work, these replace the matching steps in this file. Everything else i
 ## Tests
 
 - For behavior changes, write Given/When/Then acceptance scenarios, including failures. Make them executable with the existing runner, observe the intended failure, implement the smallest fix, refactor only if needed, then run focused and broader checks.
+- Check edge cases, and every setting a change adds or touches. Exact results are exact; numerical results state their tolerance.
 
 ## Done means
 

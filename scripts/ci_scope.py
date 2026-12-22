@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
@@ -90,13 +91,18 @@ def changes(git, base, head):
     return result
 
 
+def is_docs(path):
+    return path in DOCS or path.startswith(DOCS_PREFIXES) or (
+        path.startswith(('docs/audits/', 'docs/research/'))
+        and PurePosixPath(path).suffix in ('.md', '.json', '.jsonl', '.txt', '.pdf', '.log'))
+
+
 def mode_for_changes(files):
     mode = 'docs'
     for path, regular in files:
         if not regular:
             return 'full'
-        if path in DOCS or path.startswith(DOCS_PREFIXES) or (path.startswith(('docs/audits/', 'docs/research/'))
-                            and PurePosixPath(path).suffix in ('.md', '.json', '.jsonl', '.txt', '.pdf', '.log')):
+        if is_docs(path):
             continue
         if path == 'docs/curriculum.md' or path in SITE_TESTS or path.startswith(('src/', 'public/')):
             mode = 'app'
@@ -104,6 +110,74 @@ def mode_for_changes(files):
             # Registry, dependencies, configuration, tool changes, and unknown paths.
             return 'full'
     return mode
+
+
+# The heavy job's suite steps in check.yml. A run proves the suites only when both really ran.
+HEAVY_STEPS = ('Browser and automated accessibility checks', 'Reproducible build and unique ids')
+
+
+def leaves_site_alone(path, regular):
+    """True for a change that cannot reach the built site or its browser and repro suites."""
+    file = PurePosixPath(path)
+    return regular and (is_docs(path) or (str(file.parent) == 'scripts' and file.suffix == '.py'))
+
+
+def gh_api(query):
+    return json.loads(subprocess.check_output(['gh', 'api', query], text=True, timeout=30))
+
+
+def main_runs(repo, branch):
+    # The newest 100 runs: proof older than that is not looked for, the suites just run.
+    return gh_api(f'repos/{repo}/actions/workflows/check.yml/runs?branch={branch}&per_page=100')['workflow_runs']
+
+
+def run_jobs(repo, run_id):
+    return gh_api(f'repos/{repo}/actions/runs/{run_id}/jobs?per_page=100')['jobs']
+
+
+def heavy_suites(jobs):
+    """What one Check run shows about the heavy suites: 'passed', 'failed' or 'not run'."""
+    job = next((job for job in jobs if job['name'] == 'heavy'), None)
+    if job is None or job['conclusion'] == 'skipped':
+        return 'not run'
+    steps = {step['name']: step['conclusion'] for step in job.get('steps', [])}
+    suites = {steps.get(name) for name in HEAVY_STEPS}
+    if job['conclusion'] == 'success' and suites == {'success'}:
+        return 'passed'
+    if job['conclusion'] == 'success' and suites == {'skipped'}:
+        return 'not run'  # A green job that skipped its suites proves nothing.
+    return 'failed'
+
+
+def heavy_needed(kind, event, git=git, runs=main_runs, jobs=run_jobs, current=None):
+    """(run the heavy suites?, why). A push to main may skip them only when they passed where
+    they last ran (or started) on main, and nothing that reaches the site differs from there."""
+    if kind != 'push':
+        return True, 'not a push'
+    try:
+        repo, main = event['repository']['full_name'], event['repository']['default_branch']
+        paths = (WORKFLOW, f'{WORKFLOW}@{main}', f'{WORKFLOW}@refs/heads/{main}')
+        by_commit = {}
+        for run in runs(repo, main):
+            if (run['event'] in ('push', 'schedule') and run['head_branch'] == main and run['path'] in paths
+                    and run['head_repository']['full_name'] == repo and run['id'] != current):
+                by_commit.setdefault(run['head_sha'], []).append(run['id'])
+        history = git('rev-list', '--first-parent', 'HEAD').splitlines()
+        for sha in history:
+            # The newest commit where the suites ran (its newest such run) decides, pass or not.
+            states = (heavy_suites(jobs(repo, run_id)) for run_id in sorted(by_commit.get(sha, ()), reverse=True))
+            state = next((state for state in states if state != 'not run'), None)
+            if state is None:
+                continue
+            if state != 'passed':
+                return True, f'the suites failed or are still running on {sha}'
+            if all(leaves_site_alone(*change) for change in changes(git, sha, history[0])):
+                return False, f'only docs and check scripts changed since {sha}, where the suites passed'
+            return True, f'the site may differ from {sha}, where the suites last passed'
+        return True, 'no main commit with passed suites found'
+    except Exception as error:
+        # Missing history, API errors and odd replies must increase work.
+        return True, f'could not classify: {error}'
 
 
 def plan(kind, event, git=git, lookup=lookup):
@@ -162,7 +236,24 @@ def plan(kind, event, git=git, lookup=lookup):
         return Plan('full', 'could not verify baseline or diff')
 
 
+def heavy_main():
+    try:
+        with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
+            event = json.load(stream)
+    except (OSError, ValueError, KeyError):
+        event = {}  # A push then cannot be classified, so the suites run.
+    run_id = os.environ.get('GITHUB_RUN_ID', '')
+    needed, reason = heavy_needed(os.environ.get('GITHUB_EVENT_NAME'), event,
+                                  current=int(run_id) if run_id.isdigit() else None)
+    print(f'Heavy suites run: {needed}; {reason}')
+    with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+        stream.write(f'run={str(needed).lower()}\n')
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['heavy']:
+        heavy_main()
+        sys.exit(0)
     with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
         result = plan(os.environ['GITHUB_EVENT_NAME'], json.load(stream))
     scopes = {

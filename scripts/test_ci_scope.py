@@ -229,6 +229,143 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(self.plan(event, 'pull_request').mode, 'full')
 
 
+class HeavyTests(unittest.TestCase):
+    """When may a push to main skip the browser and repro suites?"""
+    repo = 'owner/repo'
+    setUp_repo, git, commit = ScopeTests.setUp, ScopeTests.git, ScopeTests.commit
+
+    def setUp(self):
+        self.setUp_repo()
+        self.git('checkout', 'main')
+        self.runs, self.job_lists, self.next_id = [], {}, 100
+        self.proven = self.commit('src/a.ts', 'site')
+        self.ran(self.proven)
+
+    def ran(self, sha, browser='success', repro='success', job='', **changes):
+        """Record a main Check run whose heavy job ended like this; job None is still running."""
+        self.next_id += 1
+        self.runs.append(dict({'id': self.next_id, 'event': 'push', 'head_sha': sha, 'head_branch': 'main',
+                               'head_repository': {'full_name': self.repo},
+                               'path': '.github/workflows/check.yml'}, **changes))
+        if job == '':
+            job = 'failure' if 'failure' in (browser, repro) else 'success'
+        steps = [{'name': name, 'conclusion': result} for name, result in zip(ci.HEAVY_STEPS, (browser, repro))]
+        self.job_lists[self.next_id] = [{'name': 'check', 'conclusion': 'success'},
+                                        {'name': 'heavy', 'conclusion': job, 'steps': steps}]
+        return self.next_id
+
+    def needed(self, kind='push', current=None):
+        event = {'repository': {'default_branch': 'main', 'full_name': self.repo}}
+        return ci.heavy_needed(kind, event, self.git, lambda repo, branch: self.runs,
+                               lambda repo, run_id: self.job_lists[run_id], current)[0]
+
+    def test_docs_and_python_check_scripts_skip(self):
+        for paths in (['AGENTS.md'], ['docs/audits/repair.md'], ['scripts/ci_scope.py'],
+                      ['scripts/check-ref.py', 'scripts/test_check_ref.py', 'PRODUCT.md']):
+            with self.subTest(paths=paths):
+                self.git('reset', '--hard', self.proven)
+                for path in paths:
+                    self.commit(path, 'change')
+                self.assertFalse(self.needed())
+
+    def test_everything_else_runs(self):
+        for path in ('src/content/stops/a.mdx', 'src/lib/sims/a.ts', 'public/icon.png', 'docs/curriculum.md',
+                     'docs/references.md', 'astro.config.mjs', 'package.json', 'package-lock.json',
+                     'scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs',
+                     'scripts/lesson-links.mjs', 'scripts/sub/tool.py', 'tool.py',
+                     '.github/workflows/check.yml', '.github/workflows/weekly-links.yml', 'unknown.conf'):
+            with self.subTest(path=path):
+                self.git('reset', '--hard', self.proven)
+                self.commit(path, 'change')
+                self.assertTrue(self.needed())
+
+    def test_python_script_symlink_runs(self):
+        (self.root / 'scripts').mkdir()
+        (self.root / 'scripts/tool.py').symlink_to('../src/a.ts')
+        self.git('add', '-A')
+        self.git('commit', '-m', 'symlink')
+        self.assertTrue(self.needed())
+
+    def test_failed_or_cancelled_push_before_is_not_hidden(self):
+        for browser, repro, job in [('failure', 'skipped', 'failure'), ('success', 'failure', 'failure'),
+                                    ('cancelled', 'skipped', 'cancelled'), (None, None, None)]:
+            with self.subTest(browser=browser, repro=repro):
+                self.git('reset', '--hard', self.proven)
+                del self.runs[1:]
+                self.ran(self.commit('src/b.ts', 'bad'), browser, repro, job)
+                self.commit('docs/audits/later.md', 'docs only')
+                self.assertTrue(self.needed())
+
+    def test_push_cancelled_before_its_jobs_existed_is_not_hidden(self):
+        self.job_lists[self.ran(self.commit('src/b.ts', 'never ran'))] = []
+        self.commit('AGENTS.md', 'docs only')
+        self.assertTrue(self.needed())
+
+    def test_skipped_heavy_job_is_not_proof(self):
+        bad = self.commit('src/b.ts', 'bad')
+        self.ran(bad, 'failure', 'skipped')
+        self.ran(self.commit('AGENTS.md', 'green, suites skipped'), 'skipped', 'skipped')
+        self.commit('PRODUCT.md', 'next')
+        self.assertTrue(self.needed())
+
+    def test_skips_through_several_skipped_pushes(self):
+        self.ran(self.commit('AGENTS.md', 'one'), 'skipped', 'skipped')
+        self.commit('PRODUCT.md', 'two')
+        self.assertFalse(self.needed())
+
+    def test_newer_failure_on_a_commit_cancels_its_earlier_pass(self):
+        self.ran(self.proven, 'failure', 'skipped', event='schedule')
+        self.commit('AGENTS.md', 'docs')
+        self.assertTrue(self.needed())
+
+    def test_later_red_or_running_run_on_a_skipped_commit_is_not_walked_past(self):
+        # site passes, docs skips, weekly on the docs commit does not pass, next docs runs.
+        for browser, repro, job in [('failure', 'skipped', 'failure'), (None, None, None)]:
+            with self.subTest(job=job):
+                self.git('reset', '--hard', self.proven)
+                del self.runs[1:]
+                docs = self.commit('AGENTS.md', 'docs')
+                self.ran(docs, 'skipped', 'skipped')
+                self.ran(docs, browser, repro, job, event='schedule')
+                self.commit('PRODUCT.md', 'next docs')
+                self.assertTrue(self.needed())
+
+    def test_weekly_pass_counts_as_proof(self):
+        site = self.commit('src/b.ts', 'more')
+        self.ran(site, event='schedule')
+        self.commit('AGENTS.md', 'docs')
+        self.assertFalse(self.needed())
+
+    def test_only_main_runs_of_this_repository_count(self):
+        site = self.commit('src/b.ts', 'more')
+        for changes in ({'event': 'pull_request'}, {'head_branch': 'issue-1-test'},
+                        {'head_repository': {'full_name': 'fork/repo'}}, {'path': 'fake.yml'}):
+            self.ran(site, **changes)
+        self.commit('AGENTS.md', 'docs')
+        self.assertTrue(self.needed())
+
+    def test_the_running_run_is_not_its_own_proof(self):
+        self.commit('AGENTS.md', 'docs')
+        current = self.ran(self.commit('src/b.ts', 'more'))
+        self.assertTrue(self.needed(current=current))
+
+    def test_no_proof_other_event_or_error_runs(self):
+        self.commit('AGENTS.md', 'docs')
+        self.assertFalse(self.needed())
+        self.assertTrue(self.needed('schedule'))
+        self.runs.clear()
+        self.assertTrue(self.needed())
+        self.runs = None  # an unreadable reply
+        self.assertTrue(self.needed())
+
+    def test_workflow_uses_this_rule_and_these_step_names(self):
+        # A renamed step would never count as proof, so the suites would always run.
+        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/check.yml').read_text()
+        for name in ci.HEAVY_STEPS:
+            self.assertIn(f'- name: {name}\n', workflow)
+        self.assertIn('python3 -B scripts/ci_scope.py heavy', workflow)
+
+
 class RunTests(unittest.TestCase):
     repo = 'owner/repo'
     sha = 'a' * 40

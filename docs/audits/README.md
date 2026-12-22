@@ -294,8 +294,16 @@ matched against its existing per-stop GitHub issue at setup. This is an
 evidence inventory; GitHub Issues alone track assignment, priority, closure
 and live findings.
 
-The fingerprint is SHA-256 over the sorted input path-to-SHA-256 map. Both
-path changes and file content changes are visible. It includes:
+Each record has two fingerprints (manifest schema 2). Each is SHA-256 over a
+sorted input path-to-SHA-256 map, so path changes and file content changes are
+visible. `fingerprint` covers the science inputs. `layout_fingerprint` covers
+page layout: `src/components/stop/**`, whatever only those files import, and
+tests selected only because of those files. The checker finds the split by
+following imports, not from a list; a file reached both ways is science. The
+MDX, sim, lab tools in `src/components/tools/**`, the code they import,
+`math-syntax.test.ts` with its helpers, and `extra_files` are science. So are
+tests that name the stop, with their helpers: for some stops this makes
+`curriculum.ts` science. Together the two sets hold:
 
 - each stop's MDX, corresponding simulator (when present), static relative
   imports and re-exports (including literal dynamic imports), and the shared
@@ -310,17 +318,19 @@ path changes and file content changes are visible. It includes:
   explicitly declared `extra_files` for other repo-local proof/test artifacts.
 
 Run `python3 -B scripts/check_audit_evidence.py` from the repository. CI reports
-the inventory and every changed fingerprint by kind:
+the inventory and every changed fingerprint by kind. A changed layout
+fingerprint prints a `WARNING: page layout changed` line for every kind and
+never fails the check by itself. The science column is:
 
-| Kind | Meaning | Changed inputs |
+| Kind | Meaning | Changed science inputs |
 |---|---|---|
 | `historical` | Original batch report, including its actual revision-specific findings/limits; fingerprint is the **tracking baseline**, not an assertion the report reviewed that revision. | Review-needed warning; original historical evidence remains. |
 | `queued` | Existing per-stop audit/build issue, not a review verdict. Fingerprint is a tracking baseline. | Review-needed warning; work can proceed in the existing issue. |
 | `reviewed` | Independently reviewed, pinned current evidence record. The actual report, not this marker, specifies claims, status and unresolved gates. | Review-needed CI error until an independently reviewed refresh or explicit linked handoff. |
 
 Missing, duplicate or unknown stop IDs, invalid local report links, malformed
-or duplicate queued issue URLs, inconsistent historical assignments, malformed
-revisions/fingerprints, non-existent reviewed commit SHAs or missing tracked dependencies are CI errors. A full-history checkout is required for reviewed pins. Local
+or duplicate queued issue URLs, inconsistent historical assignments, a missing or
+malformed revision or either fingerprint, non-existent reviewed commit SHAs or missing tracked dependencies are CI errors. A full-history checkout is required for reviewed pins. Local
 report links must identify an existing stop-related Markdown evidence file.
 Queued URLs are checked offline for shape/repository and uniqueness, **not**
 live existence, title, state or correctness of the audit. The immutable
@@ -340,12 +350,13 @@ provenance; leave them intact as records evolve.
    update a stale hash merely to turn CI green.
 3. Inspect the current inputs, e.g.
    `python3 -B scripts/check_audit_evidence.py --snapshot cnot --report docs/audits/stops/cnot.md`.
-   This prints exact paths, individual digests and the aggregate fingerprint;
+   This prints exact paths, individual digests and both aggregate fingerprints;
    it never writes the manifest. Include `--extra-file path/to/artifact`
    (repeatable) for relevant non-discovered dependencies.
 4. After review, manually update that stop's manifest entry to
    `kind: reviewed`, `report`, full reviewed `revision` also written in the
-   report, `fingerprint`, and an optional sorted `extra_files` array. Remove the
+   report, `fingerprint`, `layout_fingerprint`, and an optional sorted
+   `extra_files` array. A layout warning alone needs no refresh. Remove the
    old queued URL only from the record; keep the issue and evidence history.
    For a necessary change when review cannot yet be completed, explicitly
    record the handoff in an existing or linked scoped issue, keep the previous
@@ -363,7 +374,9 @@ computed references, external datasets, cross-stop scientific assumptions
 and other artifacts may need explicit dependencies. Source row hashes track
 registry changes, not later changes at remote URLs. Conservative shared-file
 and grouped-test invalidations are intentional; unrelated docs/site edits
-are not tracked. Historical and queued warnings do not block scoped work
+are not tracked. A layout file can still change what a reader sees (for example
+the lab model badge words in `lab-model.ts`), and that only warns, so review
+such a change as its own claim. Historical and queued warnings do not block scoped work
 because the inventory is not a universal-proof requirement.
 
 Independent observer (2026-12-04, #328): confirmed the 340-record baseline,
@@ -380,3 +393,8 @@ checker tracks are the same at that revision as on `main` at `1e5b8d3`, apart
 from the stop report itself; each stop report has a dated coverage pin with
 the full revision. Inventory: 240
 historical, 80 queued, 20 reviewed.
+
+Update (2026-12-21, #598): schema 2 split each fingerprint. Every new pair was
+computed from a tree where the old single fingerprint still matched (20 reviewed
+records on `main` at `6d31dff`, 319 at `6dad7f7`, 1 at the baseline), so no
+record was refreshed to newer content.

@@ -73,6 +73,38 @@ class ScopeTests(unittest.TestCase):
                 self.commit(path, 'change')
                 self.assertEqual(self.plan().mode, expected)
 
+    def test_browser_seo_and_repro_tests_are_site_changes(self):
+        for path in ('scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs'):
+            with self.subTest(path=path):
+                self.git('reset', '--hard', self.base)
+                self.commit(path, 'change')
+                self.assertEqual(self.plan().mode, 'app')
+
+    def test_browser_test_does_not_hide_a_checker_change(self):
+        self.commit('scripts/browser.test.mjs', 'change')
+        self.commit('scripts/check-ref.py', 'change')
+        self.assertEqual(self.plan().mode, 'full')
+
+    def test_other_scripts_are_still_full(self):
+        for path in ('scripts/lesson-links.mjs', 'scripts/other.test.mjs', 'scripts/sub/browser.test.mjs'):
+            with self.subTest(path=path):
+                self.git('reset', '--hard', self.base)
+                self.commit(path, 'change')
+                self.assertEqual(self.plan().mode, 'full')
+
+    def test_browser_test_symlink_or_mode_change_is_full(self):
+        (self.root / 'scripts').mkdir()
+        (self.root / 'scripts/browser.test.mjs').symlink_to('../AGENTS.md')
+        self.git('add', '-A')
+        self.git('commit', '-m', 'symlink')
+        self.assertEqual(self.plan().mode, 'full')
+        self.git('reset', '--hard', self.base)
+        self.commit('scripts/browser.test.mjs', 'change')
+        (self.root / 'scripts/browser.test.mjs').chmod(0o755)
+        self.git('add', '-A')
+        self.git('commit', '-m', 'mode')
+        self.assertEqual(self.plan().mode, 'full')
+
     def test_deleted_code_and_symlink(self):
         self.commit('src/a.ts', 'a')
         self.git('checkout', 'main')

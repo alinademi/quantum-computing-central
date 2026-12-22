@@ -13,7 +13,7 @@ Output of that run: [core-output.txt](core-output.txt). A count of checks is not
 ## Result
 
 - All functions below behave as stated for the inputs tried. No wrong value shown to a reader was found.
-- One finding, A1 (P2), in the test helper `checkLabs`.
+- One finding, A1 (P2, [#608](https://github.com/alinademi/quantum-computing-central/issues/608)), in the test helper `checkLabs`.
 
 ## Older proofs and whether they still apply
 
@@ -136,7 +136,7 @@ Each mutation was applied alone to a copy of `src/lib` outside the repo, then `c
 | certificate: one mask digit `edcb73a50a50` to `...51` | support masks |
 | helper: `eps=1e-9` to `eps=1e-6` | helpers reject wrong values |
 
-## Finding A1 (P2): checkLabs does not read all it says it reads
+## Finding A1 (P2, [#608](https://github.com/alinademi/quantum-computing-central/issues/608)): checkLabs does not read all it says it reads
 
 `gate-lab-checks.ts` says "Matrix equality readouts are checked over all settings". It picks them by a label regex, and rejects a row only if its whole text is NaN or Infinity.
 

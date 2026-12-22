@@ -22,7 +22,7 @@ Base commit: `e5d80996d4a77c173f0e30fba26c7c1809a6563d`. Audit only. No lesson, 
 
 ## Findings
 
-### F1, P2: the Hermitian lesson needs the inner product, and nothing in its Needs chain teaches it
+### F1, P2, [#604](https://github.com/alinademi/quantum-computing-central/issues/604): the Hermitian lesson needs the inner product, and nothing in its Needs chain teaches it
 
 - Later side: `hermitian-matrices.mdx`:18 `in the sense of the inner product`; :38 `with the standard complex inner product`; :63 `eigenvectors $(i,1)^T$ and $(i,-1)^T$ with inner product 0`. No line says to conjugate the first vector. No link to the inner product lesson.
 - Earlier side: Needs are `conjugate-transpose` and `eigen`. Their whole chain (matrices, vectors, complex numbers) never defines it. `conjugate-transpose.mdx`:36 only writes `$\langle u|Av\rangle=\langle A^\dagger u|v\rangle$`.
@@ -30,14 +30,14 @@ Base commit: `e5d80996d4a77c173f0e30fba26c7c1809a6563d`. Audit only. No lesson, 
 - Against it: the learning line "Linear algebra for qubits" puts `inner-product` first, so a reader on that line has it.
 - Fix: in `hermitian-matrices.mdx` student level add: "The [inner product](/learn/inner-product/) of columns u and v conjugates u first: $\langle u|v\rangle=\sum_j\overline{u_j}v_j$. Columns are orthogonal when it is 0." Add `inner-product` to its Needs in `docs/curriculum.md` (no cycle).
 
-### F2, P2: the differential equations lesson uses matrices that its Needs chain never teaches
+### F2, P2, [#605](https://github.com/alinademi/quantum-computing-central/issues/605): the differential equations lesson uses matrices that its Needs chain never teaches
 
 - Later side: `calculus-odes.mdx`:32 `Hermitian energy matrix H`, `orthonormal eigenbasis of H`, `$|0\rangle$`; :46 the matrix series. No link to matrices, kets, eigenvectors or Hermitian matrices.
 - Earlier side: Needs are `derivatives` and `complex-numbers` (chain: powers and logs, bits). None has a matrix. The lesson is on no learning line, so no order covers it either.
 - Example: a reader who did exactly the Needs cannot compute H|ψ⟩ for H = X.
 - Fix: add `hermitian-matrices` and `dirac-notation` to its Needs (no cycle), and link matrices, kets, eigenvectors and Hermitian matrices at :32.
 
-### F3, P3: single words not glossed on the path
+### F3, P3, [#607](https://github.com/alinademi/quantum-computing-central/issues/607): single words not glossed on the path
 
 - `positive-matrices.mdx`:30 and :48 use trace (:20 does say "diagonal entries adding to one").
 - `conjugate-transpose.mdx`:36 writes an inner product with no link.
@@ -45,7 +45,7 @@ Base commit: `e5d80996d4a77c173f0e30fba26c7c1809a6563d`. Audit only. No lesson, 
 - `su2.mdx`:75 "trace zero".
 - Fix: a few words or a link at each.
 
-### F4, P2: "character" is never defined for the abelian hidden subgroup lesson
+### F4, P2, [#606](https://github.com/alinademi/quantum-computing-central/issues/606): "character" is never defined for the abelian hidden subgroup lesson
 
 - Later side: `abelian-hsp.mdx`:3 `(the characters equal to one on the subgroup)`; :25 `frequencies whose characters equal 1 on H`; :31 `\{\chi:\chi(h)=1`.
 - Earlier side: Needs are `simon`, `discrete-log`, `groups`. `groups` has no characters. Further down the chain, `discrete-log.mdx`:31 (`character sum`) and `bernstein-vazirani.mdx`:31 (`binary characters`) use the word without defining it.
@@ -53,7 +53,7 @@ Base commit: `e5d80996d4a77c173f0e30fba26c7c1809a6563d`. Audit only. No lesson, 
 - Against it: :31 shows the cyclic formula e^(2πihy/N), so an engineer reader can infer it.
 - Fix at :25: "A character is a rule χ that gives each group element a complex number of size 1, with χ(a+b)=χ(a)χ(b). On Z_12 they are χ_y(h)=e^(2πiyh/12). χ_y is 1 on all of {0,3,6,9} exactly for y = 0, 4, 8."
 
-### F5, P3: Solovay-Kitaev "matrix distance" links to a lesson without that distance
+### F5, P3, [#607](https://github.com/alinademi/quantum-computing-central/issues/607): Solovay-Kitaev "matrix distance" links to a lesson without that distance
 
 - `solovay-kitaev.mdx`:26 `Its [matrix distance](/learn/matrix-norms/)`. The lab's distance is the phase-aligned Frobenius one (:34). `matrix-norms` teaches operator and trace norms only.
 - Example: identity against RZ(30°): Frobenius 0.36918, operator norm 0.26105 (ratio √2).

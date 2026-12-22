@@ -13,9 +13,10 @@ function* combinations(controls:g.Control[],i=0,v:g.Values={}):Generator<g.Value
  if(i===controls.length){yield {...v};return;}
  const c=controls[i];for(const o of c.options){v[c.key]=o.value;yield* combinations(controls,i+1,v);}
 }
-// One readout row: no NaN or Infinity, and a matrix equality readout is zero.
+// One readout row: no NaN or Infinity anywhere in the value, and a matrix equality
+// readout is zero. The token may carry a unit (%, °) or i, and may repeat ("NaNNaNi").
 export function checkRow(r:g.Row){
- assert.doesNotMatch(r.value,/^(?:NaN|[-+]?Infinity)$/);
+ assert.doesNotMatch(r.value,/(?<![A-Za-z])(?:NaN|Infinity)+i?(?![A-Za-z])/);
  if(/(?:unitary check error|matrix gap|matrix error|matrix entry gap|matrix entry difference|matrix check|entry error|probability gap|reconstruction error|full matrix vs|braid relation gap|maximum entry difference|gap pq vs)/i.test(r.label)&&!r.label.startsWith('Reverse-order'))close(Number(r.value),0,1e-8);
 }
 

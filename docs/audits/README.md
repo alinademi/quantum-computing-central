@@ -1,12 +1,13 @@
 # Scientific audit standard and evidence index
 
-Apply this under [AGENTS.md](../../AGENTS.md) (master instructions), [the curriculum](../curriculum.md),
+Apply this under [AGENTS.md](../../AGENTS.md) (master instructions),
+[the science rules](../science-rules.md), [the curriculum](../curriculum.md),
 [PRODUCT.md](../../PRODUCT.md) and [the reference rules](../references.md).
 GitHub Issues are the work queue. This directory is the scientific evidence,
 not a second issue tracker. No work is certified by this index alone.
 
-Read this file only for science work: lesson text, claims, sims, references
-and audits. Other work does not need it.
+Read this file only for science work (AGENTS.md, Science work, says what
+that is). Other work does not need it.
 
 ## First read, then claim the ticket
 
@@ -40,9 +41,9 @@ FALSE and UNRESOLVED records visible.
 
 ## Claim-by-claim ledger
 
-Which claims need a ledger row and a manifest entry: AGENTS.md, Audit. For an
-unchanged claim audited earlier, link that audit instead. An UNRESOLVED or
-FALSE claim stays open.
+Which claims need a ledger row and a manifest entry:
+[science rules](../science-rules.md), Audit. For an unchanged claim audited
+earlier, link that audit instead. An UNRESOLVED or FALSE claim stays open.
 
 In a ledger, one row per distinct claim, including descriptions, answer, myth, all three
 levels, examples, lab text, figures, numerical readouts, costs and sources.
@@ -62,7 +63,8 @@ Statuses describe evidence, not confidence:
 - **SOURCE-VERIFIED:** the relevant primary body or authoritative mathematical
   text was actually read, with exact version, section/theorem/table/figure or
   PDF page. This is not an independent proof of a mathematical theorem.
-  It is enough for a reported research theorem (AGENTS.md, Science) when
+  It is enough for a reported research theorem
+  ([science rules](../science-rules.md), Science) when
   the ledger quotes the source statement and its location, says why the
   exception applies, and checks that
   the lesson states the same result under the same model and assumptions,
@@ -214,7 +216,7 @@ access or HTTP failure is recorded as blocked, not approved.
 | Work | Required deliverable and acceptance |
 |---|---|
 | **Audit existing stop** | A complete pinned claim ledger (unchanged claims audited earlier link that audit), independent derivations/body evidence, lab/test/reading-level checks, severity and exact proposed repairs. Write `docs/audits/stops/<id>.md` (or the exact assigned existing report) with reproducible evidence, verdict and limits. Fix each confirmed P1 and P2 defect surgically on its own issue branch, or coordinate its verified repair, and verify it on the candidate. List P3s in the PASS comment (AGENTS.md, Review and merge). The audit is complete only when the whole lesson meets every requirement, including the reference gate; a verified handoff is progress, not completion. If genuinely blocked, the audit stays blocked with the exact missing proof or evidence, attempts and next action. |
-| **Repair or proof follow-up** | Reproduce the exact finding on current main or prove why stale. Resolve the named claim with proof/counterexample, source or red-green regression as appropriate; update only affected files and the existing evidence record, preserving history. Re-run affected gates and link commit. If not resolvable, record missing evidence, attempts and next action, and keep the required work and its parent audit blocked. A small science fix (one claim, number, attribution or link) is not a whole-lesson re-audit (AGENTS.md, Audit). |
+| **Repair or proof follow-up** | Reproduce the exact finding on current main or prove why stale. Resolve the named claim with proof/counterexample, source or red-green regression as appropriate; update only affected files and the existing evidence record, preserving history. Re-run affected gates and link commit. If not resolvable, record missing evidence, attempts and next action, and keep the required work and its parent audit blocked. A small science fix (one claim, number, attribution or link) is not a whole-lesson re-audit ([science rules](../science-rules.md), Audit). |
 | **Build planned stop** | Required Needs built or verified explicit bridges accepted by owner; implement the curriculum Scope and lesson kit, independent math/source evidence, honest lab and computed Guess with independent tests, referenced free sources, accessibility and full applicable gates. Update PRODUCT.md and registry; independent review must check proof ledger and actual changes. |
 | **Source/access or release verification** | Execute the named check on the pinned current revision and report exact coverage, outputs and failures. Resolve confirmed defects, or keep the ticket blocked with the linked repair issue; record access blockers, and never claim a different revision or an automated subset proves all gates. |
 | **Research (not asserted lesson theorem)** | Precisely formulate the research question and dependencies. Deliver a valid derivation, counterexample or well-supported unresolved result, with primary body references. No obligation to solve a genuinely open theorem; no speculative claims added to lessons. |

@@ -617,16 +617,234 @@ class SourceCoverage(unittest.TestCase):
 
     def test_arxiv_abstract_requires_actual_pdf(self):
         row = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': ''}
-        abstract = b'<meta name="citation_arxiv_id" content="2001.00550v2"><h1>Quantum theorem</h1>'
+        record = feed(('2001.00550v2', 'Quantum theorem'))
         def fetch(url):
-            return abstract if '/abs/' in url else b'<title>Sign in</title>'
+            return record if 'export' in url else b'<title>Sign in</title>'
         with patch.object(refs, 'get', side_effect=fetch) as get:
             self.assertTrue(refs.check_links([row]))
         self.assertIn('https://arxiv.org/pdf/2001.00550v2', [x.args[0] for x in get.call_args_list])
-        with patch.object(refs, 'get', side_effect=lambda url: abstract if '/abs/' in url else b'%PDF sample') as get, patch.object(
+        with patch.object(refs, 'get', side_effect=lambda url: record if 'export' in url else b'%PDF sample') as get, patch.object(
             refs, 'pdf_page_text', return_value='Quantum theorem'):
             self.assertEqual(refs.check_links([row, {**row, 'where': 'second use'}]), [])
-        self.assertCountEqual([x.args[0] for x in get.call_args_list], ['https://arxiv.org/abs/2001.00550v2', 'https://arxiv.org/pdf/2001.00550v2'])
+        self.assertCountEqual([x.args[0] for x in get.call_args_list], [
+            'https://export.arxiv.org/api/query?max_results=50&id_list=2001.00550v2', 'https://arxiv.org/pdf/2001.00550v2'])
+
+class FakeClock:
+    def __init__(self):
+        self.now = 1000.0
+
+    def monotonic(self):
+        return self.now
+
+    time = monotonic
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+
+def feed(*entries):
+    """An arXiv API answer: (id with version, title) pairs."""
+    return ('<feed xmlns="http://www.w3.org/2005/Atom">' + ''.join(
+        f'<entry><id>http://arxiv.org/abs/{i}</id><published>2020-01-02T00:00:00Z</published>'
+        f'<title>{t}</title><author><name>Jane Doe</name></author></entry>' for i, t in entries) + '</feed>').encode()
+
+
+class ArxivPace(unittest.TestCase):
+    """#554: arxiv.org/robots.txt asks for 15 s between requests; the API terms for 3 s."""
+
+    def setUp(self):
+        getattr(refs, 'last_start', {}).clear()
+        self.clock, self.starts, self.answers = FakeClock(), [], []
+        clock = patch.object(refs, 'time', self.clock)
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def worker(self, cmd, input, capture_output, timeout):
+        url = refs.json.loads(input)[0]
+        self.starts.append((url, self.clock.now, timeout))
+        return self.answers.pop(0) if self.answers else CompletedProcess(cmd, 0, b'body', b'')
+
+    def get(self, *urls):
+        with patch.object(refs.subprocess, 'run', side_effect=self.worker):
+            for url in urls:
+                refs.get(url)
+        return [at - 1000.0 for _, at, _ in self.starts]
+
+    def test_two_arxiv_requests_are_15_s_apart_and_waiting_is_not_fetch_time(self):
+        times = self.get('https://arxiv.org/pdf/2001.00550', 'https://arxiv.org/pdf/2001.00551',
+                         'https://www.arxiv.org/pdf/2001.00552')
+        self.assertEqual(times, [0, 15, 30])
+        # The wait is outside the worker: each fetch keeps its whole time limit.
+        self.assertEqual({limit for _, _, limit in self.starts}, {refs.FETCH_TIMEOUT})
+
+    def test_another_host_is_not_delayed(self):
+        times = self.get('https://arxiv.org/pdf/2001.00550', 'https://example.org/a',
+                         'https://example.org/b', 'https://arxiv.org/pdf/2001.00551')
+        self.assertEqual(times, [0, 0, 0, 15])
+
+    def test_api_requests_are_3_s_apart_in_groups_of_50(self):
+        ids = [f'2001.{n:05d}' for n in range(120)]
+        self.answers = [CompletedProcess([], 0, feed(*[(i + 'v1', 'T') for i in ids[n:n + 50]]), b'')
+                        for n in (0, 50, 100)]
+        with patch.object(refs.subprocess, 'run', side_effect=self.worker):
+            self.assertEqual(len(refs.arxiv(ids)), 120)
+        self.assertEqual([at - 1000.0 for _, at, _ in self.starts], [0, 3, 6])
+
+    def test_a_429_retry_is_a_new_paced_request(self):
+        self.answers = [CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"2"}')]
+        self.assertEqual(self.get('https://arxiv.org/pdf/2001.00550'), [0, 15])
+        self.starts, self.answers = [], [CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"86400"}')]
+        with self.assertRaisesRegex(refs.urllib.error.URLError, 'retry budget'):
+            self.get('https://arxiv.org/pdf/2001.00550')
+        self.assertEqual(len(self.starts), 1)
+
+    def test_a_redirect_to_arxiv_is_a_new_paced_request(self):
+        hop = b'{"redirect":"https://arxiv.org/pdf/2001.00550"}'
+        self.answers = [CompletedProcess([], 1, b'', hop)]
+        self.assertEqual(self.get('https://arxiv.org/pdf/2001.00550.pdf'), [0, 15])
+        self.assertEqual(self.starts[-1][0], 'https://arxiv.org/pdf/2001.00550')
+        self.starts, self.answers = [], [CompletedProcess([], 1, b'', hop)] * (refs.MAX_REDIRECTS + 1)
+        with self.assertRaisesRegex(refs.urllib.error.URLError, 'redirect limit'):
+            self.get('https://example.org/start')
+
+    def test_worker_hands_paced_redirects_and_429_back(self):
+        wire = FetchPolicy().response
+        for status, headers in ((302, b'Location: https://arxiv.org/pdf/2001.00550\r\n'),
+                                (429, b'Retry-After: 2\r\n')):
+            with self.subTest(status=status), patch.object(
+                    refs, 'open_https', return_value=wire(status, b'', headers)) as open_https:
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.fetch_url('https://arxiv.org/pdf/2001.00550.pdf')
+                self.assertEqual(open_https.call_count, 1)
+        self.assertEqual(self.clock.now, 1000.0)
+
+    def test_worker_reports_a_hop_and_retry_after_to_the_parent(self):
+        for error, told in (
+                (refs.Redirect('https://arxiv.org/pdf/x'), {'redirect': 'https://arxiv.org/pdf/x'}),
+                (refs.urllib.error.HTTPError('https://arxiv.org/pdf/x', 429, 'no', {'Retry-After': '2'}, None),
+                 {'status': 429, 'retry_after': '2'})):
+            err = io.StringIO()
+            with patch.object(refs, 'fetch_url', side_effect=error), patch('sys.stderr', err), patch(
+                    'sys.stdin', io.StringIO('["https://arxiv.org/pdf/x", 1]')):
+                self.assertEqual(refs.fetch_worker(), 1)
+            self.assertEqual(refs.json.loads(err.getvalue()), told)
+
+    def test_api_fallback_keeps_the_page_pace_and_the_version(self):
+        ids = ['2001.00550v2', '2001.00551']
+        pages = [b'<meta name="citation_title" content="T"><meta name="citation_arxiv_id" content="%s">'
+                 b'<meta name="citation_date" content="2020/01/02">' % i for i in (b'2001.00550', b'2001.00551')]
+        def worker(cmd, input, capture_output, timeout):
+            url = refs.json.loads(input)[0]
+            self.starts.append((url, self.clock.now, timeout))
+            if 'export' in url:
+                return CompletedProcess(cmd, 1, b'', b'{"status":403}')
+            return CompletedProcess(cmd, 0, pages['00551' in url], b'')
+        with patch.object(refs.subprocess, 'run', side_effect=worker):
+            found = refs.arxiv(ids)
+        self.assertEqual([found[i]['title'] for i in ids], ['T', 'T'])
+        fetched = [(url, at) for url, at, _ in self.starts if 'export' not in url]
+        self.assertEqual(sorted(url for url, _ in fetched), ['https://arxiv.org/abs/' + i for i in ids])
+        self.assertEqual(fetched[1][1] - fetched[0][1], 15)
+
+    def test_each_version_gets_its_own_answer(self):
+        def get(url):
+            asked = url.split('id_list=')[1].split(',')
+            return feed(*[(i if 'v' in i else i + 'v3', 'Old' if i.endswith('v1') else 'New') for i in asked])
+        with patch.object(refs, 'get', side_effect=get):
+            found = refs.arxiv(['2001.00550', '2001.00550v1'])
+        self.assertEqual((found['2001.00550']['title'], found['2001.00550v1']['title']), ('New', 'Old'))
+
+    def test_arxiv_has_one_worker_and_other_hosts_do_not_wait(self):
+        lock, others_done, running, peak, waited, others = threading.Lock(), threading.Event(), [0], [0], [], []
+        def get(url):
+            if 'arxiv.org' not in url:
+                with lock:
+                    others.append(url)
+                    if len(others) == 3:
+                        others_done.set()
+                return b'<h1>Topic</h1><p>Text</p>'
+            with lock:
+                running[0] += 1
+                peak[0] = max(peak[0], running[0])
+            waited.append(others_done.wait(2))
+            with lock:
+                running[0] -= 1
+            return b'%PDF sample'
+        rows = [{'link': f'https://arxiv.org/pdf/2001.0055{n}v1#page=1', 'where': f'a{n}', 'part': ''} for n in range(6)]
+        rows += [{'link': f'https://example.org/{n}', 'where': f'o{n}', 'part': ''} for n in range(3)]
+        with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'pdf_page_text', return_value='Text'):
+            self.assertEqual(refs.check_links(rows), [])
+        self.assertEqual(peak[0], 1)
+        self.assertEqual(waited, [True] * 6)
+
+
+class ArxivAbstractByApi(unittest.TestCase):
+    ROW = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': '',
+           'source': {'arxiv': 'arXiv:2001.00550', 'doi': '-', 'title': 'Quantum theorem'}}
+
+    def check(self, answer=feed(('2001.00550v2', 'Quantum theorem')), pdf=b'%PDF sample', row=None):
+        asked = []
+        def get(url):
+            asked.append(url)
+            body = answer if url.startswith('https://export.arxiv.org/') else pdf
+            if '/abs/' in url:
+                raise AssertionError('abstract page fetched')
+            if isinstance(body, Exception):
+                raise body
+            return body
+        with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'pdf_page_text', return_value='Text'):
+            return refs.check_links([row or self.ROW]), asked
+
+    def test_right_record_passes_without_the_abstract_page(self):
+        problems, asked = self.check()
+        self.assertEqual(problems, [])
+        self.assertCountEqual(asked, ['https://export.arxiv.org/api/query?max_results=50&id_list=2001.00550v2',
+                                      'https://arxiv.org/pdf/2001.00550v2'])
+        row = {**self.ROW, 'source': {**self.ROW['source'], 'title': 'Journal name', 'note': 'arXiv title: "Quantum theorem"'}}
+        self.assertEqual(self.check(row=row)[0], [])
+
+    def test_each_failure_fails(self):
+        missing_pdf = refs.urllib.error.HTTPError('https://arxiv.org/pdf/x', 404, 'Not Found', {}, None)
+        for name, options, word in (
+                ('wrong title', {'answer': feed(('2001.00550v2', 'Another paper entirely'))}, 'title'),
+                ('wrong version', {'answer': feed(('2001.00550v3', 'Quantum theorem'))}, 'v3'),
+                ('wrong id', {'answer': feed(('2001.00551v2', 'Quantum theorem'))}, 'no such arXiv id'),
+                ('missing entry', {'answer': feed()}, 'no such arXiv id'),
+                ('missing PDF', {'pdf': missing_pdf}, 'does not open'),
+                ('full text is not a PDF', {'pdf': b'<title>Sign in</title>'}, 'did not return a PDF')):
+            with self.subTest(name):
+                problems, _ = self.check(**options)
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn(word, problems[0])
+
+    def test_one_lookup_serves_metadata_and_links(self):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| a | Quantum theorem | 2020 | - | arXiv:2001.00550 | https://arxiv.org/abs/2001.00550 | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+"""
+        asked = []
+        def get(url):
+            asked.append(url)
+            return feed(('2001.00550v2', 'Quantum theorem')) if 'export' in url else b'%PDF sample'
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(md)
+            with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch.object(refs, 'pdf_page_text', return_value='Text'), \
+                    patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()):
+                self.assertTrue(refs.check_file(str(path), True))
+        self.assertEqual(len([u for u in asked if 'export' in u]), 1)
+        self.assertEqual(sorted(u for u in asked if 'export' not in u), ['https://arxiv.org/pdf/2001.00550'])
+
 
 if __name__ == '__main__':
     unittest.main()

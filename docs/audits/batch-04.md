@@ -760,3 +760,47 @@ Stops: time-evolution, pictures, mixed-states, density-matrix, noise-channels, d
 - `node --test` on the 10 lesson test files: 383 passed, 0 failed. No em dashes in the 10 lessons.
 - Fixed here (P3): the mixed-states kid level only implied where its coin picture breaks (AGENTS.md asks for it). It now says so at the Bell-pair example.
 - Verdict: PASS for the scoped science of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Certification, 2026-12-22 (#330)
+
+Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
+
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains merges of main (tickets 5 and 347), which change only files under docs/research and docs/audits.
+
+Audited: lessons 1 to 10 at `932ce9dc9f9334698c23c91aeb17543b7b622c4e`, lessons 11 to 20 at `1a6ec625daf6c623cb212e87d064f24303cd5fa2`.
+
+| Lesson | What changed | Check | Commits | Evidence |
+|---|---|---|---|---|
+| qudits | Text and sim: pure against mixed state; same odds, different result after the inverse Fourier gate | See the repair record | `3338e5778ced` | docs/audits/repairs/392.md |
+
+Unchanged (19): ghz-w, ghz-paradox, contextuality, no-signaling, no-cloning, state-discrimination, postulates, observables, expectation-values, uncertainty, time-evolution, pictures, mixed-states, density-matrix, noise-channels, decoherence, measurement-problem, interpretations, partial-trace.
+
+"Unchanged" means the lesson text, its own sim, its curriculum row and its reading rows did not change. Lab components used by these lessons did change; those changes are the shared ones below.
+
+### Shared code
+
+Shared code changed after the audits under closed tickets, each with a recorded PASS: input checks in the math code (383 to 387), the Guess and lab frame (389, 524, 570), stable ids (570), Try this steps and More controls (591), large-text layout and table scrolling (539, 549), pause of sampling and reflow (537, 538), line steps (578, 590), timeline (556), lab output checks (608). The shared math audit (docs/audits/shared-math-312/) rechecked the math code at `f6f5185e26aab65071b75a80f7162737382f89c6`. After it, only gate-lab-checks.ts and its test changed in shared code (608). It did not cover browser runs or matrices above 4 qubits.
+
+### Source and reader links
+
+- Full link replay: weekly-links run 50975493481 at `07da43ca9a646ab53c14bca42551c9a8da7357bb`, 2026-12-22. It failed with 52 problems across the site. It flags 1 reading row of this batch (causes: checker time, byte or HTTPS limits). Each was opened by hand, logged out, 2026-12-22 22:54 to 22:55 UTC:
+
+| Lesson and link | HTTP | SHA-256 of the body | What it shows |
+|---|---|---|---|
+| no-cloning: https://www.kth.se/social/files/6632727f51b1775ccc015ca6/quantum-photonics-lecture-notes.pdf#page=54 | 200 | `6272f11c8bc2a2752f1ae28a216c5ad6f661541dd079dd2729c497e0f7467720` | Wootters and Zurek, "A single quantum cannot be cloned", page 802. The file is 39 MB, over the checker byte limit. |
+
+- This batch has 57 reading rows and 10 inline links. The links not listed here were checked by the replay only, not opened by hand again.
+- This is a scoped check of this batch, not a site-wide pass (#9). The replay also lists URLs from the Sources table; those are not part of this check.
+
+### Checks
+
+- On the certified revision: npm test 3420 pass, 0 fail; typecheck 0 errors; astro build 349 pages; check-ref offline 930 sources, 1740 lesson links, 0 problems; check_audit_evidence.py and check_claim_records.py exit 0. coverage.json is unchanged.
+- No page of this batch changed in this candidate, so no browser run here.
+
+### Findings
+
+None open.
+
+### Not run
+
+Screen-reader check: not run, see #587.

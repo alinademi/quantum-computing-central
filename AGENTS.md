@@ -7,7 +7,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 ## Talking and writing
 
 - To the owner: terse, small words. The owner's English is not native. No walls of text. No deep insights unasked. Push back when needed, kindly.
-- On the site and in docs: plain words, short sentences. Many readers are not native English speakers.
+- In all writing: plain words, short sentences. Many readers are not native English speakers.
 - No em dashes, in replies or in anything written.
 
 ## Working
@@ -27,7 +27,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - New-lesson build tickets stay open at `priority:p3` while the owner prioritizes scientific audits and corrections of existing lessons. Do not build them, or raise their priority, until the owner changes that order.
 - Read the issue, comments, linked changes and dependencies before starting or resuming. Select the highest-priority ready issue with dependencies satisfied; tie-break oldest first unless the owner directs otherwise. Respect curriculum prerequisites.
 - Status moves ready → in-progress → review → closed. When only one writer is active on the repo, for all work: no `Lock:` comment and no in-progress label; move the issue from ready straight to review. Keep the `Unlock:` and `Review:` markers, because the review gate needs them.
-- One writer at a time. With several writers: before editing, set in-progress and comment `Lock: <agent>` (for example `Lock: GPT`), then recheck the comments; the earliest lock not yet unlocked wins. Comment `Unlock: <agent>, commit <full 40-character SHA>` when done or pausing. A lock covers that agent's sub-agents. Others may read and review a locked issue, never edit it.
+- One writer at a time. With several writers: before editing, set in-progress and comment `Lock: <agent>` (for example `Lock: GPT`), then recheck the comments; the earliest lock not yet unlocked wins. Every writer comments `Unlock: <agent>, commit <full 40-character SHA>` when done or pausing. A lock covers that agent's sub-agents. Others may read and review a locked issue, never edit it.
 - Blocked means a real missing dependency, evidence, access, or owner decision prevents completion. Set blocked status, record the reason and the specific next action; continue other owner-approved ready work.
 - Never call incomplete or unverified work done.
 - Update the issue at blockers, pause or handoff, review and completion. Include progress, remaining work, relevant commit/PR links, actual check results and independent review findings. Keep updates concise; no duplicate tracking or routine polling.
@@ -41,9 +41,9 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - When the work is pushed to its branch, set review and comment `Unlock: <agent>, commit <full SHA>`. The observer comments `Review: <who>, PASS, <full SHA>` or `Review: <who>, FAIL, <full SHA>` with findings on following lines, and names itself there, for example `Review: GPT sub-agent, PASS, <full SHA>`. FAIL sends the issue back to the writer, as `status:in-progress` (with one writer it stays `status:review`); repeat until PASS.
 - A reviewer who takes over a repair becomes a writer: wait for the old writer's Unlock, take over the same issue branch (with a Lock when there are several writers), then use a new independent observer.
 - Only a reviewed issue closes as completed. The review gate checks the authenticated owner account, distinct named writer/reviewer, exact full SHA, that at least one of the issue's branches points at that SHA, and the closing merge. It trusts only this personal repository's authenticated owner account (OWNER association). GPT and Claude share that account: distinct agent names are required but cannot prove separate model identity. The owner and agents remain responsible for actual independent review; an untrusted account or a self-review is not approval.
-- The PASS marker line must be unqualified: the first line is exactly `Review: <who>, PASS, <full SHA>`, with nothing added. Listed P3s go below it. The PASS must follow the last Unlock as the next review marker. Any later Lock, Unlock or Review invalidates it until a new valid pair is posted. Use the exact marker as the first line; a scoped review is not a PASS for closure.
+- Use the exact marker as the first line. The PASS marker line must be unqualified: exactly `Review: <who>, PASS, <full SHA>`, with nothing added; listed P3s go below it. It must follow the last Unlock as the next review marker. Any later Lock, Unlock or Review invalidates it until a new valid pair is posted. A scoped review is not a PASS for closure.
 - After PASS and green applicable CI on the exact branch candidate, merge it into `main` with `git merge --no-ff` and a message with `Closes #N`. Opening a PR is not completion. Verify closure; the review gate removes the status label. Keep the issue branch until the gate succeeds, then it may be deleted.
-- Before merging, fetch and sync with the latest `main`. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review. CI must be green on the new SHA. The closing merge tree must equal the reviewed tree.
+- Before merging, fetch and sync with the latest `main`. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review (after a sync, as below). CI must be green on the new SHA. The closing merge tree must equal the reviewed tree.
 - Re-review after a sync with `main`:
   - No conflict, and `main` changed none of the candidate's files or what they depend on: the reviewer checks only the merge diff and the overlap, then posts a new PASS on the new SHA.
   - Conflict or overlap: re-review the affected parts.
@@ -76,7 +76,7 @@ For light work, these replace the matching steps in this file. Everything else i
 
 ## Order of work
 
-- `docs/curriculum.md` is the source of truth: id, Needs, Level, Scope, Sources.
+- `docs/curriculum.md` is the source of truth for lessons: id, Needs, Level, Scope, Sources.
 - Build prerequisites first. A lesson's Needs should be built, or bridged on the page.
 - Keep notation and definitions the same across lessons. Define a symbol on first use.
 
@@ -183,4 +183,4 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 - The auditor checks everything above for every lesson and verifies every claimed fix. A batch is complete only when every lesson in it meets this standard; sampling is not enough.
 - An audit finding is a claim to check, not an order. If it is wrong, say why.
 - Read the actual audit file, not a summary. Track every finding individually. When fixing an audit file, report every item: done with its commit, or not done with the reason. If an audit file is missing, say so; never report its fixes as complete.
-- Report per lesson PASS or FIX, each finding with file:line and the exact fix. Any P1 or P2 is FIX; a lesson with only P3s is PASS, with the P3s listed.
+- Report per lesson PASS or FIX, each finding with file:line and the exact fix. P1, P2 and P3 are defined in Review and merge. Any P1 or P2 is FIX; a lesson with only P3s is PASS, with the P3s listed.

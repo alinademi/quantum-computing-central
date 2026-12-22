@@ -1,0 +1,22 @@
+Base e5d80996d4a77c173f0e30fba26c7c1809a6563d, python3.12 -B
+
+== lessons.md ==
+math lessons 40; links into math 60; links out 46; rows 106; quotes 212
+links missing from ledger []; extra []; quotes not at line []
+F1 conjugated 0, unconjugated -2; F4 y = [0, 4, 8]; F5 Frobenius 0.36918, operator 0.26105
+OK
+exit 0
+
+== copy with row 1's line number raised by one (must fail) ==
+math lessons 40; links into math 60; links out 46; rows 106; quotes 212
+links missing from ledger []; extra []; quotes not at line ['binary:25 A bit is a digit, either 0 or 1.']
+F1 conjugated 0, unconjugated -2; F4 y = [0, 4, 8]; F5 Frobenius 0.36918, operator 0.26105
+FAIL
+exit 1
+
+== copy with row 61 removed (must fail) ==
+math lessons 40; links into math 60; links out 46; rows 105; quotes 210
+links missing from ledger [('probability', 'probabilistic-bits')]; extra []; quotes not at line []
+F1 conjugated 0, unconjugated -2; F4 y = [0, 4, 8]; F5 Frobenius 0.36918, operator 0.26105
+FAIL
+exit 1

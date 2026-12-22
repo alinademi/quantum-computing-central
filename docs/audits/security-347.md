@@ -91,7 +91,7 @@ Paths (`npm ls`): `markmap-lib@0.18.13` to `markmap-html-parser` to `cheerio@1.0
 Reachability in this static site: low.
 
 - There is no server. Visitors send no input to these libraries.
-- `markmap-lib` is imported by `src/lib/mindmap.ts`, which only the frontmatter of `src/pages/mindmap.astro` imports. It runs at build time on text made from the tracked curriculum, with names escaped. The page's client script imports `markmap-view`, whose tree does not hold these packages.
+- `markmap-lib` is imported by `src/lib/mindmap.ts`. Besides its test, only the frontmatter of `src/pages/mindmap.astro` imports that file. It runs at build time on text made from the tracked curriculum, with names escaped. The page's client script imports `markmap-view`, whose tree does not hold these packages.
 - The project configures no SVG optimization. No `svgo` setting is in `astro.config.mjs` or `src/`.
 - To reach them, someone must first change tracked files. That person can already change the build code.
 

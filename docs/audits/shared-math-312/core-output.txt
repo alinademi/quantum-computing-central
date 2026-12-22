@@ -1,0 +1,92 @@
+
+function                                     checks  failed
+c/add/sub/mul/scale/conj                        135       0
+abs2/abs                                          5       0
+arg                                               9       0
+expi exact octants                               65       0
+expi beyond 32 octants                            4       0
+expi degree grid                                193       0
+expi no snapping                                  5       0
+basis                                           134       0
+ket0/ket1/plus/minus                              1       0
+fromBloch                                       833       0
+inner (conjugates first)                         42       0
+norm2/probs                                      40       0
+tensor                                           40       0
+normalize                                        45       0
+tensor q0 leftmost                              225       0
+readoutProbs (no runtime caller)                  1       0
+I X Y Z H S                                       1       0
+T                                                 1       0
+P                                               193       0
+RX                                              193       0
+RY                                              193       0
+RZ                                              193       0
+matVec                                           60       0
+matMul                                           60       0
+dagger                                           60       0
+kron                                             60       0
+kron mixed product                               60       0
+matVec/matMul shape                               4       0
+apply1                                           10       0
+controlled                                       49       0
+probOne (raw weight)                             10       0
+measureQubit outcome                             40       0
+measureQubit state                               40       0
+cnot                                             20       0
+bad gate/measure input                           10       0
+draw                                            328       0
+sample                                           12       0
+rng                                              10       0
+bloch                                            30       0
+label                                           126       0
+choice/defaults                                   1       0
+deg/angles                                        1       0
+displayProbability/idealProbabilityText          10       0
+num                                               9       0
+complex                                           6       0
+shotDescription                                   1       0
+row/details/stateStep                             1       0
+ket/kets                                          3       0
+product/describeState                            74       0
+bits/bstate                                      70       0
+eye                                              19       0
+permutation                                       3       0
+permutation (x to map(x))                         6       0
+control (controls leftmost)                      34       0
+SWAP                                              1       0
+op/cx/ccx/swap                                    4       0
+G/gate                                           22       0
+rotation                                       1192       0
+apply (ordered wires)                            67       0
+runOps (list order)                              12       0
+fullMatrix (later gate on the left)              12       0
+inverse (adjoint, reversed)                      25       0
+sequence                                         60       0
+matrixRows/densityRows                            2       0
+phaseRotation = exp(-i t P)                      56       0
+fidelity (squared)                                3       0
+matrixGap/maxColumnGap                            1       0
+stateDistribution                                 8       0
+probability (raw weight)                         20       0
+branch                                           40       0
+measurementDistribution (listed order)           84       0
+partial/alternateReadout                         84       0
+stepDistribution                                168       0
+stepAmplitude/stepEstimate                       84       0
+readoutLabel                                    169       0
+distribution (endpoint clamp)                     1       0
+mixture                                           5       0
+estimateShots                                     3       0
+applyExactSupport masks                        1824       0
+applyExactSupport final = target                 72       0
+applyExactSupport bad input                       4       0
+edge branches                                    27       0
+helpers reject wrong values                      11       0
+helpers phase/all/value                           4       0
+helper limits (known)                             2       0
+checkLabs on a fake lab                          10       0
+A1 rows are zero today                          139       0
+
+support certificates: 6720 amplitudes, 2236 exact zeros (< 2^-250), smallest nonzero |re|+|im| 5.93e-2
+rows 87, checks 7994, failures 0

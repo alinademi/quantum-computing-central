@@ -594,3 +594,50 @@ Stops: modular-arithmetic, groups, gf2, continued-fractions, discrete-fourier, b
 - `node --test` on the 10 lesson test files: 53 passed, 0 failed. No em dashes in the 10 lessons.
 - Fixed here (P3): the continued-fractions kid level did not say where its length picture breaks (AGENTS.md asks for it). It now names negative numbers.
 - Verdict: PASS for the scoped mathematics of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Certification, 2026-12-22 (#330)
+
+Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
+
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains merges of main (tickets 5 and 347), which change only files under docs/research and docs/audits.
+
+Audited: lessons 1 to 10 at `13a3430b22d694e3837e4d6414b28b07e41c752a`, lessons 11 to 20 at `788a140c53a1727c3849414f99685a1dc353437d`.
+
+| Lesson | What changed | Check | Commits | Evidence |
+|---|---|---|---|---|
+| commutators | "orthonormal" explained: length one each, inner product zero between any two | Definition | `28e5b063fe44` | docs/audits/shared-math-312/README.md, Follow-up 2026-12-22, "Trace and orthonormal" |
+| positive-matrices | "trace" explained: add the diagonal entries (they add to one for a state) | Definition | `d7e723245dc1` | docs/audits/shared-math-312/README.md, Follow-up 2026-12-22, "Trace and orthonormal" |
+| su2 | "trace" explained: sum of the diagonal entries | Definition | `33d1eefbd276` | docs/audits/shared-math-312/README.md, Follow-up 2026-12-22, "Trace and orthonormal" |
+| calculus-odes | Links to Hermitian, matrix, ket, eigenvector. Needs adds hermitian-matrices and dirac-notation | No new claim | `5a700c4fe4bc` | docs/audits/shared-math-312/README.md, Follow-up 2026-12-22, row F2 |
+
+Unchanged (16): spectral-theorem, matrix-functions, trace, tensor-product, svd-polar, matrix-norms, spherical-coordinates, modular-arithmetic, groups, gf2, continued-fractions, discrete-fourier, big-o, derivatives, numerical-optimization, statistics.
+
+"Unchanged" means the lesson text, its own sim, its curriculum row and its reading rows did not change. Lab components used by these lessons did change; those changes are the shared ones below.
+
+### Shared code
+
+Shared code changed after the audits under closed tickets, each with a recorded PASS: input checks in the math code (383 to 387), the Guess and lab frame (389, 524, 570), stable ids (570), Try this steps and More controls (591), large-text layout and table scrolling (539, 549), pause of sampling and reflow (537, 538), line steps (578, 590), timeline (556), lab output checks (608). The shared math audit (docs/audits/shared-math-312/) rechecked the math code at `f6f5185e26aab65071b75a80f7162737382f89c6`. After it, only gate-lab-checks.ts and its test changed in shared code (608). It did not cover browser runs or matrices above 4 qubits.
+
+### Source and reader links
+
+- Full link replay: weekly-links run 50975493481 at `07da43ca9a646ab53c14bca42551c9a8da7357bb`, 2026-12-22. It failed with 52 problems across the site. It flags 1 reading row of this batch (causes: checker time, byte or HTTPS limits). Each was opened by hand, logged out, 2026-12-22 22:54 to 22:55 UTC:
+
+| Lesson and link | HTTP | SHA-256 of the body | What it shows |
+|---|---|---|---|
+| su2: https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html | 200 | `ba59652a2172ec42d90cf2562e4132b71a63147b4c1e9927e84ba9b7103215f4` | The page "Derive Spin 1/2 Rotation Matrices", which the reading row names. |
+
+- This batch has 54 reading rows and 1 inline links. The links not listed here were checked by the replay only, not opened by hand again.
+- This is a scoped check of this batch, not a site-wide pass (#9). The replay also lists URLs from the Sources table; those are not part of this check.
+
+### Checks
+
+- On the certified revision: npm test 3420 pass, 0 fail; typecheck 0 errors; astro build 349 pages; check-ref offline 930 sources, 1740 lesson links, 0 problems; check_audit_evidence.py and check_claim_records.py exit 0. coverage.json is unchanged.
+- No page of this batch changed in this candidate, so no browser run here.
+
+### Findings
+
+None open.
+
+### Not run
+
+Screen-reader check: not run, see #587.

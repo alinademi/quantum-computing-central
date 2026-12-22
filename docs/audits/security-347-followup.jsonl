@@ -1,0 +1,33 @@
+{"route":"/learn/binary/","control":"a","input":"html","ms":68,"error":"Enter a bit string A of 1 to 128 digits, using only 0 and 1.","errorLength":60,"rows":0,"element":0,"ran":null}
+{"route":"/learn/binary/","control":"a","input":"long 200000 digits","ms":156,"error":"Enter a bit string A of 1 to 128 digits, using only 0 and 1.","errorLength":60,"rows":0,"element":0,"ran":null}
+{"route":"/learn/binary/","control":"a","input":"out of range 1e309","ms":43,"error":"Enter a bit string A of 1 to 128 digits, using only 0 and 1.","errorLength":60,"rows":0,"element":0,"ran":null}
+{"route":"/learn/binary/","control":"a","input":"negative","ms":32,"error":"Enter a bit string A of 1 to 128 digits, using only 0 and 1.","errorLength":60,"rows":0,"element":0,"ran":null}
+{"route":"/learn/binary/","control":"a","input":"empty","ms":33,"error":"Enter a bit string A of 1 to 128 digits, using only 0 and 1.","errorLength":60,"rows":0,"element":0,"ran":null}
+{"route":"/learn/binary/","control":"reset","input":"reset","ms":31,"error":"","rows":6}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"html","ms":52,"error":"N must be an integer of at most 40 digits.","errorLength":42,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"long 200000 digits","ms":134,"error":"N must be an integer of at most 40 digits.","errorLength":42,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"out of range 1e309","ms":47,"error":"N must be an integer of at most 40 digits.","errorLength":42,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"huge integer","ms":33,"error":"Choose a modulus from 1 to 256.","errorLength":31,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"zero","ms":33,"error":"Choose a modulus from 1 to 256.","errorLength":31,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"negative","ms":32,"error":"Choose a modulus from 1 to 256.","errorLength":31,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"fraction","ms":34,"error":"N must be an integer of at most 40 digits.","errorLength":42,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"N","input":"empty","ms":32,"error":"N must be an integer of at most 40 digits.","errorLength":42,"rows":0,"element":0,"ran":null}
+{"route":"/learn/modular-arithmetic/","control":"reset","input":"reset","ms":33,"error":"","rows":10}
+{"route":"/learn/circuit-languages/","control":"source","input":"html","ms":53,"readout":"Line 1: use H, X, Z or CNOT on distinct supported wires, in the selected syntax. The previous valid circuit is still shown.","readoutLength":123,"invalid":"true","element":0,"ran":null}
+{"route":"/learn/circuit-languages/","control":"source","input":"out of range wire","ms":32,"readout":"Line 1: use H, X, Z or CNOT on distinct supported wires, in the selected syntax. The previous valid circuit is still shown.","readoutLength":123,"invalid":"true","element":0,"ran":null}
+{"route":"/learn/circuit-languages/","control":"source","input":"13 statements","ms":33,"readout":"Use at most 12 gate statements. The previous valid circuit is still shown.","readoutLength":74,"invalid":"true","element":0,"ran":null}
+{"route":"/learn/circuit-languages/","control":"source","input":"long 200000 chars","ms":67,"readout":"Line 1: use H, X, Z or CNOT on distinct supported wires, in the selected syntax. The previous valid circuit is still shown.","readoutLength":123,"invalid":"true","element":0,"ran":null}
+{"route":"/learn/circuit-languages/","control":"source","input":"20000 statements","ms":158,"readout":"Use at most 12 gate statements. The previous valid circuit is still shown.","readoutLength":74,"invalid":"true","element":0,"ran":null}
+{"route":"/learn/circuit-languages/","control":"source","input":"empty","ms":107,"readout":"Started as |00⟩. 0 gates; 100 shots (q0 first): 00 100 (ideal 100%); 01 0 (ideal 0%); 10 0 (ideal 0%); 11 0 (ideal 0%). Qiskit counts strings use c1c0 for the s","readoutLength":186,"invalid":null,"element":0,"ran":null}
+{"route":"/learn/circuit-languages/","control":"source","input":"valid again","ms":35,"readout":"Started as |00⟩. 2 gates; 100 shots (q0 first): 00 47 (ideal 50%); 01 0 (ideal 0%); 10 0 (ideal 0%); 11 53 (ideal 50%). Qiskit counts strings use c1c0 for the s","readoutLength":186,"invalid":null,"element":0,"ran":null}
+{"route":"blank page","control":"textarea","input":"fill 1000 lines","ms":14}
+{"route":"blank page","control":"textarea","input":"fill 4000 lines","ms":6}
+{"route":"/map/","control":"#q","input":"html","ms":49,"element":0,"ran":null}
+{"route":"/map/","control":"#q","input":"long 200000 chars","ms":48,"element":0,"ran":null}
+{"route":"/words/","control":"#gq","input":"html","ms":26,"element":0,"ran":null}
+{"route":"/words/","control":"#gq","input":"long 200000 chars","ms":37,"element":0,"ran":null}
+{"route":"/learn/binary/","control":"localStorage qce-depth","input":"html","ms":13,"checked":"student","element":0,"ran":null}
+{"chromium":"159.0.8154.6","external":[],"errors":[]}
+{"route":"blank page","input":"fill 500 lines","lines":500,"ms":207}
+{"route":"blank page","input":"fill 2000 lines","lines":2000,"ms":3174}
+{"route":"blank page","input":"fill 4000 lines","lines":4000,"ms":13710}

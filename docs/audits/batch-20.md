@@ -31,3 +31,68 @@ The ten reports include proofs of CNOT encoding, ideal syndrome instruments, arb
 P1 none established; P2 #515 curriculum scope overgeneralizes syndrome projection (actual lesson correctly explains), #516 independent uniqueness classification gap; P3 #517 Shor reading target and #518 LDPC error-rate precision. Required release gates #513 source access/canonical replay and #514 native/manual AT remain open. Scientific proof and simulator validations are not universal fault-tolerance or physical hardware verification. No all-clear: all audit tickets stay open for review, distinct handoffs remain unresolved.
 
 Observer challenged the plan before work, then reviewed drafts, derivations, primary bodies and actual test/browser logs; requested norm assertion, GF(4) scalar closure and exact source pinpoints, all addressed and rerun. Final immutable candidate review and issue comments to be recorded separately.
+
+## Dated link record, 2026-12-22 (#513)
+
+Scope: the source and reader links of the ten lessons of this batch. No lesson, sim, claim or link changed here.
+
+### Canonical replay
+
+Weekly-links run 50975493481, `check-ref.py docs/references.md --links`, at `07da43ca9a646ab53c14bca42551c9a8da7357bb`, 2026-12-22. The whole run failed (52 problems across the site). The ten lesson files have not changed since that commit, and no reading row of these lessons changed. It reports two lines for this batch:
+
+- steane-code, eczoo: page citation title does not match source.
+- five-qubit-code, eczoo: page citation title does not match source.
+
+Both are checker false alarms. The page title is the code's own name with its parameters. Both pages were opened logged out on 2026-12-22:
+
+| Page | Title | id="description" | HTTP | SHA-256 of the body |
+|---|---|---|---|---|
+| https://errorcorrectionzoo.org/c/steane | [[7, 1, 3]] Steane code | present | 200 | `de0baab8fea4cd82d74466a5d33cafbf7617d4ce9d1c24aa6f2c6aa7c8526bce` |
+| https://errorcorrectionzoo.org/c/stab_5_1_3 | [[5, 1, 3]] Five-qubit perfect code | present | 200 | `9844bbe229860c09dd386f84235e2fa2a50e0a6b8e4bb610037942c62ad1f397` |
+
+The earlier "anchor not found" result was from reading the compressed bytes. The replay reports no missing anchor for this batch.
+
+### IBM links
+
+The checks of 2026-12-05 and 06 recorded HTTP 403 from IBM. On 2026-12-22 22:59 UTC every IBM reading link of the ten lessons was opened logged out (`curl`, no cookies):
+
+| Lesson | Page (under quantum.cloud.ibm.com/learning/en/courses/) | Section found | HTTP |
+|---|---|---|---|
+| syndrome | foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited | #syndromes | 200 |
+| syndrome | foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes | #bit-flip-errors | 200 |
+| physical-vs-logical | quantum-business-foundations/quantum-technology | #error-correction | 200 |
+| repetition-code | foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes | #encoding-qubits | 200 |
+| repetition-code | foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes | #modified-repetition-code-for-phase-flip-errors | 200 |
+| repetition-code | tools-for-quantum-advantage/error-correction-ii | #12-a-worked-example-the-three-qubit-repetition-code | 200 |
+| shor-code | foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code | page "The 9-qubit Shor code" | 200 |
+| error-discretization | foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors | page "Discretization of errors" | 200 |
+| code-distance | foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes | #distance-of-a-stabilizer-code | 200 |
+| code-distance | foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes | #5-qubit-code | 200 |
+| stabilizers | foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes | #definition-of-stabilizer-codes | 200 |
+| steane-code | foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes | #7-qubit-steane-code | 200 |
+| steane-code | foundations-of-quantum-error-correction/quantum-code-constructions/css-codes | #example-the-743-hamming-code | 200 |
+| five-qubit-code | foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes | #5-qubit-code | 200 |
+
+SHA-256 of the 8 page bodies:
+
+- foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited: `446ec6d5a0e131f0b304d515a4a647c303d5d61ca05b145e7bbbe15c60fe205b`
+- foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes: `68c24b574c4be528f9ad91765a4d8c06208bfc81964925c02137d70c8a4177d6`
+- quantum-business-foundations/quantum-technology: `2ec98880226d087958572426eeaa70661fc76e3e14895c05a744e34dc4e3976a`
+- tools-for-quantum-advantage/error-correction-ii: `0db2f1597c3e394959629419e6812741791bbc754908eb74b64d80de3a4c086c`
+- foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code: `2699f62e560e11e3bff525b75892c40b04cb487ff894909a893a8e3707eab0cf`
+- foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors: `9edad51f006ca23bc75bf2ffd9313caece26e22717341bece7f1c07e107f1f82`
+- foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes: `6c7ffa384db98d5510f4a29854c71d0b16457617174107e432bc5c828efa32d5`
+- foundations-of-quantum-error-correction/quantum-code-constructions/css-codes: `6efe7d55fbb8b15e38c08b02b7efd35c7becb32ffc28cf2f47d8d68e0b2a5be7`
+
+error-correction has no IBM reading link. The ten lessons have no inline IBM link.
+
+### Shor scan page
+
+The `#page=2` link to a course-folder scan of Shor 1995 is no longer on the site, so there is nothing to open. The source rule removed it (see [stops/shor-code.md](stops/shor-code.md)). The shor-1995-memory row in docs/references.md now has no URL and records the gap.
+
+### Counts and limits
+
+- Now: 28 reading rows and 16 inline links in the ten lessons. The issue recorded 29 and 17 at its pin.
+- The other links passed the replay. They were not opened by hand again here.
+- This is a scoped result for batch 20, not a site-wide pass (#9).
+- Screen-reader check: not run, see #587.

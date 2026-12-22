@@ -166,7 +166,7 @@ if __name__ == '__main__':
     with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
         result = plan(os.environ['GITHUB_EVENT_NAME'], json.load(stream))
     scopes = {
-        'full': 'Application, reference, evidence and review checks; weekly also replays live links.',
+        'full': 'Application, reference metadata, evidence and review checks.',
         'app': 'Application, local reference, evidence and review checks; reuse unchanged metadata.',
         'docs': 'Evidence and review checks; reuse unchanged application and reference inputs.',
         'reuse': 'Reuse exact-tree branch checks; run CI scope regressions.',

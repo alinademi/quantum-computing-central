@@ -45,7 +45,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | discrete-fourier | Discrete Fourier transform | roots-of-unity, unitary-matrices | - | Intermediate | - | Turn a list into its frequencies with the DFT matrix, see that it is unitary, and meet the FFT. | de Wolf ch. 4; N&C 5.1 |
 | big-o | Big-O and cost | powers-and-logs | - | Beginner | - | Compare how cost grows with input size, and tell polynomial from exponential growth. | N&C 3.2.1; de Wolf App. B |
 | derivatives | Derivatives and gradients | powers-and-logs | - | Intermediate | - | Rates of change and gradients, the tool behind training variational circuits. | Any calculus text; Strang, Calculus (MIT OCW) |
-| calculus-odes | Equations of change | derivatives, complex-numbers | - | Intermediate | - | Equations of change, enough to read the Schrodinger equation as e^{-iHt} acting on a state. | Strang, Differential Equations and Linear Algebra |
+| calculus-odes | Equations of change | derivatives, complex-numbers, hermitian-matrices, dirac-notation | - | Intermediate | - | Equations of change, enough to read the Schrodinger equation as e^{-iHt} acting on a state. | Strang, Differential Equations and Linear Algebra |
 | numerical-optimization | Numerical optimization | derivatives | - | Intermediate | - | Gradient descent, local minima and noisy cost functions, as used by VQE and QAOA. | Nocedal and Wright, Numerical Optimization |
 | statistics | Statistics for experiments | probability | - | Intermediate | - | Sampling error, confidence intervals and hypothesis tests, to read shot counts and benchmark results. | Wasserman, All of Statistics |
 

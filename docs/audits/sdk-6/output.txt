@@ -1,0 +1,57 @@
+Python 3.12.13, macOS-27.3-arm64-arm-64bit arm64
+node v24.18.0
+openqasm3 1.0.2
+antlr4-python3-runtime 4.13.2
+qiskit 2.6.3
+qiskit-qasm3-import 0.6.0
+cirq-core 1.8.0
+qdk 1.35.0
+numpy 2.5.5
+seed 6, shots 256, state tolerance 1e-09 (no global phase removed), counts within 5 sigma
+programs emitted: 328, sha256 of all: 9d9985a46538d88c00b87a0143a7d1185ecfbeaee49ab4f0bad54ae545fc842a
+
+passed / cases
+language         check                                                     preset      0-2 gates       12 gates  code template
+OpenQASM 3       openqasm3 parser (syntax only)                               4/4          73/73            4/4            1/1
+OpenQASM 3       qiskit_qasm3_import + Statevector (state)                    4/4          73/73            4/4            1/1
+OpenQASM 3       qiskit_qasm3_import + StatevectorSampler (shots)             4/4          73/73            4/4            1/1
+OpenQASM 3       qdk.openqasm (shots)                                         4/4          73/73            4/4            1/1
+Qiskit (Python)  Statevector (state)                                          4/4          73/73            4/4            1/1
+Qiskit (Python)  StatevectorSampler (shots)                                   4/4          73/73            4/4            1/1
+Qiskit (Python)  qc.draw()                                                    4/4          73/73            4/4            1/1
+Qiskit (Python)  qasm3.dumps, then parse, loads, qdk run                      4/4          73/73            4/4            1/1
+Cirq (Python)    final_state_vector (state)                                   4/4          73/73            4/4            1/1
+Cirq (Python)    Simulator.run (shots)                                        4/4          73/73            4/4            1/1
+Cirq (Python)    print(circuit)                                               4/4          73/73            4/4            1/1
+Q#               qsharp.run of the emitted operation (shots)                  4/4          73/73            4/4            1/1
+Q#               derived: gate lines only + dump_machine (state)              4/4          73/73            4/4            1/1
+
+preset counts as each tool orders them (tools using qiskit print c1 c0; others q0 first)
+  Cirq                 Bell pair      {'00': 122, '11': 134}
+  Cirq                 CNOT before H  {'00': 122, '10': 134}
+  Cirq                 X on q0        {'10': 256}
+  Cirq                 X on q1        {'01': 256}
+  OpenQASM via qdk     Bell pair      {'00': 135, '11': 121}
+  OpenQASM via qdk     CNOT before H  {'00': 135, '10': 121}
+  OpenQASM via qdk     X on q0        {'10': 256}
+  OpenQASM via qdk     X on q1        {'01': 256}
+  OpenQASM via qiskit  Bell pair      {'00': 122, '11': 134}
+  OpenQASM via qiskit  CNOT before H  {'00': 122, '01': 134}
+  OpenQASM via qiskit  X on q0        {'01': 256}
+  OpenQASM via qiskit  X on q1        {'10': 256}
+  Q#                   Bell pair      {'00': 133, '11': 123}
+  Q#                   CNOT before H  {'00': 133, '10': 123}
+  Q#                   X on q0        {'10': 256}
+  Q#                   X on q1        {'01': 256}
+  Qiskit               Bell pair      {'00': 122, '11': 134}
+  Qiskit               CNOT before H  {'00': 122, '01': 134}
+  Qiskit               X on q0        {'01': 256}
+  Qiskit               X on q1        {'10': 256}
+
+classical control (engineer text)
+  no gate  parser ok, qdk results (q0 first) {'00': 256}, qiskit importer rejects 'bit == int'
+  X on q0  parser ok, qdk results (q0 first) {'11': 256}, qiskit importer rejects 'bit == int'
+  H on q0  parser ok, qdk results (q0 first) {'00': 135, '11': 121}, qiskit importer rejects 'bit == int'
+
+failures: 0
+RESULT: PASS

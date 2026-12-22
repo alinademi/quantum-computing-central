@@ -695,3 +695,5 @@ Stops: decomposition, two-qubit-synthesis, qubit-routing, stabilizer-states, got
 - `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 98 passed, 0 failed. No em dashes in the 10 lessons.
 - After the fix: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows the new sentence.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+2026-12-22 pointer: circuit-languages external SDK execution is now recorded in [batch-07-sdk-6-2026-12-22.md](batch-07-sdk-6-2026-12-22.md) (#6).

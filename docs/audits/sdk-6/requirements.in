@@ -1,0 +1,5 @@
+openqasm3[parser]==1.0.2
+qiskit==2.6.3
+qiskit-qasm3-import==0.6.0
+cirq-core==1.8.0
+qdk==1.35.0

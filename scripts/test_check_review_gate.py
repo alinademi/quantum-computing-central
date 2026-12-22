@@ -1,6 +1,7 @@
 """Synthetic closure events; no live issue or network mutations."""
 import copy
 import unittest
+from urllib.parse import parse_qsl
 
 from check_review_gate import GateRejected, check_completed, enforce
 
@@ -44,6 +45,7 @@ class FakeAPI:
         self.current = copy.deepcopy(EVENT["issue"])
         self.default_head = MERGE
         self.mutations = []
+        self.totals = {}  # page -> total_commits GitHub claims; default the true count
         self.fail = False
         self.fail_current = False
         self.fail_mutation = False
@@ -63,7 +65,12 @@ class FakeAPI:
         if "/compare/" in path:
             if path.endswith(f"{OTHER}...{SHA}"):
                 return {"status": "ahead", "merge_base_commit": {"sha": OTHER}}
-            return self.compare
+            # Like GitHub: oldest first, at most 250 commits unless paged.
+            params = dict(parse_qsl(path.partition("?")[2]))
+            size, page = int(params.get("per_page", 250)), int(params.get("page", 1))
+            commits = self.compare.get("commits", [])
+            return {**self.compare, "total_commits": self.totals.get(page, len(commits)),
+                    "commits": commits[(page - 1) * size:page * size]}
         raise AssertionError(path)
 
     def pages(self, path):
@@ -153,6 +160,43 @@ class ReviewGateTests(unittest.TestCase):
                 self.api.refs = refs
                 with self.assertRaisesRegex(GateRejected, "No issue branch points to the reviewed SHA"):
                     check_completed(self.event, self.api)
+
+    def bury_closing_merge(self, later):
+        """Put later main commits on top of the closing merge."""
+        parent = MERGE
+        for number in range(later):
+            sha = f"{number + 1:040x}"
+            self.api.compare["commits"].append({
+                "sha": sha, "parents": [{"sha": parent}],
+                "commit": {"tree": {"sha": OTHER}, "message": "later work"}})
+            parent = sha
+        self.api.default_head = parent
+
+    def reject_as_incomplete(self):
+        with self.assertRaisesRegex(GateRejected, "could not be read completely"):
+            check_completed(self.event, self.api)
+
+    def test_closing_merge_beyond_the_first_page_is_found(self):
+        self.bury_closing_merge(700)
+        self.assertEqual(check_completed(self.event, self.api), SHA)
+
+    def test_page_empty_before_the_total_is_rejected(self):
+        self.api.totals = {1: 5, 2: 5}
+        self.reject_as_incomplete()
+
+    def test_page_repeating_known_commits_is_rejected(self):
+        self.bury_closing_merge(150)
+        self.api.compare["commits"][100:] = self.api.compare["commits"][:51]
+        self.reject_as_incomplete()
+
+    def test_totals_disagreeing_between_pages_are_rejected(self):
+        self.bury_closing_merge(150)
+        self.api.totals = {2: 152}
+        self.reject_as_incomplete()
+
+    def test_more_commits_than_the_total_is_rejected(self):
+        self.api.totals = {1: 0}
+        self.reject_as_incomplete()
 
     def test_candidate_not_integrated(self):
         for status in ("behind", "diverged", "identical"):

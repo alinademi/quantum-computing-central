@@ -78,7 +78,8 @@ def check_completed(event, api):
 
     default = quote(event["repository"]["default_branch"], safe="")
     head = api.get(f"repos/{repo}/git/ref/heads/{default}")["object"]["sha"]
-    comparison = api.get(f"repos/{repo}/compare/{candidate}...{head}")
+    compare = f"repos/{repo}/compare/{candidate}...{head}?per_page=100&page="
+    comparison = api.get(compare + "1")
     if (comparison["status"] != "ahead"
             or comparison["merge_base_commit"]["sha"] != candidate):
         raise GateRejected("The reviewed SHA must be integrated into the default branch.")
@@ -87,6 +88,19 @@ def check_completed(event, api):
     # use the candidate as second parent and have exactly its reviewed tree.
     closure = re.compile(rf"\bCloses\s+#{number}\b", re.IGNORECASE)
     commits = {commit["sha"]: commit for commit in comparison["commits"]}
+    # GitHub cuts an unpaged comparison at 250 commits, so read every page.
+    total, page = comparison["total_commits"], 1
+    incomplete = "The comparison with the default branch could not be read completely."
+    while len(commits) < total:
+        page += 1
+        rows = api.get(compare + str(page))
+        known = len(commits)
+        commits.update((commit["sha"], commit) for commit in rows["commits"])
+        # A page that adds nothing would otherwise be asked for forever.
+        if rows["total_commits"] != total or len(commits) == known:
+            raise GateRejected(incomplete)
+    if len(commits) != total:
+        raise GateRejected(incomplete)
     # Only first-parent history is main. A merge hidden inside a side branch
     # could have the right tree while the actual main merge had other changes.
     while head in commits:

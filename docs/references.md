@@ -2185,7 +2185,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | magic-states | gottesman-2009-intro | Section 4.5, Gate teleportation and universal fault-tolerant quantum computation | https://arxiv.org/pdf/0904.2557v1#page=30 |
 | magic-states | bravyi-2005-magic | Full paper: magic state distillation | https://arxiv.org/abs/quant-ph/0403025 |
 | color-codes | watrous-2025-understanding | Other code families: Color codes | https://arxiv.org/pdf/2507.11536v1#page=466 |
-| color-codes | eczoo | 2D color code: Description | https://errorcorrectionzoo.org/c/color#description |
+| color-codes | eczoo | Color code: Description | https://errorcorrectionzoo.org/c/color#description |
 | color-codes | bombin-2006-color | Full paper: color codes | https://arxiv.org/abs/quant-ph/0605138 |
 | qldpc | panteleev-2022-good | Full paper: asymptotically good qLDPC codes | https://arxiv.org/abs/2111.03654 |
 | qldpc | breuckmann-2021-ldpc | Full paper: qLDPC review | https://arxiv.org/abs/2103.06309 |

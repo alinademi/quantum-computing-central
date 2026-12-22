@@ -1,42 +1,89 @@
 ---
-// Search, view switch, region chips and line filter for The Map. Without JavaScript every stop still shows.
+// Search, view switch, region chips, line filter, planned switch and Clear filters for The Map. Without JavaScript every stop still shows.
 import { regions, lines, stops } from '../../lib/curriculum.ts';
 ---
 <div class="finder">
-  <div class="search" hidden><label class="label" for="q">Search stops</label><input id="q" type="search" placeholder="Try: Grover, entanglement, crypto" autocomplete="off" /></div>
+  <div class="search" hidden><label class="label" for="q">Search lessons</label><input id="q" type="search" placeholder="Try: Grover, entanglement, crypto" autocomplete="off" /></div>
   <fieldset class="view"><legend class="label">View</legend><div>
-    <label><input type="radio" name="view" value="region" checked />By region</label>
-    <label><input type="radio" name="view" value="line" />By line</label>
+    <label><input type="radio" name="view" value="region" checked />By topic</label>
+    <label><input type="radio" name="view" value="line" />By path</label>
   </div></fieldset>
-  <div class="chips" role="group" aria-label="Show one region">
+  <div class="chips" role="group" aria-label="Show one topic">
     {regions.map((r) => <button type="button" data-region={r.id} aria-pressed="false" style={`--c: var(--r-${r.id})`}>{r.name}</button>)}
   </div>
-  <label class="line-pick" for="line-pick">Only stops on <select id="line-pick"><option value="-1">any line</option>{lines.map((l, i) => <option value={i}>{l.name}</option>)}</select></label>
-  <p class="hint" id="found" aria-live="polite">{stops.size} stops</p>
+  <label class="line-pick" for="line-pick">Only lessons on <select id="line-pick"><option value="-1">any path</option>{lines.map((l, i) => <option value={i}>{l.name}</option>)}</select></label>
+  <label class="planned" hidden><input type="checkbox" id="show-planned" />Show planned lessons</label>
+  <button type="button" class="btn btn-sm btn-line clear" id="clear-filters" data-clear hidden>Clear filters</button>
+  <p class="hint" id="found" aria-live="polite">{stops.size} lessons</p>
 </div>
 
 <script>
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
   const $$ = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
   const q = $<HTMLInputElement>('#q'), found = $('#found'), empty = $<HTMLElement>('.empty'), pick = $<HTMLSelectElement>('#line-pick');
+  const planned = $<HTMLInputElement>('#show-planned'), clear = $<HTMLElement>('#clear-filters'), emptyPlanned = $<HTMLElement>('[data-show-planned]');
+  const byLine = $<HTMLInputElement>('[name="view"][value="line"]'), byRegion = $<HTMLInputElement>('[name="view"][value="region"]');
   const chips = $$('.chips [data-region]'), tiles = $$('.tile'), regs = $$('.by-region .region'), items = $$('.track li'), tracks = $$('.track');
   let region: string | null = null;
   $<HTMLElement>('.search').hidden = false;
+  $<HTMLElement>('.planned').hidden = false;
+  // Planned stops (data-open="false") only count while the switch is on.
   function run() {
-    const t = q.value.trim().toLowerCase(), line = pick.value;
-    let shown = 0;
+    const t = q.value.trim().toLowerCase(), line = pick.value, withPlanned = planned.checked;
+    let shown = 0, pool = 0;
     for (const el of tiles) {
-      const ok = (!t || el.dataset.q!.includes(t)) && (line === '-1' || el.dataset.lines!.split(' ').includes(line)) && (!region || el.closest<HTMLElement>('.region')!.dataset.region === region);
-      el.classList.toggle('off', !ok); shown += Number(ok);
+      const inPool = withPlanned || el.dataset.open !== 'false';
+      const ok = inPool && (!t || el.dataset.q!.includes(t)) && (line === '-1' || el.dataset.lines!.split(' ').includes(line)) && (!region || el.closest<HTMLElement>('.region')!.dataset.region === region);
+      el.classList.toggle('off', !ok); shown += Number(ok); pool += Number(inPool);
     }
-    regs.forEach((r) => r.classList.toggle('off', !r.querySelector('.tile:not(.off)')));
-    items.forEach((el) => el.classList.toggle('off', !!t && !el.dataset.q!.includes(t)));
-    tracks.forEach((tr) => tr.classList.toggle('off', (line !== '-1' && tr.dataset.line !== line) || !tr.querySelector('li:not(.off)')));
-    found.textContent = `${shown} of ${tiles.length} stops`;
+    regs.forEach((r) => { const n = r.querySelectorAll('.tile:not(.off)').length; r.classList.toggle('off', !n); r.querySelector('.count')!.textContent = String(n); });
+    items.forEach((el) => el.classList.toggle('off', (!withPlanned && el.dataset.open === 'false') || (!!t && !el.dataset.q!.includes(t))));
+    tracks.forEach((tr) => {
+      const n = tr.querySelectorAll('li:not(.off)').length;
+      tr.classList.toggle('off', (line !== '-1' && tr.dataset.line !== line) || !n);
+      tr.querySelector('.count')!.textContent = `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
+    });
+    const outOf = `of ${pool} ${withPlanned ? 'lessons' : 'open lessons'}`;
+    if (byLine.checked) {
+      const visible = items.filter(el => !el.classList.contains('off') && !el.closest<HTMLElement>('.track')!.classList.contains('off'));
+      shown = new Set(visible.map(el => el.dataset.stop)).size;
+      found.textContent = `${shown} ${outOf} (${visible.length} path entries)`;
+    } else {
+      found.textContent = `${shown} ${outOf}`;
+    }
     empty.hidden = shown > 0;
+    emptyPlanned.hidden = withPlanned;
+    clear.hidden = !(t || region || line !== '-1');
+  }
+  function clearFilters() {
+    q.value = ''; pick.value = '-1'; region = null;
+    chips.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    run();
+  }
+  // Show one line the way the New here block asks: By line view, filtered to that line (name as in the Lines table).
+  function showLine(name: string | null) {
+    const o = [...pick.options].find((x) => x.text === name);
+    if (!o) return false;
+    pick.value = o.value; byLine.checked = true;
+    run();
+    return true;
+  }
+  // A link to a tile (/map/#id) must end with that tile on screen: planned switch on, By region, no filter hiding it.
+  function showTile() {
+    const tile = tiles.find((el) => el.id === location.hash.slice(1));
+    if (!tile) return;
+    byRegion.checked = true;
+    if (tile.dataset.open === 'false') planned.checked = true;
+    run();
+    if (tile.classList.contains('off')) clearFilters();
+    tile.tabIndex = -1;
+    tile.focus({ preventScroll: true });
+    tile.scrollIntoView();
   }
   q.addEventListener('input', run);
+  $$<HTMLInputElement>('[name="view"]').forEach(el => el.addEventListener('change', run));
   pick.addEventListener('change', run);
+  planned.addEventListener('change', run);
   chips.forEach((c) => c.addEventListener('click', () => {
     const on = c.getAttribute('aria-pressed') !== 'true';
     chips.forEach((x) => x.setAttribute('aria-pressed', 'false'));
@@ -44,27 +91,51 @@ import { regions, lines, stops } from '../../lib/curriculum.ts';
     region = on ? c.dataset.region! : null;
     run();
   }));
+  // detail 0 is a keyboard click: only then move focus, so a phone keeps its keyboard closed.
+  $$('[data-clear]').forEach((b) => b.addEventListener('click', (e) => { clearFilters(); if (e.detail === 0) q.focus(); }));
+  emptyPlanned.addEventListener('click', () => { planned.checked = true; run(); planned.focus(); });
+  $$('[data-show-line]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!showLine(a.dataset.showLine!)) return;
+    const h = $<HTMLElement>(`#line-${pick.value}`);
+    h.tabIndex = -1;
+    h.focus();
+  }));
+  run();
+  showLine(new URLSearchParams(location.search).get('line'));
+  showTile();
+  addEventListener('hashchange', showTile);
 </script>
 
 <style>
-  .finder { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-top: var(--s5); padding: var(--s4); border: 1px solid var(--rule); border-radius: var(--r); background: var(--plate) }
-  .search { display: grid; gap: var(--s2); flex-basis: 100% }
-  .search input { width: 100%; min-height: 3.25rem; padding: 0 1rem; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.125rem var(--sans) }
+  .finder { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-top: var(--s5); padding: min(var(--s4), 7.5vw); border: 1px solid var(--rule); border-radius: var(--r); background: var(--plate) }
+  .search { min-width: 0; display: grid; gap: var(--s2); flex-basis: 100% }
+  .search input { min-width: 0; width: 100%; min-height: 3.25rem; padding: 0 1rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.125rem var(--sans) }
   .search input:focus { border-color: var(--ink); outline: 3px solid var(--signal); outline-offset: 2px }
   .view { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) }
   .view legend { float: left; margin-right: var(--s2); padding: 0 }
-  .view div { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: calc(var(--r) + 4px); background: var(--paper); border: 1px solid var(--rule) }
-  .view label { position: relative; display: grid; place-items: center; min-height: 2.5rem; padding: 0 1rem; white-space: nowrap; border-radius: var(--r); font-weight: 600; cursor: pointer }
+  .view div { display: flex; flex-wrap: wrap; max-width: 100%; gap: 4px; padding: 4px; border-radius: calc(var(--r) + 4px); background: var(--paper); border: 1px solid var(--ink-2) }
+  .view label { flex: 1 1 auto; min-width: 0; max-width: 100%; text-align: center; position: relative; display: grid; place-items: center; min-height: 2.5rem; padding: .25rem min(1rem, 5vw); white-space: normal; border-radius: var(--r); font-weight: 600; cursor: pointer }
   .view input { position: absolute; opacity: 0; width: 1px; height: 1px }
   .view label:has(:checked) { background: var(--ink); color: var(--paper) }
   .view label:has(:focus-visible) { outline: 3px solid var(--signal); outline-offset: 2px }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--s2); flex-basis: 100% }
-  .chips button { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: 0 .85rem; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 .875rem var(--sans); cursor: pointer }
+  /* Phones: one row that scrolls sideways. The focus ring sits inside the chip, so the scroll box never clips it. */
+  .chips { display: flex; flex-wrap: nowrap; gap: var(--s2); flex-basis: 100%; min-width: 0; max-width: 100%; overflow-x: auto; padding-bottom: var(--s1); scrollbar-width: thin }
+  .chips button { flex: none; white-space: nowrap; min-width: 0; max-width: 100%; text-align: start; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: 0 .85rem; border: 1.5px solid var(--ink-2); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 .875rem var(--sans); cursor: pointer }
   .chips button::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: var(--c) }
+  .chips button:focus-visible { outline-offset: -4px }
   .chips button:hover { border-color: var(--ink) }
   .chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
-  .line-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-weight: 600 }
-  .line-pick select { min-height: 2.5rem; padding: 0 .75rem; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 .9375rem var(--sans) }
+  .line-pick { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-weight: 600 }
+  .line-pick select { min-width: 0; max-width: 100%; min-height: 2.5rem; padding: 0 .75rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 .9375rem var(--sans) }
+  .planned { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.5rem; font-weight: 600; cursor: pointer }
+  .planned input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--ink) }
+  .planned[hidden], .clear[hidden] { display: none }
   .hint { margin-left: auto; color: var(--ink-2); font-size: .875rem }
   :global(main:has([name="view"][value="line"]:checked)) .chips { display: none }
+  @media (min-width: 40rem) {
+    .chips { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0 }
+    .chips button { flex: 0 1 auto; white-space: normal }
+    .chips button:focus-visible { outline-offset: 3px }
+  }
 </style>

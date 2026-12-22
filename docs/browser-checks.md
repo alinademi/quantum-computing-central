@@ -28,8 +28,8 @@ The 36 tests exercise each of these nine pages at 320, 390, 768 and 1280 CSS pix
 | Route | Interaction |
 |---|---|
 | Home | Tab to the skip link and activate it |
-| Map | Search with no results, then locate Hadamard |
-| Words, blog index and blog entry | Load built pages |
+| Map | Search with no results, then locate Hadamard. Also (#580): built stops only until "Show planned stops" is on; the New here block and its First steps line link; Clear filters (also in the empty state) leaves the planned switch alone; region counts equal visible cards; `/map/#<planned-id>` shows and focuses that tile, on load and on hash change; Learn more links name the outside host; under 640px the region chips are one row that scrolls sideways |
+| Glossary (`/words/`), blog index and blog entry | Load built pages; on the Glossary also the menu link, search ("dens" gives two terms and a count, a miss says "No term matches.", accents ignored), keyboard Clear, and the seven merged duplicates showing once (#581) |
 | Binary | Valid XOR, invalid-input stale result removal, reset |
 | CNOT | Keyboard Next/Back, concurrence 0 → 1 → 0 and back |
 | Hadamard | Independent wrong and right Guess, answer reveal, keyboard slider and preset, deterministic reduced-motion batch result |
@@ -39,7 +39,7 @@ Every route checks the HTTP result, landmarks, real browser console/page errors 
 
 Axe runs on the **whole document**, with WCAG 2 A/AA, 2.1 A/AA and 2.2 AA rule tags (84 total scans: 20 site and 64 lesson-state scans). It fails on any violation and logs the IDs of rules that need manual review. All contexts request reduced motion, and Hadamard checks the actual immediate lab result and disabled CSS transition. The assertions use independently known outcomes (XOR and the CNOT/H identities), not the component's answer data attribute.
 
-Limits: this is a representative Chromium regression gate, not full coverage of all lessons, controls, screen sizes, browsers, visual states or WCAG 2.2 AA criteria. An axe incomplete/manual review result is not evidence of conformance. Native assistive-technology and manual accessibility work remains separate under #8 and #10–#19.
+Limits: this is a representative Chromium regression gate, not full coverage of all lessons, controls, screen sizes, browsers, visual states or WCAG 2.2 AA criteria. An axe incomplete/manual review result is not evidence of conformance. Native assistive-technology and manual accessibility work remains separate under #587.
 
 ## Dependency choice
 

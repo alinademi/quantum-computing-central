@@ -1,5 +1,5 @@
 ---
-// Three ways in: The Map (with the first line as a track), Words, and the newest blog post.
+// Three ways in: The Map (with the first line as a track), the Glossary, and the newest blog post.
 import { getCollection } from 'astro:content';
 import SectionHead from './SectionHead.astro';
 import { stops, regions, lines, stop as get, isOpen } from '../../lib/curriculum.ts';
@@ -9,21 +9,21 @@ const day = (d: Date) => d.toLocaleDateString('en', { month: 'short', day: 'nume
 ---
 <section class="section" aria-labelledby="doors-title">
   <div class="wrap">
-    <SectionHead id="doors-title" title="Start anywhere">Fly through The Map, look up a word, or read the blog. Every page links to the others.</SectionHead>
+    <SectionHead id="doors-title" title="Start anywhere">Browse all lessons, look up a word, or read the blog. Every page links to the others.</SectionHead>
     <div class="doors">
       <article class="door door-map">
         <ol class="mini-track" aria-hidden="true">{first.map((s) => <li class:list={{ open: isOpen(s.id) }} style={`--c: var(--r-${s.region})`}>{s.name}</li>)}</ol>
         <div>
-          <p class="label">{stops.size} stops · {regions.length} regions · {lines.length} lines</p>
-          <h3><a href="/map/">The Map</a></h3>
-          <p>Explore the quantum computing curriculum. Regions group topics; lines show suggested learning paths.</p>
+          <p class="label">{stops.size} lessons · {regions.length} topics · {lines.length} paths</p>
+          <h3><a href="/map/">All lessons</a></h3>
+          <p>Explore the quantum computing curriculum. Topics group the lessons; paths show the order to learn them.</p>
         </div>
       </article>
       <article class="door">
         <div class="mini-tiles" aria-hidden="true"><span>Am</span><span>Bs</span><span>En</span><span>Gr</span><span>H</span><span>Qb</span></div>
         <div>
           <p class="label">A to Z</p>
-          <h3><a href="/words/">Words</a></h3>
+          <h3><a href="/words/">Glossary</a></h3>
           <p>A glossary of curriculum terms, linked to the relevant lessons.</p>
         </div>
       </article>
@@ -44,21 +44,22 @@ const day = (d: Date) => d.toLocaleDateString('en', { month: 'short', day: 'nume
 <style>
   .section { padding-block: var(--s7) 0 }
   .doors { display: grid; gap: var(--s4) }
-  .door { position: relative; display: grid; gap: var(--s3); align-content: start; padding: var(--s4); border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); transition: border-color .2s, transform .2s }
+  .door { min-width: 0; position: relative; display: grid; gap: var(--s3); align-content: start; padding: min(var(--s4), 7.5vw); border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); transition: border-color .2s, transform .2s }
   .door:hover { border-color: var(--ink); transform: translateY(-2px) }
   h3 { font-size: 1.75rem }
   h3 a { text-decoration: none }
   h3 a::after { content: ""; position: absolute; inset: 0 }
   .door p:not(.label) { color: var(--ink-2) }
   .mini-track { position: relative; display: grid; gap: .55rem; padding: var(--s3) var(--s3) var(--s3) 2.4rem; border-radius: calc(var(--r) - 4px); background: var(--plate); font-size: .9375rem; font-weight: 600 }
-  .mini-track::before { content: ""; position: absolute; left: 1.05rem; top: 1.4rem; bottom: 1.4rem; width: 6px; background: radial-gradient(circle, var(--ink-2) 2.2px, transparent 2.6px) 50% 0 / 6px 9px repeat-y }
   .mini-track li { position: relative; color: var(--ink-2) }
-  .mini-track li::before { content: ""; position: absolute; left: -1.6rem; top: .2rem; width: .9rem; height: .9rem; border: 2.5px solid var(--c); border-radius: 50%; background: var(--plate) }
+  .mini-track li::after { content: ""; position: absolute; left: calc(-1.35rem - .5px); top: .75rem; height: calc(100% + .55rem); width: 1px; background: var(--ink-2) }
+  .mini-track li:last-child::after { content: none }
+  .mini-track li::before { content: ""; position: absolute; z-index: 1; left: -1.725rem; top: .375rem; width: .75rem; height: .75rem; border: 2px solid var(--c); border-radius: 50%; background: var(--plate); box-shadow: 0 0 0 3px var(--plate) }
   .mini-track li.open { color: var(--ink) }
-  .mini-track li.open::before { background: var(--signal); border-color: var(--signal) }
-  .mini-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule) }
-  .mini-tiles span { display: grid; place-items: center; height: 72px; background: var(--paper); font: 900 1.9rem/1 var(--dots) }
-  .door-blog time { display: grid; place-items: center; height: 145px; border-radius: calc(var(--r) - 4px); background: var(--plate); font-size: 2rem }
+  .mini-track li.open::before { background: var(--bead); border: 1px solid var(--bead-rim) } /* a built stop: a gold bead, like the logo's */
+  .mini-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule) }
+  .mini-tiles span { display: grid; place-items: center; min-height: 72px; background: var(--paper); font: 900 1.9rem/1 var(--dots) }
+  .door-blog time { display: grid; place-items: center; min-height: 145px; border-radius: calc(var(--r) - 4px); background: var(--plate); font-size: 2rem }
   @media (min-width: 40rem) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)) } .door-map { grid-column: 1 / -1 } }
   @media (min-width: 64rem) { .doors { grid-template-columns: 2fr 1fr 1fr } .door-map { grid-column: auto } }
 </style>

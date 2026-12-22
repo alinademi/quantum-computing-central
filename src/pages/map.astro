@@ -4,17 +4,31 @@ import Layout from '../layouts/Layout.astro';
 import Finder from '../components/map/Finder.astro';
 import Tile from '../components/map/Tile.astro';
 import Track from '../components/map/Track.astro';
-import { regions, stops, lines } from '../lib/curriculum.ts';
+import { regions, stops, lines, stop, href, isOpen } from '../lib/curriculum.ts';
 const all = [...stops.values()];
-const description = `Everything in quantum computing in one place: ${stops.size} stops in ${regions.length} regions, with lines that show the order to learn them.`;
+const built = all.filter((s) => isOpen(s.id)).length;
+// The start block reads the First steps line, so the first stop is never written here by hand.
+const start = lines.find((l) => l.name === 'First steps');
+const first = start && stop(start.stops[0]), last = start && stop(start.stops[start.stops.length - 1]);
+const description = `Everything in quantum computing in one place: ${stops.size} lessons (${built} built) in ${regions.length} topics, with paths that show the order to learn them.`;
 ---
-<Layout title="The Map" description={description}>
+<Layout title="All lessons" description={description}>
   <div class="wrap">
     <header class="page-head">
-      <p class="label">The Map</p>
+      <p class="label">All lessons</p>
       <h1>Everything in quantum computing, in one place.</h1>
-      <p class="answer">{stops.size} stops in {regions.length} regions, joined by {lines.length} lines. Regions say what a topic is. Lines show the order to learn it.</p>
+      <p class="answer">{stops.size} lessons ({built} built) in {regions.length} topics, joined by {lines.length} paths. Topics group lessons by subject. Paths show the order to learn them.</p>
     </header>
+    {start && first && last && (
+      <section class="start" aria-labelledby="new-here">
+        <h2 id="new-here">New here?</h2>
+        <p>Start with the {start.name} path: {start.stops.length} lessons in order, from {first.name} to {last.name}.</p>
+        <div class="start-links">
+          <a class="btn" href={href(first.id)}>Start with {first.name}</a>
+          <a class="show-line" href={`/map/?${new URLSearchParams({ line: start.name })}`} data-show-line={start.name}>See the whole path</a>
+        </div>
+      </section>
+    )}
     <Finder />
     <div class="by-region">
       {regions.map((r) => {
@@ -28,7 +42,14 @@ const description = `Everything in quantum computing in one place: ${stops.size}
       })}
     </div>
     <div class="by-line">{lines.map((_, i) => <Track index={i} />)}</div>
-    <p class="empty" hidden>No stop matches. Looking for a term? Try <a href="/words/">Words</a>.</p>
+    <div class="empty" hidden>
+      <p>No lesson matches.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn btn-sm" data-clear>Clear filters</button>
+        <button type="button" class="btn btn-sm btn-line" data-show-planned>Show planned lessons</button>
+      </div>
+      <p>Looking for a term? Try the <a href="/words/">Glossary</a>.</p>
+    </div>
   </div>
 </Layout>
 
@@ -36,6 +57,11 @@ const description = `Everything in quantum computing in one place: ${stops.size}
   .page-head { display: grid; gap: var(--s3); padding-top: var(--s5) }
   h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem) }
   .answer { max-width: 40rem; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  .start { display: grid; gap: var(--s3); justify-items: start; margin-top: var(--s5); padding: min(var(--s4), 7.5vw); border: 1px solid var(--rule); border-left: 6px solid var(--signal); border-radius: var(--r); background: var(--plate) }
+  .start h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem) }
+  .start p { max-width: 40rem; font-size: 1.125rem }
+  .start-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4) }
+  .show-line { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600 }
   .by-region, .by-line { gap: var(--s6); margin-top: var(--s6); padding-bottom: var(--s6) }
   .by-region { display: grid }
   .by-line { display: none }
@@ -43,9 +69,12 @@ const description = `Everything in quantum computing in one place: ${stops.size}
   :global(main:has([name="view"][value="line"]:checked)) .by-region { display: none }
   .region > h3 { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s4); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem) }
   .region > h3::before { content: ""; align-self: center; width: .9rem; height: .9rem; border-radius: 50%; background: var(--c) }
-  .count { font: 500 .8125rem var(--mono); letter-spacing: .04em; color: var(--ink-2) }
+  .count { font: 500 .8125rem var(--mono); letter-spacing: .04em; color: var(--ink-2); overflow-wrap: normal }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule) }
   .empty { margin-top: var(--s5); font-size: 1.125rem }
+  .empty > * + * { margin-top: var(--s3) }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3) }
+  .empty-actions button[hidden] { display: none }
   :global(.off) { display: none !important }
   @media (min-width: 64rem) { .by-line { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6) } }
 </style>

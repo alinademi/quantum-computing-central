@@ -1,5 +1,5 @@
 {
-  "name": "quantum-computing-era",
+  "name": "quantum-computing-central",
   "type": "module",
   "private": true,
   "scripts": {
@@ -8,7 +8,9 @@
     "preview": "astro preview",
     "test": "node --test 'src/**/*.test.ts'",
     "typecheck": "astro check",
-    "test:browser": "node --test scripts/browser.test.mjs"
+    "test:browser": "node --test scripts/browser.test.mjs",
+    "test:seo": "node --test scripts/seo.test.mjs",
+    "test:repro": "node --test scripts/repro.test.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -17,6 +19,9 @@
     "@fontsource/hanken-grotesk": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "astro": "^7.4.13",
+    "markmap-common": "0.18.9",
+    "markmap-lib": "0.18.13",
+    "markmap-view": "0.18.13",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
   },
@@ -26,5 +31,8 @@
     "axe-core": "4.14.1",
     "playwright": "1.65.2",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "katex": "0.19.1"
   }
 }

@@ -1,0 +1,39 @@
+# Weekly replay of every source and reader link against the live sites.
+# It runs apart from Check: it still fails on problems, and lists them in the run
+# summary, but an outside outage does not turn the Check run red.
+name: Weekly links
+
+on:
+  schedule:
+    - cron: '47 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci # The checker parses lesson MDX with the project's packages.
+      - name: Install PDF and OCR tools
+        run: sudo apt-get install -y poppler-utils tesseract-ocr
+      - name: Global mechanical reference link replay
+        run: |
+          set -o pipefail
+          status=0
+          python3 scripts/check-ref.py docs/references.md --links | tee "$RUNNER_TEMP/links.txt" || status=$?
+          {
+            echo "## Weekly link replay (checker exit $status)"
+            echo '```'
+            tail -c 900000 "$RUNNER_TEMP/links.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

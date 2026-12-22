@@ -1,0 +1,55 @@
+---
+// End of the lesson text (#578): one big Next button on the first line that goes on, smaller links for the other lines it is on,
+// and a note for each line this stop ends. A stop on no line shows nothing. Built from docs/curriculum.md.
+// On the beginner path (First steps, #590) it also says "Step N of 11 done." and folds the other lines away, so one choice stands out.
+import { stop as get, href, isOpen, type Stop } from '../../lib/curriculum.ts';
+import { beginnerStep, nextBlock } from '../../lib/line-steps.ts';
+interface Props { stop: Stop }
+const { stop } = Astro.props;
+const { main, also, done } = nextBlock(stop.id);
+const to = (id: string | null) => ({ name: get(id!).name, href: href(id!), planned: !isOpen(id!) });
+const finished = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(done.map((s) => s.name));
+const m = main && to(main.next);
+const first = beginnerStep(stop.id);
+---
+{(main || done.length > 0) && (
+  <section class="next-step" aria-labelledby="next-title">
+    <h2 id="next-title" class="visually-hidden">Next step</h2>
+    {main && m && (
+      <>
+        {first && <p class="win">Step {first.step} of {first.total} done.{!first.next && ' The beginner path is done.'}</p>}
+        {!first && <p class="pos">You are on step {main.step} of {main.total} on {main.name}.</p>}
+        <a class="btn next-btn" href={m.href}>Next on {main.name}: {m.name}{m.planned && ' (Planned)'} <span aria-hidden="true">→</span></a>
+      </>
+    )}
+    {also.length > 0 && (() => {
+      const list = (
+        <ul class="also">
+          {also.map((s) => {
+            const t = to(s.next);
+            return <li>Also on {s.name} <span class="step">(step {s.step} of {s.total})</span>: next <a href={t.href}>{t.name}{t.planned && ' (Planned)'}</a></li>;
+          })}
+        </ul>
+      );
+      return first ? <details class="fold"><summary>Other paths for this lesson</summary>{list}</details> : list;
+    })()}
+    {done.length > 0 && (
+      <p class="done">You finished the {finished} {done.length > 1 ? 'paths' : 'path'}. <a href="/map/">See all paths in All lessons</a></p>
+    )}
+  </section>
+)}
+
+<style>
+  .next-step { display: grid; gap: var(--s3); justify-items: start; margin-top: var(--s5) }
+  .next-btn { min-height: 3.5rem; padding-block: .6rem; font-size: 1.125rem }
+  .pos { font-size: .9375rem; color: var(--ink-2) }
+  .win { font-size: 1.125rem; font-weight: 600 }
+  .fold summary { padding-block: .6rem; font-size: .9375rem; color: var(--ink-2); cursor: pointer }
+  .fold summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px }
+  .fold .also { margin-top: var(--s2) }
+  .also { display: grid; gap: var(--s2); font-size: .9375rem; color: var(--ink-2) }
+  .also a, .done a { color: var(--ink); font-weight: 600 }
+  .step { white-space: nowrap }
+  .done { max-width: var(--read) }
+  .done a { display: inline-flex; align-items: center; min-height: 2.75rem }
+</style>

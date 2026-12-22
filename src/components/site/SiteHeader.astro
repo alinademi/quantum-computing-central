@@ -6,14 +6,93 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
 <header class="wrap bar">
   <Brand />
   <nav aria-label="Main">
-    {nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-    <a class="btn btn-sm" href="/learn/probabilistic-bits/">Start with probabilistic bits</a>
+    <div class="links">{nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
+    <a class="btn btn-sm" href="/learn/probabilistic-bits/" data-start>Start learning</a>
+    <!-- Narrow: the links wait in a native disclosure, so it opens and closes with no script. The script only adds Escape, outside taps and the rest. -->
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="panel">{nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
+    </details>
   </nav>
 </header>
 
+<script>
+  import { headerScroll } from '../../lib/header-scroll.ts';
+  // Below 64rem the header sticks, hides on a scroll down and shows on a scroll up (rules in header-scroll.ts, CSS below).
+  // It is never hidden from assistive tech: it only slides away, and shows again while focus is inside it.
+  const bar = document.querySelector<HTMLElement>('body > header');
+  if (bar) {
+    const wide = matchMedia('(min-width: 64rem)'), root = document.documentElement, menu = bar.querySelector<HTMLDetailsElement>('details')!;
+    let away = false, last = scrollY, queued = false;
+    const update = () => {
+      queued = false;
+      const h = Math.ceil(bar.getBoundingClientRect().height);
+      // shortcut: a header over 40% of the window (big text, a very short window) stops sticking, as it would leave no room to read; use a real measure if this bites.
+      const tall = h > innerHeight * 0.4;
+      root.style.setProperty('--bar-h', (tall ? 0 : h) + 'px'); // base.css keeps jumps and focus clear of it
+      bar.toggleAttribute('data-tall', tall);
+      if (wide.matches || tall || menu.open) { away = false; last = scrollY; } // an open menu keeps the bar in view
+      else ({ away, last } = headerScroll(away, last, scrollY, root.scrollHeight - innerHeight, h));
+      bar.toggleAttribute('data-away', away);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    wide.addEventListener('change', () => { menu.open = false; away = false; last = scrollY; update(); });
+    new ResizeObserver(queue).observe(bar); // the header wraps to more rows as the window narrows or the text grows
+    update();
+
+    // The menu is a plain disclosure, not a modal: no focus trap, no scroll lock, no overlay. These only close it, and never move focus except for Escape.
+    const button = menu.querySelector('summary')!, close = () => { menu.open = false; };
+    menu.addEventListener('toggle', queue);
+    menu.addEventListener('click', (e) => { if ((e.target as Element).closest('.panel a')) close(); }); // a tap on a link
+    menu.addEventListener('focusout', (e) => { if (e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) close(); }); // Tab leaves
+    addEventListener('pointerup', (e) => { if (!menu.contains(e.target as Node)) close(); }); // a tap or click outside; pointer events fire on any element in iOS Safari, click does not
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { close(); button.focus(); } });
+    addEventListener('pageshow', (e) => { if (e.persisted) close(); }); // Back must not bring a page back with its menu open
+  }
+
+  // Every [data-start] link (this header's and the home hero's) opens the Kid level when no level is stored (#590). The key is the level switch's own (DepthDial.astro).
+  // auxclick: a middle or right click may open the lesson in a new tab, and then click never fires.
+  const startKid = () => { try { if (localStorage.getItem('qce-depth') === null) localStorage.setItem('qce-depth', 'kid'); } catch {} };
+  document.querySelectorAll('[data-start]').forEach((a) => ['click', 'auxclick'].forEach((type) => a.addEventListener(type, startKid)));
+</script>
+
 <style>
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding-block: var(--s3) }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4) }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); padding-block: .375rem }
+  /* Phone and tablet: one row (logo, Start learning, Menu), stuck to the top (no script: it just stays). Without room it stays put like any block (data-tall).
+     The glass is its own layer behind the content, so the open Menu below can blur the page itself (a backdrop filter inside another one sees only that one). The bar stays square with its 1px bottom border. */
+  .bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--rule); transition: transform .2s ease-out }
+  .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--g-bar); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur) }
+  .bar[data-tall] { position: relative } /* still the anchor of the open menu */
+  .bar[data-away]:not(:focus-within) { transform: translateY(-100%) }
+  /* Focus brings it back at once: sliding in would leave the link off screen when the browser scrolls it into view, and the page would jump. */
+  .bar:focus-within { transition: none }
+  nav { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s1) var(--s2) }
+  .links { display: none }
   nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 500 }
   nav a:not(.btn):hover, nav [aria-current] { text-decoration: underline }
+
+  /* The Menu button. Its open or closed state comes from <details> itself (a screen reader says "collapsed" or "expanded"); the chevron shows it to everyone else. */
+  summary { display: inline-flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: 0 1rem; border: 1.5px solid var(--ink); border-radius: var(--r); font-size: .9375rem; font-weight: 600; cursor: pointer; list-style: none }
+  summary::-webkit-details-marker { display: none }
+  summary::after { content: ''; width: .45em; height: .45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.15em) rotate(45deg) }
+  details[open] > summary { background: var(--plate) }
+  details[open] > summary::after { transform: translateY(.1em) rotate(-135deg) }
+  /* The panel hangs under the bar and covers the page (nothing moves). A long one scrolls inside the window and keeps the wheel and the touch to itself. */
+  .panel { position: absolute; inset-inline: 0; top: 100%; z-index: 1; display: flex; flex-direction: column; max-height: calc(100dvh - var(--bar-h, 4rem)); overflow-y: auto; overscroll-behavior: contain; padding: var(--s2) var(--gut); background: var(--g-panel); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border-bottom: 1px solid var(--rule) }
+  .panel a[aria-current] { text-decoration: underline } /* marks the current page (the nav [aria-current] rule above loses to nav a:not(.btn)) */
+
+  /* Reduced transparency: both are opaque paper. */
+  @media (prefers-reduced-transparency: reduce) {
+    .bar::before, .panel { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none }
+  }
+
+  @media (min-width: 64rem) {
+    .bar, .bar[data-away]:not(:focus-within) { position: static; transform: none; border-bottom: 0; padding-block: var(--s3); gap: var(--s3) }
+    .bar::before { content: none }
+    nav { justify-content: flex-start; gap: var(--s1) var(--s4) }
+    .links { display: contents } /* the inline links join the row as before */
+    .menu { display: none }
+  }
 </style>

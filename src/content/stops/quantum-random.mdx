@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/quantum-random.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import QuantumCoins from '../../components/tools/QuantumCoins.astro';
 
 <Depth level="kid">
@@ -61,5 +62,9 @@ Here each outcome compares a browser cryptographic random number with the ideal 
 
 <Lab title="Compare two classical generators" intro="Generate bits in both rows, then generate again and see which row comes back bit for bit." model={["Classical demo", "Sampled from ideal model"]} notShown="Quantum hardware or entropy certification; both streams are classical software, with hidden versus exposed state.">
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "Generate 32 more bits". Each row gets 32 more dots.',
+    'Press "Generate again". Compare each row with what it showed before. Which row changed?',
+  ]} />
   <QuantumCoins />
 </Lab>

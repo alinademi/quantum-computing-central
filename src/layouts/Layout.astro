@@ -10,9 +10,16 @@ import '../styles/base.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 
-interface Props { title?: string; description: string; type?: 'website' | 'article' }
-const { title, description, type = 'website' } = Astro.props;
-const site = 'Quantum Computing Era';
+interface Props { title?: string; description: string; type?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; image?: { path: string; alt: string }; noindex?: boolean }
+const defaultImage = { path: '/og.png', alt: 'Quantum Computing Central: learn quantum computing one measurement at a time.' };
+const { title, description, type = 'website', jsonLd = [], image = defaultImage, noindex = false } = Astro.props;
+const site = 'Quantum Computing Central';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL('/', Astro.site).href;
+const imageUrl = new URL(image.path, Astro.site).href;
+// The logo is a square PNG: Google asks for at least 112x112 in a format Google Images supports.
+const organization = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${home}#organization`, name: site, url: home, logo: new URL('/logo.png', Astro.site).href };
+const blocks = [organization, ...jsonLd.map((d) => ({ '@context': 'https://schema.org', ...d }))];
 const full = title ? `${title} · ${site}` : site;
 ---
 <!doctype html>
@@ -22,11 +29,27 @@ const full = title ? `${title} · ${site}` : site;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{full}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
+    <link rel="canonical" href={canonical} />
+    <!-- Tab icon: the PNG for browsers without SVG icons, the SVG (sizes="any" so Chrome takes it over the PNG), and the 180px home-screen icon. -->
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b).replaceAll('<', '\\u003c')} />)}
     <slot name="head" />
   </head>
   <body>
@@ -34,5 +57,10 @@ const full = title ? `${title} · ${site}` : site;
     <SiteHeader />
     <main id="main"><slot /></main>
     <SiteFooter />
+    <script>
+      import { keyboardScroll } from '../lib/scroll-regions.ts';
+      // Inline math only: Depth.astro gives display equations their keyboard stop and label.
+      keyboardScroll('.katex:not(:has(> math[display="block"]))');
+    </script>
   </body>
 </html>

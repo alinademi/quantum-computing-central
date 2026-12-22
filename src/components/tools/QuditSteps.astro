@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // A qudit with d levels, started as 0, then a Fourier gate, a phase step and, if chosen, the inverse Fourier gate.
 // Each ring draws the amplitude for one result as its contributions head to tail; each dot is one copy measured
 // with the exact Born-rule odds from sims/qudits.ts.
 import { LEVELS, SHOTS, STEP, START, presets, kind, readout, valueText, circuitText } from '../../lib/sims/qudits.ts';
-const uid = 'qd-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('qd-', Astro.url.pathname);
 ---
 <qce-qudit-steps class="tool">
   <svg class="circuit" viewBox="0 0 300 56" role="img" aria-label={circuitText(START.deg, START.undo)}>
@@ -47,7 +48,7 @@ const uid = 'qd-' + Math.random().toString(36).slice(2, 8);
       The thick blue arrow with a big dot at its tip is the amplitude for that result. After the inverse Fourier gate it is the sum of d thin contributions, drawn head to tail.
       Each dot in the piles below is one fresh copy, measured once, with Born-rule odds |amplitude|². Under each pile: the result, then how many copies gave it.
       The dashed line marks the Born-rule prediction for {SHOTS} copies. Each copy keeps its own random draw, so a dot moves only when the odds change.
-      This tool makes only states with equal-size amplitudes and evenly stepped phases. A qudit can hold any d amplitudes whose |amplitude|² add to 1.
+      Before the inverse Fourier gate, this tool prepares only pure states with equal-size amplitudes and evenly stepped phases. A pure qudit state can have any d amplitudes whose |amplitude|² add to 1.
     </figcaption>
   </figure>
 

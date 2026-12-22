@@ -1,31 +1,46 @@
 /* Design tokens: every color, font, size and space on the site. Change them here only. */
 :root {
   --paper: #f2f2ef; --plate: #e7e8e3; --ink: #111316; --ink-2: #4b5058; --rule: #c6c8c1;
-  --signal: #2438f0; --on-signal: #ffffff; --hot: #b42f0c;
-  --physics: #2438f0; --gates: #c8360e; --algorithms: #0f7a55; --hardware: #9a630b; --crypto: #5c6672;
+  --signal: #1f4fe0; --on-signal: #ffffff; --hot: #b42f0c;
+  --physics: #1f4fe0; --gates: #c8360e; --algorithms: #0f7a55; --hardware: #6a4bd6; --crypto: #5c6672;
   --r-foundations: var(--physics); --r-circuits: var(--gates); --r-algorithms: var(--algorithms); --r-protocols: var(--hardware); --r-hardware: var(--teal); --r-industry: var(--crypto); --teal: #0b6e82;
   --r-math: #8b5a2b; --r-theory: #6b7a00; --r-information: #8b3a8b; --r-networks: #b0306a; --r-qec: #2f5d8a; --r-software: #4a5a9a;
   --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --dots: "Doto", var(--mono);
-  --max: 78rem; --read: 40rem; --gut: 1rem;
+  --max: 78rem; --read: 40rem; --gut: min(1rem, 5vw);
   --s1: .25rem; --s2: .5rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.5rem; --s6: 4rem; --s7: 6rem;
   --r: 10px;
+  /* Liquid gold, with stops taken from the logo. Only primary buttons (base.css) and built-stop beads (Doors, Track) use it. --on-gold text is 4.5:1 or more on every stop. No glow: a button has a thin edge and a faint shadow, a bead only its rim. */
+  --on-gold: #111316;
+  --metal: linear-gradient(180deg, #fff0b2 0%, #f8cf68 38%, #e8b04a 62%, #d9a03a 80%, #f0c562 100%);
+  --sheen: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.32) 50%, transparent 70%);
+  --btn-edge: 0 0 0 1px rgba(154,92,32,.65), inset 0 1px 0 rgba(255,251,225,.95), inset 0 -1px 0 rgba(110,66,12,.4);
+  --btn-drop: 0 1px 2px rgba(17,19,22,.25); --btn-drop-hover: 0 2px 4px rgba(17,19,22,.3);
+  --bead: radial-gradient(circle at 32% 26%, #fffff7 0, #fff4b0 11%, #e8b13c 36%, #a9701a 64%, #4b2804 92%); --bead-rim: #6b4208;
+  /* Glass: the sticky header and its open Menu below 64rem (SiteHeader.astro). Translucent paper, so it follows the theme. */
+  --g-bar: color-mix(in srgb, var(--paper) 72%, transparent); --g-panel: color-mix(in srgb, var(--paper) 86%, transparent); --g-blur: blur(14px) saturate(1.4);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0c0d0f; --plate: #060708; --ink: #ecede8; --ink-2: #a2a7ae; --rule: #2d3035;
-    --signal: #8291ff; --on-signal: #0c0d0f; --hot: #ff7a52;
-    --physics: #8291ff; --gates: #ff7a52; --algorithms: #3fcf97; --hardware: #e2a33c; --crypto: #9aa4b0; --teal: #45c3d8;
+    --signal: #6f9bff; --on-signal: #0c0d0f; --hot: #ff7a52;
+    --physics: #6f9bff; --gates: #ff7a52; --algorithms: #3fcf97; --hardware: #b39cff; --crypto: #9aa4b0; --teal: #45c3d8;
+    --on-gold: #0c0d0f; --bead-rim: #d29a29;
+    --btn-edge: 0 0 0 1px rgba(255,226,158,.35), inset 0 1px 0 rgba(255,251,225,.9), inset 0 -1px 0 rgba(110,66,12,.45);
+    --btn-drop: 0 1px 2px rgba(0,0,0,.6); --btn-drop-hover: 0 2px 4px rgba(0,0,0,.6);
     --r-math: #d9a066; --r-theory: #c5d24a; --r-information: #d38fd3; --r-networks: #ff7fb0; --r-qec: #8fb6e6; --r-software: #a3b0f0;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0c0d0f; --plate: #060708; --ink: #ecede8; --ink-2: #a2a7ae; --rule: #2d3035;
-  --signal: #8291ff; --on-signal: #0c0d0f; --hot: #ff7a52;
-  --physics: #8291ff; --gates: #ff7a52; --algorithms: #3fcf97; --hardware: #e2a33c; --crypto: #9aa4b0; --teal: #45c3d8;
+  --signal: #6f9bff; --on-signal: #0c0d0f; --hot: #ff7a52;
+  --physics: #6f9bff; --gates: #ff7a52; --algorithms: #3fcf97; --hardware: #b39cff; --crypto: #9aa4b0; --teal: #45c3d8;
+  --on-gold: #0c0d0f; --bead-rim: #d29a29;
+  --btn-edge: 0 0 0 1px rgba(255,226,158,.35), inset 0 1px 0 rgba(255,251,225,.9), inset 0 -1px 0 rgba(110,66,12,.45);
+  --btn-drop: 0 1px 2px rgba(0,0,0,.6); --btn-drop-hover: 0 2px 4px rgba(0,0,0,.6);
   --r-math: #d9a066; --r-theory: #c5d24a; --r-information: #d38fd3; --r-networks: #ff7fb0; --r-qec: #8fb6e6; --r-software: #a3b0f0;
   color-scheme: dark;
 }

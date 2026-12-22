@@ -1,28 +1,66 @@
 ---
-// The page kit every stop uses: head, myth trap, depth dial, the stop's own text and labs, where it sits, learn more.
+// The page kit every stop uses: a First steps line (beginner path stops only), head, depth dial, the stop's own text and labs, myth trap, next step, where it sits, learn more.
 import Layout from './Layout.astro';
 import StopHead from '../components/stop/StopHead.astro';
 import Myth from '../components/stop/Myth.astro';
 import DepthDial from '../components/stop/DepthDial.astro';
+import NextStep from '../components/stop/NextStep.astro';
 import WhereItSits from '../components/stop/WhereItSits.astro';
 import LearnMore from '../components/stop/LearnMore.astro';
 import Rail from '../components/stop/Rail.astro';
-import type { Stop } from '../lib/curriculum.ts';
+import Faq from '../components/site/Faq.astro';
+import { href, type Stop } from '../lib/curriculum.ts';
+import { beginnerStep } from '../lib/line-steps.ts';
+import { lessonFaq } from '../lib/faq.ts';
 
 interface Props { stop: Stop; description: string; answer: string; myth: { claim: string; truth: string } }
 const { stop, description, answer, myth } = Astro.props;
+const first = beginnerStep(stop.id);
+const faq = lessonFaq(stop.name, answer, myth);
+const home = new URL('/', Astro.site).href;
+const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
 ---
-<Layout title={stop.name} description={description} type="article">
+<Layout title={stop.name} description={description} type="article" jsonLd={[{
+  '@type': 'LearningResource',
+  name: stop.name,
+  description,
+  educationalLevel: stop.level,
+  url,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  publisher: { '@id': `${home}#organization` },
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+    { '@type': 'ListItem', position: 2, name: 'All lessons', item: new URL('/map/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: stop.name, item: url },
+  ],
+}, {
+  '@type': 'FAQPage',
+  mainEntity: faq.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+}]}>
   <div class="wrap">
+    {first && (
+      <p class="first-steps">
+        <span>First steps · Step {first.step} of {first.total}</span>
+        {first.step > 1 && <a href={href(first.start)}>Back to step 1</a>}
+      </p>
+    )}
     <StopHead stop={stop} answer={answer} />
     <div class="lesson">
       <article>
-        <Myth {...myth} />
         <DepthDial />
         <h2 id="what" class="visually-hidden">What it is</h2>
         <div class="body"><slot /></div>
+        <Myth {...myth} />
+        <NextStep stop={stop} />
         <WhereItSits stop={stop} />
         <LearnMore id={stop.id} />
+        <section class="questions" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions</h2>
+          <Faq items={faq} level={3} />
+        </section>
       </article>
       <Rail />
     </div>
@@ -30,8 +68,13 @@ const { stop, description, answer, myth } = Astro.props;
 </Layout>
 
 <style>
+  .first-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); padding-top: var(--s3); font-size: .9375rem; color: var(--ink-2) }
+  .first-steps span { font-weight: 600; color: var(--ink) }
+  .first-steps a { display: inline-flex; align-items: center; min-height: 2rem; color: var(--ink); font-weight: 600 }
   .lesson { padding-bottom: var(--s6) }
   article { min-width: 0 }
+  .questions { display: grid; gap: var(--s4); margin-top: var(--s6); max-width: var(--read) }
+  .questions h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); scroll-margin-top: var(--s4) }
   .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s5) }
   @media (min-width: 64rem) {
     .lesson { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: var(--s6); align-items: start }

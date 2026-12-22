@@ -84,4 +84,4 @@ export function verdict(guess: number, zeros: number): string {
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "After a 90° rotation from 0, what is the chance of 0?", choices: ["0%", "50%", "100%"], answer: Math.round(probZero(rotated(90))*100)===50 ? 1 : 0, why: "Equal squared amplitudes give half each."});
+export const guess = makeGuess({question: "After a 90° rotation from 0, what is the chance of 0?", choices: ["0%", "50%", "100%"], answer: Math.round(probZero(rotated(90))*100)===50 ? 1 : 0, why: 'With "Rotate the qubit" at 90°, where it starts, "Words" reads 50% chance of 0, 50% chance of 1. "Ket" shows two equal amplitudes, so their squares are equal and add to 1.'});

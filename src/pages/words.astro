@@ -1,22 +1,27 @@
 ---
-// Words, A to Z: most stop titles are words, plus the extra words listed in docs/curriculum.md.
+// Glossary, A to Z: most stop titles are terms, plus the extra words listed in docs/curriculum.md. The URL stays /words/.
+// Search needs JavaScript; without it every term shows.
 import Layout from '../layouts/Layout.astro';
-import { stops, extraWords, notWords, regionName, href, type Stop } from '../lib/curriculum.ts';
+import { stops, extraWords, notWords, regionName, href } from '../lib/curriculum.ts';
+import { glossaryEntries, fold } from '../lib/glossary.ts';
 
-// A stop title counts as a word unless it is industry or software, or reads like a sentence.
-const isWord = (s: Stop) => !notWords.includes(s.id) && !['industry', 'software'].includes(s.region) && !/[:?]| 101|^(How|Why|What|Where|Who) /.test(s.name);
-const entries: { name: string; stop?: Stop }[] = [
-  ...[...stops.values()].filter(isWord).map((s) => ({ name: s.name, stop: s })),
-  ...extraWords.map((w) => ({ name: w[0].toUpperCase() + w.slice(1) })),
-].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+const entries = glossaryEntries(stops.values(), extraWords, notWords);
 const groups = Map.groupBy(entries, (e) => e.name[0].toUpperCase());
 ---
-<Layout title="Words, A to Z" description={`${entries.length} quantum computing terms from A to Z, each linked to the stop that teaches it.`}>
+<Layout title="Glossary" description={`${entries.length} quantum computing terms from A to Z, each linked to the lesson that teaches it.`}>
   <div class="wrap">
     <header class="page-head">
       <p class="label">A to Z</p>
-      <h1>Words</h1>
-      <p class="answer">{entries.length} terms. Most stops on The Map are also words, and each word points to where it is taught.</p>
+      <h1>Glossary</h1>
+      <p class="answer">{entries.length} terms. Most lesson titles are also terms, and each term points to where it is taught.</p>
+      <div class="search" hidden>
+        <label class="label" for="gq">Search the glossary</label>
+        <div class="box">
+          <input id="gq" type="search" placeholder="Try: density, Bell, entropy" autocomplete="off" />
+          <button type="button" class="clear" hidden>Clear<span class="visually-hidden"> search</span></button>
+        </div>
+      </div>
+      <p class="hint" id="found" aria-live="polite"></p>
       <nav class="jump" aria-label="Letters">{[...groups.keys()].map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
     </header>
     <div class="letters">
@@ -25,8 +30,8 @@ const groups = Map.groupBy(entries, (e) => e.name[0].toUpperCase());
           <h2 id={`h-${letter}`} class="doto">{letter}</h2>
           <ul>
             {es.map((e) => e.stop
-              ? <li style={`--c: var(--r-${e.stop.region})`}><a href={href(e.stop.id)}>{e.name}</a><span class="label">{regionName(e.stop.region)}</span></li>
-              : <li class="plain">{e.name}<span class="label">Word page coming</span></li>)}
+              ? <li data-q={fold(e.name)} style={`--c: var(--r-${e.stop.region})`}><a href={href(e.stop.id)}>{e.name}</a><span class="label">{regionName(e.stop.region)}</span></li>
+              : <li data-q={fold(e.name)} class="plain">{e.name}<span class="label">No page yet</span></li>)}
           </ul>
         </section>
       ))}
@@ -34,10 +39,41 @@ const groups = Map.groupBy(entries, (e) => e.name[0].toUpperCase());
   </div>
 </Layout>
 
+<script>
+  import { fold } from '../lib/glossary.ts';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const q = $<HTMLInputElement>('#gq'), clear = $<HTMLButtonElement>('.clear'), found = $('#found');
+  const items = [...document.querySelectorAll<HTMLElement>('.letters li')];
+  const sections = [...document.querySelectorAll<HTMLElement>('.letters section')];
+  const jump = new Map([...document.querySelectorAll<HTMLAnchorElement>('.jump a')].map((a) => [a.hash.slice(1), a]));
+  $<HTMLElement>('.search').hidden = false;
+  function run() {
+    const t = fold(q.value);
+    let shown = 0;
+    for (const li of items) { li.hidden = !!t && !li.dataset.q!.includes(t); shown += Number(!li.hidden); }
+    for (const s of sections) { s.hidden = !s.querySelector('li:not([hidden])'); jump.get(s.id)!.hidden = s.hidden; }
+    clear.hidden = !q.value;
+    found.textContent = shown === 0 ? 'No term matches.' : t ? `${shown} of ${items.length} terms` : `${items.length} terms`;
+  }
+  q.addEventListener('input', run);
+  clear.addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+  if (q.value) run();
+</script>
+
 <style>
+  [hidden] { display: none !important }
   .page-head { display: grid; gap: var(--s3); padding-top: var(--s5) }
   h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem) }
   .answer { max-width: 40rem; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  .search { min-width: 0; max-width: 40rem; display: grid; gap: var(--s2); margin-top: var(--s3) }
+  .box { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .box input { flex: 1 1 10rem; width: 100%; min-width: 0; min-height: 3.25rem; padding: 0 1rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.125rem var(--sans) }
+  .box input:focus { border-color: var(--ink); outline: 3px solid var(--signal); outline-offset: 2px }
+  .box input::-webkit-search-cancel-button { appearance: none }
+  .clear { min-height: 3.25rem; padding: 0 1.25rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 600 1rem var(--sans); cursor: pointer }
+  .clear:hover { border-color: var(--ink) }
+  .hint { color: var(--ink-2); font-size: .875rem }
+  .hint:empty { display: none }
   .jump { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: var(--s3) }
   .jump a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--rule); border-radius: var(--r); font: 500 1rem var(--mono); text-decoration: none }
   .jump a:hover { border-color: var(--ink) }

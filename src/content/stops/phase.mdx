@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/phase.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import PhaseDials from '../../components/tools/PhaseDials.astro';
 
 <Depth level="kid">
@@ -63,5 +64,10 @@ A phase on a whole gate is global too: $R_z(\varphi) = e^{-i\varphi/2}P(\varphi)
 
 <Lab title="Turn the phases" intro="The qubit started as 0, then a Hadamard gate: turn each phase and see which batch of shots, if any, changes." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Under "Global phase: turn both amplitudes", press "180°". The two piles stay the same.',
+    'Under "Relative phase: turn only the amplitude of 1", press "180°".',
+    'Look at the two piles, "Measure now" and "Hadamard gate, then measure". Which one changed?',
+  ]} />
   <PhaseDials />
 </Lab>

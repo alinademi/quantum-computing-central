@@ -1,10 +1,12 @@
 ---
+import { stableId } from '../../lib/uid.ts';
+import MoreControls from '../stop/MoreControls.astro';
 // Flips a random bit with the chance you set: each dot is one flip drawn from the probability vector, and each dashed line is chance times flips, the count that vector predicts.
 import { fromPercent, fmt, ket, pair } from '../../lib/sims/probabilistic-bits.ts';
 
 const START = 25; // percent chance of 1: the vector (3/4, 1/4)
 const v = fromPercent(START);
-const uid = `rb-${Math.random().toString(36).slice(2, 8)}`;
+const uid = stableId('rb-', Astro.url.pathname);
 const presets = [
   { k: 0, text: 'Always 0' },
   { k: 25, text: '¾ zeros' },
@@ -18,9 +20,11 @@ const presets = [
       <div class="row"><label for={uid}>Chance of 1</label><output for={uid}>{START}%</output></div>
       <input id={uid} type="range" min="0" max="100" step="1" value={START} aria-valuetext={`${START}% chance of 1, ${100 - START}% chance of 0`} />
     </div>
-    <div class="presets" role="group" aria-label="Example coins">
-      {presets.map((p) => <button type="button" data-k={p.k} aria-pressed={p.k === START ? 'true' : 'false'}>{p.text}</button>)}
-    </div>
+    <MoreControls>
+      <div class="presets" role="group" aria-label="Example coins">
+        {presets.map((p) => <button type="button" data-k={p.k} aria-pressed={p.k === START ? 'true' : 'false'}>{p.text}</button>)}
+      </div>
+    </MoreControls>
   </div>
 
   <div class="vectors">

@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/interference.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import TwoWays from '../../components/tools/TwoWays.astro';
 
 <Depth level="kid">
@@ -57,5 +58,9 @@ Adding amplitudes needs coherent ways with no record of which one. If something 
 
 <Lab title="Turn the phase, cancel a result" intro="The qubit starts as 0, and each result has two ways in. Turn the phase on the way through 1 and see the two arrows add or cancel, and the shots follow." model="Sampled from ideal model">
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "90°". Each result has a 50% chance, so each pile is near the dashed line.',
+    'Press "180°". Compare the thick arrow of each result with its shots. Do the shots follow the arrows?',
+  ]} />
   <TwoWays />
 </Lab>

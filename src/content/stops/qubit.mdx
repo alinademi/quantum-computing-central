@@ -9,6 +9,7 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/qubit.ts';
 import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
 import QubitVsBit from '../../components/tools/QubitVsBit.astro';
 
 <Depth level="kid">
@@ -59,5 +60,9 @@ Bits can also be copied; an arbitrary unknown qubit state cannot ([no-cloning](/
 
 <Lab title="Half flip a bit and a qubit" intro="Both start at 0. Press Half flip twice, and see which one reads 1 every time." model={["Exact simulation", "Sampled from ideal model", "Classical demo"]}>
   <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "Half flip". The Bit and the Qubit show the same odds.',
+    'Press "Half flip" again. Are the Bit and the Qubit still the same? Look at "Odds" and the dots.',
+  ]} />
   <QubitVsBit />
 </Lab>

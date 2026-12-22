@@ -1,10 +1,12 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Two simulated qubits run through the four rules: each one a unit vector, joined by the tensor product, changed by a 4x4
 // matrix, then measured. Every number comes from postulates.ts and each dot is one copy measured with Born rule odds.
 // One change on offer is linear but not unitary, to show what the rules forbid: the |amplitude|² total stops being 100%.
 import { qubit, join, change, born, amp, ket, describe, STRINGS, type Change } from '../../lib/sims/postulates.ts';
 import { pct } from '../../lib/draw.ts';
-const uid = 'fr-' + Math.random().toString(36).slice(2, 8);
+import ScrollTable from '../stop/ScrollTable.astro';
+const uid = stableId('fr-', Astro.url.pathname);
 const S2 = Math.SQRT1_2;
 const A0 = S2, B0 = 0, K0: Change = 'cnot';
 const joined = join(qubit(A0), qubit(B0)), out = change(K0, joined), p = born(out);
@@ -40,7 +42,7 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
     </div>
   </fieldset>
 
-  <table>
+  <ScrollTable><table>
     <caption>Amplitude of each string, A's bit first</caption>
     <thead><tr><th scope="col">AB</th><th scope="col">Joined</th><th scope="col">After change</th><th scope="col">Chance</th></tr></thead>
     <tbody>
@@ -49,7 +51,7 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
       ))}
     </tbody>
     <tfoot><tr><th scope="row">Total</th><td data-tj>100%</td><td data-to>100%</td><td data-tp>100%</td></tr></tfoot>
-  </table>
+  </table></ScrollTable>
   <p class="hint">Total adds up |amplitude|² down each column. Chance is |amplitude|² after the change: the Born rule.</p>
 
   <figure>

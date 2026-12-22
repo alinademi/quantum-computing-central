@@ -95,3 +95,31 @@ The console showed no errors apart from the expected 404 load of the missing pag
 - The new chip label finding.
 - Screen reader names, reading order and live messages: not run, see #587.
 - Real zoom on a phone, other browsers, high contrast mode and text spacing (1.4.12) were not tested.
+
+## Chip repair, 2026-12-22, revision 6adc5a298ed63e3e0eb97f61f915baedcc1482a8
+
+This part covers only the chip label finding above (#609). Text above is left as written.
+
+Fix in `src/components/map/Finder.astro`: a phone chip may wrap its label when the label is wider than the chip row. Other chips stay at the top of the row. The colour dot no longer shrinks. Vertical padding is 4 px and the corner radius 1.25rem, so wrapped text stays inside the rounded border.
+
+Setup: fresh `npx astro build`, `astro preview` on `127.0.0.1:4361`, Chromium 159.0.8154.6, `/map/`. The same measure ran before (`75ca1677`) and after: how far the label text runs past the chip border.
+
+| Width and text size | Before: labels past the border, of 12 | After |
+|---|---|---|
+| 320, normal | 1, by 11 px | 0 |
+| 320, 200% | 9, by 33 to 258 px | 0 |
+| 390, normal | 0 | 0 |
+| 390, 200% | 7, by 17 to 206 px | 0 |
+| 640, 200% root font | 0 | 0 |
+| 640, browser font 32 px | 1, by 18 px | 0 |
+| 768 and 1280, both text sizes | 0 | 0 |
+
+"200%" is root font size 200%. Each row was the same in light and dark. The browser font 32 px check also ran after the fix at 320, 390, 768 and 1280: 0 labels past the border.
+
+- At normal text size, at 320, 390, 640, 768 and 1280, every chip that fitted before kept its size and place. The long chip at 320 is now two lines, 46 px high instead of 40.
+- At 200% some chips are taller than before (for example 90 px instead of 80), because they now wrap.
+- No document overflow, no console errors, the phone row still scrolls sideways.
+- Tab reaches all 12 chips. The wrapped chip keeps its focus outline whole. But on the sideways row some focused chips are cut by the edge of the scroll box, because the browser does not scroll a chip that is already partly in view: 6 of 12 at 320 and 5 at 390 at normal text size, 2 at 390 at 200%, the least with 5% of its width showing. The count was the same before the fix. This is not changed here.
+- Browser test "map chip labels stay inside their chips" (320 and 390, normal and 200%): 3 of 4 failed before the fix, all 4 pass after.
+
+Not run: screen reader, see #587. Real phones and other browsers were not tested.

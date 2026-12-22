@@ -522,7 +522,7 @@ Stops: dirac-notation, inner-product, outer-product, matrices, linear-maps, conj
 
 Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
 
-Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains a merge of main for ticket 5, which adds one file under docs/research.
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains merges of main (tickets 5 and 347), which change only files under docs/research and docs/audits.
 
 Audited: lessons 1 to 10 at `2525980f8fab0a93e55b32a1845b2030a3b230b9`, lessons 11 to 20 at `67b0a3f13c0e7229a53f6f99efc31f13d6ac6d8c`.
 

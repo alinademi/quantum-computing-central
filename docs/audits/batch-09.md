@@ -736,7 +736,7 @@ Stops: szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-qu
 
 Scope: claims, sims, tools, reading rows and shared code that changed since this batch's two audits. Claims audited earlier and unchanged keep their audit (owner decision, 2026-12-21). This is not a new audit of them.
 
-Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains a merge of main for ticket 5, which adds one file under docs/research.
+Certified revision: `b9a92a3a1506b73610bb6f082bf73160c0165461`. Later commits of this certification change only files under docs/audits. The candidate also contains merges of main (tickets 5 and 347), which change only files under docs/research and docs/audits.
 
 Audited: lessons 1 to 10 at `18dc0697984e880c5ac01e81dc07fd3e5317d123`, lessons 11 to 20 at `db6961ebd639b1b4d1f3435305a28b7449d20479`.
 

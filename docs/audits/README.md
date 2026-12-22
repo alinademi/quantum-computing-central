@@ -234,8 +234,8 @@ main. It cannot determine scientific truth or prove separate agent identity
 when agents share the owner account; follow the full standard above. A report
 must identify the audited commit and the correction commit(s) when known. Never self-approve. Reference issue numbers in surgical
 commits, update the issue with the evidence location, and close only when its
-own acceptance criteria are verified on main. Return to blocked or in-progress
-if a required gate fails. An audit, proof follow-up or batch never closes as
+own acceptance criteria are verified on main. If a required gate fails, return
+it to blocked or to the writer (labels: AGENTS.md, Project management). An audit, proof follow-up or batch never closes as
 completed while a required finding, proof, gate or reference check is open; it
 stays in progress or blocked. A P3 listed in a PASS is not a required finding.
 A batch closes only when every lesson in it meets this standard.

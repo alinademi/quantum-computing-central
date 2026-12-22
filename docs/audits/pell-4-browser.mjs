@@ -51,7 +51,7 @@ try {
         assert(await page.locator('[data-depth='+level+']').isVisible());
         await layout();
       }
-      assert.match(await page.locator('[data-depth=engineer]').innerText(),/propose refined polynomial gate and memory bounds/);
+      assert.match(await page.locator('[data-depth=engineer]').innerText(),/report explicit polynomial bounds on quantum gates and memory/);
       const g=page.locator('qce-guess');
       for(const [choice,result] of [['0',/^Not quite/],['1',/^Right/]]){
         await g.getByRole('radio',{name:choice,exact:true}).click();

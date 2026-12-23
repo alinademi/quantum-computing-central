@@ -50,9 +50,8 @@ MAX_DECODED_BYTES = 64 * 1024 * 1024
 PACE = {'arxiv.org': 15, 'export.arxiv.org': 3}
 pace_locks = {host: threading.Lock() for host in PACE}
 last_start = {}
-MAX_SPLIT_CALLS = 100  # extra API calls per lookup, to corner ids that make it answer HTTP 5xx
-MAX_ODD_PAGES = 20     # abstract pages for ids the API cannot answer even alone
-MAX_BUSY = 5           # batches put back after HTTP 429 before the lookup stops asking
+LOOKUP_BUDGET = 360  # seconds one arXiv lookup keeps asking an API that does not answer
+MAX_ODD_PAGES = 20   # abstract pages for what the API never answered
 START = time.monotonic()
 
 
@@ -360,35 +359,36 @@ def arxiv_abstract(identifier):
     return {'year': year, 'title': title, 'venue': 'arXiv', 'authors': authors}
 
 
-def arxiv_api(batch, half=False):
-    """Ask the API for a batch, twice at most. Returns (xml or None, why not, calls made).
-    why is '5xx' (alive, cannot serve this batch), 'busy' (HTTP 429) or 'silent' (timeout,
-    refusal, anything else). A half of a 5xx batch is not asked again after a 5xx."""
+def arxiv_api(batch):
+    """One paced API call. Returns (xml, None) or (None, the error)."""
     url = 'https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))
-    for attempt in (1, 2):
-        try:
-            return ET.fromstring(get(url, tries=1)), None, attempt
-        except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
-            code = exc.code if isinstance(exc, urllib.error.HTTPError) else 0
-            why = '5xx' if 500 <= code < 600 else 'busy' if code == 429 else 'silent'
-            if attempt == 2 or why == '5xx' and half:
-                return None, why, attempt
-            headers = getattr(exc, 'headers', None) or {}
-            try:
-                time.sleep(retry_delay(headers.get('Retry-After'), attempt))  # get() adds the pace
-            except urllib.error.URLError:
-                return None, 'silent', attempt  # asked to wait longer than the cap
+    try:
+        return ET.fromstring(get(url, tries=1)), None
+    except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+        return None, exc
+
+
+def retry_after(error):
+    """Seconds an HTTP error asks us to wait; 0 if it does not say."""
+    value = (getattr(error, 'headers', None) or {}).get('Retry-After')
+    if value is None:
+        return 0
+    try:
+        return int(value) if re.fullmatch(r'[0-9]{1,9}', value) else max(
+            0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError):
+        return 0
 
 
 def arxiv(ids):
     """Look up many arXiv ids at once, with or without a version. Returns {id as asked: record
     or the exception}; missing ids are left out. get() paces the calls.
 
-    The API answers HTTP 500 for a whole batch that holds an id it cannot serve (some old
-    versions of old papers, though arxiv.org has them). Such a batch is halved until the id
-    stands alone, and only that id is read from its abstract page. A batch answered with 429 is
-    asked again later. A timeout or refusal ends the asking. Extra calls, later tries and pages
-    are capped; what is left unchecked fails."""
+    A batch the API does not answer is asked again after the others, in halves, with waits of
+    15, 30, 60, then 120 s, for LOOKUP_BUDGET seconds in all. The API answers HTTP 500 for a
+    whole batch that holds an id it cannot serve (some old versions of old papers, though
+    arxiv.org has them), so such a batch is halved at once until the id stands alone. What is
+    still unchecked is read from abstract pages if it is small, and fails if it is not."""
     out, ns = {}, {'a': 'http://www.w3.org/2005/Atom'}
     # One paper at most once per call, so each entry answers exactly one asked id.
     rounds, seen = {}, {}
@@ -396,56 +396,59 @@ def arxiv(ids):
     for identifier in ids:
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
-    queue = deque((group[i:i + 50], False) for group in rounds.values() for i in range(0, len(group), 50))
-    silent, extra, busy, alone = False, 0, 0, []
-    unanswered = LookupError('arXiv API did not answer; run again')
+    waiting = [group[i:i + 50] for group in rounds.values() for i in range(0, len(group), 50)]
+    alone, pause, end = [], 15, time.monotonic() + LOOKUP_BUDGET
+    while waiting:
+        queue, waiting = deque(waiting), []
+        while queue and time.monotonic() < end:
+            batch = queue.popleft()
+            x, error = arxiv_api(batch)
+            if x is None:
+                code = getattr(error, 'code', None)
+                answer = f'HTTP {code}' if code else getattr(error, 'reason', 'not XML')
+                progress(f'arXiv API: {answer} for {len(batch)} ids')
+                middle = len(batch) // 2
+                halves = [batch[:middle], batch[middle:]] if middle else [batch]
+                if code != 500:
+                    waiting += halves
+                elif middle:
+                    queue.extendleft(reversed(halves))
+                else:
+                    alone += batch
+                if after := retry_after(error):
+                    if time.monotonic() + after >= end:
+                        end = time.monotonic()  # asked to wait beyond the budget: give up
+                    else:
+                        time.sleep(after)
+                continue
+            asked = {bare(i): i for i in batch}
+            for e in x.findall('a:entry', ns):
+                title = ' '.join(e.findtext('a:title', '', ns).split())
+                full = e.findtext('a:id', '', ns).split('/abs/')[-1]
+                identifier = asked.get(bare(full))
+                if identifier and title and title != 'Error':
+                    if identifier != bare(identifier) and identifier != full:
+                        out[identifier] = LookupError(f'arXiv API returned {full}, not {identifier}')
+                        continue
+                    out[identifier] = {'year': e.findtext('a:published', '', ns)[:4], 'title': title, 'venue': 'arXiv',
+                                       'authors': names([surname(a.text) for a in e.findall('a:author/a:name', ns)])}
+        waiting += queue  # not asked: the time is up
+        if not waiting or time.monotonic() + pause >= end:
+            break
+        time.sleep(pause)
+        pause = min(2 * pause, 120)
     def lookup(identifier):
         try:
             return identifier, arxiv_abstract(identifier)
         except Exception as exc:
             return identifier, exc
-    def read_pages(wanted):
-        with ThreadPoolExecutor(4) as pool:
-            out.update(pool.map(lookup, wanted))
-    while queue:
-        batch, half = queue.popleft()
-        x, why = None, 'silent'
-        if not silent and (not half or extra < MAX_SPLIT_CALLS):
-            x, why, calls = arxiv_api(batch, half)
-            extra += calls if half else 0
-            if why == 'busy' and busy < MAX_BUSY:
-                busy += 1
-                time.sleep(MAX_RETRY_DELAY)
-                queue.append((batch, half))
-                continue
-            silent = why in ('silent', 'busy')
-        if x is None:
-            if why == '5xx' and len(batch) > 1:
-                middle = len(batch) // 2
-                queue.extendleft([(batch[middle:], True), (batch[:middle], True)])
-            elif why == '5xx':
-                alone.append(batch[0])
-            # Some networks deny the API but allow official abstract pages. Pages are 15 s
-            # apart, so only a small lookup may use them: a large one would stall CI.
-            # Fail closed either way: missing/invalid metadata never passes.
-            elif len(ids) <= 20:
-                read_pages(batch)
-            else:
-                out.update((i, unanswered) for i in batch)
-            continue
-        asked = {bare(i): i for i in batch}
-        for e in x.findall('a:entry', ns):
-            title = ' '.join(e.findtext('a:title', '', ns).split())
-            full = e.findtext('a:id', '', ns).split('/abs/')[-1]
-            identifier = asked.get(bare(full))
-            if identifier and title and title != 'Error':
-                if identifier != bare(identifier) and identifier != full:
-                    out[identifier] = LookupError(f'arXiv API returned {full}, not {identifier}')
-                    continue
-                out[identifier] = {'year': e.findtext('a:published', '', ns)[:4], 'title': title, 'venue': 'arXiv',
-                                   'authors': names([surname(a.text) for a in e.findall('a:author/a:name', ns)])}
-    read_pages(alone[:MAX_ODD_PAGES])
-    out.update((i, unanswered) for i in alone[MAX_ODD_PAGES:])
+    rest = alone + [i for batch in waiting for i in batch]
+    # Pages are 15 s apart, so only a small rest may use them: a large one would stall CI.
+    # Fail closed either way: missing/invalid metadata never passes.
+    with ThreadPoolExecutor(4) as pool:
+        out.update(pool.map(lookup, rest if len(rest) <= MAX_ODD_PAGES else alone[:MAX_ODD_PAGES]))
+    unanswered = LookupError('arXiv API did not answer; run again')
+    out.update((i, unanswered) for i in rest if i not in out)
     return out
 
 bare = lambda a: re.sub(r'v\d+$', '', re.sub('(?i)^arxiv:', '', a))
@@ -941,8 +944,10 @@ def check_file(path, open_links=False, offline=False, results=None):
     def lookup_arxiv():
         # One lookup serves the metadata check and the abstract links.
         asked = list(dict.fromkeys(ids + linked))
+        start = time.monotonic()
         found = arxiv(asked)
-        progress(f'arXiv lookups done: {len(asked)} ids, {len(found)} found')
+        answered = sum(isinstance(record, dict) for record in found.values())
+        progress(f'arXiv lookups done: {len(asked)} ids, {answered} found, lookup took {time.monotonic() - start:.0f} s')
         return found
     source_by_key = {r['key']: r for r in rows}
     external, blanks = registry_links(rows)

@@ -207,7 +207,12 @@ class ArxivFallback(unittest.TestCase):
     def test_api_denied_uses_official_metadata(self):
         denied = refs.urllib.error.HTTPError('https://export.arxiv.org', 403, 'Forbidden', {}, None)
         page = b'<meta name="citation_title" content="A &amp; B"><meta name="citation_arxiv_id" content="2001.00550"><meta name="citation_date" content="2020/01/02"><meta name="citation_author" content="Doe, Jane">'
-        with patch.object(refs, 'get', side_effect=[denied, denied, page]) as get, patch.object(refs.time, 'sleep'):
+        def fetch(url, tries=None):
+            if 'export' in url:
+                raise denied
+            return page
+        with patch.object(refs, 'get', side_effect=fetch) as get, patch.object(refs, 'time', FakeClock()), patch(
+                'sys.stderr', io.StringIO()):
             self.assertEqual(refs.arxiv(['2001.00550'])['2001.00550'],
                              {'title': 'A & B', 'year': '2020', 'venue': 'arXiv', 'authors': 'Doe'})
             self.assertEqual(get.call_args.args[0], 'https://arxiv.org/abs/2001.00550')
@@ -789,15 +794,17 @@ class ArxivPace(unittest.TestCase):
 
 
 class ArxivApiRefused(unittest.TestCase):
-    """A refused API must not become a page crawl of hours at 15 s a page."""
+    """An API that does not answer is asked again, later and in smaller parts, for a fixed time.
+    It must not become a page crawl of hours at 15 s a page."""
     REFUSED = CompletedProcess([], 1, b'', b'{"status":403}')
+    IDS = [f'2001.{n:05d}' for n in range(60)]
 
     def setUp(self):
         refs.last_start.clear()
-        self.clock, self.asked = FakeClock(), []
-        clock = patch.object(refs, 'time', self.clock)
-        clock.start()
-        self.addCleanup(clock.stop)
+        self.clock, self.asked, self.log = FakeClock(), [], io.StringIO()
+        for patcher in (patch.object(refs, 'time', self.clock), patch('sys.stderr', self.log)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def lookup(self, ids, *api, gone=()):
         """Run arxiv(ids). api: the worker's answers to API calls, the last one repeats, or one
@@ -818,129 +825,114 @@ class ArxivApiRefused(unittest.TestCase):
         with patch.object(refs.subprocess, 'run', side_effect=worker):
             return refs.arxiv(ids)
 
+    @staticmethod
+    def good(url):
+        return CompletedProcess([], 0, feed(*[(i if 'v' in i else i + 'v1', 'T')
+                                              for i in url.split('id_list=')[1].split(',')]), b'')
+
     def pages(self):
         return [url for url, _ in self.asked if '/abs/' in url]
 
-    def test_more_than_20_ids_fail_closed_without_a_page_crawl(self):
-        ids = [f'2001.{n:05d}' for n in range(60)]
-        found = self.lookup(ids, self.REFUSED)
+    def calls(self):
+        return [(url.split('id_list=')[1].split(','), at) for url, at in self.asked if 'export' in url]
+
+    def missing(self, ids, found):
+        return [i for i in ids if not isinstance(found.get(i), dict)]
+
+    def test_growing_waits_smaller_parts_then_fail_closed_after_the_budget(self):
+        found = self.lookup(self.IDS, self.REFUSED)
+        at = [when for _, when in self.calls()]
+        self.assertEqual([b - a for a, b in zip(at, at[1:]) if b - a > 3], [15, 30, 60, 120])
+        self.assertEqual([len(ids) for ids, _ in self.calls()][:6], [50, 10, 25, 25, 5, 5])
+        self.assertLessEqual(self.clock.now - 1000.0, refs.LOOKUP_BUDGET + 3)
         self.assertEqual(self.pages(), [])
-        self.assertEqual([at for _, at in self.asked], [0, 3])  # the second batch is not asked
-        self.assertEqual(set(found), set(ids))
-        for record in found.values():
-            self.assertIn('arXiv API did not answer; run again', str(record))
+        self.assertEqual(self.missing(self.IDS, found), self.IDS)
+        self.assertTrue(all('arXiv API did not answer; run again' in str(r) for r in found.values()))
+        self.assertIn('arXiv API: HTTP 403 for 50 ids', self.log.getvalue())
         row = {'link': 'https://arxiv.org/abs/2001.00000', 'where': 'test', 'part': ''}
         self.assertIn('run again', refs.arxiv_record_problem(row, found['2001.00000']))
 
-    def test_after_a_dead_batch_a_small_lookup_still_uses_the_pages(self):
-        # One paper in two versions makes two batches.
-        ids = ['2001.00550', '2001.00550v1']
-        found = self.lookup(ids, self.REFUSED)
-        self.assertEqual(len(self.asked) - len(self.pages()), 2)
-        self.assertEqual([found[i]['title'] for i in ids], ['T', 'T'])
+    def test_a_hanging_api_cannot_hold_the_lookup(self):
+        def hang(url):
+            self.clock.now += refs.API_SOCKET_TIMEOUT
+            raise refs.subprocess.TimeoutExpired('worker', 90)
+        ids = [f'2001.{n:05d}' for n in range(800)]
+        found = self.lookup(ids, hang)
+        self.assertLessEqual(self.clock.now - 1000.0, refs.LOOKUP_BUDGET + refs.FETCH_TIMEOUT)
+        self.assertEqual((self.missing(ids, found), self.pages()), (ids, []))
+        self.assertIn('arXiv API: fetch deadline exceeded for 50 ids', self.log.getvalue())
 
-    def test_the_limit_is_20_ids_in_the_whole_lookup(self):
-        for count, pages in ((2, 2), (20, 20), (21, 0)):
-            with self.subTest(count=count):
-                self.asked = []
-                found = self.lookup([f'2001.{n:05d}' for n in range(count)], self.REFUSED)
-                self.assertEqual(len(self.pages()), pages)
-                self.assertEqual(sum(isinstance(r, dict) for r in found.values()), pages)
-                self.assertEqual(len(self.asked) - pages, 2)
-
-    def test_one_refusal_then_an_answer_passes(self):
-        good = CompletedProcess([], 0, feed(('2001.00550v1', 'T')), b'')
-        for name, refusal, at in (
-                ('denied', self.REFUSED, 3),
-                ('429 with Retry-After', CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"8"}'), 8),
-                ('not XML', CompletedProcess([], 0, b'busy', b''), 3)):
+    def test_a_short_outage_passes_without_pages(self):
+        for name, refusal in (('refused', self.REFUSED),
+                              ('busy', CompletedProcess([], 1, b'', b'{"status":429}')),
+                              ('overloaded', CompletedProcess([], 1, b'', b'{"status":503}')),
+                              ('not XML', CompletedProcess([], 0, b'busy', b''))):
             with self.subTest(name):
                 refs.last_start.clear()
                 self.asked, self.clock.now = [], 1000.0
-                self.assertEqual(self.lookup(['2001.00550'], refusal, good)['2001.00550']['title'], 'T')
-                self.assertEqual([when for _, when in self.asked], [0, at])
+                found = self.lookup(self.IDS, lambda url: refusal if self.clock.now < 1120 else self.good(url))
+                self.assertEqual((self.missing(self.IDS, found), self.pages()), ([], []))
 
-    def test_retry_after_over_the_cap_is_not_retried(self):
+    def test_a_small_rest_is_read_from_the_pages(self):
+        def one_part_fails(url):
+            return self.REFUSED if self.IDS[3] in url else self.good(url)
+        found = self.lookup(self.IDS, one_part_fails)
+        self.assertEqual(self.missing(self.IDS, found), [])
+        self.assertIn('https://arxiv.org/abs/' + self.IDS[3], self.pages())
+        self.assertLessEqual(len(self.pages()), refs.MAX_ODD_PAGES)
+
+    def test_the_page_limit_is_20_ids(self):
+        for count, pages in ((2, 2), (20, 20), (21, 0)):
+            with self.subTest(count=count):
+                refs.last_start.clear()
+                self.asked, self.clock.now = [], 1000.0
+                found = self.lookup(self.IDS[:count], self.REFUSED)
+                self.assertEqual(len(self.pages()), pages)
+                self.assertEqual(count - len(self.missing(self.IDS[:count], found)), pages)
+
+    def test_retry_after_is_kept(self):
+        short = CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"40"}')
+        found = self.lookup(['2001.00550'], short, self.good)
+        self.assertEqual(self.missing(['2001.00550'], found), [])
+        self.assertGreaterEqual(self.calls()[1][1], 40)
+
+    def test_retry_after_beyond_the_budget_gives_up(self):
         late = CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"86400"}')
-        found = self.lookup([f'2001.{n:05d}' for n in range(21)], late)
+        found = self.lookup(self.IDS, late)
         self.assertEqual(len(self.asked), 1)
-        self.assertEqual(len(found), 21)
+        self.assertEqual(self.missing(self.IDS, found), self.IDS)
         self.assertEqual(self.clock.now, 1000.0)
 
 
 class ArxivApiServerError(unittest.TestCase):
     """The API answers HTTP 500 for a whole batch that holds an id it cannot serve (seen live
     for the old versions quant-ph/0408052v1 and quant-ph/0203073v2)."""
-    setUp, lookup, pages = ArxivApiRefused.setUp, ArxivApiRefused.lookup, ArxivApiRefused.pages
+    setUp, lookup, pages, calls, missing = (ArxivApiRefused.setUp, ArxivApiRefused.lookup,
+                                            ArxivApiRefused.pages, ArxivApiRefused.calls, ArxivApiRefused.missing)
+    good = staticmethod(ArxivApiRefused.good)
     IDS = [f'2001.{n:05d}v1' for n in range(60)]
 
-    @staticmethod
-    def api(*bad, status=500):
-        def answer(url):
-            asked = url.split('id_list=')[1].split(',')
-            if set(asked) & set(bad):
-                return CompletedProcess([], 1, b'', b'{"status":%d}' % status)
-            return CompletedProcess([], 0, feed(*[(i, 'T') for i in asked]), b'')
-        return answer
-
-    def calls(self):
-        return len(self.asked) - len(self.pages())
+    def bad(self, identifier):
+        return lambda url: CompletedProcess([], 1, b'', b'{"status":500}') if identifier in url else self.good(url)
 
     def test_only_the_bad_id_is_looked_at_on_its_page(self):
-        found = self.lookup(self.IDS, self.api(self.IDS[7]))
+        found = self.lookup(self.IDS, self.bad(self.IDS[7]))
         self.assertEqual(self.pages(), ['https://arxiv.org/abs/' + self.IDS[7]])
-        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
-        self.assertLessEqual(self.calls(), 2 + 1 + 2 * 6)  # 2 batches, a retry, 6 halvings
+        self.assertEqual(self.missing(self.IDS, found), [])
+        self.assertLessEqual(len(self.calls()), 2 + 2 * 6)  # 2 batches and 6 halvings
 
     def test_a_bad_id_without_a_page_fails_alone(self):
-        found = self.lookup(self.IDS, self.api(self.IDS[7]), gone=[self.IDS[7]])
-        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [self.IDS[7]])
+        found = self.lookup(self.IDS, self.bad(self.IDS[7]), gone=[self.IDS[7]])
+        self.assertEqual(self.missing(self.IDS, found), [self.IDS[7]])
         self.assertIn('404', str(found[self.IDS[7]]))
 
-    def test_split_calls_and_pages_are_capped(self):
+    def test_an_api_that_only_answers_500_is_bounded(self):
         ids = [f'2001.{n:05d}v1' for n in range(600)]
-        found = self.lookup(ids, CompletedProcess([], 1, b'', b'{"status":503}'))
-        self.assertLessEqual(self.calls(), 2 * 12 + refs.MAX_SPLIT_CALLS)
+        found = self.lookup(ids, CompletedProcess([], 1, b'', b'{"status":500}'))
+        self.assertLessEqual(self.clock.now - 1000.0, refs.LOOKUP_BUDGET + 3 + 15 * refs.MAX_ODD_PAGES)
+        self.assertLessEqual(len(self.calls()), refs.LOOKUP_BUDGET // 3 + 1)
         self.assertLessEqual(len(self.pages()), refs.MAX_ODD_PAGES)
         self.assertEqual(set(found), set(ids))
-        failed = [r for r in found.values() if not isinstance(r, dict)]
-        self.assertGreaterEqual(len(failed), 600 - refs.MAX_ODD_PAGES)
-        self.assertTrue(all('run again' in str(r) for r in failed))
-
-    def test_one_timeout_on_a_half_is_tried_again(self):
-        answer, seen = self.api(self.IDS[7]), []
-        def slow_once(url):
-            seen.append(url)
-            if len(seen) == 3:  # the first half, after the whole batch failed twice
-                raise refs.subprocess.TimeoutExpired('worker', 90)
-            return answer(url)
-        found = self.lookup(self.IDS, slow_once)
-        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
-
-    def test_a_busy_api_is_asked_again_later(self):
-        # HTTP 429 is an answer too: live, it came and went while other batches were served.
-        answer, seen = self.api(), []
-        def busy(url):
-            seen.append(url)
-            return CompletedProcess([], 1, b'', b'{"status":429}') if len(seen) <= 2 else answer(url)
-        found = self.lookup(self.IDS, busy)
-        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
-        self.assertEqual(self.pages(), [])
-        self.assertEqual(seen[-1], seen[0])  # the busy batch goes to the back
-
-    def test_an_api_that_stays_busy_ends_the_asking(self):
-        ids = [f'2001.{n:05d}v1' for n in range(600)]
-        found = self.lookup(ids, CompletedProcess([], 1, b'', b'{"status":429}'))
-        self.assertEqual(self.calls(), 2 * (refs.MAX_BUSY + 1))
-        self.assertEqual(self.pages(), [])
-        self.assertEqual(len([r for r in found.values() if 'run again' in str(r)]), 600)
-
-    def test_a_timeout_still_stops_the_asking(self):
-        def hang(url):
-            raise refs.subprocess.TimeoutExpired('worker', 90)
-        found = self.lookup(self.IDS, hang)
-        self.assertEqual((self.calls(), self.pages()), (2, []))
-        self.assertEqual(len([r for r in found.values() if 'run again' in str(r)]), 60)
 
 
 class ArxivAbstractByApi(unittest.TestCase):
@@ -1005,8 +997,9 @@ class ArxivAbstractByApi(unittest.TestCase):
             path.write_text(md)
             with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'lesson_link_rows', return_value=[]), \
                     patch.object(refs, 'pdf_page_text', return_value='Text'), \
-                    patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()):
+                    patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()) as log:
                 self.assertTrue(refs.check_file(str(path), True))
+        self.assertRegex(log.getvalue(), r'arXiv lookups done: 1 ids, 1 found, lookup took \d+ s')
         self.assertEqual(len([u for u in asked if 'export' in u]), 1)
         self.assertEqual(sorted(u for u in asked if 'export' not in u), ['https://arxiv.org/pdf/2001.00550'])
 

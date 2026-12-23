@@ -1,0 +1,36 @@
+---
+// Small tools: four views of a state (#376).
+import Layout from '../layouts/Layout.astro';
+import Lab from '../components/stop/Lab.astro';
+import StateViews from '../components/tools/StateViews.astro';
+---
+<Layout title="Tools" description="A small quantum tool: see one qubit state as words, ket, density matrix and circuit.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Try it</p>
+      <h1>Tools</h1>
+      <p class="answer">See one state four ways.</p>
+      <ul><li><a href="#state-views">Four views of a state</a></li></ul>
+    </header>
+    <div id="state-views">
+      <Lab title="Four views of a state" intro="Add up to 4 gates to a qubit that starts at |0⟩. The words, ket, matrix and circuit all show the same state." model="Exact simulation">
+        <StateViews />
+      </Lab>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page-head { display: grid; gap: var(--s3); padding-top: var(--s5) }
+  h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem) }
+  .answer { max-width: 40rem; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4) }
+  li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600 }
+  .wrap { padding-bottom: var(--s6) }
+  /* The circuit drawings of both tools (state-views.ts makes them). */
+  :global(.circuit-box) { overflow-x: auto; max-width: 100%; min-width: 0 }
+  :global(svg.circuit) { max-width: none; fill: none; stroke: var(--ink); stroke-width: 2 }
+  :global(svg.circuit text) { fill: var(--ink); stroke: none; font: 500 12px var(--mono) }
+  :global(svg.circuit rect), :global(svg.circuit circle) { fill: var(--paper) }
+  :global(svg.circuit circle.control) { fill: var(--ink) }
+</style>

@@ -84,7 +84,7 @@ Ticket #418, batch 22. The text above is the 2026-12-05 ledger, unchanged. This 
 |---|---|---|---|
 | twirling-r01 | "An ideal Pauli twirl makes the averaged channel Pauli, so the Pauli-noise approach of probabilistic error cancellation can hold, if the resulting channel is invertible and the implemented corrections and circuit noise obey the assumed model." (48) | PROVEN, P3 wording | T1. A Pauli channel is invertible when every Pauli eigenvalue is nonzero; the inverse is then a signed Pauli mixture. |
 | twirling-r02 | "Temme, Bravyi and Gambetta (2017) already suggest twirling for this purpose." (48) | SOURCE-VERIFIED | [arXiv:1612.02058v3](https://arxiv.org/pdf/1612.02058v3#page=4), Conclusions, p. 4: Pauli or Clifford twirling to make characterization easier. |
-| twirling-r03 | "Twirling amplitude damping with strength γ gives p_X=p_Y=γ/4 and p_Z=(2−γ−2√(1−γ))/4 ... unital: \|1⟩ decays with chance γ before twirling and γ/2 after." (48) | PROVEN | p_P is the sum over Kraus operators of \|tr(P K)/2\|^2, with K0=diag(1,√(1−γ)), K1=√γ\|0⟩⟨1\|. Population decay after twirling is p_X+p_Y. The Ghosh et al. body was not reread. |
+| twirling-r03 | "Twirling amplitude damping with strength γ gives p_X=p_Y=γ/4 and p_Z=(2−γ−2√(1−γ))/4 ... unital: \|1⟩ decays with chance γ before twirling and γ/2 after." (48) | PROVEN, SOURCE-VERIFIED | p_P is the sum over Kraus operators of \|tr(P K)/2\|^2, with K0=diag(1,√(1−γ)), K1=√γ\|0⟩⟨1\|. Population decay after twirling is p_X+p_Y. [Ghosh et al. v2, Eq. (10), p. 4](https://arxiv.org/pdf/1210.5799v2#page=4) gives the same values at T2=2T1. |
 
 P3, line 48: "so probabilistic error cancellation can be applied" reads better than "the approach ... can hold". No P1 or P2.
 

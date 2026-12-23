@@ -29,6 +29,7 @@ DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
 import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
 from email.utils import parsedate_to_datetime
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from html.parser import HTMLParser
@@ -48,6 +49,8 @@ MAX_DECODED_BYTES = 64 * 1024 * 1024
 PACE = {'arxiv.org': 15, 'export.arxiv.org': 3}
 pace_locks = {host: threading.Lock() for host in PACE}
 last_start = {}
+MAX_SPLIT_CALLS = 100  # extra API calls per lookup, to corner ids that make it answer HTTP 5xx
+MAX_ODD_PAGES = 20     # abstract pages for ids the API cannot answer even alone
 START = time.monotonic()
 
 
@@ -354,25 +357,32 @@ def arxiv_abstract(identifier):
     return {'year': year, 'title': title, 'venue': 'arXiv', 'authors': authors}
 
 
-def arxiv_api(batch):
-    """One API call for a batch, tried twice. None when the API does not answer."""
+def arxiv_api(batch, tries=2):
+    """One API call for a batch. Returns (xml, False), or (None, answered). answered means an
+    HTTP 5xx: the API is alive but cannot serve this batch."""
     url = 'https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))
-    for attempt in (1, 2):
+    for attempt in range(1, tries + 1):
         try:
-            return ET.fromstring(get(url, tries=1))
+            return ET.fromstring(get(url, tries=1)), False
         except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
-            if attempt == 2:
-                return None
+            answered = isinstance(exc, urllib.error.HTTPError) and 500 <= exc.code < 600
+            if attempt == tries:
+                return None, answered
             headers = getattr(exc, 'headers', None) or {}
             try:
                 time.sleep(retry_delay(headers.get('Retry-After'), attempt))  # get() adds the pace
             except urllib.error.URLError:
-                return None  # asked to wait longer than the cap
+                return None, answered  # asked to wait longer than the cap
 
 
 def arxiv(ids):
     """Look up many arXiv ids at once, with or without a version. Returns {id as asked: record
-    or the exception}; missing ids are left out. get() paces the calls."""
+    or the exception}; missing ids are left out. get() paces the calls.
+
+    The API answers HTTP 500 for a whole batch that holds an id it cannot serve (some old
+    versions of old papers, though arxiv.org has them). Such a batch is halved until the id
+    stands alone, and only that id is read from its abstract page. A timeout or refusal ends
+    the asking. Extra calls and pages are capped; what is left unchecked fails."""
     out, ns = {}, {'a': 'http://www.w3.org/2005/Atom'}
     # One paper at most once per call, so each entry answers exactly one asked id.
     rounds, seen = {}, {}
@@ -380,25 +390,37 @@ def arxiv(ids):
     for identifier in ids:
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
-    silent = False
-    for batch in [group[i:i + 50] for group in rounds.values() for i in range(0, len(group), 50)]:
-        # A batch that failed both tries ends the asking: a hanging API costs 90 s a try.
-        x = None if silent else arxiv_api(batch)
+    queue = deque((group[i:i + 50], 2) for group in rounds.values() for i in range(0, len(group), 50))
+    silent, splits, alone = False, 0, []
+    unanswered = LookupError('arXiv API did not answer; run again')
+    def lookup(identifier):
+        try:
+            return identifier, arxiv_abstract(identifier)
+        except Exception as exc:
+            return identifier, exc
+    def read_pages(wanted):
+        with ThreadPoolExecutor(4) as pool:
+            out.update(pool.map(lookup, wanted))
+    while queue:
+        batch, tries = queue.popleft()  # one try: a half of a batch that answered 5xx
+        x, answered = None, False
+        if not silent and (tries > 1 or splits < MAX_SPLIT_CALLS):
+            splits += tries == 1
+            x, answered = arxiv_api(batch, tries)
+            silent = x is None and not answered
         if x is None:
-            silent = True
+            if answered and len(batch) > 1:
+                half = len(batch) // 2
+                queue.extendleft([(batch[half:], 1), (batch[:half], 1)])
+            elif answered:
+                alone.append(batch[0])
             # Some networks deny the API but allow official abstract pages. Pages are 15 s
             # apart, so only a small lookup may use them: a large one would stall CI.
             # Fail closed either way: missing/invalid metadata never passes.
-            if len(ids) > 20:
-                out.update((i, LookupError('arXiv API did not answer; run again')) for i in batch)
-                continue
-            def lookup(identifier):
-                try:
-                    return identifier, arxiv_abstract(identifier)
-                except Exception as exc:
-                    return identifier, exc
-            with ThreadPoolExecutor(4) as pool:
-                out.update(pool.map(lookup, batch))
+            elif len(ids) <= 20:
+                read_pages(batch)
+            else:
+                out.update((i, unanswered) for i in batch)
             continue
         asked = {bare(i): i for i in batch}
         for e in x.findall('a:entry', ns):
@@ -411,6 +433,8 @@ def arxiv(ids):
                     continue
                 out[identifier] = {'year': e.findtext('a:published', '', ns)[:4], 'title': title, 'venue': 'arXiv',
                                    'authors': names([surname(a.text) for a in e.findall('a:author/a:name', ns)])}
+    read_pages(alone[:MAX_ODD_PAGES])
+    out.update((i, unanswered) for i in alone[MAX_ODD_PAGES:])
     return out
 
 bare = lambda a: re.sub(r'v\d+$', '', re.sub('(?i)^arxiv:', '', a))

@@ -789,16 +789,21 @@ class ArxivApiRefused(unittest.TestCase):
         clock.start()
         self.addCleanup(clock.stop)
 
-    def lookup(self, ids, *api):
-        """Run arxiv(ids). api: the worker's answers to API calls, the last one repeats."""
+    def lookup(self, ids, *api, gone=()):
+        """Run arxiv(ids). api: the worker's answers to API calls, the last one repeats, or one
+        function from the URL to an answer. gone: ids whose abstract page is a 404."""
         answers = list(api)
         def worker(cmd, input, capture_output, timeout):
             url = refs.json.loads(input)[0]
             self.asked.append((url, self.clock.now - 1000.0))
             if 'export' in url:
+                if callable(answers[0]):
+                    return answers[0](url)
                 return answers.pop(0) if len(answers) > 1 else answers[0]
+            if url.split('/abs/')[1] in gone:
+                return CompletedProcess(cmd, 1, b'', b'{"status":404}')
             page = ('<meta name="citation_title" content="T"><meta name="citation_arxiv_id" content="%s">'
-                    '<meta name="citation_date" content="2020/01/02">' % url.rsplit('/', 1)[1])
+                    '<meta name="citation_date" content="2020/01/02">' % url.split('/abs/')[1])
             return CompletedProcess(cmd, 0, page.encode(), b'')
         with patch.object(refs.subprocess, 'run', side_effect=worker):
             return refs.arxiv(ids)
@@ -851,6 +856,53 @@ class ArxivApiRefused(unittest.TestCase):
         self.assertEqual(len(self.asked), 1)
         self.assertEqual(len(found), 21)
         self.assertEqual(self.clock.now, 1000.0)
+
+
+class ArxivApiServerError(unittest.TestCase):
+    """The API answers HTTP 500 for a whole batch that holds an id it cannot serve (seen live
+    for the old versions quant-ph/0408052v1 and quant-ph/0203073v2)."""
+    setUp, lookup, pages = ArxivApiRefused.setUp, ArxivApiRefused.lookup, ArxivApiRefused.pages
+    IDS = [f'2001.{n:05d}v1' for n in range(60)]
+
+    @staticmethod
+    def api(*bad, status=500):
+        def answer(url):
+            asked = url.split('id_list=')[1].split(',')
+            if set(asked) & set(bad):
+                return CompletedProcess([], 1, b'', b'{"status":%d}' % status)
+            return CompletedProcess([], 0, feed(*[(i, 'T') for i in asked]), b'')
+        return answer
+
+    def calls(self):
+        return len(self.asked) - len(self.pages())
+
+    def test_only_the_bad_id_is_looked_at_on_its_page(self):
+        found = self.lookup(self.IDS, self.api(self.IDS[7]))
+        self.assertEqual(self.pages(), ['https://arxiv.org/abs/' + self.IDS[7]])
+        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
+        self.assertLessEqual(self.calls(), 2 + 1 + 2 * 6)  # 2 batches, a retry, 6 halvings
+
+    def test_a_bad_id_without_a_page_fails_alone(self):
+        found = self.lookup(self.IDS, self.api(self.IDS[7]), gone=[self.IDS[7]])
+        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [self.IDS[7]])
+        self.assertIn('404', str(found[self.IDS[7]]))
+
+    def test_split_calls_and_pages_are_capped(self):
+        ids = [f'2001.{n:05d}v1' for n in range(600)]
+        found = self.lookup(ids, CompletedProcess([], 1, b'', b'{"status":503}'))
+        self.assertLessEqual(self.calls(), 2 * 12 + refs.MAX_SPLIT_CALLS)
+        self.assertLessEqual(len(self.pages()), refs.MAX_ODD_PAGES)
+        self.assertEqual(set(found), set(ids))
+        failed = [r for r in found.values() if not isinstance(r, dict)]
+        self.assertGreaterEqual(len(failed), 600 - refs.MAX_ODD_PAGES)
+        self.assertTrue(all('run again' in str(r) for r in failed))
+
+    def test_a_timeout_still_stops_the_asking(self):
+        def hang(url):
+            raise refs.subprocess.TimeoutExpired('worker', 90)
+        found = self.lookup(self.IDS, hang)
+        self.assertEqual((self.calls(), self.pages()), (2, []))
+        self.assertEqual(len([r for r in found.values() if 'run again' in str(r)]), 60)
 
 
 class ArxivAbstractByApi(unittest.TestCase):

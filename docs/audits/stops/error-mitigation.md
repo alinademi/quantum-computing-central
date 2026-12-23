@@ -111,3 +111,11 @@ Each reading-list row and inline link of the lesson, fetched logged out on 2026-
 - Recomputed: 0.81, 0.531441, 0.348678; extrapolated 0.985203 (error −0.0148, unmitigated −0.19); sum of squared weights 334/64; γ(0.1)=1.16667, γ⁴=1.8526; budget factors 1.825, 20.24, 409.6 at L = 20, 100, 200; at 100 layers noisy 0.36603, extrapolated 0.62747.
 - Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. Axe 4.14.1 flags the 20px radio dot of the Guess (rule target-size) at 768px, dark. Each dot sits inside its label, which is at least 188 by 44 px, so the clickable target meets 24 px. Reported for the reviewer, not changed.
 - Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/error-mitigation.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| error-mitigation-12 | "for local stochastic noise, error correction" (line 56) | `0be64281` | Gottesman 0904.2557v1, Theorem 10, pp. 38 to 41; batch 19 proof `../proofs/batch-19-threshold.md` | SOURCE-VERIFIED |

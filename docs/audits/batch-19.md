@@ -57,10 +57,12 @@ Claude Sonnet writer. The text above is the record of 2026-12-04 and is not chan
 | annealing | #85 | [annealing](stops/annealing.md) | Row 05 settled; no open row |
 | nisq | #86 | [nisq](stops/nisq.md) | No open row |
 | photonic | #87 | [photonic](stops/photonic.md) | Row 05 settled for ideal components; no open row |
-| error-mitigation | #88 | [error-mitigation](stops/error-mitigation.md) | Rows 01, 02, 08, 09, 10 settled; **row 12 open**: `mdx:56` states the threshold theorem without its noise model |
+| error-mitigation | #88 | [error-mitigation](stops/error-mitigation.md) | Rows 01, 02, 08, 09, 10 settled; row 12 (noise model at `mdx:56`) repaired; no open row |
 | classical-codes | #90 | [classical-codes](stops/classical-codes.md) | No open row |
 
 - Fix and proof tickets named above and now closed: #401, #507, #511, #434, #506, #508, #509.
 - Checks on this revision's lessons: `npm test` 3,420 pass; type check 0 errors; build 349 pages; the batch checker passes with 75,975 valid settings; 80 browser visits (ten lessons, 320, 390, 768, 1280px, light and dark), five with an axe target-size flag on the Guess radio dot, each inside a label of at least 188 by 44 px.
 - Not run: screen reader (#587); Safari and Firefox; the full live link replay (#7, #9).
 - One source is blocked for scripted reading: the PMC page of Kim et al. (reCAPTCHA). The publisher PDF was read instead.
+
+Update, same day: row 12 is repaired by ticket #611 (commit `0be64281`). The `error-mitigation` lesson is reviewed at revision `9c540cc6b63d38e152c7361d39e58190f5e5ea63`; the other nine stay at the revision above. The repaired lesson passed `npm test`, the build and the browser check at four widths in both themes.

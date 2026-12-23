@@ -119,3 +119,13 @@ Ticket #611. The rows above stay as they were found. Each finding below was chec
 | Row | Words now in the lesson | Commit | Proof or source | Status now |
 |---|---|---|---|---|
 | error-mitigation-12 | "for local stochastic noise, error correction" (line 56) | `0be64281` | Gottesman 0904.2557v1, Theorem 10, pp. 38 to 41; batch 19 proof `../proofs/batch-19-threshold.md` | SOURCE-VERIFIED |
+
+## Link change, 2026-12-23, revision 6df2a9027f507a14bb2ebb59ceae66073bbfdebe
+
+Ticket #9. One link changed: the inline link for Kim et al. (2023) at line 56. The words of the lesson did not change. PubMed Central showed a reCAPTCHA page. It was not worked around. The rows above stay as they were. Review pending.
+
+| Source | URL | Version | HTTP | Fetched | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---|---|---|---|---|
+| Kim et al. 2023 (inline) | https://www.nature.com/articles/s41586-023-06096-3.pdf | published, Nature 618, 500 | 200, logged out | 2026-12-23 | `029c31154909275d84d7dff8d8c63adef50ae31c846583c40b3fc496ceeea2e2` | CC BY 4.0 (stated in the PDF) | Title on p1. 127-qubit processor and utility before fault tolerance, p1; zero-noise extrapolation, p2; probabilistic error amplification of a sparse Pauli–Lindblad model, p3. Supports. |
+
+Identity: title and authors on p1, and the same hash as the publisher PDF in the table above. The working copy is kept outside Git; fetch it again from the URL.

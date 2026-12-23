@@ -98,3 +98,13 @@ Named in the text without a link and not downloaded this time: Müller, Cole and
 - Recomputed: at τ=10, σ=1 the Ramsey variance is 0.967484 and the echo variance 0.016056 (coherences 0.6165, 0.9920); at τ=0.01, σ=10 they are 1.98 and 1.94 (0.3716, 0.3791). At E_J/E_C = 60 the factor e^(−√480) is 3.06e-10.
 - Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. Axe 4.14.1 flags the 20px radio dot of the Guess (rule target-size) at 320px, light and dark. Each dot sits inside its label, which is at least 188 by 44 px, so the clickable target meets 24 px. Reported for the reviewer, not changed.
 - Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).
+
+## Citation change, 2026-12-23, revision 0b235af105cfbea505f06541fcbfccebfa3530cb
+
+Ticket #9. One section number changed at line 60: "Clerk et al. 2010, §II.B.1" is now "§II.B". The link and the science words did not change. Section II.B of the linked copy has no numbered part, so the "§II.B.1" above was wrong. The rows above stay as they were. Review pending.
+
+| Source | URL | Version | HTTP | Fetched (UTC) | SHA-256 | Licence as the site states it | Place checked and result |
+|---|---|---|---:|---|---|---|---|
+| clerk-2010-noise | https://arxiv.org/pdf/0810.4729v2 | v2 | 200 | 2026-12-22 | `1cce1492df1940404923b55ff20a01d862d611d8f25f5f47b73e93d0abf0583d` | http://arxiv.org/licenses/nonexclusive-distrib/1.0/ | §II.B starts on PDF p.7 and holds Eqs. (2.5) to (2.7) there, with no subsection (contents list on p.1; page p.7 read). Appendix B.1, "Two-level system as a spectrum analyzer", p.56, derives the rates of Eqs. (2.6). Supports. |
+
+Identity: the arXiv stamp on p.1 reads 0810.4729v2. The working copy is kept outside Git; fetch it again from the URL.

@@ -1,7 +1,7 @@
 ---
 slug: hilbert-space
 title: "Hilbert space"
-definition: "A vector space with an inner product that is complete: sequences whose terms get ever closer have a limit inside it."
+definition: "A vector space with an inner product that is complete: if the later terms of a sequence all get as close to each other as you like, it has a limit inside."
 lessons: [vector-spaces, inner-product, qubit]
 sources:
   - key: zwiebach-2013-805

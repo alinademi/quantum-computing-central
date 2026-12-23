@@ -5,8 +5,8 @@ definition: "A number for how often, or how badly, something goes wrong. It mean
 lessons: [noise-sources, randomized-benchmarking, error-correction]
 sources:
   - key: kliesch-2021-certification
-    part: "Section II, average gate fidelity and average error rate, Equations 205 and 211"
-    link: https://arxiv.org/pdf/2010.05925v3#page=35
+    part: "Section III.A.2, average gate fidelity and average error rate, Equations 205 and 211"
+    link: https://arxiv.org/pdf/2010.05925v3#page=34
   - key: magesan-2011-rb
     part: "Equation 5, average error rate"
     link: https://arxiv.org/pdf/1009.3639v1#page=2
@@ -17,7 +17,7 @@ sources:
 
 ## Notation and assumptions
 
-The average gate infidelity is $r=1-F_{\mathrm{avg}}$, where $F_{\mathrm{avg}}$ averages the fidelity between ideal and noisy outputs over all pure inputs. For depolarizing noise with parameter $p$ in dimension $d$, $r=(1-p)(d-1)/d$. A logical error rate is counted for a code, for example per check cycle.
+The average gate infidelity is $r=1-F_{\mathrm{avg}}$, where $F_{\mathrm{avg}}$ averages the fidelity between ideal and noisy outputs over all pure inputs. Depolarizing noise in dimension $d$ keeps the state with chance $p$, else replaces it by the fully mixed state: $\rho\mapsto p\rho+(1-p)I/d$. For it, $r=(1-p)(d-1)/d$. A logical error rate is counted for a code, for example per check cycle.
 
 ## Example
 

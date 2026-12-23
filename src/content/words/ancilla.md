@@ -9,7 +9,7 @@ sources:
     link: https://www.scottaaronson.com/qclec.pdf#page=30
   - key: aaronson-2018-qclec
     part: "Section 17.2, Quantum garbage collection"
-    link: https://www.scottaaronson.com/qclec.pdf#page=136
+    link: https://www.scottaaronson.com/qclec.pdf#page=135
   - key: watrous-2025-understanding
     part: "Cleaning up the garbage"
     link: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage

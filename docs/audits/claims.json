@@ -265,8 +265,8 @@
         "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
         "path": "src/content/stops/teleportation.mdx",
         "start": 26,
-        "end": 30,
-        "sha256": "fe143614cdcb74b2d19f953e96b8beae78e2f57da98150ff58ff8c94b90bad39"
+        "end": 32,
+        "sha256": "30716a88b60d68e0695f92d5aa520747b07be4d33964137ae9d49f9fadb0dec8"
       },
       "evidence": [
         {
@@ -716,7 +716,7 @@
       "status": "PROVEN",
       "statement": "For f(x) = s·x mod 2 with a hidden n-bit string s, one quantum query finds s with certainty. An exact classical algorithm needs n queries, and a randomized one with worst-case success at least 1 − δ needs at least n + log₂(1 − δ).",
       "assumptions": [
-        "n ≥ 1 and the linear promise. Query model: the cost of building the oracle is not counted."
+        "n ≥ 1 and the linear promise. Query model: the cost of building the oracle is not counted. The classical bounds count queries in the worst case, not on average."
       ],
       "depends_on": [],
       "claim": {
@@ -762,7 +762,7 @@
       "date": "2026-12-23",
       "type": "theorem",
       "status": "PROVEN",
-      "statement": "If f(x) = f(y) exactly when y = x or y = x ⊕ s for a nonzero n-bit s, quantum queries find s with fewer than n + 1 queries on average, while a classical randomized algorithm with bounded error needs order 2^(n/2) queries, and that many are enough.",
+      "statement": "If f(x) = f(y) exactly when y = x or y = x ⊕ s for a nonzero n-bit s, a quantum algorithm finds s with fewer than n + 1 queries on average, while a classical randomized algorithm with bounded error needs order 2^(n/2) queries, and that many are enough.",
       "assumptions": [
         "The exact two-to-one promise with nonzero s. Query model, worst case over f. The quantum algorithm also does polynomial-time linear algebra."
       ],
@@ -962,7 +962,7 @@
       "date": "2026-12-23",
       "type": "theorem",
       "status": "PROVEN",
-      "statement": "For a fixed dimension d ≥ 2 and a finite gate alphabet in SU(d) that is closed under inverses and generates a dense subgroup, every gate has a word within error ε of length O(log^c(1/ε)) with c = ln 5 / ln(3/2) ≈ 3.97. Some gates need length at least of order log(1/ε).",
+      "statement": "For a fixed dimension d ≥ 2 and a finite gate alphabet in SU(d) that is closed under inverses and generates a dense subgroup, every element of SU(d) has a word within error ε of length O(log^c(1/ε)) with c = ln 5 / ln(3/2) ≈ 3.97. Some gates need length at least of order log(1/ε).",
       "assumptions": [
         "Operator norm error. It bounds word length, not the bit cost of finding the word with arbitrary real entries. The exponent 3.97 is not the best known one."
       ],
@@ -1010,7 +1010,7 @@
       "date": "2026-12-23",
       "type": "theorem",
       "status": "PROVEN",
-      "statement": "For every finite POVM {Eₖ} on a finite-dimensional system there are a helper system and a unitary such that measuring the helper in its standard basis gives outcome k with probability tr(Eₖρ).",
+      "statement": "For every finite POVM {Eₖ} on a finite-dimensional system there are a helper system, a fixed start state for it and a unitary such that, after the unitary, measuring the helper in its standard basis gives outcome k with probability tr(Eₖρ).",
       "assumptions": [
         "Finite dimension and finitely many outcomes. The probabilities match; the state left after the measurement depends on the instrument used."
       ],

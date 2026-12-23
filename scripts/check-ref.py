@@ -1126,7 +1126,7 @@ def check_file(path, open_links=False, offline=False, results=None):
     if states:
         print(f'{len(states)} known access limits (docs/references.md); a listed failure does not fail the run.')
         for s in states:
-            print(f'  {s["link"]}: {s["what_happens"]}. {s["reason"]} (checked by a person {s["checked"]}): {s["state"]}')
+            print(f'  {s["link"]}: {s["what_happens"]}. {s["reason"]} (last checked by hand {s["checked"]}): {s["state"]}')
     print(*problems, f'{len(rows)} sources, {len(links)} lesson, word and blog links, {len(problems)} problems', sep='\n')
     if results:
         split = lambda phase, text: dict(zip(('row', 'reason'), text.partition(': ')[::2]), link=None, phase=phase)

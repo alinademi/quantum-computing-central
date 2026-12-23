@@ -1309,7 +1309,7 @@ class KnownAccessLimits(unittest.TestCase):
     def test_a_listed_failure_is_printed_and_does_not_fail(self):
         ok, out, data = self.run_checker([self.row()], {'https://example.org/blocked.pdf': 403})
         self.assertTrue(ok, out)
-        self.assertIn(f'{self.BLOCKED}: {self.DENIED}. Refuses scripts (checked by a person 2026-12-23): still so', out)
+        self.assertIn(f'{self.BLOCKED}: {self.DENIED}. Refuses scripts (last checked by hand 2026-12-23): still so', out)
         self.assertIn('0 problems', out)
         self.assertEqual((data['problems'], [r['state'] for r in data['known_limits']]), (0, ['still so']))
 

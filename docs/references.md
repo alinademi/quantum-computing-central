@@ -1095,7 +1095,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | probabilistic-bits | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
 | double-slit | ling-2016-up3 | Section 4.3, Double-Slit Diffraction, Example 4.4 | https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction |
 | double-slit | tonomura-1989-single | Figure 5, Buildup of the electron interference pattern | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=5 |
-| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 |
+| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=4 |
 | qubit | watrous-2025-understanding | Quantum state vectors | https://arxiv.org/pdf/2507.11536v1#page=18 |
 | qubit | dewolf-notes | Section 1.3, Qubits and quantum memory | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=19 |
 | qubit | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |

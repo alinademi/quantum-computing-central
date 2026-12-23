@@ -34,7 +34,7 @@ const x = e.experiment;
   <h4>Evidence</h4>
   <ul>
     {e.evidence.map((a, i) => <li><a href={a.url}>{a.label}{e.evidence.length > 1 && ` ${i + 1}`}<span class="visually-hidden"> for {e.title}</span></a></li>)}
-    {e.sources.map((s) => <li>Source: <a href={s.url}>{s.key}</a>, {s.locator}. Version: {s.version}. Read {s.accessed_on}.</li>)}
+    {e.sources.map((s) => <li>Source: {s.authors} ({s.year}), <a href={s.url}>{s.title}</a>. {s.locator}. Version: {s.version}. Read {s.accessed_on}.</li>)}
     {e.sources.length === 0 && <li>This record names no outside source.</li>}
   </ul>
   {e.needs.length > 0 && <p>Uses: {e.needs.map((n, i) => <>{i > 0 && ', '}<a href={`#${n.id}`}>{n.title}</a></>)}.</p>}

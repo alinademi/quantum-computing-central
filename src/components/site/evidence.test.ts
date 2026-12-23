@@ -131,3 +131,11 @@ test('Given a derived number, then the page gets both what we worked out and wha
     ['0.206', '0.21'], ['0.00374', '0.0037'], ['2.137', '2.14'], ['2.132', '2.14'], ['4.959', '4.96'], ['0.00255', '0.0026'],
   ]);
 });
+
+test('Given a source, then a reader sees its authors, year and title from the references, not our key', () => {
+  const s = get('surface-code-willow-2024-below-threshold').sources[0];
+  assert.equal(s.title, 'Quantum error correction below the surface code threshold');
+  assert.match(s.authors, /Google/);
+  assert.equal(s.year, '2024');
+  for (const e of entries) for (const x of e.sources) assert.ok(x.authors && x.year && x.title, `${e.id}: ${x.key}`);
+});

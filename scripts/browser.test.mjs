@@ -2749,6 +2749,10 @@ async function useEvidence(page) {
   // What we worked out and what the paper prints, side by side.
   assert.match(await page.locator('#surface-code-willow-2024-below-threshold').innerText(), /We get 2\.137; the paper prints 2\.14\./);
   assert.match(await page.locator('#rcs-sycamore-2019-xeb').innerText(), /We get 0\.206; the paper prints 0\.21\./);
+  // A source is named by its title, which is the link; our registry key is not shown.
+  const source = page.locator('#surface-code-willow-2024-below-threshold').getByRole('link', { name: 'Quantum error correction below the surface code threshold' });
+  assert.match(await source.getAttribute('href'), /^https:\/\/arxiv\.org\/pdf\/2408\.13687v1/);
+  assert.doesNotMatch(await page.locator('main').innerText(), /google-2024-threshold|watrous-tqi/);
   const lessonLinks = await page.locator('main a[href^="/learn/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
   assert(lessonLinks.length >= all);
   for (const h of lessonLinks) assert(lessonRoutes.includes(h), `no lesson page ${h}`);

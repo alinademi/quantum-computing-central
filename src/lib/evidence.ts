@@ -1,9 +1,12 @@
 // The public proof and experiment list (#345, #344), from the claim records in docs/audits/.
 // claims.json is the record contract (docs/audits/claims.md); claims-extra.json holds titles, lessons and experiment fields.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import claims from '../../docs/audits/claims.json' with { type: 'json' };
 import extra from '../../docs/audits/claims-extra.json' with { type: 'json' };
 import { href, stops } from './curriculum.ts';
 import { fold } from './glossary.ts';
+import { sourceRows } from './words.ts';
 
 type Anchor = { role?: string; revision: string; path: string; start: number; end: number };
 type Source = { key: string; version: string; url: string; locator: string; accessed_on: string; license: string };
@@ -44,6 +47,9 @@ export const rules: Record<string, (i: any[]) => number> = {
   'gate-infidelity': ([f, n]) => 1 - f ** (1 / n),
 };
 
+// Readers see a source by authors, year and title, not by its registry key.
+const registry = sourceRows(readFileSync(join(process.cwd(), 'docs/references.md'), 'utf8'));
+
 const records = claims.records as unknown as Claim[];
 const extras = extra.records as unknown as Record<string, Extra>;
 const ref = (id: string) => ({ id, title: extras[id].title });
@@ -54,7 +60,7 @@ export const entries = records.map((c) => {
   const kind = x.experiment?.kind ?? c.type;
   return {
     id: c.id, version: c.version, date: c.date, statement: c.statement, assumptions: c.assumptions,
-    sources: c.sources,
+    sources: c.sources.map((s) => ({ ...s, ...registry.get(s.key)! })),
     // One digit more than the paper prints, so the reader sees how close it is.
     derived: (x.experiment?.derived ?? []).map((d) => ({ what: d.what, got: rules[d.rule](d.inputs).toFixed(d.digits + 1), printed: d.printed.toFixed(d.digits) })),
     title: x.title, experiment: x.experiment, lessons, kind, kindWord: kindWords[kind],

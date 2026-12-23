@@ -806,7 +806,7 @@ class ArxivApiRefused(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
 
-    def lookup(self, ids, *api, gone=()):
+    def lookup(self, ids, *api, gone=(), **limits):
         """Run arxiv(ids). api: the worker's answers to API calls, the last one repeats, or one
         function from the URL to an answer. gone: ids whose abstract page is a 404."""
         answers = list(api)
@@ -823,7 +823,7 @@ class ArxivApiRefused(unittest.TestCase):
                     '<meta name="citation_date" content="2020/01/02">' % url.split('/abs/')[1])
             return CompletedProcess(cmd, 0, page.encode(), b'')
         with patch.object(refs.subprocess, 'run', side_effect=worker):
-            return refs.arxiv(ids)
+            return refs.arxiv(ids, **limits)
 
     @staticmethod
     def good(url):
@@ -933,6 +933,82 @@ class ArxivApiServerError(unittest.TestCase):
         self.assertLessEqual(len(self.calls()), refs.LOOKUP_BUDGET // 3 + 1)
         self.assertLessEqual(len(self.pages()), refs.MAX_ODD_PAGES)
         self.assertEqual(set(found), set(ids))
+
+
+class ArxivReplayLimits(unittest.TestCase):
+    """--links runs for hours, so it can outwait an API that a branch Check must give up on."""
+    setUp, lookup, pages, calls, missing = (ArxivApiRefused.setUp, ArxivApiRefused.lookup,
+                                            ArxivApiRefused.pages, ArxivApiRefused.calls, ArxivApiRefused.missing)
+    good = staticmethod(ArxivApiRefused.good)
+    IDS = [f'2001.{n:05d}' for n in range(966)]
+    BUSY = CompletedProcess([], 1, b'', b'{"status":429}')
+    OVERLOADED = CompletedProcess([], 1, b'', b'{"status":503}')
+
+    def reset(self):
+        refs.last_start.clear()
+        self.asked, self.clock.now = [], 1000.0
+
+    def outage(self, refusal, seconds):
+        def answer(url):
+            if self.clock.now - 1000.0 >= seconds:
+                return self.good(url)
+            if refusal is None:  # the API hangs
+                self.clock.now += refs.API_SOCKET_TIMEOUT
+                raise refs.subprocess.TimeoutExpired('worker', 90)
+            return refusal
+        return answer
+
+    def test_a_20_minute_outage_passes_in_the_replay(self):
+        for name, refusal in (('429', self.BUSY), ('503', self.OVERLOADED),
+                              ('403', ArxivApiRefused.REFUSED), ('timeout', None)):
+            with self.subTest(name):
+                self.reset()
+                found = self.lookup(self.IDS, self.outage(refusal, 1200), replay=True)
+                self.assertEqual((len(self.missing(self.IDS, found)), self.pages()), (0, []))
+                self.assertLessEqual(self.clock.now - 1000.0, 3600)
+
+    def test_the_branch_limits_stay(self):
+        found = self.lookup(self.IDS, self.outage(self.BUSY, 1200))
+        self.assertEqual(self.missing(self.IDS, found), self.IDS)
+        self.assertLessEqual(self.clock.now - 1000.0, 363)
+        self.reset()
+        self.lookup(self.IDS[:1], self.BUSY, self.good)
+        self.assertEqual([at for _, at in self.calls()], [0, 15])
+
+    def test_the_replay_waits_longer_after_429_and_503(self):
+        for refusal in (self.BUSY, self.OVERLOADED):
+            self.reset()
+            self.lookup(self.IDS[:1], refusal, self.good, replay=True)
+            self.assertGreaterEqual(self.calls()[1][1], 60)
+
+    def test_an_outage_beyond_the_replay_budget_fails_closed(self):
+        for refusal in (self.BUSY, self.OVERLOADED, ArxivApiRefused.REFUSED, None):
+            self.reset()
+            found = self.lookup(self.IDS, self.outage(refusal, 10 ** 9), replay=True)
+            self.assertEqual((self.missing(self.IDS, found), self.pages()), (self.IDS, []))
+            self.assertTrue(all('run again' in str(r) for r in found.values()))
+            self.assertLessEqual(self.clock.now - 1000.0, 3600 + refs.FETCH_TIMEOUT)
+
+    def test_the_replay_reads_at_most_100_pages(self):
+        for count, pages in ((100, 100), (101, 0)):
+            self.reset()
+            found = self.lookup(self.IDS[:count], ArxivApiRefused.REFUSED, replay=True)
+            self.assertEqual(len(self.pages()), pages)
+            self.assertEqual(count - len(self.missing(self.IDS[:count], found)), pages)
+
+    def test_only_the_link_replay_gets_the_replay_limits(self):
+        md = ('\n## Sources\n| key | title | year | doi | arxiv | url | level |\n|---|---|---|---|---|---|---|\n'
+              '| a | T | 2020 | - | arXiv:2001.00000 | - | Research |\n\n## Learn more\n| stop | key | part | link |\n|---|---|---|---|\n')
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(md)
+            for links in (False, True):
+                with patch.object(refs, 'arxiv', return_value={}) as arxiv, patch.object(
+                        refs, 'lesson_link_rows', return_value=[]), patch('sys.stdout', io.StringIO()):
+                    refs.check_file(str(path), links)
+                arxiv.assert_called_once_with(['2001.00000'], replay=links)
 
 
 class ArxivAbstractByApi(unittest.TestCase):

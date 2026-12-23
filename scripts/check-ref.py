@@ -52,6 +52,10 @@ pace_locks = {host: threading.Lock() for host in PACE}
 last_start = {}
 LOOKUP_BUDGET = 360  # seconds one arXiv lookup keeps asking an API that does not answer
 MAX_ODD_PAGES = 20   # abstract pages for what the API never answered
+# The --links replay runs for hours and stalls no branch, so it can wait out an outage.
+REPLAY_BUDGET = 3600
+REPLAY_ODD_PAGES = 100
+REPLAY_BUSY_WAIT = 60  # after HTTP 429 or 503
 START = time.monotonic()
 
 
@@ -380,12 +384,13 @@ def retry_after(error):
         return 0
 
 
-def arxiv(ids):
+def arxiv(ids, replay=False):
     """Look up many arXiv ids at once, with or without a version. Returns {id as asked: record
     or the exception}; missing ids are left out. get() paces the calls.
 
     A batch the API does not answer is asked again after the others, in halves, with waits of
-    15, 30, 60, then 120 s, for LOOKUP_BUDGET seconds in all. The API answers HTTP 500 for a
+    15, 30, 60, then 120 s, for LOOKUP_BUDGET seconds in all (replay: up to 600 s waits,
+    REPLAY_BUDGET seconds, and a wait after HTTP 429 or 503). The API answers HTTP 500 for a
     whole batch that holds an id it cannot serve (some old versions of old papers, though
     arxiv.org has them), so such a batch is halved at once until the id stands alone. What is
     still unchecked is read from abstract pages if it is small, and fails if it is not."""
@@ -397,7 +402,9 @@ def arxiv(ids):
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
     waiting = [group[i:i + 50] for group in rounds.values() for i in range(0, len(group), 50)]
-    alone, pause, end = [], 15, time.monotonic() + LOOKUP_BUDGET
+    budget, max_pages, busy_wait, max_pause = ((REPLAY_BUDGET, REPLAY_ODD_PAGES, REPLAY_BUSY_WAIT, 600)
+                                               if replay else (LOOKUP_BUDGET, MAX_ODD_PAGES, 0, 120))
+    alone, pause, end = [], 15, time.monotonic() + budget
     while waiting:
         queue, waiting = deque(waiting), []
         while queue and time.monotonic() < end:
@@ -415,7 +422,7 @@ def arxiv(ids):
                     queue.extendleft(reversed(halves))
                 else:
                     alone += batch
-                if after := retry_after(error):
+                if after := max(retry_after(error), busy_wait if code in (429, 503) else 0):
                     if time.monotonic() + after >= end:
                         end = time.monotonic()  # asked to wait beyond the budget: give up
                     else:
@@ -436,7 +443,7 @@ def arxiv(ids):
         if not waiting or time.monotonic() + pause >= end:
             break
         time.sleep(pause)
-        pause = min(2 * pause, 120)
+        pause = min(2 * pause, max_pause)
     def lookup(identifier):
         try:
             return identifier, arxiv_abstract(identifier)
@@ -446,7 +453,7 @@ def arxiv(ids):
     # Pages are 15 s apart, so only a small rest may use them: a large one would stall CI.
     # Fail closed either way: missing/invalid metadata never passes.
     with ThreadPoolExecutor(4) as pool:
-        out.update(pool.map(lookup, rest if len(rest) <= MAX_ODD_PAGES else alone[:MAX_ODD_PAGES]))
+        out.update(pool.map(lookup, rest if len(rest) <= max_pages else alone[:max_pages]))
     unanswered = LookupError('arXiv API did not answer; run again')
     out.update((i, unanswered) for i in rest if i not in out)
     return out
@@ -945,7 +952,7 @@ def check_file(path, open_links=False, offline=False, results=None):
         # One lookup serves the metadata check and the abstract links.
         asked = list(dict.fromkeys(ids + linked))
         start = time.monotonic()
-        found = arxiv(asked)
+        found = arxiv(asked, replay=open_links)
         answered = sum(isinstance(record, dict) for record in found.values())
         progress(f'arXiv lookups done: {len(asked)} ids, {answered} found, lookup took {time.monotonic() - start:.0f} s')
         return found

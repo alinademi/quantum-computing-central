@@ -240,8 +240,9 @@ def fetch_url(link, tries=MAX_TRIES):
 
 def get(url, tries=MAX_TRIES):
     """Fetch a link. Requests to a paced host, retries and redirects included, keep its pace.
-    The wait happens here, outside the worker, so it is not fetch time."""
-    redirects = attempts = 0
+    The wait happens here, outside the worker, so it is not fetch time. A connection or read
+    that times out is tried once more: slow servers failed a different link each run (#612)."""
+    redirects = attempts = timeouts = 0
     while True:
         safe_url(url)  # Reject before starting even a worker.
         host = paced_host(url)
@@ -263,6 +264,10 @@ def get(url, tries=MAX_TRIES):
             if not host or exc.code != 429 or attempts >= tries:
                 raise
             time.sleep(retry_delay(exc.headers.get('Retry-After'), attempts))
+        except urllib.error.URLError as exc:
+            timeouts += 1
+            if 'TimeoutError' not in str(exc.reason) or timeouts > 1:
+                raise
 
 
 def fetch_once(url, tries):

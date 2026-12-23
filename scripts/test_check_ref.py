@@ -94,6 +94,27 @@ class FetchPolicy(unittest.TestCase):
         self.assertIs(conn.sock, context.return_value.wrap_socket.return_value)
         https.return_value.request.assert_called_once_with('GET', '/read?x=y', headers=refs.UA)
 
+    def test_a_timeout_is_tried_once_more_and_nothing_else_is(self):
+        timed_out = (b'{"reason":"fetch failed (TimeoutError)"}',
+                     b'{"reason":"could not establish verified HTTPS connection (TimeoutError)"}')
+        ok = CompletedProcess([], 0, b'Topic', b'')
+        for error in timed_out:
+            fail = CompletedProcess([], 1, b'', error)
+            with self.subTest(error=error):
+                with patch.object(refs.subprocess, 'run', side_effect=[fail, ok]):
+                    self.assertEqual(refs.get('https://example.org/slow'), b'Topic')
+                with patch.object(refs.subprocess, 'run', side_effect=[fail, fail, ok]) as run:
+                    with self.assertRaisesRegex(refs.urllib.error.URLError, 'TimeoutError'):
+                        refs.get('https://example.org/dead')
+                    self.assertEqual(run.call_count, 2)
+        for error in (b'{"status":404}', b'{"reason":"could not establish verified HTTPS connection (certificate check failed: x)"}',
+                      b'{"reason":"empty response"}'):
+            with self.subTest(error=error), patch.object(
+                    refs.subprocess, 'run', side_effect=[CompletedProcess([], 1, b'', error), ok]) as run:
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.get('https://example.org/read')
+                self.assertEqual(run.call_count, 1)
+
     def test_a_failed_connection_says_why(self):
         bad = refs.ssl.SSLCertVerificationError()
         bad.verify_message = 'unable to get local issuer certificate'

@@ -698,6 +698,46 @@ for (const width of widths) test(`map heading says how many stops are built ${wi
   await checkLayout(page);
 }));
 
+// #609: a topic chip label never leaves its chip, at normal and 200% text.
+for (const width of [320, 390]) for (const size of ['100%', '200%']) test(`map chip labels stay inside their chips ${width}px text ${size}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.evaluate(size => { document.documentElement.style.fontSize = size; return document.fonts.ready; }, size);
+  const chips = page.locator('.chips button');
+  assert(await chips.count() > 0, 'No topic chips');
+  const out = await chips.evaluateAll(list => list.flatMap(el => {
+    const box = el.getBoundingClientRect(), range = document.createRange();
+    range.selectNodeContents(el);
+    return [...range.getClientRects()].some(r => r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1) ? [el.textContent.trim()] : [];
+  }));
+  assert.deepEqual(out, [], 'Labels past their chip border');
+  await checkLayout(page);
+}));
+
+// #350: a chip focused by keyboard is wholly in the sideways row (WCAG 2.4.7). A mouse click moves neither row nor page.
+for (const width of [320, 390]) for (const size of ['100%', '200%']) test(`map focused chips are wholly in view ${width}px text ${size}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.evaluate(size => { document.documentElement.style.fontSize = size; return document.fonts.ready; }, size);
+  const names = await page.locator('.chips button').allTextContents();
+  assert(names.length > 0, 'No topic chips');
+  await page.locator('[name="view"][value="region"]').focus();
+  const cut = [];
+  for (const [key, order] of [['Tab', names], ['Shift+Tab', names.slice(0, -1).reverse()]]) for (const name of order) {
+    await page.keyboard.press(key);
+    const f = await page.evaluate(() => {
+      const el = document.activeElement, box = el.getBoundingClientRect(), row = document.querySelector('.chips').getBoundingClientRect();
+      return { name: el.textContent, inside: box.left >= row.left - 1 && box.right <= row.right + 1 };
+    });
+    assert.equal(f.name, name, `${key} order`);
+    if (!f.inside) cut.push(`${key} ${name}`);
+  }
+  assert.deepEqual(cut, [], 'Focused chips cut by the row');
+  const at = () => page.evaluate(() => [document.querySelector('.chips').scrollLeft, scrollY]);
+  await page.evaluate(() => { document.activeElement.blur(); const row = document.querySelector('.chips'); row.scrollIntoView({ block: 'center' }); row.scrollLeft = 40; });
+  const box = await page.locator('.chips button').first().boundingBox();
+  const before = await at();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  assert.equal(await page.locator('.chips button').first().getAttribute('aria-pressed'), 'true', 'The click landed');
+  assert.deepEqual(await at(), before, 'A click moves neither the row nor the page');
+}));
+
 for (const width of widths) test(`map clear filters, region counts and planned switch ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   const search = page.getByRole('searchbox', { name: 'Search lessons' });
   const clear = page.locator('#clear-filters'), planned = page.locator('#show-planned'), foundations = page.locator('.chips [data-region="foundations"]');

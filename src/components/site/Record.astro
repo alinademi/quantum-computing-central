@@ -1,0 +1,60 @@
+---
+// One claim record on /evidence/. Its id is the permanent anchor.
+import type { Entry } from '../../lib/evidence.ts';
+
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const x = e.experiment;
+---
+<article class="record" id={e.id} aria-labelledby={`t-${e.id}`} data-q={e.q} data-status={e.status} data-kind={e.kind}>
+  <h3 id={`t-${e.id}`}><a href={`#${e.id}`}>{e.title}</a></h3>
+  <p class="meta"><strong class="status">{e.statusWord}</strong> · {e.kindWord} · record version {e.version}, {e.date}</p>
+  {e.status === 'FALSE' && <p class="warn">This statement is false.{e.replacedBy && <> Replaced by <a href={`#${e.replacedBy.id}`}>{e.replacedBy.title}</a>.</>}</p>}
+  <p class="statement">{e.statement}</p>
+  <h4>{x ? 'Limits' : 'Conditions'}</h4>
+  <ul>{e.assumptions.map((a) => <li>{a}</li>)}</ul>
+  {x && (
+    <>
+      <h4>Values</h4>
+      <ul>{x.values.map((v) => <li><strong>{v.what}:</strong> {v.value}. Unit: {v.unit}. Per: {v.per}. Uncertainty: {v.uncertainty}.</li>)}</ul>
+      <dl>
+        <div><dt>Machine or system</dt><dd>{x.device}</dd></div>
+        <div><dt>Method</dt><dd>{x.method}</dd></div>
+        <div><dt>Version read is dated</dt><dd>{x.reported}</dd></div>
+        <div><dt>Data</dt><dd>{x.data.note}{x.data.url && <> <a href={x.data.url}>Data link<span class="visually-hidden"> for {e.title}</span></a>.</>}{x.data.license && <> Licence: {x.data.license}.</>}</dd></div>
+      </dl>
+      {x.derived && (
+        <>
+          <h4>Worked again from the printed numbers</h4>
+          <ul>{x.derived.map((d) => <li>{d.what}.</li>)}</ul>
+        </>
+      )}
+    </>
+  )}
+  <h4>Evidence</h4>
+  <ul>
+    {e.evidence.map((a, i) => <li><a href={a.url}>{a.label}{e.evidence.length > 1 && ` ${i + 1}`}<span class="visually-hidden"> for {e.title}</span></a></li>)}
+    {e.sources.map((s) => <li>Source: <a href={s.url}>{s.key}</a>, {s.locator}. Version: {s.version}. Read {s.accessed_on}.</li>)}
+    {e.sources.length === 0 && <li>This record names no outside source.</li>}
+  </ul>
+  {e.needs.length > 0 && <p>Uses: {e.needs.map((n, i) => <>{i > 0 && ', '}<a href={`#${n.id}`}>{n.title}</a></>)}.</p>}
+  {e.replaces.length > 0 && <p>Replaces the false statement: {e.replaces.map((n, i) => <>{i > 0 && ', '}<a href={`#${n.id}`}>{n.title}</a></>)}.</p>}
+  <p>{e.lessons.length > 1 ? 'Lessons' : 'Lesson'}: {e.lessons.map((l, i) => <>{i > 0 && ', '}<a href={l.url}>{l.name}</a></>)}.</p>
+</article>
+
+<style>
+  .record { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); max-width: var(--read); min-width: 0; padding-top: var(--s4); border-top: 1px solid var(--rule); scroll-margin-top: var(--s4); overflow-wrap: anywhere }
+  .record[hidden] { display: none }
+  h3 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem) }
+  h3 a { display: inline-block; min-height: 1.5rem; text-decoration: none }
+  h3 a:hover { text-decoration: underline }
+  h4 { font-size: 1rem; margin-top: var(--s2) }
+  .meta { color: var(--ink-2); font-size: .9375rem }
+  .status { color: var(--ink) }
+  .warn { padding: var(--s2) var(--s3); border-left: 3px solid var(--signal); font-weight: 600 }
+  .statement { font-size: 1.125rem; line-height: 1.55 }
+  ul { display: grid; gap: .25rem; padding-left: 1.25rem; list-style: disc }
+  dl { display: grid; gap: var(--s2) }
+  dt { font-weight: 600 }
+  dd { margin: 0 }
+</style>

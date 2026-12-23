@@ -7,6 +7,7 @@ import DepthDial from '../components/stop/DepthDial.astro';
 import NextStep from '../components/stop/NextStep.astro';
 import WhereItSits from '../components/stop/WhereItSits.astro';
 import LearnMore from '../components/stop/LearnMore.astro';
+import Records from '../components/stop/Records.astro';
 import Rail from '../components/stop/Rail.astro';
 import Faq from '../components/site/Faq.astro';
 import { href, type Stop } from '../lib/curriculum.ts';
@@ -57,6 +58,7 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
         <NextStep stop={stop} />
         <WhereItSits stop={stop} />
         <LearnMore id={stop.id} />
+        <Records id={stop.id} />
         <section class="questions" aria-labelledby="faq-title">
           <h2 id="faq-title">Questions</h2>
           <Faq items={faq} level={3} />

@@ -1,0 +1,22 @@
+---
+// The lesson's records on /evidence/ (#345, #344). Nothing for a lesson without one.
+import { recordsFor } from '../../lib/evidence.ts';
+
+interface Props { id: string }
+const list = recordsFor(Astro.props.id);
+---
+{list.length > 0 && (
+  <section class="records" aria-labelledby="records-title">
+    <h2 id="records-title">Proofs and results</h2>
+    <ul>{list.map((e) => <li><a href={`/evidence/#${e.id}`}>{e.title}</a> <span>{e.statusWord}</span></li>)}</ul>
+  </section>
+)}
+
+<style>
+  .records { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s6); max-width: var(--read) }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem) }
+  ul { display: grid; gap: var(--s2) }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); min-width: 0 }
+  a { display: inline-block; min-height: 1.5rem; font-weight: 600 }
+  span { color: var(--ink-2); font-size: .875rem }
+</style>

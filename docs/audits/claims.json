@@ -201,6 +201,1530 @@
         }
       ],
       "sources": []
+    },
+    {
+      "id": "no-signaling-local-channel",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A trace-preserving operation on Alice's system, averaged over all of its outcomes, does not change Bob's reduced state.",
+      "assumptions": [
+        "Finite-dimensional quantum mechanics. Alice sends Bob no system and no signal. All of her outcomes are included; keeping only one outcome can change the conditional state."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/no-signaling.mdx",
+        "start": 52,
+        "end": 52,
+        "sha256": "4bb1b153f360f16836575be0f89d847b6beaca1524ecd3572271266fa7b05f11"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/no-go-theorems.md",
+          "start": 16,
+          "end": 17,
+          "sha256": "6d9c247cf0689c43453617e3d8623698999886e5b28a8a8c58b1bbb6de5a63e4"
+        }
+      ],
+      "sources": [
+        {
+          "key": "aaronson-2018-qclec",
+          "version": "Author lecture notes PDF (2018 course)",
+          "url": "https://www.scottaaronson.com/qclec.pdf#page=46",
+          "locator": "PDF p. 46, the No-Communication Theorem",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 105,
+            "end": 105,
+            "sha256": "86cbde1843ce873838098438a2a9d77857142066b15462bdb6e62622c338976d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teleportation-one-ebit-two-bits",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "With one shared Bell pair |Φ+⟩ and two classical bits a and b, Bob gets back any unknown qubit state exactly (up to a global phase) by applying Z if a = 1 and then X if b = 1. Each of the four outcomes has probability 1/4, and before the bits arrive his qubit is in the state I/2 for every input.",
+      "assumptions": [
+        "Ideal gates and measurements and a noiseless shared pair. The bits need an ordinary channel. The input state is not copied: it is gone from Alice."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/teleportation.mdx",
+        "start": 26,
+        "end": 32,
+        "sha256": "30716a88b60d68e0695f92d5aa520747b07be4d33964137ae9d49f9fadb0dec8"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/teleportation.md",
+          "start": 24,
+          "end": 26,
+          "sha256": "2c0fb43d1606bb7c38f12f687a20392f5bb47480e7dfb3a5a7cfcb87b4c5a159"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-2025-understanding",
+          "version": "arXiv:2507.11536v1 (15 Jul 2025)",
+          "url": "https://arxiv.org/pdf/2507.11536v1#page=105",
+          "locator": "PDF p. 105, analysis of the teleportation protocol",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 639,
+            "end": 639,
+            "sha256": "95a4fbf3df70d08534df1caf8b92aed3505b048f49d331bda020850cca4a33a6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "superdense-coding-capacity",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "With one shared Bell pair, sending one qubit carries two classical bits exactly. With any prior entanglement that does not depend on the message, one sent d-level system carries at most 2 log₂ d bits.",
+      "assumptions": [
+        "Noiseless channel and ideal entangled pair. No other communication. The prior shared state holds no information about the message."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/superdense.mdx",
+        "start": 3,
+        "end": 3,
+        "sha256": "8701175438cb9f2c9c8acf8bbb57f40b9b178dd6a6a2c3f77aa68719b19375a4"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/superdense.md",
+          "start": 26,
+          "end": 26,
+          "sha256": "af07cdc723e92fbcfbb3c73cefc0993ccdf2066b8c264426459d9aff403028d4"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/superdense.md",
+          "start": 28,
+          "end": 28,
+          "sha256": "c8a36c26da09a47ae8a5b59696245fe32135fd2fc2d13ca256fa2ee325881a20"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=375",
+          "locator": "PDF p. 375, Scenario 6.53, dense coding",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "holevo-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For an ensemble of states ρₓ sent with probabilities pₓ on a d-dimensional system, every measurement outcome Y obeys I(X:Y) ≤ χ = S(Σ pₓρₓ) − Σ pₓS(ρₓ) ≤ log₂ d.",
+      "assumptions": [
+        "Finite dimension. The receiver holds only the sent system: no entanglement shared in advance with the sender. The bound is on information, and need not be reached by one copy."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/holevo-bound.mdx",
+        "start": 30,
+        "end": 32,
+        "sha256": "bcc4bd5dc386939a4957b4c295a0c410d3b69821e9996b0e4b40df87feee75d2"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/adversarial-science-audit-2026-11-30.md",
+          "start": 55,
+          "end": 63,
+          "sha256": "d155d0a5ff6f690a66130b2822496c6644b9e9bce6bd79ca3140e7fe5fe8605c"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307",
+          "locator": "PDF p. 307, Theorem 5.49",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quantum-data-processing",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For every quantum channel N (completely positive and trace preserving) and all density operators ρ and σ, D(N(ρ)‖N(σ)) ≤ D(ρ‖σ).",
+      "assumptions": [
+        "Finite dimension. D is the quantum relative entropy, infinite when the support of ρ is not inside the support of σ. The same channel acts on both states. Keeping only selected outcomes is not a channel and can break the inequality."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/data-processing.mdx",
+        "start": 28,
+        "end": 28,
+        "sha256": "0c2de81c949761e6d62d55ae15a9b272730bab136368690264879b5c9d951352"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/data-processing.md",
+          "start": 10,
+          "end": 14,
+          "sha256": "b4b9658e92dfa43ba0331872c071f62102536127e79c2b0e0dee84c6773e1239"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=288",
+          "locator": "PDF p. 288, Theorem 5.35",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-subadditivity",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "Every state of three quantum systems obeys S(ABC) + S(B) ≤ S(AB) + S(BC).",
+      "assumptions": [
+        "Finite-dimensional systems, S the von Neumann entropy. It does not make conditional entropies non-negative."
+      ],
+      "depends_on": [
+        "quantum-data-processing"
+      ],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/strong-subadditivity.mdx",
+        "start": 22,
+        "end": 22,
+        "sha256": "39ecdfe770ed4df66a22b24f48b456728f4dbb331d0db5d128769366c37dc90f"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/strong-subadditivity.md",
+          "start": 11,
+          "end": 12,
+          "sha256": "b2da2f556b6eb21fad7d657c2a30e33d6861688fa813958b987e06f596c108ab"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=289",
+          "locator": "PDF p. 289, Theorem 5.36",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chsh-tsirelson-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "In the CHSH test the value S obeys |S| ≤ 2 for every local strategy and |S| ≤ 2√2 for every quantum strategy, and quantum strategies reach 2√2.",
+      "assumptions": [
+        "Two settings per side, outcomes ±1, separate laboratories. Quantum: a shared finite-dimensional state and measurements (sharp or POVM) that act on one side each. The bound is not the only limit on quantum correlations."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/tsirelson.mdx",
+        "start": 3,
+        "end": 3,
+        "sha256": "0a27995400b4979b543356667654995e7c4a0f5cce2f7c16711228b90c28e81c"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/tsirelson.md",
+          "start": 23,
+          "end": 23,
+          "sha256": "8d757960f77f31d2b842c8b0b83e1c5b2260f2eb14587426a6ce9267db0025f3"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/tsirelson.md",
+          "start": 27,
+          "end": 27,
+          "sha256": "8b088276c1d2dc27b2b40f36682f48aa7ddd51f7789517dcf30cbef26184309e"
+        }
+      ],
+      "sources": [
+        {
+          "key": "cirelson-1980-chsh",
+          "version": "Scan of Letters in Mathematical Physics 4, 93 (1980)",
+          "url": "https://ma.huji.ac.il/~ohadfeld/Tsirelson/download/qbell80.pdf#page=2",
+          "locator": "PDF p. 2, the CHSH bound 2√2",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "0f2168e891980476522c87b25a8e50b40eb9185bdedb3a66ae0bbe5ef4549071",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 702,
+            "end": 702,
+            "sha256": "ddad99079b7b4cc8ed8f81acf92ff52d7f143868f346fbdd0df022dc32755eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "search-query-lower-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "Deciding whether one of N items is marked, with acceptance probabilities that differ by at least 1/3, needs at least √N/12 quantum oracle queries. So finding a single marked item with success at least 2/3 needs order √N queries.",
+      "assumptions": [
+        "Query model: a black-box bit oracle with at most one marked item; any workspace and any measurements. It counts queries, not time, and says nothing about a problem whose structure can be used."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/bbbv.mdx",
+        "start": 36,
+        "end": 36,
+        "sha256": "0f0ed300317e639b144bdda23a1bcf6fec031c44c6d0838cdc00a2a4aaf39617"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/bbbv.md",
+          "start": 25,
+          "end": 25,
+          "sha256": "c07ce88a25fbbb9b603b05bfbbf3ab5ce275ff30ebd0fe543168d2177f5f7710"
+        }
+      ],
+      "sources": [
+        {
+          "key": "bennett-1997-strengths",
+          "version": "arXiv:quant-ph/9701001v1 (1 Jan 1997)",
+          "url": "https://arxiv.org/pdf/quant-ph/9701001v1#page=7",
+          "locator": "PDF pp. 7-8, Theorem 3.3 and Corollary 3.4",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "7ade70e376984bcf3ee1770cd3b7670633d02d24afa680039b9058c2e1f8c76e",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 162,
+            "end": 162,
+            "sha256": "a99ec82df43ded63e05a568211c04854791eb9a33a9eb75ccf3a3cca1f37ee90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grover-optimal-fixed-queries",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For one marked item among N ≥ 2, with sin θ = 1/√N and (2T+1)θ ≤ π/2, no quantum algorithm with T queries has worst-case success above sin²((2T+1)θ), and T Grover iterations reach it.",
+      "assumptions": [
+        "Black-box search with exactly one marked item. Worst case over the item. Only up to the first peak of the success probability."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/bbbv.mdx",
+        "start": 40,
+        "end": 40,
+        "sha256": "d364fbe217729c8bdc68ee1c54a66b751f19bbcc3bad19b3049e3d77698c5611"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/bbbv.md",
+          "start": 27,
+          "end": 27,
+          "sha256": "bea83aabfc353b13127d191f09afb845a49f4b35fe9ce214efe8d8e7ae23ebfd"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/bbbv.md",
+          "start": 29,
+          "end": 29,
+          "sha256": "e77b4be8196150eda08e5ad398679f54bbda5a663742e04919cb5b82f14f0cab"
+        }
+      ],
+      "sources": [
+        {
+          "key": "zalka-1999-optimal",
+          "version": "arXiv:quant-ph/9711070v2 (2 Dec 1999)",
+          "url": "https://arxiv.org/pdf/quant-ph/9711070v2#page=1",
+          "locator": "PDF p. 1, abstract; the proof follows in the paper",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "5a65281cdca1eba79185adf9d5833243cba899270fb9a3b8b497dff171e1d169",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 70,
+            "end": 70,
+            "sha256": "73fa32e89226b77cf7894baedb5245223d9fe25af94bb43ab845e6f9a6b15db7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deutsch-jozsa-query-separation",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For a function on n ≥ 1 bits promised to be constant or balanced, one quantum query decides which with certainty. An exact deterministic classical algorithm needs 2^(n−1) + 1 queries in the worst case; a randomized one with bounded error needs only a constant number.",
+      "assumptions": [
+        "The promise holds. Query model. The exponential gap is against exact deterministic classical algorithms only."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/deutsch-jozsa.mdx",
+        "start": 33,
+        "end": 33,
+        "sha256": "98faaab17e0cf1a385e2ac24db4b585453080042c1dd8a19db03944584b716c8"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-08.md",
+          "start": 155,
+          "end": 162,
+          "sha256": "b74b990295ec7bb987676ed16dbf51b9b620ab0c0ae5f3865b8398417ce39e26"
+        }
+      ],
+      "sources": [
+        {
+          "key": "cleve-1997-revisited",
+          "version": "arXiv:quant-ph/9708016v1 (8 Aug 1997)",
+          "url": "https://arxiv.org/pdf/quant-ph/9708016v1#page=7",
+          "locator": "PDF p. 7, Section 3, the one-query network",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "2f4e608d20c79dc4e7997618a20601500ed6660cfd2f5232a27df6f786895a3f",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 811,
+            "end": 811,
+            "sha256": "8b228684c7c2ec85daa5e2d0c5ef98ac2934699eadc5ed685136600ed4ab54f0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernstein-vazirani-queries",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For f(x) = s·x mod 2 with a hidden n-bit string s, one quantum query finds s with certainty. An exact classical algorithm needs n queries, and a randomized one with worst-case success at least 1 − δ needs at least n + log₂(1 − δ).",
+      "assumptions": [
+        "n ≥ 1 and the linear promise. Query model: the cost of building the oracle is not counted. The classical bounds count queries in the worst case, not on average."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/bernstein-vazirani.mdx",
+        "start": 33,
+        "end": 33,
+        "sha256": "7231a46c84826abb9670b4d20310c555f10a46893dc1e65bcd362316f95b3db5"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-08.md",
+          "start": 176,
+          "end": 176,
+          "sha256": "508accb0e5c31bbe90e5039733c70d70104b7b2b8754f86373846483e340d06a"
+        }
+      ],
+      "sources": [
+        {
+          "key": "cleve-1997-revisited",
+          "version": "arXiv:quant-ph/9708016v1 (8 Aug 1997)",
+          "url": "https://arxiv.org/pdf/quant-ph/9708016v1#page=7",
+          "locator": "PDF p. 7, Section 3, the parity version of the network",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "2f4e608d20c79dc4e7997618a20601500ed6660cfd2f5232a27df6f786895a3f",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 811,
+            "end": 811,
+            "sha256": "8b228684c7c2ec85daa5e2d0c5ef98ac2934699eadc5ed685136600ed4ab54f0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "simon-query-separation",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "If f(x) = f(y) exactly when y = x or y = x ⊕ s for a nonzero n-bit s, a quantum algorithm finds s with fewer than n + 1 queries on average, while a classical randomized algorithm with bounded error needs order 2^(n/2) queries, and that many are enough.",
+      "assumptions": [
+        "The exact two-to-one promise with nonzero s. Query model, worst case over f. The quantum algorithm also does polynomial-time linear algebra."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/simon.mdx",
+        "start": 33,
+        "end": 33,
+        "sha256": "8f43a266663f6dcb228a64601c1b9d51829ef74263e924e27f93f0938344693a"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-08.md",
+          "start": 188,
+          "end": 190,
+          "sha256": "6b67942336ae3f6ac7612deab1cb6024b9fa699653a9e4a668c76a207056fe7e"
+        }
+      ],
+      "sources": [
+        {
+          "key": "simon-1997-power",
+          "version": "SIAM Journal on Computing 26, 1474 (1997), PDF copy",
+          "url": "https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6",
+          "locator": "PDF p. 6, Theorem 3.2",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "09d2e807b16604bd0300de8bb84bde0741137601c68b4e2dd5e85a898fdd6e79",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 890,
+            "end": 890,
+            "sha256": "94d29febab3c0d2ce7f4590fcb853df83311a4ea6326764a2a1997eed71c7921"
+          }
+        }
+      ]
+    },
+    {
+      "id": "knill-laflamme-condition",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A code with projector P can be recovered exactly from a noise channel with Kraus operators Eⱼ if and only if P Eⱼ† Eₖ P = cⱼₖ P for all j and k.",
+      "assumptions": [
+        "Finite dimension. Exact recovery by some quantum channel. It does not say how to build the recovery efficiently, and it is not a statement about approximate codes."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/error-discretization.mdx",
+        "start": 56,
+        "end": 62,
+        "sha256": "5b6977bb60e69e50df552ad6e8831444396e875cc841e2d6d961af7186655040"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/error-discretization.md",
+          "start": 9,
+          "end": 9,
+          "sha256": "7557d686bb278ee6c0a8e2b9474a8c60bd15bb16f195876ffbe8013589ab5cd0"
+        }
+      ],
+      "sources": [
+        {
+          "key": "knill-1997-qec",
+          "version": "arXiv:quant-ph/9604034v1 (26 Apr 1996)",
+          "url": "https://arxiv.org/pdf/quant-ph/9604034v1#page=13",
+          "locator": "PDF p. 13, Theorem 3.2",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 419,
+            "end": 419,
+            "sha256": "3be4198e4f38ea84fa47a6585f1f3fada3096adef0f1531b9623d0bb3cd96237"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eastin-knill",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "If a code of dimension at least 2 detects every error on any one of its subsystems, then the logical gates given by transversal unitaries form only a finite set up to global phase, so they cannot approximate every logical gate.",
+      "assumptions": [
+        "Finitely many finite-dimensional subsystems. Transversal means a product of unitaries, one per subsystem (for several blocks, one per matching set). Exact error detection. Measurements, extra states and changes of code are not covered."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/transversal-gates.mdx",
+        "start": 47,
+        "end": 47,
+        "sha256": "1fee30ed9f6bf52ce29d2f5cbb4d75e5443cbbfdba664c27dd2c25986d8dbb15"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/transversal-gates.md",
+          "start": 6,
+          "end": 6,
+          "sha256": "2edb4f2329ae694da56217d7f2c91c07ea545e39c1609d3ea89e6aea9ae0aed0"
+        }
+      ],
+      "sources": [
+        {
+          "key": "eastin-2009-transversal",
+          "version": "arXiv:0811.4262v2",
+          "url": "https://arxiv.org/pdf/0811.4262v2#page=2",
+          "locator": "PDF pp. 2-3, Theorem 1 and Corollary 1",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "7b08440c2cbda17452eb4eac8b6e786379b498eec3de361331a04aaff71e3ef6",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 283,
+            "end": 283,
+            "sha256": "810feadb59e51f349f2edf6c3d0677427844725050122b903a6e6a156947d7fe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gottesman-knill-simulation",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A circuit that starts in a stabilizer state and uses Clifford gates, Pauli measurements and polynomial-time classical feed-forward can be sampled by a classical computer in time polynomial in the number of qubits and the circuit length.",
+      "assumptions": [
+        "Ideal stabilizer operations. It gives samples of the outcomes, not every amplitude. It says nothing about circuits with other gates, such as T."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/gottesman-knill.mdx",
+        "start": 24,
+        "end": 24,
+        "sha256": "d5d3966312291fe390432e01e36bffaa651986c87e9894c73f4aa15699c0ab35"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-07.md",
+          "start": 303,
+          "end": 303,
+          "sha256": "7bce9aafd4a30b82a477abfba758b09a03ae1a96c148bef5746809677e6e6819"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-07.md",
+          "start": 316,
+          "end": 316,
+          "sha256": "9bfdc92b2d08a3493d2dc98ef74451cd3d4556cf7609f9cd4aa778a70d8f3d88"
+        }
+      ],
+      "sources": [
+        {
+          "key": "gottesman-1998-heisenberg",
+          "version": "arXiv:quant-ph/9807006v1 (1 Jul 1998)",
+          "url": "https://arxiv.org/pdf/quant-ph/9807006v1#page=19",
+          "locator": "PDF p. 19, Theorem 1 (Knill's theorem)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "4c5f0b3c818cb85f8dd0290e697d96370981720a6283ee4fd7db002b7e3baad8",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 845,
+            "end": 845,
+            "sha256": "f68fdf164552321018d2ad4879ed2a58b24a0e56d693994b041056bdd6164ece"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solovay-kitaev-length",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For a fixed dimension d ≥ 2 and a finite gate alphabet in SU(d) that is closed under inverses and generates a dense subgroup, every element of SU(d) has a word within error ε of length O(log^c(1/ε)) with c = ln 5 / ln(3/2) ≈ 3.97. Some gates need length at least of order log(1/ε).",
+      "assumptions": [
+        "Operator norm error. It bounds word length, not the bit cost of finding the word with arbitrary real entries. The exponent 3.97 is not the best known one."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/solovay-kitaev.mdx",
+        "start": 32,
+        "end": 32,
+        "sha256": "dcaee0f47b454d40724da6d6933856cce150d2308c7903278a396a4b62d6a85d"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-07.md",
+          "start": 456,
+          "end": 468,
+          "sha256": "47fbcc475702c47ae1b4e6865fd0e5795a8badf61f64e062a484fe919eb1f1f7"
+        }
+      ],
+      "sources": [
+        {
+          "key": "dawson-2005-solovay",
+          "version": "arXiv:quant-ph/0505030v2 (23 Aug 2005)",
+          "url": "https://arxiv.org/pdf/quant-ph/0505030v2#page=4",
+          "locator": "PDF p. 4, Theorem 1",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "4cd7033be2dd4265b228ff0a834d07715558b398b8fa16d8365392638fd4ea7e",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 264,
+            "end": 264,
+            "sha256": "2ca428f242a405fa81dad08c06bbc3e5e69c6193b306da3d2ff1e1cb07a4aadb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naimark-dilation",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For every finite POVM {Eₖ} on a finite-dimensional system there are a helper system, a fixed start state for it and a unitary such that, after the unitary, measuring the helper in its standard basis gives outcome k with probability tr(Eₖρ).",
+      "assumptions": [
+        "Finite dimension and finitely many outcomes. The probabilities match; the state left after the measurement depends on the instrument used."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/povm.mdx",
+        "start": 51,
+        "end": 51,
+        "sha256": "d75a2b39e95ec7a025dbec827a424660f75678aaf1e41127411dbf7d5f0b2f53"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-05.md",
+          "start": 385,
+          "end": 387,
+          "sha256": "1163a606d58b2b7da61dc4295be0ca7f425965516df5de8fbe64f5f8468a3c1f"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=117",
+          "locator": "PDF p. 117, Theorem 2.42 (Naimark's theorem)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choi-kraus-characterization",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A linear map from n × n to m × m matrices is completely positive if and only if it has the form X ↦ Σ KⱼXKⱼ†, and if and only if its Choi matrix is positive semidefinite. At most mn operators Kⱼ are needed, and the map preserves trace exactly when Σ Kⱼ†Kⱼ = I.",
+      "assumptions": [
+        "Finite dimension. The map is defined on all input matrices, for example noise from an environment that starts independent of the system."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/channels.mdx",
+        "start": 46,
+        "end": 52,
+        "sha256": "ca82b08c135e00b36f1e79d46c1b334989bc60d07536edbcf87f4c11d7c9cf4a"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-05.md",
+          "start": 413,
+          "end": 422,
+          "sha256": "22edf13ee9ca80836718ba32d709e971025acb04d62ff7f0e230e377565e8baa"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=90",
+          "locator": "PDF p. 90, Theorem 2.22",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "entropic-uncertainty-quantum-memory",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For two orthonormal measurement bases X and Z on A with c = max |⟨x|z⟩|², every state of A and a memory B obeys S(X|B) + S(Z|B) ≥ log₂(1/c) + S(A|B).",
+      "assumptions": [
+        "Finite dimension, rank-one projective measurements. S(X|B) refers to the classical outcome of X held next to B. It is not a joint measurement of X and Z and not by itself a key-distribution proof."
+      ],
+      "depends_on": [
+        "quantum-data-processing"
+      ],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/entropic-uncertainty.mdx",
+        "start": 28,
+        "end": 28,
+        "sha256": "9dd935b50c20e3a361a3dce411b29ee9584f0053861f1205e8701fda12b03cd1"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/entropic-uncertainty.md",
+          "start": 10,
+          "end": 11,
+          "sha256": "e3c51dd588797228feb6fc1e48abd0a19bcd5014993c1d30ac002abfd81f6075"
+        }
+      ],
+      "sources": [
+        {
+          "key": "berta-2010-memory",
+          "version": "arXiv:0909.0950v4",
+          "url": "https://arxiv.org/pdf/0909.0950v4#page=6",
+          "locator": "PDF p. 6, Theorem 1",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "76dd2e058aeac26d431131586d81ecc2b51a469513427aac54ad903efe3cebb4",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 41,
+            "end": 41,
+            "sha256": "6f679d6a6725dfa75608a5a54764ac2411edba41dd1ff1a02a931f3005c9ec8c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "helstrom-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "When the state is ρ₀ with probability p and ρ₁ with probability 1 − p, the best chance of naming it with one measurement is (1 + ‖pρ₀ − (1 − p)ρ₁‖₁)/2.",
+      "assumptions": [
+        "Finite dimension, one copy, two states with known priors. A wrong answer is allowed; this is not unambiguous discrimination."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/state-discrimination.mdx",
+        "start": 40,
+        "end": 44,
+        "sha256": "5a131a76cfb0b058dcebc8c292299d3b03c8a8c702de7685bb3a4962b67ada23"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/adversarial-science-audit-2026-11-30.md",
+          "start": 69,
+          "end": 69,
+          "sha256": "a19cecd9a3a8f70f2938549bba48d03cd4cfcc4727ff59fad3fa7ab547473dc2"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=136",
+          "locator": "PDF p. 136, Theorem 3.4 (Holevo-Helstrom theorem)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bell-shalm-2015-pvalue",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Shalm et al. reported a Bell test with entangled photons that rejects local realism with a p-value as small as 5.9 × 10⁻⁹, or 2.3 × 10⁻⁷ after allowing for predictability of the random settings.",
+      "assumptions": [
+        "A p-value under the stated assumptions, not the probability that local realism is true. The authors say the freedom-of-choice loophole cannot be fully closed."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-03.md",
+        "start": 587,
+        "end": 587,
+        "sha256": "76af0ba65b3431c2b78ef1735b7db40ef2282aadc213cfd8c2d5cd23a24285f1"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-03.md",
+          "start": 587,
+          "end": 587,
+          "sha256": "76af0ba65b3431c2b78ef1735b7db40ef2282aadc213cfd8c2d5cd23a24285f1"
+        }
+      ],
+      "sources": [
+        {
+          "key": "shalm-2015-bell",
+          "version": "arXiv:1511.03189v2 (6 Sep 2016)",
+          "url": "https://arxiv.org/pdf/1511.03189v2#page=8",
+          "locator": "PDF p. 8, Table I; PDF p. 1, abstract",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "e4f16a8d1ea736cab1befbd67f95f4eee051df7ee4bf8c519afd1992496baaeb",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 838,
+            "end": 838,
+            "sha256": "66ff6fcaa8f7e70e4cd55c75f1f29a8f5ccf0241f2e74bb489f915a41453838e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gbs-jiuzhang-2020",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Zhong et al. reported Gaussian boson sampling with 50 squeezed inputs and a 100-mode interferometer, with up to 76 detector clicks in one sample.",
+      "assumptions": [
+        "Clicks of threshold detectors, not a resolved photon number. The samples were tested against chosen wrong models, not against the whole ideal distribution."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 275,
+        "end": 275,
+        "sha256": "5fe09630f74d46841d68fa9ff44d60acf71f23c9d2da447541ffa7a6373112c9"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 275,
+          "end": 275,
+          "sha256": "5fe09630f74d46841d68fa9ff44d60acf71f23c9d2da447541ffa7a6373112c9"
+        }
+      ],
+      "sources": [
+        {
+          "key": "zhong-2020-jiuzhang",
+          "version": "arXiv:2012.01625v1, \"Submitted version\"",
+          "url": "https://arxiv.org/pdf/2012.01625v1#page=1",
+          "locator": "PDF p. 1, abstract",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "08b8ee00b3e3dd4c0b3cc4e5faa1119aadaf50d40a8d842d90ce8f9af065ed4b",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 655,
+            "end": 655,
+            "sha256": "628a7c1fb177c42c2821c6ef3a43676ff0e43ea822af01b2023a81af01e866db"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gbs-jiuzhang4-2025",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Liu et al. reported Gaussian boson sampling with 1,024 squeezed states in 8,176 modes, with up to 3,050 photon detection events in one sample.",
+      "assumptions": [
+        "Detection events of a time-multiplexed set-up, not a count of photons sent in. The result does not prove a speedup over every classical method."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 263,
+        "end": 263,
+        "sha256": "f6796c5ae5e92f34fc15f1afe6642fee235bad9995c416207380b54bc0a83b30"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 263,
+          "end": 263,
+          "sha256": "f6796c5ae5e92f34fc15f1afe6642fee235bad9995c416207380b54bc0a83b30"
+        }
+      ],
+      "sources": [
+        {
+          "key": "liu-2026-jiuzhang",
+          "version": "arXiv:2508.09092v3 (24 Aug 2025)",
+          "url": "https://arxiv.org/pdf/2508.09092v3#page=3",
+          "locator": "PDF p. 3, Fig. 2 and text",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "525f4d50af43ec8c5803422f428a802ce975f19d2f7a55990cc51b5e972bae71",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 456,
+            "end": 456,
+            "sha256": "62ed85692ae809b13016a0273260832fd53e0af730b599f5655c0caa05d708e3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rcs-sycamore-2019-xeb",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Arute et al. reported a linear cross-entropy fidelity of (2.24 ± 0.21) × 10⁻³ for ten random circuits on 53 qubits with 20 cycles on the Sycamore processor.",
+      "assumptions": [
+        "Measured on circuits with some gates removed (elided circuits), so that the value can be checked by simulation. The score is not a distance between output distributions."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 197,
+        "end": 197,
+        "sha256": "712b90a2749e13dd16c644d86e7bedb021a3b8dd7771319714afcf3686ec92a8"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 197,
+          "end": 197,
+          "sha256": "712b90a2749e13dd16c644d86e7bedb021a3b8dd7771319714afcf3686ec92a8"
+        }
+      ],
+      "sources": [
+        {
+          "key": "arute-2019-supplementary",
+          "version": "arXiv:1910.11333v2 (28 Dec 2019)",
+          "url": "https://arxiv.org/pdf/1910.11333v2#page=41",
+          "locator": "PDF p. 41, Section VIII I",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "c9872c1e058ddea06bbd55e9c86d5a515a7bd3aa14246c7a7c71a9689bf4f798",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 131,
+            "end": 131,
+            "sha256": "e0378f391cd9095c55d352d071dd362f6489d2587e9c11c92c21611a2fc54936"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rcs-sycamore-2019-classical-estimate",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "The 2019 Sycamore supplement estimated 10,000 years on one million CPU cores to simulate its 53-qubit, 20-cycle sampling task at 0.2% fidelity.",
+      "assumptions": [
+        "An extrapolated run time of one algorithm, not a lower bound. Later classical methods did the task far faster."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/advantage.md",
+        "start": 35,
+        "end": 35,
+        "sha256": "8f12e056622520dace083e3336805259758ee2bc3577086c49bf29b85e3675ad"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/advantage.md",
+          "start": 35,
+          "end": 35,
+          "sha256": "8f12e056622520dace083e3336805259758ee2bc3577086c49bf29b85e3675ad"
+        }
+      ],
+      "sources": [
+        {
+          "key": "arute-2019-supplementary",
+          "version": "arXiv:1910.11333v2 (28 Dec 2019)",
+          "url": "https://arxiv.org/pdf/1910.11333v2#page=57",
+          "locator": "PDF p. 57, Table XI",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "c9872c1e058ddea06bbd55e9c86d5a515a7bd3aa14246c7a7c71a9689bf4f798",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 131,
+            "end": 131,
+            "sha256": "e0378f391cd9095c55d352d071dd362f6489d2587e9c11c92c21611a2fc54936"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rcs-pan-2022-classical-sampling",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Pan, Chen and Zhang generated a million uncorrelated samples for the 53-qubit, 20-cycle Sycamore circuit with estimated fidelity about 0.0037, in about 15 hours on 512 GPUs.",
+      "assumptions": [
+        "A classical computation. The fidelity is the estimate of the method, not a distance to the ideal output distribution."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 149,
+        "end": 149,
+        "sha256": "cbbd66ce102322b0fa2eccefd6e4af21369ecf939d2a9bbab492eabc084898f4"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 149,
+          "end": 149,
+          "sha256": "cbbd66ce102322b0fa2eccefd6e4af21369ecf939d2a9bbab492eabc084898f4"
+        }
+      ],
+      "sources": [
+        {
+          "key": "pan-2022-sycamore",
+          "version": "arXiv:2111.03011v2 (28 Aug 2022)",
+          "url": "https://arxiv.org/pdf/2111.03011v2#page=1",
+          "locator": "PDF p. 1, abstract; PDF p. 4, Eq. (2)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "e37d2b18d1a7f6679afee79387702d220a5785406e646aad31eac3f62d06408a",
+          "license": "CC BY 4.0 (arXiv abstract page); link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 532,
+            "end": 532,
+            "sha256": "8c8ea9dade42cf38bbe39cd82f80e8fa1615bbc0f93c098a84f0647caa77f2da"
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface-code-willow-2024-below-threshold",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Google Quantum AI reported a distance-7 surface code memory with a logical error of 0.143% ± 0.003% per cycle, and an error suppression factor Λ = 2.14 ± 0.02 for each increase of the distance by two.",
+      "assumptions": [
+        "A memory experiment on one processor, with an offline neural network decoder. It is not a logical computation, and it does not show that the trend continues at any size."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/physical-vs-logical.md",
+        "start": 37,
+        "end": 37,
+        "sha256": "9a2714ea3e4692e3fc57c7d16faafbe30c754c751783ca7e7e3701d9e9c2487a"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/physical-vs-logical.md",
+          "start": 37,
+          "end": 37,
+          "sha256": "9a2714ea3e4692e3fc57c7d16faafbe30c754c751783ca7e7e3701d9e9c2487a"
+        }
+      ],
+      "sources": [
+        {
+          "key": "google-2024-threshold",
+          "version": "arXiv:2408.13687v1 (24 Aug 2024)",
+          "url": "https://arxiv.org/pdf/2408.13687v1#page=13",
+          "locator": "PDF p. 13, Table S1; PDF p. 1, abstract",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368",
+          "license": "CC BY 4.0 (arXiv abstract page); link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 318,
+            "end": 318,
+            "sha256": "618145a0abe431ae33d72709014a54bc00c117137eddf785e8a2f825db2f8055"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hardware-willow-2024-t1",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Google lists a mean T1 of 68 ± 13 µs for its Willow chip used for error correction, and 98 ± 32 µs for the chip used for random circuit sampling.",
+      "assumptions": [
+        "A company specification sheet, not a peer-reviewed measurement. The sheet does not say what the ± means. T1 is not T2."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/t1-t2.md",
+        "start": 59,
+        "end": 59,
+        "sha256": "565084f38208228fdb0a30f3164f42b178bab69b3ba1345f2ff8f8c34d77f327"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/t1-t2.md",
+          "start": 59,
+          "end": 59,
+          "sha256": "565084f38208228fdb0a30f3164f42b178bab69b3ba1345f2ff8f8c34d77f327"
+        }
+      ],
+      "sources": [
+        {
+          "key": "google-2024-willow-spec",
+          "version": "Spec sheet published December 9, 2024",
+          "url": "https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1",
+          "locator": "PDF p. 1, T1 time (mean) for both chips",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "53f451a593cb70106920223e82cc24171991c454178fcf2eba8c7c88a0aab2e4",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 319,
+            "end": 319,
+            "sha256": "850bf137d464151287fe9fdf4d60d297864441c279f0ba82bb39c68f422c8ed3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource-gidney-2025-rsa2048",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Gidney estimates that a 2048-bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
+      "assumptions": [
+        "A resource estimate under an assumed machine: square grid, 0.1% gate error, 1 µs code cycle, 10 µs reaction time. No such computer exists. A preprint."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/physical-vs-logical.md",
+        "start": 38,
+        "end": 38,
+        "sha256": "11e992968f86e99fba36dc248f931eb9e922eb257ac77b86d7649f533b9f561b"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/physical-vs-logical.md",
+          "start": 38,
+          "end": 38,
+          "sha256": "11e992968f86e99fba36dc248f931eb9e922eb257ac77b86d7649f533b9f561b"
+        }
+      ],
+      "sources": [
+        {
+          "key": "gidney-2025-million",
+          "version": "arXiv:2505.15917v1 (21 May 2025)",
+          "url": "https://arxiv.org/pdf/2505.15917v1#page=20",
+          "locator": "PDF p. 20, summary of the estimate; PDF p. 18, Table 5",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "3c42eedf9aa4a060d3ffb587dbcebb926e015a20113672c025b6cd32fbc8f189",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 308,
+            "end": 308,
+            "sha256": "746c7a692b6fcd9e08d6548c9cd00845d7c9e4a4a6391baa79993e15b62d6c48"
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface-code-fowler-2012-threshold",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Fowler et al. found by simulation a surface code threshold of 0.57% error per step.",
+      "assumptions": [
+        "A numerical result for one circuit, error model and matching decoder. It is not a proof and not a property of real hardware."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/threshold.md",
+        "start": 8,
+        "end": 8,
+        "sha256": "2ee4a2ba1830b8b67199d3e56101422be6c2faf72a7d6390a0d655a4737bc3de"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/threshold.md",
+          "start": 8,
+          "end": 8,
+          "sha256": "2ee4a2ba1830b8b67199d3e56101422be6c2faf72a7d6390a0d655a4737bc3de"
+        }
+      ],
+      "sources": [
+        {
+          "key": "fowler-2012-surface",
+          "version": "arXiv:1208.0928v2",
+          "url": "https://arxiv.org/pdf/1208.0928v2#page=12",
+          "locator": "PDF p. 12, Fig. 4 and the text beside it",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "eaeb6b9d1283fc0fe1040aebb8248a6ea2e7f514ed3981cd8bbfa9e1fb4d4000",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 297,
+            "end": 297,
+            "sha256": "e52b7971e9e3457c765b8c32f58a3c203ad6946ec15a304f6abc7942b6fd61e6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "logical-t-gate-perlin-2026",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Perlin et al. infer a logical T gate infidelity of 2.7(4) × 10⁻³ on a trapped-ion processor with the seven-qubit code.",
+      "assumptions": [
+        "Inferred by fitting a one-parameter dephasing model to Ramsey data. The paper says that model fits the data poorly. Not a direct measurement of one gate."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/ft-algorithm-demos.md",
+        "start": 93,
+        "end": 93,
+        "sha256": "2a343b097791faa0dfb2ec9affb3994e64365169fd072bd4d91f415a3338176e"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/ft-algorithm-demos.md",
+          "start": 93,
+          "end": 93,
+          "sha256": "2a343b097791faa0dfb2ec9affb3994e64365169fd072bd4d91f415a3338176e"
+        }
+      ],
+      "sources": [
+        {
+          "key": "perlin-2026-ft",
+          "version": "arXiv:2603.04584v2 (19 Nov 2026)",
+          "url": "https://arxiv.org/pdf/2603.04584v2#page=11",
+          "locator": "PDF p. 11, Ramsey experiments and the model fit",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "71a1cd038bf058ff68b7ee0b15ec3fff80b67bb59e3054a0d1c66755956c3507",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 770,
+            "end": 770,
+            "sha256": "db5a529f2ef1022020e4a37b43a02ec4db0a5e26e61c6c9a374ca4f312f920fe"
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,12 +1,15 @@
 // Lists every built page. Routes come from the content collections plus the fixed pages.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { loadWords } from '../lib/word-pages.ts';
+import { wordUrl } from '../lib/words.ts';
 
 export const GET: APIRoute = async ({ site }) => {
   const stops = await getCollection('stops');
   const posts = await getCollection('posts');
   const paths = [
     '/', '/map/', '/mindmap/', '/words/', '/blog/', '/timeline/', '/faq/',
+    ...(await loadWords()).map((w) => wordUrl(w.data.slug)),
     ...posts.map((p) => `/blog/${p.id}/`),
     ...stops.map((s) => `/learn/${s.id}/`),
   ].sort();

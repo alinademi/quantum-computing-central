@@ -1,8 +1,9 @@
 // The search page's index (#379), made at build time from the same sources the lesson and Glossary pages use.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { stops, extraWords, notWords, href } from '../lib/curriculum.ts';
-import { glossaryEntries } from '../lib/glossary.ts';
+import { stops, href } from '../lib/curriculum.ts';
+import { wordDocs } from '../lib/words.ts';
+import { entries, loadWords } from '../lib/word-pages.ts';
 import { siteFaq } from '../lib/faq.ts';
 import { events } from '../lib/timeline.ts';
 import { nav } from '../components/site/nav.ts';
@@ -20,10 +21,8 @@ export const GET: APIRoute = async () => {
     lessons.push({ url: href(s.id), title: s.name, kind: 'lesson', id: s.id, text: [description, answer, myth.claim, myth.truth, plainText(e.body!)].join(' ') });
   }
 
-  // Terms that are lesson titles are already above. The others have no page: they lead to their letter in the Glossary.
-  const words: Doc[] = glossaryEntries(stops.values(), extraWords, notWords)
-    .filter((w) => !w.stop)
-    .map((w) => ({ url: `/words/#letter-${w.name[0].toUpperCase()}`, title: w.name, kind: 'word' }));
+  // Terms that are lesson titles are already above. The others lead to their own page, or to their letter in the Glossary.
+  const words = wordDocs(entries, await loadWords());
 
   const pageText: Record<string, string> = {
     '/timeline/': events.map((e) => `${e.year} ${e.title} ${e.line}`).join(' '),

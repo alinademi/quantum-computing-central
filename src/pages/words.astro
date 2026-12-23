@@ -1,19 +1,22 @@
 ---
 // Glossary, A to Z: most stop titles are terms, plus the extra words listed in docs/curriculum.md. The URL stays /words/.
+// A lesson title links to its lesson, an extra word to its page in src/content/words/ (#349).
 // Search needs JavaScript; without it every term shows.
 import Layout from '../layouts/Layout.astro';
-import { stops, extraWords, notWords, regionName, href } from '../lib/curriculum.ts';
-import { glossaryEntries, fold } from '../lib/glossary.ts';
+import { regionName, href } from '../lib/curriculum.ts';
+import { fold } from '../lib/glossary.ts';
+import { pageFor } from '../lib/words.ts';
+import { entries, loadWords } from '../lib/word-pages.ts';
 
-const entries = glossaryEntries(stops.values(), extraWords, notWords);
+const pageOf = pageFor(await loadWords());
 const groups = Map.groupBy(entries, (e) => e.name[0].toUpperCase());
 ---
-<Layout title="Glossary" description={`${entries.length} quantum computing terms from A to Z, each linked to the lesson that teaches it.`}>
+<Layout title="Glossary" description={`${entries.length} quantum computing terms from A to Z, each linked to a lesson or to a short page of its own.`}>
   <div class="wrap">
     <header class="page-head">
       <p class="label">A to Z</p>
       <h1>Glossary</h1>
-      <p class="answer">{entries.length} terms. Most lesson titles are also terms, and each term points to where it is taught.</p>
+      <p class="answer">{entries.length} terms. Most lesson titles are also terms and point to their lesson. The other words have a short page.</p>
       <div class="search" hidden>
         <label class="label" for="gq">Search the glossary</label>
         <div class="box">
@@ -31,6 +34,8 @@ const groups = Map.groupBy(entries, (e) => e.name[0].toUpperCase());
           <ul>
             {es.map((e) => e.stop
               ? <li data-q={fold(e.name)} style={`--c: var(--r-${e.stop.region})`}><a href={href(e.stop.id)}>{e.name}</a><span class="label">{regionName(e.stop.region)}</span></li>
+              : pageOf(e)
+              ? <li data-q={fold(e.name)}><a href={pageOf(e)}>{e.name}</a><span class="label">Definition</span></li>
               : <li data-q={fold(e.name)} class="plain">{e.name}<span class="label">No page yet</span></li>)}
           </ul>
         </section>

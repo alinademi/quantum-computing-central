@@ -357,22 +357,23 @@ def arxiv_abstract(identifier):
     return {'year': year, 'title': title, 'venue': 'arXiv', 'authors': authors}
 
 
-def arxiv_api(batch, tries=2):
-    """One API call for a batch. Returns (xml, False), or (None, answered). answered means an
-    HTTP 5xx: the API is alive but cannot serve this batch."""
+def arxiv_api(batch, half=False):
+    """Ask the API for a batch, twice at most. Returns (xml or None, answered, calls made).
+    answered means an HTTP 5xx: the API is alive but cannot serve this batch. A half of such a
+    batch is not asked again after a 5xx."""
     url = 'https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))
-    for attempt in range(1, tries + 1):
+    for attempt in (1, 2):
         try:
-            return ET.fromstring(get(url, tries=1)), False
+            return ET.fromstring(get(url, tries=1)), False, attempt
         except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
             answered = isinstance(exc, urllib.error.HTTPError) and 500 <= exc.code < 600
-            if attempt == tries:
-                return None, answered
+            if attempt == 2 or answered and half:
+                return None, answered, attempt
             headers = getattr(exc, 'headers', None) or {}
             try:
                 time.sleep(retry_delay(headers.get('Retry-After'), attempt))  # get() adds the pace
             except urllib.error.URLError:
-                return None, answered  # asked to wait longer than the cap
+                return None, answered, attempt  # asked to wait longer than the cap
 
 
 def arxiv(ids):
@@ -390,8 +391,8 @@ def arxiv(ids):
     for identifier in ids:
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
-    queue = deque((group[i:i + 50], 2) for group in rounds.values() for i in range(0, len(group), 50))
-    silent, splits, alone = False, 0, []
+    queue = deque((group[i:i + 50], False) for group in rounds.values() for i in range(0, len(group), 50))
+    silent, extra, alone = False, 0, []
     unanswered = LookupError('arXiv API did not answer; run again')
     def lookup(identifier):
         try:
@@ -402,16 +403,16 @@ def arxiv(ids):
         with ThreadPoolExecutor(4) as pool:
             out.update(pool.map(lookup, wanted))
     while queue:
-        batch, tries = queue.popleft()  # one try: a half of a batch that answered 5xx
+        batch, half = queue.popleft()
         x, answered = None, False
-        if not silent and (tries > 1 or splits < MAX_SPLIT_CALLS):
-            splits += tries == 1
-            x, answered = arxiv_api(batch, tries)
+        if not silent and (not half or extra < MAX_SPLIT_CALLS):
+            x, answered, calls = arxiv_api(batch, half)
+            extra += calls if half else 0
             silent = x is None and not answered
         if x is None:
             if answered and len(batch) > 1:
-                half = len(batch) // 2
-                queue.extendleft([(batch[half:], 1), (batch[:half], 1)])
+                middle = len(batch) // 2
+                queue.extendleft([(batch[middle:], True), (batch[:middle], True)])
             elif answered:
                 alone.append(batch[0])
             # Some networks deny the API but allow official abstract pages. Pages are 15 s

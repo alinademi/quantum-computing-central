@@ -897,6 +897,16 @@ class ArxivApiServerError(unittest.TestCase):
         self.assertGreaterEqual(len(failed), 600 - refs.MAX_ODD_PAGES)
         self.assertTrue(all('run again' in str(r) for r in failed))
 
+    def test_one_timeout_on_a_half_is_tried_again(self):
+        answer, seen = self.api(self.IDS[7]), []
+        def slow_once(url):
+            seen.append(url)
+            if len(seen) == 3:  # the first half, after the whole batch failed twice
+                raise refs.subprocess.TimeoutExpired('worker', 90)
+            return answer(url)
+        found = self.lookup(self.IDS, slow_once)
+        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
+
     def test_a_timeout_still_stops_the_asking(self):
         def hang(url):
             raise refs.subprocess.TimeoutExpired('worker', 90)

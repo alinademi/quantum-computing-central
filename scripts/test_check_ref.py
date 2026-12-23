@@ -1242,5 +1242,98 @@ class ArxivAbstractByApi(unittest.TestCase):
         self.assertEqual(sorted(u for u in asked if 'export' not in u), ['https://arxiv.org/pdf/2001.00550'])
 
 
+class KnownAccessLimits(unittest.TestCase):
+    """#612: a listed access failure is printed and does not fail the run. Nothing else is excused."""
+    BLOCKED = 'https://example.org/blocked.pdf#page=2'
+    DENIED = 'link does not open (HTTP Error 403: HTTP status failure)'
+
+    def run_checker(self, rows, answers, offline=False):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| a | Article | 2020 | - | - | https://example.org/blocked.pdf#page=2 | Research |
+| b | Article | 2020 | - | - | https://example.org/open | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+
+## Known access limits
+| Link | What happens | Reason | Checked |
+|---|---|---|---|
+""" + ''.join(f'| {" | ".join(row)} |\n' for row in rows)
+
+        def get(url, tries=None):
+            body = answers.get(url, b'<h1>Open</h1><p>Text</p>')
+            if isinstance(body, int):
+                raise refs.urllib.error.HTTPError(url, body, 'HTTP status failure', {}, None)
+            return body
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path, results = Path(d) / 'docs/references.md', Path(d) / 'results.json'
+            path.write_text(md)
+            with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch.object(refs, 'pdf_page_text', return_value='Text'), \
+                    patch('sys.stdout', io.StringIO()) as out, patch('sys.stderr', io.StringIO()):
+                ok = refs.check_file(str(path), not offline, offline, None if offline else str(results))
+            return ok, out.getvalue(), None if offline else refs.json.loads(results.read_text())
+
+    def row(self, link=BLOCKED, happens=f'`{DENIED}`', reason='Refuses scripts', checked='2026-12-23'):
+        return (link, happens, reason, checked)
+
+    def test_a_listed_failure_is_printed_and_does_not_fail(self):
+        ok, out, data = self.run_checker([self.row()], {'https://example.org/blocked.pdf': 403})
+        self.assertTrue(ok, out)
+        self.assertIn(f'{self.BLOCKED}: {self.DENIED}. Refuses scripts (checked by a person 2026-12-23): still so', out)
+        self.assertIn('0 problems', out)
+        self.assertEqual((data['problems'], [r['state'] for r in data['known_limits']]), (0, ['still so']))
+
+    def test_the_same_link_failing_another_way_still_fails(self):
+        for answer, word in ((404, 'HTTP Error 404'), (b'<title>Sign in</title>', 'non-PDF'),
+                             (b'<title>Just a moment...</title>', 'robot check page')):
+            with self.subTest(word=word):
+                ok, out, _ = self.run_checker([self.row()], {'https://example.org/blocked.pdf': answer})
+                self.assertFalse(ok)
+                self.assertRegex(out, f'Sources > a: .*{word}')
+                self.assertIn('failed another way', out)
+
+    def test_a_listed_limit_does_not_cover_another_link(self):
+        answers = {'https://example.org/blocked.pdf': 403, 'https://example.org/open': 403}
+        ok, out, _ = self.run_checker([self.row()], answers)
+        self.assertFalse(ok)
+        self.assertIn(f'Sources > b: {self.DENIED}', out)
+        # The link must match to the character, page included.
+        ok, out, _ = self.run_checker([self.row(link='https://example.org/blocked.pdf')],
+                                      {'https://example.org/blocked.pdf': 403})
+        self.assertFalse(ok)
+        self.assertIn('no link uses it', out)
+
+    def test_a_listed_link_that_works_is_reported(self):
+        ok, out, _ = self.run_checker([self.row()], {'https://example.org/blocked.pdf': b'%PDF sample'})
+        self.assertTrue(ok, out)
+        self.assertIn('works now: remove this row', out)
+
+    def test_only_access_failures_can_be_listed(self):
+        wrong = (self.row(happens='page citation title does not match source (inspect actual body)'),
+                 self.row(happens='no #topic on the page'),
+                 self.row(happens='possible access wall or error page (HTTP 200)'),
+                 self.row(happens='link does not open (HTTP Error 404: HTTP status failure)'),
+                 self.row(happens='link does not open (HTTP Error 410: HTTP status failure)'),
+                 self.row(reason='-'), self.row(checked='last week'), self.row(link=''))
+        for row in wrong:
+            with self.subTest(row=row):
+                ok, out, _ = self.run_checker([row], {}, offline=True)
+                self.assertFalse(ok)
+                self.assertIn('Known access limits', out)
+        ok, out, _ = self.run_checker([self.row(), self.row()], {}, offline=True)
+        self.assertFalse(ok)
+        self.assertIn('listed twice', out)
+        for happens in (self.DENIED, 'robot check page (HTTP 200): access limit, not a pass'):
+            self.assertTrue(self.run_checker([self.row(happens=happens)], {}, offline=True)[0])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -18,6 +18,8 @@ Usage:
       Rejects obvious access/error pages and conflicting explicit identifiers, checks
       anchors and PDF pages, and requests the full PDF for arXiv abstract links.
       Image-only pages require pdftoppm and tesseract for OCR. Progress goes to stderr.
+      The '## Known access limits' table names links that cannot be fetched by a script, each
+      with the exact failure. Each run prints them all; only that failure of that link passes.
       Metadata lookups run beside the link replay. --json writes every problem (row,
       link, reason) as JSON; with --links the default is check-ref-links.json in the
       system temp folder. These mechanical checks
@@ -999,6 +1001,39 @@ def check_links(picks, records=None, lookup=None):
     return [problem for _, problem, _ in problems]
 
 
+def known_limits(md):
+    """The '## Known access limits' rows as {(link, what happens): row}, and what is wrong in
+    the table. Only a failure to get the document can be listed, and never a missing page."""
+    limits, problems = {}, []
+    for r in table(md, 'Known access limits') if '\n## Known access limits' in md else []:
+        link, happens = r['link'], r['what happens'].strip('`')
+        if not (link and r['reason'] not in ('', '-') and re.fullmatch(r'\d{4}-\d\d-\d\d', r['checked'])):
+            problems.append(f'Known access limits: {link}: needs a link, a reason and the date (YYYY-MM-DD)')
+        elif (not happens.startswith(('link does not open (', 'robot check page'))
+              or re.search(r'HTTP Error (404|410)\b', happens)):
+            problems.append(f'Known access limits: {link}: not an access limit: {happens}')
+        elif (link, happens) in limits:
+            problems.append(f'Known access limits: {link}: listed twice')
+        else:
+            limits[link, happens] = r
+    return limits, problems
+
+
+def limit_states(limits, records, used):
+    """What this replay saw of each known limit."""
+    failed = {}
+    for record in records:
+        failed.setdefault(record['link'], set()).add(record['reason'])
+    def state(link, happens):
+        if happens in failed.get(link, ()):
+            return 'still so'
+        if link in failed:
+            return 'failed another way (see the problems)'
+        return 'works now: remove this row' if link in used else 'no link uses it: remove this row'
+    return [{'link': link, 'what_happens': happens, 'reason': r['reason'], 'checked': r['checked'],
+             'state': state(link, happens)} for (link, happens), r in limits.items()]
+
+
 def check_file(path, open_links=False, offline=False, results=None):
     if offline and open_links:
         raise ValueError('--offline cannot be combined with --links')
@@ -1048,6 +1083,17 @@ def check_file(path, open_links=False, offline=False, results=None):
             link_problems = check_links(external, link_records, lambda _: ax.result())
         found = found.result() if found else {}
         ax = ax.result() if ax else {}
+    limits, table_problems = known_limits(md)
+    structure += table_problems
+    states = []
+    if open_links:
+        used = {p['link'] for p in external}
+        used |= {full for link in used if (full := arxiv_pdf_url(link) if link.startswith('https://') else None)}
+        states = limit_states(limits, link_records, used)
+        # A listed access failure of exactly that link does not fail the run.
+        kept = [(problem, record) for problem, record in zip(link_problems, link_records)
+                if (record['link'], record['reason']) not in limits]
+        link_problems, link_records = [p for p, _ in kept], [r for _, r in kept]
     problems = []
     for r in rows:
         k, title = r['key'], r['title'].replace('\\|', '|')
@@ -1070,13 +1116,17 @@ def check_file(path, open_links=False, offline=False, results=None):
         print('Manual logged-out body, provenance, exact location and claim verification still required.')
     if offline:
         print('Offline structure only; online metadata and source bodies not checked.')
+    if states:
+        print(f'{len(states)} known access limits (docs/references.md); a listed failure does not fail the run.')
+        for s in states:
+            print(f'  {s["link"]}: {s["what_happens"]}. {s["reason"]} (checked by a person {s["checked"]}): {s["state"]}')
     print(*problems, f'{len(rows)} sources, {len(links)} lesson, word and blog links, {len(problems)} problems', sep='\n')
     if results:
         split = lambda phase, text: dict(zip(('row', 'reason'), text.partition(': ')[::2]), link=None, phase=phase)
         Path(results).write_text(json.dumps({
             'ok': not problems, 'sources': len(rows), 'lesson_links': len(links),
             'external_uses': len(external), 'problems': len(problems),
-            'elapsed_seconds': round(time.monotonic() - START, 1),
+            'elapsed_seconds': round(time.monotonic() - START, 1), 'known_limits': states,
             'results': [split('metadata', p) for p in metadata] + [split('structure', p) for p in structure] + link_records,
         }, indent=1) + '\n')
         progress(f'results written to {results}')

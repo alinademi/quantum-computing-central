@@ -2506,7 +2506,6 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | qir | https://github.com/qir-alliance/qir-spec | github.com blocked |
 | open-systems-sim | https://qutip.org/ | host blocked |
 | mitigation-tools | https://mitiq.readthedocs.io/ | host blocked |
-| utility-2023 | https://www.nature.com/articles/s41586-023-06096-3 | nature.com blocked; no arXiv copy (Kim et al.) |
 | roadmaps | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | darpa.mil blocked |
 | national-programs | https://www.gov.uk/government/publications/national-quantum-strategy | gov.uk blocked |
 | national-programs | https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf | govinfo.gov blocked |

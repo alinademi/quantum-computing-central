@@ -593,6 +593,33 @@ class SourceCoverage(unittest.TestCase):
         # A normal public article can have a login button in navigation.
         self.assertIsNone(refs.check_link_body(row, b'<html><title>Quantum theorem</title><nav>Sign in</nav><article><h1>Quantum theorem</h1>Proof.</article></html>'))
 
+    def test_a_robot_check_page_is_an_access_limit_never_a_pass(self):
+        row = {'link': 'https://example.org/article', 'where': 'test', 'part': ''}
+        pdf = {'link': 'https://example.org/paper.pdf#page=4', 'where': 'test', 'part': 'Theorem 1'}
+        # The title of the real page that passed (#612), other titles, and a small page
+        # that says it only in its text.
+        for body in (b'<title>Checking your browser - reCAPTCHA</title><div class="g-recaptcha"></div>Loading',
+                     b'<title>Just a moment...</title>',
+                     b'<title>Attention Required! | Cloudflare</title><p>Why do I have to complete a CAPTCHA?</p>',
+                     b"<title>Making sure you're not a bot!</title><p>Loading</p>",
+                     b'<title>example.org</title><p>Please verify you are a human to continue.</p>',
+                     b'<h1>example.org</h1><noscript>Enable JavaScript and cookies to continue</noscript>'):
+            for p in (row, pdf):
+                with self.subTest(body=body, link=p['link']):
+                    self.assertIn('robot check page', refs.check_link_body(p, body))
+
+    def test_an_article_that_mentions_a_captcha_is_not_a_robot_check(self):
+        row = {'link': 'https://example.org/article', 'where': 'test', 'part': ''}
+        long = b'<p>' + b'Quantum theorem and its proof. ' * 100 + b'</p>'
+        for body in (b'<title>Breaking audio CAPTCHAs</title><h1>Breaking audio CAPTCHAs</h1>' + long,
+                     b'<title>Proofs of personhood</title>' + long + b'<p>Please verify you are a human, it asks.</p>',
+                     b'<title>A history of the CAPTCHA</title>' + long,
+                     # A small real page that only loads a captcha script for its feedback form.
+                     b'<title>Hello qubit</title><script src="https://www.google.com/recaptcha/api.js"></script>'
+                     b'<h1>Hello qubit</h1><p>A first circuit. This site is protected by reCAPTCHA.</p>'):
+            with self.subTest(body=body[:60]):
+                self.assertIsNone(refs.check_link_body(row, body))
+
     def test_same_anchor_does_not_prove_relevance(self):
         pick = {'link': 'https://example.org/article#theorem', 'where': 'test', 'part': 'Quantum theorem'}
         self.assertIsNotNone(refs.check_link_body(pick, b'<html><h1>Different paper</h1><div id="theorem">Unrelated theorem</div></html>'))

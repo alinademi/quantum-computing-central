@@ -758,6 +758,34 @@ class ReadingPage(ArxivMetadata):
                 self.form_text.append(data)
 
 
+# A robot check page is known by its title or a heading ...
+ROBOT_TITLE = re.compile(r"(?:checking (?:your|the) browser|just a moment|attention required|security check|"
+                         r"(?:re)?captcha|bot (?:check|verification)|are you (?:a )?(?:ro)?bot|"
+                         r"(?:making sure|verify(?:ing)?) (?:that )?you(?: are|'re)(?: not)?(?: a)? (?:human|(?:ro)?bot))"
+                         r"(?=\s*(?:$|[.!?…:|–—-]))", re.I)
+# ... or by what it says, on a page with very little visible text.
+ROBOT_TEXT = re.compile(r"checking your browser|verify(?:ing)? (?:that )?you(?: are|'re) (?:a )?human|are you a (?:ro)?bot|"
+                        r"(?:complete|solve) (?:the|this|a) (?:re)?captcha|enable javascript and cookies to continue|"
+                        r"unusual traffic from your", re.I)
+ROBOT_PAGE_CHARS = 1500
+
+
+def robot_check(body):
+    """True for a robot check page served with HTTP 200 (#612). Scripts are not read, so an
+    article that mentions or loads a captcha is not one."""
+    if body[:4] == b'%PDF':
+        return False
+    page = ReadingPage()
+    try:
+        page.feed(body.decode('utf-8', errors='replace'))
+    except (ValueError, AssertionError):
+        return False
+    if any(ROBOT_TITLE.match(' '.join(title.split())) for title in page.title_heading):
+        return True
+    text = ' '.join(' '.join(page.title_heading + page.text).split())
+    return len(text) < ROBOT_PAGE_CHARS and bool(ROBOT_TEXT.search(text))
+
+
 def reading_page_problem(p, body):
     page = ReadingPage()
     try:
@@ -821,6 +849,8 @@ def check_link_body(p, body):
     where = p.get('where') or f"{p['stop']} > {p['key']}"
     if isinstance(body, Exception):
         return f'{where}: link does not open ({body})'
+    if robot_check(body):
+        return f'{where}: robot check page (HTTP 200): access limit, not a pass'
     if p.get('fulltext') and body[:4] != b'%PDF':
         return f'{where}: arXiv full-text URL did not return a PDF'
     if arxiv_pdf_url(p['link']) and body[:4] == b'%PDF':

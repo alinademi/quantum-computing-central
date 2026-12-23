@@ -94,6 +94,16 @@ class FetchPolicy(unittest.TestCase):
         self.assertIs(conn.sock, context.return_value.wrap_socket.return_value)
         https.return_value.request.assert_called_once_with('GET', '/read?x=y', headers=refs.UA)
 
+    def test_only_the_arxiv_api_gets_a_long_socket_timeout(self):
+        # The live API took 8 to 13 s for new queries tonight, and over 15 s at times.
+        for link, seconds in (('https://export.arxiv.org/api/query?id_list=1', 60), ('https://example.org/a', 15)):
+            with patch.object(refs.socket, 'getaddrinfo', return_value=[self.address('8.8.8.8')]), patch.object(
+                    refs.socket, 'socket') as create, patch.object(refs.ssl, 'create_default_context'), patch.object(
+                    refs.http.client, 'HTTPSConnection') as https:
+                refs.open_https(refs.safe_url(link))
+            create.return_value.settimeout.assert_called_once_with(seconds)
+            self.assertEqual(https.call_args.kwargs['timeout'], seconds)
+
     def test_redirect_policy_and_limits(self):
         for target in (b'http://example.org/read', b'https://@example.org/read',
                        b'https://localhost/read', b'file:///synthetic'):
@@ -197,7 +207,12 @@ class ArxivFallback(unittest.TestCase):
     def test_api_denied_uses_official_metadata(self):
         denied = refs.urllib.error.HTTPError('https://export.arxiv.org', 403, 'Forbidden', {}, None)
         page = b'<meta name="citation_title" content="A &amp; B"><meta name="citation_arxiv_id" content="2001.00550"><meta name="citation_date" content="2020/01/02"><meta name="citation_author" content="Doe, Jane">'
-        with patch.object(refs, 'get', side_effect=[denied, page]) as get:
+        def fetch(url, tries=None):
+            if 'export' in url:
+                raise denied
+            return page
+        with patch.object(refs, 'get', side_effect=fetch) as get, patch.object(refs, 'time', FakeClock()), patch(
+                'sys.stderr', io.StringIO()):
             self.assertEqual(refs.arxiv(['2001.00550'])['2001.00550'],
                              {'title': 'A & B', 'year': '2020', 'venue': 'arXiv', 'authors': 'Doe'})
             self.assertEqual(get.call_args.args[0], 'https://arxiv.org/abs/2001.00550')
@@ -617,16 +632,453 @@ class SourceCoverage(unittest.TestCase):
 
     def test_arxiv_abstract_requires_actual_pdf(self):
         row = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': ''}
-        abstract = b'<meta name="citation_arxiv_id" content="2001.00550v2"><h1>Quantum theorem</h1>'
-        def fetch(url):
-            return abstract if '/abs/' in url else b'<title>Sign in</title>'
+        record = feed(('2001.00550v2', 'Quantum theorem'))
+        def fetch(url, tries=None):
+            return record if 'export' in url else b'<title>Sign in</title>'
         with patch.object(refs, 'get', side_effect=fetch) as get:
             self.assertTrue(refs.check_links([row]))
         self.assertIn('https://arxiv.org/pdf/2001.00550v2', [x.args[0] for x in get.call_args_list])
-        with patch.object(refs, 'get', side_effect=lambda url: abstract if '/abs/' in url else b'%PDF sample') as get, patch.object(
+        with patch.object(refs, 'get', side_effect=lambda url, tries=None: record if 'export' in url else b'%PDF sample') as get, patch.object(
             refs, 'pdf_page_text', return_value='Quantum theorem'):
             self.assertEqual(refs.check_links([row, {**row, 'where': 'second use'}]), [])
-        self.assertCountEqual([x.args[0] for x in get.call_args_list], ['https://arxiv.org/abs/2001.00550v2', 'https://arxiv.org/pdf/2001.00550v2'])
+        self.assertCountEqual([x.args[0] for x in get.call_args_list], [
+            'https://export.arxiv.org/api/query?max_results=50&id_list=2001.00550v2', 'https://arxiv.org/pdf/2001.00550v2'])
+
+class FakeClock:
+    def __init__(self):
+        self.now = 1000.0
+
+    def monotonic(self):
+        return self.now
+
+    time = monotonic
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+
+def feed(*entries):
+    """An arXiv API answer: (id with version, title) pairs."""
+    return ('<feed xmlns="http://www.w3.org/2005/Atom">' + ''.join(
+        f'<entry><id>http://arxiv.org/abs/{i}</id><published>2020-01-02T00:00:00Z</published>'
+        f'<title>{t}</title><author><name>Jane Doe</name></author></entry>' for i, t in entries) + '</feed>').encode()
+
+
+class ArxivPace(unittest.TestCase):
+    """#554: arxiv.org/robots.txt asks for 15 s between requests; the API terms for 3 s."""
+
+    def setUp(self):
+        getattr(refs, 'last_start', {}).clear()
+        self.clock, self.starts, self.answers = FakeClock(), [], []
+        clock = patch.object(refs, 'time', self.clock)
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def worker(self, cmd, input, capture_output, timeout):
+        url = refs.json.loads(input)[0]
+        self.starts.append((url, self.clock.now, timeout))
+        return self.answers.pop(0) if self.answers else CompletedProcess(cmd, 0, b'body', b'')
+
+    def get(self, *urls):
+        with patch.object(refs.subprocess, 'run', side_effect=self.worker):
+            for url in urls:
+                refs.get(url)
+        return [at - 1000.0 for _, at, _ in self.starts]
+
+    def test_two_arxiv_requests_are_15_s_apart_and_waiting_is_not_fetch_time(self):
+        times = self.get('https://arxiv.org/pdf/2001.00550', 'https://arxiv.org/pdf/2001.00551',
+                         'https://www.arxiv.org/pdf/2001.00552')
+        self.assertEqual(times, [0, 15, 30])
+        # The wait is outside the worker: each fetch keeps its whole time limit.
+        self.assertEqual({limit for _, _, limit in self.starts}, {refs.FETCH_TIMEOUT})
+
+    def test_another_host_is_not_delayed(self):
+        times = self.get('https://arxiv.org/pdf/2001.00550', 'https://example.org/a',
+                         'https://example.org/b', 'https://arxiv.org/pdf/2001.00551')
+        self.assertEqual(times, [0, 0, 0, 15])
+
+    def test_api_requests_are_3_s_apart_in_groups_of_50(self):
+        ids = [f'2001.{n:05d}' for n in range(120)]
+        self.answers = [CompletedProcess([], 0, feed(*[(i + 'v1', 'T') for i in ids[n:n + 50]]), b'')
+                        for n in (0, 50, 100)]
+        with patch.object(refs.subprocess, 'run', side_effect=self.worker):
+            self.assertEqual(len(refs.arxiv(ids)), 120)
+        self.assertEqual([at - 1000.0 for _, at, _ in self.starts], [0, 3, 6])
+
+    def test_a_429_retry_is_a_new_paced_request(self):
+        self.answers = [CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"2"}')]
+        self.assertEqual(self.get('https://arxiv.org/pdf/2001.00550'), [0, 15])
+        self.starts, self.answers = [], [CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"86400"}')]
+        with self.assertRaisesRegex(refs.urllib.error.URLError, 'retry budget'):
+            self.get('https://arxiv.org/pdf/2001.00550')
+        self.assertEqual(len(self.starts), 1)
+
+    def test_a_redirect_to_arxiv_is_a_new_paced_request(self):
+        hop = b'{"redirect":"https://arxiv.org/pdf/2001.00550"}'
+        self.answers = [CompletedProcess([], 1, b'', hop)]
+        self.assertEqual(self.get('https://arxiv.org/pdf/2001.00550.pdf'), [0, 15])
+        self.assertEqual(self.starts[-1][0], 'https://arxiv.org/pdf/2001.00550')
+        self.starts, self.answers = [], [CompletedProcess([], 1, b'', hop)] * (refs.MAX_REDIRECTS + 1)
+        with self.assertRaisesRegex(refs.urllib.error.URLError, 'redirect limit'):
+            self.get('https://example.org/start')
+
+    def test_worker_hands_paced_redirects_and_429_back(self):
+        wire = FetchPolicy().response
+        for status, headers in ((302, b'Location: https://arxiv.org/pdf/2001.00550\r\n'),
+                                (429, b'Retry-After: 2\r\n')):
+            with self.subTest(status=status), patch.object(
+                    refs, 'open_https', return_value=wire(status, b'', headers)) as open_https:
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.fetch_url('https://arxiv.org/pdf/2001.00550.pdf')
+                self.assertEqual(open_https.call_count, 1)
+        self.assertEqual(self.clock.now, 1000.0)
+
+    def test_worker_reports_a_hop_and_retry_after_to_the_parent(self):
+        for error, told in (
+                (refs.Redirect('https://arxiv.org/pdf/x'), {'redirect': 'https://arxiv.org/pdf/x'}),
+                (refs.urllib.error.HTTPError('https://arxiv.org/pdf/x', 429, 'no', {'Retry-After': '2'}, None),
+                 {'status': 429, 'retry_after': '2'})):
+            err = io.StringIO()
+            with patch.object(refs, 'fetch_url', side_effect=error), patch('sys.stderr', err), patch(
+                    'sys.stdin', io.StringIO('["https://arxiv.org/pdf/x", 1]')):
+                self.assertEqual(refs.fetch_worker(), 1)
+            self.assertEqual(refs.json.loads(err.getvalue()), told)
+
+    def test_api_fallback_keeps_the_page_pace_and_the_version(self):
+        ids = ['2001.00550v2', '2001.00551']
+        pages = [b'<meta name="citation_title" content="T"><meta name="citation_arxiv_id" content="%s">'
+                 b'<meta name="citation_date" content="2020/01/02">' % i for i in (b'2001.00550', b'2001.00551')]
+        def worker(cmd, input, capture_output, timeout):
+            url = refs.json.loads(input)[0]
+            self.starts.append((url, self.clock.now, timeout))
+            if 'export' in url:
+                return CompletedProcess(cmd, 1, b'', b'{"status":403}')
+            return CompletedProcess(cmd, 0, pages['00551' in url], b'')
+        with patch.object(refs.subprocess, 'run', side_effect=worker):
+            found = refs.arxiv(ids)
+        self.assertEqual([found[i]['title'] for i in ids], ['T', 'T'])
+        fetched = [(url, at) for url, at, _ in self.starts if 'export' not in url]
+        self.assertEqual(sorted(url for url, _ in fetched), ['https://arxiv.org/abs/' + i for i in ids])
+        self.assertEqual(fetched[1][1] - fetched[0][1], 15)
+
+    def test_each_version_gets_its_own_answer(self):
+        def get(url, tries=None):
+            asked = url.split('id_list=')[1].split(',')
+            return feed(*[(i if 'v' in i else i + 'v3', 'Old' if i.endswith('v1') else 'New') for i in asked])
+        with patch.object(refs, 'get', side_effect=get):
+            found = refs.arxiv(['2001.00550', '2001.00550v1'])
+        self.assertEqual((found['2001.00550']['title'], found['2001.00550v1']['title']), ('New', 'Old'))
+
+    def test_arxiv_has_one_worker_and_other_hosts_do_not_wait(self):
+        lock, others_done, running, peak, waited, others = threading.Lock(), threading.Event(), [0], [0], [], []
+        def get(url):
+            if 'arxiv.org' not in url:
+                with lock:
+                    others.append(url)
+                    if len(others) == 3:
+                        others_done.set()
+                return b'<h1>Topic</h1><p>Text</p>'
+            with lock:
+                running[0] += 1
+                peak[0] = max(peak[0], running[0])
+            waited.append(others_done.wait(2))
+            with lock:
+                running[0] -= 1
+            return b'%PDF sample'
+        rows = [{'link': f'https://arxiv.org/pdf/2001.0055{n}v1#page=1', 'where': f'a{n}', 'part': ''} for n in range(6)]
+        rows += [{'link': f'https://example.org/{n}', 'where': f'o{n}', 'part': ''} for n in range(3)]
+        with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'pdf_page_text', return_value='Text'):
+            self.assertEqual(refs.check_links(rows), [])
+        self.assertEqual(peak[0], 1)
+        self.assertEqual(waited, [True] * 6)
+
+
+class ArxivApiRefused(unittest.TestCase):
+    """An API that does not answer is asked again, later and in smaller parts, for a fixed time.
+    It must not become a page crawl of hours at 15 s a page."""
+    REFUSED = CompletedProcess([], 1, b'', b'{"status":403}')
+    IDS = [f'2001.{n:05d}' for n in range(60)]
+
+    def setUp(self):
+        refs.last_start.clear()
+        self.clock, self.asked, self.log = FakeClock(), [], io.StringIO()
+        for patcher in (patch.object(refs, 'time', self.clock), patch('sys.stderr', self.log)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def lookup(self, ids, *api, gone=(), **limits):
+        """Run arxiv(ids). api: the worker's answers to API calls, the last one repeats, or one
+        function from the URL to an answer. gone: ids whose abstract page is a 404."""
+        answers = list(api)
+        def worker(cmd, input, capture_output, timeout):
+            url = refs.json.loads(input)[0]
+            self.asked.append((url, self.clock.now - 1000.0))
+            if 'export' in url:
+                if callable(answers[0]):
+                    return answers[0](url)
+                return answers.pop(0) if len(answers) > 1 else answers[0]
+            if url.split('/abs/')[1] in gone:
+                return CompletedProcess(cmd, 1, b'', b'{"status":404}')
+            page = ('<meta name="citation_title" content="T"><meta name="citation_arxiv_id" content="%s">'
+                    '<meta name="citation_date" content="2020/01/02">' % url.split('/abs/')[1])
+            return CompletedProcess(cmd, 0, page.encode(), b'')
+        with patch.object(refs.subprocess, 'run', side_effect=worker):
+            return refs.arxiv(ids, **limits)
+
+    @staticmethod
+    def good(url):
+        return CompletedProcess([], 0, feed(*[(i if 'v' in i else i + 'v1', 'T')
+                                              for i in url.split('id_list=')[1].split(',')]), b'')
+
+    def pages(self):
+        return [url for url, _ in self.asked if '/abs/' in url]
+
+    def calls(self):
+        return [(url.split('id_list=')[1].split(','), at) for url, at in self.asked if 'export' in url]
+
+    def missing(self, ids, found):
+        return [i for i in ids if not isinstance(found.get(i), dict)]
+
+    def test_growing_waits_smaller_parts_then_fail_closed_after_the_budget(self):
+        found = self.lookup(self.IDS, self.REFUSED)
+        at = [when for _, when in self.calls()]
+        self.assertEqual([b - a for a, b in zip(at, at[1:]) if b - a > 3], [15, 30, 60, 120])
+        self.assertEqual([len(ids) for ids, _ in self.calls()][:6], [50, 10, 25, 25, 5, 5])
+        self.assertLessEqual(self.clock.now - 1000.0, refs.LOOKUP_BUDGET + 3)
+        self.assertEqual(self.pages(), [])
+        self.assertEqual(self.missing(self.IDS, found), self.IDS)
+        self.assertTrue(all('arXiv API did not answer; run again' in str(r) for r in found.values()))
+        self.assertIn('arXiv API: HTTP 403 for 50 ids', self.log.getvalue())
+        row = {'link': 'https://arxiv.org/abs/2001.00000', 'where': 'test', 'part': ''}
+        self.assertIn('run again', refs.arxiv_record_problem(row, found['2001.00000']))
+
+    def test_a_hanging_api_cannot_hold_the_lookup(self):
+        def hang(url):
+            self.clock.now += refs.API_SOCKET_TIMEOUT
+            raise refs.subprocess.TimeoutExpired('worker', 90)
+        ids = [f'2001.{n:05d}' for n in range(800)]
+        found = self.lookup(ids, hang)
+        self.assertLessEqual(self.clock.now - 1000.0, refs.LOOKUP_BUDGET + refs.FETCH_TIMEOUT)
+        self.assertEqual((self.missing(ids, found), self.pages()), (ids, []))
+        self.assertIn('arXiv API: fetch deadline exceeded for 50 ids', self.log.getvalue())
+
+    def test_a_short_outage_passes_without_pages(self):
+        for name, refusal in (('refused', self.REFUSED),
+                              ('busy', CompletedProcess([], 1, b'', b'{"status":429}')),
+                              ('overloaded', CompletedProcess([], 1, b'', b'{"status":503}')),
+                              ('not XML', CompletedProcess([], 0, b'busy', b''))):
+            with self.subTest(name):
+                refs.last_start.clear()
+                self.asked, self.clock.now = [], 1000.0
+                found = self.lookup(self.IDS, lambda url: refusal if self.clock.now < 1120 else self.good(url))
+                self.assertEqual((self.missing(self.IDS, found), self.pages()), ([], []))
+
+    def test_a_small_rest_is_read_from_the_pages(self):
+        def one_part_fails(url):
+            return self.REFUSED if self.IDS[3] in url else self.good(url)
+        found = self.lookup(self.IDS, one_part_fails)
+        self.assertEqual(self.missing(self.IDS, found), [])
+        self.assertIn('https://arxiv.org/abs/' + self.IDS[3], self.pages())
+        self.assertLessEqual(len(self.pages()), refs.MAX_ODD_PAGES)
+
+    def test_the_page_limit_is_20_ids(self):
+        for count, pages in ((2, 2), (20, 20), (21, 0)):
+            with self.subTest(count=count):
+                refs.last_start.clear()
+                self.asked, self.clock.now = [], 1000.0
+                found = self.lookup(self.IDS[:count], self.REFUSED)
+                self.assertEqual(len(self.pages()), pages)
+                self.assertEqual(count - len(self.missing(self.IDS[:count], found)), pages)
+
+    def test_retry_after_is_kept(self):
+        short = CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"40"}')
+        found = self.lookup(['2001.00550'], short, self.good)
+        self.assertEqual(self.missing(['2001.00550'], found), [])
+        self.assertGreaterEqual(self.calls()[1][1], 40)
+
+    def test_retry_after_beyond_the_budget_gives_up(self):
+        late = CompletedProcess([], 1, b'', b'{"status":429,"retry_after":"86400"}')
+        found = self.lookup(self.IDS, late)
+        self.assertEqual(len(self.asked), 1)
+        self.assertEqual(self.missing(self.IDS, found), self.IDS)
+        self.assertEqual(self.clock.now, 1000.0)
+
+
+class ArxivApiServerError(unittest.TestCase):
+    """The API answers HTTP 500 for a whole batch that holds an id it cannot serve (seen live
+    for the old versions quant-ph/0408052v1 and quant-ph/0203073v2)."""
+    setUp, lookup, pages, calls, missing = (ArxivApiRefused.setUp, ArxivApiRefused.lookup,
+                                            ArxivApiRefused.pages, ArxivApiRefused.calls, ArxivApiRefused.missing)
+    good = staticmethod(ArxivApiRefused.good)
+    IDS = [f'2001.{n:05d}v1' for n in range(60)]
+
+    def bad(self, identifier):
+        return lambda url: CompletedProcess([], 1, b'', b'{"status":500}') if identifier in url else self.good(url)
+
+    def test_only_the_bad_id_is_looked_at_on_its_page(self):
+        found = self.lookup(self.IDS, self.bad(self.IDS[7]))
+        self.assertEqual(self.pages(), ['https://arxiv.org/abs/' + self.IDS[7]])
+        self.assertEqual(self.missing(self.IDS, found), [])
+        self.assertLessEqual(len(self.calls()), 2 + 2 * 6)  # 2 batches and 6 halvings
+
+    def test_a_bad_id_without_a_page_fails_alone(self):
+        found = self.lookup(self.IDS, self.bad(self.IDS[7]), gone=[self.IDS[7]])
+        self.assertEqual(self.missing(self.IDS, found), [self.IDS[7]])
+        self.assertIn('404', str(found[self.IDS[7]]))
+
+    def test_an_api_that_only_answers_500_is_bounded(self):
+        ids = [f'2001.{n:05d}v1' for n in range(600)]
+        found = self.lookup(ids, CompletedProcess([], 1, b'', b'{"status":500}'))
+        self.assertLessEqual(self.clock.now - 1000.0, refs.LOOKUP_BUDGET + 3 + 15 * refs.MAX_ODD_PAGES)
+        self.assertLessEqual(len(self.calls()), refs.LOOKUP_BUDGET // 3 + 1)
+        self.assertLessEqual(len(self.pages()), refs.MAX_ODD_PAGES)
+        self.assertEqual(set(found), set(ids))
+
+
+class ArxivReplayLimits(unittest.TestCase):
+    """--links runs for hours, so it can outwait an API that a branch Check must give up on."""
+    setUp, lookup, pages, calls, missing = (ArxivApiRefused.setUp, ArxivApiRefused.lookup,
+                                            ArxivApiRefused.pages, ArxivApiRefused.calls, ArxivApiRefused.missing)
+    good = staticmethod(ArxivApiRefused.good)
+    IDS = [f'2001.{n:05d}' for n in range(966)]
+    BUSY = CompletedProcess([], 1, b'', b'{"status":429}')
+    OVERLOADED = CompletedProcess([], 1, b'', b'{"status":503}')
+
+    def reset(self):
+        refs.last_start.clear()
+        self.asked, self.clock.now = [], 1000.0
+
+    def outage(self, refusal, seconds):
+        def answer(url):
+            if self.clock.now - 1000.0 >= seconds:
+                return self.good(url)
+            if refusal is None:  # the API hangs
+                self.clock.now += refs.API_SOCKET_TIMEOUT
+                raise refs.subprocess.TimeoutExpired('worker', 90)
+            return refusal
+        return answer
+
+    def test_a_20_minute_outage_passes_in_the_replay(self):
+        for name, refusal in (('429', self.BUSY), ('503', self.OVERLOADED),
+                              ('403', ArxivApiRefused.REFUSED), ('timeout', None)):
+            with self.subTest(name):
+                self.reset()
+                found = self.lookup(self.IDS, self.outage(refusal, 1200), replay=True)
+                self.assertEqual((len(self.missing(self.IDS, found)), self.pages()), (0, []))
+                self.assertLessEqual(self.clock.now - 1000.0, 3600)
+
+    def test_the_branch_limits_stay(self):
+        found = self.lookup(self.IDS, self.outage(self.BUSY, 1200))
+        self.assertEqual(self.missing(self.IDS, found), self.IDS)
+        self.assertLessEqual(self.clock.now - 1000.0, 363)
+        self.reset()
+        self.lookup(self.IDS[:1], self.BUSY, self.good)
+        self.assertEqual([at for _, at in self.calls()], [0, 15])
+
+    def test_the_replay_waits_longer_after_429_and_503(self):
+        for refusal in (self.BUSY, self.OVERLOADED):
+            self.reset()
+            self.lookup(self.IDS[:1], refusal, self.good, replay=True)
+            self.assertGreaterEqual(self.calls()[1][1], 60)
+
+    def test_an_outage_beyond_the_replay_budget_fails_closed(self):
+        for refusal in (self.BUSY, self.OVERLOADED, ArxivApiRefused.REFUSED, None):
+            self.reset()
+            found = self.lookup(self.IDS, self.outage(refusal, 10 ** 9), replay=True)
+            self.assertEqual((self.missing(self.IDS, found), self.pages()), (self.IDS, []))
+            self.assertTrue(all('run again' in str(r) for r in found.values()))
+            self.assertLessEqual(self.clock.now - 1000.0, 3600 + refs.FETCH_TIMEOUT)
+
+    def test_the_replay_reads_at_most_100_pages(self):
+        for count, pages in ((100, 100), (101, 0)):
+            self.reset()
+            found = self.lookup(self.IDS[:count], ArxivApiRefused.REFUSED, replay=True)
+            self.assertEqual(len(self.pages()), pages)
+            self.assertEqual(count - len(self.missing(self.IDS[:count], found)), pages)
+
+    def test_only_the_link_replay_gets_the_replay_limits(self):
+        md = ('\n## Sources\n| key | title | year | doi | arxiv | url | level |\n|---|---|---|---|---|---|---|\n'
+              '| a | T | 2020 | - | arXiv:2001.00000 | - | Research |\n\n## Learn more\n| stop | key | part | link |\n|---|---|---|---|\n')
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(md)
+            for links in (False, True):
+                with patch.object(refs, 'arxiv', return_value={}) as arxiv, patch.object(
+                        refs, 'lesson_link_rows', return_value=[]), patch('sys.stdout', io.StringIO()):
+                    refs.check_file(str(path), links)
+                arxiv.assert_called_once_with(['2001.00000'], replay=links)
+
+
+class ArxivAbstractByApi(unittest.TestCase):
+    ROW = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': '',
+           'source': {'arxiv': 'arXiv:2001.00550', 'doi': '-', 'title': 'Quantum theorem'}}
+
+    def check(self, answer=feed(('2001.00550v2', 'Quantum theorem')), pdf=b'%PDF sample', row=None):
+        asked = []
+        def get(url, tries=None):
+            asked.append(url)
+            body = answer if url.startswith('https://export.arxiv.org/') else pdf
+            if '/abs/' in url:
+                raise AssertionError('abstract page fetched')
+            if isinstance(body, Exception):
+                raise body
+            return body
+        with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'pdf_page_text', return_value='Text'):
+            return refs.check_links([row or self.ROW]), asked
+
+    def test_right_record_passes_without_the_abstract_page(self):
+        problems, asked = self.check()
+        self.assertEqual(problems, [])
+        self.assertCountEqual(asked, ['https://export.arxiv.org/api/query?max_results=50&id_list=2001.00550v2',
+                                      'https://arxiv.org/pdf/2001.00550v2'])
+        row = {**self.ROW, 'source': {**self.ROW['source'], 'title': 'Journal name', 'note': 'arXiv title: "Quantum theorem"'}}
+        self.assertEqual(self.check(row=row)[0], [])
+
+    def test_each_failure_fails(self):
+        missing_pdf = refs.urllib.error.HTTPError('https://arxiv.org/pdf/x', 404, 'Not Found', {}, None)
+        for name, options, word in (
+                ('wrong title', {'answer': feed(('2001.00550v2', 'Another paper entirely'))}, 'title'),
+                ('wrong version', {'answer': feed(('2001.00550v3', 'Quantum theorem'))}, 'v3'),
+                ('wrong id', {'answer': feed(('2001.00551v2', 'Quantum theorem'))}, 'no such arXiv id'),
+                ('missing entry', {'answer': feed()}, 'no such arXiv id'),
+                ('missing PDF', {'pdf': missing_pdf}, 'does not open'),
+                ('full text is not a PDF', {'pdf': b'<title>Sign in</title>'}, 'did not return a PDF')):
+            with self.subTest(name):
+                problems, _ = self.check(**options)
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn(word, problems[0])
+
+    def test_one_lookup_serves_metadata_and_links(self):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| a | Quantum theorem | 2020 | - | arXiv:2001.00550 | https://arxiv.org/abs/2001.00550 | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+"""
+        asked = []
+        def get(url, tries=None):
+            asked.append(url)
+            return feed(('2001.00550v2', 'Quantum theorem')) if 'export' in url else b'%PDF sample'
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(md)
+            with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch.object(refs, 'pdf_page_text', return_value='Text'), \
+                    patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()) as log:
+                self.assertTrue(refs.check_file(str(path), True))
+        self.assertRegex(log.getvalue(), r'arXiv lookups done: 1 ids, 1 found, lookup took \d+ s')
+        self.assertEqual(len([u for u in asked if 'export' in u]), 1)
+        self.assertEqual(sorted(u for u in asked if 'export' not in u), ['https://arxiv.org/pdf/2001.00550'])
+
 
 if __name__ == '__main__':
     unittest.main()

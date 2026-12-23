@@ -12,6 +12,9 @@ Usage:
       Checks every lesson link too (known internal stop or valid external URL).
       Requires the project's Node dependencies (npm ci) to parse MDX.
       --links opens every nonblank Sources URL, reader pick and external lesson link.
+      arXiv abstract links are not opened: the arXiv API (groups of 50, 3 s apart) gives the
+      id, version and title. arxiv.org requests run in one worker, 15 s apart (robots.txt),
+      so about 800 PDFs take about 3.4 hours.
       Rejects obvious access/error pages and conflicting explicit identifiers, checks
       anchors and PDF pages, and requests the full PDF for arXiv abstract links.
       Image-only pages require pdftoppm and tesseract for OCR. Progress goes to stderr.
@@ -26,6 +29,7 @@ DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
 import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
 from email.utils import parsedate_to_datetime
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from html.parser import HTMLParser
@@ -33,6 +37,7 @@ import subprocess
 
 UA = {'User-Agent': 'qce-ref-check/1.1', 'Accept-Encoding': 'identity', 'Connection': 'close'}
 SOCKET_TIMEOUT = 15
+API_SOCKET_TIMEOUT = 60  # the arXiv API can take over 15 s to answer a new query
 FETCH_TIMEOUT = 90
 MAX_REQUESTS = 10
 MAX_REDIRECTS = 5
@@ -40,6 +45,17 @@ MAX_TRIES = 5
 MAX_RETRY_DELAY = 8
 MAX_WIRE_BYTES = 32 * 1024 * 1024
 MAX_DECODED_BYTES = 64 * 1024 * 1024
+# Seconds between request starts, one request at a time (#554):
+# arxiv.org/robots.txt says Crawl-delay: 15; the arXiv API terms say one request every 3 s.
+PACE = {'arxiv.org': 15, 'export.arxiv.org': 3}
+pace_locks = {host: threading.Lock() for host in PACE}
+last_start = {}
+LOOKUP_BUDGET = 360  # seconds one arXiv lookup keeps asking an API that does not answer
+MAX_ODD_PAGES = 20   # abstract pages for what the API never answered
+# The --links replay runs for hours and stalls no branch, so it can wait out an outage.
+REPLAY_BUDGET = 3600
+REPLAY_ODD_PAGES = 100
+REPLAY_BUSY_WAIT = 60  # after HTTP 429 or 503
 START = time.monotonic()
 
 
@@ -72,6 +88,19 @@ def safe_url(link):
         raise urllib.error.URLError('link must be https with a public DNS host, port 443 and no credentials') from None
 
 
+def paced_host(link):
+    """The PACE key of a link, or None."""
+    host = (urllib.parse.urlsplit(link).hostname or '').rstrip('.').removeprefix('www.')
+    return host if host in PACE else None
+
+
+class Redirect(urllib.error.URLError):
+    """A hop to a paced host: the caller makes it, as a new paced request."""
+    def __init__(self, link):
+        super().__init__('redirect to a paced host')
+        self.link = link
+
+
 def public_addresses(host):
     # Resolve once and reject the entire answer if any destination is not public.
     # Connect only to these numeric socket addresses, not to the name a second time.
@@ -93,12 +122,13 @@ def public_addresses(host):
 def open_https(url):
     """Direct HTTPS only (no proxy or second DNS lookup); keep TLS hostname verification."""
     addresses = public_addresses(url.hostname)
-    conn = http.client.HTTPSConnection(url.hostname, 443, timeout=SOCKET_TIMEOUT)
+    timeout = API_SOCKET_TIMEOUT if url.hostname == 'export.arxiv.org' else SOCKET_TIMEOUT
+    conn = http.client.HTTPSConnection(url.hostname, 443, timeout=timeout)
     context = ssl.create_default_context()
     for family, kind, proto, _, address in addresses:
         sock = socket.socket(family, kind, proto)
         try:
-            sock.settimeout(SOCKET_TIMEOUT)
+            sock.settimeout(timeout)
             sock.connect(address)
             conn.sock = context.wrap_socket(sock, server_hostname=url.hostname)
             break
@@ -175,13 +205,16 @@ def fetch_url(link, tries=MAX_TRIES):
                     if any(ord(c) <= 32 or ord(c) == 127 for c in location):
                         raise urllib.error.URLError('invalid redirect Location')
                     link = urllib.parse.urljoin(link, location)
+                    if paced_host(link):
+                        raise Redirect(link)
                     continue
                 if code == 200:
                     return read_body(response)
                 attempts += 1
-                if code != 429 or attempts >= tries:
-                    raise urllib.error.HTTPError(link, code, 'HTTP status failure', {}, None)
-                delay = retry_delay(response.getheader('Retry-After'), attempts)
+                after = response.getheader('Retry-After')
+                if code != 429 or attempts >= tries or paced_host(link):
+                    raise urllib.error.HTTPError(link, code, 'HTTP status failure', {'Retry-After': after}, None)
+                delay = retry_delay(after, attempts)
         finally:
             conn.close()
         time.sleep(delay)
@@ -189,7 +222,33 @@ def fetch_url(link, tries=MAX_TRIES):
 
 
 def get(url, tries=MAX_TRIES):
-    safe_url(url)  # Reject before starting even a worker.
+    """Fetch a link. Requests to a paced host, retries and redirects included, keep its pace.
+    The wait happens here, outside the worker, so it is not fetch time."""
+    redirects = attempts = 0
+    while True:
+        safe_url(url)  # Reject before starting even a worker.
+        host = paced_host(url)
+        try:
+            if not host:
+                return fetch_once(url, tries)
+            with pace_locks[host]:
+                while host in last_start and (wait := last_start[host] + PACE[host] - time.monotonic()) > 0:
+                    time.sleep(wait)
+                last_start[host] = time.monotonic()
+                return fetch_once(url, 1)
+        except Redirect as hop:
+            redirects += 1
+            if redirects > MAX_REDIRECTS:
+                raise urllib.error.URLError('redirect limit exceeded or missing Location') from None
+            url = hop.link
+        except urllib.error.HTTPError as exc:
+            attempts += 1
+            if not host or exc.code != 429 or attempts >= tries:
+                raise
+            time.sleep(retry_delay(exc.headers.get('Retry-After'), attempts))
+
+
+def fetch_once(url, tries):
     # A per-fetch process deadline also bounds slow headers, DNS, TLS and trickle
     # responses that could otherwise defeat a socket inactivity timeout.
     try:
@@ -203,8 +262,11 @@ def get(url, tries=MAX_TRIES):
             error = json.loads(result.stderr)
         except (ValueError, UnicodeError):
             raise urllib.error.URLError('fetch worker failed') from None
+        if error.get('redirect'):
+            raise Redirect(error['redirect'])
         if error.get('status'):
-            raise urllib.error.HTTPError(url, error['status'], 'HTTP status failure', {}, None)
+            raise urllib.error.HTTPError(url, error['status'], 'HTTP status failure',
+                                         {'Retry-After': error.get('retry_after')}, None)
         raise urllib.error.URLError(error['reason'])
     return result.stdout
 
@@ -214,7 +276,10 @@ def fetch_worker():
         link, tries = json.load(sys.stdin)
         sys.stdout.buffer.write(fetch_url(link, tries))
     except urllib.error.HTTPError as exc:
-        print(json.dumps({'status': exc.code}), file=sys.stderr)
+        print(json.dumps({'status': exc.code, 'retry_after': (exc.headers or {}).get('Retry-After')}), file=sys.stderr)
+        return 1
+    except Redirect as hop:
+        print(json.dumps({'redirect': hop.link}), file=sys.stderr)
         return 1
     except urllib.error.URLError as exc:
         print(json.dumps({'reason': str(exc.reason)}), file=sys.stderr)
@@ -287,7 +352,7 @@ def arxiv_abstract(identifier):
     parser = ArxivMetadata()
     parser.feed(get('https://arxiv.org/abs/' + urllib.parse.quote(identifier, safe='/')).decode('utf-8'))
     meta = parser.meta
-    if bare(meta.get('citation_arxiv_id', [''])[0]) != identifier:
+    if arxiv_id_conflict(identifier, meta.get('citation_arxiv_id', [''])[0]):
         raise LookupError('arXiv abstract returned missing or different identifier')
     title = meta.get('citation_title', [''])[0].strip()
     year = meta.get('citation_date', [''])[0][:4]
@@ -298,31 +363,99 @@ def arxiv_abstract(identifier):
     return {'year': year, 'title': title, 'venue': 'arXiv', 'authors': authors}
 
 
-def arxiv(ids):
-    """Look up many arXiv ids at once. Returns {id: record}; missing ids are left out."""
+def arxiv_api(batch):
+    """One paced API call. Returns (xml, None) or (None, the error)."""
+    url = 'https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))
+    try:
+        return ET.fromstring(get(url, tries=1)), None
+    except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+        return None, exc
+
+
+def retry_after(error):
+    """Seconds an HTTP error asks us to wait; 0 if it does not say."""
+    value = (getattr(error, 'headers', None) or {}).get('Retry-After')
+    if value is None:
+        return 0
+    try:
+        return int(value) if re.fullmatch(r'[0-9]{1,9}', value) else max(
+            0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError):
+        return 0
+
+
+def arxiv(ids, replay=False):
+    """Look up many arXiv ids at once, with or without a version. Returns {id as asked: record
+    or the exception}; missing ids are left out. get() paces the calls.
+
+    A batch the API does not answer is asked again after the others, in halves, with waits of
+    15, 30, 60, then 120 s, for LOOKUP_BUDGET seconds in all (replay: up to 600 s waits,
+    REPLAY_BUDGET seconds, and a wait after HTTP 429 or 503). The API answers HTTP 500 for a
+    whole batch that holds an id it cannot serve (some old versions of old papers, though
+    arxiv.org has them), so such a batch is halved at once until the id stands alone. What is
+    still unchecked is read from abstract pages if it is small, and fails if it is not."""
     out, ns = {}, {'a': 'http://www.w3.org/2005/Atom'}
-    for i in range(0, len(ids), 50):
-        if i: time.sleep(3)  # the arXiv API asks for a pause between calls
-        batch = ids[i:i + 50]
+    # One paper at most once per call, so each entry answers exactly one asked id.
+    rounds, seen = {}, {}
+    ids = list(dict.fromkeys(ids))
+    for identifier in ids:
+        seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
+        rounds.setdefault(seen[bare(identifier)], []).append(identifier)
+    waiting = [group[i:i + 50] for group in rounds.values() for i in range(0, len(group), 50)]
+    budget, max_pages, busy_wait, max_pause = ((REPLAY_BUDGET, REPLAY_ODD_PAGES, REPLAY_BUSY_WAIT, 600)
+                                               if replay else (LOOKUP_BUDGET, MAX_ODD_PAGES, 0, 120))
+    alone, pause, end = [], 15, time.monotonic() + budget
+    while waiting:
+        queue, waiting = deque(waiting), []
+        while queue and time.monotonic() < end:
+            batch = queue.popleft()
+            x, error = arxiv_api(batch)
+            if x is None:
+                code = getattr(error, 'code', None)
+                answer = f'HTTP {code}' if code else getattr(error, 'reason', 'not XML')
+                progress(f'arXiv API: {answer} for {len(batch)} ids')
+                middle = len(batch) // 2
+                halves = [batch[:middle], batch[middle:]] if middle else [batch]
+                if code != 500:
+                    waiting += halves
+                elif middle:
+                    queue.extendleft(reversed(halves))
+                else:
+                    alone += batch
+                if after := max(retry_after(error), busy_wait if code in (429, 503) else 0):
+                    if time.monotonic() + after >= end:
+                        end = time.monotonic()  # asked to wait beyond the budget: give up
+                    else:
+                        time.sleep(after)
+                continue
+            asked = {bare(i): i for i in batch}
+            for e in x.findall('a:entry', ns):
+                title = ' '.join(e.findtext('a:title', '', ns).split())
+                full = e.findtext('a:id', '', ns).split('/abs/')[-1]
+                identifier = asked.get(bare(full))
+                if identifier and title and title != 'Error':
+                    if identifier != bare(identifier) and identifier != full:
+                        out[identifier] = LookupError(f'arXiv API returned {full}, not {identifier}')
+                        continue
+                    out[identifier] = {'year': e.findtext('a:published', '', ns)[:4], 'title': title, 'venue': 'arXiv',
+                                       'authors': names([surname(a.text) for a in e.findall('a:author/a:name', ns)])}
+        waiting += queue  # not asked: the time is up
+        if not waiting or time.monotonic() + pause >= end:
+            break
+        time.sleep(pause)
+        pause = min(2 * pause, max_pause)
+    def lookup(identifier):
         try:
-            x = ET.fromstring(get('https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))))
-        except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError):
-            # Some networks deny the API but allow official abstract pages.
-            # Preserve fail-closed behavior: missing/invalid metadata never passes.
-            def lookup(identifier):
-                try:
-                    return identifier, arxiv_abstract(identifier)
-                except Exception as exc:
-                    return identifier, exc
-            with ThreadPoolExecutor(4) as pool:
-                out.update(pool.map(lookup, dict.fromkeys(batch)))
-            continue
-        for e in x.findall('a:entry', ns):
-            title = ' '.join(e.findtext('a:title', '', ns).split())
-            got = re.sub(r'v\d+$', '', e.findtext('a:id', '', ns).split('/abs/')[-1])
-            if title and title != 'Error':
-                out[got] = {'year': e.findtext('a:published', '', ns)[:4], 'title': title, 'venue': 'arXiv',
-                            'authors': names([surname(a.text) for a in e.findall('a:author/a:name', ns)])}
+            return identifier, arxiv_abstract(identifier)
+        except Exception as exc:
+            return identifier, exc
+    rest = alone + [i for batch in waiting for i in batch]
+    # Pages are 15 s apart, so only a small rest may use them: a large one would stall CI.
+    # Fail closed either way: missing/invalid metadata never passes.
+    with ThreadPoolExecutor(4) as pool:
+        out.update(pool.map(lookup, rest if len(rest) <= max_pages else alone[:max_pages]))
+    unanswered = LookupError('arXiv API did not answer; run again')
+    out.update((i, unanswered) for i in rest if i not in out)
     return out
 
 bare = lambda a: re.sub(r'v\d+$', '', re.sub('(?i)^arxiv:', '', a))
@@ -722,8 +855,24 @@ def check_link_body(p, body):
     return None
 
 
-def check_links(picks, records=None):
-    groups, problems = {}, []
+def arxiv_record_problem(p, record):
+    """The abstract-page rules for an arXiv link, applied to the official record."""
+    if record is None:
+        return 'no such arXiv id or version'
+    if isinstance(record, Exception):
+        return f'link does not open ({record})'
+    source = p.get('source', {})
+    if source.get('title') and source.get('arxiv', '-') != '-':
+        alternate = re.search(r'arXiv title: "([^"]+)"', source.get('note', ''))
+        if not same_title(record['title'], alternate[1] if alternate else source['title'].replace('\\|', '|')):
+            return f'arXiv title does not match source: "{record["title"]}"'
+    return None
+
+
+def check_links(picks, records=None, lookup=None):
+    """Abstract links are checked through the arXiv API, everything else is fetched.
+    lookup is arxiv(), or a function that hands back records already looked up."""
+    groups, abstracts, problems = {}, [], []
     def failure(i, p, problem):
         where = p.get('where') or f"{p['stop']} > {p['key']}"
         return i, f'{where}: {problem}', {'row': where, 'link': p['link'], 'phase': 'links', 'reason': problem}
@@ -734,8 +883,13 @@ def check_links(picks, records=None):
         if problem:
             problems.append(failure(i, p, problem))
         else:
-            groups.setdefault(p['link'].split('#')[0], []).append((i, p))
-            if fulltext := arxiv_pdf_url(p['link']):
+            fulltext = arxiv_pdf_url(p['link'])
+            # An anchor can only be checked on the page itself.
+            if fulltext and '#' not in p['link']:
+                abstracts.append((i, p))
+            else:
+                groups.setdefault(p['link'].split('#')[0], []).append((i, p))
+            if fulltext:
                 groups.setdefault(fulltext, []).append((i, {'link': fulltext, 'part': '', 'fulltext': True,
                     'where': (p.get('where') or f"{p['stop']} > {p['key']}") + ' (full text)'}))
 
@@ -758,9 +912,19 @@ def check_links(picks, records=None):
                 progress(f'link URLs {done[0]}/{len(groups)}, {failed[0]} link problems so far')
         return errors
 
-    with ThreadPoolExecutor(4) as pool:
-        for errors in pool.map(check_group, groups):
-            problems.extend(errors)
+    # arXiv downloads are slow by rule: their own single worker, so other sites do not wait.
+    with ThreadPoolExecutor(1) as slow, ThreadPoolExecutor(4) as pool:
+        jobs = [(slow if paced_host(base) else pool).submit(check_group, base) for base in groups]
+        if abstracts:
+            found = (lookup or arxiv)([arxiv_full_id(p['link']) for _, p in abstracts])
+            for i, p in abstracts:
+                if problem := arxiv_record_problem(p, found.get(arxiv_full_id(p['link']))):
+                    with lock:
+                        failed[0] += 1
+                    problems.append(failure(i, p, problem))
+            progress(f'{len(abstracts)} arXiv abstract link uses checked by API')
+        for job in jobs:
+            problems.extend(job.result())
     problems.sort(key=lambda x: x[:2])
     if records is not None:
         records.extend(record for _, _, record in problems)
@@ -785,8 +949,12 @@ def check_file(path, open_links=False, offline=False, results=None):
                 progress(f'DOI lookups {n}/{len(dois)}')
         return found
     def lookup_arxiv():
-        found = arxiv(ids)
-        progress(f'arXiv lookups done: {len(ids)} ids, {len(found)} found')
+        # One lookup serves the metadata check and the abstract links.
+        asked = list(dict.fromkeys(ids + linked))
+        start = time.monotonic()
+        found = arxiv(asked, replay=open_links)
+        answered = sum(isinstance(record, dict) for record in found.values())
+        progress(f'arXiv lookups done: {len(asked)} ids, {answered} found, lookup took {time.monotonic() - start:.0f} s')
         return found
     source_by_key = {r['key']: r for r in rows}
     external, blanks = registry_links(rows)
@@ -799,6 +967,8 @@ def check_file(path, open_links=False, offline=False, results=None):
     except (OSError, subprocess.CalledProcessError, ValueError) as e:
         structure.append(f'lesson links could not be checked: {getattr(e, "stderr", None) or e}')
         links = []
+    linked = [identifier for p in external
+              if open_links and '/abs/' in p['link'] and (identifier := arxiv_full_id(p['link']))]
     # Metadata APIs and link bodies are different hosts: run the paced
     # metadata lookups beside the link replay, not before it (#548).
     link_records, link_problems = [], []
@@ -807,7 +977,7 @@ def check_file(path, open_links=False, offline=False, results=None):
         ax = pool.submit(lookup_arxiv) if not offline else None
         if open_links:
             progress(f'{len(external)} external URL uses to open; metadata lookups run alongside')
-            link_problems = check_links(external, link_records)
+            link_problems = check_links(external, link_records, lambda _: ax.result())
         found = found.result() if found else {}
         ax = ax.result() if ax else {}
     problems = []

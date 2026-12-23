@@ -43,15 +43,15 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | Learn more links | Built; free, exact reader access is a verification requirement, not a site-wide pass |
 | All lessons page: topics and paths | Built |
 | Next step at the end of the lesson text: one Next button with the step count, smaller links for other paths, an end-of-path note with an All lessons link | Built |
-| Four ways to see one state (words, ket, matrix, circuit) | Planned |
+| Four ways to see one state (words, ket, matrix, circuit) | Built on the Tools page (`/tools/`): one qubit, up to 4 gates |
 | Guess then run (predict before the lab answers) | Built: all 340 built lessons |
-| Gate golf (reach a target with the fewest gates) | Planned |
+| Gate golf (reach a target with the fewest gates) | Built on the Tools page: 6 challenges, fewest gates proved by full search ([record](docs/audits/tools-376-381.md)) |
 
 ## Capabilities and Constraints
 
 - Free. No accounts or backend yet. Only the chosen reading level is saved, in localStorage.
 - Stack: Astro + MDX. Labs are plain web components with TypeScript math, no React.
-- CI uses a verified green baseline to select applicable checks. Runtime changes use locked dependencies, type-check, math tests, build, representative Chromium checks on thirteen pages at four widths and local reference rules. Registry/checker or uncertain changes run full CI; audit-only docs use evidence and review checks. Exact-tree main merges may reuse successful branch CI. Weekly CI runs the full suite and live-link replay, not proof of source authenticity. Manual source and accessibility gates remain in AGENTS.md. Cloudflare Workers Builds deploys the `deploy` branch; see [docs/deploy.md](docs/deploy.md).
+- CI uses a verified green baseline to select applicable checks. Runtime changes use locked dependencies, type-check, math tests, build, representative Chromium checks on fourteen pages at four widths and local reference rules. Registry/checker or uncertain changes run full CI; audit-only docs use evidence and review checks. Exact-tree main merges may reuse successful branch CI. Weekly CI runs the full suite and live-link replay, not proof of source authenticity. Manual source and accessibility gates remain in AGENTS.md. Cloudflare Workers Builds deploys the `deploy` branch; see [docs/deploy.md](docs/deploy.md).
 - Mobile first. SEO, AEO and GEO matter: all reading levels stay in the HTML.
 - The home page will later become a company page; courses become secondary. Sections stay self-contained.
 

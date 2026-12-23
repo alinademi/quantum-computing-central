@@ -1,0 +1,80 @@
+---
+// Search the whole site (#379). The index is a static file, loaded on first use. No server.
+// The page is not for search engines: noindex, and not in the sitemap.
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Search" description="Search the lessons, glossary words, blog posts and site pages of Quantum Computing Central." noindex>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Find a page</p>
+      <h1>Search</h1>
+      <noscript><p class="answer">Search needs JavaScript. You can look in <a href="/map/">All lessons</a> or the <a href="/words/">Glossary</a>.</p></noscript>
+      <div class="search" role="search" hidden>
+        <label class="label" for="sq">Search the site</label>
+        <input id="sq" type="search" autocomplete="off" />
+      </div>
+      <p class="hint" id="status" role="status" hidden>Type a word or a lesson name, for example qubit, Grover or BB84.</p>
+      <p id="elsewhere" hidden>You can look through <a href="/map/">All lessons on the map</a>.</p>
+    </header>
+    <ol id="results"></ol>
+  </div>
+</Layout>
+
+<script>
+  import { kindLabel, search, type Index } from '../lib/search.ts';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const q = $<HTMLInputElement>('#sq'), status = $<HTMLElement>('#status'), elsewhere = $<HTMLElement>('#elsewhere'), list = $<HTMLOListElement>('#results');
+  const hint = status.textContent!;
+  $<HTMLElement>('.search').hidden = false;
+  status.hidden = false;
+
+  let index: Index | undefined, loading: Promise<void> | undefined, failed = false;
+  // A failed load is forgotten, so the next focus or letter tries again.
+  const load = () => loading ??= fetch('/search-index.json')
+    .then((r) => { if (!r.ok) throw new Error(`search index: ${r.status}`); return r.json(); })
+    .then((data) => { index = data; failed = false; })
+    .catch(() => { failed = true; loading = undefined; })
+    .finally(run);
+
+  // Text only: what was typed and what was found never go into the page as HTML.
+  const item = ({ url, title, kind }: ReturnType<typeof search>[number]) => {
+    const li = document.createElement('li'), a = document.createElement('a'), label = document.createElement('span');
+    a.href = url;
+    a.textContent = title;
+    label.className = 'label';
+    label.textContent = kindLabel[kind];
+    li.append(a, ' ', label);
+    return li;
+  };
+
+  function run() {
+    const typed = q.value.trim();
+    const found = typed && index ? search(index, typed) : [];
+    list.replaceChildren(...found.map(item));
+    status.textContent = !typed ? hint
+      : !index ? (failed ? 'Search did not load. Check your connection and type again.' : 'Loading search.')
+      : found.length === 0 ? 'No page matches.'
+      : found.length === 1 ? '1 result' : `${found.length} results`;
+    elsewhere.hidden = !(typed && (failed || (index && !found.length)));
+  }
+
+  q.addEventListener('focus', () => { load(); });
+  q.addEventListener('input', () => { load(); run(); });
+  q.value = new URLSearchParams(location.search).get('q') ?? q.value;
+  if (q.value) { load(); run(); }
+</script>
+
+<style>
+  [hidden] { display: none !important }
+  .page-head { display: grid; gap: var(--s3); padding-top: var(--s5) }
+  h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem) }
+  .answer { max-width: 40rem; font-size: 1.25rem; line-height: 1.45 }
+  .search { min-width: 0; max-width: 40rem; display: grid; gap: var(--s2) }
+  input { width: 100%; min-width: 0; min-height: 3.25rem; padding: 0 1rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.125rem var(--sans) }
+  input:focus { border-color: var(--ink); outline: 3px solid var(--signal); outline-offset: 2px }
+  .hint { color: var(--ink-2); font-size: .875rem }
+  #results { display: grid; gap: var(--s2); max-width: 40rem; margin-top: var(--s5); padding-bottom: var(--s6) }
+  /* The script makes the items, so scoped selectors would not reach them. */
+  #results :global(li) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem var(--s3); padding-block: var(--s2); border-bottom: 1px solid var(--rule) }
+  #results :global(a) { display: inline-block; min-width: 0; min-height: 1.5rem; font-weight: 600 }
+</style>

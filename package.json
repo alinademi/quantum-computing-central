@@ -33,6 +33,14 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "cheerio": {
+      "css-what": "8.1.0",
+      "parse5": "8.1.1"
+    },
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

@@ -557,10 +557,12 @@ def external_link_problem(link, catalogue=False):
 
 def lesson_link_rows(root):
     """Every link in lessons, word pages and blog posts (#612)."""
-    script = Path(__file__).resolve().with_name('lesson-links.mjs')
-    process = subprocess.run(['node', str(script), str(root / 'src/content')],
-                             capture_output=True, text=True, check=True)
-    return json.loads(process.stdout)
+    def listed(script, *args, **kwargs):
+        process = subprocess.run(['node', str(Path(__file__).resolve().with_name(script)), *args],
+                                 capture_output=True, text=True, check=True, **kwargs)
+        return json.loads(process.stdout)
+    return (listed('lesson-links.mjs', str(root / 'src/content/stops'))
+            + listed('reader-links.mjs', input=str(root / 'src/content')))
 
 
 def check_lesson_links(root, rows, open_links=False, collected=None):

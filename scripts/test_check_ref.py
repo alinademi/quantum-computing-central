@@ -519,6 +519,7 @@ class LessonLinks(unittest.TestCase):
             post = root / 'src/content/posts/p.md'
             word.parent.mkdir(parents=True)
             post.parent.mkdir(parents=True)
+            (root / 'src/content/stops').mkdir()
             word.write_text('---\nsources:\n  - link: https://example.org/gone\n---\n')
             post.write_text('[post](https://example.org/wall)\n')
             missing = refs.urllib.error.HTTPError('u', 404, 'HTTP status failure', {}, None)

@@ -201,6 +201,360 @@
         }
       ],
       "sources": []
+    },
+    {
+      "id": "no-signaling-local-channel",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A trace-preserving operation on Alice's system, averaged over all of its outcomes, does not change Bob's reduced state.",
+      "assumptions": [
+        "Finite-dimensional quantum mechanics. Alice sends Bob no system and no signal. All of her outcomes are included; keeping only one outcome can change the conditional state."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/no-signaling.mdx",
+        "start": 52,
+        "end": 52,
+        "sha256": "4bb1b153f360f16836575be0f89d847b6beaca1524ecd3572271266fa7b05f11"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/no-go-theorems.md",
+          "start": 16,
+          "end": 17,
+          "sha256": "6d9c247cf0689c43453617e3d8623698999886e5b28a8a8c58b1bbb6de5a63e4"
+        }
+      ],
+      "sources": [
+        {
+          "key": "aaronson-2018-qclec",
+          "version": "Author lecture notes PDF (2018 course)",
+          "url": "https://www.scottaaronson.com/qclec.pdf#page=46",
+          "locator": "PDF p. 46, the No-Communication Theorem",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 105,
+            "end": 105,
+            "sha256": "86cbde1843ce873838098438a2a9d77857142066b15462bdb6e62622c338976d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teleportation-one-ebit-two-bits",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "With one shared Bell pair |Φ+⟩ and two classical bits a and b, Bob gets back any unknown qubit state exactly (up to a global phase) by applying Z if a = 1 and then X if b = 1. Each of the four outcomes has probability 1/4, and before the bits arrive his qubit is in the state I/2 for every input.",
+      "assumptions": [
+        "Ideal gates and measurements and a noiseless shared pair. The bits need an ordinary channel. The input state is not copied: it is gone from Alice."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/teleportation.mdx",
+        "start": 26,
+        "end": 30,
+        "sha256": "fe143614cdcb74b2d19f953e96b8beae78e2f57da98150ff58ff8c94b90bad39"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/teleportation.md",
+          "start": 24,
+          "end": 26,
+          "sha256": "2c0fb43d1606bb7c38f12f687a20392f5bb47480e7dfb3a5a7cfcb87b4c5a159"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-2025-understanding",
+          "version": "arXiv:2507.11536v1 (15 Jul 2025)",
+          "url": "https://arxiv.org/pdf/2507.11536v1#page=105",
+          "locator": "PDF p. 105, analysis of the teleportation protocol",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 639,
+            "end": 639,
+            "sha256": "95a4fbf3df70d08534df1caf8b92aed3505b048f49d331bda020850cca4a33a6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "superdense-coding-capacity",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "With one shared Bell pair, sending one qubit carries two classical bits exactly. With any prior entanglement that does not depend on the message, one sent d-level system carries at most 2 log₂ d bits.",
+      "assumptions": [
+        "Noiseless channel and ideal entangled pair. No other communication. The prior shared state holds no information about the message."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/superdense.mdx",
+        "start": 3,
+        "end": 3,
+        "sha256": "8701175438cb9f2c9c8acf8bbb57f40b9b178dd6a6a2c3f77aa68719b19375a4"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/superdense.md",
+          "start": 26,
+          "end": 26,
+          "sha256": "af07cdc723e92fbcfbb3c73cefc0993ccdf2066b8c264426459d9aff403028d4"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/superdense.md",
+          "start": 28,
+          "end": 28,
+          "sha256": "c8a36c26da09a47ae8a5b59696245fe32135fd2fc2d13ca256fa2ee325881a20"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=375",
+          "locator": "PDF p. 375, Scenario 6.53, dense coding",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "holevo-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For an ensemble of states ρₓ sent with probabilities pₓ on a d-dimensional system, every measurement outcome Y obeys I(X:Y) ≤ χ = S(Σ pₓρₓ) − Σ pₓS(ρₓ) ≤ log₂ d.",
+      "assumptions": [
+        "Finite dimension. The receiver holds only the sent system: no entanglement shared in advance with the sender. The bound is on information, and need not be reached by one copy."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/holevo-bound.mdx",
+        "start": 30,
+        "end": 32,
+        "sha256": "bcc4bd5dc386939a4957b4c295a0c410d3b69821e9996b0e4b40df87feee75d2"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/adversarial-science-audit-2026-11-30.md",
+          "start": 55,
+          "end": 63,
+          "sha256": "d155d0a5ff6f690a66130b2822496c6644b9e9bce6bd79ca3140e7fe5fe8605c"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307",
+          "locator": "PDF p. 307, Theorem 5.49",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quantum-data-processing",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For every quantum channel N (completely positive and trace preserving) and all density operators ρ and σ, D(N(ρ)‖N(σ)) ≤ D(ρ‖σ).",
+      "assumptions": [
+        "Finite dimension. D is the quantum relative entropy, infinite when the support of ρ is not inside the support of σ. The same channel acts on both states. Keeping only selected outcomes is not a channel and can break the inequality."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/data-processing.mdx",
+        "start": 28,
+        "end": 28,
+        "sha256": "0c2de81c949761e6d62d55ae15a9b272730bab136368690264879b5c9d951352"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/data-processing.md",
+          "start": 10,
+          "end": 14,
+          "sha256": "b4b9658e92dfa43ba0331872c071f62102536127e79c2b0e0dee84c6773e1239"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=288",
+          "locator": "PDF p. 288, Theorem 5.35",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-subadditivity",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "Every state of three quantum systems obeys S(ABC) + S(B) ≤ S(AB) + S(BC).",
+      "assumptions": [
+        "Finite-dimensional systems, S the von Neumann entropy. It does not make conditional entropies non-negative."
+      ],
+      "depends_on": [
+        "quantum-data-processing"
+      ],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/strong-subadditivity.mdx",
+        "start": 22,
+        "end": 22,
+        "sha256": "39ecdfe770ed4df66a22b24f48b456728f4dbb331d0db5d128769366c37dc90f"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/strong-subadditivity.md",
+          "start": 11,
+          "end": 12,
+          "sha256": "b2da2f556b6eb21fad7d657c2a30e33d6861688fa813958b987e06f596c108ab"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=289",
+          "locator": "PDF p. 289, Theorem 5.36",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chsh-tsirelson-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "In the CHSH test the value S obeys |S| ≤ 2 for every local strategy and |S| ≤ 2√2 for every quantum strategy, and quantum strategies reach 2√2.",
+      "assumptions": [
+        "Two settings per side, outcomes ±1, separate laboratories. Quantum: a shared finite-dimensional state and measurements (sharp or POVM) that act on one side each. The bound is not the only limit on quantum correlations."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/tsirelson.mdx",
+        "start": 3,
+        "end": 3,
+        "sha256": "0a27995400b4979b543356667654995e7c4a0f5cce2f7c16711228b90c28e81c"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/tsirelson.md",
+          "start": 23,
+          "end": 23,
+          "sha256": "8d757960f77f31d2b842c8b0b83e1c5b2260f2eb14587426a6ce9267db0025f3"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/tsirelson.md",
+          "start": 27,
+          "end": 27,
+          "sha256": "8b088276c1d2dc27b2b40f36682f48aa7ddd51f7789517dcf30cbef26184309e"
+        }
+      ],
+      "sources": [
+        {
+          "key": "cirelson-1980-chsh",
+          "version": "Scan of Letters in Mathematical Physics 4, 93 (1980)",
+          "url": "https://ma.huji.ac.il/~ohadfeld/Tsirelson/download/qbell80.pdf#page=2",
+          "locator": "PDF p. 2, the CHSH bound 2√2",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "0f2168e891980476522c87b25a8e50b40eb9185bdedb3a66ae0bbe5ef4549071",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 702,
+            "end": 702,
+            "sha256": "ddad99079b7b4cc8ed8f81acf92ff52d7f143868f346fbdd0df022dc32755eae"
+          }
+        }
+      ]
     }
   ]
 }

@@ -94,6 +94,16 @@ class FetchPolicy(unittest.TestCase):
         self.assertIs(conn.sock, context.return_value.wrap_socket.return_value)
         https.return_value.request.assert_called_once_with('GET', '/read?x=y', headers=refs.UA)
 
+    def test_only_the_arxiv_api_gets_a_long_socket_timeout(self):
+        # The live API took 8 to 13 s for new queries tonight, and over 15 s at times.
+        for link, seconds in (('https://export.arxiv.org/api/query?id_list=1', 60), ('https://example.org/a', 15)):
+            with patch.object(refs.socket, 'getaddrinfo', return_value=[self.address('8.8.8.8')]), patch.object(
+                    refs.socket, 'socket') as create, patch.object(refs.ssl, 'create_default_context'), patch.object(
+                    refs.http.client, 'HTTPSConnection') as https:
+                refs.open_https(refs.safe_url(link))
+            create.return_value.settimeout.assert_called_once_with(seconds)
+            self.assertEqual(https.call_args.kwargs['timeout'], seconds)
+
     def test_redirect_policy_and_limits(self):
         for target in (b'http://example.org/read', b'https://@example.org/read',
                        b'https://localhost/read', b'file:///synthetic'):

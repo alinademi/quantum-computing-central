@@ -37,6 +37,7 @@ import subprocess
 
 UA = {'User-Agent': 'qce-ref-check/1.1', 'Accept-Encoding': 'identity', 'Connection': 'close'}
 SOCKET_TIMEOUT = 15
+API_SOCKET_TIMEOUT = 60  # the arXiv API can take over 15 s to answer a new query
 FETCH_TIMEOUT = 90
 MAX_REQUESTS = 10
 MAX_REDIRECTS = 5
@@ -117,12 +118,13 @@ def public_addresses(host):
 def open_https(url):
     """Direct HTTPS only (no proxy or second DNS lookup); keep TLS hostname verification."""
     addresses = public_addresses(url.hostname)
-    conn = http.client.HTTPSConnection(url.hostname, 443, timeout=SOCKET_TIMEOUT)
+    timeout = API_SOCKET_TIMEOUT if url.hostname == 'export.arxiv.org' else SOCKET_TIMEOUT
+    conn = http.client.HTTPSConnection(url.hostname, 443, timeout=timeout)
     context = ssl.create_default_context()
     for family, kind, proto, _, address in addresses:
         sock = socket.socket(family, kind, proto)
         try:
-            sock.settimeout(SOCKET_TIMEOUT)
+            sock.settimeout(timeout)
             sock.connect(address)
             conn.sock = context.wrap_socket(sock, server_hostname=url.hostname)
             break

@@ -45,6 +45,14 @@ MAX_TRIES = 5
 MAX_RETRY_DELAY = 8
 MAX_WIRE_BYTES = 32 * 1024 * 1024
 MAX_DECODED_BYTES = 64 * 1024 * 1024
+# Readers need these files and they are over MAX_WIRE_BYTES (38.6 to 40.7 MB, 2026-12-23).
+# Exact URLs only; a new large file still fails the run until someone decides about it (#612).
+LARGE_WIRE_BYTES = 48 * 1024 * 1024
+LARGE_FILES = {
+    'https://arxiv.org/pdf/2208.10236v1',  # Lu et al., Micius experiments review
+    'https://arxiv.org/pdf/2409.13025',  # Putterman et al., concatenated cat qubits
+    'https://www.kth.se/social/files/6632727f51b1775ccc015ca6/quantum-photonics-lecture-notes.pdf',  # Wootters-Zurek pages
+}
 # Seconds between request starts, one request at a time (#554):
 # arxiv.org/robots.txt says Crawl-delay: 15; the arXiv API terms say one request every 3 s.
 PACE = {'arxiv.org': 15, 'export.arxiv.org': 3}
@@ -145,12 +153,13 @@ def open_https(url):
         raise
 
 
-def read_body(response):
-    if response.length is not None and response.length > MAX_WIRE_BYTES:
+def read_body(response, limit=None):
+    limit = limit or MAX_WIRE_BYTES
+    if response.length is not None and response.length > limit:
         raise urllib.error.URLError('response byte limit exceeded')
     expected = response.length
-    body = response.read(MAX_WIRE_BYTES + 1)
-    if len(body) > MAX_WIRE_BYTES:
+    body = response.read(limit + 1)
+    if len(body) > limit:
         raise urllib.error.URLError('response byte limit exceeded')
     if expected is not None and len(body) != expected:
         raise urllib.error.URLError('incomplete response')
@@ -190,6 +199,7 @@ def fetch_url(link, tries=MAX_TRIES):
     """Run inside a deadline-bound child. Every hop passes the same network policy."""
     if not isinstance(tries, int) or not 1 <= tries <= MAX_TRIES:
         raise urllib.error.URLError('invalid retry budget')
+    limit = LARGE_WIRE_BYTES if link in LARGE_FILES else MAX_WIRE_BYTES
     redirects = attempts = 0
     for _ in range(MAX_REQUESTS):
         url = safe_url(link)
@@ -209,7 +219,7 @@ def fetch_url(link, tries=MAX_TRIES):
                         raise Redirect(link)
                     continue
                 if code == 200:
-                    return read_body(response)
+                    return read_body(response, limit)
                 attempts += 1
                 after = response.getheader('Retry-After')
                 if code != 429 or attempts >= tries or paced_host(link):

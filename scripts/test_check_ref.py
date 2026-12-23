@@ -167,6 +167,22 @@ class FetchPolicy(unittest.TestCase):
             with patch.object(refs, 'open_https', return_value=self.response(200, gzip.compress(b'Topic'))):
                 self.assertEqual(refs.fetch_url('https://example.org/read'), b'Topic')
 
+    def test_only_the_listed_large_files_get_a_larger_limit(self):
+        large = 'https://example.org/big.pdf'
+        with patch.object(refs, 'MAX_WIRE_BYTES', 64), patch.object(refs, 'LARGE_FILES', {large}), patch.object(
+                refs, 'LARGE_WIRE_BYTES', 128):
+            for headers in (b'', b'Content-Length: 100\r\n'):
+                with patch.object(refs, 'open_https', return_value=self.response(200, b'x' * 100, headers)):
+                    self.assertEqual(refs.fetch_url(large), b'x' * 100)
+            for url, size in ((large, 129), ('https://example.org/other.pdf', 100), (large + '?v=2', 100)):
+                with self.subTest(url=url, size=size), patch.object(
+                        refs, 'open_https', return_value=self.response(200, b'x' * size)):
+                    with self.assertRaisesRegex(refs.urllib.error.URLError, 'response byte limit'):
+                        refs.fetch_url(url)
+        # The listed files were 38.6 to 40.7 MB on 23 December 2026.
+        self.assertEqual(refs.MAX_WIRE_BYTES, 32 * 1024 * 1024)
+        self.assertTrue(40_729_675 < refs.LARGE_WIRE_BYTES <= refs.MAX_DECODED_BYTES)
+
     def test_unreadable_responses_fail_explicitly(self):
         for status, body, headers in ((204, b'', b''), (206, b'Partial', b'')):
             with patch.object(refs, 'open_https', return_value=self.response(status, body, headers)):

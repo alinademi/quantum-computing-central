@@ -12,6 +12,8 @@ Usage:
       Checks every lesson, word page and blog link too (known internal stop or valid external URL).
       Requires the project's Node dependencies (npm ci) to parse MDX.
       --links opens every nonblank Sources URL, reader pick and external lesson, word and blog link.
+      A link or DOI lookup that got no answer (timeout, connection failure, HTTP 429 or 5xx) is
+      tried once more at the end; over 30 open links, or DOIs, is a wide outage and none are.
       arXiv abstract links are not opened: the arXiv API (groups of 50, 3 s apart) gives the
       id, version and title. arxiv.org requests run in one worker, 15 s apart (robots.txt),
       so about 800 PDFs take about 3.4 hours.
@@ -66,6 +68,13 @@ MAX_ODD_PAGES = 20   # abstract pages for what the API never answered
 REPLAY_BUDGET = 3600
 REPLAY_ODD_PAGES = 100
 REPLAY_BUSY_WAIT = 60  # after HTTP 429 or 503
+# Links and DOI lookups that got no answer are asked once more at the end (#612). With about
+# 2,700 requests a week some short outage is normal; more open than this is not a short one.
+MAX_SECOND_TRIES = 30  # for the links, and again for the DOIs
+# The fetch errors that mean no answer came: a timeout, a broken connection, a busy server.
+NO_ANSWER = re.compile(r'could not establish verified HTTPS connection \((?!certificate)'
+                       r'|fetch failed \((?!ValueError|Unicode)|fetch deadline exceeded|incomplete response'
+                       r'|Retry-After invalid')  # the wait a 429 or 503 asked for was too long
 START = time.monotonic()
 
 
@@ -102,6 +111,26 @@ def paced_host(link):
     """The PACE key of a link, or None."""
     host = (urllib.parse.urlsplit(link).hostname or '').rstrip('.').removeprefix('www.')
     return host if host in PACE else None
+
+
+def no_answer(error):
+    """True for no answer at all, HTTP 429 or 5xx. A 403 or 404, a failed certificate check
+    and a page that arrived are answers."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or error.code >= 500
+    if isinstance(error, urllib.error.URLError):
+        return bool(NO_ANSWER.search(str(error.reason)))
+    return isinstance(error, TimeoutError)
+
+
+def second_tries(what, silent):
+    """What to ask once more: all that got no answer, or nothing in a wide outage."""
+    if len(silent) > MAX_SECOND_TRIES:
+        progress(f'{len(silent)} {what} got no answer, over {MAX_SECOND_TRIES}: a wide outage, no second try')
+        return []
+    if silent:
+        progress(f'second try for {len(silent)} {what} that got no answer')
+    return silent
 
 
 class Redirect(urllib.error.URLError):
@@ -951,9 +980,11 @@ def arxiv_record_problem(p, record):
     return None
 
 
-def check_links(picks, records=None, lookup=None):
+def check_links(picks, records=None, lookup=None, wait=lambda: None):
     """Abstract links are checked through the arXiv API, everything else is fetched.
-    lookup is arxiv(), or a function that hands back records already looked up."""
+    lookup is arxiv(), or a function that hands back records already looked up.
+    A fetch that got no answer is made once more after all the others and after wait().
+    The arXiv API has its own retries and gets no second try here."""
     groups, abstracts, problems = {}, [], []
     def failure(i, p, problem):
         where = p.get('where') or f"{p['stop']} > {p['key']}"
@@ -977,7 +1008,7 @@ def check_links(picks, records=None, lookup=None):
                     'where': (p.get('where') or f"{p['stop']} > {p['key']}") + ' (full text)'}))
 
     done, failed, lock = [0], [len(problems)], threading.Lock()
-    def check_group(base):
+    def check_group(base, first=True):
         try:
             body = get(base)
         except Exception as e:
@@ -988,16 +1019,19 @@ def check_links(picks, records=None, lookup=None):
             if problem := check_link_body(p, body):
                 where = p.get('where') or f"{p['stop']} > {p['key']}"
                 errors.append(failure(i, p, problem.removeprefix(where + ': ')))
-        with lock:
-            done[0] += 1
-            failed[0] += len(errors)
-            if done[0] % 100 == 0 or done[0] == len(groups):
-                progress(f'link URLs {done[0]}/{len(groups)}, {failed[0]} link problems so far')
-        return errors
+        if first:
+            with lock:
+                done[0] += 1
+                failed[0] += len(errors)
+                if done[0] % 100 == 0 or done[0] == len(groups):
+                    progress(f'link URLs {done[0]}/{len(groups)}, {failed[0]} link problems so far')
+        return errors, no_answer(body)
 
     # arXiv downloads are slow by rule: their own single worker, so other sites do not wait.
     with ThreadPoolExecutor(1) as slow, ThreadPoolExecutor(4) as pool:
-        jobs = [(slow if paced_host(base) else pool).submit(check_group, base) for base in groups]
+        def submit(bases, first=True):
+            return {base: (slow if paced_host(base) else pool).submit(check_group, base, first) for base in bases}
+        jobs = submit(groups)
         if abstracts:
             found = (lookup or arxiv)([arxiv_full_id(p['link']) for _, p in abstracts])
             for i, p in abstracts:
@@ -1006,8 +1040,12 @@ def check_links(picks, records=None, lookup=None):
                         failed[0] += 1
                     problems.append(failure(i, p, problem))
             progress(f'{len(abstracts)} arXiv abstract link uses checked by API')
-        for job in jobs:
-            problems.extend(job.result())
+        answers = {base: job.result() for base, job in jobs.items()}
+        wait()
+        again = second_tries('link URLs', [base for base, (_, silent) in answers.items() if silent])
+        answers.update((base, job.result()) for base, job in submit(again, False).items())
+    for errors, _ in answers.values():
+        problems.extend(errors)
     problems.sort(key=lambda x: x[:2])
     if records is not None:
         records.extend(record for _, _, record in problems)
@@ -1093,8 +1131,10 @@ def check_file(path, open_links=False, offline=False, results=None):
         ax = pool.submit(lookup_arxiv) if not offline else None
         if open_links:
             progress(f'{len(external)} external URL uses to open; metadata lookups run alongside')
-            link_problems = check_links(external, link_records, lambda _: ax.result())
+            link_problems = check_links(external, link_records, lambda _: ax.result(), found.result)
         found = found.result() if found else {}
+        # After the links, so a short outage has had time to pass.
+        found.update(safe(d) for d in second_tries('DOI lookups', [d for d, rec in found.items() if no_answer(rec)]))
         ax = ax.result() if ax else {}
     limits, table_problems = known_limits(md)
     structure += table_problems

@@ -1423,5 +1423,181 @@ class KnownAccessLimits(unittest.TestCase):
             self.assertTrue(self.run_checker([self.row(happens=happens)], {}, offline=True)[0])
 
 
+class SecondTryAtTheEnd(unittest.TestCase):
+    """#612: what got no answer is asked once more, after everything else. An answer is final."""
+    PAGE = b'<h1>Topic</h1><p>Text</p>'
+    URL = 'https://example.org/read'
+
+    @staticmethod
+    def row(link=URL, where='reversible.mdx:28'):
+        return {'link': link, 'where': where, 'part': ''}
+
+    @staticmethod
+    def status(code):
+        return refs.urllib.error.HTTPError('u', code, 'HTTP status failure', {}, None)
+
+    @staticmethod
+    def silent():
+        error = refs.urllib.error.URLError
+        return [SecondTryAtTheEnd.status(c) for c in (429, 500, 502, 503, 504)] + [error(reason) for reason in (
+            'could not establish verified HTTPS connection (TimeoutError)',
+            'could not establish verified HTTPS connection (ConnectionRefusedError)',
+            'fetch failed (TimeoutError)', 'fetch failed (ConnectionResetError)', 'fetch failed (RemoteDisconnected)',
+            'fetch failed (gaierror)', 'fetch deadline exceeded', 'incomplete response',
+            'HTTP 503: Retry-After invalid or exceeds retry budget', 'Retry-After invalid or exceeds retry budget')]
+
+    def check(self, *answers, row=None):
+        with patch.object(refs, 'get', side_effect=list(answers)) as get, patch('sys.stderr', io.StringIO()):
+            return refs.check_links([row or self.row()]), get.call_count
+
+    def test_no_answer_then_a_page_passes(self):
+        for error in self.silent():
+            with self.subTest(error=str(error)):
+                self.assertEqual(self.check(error, self.PAGE), ([], 2))
+
+    def test_no_answer_twice_fails_with_the_same_reason_and_is_not_tried_a_third_time(self):
+        for error in self.silent():
+            with self.subTest(error=str(error)):
+                self.assertEqual(self.check(error, error, self.PAGE),
+                                 ([f'reversible.mdx:28: link does not open ({error}) <{self.URL}>'], 2))
+
+    def test_an_answer_is_not_tried_again(self):
+        error = refs.urllib.error.URLError
+        answers = [self.status(c) for c in (403, 404, 410)] + [error(reason) for reason in (
+            'could not establish verified HTTPS connection (certificate check failed: expired)',
+            'DNS returned a non-public address', 'redirect limit exceeded or missing Location',
+            'response byte limit exceeded', 'empty response', 'fetch failed (ValueError)', 'fetch worker failed')]
+        answers += [b'<title>Just a moment...</title>', b'<title>Page not found</title>']
+        for answer in answers:
+            with self.subTest(answer=str(answer)):
+                problems, calls = self.check(answer, self.PAGE)
+                self.assertEqual((len(problems), calls), (1, 1))
+
+    def test_a_wrong_page_on_the_second_try_fails_for_that_reason(self):
+        problems, calls = self.check(self.status(503), b'<title>Page not found</title>')
+        self.assertEqual((problems, calls),
+                         ([f'reversible.mdx:28: possible access wall or error page (HTTP 200) <{self.URL}>'], 2))
+
+    def test_the_second_tries_come_after_every_first_try_and_the_wait(self):
+        events = []
+        def get(url):
+            events.append(url[-1])
+            if url.endswith('a') and events.count('a') == 1:
+                raise self.status(503)
+            return self.PAGE
+        rows = [self.row(f'https://example.org/{c}') for c in 'abc']
+        with patch.object(refs, 'get', side_effect=get), patch('sys.stderr', io.StringIO()):
+            self.assertEqual(refs.check_links(rows, wait=lambda: events.append('wait')), [])
+        self.assertEqual((sorted(events[:3]), events[3:]), (['a', 'b', 'c'], ['wait', 'a']))
+
+    def test_paced_hosts_keep_one_worker(self):
+        lock, active, peak, calls = threading.Lock(), [0], [0], {}
+        def get(url):
+            with lock:
+                calls[url] = calls.get(url, 0) + 1
+                active[0] += 1
+                peak[0] = max(peak[0], active[0])
+            time.sleep(0.02)
+            with lock:
+                active[0] -= 1
+            if calls[url] == 1:
+                raise self.status(503)
+            return self.PAGE
+        rows = [self.row(f'https://arxiv.org/abs/2001.0000{i}#topic') for i in range(3)]
+        with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'arxiv_pdf_url', return_value=None), \
+                patch.object(refs, 'reading_page_problem', return_value=None), patch('sys.stderr', io.StringIO()):
+            self.assertEqual(refs.check_links(rows), [])
+        self.assertEqual((sorted(calls.values()), peak[0]), ([2, 2, 2], 1))
+
+    def test_over_30_open_links_is_a_wide_outage_and_is_not_tried_again(self):
+        for count, calls in ((30, 60), (31, 31)):
+            rows = [self.row(f'https://example.org/{i}') for i in range(count)]
+            with self.subTest(count=count), patch.object(refs, 'get', side_effect=self.status(503)) as get, \
+                    patch('sys.stderr', io.StringIO()) as log:
+                self.assertEqual(len(refs.check_links(rows)), count)
+                self.assertEqual(get.call_count, calls)
+                self.assertEqual('wide outage' in log.getvalue(), count > 30)
+
+    MD = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+%s
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+
+## Known access limits
+| Link | What happens | Reason | Checked |
+|---|---|---|---|
+%s"""
+    RECORD = {'year': '2020', 'authors': 'Doe', 'title': 'Article', 'venue': 'V'}
+
+    def run_file(self, rows, doi, get=None, limits='', links=False):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(self.MD % (rows, limits))
+            with patch.object(refs, 'doi', side_effect=doi) as lookup, patch.object(refs, 'get', side_effect=get), \
+                    patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch('sys.stdout', io.StringIO()) as out, patch('sys.stderr', io.StringIO()) as log:
+                ok = refs.check_file(str(path), links)
+        return ok, out.getvalue(), log.getvalue(), lookup.call_count
+
+    @staticmethod
+    def dois(count):
+        return ''.join(f'| k{i} | Article | 2020 | 10.1234/{i} | - | - | Research |\n' for i in range(count))
+
+    def test_a_doi_that_got_no_answer_is_looked_up_once_more(self):
+        silent = refs.urllib.error.URLError('fetch failed (TimeoutError)')
+        ok, out, _, calls = self.run_file(self.dois(1), [silent, self.RECORD])
+        self.assertEqual((ok, calls), (True, 2), out)
+        ok, out, _, calls = self.run_file(self.dois(1), [silent, silent, self.RECORD])
+        self.assertEqual((ok, calls), (False, 2))
+        self.assertIn('k0: DOI service did not answer (fetch failed (TimeoutError)); run again', out)
+        for answer in (self.status(404), LookupError('DataCite returned a different DOI')):
+            ok, _, _, calls = self.run_file(self.dois(1), [answer, self.RECORD])
+            self.assertEqual((ok, calls), (False, 1))
+
+    def test_over_30_open_dois_are_not_looked_up_again(self):
+        for count, calls in ((30, 60), (31, 31)):
+            with self.subTest(count=count):
+                ok, _, log, made = self.run_file(self.dois(count), lambda d: (_ for _ in ()).throw(self.status(503)))
+                self.assertEqual((ok, made, 'wide outage' in log), (False, calls, count > 30))
+
+    def test_both_parts_are_tried_again_after_both_are_done(self):
+        events = []
+        def doi(d):
+            time.sleep(0.05)
+            events.append('doi')
+            if events.count('doi') == 1:
+                raise self.status(503)
+            return self.RECORD
+        def get(url):
+            events.append('link')
+            if events.count('link') == 1:
+                raise self.status(503)
+            return self.PAGE
+        rows = self.dois(2) + f'| u | T | 2020 | - | - | {self.URL} | Research |\n'
+        ok, out, _, _ = self.run_file(rows, doi, get, links=True)
+        self.assertTrue(ok, out)
+        # One first link try and two first DOI lookups in any order, then one second try of each.
+        self.assertEqual((sorted(events[:3]), events[3:]), (['doi', 'doi', 'link'], ['link', 'doi']))
+
+    def test_a_known_limit_still_matches_after_two_tries(self):
+        happens = 'link does not open (<urlopen error could not establish verified HTTPS connection (TimeoutError)>)'
+        calls = []
+        def get(url):
+            calls.append(url)
+            raise refs.urllib.error.URLError('could not establish verified HTTPS connection (TimeoutError)')
+        ok, out, _, _ = self.run_file(f'| u | T | 2020 | - | - | {self.URL} | Research |\n', [], get,
+                                      f'| {self.URL} | `{happens}` | Host is silent | 2026-12-23 |\n', links=True)
+        self.assertEqual((ok, len(calls)), (True, 2), out)
+        self.assertIn('still so', out)
+        self.assertIn('0 problems', out)
+
+
 if __name__ == '__main__':
     unittest.main()

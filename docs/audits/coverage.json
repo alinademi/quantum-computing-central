@@ -938,8 +938,8 @@
       "id": "error-mitigation",
       "kind": "reviewed",
       "report": "docs/audits/stops/error-mitigation.md",
-      "revision": "9c540cc6b63d38e152c7361d39e58190f5e5ea63",
-      "fingerprint": "92d59769608659d546060f53980acdf1742d2a0be0c339f6e168a913b16fe365",
+      "revision": "6df2a9027f507a14bb2ebb59ceae66073bbfdebe",
+      "fingerprint": "dbcaa1a0c40b9b9f4707105dc0060af7b15dce52aed036f55472ca86391deab7",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

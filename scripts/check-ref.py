@@ -27,7 +27,7 @@ Usage:
 
 DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
-import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
+import difflib, gzip, html, http.client, io, ipaddress, json, os, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
 from email.utils import parsedate_to_datetime
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
@@ -486,7 +486,6 @@ def table(md, name):
 
 def beginner_reading(md, path):
     # A Beginner stop needs at least one pick a beginner can read: level Intro or University.
-    import os
     cur = open(os.path.join(os.path.dirname(path), 'curriculum.md')).read()
     beginner = set(re.findall(r'^\| ([a-z0-9-]+) \|(?:[^|\n]*\|){3} Beginner \|', cur, re.M))
     level = {r['key']: r['level'] for r in table(md, 'Sources')}
@@ -692,7 +691,10 @@ def pdf_page_text(filename, page, ocr=False):
         subprocess.run(['pdftoppm', '-f', page, '-l', page, '-r', '200', '-png',
                         '-singlefile', filename, image], check=True,
                        capture_output=True, timeout=60)
+        # One thread: tesseract's OpenMP threads busy-wait, so four OCR runs on four cores
+        # took 159 s each instead of 2 s (#612).
         result = subprocess.run(['tesseract', image + '.png', 'stdout'],
+                                env={**os.environ, 'OMP_THREAD_LIMIT': '1'},
                                 check=True, capture_output=True, text=True, timeout=60)
     if not norm(result.stdout).strip():
         raise ValueError(f'PDF page {page} contains no readable OCR text')

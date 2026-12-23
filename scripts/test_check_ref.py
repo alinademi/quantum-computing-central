@@ -377,6 +377,10 @@ class PdfReading(unittest.TestCase):
             self.assertEqual(refs.pdf_page_text('sample.pdf', '4'), 'TABLE I')
             self.assertEqual(run.call_args_list[1].args[0][:5], ['pdftoppm', '-f', '4', '-l', '4'])
             self.assertEqual(run.call_args_list[2].args[0][0], 'tesseract')
+            # OCR runs beside other OCR (four link workers), so each uses one thread (#612).
+            env = run.call_args_list[2].kwargs['env']
+            self.assertEqual(env['OMP_THREAD_LIMIT'], '1')
+            self.assertEqual(env['PATH'], refs.os.environ['PATH'])
 
     def test_bad_page_fails_and_missing_ocr_is_reported(self):
         with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 1, '', 'bad page')):

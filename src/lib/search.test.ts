@@ -1,5 +1,6 @@
 // Site search (#379): what goes into the index and what a query finds.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildIndex, plainText, search, terms } from './search.ts';
 
@@ -23,6 +24,39 @@ test('Given an exact id, when searched, then that page is first', () => {
 test('Given a title or id match and a text match, then the title or id match comes first', () => {
   assert.deepEqual(urls('grover'), ['/learn/grover/', '/learn/amplitude-amplification/']);
   assert.deepEqual(urls('qft'), ['/learn/qft/', '/learn/t1-t2/']);
+});
+
+// Text-only matches (#613). Pages are given in map order.
+const found = (pages: [string, string][], q: string) =>
+  search(buildIndex(pages.map(([url, text]) => ({ url, title: url, kind: 'lesson', text }))), q).map((r) => r.url);
+
+test('Given text matches, then a page that uses the word at least 4 times comes before one that is only earlier on the map', () => {
+  assert.deepEqual(found([['/a/', 'fog'], ['/b/', 'fog fog fog'], ['/c/', 'fog fog fog fog']], 'fog'), ['/c/', '/a/', '/b/']);
+});
+
+test('Given more than 5 pages that use a word often, then the 5 that use it most come first, a tie going to the earlier first use', () => {
+  const uses = (n: number, lead = '') => lead + ' fog'.repeat(n);
+  const pages: [string, string][] = [['/a/', uses(4, 'in the end')], ['/b/', uses(4)], ['/c/', uses(5)], ['/d/', uses(6)], ['/e/', uses(7)], ['/f/', uses(8)]];
+  assert.deepEqual(found(pages, 'fog'), ['/b/', '/c/', '/d/', '/e/', '/f/', '/a/']);
+});
+
+test('Given two words, then a page that uses both often comes before a page that uses one of them often', () => {
+  assert.deepEqual(found([['/a/', 'fog fog fog fog rain'], ['/b/', 'fog fog fog fog rain rain rain rain']], 'fog rain'), ['/b/', '/a/']);
+});
+
+test('Given real lessons, when "noise" is searched, then the title match is first and the lesson that uses the word often passes an earlier one', () => {
+  // Built from the lesson files, in map order. The bits and coins of a qubit page name noise once; PEC is about it.
+  // Whole file paths, not bare ids: a bare id would tie this test to that lesson's audit evidence.
+  const lesson = (path: string, title: string) =>
+    ({ url: path, title, kind: 'lesson' as const, text: plainText(readFileSync(new URL(path, import.meta.url), 'utf8')) });
+  const pages = [
+    lesson('../content/stops/qubit.mdx', 'Qubit'),
+    lesson('../content/stops/pec.mdx', 'Probabilistic error cancellation'),
+    lesson('../content/stops/noise-sources.mdx', 'Noise sources'),
+  ];
+  const uses = pages.map((p) => terms(p.text).filter((w) => w === 'noise').length);
+  assert.ok(uses[0] > 0 && uses[0] < 4 && uses[1] >= 4, `the lessons changed: ${uses}`);
+  assert.deepEqual(search(buildIndex(pages), 'noise').map((r) => r.title), ['Noise sources', 'Probabilistic error cancellation', 'Qubit']);
 });
 
 test('Given accents or other case, when searched, then the same pages are found', () => {

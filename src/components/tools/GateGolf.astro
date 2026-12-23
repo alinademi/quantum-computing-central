@@ -10,7 +10,7 @@ const groups = [
 ---
 <qce-gate-golf class="tool">
   <p>Gate set: H, X, Z, S and T on each wire, and CNOT between two wires. Each gate counts as 1. Every wire starts at |0⟩. At most {maxMoves} gates fit in a circuit.</p>
-  <p>Goal: make the target state. A difference of a global phase still counts. The goal is this state from the start state, not one whole gate. With two wires, |01⟩ means q0 is 0 and q1 is 1.</p>
+  <p>Goal: make the target state. A state that differs only by a global phase counts as reached. The goal is this state from the start state, not one whole gate. With two wires, |01⟩ means q0 is 0 and q1 is 1.</p>
   <div class="field">
     <label for="golf-challenge">Challenge</label>
     <select id="golf-challenge" disabled>

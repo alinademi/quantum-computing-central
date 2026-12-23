@@ -132,7 +132,8 @@ def open_https(url):
     addresses = public_addresses(url.hostname)
     timeout = API_SOCKET_TIMEOUT if url.hostname == 'export.arxiv.org' else SOCKET_TIMEOUT
     conn = http.client.HTTPSConnection(url.hostname, 443, timeout=timeout)
-    context = ssl.create_default_context()
+    context = ssl.create_default_context()  # certificate and host name checks stay on
+    why = ''
     for family, kind, proto, _, address in addresses:
         sock = socket.socket(family, kind, proto)
         try:
@@ -140,10 +141,14 @@ def open_https(url):
             sock.connect(address)
             conn.sock = context.wrap_socket(sock, server_hostname=url.hostname)
             break
-        except OSError:
+        except ssl.SSLCertVerificationError as exc:
             sock.close()
+            why = f'certificate check failed: {exc.verify_message}'
+        except OSError as exc:
+            sock.close()
+            why = why if why.startswith('certificate') else type(exc).__name__
     else:
-        raise urllib.error.URLError('could not establish verified HTTPS connection')
+        raise urllib.error.URLError(f'could not establish verified HTTPS connection ({why})')
     try:
         target = urllib.parse.urlunsplit(('', '', url.path or '/', url.query, ''))
         conn.request('GET', target, headers=UA)

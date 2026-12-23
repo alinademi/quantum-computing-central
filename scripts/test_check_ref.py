@@ -94,6 +94,22 @@ class FetchPolicy(unittest.TestCase):
         self.assertIs(conn.sock, context.return_value.wrap_socket.return_value)
         https.return_value.request.assert_called_once_with('GET', '/read?x=y', headers=refs.UA)
 
+    def test_a_failed_connection_says_why(self):
+        bad = refs.ssl.SSLCertVerificationError()
+        bad.verify_message = 'unable to get local issuer certificate'
+        for errors, why in (
+                ([bad], 'certificate check failed: unable to get local issuer certificate'),
+                ([TimeoutError()], 'TimeoutError'),
+                # A certificate answer counts over a second address that does not connect.
+                ([bad, OSError()], 'certificate check failed: unable to get local issuer certificate')):
+            addresses = [self.address('8.8.8.8'), self.address('8.8.4.4')][:len(errors)]
+            with self.subTest(why=why), patch.object(refs.socket, 'getaddrinfo', return_value=addresses), patch.object(
+                    refs.socket, 'socket'), patch.object(refs.ssl, 'create_default_context') as context:
+                context.return_value.wrap_socket.side_effect = errors
+                with self.assertRaisesRegex(refs.urllib.error.URLError,
+                                            f'could not establish verified HTTPS connection \\({why}\\)'):
+                    refs.open_https(refs.safe_url('https://example.org/read'))
+
     def test_only_the_arxiv_api_gets_a_long_socket_timeout(self):
         # The live API took 8 to 13 s for new queries tonight, and over 15 s at times.
         for link, seconds in (('https://export.arxiv.org/api/query?id_list=1', 60), ('https://example.org/a', 15)):

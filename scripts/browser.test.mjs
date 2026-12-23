@@ -2753,6 +2753,7 @@ async function useEvidence(page) {
   const source = page.locator('#surface-code-willow-2024-below-threshold').getByRole('link', { name: 'Quantum error correction below the surface code threshold' });
   assert.match(await source.getAttribute('href'), /^https:\/\/arxiv\.org\/pdf\/2408\.13687v1/);
   assert.doesNotMatch(await page.locator('main').innerText(), /google-2024-threshold|watrous-tqi/);
+  assert.match(await page.locator('#np-in-bqp .warn').innerText(), /^Nobody has proved or disproved this statement\.$/);
   const lessonLinks = await page.locator('main a[href^="/learn/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
   assert(lessonLinks.length >= all);
   for (const h of lessonLinks) assert(lessonRoutes.includes(h), `no lesson page ${h}`);

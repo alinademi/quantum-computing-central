@@ -10,6 +10,7 @@ const x = e.experiment;
   <h3 id={`t-${e.id}`}><a href={`#${e.id}`}>{e.title}</a></h3>
   <p class="meta"><strong class="status">{e.statusWord}</strong> · {e.kindWord} · record version {e.version}, {e.date}</p>
   {e.status === 'FALSE' && <p class="warn">This statement is false.{e.replacedBy && <> Replaced by <a href={`#${e.replacedBy.id}`}>{e.replacedBy.title}</a>.</>}</p>}
+  {e.status === 'UNRESOLVED' && <p class="warn">Nobody has proved or disproved this statement.</p>}
   <p class="statement">{e.statement}</p>
   <h4>{x ? 'Limits' : 'Conditions'}</h4>
   <ul>{e.assumptions.map((a) => <li>{a}</li>)}</ul>

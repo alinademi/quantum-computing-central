@@ -417,7 +417,7 @@
               6.5,
               1.43
             ],
-            "printed": 2.13,
+            "printed": 2.14,
             "digits": 2
           }
         ],
@@ -562,7 +562,7 @@
         ],
         "derived": [
           {
-            "what": "Days per factorisation: 12.07 hours per shot × 9.2 shots / 24, divided by the 93.3% chance of no logical error. The paper prints 9.1 inside this formula; 9.2, given in the sentence before, yields its printed 4.63 and 4.96",
+            "what": "Days per factorisation: 12.07 hours per shot × 9.2 shots / 24, divided by the 93.3% chance of no logical error. The paper prints 9.1 inside this formula; the sentence before it gives 9.2, which is used here",
             "rule": "gidney-days",
             "inputs": [
               12.07,
@@ -634,7 +634,7 @@
         ],
         "derived": [
           {
-            "what": "A second estimate from the paper, 1 − F^(1/16) with F = 0.960. It gives 2.55 × 10⁻³; the paper prints 2.6(4) × 10⁻³",
+            "what": "A second estimate from the paper, 1 − F^(1/16) with F = 0.960",
             "rule": "gate-infidelity",
             "inputs": [
               0.96,

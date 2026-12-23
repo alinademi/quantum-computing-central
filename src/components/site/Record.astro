@@ -23,10 +23,10 @@ const x = e.experiment;
         <div><dt>Version read is dated</dt><dd>{x.reported}</dd></div>
         <div><dt>Data</dt><dd>{x.data.note}{x.data.url && <> <a href={x.data.url}>Data link<span class="visually-hidden"> for {e.title}</span></a>.</>}{x.data.license && <> Licence: {x.data.license}.</>}</dd></div>
       </dl>
-      {x.derived && (
+      {e.derived.length > 0 && (
         <>
           <h4>Worked again from the printed numbers</h4>
-          <ul>{x.derived.map((d) => <li>{d.what}.</li>)}</ul>
+          <ul>{e.derived.map((d) => <li>{d.what}. We get {d.got}; the paper prints {d.printed}.</li>)}</ul>
         </>
       )}
     </>

@@ -14,7 +14,7 @@ type Claim = {
 export type Experiment = {
   kind: string; device: string; method: string; reported: string;
   values: { what: string; value: string; uncertainty: string; unit: string; per: string }[];
-  derived?: { what: string }[];
+  derived?: { what: string; rule: string; inputs: unknown[]; printed: number; digits: number }[];
   data: { access: string; note: string; url?: string; license?: string };
 };
 type Extra = { title: string; lessons: string[]; experiment?: Experiment };
@@ -26,6 +26,24 @@ export const roleWords: Record<string, string> = { proof: 'Proof lines', 'source
 // ?plain=1: GitHub renders Markdown and MDX, and a rendered page has no line numbers.
 export const blobUrl = (a: Anchor) => `https://github.com/alinademi/quantum-computing-central/blob/${a.revision}/${a.path}?plain=1#L${a.start}-L${a.end}`;
 
+// Derived numbers: the page and the test work them again with these, from the values the source prints.
+export const rules: Record<string, (i: any[]) => number> = {
+  'root-sum-square': (i) => Math.hypot(...i),
+  product: ([a, b]) => a * b,
+  // Weighted least squares of ln(error) against x = (d + 1) / 2; the slope is -ln(Λ).
+  'lambda-fit': (rows) => {
+    let W = 0, X = 0, Y = 0, XX = 0, XY = 0;
+    for (const [d, e, s] of rows) {
+      const w = (e / s) ** 2, x = (d + 1) / 2, y = Math.log(e);
+      W += w; X += w * x; Y += w * y; XX += w * x * x; XY += w * x * y;
+    }
+    return Math.exp(-(W * XY - X * Y) / (W * XX - X * X));
+  },
+  'two-point-lambda': ([d3, d7]) => Math.sqrt(d3 / d7),
+  'gidney-days': ([hours, shots, ok]) => (hours * shots) / 24 / ok,
+  'gate-infidelity': ([f, n]) => 1 - f ** (1 / n),
+};
+
 const records = claims.records as unknown as Claim[];
 const extras = extra.records as unknown as Record<string, Extra>;
 const ref = (id: string) => ({ id, title: extras[id].title });
@@ -35,7 +53,10 @@ export const entries = records.map((c) => {
   const lessons = x.lessons.map((id) => ({ id, url: href(id), name: stops.get(id)!.name }));
   const kind = x.experiment?.kind ?? c.type;
   return {
-    id: c.id, version: c.version, date: c.date, statement: c.statement, assumptions: c.assumptions, sources: c.sources,
+    id: c.id, version: c.version, date: c.date, statement: c.statement, assumptions: c.assumptions,
+    sources: c.sources,
+    // One digit more than the paper prints, so the reader sees how close it is.
+    derived: (x.experiment?.derived ?? []).map((d) => ({ what: d.what, got: rules[d.rule](d.inputs).toFixed(d.digits + 1), printed: d.printed.toFixed(d.digits) })),
     title: x.title, experiment: x.experiment, lessons, kind, kindWord: kindWords[kind],
     part: c.type === 'experiment' ? 'experiments' as const : 'proofs' as const,
     status: c.status, statusWord: statusWords[c.status],

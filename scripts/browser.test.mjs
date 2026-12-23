@@ -2746,6 +2746,9 @@ async function useEvidence(page) {
   assert.equal(await found.innerText(), '');
   const missing = await page.locator('main a[href^="#"]').evaluateAll(as => as.map(a => a.getAttribute('href')).filter(h => !document.getElementById(h.slice(1))));
   assert.deepEqual(missing, [], 'Every link on the page has its target');
+  // What we worked out and what the paper prints, side by side.
+  assert.match(await page.locator('#surface-code-willow-2024-below-threshold').innerText(), /We get 2\.137; the paper prints 2\.14\./);
+  assert.match(await page.locator('#rcs-sycamore-2019-xeb').innerText(), /We get 0\.206; the paper prints 0\.21\./);
   const lessonLinks = await page.locator('main a[href^="/learn/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
   assert(lessonLinks.length >= all);
   for (const h of lessonLinks) assert(lessonRoutes.includes(h), `no lesson page ${h}`);

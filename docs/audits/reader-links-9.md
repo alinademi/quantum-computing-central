@@ -22,7 +22,7 @@ This shows that a link opens and where the named place is. It does not show that
 | `whole-work` | 776 | The link names no place. The title is on PDF page 1 or 2. |
 | `cited-page` | 45 | A lesson link names only the work, with a page. Read by hand: on topic. |
 
-2,043 lines say `by: script`, 115 say `by: hand`. In 20 lines `also` names a second place of the Part that is not on the recorded page (most are a later section or theorem). In four of them the script had said "not found". The places exist, and a hand search gave their pages: Cleve et al. Section 5 on p10 (two lines, the second has Appendix C on p17 as the second place), Broadbent et al. Appendix B on p19, Clerk et al. Appendix B.1 on p56.
+2,031 lines say `by: script`, 127 say `by: hand`. In 23 lines `also` names a second place of the Part that is not on the recorded page (most are a later section or theorem). In four of them the script had said "not found". The places exist, and a hand search gave their pages: Cleve et al. Section 5 on p10 (two lines, the second has Appendix C on p17 as the second place), Broadbent et al. Appendix B on p19, Clerk et al. Appendix B.1 on p56.
 
 ## Method
 
@@ -30,6 +30,14 @@ This shows that a link opens and where the named place is. It does not show that
 - PDF text by `pdftotext`, OCR for scanned pages, section numbers by the PDF bookmarks where they exist. HTML by the `#id` or the headings.
 - A link without a version shows the version that arXiv served on that date.
 - The scripts were working files and are not in the repository.
+
+## Section numbers, checked again
+
+The script could join the heading of one section with the letter or number of the next. It could also take a contents page or a list item. All 273 lines whose Part names a roman or letter section were checked again against the bookmark tree, the headings or the page. 13 were wrong:
+
+- 4 gave readers a wrong section: Vedral et al. (III.A, not II.A), Häner et al. (II.B and II.C, not II.2 and II.3), Laakkonen et al. (the crossover is in IV, not II.C), Clerk et al. (II.B has no II.B.1).
+- 8 had a wrong page in the record only: Gisin et al. (2), Scarani et al. (2), Pirandola et al. (2), Childs and Goldstone, Google Quantum AI.
+- 1 had a wrong heading text in the record: Wack et al., Quantum volume.
 
 ## Failures of the replay
 
@@ -55,13 +63,16 @@ The local replay at `c40ed33a` reported 184 problems.
 | graph-queries row and lesson: Furrow, §3.6 | arXiv v1, which has no §3.6 or §2.4 | journal PDF, page 14 |
 | error-mitigation lesson: Kim et al. | PubMed Central, which showed a reCAPTCHA page to the checker and to curl (not worked around) | the publisher PDF, open access, opened logged out. The article web page also opened, but `check-ref.py` rejects that address as a possible paywall |
 | toffoli row: Shi | Theorem 1 | Theorem 1.1, the arXiv number (the Part text, not the link) |
+| quantum-arithmetic row: Vedral et al. | Section II.A | Section III.A (Part text) |
+| discrete-log row: Häner et al. | Sections II.2–II.3, tables 1–3 | Sections II.B–II.C, Tables I–III (Part text) |
+| jones-polynomial row: Laakkonen et al. | Section II.C for both | Sections II.C and IV (Part text) |
+| noise-sources lesson: Clerk et al. | §II.B.1 | §II.B (link text) |
 
 ## Limits
 
 - `check-ref.py` did not report the old PubMed Central link for Kim et al., because the reCAPTCHA page has HTTP 200. Other pages like that may pass it too.
 - `check-ref.py` does not open word page links or blog post links. They were read here only.
 - Some Parts use roman numbers where the linked arXiv copy uses arabic ones (Barenco et al., Farhi et al.). The section is the same; the record notes it.
-- Clerk et al. (noise-sources lesson) is cited as §II.B.1. Section II.B (p7) has no numbered subsection in the linked copy. Equations 2.6 and 2.7 are on p7 and Appendix B.1 on p56. The lesson text is not changed here.
 - A script result can be wrong: it matches numbers and words. Hand reading was done for unplaced uses, weak heading matches and `cited-page` uses, not for all 2,158.
 - Compared with `inventory.tsv` at `21f41e12`: of its 1,408 unchecked reader uses, 1,338 are unchanged and have a result, 6 now open another page of the same file, and 64 are no longer linked by that lesson.
 - Screen-reader checks: not run, see #587.

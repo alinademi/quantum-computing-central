@@ -1,6 +1,6 @@
 # mitigation-limits — batch 22 audit #117 (BLOCKED)
 
-Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification. 
+Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification.
 
 Scope/Needs: mitigation cost and limits; PEC and ZNE. Exact curriculum row:
 
@@ -73,24 +73,24 @@ index 99988b0..af186ac 100644
 @@ -47,7 +47,7 @@ $$
  \gamma=q_I+3|q_P|=\frac{3-f}{2f}=\frac{2+\epsilon}{2(1-\epsilon)}\approx e^{3\epsilon/2}.
  $$
- 
+
 -The costs multiply over qubits and layers when each noisy layer is inverted separately, so $\gamma_{\rm tot}=\gamma^{nD}$ and the shot overhead is $\gamma^{2nD}\approx e^{3nD\epsilon}$. For accuracy $\pm0.01$ at 95% confidence, the Hoeffding bound is $2\gamma_{\rm tot}^2\ln(40)/0.01^2$ shots when $\|O\|\le1$ ([Temme, Bravyi and Gambetta 2017](https://arxiv.org/abs/1612.02058); [Cai et al. 2023, Sec. III.B](https://arxiv.org/abs/2210.00921)). The lab gives $3.28\times10^6$ for 100 qubits, 50 layers and $\epsilon=0.001$ (about $2.4\times10^{11}$ shots), and $1.08\times10^{13}$ at 100 layers. If the layers could be merged into one channel, the cost would be $(3-f^D)/(2f^D)$ per qubit, which is lower. The product form is the cost for layers that cannot be merged. It is an upper bound on what mitigation needs, so a lower bound must come from a separate argument.
 +The costs multiply over qubits and layers when each noisy layer is inverted separately, so $\gamma_{\rm tot}=\gamma^{nD}$ and the shot overhead is $\gamma^{2nD}\approx e^{3nD\epsilon}$. For accuracy $\pm0.01$ at 95% confidence, the Hoeffding bound is $2\gamma_{\rm tot}^2\ln(40)/0.01^2$ shots when $\|O\|\le1$ ([Temme, Bravyi and Gambetta 2017](https://arxiv.org/abs/1612.02058); [Cai et al. 2023, Sec. III.B](https://arxiv.org/abs/2210.00921)). The lab gives $3.28\times10^6$ for 100 qubits, 50 layers and $\epsilon=0.001$ (about $2.4\times10^{11}$ shots), and $1.08\times10^{13}$ at 100 layers. If the layers could be merged into one channel, the cost would be $(3-f^D)/(2f^D)$ per qubit, which is lower. The product form is the cost of this separate-layer inverse scheme; other decompositions and observables may be cheaper. It is an upper bound on what mitigation needs, so a lower bound must come from a separate argument.
- 
+
  **Lower bound, any strategy of a class.** [Takagi, Endo, Minagawa and Gu (2022), Theorem 3](https://arxiv.org/abs/2109.04457) consider any $(Q,K)$-protocol. It runs $K$ experiments with noise strengths $\epsilon_k$, uses $Q$ copies of the noisy state each time, and has maximum bias $b_{\max}$. For $n$-qubit circuits with $L$ layers under local depolarizing noise, the maximum spread of its estimator obeys
- 
+
 @@ -57,9 +57,9 @@ $$
- 
+
  The spread sets a range-based (worst-case) sample count of order its square (Hoeffding). That count is sufficient, not necessary: the paper notes that a low-variance estimator can need fewer samples. So the theorem shows that the estimator range must grow like $(1-\epsilon_{\min})^{-L/2}$, so the range-based sample count grows like $(1-\epsilon_{\min})^{-L}$, exponentially in depth; this is not by itself a proven sample count. The lab shows only this depth factor, with the constants dropped. For $\epsilon=0.001$ and $D=100$ it is 1.105: Takagi's bound alone is far below the cost of probabilistic error cancellation at fixed $n$. The paper also shows that probabilistic error cancellation is optimal among unbiased $(1,1)$-protocols for local dephasing noise.
- 
+
 -**Tighter bounds.** [Quek, Stilck França, Khatri, Meyer and Eisert (2024)](https://arxiv.org/abs/2210.11505) model weak error mitigation as statistical inference. The algorithm gets a classical description of the noiseless circuit and an observable set, plus copies of the noisy output, and may measure collectively. For an $n$-qubit, $D$-layer circuit with local depolarizing noise that keeps the state with weight $p$, their Theorem 1 says that for some $s>0$ and depths $D\ge\Omega(\log^2(n/s))$ the algorithm needs at least $s^{-1}p^{-\Omega(nD/s)}$ copies. With $s=O(1)$ this is exponential in $n$ at poly-logarithmic depth. With $s=\Omega(n/\log^2 n)$ a superpolynomial number of samples is needed already at depth $\mathrm{poly}\log\log n$. The reason is that noise drives the output of some circuits close to the maximally mixed state at those depths, so the signal that remains is exponentially small. These worst-case circuits need all-to-all connections. For geometrically local circuits on a $d$-dimensional lattice the effects start at depth about $\tilde O(n^{1/d})$ (their supplement, Sec. II.E.1, geometrically local circuits). They cover virtual distillation, Clifford data regression, zero-noise extrapolation and probabilistic error cancellation in their framework.
 +**Tighter bounds.** [Quek, Stilck França, Khatri, Meyer and Eisert (2024)](https://arxiv.org/abs/2210.11505) model weak error mitigation as statistical inference. The algorithm gets a classical description of the noiseless circuit and an observable set, plus copies of the noisy output, and may measure collectively. The guarantee must hold for unknown input states, with no classical description of the particular input state supplied. For an $n$-qubit, $D$-layer circuit with local depolarizing noise that keeps the state with weight $p$, their main-text Theorem 1 and formal Supplemental Theorem 4 give, for fixed noise $0<p<1$, a block parameter $0<s<n$ and sufficiently large depths of order $\log^2(n/s)$ or more, a lower bound exponential in $nD/s$ up to polylogarithmic losses in the exponent and a prefactor $1/s$. The exponential rate depends on the noise strength. This concerns simultaneous estimation of all single-qubit Z observables to additive error below 1/2 with fixed high success probability. With $s=O(1)$ this is exponential in $n$ at poly-logarithmic depth. With $s$ of order $n/\log^2 n$ a superpolynomial number of samples is needed already at depth $\mathrm{poly}\log\log n$. The reason is that noise drives the output of some circuits close to the maximally mixed state at those depths, so the signal that remains is exponentially small. These worst-case circuits need all-to-all connections. Their supplement discusses geometrically local implementations on a $d$-dimensional lattice with extra routing depth depending on the block side length (Sec. III.E.2). They cover virtual distillation, Clifford data regression, zero-noise extrapolation and probabilistic error cancellation in their framework.
- 
+
 -**What is and is not shown.** Both results are worst case over circuits and observables, for specific noise models (local depolarizing) and classes of strategies. They are not a proof that every useful circuit is out of reach. Zero-noise extrapolation is inside the framework of Quek et al. and also has its own problem: it is biased, and the lab of [ZNE](/learn/zne/) shows the bias. The bounds do not apply to error correction, which uses encoding and syndrome feedback and has overhead that grows only polylogarithmically below threshold ([threshold](/learn/threshold/)). Small examples here are not scaling results beyond the formulas above.
 +**What is and is not shown.** Both results are worst case over circuits and observables, for specific noise models (local depolarizing) and classes of strategies. They are not a proof that every useful circuit is out of reach. Zero-noise extrapolation is inside the framework of Quek et al. and also has its own problem: it is biased, and the lab of [ZNE](/learn/zne/) shows the bias. The bounds do not apply to error correction, which uses encoding and syndrome feedback and can achieve polylogarithmic overhead in target inverse error with suitable below-threshold fault-tolerant code constructions ([threshold](/learn/threshold/)). Small examples here are not scaling results beyond the formulas above.
- 
+
  </Depth>
- 
+
 ```
 
 ## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
@@ -140,3 +140,13 @@ No P1 or P2. P3, proposed words:
 - **L4.** Reported theorem: Quek et al. 2024, Theorem 1 (p. 3) and Theorem 4 (p. 31), input-state-agnostic weak mitigation, local depolarizing noise, worst case over circuits. Lemma 4 (p. 26) reports the Cleve et al. 2-design: Õ(n) clean auxiliary qubits, depth O(log^2 n). Contraction: an exact 2-design spreads Pauli weight uniformly, so the mean squared coefficient shrinks by ((1+3p^2)^r−1)/(4^r−1) ≤ a^r. Eq. (79) on p. 31 prints c^{-Õ(...)} with c ≥ 1; the sign is a typo, and the lesson uses the growing form. The Cleve paper itself was not reread this time.
 - **L5.** A p_{j+1} ≤ (A p_j)^2, so A p_j ≤ (A p_0)^{2^j}. The smallest j reaching η has 2^j = O(log(1/η)), so B^j is polylogarithmic.
 - Own script (2026-12-22, python3.12) for all numbers above. `node --test` on `src/lib/sims/mitigation-limits.test.ts` passed (part of the 46 of 46 run).
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/mitigation-limits.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| mitigation-limits-22 | "Fixing the errors while the job runs, when the parts are good enough, is what lets long jobs work." (line 22) | `d1244248` | Threshold theorem for local stochastic noise below a threshold, batch 19 proof | PROVEN |
+| mitigation-limits-34 | "(methods that are not told the input state and only estimate averages)" (line 34) | `d1244248` | Quek and others 2210.11505, p. 10 (input-state agnostic, weak mitigation) | SOURCE-VERIFIED |
+| mitigation-limits-r13 | "builds gadgets that meet such a bound, under its own noise assumptions." (line 62) | `d1244248` | L3 to L5 above; wording only | PROVEN |

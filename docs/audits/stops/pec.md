@@ -1,6 +1,6 @@
 # pec — batch 22 audit #113 (BLOCKED)
 
-Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification. 
+Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification.
 
 Scope/Needs: signed inverse and noise learning; error-mitigation, noise-channels. Exact curriculum row:
 
@@ -63,26 +63,26 @@ index 214cbe2..cb4487a 100644
    claim: "Probabilistic error cancellation is unbiased, so it always returns the exact ideal average."
    truth: "It is unbiased for the model you invert. In the lab, with 100 layers, equal rates with a total of 0.01 per layer, and a model whose rates are all 10% too low, the average is 0.88, not 1. A model that misses the Z term gives 0.51."
 @@ -35,7 +35,7 @@ The limit is the model. PEC cancels the noise you learned, not the noise that is
- 
+
  <Depth level="engineer">
- 
+
 -Let a noisy layer be the ideal gate followed by a Pauli channel $\Lambda$. PEC mitigates by replacing the layer with a random operation whose average is $\Lambda^{-1}\circ\Lambda=\mathrm{id}$. Write the inverse as $\Lambda^{-1}=\sum_iq_i\mathcal B_i$, where the $\mathcal B_i$ are implementable, $\sum_iq_i=1$ and $\gamma=\sum_i|q_i|$. Sample $i$ with probability $|q_i|/\gamma$ and multiply the outcome by $\gamma\,\mathrm{sgn}(q_i)$. For $L$ layers the cost is $\gamma^L$. The estimator is unbiased for the model that was inverted, and each sample is bounded by $\gamma^L\|O\|$. The method comes from [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058), who introduced the quasi-probability method, and [Endo, Benjamin and Li (2018)](https://arxiv.org/abs/1712.09271), who made it practical for an error model that is only learned, with localised Markovian errors. A single-qubit depolarizing example is in [error mitigation](/learn/error-mitigation/).
 +Let a noisy layer be the ideal gate followed by a Pauli channel $\Lambda$. PEC mitigates by following the noisy layer with sampled corrections whose signed average cancels the noise, $\Lambda^{-1}\circ\Lambda=\mathrm{id}$, leaving the ideal gate. Write the inverse as $\Lambda^{-1}=\sum_iq_i\mathcal B_i$, where the $\mathcal B_i$ are implementable, $\sum_iq_i=1$ and $\gamma=\sum_i|q_i|$. Sample $i$ with probability $|q_i|/\gamma$ and multiply the outcome by $\gamma\,\mathrm{sgn}(q_i)$. For $L$ layers the cost is $\gamma^L$. The estimator is unbiased when the inverted channel matches the actual noise and sampled operations implement the specified maps; unmodeled SPAM or temporal correlations can spoil this, and each sample is bounded by $\gamma^L\|O\|$. The method comes from [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058), who introduced the quasi-probability method, and [Endo, Benjamin and Li (2018)](https://arxiv.org/abs/1712.09271), who made it practical for an error model that is only learned, with localised Markovian errors. A single-qubit depolarizing example is in [error mitigation](/learn/error-mitigation/).
- 
+
  **Learning the noise.** A Pauli basis can only invert a Pauli channel, because a Pauli channel is diagonal in the Pauli basis and the Pauli operations are too. Coherent or other non-Pauli noise must first be turned into Pauli noise by [twirling](/learn/twirling/), or inverted with a larger set of operations. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) model the noise of a layer as a sparse Pauli-Lindblad channel $\Lambda=\exp\mathcal L$ with $\mathcal L(\rho)=\sum_k\lambda_k(P_k\rho P_k-\rho)$ and rates $\lambda_k\ge0$ on a chosen set of Paulis, in their experiments weight-one and weight-two terms along the device connectivity. The Pauli fidelities of the model obey $\ln f_b=-2\sum_k\langle b,k\rangle_{\rm sp}\lambda_k$, where $\langle b,k\rangle_{\rm sp}$ is 1 if $P_b$ and $P_k$ anticommute and 0 otherwise. The rates are fitted from measured fidelities, which can be learned in a way that is robust to state-preparation and measurement errors. The model has a number of parameters that grows linearly with the number of qubits for a fixed connectivity.
- 
+
 @@ -47,9 +47,9 @@ $$
- 
+
  Here $\lambda_k$ is a Lindblad rate. It is not the depolarizing probability $\lambda$ of [error mitigation](/learn/error-mitigation/). So $\gamma_{\rm tot}=\gamma^L$ and the shot overhead is $\gamma^{2L}=\exp(4L\sum_k\lambda_k)$. It depends on the total rate, not on how it is split among the terms ([van den Berg et al. (2023), Supplementary Eq. S22, S23](https://arxiv.org/abs/2201.09866)). Their model has $\gamma=1.03$ for the first layer of their four-qubit chain. The product form is cheap to sample but not always the cheapest: combining terms can lower $\gamma$. For a single qubit with equal rates $\lambda$ the product form gives $e^{6\lambda}$, while the optimal Pauli expansion of the same inverse has cost $(3-f)/(2f)$ with $f=e^{-4\lambda}$, slightly smaller.
- 
+
 -**Bias from the model.** If the model has rates $\hat\lambda_k$ and the true rates are $\lambda_k$, the mean is not the ideal value. In the lab's circuit the observable is the single Pauli $X$ and each layer maps it to itself, so the mean after $L$ layers is exactly $(f_X/\hat f_X)^L$, where $f_X=\exp(-2(\lambda_Y+\lambda_Z))$ and $\hat f_X$ is the same with model rates. If every model rate is $(1+\epsilon_m)$ times the true rate, a factor $\exp(2\epsilon_m(\lambda_Y+\lambda_Z))$ is left per layer, and it compounds. For 100 layers, total rate 0.01, equal rates and $\epsilon_m=-10\%$ the mean is $e^{-2/15}=0.875$. In the same toy a single Pauli could also be corrected by dividing by $f_X^L$, which costs less. PEC does not use that structure. It inverts each layer as a channel, so it works for any circuit and observable. Van den Berg et al. give an error bound that includes the learning error, and they relearn the model at fixed intervals to follow drift.
 +**Bias from the model.** If the fitted and true rates differ, the mean can differ from the ideal value. In the lab's circuit the observable is the single Pauli $X$ and each layer maps it to itself, so the mean after $L$ layers is exactly $(f_X/\hat f_X)^L$, where $f_X=\exp(-2(\lambda_Y+\lambda_Z))$ and $\hat f_X$ is the same with model rates. If every model rate is $(1+\epsilon_m)$ times the true rate, a factor $\exp(2\epsilon_m(\lambda_Y+\lambda_Z))$ is left per layer, and it compounds. For 100 layers, total rate 0.01, equal rates and $\epsilon_m=-10\%$ the mean is $e^{-2/15}=0.875$. In the same toy a single Pauli could also be corrected by dividing by $f_X^L$, which costs less. PEC does not use that structure. It inverts each layer as a channel, so it works for any circuit and observable. Van den Berg et al. give an error bound that includes the learning error, and they relearn the model at fixed intervals to follow drift.
- 
+
 -**Cost and limits.** The overhead is exponential in circuit size and noise, as in [mitigation limits](/learn/mitigation-limits/). The shots for accuracy $\epsilon$ and confidence $1-\delta$ obey the Hoeffding bound $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ for $\|O\|\le1$. With a total rate of 0.01 and 100 layers this is about $4\times10^6$ shots for $\epsilon=0.01$ and $\delta=0.05$, a worst-case bound. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) demonstrated the protocol on a superconducting processor with crosstalk, for circuits that mimic Ising-model dynamics. Compare with [zero-noise extrapolation](/learn/zne/), which needs no noise model but is biased. The review is [Cai et al. (2023), Sec. III.B](https://arxiv.org/abs/2210.00921).
 +**Cost and limits.** The overhead is exponential in circuit size and noise, as in [mitigation limits](/learn/mitigation-limits/). A sufficient number of shots for accuracy $\epsilon$ and confidence $1-\delta$ obey the Hoeffding bound $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ for $\|O\|\le1$. With a total rate of 0.01 and 100 layers this is about $4\times10^6$ shots for $\epsilon=0.01$ and $\delta=0.05$, a worst-case bound. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) demonstrated the protocol on a superconducting processor with crosstalk, for circuits that mimic Ising-model dynamics. Compare with [zero-noise extrapolation](/learn/zne/), which needs no noise model but is biased. The review is [Cai et al. (2023), Sec. III.B](https://arxiv.org/abs/2210.00921).
- 
+
  </Depth>
- 
+
 ```
 
 ## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980 (#418)
@@ -116,3 +116,13 @@ Own Python script (scratch, closed forms): all 120 lab settings for the unmitiga
 `node --test src/lib/sims/pec.test.ts` (Node 24.18.0): all pass (run together with the other four files of this part: 46/46).
 
 No source-dependent wording changed (the changed text is derived, Q5), so no new source manifest entry. Earlier source records stand.
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/pec.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| pec-16 | "But you can add a move of your own." "On one side you play as usual and count the win as plus. On the other you first make one small extra move, and count the win as minus." (line 16) | `295cd8a5` | Q5: the sampled circuit changes (the extra gate), not only the sign | PROVEN |
+| pec-20 | "the average you get is a bit off too, and more rounds do not fix it. In a long game with many steps, the small mistakes of the steps pile up." (line 20) | `295cd8a5` | Q5: the mean is (f_X/f̂_X)^L for any number of shots N | PROVEN |
+| pec-418-c | "For accuracy $\epsilon$ and confidence $1-\delta$ with $\\|O\\|\le1$, it is enough to take $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ shots (Hoeffding bound)." (line 52) | `295cd8a5` | Q5a (Hoeffding): sufficient, not necessary | PROVEN |

@@ -1,6 +1,6 @@
 # logical-qubits — batch 22 audit #109 (BLOCKED)
 
-Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification. 
+Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification.
 
 Scope/Needs: logical experiments; surface code, threshold. Exact curriculum row:
 
@@ -63,7 +63,7 @@ index 5dcf2f3..2dfbed8 100644
 --- a/src/content/stops/logical-qubits.mdx
 +++ b/src/content/stops/logical-qubits.mdx
 @@ -48,7 +48,7 @@ The milestones above measure different things:
- 
+
  - Bluvstein et al. (2023 preprint, Nature 2024) used $[[8,3,2]]$ blocks for 48-logical-qubit sampling circuits with 228 logical two-qubit and 48 logical CCZ gates. Error detection improved their benchmarks; distance two cannot correct an arbitrary unknown Pauli error. Their separate distance-scaling and color-code tests used other encodings.
  - Google Quantum AI (2024 preprint, Nature 2025) reported with the neural-network decoder $p_L=(0.143\pm0.003)\%$ per error-correction cycle for one distance-seven 101-physical-qubit memory. A distance increase of two gave suppression $\Lambda=2.14\pm0.02$. The tested surface-code family and decoder operated below threshold for this memory task.
 -- Paetznick et al. (April 2024) used $[[7,1,3]]$ and $[[12,2,4]]$ codes on the Quantinuum H2 trapped-ion processor. The latter showed a circuit error-rate reduction of 4.7 to 800 times depending on rejection of detected faults, plus repeated error correction with separate baselines. Microsoft's [April report](https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/) specifies four logical qubits with 30 physical qubits.
@@ -136,3 +136,13 @@ Fetched once by the batch 19 download script, logged out; copies kept outside Gi
 | dasu-2026 | https://arxiv.org/pdf/2602.22211v1 | v1 | 200, 7158433 | `7b343bd35e6a06813785c1f1fe56fae6422cda87c877aaba6725024b18237a65` | not established | PDF pp. 1, 4, 9, 15, 21 |
 | lavasani-2026 | https://arxiv.org/pdf/2610.24077v1 | v1 | 200, 1627209 | `364583d7bbbd9d52bd39abbf03e71d3ce95875adcd6f4e1cb4640fbfb944ccf8` | not established | PDF pp. 1, 4 |
 | quantinuum-2026-blog | https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet | web copy | 200, 202871 | `fc91a626428ed4448ddb356f11f4efdc7690317077062659da5eb6aeea7938a1` | not established | Page text, date and figures |
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/logical-qubits.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| logical-qubits-34, logical-qubits-51 | "The 800 figure comes from a run that saw no errors, so it is very uncertain." "(the 800 figure comes from a run with no observed errors)" (line 34, 51) | `a17420a7` | Paetznick and others 2404.02280v3, pp. 5 and 6, Table II: 0 errors, 0.001% (+0.015) | SOURCE-VERIFIED |
+| logical-qubits-36, logical-qubits-53 | "with many runs thrown away." "only 708 of 5,000 shots in one basis and 958 of 5,000 in the other were kept." (line 36, 53) | `a17420a7` | Dasu and others 2602.22211v1, Table III, p. 21 | SOURCE-VERIFIED |
+| logical-qubits-37, logical-qubits-54 | "by a factor of about 12 with the best decoder tested; the neural-network decoders gave 7 and 8. All decoding was done after the runs." "(Tesseract decoder, run offline; 7 and 8 with the neural decoders, also offline)." (line 37, 54) | `a17420a7` | Lavasani and others 2610.24077v1, pp. 1 and 4, Table I: 12, 11, 7 and 8; all decoding offline (so the draft words "decoder run after the experiment" for one decoder only were not used) | SOURCE-VERIFIED |

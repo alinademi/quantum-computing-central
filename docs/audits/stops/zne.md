@@ -1,6 +1,6 @@
 # zne — batch 22 audit #114 (BLOCKED)
 
-Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification. 
+Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification.
 
 Scope/Needs: noise scaling and extrapolation; error-mitigation. Exact curriculum row:
 
@@ -67,35 +67,35 @@ index 33a63df..5b2579a 100644
 @@ -31,29 +31,29 @@ Take a qubit that starts as 0, where noise shrinks the average of Z by a factor
  - **Quadratic** through all three: 3(0.7) − 3(0.49) + 0.343 = 0.973. The error is −0.027.
  - **Exponential** through scales 1 and 2: 0.7² / 0.49 = 1.000. It is exact here, because this noise really is an exponential in c.
- 
+
 -The limit is a trade between bias and spread. Every E is estimated from shots, and the weights in these formulas (2 and −1, or 3, −3 and 1) stretch that randomness. With 1000 shots per scale the standard deviation is 0.023 for the unmitigated value, 0.053 for the line and 0.111 for the quadratic. Add bias and spread as a root mean square: the line gives 0.104, the quadratic 0.114, the unmitigated value 0.301. So with 1000 shots the fancier fit loses to the line. With 100000 shots the quadratic wins. A second limit: noise that does not scale, such as a readout flip, sits in every point, and no extrapolation can remove it.
 +The limit is a trade between bias and spread. Every E is estimated from shots, and the weights in these formulas (2 and −1, or 3, −3 and 1) stretch that randomness. With 1000 shots per scale the standard deviation is 0.023 for the unmitigated value, 0.053 for the line and 0.111 for the quadratic. Add bias and spread as a root mean square: the line gives 0.104, the quadratic 0.114, the unmitigated value 0.301. So with 1000 shots the fancier fit loses to the line. With 100000 shots the quadratic wins. A second limit: noise that does not scale, such as a readout flip, sits in every point, and these fits cannot remove it without modeling that effect.
- 
+
  </Depth>
- 
+
  <Depth level="engineer">
- 
+
 -Let $E(c)=\mathrm{tr}(O\rho_c)$ be the average of a bounded observable $O$ when the noise is scaled by $c\ge 1$. Then $E(0)=\langle O\rangle_{\rm ideal}$ is the target. ZNE estimates it from measured $E(c_1),\dots,E(c_m)$. It adds no qubits and no encoding, and it returns an estimate of one average, not a corrected state. It was introduced by [Li and Benjamin (2017)](https://arxiv.org/abs/1611.09301) and [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058).
 +Let $E(c)=\mathrm{tr}(O\rho_c)$ be the average of a bounded observable $O$ when the noise is scaled by $c\ge 1$. Then $E(0)$ is the target; it equals $\langle O\rangle_{\rm ideal}$ if all relevant noise vanishes at zero scale. ZNE estimates it from measured $E(c_1),\dots,E(c_m)$. It adds no qubits and no encoding, and it returns an estimate of one average, not a corrected state. It was introduced by [Li and Benjamin (2017)](https://arxiv.org/abs/1611.09301) and [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058).
- 
+
  **Noise scaling.** Temme et al. take noise $\lambda\mathcal L$ with a generator that is invariant under time rescaling and independent of the control, with $\lambda\ll1$. Stretching all pulses in time by $c$ then multiplies the noise term by $c$. [Kandala et al. (2019)](https://arxiv.org/abs/1805.04492) did this with stretched pulses on a superconducting processor and stress two conditions: gates must stay in a regime where stretching rescales the dynamics (in a nonlinear regime the interaction strengths do not scale and can give unphysical mitigated values), and the noise must be stable over the time it takes to take all the data. Digital scaling replaces a unitary $U$ by $U(U^\dagger U)^k$, with $c=2k+1$ ([Giurgica-Tiron et al. 2020, Sec. II.A](https://arxiv.org/abs/2005.10921)). It assumes that every added gate has the same noise as the original. It targets incoherent noise: a coherent error can cancel in $U^\dagger U$ instead of growing, so folding may fail to amplify it (Giurgica-Tiron et al., Sec. II.A). It does not scale state-preparation and measurement noise, which does not depend on depth.
- 
+
 -**Richardson extrapolation.** For scales $c_1,\dots,c_m$ the weights $w_j=\prod_{k\ne j}c_k/(c_k-c_j)$ satisfy $\sum_jw_j=1$ and $\sum_jw_jc_j^k=0$ for $k=1,\dots,m-1$. If $E(c)=E(0)+\sum_{k\ge1}a_k(c\lambda)^k$ with a controlled remainder, the error is $O(\lambda^m)$. In [Temme et al.](https://arxiv.org/abs/1612.02058) the expansion is in the noise strength, with coefficients that typically grow like $(NT)^k$ in the number of qubits $N$ and run time $T$, so it is useful only when $NT\lambda$ is small. For $E(c)=s^c$ and scales $1,\dots,m$ the bias is exactly $-(1-s)^m$. For scales 1, 2 the weights are $2,-1$, and for 1, 2, 3 they are $3,-3,1$.
 +**Richardson extrapolation.** For distinct fixed scales $c_1,\dots,c_m$ the weights $w_j=\prod_{k\ne j}c_k/(c_k-c_j)$ satisfy $\sum_jw_j=1$ and $\sum_jw_jc_j^k=0$ for $k=1,\dots,m-1$. If $E(c)=E(0)+\sum_{k\ge1}a_k(c\lambda)^k$ with a controlled remainder, the error is $O(\lambda^m)$. In [Temme et al.](https://arxiv.org/abs/1612.02058) the expansion is in the noise strength, with coefficients that typically grow like $(NT)^k$ in the number of qubits $N$ and run time $T$, so it is useful only when $NT\lambda$ is small. For $E(c)=s^c$ and scales $1,\dots,m$ the bias is exactly $-(1-s)^m$. For scales 1, 2 the weights are $2,-1$, and for 1, 2, 3 they are $3,-3,1$.
- 
+
 -**Variance.** For a $\pm1$ outcome and $N$ shots, $\mathrm{Var}\,\hat E_j=(1-E_j^2)/N$, so $\mathrm{Var}\,\hat E(0)=\sum_jw_j^2(1-E_j^2)/N$. The factor $\sum_jw_j^2$ is 5 for scales 1, 2 and 19 for scales 1, 2, 3. More scales, or scales spread further apart, cut the bias and raise this factor. The lab shows both sides, with bias and spread combined as $\sqrt{\mathrm{bias}^2+\mathrm{std}^2}$.
 +**Variance.** For a $\pm1$ outcome and $N$ shots, $\mathrm{Var}\,\hat E_j=(1-E_j^2)/N$, so $\mathrm{Var}\,\hat E(0)=\sum_jw_j^2(1-E_j^2)/N$. The factor $\sum_jw_j^2$ is 5 for scales 1, 2 and 19 for scales 1, 2, 3. Adding scales can cancel more Taylor terms but may raise this factor. Wider separation need not raise it: at scales 1 and $c>1$ the factor is $(c^2+1)/(c-1)^2$, which decreases as $c$ grows; the Taylor remainder can grow. The variance formula assumes independent shot samples. The lab shows both sides, with population-fit bias and spread combined as $\sqrt{\mathrm{bias}^2+\mathrm{std}^2}$.
- 
+
 -**Exponential extrapolation.** [Endo, Benjamin and Li (2018)](https://arxiv.org/abs/1712.09271) assume $E(c)=a\,e^{-bc}$, which decays to zero as $c\to\infty$. From scales 1 and 2 this gives $E(0)=E(1)^2/E(2)$. It is exact for depolarizing noise with this start state and observable. It is biased when the true curve has another asymptote or several decay rates. In the lab, amplitude damping from $|1\rangle$ has $E(c)=1-2s^c$, and the exponential fit gives −1.032 for $s=0.9$ and is undefined when $E(1)$ and $E(2)$ differ in sign. A free asymptote $a+be^{-kc}$ needs three scales and more variance.
 +**Exponential extrapolation.** [Endo, Benjamin and Li (2018)](https://arxiv.org/abs/1712.09271) assume $E(c)=a\,e^{-bc}$, which decays to zero as $c\to\infty$. From scales 1 and 2 this gives $E(0)=E(1)^2/E(2)$. It is exact for population means with nonzero same-sign values in this depolarizing model. A finite-shot ratio is generally biased and can have a zero denominator. It is biased when the true curve has another asymptote or several decay rates. In the lab, amplitude damping from $|1\rangle$ has $E(c)=1-2s^c$, and the exponential fit gives −1.032 for $s=0.9$ and is undefined when $E(1)$ and $E(2)$ differ in sign. A free asymptote $a+be^{-kc}$ needs at least three suitable scales; its uncertainty depends on the fit and the data.
- 
+
 -**Assumption and bias.** No bound on the error exists without a model of $E(c)$. Noise that cannot be scaled leaves a bias that no fit removes. In the lab a readout flip of 2% multiplies every point by $1-2(0.02)=0.96$, so the exponential fit returns 0.96. Kandala et al. attribute the deviation of their mitigated identity-sequence data to readout assignment errors, and [readout mitigation](/learn/readout-mitigation/) addresses that part. In practice $E(0)$ is unknown, so the bias is judged by comparing fits, not measured.
 +**Assumption and bias.** Positive-scale data alone give no nontrivial model-free bound on the ideal value beyond its observable range. Unmodeled noise that cannot be scaled can leave a bias in every fit. In the lab a readout flip of 2% multiplies every point by $1-2(0.02)=0.96$, so the exponential fit returns 0.96. Kandala et al. attribute the deviation of their mitigated identity-sequence data to readout assignment errors, and [readout mitigation](/learn/readout-mitigation/) addresses that part. In practice $E(0)$ is unknown, so comparing fits diagnoses possible bias but does not measure or bound it.
- 
+
  **Cost.** ZNE needs $m$ circuit families, circuits up to $c_{\max}$ times longer, and the variance factor above. It has no guarantee of an accurate answer at large size, and the exponential cost limits in [mitigation limits](/learn/mitigation-limits/) apply to it too. Compare with [probabilistic error cancellation](/learn/pec/), which is unbiased if its noise model is exact, and with the review [Cai et al. (2023), Sec. III.A](https://arxiv.org/abs/2210.00921).
- 
+
  </Depth>
- 
+
 -<Lab title="Extrapolate back to zero noise" intro="Pick a noise type, how much signal survives at normal noise, a fit and a shot count. Compare the extrapolated value, its bias and its spread with the unmitigated value." model={["Exact simulation", "Math calculation"]} notShown="Real device noise, how the noise is scaled in practice, and shot noise in an actual run. Every average is an exact expected value for one qubit. Spread is the exact standard deviation of a linear fit with N shots per scale, and a first-order value for the exponential fit. The scale factor multiplies the noise generator, as in pulse stretching.">
 +<Lab title="Extrapolate back to zero noise" intro="Pick a noise type, how much signal survives at normal noise, a fit and a shot count. Compare the extrapolated value, its bias and its spread with the unmitigated value." model={["Exact simulation", "Math calculation"]} notShown="Real device noise, how the noise is scaled in practice, and shot noise in an actual run. Every average is an exact expected value for one qubit. Spread is the exact standard deviation of a linear fit with N shots per scale, and a first-order delta-method value for the exponential fit; its displayed RMSE is a proxy, not the true finite-shot ratio RMSE. The scale factor multiplies the noise generator, as in pulse stretching.">
    <Guess {...guess} />
@@ -143,3 +143,7 @@ Fetched once by the batch 19 download script, logged out; copies kept outside Gi
 | temme-2017-mitigation | https://arxiv.org/pdf/1612.02058v3 | v3 | 200, 577425 | `1bb069492859f97df6674a403f0f1bbc0b7d979ad5cbb3483ac2eded787886e2` | not established | PDF p. 2, Eqs. 2–4 |
 | cai-2023-mitigation | https://arxiv.org/pdf/2210.00921v3 | v3 | 200, 1365805 | `0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe` | not established | PDF p. 6, Sec. III.A |
 | endo-2018-practical | https://arxiv.org/pdf/1712.09271v2 | v2 | 200, 6042188 | `6911d403c4bf7ec58c8dade31dfb949dd3b31bdeee17d4a1f85bb8f80e504bb7` | not established | PDF p. 2 |
+
+## Current revision, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611 changed no finding here. The section above was written on `68a25e542b2ee9f94699f630f20fa1272588b980`; the lesson, its sim and its tests are the same at this revision. This page was opened in a real browser at 320, 390, 768 and 1280px. Review pending.

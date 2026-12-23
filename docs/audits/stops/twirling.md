@@ -1,6 +1,6 @@
 # twirling — batch 22 audit #116 (BLOCKED)
 
-Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification. 
+Audited original: `d5b9bac5f3b172c7685ea13e3e5806eaac135eaa`. Repair candidate: [`bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79`](https://github.com/alinademi/quantum-algos/commit/bf91b51fa88a1f0c0ec85d7a916d091f72ee6a79) (#525). Parent #418. Date 2026-12-05. **No approval**: candidate not merged; independent reviewer FAIL; common required gates unresolved. This ledger preserves the diagnostic state rather than presenting a complete certification.
 
 Scope/Needs: Pauli twirling and randomized compiling; Pauli, noise-channels. Exact curriculum row:
 
@@ -53,14 +53,14 @@ index 39e1cf9..88c812e 100644
 --- a/src/content/stops/twirling.mdx
 +++ b/src/content/stops/twirling.mdx
 @@ -45,7 +45,7 @@ Here $\chi_{PP}$ are the diagonal entries of the process matrix. The result is a
- 
+
  **Why it matters.** With $d=2^n$, the average infidelity $r$ and the worst-case error $\epsilon=\tfrac12\|\Lambda-\mathrm{id}\|_\diamond$ obey $r\,\tfrac{d+1}{d}\le\epsilon\le\sqrt{r\,d(d+1)}$ ([Wallman and Emerson 2016, Eq. (3)](https://arxiv.org/abs/1512.01098)). Stochastic Pauli noise saturates the lower bound. For one qubit and a rotation by $\theta$, $r=\tfrac23\sin^2(\theta/2)$, the coherent error has $\epsilon=|\sin(\theta/2)|$ and the twirled one has $\epsilon=\sin^2(\theta/2)=\tfrac32r$. Repeating a gate $L$ times, the coherent angle is $L\theta$, so the average infidelity is $\tfrac23\sin^2(L\theta/2)\approx L^2\theta^2/6$, while the twirled Pauli noise gives $\tfrac13(1-\cos^L\theta)\approx L\theta^2/6$ for a rotation about $X$. Errors add in amplitude without twirling and in probability with it ([Wallman and Emerson 2016](https://arxiv.org/abs/1512.01098)). This holds while $L\theta$ is small. For large $L\theta$, the coherent error can oscillate. The X-rotation twirled infidelity tends to $1/3$ as $L$ grows when $|\cos\theta|<1$, monotonically for $\cos\theta\ge0$ and alternating about its limit when $\cos\theta<0$. At $\cos\theta=1$ it is zero, and at $\cos\theta=-1$ it alternates between $0$ and $2/3$. The coherent value can thus be smaller at some depths, as in the lab at $\theta=0.2$ and $L=100$.
- 
+
 -**Limits.** Twirling is not error correction: no run is corrected and the single-gate average infidelity is unchanged. It makes the Pauli-noise assumption of [probabilistic error cancellation](/learn/pec/) hold, since a Pauli basis can only invert a Pauli channel. [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058) already suggest twirling for this purpose. It is exactly the group average, so it also removes structure that is not coherent. Twirling amplitude damping with strength $\gamma$ gives $p_X=p_Y=\gamma/4$ and $p_Z=(2-\gamma-2\sqrt{1-\gamma})/4$ ([Ghosh, Fowler and Geller 2012, Sec. II.C, Eq. 10](https://arxiv.org/abs/1210.5799), for pure damping, $T_2=2T_1$). It keeps the Pauli fidelities but is unital: $|1\rangle$ decays with chance $\gamma$ before twirling and $\gamma/2$ after. Compare [zero-noise extrapolation](/learn/zne/), which scales noise instead of reshaping it.
 +**Limits.** Twirling is not error correction: no run is corrected and the single-gate average infidelity is unchanged. An ideal Pauli twirl makes the averaged channel Pauli, allowing the Pauli-noise approach of [probabilistic error cancellation](/learn/pec/) hold, if the resulting channel is invertible and the implemented corrections and circuit noise obey the assumed model. [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058) already suggest twirling for this purpose. It is exactly the group average, so it also removes structure that is not coherent. Twirling amplitude damping with strength $\gamma$ gives $p_X=p_Y=\gamma/4$ and $p_Z=(2-\gamma-2\sqrt{1-\gamma})/4$ ([Ghosh, Fowler and Geller 2012, Sec. II.C, Eq. 10](https://arxiv.org/abs/1210.5799), for pure damping, $T_2=2T_1$). It keeps the Pauli fidelities but is unital: $|1\rangle$ decays with chance $\gamma$ before twirling and $\gamma/2$ after. Compare [zero-noise extrapolation](/learn/zne/), which scales noise instead of reshaping it.
- 
+
  </Depth>
- 
+
 ```
 
 ## Re-verification, 2026-12-22, revision 68a25e542b2ee9f94699f630f20fa1272588b980
@@ -95,3 +95,11 @@ P3, line 48: "so probabilistic error cancellation can be applied" reads better t
 - **T3.** L coherent gates rotate by Lθ. L independently twirled gates give flip chance (1−cos^Lθ)/2.
 - Own script (2026-12-22): θ=0.05: process fidelity 0.999375, worst case 0.024997 and 0.000625; L=20: wrong-answer chance 0.2298 coherent and 0.0124 twirled. θ=0.2, L=100: infidelity 0.1973 coherent and 0.2888 twirled, also by composing the four-Pauli average 100 times. All match the lesson.
 - `node --test` on `src/lib/sims/twirling.test.ts` passed (part of the 46 of 46 run).
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/twirling.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| twirling-r01 | "can be applied, if the resulting channel is invertible" (line 48) | `9cc9c04e` | T1 above; wording only | PROVEN |

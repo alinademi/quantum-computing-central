@@ -143,4 +143,3 @@ Fetched once by the batch 19 download script, logged out; copies kept outside Gi
 | temme-2017-mitigation | https://arxiv.org/pdf/1612.02058v3 | v3 | 200, 577425 | `1bb069492859f97df6674a403f0f1bbc0b7d979ad5cbb3483ac2eded787886e2` | not established | PDF p. 2, Eqs. 2–4 |
 | cai-2023-mitigation | https://arxiv.org/pdf/2210.00921v3 | v3 | 200, 1365805 | `0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe` | not established | PDF p. 6, Sec. III.A |
 | endo-2018-practical | https://arxiv.org/pdf/1712.09271v2 | v2 | 200, 6042188 | `6911d403c4bf7ec58c8dade31dfb949dd3b31bdeee17d4a1f85bb8f80e504bb7` | not established | PDF p. 2 |
-

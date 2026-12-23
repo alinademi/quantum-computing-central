@@ -1612,7 +1612,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qram | giovannetti-2008-qram | Full paper: bucket-brigade QRAM | https://arxiv.org/abs/0708.1879 |
 | jones-polynomial | childs-notes | Section 16.2, The Jones polynomial | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75 |
 | jones-polynomial | aharonov-2009-jones | Full paper: polynomial algorithm for the Jones polynomial | https://arxiv.org/abs/quant-ph/0511096 |
-| jones-polynomial | laakkonen-2026-jones | Section II.C, hardware benchmark and projected crossover | https://arxiv.org/abs/2503.05625 |
+| jones-polynomial | laakkonen-2026-jones | Sections II.C and IV, hardware benchmark and projected crossover | https://arxiv.org/abs/2503.05625 |
 | complexity-basics | aaronson-2018-qclec | Lecture 24.3, Quantum Complexity Theory | https://www.scottaaronson.com/qclec.pdf#page=204 |
 | complexity-basics | watrous-2006-qcnotes | Lecture 22: Promise problems and complexity classes | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=1 |
 | complexity-basics | dewolf-notes | Section 13.2, Classical and quantum complexity classes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=122 |

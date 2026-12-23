@@ -917,6 +917,24 @@ class ArxivApiServerError(unittest.TestCase):
         found = self.lookup(self.IDS, slow_once)
         self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
 
+    def test_a_busy_api_is_asked_again_later(self):
+        # HTTP 429 is an answer too: live, it came and went while other batches were served.
+        answer, seen = self.api(), []
+        def busy(url):
+            seen.append(url)
+            return CompletedProcess([], 1, b'', b'{"status":429}') if len(seen) <= 2 else answer(url)
+        found = self.lookup(self.IDS, busy)
+        self.assertEqual([i for i in self.IDS if not isinstance(found.get(i), dict)], [])
+        self.assertEqual(self.pages(), [])
+        self.assertEqual(seen[-1], seen[0])  # the busy batch goes to the back
+
+    def test_an_api_that_stays_busy_ends_the_asking(self):
+        ids = [f'2001.{n:05d}v1' for n in range(600)]
+        found = self.lookup(ids, CompletedProcess([], 1, b'', b'{"status":429}'))
+        self.assertEqual(self.calls(), 2 * (refs.MAX_BUSY + 1))
+        self.assertEqual(self.pages(), [])
+        self.assertEqual(len([r for r in found.values() if 'run again' in str(r)]), 600)
+
     def test_a_timeout_still_stops_the_asking(self):
         def hang(url):
             raise refs.subprocess.TimeoutExpired('worker', 90)

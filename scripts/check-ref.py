@@ -52,6 +52,7 @@ pace_locks = {host: threading.Lock() for host in PACE}
 last_start = {}
 MAX_SPLIT_CALLS = 100  # extra API calls per lookup, to corner ids that make it answer HTTP 5xx
 MAX_ODD_PAGES = 20     # abstract pages for ids the API cannot answer even alone
+MAX_BUSY = 5           # batches put back after HTTP 429 before the lookup stops asking
 START = time.monotonic()
 
 
@@ -360,22 +361,23 @@ def arxiv_abstract(identifier):
 
 
 def arxiv_api(batch, half=False):
-    """Ask the API for a batch, twice at most. Returns (xml or None, answered, calls made).
-    answered means an HTTP 5xx: the API is alive but cannot serve this batch. A half of such a
-    batch is not asked again after a 5xx."""
+    """Ask the API for a batch, twice at most. Returns (xml or None, why not, calls made).
+    why is '5xx' (alive, cannot serve this batch), 'busy' (HTTP 429) or 'silent' (timeout,
+    refusal, anything else). A half of a 5xx batch is not asked again after a 5xx."""
     url = 'https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))
     for attempt in (1, 2):
         try:
-            return ET.fromstring(get(url, tries=1)), False, attempt
+            return ET.fromstring(get(url, tries=1)), None, attempt
         except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
-            answered = isinstance(exc, urllib.error.HTTPError) and 500 <= exc.code < 600
-            if attempt == 2 or answered and half:
-                return None, answered, attempt
+            code = exc.code if isinstance(exc, urllib.error.HTTPError) else 0
+            why = '5xx' if 500 <= code < 600 else 'busy' if code == 429 else 'silent'
+            if attempt == 2 or why == '5xx' and half:
+                return None, why, attempt
             headers = getattr(exc, 'headers', None) or {}
             try:
                 time.sleep(retry_delay(headers.get('Retry-After'), attempt))  # get() adds the pace
             except urllib.error.URLError:
-                return None, answered, attempt  # asked to wait longer than the cap
+                return None, 'silent', attempt  # asked to wait longer than the cap
 
 
 def arxiv(ids):
@@ -384,8 +386,9 @@ def arxiv(ids):
 
     The API answers HTTP 500 for a whole batch that holds an id it cannot serve (some old
     versions of old papers, though arxiv.org has them). Such a batch is halved until the id
-    stands alone, and only that id is read from its abstract page. A timeout or refusal ends
-    the asking. Extra calls and pages are capped; what is left unchecked fails."""
+    stands alone, and only that id is read from its abstract page. A batch answered with 429 is
+    asked again later. A timeout or refusal ends the asking. Extra calls, later tries and pages
+    are capped; what is left unchecked fails."""
     out, ns = {}, {'a': 'http://www.w3.org/2005/Atom'}
     # One paper at most once per call, so each entry answers exactly one asked id.
     rounds, seen = {}, {}
@@ -394,7 +397,7 @@ def arxiv(ids):
         seen[bare(identifier)] = seen.get(bare(identifier), 0) + 1
         rounds.setdefault(seen[bare(identifier)], []).append(identifier)
     queue = deque((group[i:i + 50], False) for group in rounds.values() for i in range(0, len(group), 50))
-    silent, extra, alone = False, 0, []
+    silent, extra, busy, alone = False, 0, 0, []
     unanswered = LookupError('arXiv API did not answer; run again')
     def lookup(identifier):
         try:
@@ -406,16 +409,21 @@ def arxiv(ids):
             out.update(pool.map(lookup, wanted))
     while queue:
         batch, half = queue.popleft()
-        x, answered = None, False
+        x, why = None, 'silent'
         if not silent and (not half or extra < MAX_SPLIT_CALLS):
-            x, answered, calls = arxiv_api(batch, half)
+            x, why, calls = arxiv_api(batch, half)
             extra += calls if half else 0
-            silent = x is None and not answered
+            if why == 'busy' and busy < MAX_BUSY:
+                busy += 1
+                time.sleep(MAX_RETRY_DELAY)
+                queue.append((batch, half))
+                continue
+            silent = why in ('silent', 'busy')
         if x is None:
-            if answered and len(batch) > 1:
+            if why == '5xx' and len(batch) > 1:
                 middle = len(batch) // 2
                 queue.extendleft([(batch[middle:], True), (batch[:middle], True)])
-            elif answered:
+            elif why == '5xx':
                 alone.append(batch[0])
             # Some networks deny the API but allow official abstract pages. Pages are 15 s
             # apart, so only a small lookup may use them: a large one would stall CI.

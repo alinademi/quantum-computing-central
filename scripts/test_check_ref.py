@@ -94,6 +94,51 @@ class FetchPolicy(unittest.TestCase):
         self.assertIs(conn.sock, context.return_value.wrap_socket.return_value)
         https.return_value.request.assert_called_once_with('GET', '/read?x=y', headers=refs.UA)
 
+    def test_a_timeout_is_tried_once_more_and_nothing_else_is(self):
+        timed_out = (b'{"reason":"fetch failed (TimeoutError)"}',
+                     b'{"reason":"could not establish verified HTTPS connection (TimeoutError)"}')
+        ok = CompletedProcess([], 0, b'Topic', b'')
+        for error in timed_out:
+            fail = CompletedProcess([], 1, b'', error)
+            with self.subTest(error=error):
+                with patch.object(refs.subprocess, 'run', side_effect=[fail, ok]):
+                    self.assertEqual(refs.get('https://example.org/slow'), b'Topic')
+                with patch.object(refs.subprocess, 'run', side_effect=[fail, fail, ok]) as run:
+                    with self.assertRaisesRegex(refs.urllib.error.URLError, 'TimeoutError'):
+                        refs.get('https://example.org/dead')
+                    self.assertEqual(run.call_count, 2)
+        # The arXiv API lookup has its own retries and time budget.
+        with patch.object(refs.subprocess, 'run', side_effect=[CompletedProcess([], 1, b'', timed_out[0]), ok]) as run, \
+                patch.object(refs, 'PACE', {'export.arxiv.org': 0}), \
+                patch.object(refs, 'pace_locks', {'export.arxiv.org': threading.Lock()}), \
+                patch.object(refs, 'last_start', {}):  # a fake clock test leaves its time there
+            with self.assertRaisesRegex(refs.urllib.error.URLError, 'TimeoutError'):
+                refs.get('https://export.arxiv.org/api/query?id_list=1')
+            self.assertEqual(run.call_count, 1)
+        for error in (b'{"status":404}', b'{"reason":"could not establish verified HTTPS connection (certificate check failed: x)"}',
+                      b'{"reason":"empty response"}'):
+            with self.subTest(error=error), patch.object(
+                    refs.subprocess, 'run', side_effect=[CompletedProcess([], 1, b'', error), ok]) as run:
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.get('https://example.org/read')
+                self.assertEqual(run.call_count, 1)
+
+    def test_a_failed_connection_says_why(self):
+        bad = refs.ssl.SSLCertVerificationError()
+        bad.verify_message = 'unable to get local issuer certificate'
+        for errors, why in (
+                ([bad], 'certificate check failed: unable to get local issuer certificate'),
+                ([TimeoutError()], 'TimeoutError'),
+                # A certificate answer counts over a second address that does not connect.
+                ([bad, OSError()], 'certificate check failed: unable to get local issuer certificate')):
+            addresses = [self.address('8.8.8.8'), self.address('8.8.4.4')][:len(errors)]
+            with self.subTest(why=why), patch.object(refs.socket, 'getaddrinfo', return_value=addresses), patch.object(
+                    refs.socket, 'socket'), patch.object(refs.ssl, 'create_default_context') as context:
+                context.return_value.wrap_socket.side_effect = errors
+                with self.assertRaisesRegex(refs.urllib.error.URLError,
+                                            f'could not establish verified HTTPS connection \\({why}\\)'):
+                    refs.open_https(refs.safe_url('https://example.org/read'))
+
     def test_only_the_arxiv_api_gets_a_long_socket_timeout(self):
         # The live API took 8 to 13 s for new queries tonight, and over 15 s at times.
         for link, seconds in (('https://export.arxiv.org/api/query?id_list=1', 60), ('https://example.org/a', 15)):
@@ -153,6 +198,62 @@ class FetchPolicy(unittest.TestCase):
             self.assertEqual(e.exception.code, 429)
             self.assertEqual(open_https.call_count, refs.MAX_TRIES)
 
+    def test_a_503_is_retried_like_a_429_and_a_lasting_one_fails(self):
+        url = 'https://example.org/read'
+        with patch.object(refs, 'open_https', side_effect=[self.response(503, b''), self.response(503, b''),
+                self.response()]), patch.object(refs.time, 'sleep') as sleep:
+            self.assertIn(b'Topic', refs.fetch_url(url))
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+        with patch.object(refs, 'open_https', side_effect=lambda u: self.response(503, b'')) as open_https, \
+                patch.object(refs.time, 'sleep') as sleep:
+            with self.assertRaises(refs.urllib.error.HTTPError) as e:
+                refs.fetch_url(url)
+            self.assertEqual((e.exception.code, open_https.call_count), (503, refs.MAX_TRIES))
+            self.assertEqual(sum(c.args[0] for c in sleep.call_args_list), 15)
+        with patch.object(refs, 'open_https', return_value=self.response(503, b'', b'Retry-After: 3600\r\n')), \
+                patch.object(refs.time, 'sleep') as sleep:
+            with self.assertRaisesRegex(refs.urllib.error.URLError, 'HTTP 503: Retry-After .* retry budget'):
+                refs.fetch_url(url)
+            sleep.assert_not_called()
+        # arXiv hosts and the arXiv API keep their own limits: one request here.
+        for link, tries in (('https://arxiv.org/pdf/2001.00550', 5), ('https://export.arxiv.org/api/query?id_list=1', 1)):
+            with self.subTest(link), patch.object(refs, 'open_https', return_value=self.response(503, b'')) as open_https:
+                with self.assertRaises(refs.urllib.error.HTTPError):
+                    refs.fetch_url(link, tries)
+                self.assertEqual(open_https.call_count, 1)
+
+    def test_a_doi_service_that_does_not_answer_is_not_called_not_found(self):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| a | Article | 2020 | 10.1234/a | - | - | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+"""
+        def status(code):
+            return refs.urllib.error.HTTPError('u', code, 'HTTP status failure', {}, None)
+        cases = [(status(c), f'a: DOI service did not answer (HTTP {c}); run again') for c in (429, 500, 503)]
+        cases += [(refs.urllib.error.URLError('fetch failed (TimeoutError)'),
+                   'a: DOI service did not answer (fetch failed (TimeoutError)); run again'),
+                  (status(404), 'a: DOI not found (HTTP Error 404'),
+                  (LookupError('Crossref returned missing or different DOI'), 'a: DOI not found (Crossref')]
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(md)
+            for error, line in cases:
+                with self.subTest(line=line), patch.object(refs, 'doi', side_effect=error), \
+                        patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                        patch('sys.stdout', io.StringIO()) as out, patch('sys.stderr', io.StringIO()):
+                    self.assertFalse(refs.check_file(str(path)))
+                    self.assertIn(line, out.getvalue())
+                    self.assertIn('1 problems', out.getvalue())
+
     def test_response_and_decompression_limits(self):
         with patch.object(refs, 'MAX_WIRE_BYTES', 64), patch.object(refs, 'MAX_DECODED_BYTES', 128):
             for body, headers, expected in (
@@ -166,6 +267,22 @@ class FetchPolicy(unittest.TestCase):
                         refs.fetch_url('https://example.org/read')
             with patch.object(refs, 'open_https', return_value=self.response(200, gzip.compress(b'Topic'))):
                 self.assertEqual(refs.fetch_url('https://example.org/read'), b'Topic')
+
+    def test_only_the_listed_large_files_get_a_larger_limit(self):
+        large = 'https://example.org/big.pdf'
+        with patch.object(refs, 'MAX_WIRE_BYTES', 64), patch.object(refs, 'LARGE_FILES', {large}), patch.object(
+                refs, 'LARGE_WIRE_BYTES', 128):
+            for headers in (b'', b'Content-Length: 100\r\n'):
+                with patch.object(refs, 'open_https', return_value=self.response(200, b'x' * 100, headers)):
+                    self.assertEqual(refs.fetch_url(large), b'x' * 100)
+            for url, size in ((large, 129), ('https://example.org/other.pdf', 100), (large + '?v=2', 100)):
+                with self.subTest(url=url, size=size), patch.object(
+                        refs, 'open_https', return_value=self.response(200, b'x' * size)):
+                    with self.assertRaisesRegex(refs.urllib.error.URLError, 'response byte limit'):
+                        refs.fetch_url(url)
+        # The listed files were 38.6 to 40.7 MB on 23 December 2026.
+        self.assertEqual(refs.MAX_WIRE_BYTES, 32 * 1024 * 1024)
+        self.assertTrue(40_729_675 < refs.LARGE_WIRE_BYTES <= refs.MAX_DECODED_BYTES)
 
     def test_unreadable_responses_fail_explicitly(self):
         for status, body, headers in ((204, b'', b''), (206, b'Partial', b'')):
@@ -377,6 +494,10 @@ class PdfReading(unittest.TestCase):
             self.assertEqual(refs.pdf_page_text('sample.pdf', '4'), 'TABLE I')
             self.assertEqual(run.call_args_list[1].args[0][:5], ['pdftoppm', '-f', '4', '-l', '4'])
             self.assertEqual(run.call_args_list[2].args[0][0], 'tesseract')
+            # OCR runs beside other OCR (four link workers), so each uses one thread (#612).
+            env = run.call_args_list[2].kwargs['env']
+            self.assertEqual(env['OMP_THREAD_LIMIT'], '1')
+            self.assertEqual(env['PATH'], refs.os.environ['PATH'])
 
     def test_bad_page_fails_and_missing_ocr_is_reported(self):
         with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 1, '', 'bad page')):
@@ -437,6 +558,73 @@ class LessonLinks(unittest.TestCase):
                 ('https://example.org/lab', 'jsx'),
                 (None, 'jsx')])
             self.assertEqual(rows[0]['where'], 'example.mdx:7')
+
+    def test_word_pages_and_blog_posts(self):
+        # Given a lesson, a word page and blog posts, each with links, when the
+        # links are listed, then all are listed, with the file and line of each (#612).
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp) / 'src/content'
+            for name, text in (
+                    ('stops/a.mdx', '[lesson](https://example.org/lesson#x)\n'),
+                    ('words/ket.md', '---\ntitle: "Ket"\nsources:\n  - key: k\n    part: "Part"\n'
+                     '    link: https://example.org/source.pdf#page=2\n---\n\n'
+                     'See [more](https://example.org/word) for $\\{x\\}$, not `https://example.org/code`.\n'),
+                    ('posts/p.md', '---\ntitle: P\n---\n\n<https://example.org/post> and {braces}\n\n'
+                     '<a href="https://example.org/html">raw</a>\n'),
+                    ('posts/2026/q.mdx', '<a href="https://example.org/mdx">q</a>\n')):
+                path = content / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+            rows = refs.lesson_link_rows(Path(tmp))
+        self.assertEqual([(r['where'], r['link']) for r in rows], [
+            ('a.mdx:1', 'https://example.org/lesson#x'),
+            ('words/ket.md:6', 'https://example.org/source.pdf#page=2'),
+            ('words/ket.md:9', 'https://example.org/word'),
+            ('posts/2026/q.mdx:1', 'https://example.org/mdx'),
+            ('posts/p.md:5', 'https://example.org/post'),
+            ('posts/p.md:7', 'https://example.org/html')])
+
+    def test_word_and_blog_links_fail_like_lesson_links(self):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+"""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'docs').mkdir()
+            (root / 'docs/curriculum.md').write_text('# Curriculum\n')
+            (root / 'docs/references.md').write_text(md)
+            word = root / 'src/content/words/w.md'
+            post = root / 'src/content/posts/p.md'
+            word.parent.mkdir(parents=True)
+            post.parent.mkdir(parents=True)
+            (root / 'src/content/stops').mkdir()
+            word.write_text('---\nsources:\n  - link: https://example.org/gone\n---\n')
+            post.write_text('[post](https://example.org/wall)\n')
+            missing = refs.urllib.error.HTTPError('u', 404, 'HTTP status failure', {}, None)
+            def get(url, tries=None):
+                if url.endswith('/gone'):
+                    raise missing
+                return b'<title>Page not found</title>'
+            with patch.object(refs, 'get', side_effect=get), patch('sys.stdout', io.StringIO()) as out, \
+                    patch('sys.stderr', io.StringIO()):
+                self.assertFalse(refs.check_file(str(root / 'docs/references.md'), True))
+            self.assertIn('words/w.md:3: link does not open (HTTP Error 404', out.getvalue())
+            self.assertIn('posts/p.md:1: possible access wall or error page', out.getvalue())
+            # File and line alone do not say which link failed, so it is printed too (#612).
+            self.assertRegex(out.getvalue(), r'words/w\.md:3: .* <https://example\.org/gone>')
+            self.assertRegex(out.getvalue(), r'posts/p\.md:1: .* <https://example\.org/wall>')
+            # A link rule (no doi.org) applies with no network too.
+            post.write_text('[post](https://doi.org/10.1234/x)\n')
+            with patch('sys.stdout', io.StringIO()) as out:
+                self.assertFalse(refs.check_file(str(root / 'docs/references.md'), offline=True))
+            self.assertIn('posts/p.md:1: use the arXiv abstract page', out.getvalue())
 
     def test_rules(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -525,6 +713,69 @@ class SourceCoverage(unittest.TestCase):
                 self.assertIsNotNone(refs.check_link_body(row, body))
         # A normal public article can have a login button in navigation.
         self.assertIsNone(refs.check_link_body(row, b'<html><title>Quantum theorem</title><nav>Sign in</nav><article><h1>Quantum theorem</h1>Proof.</article></html>'))
+
+    def test_a_robot_check_page_is_an_access_limit_never_a_pass(self):
+        row = {'link': 'https://example.org/article', 'where': 'test', 'part': ''}
+        pdf = {'link': 'https://example.org/paper.pdf#page=4', 'where': 'test', 'part': 'Theorem 1'}
+        # The title of the real page that passed (#612), other titles, and a small page
+        # that says it only in its text.
+        for body in (b'<title>Checking your browser - reCAPTCHA</title><div class="g-recaptcha"></div>Loading',
+                     b'<title>Just a moment...</title>',
+                     b'<title>Attention Required! | Cloudflare</title><p>Why do I have to complete a CAPTCHA?</p>',
+                     b"<title>Making sure you're not a bot!</title><p>Loading</p>",
+                     b'<title>example.org</title><p>Please verify you are a human to continue.</p>',
+                     b'<h1>example.org</h1><noscript>Enable JavaScript and cookies to continue</noscript>'):
+            for p in (row, pdf):
+                with self.subTest(body=body, link=p['link']):
+                    self.assertIn('robot check page', refs.check_link_body(p, body))
+
+    def test_an_article_that_mentions_a_captcha_is_not_a_robot_check(self):
+        row = {'link': 'https://example.org/article', 'where': 'test', 'part': ''}
+        long = b'<p>' + b'Quantum theorem and its proof. ' * 100 + b'</p>'
+        for body in (b'<title>Breaking audio CAPTCHAs</title><h1>Breaking audio CAPTCHAs</h1>' + long,
+                     b'<title>Proofs of personhood</title>' + long + b'<p>Please verify you are a human, it asks.</p>',
+                     b'<title>A history of the CAPTCHA</title>' + long,
+                     # A small real page that only loads a captcha script for its feedback form.
+                     b'<title>Hello qubit</title><script src="https://www.google.com/recaptcha/api.js"></script>'
+                     b'<h1>Hello qubit</h1><p>A first circuit. This site is protected by reCAPTCHA.</p>'):
+            with self.subTest(body=body[:60]):
+                self.assertIsNone(refs.check_link_body(row, body))
+
+    def test_a_chapter_of_a_registered_book_is_known_by_the_book_and_the_part(self):
+        # The Error Correction Zoo names the code in citation_title and itself in
+        # citation_inbook_title. The registered work is the whole Zoo (#612).
+        def page(chapter, book='The Error Correction Zoo', anchor='description'):
+            return (f'<meta name="citation_inbook_title" content="{book}">'
+                    f'<meta name="citation_title" content="{chapter}">'
+                    f'<title>{chapter} | Zoo</title><h2 id="{anchor}">Description</h2>'
+                    f'<p>{chapter} description.</p>').encode()
+        def pick(part):
+            return {'link': 'https://example.org/c/x#description', 'where': 'test', 'part': part,
+                    'source': {'title': 'The Error Correction Zoo', 'arxiv': '-', 'doi': '-'}}
+        for chapter, part in (('[[7, 1, 3]] Steane code', 'Steane code: Description'),
+                              ('Toric code', 'Kitaev toric code: Description'),
+                              ('Square-lattice GKP code', 'GKP code: Description')):
+            with self.subTest(chapter):
+                self.assertIsNone(refs.check_link_body(pick(part), page(chapter)))
+        for name, part, body, word in (
+                ('wrong chapter', 'Steane code: Description', page('Toric code'), 'title does not match'),
+                ('another book', 'Toric code: Description', page('Toric code', 'Quantum Cooking'), 'title does not match'),
+                ('no chapter named', '', page('Toric code'), 'title does not match'),
+                ('missing anchor', 'Toric code: Description', page('Toric code', anchor='history'), 'no #description'),
+                ('missing page', 'Toric code: Description', b'<title>Page not found</title>', 'access wall or error page')):
+            with self.subTest(name):
+                self.assertIn(word, refs.check_link_body(pick(part), body))
+
+    def test_a_home_page_of_index_boxes_has_readable_text(self):
+        row = {'link': 'https://example.org/', 'where': 'test', 'part': '',
+               'source': {'title': 'The Error Correction Zoo', 'arxiv': '-', 'doi': '-'}}
+        head = b'<meta name="citation_title" content="The Error Correction Zoo"><title>Home</title>'
+        self.assertIsNone(refs.check_link_body(row, head + b'<header><h1>Welcome</h1></header><main><nav>Code lists</nav></main>'))
+        for body in (b'<nav>Menu</nav><div id="app"></div>', b'<nav>Menu</nav><main><div id="app"></div></main>'):
+            with self.subTest(body):
+                self.assertIn('no readable page text', refs.check_link_body(row, head + body))
+        other = head.replace(b'The Error Correction Zoo', b'Another work') + b'<main><nav>Lists</nav></main>'
+        self.assertIn('title does not match', refs.check_link_body(row, other))
 
     def test_same_anchor_does_not_prove_relevance(self):
         pick = {'link': 'https://example.org/article#theorem', 'where': 'test', 'part': 'Quantum theorem'}
@@ -1078,6 +1329,275 @@ class ArxivAbstractByApi(unittest.TestCase):
         self.assertRegex(log.getvalue(), r'arXiv lookups done: 1 ids, 1 found, lookup took \d+ s')
         self.assertEqual(len([u for u in asked if 'export' in u]), 1)
         self.assertEqual(sorted(u for u in asked if 'export' not in u), ['https://arxiv.org/pdf/2001.00550'])
+
+
+class KnownAccessLimits(unittest.TestCase):
+    """#612: a listed access failure is printed and does not fail the run. Nothing else is excused."""
+    BLOCKED = 'https://example.org/blocked.pdf#page=2'
+    DENIED = 'link does not open (HTTP Error 403: HTTP status failure)'
+
+    def run_checker(self, rows, answers, offline=False):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| a | Article | 2020 | - | - | https://example.org/blocked.pdf#page=2 | Research |
+| b | Article | 2020 | - | - | https://example.org/open | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+
+## Known access limits
+| Link | What happens | Reason | Checked |
+|---|---|---|---|
+""" + ''.join(f'| {" | ".join(row)} |\n' for row in rows)
+
+        def get(url, tries=None):
+            body = answers.get(url, b'<h1>Open</h1><p>Text</p>')
+            if isinstance(body, int):
+                raise refs.urllib.error.HTTPError(url, body, 'HTTP status failure', {}, None)
+            return body
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path, results = Path(d) / 'docs/references.md', Path(d) / 'results.json'
+            path.write_text(md)
+            with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch.object(refs, 'pdf_page_text', return_value='Text'), \
+                    patch('sys.stdout', io.StringIO()) as out, patch('sys.stderr', io.StringIO()):
+                ok = refs.check_file(str(path), not offline, offline, None if offline else str(results))
+            return ok, out.getvalue(), None if offline else refs.json.loads(results.read_text())
+
+    def row(self, link=BLOCKED, happens=f'`{DENIED}`', reason='Refuses scripts', checked='2026-12-23'):
+        return (link, happens, reason, checked)
+
+    def test_a_listed_failure_is_printed_and_does_not_fail(self):
+        ok, out, data = self.run_checker([self.row()], {'https://example.org/blocked.pdf': 403})
+        self.assertTrue(ok, out)
+        self.assertIn(f'{self.BLOCKED}: {self.DENIED}. Refuses scripts (last checked by hand 2026-12-23): still so', out)
+        self.assertIn('0 problems', out)
+        self.assertEqual((data['problems'], [r['state'] for r in data['known_limits']]), (0, ['still so']))
+
+    def test_the_same_link_failing_another_way_still_fails(self):
+        for answer, word in ((404, 'HTTP Error 404'), (b'<title>Sign in</title>', 'non-PDF'),
+                             (b'<title>Just a moment...</title>', 'robot check page')):
+            with self.subTest(word=word):
+                ok, out, _ = self.run_checker([self.row()], {'https://example.org/blocked.pdf': answer})
+                self.assertFalse(ok)
+                self.assertRegex(out, f'Sources > a: .*{word}')
+                self.assertIn('failed another way', out)
+
+    def test_a_listed_limit_does_not_cover_another_link(self):
+        answers = {'https://example.org/blocked.pdf': 403, 'https://example.org/open': 403}
+        ok, out, _ = self.run_checker([self.row()], answers)
+        self.assertFalse(ok)
+        self.assertIn(f'Sources > b: {self.DENIED}', out)
+        # The link must match to the character, page included.
+        ok, out, _ = self.run_checker([self.row(link='https://example.org/blocked.pdf')],
+                                      {'https://example.org/blocked.pdf': 403})
+        self.assertFalse(ok)
+        self.assertIn('no link uses it', out)
+
+    def test_a_listed_link_that_works_is_reported(self):
+        ok, out, _ = self.run_checker([self.row()], {'https://example.org/blocked.pdf': b'%PDF sample'})
+        self.assertTrue(ok, out)
+        self.assertIn('works now: remove this row', out)
+
+    def test_only_access_failures_can_be_listed(self):
+        wrong = (self.row(happens='page citation title does not match source (inspect actual body)'),
+                 self.row(happens='no #topic on the page'),
+                 self.row(happens='possible access wall or error page (HTTP 200)'),
+                 self.row(happens='link does not open (HTTP Error 404: HTTP status failure)'),
+                 self.row(happens='link does not open (HTTP Error 410: HTTP status failure)'),
+                 self.row(reason='-'), self.row(checked='last week'), self.row(link=''))
+        for row in wrong:
+            with self.subTest(row=row):
+                ok, out, _ = self.run_checker([row], {}, offline=True)
+                self.assertFalse(ok)
+                self.assertIn('Known access limits', out)
+        ok, out, _ = self.run_checker([self.row(), self.row()], {}, offline=True)
+        self.assertFalse(ok)
+        self.assertIn('listed twice', out)
+        for happens in (self.DENIED, 'robot check page (HTTP 200): access limit, not a pass'):
+            self.assertTrue(self.run_checker([self.row(happens=happens)], {}, offline=True)[0])
+
+
+class SecondTryAtTheEnd(unittest.TestCase):
+    """#612: what got no answer is asked once more, after everything else. An answer is final."""
+    PAGE = b'<h1>Topic</h1><p>Text</p>'
+    URL = 'https://example.org/read'
+
+    @staticmethod
+    def row(link=URL, where='reversible.mdx:28'):
+        return {'link': link, 'where': where, 'part': ''}
+
+    @staticmethod
+    def status(code):
+        return refs.urllib.error.HTTPError('u', code, 'HTTP status failure', {}, None)
+
+    @staticmethod
+    def silent():
+        error = refs.urllib.error.URLError
+        return [SecondTryAtTheEnd.status(c) for c in (429, 500, 502, 503, 504)] + [error(reason) for reason in (
+            'could not establish verified HTTPS connection (TimeoutError)',
+            'could not establish verified HTTPS connection (ConnectionRefusedError)',
+            'fetch failed (TimeoutError)', 'fetch failed (ConnectionResetError)', 'fetch failed (RemoteDisconnected)',
+            'fetch failed (gaierror)', 'fetch deadline exceeded', 'incomplete response',
+            'HTTP 503: Retry-After invalid or exceeds retry budget', 'Retry-After invalid or exceeds retry budget')]
+
+    def check(self, *answers, row=None):
+        with patch.object(refs, 'get', side_effect=list(answers)) as get, patch('sys.stderr', io.StringIO()):
+            return refs.check_links([row or self.row()]), get.call_count
+
+    def test_no_answer_then_a_page_passes(self):
+        for error in self.silent():
+            with self.subTest(error=str(error)):
+                self.assertEqual(self.check(error, self.PAGE), ([], 2))
+
+    def test_no_answer_twice_fails_with_the_same_reason_and_is_not_tried_a_third_time(self):
+        for error in self.silent():
+            with self.subTest(error=str(error)):
+                self.assertEqual(self.check(error, error, self.PAGE),
+                                 ([f'reversible.mdx:28: link does not open ({error}) <{self.URL}>'], 2))
+
+    def test_an_answer_is_not_tried_again(self):
+        error = refs.urllib.error.URLError
+        answers = [self.status(c) for c in (403, 404, 410)] + [error(reason) for reason in (
+            'could not establish verified HTTPS connection (certificate check failed: expired)',
+            'DNS returned a non-public address', 'redirect limit exceeded or missing Location',
+            'response byte limit exceeded', 'empty response', 'fetch failed (ValueError)', 'fetch worker failed')]
+        answers += [b'<title>Just a moment...</title>', b'<title>Page not found</title>']
+        for answer in answers:
+            with self.subTest(answer=str(answer)):
+                problems, calls = self.check(answer, self.PAGE)
+                self.assertEqual((len(problems), calls), (1, 1))
+
+    def test_a_wrong_page_on_the_second_try_fails_for_that_reason(self):
+        problems, calls = self.check(self.status(503), b'<title>Page not found</title>')
+        self.assertEqual((problems, calls),
+                         ([f'reversible.mdx:28: possible access wall or error page (HTTP 200) <{self.URL}>'], 2))
+
+    def test_the_second_tries_come_after_every_first_try_and_the_wait(self):
+        events = []
+        def get(url):
+            events.append(url[-1])
+            if url.endswith('a') and events.count('a') == 1:
+                raise self.status(503)
+            return self.PAGE
+        rows = [self.row(f'https://example.org/{c}') for c in 'abc']
+        with patch.object(refs, 'get', side_effect=get), patch('sys.stderr', io.StringIO()):
+            self.assertEqual(refs.check_links(rows, wait=lambda: events.append('wait')), [])
+        self.assertEqual((sorted(events[:3]), events[3:]), (['a', 'b', 'c'], ['wait', 'a']))
+
+    def test_paced_hosts_keep_one_worker(self):
+        lock, active, peak, calls = threading.Lock(), [0], [0], {}
+        def get(url):
+            with lock:
+                calls[url] = calls.get(url, 0) + 1
+                active[0] += 1
+                peak[0] = max(peak[0], active[0])
+            time.sleep(0.02)
+            with lock:
+                active[0] -= 1
+            if calls[url] == 1:
+                raise self.status(503)
+            return self.PAGE
+        rows = [self.row(f'https://arxiv.org/abs/2001.0000{i}#topic') for i in range(3)]
+        with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'arxiv_pdf_url', return_value=None), \
+                patch.object(refs, 'reading_page_problem', return_value=None), patch('sys.stderr', io.StringIO()):
+            self.assertEqual(refs.check_links(rows), [])
+        self.assertEqual((sorted(calls.values()), peak[0]), ([2, 2, 2], 1))
+
+    def test_over_30_open_links_is_a_wide_outage_and_is_not_tried_again(self):
+        for count, calls in ((30, 60), (31, 31)):
+            rows = [self.row(f'https://example.org/{i}') for i in range(count)]
+            with self.subTest(count=count), patch.object(refs, 'get', side_effect=self.status(503)) as get, \
+                    patch('sys.stderr', io.StringIO()) as log:
+                self.assertEqual(len(refs.check_links(rows)), count)
+                self.assertEqual(get.call_count, calls)
+                self.assertEqual('wide outage' in log.getvalue(), count > 30)
+
+    MD = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+%s
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+
+## Known access limits
+| Link | What happens | Reason | Checked |
+|---|---|---|---|
+%s"""
+    RECORD = {'year': '2020', 'authors': 'Doe', 'title': 'Article', 'venue': 'V'}
+
+    def run_file(self, rows, doi, get=None, limits='', links=False):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(self.MD % (rows, limits))
+            with patch.object(refs, 'doi', side_effect=doi) as lookup, patch.object(refs, 'get', side_effect=get), \
+                    patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch('sys.stdout', io.StringIO()) as out, patch('sys.stderr', io.StringIO()) as log:
+                ok = refs.check_file(str(path), links)
+        return ok, out.getvalue(), log.getvalue(), lookup.call_count
+
+    @staticmethod
+    def dois(count):
+        return ''.join(f'| k{i} | Article | 2020 | 10.1234/{i} | - | - | Research |\n' for i in range(count))
+
+    def test_a_doi_that_got_no_answer_is_looked_up_once_more(self):
+        silent = refs.urllib.error.URLError('fetch failed (TimeoutError)')
+        ok, out, _, calls = self.run_file(self.dois(1), [silent, self.RECORD])
+        self.assertEqual((ok, calls), (True, 2), out)
+        ok, out, _, calls = self.run_file(self.dois(1), [silent, silent, self.RECORD])
+        self.assertEqual((ok, calls), (False, 2))
+        self.assertIn('k0: DOI service did not answer (fetch failed (TimeoutError)); run again', out)
+        for answer in (self.status(404), LookupError('DataCite returned a different DOI')):
+            ok, _, _, calls = self.run_file(self.dois(1), [answer, self.RECORD])
+            self.assertEqual((ok, calls), (False, 1))
+
+    def test_over_30_open_dois_are_not_looked_up_again(self):
+        for count, calls in ((30, 60), (31, 31)):
+            with self.subTest(count=count):
+                ok, _, log, made = self.run_file(self.dois(count), lambda d: (_ for _ in ()).throw(self.status(503)))
+                self.assertEqual((ok, made, 'wide outage' in log), (False, calls, count > 30))
+
+    def test_both_parts_are_tried_again_after_both_are_done(self):
+        events = []
+        def doi(d):
+            time.sleep(0.05)
+            events.append('doi')
+            if events.count('doi') == 1:
+                raise self.status(503)
+            return self.RECORD
+        def get(url):
+            events.append('link')
+            if events.count('link') == 1:
+                raise self.status(503)
+            return self.PAGE
+        rows = self.dois(2) + f'| u | T | 2020 | - | - | {self.URL} | Research |\n'
+        ok, out, _, _ = self.run_file(rows, doi, get, links=True)
+        self.assertTrue(ok, out)
+        # One first link try and two first DOI lookups in any order, then one second try of each.
+        self.assertEqual((sorted(events[:3]), events[3:]), (['doi', 'doi', 'link'], ['link', 'doi']))
+
+    def test_a_known_limit_still_matches_after_two_tries(self):
+        happens = 'link does not open (<urlopen error could not establish verified HTTPS connection (TimeoutError)>)'
+        calls = []
+        def get(url):
+            calls.append(url)
+            raise refs.urllib.error.URLError('could not establish verified HTTPS connection (TimeoutError)')
+        ok, out, _, _ = self.run_file(f'| u | T | 2020 | - | - | {self.URL} | Research |\n', [], get,
+                                      f'| {self.URL} | `{happens}` | Host is silent | 2026-12-23 |\n', links=True)
+        self.assertEqual((ok, len(calls)), (True, 2), out)
+        self.assertIn('still so', out)
+        self.assertIn('0 problems', out)
 
 
 if __name__ == '__main__':

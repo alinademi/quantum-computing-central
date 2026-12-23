@@ -9,15 +9,19 @@ Usage:
       A real id that points to the wrong paper fails. This is not an offline check.
       Checks every Learn more pick: known key, a Part, a link that opens at the topic
       (no doi.org or home page; pinned arXiv PDF page allowed), at most 3 per stop.
-      Checks every lesson link too (known internal stop or valid external URL).
+      Checks every lesson, word page and blog link too (known internal stop or valid external URL).
       Requires the project's Node dependencies (npm ci) to parse MDX.
-      --links opens every nonblank Sources URL, reader pick and external lesson link.
+      --links opens every nonblank Sources URL, reader pick and external lesson, word and blog link.
+      A link or DOI lookup that got no answer (timeout, connection failure, HTTP 429 or 5xx) is
+      tried once more at the end; over 30 open links, or DOIs, is a wide outage and none are.
       arXiv abstract links are not opened: the arXiv API (groups of 50, 3 s apart) gives the
       id, version and title. arxiv.org requests run in one worker, 15 s apart (robots.txt),
       so about 800 PDFs take about 3.4 hours.
       Rejects obvious access/error pages and conflicting explicit identifiers, checks
       anchors and PDF pages, and requests the full PDF for arXiv abstract links.
       Image-only pages require pdftoppm and tesseract for OCR. Progress goes to stderr.
+      The '## Known access limits' table names links that cannot be fetched by a script, each
+      with the exact failure. Each run prints them all; only that failure of that link passes.
       Metadata lookups run beside the link replay. --json writes every problem (row,
       link, reason) as JSON; with --links the default is check-ref-links.json in the
       system temp folder. These mechanical checks
@@ -27,7 +31,7 @@ Usage:
 
 DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
-import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
+import difflib, gzip, html, http.client, io, ipaddress, json, os, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
 from email.utils import parsedate_to_datetime
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
@@ -45,6 +49,14 @@ MAX_TRIES = 5
 MAX_RETRY_DELAY = 8
 MAX_WIRE_BYTES = 32 * 1024 * 1024
 MAX_DECODED_BYTES = 64 * 1024 * 1024
+# Readers need these files and they are over MAX_WIRE_BYTES (38.6 to 40.7 MB, 2026-12-23).
+# Exact URLs only; a new large file still fails the run until someone decides about it (#612).
+LARGE_WIRE_BYTES = 48 * 1024 * 1024
+LARGE_FILES = {
+    'https://arxiv.org/pdf/2208.10236v1',  # Lu et al., Micius experiments review
+    'https://arxiv.org/pdf/2409.13025',  # Putterman et al., concatenated cat qubits
+    'https://www.kth.se/social/files/6632727f51b1775ccc015ca6/quantum-photonics-lecture-notes.pdf',  # Wootters-Zurek pages
+}
 # Seconds between request starts, one request at a time (#554):
 # arxiv.org/robots.txt says Crawl-delay: 15; the arXiv API terms say one request every 3 s.
 PACE = {'arxiv.org': 15, 'export.arxiv.org': 3}
@@ -56,6 +68,13 @@ MAX_ODD_PAGES = 20   # abstract pages for what the API never answered
 REPLAY_BUDGET = 3600
 REPLAY_ODD_PAGES = 100
 REPLAY_BUSY_WAIT = 60  # after HTTP 429 or 503
+# Links and DOI lookups that got no answer are asked once more at the end (#612). With about
+# 2,700 requests a week some short outage is normal; more open than this is not a short one.
+MAX_SECOND_TRIES = 30  # for the links, and again for the DOIs
+# The fetch errors that mean no answer came: a timeout, a broken connection, a busy server.
+NO_ANSWER = re.compile(r'could not establish verified HTTPS connection \((?!certificate)'
+                       r'|fetch failed \((?!ValueError|Unicode)|fetch deadline exceeded|incomplete response'
+                       r'|Retry-After invalid')  # the wait a 429 or 503 asked for was too long
 START = time.monotonic()
 
 
@@ -94,6 +113,26 @@ def paced_host(link):
     return host if host in PACE else None
 
 
+def no_answer(error):
+    """True for no answer at all, HTTP 429 or 5xx. A 403 or 404, a failed certificate check
+    and a page that arrived are answers."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or error.code >= 500
+    if isinstance(error, urllib.error.URLError):
+        return bool(NO_ANSWER.search(str(error.reason)))
+    return isinstance(error, TimeoutError)
+
+
+def second_tries(what, silent):
+    """What to ask once more: all that got no answer, or nothing in a wide outage."""
+    if len(silent) > MAX_SECOND_TRIES:
+        progress(f'{len(silent)} {what} got no answer, over {MAX_SECOND_TRIES}: a wide outage, no second try')
+        return []
+    if silent:
+        progress(f'second try for {len(silent)} {what} that got no answer')
+    return silent
+
+
 class Redirect(urllib.error.URLError):
     """A hop to a paced host: the caller makes it, as a new paced request."""
     def __init__(self, link):
@@ -124,7 +163,8 @@ def open_https(url):
     addresses = public_addresses(url.hostname)
     timeout = API_SOCKET_TIMEOUT if url.hostname == 'export.arxiv.org' else SOCKET_TIMEOUT
     conn = http.client.HTTPSConnection(url.hostname, 443, timeout=timeout)
-    context = ssl.create_default_context()
+    context = ssl.create_default_context()  # certificate and host name checks stay on
+    why = ''
     for family, kind, proto, _, address in addresses:
         sock = socket.socket(family, kind, proto)
         try:
@@ -132,10 +172,14 @@ def open_https(url):
             sock.connect(address)
             conn.sock = context.wrap_socket(sock, server_hostname=url.hostname)
             break
-        except OSError:
+        except ssl.SSLCertVerificationError as exc:
             sock.close()
+            why = f'certificate check failed: {exc.verify_message}'
+        except OSError as exc:
+            sock.close()
+            why = why if why.startswith('certificate') else type(exc).__name__
     else:
-        raise urllib.error.URLError('could not establish verified HTTPS connection')
+        raise urllib.error.URLError(f'could not establish verified HTTPS connection ({why})')
     try:
         target = urllib.parse.urlunsplit(('', '', url.path or '/', url.query, ''))
         conn.request('GET', target, headers=UA)
@@ -145,12 +189,13 @@ def open_https(url):
         raise
 
 
-def read_body(response):
-    if response.length is not None and response.length > MAX_WIRE_BYTES:
+def read_body(response, limit=None):
+    limit = limit or MAX_WIRE_BYTES
+    if response.length is not None and response.length > limit:
         raise urllib.error.URLError('response byte limit exceeded')
     expected = response.length
-    body = response.read(MAX_WIRE_BYTES + 1)
-    if len(body) > MAX_WIRE_BYTES:
+    body = response.read(limit + 1)
+    if len(body) > limit:
         raise urllib.error.URLError('response byte limit exceeded')
     if expected is not None and len(body) != expected:
         raise urllib.error.URLError('incomplete response')
@@ -190,6 +235,7 @@ def fetch_url(link, tries=MAX_TRIES):
     """Run inside a deadline-bound child. Every hop passes the same network policy."""
     if not isinstance(tries, int) or not 1 <= tries <= MAX_TRIES:
         raise urllib.error.URLError('invalid retry budget')
+    limit = LARGE_WIRE_BYTES if link in LARGE_FILES else MAX_WIRE_BYTES
     redirects = attempts = 0
     for _ in range(MAX_REQUESTS):
         url = safe_url(link)
@@ -209,12 +255,16 @@ def fetch_url(link, tries=MAX_TRIES):
                         raise Redirect(link)
                     continue
                 if code == 200:
-                    return read_body(response)
+                    return read_body(response, limit)
                 attempts += 1
                 after = response.getheader('Retry-After')
-                if code != 429 or attempts >= tries or paced_host(link):
+                # 429 and 503 ask to try again later: a short outage must not fail a run.
+                if code not in (429, 503) or attempts >= tries or paced_host(link):
                     raise urllib.error.HTTPError(link, code, 'HTTP status failure', {'Retry-After': after}, None)
-                delay = retry_delay(after, attempts)
+                try:
+                    delay = retry_delay(after, attempts)
+                except urllib.error.URLError as exc:
+                    raise urllib.error.URLError(f'HTTP {code}: {exc.reason}') from None
         finally:
             conn.close()
         time.sleep(delay)
@@ -223,8 +273,9 @@ def fetch_url(link, tries=MAX_TRIES):
 
 def get(url, tries=MAX_TRIES):
     """Fetch a link. Requests to a paced host, retries and redirects included, keep its pace.
-    The wait happens here, outside the worker, so it is not fetch time."""
-    redirects = attempts = 0
+    The wait happens here, outside the worker, so it is not fetch time. A connection or read
+    that times out is tried once more: slow servers failed a different link each run (#612)."""
+    redirects = attempts = timeouts = 0
     while True:
         safe_url(url)  # Reject before starting even a worker.
         host = paced_host(url)
@@ -246,6 +297,11 @@ def get(url, tries=MAX_TRIES):
             if not host or exc.code != 429 or attempts >= tries:
                 raise
             time.sleep(retry_delay(exc.headers.get('Retry-After'), attempts))
+        except urllib.error.URLError as exc:
+            timeouts += 1
+            # arxiv() already asks the API again, within its time budget.
+            if host == 'export.arxiv.org' or 'TimeoutError' not in str(exc.reason) or timeouts > 1:
+                raise
 
 
 def fetch_once(url, tries):
@@ -486,7 +542,6 @@ def table(md, name):
 
 def beginner_reading(md, path):
     # A Beginner stop needs at least one pick a beginner can read: level Intro or University.
-    import os
     cur = open(os.path.join(os.path.dirname(path), 'curriculum.md')).read()
     beginner = set(re.findall(r'^\| ([a-z0-9-]+) \|(?:[^|\n]*\|){3} Beginner \|', cur, re.M))
     level = {r['key']: r['level'] for r in table(md, 'Sources')}
@@ -540,10 +595,13 @@ def external_link_problem(link, catalogue=False):
 
 
 def lesson_link_rows(root):
-    script = Path(__file__).resolve().with_name('lesson-links.mjs')
-    process = subprocess.run(['node', str(script), str(root / 'src/content/stops')],
-                             capture_output=True, text=True, check=True)
-    return json.loads(process.stdout)
+    """Every link in lessons, word pages and blog posts (#612)."""
+    def listed(script, *args, **kwargs):
+        process = subprocess.run(['node', str(Path(__file__).resolve().with_name(script)), *args],
+                                 capture_output=True, text=True, check=True, **kwargs)
+        return json.loads(process.stdout)
+    return (listed('lesson-links.mjs', str(root / 'src/content/stops'))
+            + listed('reader-links.mjs', input=str(root / 'src/content')))
 
 
 def check_lesson_links(root, rows, open_links=False, collected=None):
@@ -692,7 +750,10 @@ def pdf_page_text(filename, page, ocr=False):
         subprocess.run(['pdftoppm', '-f', page, '-l', page, '-r', '200', '-png',
                         '-singlefile', filename, image], check=True,
                        capture_output=True, timeout=60)
+        # One thread: tesseract's OpenMP threads busy-wait, so four OCR runs on four cores
+        # took 159 s each instead of 2 s (#612).
         result = subprocess.run(['tesseract', image + '.png', 'stdout'],
+                                env={**os.environ, 'OMP_THREAD_LIMIT': '1'},
                                 check=True, capture_output=True, text=True, timeout=60)
     if not norm(result.stdout).strip():
         raise ValueError(f'PDF page {page} contains no readable OCR text')
@@ -711,6 +772,8 @@ class ReadingPage(ArxivMetadata):
         self.heading_text = []
         self.hidden = []
         self.navigation = []
+        self.index_text = []  # <nav> blocks inside <main>: some home pages hold only those
+        self.main = False
         self.in_form = False
 
     def handle_starttag(self, tag, attrs):
@@ -727,6 +790,8 @@ class ReadingPage(ArxivMetadata):
         if tag in ('title', 'h1'):
             self.heading = tag
             self.heading_text = []
+        if tag == 'main':
+            self.main = True
         if tag in ('nav', 'header', 'footer'):
             self.navigation.append(tag)
         if tag == 'form':
@@ -744,6 +809,8 @@ class ReadingPage(ArxivMetadata):
             self.navigation.pop()
         if tag == 'form':
             self.in_form = False
+        if tag == 'main':
+            self.main = False
 
     def handle_data(self, data):
         if not self.hidden and data.strip():
@@ -751,8 +818,50 @@ class ReadingPage(ArxivMetadata):
                 self.heading_text.append(data)
             if self.heading != 'title' and not self.navigation:
                 self.text.append(data)
+            if self.main and self.navigation == ['nav']:
+                self.index_text.append(data)
             if self.in_form and not self.navigation:
                 self.form_text.append(data)
+
+
+# A robot check page is known by its title or a heading ...
+ROBOT_TITLE = re.compile(r"(?:checking (?:your|the) browser|just a moment|attention required|security check|"
+                         r"(?:re)?captcha|bot (?:check|verification)|are you (?:a )?(?:ro)?bot|"
+                         r"(?:making sure|verify(?:ing)?) (?:that )?you(?: are|'re)(?: not)?(?: a)? (?:human|(?:ro)?bot))"
+                         r"(?=\s*(?:$|[.!?…:|–—-]))", re.I)
+# ... or by what it says, on a page with very little visible text.
+ROBOT_TEXT = re.compile(r"checking your browser|verify(?:ing)? (?:that )?you(?: are|'re) (?:a )?human|are you a (?:ro)?bot|"
+                        r"(?:complete|solve) (?:the|this|a) (?:re)?captcha|enable javascript and cookies to continue|"
+                        r"unusual traffic from your", re.I)
+ROBOT_PAGE_CHARS = 1500
+
+
+def chapter_of(metadata, title, part):
+    """A book published page by page (the Error Correction Zoo) puts the chapter in
+    citation_title and itself in citation_book_title or citation_inbook_title. Such a page
+    matches the registered book only if the Part ("name: section") names this chapter."""
+    book = metadata.get('citation_book_title') or metadata.get('citation_inbook_title')
+    if not book or not same_title(book[0], title):
+        return False
+    chapter = norm(re.sub(r'^\s*\[\[.*?\]\]', '', metadata['citation_title'][0]))  # drop [[n,k,d]]
+    named = norm(part.split(':')[0])
+    return bool(chapter and named) and (f' {chapter} ' in f' {named} ' or f' {named} ' in f' {chapter} ')
+
+
+def robot_check(body):
+    """True for a robot check page served with HTTP 200 (#612). Scripts are not read, so an
+    article that mentions or loads a captcha is not one."""
+    if body[:4] == b'%PDF':
+        return False
+    page = ReadingPage()
+    try:
+        page.feed(body.decode('utf-8', errors='replace'))
+    except (ValueError, AssertionError):
+        return False
+    if any(ROBOT_TITLE.match(' '.join(title.split())) for title in page.title_heading):
+        return True
+    text = ' '.join(' '.join(page.title_heading + page.text).split())
+    return len(text) < ROBOT_PAGE_CHARS and bool(ROBOT_TEXT.search(text))
 
 
 def reading_page_problem(p, body):
@@ -773,7 +882,7 @@ def reading_page_problem(p, body):
     if re.search(r'\b(?:purchase access|buy this article|subscribe to read|sign in to read|log in to read)\b',
                  ' '.join(page.form_text), re.I):
         return 'possible article access wall (HTTP 200)'
-    if not page.text:
+    if not page.text and not page.index_text:
         return 'no readable page text'
     source = p.get('source', {})
     identifier = arxiv_full_id(p['link'])
@@ -789,7 +898,7 @@ def reading_page_problem(p, body):
     if metadata.get('citation_title') and source.get('title') and (not identifier or source.get('arxiv', '-') != '-'):
         alternate = re.search(r'arXiv title: "([^"]+)"', source.get('note', ''))
         title = alternate[1] if identifier and alternate else source['title'].replace('\\|', '|')
-        if not same_title(metadata['citation_title'][0], title):
+        if not same_title(metadata['citation_title'][0], title) and not chapter_of(metadata, title, p.get('part', '')):
             return 'page citation title does not match source (inspect actual body)'
     # Heading presence alone does not establish that the stated Part appears.
     part = p.get('part', '')
@@ -818,6 +927,8 @@ def check_link_body(p, body):
     where = p.get('where') or f"{p['stop']} > {p['key']}"
     if isinstance(body, Exception):
         return f'{where}: link does not open ({body})'
+    if robot_check(body):
+        return f'{where}: robot check page (HTTP 200): access limit, not a pass'
     if p.get('fulltext') and body[:4] != b'%PDF':
         return f'{where}: arXiv full-text URL did not return a PDF'
     if arxiv_pdf_url(p['link']) and body[:4] == b'%PDF':
@@ -869,13 +980,16 @@ def arxiv_record_problem(p, record):
     return None
 
 
-def check_links(picks, records=None, lookup=None):
+def check_links(picks, records=None, lookup=None, wait=lambda: None):
     """Abstract links are checked through the arXiv API, everything else is fetched.
-    lookup is arxiv(), or a function that hands back records already looked up."""
+    lookup is arxiv(), or a function that hands back records already looked up.
+    A fetch that got no answer is made once more after all the others and after wait().
+    The arXiv API has its own retries and gets no second try here."""
     groups, abstracts, problems = {}, [], []
     def failure(i, p, problem):
         where = p.get('where') or f"{p['stop']} > {p['key']}"
-        return i, f'{where}: {problem}', {'row': where, 'link': p['link'], 'phase': 'links', 'reason': problem}
+        # A lesson, word or blog link is named only by file and line, so print the link too.
+        return i, f'{where}: {problem} <{p["link"]}>', {'row': where, 'link': p['link'], 'phase': 'links', 'reason': problem}
     for i, p in enumerate(picks):
         problem = external_link_problem(p['link'], catalogue=p.get('catalogue', False))
         if not problem:
@@ -894,7 +1008,7 @@ def check_links(picks, records=None, lookup=None):
                     'where': (p.get('where') or f"{p['stop']} > {p['key']}") + ' (full text)'}))
 
     done, failed, lock = [0], [len(problems)], threading.Lock()
-    def check_group(base):
+    def check_group(base, first=True):
         try:
             body = get(base)
         except Exception as e:
@@ -905,16 +1019,19 @@ def check_links(picks, records=None, lookup=None):
             if problem := check_link_body(p, body):
                 where = p.get('where') or f"{p['stop']} > {p['key']}"
                 errors.append(failure(i, p, problem.removeprefix(where + ': ')))
-        with lock:
-            done[0] += 1
-            failed[0] += len(errors)
-            if done[0] % 100 == 0 or done[0] == len(groups):
-                progress(f'link URLs {done[0]}/{len(groups)}, {failed[0]} link problems so far')
-        return errors
+        if first:
+            with lock:
+                done[0] += 1
+                failed[0] += len(errors)
+                if done[0] % 100 == 0 or done[0] == len(groups):
+                    progress(f'link URLs {done[0]}/{len(groups)}, {failed[0]} link problems so far')
+        return errors, no_answer(body)
 
     # arXiv downloads are slow by rule: their own single worker, so other sites do not wait.
     with ThreadPoolExecutor(1) as slow, ThreadPoolExecutor(4) as pool:
-        jobs = [(slow if paced_host(base) else pool).submit(check_group, base) for base in groups]
+        def submit(bases, first=True):
+            return {base: (slow if paced_host(base) else pool).submit(check_group, base, first) for base in bases}
+        jobs = submit(groups)
         if abstracts:
             found = (lookup or arxiv)([arxiv_full_id(p['link']) for _, p in abstracts])
             for i, p in abstracts:
@@ -923,12 +1040,49 @@ def check_links(picks, records=None, lookup=None):
                         failed[0] += 1
                     problems.append(failure(i, p, problem))
             progress(f'{len(abstracts)} arXiv abstract link uses checked by API')
-        for job in jobs:
-            problems.extend(job.result())
+        answers = {base: job.result() for base, job in jobs.items()}
+        wait()
+        again = second_tries('link URLs', [base for base, (_, silent) in answers.items() if silent])
+        answers.update((base, job.result()) for base, job in submit(again, False).items())
+    for errors, _ in answers.values():
+        problems.extend(errors)
     problems.sort(key=lambda x: x[:2])
     if records is not None:
         records.extend(record for _, _, record in problems)
     return [problem for _, problem, _ in problems]
+
+
+def known_limits(md):
+    """The '## Known access limits' rows as {(link, what happens): row}, and what is wrong in
+    the table. Only a failure to get the document can be listed, and never a missing page."""
+    limits, problems = {}, []
+    for r in table(md, 'Known access limits') if '\n## Known access limits' in md else []:
+        link, happens = r['link'], r['what happens'].strip('`')
+        if not (link and r['reason'] not in ('', '-') and re.fullmatch(r'\d{4}-\d\d-\d\d', r['checked'])):
+            problems.append(f'Known access limits: {link}: needs a link, a reason and the date (YYYY-MM-DD)')
+        elif (not happens.startswith(('link does not open (', 'robot check page'))
+              or re.search(r'HTTP Error (404|410)\b', happens)):
+            problems.append(f'Known access limits: {link}: not an access limit: {happens}')
+        elif (link, happens) in limits:
+            problems.append(f'Known access limits: {link}: listed twice')
+        else:
+            limits[link, happens] = r
+    return limits, problems
+
+
+def limit_states(limits, records, used):
+    """What this replay saw of each known limit."""
+    failed = {}
+    for record in records:
+        failed.setdefault(record['link'], set()).add(record['reason'])
+    def state(link, happens):
+        if happens in failed.get(link, ()):
+            return 'still so'
+        if link in failed:
+            return 'failed another way (see the problems)'
+        return 'works now: remove this row' if link in used else 'no link uses it: remove this row'
+    return [{'link': link, 'what_happens': happens, 'reason': r['reason'], 'checked': r['checked'],
+             'state': state(link, happens)} for (link, happens), r in limits.items()]
 
 
 def check_file(path, open_links=False, offline=False, results=None):
@@ -977,9 +1131,22 @@ def check_file(path, open_links=False, offline=False, results=None):
         ax = pool.submit(lookup_arxiv) if not offline else None
         if open_links:
             progress(f'{len(external)} external URL uses to open; metadata lookups run alongside')
-            link_problems = check_links(external, link_records, lambda _: ax.result())
+            link_problems = check_links(external, link_records, lambda _: ax.result(), found.result)
         found = found.result() if found else {}
+        # After the links, so a short outage has had time to pass.
+        found.update(safe(d) for d in second_tries('DOI lookups', [d for d, rec in found.items() if no_answer(rec)]))
         ax = ax.result() if ax else {}
+    limits, table_problems = known_limits(md)
+    structure += table_problems
+    states = []
+    if open_links:
+        used = {p['link'] for p in external}
+        used |= {full for link in used if (full := arxiv_pdf_url(link) if link.startswith('https://') else None)}
+        states = limit_states(limits, link_records, used)
+        # A listed access failure of exactly that link does not fail the run.
+        kept = [(problem, record) for problem, record in zip(link_problems, link_records)
+                if (record['link'], record['reason']) not in limits]
+        link_problems, link_records = [p for p, _ in kept], [r for _, r in kept]
     problems = []
     for r in rows:
         k, title = r['key'], r['title'].replace('\\|', '|')
@@ -987,7 +1154,16 @@ def check_file(path, open_links=False, offline=False, results=None):
         ax_title = re.search(r'arXiv title: "([^"]+)"', r.get('note', ''))
         for kind, rec in [('DOI', found.get(r['doi'])), ('arXiv', ax.get(bare(r['arxiv']), LookupError('no such arXiv id')) if not offline and r['arxiv'] != '-' else None)]:
             if rec is None: continue
-            if isinstance(rec, Exception): problems.append(f'{k}: {kind} not found ({rec})'); continue
+            if isinstance(rec, Exception):
+                code = getattr(rec, 'code', None)
+                # A busy or broken server, or none at all, says nothing about the DOI. It still fails.
+                silent = code == 429 or code >= 500 if code else isinstance(rec, (urllib.error.URLError, TimeoutError))
+                if kind == 'DOI' and silent:
+                    answer = f'HTTP {code}' if code else getattr(rec, 'reason', 'TimeoutError')
+                    problems.append(f'{k}: DOI service did not answer ({answer}); run again')
+                else:
+                    problems.append(f'{k}: {kind} not found ({rec})')
+                continue
             want = ax_title[1] if kind == 'arXiv' and ax_title else title
             matches = doi_title_matches(r['doi'], rec['title'], want) if kind == 'DOI' else same_title(rec['title'], want)
             if rec['title'] and not matches: problems.append(f'{k}: {kind} title is "{rec["title"]}"')
@@ -1002,13 +1178,17 @@ def check_file(path, open_links=False, offline=False, results=None):
         print('Manual logged-out body, provenance, exact location and claim verification still required.')
     if offline:
         print('Offline structure only; online metadata and source bodies not checked.')
-    print(*problems, f'{len(rows)} sources, {len(links)} lesson links, {len(problems)} problems', sep='\n')
+    if states:
+        print(f'{len(states)} known access limits (docs/references.md); a listed failure does not fail the run.')
+        for s in states:
+            print(f'  {s["link"]}: {s["what_happens"]}. {s["reason"]} (last checked by hand {s["checked"]}): {s["state"]}')
+    print(*problems, f'{len(rows)} sources, {len(links)} lesson, word and blog links, {len(problems)} problems', sep='\n')
     if results:
         split = lambda phase, text: dict(zip(('row', 'reason'), text.partition(': ')[::2]), link=None, phase=phase)
         Path(results).write_text(json.dumps({
             'ok': not problems, 'sources': len(rows), 'lesson_links': len(links),
             'external_uses': len(external), 'problems': len(problems),
-            'elapsed_seconds': round(time.monotonic() - START, 1),
+            'elapsed_seconds': round(time.monotonic() - START, 1), 'known_limits': states,
             'results': [split('metadata', p) for p in metadata] + [split('structure', p) for p in structure] + link_records,
         }, indent=1) + '\n')
         progress(f'results written to {results}')

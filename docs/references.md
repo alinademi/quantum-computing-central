@@ -278,7 +278,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | duchi-2023-information | Duchi | 2023 | Lecture Notes on Statistics and Information Theory | Stanford University | Lecture notes | Graduate | - | - | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 | - |
 | dur-2000-three | Dür, Vidal and Cirac | 2000 | Three qubits can be entangled in two inequivalent ways | Physical Review A | Paper | Research | 10.1103/PhysRevA.62.062314 | arXiv:quant-ph/0005115 | - | - |
 | durr-1996-minimum | Durr and Hoyer | 1996 | A Quantum Algorithm for Finding the Minimum | arXiv | Paper | Research | - | arXiv:quant-ph/9607014 | https://arxiv.org/abs/quant-ph/9607014 | - |
-| furrow-2008-panoply | Furrow | 2008 | A Panoply of Quantum Algorithms | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-11 | arXiv:quant-ph/0606127 | https://arxiv.org/abs/quant-ph/0606127 | Sections 2.4 and 3.6, weighted shortest-path improvement |
+| furrow-2008-panoply | Furrow | 2008 | A Panoply of Quantum Algorithms | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-11 | arXiv:quant-ph/0606127 | https://arxiv.org/abs/quant-ph/0606127 | Journal Sections 2.4 and 3.6, weighted shortest-path improvement; the arXiv copy numbers them 3.4 and 5.1 |
 | durr-2006-graph | Dürr et al. | 2006 | Quantum Query Complexity of Some Graph Problems | SIAM Journal on Computing | Paper | Research | 10.1137/050644719 | arXiv:quant-ph/0401091 | https://arxiv.org/abs/quant-ph/0401091 | - |
 | eastin-2009-transversal | Eastin and Knill | 2009 | Restrictions on Transversal Encoded Quantum Gate Sets | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.102.110502 | arXiv:0811.4262 | - | - |
 | eczoo | Albert and Faist (eds.) | - | The Error Correction Zoo | errorcorrectionzoo.org | Encyclopedia | University | - | - | https://errorcorrectionzoo.org/ | - |
@@ -1461,7 +1461,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nand-tree | childs-notes | Section 24.4, Formulas and games | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=125 |
 | graph-queries | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (graph problems) | https://arxiv.org/abs/2310.03011 |
 | graph-queries | durr-2006-graph | Full paper: query complexity of graph problems | https://arxiv.org/abs/quant-ph/0401091 |
-| graph-queries | furrow-2008-panoply | Sections 2.4 and 3.6, improved weighted shortest-path query bound | https://arxiv.org/abs/quant-ph/0606127 |
+| graph-queries | furrow-2008-panoply | Section 3.6, improved weighted shortest-path query bound, with the tool of Section 2.4 | https://www.rintonpress.com/xxqic8/qic-8-89/0834-0859.pdf#page=14 |
 | simulation | feynman-1982-simulation | Section 4, universal quantum simulators: a quantum computer can simulate a quantum system | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 |
 | simulation | lloyd-1996-simulation | Local Hamiltonian simulation | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 |
 | simulation | childs-notes | Section 27, Simulating Hamiltonian dynamics | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141 |

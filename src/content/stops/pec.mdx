@@ -13,11 +13,11 @@ import { mathLab, guess } from '../../lib/sims/pec.ts';
 
 <Depth level="kid">
 
-Imagine a game that always pays a little less than it should. You know exactly how much less, because you watched it many times. You cannot fix the game. But you can change how you count. In each round you flip a coin that is loaded the right way. On one side you count the win as plus. On the other you count it as minus. Then you multiply every count by a number a little bigger than 1. Over many rounds the pluses and minuses add up to the fair average.
+Imagine a game that always pays a little less than it should. You know exactly how much less, because you watched it many times. You cannot fix the game. But you can add a move of your own. In each round you flip a coin that is loaded the right way. On one side you play as usual and count the win as plus. On the other you first make one small extra move, and count the win as minus. Then you multiply every count by a number a little bigger than 1. Over many rounds the pluses and minuses add up to the fair average.
 
 That is the idea of this method on a quantum computer. First it learns how the noise changes results. Then it adds random extra gates and signs, so that on average the noise cancels. No single run is repaired.
 
-The picture breaks in two places. If your idea of the game's habit is a bit off, the fair average you get is a bit off too, and the error piles up round after round. And every count is now bigger than a real win, so the total jumps around. You need many more rounds to settle it.
+The picture breaks in two places. If your idea of the game's habit is a bit off, the average you get is a bit off too, and more rounds do not fix it. In a long game with many steps, the small mistakes of the steps pile up. And every count is now bigger than a real win, so the total jumps around. You need many more rounds to settle it.
 
 </Depth>
 
@@ -49,7 +49,7 @@ Here $\lambda_k$ is a Lindblad rate. It is not the depolarizing probability $\la
 
 **Bias from the model.** If the fitted and true rates differ, the mean can differ from the ideal value. In the lab's circuit the observable is the single Pauli $X$ and each layer maps it to itself, so the mean after $L$ layers is exactly $(f_X/\hat f_X)^L$, where $f_X=\exp(-2(\lambda_Y+\lambda_Z))$ and $\hat f_X$ is the same with model rates. If every model rate is $(1+\epsilon_m)$ times the true rate, a factor $\exp(2\epsilon_m(\lambda_Y+\lambda_Z))$ is left per layer, and it compounds. For 100 layers, total rate 0.01, equal rates and $\epsilon_m=-10\%$ the mean is $e^{-2/15}=0.875$. In the same toy a single Pauli could also be corrected by dividing by $f_X^L$, which costs less. PEC does not use that structure. It inverts each layer as a channel, so it works for any circuit and observable. Van den Berg et al. give an error bound that includes the learning error, and they relearn the model at fixed intervals to follow drift.
 
-**Cost and limits.** The overhead is exponential in circuit size and noise, as in [mitigation limits](/learn/mitigation-limits/). A sufficient number of shots for accuracy $\epsilon$ and confidence $1-\delta$ obey the Hoeffding bound $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ for $\|O\|\le1$. With a total rate of 0.01 and 100 layers this is about $4\times10^6$ shots for $\epsilon=0.01$ and $\delta=0.05$, a worst-case bound. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) demonstrated the protocol on a superconducting processor with crosstalk, for circuits that mimic Ising-model dynamics. Compare with [zero-noise extrapolation](/learn/zne/), which needs no noise model but is biased. The review is [Cai et al. (2023), Sec. III.B](https://arxiv.org/abs/2210.00921).
+**Cost and limits.** The overhead is exponential in circuit size and noise, as in [mitigation limits](/learn/mitigation-limits/). For accuracy $\epsilon$ and confidence $1-\delta$ with $\|O\|\le1$, it is enough to take $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ shots (Hoeffding bound). With a total rate of 0.01 and 100 layers this is about $4\times10^6$ shots for $\epsilon=0.01$ and $\delta=0.05$, a worst-case bound. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) demonstrated the protocol on a superconducting processor with crosstalk, for circuits that mimic Ising-model dynamics. Compare with [zero-noise extrapolation](/learn/zne/), which needs no noise model but is biased. The review is [Cai et al. (2023), Sec. III.B](https://arxiv.org/abs/2210.00921).
 
 </Depth>
 

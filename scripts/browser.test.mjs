@@ -290,7 +290,9 @@ async function glossaryPage(page, width) {
   }
   for (const name of ['Controlled gate', 'Density matrix', 'Expectation value', 'Observable']) assert(!all.includes(name), `${name} is not listed beside its plural`);
   assert.equal(await page.getByText('Word page coming').count(), 0);
-  assert.equal(await page.locator('.plain .label').first().textContent(), 'No page yet');
+  // #349, #352: every extra word has its own page.
+  assert.equal(await page.locator('.letters li').filter({ has: page.getByText('Definition', { exact: true }) }).count(), 19);
+  assert.equal(await page.getByText('No page yet').count(), 0);
   // Search "dens": only matching terms, the count, only the letters that still have terms.
   await search.fill('dens');
   assert.deepEqual(await terms(), ['Density matrices', 'Superdense coding']);
@@ -2588,4 +2590,38 @@ test('search: results at 320px with 200% text do not overflow (#379)', { timeout
   await found(page);
   await checkLayout(page);
   await checkAxeFromTop(page, '320px search results, text 200%');
+}));
+
+// #349, #352: the word pages. Four of them at every width and both themes, then all of them with large text.
+const wordPages = readdirSync(resolve('src/content/words')).map(f => f.replace(/\.md$/, ''));
+for (const colorScheme of ['light', 'dark']) for (const width of widths) for (const slug of ['born-rule', 'ket', 'coherence-time', 'quantum-register']) {
+  test(`${width}px /words/${slug}/ ${colorScheme} (#349)`, { timeout: 180_000 }, () => visit(width, `/words/${slug}/`, async page => {
+    assert.deepEqual(await page.locator('main h2').allInnerTexts(), ['Notation and assumptions', 'Example', 'Common mistake', 'Lessons', 'Sources']);
+    assert.equal(await page.locator('.katex-error').count(), 0);
+    assert(await page.locator('[aria-labelledby="lessons-h"] a').count() > 0, 'links a lesson');
+    assert(await page.locator('[aria-labelledby="sources-h"] a[href^="https://"]').count() > 0, 'links a source');
+    await checkLayout(page);
+    await checkAxeFromTop(page, `${width}px ${colorScheme} ${slug}`);
+    // Keyboard: Tab reaches the link back to the glossary, Enter follows it, and the glossary links here.
+    const back = page.locator('main .page-head a');
+    for (let i = 0; i < 20 && !(await back.evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(url => new URL(url).pathname === '/words/');
+    const link = page.locator(`.letters a[href="/words/${slug}/"]`);
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(url => new URL(url).pathname === `/words/${slug}/`);
+  }, { colorScheme }));
+}
+
+for (const slug of wordPages) test(`320px /words/${slug}/ with 200% text does not overflow (#352)`, { timeout: 180_000 }, () => visit(320, `/words/${slug}/`, async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await checkLayout(page);
+  await checkAxeFromTop(page, `320px ${slug}, text 200%`);
+}));
+
+test('search: a word with its own page opens that page (#349)', { timeout: 180_000 }, () => visit(390, '/search/', async page => {
+  await page.getByRole('searchbox', { name: 'Search the site' }).fill('born rule');
+  await found(page);
+  assert((await titles(page)).some(([title, url]) => title === 'Born rule' && url === '/words/born-rule/'));
 }));

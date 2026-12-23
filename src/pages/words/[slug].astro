@@ -1,0 +1,54 @@
+---
+// One word's page (#349): definition, notation, example, mistake, lessons and sources.
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { stop, regionName, href } from '../../lib/curriculum.ts';
+import { loadWords, sources } from '../../lib/word-pages.ts';
+
+export async function getStaticPaths() {
+  return (await loadWords()).map((word) => ({ params: { slug: word.data.slug }, props: { word } }));
+}
+const { word } = Astro.props;
+const { Content } = await render(word);
+const { title, definition, lessons, sources: cited } = word.data;
+---
+<Layout title={title} description={definition}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label"><a href="/words/">Glossary</a></p>
+      <h1>{title}</h1>
+      <p class="answer">{definition}</p>
+    </header>
+    <div class="text"><Content /></div>
+    <section aria-labelledby="lessons-h">
+      <h2 id="lessons-h">Lessons</h2>
+      <ul>
+        {lessons.map(stop).map((s) => <li style={`--c: var(--r-${s.region})`}><a href={href(s.id)}>{s.name}</a><span class="label">{regionName(s.region)}</span></li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="sources-h">
+      <h2 id="sources-h">Sources</h2>
+      <ul>
+        {cited.map(({ key, part, link }) => {
+          const s = sources.get(key)!;
+          return <li><span>{s.authors}{s.year !== '-' && ` (${s.year})`}, {s.title}: <a href={link}>{part}</a></span></li>;
+        })}
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-block: var(--s5) var(--s6) }
+  .page-head { display: grid; gap: var(--s3) }
+  .label a { display: inline-block; min-height: 1.5rem }
+  h1 { font-size: clamp(2.2rem, 1.4rem + 4vw, 4.4rem) }
+  .answer { max-width: 40rem; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  .text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); max-width: var(--read) }
+  h2, .text :global(h2) { font-size: 1.5rem }
+  .text :global(h2) { margin-top: var(--s3) }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); max-width: var(--read) }
+  ul { display: grid; gap: var(--s2) }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem var(--s3); padding: var(--s2) 0 var(--s2) var(--s3); border-left: 3px solid var(--c, var(--rule)) }
+  li a { display: inline-block; min-height: 1.5rem; font-weight: 600 }
+</style>

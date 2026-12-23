@@ -1,6 +1,7 @@
 ---
 import { nav } from './nav.ts';
-const links = [...nav, { href: '/faq/', label: 'FAQ' }];
+// Tools and FAQ are in the footer only.
+const links = [...nav, { href: '/tools/', label: 'Tools' }, { href: '/faq/', label: 'FAQ' }];
 ---
 <footer class="wrap foot">
   <p>© 2026 Quantum Computing Central</p>

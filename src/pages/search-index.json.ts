@@ -27,8 +27,9 @@ export const GET: APIRoute = async () => {
   const pageText: Record<string, string> = {
     '/timeline/': events.map((e) => `${e.year} ${e.title} ${e.line}`).join(' '),
     '/faq/': siteFaq.map((i) => `${i.q} ${i.a}`).join(' '),
+    '/tools/': 'Four views of a state: words, ket, density matrix and circuit. Gate golf: reach a target state with the fewest gates.',
   };
-  const site: Doc[] = [...nav, { href: '/faq/', label: 'FAQ' }].map((n) => ({ url: n.href, title: n.label, kind: 'page', text: pageText[n.href] }));
+  const site: Doc[] = [...nav, { href: '/tools/', label: 'Tools' }, { href: '/faq/', label: 'FAQ' }].map((n) => ({ url: n.href, title: n.label, kind: 'page', text: pageText[n.href] }));
 
   const blog: Doc[] = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, kind: 'blog', id: p.id, text: `${p.data.description} ${plainText(p.body!)}` }));
 

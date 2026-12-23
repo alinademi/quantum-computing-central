@@ -21,7 +21,7 @@ import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
@@ -1754,7 +1754,7 @@ test('Menu keeps aria-current and the footer is unchanged (#583)', { timeout: 18
     assert.deepEqual(lines, ['underline', 'none', 'none', 'none', 'none', 'none'], 'The current page is marked, not only announced');
     assert.equal(await page.locator('body > header a[aria-current]').filter({ visible: true }).count(), 1);
     const footer = await page.locator('footer nav a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-    assert.deepEqual(footer, [...menuHrefs.filter(h => h !== '/search/'), '/faq/']); // Search is in the header only
+    assert.deepEqual(footer, [...menuHrefs.filter(h => h !== '/search/'), '/tools/', '/faq/']); // Search is in the header only; Tools is in the footer only
     assert.equal(await page.locator('footer details, footer summary').count(), 0);
   });
   await visit(1280, '/blog/why-learn-quantum-now/', async page => {
@@ -2630,3 +2630,85 @@ test('search: a word with its own page opens that page (#349)', { timeout: 180_0
   await found(page);
   assert((await titles(page)).some(([title, url]) => title === 'Born rule' && url === '/words/born-rule/'));
 }));
+
+// The two tools on /tools/ (#376, #381): by keyboard at every width in both themes.
+const viewsTool = page => page.locator('qce-state-views');
+const golfTool = page => page.locator('qce-gate-golf');
+const press = (tool, name) => tool.getByRole('button', { name, exact: true }).press('Enter');
+async function playViews(page) {
+  const tool = viewsTool(page), say = tool.getByRole('status');
+  await press(tool, 'H');
+  await press(tool, 'T');
+  await press(tool, 'H');
+  assert.equal(await tool.locator('[data-ket]').innerText(), 'cos(π/8)|0⟩ − i sin(π/8)|1⟩');
+  assert.deepEqual(await tool.locator('[data-cell]').allInnerTexts(), ['(2+√2)/4', 'i√2/4', '−i√2/4', '(2−√2)/4']);
+  assert.equal(await tool.locator('[data-words] li').first().innerText(), 'Chance of reading 0: (2+√2)/4 (about 85.36%).');
+  assert.equal(await tool.getByRole('img').getAttribute('aria-label'), 'Circuit: start at 0, then H, then T, then H.');
+  assert.match(await say.innerText(), /^Gates: H, T, H\./);
+  await press(tool, 'S');
+  await press(tool, 'X');
+  assert.equal(await say.innerText(), 'At most 4 gates fit here. Use Undo or Reset first.');
+  assert.equal(await tool.locator('svg text.gate').count(), 4);
+  await press(tool, 'Undo');
+  assert.equal(await tool.locator('svg text.gate').count(), 3);
+  await press(tool, 'Reset');
+  assert.equal(await tool.locator('[data-ket]').innerText(), '|0⟩');
+}
+async function playGolf(page) {
+  const tool = golfTool(page), say = tool.getByRole('status'), pick = tool.getByRole('combobox', { name: 'Challenge' });
+  const q = n => tool.getByRole('group', { name: `Gates on wire q${n}` });
+  assert.equal(await tool.getByRole('group', { name: 'Gates on both wires' }).count(), 0, 'One wire: no CNOT to choose');
+  assert.equal(await q(1).count(), 0);
+  await press(q(0), 'H');
+  await press(q(0), 'Z');
+  await press(q(0), 'H');
+  assert.equal(await say.innerText(), 'Reached. Gates used: 3. Fewest possible: 1. Try again with fewer.');
+  await press(tool, 'Reset');
+  await press(q(0), 'X');
+  await press(q(0), 'Z'); // -|1>: a global phase still counts
+  assert.equal(await say.innerText(), 'Reached. Gates used: 2. Fewest possible: 1. Try again with fewer.');
+  await pick.selectOption('bell');
+  assert.equal(await say.innerText(), 'Not reached yet. Gates used: 0. Fewest possible: 2.');
+  await press(tool, 'Undo');
+  assert.equal(await say.innerText(), 'There is nothing to undo.');
+  await press(q(0), 'H');
+  await press(tool, 'CNOT: control q0, target q1');
+  assert.equal(await say.innerText(), 'Reached. Gates used: 2. Fewest possible: 2. You used the fewest.');
+  assert.equal(await tool.locator('[data-state]').innerText(), '(1/√2)|00⟩ + (1/√2)|11⟩');
+  await press(tool, 'Undo');
+  assert.equal(await tool.locator('[data-state]').innerText(), '(1/√2)|00⟩ + (1/√2)|10⟩');
+  for (let i = 0; i < 10; i++) await press(q(1), 'T');
+  assert.equal(await say.innerText(), 'At most 10 gates fit here. Use Undo or Reset first.');
+  assert.equal(await tool.locator('svg text.gate').count(), 10);
+}
+async function smallTargets(page) {
+  return page.locator('main button:visible, main select:visible, main a:visible').evaluateAll(els => els.map(el => el.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length);
+}
+for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px tools by keyboard ${colorScheme} (#376, #381)`, { timeout: 180_000 }, () => visit(width, '/tools/', async page => {
+  await playViews(page);
+  await playGolf(page);
+  assert.equal(await smallTargets(page), 0, 'Every control is 24px or more');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} tools after play`);
+}, { colorScheme }));
+
+test('tools: 320px with 200% text, played to the longest circuit, does not overflow (#376, #381)', { timeout: 180_000 }, () => visit(320, '/tools/', async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await playViews(page);
+  for (const g of ['H', 'T', 'H', 'T']) await press(viewsTool(page), g);
+  await playGolf(page);
+  await checkLayout(page);
+  await checkAxeFromTop(page, '320px tools played, text 200%');
+}));
+
+for (const width of widths) test(`tools: ${width}px without JavaScript says so (#376, #381)`, { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+  try {
+    await page.goto(origin + '/tools/');
+    const notes = page.locator('main noscript p');
+    assert.equal(await notes.count(), 2);
+    for (const note of await notes.all()) assert.match(await note.innerText(), /^Turn on JavaScript/);
+    assert.equal(await page.locator('main button:enabled').count(), 0);
+    await checkLayout(page);
+  } finally { await page.close(); }
+});

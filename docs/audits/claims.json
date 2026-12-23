@@ -1197,6 +1197,150 @@
           }
         }
       ]
+    },
+    {
+      "id": "bell-shalm-2015-pvalue",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Shalm et al. reported a Bell test with entangled photons that rejects local realism with a p-value as small as 5.9 × 10⁻⁹, or 2.3 × 10⁻⁷ after allowing for predictability of the random settings.",
+      "assumptions": [
+        "A p-value under the stated assumptions, not the probability that local realism is true. The authors say the freedom-of-choice loophole cannot be fully closed."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-03.md",
+        "start": 587,
+        "end": 587,
+        "sha256": "76af0ba65b3431c2b78ef1735b7db40ef2282aadc213cfd8c2d5cd23a24285f1"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-03.md",
+          "start": 587,
+          "end": 587,
+          "sha256": "76af0ba65b3431c2b78ef1735b7db40ef2282aadc213cfd8c2d5cd23a24285f1"
+        }
+      ],
+      "sources": [
+        {
+          "key": "shalm-2015-bell",
+          "version": "arXiv:1511.03189v2 (6 Sep 2016)",
+          "url": "https://arxiv.org/pdf/1511.03189v2#page=8",
+          "locator": "PDF p. 8, Table I; PDF p. 1, abstract",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "e4f16a8d1ea736cab1befbd67f95f4eee051df7ee4bf8c519afd1992496baaeb",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 838,
+            "end": 838,
+            "sha256": "66ff6fcaa8f7e70e4cd55c75f1f29a8f5ccf0241f2e74bb489f915a41453838e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gbs-jiuzhang-2020",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Zhong et al. reported Gaussian boson sampling with 50 squeezed inputs and a 100-mode interferometer, with up to 76 detector clicks in one sample.",
+      "assumptions": [
+        "Clicks of threshold detectors, not a resolved photon number. The samples were tested against chosen wrong models, not against the whole ideal distribution."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 275,
+        "end": 275,
+        "sha256": "5fe09630f74d46841d68fa9ff44d60acf71f23c9d2da447541ffa7a6373112c9"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 275,
+          "end": 275,
+          "sha256": "5fe09630f74d46841d68fa9ff44d60acf71f23c9d2da447541ffa7a6373112c9"
+        }
+      ],
+      "sources": [
+        {
+          "key": "zhong-2020-jiuzhang",
+          "version": "arXiv:2012.01625v1, \"Submitted version\"",
+          "url": "https://arxiv.org/pdf/2012.01625v1#page=1",
+          "locator": "PDF p. 1, abstract",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "08b8ee00b3e3dd4c0b3cc4e5faa1119aadaf50d40a8d842d90ce8f9af065ed4b",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 655,
+            "end": 655,
+            "sha256": "628a7c1fb177c42c2821c6ef3a43676ff0e43ea822af01b2023a81af01e866db"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gbs-jiuzhang4-2025",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Liu et al. reported Gaussian boson sampling with 1,024 squeezed states in 8,176 modes, with up to 3,050 photon detection events in one sample.",
+      "assumptions": [
+        "Detection events of a time-multiplexed set-up, not a count of photons sent in. The result does not prove a speedup over every classical method."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 263,
+        "end": 263,
+        "sha256": "f6796c5ae5e92f34fc15f1afe6642fee235bad9995c416207380b54bc0a83b30"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 263,
+          "end": 263,
+          "sha256": "f6796c5ae5e92f34fc15f1afe6642fee235bad9995c416207380b54bc0a83b30"
+        }
+      ],
+      "sources": [
+        {
+          "key": "liu-2026-jiuzhang",
+          "version": "arXiv:2508.09092v3 (24 Aug 2025)",
+          "url": "https://arxiv.org/pdf/2508.09092v3#page=3",
+          "locator": "PDF p. 3, Fig. 2 and text",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "525f4d50af43ec8c5803422f428a802ce975f19d2f7a55990cc51b5e972bae71",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 456,
+            "end": 456,
+            "sha256": "62ed85692ae809b13016a0273260832fd53e0af730b599f5655c0caa05d708e3"
+          }
+        }
+      ]
     }
   ]
 }

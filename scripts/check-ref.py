@@ -681,7 +681,8 @@ def source_id_problem(link, source):
     declared = source.get('arxiv', '-')
     if identifier and declared != '-' and arxiv_id_conflict(identifier, declared):
         return 'URL arXiv identifier does not match source'
-    doi_id = re.search(r'10\.\d{4,9}/[^?#]+', urllib.parse.unquote(url.path), re.I)
+    # A Springer supplement path holds the DOI and then /MediaObjects/<file>.
+    doi_id = re.search(r'10\.\d{4,9}/[^?#]+', urllib.parse.unquote(url.path).split('/MediaObjects/')[0], re.I)
     declared_doi = source.get('doi', '-')
     if doi_id and declared_doi != '-' and doi_id[0].rstrip('/').casefold() != declared_doi.casefold():
         return 'URL DOI does not match source'

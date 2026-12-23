@@ -821,6 +821,18 @@ class SourceCoverage(unittest.TestCase):
         arxiv = {**row, 'link': 'https://arxiv.org/abs/2001.00550'}
         self.assertIsNotNone(refs.check_link_body(arxiv, b'<meta name="citation_arxiv_id" content="2001.00551"><h1>Quantum theorem</h1>'))
 
+    def test_a_springer_supplement_path_is_read_up_to_mediaobjects(self):
+        supplement = ('https://media.springernature.com/original/springer-static/esm/'
+                      'art%3A10.1038%2Fs41567-019-0663-9/MediaObjects/41567_2019_663_MOESM1_ESM.pdf#page=4')
+        row = {'arxiv': '-', 'doi': '10.1038/s41567-019-0663-9'}
+        self.assertIsNone(refs.source_id_problem(supplement, row))
+        self.assertEqual(refs.source_id_problem(supplement, {**row, 'doi': '10.1038/s41567-019-0000-0'}),
+                         'URL DOI does not match source')
+        # An ordinary DOI in a path is compared whole, as before.
+        self.assertIsNone(refs.source_id_problem('https://example.org/doi/10.1038/s41567-019-0663-9', row))
+        self.assertEqual(refs.source_id_problem('https://example.org/doi/10.1038/s41567-019-0663-9/other', row),
+                         'URL DOI does not match source')
+
     def test_source_registry_urls_are_covered_deduplicated_and_blank_counted(self):
         sources = [
             {'key': 'a', 'url': 'https://example.org/topic', 'arxiv': '-', 'doi': '-'},

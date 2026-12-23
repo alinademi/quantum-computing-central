@@ -78,3 +78,7 @@ Downloaded once, logged out, on 2026-12-22 into scratch; bodies are not committe
 Reader links of this lesson (inline and reading rows) resolve to these bodies or their abstract pages: all HTTP 200; every `#page=` is inside the page count and no other anchor is used except as listed.
 
 **Disposition.** No finding. No open claim. Not run here: build, browser check of the page, full `npm test`, full registry `--links` replay (#9). Screen-reader and manual contrast: not run, see #587.
+
+## Current revision, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611 changed no finding here. The section above was written on `68a25e542b2ee9f94699f630f20fa1272588b980`; the lesson, its sim and its tests are the same at this revision. This page was opened in a real browser at 320, 390, 768 and 1280px. Review pending.

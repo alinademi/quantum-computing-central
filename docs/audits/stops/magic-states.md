@@ -74,3 +74,13 @@ Fetched logged out by the batch download job. Bodies are kept outside Git; re-fe
 | 2512.13908: abstract, pp.1-5 | https://arxiv.org/pdf/2512.13908v1 | v1 | 200 | 2026-12-22 | `642ec2da74acd1b4df2a37985378dbbff69702b8c1314b7ad4e34ea1fcd5c43b` | not established |
 | 2507.11536: PDF p.481 | https://arxiv.org/pdf/2507.11536v1 | v1 | 200 | 2026-12-22 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | not established |
 | 0904.2557: PDF p.30 | https://arxiv.org/pdf/0904.2557v1 | v1 | 200 | 2026-12-22 | `2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29` | not established |
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/magic-states.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| magic-19 | "Their errata say that at fault distance 5 the checked $H_{XY}$ operation, applied qubit by qubit, is the logical one only up to Pauli gates; they expect no change to the results" (line 58) | `c45cbc45` | Gidney, Shutty and Jones 2409.17595v1, errata, p. 11 | SOURCE-VERIFIED (preprint) |
+| magic-20 | "These are not direct simulations of $T$. The authors simulate an $S$ state in place of $T$ and double its error, an assumption they checked only in a small case" "The 2×10⁻⁹ figure is an estimate, not a direct simulation" "that its authors estimate, from simulations of a stand-in state, at about 2×10⁻⁹" (line 58, 36, 3) | `c45cbc45` | Same paper, Assumption 3.1, pp. 13 and 14; limitation on p. 17 | SOURCE-VERIFIED (preprint) |
+| magic-24 | "about 17 raw ones are used up to make one clean one in the example" (line 20) | `c45cbc45` | 17.4 raw states per output, recomputed in row 12 | PROVEN |

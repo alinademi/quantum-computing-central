@@ -60,3 +60,11 @@ Fetched logged out by the batch download job. Bodies are kept outside Git; re-fe
 | 2111.12654: abstract, pp.3-6 | https://arxiv.org/pdf/2111.12654v3 | v3 | 200 | 2026-12-22 | `26310517d606b0c43d49a74a5c446715e57f81f989220d99e9ef9041795e5a08` | not established |
 | quant-ph/0403025: abstract | https://arxiv.org/pdf/quant-ph/0403025v2 | v2 | 200 | 2026-12-22 | `10f50c4d23b916068cb5e0de5e77db100bbaf33b8355da61dfaddcd4d61f2a59` | not established |
 | 2507.11536: PDF p.477 | https://arxiv.org/pdf/2507.11536v1 | v1 | 200 | 2026-12-22 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | not established |
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/transversal-gates.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| transversal-07 | "These generate a finite group of logical gates, the [Clifford group](/learn/clifford-group/), so these gates alone are not universal. A classical computer can even simulate Clifford circuits" (line 31) | `afa7b1f5` | The Clifford group on a fixed number of qubits is finite (up to phase), so it cannot be dense; Gottesman 0904.2557v1, p. 23. Simulation is now a second, separate fact | PROVEN |

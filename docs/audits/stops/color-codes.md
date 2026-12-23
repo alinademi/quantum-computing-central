@@ -73,3 +73,12 @@ Fetched logged out by the batch download job. Bodies are kept outside Git; re-fe
 | 2408.13687: abstract | https://arxiv.org/pdf/2408.13687v1 | v1 | 200 | 2026-12-22 | `9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368` | not established |
 | 2507.11536: PDF p.466 | https://arxiv.org/pdf/2507.11536v1 | v1 | 200 | 2026-12-22 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | not established |
 | eczoo: color code, Description | https://errorcorrectionzoo.org/c/color | - | 200 | 2026-12-22 | `7e51b4b539bf769eb7b4f54df1d20b88898960651abc0e3083ee1a398f5084b7` | not established |
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/color-codes.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| color-codes-01 | "https://arxiv.org/pdf/quant-ph/0605138v3#page=2" (line 46) | `65ffb545` | Bombin and Martin-Delgado v3: the definition is on PDF page 2 | SOURCE-VERIFIED |
+| color-codes-10 | "At distance 5 it is 0.9226 and at distance 7 it is 0.9956." "$7/16$, $0.9226$ and $0.9956$ for $d=3,5,7$." (line 36, 50) | `65ffb545` | Exact loss at d = 7 is 16704235/16777216 = 0.995649993, recomputed with an own script; the lab prints 0.995650 | PROVEN |

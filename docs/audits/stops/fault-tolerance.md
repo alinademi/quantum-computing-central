@@ -94,3 +94,15 @@ Downloaded once, logged out, on 2026-12-22 into scratch; bodies are not committe
 Reader links of this lesson (inline and reading rows) resolve to these bodies or their abstract pages: all HTTP 200; every `#page=` is inside the page count and no other anchor is used except as listed.
 
 **Disposition.** FIX: four P2 (rows 20, 22, 23, 28), one P3 (row 05). The lesson is not certified until lines 50 and 54 are repaired and reviewed. Not run here: build, browser check of the page, full `npm test`, full registry `--links` replay (#9). Screen-reader and manual contrast: not run, see #587.
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/fault-tolerance.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| fault-tolerance-05 | "The team may no longer be able to repair the damage." (line 18) | `abd7384e` | Old FT2: two or three errors can, but need not, exceed what the code repairs | PROVEN |
+| fault-tolerance-20 | "When a flag rings, or a syndrome is not trivial, Chao and Reichardt measure all checks again with plain circuits. That is safe because the one allowed fault has already happened." (line 52) | `abd7384e` | Chao and Reichardt 1705.02329v1, pp. 2 and 3 | SOURCE-VERIFIED |
+| fault-tolerance-22 | "had already given a scheme with two extra qubits; Chao and Reichardt credit it in their Table I." (line 52) | `abd7384e` | Chao and Reichardt, p. 1 and Table I, p. 2. The "first" claim is removed, also from the yoder-2016-twist note in `docs/references.md` | SOURCE-VERIFIED |
+| fault-tolerance-23 | "give a flag protocol for codes of any distance that meet certain conditions, using more flags." (line 52) | `abd7384e` | Chamberland and Beverland 1708.02246v3, abstract, p. 1 | SOURCE-VERIFIED |
+| fault-tolerance-28 | "an extended rectangle (a gate together with the error correction before and after it) with at most $t$ faults behaves correctly. With local stochastic noise below a threshold, concatenating such gadgets gives any desired accuracy with polylogarithmic overhead" (line 56) | `abd7384e` | Gottesman 0904.2557v1, Sec. 5, Theorems 9 and 10, pp. 38 to 41 | SOURCE-VERIFIED |

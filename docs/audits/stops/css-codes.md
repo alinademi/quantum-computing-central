@@ -81,3 +81,13 @@ Downloaded once, logged out, on 2026-12-22 into scratch; bodies are not committe
 Reader links of this lesson (inline and reading rows) resolve to these bodies or their abstract pages: all HTTP 200; every `#page=` is inside the page count and no other anchor is used except as listed.
 
 **Disposition.** No P1 or P2. Three P3 wording points (rows 02, 11, 17). No open claim. Not run here: build, browser check of the page, full `npm test`, full registry `--links` replay (#9). Screen-reader and manual contrast: not run, see #587.
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/css-codes.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| css-codes-02 | "If C1 and C2 have dimensions k1, k2 and distances d1, d2, the code stores k = k1 + k2 − n qubits" (line 3) | `f3a647be` | Old C1 to C3 above (same definitions) | PROVEN |
+| css-codes-11 | "check or a product of checks," (line 40) | `f3a647be` | The pair Z0Z2 = (Z0Z1)(Z1Z2); old C3 | PROVEN |
+| css-codes-17 | "(they are ZZ checks or products of them)," (line 54) | `f3a647be` | 6 of the 9 pairs are checks and 3 are products (row 17 recount) | PROVEN |

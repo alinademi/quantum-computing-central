@@ -73,3 +73,11 @@ Fetched logged out by the batch download job. Bodies are kept outside Git; re-fe
 | 2409.13025: abstract | https://arxiv.org/pdf/2409.13025v2 | v2 | 200 | 2026-12-22 | `f7a68a6b4c91c52328b8a839a63b5fda64d6e0cbb6258adc82d34c37755f8fa3` | not established |
 | 2012.04108: abstract | https://arxiv.org/pdf/2012.04108v2 | v2 | 200 | 2026-12-22 | `d694a8d1d19bee723b7e75e248658a2b645aba057244a32d819cb8d6f823a215` | not established |
 | eczoo: Description | https://errorcorrectionzoo.org/c/concatenated | - | 200 | 2026-12-22 | `46d4c352729676451feb2bccebb119198a7fb282263965ba2698ce2cf9c3fc33` | not established |
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/concatenated-codes.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| concatenated-19 | "That model is a common one, but it assumes gates between qubits at any distance and free, instant classical computation." (line 68) | `badb4e1c` | Gottesman 1310.2984v3, p. 6, items 6 and 7 | SOURCE-VERIFIED |

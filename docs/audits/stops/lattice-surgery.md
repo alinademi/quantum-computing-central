@@ -77,3 +77,12 @@ Fetched logged out by the batch download job. Bodies are kept outside Git; re-fe
 | 2006.03071: abstract | https://arxiv.org/pdf/2006.03071v1 | v1 | 200 | 2026-12-22 | `30a765d6536c3d9e16fb1cd2d102c48fa9d57c2ffa4c613ab814958995b6c114` | not established |
 | 2606.06598: abstract | https://arxiv.org/pdf/2606.06598v1 | v1 | 200 | 2026-12-22 | `8da16dba1eefc23c544f3b192715ad1b7a82ca83692ed5bb7c55bbf1e45e0b24` | not established |
 | 2607.01473: abstract | https://arxiv.org/pdf/2607.01473v1 | v1 | 200 | 2026-12-22 | `e1a4a57ee5a9184778a5a478e6e7225150e448d46b434deb6e667484992dcf7f` | not established |
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/lattice-surgery.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| lattice-07 | "In this layout, four new guards across the strip each give a random answer, and only their combined answer means something. Two other new guards give an answer that is known in advance." (line 22) | `04a3d00b` | 3×7 merge: 4 new X checks (random) and 2 grown Z checks (sure), LS1 and row 09 | PROVEN |
+| lattice-14 | "This split keeps the X basis: it turns $\alpha\|+\rangle+\beta\|-\rangle$ of the merged qubit into $\alpha\|{+}{+}\rangle+\beta\|{-}{-}\rangle$ (Horsman, Eq. 9," "The split that goes with the Z merge, with the seam measured in X, turns $\alpha\|0\rangle+\beta\|1\rangle$ into $\alpha\|00\rangle+\beta\|11\rangle$ (Eq. 8)." (line 52) | `04a3d00b` | Horsman and others 1111.4022v3, Eqs. 8 and 9, p. 11 | SOURCE-VERIFIED |

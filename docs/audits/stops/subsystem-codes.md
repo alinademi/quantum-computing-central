@@ -85,3 +85,13 @@ Downloaded once, logged out, on 2026-12-22 into scratch; bodies are not committe
 Reader links of this lesson (inline and reading rows) resolve to these bodies or their abstract pages: all HTTP 200; every `#page=` is inside the page count and no other anchor is used except as listed.
 
 **Disposition.** FIX: one P1 (row 15), two P3. The lesson is not certified until line 44 is repaired and reviewed. Not run here: build, browser check of the page, full `npm test`, full registry `--links` replay (#9). Screen-reader and manual contrast: not run, see #587.
+
+## Repair results, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
+
+Ticket #611. The rows above stay as they were found. Each finding below was checked at its source and repaired in the lesson. Line numbers are `src/content/stops/subsystem-codes.mdx` at this revision. Review pending.
+
+| Row | Words now in the lesson | Commit | Proof or source | Status now |
+|---|---|---|---|---|
+| subsystem-codes-02 | "The Bacon-Shor code also encodes four gauge qubits, five qubits in all," (line 6) | `96392a38` | 9 qubits, 4 stabilizers: 9 − 4 = 5 = 1 logical + 4 gauge; old BS2 | PROVEN |
+| subsystem-codes-15 | "but for a different error-correction method (Steane's), which uses encoded ancilla blocks made of cat states." "It is a rigorous lower bound for that scheme, not an estimate of the best possible threshold." (line 44) | `96392a38` | Aliferis and Cross quant-ph/0610063v3, pp. 3 and 4, Table I: 1.94e-4 is in the Steane error-correction column (FTEC) | SOURCE-VERIFIED |
+| subsystem-codes-20 | "the same order as for the [surface code](/learn/surface-code/), which also uses about $d^2$ data qubits for distance $d$." (line 48) | `96392a38` | Old BS4: rate 1/m^2 with d = m | PROVEN |

@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "records": {
+    "no-cloning-distinct-rays": {
+      "title": "No cloning of non-orthogonal states",
+      "lessons": [
+        "no-cloning"
+      ]
+    },
+    "no-cloning-universal": {
+      "title": "No universal cloning machine",
+      "lessons": [
+        "no-cloning"
+      ]
+    },
+    "bell-hensen-2015-chsh": {
+      "title": "Loophole-free Bell test with electron spins (Hensen 2015)",
+      "lessons": [
+        "bell-test"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Two nitrogen-vacancy electron spins in diamond, 1.3 km apart (Delft)",
+        "method": "Event-ready Bell test: a photon measurement at a third station heralds each trial; fast random number generators pick the bases",
+        "reported": "2015-08-24",
+        "values": [
+          {
+            "what": "CHSH value S",
+            "value": "2.42",
+            "uncertainty": "± 0.20",
+            "unit": "pure number",
+            "per": "245 event-ready trials, 220 hours"
+          },
+          {
+            "what": "p-value against local realism, complete analysis",
+            "value": "at most 0.039",
+            "uncertainty": "none stated",
+            "unit": "probability",
+            "per": "the whole run of 245 trials"
+          },
+          {
+            "what": "p-value, conventional analysis",
+            "value": "0.019",
+            "uncertainty": "none stated",
+            "unit": "probability",
+            "per": "the whole run of 245 trials"
+          }
+        ],
+        "data": {
+          "access": "none-linked",
+          "note": "No data link in the version read."
+        }
+      }
+    },
+    "np-in-bqp": {
+      "title": "Is NP inside BQP?",
+      "lessons": [
+        "bqp-vs-np"
+      ]
+    },
+    "low-rank-unrestricted-normalized-sampling": {
+      "title": "Low-rank sampling for any input vector (false)",
+      "lessons": [
+        "dequantization"
+      ]
+    },
+    "low-rank-column-space-normalized-sampling": {
+      "title": "Low-rank sampling for inputs in the column space",
+      "lessons": [
+        "dequantization"
+      ]
+    },
+    "no-signaling-local-channel": {
+      "title": "No-communication theorem",
+      "lessons": [
+        "no-signaling",
+        "no-go-theorems"
+      ]
+    },
+    "teleportation-one-ebit-two-bits": {
+      "title": "Quantum teleportation",
+      "lessons": [
+        "teleportation"
+      ]
+    },
+    "superdense-coding-capacity": {
+      "title": "Superdense coding and its limit",
+      "lessons": [
+        "superdense"
+      ]
+    },
+    "holevo-bound": {
+      "title": "Holevo bound",
+      "lessons": [
+        "holevo-bound"
+      ]
+    },
+    "quantum-data-processing": {
+      "title": "Data processing inequality for relative entropy",
+      "lessons": [
+        "data-processing"
+      ]
+    },
+    "strong-subadditivity": {
+      "title": "Strong subadditivity of entropy",
+      "lessons": [
+        "strong-subadditivity"
+      ]
+    },
+    "chsh-tsirelson-bound": {
+      "title": "CHSH: the Tsirelson bound 2√2",
+      "lessons": [
+        "tsirelson"
+      ]
+    },
+    "search-query-lower-bound": {
+      "title": "Unstructured search needs order √N queries (BBBV)",
+      "lessons": [
+        "bbbv"
+      ]
+    },
+    "grover-optimal-fixed-queries": {
+      "title": "Grover search is optimal (Zalka)",
+      "lessons": [
+        "bbbv"
+      ]
+    },
+    "deutsch-jozsa-query-separation": {
+      "title": "Deutsch-Jozsa algorithm",
+      "lessons": [
+        "deutsch-jozsa"
+      ]
+    },
+    "bernstein-vazirani-queries": {
+      "title": "Bernstein-Vazirani algorithm",
+      "lessons": [
+        "bernstein-vazirani"
+      ]
+    },
+    "simon-query-separation": {
+      "title": "Simon's problem",
+      "lessons": [
+        "simon"
+      ]
+    },
+    "knill-laflamme-condition": {
+      "title": "Knill-Laflamme error correction condition",
+      "lessons": [
+        "error-discretization"
+      ]
+    },
+    "eastin-knill": {
+      "title": "Eastin-Knill theorem",
+      "lessons": [
+        "transversal-gates"
+      ]
+    },
+    "gottesman-knill-simulation": {
+      "title": "Gottesman-Knill theorem",
+      "lessons": [
+        "gottesman-knill"
+      ]
+    },
+    "solovay-kitaev-length": {
+      "title": "Solovay-Kitaev theorem",
+      "lessons": [
+        "solovay-kitaev"
+      ]
+    },
+    "naimark-dilation": {
+      "title": "Naimark's theorem for measurements",
+      "lessons": [
+        "povm"
+      ]
+    },
+    "choi-kraus-characterization": {
+      "title": "Kraus and Choi form of quantum channels",
+      "lessons": [
+        "channels"
+      ]
+    },
+    "entropic-uncertainty-quantum-memory": {
+      "title": "Entropic uncertainty with quantum memory (Berta)",
+      "lessons": [
+        "entropic-uncertainty"
+      ]
+    },
+    "helstrom-bound": {
+      "title": "Holevo-Helstrom bound",
+      "lessons": [
+        "state-discrimination"
+      ]
+    },
+    "bell-shalm-2015-pvalue": {
+      "title": "Loophole-free Bell test with photons (Shalm 2015)",
+      "lessons": [
+        "bell-test"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Polarization-entangled photon pairs and superconducting nanowire single-photon detectors",
+        "method": "Hypothesis test on the recorded trials; five pulses combined into one trial for the quoted value",
+        "reported": "2016-09-06",
+        "values": [
+          {
+            "what": "p-value",
+            "value": "5.9 × 10⁻⁹",
+            "uncertainty": "none stated",
+            "unit": "probability",
+            "per": "177,358,351 trials of five pulses"
+          },
+          {
+            "what": "p-value adjusted for predictable settings",
+            "value": "2.3 × 10⁻⁷",
+            "uncertainty": "none stated",
+            "unit": "probability",
+            "per": "177,358,351 trials of five pulses"
+          }
+        ],
+        "data": {
+          "access": "announced",
+          "note": "The paper says raw data will be made available online. No link in the version read."
+        }
+      }
+    },
+    "rcs-sycamore-2019-xeb": {
+      "title": "Random circuit sampling score (Sycamore 2019)",
+      "lessons": [
+        "advantage",
+        "rcs"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Google Sycamore processor, superconducting transmon qubits",
+        "method": "Linear cross-entropy benchmarking on ten elided 53-qubit, 20-cycle circuits",
+        "reported": "2019-12-28",
+        "values": [
+          {
+            "what": "Linear cross-entropy fidelity",
+            "value": "(2.24 ± 0.21) × 10⁻³",
+            "uncertainty": "0.10 × 10⁻³ systematic and 0.18 × 10⁻³ statistical, added in quadrature",
+            "unit": "pure number",
+            "per": "mean of ten circuits"
+          }
+        ],
+        "derived": [
+          {
+            "what": "Total uncertainty from the systematic and statistical parts (in units of 10⁻³)",
+            "rule": "root-sum-square",
+            "inputs": [
+              0.1,
+              0.18
+            ],
+            "printed": 0.21,
+            "digits": 2
+          }
+        ],
+        "data": {
+          "access": "open",
+          "note": "Data of the paper on Dryad.",
+          "url": "https://doi.org/10.5061/dryad.k6t1rj8",
+          "license": "CC0 1.0"
+        }
+      }
+    },
+    "rcs-sycamore-2019-classical-estimate": {
+      "title": "The 10,000 year classical estimate (2019)",
+      "lessons": [
+        "advantage",
+        "rcs"
+      ],
+      "experiment": {
+        "kind": "estimate",
+        "device": "Not run on the hard task: a model of the qsimh simulator on one million CPU cores",
+        "method": "Extrapolation from timed simulation paths on one CPU core",
+        "reported": "2019-12-28",
+        "values": [
+          {
+            "what": "Estimated run time",
+            "value": "10,000",
+            "uncertainty": "none stated",
+            "unit": "years",
+            "per": "one million samples at 0.2% fidelity, on one million CPU cores"
+          }
+        ],
+        "data": {
+          "access": "not-checked",
+          "note": "The paper's data set is on Dryad. Whether it holds these timing runs was not checked.",
+          "url": "https://doi.org/10.5061/dryad.k6t1rj8",
+          "license": "CC0 1.0"
+        }
+      }
+    },
+    "rcs-pan-2022-classical-sampling": {
+      "title": "Classical sampling of the Sycamore circuit (Pan, Chen, Zhang 2022)",
+      "lessons": [
+        "advantage",
+        "rcs"
+      ],
+      "experiment": {
+        "kind": "simulation",
+        "device": "A cluster with 512 NVIDIA V100 GPUs",
+        "method": "Tensor network contraction, then sampling from the approximate state",
+        "reported": "2022-08-28",
+        "values": [
+          {
+            "what": "Estimated fidelity",
+            "value": "about 0.0037",
+            "uncertainty": "none stated",
+            "unit": "pure number",
+            "per": "the whole set of samples"
+          },
+          {
+            "what": "Uncorrelated samples",
+            "value": "1,048,576 (2²⁰)",
+            "uncertainty": "none stated",
+            "unit": "bitstrings",
+            "per": "one run"
+          },
+          {
+            "what": "Run time",
+            "value": "about 15",
+            "uncertainty": "none stated",
+            "unit": "hours",
+            "per": "one run on 512 GPUs"
+          }
+        ],
+        "derived": [
+          {
+            "what": "Fidelity estimate 2⁻⁸ × 0.9565 from the paper",
+            "rule": "product",
+            "inputs": [
+              0.00390625,
+              0.9565
+            ],
+            "printed": 0.0037,
+            "digits": 4
+          }
+        ],
+        "data": {
+          "access": "open",
+          "note": "Code and samples in the authors' repository.",
+          "url": "https://github.com/Fanerst/solve_sycamore",
+          "license": "MIT"
+        }
+      }
+    },
+    "surface-code-willow-2024-below-threshold": {
+      "title": "Surface code memory below threshold (Google Quantum AI, 2024)",
+      "lessons": [
+        "physical-vs-logical",
+        "threshold"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Superconducting transmon processor; distance-7 surface code on 101 qubits",
+        "method": "Memory experiment, neural network decoder run offline, logical error fitted over up to 250 cycles",
+        "reported": "2024-08-24",
+        "values": [
+          {
+            "what": "Logical error per cycle, distance 3",
+            "value": "6.50 × 10⁻³",
+            "uncertainty": "± 0.06 × 10⁻³",
+            "unit": "probability",
+            "per": "error correction cycle"
+          },
+          {
+            "what": "Logical error per cycle, distance 5",
+            "value": "3.03 × 10⁻³",
+            "uncertainty": "± 0.03 × 10⁻³",
+            "unit": "probability",
+            "per": "error correction cycle"
+          },
+          {
+            "what": "Logical error per cycle, distance 7",
+            "value": "1.43 × 10⁻³",
+            "uncertainty": "± 0.03 × 10⁻³",
+            "unit": "probability",
+            "per": "error correction cycle"
+          },
+          {
+            "what": "Error suppression factor Λ",
+            "value": "2.14",
+            "uncertainty": "± 0.02",
+            "unit": "pure number",
+            "per": "increase of the code distance by two"
+          }
+        ],
+        "derived": [
+          {
+            "what": "Λ from a weighted straight-line fit of the logarithm of the three errors against (d+1)/2",
+            "rule": "lambda-fit",
+            "inputs": [
+              [
+                3,
+                6.5,
+                0.06
+              ],
+              [
+                5,
+                3.03,
+                0.03
+              ],
+              [
+                7,
+                1.43,
+                0.03
+              ]
+            ],
+            "printed": 2.14,
+            "digits": 2
+          },
+          {
+            "what": "Λ from only the distance 3 and distance 7 errors, without weights. It differs from the paper because of the weighting",
+            "rule": "two-point-lambda",
+            "inputs": [
+              6.5,
+              1.43
+            ],
+            "printed": 2.13,
+            "digits": 2
+          }
+        ],
+        "data": {
+          "access": "open",
+          "note": "Data of the experiment on Zenodo.",
+          "url": "https://doi.org/10.5281/zenodo.13273331",
+          "license": "CC BY 4.0"
+        }
+      }
+    },
+    "hardware-willow-2024-t1": {
+      "title": "Willow qubit lifetime T1 (company specification)",
+      "lessons": [
+        "t1-t2"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Google Willow chips: one for error correction, one for random circuit sampling",
+        "method": "Company specification sheet. The sheet does not describe the measurement.",
+        "reported": "2024-12-09",
+        "values": [
+          {
+            "what": "Mean T1, error correction chip",
+            "value": "68",
+            "uncertainty": "± 13 µs (meaning not stated)",
+            "unit": "µs",
+            "per": "qubit, mean over the chip"
+          },
+          {
+            "what": "Mean T1, random circuit sampling chip",
+            "value": "98",
+            "uncertainty": "± 32 µs (meaning not stated)",
+            "unit": "µs",
+            "per": "qubit, mean over the chip"
+          }
+        ],
+        "data": {
+          "access": "none-linked",
+          "note": "The sheet links no data."
+        }
+      }
+    },
+    "gbs-jiuzhang-2020": {
+      "title": "Gaussian boson sampling (Jiuzhang, 2020)",
+      "lessons": [
+        "boson-sampling"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Photonic set-up: squeezed light in a 100-mode interferometer with threshold detectors",
+        "method": "Sampling of detector click patterns, tested against chosen wrong models",
+        "reported": "2020",
+        "values": [
+          {
+            "what": "Squeezed input states",
+            "value": "50",
+            "uncertainty": "none stated",
+            "unit": "states",
+            "per": "set-up"
+          },
+          {
+            "what": "Largest number of detector clicks",
+            "value": "76",
+            "uncertainty": "none stated",
+            "unit": "clicks",
+            "per": "one sample"
+          }
+        ],
+        "data": {
+          "access": "in-paper",
+          "note": "The paper says all data are in the manuscript or supplement; more on request.",
+          "url": "http://staff.ustc.edu.cn/~cylu/lightquantadvantage.pdf"
+        }
+      }
+    },
+    "gbs-jiuzhang4-2025": {
+      "title": "Gaussian boson sampling (Jiuzhang 4.0, 2025)",
+      "lessons": [
+        "boson-sampling"
+      ],
+      "experiment": {
+        "kind": "measured",
+        "device": "Programmable photonic processor with time-multiplexed modes and superconducting nanowire detectors",
+        "method": "Sampling of photon detection events",
+        "reported": "2025-08-24",
+        "values": [
+          {
+            "what": "Squeezed input states",
+            "value": "1,024",
+            "uncertainty": "none stated",
+            "unit": "states",
+            "per": "set-up"
+          },
+          {
+            "what": "Modes",
+            "value": "8,176",
+            "uncertainty": "none stated",
+            "unit": "modes",
+            "per": "set-up"
+          },
+          {
+            "what": "Largest number of photon detection events",
+            "value": "3,050",
+            "uncertainty": "none stated",
+            "unit": "detection events",
+            "per": "one sample"
+          }
+        ],
+        "data": {
+          "access": "linked",
+          "note": "The paper links raw data. The link answers; its contents and licence were not checked.",
+          "url": "https://quantum.ustc.edu.cn/web/node/1227"
+        }
+      }
+    },
+    "resource-gidney-2025-rsa2048": {
+      "title": "Resources to factor RSA-2048 (Gidney 2025)",
+      "lessons": [
+        "physical-vs-logical"
+      ],
+      "experiment": {
+        "kind": "estimate",
+        "device": "Assumed machine, not built: square grid, 0.1% gate error, 1 µs code cycle, 10 µs reaction time",
+        "method": "Resource estimate from a circuit construction and error model",
+        "reported": "2025-05-21",
+        "values": [
+          {
+            "what": "Physical qubits",
+            "value": "less than 1,000,000",
+            "uncertainty": "none stated",
+            "unit": "noisy qubits",
+            "per": "whole machine"
+          },
+          {
+            "what": "Run time",
+            "value": "less than 1",
+            "uncertainty": "none stated",
+            "unit": "week",
+            "per": "one factorisation of a 2048-bit integer"
+          }
+        ],
+        "derived": [
+          {
+            "what": "Days per factorisation: 12.07 hours per shot × 9.2 shots / 24, divided by the 93.3% chance of no logical error. The paper prints 9.1 inside this formula; 9.2, given in the sentence before, yields its printed 4.63 and 4.96",
+            "rule": "gidney-days",
+            "inputs": [
+              12.07,
+              9.2,
+              0.933
+            ],
+            "printed": 4.96,
+            "digits": 2
+          }
+        ],
+        "data": {
+          "access": "open",
+          "note": "Code and assets on Zenodo.",
+          "url": "https://doi.org/10.5281/zenodo.15347487",
+          "license": "CC BY 4.0"
+        }
+      }
+    },
+    "surface-code-fowler-2012-threshold": {
+      "title": "Surface code threshold near 0.57% (Fowler 2012)",
+      "lessons": [
+        "threshold"
+      ],
+      "experiment": {
+        "kind": "simulation",
+        "device": "Classical simulation",
+        "method": "Simulated surface code with minimum weight perfect matching decoding",
+        "reported": "2012",
+        "values": [
+          {
+            "what": "Threshold error rate",
+            "value": "0.57%",
+            "uncertainty": "none stated",
+            "unit": "probability",
+            "per": "step of the modelled error correction circuit"
+          }
+        ],
+        "data": {
+          "access": "none-linked",
+          "note": "No data link in the version read."
+        }
+      }
+    },
+    "logical-t-gate-perlin-2026": {
+      "title": "Logical T gate error on a trapped-ion processor (Perlin 2026)",
+      "lessons": [
+        "ft-algorithm-demos"
+      ],
+      "experiment": {
+        "kind": "model",
+        "device": "Quantinuum H2 trapped-ion processor (H2-1), seven-qubit Steane code",
+        "method": "Ramsey sequences with up to 16 T gates, fitted with a one-parameter dephasing model",
+        "reported": "2026-11-19",
+        "values": [
+          {
+            "what": "Logical T gate infidelity from the model fit",
+            "value": "2.7 × 10⁻³",
+            "uncertainty": "(4) in the last digit",
+            "unit": "probability",
+            "per": "logical T gate"
+          },
+          {
+            "what": "Ramsey fidelity with 16 T gates",
+            "value": "0.960",
+            "uncertainty": "(6) in the last digit",
+            "unit": "pure number",
+            "per": "sequence of 16 T gates"
+          }
+        ],
+        "derived": [
+          {
+            "what": "A second estimate from the paper, 1 − F^(1/16) with F = 0.960. It gives 2.55 × 10⁻³; the paper prints 2.6(4) × 10⁻³",
+            "rule": "gate-infidelity",
+            "inputs": [
+              0.96,
+              16
+            ],
+            "printed": 0.0026,
+            "digits": 4
+          }
+        ],
+        "data": {
+          "access": "restricted",
+          "note": "Most data are in Section H of the paper; more from the authors on reasonable request."
+        }
+      }
+    }
+  }
+}

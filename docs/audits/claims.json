@@ -803,6 +803,206 @@
           }
         }
       ]
+    },
+    {
+      "id": "knill-laflamme-condition",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A code with projector P can be recovered exactly from a noise channel with Kraus operators Eⱼ if and only if P Eⱼ† Eₖ P = cⱼₖ P for all j and k.",
+      "assumptions": [
+        "Finite dimension. Exact recovery by some quantum channel. It does not say how to build the recovery efficiently, and it is not a statement about approximate codes."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/error-discretization.mdx",
+        "start": 56,
+        "end": 62,
+        "sha256": "5b6977bb60e69e50df552ad6e8831444396e875cc841e2d6d961af7186655040"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/error-discretization.md",
+          "start": 9,
+          "end": 9,
+          "sha256": "7557d686bb278ee6c0a8e2b9474a8c60bd15bb16f195876ffbe8013589ab5cd0"
+        }
+      ],
+      "sources": [
+        {
+          "key": "knill-1997-qec",
+          "version": "arXiv:quant-ph/9604034v1 (26 Apr 1996)",
+          "url": "https://arxiv.org/pdf/quant-ph/9604034v1#page=13",
+          "locator": "PDF p. 13, Theorem 3.2",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 419,
+            "end": 419,
+            "sha256": "3be4198e4f38ea84fa47a6585f1f3fada3096adef0f1531b9623d0bb3cd96237"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eastin-knill",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "If a code of dimension at least 2 detects every error on any one of its subsystems, then the logical gates given by transversal unitaries form only a finite set up to global phase, so they cannot approximate every logical gate.",
+      "assumptions": [
+        "Finitely many finite-dimensional subsystems. Transversal means a product of unitaries, one per subsystem (for several blocks, one per matching set). Exact error detection. Measurements, extra states and changes of code are not covered."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/transversal-gates.mdx",
+        "start": 47,
+        "end": 47,
+        "sha256": "1fee30ed9f6bf52ce29d2f5cbb4d75e5443cbbfdba664c27dd2c25986d8dbb15"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/transversal-gates.md",
+          "start": 6,
+          "end": 6,
+          "sha256": "2edb4f2329ae694da56217d7f2c91c07ea545e39c1609d3ea89e6aea9ae0aed0"
+        }
+      ],
+      "sources": [
+        {
+          "key": "eastin-2009-transversal",
+          "version": "arXiv:0811.4262v2",
+          "url": "https://arxiv.org/pdf/0811.4262v2#page=2",
+          "locator": "PDF pp. 2-3, Theorem 1 and Corollary 1",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "7b08440c2cbda17452eb4eac8b6e786379b498eec3de361331a04aaff71e3ef6",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 283,
+            "end": 283,
+            "sha256": "810feadb59e51f349f2edf6c3d0677427844725050122b903a6e6a156947d7fe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gottesman-knill-simulation",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A circuit that starts in a stabilizer state and uses Clifford gates, Pauli measurements and polynomial-time classical feed-forward can be sampled by a classical computer in time polynomial in the number of qubits and the circuit length.",
+      "assumptions": [
+        "Ideal stabilizer operations. It gives samples of the outcomes, not every amplitude. It says nothing about circuits with other gates, such as T."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/gottesman-knill.mdx",
+        "start": 24,
+        "end": 24,
+        "sha256": "d5d3966312291fe390432e01e36bffaa651986c87e9894c73f4aa15699c0ab35"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-07.md",
+          "start": 303,
+          "end": 303,
+          "sha256": "7bce9aafd4a30b82a477abfba758b09a03ae1a96c148bef5746809677e6e6819"
+        },
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-07.md",
+          "start": 316,
+          "end": 316,
+          "sha256": "9bfdc92b2d08a3493d2dc98ef74451cd3d4556cf7609f9cd4aa778a70d8f3d88"
+        }
+      ],
+      "sources": [
+        {
+          "key": "gottesman-1998-heisenberg",
+          "version": "arXiv:quant-ph/9807006v1 (1 Jul 1998)",
+          "url": "https://arxiv.org/pdf/quant-ph/9807006v1#page=19",
+          "locator": "PDF p. 19, Theorem 1 (Knill's theorem)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "4c5f0b3c818cb85f8dd0290e697d96370981720a6283ee4fd7db002b7e3baad8",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 845,
+            "end": 845,
+            "sha256": "f68fdf164552321018d2ad4879ed2a58b24a0e56d693994b041056bdd6164ece"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solovay-kitaev-length",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For a fixed dimension d ≥ 2 and a finite gate alphabet in SU(d) that is closed under inverses and generates a dense subgroup, every gate has a word within error ε of length O(log^c(1/ε)) with c = ln 5 / ln(3/2) ≈ 3.97. Some gates need length at least of order log(1/ε).",
+      "assumptions": [
+        "Operator norm error. It bounds word length, not the bit cost of finding the word with arbitrary real entries. The exponent 3.97 is not the best known one."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/solovay-kitaev.mdx",
+        "start": 32,
+        "end": 32,
+        "sha256": "dcaee0f47b454d40724da6d6933856cce150d2308c7903278a396a4b62d6a85d"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-07.md",
+          "start": 456,
+          "end": 468,
+          "sha256": "47fbcc475702c47ae1b4e6865fd0e5795a8badf61f64e062a484fe919eb1f1f7"
+        }
+      ],
+      "sources": [
+        {
+          "key": "dawson-2005-solovay",
+          "version": "arXiv:quant-ph/0505030v2 (23 Aug 2005)",
+          "url": "https://arxiv.org/pdf/quant-ph/0505030v2#page=4",
+          "locator": "PDF p. 4, Theorem 1",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "4cd7033be2dd4265b228ff0a834d07715558b398b8fa16d8365392638fd4ea7e",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 264,
+            "end": 264,
+            "sha256": "2ca428f242a405fa81dad08c06bbc3e5e69c6193b306da3d2ff1e1cb07a4aadb"
+          }
+        }
+      ]
     }
   ]
 }

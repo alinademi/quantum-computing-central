@@ -16,7 +16,8 @@ Base: `1fa29eaec151e254034fdc7a4b3b71549538e355`. Date: 2026-12-23.
   versioned URL fetched again with the same bytes. The place was found by searching the
   text and reading around it. No copy is kept in Git.
 - Experiments: values were read in the source body. No experiment or simulation was
-  repeated. Derived numbers are worked again in `src/components/site/evidence.test.ts`.
+  repeated. Derived numbers are worked again by `rules` in `src/lib/evidence.ts`; the page shows the result
+  beside the printed number and `src/components/site/evidence.test.ts` checks it.
 - Not included: results with no ledger entry (for example the Micius satellite), and
   claims whose ledger gives only a verdict.
 
@@ -53,7 +54,7 @@ Evidence paths are under `docs/`, at the revision pinned in the record.
 | entropic-uncertainty-quantum-memory | PROVEN | audits/stops/entropic-uncertainty.md:10-11 | berta-2010-memory (sha256 76dd2e058a) | Read the relative entropy proof; it uses data processing. Source p. 6 states Theorem 1. |
 | helstrom-bound | PROVEN | adversarial-science-audit-2026-11-30.md:69 | watrous-tqi (sha256 c8f3011658) | Read the spectral projector argument. Source p. 136 states Theorem 3.4. |
 | bell-shalm-2015-pvalue | SOURCE-VERIFIED | audits/batch-03.md:587 | shalm-2015-bell (sha256 e4f16a8d1e) | p-values, 177,358,351 trials (Table I, p. 8). The paper says raw data will be made available; no link in this version. |
-| gbs-jiuzhang-2020 | SOURCE-VERIFIED | audits/batch-12.md:275 | zhong-2020-jiuzhang (sha256 08b8ee00b3) | 50 inputs, 100 modes, up to 76 clicks. The paper says all data are in the manuscript or supplement. The supplement link answered 200; not opened. |
+| gbs-jiuzhang-2020 | SOURCE-VERIFIED | audits/batch-12.md:275 | zhong-2020-jiuzhang (sha256 08b8ee00b3) | 50 inputs, 100 modes, up to 76 clicks. The paper says all data are in the manuscript or supplement. The supplement link answered 200; not opened. The same site did not open over https on 2026-12-23, so the link stays http. |
 | gbs-jiuzhang4-2025 | SOURCE-VERIFIED | audits/batch-12.md:263 | liu-2026-jiuzhang (sha256 525f4d50af) | 1,024 states, 8,176 modes, 3,050 detection events. The data link in reference 42 answered 200; contents and licence not checked. |
 | rcs-sycamore-2019-xeb | SOURCE-VERIFIED | audits/batch-12.md:197 | arute-2019-supplementary (sha256 c9872c1e05) | 2.24 ± 0.21, and 0.10 systematic, 0.18 statistical (p. 41); quadrature gives 0.206. The pinned ledger row gives the 0.18 and 0.10 parts. Dryad licence read from the Dryad API. |
 | rcs-sycamore-2019-classical-estimate | SOURCE-VERIFIED | audits/stops/advantage.md:35 | arute-2019-supplementary (sha256 c9872c1e05) | Table XI (p. 57): m = 20, 10,000 years, 0.2% fidelity. |

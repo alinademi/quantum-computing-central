@@ -1,20 +1,26 @@
 ---
-// Small tools: four views of a state (#376).
+// Two small tools: four views of a state (#376) and gate golf (#381).
 import Layout from '../layouts/Layout.astro';
 import Lab from '../components/stop/Lab.astro';
 import StateViews from '../components/tools/StateViews.astro';
+import GateGolf from '../components/tools/GateGolf.astro';
 ---
-<Layout title="Tools" description="A small quantum tool: see one qubit state as words, ket, density matrix and circuit.">
+<Layout title="Tools" description="Two small quantum tools: see one qubit state as words, ket, density matrix and circuit, and play gate golf to reach a target state with the fewest gates.">
   <div class="wrap">
     <header class="page-head">
       <p class="label">Try it</p>
       <h1>Tools</h1>
-      <p class="answer">See one state four ways.</p>
-      <ul><li><a href="#state-views">Four views of a state</a></li></ul>
+      <p class="answer">See one state four ways. Then reach a target state with as few gates as you can.</p>
+      <ul><li><a href="#state-views">Four views of a state</a></li><li><a href="#gate-golf">Gate golf</a></li></ul>
     </header>
     <div id="state-views">
       <Lab title="Four views of a state" intro="Add up to 4 gates to a qubit that starts at |0⟩. The words, ket, matrix and circuit all show the same state." model="Exact simulation">
         <StateViews />
+      </Lab>
+    </div>
+    <div id="gate-golf">
+      <Lab title="Gate golf" intro="Pick a target state. Add gates until your state matches it, with as few gates as you can." model="Exact simulation">
+        <GateGolf />
       </Lab>
     </div>
   </div>

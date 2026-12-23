@@ -1,0 +1,99 @@
+---
+// Gate golf (#381). Rules, targets and checks come from gate-golf.ts; this file only shows them.
+import { challenges, maxMoves, legalMoves, feedback, stateText } from '../../lib/gate-golf.ts';
+import { ketText, circuitSvg } from '../../lib/state-views.ts';
+const first = challenges[0];
+const groups = [
+  ...[0, 1].map(q => ({ wire: q, title: `Gates on wire q${q}`, moves: legalMoves(2).filter(m => m.length === 2 && m.endsWith(String(q))).map(m => ({ move: m, text: m[0] })) })),
+  { wire: 1, title: 'Gates on both wires', moves: [0, 1].map(q => ({ move: `CNOT${q}${1 - q}`, text: `CNOT: control q${q}, target q${1 - q}` })) },
+];
+---
+<qce-gate-golf class="tool">
+  <p>Gate set: H, X, Z, S and T on each wire, and CNOT between two wires. Each gate counts as 1. Every wire starts at |0⟩. At most {maxMoves} gates fit in a circuit.</p>
+  <p>Goal: make the target state. A difference of a global phase still counts. The goal is this state from the start state, not one whole gate. With two wires, |01⟩ means q0 is 0 and q1 is 1.</p>
+  <div class="field">
+    <label for="golf-challenge">Challenge</label>
+    <select id="golf-challenge" disabled>
+      {challenges.map((c, i) => <option value={c.id}>{`${i + 1}. ${c.wires === 1 ? 'One wire' : 'Two wires'}`}</option>)}
+    </select>
+  </div>
+  <dl>
+    <div><dt>Target state</dt><dd><code data-target>{ketText(first.target)}</code></dd></div>
+    <div><dt>Your state</dt><dd><code data-state>{stateText(first.wires, [])}</code></dd></div>
+  </dl>
+  {groups.map((g, i) => (
+    <div class="tool-controls" role="group" aria-labelledby={`golf-group-${i}`} data-wire={g.wire} hidden={g.wire >= first.wires}>
+      <span id={`golf-group-${i}`} class="label">{g.title}</span>
+      {g.moves.map(m => <button type="button" class="btn btn-sm btn-line" data-do={m.move} disabled>{m.text}</button>)}
+    </div>
+  ))}
+  <div class="tool-controls">
+    <button type="button" class="btn btn-sm btn-line" data-do="undo" disabled>Undo</button>
+    <button type="button" class="btn btn-sm btn-line" data-do="reset" disabled>Reset</button>
+  </div>
+  <p class="tool-readout" role="status" aria-live="polite" data-status>{feedback(first, [])}</p>
+  <noscript><p>Turn on JavaScript to play. The first challenge is shown above.</p></noscript>
+  <div class="circuit-box" data-circuit tabindex="0" role="region" aria-label="Your circuit, scroll sideways if it is long" set:html={circuitSvg([], first.wires)} />
+  <p class="note">Numbers with a decimal point are rounded to 3 places. Every fewest number shown here was proved by checking every shorter circuit.</p>
+
+  <h3>What this does not show</h3>
+  <ul class="note limits">
+    <li>The fewest number holds for this gate set and this count only.</li>
+    <li>Nothing about real devices. They can have other native gates, limited connections and errors, so a shorter circuit here may not be better there.</li>
+    <li>An ideal calculation, not a quantum device.</li>
+  </ul>
+</qce-gate-golf>
+
+<script>
+  import { challenges, step, feedback, stateText } from '../../lib/gate-golf.ts';
+  import { ketText, circuitSvg } from '../../lib/state-views.ts';
+
+  class GateGolf extends HTMLElement {
+    connectedCallback() {
+      const $ = (s: string) => this.querySelector<HTMLElement>(s)!;
+      const select = this.querySelector('select')!;
+      const groups = [...this.querySelectorAll<HTMLElement>('[data-wire]')];
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-do]')];
+      let challenge = challenges[0], moves: string[] = [];
+      const draw = () => {
+        $('[data-state]').textContent = stateText(challenge.wires, moves);
+        $('[data-circuit]').innerHTML = circuitSvg(moves, challenge.wires); // markup from checked moves only
+        $('[data-status]').textContent = feedback(challenge, moves);
+      };
+      const choose = () => {
+        challenge = challenges.find(c => c.id === select.value)!;
+        moves = [];
+        groups.forEach(g => { g.hidden = Number(g.dataset.wire) >= challenge.wires; });
+        $('[data-target]').textContent = ketText(challenge.target);
+        draw();
+      };
+      buttons.forEach(button => {
+        button.disabled = false;
+        button.onclick = () => {
+          const next = step(challenge, moves, button.dataset.do!);
+          if (next.error) { $('[data-status]').textContent = next.error; return; }
+          moves = next.moves;
+          draw();
+          $('[data-circuit]').scrollLeft = $('[data-circuit]').scrollWidth;
+        };
+      });
+      select.disabled = false;
+      select.onchange = choose;
+      choose(); // the browser may restore an earlier choice
+    }
+  }
+  if (!customElements.get('qce-gate-golf')) customElements.define('qce-gate-golf', GateGolf);
+</script>
+
+<style>
+  .field { display: grid; gap: var(--s1) }
+  select { width: 100%; max-width: 20rem; min-width: 0; min-height: 2.75rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-2); border-radius: var(--r); padding: var(--s2) }
+  [hidden] { display: none !important }
+  dl { display: grid; gap: var(--s2) }
+  dl div { display: grid; gap: var(--s1); min-width: 0; border-bottom: 1px dotted var(--rule); padding-bottom: var(--s2) }
+  dt { color: var(--ink-2) }
+  h3 { font-size: 1.125rem }
+  .btn { padding-block: .25em }
+  .note { font-size: .875rem; color: var(--ink-2) }
+  .limits { list-style: disc; padding-left: 1.2rem; max-width: var(--read) }
+</style>

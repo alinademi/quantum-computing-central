@@ -1,7 +1,8 @@
-// Acceptance tests for the tools on /tools/ (#376). See docs/audits/tools-376-381.md.
+// Acceptance tests for the two tools on /tools/ (#376, #381). See docs/audits/tools-376-381.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { viewGates, maxViewGates, views, step as viewStep, circuitSvg, circuitLabel } from './state-views.ts';
+import { challenges, maxMoves, legalMoves, step, reached, feedback, stateText, parseMove } from './gate-golf.ts';
 
 // ---- An independent exact calculation. It shares no code with the simulator or the page.
 // A number is a + b w + c i + d w^3 with integers a to d and w = e^(i pi/4), so w^4 = -1. A state is such numbers over sqrt(2)^k.
@@ -203,4 +204,105 @@ test('The circuit view draws every gate in order and says it in words', () => {
   const svg = circuitSvg(['H0', 'T0'], 1);
   assert.deepEqual([...svg.matchAll(/<text class="gate"[^>]*>([^<]*)</g)].map(m => m[1]), ['H', 'T']);
   assert.match(svg, /aria-label="Circuit: start at 0, then H, then T\."/);
+});
+
+// ---- Gate golf (#381)
+// The targets again, written here as exact numbers: z(a, b, c, d) as above, then the power of sqrt(2) below.
+const targets: Record<string, Exact> = {
+  one: exactState([z(), z(1)], 0),
+  minus: exactState([z(1), z(-1)], 1),
+  'minus-i': exactState([z(1), z(0, 0, -1)], 1),
+  eighth: exactState([z(1, 1), z(1, -1)], 2), // H T H |0> = ((1+w)|0> + (1-w)|1>)/2
+  bell: exactState([z(1), z(), z(), z(1)], 1),
+  singlet: exactState([z(), z(1), z(-1), z()], 1),
+};
+const gatesFor = (wires: number) => wires === 1 ? ['H0', 'X0', 'Z0', 'S0', 'T0']
+  : ['H0', 'X0', 'Z0', 'S0', 'T0', 'H1', 'X1', 'Z1', 'S1', 'T1', 'CNOT01', 'CNOT10'];
+
+test('The six challenges use at most two wires and the named finite gate set', () => {
+  assert.deepEqual(challenges.map(c => c.id).sort(), Object.keys(targets).sort());
+  for (const c of challenges) {
+    assert.ok(c.wires === 1 || c.wires === 2, c.id);
+    assert.deepEqual(legalMoves(c.wires), gatesFor(c.wires), c.id);
+    // The target the page shows is the target proved below.
+    const want = phaseFree(approx(targets[c.id]));
+    c.target.forEach((a, i) => assert.ok(Math.abs(a.re - want[i][0]) < 1e-12 && Math.abs(a.im - want[i][1]) < 1e-12, c.id));
+  }
+});
+
+test('Each best number is the minimum: every shorter circuit misses the target (exact arithmetic, full search)', () => {
+  for (const c of challenges) {
+    const hit = sequences(gatesFor(c.wires), c.best).filter(m => sameState(run(m, c.wires), targets[c.id]));
+    assert.ok(hit.length, `${c.id}: some circuit of ${c.best} gates reaches it`);
+    assert.equal(Math.min(...hit.map(m => m.length)), c.best, c.id);
+  }
+});
+
+test('The floating check in the page agrees with the exact check for every circuit of up to 4 gates', () => {
+  for (const c of challenges) for (const m of sequences(gatesFor(c.wires), c.wires === 1 ? 6 : 4)) {
+    assert.equal(reached(c, m), sameState(run(m, c.wires), targets[c.id]), `${c.id}: ${m.join(' ')}`);
+  }
+});
+
+const by = (id: string) => challenges.find(c => c.id === id)!;
+const play = (id: string, actions: string[]) => actions.reduce((moves, a) => step(by(id), moves, a).moves, [] as string[]);
+
+test('Given a best solution, the feedback says reached, gates used and best', () => {
+  const moves = play('bell', ['H0', 'CNOT01']);
+  assert.ok(reached(by('bell'), moves));
+  assert.equal(feedback(by('bell'), moves), 'Reached. Gates used: 2. Fewest possible: 2. You used the fewest.');
+});
+
+test('Given a longer solution, it is reached but not the fewest', () => {
+  const moves = play('one', ['H0', 'Z0', 'H0']);
+  assert.equal(feedback(by('one'), moves), 'Reached. Gates used: 3. Fewest possible: 1. Try again with fewer.');
+});
+
+test('Given no solution yet, the feedback says not reached', () => {
+  assert.equal(feedback(by('bell'), []), 'Not reached yet. Gates used: 0. Fewest possible: 2.');
+  assert.equal(feedback(by('bell'), ['H0']), 'Not reached yet. Gates used: 1. Fewest possible: 2.');
+});
+
+test('Undo removes the last gate and reset removes all', () => {
+  const moves = play('bell', ['H0', 'X1']);
+  assert.deepEqual(step(by('bell'), moves, 'undo').moves, ['H0']);
+  assert.deepEqual(step(by('bell'), moves, 'reset').moves, []);
+  assert.match(step(by('bell'), [], 'undo').error!, /nothing to undo/i);
+});
+
+test('Invalid moves are refused with a sentence and change nothing', () => {
+  for (const [id, move] of [['bell', 'CNOT00'], ['bell', 'CNOT11'], ['one', 'H1'], ['one', 'CNOT01'], ['bell', 'H2'], ['bell', 'Y0']]) {
+    const s = step(by(id), ['H0'], move);
+    assert.deepEqual(s.moves, ['H0'], move);
+    assert.match(s.error!, /\.$/, move);
+  }
+  assert.match(step(by('bell'), [], 'CNOT00').error!, /two different wires/);
+  const full = Array<string>(maxMoves).fill('X0');
+  assert.deepEqual(step(by('one'), full, 'H0').moves, full);
+  assert.match(step(by('one'), full, 'H0').error!, /10 gates/);
+  assert.throws(() => reached(by('one'), ['H1']), RangeError);
+  assert.throws(() => parseMove('CNOT00', 2), RangeError);
+});
+
+test('A global phase counts as equal', () => {
+  const moves = ['X0', 'Z0']; // gives -|1>
+  assert.ok(sameState(run(moves, 1), targets.one));
+  assert.ok(reached(by('one'), moves));
+  assert.equal(stateText(by('one').wires, moves), '|1⟩');
+});
+
+test('A relative phase does not count as equal', () => {
+  for (const [id, moves] of [['minus', ['H0']], ['minus-i', ['H0', 'S0']], ['bell', ['X0', 'H0', 'CNOT01']], ['singlet', ['H0', 'X1', 'CNOT01']]] as const) {
+    assert.equal(reached(by(id), [...moves]), false, id);
+    assert.equal(sameState(run([...moves], by(id).wires), targets[id]), false, id);
+  }
+});
+
+test('State text matches the exact state, and only sizes outside the short list are rounded', () => {
+  assert.equal(stateText(2, ['H0', 'CNOT01']), '(1/√2)|00⟩ + (1/√2)|11⟩');
+  assert.equal(stateText(2, ['H0', 'H1']), '(1/2)|00⟩ + (1/2)|01⟩ + (1/2)|10⟩ + (1/2)|11⟩');
+  // H T H on q0 then H on q1: the size cos(pi/8)/sqrt2 is not in the short list, so it is rounded.
+  assert.match(stateText(2, ['H0', 'T0', 'H0', 'H1']), /0\.653/);
+  for (const m of sequences(gatesFor(2), 4)) sameKet(stateText(2, m), run(m, 2), 2, m.join(' '));
+  for (const m of sequences(gatesFor(1), 6)) sameKet(stateText(1, m), run(m, 1), 1, m.join(' '));
 });

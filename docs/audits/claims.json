@@ -1003,6 +1003,200 @@
           }
         }
       ]
+    },
+    {
+      "id": "naimark-dilation",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For every finite POVM {Eₖ} on a finite-dimensional system there are a helper system and a unitary such that measuring the helper in its standard basis gives outcome k with probability tr(Eₖρ).",
+      "assumptions": [
+        "Finite dimension and finitely many outcomes. The probabilities match; the state left after the measurement depends on the instrument used."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/povm.mdx",
+        "start": 51,
+        "end": 51,
+        "sha256": "d75a2b39e95ec7a025dbec827a424660f75678aaf1e41127411dbf7d5f0b2f53"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-05.md",
+          "start": 385,
+          "end": 387,
+          "sha256": "1163a606d58b2b7da61dc4295be0ca7f425965516df5de8fbe64f5f8468a3c1f"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=117",
+          "locator": "PDF p. 117, Theorem 2.42 (Naimark's theorem)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choi-kraus-characterization",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "A linear map from n × n to m × m matrices is completely positive if and only if it has the form X ↦ Σ KⱼXKⱼ†, and if and only if its Choi matrix is positive semidefinite. At most mn operators Kⱼ are needed, and the map preserves trace exactly when Σ Kⱼ†Kⱼ = I.",
+      "assumptions": [
+        "Finite dimension. The map is defined on all input matrices, for example noise from an environment that starts independent of the system."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/channels.mdx",
+        "start": 46,
+        "end": 52,
+        "sha256": "ca82b08c135e00b36f1e79d46c1b334989bc60d07536edbcf87f4c11d7c9cf4a"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-05.md",
+          "start": 413,
+          "end": 422,
+          "sha256": "22edf13ee9ca80836718ba32d709e971025acb04d62ff7f0e230e377565e8baa"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=90",
+          "locator": "PDF p. 90, Theorem 2.22",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "entropic-uncertainty-quantum-memory",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For two orthonormal measurement bases X and Z on A with c = max |⟨x|z⟩|², every state of A and a memory B obeys S(X|B) + S(Z|B) ≥ log₂(1/c) + S(A|B).",
+      "assumptions": [
+        "Finite dimension, rank-one projective measurements. S(X|B) refers to the classical outcome of X held next to B. It is not a joint measurement of X and Z and not by itself a key-distribution proof."
+      ],
+      "depends_on": [
+        "quantum-data-processing"
+      ],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/entropic-uncertainty.mdx",
+        "start": 28,
+        "end": 28,
+        "sha256": "9dd935b50c20e3a361a3dce411b29ee9584f0053861f1205e8701fda12b03cd1"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/entropic-uncertainty.md",
+          "start": 10,
+          "end": 11,
+          "sha256": "e3c51dd588797228feb6fc1e48abd0a19bcd5014993c1d30ac002abfd81f6075"
+        }
+      ],
+      "sources": [
+        {
+          "key": "berta-2010-memory",
+          "version": "arXiv:0909.0950v4",
+          "url": "https://arxiv.org/pdf/0909.0950v4#page=6",
+          "locator": "PDF p. 6, Theorem 1",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "76dd2e058aeac26d431131586d81ecc2b51a469513427aac54ad903efe3cebb4",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 41,
+            "end": 41,
+            "sha256": "6f679d6a6725dfa75608a5a54764ac2411edba41dd1ff1a02a931f3005c9ec8c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "helstrom-bound",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "When the state is ρ₀ with probability p and ρ₁ with probability 1 − p, the best chance of naming it with one measurement is (1 + ‖pρ₀ − (1 − p)ρ₁‖₁)/2.",
+      "assumptions": [
+        "Finite dimension, one copy, two states with known priors. A wrong answer is allowed; this is not unambiguous discrimination."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "src/content/stops/state-discrimination.mdx",
+        "start": 40,
+        "end": 44,
+        "sha256": "5a131a76cfb0b058dcebc8c292299d3b03c8a8c702de7685bb3a4962b67ada23"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/adversarial-science-audit-2026-11-30.md",
+          "start": 69,
+          "end": 69,
+          "sha256": "a19cecd9a3a8f70f2938549bba48d03cd4cfcc4727ff59fad3fa7ab547473dc2"
+        }
+      ],
+      "sources": [
+        {
+          "key": "watrous-tqi",
+          "version": "Author PDF of the 2018 Cambridge book",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=136",
+          "locator": "PDF p. 136, Theorem 3.4 (Holevo-Helstrom theorem)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 640,
+            "end": 640,
+            "sha256": "73901f7e773de3573e2ed9eabca5a40c86fdee97bc5b68e20fd9e024845327ca"
+          }
+        }
+      ]
     }
   ]
 }

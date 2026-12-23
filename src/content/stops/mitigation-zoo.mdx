@@ -15,13 +15,13 @@ import { mathLab, guess } from '../../lib/sims/mitigation-zoo.ts';
 
 Here are three tricks for a noisy answer, each with an everyday picture.
 
-**A rule check.** You know that a card trick must always end with an even number of cards face up. If a trial ends with an odd number, something went wrong, so you throw that trial away. This is a symmetry check, and throwing trials away is called post-selection. It only catches mistakes that break the rule. A mistake that keeps the count even slips through, and so do two mistakes together.
+**A rule check.** You know that a card trick must always end with an even number of cards face up. If a trial ends with an odd number, something went wrong, so you throw that trial away. This is a symmetry check, and throwing trials away is called post-selection. It only catches mistakes that break the rule. A mistake that keeps the count even slips through, and so do two single flips together.
 
 **Stacking copies.** Hold several smudgy copies of one photo against the light at the same time. The outline they all share gets darker, and the smudges, which differ from copy to copy, fade. Quantum computers can do a version of this with several copies of a state. It is called virtual distillation. It trusts that the strongest pattern is the right one.
 
 **Practice problems.** Before the hard problem, give the noisy machine easy problems whose true answers a normal computer knows. See how the machine's answers are off, then apply the same fix to the hard problem. This is Clifford data regression, named after the easy kind of circuit it practises on.
 
-None of these repairs a qubit. Each one gives a better guess for one number, and each one fails if its trust is misplaced: the rule may not catch the real mistake, the strongest pattern may not be the right one, and the practice problems may not behave like the real one.
+None of these repairs a qubit. Each one tries to give a better guess for one number, and each one fails if its trust is misplaced: the rule may not catch the real mistake, the strongest pattern may not be the right one, and the practice problems may not behave like the real one.
 
 </Depth>
 
@@ -53,7 +53,7 @@ $$
 X^{\rm noisy}=(1-p)^mX^{\rm exact}+(1-(1-p)^m)\mathrm{tr}(X)/d.
 $$
 
-The linear ansatz is exact (their Appendix A, which also covers fixed-state mixing when the final noisy offset is common to training and target, and symmetric measurement noise). The lab's depolarizing noise is local, so it is outside this class, and the −1.183 above is not exact. For other noise there is no guarantee. The slope is $a_1=(1-p)^{-m}$ in the global case, so, conditional on a fixed fitted slope, the target shot variance is multiplied by $a_1^2$; distinct training inputs are needed and finite training shots add uncertainty, and the training circuits need runs of their own. In the lab the correction is partial: with dephasing 0.1 it moves −0.912 to −1.010 and with the coherent angle 0.1 it moves −1.244 to −1.217. The lab trains on four circuits; their QAOA examples (an Ising chain, 8 to 64 qubits, with 16 qubits on IBMQ Almaden) used 60 to 80 training circuits and 8192 shots per average in simulation (8 to 64 qubits), and 63 circuits with 16384 shots on Almaden (their Fig. 2), for about an order of magnitude lower error.
+The linear ansatz is exact (their Appendix A, which also covers fixed-state mixing when the final noisy offset is common to training and target, and symmetric readout noise when every term of the observable is damped by the same factor, for example when all terms act on the same number of qubits and every qubit has the same readout error). The lab's depolarizing noise is local, so it is outside this class, and the −1.183 above is not exact. For other noise there is no guarantee. The slope is $a_1=(1-p)^{-m}$ in the global case, so, conditional on a fixed fitted slope, the target shot variance is multiplied by $a_1^2$; distinct training inputs are needed and finite training shots add uncertainty, and the training circuits need runs of their own. In the lab the correction is partial: with dephasing 0.1 it moves −0.912 to −1.010 and with the coherent angle 0.1 it moves −1.244 to −1.217. The lab trains on four circuits; their QAOA examples (an Ising chain, 8 to 64 qubits, with 16 qubits on IBMQ Almaden) used 60 to 80 training circuits and 8192 shots per average in simulation (8 to 64 qubits), and 63 circuits with 16384 shots on Almaden (their Fig. 2), for about an order of magnitude lower error.
 
 **Scope.** Small toys show how each method fails. They are not scaling results. Compare [zero-noise extrapolation](/learn/zne/) and [probabilistic error cancellation](/learn/pec/), and see [mitigation limits](/learn/mitigation-limits/) for the cost of mitigation at size.
 

@@ -957,7 +957,8 @@ def check_links(picks, records=None, lookup=None):
     groups, abstracts, problems = {}, [], []
     def failure(i, p, problem):
         where = p.get('where') or f"{p['stop']} > {p['key']}"
-        return i, f'{where}: {problem}', {'row': where, 'link': p['link'], 'phase': 'links', 'reason': problem}
+        # A lesson, word or blog link is named only by file and line, so print the link too.
+        return i, f'{where}: {problem} <{p["link"]}>', {'row': where, 'link': p['link'], 'phase': 'links', 'reason': problem}
     for i, p in enumerate(picks):
         problem = external_link_problem(p['link'], catalogue=p.get('catalogue', False))
         if not problem:

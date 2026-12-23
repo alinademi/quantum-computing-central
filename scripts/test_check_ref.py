@@ -616,6 +616,9 @@ class LessonLinks(unittest.TestCase):
                 self.assertFalse(refs.check_file(str(root / 'docs/references.md'), True))
             self.assertIn('words/w.md:3: link does not open (HTTP Error 404', out.getvalue())
             self.assertIn('posts/p.md:1: possible access wall or error page', out.getvalue())
+            # File and line alone do not say which link failed, so it is printed too (#612).
+            self.assertRegex(out.getvalue(), r'words/w\.md:3: .* <https://example\.org/gone>')
+            self.assertRegex(out.getvalue(), r'posts/p\.md:1: .* <https://example\.org/wall>')
             # A link rule (no doi.org) applies with no network too.
             post.write_text('[post](https://doi.org/10.1234/x)\n')
             with patch('sys.stdout', io.StringIO()) as out:

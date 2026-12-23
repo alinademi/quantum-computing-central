@@ -73,6 +73,15 @@ class ScopeTests(unittest.TestCase):
                 self.commit(path, 'change')
                 self.assertEqual(self.plan().mode, expected)
 
+    def test_claim_records_are_site_changes(self):
+        # /evidence/ is built from them, so an edit must build and browse the site.
+        for path in ('docs/audits/claims.json', 'docs/audits/claims-extra.json'):
+            with self.subTest(path=path):
+                self.git('reset', '--hard', self.base)
+                self.commit(path, 'change')
+                self.assertEqual(self.plan().mode, 'app')
+                self.assertFalse(ci.leaves_site_alone(path, True))
+
     def test_browser_seo_and_repro_tests_are_site_changes(self):
         for path in ('scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs'):
             with self.subTest(path=path):

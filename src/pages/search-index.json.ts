@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { stops, href } from '../lib/curriculum.ts';
 import { wordDocs } from '../lib/words.ts';
 import { entries, loadWords } from '../lib/word-pages.ts';
+import { entries as records } from '../lib/evidence.ts';
 import { siteFaq } from '../lib/faq.ts';
 import { events } from '../lib/timeline.ts';
 import { nav } from '../components/site/nav.ts';
@@ -27,8 +28,10 @@ export const GET: APIRoute = async () => {
   const pageText: Record<string, string> = {
     '/timeline/': events.map((e) => `${e.year} ${e.title} ${e.line}`).join(' '),
     '/faq/': siteFaq.map((i) => `${i.q} ${i.a}`).join(' '),
+    '/tools/': 'Four views of a state: words, ket, density matrix and circuit. Gate golf: reach a target state with the fewest gates.',
+    '/evidence/': `Proofs and experiments. ${records.map((e) => e.title).join('. ')}`,
   };
-  const site: Doc[] = [...nav, { href: '/faq/', label: 'FAQ' }].map((n) => ({ url: n.href, title: n.label, kind: 'page', text: pageText[n.href] }));
+  const site: Doc[] = [...nav, { href: '/tools/', label: 'Tools' }, { href: '/evidence/', label: 'Evidence' }, { href: '/faq/', label: 'FAQ' }].map((n) => ({ url: n.href, title: n.label, kind: 'page', text: pageText[n.href] }));
 
   const blog: Doc[] = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, kind: 'blog', id: p.id, text: `${p.data.description} ${plainText(p.body!)}` }));
 

@@ -278,7 +278,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | duchi-2023-information | Duchi | 2023 | Lecture Notes on Statistics and Information Theory | Stanford University | Lecture notes | Graduate | - | - | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 | - |
 | dur-2000-three | Dür, Vidal and Cirac | 2000 | Three qubits can be entangled in two inequivalent ways | Physical Review A | Paper | Research | 10.1103/PhysRevA.62.062314 | arXiv:quant-ph/0005115 | - | - |
 | durr-1996-minimum | Durr and Hoyer | 1996 | A Quantum Algorithm for Finding the Minimum | arXiv | Paper | Research | - | arXiv:quant-ph/9607014 | https://arxiv.org/abs/quant-ph/9607014 | - |
-| furrow-2008-panoply | Furrow | 2008 | A Panoply of Quantum Algorithms | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-11 | arXiv:quant-ph/0606127 | https://arxiv.org/abs/quant-ph/0606127 | Sections 2.4 and 3.6, weighted shortest-path improvement |
+| furrow-2008-panoply | Furrow | 2008 | A Panoply of Quantum Algorithms | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-11 | arXiv:quant-ph/0606127 | https://arxiv.org/abs/quant-ph/0606127 | Journal Sections 2.4 and 3.6, weighted shortest-path improvement; the arXiv copy numbers them 3.4 and 5.1 |
 | durr-2006-graph | Dürr et al. | 2006 | Quantum Query Complexity of Some Graph Problems | SIAM Journal on Computing | Paper | Research | 10.1137/050644719 | arXiv:quant-ph/0401091 | https://arxiv.org/abs/quant-ph/0401091 | - |
 | eastin-2009-transversal | Eastin and Knill | 2009 | Restrictions on Transversal Encoded Quantum Gate Sets | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.102.110502 | arXiv:0811.4262 | - | - |
 | eczoo | Albert and Faist (eds.) | - | The Error Correction Zoo | errorcorrectionzoo.org | Encyclopedia | University | - | - | https://errorcorrectionzoo.org/ | - |
@@ -476,7 +476,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | lvovsky-2009-memory | Lvovsky, Sanders and Tittel | 2009 | Optical quantum memory | Nature Photonics | Review | Graduate | 10.1038/nphoton.2009.231 | arXiv:1002.4659 | - | - |
 | lynn-continued-fractions | Lynn | - | Continued Fractions | Stanford Applied Cryptography notes | Lecture notes | University | - | - | https://crypto.stanford.edu/pbc/notes/contfrac/converge.html | Undated. |
 | ma-2016-qrng | Ma et al. | 2016 | Quantum random number generation | npj Quantum Information | Review | University | 10.1038/npjqi.2016.21 | arXiv:1510.08957 | - | - |
-| mackay-2003-itila | MacKay | 2003 | Information Theory, Inference, and Learning Algorithms | Cambridge University Press | Textbook (free) | University | - | - | http://www.inference.org.uk/mackay/itila/ | - |
+| mackay-2003-itila | MacKay | 2003 | Information Theory, Inference, and Learning Algorithms | Cambridge University Press | Textbook (free) | University | - | - | https://www.inference.org.uk/mackay/itila/ | - |
 | madsen-2022-borealis | Madsen et al. | 2022 | Quantum computational advantage with a programmable photonic processor | Nature | Paper | Research | 10.1038/s41586-022-04725-x | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933674#page=1 | - |
 | magesan-2011-rb | Magesan, Gambetta and Emerson | 2011 | Scalable and Robust Randomized Benchmarking of Quantum Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.180504 | arXiv:1009.3639 | - | arXiv title: "Robust randomized benchmarking of quantum processes" |
 | magniez-2007-triangle | Magniez, Santha and Szegedy | 2007 | Quantum Algorithms for the Triangle Problem | SIAM Journal on Computing | Paper | Research | 10.1137/050643684 | arXiv:quant-ph/0310134 | https://arxiv.org/abs/quant-ph/0310134 | - |
@@ -877,7 +877,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | woronowicz-1976-lowdim | Woronowicz | 1976 | Positive maps of low dimensional matrix algebras | Reports on Mathematical Physics | Paper | Research | 10.1016/0034-4877(76)90038-0 | - | https://users.fuw.edu.pl/~slworono/PDF-y/Marsylia/Lowdim.pdf#page=8 | Author’s 1975 preprint, §3, rank-one residuals |
 | vidal-1999-single-copy | Vidal | 1999 | Entanglement of pure states for a single copy | arXiv | Paper | Research | - | arXiv:quant-ph/9902033 | https://arxiv.org/abs/quant-ph/9902033v2 | Optimal probability for a pure-state conversion |
 | ou-2006-higher-monogamy | Ou | 2006 | Violation of monogamy inequality for higher-dimensional objects | arXiv | Paper | Research | - | arXiv:quant-ph/0612127 | https://arxiv.org/abs/quant-ph/0612127v3 | Qutrit counterexample |
-| verstraete-2002-fidelity | Verstraete and Verschelde | 2002 | On the fidelity of mixed states of two qubits | arXiv | Paper | Research | - | arXiv:quant-ph/0203073 | https://arxiv.org/abs/quant-ph/0203073v2 | Rank-two reduction used in monogamy proof |
+| verstraete-2002-fidelity | Verstraete and Verschelde | 2002 | On the fidelity of mixed states of two qubits | arXiv | Paper | Research | - | arXiv:quant-ph/0203073 | https://arxiv.org/abs/quant-ph/0203073v3 | Lemma 1, rank-two reduction used in monogamy proof. v3 is the published paper; v2 (read in batch 05) holds parts I and II under another title, with the same Lemma 1 |
 | weir-2018-trine | Weir et al. | 2018 | Optimal measurement strategies for the trine states with arbitrary prior probabilities | arXiv | Paper | Research | - | arXiv:1803.03590 | https://arxiv.org/abs/1803.03590v1 | Trine discrimination |
 | weiner-2026-profiles | Weiner | 2026 | Classical, quantum, and general probabilistic state-discrimination profiles | arXiv | Preprint | Research | - | arXiv:2609.17920 | https://arxiv.org/abs/2609.17920v1 | Section 6.2, trine |
 | schmid-2018-correlations | Schmid, Ried and Spekkens | 2018 | Why initial system-environment correlations do not imply the failure of complete positivity: a causal perspective | arXiv | Paper | Research | - | arXiv:1806.02381 | https://arxiv.org/abs/1806.02381v3 | Causal interpretation of initial system-environment correlations |
@@ -1095,7 +1095,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | probabilistic-bits | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
 | double-slit | ling-2016-up3 | Section 4.3, Double-Slit Diffraction, Example 4.4 | https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction |
 | double-slit | tonomura-1989-single | Figure 5, Buildup of the electron interference pattern | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=5 |
-| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 |
+| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=4 |
 | qubit | watrous-2025-understanding | Quantum state vectors | https://arxiv.org/pdf/2507.11536v1#page=18 |
 | qubit | dewolf-notes | Section 1.3, Qubits and quantum memory | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=19 |
 | qubit | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
@@ -1220,7 +1220,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | locc | chitambar-2014-locc | LOCC instruments and communication rounds (PDF p. 4) | https://arxiv.org/abs/1210.4583v2 |
 | locc | nielsen-1999-conversion | Theorem 1, deterministic pure-state transformation (PDF p. 1) | https://arxiv.org/abs/quant-ph/9811053v2 |
 | povm | watrous-2025-understanding | General measurement definition | https://arxiv.org/pdf/2507.11536v1#page=330 |
-| povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=341 |
+| povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=340 |
 | povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
 | channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
 | channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
@@ -1267,7 +1267,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | controlled-gates | barenco-1995-elementary | Lemmas 4.3 and 5.1–5.2, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
 | toffoli | watrous-2025-understanding | Classical computations on quantum computers: Toffoli gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#toffoli-gates |
 | toffoli | watrous-2025-understanding | Multiple systems: The swap operation | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#the-swap-operation |
-| toffoli | shi-2003-universality | Section 3, Theorem 1; universality | https://arxiv.org/abs/quant-ph/0205115 |
+| toffoli | shi-2003-universality | Section 3, Theorem 1.1; universality | https://arxiv.org/abs/quant-ph/0205115 |
 | fredkin | aaronson-2018-qclec | Section 16.2.1, the Fredkin gate (controlled-SWAP) swaps the second and third bits when the first bit is 1 | https://www.scottaaronson.com/qclec.pdf#page=128 |
 | fredkin | fredkin-1982-conservative | Section 2.4, Eq. (2) table and Figure 2: the data signals cross over when the control is 0 | https://gwern.net/doc/cs/hardware/1982-fredkin.pdf#page=9 |
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |
@@ -1305,7 +1305,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | uncomputation | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | aaronson-2018-qclec | Section 17.2, Quantum Garbage Collection | https://www.scottaaronson.com/qclec.pdf#page=135 |
 | uncomputation | bennett-1973-reversibility | Forward, copy, reverse computation, p. 526 | https://worrydream.com/refs/Bennett_1973_-_Logical_Reversibility_of_Computation.pdf#page=2 |
-| quantum-arithmetic | vedral-1996-arithmetic | Section II.A, carry workspace | https://arxiv.org/abs/quant-ph/9511018 |
+| quantum-arithmetic | vedral-1996-arithmetic | Section III.A, carry workspace | https://arxiv.org/abs/quant-ph/9511018 |
 | quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1–4 | https://arxiv.org/abs/quant-ph/0410184 |
 | quantum-arithmetic | draper-2000-adder | Sections 3 and 5, Fourier-based addition | https://arxiv.org/abs/quant-ph/0008033 |
 | universal | dewolf-notes | Section 2.2, Universality of various sets of elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
@@ -1401,7 +1401,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shor | shor-1997-algorithms | Sections 4–5, original factoring algorithm | https://arxiv.org/abs/quant-ph/9508027 |
 | discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm | https://arxiv.org/abs/quant-ph/9508027 |
 | discrete-log | roetteler-2017-ecc | Section 3 and resource estimates | https://arxiv.org/abs/1706.06752 |
-| discrete-log | haner-2026-ecdlog | Sections II.2–II.3 and tables 1–3, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |
+| discrete-log | haner-2026-ecdlog | Sections II.B–II.C and Tables I–III, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |
 | abelian-hsp | dewolf-notes | Section 6.2, An efficient quantum algorithm if G is Abelian | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=59 |
 | abelian-hsp | childs-notes | Section 6.1, The abelian HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=33 |
 | abelian-hsp | algorithm-zoo | Abelian Hidden Subgroup | https://quantumalgorithmzoo.org/#abelian_HSP |
@@ -1412,7 +1412,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kuperberg | childs-2010-algebraic | Section VII.F, The Kuperberg sieve | https://arxiv.org/abs/0812.0380 |
 | kuperberg | kuperberg-2005-dihedral | Full paper: dihedral hidden subgroup algorithm | https://arxiv.org/abs/quant-ph/0302112 |
 | pell-number-fields | hallgren-2007-pell | Theorem 2, regulator; Theorem 3 and Section 5, ideal and class group | https://public.csusm.edu/ssharif/crypto/Hallgren-Pell.pdf#page=12 |
-| pell-number-fields | biasse-2016-classgroups | Theorems 1.1–1.3 and Sections 4–5 | https://fangsong.info/files/pubs/BS_SODA16.pdf#page=1 |
+| pell-number-fields | biasse-2016-classgroups | Theorems 1.1–1.3 and Sections 4–5 | https://fangsong.info/files/pubs/BS_SODA16.pdf#page=2 |
 | pell-number-fields | eisentrager-2014-units | Theorems 5.7–6.1, continuous hidden subgroup | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 |
 | regev-factoring | regev-2025-factoring | Full paper: Regev's algorithm | https://arxiv.org/abs/2308.06572 |
 | regev-factoring | ragavan-2024-factoring | Full paper: space-efficient version of Regev's algorithm | https://arxiv.org/abs/2310.00899 |
@@ -1432,7 +1432,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | minimum-finding | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (minimum finding) | https://arxiv.org/abs/2310.03011 |
 | collision-finding | brassard-1997-collision | Section 2, collision algorithm | https://arxiv.org/abs/quant-ph/9705002 |
 | collision-finding | shi-2001-collision | Section 4, collision lower bound | https://arxiv.org/abs/quant-ph/0112086 |
-| collision-finding | kutin-2005-collision | Section 3, small range proof | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=4 |
+| collision-finding | kutin-2005-collision | Section 3, small range proof | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=5 |
 | backtracking | montanaro-2015-backtracking | Theorems 1–2, detection and finding | https://arxiv.org/abs/1509.02374 |
 | backtracking | montanaro-2020-branch-bound | Theorem 1, branch and bound | https://arxiv.org/abs/1906.10375 |
 | backtracking | ambainis-2019-dp | Section 3.1, hypercube path algorithm | https://arxiv.org/abs/1807.05209 |
@@ -1461,7 +1461,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nand-tree | childs-notes | Section 24.4, Formulas and games | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=125 |
 | graph-queries | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (graph problems) | https://arxiv.org/abs/2310.03011 |
 | graph-queries | durr-2006-graph | Full paper: query complexity of graph problems | https://arxiv.org/abs/quant-ph/0401091 |
-| graph-queries | furrow-2008-panoply | Sections 2.4 and 3.6, improved weighted shortest-path query bound | https://arxiv.org/abs/quant-ph/0606127 |
+| graph-queries | furrow-2008-panoply | Section 3.6, improved weighted shortest-path query bound, with the tool of Section 2.4 | https://www.rintonpress.com/xxqic8/qic-8-89/0834-0859.pdf#page=14 |
 | simulation | feynman-1982-simulation | Section 4, universal quantum simulators: a quantum computer can simulate a quantum system | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 |
 | simulation | lloyd-1996-simulation | Local Hamiltonian simulation | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 |
 | simulation | childs-notes | Section 27, Simulating Hamiltonian dynamics | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141 |
@@ -1612,7 +1612,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qram | giovannetti-2008-qram | Full paper: bucket-brigade QRAM | https://arxiv.org/abs/0708.1879 |
 | jones-polynomial | childs-notes | Section 16.2, The Jones polynomial | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75 |
 | jones-polynomial | aharonov-2009-jones | Full paper: polynomial algorithm for the Jones polynomial | https://arxiv.org/abs/quant-ph/0511096 |
-| jones-polynomial | laakkonen-2026-jones | Section II.C, hardware benchmark and projected crossover | https://arxiv.org/abs/2503.05625 |
+| jones-polynomial | laakkonen-2026-jones | Sections II.C and IV, hardware benchmark and projected crossover | https://arxiv.org/abs/2503.05625 |
 | complexity-basics | aaronson-2018-qclec | Lecture 24.3, Quantum Complexity Theory | https://www.scottaaronson.com/qclec.pdf#page=204 |
 | complexity-basics | watrous-2006-qcnotes | Lecture 22: Promise problems and complexity classes | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=1 |
 | complexity-basics | dewolf-notes | Section 13.2, Classical and quantum complexity classes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=122 |
@@ -2506,7 +2506,6 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | qir | https://github.com/qir-alliance/qir-spec | github.com blocked |
 | open-systems-sim | https://qutip.org/ | host blocked |
 | mitigation-tools | https://mitiq.readthedocs.io/ | host blocked |
-| utility-2023 | https://www.nature.com/articles/s41586-023-06096-3 | nature.com blocked; no arXiv copy (Kim et al.) |
 | roadmaps | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | darpa.mil blocked |
 | national-programs | https://www.gov.uk/government/publications/national-quantum-strategy | gov.uk blocked |
 | national-programs | https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf | govinfo.gov blocked |

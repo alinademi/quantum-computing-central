@@ -5,6 +5,9 @@
 ## Sections
 
 - [All lessons](https://quantumcomputingcentral.com/map/): every lesson, grouped by topic.
-- [Glossary, A to Z](https://quantumcomputingcentral.com/words/): quantum computing terms from A to Z, with search. Most link to the lesson that teaches them, or to its tile on the All lessons page if the lesson is not written yet. Some terms have no page yet.
+- [Glossary, A to Z](https://quantumcomputingcentral.com/words/): quantum computing terms from A to Z, with search. A term that is a lesson title links to that lesson, or to its tile on the All lessons page if the lesson is not written yet. Every other term has a short page of its own.
 - [Blog](https://quantumcomputingcentral.com/blog/): notes on quantum computing.
+- [Search](https://quantumcomputingcentral.com/search/): search the lessons, the Glossary, the blog and other pages of this site.
+- [Tools](https://quantumcomputingcentral.com/tools/): see one qubit state as words, ket, density matrix and circuit, and play gate golf, which asks for the fewest gates to reach a target state.
+- [Proofs and experiments](https://quantumcomputingcentral.com/evidence/): selected theorem statements with their proof lines, and experimental results with units, sources and data access. It is a small set, not a certification of the lessons.
 - [Sitemap](https://quantumcomputingcentral.com/sitemap.xml): every page.

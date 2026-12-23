@@ -1,0 +1,114 @@
+---
+// Proofs and experimental results (#345, #344), built from the claim records in docs/audits/.
+// The filters need JavaScript; without it every record shows.
+import Layout from '../layouts/Layout.astro';
+import Record from '../components/site/Record.astro';
+import { entries, kindWords, statusWords } from '../lib/evidence.ts';
+
+const parts = [
+  { id: 'proofs', name: 'Proofs', line: 'Exact statements with their conditions, and the lines that prove them. False and open claims stay here and say so.' },
+  { id: 'experiments', name: 'Experiments', line: 'Reported results with units, method and data access. Measurements, computer simulations, model fits and estimates are labelled apart. We checked that each source reports the number; we did not repeat any experiment.' },
+].map((p) => ({ ...p, list: entries.filter((e) => e.part === p.id) }));
+const options = (words: Record<string, string>, key: 'status' | 'kind') => Object.entries(words).filter(([v]) => entries.some((e) => e[key] === v));
+const count = (s: string) => entries.filter((e) => e.status === s).length;
+const audits = 'https://github.com/alinademi/quantum-computing-central/blob/main/docs/audits/README.md';
+---
+<Layout title="Proofs and experiments" description="Exact theorem statements with their proofs, and experimental results with units, sources and data access.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Evidence</p>
+      <h1>Proofs and experiments</h1>
+      <p class="answer">{entries.length} records: {parts[0].list.length} in Proofs and {parts[1].list.length} in Experiments.</p>
+      <p>Each record gives one claim, its conditions and links to what backs it. This is a small part of what the lessons say. It does not mean that every theorem on this site is proved, or that any whole lesson is certified. The <a href={audits}>audit reports</a> cover more claims that have no record here.</p>
+      <dl class="key">
+        <div><dt>Proved ({count('PROVEN')})</dt><dd>A written proof is linked, under the stated conditions.</dd></div>
+        <div><dt>Checked at the source ({count('SOURCE-VERIFIED')})</dt><dd>The cited source says this. It is not proved here.</dd></div>
+        <div><dt>False ({count('FALSE')})</dt><dd>A counterexample is linked. The old statement stays, with its replacement.</dd></div>
+        <div><dt>Open ({count('UNRESOLVED')})</dt><dd>Nobody has settled it.</dd></div>
+      </dl>
+      <form class="search" role="search" hidden>
+        <label class="label" for="eq">Search the records</label>
+        <input id="eq" type="search" placeholder="Try: Grover, Bell, surface code" autocomplete="off" />
+        <div class="picks">
+          <label>Status
+            <select id="es"><option value="">Any</option>{options(statusWords, 'status').map(([v, w]) => <option value={v}>{w}</option>)}</select>
+          </label>
+          <label>Kind
+            <select id="ek"><option value="">Any</option>{options(kindWords, 'kind').map(([v, w]) => <option value={v}>{w}</option>)}</select>
+          </label>
+          <button type="reset">Clear</button>
+        </div>
+      </form>
+      <p class="hint" id="found" aria-live="polite"></p>
+      <nav class="jump" aria-label="Parts">{parts.map((p) => <a href={`#${p.id}`}>{p.name}</a>)}</nav>
+    </header>
+    {parts.map((p) => (
+      <section id={p.id} class="part" aria-labelledby={`h-${p.id}`}>
+        <h2 id={`h-${p.id}`} class="doto">{p.name}</h2>
+        <p>{p.line}</p>
+        {p.list.map((e) => <Record entry={e} />)}
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<script>
+  import { matches } from '../lib/evidence-filter.ts';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('.search'), q = $<HTMLInputElement>('#eq'), status = $<HTMLSelectElement>('#es'), kind = $<HTMLSelectElement>('#ek'), found = $('#found');
+  const sections = [...document.querySelectorAll<HTMLElement>('.part')];
+  const items = [...document.querySelectorAll<HTMLElement>('.record')];
+  form.hidden = false;
+  function run() {
+    const f = { q: q.value, status: status.value, kind: kind.value };
+    let shown = 0;
+    for (const el of items) {
+      el.hidden = !matches(el.dataset as { q: string; status: string; kind: string }, f);
+      shown += Number(!el.hidden);
+    }
+    for (const s of sections) s.hidden = !s.querySelector('.record:not([hidden])');
+    found.textContent = shown === 0 ? 'No record matches.' : f.q || f.status || f.kind ? `${shown} of ${items.length} records` : '';
+  }
+  // A link to a record must show it, also when a filter had hidden it.
+  function reveal() {
+    const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (!el || !(el.hidden || el.closest('[hidden]'))) return;
+    form.reset();
+    q.value = ''; status.value = ''; kind.value = '';
+    run();
+    el.scrollIntoView();
+  }
+  form.addEventListener('input', run);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', (e) => { e.preventDefault(); q.value = ''; status.value = ''; kind.value = ''; run(); q.focus(); });
+  window.addEventListener('hashchange', reveal);
+  run(); // a browser may restore typed values on Back
+</script>
+
+<style>
+  [hidden] { display: none !important }
+  .page-head { display: grid; gap: var(--s3); padding-top: var(--s5) }
+  h1 { font-size: clamp(2.2rem, 1.2rem + 4.4vw, 4.6rem); overflow-wrap: anywhere }
+  .page-head p, .part > p { max-width: var(--read) }
+  .answer { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  .key { display: grid; gap: var(--s2); max-width: var(--read) }
+  .key dt { font-weight: 600 }
+  .key dd { margin: 0; color: var(--ink-2) }
+  .search { display: grid; gap: var(--s2); max-width: 40rem; min-width: 0; margin-top: var(--s3) }
+  input, select, button { min-width: 0; max-width: 100%; min-height: 3rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans) }
+  input { width: 100%; padding: 0 1rem }
+  select { padding: 0 .75rem }
+  input:focus, select:focus { border-color: var(--ink); outline: 3px solid var(--signal); outline-offset: 2px }
+  .picks { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) }
+  .picks label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; font-weight: 600 }
+  button { padding: 0 1.25rem; font-weight: 600; cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  .hint { color: var(--ink-2); font-size: .875rem }
+  .hint:empty { display: none }
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: var(--r); font-weight: 600; text-decoration: none }
+  .jump a:hover { border-color: var(--ink) }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-top: var(--s6); scroll-margin-top: var(--s4) }
+  .part:last-child { padding-bottom: var(--s6) }
+  h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); color: var(--signal); overflow-wrap: anywhere }
+</style>

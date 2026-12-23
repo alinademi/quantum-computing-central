@@ -714,6 +714,8 @@ class ReadingPage(ArxivMetadata):
         self.heading_text = []
         self.hidden = []
         self.navigation = []
+        self.index_text = []  # <nav> blocks inside <main>: some home pages hold only those
+        self.main = False
         self.in_form = False
 
     def handle_starttag(self, tag, attrs):
@@ -730,6 +732,8 @@ class ReadingPage(ArxivMetadata):
         if tag in ('title', 'h1'):
             self.heading = tag
             self.heading_text = []
+        if tag == 'main':
+            self.main = True
         if tag in ('nav', 'header', 'footer'):
             self.navigation.append(tag)
         if tag == 'form':
@@ -747,6 +751,8 @@ class ReadingPage(ArxivMetadata):
             self.navigation.pop()
         if tag == 'form':
             self.in_form = False
+        if tag == 'main':
+            self.main = False
 
     def handle_data(self, data):
         if not self.hidden and data.strip():
@@ -754,6 +760,8 @@ class ReadingPage(ArxivMetadata):
                 self.heading_text.append(data)
             if self.heading != 'title' and not self.navigation:
                 self.text.append(data)
+            if self.main and self.navigation == ['nav']:
+                self.index_text.append(data)
             if self.in_form and not self.navigation:
                 self.form_text.append(data)
 
@@ -768,6 +776,18 @@ ROBOT_TEXT = re.compile(r"checking your browser|verify(?:ing)? (?:that )?you(?: 
                         r"(?:complete|solve) (?:the|this|a) (?:re)?captcha|enable javascript and cookies to continue|"
                         r"unusual traffic from your", re.I)
 ROBOT_PAGE_CHARS = 1500
+
+
+def chapter_of(metadata, title, part):
+    """A book published page by page (the Error Correction Zoo) puts the chapter in
+    citation_title and itself in citation_book_title or citation_inbook_title. Such a page
+    matches the registered book only if the Part ("name: section") names this chapter."""
+    book = metadata.get('citation_book_title') or metadata.get('citation_inbook_title')
+    if not book or not same_title(book[0], title):
+        return False
+    chapter = norm(re.sub(r'^\s*\[\[.*?\]\]', '', metadata['citation_title'][0]))  # drop [[n,k,d]]
+    named = norm(part.split(':')[0])
+    return bool(chapter and named) and (f' {chapter} ' in f' {named} ' or f' {named} ' in f' {chapter} ')
 
 
 def robot_check(body):
@@ -804,7 +824,7 @@ def reading_page_problem(p, body):
     if re.search(r'\b(?:purchase access|buy this article|subscribe to read|sign in to read|log in to read)\b',
                  ' '.join(page.form_text), re.I):
         return 'possible article access wall (HTTP 200)'
-    if not page.text:
+    if not page.text and not page.index_text:
         return 'no readable page text'
     source = p.get('source', {})
     identifier = arxiv_full_id(p['link'])
@@ -820,7 +840,7 @@ def reading_page_problem(p, body):
     if metadata.get('citation_title') and source.get('title') and (not identifier or source.get('arxiv', '-') != '-'):
         alternate = re.search(r'arXiv title: "([^"]+)"', source.get('note', ''))
         title = alternate[1] if identifier and alternate else source['title'].replace('\\|', '|')
-        if not same_title(metadata['citation_title'][0], title):
+        if not same_title(metadata['citation_title'][0], title) and not chapter_of(metadata, title, p.get('part', '')):
             return 'page citation title does not match source (inspect actual body)'
     # Heading presence alone does not establish that the stated Part appears.
     part = p.get('part', '')

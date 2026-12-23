@@ -620,6 +620,42 @@ class SourceCoverage(unittest.TestCase):
             with self.subTest(body=body[:60]):
                 self.assertIsNone(refs.check_link_body(row, body))
 
+    def test_a_chapter_of_a_registered_book_is_known_by_the_book_and_the_part(self):
+        # The Error Correction Zoo names the code in citation_title and itself in
+        # citation_inbook_title. The registered work is the whole Zoo (#612).
+        def page(chapter, book='The Error Correction Zoo', anchor='description'):
+            return (f'<meta name="citation_inbook_title" content="{book}">'
+                    f'<meta name="citation_title" content="{chapter}">'
+                    f'<title>{chapter} | Zoo</title><h2 id="{anchor}">Description</h2>'
+                    f'<p>{chapter} description.</p>').encode()
+        def pick(part):
+            return {'link': 'https://example.org/c/x#description', 'where': 'test', 'part': part,
+                    'source': {'title': 'The Error Correction Zoo', 'arxiv': '-', 'doi': '-'}}
+        for chapter, part in (('[[7, 1, 3]] Steane code', 'Steane code: Description'),
+                              ('Toric code', 'Kitaev toric code: Description'),
+                              ('Square-lattice GKP code', 'GKP code: Description')):
+            with self.subTest(chapter):
+                self.assertIsNone(refs.check_link_body(pick(part), page(chapter)))
+        for name, part, body, word in (
+                ('wrong chapter', 'Steane code: Description', page('Toric code'), 'title does not match'),
+                ('another book', 'Toric code: Description', page('Toric code', 'Quantum Cooking'), 'title does not match'),
+                ('no chapter named', '', page('Toric code'), 'title does not match'),
+                ('missing anchor', 'Toric code: Description', page('Toric code', anchor='history'), 'no #description'),
+                ('missing page', 'Toric code: Description', b'<title>Page not found</title>', 'access wall or error page')):
+            with self.subTest(name):
+                self.assertIn(word, refs.check_link_body(pick(part), body))
+
+    def test_a_home_page_of_index_boxes_has_readable_text(self):
+        row = {'link': 'https://example.org/', 'where': 'test', 'part': '',
+               'source': {'title': 'The Error Correction Zoo', 'arxiv': '-', 'doi': '-'}}
+        head = b'<meta name="citation_title" content="The Error Correction Zoo"><title>Home</title>'
+        self.assertIsNone(refs.check_link_body(row, head + b'<header><h1>Welcome</h1></header><main><nav>Code lists</nav></main>'))
+        for body in (b'<nav>Menu</nav><div id="app"></div>', b'<nav>Menu</nav><main><div id="app"></div></main>'):
+            with self.subTest(body):
+                self.assertIn('no readable page text', refs.check_link_body(row, head + body))
+        other = head.replace(b'The Error Correction Zoo', b'Another work') + b'<main><nav>Lists</nav></main>'
+        self.assertIn('title does not match', refs.check_link_body(row, other))
+
     def test_same_anchor_does_not_prove_relevance(self):
         pick = {'link': 'https://example.org/article#theorem', 'where': 'test', 'part': 'Quantum theorem'}
         self.assertIsNotNone(refs.check_link_body(pick, b'<html><h1>Different paper</h1><div id="theorem">Unrelated theorem</div></html>'))

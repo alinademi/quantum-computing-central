@@ -152,7 +152,7 @@ access or HTTP failure is recorded as blocked, not approved.
   new metadata or source-body evidence. CI may reuse a passed metadata check
   when the registry and checker inputs match a verified green baseline.
   Add `--links` for the mechanical replay of every nonblank registry URL,
-  pick and external lesson link, including arXiv full-text requests. Record
+  pick and external lesson, word page and blog link, including arXiv full-text requests. Record
   the actual result, including failures, on the candidate or show that the
   relevant inputs match a recorded replay. This does not establish free
   access, authenticity or support by itself. Manual source-body evidence

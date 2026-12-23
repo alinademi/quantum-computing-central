@@ -2614,6 +2614,11 @@ for (const colorScheme of ['light', 'dark']) for (const width of widths) for (co
   }, { colorScheme }));
 }
 
+for (const width of widths) test(`${width}px /words/ dark (#349)`, { timeout: 180_000 }, () => visit(width, '/words/', async page => {
+  await checkAxe(page, `${width}px dark /words/`);
+  await glossaryPage(page, width);
+}, { colorScheme: 'dark' }));
+
 for (const slug of wordPages) test(`320px /words/${slug}/ with 200% text does not overflow (#352)`, { timeout: 180_000 }, () => visit(320, `/words/${slug}/`, async page => {
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
   await checkLayout(page);

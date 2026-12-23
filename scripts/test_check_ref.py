@@ -197,6 +197,62 @@ class FetchPolicy(unittest.TestCase):
             self.assertEqual(e.exception.code, 429)
             self.assertEqual(open_https.call_count, refs.MAX_TRIES)
 
+    def test_a_503_is_retried_like_a_429_and_a_lasting_one_fails(self):
+        url = 'https://example.org/read'
+        with patch.object(refs, 'open_https', side_effect=[self.response(503, b''), self.response(503, b''),
+                self.response()]), patch.object(refs.time, 'sleep') as sleep:
+            self.assertIn(b'Topic', refs.fetch_url(url))
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+        with patch.object(refs, 'open_https', side_effect=lambda u: self.response(503, b'')) as open_https, \
+                patch.object(refs.time, 'sleep') as sleep:
+            with self.assertRaises(refs.urllib.error.HTTPError) as e:
+                refs.fetch_url(url)
+            self.assertEqual((e.exception.code, open_https.call_count), (503, refs.MAX_TRIES))
+            self.assertEqual(sum(c.args[0] for c in sleep.call_args_list), 15)
+        with patch.object(refs, 'open_https', return_value=self.response(503, b'', b'Retry-After: 3600\r\n')), \
+                patch.object(refs.time, 'sleep') as sleep:
+            with self.assertRaisesRegex(refs.urllib.error.URLError, 'HTTP 503: Retry-After .* retry budget'):
+                refs.fetch_url(url)
+            sleep.assert_not_called()
+        # arXiv hosts and the arXiv API keep their own limits: one request here.
+        for link, tries in (('https://arxiv.org/pdf/2001.00550', 5), ('https://export.arxiv.org/api/query?id_list=1', 1)):
+            with self.subTest(link), patch.object(refs, 'open_https', return_value=self.response(503, b'')) as open_https:
+                with self.assertRaises(refs.urllib.error.HTTPError):
+                    refs.fetch_url(link, tries)
+                self.assertEqual(open_https.call_count, 1)
+
+    def test_a_doi_service_that_does_not_answer_is_not_called_not_found(self):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| a | Article | 2020 | 10.1234/a | - | - | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+"""
+        def status(code):
+            return refs.urllib.error.HTTPError('u', code, 'HTTP status failure', {}, None)
+        cases = [(status(c), f'a: DOI service did not answer (HTTP {c}); run again') for c in (429, 500, 503)]
+        cases += [(refs.urllib.error.URLError('fetch failed (TimeoutError)'),
+                   'a: DOI service did not answer (fetch failed (TimeoutError)); run again'),
+                  (status(404), 'a: DOI not found (HTTP Error 404'),
+                  (LookupError('Crossref returned missing or different DOI'), 'a: DOI not found (Crossref')]
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(md)
+            for error, line in cases:
+                with self.subTest(line=line), patch.object(refs, 'doi', side_effect=error), \
+                        patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                        patch('sys.stdout', io.StringIO()) as out, patch('sys.stderr', io.StringIO()):
+                    self.assertFalse(refs.check_file(str(path)))
+                    self.assertIn(line, out.getvalue())
+                    self.assertIn('1 problems', out.getvalue())
+
     def test_response_and_decompression_limits(self):
         with patch.object(refs, 'MAX_WIRE_BYTES', 64), patch.object(refs, 'MAX_DECODED_BYTES', 128):
             for body, headers, expected in (

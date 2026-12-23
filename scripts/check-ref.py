@@ -229,9 +229,13 @@ def fetch_url(link, tries=MAX_TRIES):
                     return read_body(response, limit)
                 attempts += 1
                 after = response.getheader('Retry-After')
-                if code != 429 or attempts >= tries or paced_host(link):
+                # 429 and 503 ask to try again later: a short outage must not fail a run.
+                if code not in (429, 503) or attempts >= tries or paced_host(link):
                     raise urllib.error.HTTPError(link, code, 'HTTP status failure', {'Retry-After': after}, None)
-                delay = retry_delay(after, attempts)
+                try:
+                    delay = retry_delay(after, attempts)
+                except urllib.error.URLError as exc:
+                    raise urllib.error.URLError(f'HTTP {code}: {exc.reason}') from None
         finally:
             conn.close()
         time.sleep(delay)
@@ -1109,7 +1113,16 @@ def check_file(path, open_links=False, offline=False, results=None):
         ax_title = re.search(r'arXiv title: "([^"]+)"', r.get('note', ''))
         for kind, rec in [('DOI', found.get(r['doi'])), ('arXiv', ax.get(bare(r['arxiv']), LookupError('no such arXiv id')) if not offline and r['arxiv'] != '-' else None)]:
             if rec is None: continue
-            if isinstance(rec, Exception): problems.append(f'{k}: {kind} not found ({rec})'); continue
+            if isinstance(rec, Exception):
+                code = getattr(rec, 'code', None)
+                # A busy or broken server, or none at all, says nothing about the DOI. It still fails.
+                silent = code == 429 or code >= 500 if code else isinstance(rec, (urllib.error.URLError, TimeoutError))
+                if kind == 'DOI' and silent:
+                    answer = f'HTTP {code}' if code else getattr(rec, 'reason', 'TimeoutError')
+                    problems.append(f'{k}: DOI service did not answer ({answer}); run again')
+                else:
+                    problems.append(f'{k}: {kind} not found ({rec})')
+                continue
             want = ax_title[1] if kind == 'arXiv' and ax_title else title
             matches = doi_title_matches(r['doi'], rec['title'], want) if kind == 'DOI' else same_title(rec['title'], want)
             if rec['title'] and not matches: problems.append(f'{k}: {kind} title is "{rec["title"]}"')

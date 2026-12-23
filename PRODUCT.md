@@ -62,7 +62,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Evidence on Hand
 
-- Stable scientific claim record sample (#340): six records with explicit evidence status, pinned anchors, dependencies and a structural CI guard. See [claim records](docs/audits/claims.md). No learner UI or new audit certification.
+- Claim records and the Evidence page (#340, #345, #344): 37 records with explicit evidence status, pinned anchors and a structural CI guard, listed at `/evidence/` as 25 proofs and open or false claims, and 12 experimental results, with search, filters, a link from each lesson that has a record and a footer link. A selection, not a new audit certification of any lesson. See [claim records](docs/audits/claims.md).
 
 Lesson and post content in `src/content/`. No testimonials, customers, user counts or press exist. Do not invent them.
 

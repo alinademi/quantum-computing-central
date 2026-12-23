@@ -21,7 +21,7 @@ import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/evidence/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
@@ -1754,7 +1754,7 @@ test('Menu keeps aria-current and the footer is unchanged (#583)', { timeout: 18
     assert.deepEqual(lines, ['underline', 'none', 'none', 'none', 'none', 'none'], 'The current page is marked, not only announced');
     assert.equal(await page.locator('body > header a[aria-current]').filter({ visible: true }).count(), 1);
     const footer = await page.locator('footer nav a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-    assert.deepEqual(footer, [...menuHrefs.filter(h => h !== '/search/'), '/tools/', '/faq/']); // Search is in the header only; Tools is in the footer only
+    assert.deepEqual(footer, [...menuHrefs.filter(h => h !== '/search/'), '/tools/', '/evidence/', '/faq/']); // Search is in the header only; Tools and Evidence are in the footer only
     assert.equal(await page.locator('footer details, footer summary').count(), 0);
   });
   await visit(1280, '/blog/why-learn-quantum-now/', async page => {
@@ -2712,3 +2712,83 @@ for (const width of widths) test(`tools: ${width}px without JavaScript says so (
     await checkLayout(page);
   } finally { await page.close(); }
 });
+
+// /evidence/ (#345, #344): search and filters by keyboard at every width in both themes, and links that land.
+const shownRecords = page => page.locator('.record:visible').evaluateAll(els => els.map(el => el.id));
+async function useEvidence(page) {
+  const all = await page.locator('.record').count();
+  assert(all >= 37);
+  const found = page.locator('#found'), q = page.getByRole('searchbox', { name: 'Search the records' });
+  const status = page.getByRole('combobox', { name: 'Status' }), kind = page.getByRole('combobox', { name: 'Kind' });
+  await q.focus();
+  await page.keyboard.type('qqqq');
+  assert.deepEqual(await shownRecords(page), []);
+  assert.equal(await found.innerText(), 'No record matches.');
+  assert.equal(await page.locator('.part:visible').count(), 0, 'An empty part is hidden');
+  await q.fill('grover');
+  assert((await shownRecords(page)).includes('grover-optimal-fixed-queries'));
+  assert.equal(await found.innerText(), `${(await shownRecords(page)).length} of ${all} records`);
+  await q.fill('');
+  await status.selectOption('FALSE');
+  assert.deepEqual(await shownRecords(page), ['low-rank-unrestricted-normalized-sampling']);
+  assert.match(await page.locator('#low-rank-unrestricted-normalized-sampling .warn').innerText(), /^This statement is false\. Replaced by/);
+  // The replacement is filtered away: following the link must still show it.
+  await page.locator('#low-rank-unrestricted-normalized-sampling .warn a').press('Enter');
+  await page.locator('#low-rank-column-space-normalized-sampling').waitFor();
+  assert.equal(await status.inputValue(), '');
+  await status.selectOption('UNRESOLVED');
+  assert.deepEqual(await shownRecords(page), ['np-in-bqp']);
+  await status.selectOption('');
+  await kind.selectOption('estimate');
+  assert.deepEqual((await shownRecords(page)).sort(), ['rcs-sycamore-2019-classical-estimate', 'resource-gidney-2025-rsa2048']);
+  await page.getByRole('button', { name: 'Clear' }).press('Enter');
+  assert.equal((await shownRecords(page)).length, all);
+  assert.equal(await found.innerText(), '');
+  const missing = await page.locator('main a[href^="#"]').evaluateAll(as => as.map(a => a.getAttribute('href')).filter(h => !document.getElementById(h.slice(1))));
+  assert.deepEqual(missing, [], 'Every link on the page has its target');
+  // What we worked out and what the paper prints, side by side.
+  assert.match(await page.locator('#surface-code-willow-2024-below-threshold').innerText(), /We get 2\.137; the paper prints 2\.14\./);
+  assert.match(await page.locator('#rcs-sycamore-2019-xeb').innerText(), /We get 0\.206; the paper prints 0\.21\./);
+  // A source is named by its title, which is the link; our registry key is not shown.
+  const source = page.locator('#surface-code-willow-2024-below-threshold').getByRole('link', { name: 'Quantum error correction below the surface code threshold' });
+  assert.match(await source.getAttribute('href'), /^https:\/\/arxiv\.org\/pdf\/2408\.13687v1/);
+  assert.doesNotMatch(await page.locator('main').innerText(), /google-2024-threshold|watrous-tqi/);
+  assert.match(await page.locator('#np-in-bqp .warn').innerText(), /^Nobody has proved or disproved this statement\.$/);
+  const lessonLinks = await page.locator('main a[href^="/learn/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert(lessonLinks.length >= all);
+  for (const h of lessonLinks) assert(lessonRoutes.includes(h), `no lesson page ${h}`);
+  const small = await page.locator('main input:visible, main select:visible, main button:visible, main h3 a:visible, main .jump a:visible').evaluateAll(els => els.map(el => el.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length);
+  assert.equal(small, 0, 'Every control is 24px or more');
+}
+for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px evidence by keyboard ${colorScheme} (#345, #344)`, { timeout: 180_000 }, () => visit(width, '/evidence/', async page => {
+  await useEvidence(page);
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} evidence after search`);
+}, { colorScheme }));
+
+test('evidence: 320px with 200% text does not overflow (#345, #344)', { timeout: 180_000 }, () => visit(320, '/evidence/', async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await useEvidence(page);
+  await checkLayout(page);
+  await checkAxeFromTop(page, '320px evidence, text 200%');
+}));
+
+for (const width of widths) test(`evidence: ${width}px without JavaScript shows every record and no dead controls (#345, #344)`, { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+  try {
+    await page.goto(origin + '/evidence/#eastin-knill');
+    assert.equal(await page.locator('.record:visible').count(), await page.locator('.record').count());
+    assert.equal(await page.locator('main input:visible, main select:visible, main button:visible').count(), 0);
+    assert(await page.locator('#eastin-knill').evaluate(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'The anchor lands on its record');
+    await checkLayout(page);
+  } finally { await page.close(); }
+});
+
+for (const width of widths) test(`evidence: a lesson links to its records, ${width}px (#345, #344)`, { timeout: 180_000 }, () => visit(width, '/learn/bbbv/', async page => {
+  const links = page.getByRole('region', { name: 'Proofs and results' }).getByRole('link');
+  assert.deepEqual((await links.evaluateAll(as => as.map(a => a.getAttribute('href')))).sort(), ['/evidence/#grover-optimal-fixed-queries', '/evidence/#search-query-lower-bound']);
+  await checkLayout(page);
+  await links.first().press('Enter');
+  await page.waitForURL(url => new URL(url).pathname === '/evidence/', { timeout: 5000 });
+  assert(await page.locator('.record:target').isVisible());
+}));

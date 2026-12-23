@@ -2371,6 +2371,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | skills | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | skills | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
 
+## Known access limits
+
+Links that the link check cannot fetch (#612). Each replay prints every row. Only that exact failure of that exact link does not fail it: another failure of the same link does. Never list a missing page or a wrong title. `Checked` is the day the link was last tried by hand.
+
+| Link | What happens | Reason | Checked |
+|---|---|---|---|
+| https://www.researchgate.net/profile/Paul-Benioff/publication/226754042_The_computer_as_a_physical_system_A_microscopic_quantum_mechanical_Hamiltonian_model_of_computers_as_represented_by_Turing_machines/links/55c2360708aeb975673e3dce/The-computer-as-a-physical-system-A-microscopic-quantum-mechanical-Hamiltonian-model-of-computers-as-represented-by-Turing-machines.pdf#page=1 | `link does not open (HTTP Error 403: HTTP status failure)` | ResearchGate refuses scripts: 403 on a GitHub runner and by hand with curl. | 2026-12-23 |
+| https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/EPSTEIN/Depuis_1964/P_79_255/P_79_255.pdf#page=2 | `link does not open (HTTP Error 403: HTTP status failure)` | The IHES archive refuses scripts: 403 on a GitHub runner and by hand with curl. | 2026-12-23 |
+| https://community.ams.org/journals/proc/1955-006-02/S0002-9939-1955-0069403-4/S0002-9939-1955-0069403-4.pdf#page=2 | `link does not open (HTTP Error 403: HTTP status failure)` | The AMS site refuses scripts: 403 on a GitHub runner and by hand with curl. | 2026-12-23 |
+| https://core.ac.uk/download/pdf/82789302.pdf#page=2 | `link does not open (HTTP Error 403: HTTP status failure)` | CORE refuses scripts: 403 on a GitHub runner and by hand with curl. | 2026-12-23 |
+| https://quantummechanics.ucsd.edu/ph130a/130_notes/130_notes.html | `link does not open (<urlopen error could not establish verified HTTPS connection (certificate check failed: unable to get local issuer certificate)>)` | Incomplete certificate chain: the server sends only its own certificate. curl on macOS opens the page (200). | 2026-12-23 |
+| https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html | `link does not open (<urlopen error could not establish verified HTTPS connection (certificate check failed: unable to get local issuer certificate)>)` | Incomplete certificate chain: the server sends only its own certificate. curl on macOS opens the page (200). | 2026-12-23 |
+| https://web2.ph.utexas.edu/~gsudama/pub/1977_005.pdf#page=4 | `link does not open (<urlopen error could not establish verified HTTPS connection (certificate check failed: unable to get local issuer certificate)>)` | Incomplete certificate chain: the issuer of the server certificate is not sent. curl on macOS opens the file (200). | 2026-12-23 |
+| https://www.physik.uni-leipzig.de/~uhlmann/PDF/Uh76a.pdf#page=1 | `link does not open (<urlopen error could not establish verified HTTPS connection (TimeoutError)>)` | The host did not answer a GitHub runner or curl by hand, also not its home page. The file was not opened on this date. | 2026-12-23 |
+| https://www.isical.ac.in/~rcbose/internship/lectures2016/rt08deutschjozsa.pdf#page=3 | `link does not open (<urlopen error could not establish verified HTTPS connection (TimeoutError)>)` | The host does not answer GitHub runners. The file opens by hand with curl (200). | 2026-12-23 |
+
 ## Gaps
 
 Historical curator notes from November 2026, not a live issue list or proof of current access. Consult the current picks and #9 for live verification. Stops recorded with no pick: `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.

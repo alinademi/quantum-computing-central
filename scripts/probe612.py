@@ -29,9 +29,16 @@ def timed_ocr(name, page, ocr_=False, **kw):
     return text
 m.pdf_page_text = timed_ocr
 start = time.monotonic()
-problems = m.check_links(picks)
+records = []
+problems = m.check_links(picks, records)
 print(f'{len(problems)} problems in {time.monotonic() - start:.0f}s')
-print(*problems, sep='\n')
+limits, bad = m.known_limits(md)
+print('table problems:', bad)
+for s in m.limit_states(limits, records, {p['link'] for p in picks}):
+    print('LIMIT', s['state'], '|', s['link'][:90])
+left = [r for r in records if (r['link'], r['reason']) not in limits]
+print(f'NOT LISTED: {len(left)}')
+for r in left: print('  ', r['row'], '|', r['reason'])
 for host in sorted({urllib.parse.urlsplit(r).hostname for r in (p['link'] for p in picks)
                     if any(r.startswith(q) for q in ('https://quantummechanics.ucsd', 'https://web2.ph.utexas', 'https://www.physik.uni-leipzig',
                                                      'https://www.numdam', 'https://www.isical'))}):

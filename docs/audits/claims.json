@@ -1485,6 +1485,246 @@
           }
         }
       ]
+    },
+    {
+      "id": "surface-code-willow-2024-below-threshold",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Google Quantum AI reported a distance-7 surface code memory with a logical error of 0.143% ± 0.003% per cycle, and an error suppression factor Λ = 2.14 ± 0.02 for each increase of the distance by two.",
+      "assumptions": [
+        "A memory experiment on one processor, with an offline neural network decoder. It is not a logical computation, and it does not show that the trend continues at any size."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/physical-vs-logical.md",
+        "start": 37,
+        "end": 37,
+        "sha256": "9a2714ea3e4692e3fc57c7d16faafbe30c754c751783ca7e7e3701d9e9c2487a"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/physical-vs-logical.md",
+          "start": 37,
+          "end": 37,
+          "sha256": "9a2714ea3e4692e3fc57c7d16faafbe30c754c751783ca7e7e3701d9e9c2487a"
+        }
+      ],
+      "sources": [
+        {
+          "key": "google-2024-threshold",
+          "version": "arXiv:2408.13687v1 (24 Aug 2024)",
+          "url": "https://arxiv.org/pdf/2408.13687v1#page=13",
+          "locator": "PDF p. 13, Table S1; PDF p. 1, abstract",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368",
+          "license": "CC BY 4.0 (arXiv abstract page); link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 318,
+            "end": 318,
+            "sha256": "618145a0abe431ae33d72709014a54bc00c117137eddf785e8a2f825db2f8055"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hardware-willow-2024-t1",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Google lists a mean T1 of 68 ± 13 µs for its Willow chip used for error correction, and 98 ± 32 µs for the chip used for random circuit sampling.",
+      "assumptions": [
+        "A company specification sheet, not a peer-reviewed measurement. The sheet does not say what the ± means. T1 is not T2."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/t1-t2.md",
+        "start": 59,
+        "end": 59,
+        "sha256": "565084f38208228fdb0a30f3164f42b178bab69b3ba1345f2ff8f8c34d77f327"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/t1-t2.md",
+          "start": 59,
+          "end": 59,
+          "sha256": "565084f38208228fdb0a30f3164f42b178bab69b3ba1345f2ff8f8c34d77f327"
+        }
+      ],
+      "sources": [
+        {
+          "key": "google-2024-willow-spec",
+          "version": "Spec sheet published December 9, 2024",
+          "url": "https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1",
+          "locator": "PDF p. 1, T1 time (mean) for both chips",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "53f451a593cb70106920223e82cc24171991c454178fcf2eba8c7c88a0aab2e4",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 319,
+            "end": 319,
+            "sha256": "850bf137d464151287fe9fdf4d60d297864441c279f0ba82bb39c68f422c8ed3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource-gidney-2025-rsa2048",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Gidney estimates that a 2048-bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
+      "assumptions": [
+        "A resource estimate under an assumed machine: square grid, 0.1% gate error, 1 µs code cycle, 10 µs reaction time. No such computer exists. A preprint."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/physical-vs-logical.md",
+        "start": 38,
+        "end": 38,
+        "sha256": "11e992968f86e99fba36dc248f931eb9e922eb257ac77b86d7649f533b9f561b"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/physical-vs-logical.md",
+          "start": 38,
+          "end": 38,
+          "sha256": "11e992968f86e99fba36dc248f931eb9e922eb257ac77b86d7649f533b9f561b"
+        }
+      ],
+      "sources": [
+        {
+          "key": "gidney-2025-million",
+          "version": "arXiv:2505.15917v1 (21 May 2025)",
+          "url": "https://arxiv.org/pdf/2505.15917v1#page=20",
+          "locator": "PDF p. 20, summary of the estimate; PDF p. 18, Table 5",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "3c42eedf9aa4a060d3ffb587dbcebb926e015a20113672c025b6cd32fbc8f189",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 308,
+            "end": 308,
+            "sha256": "746c7a692b6fcd9e08d6548c9cd00845d7c9e4a4a6391baa79993e15b62d6c48"
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface-code-fowler-2012-threshold",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Fowler et al. found by simulation a surface code threshold of 0.57% error per step.",
+      "assumptions": [
+        "A numerical result for one circuit, error model and matching decoder. It is not a proof and not a property of real hardware."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/threshold.md",
+        "start": 8,
+        "end": 8,
+        "sha256": "2ee4a2ba1830b8b67199d3e56101422be6c2faf72a7d6390a0d655a4737bc3de"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/threshold.md",
+          "start": 8,
+          "end": 8,
+          "sha256": "2ee4a2ba1830b8b67199d3e56101422be6c2faf72a7d6390a0d655a4737bc3de"
+        }
+      ],
+      "sources": [
+        {
+          "key": "fowler-2012-surface",
+          "version": "arXiv:1208.0928v2",
+          "url": "https://arxiv.org/pdf/1208.0928v2#page=12",
+          "locator": "PDF p. 12, Fig. 4 and the text beside it",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "eaeb6b9d1283fc0fe1040aebb8248a6ea2e7f514ed3981cd8bbfa9e1fb4d4000",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 297,
+            "end": 297,
+            "sha256": "e52b7971e9e3457c765b8c32f58a3c203ad6946ec15a304f6abc7942b6fd61e6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "logical-t-gate-perlin-2026",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Perlin et al. infer a logical T gate infidelity of 2.7(4) × 10⁻³ on a trapped-ion processor with the seven-qubit code.",
+      "assumptions": [
+        "Inferred by fitting a one-parameter dephasing model to Ramsey data. The paper says that model fits the data poorly. Not a direct measurement of one gate."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/ft-algorithm-demos.md",
+        "start": 93,
+        "end": 93,
+        "sha256": "2a343b097791faa0dfb2ec9affb3994e64365169fd072bd4d91f415a3338176e"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/ft-algorithm-demos.md",
+          "start": 93,
+          "end": 93,
+          "sha256": "2a343b097791faa0dfb2ec9affb3994e64365169fd072bd4d91f415a3338176e"
+        }
+      ],
+      "sources": [
+        {
+          "key": "perlin-2026-ft",
+          "version": "arXiv:2603.04584v2 (19 Nov 2026)",
+          "url": "https://arxiv.org/pdf/2603.04584v2#page=11",
+          "locator": "PDF p. 11, Ramsey experiments and the model fit",
+          "accessed_on": "2026-12-22",
+          "access": "Logged out, HTTP 200 on 2026-12-22; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "71a1cd038bf058ff68b7ee0b15ec3fff80b67bb59e3054a0d1c66755956c3507",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 770,
+            "end": 770,
+            "sha256": "db5a529f2ef1022020e4a37b43a02ec4db0a5e26e61c6c9a374ca4f312f920fe"
+          }
+        }
+      ]
     }
   ]
 }

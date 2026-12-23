@@ -266,7 +266,8 @@ def get(url, tries=MAX_TRIES):
             time.sleep(retry_delay(exc.headers.get('Retry-After'), attempts))
         except urllib.error.URLError as exc:
             timeouts += 1
-            if 'TimeoutError' not in str(exc.reason) or timeouts > 1:
+            # arxiv() already asks the API again, within its time budget.
+            if host == 'export.arxiv.org' or 'TimeoutError' not in str(exc.reason) or timeouts > 1:
                 raise
 
 

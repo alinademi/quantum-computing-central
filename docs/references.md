@@ -1401,7 +1401,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shor | shor-1997-algorithms | Sections 4–5, original factoring algorithm | https://arxiv.org/abs/quant-ph/9508027 |
 | discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm | https://arxiv.org/abs/quant-ph/9508027 |
 | discrete-log | roetteler-2017-ecc | Section 3 and resource estimates | https://arxiv.org/abs/1706.06752 |
-| discrete-log | haner-2026-ecdlog | Sections II.2–II.3 and tables 1–3, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |
+| discrete-log | haner-2026-ecdlog | Sections II.B–II.C and Tables I–III, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |
 | abelian-hsp | dewolf-notes | Section 6.2, An efficient quantum algorithm if G is Abelian | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=59 |
 | abelian-hsp | childs-notes | Section 6.1, The abelian HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=33 |
 | abelian-hsp | algorithm-zoo | Abelian Hidden Subgroup | https://quantumalgorithmzoo.org/#abelian_HSP |

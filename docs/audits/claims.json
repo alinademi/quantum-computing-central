@@ -1341,6 +1341,150 @@
           }
         }
       ]
+    },
+    {
+      "id": "rcs-sycamore-2019-xeb",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Arute et al. reported a linear cross-entropy fidelity of (2.24 ± 0.21) × 10⁻³ for ten random circuits on 53 qubits with 20 cycles on the Sycamore processor.",
+      "assumptions": [
+        "Measured on circuits with some gates removed (elided circuits), so that the value can be checked by simulation. The score is not a distance between output distributions."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 197,
+        "end": 197,
+        "sha256": "712b90a2749e13dd16c644d86e7bedb021a3b8dd7771319714afcf3686ec92a8"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 197,
+          "end": 197,
+          "sha256": "712b90a2749e13dd16c644d86e7bedb021a3b8dd7771319714afcf3686ec92a8"
+        }
+      ],
+      "sources": [
+        {
+          "key": "arute-2019-supplementary",
+          "version": "arXiv:1910.11333v2 (28 Dec 2019)",
+          "url": "https://arxiv.org/pdf/1910.11333v2#page=41",
+          "locator": "PDF p. 41, Section VIII I",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "c9872c1e058ddea06bbd55e9c86d5a515a7bd3aa14246c7a7c71a9689bf4f798",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 131,
+            "end": 131,
+            "sha256": "e0378f391cd9095c55d352d071dd362f6489d2587e9c11c92c21611a2fc54936"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rcs-sycamore-2019-classical-estimate",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "The 2019 Sycamore supplement estimated 10,000 years on one million CPU cores to simulate its 53-qubit, 20-cycle sampling task at 0.2% fidelity.",
+      "assumptions": [
+        "An extrapolated run time of one algorithm, not a lower bound. Later classical methods did the task far faster."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/stops/advantage.md",
+        "start": 35,
+        "end": 35,
+        "sha256": "8f12e056622520dace083e3336805259758ee2bc3577086c49bf29b85e3675ad"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/stops/advantage.md",
+          "start": 35,
+          "end": 35,
+          "sha256": "8f12e056622520dace083e3336805259758ee2bc3577086c49bf29b85e3675ad"
+        }
+      ],
+      "sources": [
+        {
+          "key": "arute-2019-supplementary",
+          "version": "arXiv:1910.11333v2 (28 Dec 2019)",
+          "url": "https://arxiv.org/pdf/1910.11333v2#page=57",
+          "locator": "PDF p. 57, Table XI",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200; this URL was fetched on 2026-12-23 and matched the SHA-256 of the copy saved on 2026-12-23",
+          "sha256": "c9872c1e058ddea06bbd55e9c86d5a515a7bd3aa14246c7a7c71a9689bf4f798",
+          "license": "Redistribution licence not checked; link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 131,
+            "end": 131,
+            "sha256": "e0378f391cd9095c55d352d071dd362f6489d2587e9c11c92c21611a2fc54936"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rcs-pan-2022-classical-sampling",
+      "version": 1,
+      "date": "2026-12-23",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Pan, Chen and Zhang generated a million uncorrelated samples for the 53-qubit, 20-cycle Sycamore circuit with estimated fidelity about 0.0037, in about 15 hours on 512 GPUs.",
+      "assumptions": [
+        "A classical computation. The fidelity is the estimate of the method, not a distance to the ideal output distribution."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+        "path": "docs/audits/batch-12.md",
+        "start": 149,
+        "end": 149,
+        "sha256": "cbbd66ce102322b0fa2eccefd6e4af21369ecf939d2a9bbab492eabc084898f4"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+          "path": "docs/audits/batch-12.md",
+          "start": 149,
+          "end": 149,
+          "sha256": "cbbd66ce102322b0fa2eccefd6e4af21369ecf939d2a9bbab492eabc084898f4"
+        }
+      ],
+      "sources": [
+        {
+          "key": "pan-2022-sycamore",
+          "version": "arXiv:2111.03011v2 (28 Aug 2022)",
+          "url": "https://arxiv.org/pdf/2111.03011v2#page=1",
+          "locator": "PDF p. 1, abstract; Eq. (2)",
+          "accessed_on": "2026-12-23",
+          "access": "Logged out, HTTP 200 on 2026-12-23; saved copy reused and its SHA-256 recomputed on 2026-12-23",
+          "sha256": "e37d2b18d1a7f6679afee79387702d220a5785406e646aad31eac3f62d06408a",
+          "license": "CC BY 4.0 (arXiv abstract page); link only, no copy kept in Git",
+          "registry": {
+            "revision": "1fa29eaec151e254034fdc7a4b3b71549538e355",
+            "path": "docs/references.md",
+            "start": 532,
+            "end": 532,
+            "sha256": "8c8ea9dade42cf38bbe39cd82f80e8fa1615bbc0f93c098a84f0647caa77f2da"
+          }
+        }
+      ]
     }
   ]
 }

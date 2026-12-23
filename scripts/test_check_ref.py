@@ -442,6 +442,69 @@ class LessonLinks(unittest.TestCase):
                 (None, 'jsx')])
             self.assertEqual(rows[0]['where'], 'example.mdx:7')
 
+    def test_word_pages_and_blog_posts(self):
+        # Given a lesson, a word page and blog posts, each with links, when the
+        # links are listed, then all are listed, with the file and line of each (#612).
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp) / 'src/content'
+            for name, text in (
+                    ('stops/a.mdx', '[lesson](https://example.org/lesson#x)\n'),
+                    ('words/ket.md', '---\ntitle: "Ket"\nsources:\n  - key: k\n    part: "Part"\n'
+                     '    link: https://example.org/source.pdf#page=2\n---\n\n'
+                     'See [more](https://example.org/word) for $\\{x\\}$, not `https://example.org/code`.\n'),
+                    ('posts/p.md', '---\ntitle: P\n---\n\n<https://example.org/post> and {braces}\n\n'
+                     '<a href="https://example.org/html">raw</a>\n'),
+                    ('posts/2026/q.mdx', '<a href="https://example.org/mdx">q</a>\n')):
+                path = content / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+            rows = refs.lesson_link_rows(Path(tmp))
+        self.assertEqual([(r['where'], r['link']) for r in rows], [
+            ('a.mdx:1', 'https://example.org/lesson#x'),
+            ('words/ket.md:6', 'https://example.org/source.pdf#page=2'),
+            ('words/ket.md:9', 'https://example.org/word'),
+            ('posts/2026/q.mdx:1', 'https://example.org/mdx'),
+            ('posts/p.md:5', 'https://example.org/post'),
+            ('posts/p.md:7', 'https://example.org/html')])
+
+    def test_word_and_blog_links_fail_like_lesson_links(self):
+        md = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+"""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'docs').mkdir()
+            (root / 'docs/curriculum.md').write_text('# Curriculum\n')
+            (root / 'docs/references.md').write_text(md)
+            word = root / 'src/content/words/w.md'
+            post = root / 'src/content/posts/p.md'
+            word.parent.mkdir(parents=True)
+            post.parent.mkdir(parents=True)
+            word.write_text('---\nsources:\n  - link: https://example.org/gone\n---\n')
+            post.write_text('[post](https://example.org/wall)\n')
+            missing = refs.urllib.error.HTTPError('u', 404, 'HTTP status failure', {}, None)
+            def get(url, tries=None):
+                if url.endswith('/gone'):
+                    raise missing
+                return b'<title>Page not found</title>'
+            with patch.object(refs, 'get', side_effect=get), patch('sys.stdout', io.StringIO()) as out, \
+                    patch('sys.stderr', io.StringIO()):
+                self.assertFalse(refs.check_file(str(root / 'docs/references.md'), True))
+            self.assertIn('words/w.md:3: link does not open (HTTP Error 404', out.getvalue())
+            self.assertIn('posts/p.md:1: possible access wall or error page', out.getvalue())
+            # A link rule (no doi.org) applies with no network too.
+            post.write_text('[post](https://doi.org/10.1234/x)\n')
+            with patch('sys.stdout', io.StringIO()) as out:
+                self.assertFalse(refs.check_file(str(root / 'docs/references.md'), offline=True))
+            self.assertIn('posts/p.md:1: use the arXiv abstract page', out.getvalue())
+
     def test_rules(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

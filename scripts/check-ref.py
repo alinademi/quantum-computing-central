@@ -9,9 +9,9 @@ Usage:
       A real id that points to the wrong paper fails. This is not an offline check.
       Checks every Learn more pick: known key, a Part, a link that opens at the topic
       (no doi.org or home page; pinned arXiv PDF page allowed), at most 3 per stop.
-      Checks every lesson link too (known internal stop or valid external URL).
+      Checks every lesson, word page and blog link too (known internal stop or valid external URL).
       Requires the project's Node dependencies (npm ci) to parse MDX.
-      --links opens every nonblank Sources URL, reader pick and external lesson link.
+      --links opens every nonblank Sources URL, reader pick and external lesson, word and blog link.
       arXiv abstract links are not opened: the arXiv API (groups of 50, 3 s apart) gives the
       id, version and title. arxiv.org requests run in one worker, 15 s apart (robots.txt),
       so about 800 PDFs take about 3.4 hours.
@@ -539,8 +539,9 @@ def external_link_problem(link, catalogue=False):
 
 
 def lesson_link_rows(root):
+    """Every link in lessons, word pages and blog posts (#612)."""
     script = Path(__file__).resolve().with_name('lesson-links.mjs')
-    process = subprocess.run(['node', str(script), str(root / 'src/content/stops')],
+    process = subprocess.run(['node', str(script), str(root / 'src/content')],
                              capture_output=True, text=True, check=True)
     return json.loads(process.stdout)
 
@@ -1004,7 +1005,7 @@ def check_file(path, open_links=False, offline=False, results=None):
         print('Manual logged-out body, provenance, exact location and claim verification still required.')
     if offline:
         print('Offline structure only; online metadata and source bodies not checked.')
-    print(*problems, f'{len(rows)} sources, {len(links)} lesson links, {len(problems)} problems', sep='\n')
+    print(*problems, f'{len(rows)} sources, {len(links)} lesson, word and blog links, {len(problems)} problems', sep='\n')
     if results:
         split = lambda phase, text: dict(zip(('row', 'reason'), text.partition(': ')[::2]), link=None, phase=phase)
         Path(results).write_text(json.dumps({

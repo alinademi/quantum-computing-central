@@ -110,7 +110,8 @@ class FetchPolicy(unittest.TestCase):
         # The arXiv API lookup has its own retries and time budget.
         with patch.object(refs.subprocess, 'run', side_effect=[CompletedProcess([], 1, b'', timed_out[0]), ok]) as run, \
                 patch.object(refs, 'PACE', {'export.arxiv.org': 0}), \
-                patch.object(refs, 'pace_locks', {'export.arxiv.org': threading.Lock()}):
+                patch.object(refs, 'pace_locks', {'export.arxiv.org': threading.Lock()}), \
+                patch.object(refs, 'last_start', {}):  # a fake clock test leaves its time there
             with self.assertRaisesRegex(refs.urllib.error.URLError, 'TimeoutError'):
                 refs.get('https://export.arxiv.org/api/query?id_list=1')
             self.assertEqual(run.call_count, 1)

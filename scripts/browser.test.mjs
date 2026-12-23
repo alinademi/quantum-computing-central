@@ -21,7 +21,7 @@ import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
@@ -1402,7 +1402,7 @@ for (const width of phoneWidths) test(`${width}px jumps and focus land below the
 // Scenario 5: no script-made toggle (#583 adds one native details, the Menu). Same links in the same order, then the same links in the Menu, with the skip link first.
 test('header has one native Menu and no custom toggle, and its links keep their order (#582, #583)', { timeout: 180_000 }, () => visit(390, '/', async page => {
   const h = await page.evaluate(() => { const hd = document.querySelector('body > header'); return { links: [...hd.querySelectorAll('a')].map(a => a.getAttribute('href')), others: hd.querySelectorAll('button, input, select, [aria-expanded], [aria-controls], [popover], details').length, nav: hd.querySelectorAll('nav[aria-label="Main"]').length, before: [...document.body.children].map(e => e.tagName).filter(t => t !== 'SCRIPT').slice(0, 3) }; });
-  assert.deepEqual(h.links, ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/blog/', '/learn/probabilistic-bits/', '/map/', '/mindmap/', '/words/', '/timeline/', '/blog/']);
+  assert.deepEqual(h.links, ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/blog/', '/search/', '/learn/probabilistic-bits/', '/map/', '/mindmap/', '/words/', '/timeline/', '/blog/', '/search/']);
   assert.deepEqual([h.others, h.nav], [1, 1], 'Only the one details; no button, input, aria-expanded, aria-controls or popover');
   assert.deepEqual(h.before, ['A', 'HEADER', 'MAIN'], 'Skip link, header, main');
 }));
@@ -1513,7 +1513,7 @@ test('header sticks in a 320x256 window and its open Menu fits (#582, #583)', { 
 
 // Phone menu (#583). Below 64rem the header is one row (logo, Start learning, Menu) and the links sit in a native <details> panel under it.
 // Expectations come from the issue (60px, 44px targets, the five links of src/components/site/nav.ts), not from the page script.
-const menuHrefs = ['/map/', '/mindmap/', '/words/', '/timeline/', '/blog/'];
+const menuHrefs = ['/map/', '/mindmap/', '/words/', '/timeline/', '/blog/', '/search/'];
 const startHref = '/learn/probabilistic-bits/';
 const menuOpen = page => page.evaluate(() => document.querySelector('body > header details').open);
 const headerStops = page => page.evaluate(() => [...document.querySelectorAll('body > header a, body > header summary')].filter(e => e.checkVisibility()).map(e => e.tagName === 'SUMMARY' ? 'summary' : e.getAttribute('href')));
@@ -1601,7 +1601,7 @@ for (const width of phoneWidths) test(`${width}px Menu opens with click, tap, En
     assert(await menuOpen(page), 'Space opens');
     assert.equal(await focusAt(page), 'summary', 'Focus stays on the button');
     const order = [];
-    for (let i = 0; i < 5; i++) { await page.keyboard.press('Tab'); order.push(await focusAt(page)); }
+    for (let i = 0; i < menuHrefs.length; i++) { await page.keyboard.press('Tab'); order.push(await focusAt(page)); }
     assert.deepEqual(order, menuHrefs.map(h => `header ${h}`), 'Tab goes from the button into the links in order');
     assert(await menuOpen(page), 'Tabbing through the links keeps it open');
   });
@@ -1657,7 +1657,7 @@ for (const width of phoneWidths) test(`${width}px the menu closes on a link tap,
     await page.evaluate(() => scrollTo(0, 0));
     await open(page);
     await page.locator('body > header summary').focus();
-    for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+    for (let i = 0; i <= menuHrefs.length; i++) await page.keyboard.press('Tab');
     assert.equal(await menuOpen(page), false, 'Tab past the last link closes it');
     assert.equal(await focusAt(page), 'main', 'and focus is where Tab put it');
     await page.locator('body > header summary').focus();
@@ -1708,9 +1708,9 @@ for (const width of phoneWidths) test(`${width}px the header stays while the men
   await scroll(page, 400);
   assert(await headerShown(page), 'Still shown after a scroll down with the menu open and no focus in the header');
   const links = page.locator('body > header details a').filter({ visible: true });
-  assert.equal(await links.count(), 5);
+  assert.equal(await links.count(), menuHrefs.length);
   const reachable = await links.evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
-  assert.deepEqual(reachable, [true, true, true, true, true], 'Every link is on screen and usable');
+  assert.deepEqual(reachable, menuHrefs.map(() => true), 'Every link is on screen and usable');
   await page.locator('body > header summary').focus();
   await page.keyboard.press('Escape');
   await page.evaluate(() => document.activeElement.blur()); // focus in the header would keep it shown (#582)
@@ -1728,7 +1728,7 @@ for (const width of phoneWidths) test(`${width}px Menu works without JavaScript 
     assert.equal(await link.isVisible(), false, 'Closed to start with');
     await button.click();
     assert.equal(await link.isVisible(), true, 'A click opens it');
-    assert.equal(await page.locator('body > header details a').filter({ visible: true }).count(), 5);
+    assert.equal(await page.locator('body > header details a').filter({ visible: true }).count(), menuHrefs.length);
     await button.click();
     assert.equal(await link.isVisible(), false, 'A second click closes it');
     await button.focus();
@@ -1747,12 +1747,12 @@ test('Menu keeps aria-current and the footer is unchanged (#583)', { timeout: 18
   await visit(390, '/map/', async page => {
     await page.locator('body > header summary').click();
     const current = await page.locator('body > header details a').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]));
-    assert.deepEqual(current, [['/map/', 'page'], ['/mindmap/', null], ['/words/', null], ['/timeline/', null], ['/blog/', null]]);
+    assert.deepEqual(current, [['/map/', 'page'], ['/mindmap/', null], ['/words/', null], ['/timeline/', null], ['/blog/', null], ['/search/', null]]);
     const lines = await page.locator('body > header .panel a').evaluateAll(as => as.map(a => getComputedStyle(a).textDecorationLine));
-    assert.deepEqual(lines, ['underline', 'none', 'none', 'none', 'none'], 'The current page is marked, not only announced');
+    assert.deepEqual(lines, ['underline', 'none', 'none', 'none', 'none', 'none'], 'The current page is marked, not only announced');
     assert.equal(await page.locator('body > header a[aria-current]').filter({ visible: true }).count(), 1);
     const footer = await page.locator('footer nav a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-    assert.deepEqual(footer, [...menuHrefs, '/faq/']);
+    assert.deepEqual(footer, [...menuHrefs.filter(h => h !== '/search/'), '/faq/']); // Search is in the header only
     assert.equal(await page.locator('footer details, footer summary').count(), 0);
   });
   await visit(1280, '/blog/why-learn-quantum-now/', async page => {
@@ -1811,7 +1811,7 @@ for (const [width, height] of [[320, 568], [844, 390], [768, 400]]) test(`${widt
   await page.setViewportSize({ width, height });
   await page.evaluate(() => {
     const panel = document.querySelector('body > header details > :not(summary)');
-    for (let i = 6; i <= 12; i++) { const a = panel.querySelector('a').cloneNode(true); a.href = `/extra-${i}/`; a.textContent = `Extra link ${i}`; a.removeAttribute('aria-current'); panel.append(a); }
+    for (let i = 7; i <= 12; i++) { const a = panel.querySelector('a').cloneNode(true); a.href = `/extra-${i}/`; a.textContent = `Extra link ${i}`; a.removeAttribute('aria-current'); panel.append(a); }
   });
   await jump(page, 900);
   await scroll(page, -10);
@@ -1847,7 +1847,7 @@ test('320px at 300% text: the tall header does not stick and its open Menu hangs
   await page.locator('body > header summary').click();
   const m = await page.evaluate(() => { const h = document.querySelector('body > header').getBoundingClientRect(), p = document.querySelector('body > header .panel').getBoundingClientRect(); return { headerBottom: h.bottom, panelTop: p.top, panelHeight: p.height, links: document.querySelectorAll('body > header .panel a').length }; });
   assert(Math.abs(m.panelTop - m.headerBottom) <= 2, `Panel top ${m.panelTop} is under the header bottom ${m.headerBottom}`);
-  assert(m.panelHeight > 100 && m.links === 5);
+  assert(m.panelHeight > 100 && m.links === menuHrefs.length);
   await scroll(page, 900);
   assert(await headerAway(page), 'Tall: it scrolls away like any block, menu open or not');
   await checkLayout(page);
@@ -2097,7 +2097,7 @@ test('SEO: every page has its own canonical and og:url', () => {
 test('SEO: sitemap lists every built page, robots.txt points to it', () => {
   const xml = readFileSync(resolve('dist/sitemap.xml'), 'utf8');
   const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  const built = seoPages.map(seoUrl);
+  const built = seoPages.filter(f => f !== 'dist/search/index.html').map(seoUrl); // the search page is noindex (#379)
   assert.deepEqual(built.filter(u => !listed.includes(u)), [], 'built pages missing from sitemap');
   assert.deepEqual(listed.filter(u => !built.includes(u)), [], 'sitemap lists pages that are not built');
   assert(readFileSync(resolve('dist/robots.txt'), 'utf8').includes(`Sitemap: ${origin0}/sitemap.xml`));
@@ -2472,3 +2472,120 @@ for (const width of widths) for (const [id, w] of Object.entries(why595)) test(`
 
 // SEO tags and structured data over dist/ (#566): importing registers its tests in this run.
 import './seo.test.mjs';
+
+// Site search (#379).
+const titles = page => page.locator('#results li').evaluateAll(lis => lis.map(li => [li.querySelector('a').textContent, li.querySelector('a').getAttribute('href'), li.querySelector('span').textContent]));
+const status = page => page.locator('#status');
+const found = page => page.waitForFunction(() => /result|No page matches|did not load/.test(document.querySelector('#status').textContent));
+
+test('search: the built page is noindex, not in the sitemap, and its index lists only built pages', () => {
+  const html = readFileSync(resolve('dist/search/index.html'), 'utf8');
+  assert(html.includes('<meta name="robots" content="noindex"'), 'noindex');
+  assert(html.includes('<link rel="canonical" href="https://quantumcomputingcentral.com/search/"'), 'canonical without a query');
+  assert(!/\/search(\/|-index)/.test(readFileSync(resolve('dist/sitemap.xml'), 'utf8')), 'sitemap lists search');
+  const { pages } = JSON.parse(readFileSync(resolve('dist/search-index.json'), 'utf8'));
+  const map = readFileSync(resolve('dist/map/index.html'), 'utf8'), words = readFileSync(resolve('dist/words/index.html'), 'utf8');
+  for (const { url, kind } of pages) {
+    const [path, hash] = url.split('#');
+    assert(existsSync(resolve(`dist${path}index.html`)), `${url} is built`);
+    if (hash) assert((kind === 'planned' ? map : words).includes(`id="${hash}"`), `${url} has its target`);
+  }
+  const lessons = pages.filter(p => p.kind === 'lesson').map(p => p.url).sort();
+  assert.deepEqual(lessons, readdirSync(resolve('dist/learn')).map(id => `/learn/${id}/`).sort(), 'every built lesson');
+});
+
+for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px search by keyboard ${colorScheme} (#379)`, { timeout: 180_000 }, () => visit(width, '/search/', async page => {
+  const loaded = [];
+  page.on('request', r => { if (r.url().endsWith('/search-index.json')) loaded.push(r.url()); });
+  assert.match(await status(page).textContent(), /^Type a word/);
+  assert.equal(await page.locator('#results li').count(), 0);
+  assert.equal(loaded.length, 0, 'the index waits for the first focus');
+  const box = page.getByRole('searchbox', { name: 'Search the site' });
+  for (let i = 0; i < 20 && !(await box.evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await page.keyboard.type('qft');
+  await found(page);
+  assert.equal(loaded.length, 1, 'loaded once');
+  const results = await titles(page);
+  assert.deepEqual(results[0], ['Quantum Fourier transform', '/learn/qft/', 'Lesson']);
+  assert.equal(await status(page).textContent(), `${results.length} results`);
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} search results`);
+
+  await box.fill('BB84');
+  assert.deepEqual((await titles(page))[0], ['BB84', '/map/#bb84', 'Planned']);
+  await box.fill('T1');
+  assert.equal((await titles(page))[0][1], '/learn/t1-t2/');
+  await box.fill('SCHRODINGER');
+  assert.equal((await titles(page))[0][0], 'Schrödinger and Heisenberg pictures');
+
+  await box.fill('<img src=x onerror=alert(1)> zzz');
+  assert.equal(await status(page).textContent(), 'No page matches.');
+  assert.equal(await page.locator('main img').count(), 0, 'typed text is never HTML');
+  assert(await page.getByRole('link', { name: 'All lessons on the map' }).isVisible());
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} search no result`);
+
+  await box.fill('');
+  assert.match(await status(page).textContent(), /^Type a word/);
+  assert(await page.locator('#elsewhere').isHidden());
+
+  // Tab goes from the box into the first result, and Enter opens it.
+  await box.fill('qft');
+  await box.focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/learn/qft/');
+  await page.keyboard.press('Enter');
+  await page.waitForURL(url => new URL(url).pathname === '/learn/qft/', { timeout: 5000 });
+}, { colorScheme }));
+
+test('search: an address with ?q= searches at once, and a planned result opens its map tile (#379)', { timeout: 180_000 }, () => visit(390, '/search/', async page => {
+  await page.goto(`${origin}/search/?q=${encodeURIComponent('toric code')}`);
+  await found(page);
+  assert.equal(await page.getByRole('searchbox').inputValue(), 'toric code');
+  assert.deepEqual((await titles(page))[0], ['Toric code', '/map/#toric-code', 'Planned']);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://quantumcomputingcentral.com/search/');
+  await page.locator('#results a').first().click();
+  await page.locator('#toric-code').waitFor({ state: 'visible' });
+}));
+
+test('search: a failed load says so, links to the map and tries again (#379)', { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  try {
+    let fail = true;
+    await page.route('**/search-index.json', route => fail ? route.abort() : route.continue());
+    await page.goto(origin + '/search/');
+    await page.getByRole('searchbox').fill('qft');
+    await found(page);
+    assert.match(await status(page).textContent(), /^Search did not load\./);
+    assert(await page.getByRole('link', { name: 'All lessons on the map' }).isVisible());
+    fail = false;
+    await page.getByRole('searchbox').fill('qft ');
+    await page.waitForFunction(() => /results/.test(document.querySelector('#status').textContent));
+  } finally { await page.close(); }
+});
+
+for (const width of widths) test(`search: ${width}px without JavaScript shows a sentence and two links (#379)`, { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+  try {
+    await page.goto(origin + '/search/');
+    const main = page.locator('main');
+    // Playwright's text and role finders skip <noscript>, so it is read by selector.
+    const note = main.locator('noscript p');
+    assert(await note.isVisible());
+    assert.match(await note.innerText(), /^Search needs JavaScript\./);
+    assert(await note.locator('a[href="/map/"]').isVisible());
+    assert(await note.locator('a[href="/words/"]').isVisible());
+    assert.equal(await page.locator('input:visible').count(), 0);
+    assert(!(await main.innerText()).includes('Type a word'));
+    await checkLayout(page);
+  } finally { await page.close(); }
+});
+
+test('search: results at 320px with 200% text do not overflow (#379)', { timeout: 180_000 }, () => visit(320, '/search/', async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await page.getByRole('searchbox').fill('a');
+  await page.getByRole('searchbox').fill('quantum');
+  await found(page);
+  await checkLayout(page);
+  await checkAxeFromTop(page, '320px search results, text 200%');
+}));

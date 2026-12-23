@@ -1,17 +1,18 @@
 ---
 import Brand from './Brand.astro';
 import { nav } from './nav.ts';
+const links = [...nav, { href: '/search/', label: 'Search' }]; // Search is in the header only
 const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 ---
 <header class="wrap bar">
   <Brand />
   <nav aria-label="Main">
-    <div class="links">{nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
+    <div class="links">{links.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
     <a class="btn btn-sm" href="/learn/probabilistic-bits/" data-start>Start learning</a>
     <!-- Narrow: the links wait in a native disclosure, so it opens and closes with no script. The script only adds Escape, outside taps and the rest. -->
     <details class="menu">
       <summary>Menu</summary>
-      <div class="panel">{nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
+      <div class="panel">{links.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</div>
     </details>
   </nav>
 </header>

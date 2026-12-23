@@ -95,6 +95,15 @@ test('lesson pages carry LearningResource and BreadcrumbList from the curriculum
   }
 });
 
+// Search (#379) is a tool page, not content.
+test('/search/ is noindex, its canonical has no query, and the sitemap leaves it and its index out', () => {
+  const p = pages.find((x) => x.route === '/search/');
+  assert.ok(p, '/search/ is built');
+  assert.equal(meta(p.head, 'name', 'robots'), 'noindex');
+  assert.equal(attr(p.head.match(/<link\s[^>]*rel="canonical"[^>]*>/)?.[0] ?? '', 'href'), 'https://quantumcomputingcentral.com/search/');
+  assert.doesNotMatch(readFileSync(join(dist, 'sitemap.xml'), 'utf8'), /\/search/);
+});
+
 test('no two pages share a title or a description', () => {
   for (const [name, get] of [['title', titleOf], ['description', (p) => meta(p.head, 'name', 'description')]]) {
     const seen = new Map();

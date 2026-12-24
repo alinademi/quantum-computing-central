@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | swap-01 | Bell measurement on q1,q2 leaves q0,q3 in a Bell state named by the result; each result 1/4 (2, 3, 16-18, 28-30, 42-48) | Ideal circuit | PROVEN | P1; test "joint state is the sum" and "each result" | none |
 | swap-02 | Z if a = 1, then X if b = 1, gives Φ+ up to a global sign (30, 48) | Ideal circuit | PROVEN | P1; fidelity 1 for all four in tests | none |
-| swap-03 | Before the bits arrive q0,q3 are I/4, the same as before the measurement; no signal (6, 18, 32, 50) | No-signalling | PROVEN | P2 | none |
+| swap-03 | Before the bits arrive q0,q3 are I/4, the same as before the measurement; no signal (3, 6, 18, 32, 50) | No-signalling | PROVEN | P2 | none |
 | swap-04 | Worked example: result 10 leaves (\|00⟩−\|11⟩)/√2, fix Z; unsorted 0/1 results agree half the time, always in groups 00 and 10, never in 01 and 11 (32) | Example | PROVEN | P1; agreement test | none |
 | swap-05 | Reading q1 and q2 one at a time leaves no entanglement, and no gate by Bob can make any (34, 50) | Ideal circuit | PROVEN | P3 | none |
 | swap-06 | Two pairs are used up to make one (20, 36) | Resource | PROVEN | P1: q1 and q2 end in a product basis state | none |

@@ -1,6 +1,6 @@
 # quantum-volume: lesson build (#150)
 
-[Issue #150](https://github.com/alinademi/quantum-computing-central/issues/150). Writer evidence for a new lesson. Audited 2026-12-24 at commit 658a8b9a22088e074ea9db7e46b0bf513843ef05. Line numbers refer to `src/content/stops/quantum-volume.mdx`.
+[Issue #150](https://github.com/alinademi/quantum-computing-central/issues/150). Writer evidence for a new lesson. Audited 2026-12-24 at commit c8b21354f33ea6d2eab369789694d20e73341591. Line numbers refer to `src/content/stops/quantum-volume.mdx`.
 
 **Scope:** one number for the largest square random circuit a machine runs well, and what it hides. **Needs:** randomized-benchmarking, connectivity (built).
 

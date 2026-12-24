@@ -799,7 +799,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | temme-2017-mitigation | Temme, Bravyi and Gambetta | 2017 | Error Mitigation for Short-Depth Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.119.180509 | arXiv:1612.02058 | - | - |
 | terhal-2015-qec | Terhal | 2015 | Quantum error correction for quantum memories | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.87.307 | arXiv:1302.3428 | - | - |
 | tindall-2024-kicked | Tindall et al. | 2024 | Efficient Tensor Network Simulation of IBM’s Eagle Kicked Ising Experiment | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.010308 | arXiv:2306.14887 | - | - |
-| tindall-2025-dynamics | Tindall et al. | 2025 | Dynamics of disordered quantum systems with two- and three-dimensional tensor networks | arXiv | Paper | Research | - | arXiv:2503.05693 | - | - |
+| tindall-2025-dynamics | Tindall et al. | 2026 | Dynamics of disordered quantum systems with two- and three-dimensional tensor networks | Science | Paper | Research | 10.1126/science.adx2728 | arXiv:2503.05693 | - | Science 392, 868-872; first posted March 2025 |
+| mauron-2025-tvmc | Mauron and Carleo | 2025 | Challenging the quantum advantage frontier with large-scale classical simulations of annealing dynamics | arXiv | Preprint | Research | - | arXiv:2503.08247 | https://arxiv.org/abs/2503.08247v1 | v1, 11 March 2025 |
+| king-2025-comment | King et al. | 2025 | Comment on: "Dynamics of disordered quantum systems with two- and three-dimensional tensor networks" | arXiv | Preprint | Research | - | arXiv:2504.06283 | https://arxiv.org/abs/2504.06283v1 | v1, 25 March 2025; D-Wave coauthors |
+| nocera-2025-evaluating | Nocera et al. | 2025 | Evaluating classical simulations with a quantum processor | arXiv | Preprint | Research | - | arXiv:2508.15759 | https://arxiv.org/abs/2508.15759v1 | v1, 21 August 2025; D-Wave coauthors |
+| dwave-2026-statement | D-Wave | 2026 | D-Wave's quantum supremacy result stands | D-Wave press release | Vendor claim | Research | - | - | https://www.dwavequantum.com/company/newsroom/press-release/d-wave-s-quantum-supremacy-result-stands/ | 26 May 2026; read 24 December 2026 |
+| sels-2026-wigner | Sels | 2026 | Truncated Wigner dynamics of biclique quantum spin glasses | arXiv | Preprint | Research | - | arXiv:2606.20187 | https://arxiv.org/abs/2606.20187v1 | v1, 18 June 2026 |
+| wiersema-2026-tvmc | Wiersema | 2026 | Numerical simulation of D-Wave's quantum advantage experiment with time-dependent variational Monte Carlo | arXiv | Preprint | Research | - | arXiv:2609.01719 | https://arxiv.org/abs/2609.01719v1 | v1, 1 September 2026 |
 | tomamichel-2016-finite | Tomamichel | 2016 | Quantum Information Processing with Finite Resources | SpringerBriefs in Mathematical Physics | Textbook (free) | Graduate | 10.1007/978-3-319-21891-5 | arXiv:1504.00233 | - | - |
 | tomesh-2022-supermarq | Tomesh et al. | 2022 | SupermarQ: A Scalable Quantum Benchmark Suite | 2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA) | Paper | Research | 10.1109/HPCA53966.2022.00050 | arXiv:2202.11045 | - | - |
 | tulsi-2008-spatial | Tulsi | 2008 | Faster quantum walk algorithm for the two-dimensional spatial search | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.012310 | arXiv:0801.0497 | https://arxiv.org/abs/0801.0497 | - |
@@ -2650,7 +2656,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | willow-2024 | google-2024-willow-blog | Whole announcement: both results, in the maker's words | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ |
 | annealing-claims | king-2025-beyond | Full paper: D-Wave beyond-classical claim | https://arxiv.org/abs/2403.00910 |
 | annealing-claims | tindall-2025-dynamics | Full paper: tensor-network reply | https://arxiv.org/abs/2503.05693 |
-| annealing-claims | larose-2024-history | Section 2.9, A quantum simulation experiment by D-Wave | https://arxiv.org/abs/2412.14703 |
+| annealing-claims | king-2025-comment | Full comment: what D-Wave says the first reply left out | https://arxiv.org/abs/2504.06283v1 |
 | verifiable-advantage | liu-2025-certified | Full paper: certified randomness on H2 | https://arxiv.org/abs/2503.20498 |
 | verifiable-advantage | abanin-2025-echoes | Full paper: Quantum Echoes (OTOC) | https://arxiv.org/abs/2506.10191 |
 | verifiable-advantage | wuttig-2026-otoc | Full preprint: classical replies to three echo experiments | https://arxiv.org/abs/2612.25068v1 |

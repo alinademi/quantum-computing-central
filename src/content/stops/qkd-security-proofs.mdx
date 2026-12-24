@@ -60,7 +60,7 @@ Together they make the key **composable**: in any later use it can be told apart
 
 **From this attack to any attack.** For a protocol that treats all rounds alike, [Christandl, König and Renner](https://arxiv.org/pdf/0809.3019v1#page=3) show that security against collective attacks carries over to all attacks, at a price: for qubit pairs the key is shortened by $30\log_2(n+1)$ bits and the failure number grows by a factor $(n+1)^{15}$. Other routes use a de Finetti theorem or [entropy accumulation](https://arxiv.org/pdf/2102.00021v2#page=26).
 
-**Real sources.** For runs of unlimited length, any joint attack, and devices that are otherwise ideal, where a fraction Δ of the signals may give the spy the basis, [Gottesman and others, eq. 50](https://arxiv.org/pdf/quant-ph/0212066v3#page=17), give the rate $(1-\Delta) - h(Q) - (1-\Delta)\,h(Q/(1-\Delta))$. With a weak laser, pulses of two or more photons are such signals.
+**Real sources.** For runs of unlimited length, any joint attack, and devices that are otherwise ideal, where a fraction Δ of the signals may give the spy the basis, [Gottesman and others, eq. 50](https://arxiv.org/pdf/quant-ph/0212066v3#page=17), give the rate $(1-\Delta) - h(Q) - (1-\Delta)\,h(Q/(1-\Delta))$. With a [weak laser](/learn/qkd/), pulses of two or more photons are such signals.
 
 **Finite blocks.** For any attack, a source of quality q (1 if ideal), a measuring device whose chance to click does not depend on the basis and that keeps no memory, the protocol of [Tomamichel and others, eq. 2](https://arxiv.org/pdf/1103.4130v2#page=5) is $\varepsilon_{sec}$-secret if its key length obeys
 

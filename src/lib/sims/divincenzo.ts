@@ -32,7 +32,7 @@ const choices = (of: Record<string, number>) => Object.keys(of).map((value) => (
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'job', label: 'Job', initial: 'compute', options: [{ value: 'compute', label: 'Compute' }, { value: 'key', label: 'Only share a secret key with light' }, { value: 'link', label: 'Link two quantum computers' }] },
+    { key: 'job', label: 'Job', initial: 'compute', options: [{ value: 'compute', label: 'Compute' }, { value: 'key', label: 'Share a key with light' }, { value: 'link', label: 'Link two quantum computers' }] },
     { key: 'life', label: 'The qubit keeps its state for', initial: '1 s', options: choices(LIFETIMES) },
     { key: 'gate', label: 'One gate takes', initial: '100 µs', options: choices(GATE_TIMES) },
     ...YES_NO.map(([key, label, initial]) => ({ key, label, initial, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }] })),
@@ -42,12 +42,12 @@ export const mathLab: MathLab = {
     if (!Object.hasOwn(NEEDS, job) || !Object.hasOwn(LIFETIMES, life) || !Object.hasOwn(GATE_TIMES, gate) || YES_NO.some(([key]) => values[key] !== 'yes' && values[key] !== 'no')) throw new InputError('Choose from the menus.');
     const missing = failed(values);
     const needed = NEEDS[job as keyof typeof NEEDS];
-    const gates = (needed as readonly number[]).includes(3);
+    const needsLife = (needed as readonly number[]).includes(3);
     return [
       { label: 'Requirements this job needs, by number', value: needed.join(', ') },
       { label: 'Result', value: missing.length ? `Fails ${missing.length} of ${needed.length}` : 'Meets every requirement this job needs' },
       { label: 'Not met', value: missing.map((n) => `${n}: ${RULES[n - 1]}`).join('; ') || 'None' },
-      { label: 'Gates that fit into one lifetime', value: gates ? gatesPerLifetime(life, gate).toLocaleString('en-US') : 'Not part of this job' },
+      { label: 'Gates that fit into one lifetime', value: needsLife ? gatesPerLifetime(life, gate).toLocaleString('en-US') : 'Not part of this job' },
       { label: 'Mark used for a long enough life', value: 'At least 10,000 gates: his rule of thumb from 2000, not the limit of today' },
       { label: 'A figure from 2012', value: 'The surface code allowed 0.57% error in every step, in a model where each step fails at random with the same chance' },
     ];

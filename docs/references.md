@@ -66,6 +66,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kurilovich-2025-readout | Kurilovich et al. | 2025 | High-frequency dispersive readout of a superconducting qubit | arXiv | Preprint | Research | - | arXiv:2501.09161 | https://arxiv.org/abs/2501.09161v2 | v2, 12 November 2026 |
 | kawabata-2026-cryoelectronics | Kawabata | 2026 | Integration and Resource Estimation of Cryoelectronics for Superconducting Fault-Tolerant Quantum Computers | arXiv | Preprint | Research | - | arXiv:2601.03922 | https://arxiv.org/abs/2601.03922v2 | v2, 3 May 2026 |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
+| liu-2025-amplification | Liu et al. | 2025 | Certified randomness amplification by dynamically probing remote random quantum states | arXiv | Preprint | Research | - | arXiv:2511.03686 | https://arxiv.org/abs/2511.03686v1 | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
 | lutomirski-2010-online | Lutomirski | 2010 | An online attack against Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1010.0256 | - | - |
 | lv-2025-minute-memory | Lv et al. | 2025 | Minute-Scale Photonic Quantum Memory | arXiv | Preprint | Research | - | arXiv:2511.12537 | https://arxiv.org/abs/2511.12537v2 | v2 read |
@@ -2445,8 +2446,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | di-randomness | kavuri-2025-curby | Full paper: a public beacon built on a Bell test | https://arxiv.org/abs/2411.05247v1 |
 | di-randomness | acin-2016-certified | Full paper: certified randomness in quantum physics | https://arxiv.org/abs/1708.00265v1 |
 | di-randomness | pironio-2010-random | Full paper: random numbers certified by Bell's theorem | https://arxiv.org/abs/0911.3427v3 |
-| certified-randomness | aaronson-2023-certified | Full paper: certified randomness from quantum supremacy | https://arxiv.org/abs/2303.01625v1 |
-| certified-randomness | liu-2025-certified | Full paper: certified randomness using a trapped-ion quantum processor | https://arxiv.org/abs/2503.20498v1 |
+| certified-randomness | aaronson-2023-certified | Section 1.1, the protocol and why it can work | https://arxiv.org/pdf/2303.01625v1#page=5 |
+| certified-randomness | liu-2025-certified | The protocol run on a trapped-ion computer | https://arxiv.org/pdf/2503.20498v1#page=2 |
+| certified-randomness | liu-2025-amplification | Preprint: from weak randomness to strong, on a remote computer | https://arxiv.org/pdf/2511.03686v1#page=1 |
 | divincenzo | hagar-2024-quantcomp | Section 4, Realisations | https://plato.stanford.edu/entries/qt-quantcomp/#Real |
 | divincenzo | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | divincenzo | divincenzo-2000-physical | Five (plus two) requirements | https://arxiv.org/abs/quant-ph/0002077 |

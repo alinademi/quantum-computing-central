@@ -31,9 +31,7 @@ Where the picture breaks: real lists have many thousands of places, and computer
 
 **Worked example.** Alice holds 1011001, Bob holds 1011101. Number the places 1 to 7. Each makes a three-bit check value: write in binary the numbers of the places that hold a 1, then for each column write 1 if it has an odd count of ones, else 0. Alice's is 001 and Bob's is 100. Where the two differ, 101, is the number 5. Bob flips place 5. Only Alice's 3 bits had to be sent.
 
-At Q = 2% this code fails on about 0.8% of blocks, when two or more places differ. Its f is 3.0: it sends 3 bits where the long-block minimum is about 1.
-
-**Limit of the toy.** With two errors the same rule flips a third place, and Bob ends with three wrong. So real systems [compare a short fingerprint](https://arxiv.org/pdf/2408.15758v1#page=18) of the corrected blocks at the end, and use much longer blocks.
+**Limit of the toy.** With two errors the same rule flips a third place, and Bob ends with three wrong. So real systems [compare a short fingerprint](https://arxiv.org/pdf/2408.15758v1#page=18) of the corrected blocks at the end, and use much longer blocks. At Q = 2% this code fails on about 0.8% of blocks, when two or more places differ. Its f is 3.0: it sends 3 bits where the long-block minimum is about 1.
 
 **Cascade and LDPC.** [Cascade](https://arxiv.org/pdf/1407.3257v2#page=2) compares parities of blocks, then halves a block that disagrees until it finds one error, in many passes and many messages. An LDPC method sends a [long string of parity checks](https://arxiv.org/pdf/2408.15758v1#page=4) and lets Bob work out the errors.
 

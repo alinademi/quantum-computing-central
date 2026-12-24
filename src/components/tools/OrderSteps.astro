@@ -1,15 +1,11 @@
 ---
 // Put the steps in order (#629). All texts, and the message for every order, come from the lesson's data file.
 // Nothing is saved. Cards move with buttons, so there is no drag and no motion.
+import Practice from './Practice.astro';
 interface Props { title: string; task: string; cards: Record<string, string>; start: string; answer: string; results: Record<string, string>; why: string }
 const { title, task, cards, start, answer, results, why } = Astro.props;
-const id = 'practice-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
-<section class="practice" aria-labelledby={id}>
-  <header>
-    <p class="label">Practice</p>
-    <h2 id={id}>{title}</h2>
-  </header>
+<Practice title={title}>
   <qce-order-steps class="tool" data-results={JSON.stringify(results)}>
     <p class="task">{task}</p>
     <ol class="cards" role="list">
@@ -35,7 +31,7 @@ const id = 'practice-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
       <p>{why}</p>
     </details>
   </qce-order-steps>
-</section>
+</Practice>
 
 <script>
   class OrderSteps extends HTMLElement {
@@ -76,9 +72,6 @@ const id = 'practice-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
 </script>
 
 <style>
-  .practice { display: grid; gap: var(--s4); margin-top: var(--s6); padding: var(--s5) var(--s4); background: var(--plate); border: 1px solid var(--rule); border-radius: var(--r); min-width: 0 }
-  header { display: grid; gap: var(--s2) }
-  h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); scroll-margin-top: var(--s4) }
   .task { max-width: var(--read) }
   .cards { display: grid; gap: var(--s2); padding: 0; margin: 0; list-style: none; counter-reset: step }
   .cards li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); counter-increment: step }
@@ -88,8 +81,5 @@ const id = 'practice-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
   .moves .btn { min-width: 4rem; justify-content: center; scroll-margin-block: 6rem 1rem }
   .btn[aria-disabled="true"] { background: transparent; color: var(--ink); opacity: .4; cursor: default }
   .tool-readout { font-weight: 600 }
-  summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; cursor: pointer }
   .solved { padding-left: 1.4rem; margin: var(--s2) 0 }
-  details p { max-width: var(--read); color: var(--ink-2) }
-  @media (min-width: 40rem) { .practice { padding: var(--s5) } }
 </style>

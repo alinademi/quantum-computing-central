@@ -1,0 +1,91 @@
+---
+// Name the reason for each line of a proof (#629). Lines, reasons and messages come from the lesson's data
+// file. One line is asked at a time, with the lines before it in view. Nothing is saved.
+import Practice from './Practice.astro';
+interface Props { title: string; task: string; reasons: string[]; without: string[]; lines: { text: string; answer: number }[]; messages: string[][] }
+const { title, task, reasons, without, lines, messages } = Astro.props;
+---
+<Practice title={title}>
+  <qce-name-reason class="tool" data-messages={JSON.stringify(messages)}>
+    <p class="task">{task}</p>
+    <form>
+      {lines.map((line, i) => (
+        <section data-line hidden={i > 0}>
+          <h3 tabindex="-1">Line {i + 1} of {lines.length}</h3>
+          <ol>{lines.slice(0, i + 1).map(earlier => <li>{earlier.text}</li>)}</ol>
+          <fieldset>
+            <legend>What allows line {i + 1}?</legend>
+            {reasons.map((reason, j) => <label><input type="radio" name={`reason-${i}`} value={j} /> <span>{reason}</span></label>)}
+          </fieldset>
+        </section>
+      ))}
+      <div class="tool-controls">
+        <button type="submit" class="btn btn-sm" disabled>Check</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="back" disabled>Back</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="next" disabled>Next line</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="reset" disabled>Reset</button>
+      </div>
+    </form>
+    <p class="tool-readout" role="status" aria-live="polite"></p>
+    <noscript><p>Turn on JavaScript to go through the lines. The answers are below.</p></noscript>
+    <details>
+      <summary>Show the answers</summary>
+      <ol>{lines.map(line => (
+        <li>
+          {line.text}
+          <p><strong>{reasons[line.answer]}.</strong> {without[line.answer]}</p>
+        </li>
+      ))}</ol>
+    </details>
+  </qce-name-reason>
+</Practice>
+
+<script>
+  class NameReason extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!, status = this.querySelector('[role="status"]')!;
+      const messages: string[][] = JSON.parse(this.dataset.messages!);
+      const sections = [...this.querySelectorAll<HTMLElement>('[data-line]')];
+      const check = this.querySelector<HTMLButtonElement>('[type="submit"]')!;
+      const [back, next, reset] = ['back', 'next', 'reset'].map(name => this.querySelector<HTMLButtonElement>(`[data-do="${name}"]`)!);
+      let at = 0;
+      const show = (i: number) => {
+        at = i;
+        sections.forEach((section, j) => { section.hidden = j !== at; });
+        back.disabled = at === 0;
+        next.disabled = at === sections.length - 1;
+        status.textContent = '';
+      };
+      const go = (i: number) => { show(i); sections[at].querySelector('h3')!.focus(); };
+      back.onclick = () => go(at - 1);
+      next.onclick = () => go(at + 1);
+      reset.onclick = () => { form.reset(); show(0); };
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const picked = sections[at].querySelector<HTMLInputElement>('input:checked');
+        status.textContent = picked ? messages[at][Number(picked.value)] : 'Pick a reason first.';
+      });
+      // A new pick removes the old verdict.
+      form.addEventListener('change', () => { status.textContent = ''; });
+      check.disabled = reset.disabled = false;
+      show(0);
+    }
+  }
+  if (!customElements.get('qce-name-reason')) customElements.define('qce-name-reason', NameReason);
+</script>
+
+<style>
+  .task { max-width: var(--read) }
+  form, section, fieldset { display: grid; gap: var(--s3); min-width: 0 }
+  [hidden] { display: none !important }
+  h3 { font-size: 1.125rem; scroll-margin-top: 6rem }
+  ol { display: grid; gap: var(--s2); padding-left: 1.4rem; margin: 0; max-width: var(--read); list-style: decimal }
+  li { overflow-wrap: anywhere }
+  section ol li:last-child { font-weight: 600 }
+  fieldset { gap: var(--s2); margin: 0; padding: 0; border: 0 }
+  legend { padding: 0; margin-bottom: var(--s2); font-weight: 600 }
+  .tool label { display: flex; align-items: center; gap: var(--s3); min-height: 2.75rem; padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); font-weight: 400; cursor: pointer }
+  input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal) }
+  label span { min-width: 0 }
+  .tool-readout { font-weight: 600; white-space: pre-line }
+</style>

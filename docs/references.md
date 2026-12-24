@@ -3196,7 +3196,7 @@ Partial or weak cover:
 - `topological`: picks explain the Majorana route; no free source found for Majorana 1 (2025) or the 2026 critique.
 - `ft-algorithm-demos`: built from Bluvstein 2023, He et al. 2025 and Perlin et al. 2026 (Phys. Rev. X 16, 041048; arXiv 2603.04584).
 - `cryogenics`, `spin-qubits`, `sdk-zoo`: no pick at Beginner level. Picks are a research paper (Krinner), a graduate review (Burkard) and software papers (Killoran, Smith).
-- One pick only: `silicon-fab`, `tket`, `optimal-control`, `nobel-prizes`, `geopolitics`. (The current ft-algorithm-demos row has three picks.)
+- One pick only: `silicon-fab`, `tket`, `open-systems-sim`, `optimal-control`, `nobel-prizes`, `geopolitics`. (The current ft-algorithm-demos row has three picks.)
 - `nobel-prizes` now has three picks, from the academy's own texts; the line above is out of date for it.
 - Many papers have an open journal copy on nature.com, journals.aps.org, iopscience, pnas.org or springeropen, all blocked here. Those picks link the arXiv PDF instead (for example Linke, Bonilla Ataides, Wu, Kubica, Breuckmann, Babbush, Nation, Takagi, Lee, Fox, Tindall, Krinner).
 

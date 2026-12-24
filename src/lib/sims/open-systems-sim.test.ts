@@ -87,7 +87,7 @@ test('Given the guess, then a longer plain pulse with decay has a larger error',
 
 test('Given the page, then the sources, the archived library and the model are said', () => {
   const page = readFileSync(new URL('../../content/stops/open-systems-sim.mdx', import.meta.url), 'utf8');
-  for (const text of ['Physics Reports', 'archived', '24 December 2026', 'Qiskit Dynamics', 'QuTiP', 'leakage', 'T_1 = T_2', 'max_step', '500']) assert.ok(page.includes(text), text);
+  for (const text of ['Physics Reports', 'archived', '24 December 2026', 'Qiskit Dynamics', 'QuTiP', 'called leakage', 'T_1 = T_2', 'max_step', '500']) assert.ok(page.includes(text), text);
 });
 
 test('the smooth pulse has area π', () => {

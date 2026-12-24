@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/speedup-needs-structure.ts';
 
 <Depth level="kid">
 
-Guess whether all coins match or exactly half are heads. A promise rules out the messy cases. When an answer must be given for every possible list of bits, ordinary and quantum query counts can differ only by a fixed power, not by an exponential. Quantum shortcuts often need special rules like this. The picture breaks because a quantum query can combine choices, unlike picking up one coin.
+Someone hides a row of coins, and you peek at them one at a time. You are promised that either all show the same side or exactly half show heads, and you must say which. The promise rules out the messy cases. Now drop every promise: each possible row has one fixed right answer, yes or no. Then the number of peeks an ordinary method needs grows at most like the fourth power of the number a quantum method needs. That gap can be large, but it is not exponential. So an exponential quantum shortcut in peeks, for a yes-or-no question, needs a special rule such as a promise. A promise alone does not give one: in the coin game above, a few random peeks usually settle it too. The picture breaks because a quantum peek can ask about many coins at once in superposition, and does not simply show them all.
 
 </Depth>
 

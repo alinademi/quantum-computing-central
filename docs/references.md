@@ -1216,6 +1216,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | babbush-2026-ecc | Babbush et al. | 2026 | Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations | arXiv | Paper | Research | - | arXiv:2603.28846 | https://arxiv.org/abs/2603.28846v2 | Preprint |
 | cain-2026-atoms | Cain et al. | 2026 | Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits | arXiv | Paper | Research | - | arXiv:2603.28627 | https://arxiv.org/abs/2603.28627v1 | Preprint |
 | webster-2026-pinnacle | Webster et al. | 2026 | The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes | arXiv | Paper | Research | - | arXiv:2602.11457 | https://arxiv.org/abs/2602.11457v2 | Preprint |
+| webster-2026-fixed | Webster, Peham and Cohen | 2026 | The Pinnacle Architecture with fixed connectivity of degree eight | arXiv | Paper | Research | - | arXiv:2609.21249 | https://arxiv.org/abs/2609.21249v1 | Preprint |
+| xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
+| pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
+| mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
 
 ## Learn more
 
@@ -2117,6 +2121,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rsa | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact of quantum computing) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
 | q-day | gidney-2021-rsa | Full paper: RSA-2048 with 20 million noisy qubits | https://quantum-journal.org/papers/q-2021-04-15-433/pdf/ |
 | q-day | gidney-2025-million | Full paper: RSA-2048 with less than a million noisy qubits | https://arxiv.org/abs/2505.15917v1 |
+| q-day | webster-2026-pinnacle | Table VI, qubits needed for each run time | https://arxiv.org/pdf/2602.11457v2#page=18 |
 | hndl | moody-2026-ir8547 | Section 3, Migration Considerations (Mosca's theorem, harvest now decrypt later) | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15 |
 | hndl | pirandola-2020-advances | Section I, Introduction (Mosca's x + y > z) | https://arxiv.org/abs/1906.01645v1 |
 | grover-symmetric | dewolf-notes | Sections 7.1 and 7.2, the search problem and Grover's algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=65 |

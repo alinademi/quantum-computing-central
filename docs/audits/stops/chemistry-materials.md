@@ -1,6 +1,6 @@
 # chemistry-materials: lesson build (#242)
 
-[Issue #242](https://github.com/alinademi/quantum-algos/issues/242). Writer evidence for a new lesson. Audited 2026-12-24 at commit 60efc092997ac58e9178cb25178821e2f3b98b21. Line numbers refer to `src/content/stops/chemistry-materials.mdx` at that commit. Model `src/lib/sims/chemistry-materials.ts`, tests beside it.
+[Issue #242](https://github.com/alinademi/quantum-algos/issues/242). Writer evidence for a new lesson. Audited 2026-12-24 at commit bce26d6a1e922e44dcb5e47f2b21b49f95eb5069. Line numbers refer to `src/content/stops/chemistry-materials.mdx` at that commit. Model `src/lib/sims/chemistry-materials.ts`, tests beside it.
 
 **Scope:** why chemistry is named as a use, what accuracy is for, classical rivals, dated estimates. **Needs:** use-cases, phase-estimation, vqe. It links to them, ground-state-prep, condensed-matter and femoco, which owns the history of FeMoco estimates. The curriculum line is changed in this commit series: it now says what the 2026 classical work estimated, with its error bar.
 
@@ -22,7 +22,7 @@
 | cm-12 | Projected, not run: a direct variational calculation within 1 kcal/mol of the extrapolated value, about 23 hours at Frontier's ideal speed (47) | Projection | SOURCE-VERIFIED | Zhai p.12 | said not to be run |
 | cm-13 | Quantum projection: 1,459 logical qubits, 9.99 x 10^8 Toffolis, 4.5 million physical qubits, 8.6 hours, error 0.1%, starting state assumed right; preparing it costs about as much again (48) | Resource estimate | SOURCE-VERIFIED | Low p.3 Table I, p.14, p.15 | none |
 | cm-14 | The two sets of numbers do not settle other molecules or quantities (50) | Scope | PROVEN | both concern one energy of one model | none |
-| cm-15 | Li2FeSiO4: 2,375 to 6,652 logical qubits; at 100 MHz from under a day to about a year, a few weeks for the basis the authors call appropriate; years at 10 kHz (52) | Resource estimate | SOURCE-VERIFIED | Delgado p.21, p.22 | one run; the paper says runs may need repeating |
+| cm-15 | Li2FeSiO4: 2,375 to 6,652 logical qubits; at 100 MHz from under a day to about a year, a few weeks for the basis the authors call appropriate; years at 10 kHz; runs may need repeating (52) | Resource estimate | SOURCE-VERIFIED | Delgado p.21, p.22 | one run; said that it may need repeating |
 | cm-16 | 10 x 10 spin and Hubbard lattices: crossover with tensor networks within hours with a few hundred thousand physical qubits (54) | Resource estimate | SOURCE-VERIFIED | Yoshioka p.1 | said to be simplified models and an estimate |
 | cm-17 | Lab rows and guess (58-60) | Calculation | PROVEN | P1 to P3, tests | no molecule is computed, said |
 
@@ -53,5 +53,3 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 | yoshioka-2024-crossover | https://arxiv.org/pdf/2210.14109v3 | 8710823 | `aeff0ccc3e091dbbbb074ada8ff3618db7047facd8a6e189071eb19a280b898a` | title on p.1; Crossref 10.1038/s41534-024-00839-4 | 1, 8, 9 |
 
 **Not checked:** the journal texts of all these papers (the arXiv versions were read; for Zhai and others only the journal record and abstract were checked); errata; how Low's and Delgado's numbers would change with newer methods; screen readers (#587).
-
-**Independent review:** Pending.

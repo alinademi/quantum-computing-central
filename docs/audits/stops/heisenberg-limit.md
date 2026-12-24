@@ -1,6 +1,6 @@
 # heisenberg-limit: lesson build (#217)
 
-[Issue #217](https://github.com/alinademi/quantum-computing-central/issues/217). Writer evidence for a new lesson. Audited 2026-12-24 at commit b57d70430a65870cd2a01201451ccaccfe1113ca. Line numbers refer to `src/content/stops/heisenberg-limit.mdx` at that commit. Model `src/lib/sims/heisenberg-limit.ts`, tests `heisenberg-limit.test.ts`, lab entry `src/lib/labs/heisenberg-limit.ts`.
+[Issue #217](https://github.com/alinademi/quantum-computing-central/issues/217). Writer evidence for a new lesson. Audited 2026-12-24 at commit 44c68b0d103515dc017336721abeaf7b59f0b9ec. Line numbers refer to `src/content/stops/heisenberg-limit.mdx` at that commit. Model `src/lib/sims/heisenberg-limit.ts`, tests `heisenberg-limit.test.ts`, lab entry `src/lib/labs/heisenberg-limit.ts`.
 
 **Scope:** what entangled probes add to a fixed number of probes, without noise and with it. **Needs:** shot-noise-limit (1/√N) and ghz-paradox (the GHZ state), both built. The curriculum line changes "the ultimate scaling" to "the best scaling when the probes do not interact".
 

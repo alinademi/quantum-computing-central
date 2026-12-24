@@ -1,6 +1,6 @@
 # optimization-logistics: lesson build (#241)
 
-[Issue #241](https://github.com/alinademi/quantum-algos/issues/241). Writer evidence for a new lesson. Audited 2026-12-24 at commit ee3ed5b8a84e5404fef2ec4cc0889a06d73a5ad5. Line numbers refer to `src/content/stops/optimization-logistics.mdx` at that commit. Model `src/lib/sims/optimization-logistics.ts`, tests beside it.
+[Issue #241](https://github.com/alinademi/quantum-algos/issues/241). Writer evidence for a new lesson. Audited 2026-12-24 at commit 14f02a0918aa02fdb3dbe954dc740b338d2212d2. Line numbers refer to `src/content/stops/optimization-logistics.mdx` at that commit. Model `src/lib/sims/optimization-logistics.ts`, tests beside it.
 
 **Scope:** routes, schedules and portfolios as a cost with rules; what is proven, tried and estimated. **Needs:** use-cases, qaoa, annealing. It links to them, qaoa-variants, annealing-claims, minimum-finding and shor.
 
@@ -20,8 +20,8 @@
 | ol-10 | Superpolynomial gap for approximation, specially built instances, RSA hardness assumed, uses Shor (45) | Conditional theorem | SOURCE-VERIFIED | Pirnay p.1, p.2, p.4 (Theorem II.3) | reported, not reproved |
 | ol-11 | Superquadratic gains for exact answers to useful problems: open (46) | Survey statement | SOURCE-VERIFIED | Dalzell p.81 | none |
 | ol-12 | Heuristics mostly without proof; LABS: up to 40 qubits, noiseless, fits 1.46^N, 1.21^N, 1.34^N; not error-correction cost; used for radar pulse design, not logistics (48) | Numerical study | SOURCE-VERIFIED | Dalzell p.81; Shaydulin p.1, p.5 Table 1, p.7 | said to be a fit, not a proof |
-| ol-13 | Spin model with 512 variables: about a day, about a million physical qubits, against about four CPU-minutes, at error 0.1% (52) | Resource estimate | SOURCE-VERIFIED | Sanders p.1, p.55, p.53 Table VIII | Table VIII gives 1.4 x 10^6 qubits at 10^-3 and 4.4 x 10^5 at 10^-4, so "a million" is the 0.1% case |
-| ol-14 | Interior point method, 100 assets: 8 x 10^6 logical qubits, 7 x 10^29 T gates, loading and readout counted; laptop seconds (53) | Resource estimate | SOURCE-VERIFIED | portfolio p.3, p.4 Table I | said to be another method than QAOA or annealing |
+| ol-13 | Spin model with 512 variables: about a day, about a million physical qubits, against about four CPU-minutes, under assumptions that favor the quantum side (exactly quadratically fewer steps), at error 0.1% (52) | Resource estimate | SOURCE-VERIFIED | Sanders p.1 ("quantum-favorable assumptions"), p.55, p.53 Table VIII | Table VIII gives 1.4 x 10^6 qubits at 10^-3 and 4.4 x 10^5 at 10^-4, so "a million" is the 0.1% case |
+| ol-14 | Interior point method, 100 assets: 8 x 10^6 logical qubits, 7 x 10^29 T gates, loading and readout counted; laptop seconds; authors: not the final word (53) | Resource estimate | SOURCE-VERIFIED | portfolio p.3, p.4 Table I; published 2023 (Crossref) | said to be another method than QAOA or annealing |
 | ol-15 | Quadratic or smaller speedups alone unlikely useful unless overheads shrink greatly (54) | Survey judgement | SOURCE-VERIFIED | Dalzell p.76 | condition kept |
 | ol-16 | Lab rows and guess (60-62) | Calculation | PROVEN | P3, tests against a hand-written cost | no quantum algorithm runs, said |
 

@@ -876,6 +876,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | magniez-2011-search | Magniez et al. | 2011 | Search via Quantum Walk | SIAM Journal on Computing | Paper | Research | 10.1137/090745854 | arXiv:quant-ph/0608026 | https://arxiv.org/abs/quant-ph/0608026 | - |
 | mahadev-2022-verification | Mahadev | 2022 | Classical Verification of Quantum Computations | SIAM Journal on Computing | Paper | Research | 10.1137/20M1371828 | arXiv:1804.01082 | https://arxiv.org/abs/1804.01082 | - |
 | main-2025-distributed | Main et al. | 2025 | Distributed quantum computing across an optical network link | Nature | Paper | Research | 10.1038/s41586-024-08404-x | arXiv:2407.00835 | - | - |
+| eisert-2000-nonlocal | Eisert, Jacobs, Papadopoulos and Plenio | 2000 | Optimal local implementation of nonlocal quantum gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.62.052317 | arXiv:quant-ph/0005101 | - | v2 p. 2 (Theorem 1) |
+| chou-2018-teleported-gate | Chou et al. | 2018 | Deterministic teleportation of a quantum gate between two logical qubits | Nature | Paper | Research | 10.1038/s41586-018-0470-y | arXiv:1801.05283 | - | v1 p. 5 |
+| daiss-2021-nonlocal-gate | Daiss et al. | 2021 | A quantum-logic gate between distant quantum-network modules | Science | Paper | Research | 10.1126/science.abe3150 | arXiv:2103.13095 | - | v1 pp. 1, 3 |
+| nickerson-2013-noisy-network | Nickerson, Li and Benjamin | 2013 | Topological quantum computing with a very noisy network and local error rates approaching one percent | Nature Communications | Paper | Research | 10.1038/ncomms2773 | arXiv:1211.2217 | - | v1 pp. 1-4 |
 | manetsch-2024-tweezer | Manetsch et al. | 2025 | A tweezer array with 6,100 highly coherent atomic qubits | Nature | Paper | Research | 10.1038/s41586-025-09641-4 | arXiv:2403.12021 | - | arXiv title: "A tweezer array with 6100 highly coherent atomic qubits" |
 | manucharyan-2009-fluxonium | Manucharyan et al. | 2009 | Fluxonium: Single Cooper-Pair Circuit Free of Charge Offsets | Science | Paper | Research | 10.1126/science.1175552 | arXiv:0906.0831 | - | - |
 | manzano-2020-lindblad | Manzano | 2020 | A short introduction to the Lindblad master equation | AIP Advances | Review | Graduate | 10.1063/1.5115323 | arXiv:1906.04478 | - | - |
@@ -2633,8 +2637,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | entanglement-routing | pant-2019-routing | Full paper: routing entanglement in the quantum internet | https://arxiv.org/abs/1708.07142v2 |
 | entanglement-routing | kozlowski-2023-rfc9340 | Section 7, A Thought Experiment Inspired by Classical Networks (routing) | https://www.rfc-editor.org/rfc/rfc9340.html#section-7 |
 | distributed-qc | wang-2024-rfc9583 | Section 4.3, Distributed Quantum Computing | https://www.rfc-editor.org/rfc/rfc9583.html#section-4.3 |
-| distributed-qc | main-2025-distributed | Full paper: distributed quantum computing across an optical network link | https://arxiv.org/abs/2407.00835v1 |
-| distributed-qc | cirac-1999-distributed | Full paper: distributed quantum computation over noisy channels | https://arxiv.org/abs/quant-ph/9803017v2 |
+| distributed-qc | main-2025-distributed | A teleported gate between two ion modules, measured | https://arxiv.org/pdf/2407.00835v1#page=3 |
+| distributed-qc | cirac-1999-distributed | When noisy shared pairs are worth it | https://arxiv.org/pdf/quant-ph/9803017v2#page=1 |
 | distributed-sensing | proctor-2018-networked | When correlations between sensors help | https://arxiv.org/pdf/1702.04271v1#page=1 |
 | distributed-sensing | zhang-2021-distributed | Review: the gain for a combined number | https://arxiv.org/pdf/2010.14744v2#page=4 |
 | distributed-sensing | guo-2019-distributed | Four nodes against separate probes | https://arxiv.org/pdf/1905.09408v2#page=4 |

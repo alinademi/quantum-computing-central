@@ -27,7 +27,7 @@ Where the picture breaks: for a quantum computer, how much luck alone can score 
 
 **The idea.** One test, such as [quantum volume](/learn/quantum-volume/), gives one number from one kind of circuit. A **benchmark suite** collects many circuits, with rules for running and scoring them. Four examples do different jobs.
 
-**QED-C suite** (from an industry group, the Quantum Economic Development Consortium).
+**QED-C suite** (from members of the Quantum Economic Development Consortium).
 
 - Measures: [how good the results are, and how long the run takes](https://arxiv.org/pdf/2110.03137v3#page=7), on circuits taken from known algorithms, as their width (qubits) and depth (layers) grow.
 - Leaves out: any task not on [its list](https://arxiv.org/pdf/2110.03137v3#page=6). The paper says it [looks mainly at result quality](https://arxiv.org/pdf/2110.03137v3#page=5), not at speed.
@@ -83,7 +83,7 @@ Real noise is not a plain mix with uniform output, so on hardware the score is n
 
 **Depth depends on a choice.** QED-C counts depth after [transpiling to one fixed gate set](https://arxiv.org/pdf/2110.03137v3#page=9) with all qubits connected, and calls that choice unavoidably subjective.
 
-**Features.** SupermarQ's six are program communication, critical depth, entanglement ratio, parallelism, liveness and measurement. For example, [program communication](https://arxiv.org/pdf/2202.11045v3#page=4) is $\sum_i d_i/(N(N-1))$, where $d_i$ counts the other qubits that qubit $i$ shares a two-qubit gate with. It is 0 for no two-qubit gates and 1 when every pair interacts.
+**Features.** SupermarQ's six are program communication, critical depth, entanglement ratio, parallelism, liveness and measurement. For example, [program communication](https://arxiv.org/pdf/2202.11045v3#page=4) is $\sum_i d_i/(N(N-1))$, where $d_i$ counts the other qubits that qubit $i$ meets in gates on two or more qubits. It is 0 when there are no such gates and 1 when every pair meets.
 
 **Levels of a circuit.** MQT Bench gives each circuit at [four levels](https://arxiv.org/pdf/2204.13719v3#page=3): algorithm, gates not tied to a device, a device's own gates, and placed on the device's qubits. So a tool can be tested on the input it really takes.
 

@@ -1,0 +1,67 @@
+---
+description: "How NIST's ML-KEM gives two sides a shared secret key, what a changed message does, its sizes and what it leaves out."
+answer: "ML-KEM lets two sides get the same 32-byte secret key over an open line. NIST published it as FIPS 203 on 13 August 2024, built on CRYSTALS-Kyber. It is believed to be secure, also against quantum computers, but this is not proved."
+myth:
+  claim: "ML-KEM proves who you are talking to."
+  truth: "It does not. It agrees a key with whoever holds the other half. To know who that is takes something more, such as digital signatures and certificates."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/ml-kem.ts';
+
+<Depth level="kid">
+
+Alice and Bob want one secret that both know, but everyone can read what they send.
+
+Alice sends out an open padlock and keeps its key at home. Bob uses the padlock to lock up something random and sends it back. Only Alice can open it. Now both know the same secret, and they use it to scramble what they say next.
+
+Where the picture breaks: the padlock is made of numbers, not metal. It is safe only as long as a certain number puzzle is hard, and nobody has proved that it is. And the padlock does not say who sent it.
+
+</Depth>
+
+<Depth level="student">
+
+**Three steps.** ML-KEM is a [key-encapsulation mechanism](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=22).
+
+1. Alice makes two keys. She publishes the encapsulation key and keeps the decapsulation key.
+2. Bob uses her public key. He gets a 32-byte shared key and a ciphertext, and sends the ciphertext.
+3. Alice uses her private key on the ciphertext and gets the same shared key.
+
+The shared key is then used by ordinary [symmetric encryption](/learn/crypto-basics/).
+
+**Worked example.** With the set called ML-KEM-768, Alice sends a key of 1184 bytes and Bob answers with 1088 bytes: [2272 bytes](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=48) to agree on 32.
+
+**What it leaves out.** Someone in the middle could hand Bob a padlock of their own. Most uses [need authentication](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=25) as well.
+
+**Why "believed".** The standard rests on the [presumed hardness](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=22) of a problem called Module Learning With Errors, built from noisy equations as in [lattice cryptography](/learn/lattice-crypto/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Three parameter sets**, with their [security categories](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=23) and [sizes](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=48). "Key" is the public encapsulation key.
+
+- ML-KEM-512: category 1, key 800 bytes, ciphertext 768 bytes.
+- ML-KEM-768: category 3, key 1184 bytes, ciphertext 1088 bytes. NIST recommends it [as the default](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24) (October 2026).
+- ML-KEM-1024: category 5, key 1568 bytes, ciphertext 1568 bytes.
+
+**Inside.** A simpler public-key scheme, K-PKE, does the encrypting. It must [not be used on its own](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=23), because it is not safe against someone who sends altered ciphertexts. ML-KEM wraps it:
+
+- Bob picks a random message. The shared key, and the randomness for encrypting the message, come from hashing it together with a hash of Alice's public key.
+- Alice decrypts, then [encrypts the result again](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=42) and compares it with what arrived.
+- If they differ, she returns a key made from the ciphertext and a secret value of her own. This is called implicit rejection. No error is raised.
+
+A ciphertext of [the wrong length](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=46) fails the input checks instead.
+
+**Rare failures.** Even untouched, the two keys can differ: with a chance of [about 2⁻¹⁶⁵](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=24) for ML-KEM-768, under the standard's assumption about its hash functions.
+
+**What is claimed.** NIST calls ML-KEM [presently believed to be secure](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=10), also against large quantum computers, and [believed to hold up against altered ciphertexts](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=18) (the property IND-CCA). It also warns that [code that follows the standard is not thereby secure](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=24).
+
+</Depth>
+
+<Lab title="Change one number" intro="Bob sends four bits, hidden in small numbers. Change one on the way and see what Alice ends up with. This toy has no security, and its numbers are not from the standard." model="Classical demo" notShown="Real sizes, polynomials, compression, real hash functions, the input checks, authentication, side channels and any security.">
+<Guess {...guess} />
+<CalcLab id="ml-kem" lab={mathLab} />
+</Lab>

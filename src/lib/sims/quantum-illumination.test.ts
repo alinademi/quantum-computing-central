@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GAIN, KEPT, CELLS, SETTINGS, ratio, errorBound, verdict, mathLab, guess } from './quantum-illumination.ts';
+import { GAIN, KEPT, CELLS, ratio, verdict, mathLab, guess } from './quantum-illumination.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 const receivers = Object.keys(GAIN) as (keyof typeof GAIN)[];
@@ -31,24 +31,41 @@ test('Given idler loss and several cells together, then they multiply and the co
   assert.equal(row('best', 'quarter', 4, 'Error exponent'), '0.25 times (-6.0 dB)');
 });
 
-test('Given every setting, then the verdict and the two bounds agree with the ratio', () => {
+test('Given every setting, then the verdict agrees with the ratio', () => {
   for (const [r, l, k] of all) {
     const x = ratio(r, l, k);
     assert.equal(verdict(x), x > 1 ? 'The entangled signal is ahead' : x === 1 ? 'Tie: no gain' : 'The plain coherent signal is better');
-    assert.equal(Math.sign(errorBound(1) - errorBound(x)), Math.sign(x - 1));
-    assert.ok(errorBound(x) > 0 && errorBound(x) < 0.5);
   }
 });
 
-test('Given the paper settings and a million modes, then the bounds are those of the bright-noise formulas', () => {
-  assert.deepEqual(SETTINGS, { kappa: 0.01, ns: 0.01, nb: 20, modes: 1e6 });
-  const a = SETTINGS.modes * SETTINGS.kappa * SETTINGS.ns / SETTINGS.nb;
-  assert.ok(Math.abs(errorBound(1) - Math.exp(-a / 4) / 2) < 1e-12);
-  assert.ok(Math.abs(errorBound(4) - Math.exp(-a) / 2) < 1e-12);
-  assert.ok(Math.abs(errorBound(1) - 0.1433) < 1e-4);
-  assert.ok(Math.abs(errorBound(4) - 0.00337) < 1e-5);
-  assert.equal(row('best', 'none', 1, 'Coherent signal'), 'at most 14.3%');
-  assert.equal(row('best', 'none', 1, 'Entangled signal'), 'at most 0.337%');
+/** Independent of the sim: the quantum Chernoff quantity per mode (at s = 1/2, its minimum here) of Tan et al.'s
+ * two Gaussian states, from their covariance matrices with the vacuum set to 1 (Pirandola and Lloyd 2008 formula). */
+function entangled(kappa: number, ns: number, nb: number): number {
+  const G = (p: number, x: number) => 2 ** p / ((x + 1) ** p - (x - 1) ** p);
+  const L = (p: number, x: number) => ((x + 1) ** p + (x - 1) ** p) / ((x + 1) ** p - (x - 1) ** p);
+  const S = 2 * ns + 1, B = 2 * nb + 1, A = 2 * kappa * ns + B, c = 2 * Math.sqrt(kappa * ns * (ns + 1));
+  const R = Math.sqrt((A + S) ** 2 - 4 * c * c), back = (R + A - S) / 2, idler = (R - A + S) / 2;
+  const x = Math.sqrt((A + S + R) / (2 * R)), y = Math.sqrt((A + S - R) / (2 * R));
+  const a = L(0.5, back), b = L(0.5, idler);
+  const q11 = L(0.5, B) + x * x * a + y * y * b, q22 = L(0.5, S) + y * y * a + x * x * b, q12 = x * y * (a + b);
+  return -Math.log((4 * G(0.5, B) * G(0.5, S) * G(0.5, back) * G(0.5, idler)) / (q11 * q22 - q12 * q12));
+}
+const coherent = (kappa: number, ns: number, nb: number) => kappa * ns * (Math.sqrt(nb + 1) - Math.sqrt(nb)) ** 2;
+const bound = (exponent: number, modes: number) => Math.exp(-modes * exponent) / 2;
+
+test('Given the paper settings and a million modes, then the worked example bounds follow and the gain is 3.2, not 4', () => {
+  const c = coherent(0.01, 0.01, 20), q = entangled(0.01, 0.01, 20);
+  assert.ok(Math.abs(bound(c, 1e6) - 0.1477) < 5e-4);
+  assert.ok(Math.abs(bound(q, 1e6) - 0.0096) < 5e-5);
+  assert.ok(Math.abs(q / c - 3.244) < 5e-3);
+  assert.ok(Math.abs(10 * Math.log10(q / c) - 5.1) < 0.05);
+});
+
+test('Given an ever fainter signal in ever brighter noise, then the gain climbs towards 4', () => {
+  const at = (ns: number, nb: number) => entangled(0.01, ns, nb) / coherent(0.01, ns, nb);
+  const steps = [at(0.01, 20), at(0.001, 600), at(0.0001, 10000)];
+  assert.ok(steps[0] < steps[1] && steps[1] < steps[2] && steps[2] < 4);
+  assert.ok(4 - steps[2] < 0.05);
 });
 
 test('lab: anything outside the menus is an input error', () => {

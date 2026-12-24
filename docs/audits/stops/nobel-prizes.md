@@ -11,7 +11,7 @@
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | np-01 | Who got each prize and what for (3, 30, 36, 42) | Record | SOURCE-VERIFIED | The three releases | none |
-| np-02 | No citation is for building a quantum computer (3-6) | Reading of three texts | SOURCE-VERIFIED | The three citations, quoted at 30, 36, 42 | They name methods, entangled photons and pioneering quantum information science, and tunnelling and quantisation |
+| np-02 | No citation is for building a quantum computer (3-6) | Reading of three texts | SOURCE-VERIFIED | The three citations, quoted at 30, 36, 42 | They name methods, entangled photons and pioneering quantum information science, and tunneling and quantization |
 | np-03 | Kid accounts of the three, and the picture's limit (16-22) | Teaching picture | SOURCE-VERIFIED | 2012 release and popular text p.2; 2022 release; 2025 release | none |
 | np-04 | Citations word for word, names and institutions as printed (30, 36, 42) | Quotation | SOURCE-VERIFIED | Releases of 2012-10-09, 2022-10-04, 2025-10-07 | none |
 | np-05 | 2012 for: ions controlled with light, photons probed with atoms (32) | Source fact | SOURCE-VERIFIED | 2012 release | none |
@@ -21,7 +21,7 @@
 | np-09 | 2022 owed: entangled photons as a resource, central to quantum information science; no quantum computer claimed (40) | Source fact | SOURCE-VERIFIED | 2022 background p.12; all its sentences with "quantum comput" (p.16 only, twice) | The document draws no line from these experiments to a computer |
 | np-10 | Freedman and Clauser 1972, six standard deviations; Aspect tens, 1981-82 (58) | Experiment | SOURCE-VERIFIED | 2022 background p.10; reference 12 on p.18 | none |
 | np-11 | 400 m, teleportation 1997, loopholes 2015-17, other two-level systems (58) | Source fact | SOURCE-VERIFIED | 2022 background pp.11, 12, 16, 17 | none |
-| np-12 | 2025 for: 1984 and 1985, Josephson junction circuit, tunnelling, set amounts of energy (44) | Source fact | SOURCE-VERIFIED | 2025 release; popular text p.1 | none |
+| np-12 | 2025 for: 1984 and 1985, Josephson junction circuit, tunneling, set amounts of energy (44) | Source fact | SOURCE-VERIFIED | 2025 release; popular text p.1 | none |
 | np-13 | 2025 owed: superconducting circuits a possible platform, one of several (46) | Source fact | SOURCE-VERIFIED | 2025 background p.12 | none |
 | np-14 | Nakamura 1999, 3 ns; phase qubit; circuit QED; transmon (60) | Source fact | SOURCE-VERIFIED | 2025 background p.12 | none |
 | np-15 | 2025 - 1985 = 40 years (48) | Calculation | PROVEN | Subtraction; tests | none |

@@ -1,4 +1,4 @@
-// Years between an experiment and the prize that honoured its authors. Experiment years and pages are from the
+// Years between an experiment and the prize that honored its authors. Experiment years and pages are from the
 // Royal Swedish Academy of Sciences' scientific backgrounds (2012 p. 9; 2022 pp. 9-12) and its 2025 release.
 import { makeGuess } from '../guess.ts';
 import { InputError, type MathLab } from './math-lab.ts';

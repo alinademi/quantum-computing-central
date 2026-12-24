@@ -1,0 +1,75 @@
+---
+description: "Qubits made on 300 mm wafers as used by chip factories: what yield counts in one report, how much devices differ, and what a cold test does not show."
+answer: "Some spin qubit and superconducting qubit chips are now made on 300 mm wafers, a size used in large chip factories. Reports count high shares of working parts. But each report says for itself what working means, and passing a yield test does not show that a part makes a good qubit."
+myth:
+  claim: "A 96% yield means that 96% of the qubits work well."
+  truth: "In the spin qubit report behind that figure, 96% is the share of devices on one wafer in which every contact, gate and dot site passed an electrical test at 1.6 K. It does not measure how well their qubits compute."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/silicon-fab.ts';
+
+<Depth level="kid">
+
+Computer chips are made on thin round plates of silicon. Many copies are made on one plate at once. In many big chip factories the plates are 30 cm wide, like a large pizza. Some qubits are now made on plates of that size.
+
+Think of a tray of cookies. You can count how many came out whole. That does not tell you how good they taste. The cookies also differ a little from each other. Qubit chips do too, so each one may need its own settings.
+
+Where the picture breaks: you check a cookie by looking at it. Even to count which qubit chips came out whole, one chip maker cooled them far below any freezer. Testing how well a qubit computes needs still colder and slower tests.
+
+</Depth>
+
+<Depth level="student">
+
+**Who made what.** Intel made devices for [spin qubits](/learn/spin-qubits/) on 300 mm wafers of silicon and silicon-germanium, [in its own factory](https://arxiv.org/pdf/2307.04812v2#page=2). Each device has a row of 12 quantum dots for qubits and 4 more dots that act as sensors, so 16 dot sites.
+
+**What was counted.** Each device was cooled to [1.6 K](https://arxiv.org/pdf/2307.04812v2#page=1) and tested by machine. On one wafer the authors call representative, with the [outer ring of chips left out](https://arxiv.org/pdf/2307.04812v2#page=15), they [counted](https://arxiv.org/pdf/2307.04812v2#page=5):
+
+<ScrollTable>
+
+| Part | Good | Tested |
+|---|---|---|
+| Ohmic contacts | 1,624 | 1,624 |
+| Gates | 10,208 | 10,208 |
+| Dot sites | 3,703 | 3,712 |
+| Whole devices | 223 | 232 |
+
+</ScrollTable>
+
+A device counts as good only if **every** contact, gate and dot site in it is good.
+
+**Worked example.** A dot site works with share 3703/3712, about 99.8%. If sites fail on their own, all 16 work with share $(3703/3712)^{16} \approx 96.2\%$. The count was 223/232, about 96.1%. The general rule is in [scaling up](/learn/scaling/).
+
+**Limit.** This is a consistency check, not proof that faults are independent. With only nine failed sites it is a weak check.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definitions in that report** ([Neyens and others, preprint version of 3 May 2024, p. 15](https://arxiv.org/pdf/2307.04812v2#page=15)). A contact yields if current through it can be controlled. A gate yields if it can turn its current channel on and pinch it off. A dot site yields if an automatic fit finds a usable starting point for tuning. A device yields if all of its contacts, gates and dot sites do.
+
+**Where the failures were.** All contacts and gates passed, so only dot sites failed any device. Nine sites failed and nine devices failed, so no device had two failed sites. The nine sites were [all on the sensor side](https://arxiv.org/pdf/2307.04812v2#page=15). So the 12 qubit sites passed in all 232 devices, and the sites are not all alike. A model with faults only on the 4 sensor sites gives $(919/928)^4 \approx 96.2\%$ too. This count cannot tell the two models apart. The authors blame a known weak step in gate patterning.
+
+**Spread.** These are differences between parts that all count as good:
+
+- The voltage at which a gate starts to conduct varied by a [standard deviation of 59 mV](https://arxiv.org/pdf/2307.04812v2#page=5) within devices, at 1.6 K. It is found from the difference between matched pairs of gates, divided by $\sqrt2$.
+- On a wafer with a 50 nm silicon-germanium layer over the qubits, the authors estimate that for the median device [only 63% of the qubit dots could hold exactly one electron with one shared voltage](https://arxiv.org/pdf/2307.04812v2#page=7). The rest would need their own setting.
+- In one 12-dot device of an Intel design named Tunnel Falls, [at 20 mK](https://arxiv.org/pdf/2410.16583v2#page=4), the dephasing time $T_2^*$, with data taken over about 5 minutes, was [1.3 ± 0.5 µs across the row, and the echo time 112 ± 13 µs](https://arxiv.org/pdf/2410.16583v2#page=5). On similar devices, with 12 hours of data, $T_2^*$ was typically about 0.54 µs. Its silicon had the natural mix of isotopes.
+
+**What a 1.6 K test says about qubits.** The same authors report that [devices from these wafers work well as spin qubits](https://arxiv.org/pdf/2307.04812v2#page=7), in refrigerators [at 10 mK](https://arxiv.org/pdf/2307.04812v2#page=19). They report no gate quality across the 232 devices they counted. So the yield figure is not a measure of gate quality.
+
+**Gate quality, one device.** An [imec 300 mm line made a two-qubit device](https://arxiv.org/pdf/2410.15590v2#page=1) with all gate fidelities above 99%, measured [at 10 mK](https://arxiv.org/pdf/2410.15590v2#page=2). That is one device, not a share of a wafer.
+
+**A contrast: superconducting qubits.** Imec also made [transmon](/learn/transmon/) qubits on a [300 mm pilot line](https://arxiv.org/pdf/2403.01312v2#page=1) (Van Damme and others, preprint of 2024). On test chips from across one wafer, at 10 mK and without picking them first, [394 of 400 qubits were "functional and fully characterized"](https://arxiv.org/pdf/2403.01312v2#page=3). The report gives lifetimes and frequencies, not gate quality. Taking the best qubit on each test chip of one design, the median energy relaxation time was [75 µs](https://arxiv.org/pdf/2403.01312v2#page=3). Frequencies across the wafer varied by a [relative standard deviation of 5% to 7%](https://arxiv.org/pdf/2403.01312v2#page=5).
+
+These counts test different things on different devices, so they should not be ranked.
+
+</Depth>
+
+<Lab title="Do independent faults explain the count?" intro="The wafer had 9 failed dot sites among 232 devices, and 223 good devices. Change the number of failures and where they can happen, and compare." model="Math calculation" notShown="Faults that come in clusters, contact or gate faults, differences between wafers, the chips at the wafer's edge and any measure of qubit quality.">
+<Guess {...guess} />
+<CalcLab id="silicon-fab" lab={mathLab} />
+</Lab>

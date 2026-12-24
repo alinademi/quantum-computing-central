@@ -31,28 +31,19 @@ export const repairs = (guessed: string, error: string) => stabilizers.includes(
 
 export const spell = (p: string) => [...p].flatMap((letter, i) => (letter === 'I' ? [] : [`${letter} on qubit ${i + 1}`])).join(', ') || 'no error';
 
-const qubits = [1, 2, 3, 4, 5].map((q) => ({ value: String(q), label: `Qubit ${q}` }));
-const letters = [{ value: 'I', label: 'Nothing' }, ...['X', 'Y', 'Z'].map((value) => ({ value, label: value }))];
+// One list per qubit: not flagged, or flagged with what happened to it.
+const states = [{ value: '-', label: 'Not flagged' }, { value: 'I', label: 'Flagged, unharmed' }, ...['X', 'Y', 'Z'].map((value) => ({ value, label: `Flagged, hit by ${value}` }))];
+const initial = ['-', 'X', '-', 'Z', '-'];
 
 export const mathLab: MathLab = {
-  controls: [
-    { key: 'q1', label: 'First flagged qubit', initial: '2', options: qubits },
-    { key: 'e1', label: 'What happened to it', initial: 'X', options: letters },
-    { key: 'q2', label: 'Second flagged qubit', initial: '4', options: qubits },
-    { key: 'e2', label: 'What happened to it', initial: 'Z', options: letters },
-    { key: 'q3', label: 'Third flagged qubit', initial: '0', options: [{ value: '0', label: 'None' }, ...qubits] },
-    { key: 'e3', label: 'What happened to it', initial: 'I', options: letters },
-  ],
+  controls: initial.map((value, i) => ({ key: `q${i + 1}`, label: `Qubit ${i + 1}`, initial: value, options: states })),
   run: (values) => {
-    const hits = ['1', '2', '3'].flatMap((k) => {
-      const q = Number(values['q' + k]), letter = values['e' + k];
-      if (!Number.isInteger(q) || q < (k === '3' ? 0 : 1) || q > 5 || !'IXYZ'.includes(letter) || letter.length !== 1) throw new InputError('Choose a qubit and an error from the lists.');
-      return q ? [{ q: q - 1, letter }] : [];
-    });
-    if (new Set(hits.map((h) => h.q)).size !== hits.length) throw new InputError('Flag each qubit once: choose different qubits.');
-    const error = hits.reduce((p, { q, letter }) => p.slice(0, q) + letter + p.slice(q + 1), 'IIIII');
+    const picked = initial.map((_, i) => values[`q${i + 1}`]);
+    if (!picked.every((v) => states.some((s) => s.value === v))) throw new InputError('Choose what happened to each qubit from its list.');
+    const error = picked.map((v) => (v === '-' ? 'I' : v)).join('');
+    const flagged = picked.flatMap((v, i) => (v === '-' ? [] : [i]));
     const checks = syndrome(error);
-    const blind = guessUnknown(checks), fits = fitFlagged(checks, hits.map((h) => h.q));
+    const blind = guessUnknown(checks), fits = fitFlagged(checks, flagged);
     return [
       { label: 'Check results (1 means the check failed)', value: checks },
       { label: 'Places unknown: smallest error that fits', value: spell(blind) },

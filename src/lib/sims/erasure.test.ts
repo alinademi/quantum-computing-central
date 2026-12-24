@@ -62,9 +62,9 @@ test('Given one qubit, then the four Paulis average any state to one half of the
 
 test('the lab: it compares both repairs and refuses bad input', () => {
   assert.deepEqual(runMathLab(mathLab, defaults(mathLab)).map((r) => r.value), ['0001', 'X on qubit 1', 'no', '1', 'X on qubit 2, Z on qubit 4']);
-  assert.deepEqual(runMathLab(mathLab, { ...defaults(mathLab), q3: '5', e3: 'Y' }).slice(3).map((r) => r.value), ['4', 'cannot tell which']);
+  assert.deepEqual(runMathLab(mathLab, { ...defaults(mathLab), q5: 'Y' }).slice(3).map((r) => r.value), ['4', 'cannot tell which']);
   assert.equal(spell('IIIII'), 'no error');
-  for (const bad of [{ q2: '2' }, { q1: '6' }, { q1: '0' }, { e1: 'W' }, { e1: '' }] as Record<string, string>[]) {
+  for (const bad of [{ q1: 'W' }, { q2: '' }, { q3: 'XX' }] as Record<string, string>[]) {
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), InputError, JSON.stringify(bad));
   }
   assert.equal(guess.choices[guess.answer], '4');

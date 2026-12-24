@@ -50,7 +50,7 @@ function size(ec: number) {
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'ratio', label: 'Josephson energy divided by charging energy (E_J/E_C)', initial: '50', hint: 'A number from 1 to 100. Transmon qubits are usually designed at 50 or more.' },
+    { key: 'ratio', label: 'Josephson energy divided by charging energy', initial: '50', hint: 'A number from 1 to 100. Transmon qubits are usually designed at 50 or more.' },
     { key: 'charge', label: 'Stray charge on the island, in electron pairs', initial: '0', options: ['0', '0.25', '0.5'].map((value) => ({ value, label: value })) },
   ],
   run: (values) => {

@@ -1,6 +1,6 @@
 # quantum-illumination: lesson build (#136)
 
-[Issue #136](https://github.com/alinademi/quantum-algos/issues/136). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6eeca07731c526c531059f984be7ff7909ffedf0. Line numbers refer to `src/content/stops/quantum-illumination.mdx` at that commit. Sim `src/lib/sims/quantum-illumination.ts`, tests `quantum-illumination.test.ts`.
+[Issue #136](https://github.com/alinademi/quantum-algos/issues/136). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 37af89bcf4b441ae42d8d6a07bb761d3b9547ba0. Line numbers refer to `src/content/stops/quantum-illumination.mdx` at that commit. Sim `src/lib/sims/quantum-illumination.ts`, tests `quantum-illumination.test.ts`.
 
 **Scope:** entanglement helps spot a faint target in loud noise, but gains are small and radar claims are mostly hype. The page does not state "hype" as a finding; it states what was shown and against what. **Needs:** entanglement, noise-channels (built).
 

@@ -357,16 +357,18 @@
     },
     {
       "id": "authentication",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/175",
-      "fingerprint": "a86184f1041d5865cc427d3000733610466cffce9e78c244d657588b4ef2bfc7",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/authentication.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "63740a1dbef58e01361d0508adf387d6834d495e9f646e215cd081cd4a473f4a",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "b92",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/173",
-      "fingerprint": "c8a5245375155251e1061653eaeaa7572b45945836250653e740026289e7cd8f",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/b92.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "167c75dc77b1b5cb38412177e8f9c5faeb7abfe7942d734ab635ce436be90cae",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -950,9 +952,10 @@
     },
     {
       "id": "e91",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/177",
-      "fingerprint": "ad8a448e93bd4fb59a4133598a881ceab9092250efedd275752aaa9a842a8162",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/e91.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "68a8158ddd82d5e235311ad3cd5993f1ddc50f49046312114fda5ad5337d6498",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1394,9 +1397,10 @@
     },
     {
       "id": "intercept-resend",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/174",
-      "fingerprint": "bf7973ce2040d2a3e6ab2b3aad21c308e1e60c6ac0b214366b9c55f12cbe4a4c",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/intercept-resend.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "e48396feb4316b4b251def28258b3ef0916497ce80be7ff0059aab30937cdeda",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2243,9 +2247,10 @@
     },
     {
       "id": "quantum-money",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/178",
-      "fingerprint": "141bb9355873fc235da08f06aae18c5e96350ae263600dacde60f9f76d209a4c",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-money.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "3b620b5e41eea477b3f05ed7ed0585476ee5e95de1ee9bcf35b6c106ec79e5a6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2610,9 +2615,10 @@
     },
     {
       "id": "six-state",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/176",
-      "fingerprint": "967f2aafb2ffec5245594a252b79e75382b3a52ab32c0436507958d57d006ac6",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/six-state.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "75cdbe6c1bd2258574fb226e6eb441e3fdeac96c45206dc9e59bb1abe9a26e37",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

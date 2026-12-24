@@ -1,6 +1,6 @@
 # intercept-resend: lesson build (#174)
 
-[Issue #174](https://github.com/alinademi/quantum-algos/issues/174). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 21f0fd69f9f0a262a7cc282db0b1f7c690918bdb. Line numbers refer to `src/content/stops/intercept-resend.mdx` at that commit. Sim `src/lib/sims/intercept-resend.ts`, tests `intercept-resend.test.ts`.
+[Issue #174](https://github.com/alinademi/quantum-algos/issues/174). Writer evidence for a new lesson. Audited 2026-12-24 at commit 21f0fd69f9f0a262a7cc282db0b1f7c690918bdb. Line numbers refer to `src/content/stops/intercept-resend.mdx` at that commit. Sim `src/lib/sims/intercept-resend.ts`, tests `intercept-resend.test.ts`.
 
 **Scope:** a naive measure-and-resend spy causes about 25% errors in the sifted key; error rate is the alarm. **Needs:** bb84 (built).
 
@@ -60,3 +60,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | as served | 7190602 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | Author's own site | Section 8.2, PDF pp. 63-64 |
 | shor-2000-simple | https://arxiv.org/pdf/quant-ph/0003004v2 | arXiv v2 | 119920 | `58ea7973aafdd4090ef69370d46a6fd0c9a110890fed76f59b99f74e4add7b5c` | Title, arXiv API | PDF p. 4, the 11% point |
 | lydersen-2010-blinding | https://arxiv.org/pdf/1008.4593v2 | arXiv v2 | 166962 | `f96600953cbfe130ae5dd9524da19fdfe906a9653e4ab5974829b637dfad2fe3` | Title, journal reference and DOI, arXiv API | PDF p. 1 |
+
+## Independent review, 2026-12-24, revision b72aaa56c8871ee5db0aa61daab27b643a3d36ed
+
+PASS. The review is the `Review:` line for this revision on [#174](https://github.com/alinademi/quantum-algos/issues/174).

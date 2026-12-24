@@ -62,3 +62,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 ## Not checked
 
 Wegman and Carter (1981); the journal versions of Portmann and Renner and of Mosca and others; the proofs of the composition theorem and of Mosca's theorems; any signature scheme; native screen-reader checks (#587).
+
+## Independent review, 2026-12-24, revision b72aaa56c8871ee5db0aa61daab27b643a3d36ed
+
+PASS. The review is the `Review:` line for this revision on [#175](https://github.com/alinademi/quantum-computing-central/issues/175).

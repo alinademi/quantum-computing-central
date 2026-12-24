@@ -1,6 +1,6 @@
 # quantum-money: lesson build (#178)
 
-[Issue #178](https://github.com/alinademi/quantum-algos/issues/178). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 303067978e8097746aeaa5b9baf9404b2a4a0bf0. Line numbers refer to `src/content/stops/quantum-money.mdx` at that commit. Sim `src/lib/sims/quantum-money.ts`, tests `quantum-money.test.ts`.
+[Issue #178](https://github.com/alinademi/quantum-algos/issues/178). Writer evidence for a new lesson. Audited 2026-12-24 at commit 303067978e8097746aeaa5b9baf9404b2a4a0bf0. Line numbers refer to `src/content/stops/quantum-money.mdx` at that commit. Sim `src/lib/sims/quantum-money.ts`, tests `quantum-money.test.ts`.
 
 **Scope:** Wiesner's bank notes, how well they can be forged, and why public-key quantum money is much harder. **Needs:** no-cloning, bb84 (built).
 
@@ -73,3 +73,7 @@ Fetched on 2026-12-24 with `curl -sSL`, generic client name, no cookies, logged 
 | liu-2022-money-lattices | https://arxiv.org/pdf/2211.11994v2 | arXiv v2 | 200, 710070 | `c73f31e96ef46c095f60a11f697f11b6e3773b5d76b53daf1ba70e41f96a33e1` | arXiv stamp and title | PDF pp. 1, 3 |
 | zhandry-2019-lightning | https://arxiv.org/pdf/1711.02276v3 | arXiv v3 | 200, 792927 | `94fa8cb29f8ba107f572588931916dbebdd5e429df67e777c862fd900f2270f6` | arXiv stamp and title | PDF pp. 1, 38, 43 (Corollary 6.6) |
 | zhandry-2025-group-actions | https://arxiv.org/pdf/2307.12120v5 | arXiv v5 (TheoretiCS text) | 200, 627327 | `58fa00537d505dcfeae7b854e122fbf875a7f0dc5b7360306597996de6f5a936` | Title and journal header | PDF pp. 2, 35 (Theorem 4.13) |
+
+## Independent review, 2026-12-24, revision b72aaa56c8871ee5db0aa61daab27b643a3d36ed
+
+PASS. The review is the `Review:` line for this revision on [#178](https://github.com/alinademi/quantum-algos/issues/178).

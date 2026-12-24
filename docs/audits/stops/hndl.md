@@ -31,7 +31,8 @@
 ## Source errors and errata
 
 - RFC 8446 is obsoleted by RFC 9846, so the lesson cites RFC 9846.
-- No other erratum or correction was found for the cited passages by web search on 2026-12-24. This does not show none exists.
+- The RFC Editor errata pages, read 2026-12-24, list no report on RFC 5246 section 7.4.7.1 or on RFC 9846 sections 2.2, 4.3.8 or 7.1. RFC 9846 appendix F.1 has one reported editorial erratum (capitals in "main secret"), which does not change the cited meaning.
+- The NIST page for IR 8547 lists no erratum. Pirandola, Litinski and the NCSC page had no errata search beyond one query that covered Litinski. These are not full errata checks.
 
 ## Source manifest
 

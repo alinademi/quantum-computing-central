@@ -46,6 +46,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | Four ways to see one state (words, ket, matrix, circuit) | Built on the Tools page (`/tools/`): one qubit, up to 4 gates |
 | Guess then run (predict before the lab answers) | Built: all 340 built lessons |
 | Gate golf (reach a target with the fewest gates) | Built on the Tools page: 6 challenges, fewest gates proved by full search ([record](docs/audits/tools-376-381.md)) |
+| Practice tools: put steps in order, find the first wrong line, finish a worked example, name the reason for a proof line, sort cases, break a claim. Nothing is saved | Built in one lesson each: `uncomputation`, `phase-kickback`, `shor`, `bell-test`, `gottesman-knill`, `hermitian-matrices`. No other lesson before the owner has judged these six |
 
 ## Capabilities and Constraints
 

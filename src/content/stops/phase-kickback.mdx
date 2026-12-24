@@ -10,6 +10,8 @@ import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab, guess } from '../../lib/sims/phase-kickback.ts';
 import Guess from '../../components/stop/Guess.astro';
+import FindWrongStep from '../../components/tools/FindWrongStep.astro';
+import { findStep } from '../../lib/learn/phase-kickback.ts';
 
 <Depth level="kid">
 
@@ -35,3 +37,5 @@ The lab identifies an eigenstate when $\left|\left|\langle u|U|u\rangle\right|-1
   <Guess {...guess} />
   <GateLab id="phase-kickback" lab={lab} />
 </Lab>
+
+<FindWrongStep {...findStep} />

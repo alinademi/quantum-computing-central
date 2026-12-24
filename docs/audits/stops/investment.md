@@ -9,7 +9,7 @@
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | in-01 | Grant, venture capital, debt, stock listing, revenue, net loss (3, 30 to 36) | Definitions | BACKGROUND | plain meanings | plain glosses |
-| in-02 | Core companies are those centred on quantum technology or key inputs (38) | Method | SOURCE-VERIFIED | EPO-OECD p.67 | none |
+| in-02 | Core companies are those centered on quantum technology or key inputs (38) | Method | SOURCE-VERIFIED | EPO-OECD p.67 | none |
 | in-03 | 587 of 830 core companies had some funding, grants included; partly by design (40) | Database count | SOURCE-VERIFIED | EPO-OECD pp.67, 79 (note 29) | said as the study's database, as of October 2025 |
 | in-04 | Close to US$5 billion raised in 2021 and in 2024 (41) | Database count | SOURCE-VERIFIED | EPO-OECD p.79 | same database and date |
 | in-05 | About US$51 million a deal on average, US$5 million for the median firm (43) | Statistic | SOURCE-VERIFIED | EPO-OECD p.79 | the study does not say there whether deals of unknown size are left out, so the lesson does not |

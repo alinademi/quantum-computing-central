@@ -1,0 +1,75 @@
+---
+description: "Follow one small quantum program from the goal down to pulses on a chip, and see where the software tools sit."
+answer: "A quantum program passes through layers: the application, its algorithm, a circuit, a compiled circuit in the chip's own gates, control pulses and the chip. Each software tool works on one or more of them. The layers are a common way to draw it, not a standard."
+myth:
+  claim: "The chip runs your program just as you wrote it."
+  truth: "A compiler first rewrites it into the gates the chip has. In the lab, on a chip with CZ, one H and one CX become nine one-qubit steps and one CZ."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/software-stack.ts';
+
+<Depth level="kid">
+
+You wish to hear a song. Someone picks a tune. Someone writes it as notes. Someone else rewrites the notes for the instrument you really have. Then fingers move and strings shake.
+
+A quantum program goes down steps like these, and different helpers, the software tools, do different steps.
+
+Where the picture breaks: a quantum computer gives answers with chance in them, and you cannot peek halfway without disturbing it.
+
+</Depth>
+
+<Depth level="student">
+
+One way to draw it has six layers. Each hands something to the next.
+
+1. **Application.** The goal in everyday words. Your own code and libraries for a field, such as chemistry, live here.
+2. **Algorithm.** A method in states and steps.
+3. **Circuit.** [Gates on wires](/learn/circuits/), written with a circuit library or a [circuit language](/learn/circuit-languages/).
+4. **Compiled circuit.** A compiler, often called a [transpiler](/learn/transpilation/), rewrites the circuit in the [gates the chip has](/learn/native-gates/).
+5. **Control pulses.** Control software turns gates into timed [signals](/learn/qubit-control/).
+6. **Chip.** The qubits themselves, or a simulator standing in for them.
+
+Worked example. You write H on one qubit, then [CNOT](/learn/cnot/). A chip with no CNOT of its own but with CZ gets the same effect from H on the second qubit, then CZ, then H again. The compiler makes that change for you. In this example, moving to a chip with another two-qubit gate changes the compiled circuit and what is below it, not the goal, the method or the circuit.
+
+One limit: this is one common picture. Real tools often cover several layers, and draw the lines elsewhere.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The layers.** Figure 1 of the Qiskit paper goes from a problem to an abstract circuit, a circuit of standard gates, then, by routing, optimization and scheduling, a circuit in the target's instruction set, and last the code a classical controller runs ([Javadi-Abhari and others, Figure 1](https://arxiv.org/pdf/2405.08810v3#page=2)). That is one project's picture. Here the pulses and the chip are drawn as their own layers.
+
+**The example's identities.** $R_Z(\pi/2)\,SX\,R_Z(\pi/2)=e^{-i\pi/4}H$, and CNOT is CZ with H on the target before and after. So the compiled circuit equals the source up to one overall phase: $e^{-i\pi/4}$ with CX, $e^{-3i\pi/4}$ with CZ. An overall phase changes no measurement result. The made-up chip does RZ in software, by shifting the phase of later pulses, a "virtual Z" used on real hardware ([McKay and others, Section I](https://arxiv.org/pdf/1612.00858v2#page=2)). Its single pulse for each two-qubit gate is a simplification.
+
+**Where some tools sit: what each project's own documentation said on 24 December 2026.** The list is not complete, and names inside a group are in alphabetical order, which means nothing else. Features and names change, so check the link.
+
+Application and algorithm:
+
+- [CUDA-Q](https://nvidia.github.io/cuda-quantum/latest/): programs that use CPUs, GPUs and quantum processors together, in C++ and Python.
+- [PennyLane](https://docs.pennylane.ai/en/stable/): a Python library for quantum computing, quantum machine learning and quantum chemistry.
+
+Circuit and compiler:
+
+- [Cirq](https://quantumai.google/cirq): a Python library to write and optimize circuits, then run them on simulators or quantum computers.
+- [Qiskit](https://quantum.cloud.ibm.com/docs/en/guides): a framework to build, optimize and run quantum workflows, with a transpiler.
+- [TKET](https://docs.quantinuum.com/tket/): a kit with an optimizing compiler that targets many devices and simulators.
+
+Programs as text, passed between tools:
+
+- [OpenQASM](https://openqasm.com/intro.html): a language for circuits, with measurements and steps that depend on their results.
+- [QIR](https://github.com/qir-alliance/qir-spec): a specification for writing quantum programs inside LLVM IR, the internal language of the LLVM compiler tools.
+
+Pulses:
+
+- [Amazon Braket](https://docs.aws.amazon.com/braket/latest/developerguide/braket-pulse-control.html): on some of its devices, users can program the pulses.
+- [OpenPulse](https://openqasm.com/language/openpulse.html): the pulse part of OpenQASM, which its page says is still changing.
+
+</Depth>
+
+<Lab title="One Bell pair, layer by layer" intro="Choose a layer and the chip's two-qubit gate. See what the same program looks like there, and whether that layer changes with the gate." model={["Exact simulation", "Classical demo"]} notShown="Not a real chip or a real compiler: two rewrite rules, no routing, optimization, timing, pulse shapes or noise. One pulse for a two-qubit gate is a simplification.">
+  <Guess {...guess} />
+  <CalcLab id="software-stack" lab={mathLab} />
+</Lab>

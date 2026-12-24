@@ -3,7 +3,7 @@ description: "Understand why generic quantum search cannot beat square-root quer
 answer: "The BBBV hybrid argument bounds how much a small number of oracle calls can change a quantum state when one unknown input bit is flipped. It yields an order-square-root query lower bound for bounded-error unstructured search, matched by Grover."
 myth:
   claim: "A smarter interference pattern could find any unique mark in one quantum query."
-  truth: "One query can change a large amplitude at one location, but cannot make a large change for every possible mark. Many queries are needed to distinguish all cases reliably."
+  truth: "One query is enough for four places, but not for a long list. There it cannot change the state much for every possible mark, so a list of N places needs about √N queries."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/bbbv.ts';
 
 <Depth level="kid">
 
-Imagine one special tile among N tiles. Each wave can visit all tiles, but its strength has to be spread out. Changing a tile that gets little strength hardly changes the wave. To spot any special tile reliably you need time to build up changes. For a single hidden mark, quantum search needs roughly a square-root number of ideal box calls to succeed reliably, versus order N classical calls. The box can answer whether a chosen tile is marked. There is a proof that no black-box shortcut does better in growth rate. The picture breaks because the proof is about states and their distances, not water waves or seconds.
+Imagine one special tile among N tiles. Each wave can visit all tiles, but its strength has to be spread out. Changing a tile that gets little strength hardly changes the wave. To spot any special tile reliably you need time to build up changes. The only help is a sealed box that answers whether a chosen tile is the marked one. With one hidden mark, a quantum search needs to ask it about the square root of N times, while an ordinary search needs about N times. Grover’s method reaches that, and there is a proof that no method using only this box does much better, so Grover’s method is the best possible. The picture breaks because the proof is about states and their distances, not water waves or seconds.
 
 </Depth>
 

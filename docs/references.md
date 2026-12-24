@@ -34,6 +34,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | brida-2010-subshot | Brida et al. | 2010 | Experimental realization of sub-shot-noise quantum imaging | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.29 | arXiv:1004.1274 | https://arxiv.org/abs/1004.1274v1 | - |
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
 | bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
+| caldwell-2025-nvqlink | Caldwell et al. | 2025 | Platform Architecture for Tight Coupling of High-Performance Computing with Quantum Processors | arXiv | Preprint | Research | - | arXiv:2510.25213 | https://arxiv.org/abs/2510.25213v1 | v1; authors at NVIDIA and other sites |
 | chandra-2026-lowfreq | Chandra, Paensin and Dumke | 2026 | Electrometry of extremely-low frequencies from kHz to sub-Hz with a Rydberg-atom sensor | EPJ Quantum Technology | Paper | Research | 10.1140/epjqt/s40507-026-00550-7 | arXiv:2603.13827 | - | - |
 | braginsky-1996-qnd | Braginsky and Khalili | 1996 | Quantum nondemolition measurements: the route from toys to tools | Reviews of Modern Physics | Review | Research | 10.1103/RevModPhys.68.1 | - | - | Not free; not read; not linked |
 | dalzell-2023-portfolio | Dalzell et al. | 2023 | End-To-End Resource Analysis for Quantum Interior-Point Methods and Portfolio Optimization | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.040325 | arXiv:2211.12489 | https://arxiv.org/abs/2211.12489 | - |
@@ -2853,9 +2854,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | benchmark-tools | tomesh-2022-supermarq | Full paper: SupermarQ | https://arxiv.org/abs/2202.11045 |
 | debugging | huang-2019-assertions | Full paper: statistical assertions | https://arxiv.org/abs/1905.09721 |
 | debugging | zhao-2020-software | Section 7, Quantum software testing | https://arxiv.org/abs/2007.07047 |
-| hybrid-hpc | ibm-course-hpc | Compute resources: New type of resource, QPU | https://quantum.cloud.ibm.com/learning/en/courses/integrating-quantum-and-high-performance-computing/compute-resources#new-type-of-resource-qpu-quantum-processing-unit |
-| hybrid-hpc | ibm-course-hpc | Programming models: Programming model for QPUs | https://quantum.cloud.ibm.com/learning/en/courses/integrating-quantum-and-high-performance-computing/programming-models#programming-model-for-qpus |
-| hybrid-hpc | alexeev-2024-hpc | Full paper: quantum-centric supercomputing | https://arxiv.org/abs/2312.09733 |
+| hybrid-hpc | alexeev-2024-hpc | Job scheduling, real-time and near-time quantum nodes | https://arxiv.org/pdf/2312.09733v3#page=21 |
+| hybrid-hpc | caldwell-2025-nvqlink | Section 1, Introduction | https://arxiv.org/pdf/2510.25213v1#page=2 |
+| hybrid-hpc | robledo-moreno-2024-chemistry | Introduction | https://arxiv.org/pdf/2405.05068v3#page=1 |
 | history | preskill-2021-forty | Section 1, Feynman and quantum computation (PDF p. 3) | https://arxiv.org/pdf/2106.10522v3#page=3 |
 | history | manin-1999-computing | Appendix: the 1980 passage on quantum automata (PDF p. 25) | https://arxiv.org/pdf/quant-ph/9903008v1#page=25 |
 | history | larose-2024-history | Section 2.2, the 2019 sampling experiment and its replies (PDF p. 3) | https://arxiv.org/pdf/2412.14703v3#page=3 |

@@ -1,6 +1,6 @@
 # bosonic-codes: lesson build (#304)
 
-[Issue #304](https://github.com/alinademi/quantum-computing-central/issues/304). Writer evidence for a new lesson. Written 2026-12-24 for commit 520691cee28d7bf00ef97d63e19e2b5bd8fe0872. Line numbers refer to `src/content/stops/bosonic-codes.mdx` at that commit.
+[Issue #304](https://github.com/alinademi/quantum-computing-central/issues/304). Writer evidence for a new lesson. Written 2026-12-24 for commit bc67da18e213e5ab95559b05c6cea85e4ed36ba9. Line numbers refer to `src/content/stops/bosonic-codes.mdx` at that commit.
 
 **Scope:** cat, binomial and GKP codes in one oscillator, the parity check, and break-even. **Needs:** cat-qubits, stabilizers. The two-wave cat qubit is linked, not repeated.
 

@@ -1,6 +1,6 @@
 # entanglement-distribution: lesson build (#212)
 
-[Issue #212](https://github.com/alinademi/quantum-algos/issues/212). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3dd9e9ac198887330710308361e6948118ed829b. Line numbers refer to `src/content/stops/entanglement-distribution.mdx` at that commit. Sim `src/lib/sims/entanglement-distribution.ts`, tests `entanglement-distribution.test.ts`.
+[Issue #212](https://github.com/alinademi/quantum-algos/issues/212). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 50679580bbc846f0b1e0c4fef10b36eb9471eda5. Line numbers refer to `src/content/stops/entanglement-distribution.mdx` at that commit. Sim `src/lib/sims/entanglement-distribution.ts`, tests `entanglement-distribution.test.ts`.
 
 **Scope:** sending halves of Bell pairs through fibre, open air and space. **Needs:** bell-states, fiber-loss (built).
 

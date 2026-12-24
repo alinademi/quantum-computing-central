@@ -116,6 +116,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | grasselli-2018-finitekey | Grasselli, Kampermann and Bruß | 2018 | Finite-key effects in multipartite quantum key distribution protocols | New Journal of Physics | Paper | Research | 10.1088/1367-2630/aaec34 | arXiv:1807.04472 | - | - |
 | huang-2025-generative | Huang et al. | 2025 | Generative quantum advantage for classical and quantum problems | arXiv | Preprint | Research | - | arXiv:2509.09033 | https://arxiv.org/abs/2509.09033v1 | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| hwang-2003-decoy | Hwang | 2003 | Quantum Key Distribution with High Loss: Toward Global Secure Communication | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.91.057901 | arXiv:quant-ph/0211153 | - | v5 p. 1; v1 November 2002 |
 | ibm-2023-layer-fidelity | Wack and McKay | 2023 | Updating how we measure quantum quality and speed | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/quantum-metric-layer-fidelity | Vendor announcement; 20 November 2023; read 24 December 2026 |
 | ibm-2025-300mm | Mandelbaum | 2025 | Building quantum computers with leading-edge semiconductor fab | IBM Quantum blog | Docs | University | - | - | https://www.ibm.com/quantum/blog/300mm-fab | company statement, 12 November 2025 |
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
@@ -276,6 +277,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cowtan-2019-gadgets | Cowtan et al. | 2019 | Phase Gadget Synthesis for Shallow Circuits | arXiv | Paper | Research | - | arXiv:1906.01734 | https://arxiv.org/abs/1906.01734v1 | v1 |
 | deraedt-2025-juqcs50 | De Raedt et al. | 2025 | Universal quantum computer simulation of 50 qubits on Europe's first exascale supercomputer harnessing its heterogeneous CPU-GPU architecture | arXiv | Preprint | Research | - | arXiv:2511.03359 | https://arxiv.org/abs/2511.03359v3 | v3, 20 May 2026 |
 | haner-2017-45qubit | Häner and Steiger | 2017 | 0.5 Petabyte simulation of a 45-qubit quantum circuit | arXiv | Paper | Research | - | arXiv:1704.01127 | https://arxiv.org/abs/1704.01127v2 | v2 |
+| wang-2005-decoy | Wang | 2005 | Beating the Photon-Number-Splitting Attack in Practical Quantum Cryptography | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.94.230503 | arXiv:quant-ph/0410075 | - | v5 pp. 1-2 |
 | willsch-2022-juqcsg | Willsch et al. | 2022 | GPU-accelerated simulations of quantum annealing and the quantum approximate optimization algorithm | Computer Physics Communications | Paper | Research | 10.1016/j.cpc.2022.108411 | arXiv:2104.03293 | - | v2 pp. 2-5 |
 | pednault-2017-deferral | Pednault et al. | 2017 | Pareto-efficient quantum circuit simulation using tensor contraction deferral | arXiv | Preprint | Research | - | arXiv:1710.05867 | https://arxiv.org/abs/1710.05867v4 | v4, August 2020 |
 | pytket-pypi | Quantinuum | 2026 | pytket 2.18.6 release page | PyPI | Docs | Intro | - | - | https://pypi.org/project/pytket/2.18.6/ | released 16 December 2026 |
@@ -1123,6 +1125,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | brassard-2000-limitations | Brassard et al. | 2000 | Limitations on practical quantum cryptography | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.1330 | arXiv:quant-ph/9911054 | https://arxiv.org/abs/quant-ph/9911054v1 | arXiv title: "Security Aspects of Practical Quantum Cryptography" |
 | gisin-2006-trojan | Gisin et al. | 2006 | Trojan-horse attacks on quantum-key-distribution systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.022320 | arXiv:quant-ph/0507063 | https://arxiv.org/abs/quant-ph/0507063v2 | - |
 | gerhardt-2011-eavesdropper | Gerhardt et al. | 2011 | Full-field implementation of a perfect eavesdropper on a quantum cryptography system | Nature Communications | Paper | Research | 10.1038/ncomms1348 | arXiv:1011.0105 | https://arxiv.org/abs/1011.0105v2 | - |
+| zhao-2006-decoy | Zhao et al. | 2006 | Experimental Quantum Key Distribution with Decoy States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.96.070502 | arXiv:quant-ph/0503192 | - | v4 pp. 1, 3-4 |
 | zhao-2008-time-shift | Zhao et al. | 2008 | Quantum hacking: experimental demonstration of time-shift attack against practical quantum-key-distribution systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.042333 | arXiv:0704.3253 | https://arxiv.org/abs/0704.3253v3 | - |
 | jain-2015-trojan | Jain et al. | 2015 | Risk analysis of Trojan-horse attacks on practical quantum key distribution systems | IEEE Journal of Selected Topics in Quantum Electronics | Paper | Research | 10.1109/JSTQE.2014.2365585 | arXiv:1408.0492 | https://arxiv.org/abs/1408.0492v2 | - |
 | bsi-2023-implementation | Marquardt et al. | 2023 | Implementation attacks against QKD systems | German Federal Office for Information Security (BSI) | Report | Graduate | - | - | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/QKD-Systems/QKD-Systems.pdf?__blob=publicationFile&v=3 | Study dated 21 December 2023; read 24 December 2026 |
@@ -2554,9 +2557,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qkd-hacking | etsi-2018-wp27 | Specific examples (side channels and attacks) | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=14 |
 | qkd-hacking | xu-2020-realistic | Section IV, Quantum hacking (PDF p. 25) | https://arxiv.org/pdf/1903.09051v3#page=25 |
 | qkd-hacking | lydersen-2010-blinding | Detectors of two commercial systems, controlled by light (PDF p. 1) | https://arxiv.org/pdf/1008.4593v2#page=1 |
-| decoy-states | xu-2020-realistic | Section V.A, Decoy-state method | https://arxiv.org/abs/1903.09051v3 |
-| decoy-states | pirandola-2020-advances | Section III.C.2, Decoy states | https://arxiv.org/abs/1906.01645v1 |
-| decoy-states | lo-2005-decoy | Full paper: decoy state QKD | https://arxiv.org/abs/quant-ph/0411004v4 |
+| decoy-states | lo-2005-decoy | The decoy idea and why it works | https://arxiv.org/pdf/quant-ph/0411004v4#page=2 |
+| decoy-states | ma-2005-practical | Section 3.4, vacuum plus weak decoy | https://arxiv.org/pdf/quant-ph/0503005v5#page=12 |
+| decoy-states | xu-2020-realistic | Section V.A, Decoy-state method | https://arxiv.org/pdf/1903.09051v3#page=31 |
 | mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/abs/1903.09051v3 |
 | mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/abs/1906.01645v1 |
 | mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/abs/1109.1473v2 |

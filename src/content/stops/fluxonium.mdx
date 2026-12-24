@@ -1,0 +1,90 @@
+---
+description: "Fluxonium, a low-frequency superconducting qubit: what the inductor changes, what lifetimes were measured, and why it is harder to control."
+answer: "Fluxonium is a superconducting qubit made of a small Josephson junction, a capacitor and a large inductor in parallel. Run at half a flux quantum, its two qubit levels are very close in energy. It can keep its state a long time, and is harder to prepare and drive."
+myth:
+  claim: "Fluxonium processors have qubits that last a millisecond."
+  truth: "The millisecond figures belong to single devices. In the two tables of eight qubits in this lesson, the median energy lifetime is under a quarter of a millisecond."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/fluxonium.ts';
+
+<Depth level="kid">
+
+A fluxonium is a tiny electrical loop on a chip. Think of a very slow, heavy swing.
+
+A slow swing is not easily disturbed by quick little knocks, so it can keep going a long time. But it is awkward too. Even a warm breeze can set it moving when you wanted it still, and each push takes a while because each swing takes a while.
+
+Where the picture breaks: a swing can move by any amount, but a qubit moves between fixed steps. What guards a fluxonium is the shape of its two lowest states, not its weight.
+
+</Depth>
+
+<Depth level="student">
+
+**The circuit.** Three parts side by side: a small [Josephson junction](/learn/josephson-junction/), a capacitor and a large inductor. The inductor is built as a [chain of about a hundred larger junctions](https://arxiv.org/pdf/2103.08578v1#page=1). A [transmon](/learn/transmon/) has no such inductor.
+
+**The working point.** A magnetic field through the loop, set to half of one flux quantum, puts the qubit where small changes of the field hardly move it.
+
+**What comes out.** For the three energies of one 2021 device, the lab finds a qubit step of 0.161 GHz. The next step up is 4.87 GHz, about 30 times bigger. That wide difference helps a drive on the qubit step stay off the next one.
+
+**Worked example.** Left alone, a qubit with a small step is warmed by its surroundings. For two levels the share of time in the upper one is
+
+$$
+p=\frac{1}{1+e^{hf/kT}} .
+$$
+
+Assume a temperature T of 25 mK. For f = 0.161 GHz this gives p = 0.42, nearly a coin toss. So the qubit must be actively set to 0 before use.
+
+**How long it lasts.** Two dated results, side by side. $T_1$ is the [energy lifetime](/learn/t1-t2/).
+
+- One device, March 2021: [$T_1$ of 1.20 ms](https://arxiv.org/pdf/2103.08578v1#page=2).
+- Eight qubits in a preprint of September 2026: the [median of the eight, worked out from the table](https://arxiv.org/pdf/2603.23636v2#page=3), is about 134 µs.
+
+**Limit.** A long lifetime on one device does not say that every device, or a whole chip, reaches it.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** With flux $\Phi$ through the loop and $\varphi_e=2\pi\Phi/\Phi_0$ ([eq. S1](https://arxiv.org/pdf/2103.08578v1#page=8)):
+
+$$
+H=4E_C\,n^2+\tfrac12E_L\,\varphi^2-E_J\cos(\varphi-\varphi_e).
+$$
+
+Here $n$ is the charge on the capacitor in electron pairs, $[\varphi,n]=i$, $E_C=e^2/2C$, and $E_L$ falls as the inductance grows. The phase $\varphi$ runs over the whole line and does not repeat.
+
+**Three facts from this formula.**
+
+1. With $E_J=0$ it is a harmonic oscillator: every step is $\sqrt{8E_CE_L}$. The junction makes the steps unequal.
+2. Changing $\varphi$ to $-\varphi$ turns flux $\Phi$ into $-\Phi$, and one flux quantum more changes nothing. So the levels are the same at $\Phi_0/2+x$ and $\Phi_0/2-x$. Their slope there is zero: to first order, flux noise does not move the qubit frequency.
+3. A **constant** offset charge $n_g$ turns $n$ into $n-n_g$. Multiplying each state by $e^{in_g\varphi}$ removes it, which is allowed because $\varphi$ does not repeat. So the levels do not depend on it. This argument says nothing about a charge that changes in time.
+
+**Numbers the lab computes** for the 2021 energies: at half flux the steps are 0.161 and 4.87 GHz, an anharmonicity (second step minus first) of +4.71 GHz. At zero flux it is −2.23 GHz. The first figure agrees with the [measured 163 MHz](https://arxiv.org/pdf/2103.08578v1#page=1), but the authors fitted the three energies to that device's spectrum, so this checks our code and predicts nothing.
+
+**Why it can last.** The 2021 paper ties the protection from energy loss to a [small charge matrix element](https://arxiv.org/pdf/2103.08578v1#page=1) between the two qubit states.
+
+**The price in control.**
+
+- **Preparing.** The same device was [set up by optical pumping](https://arxiv.org/pdf/2103.08578v1#page=2) before each run.
+- **Fast single-qubit gates.** One period at 0.161 GHz is about 6 ns. When a [gate gets close to one period](https://arxiv.org/pdf/2406.08295v1#page=1), usual drive approximations fail and errors appear that need their own fix.
+- **Two-qubit gates** lean on [higher levels](https://arxiv.org/pdf/2103.08578v1#page=2), whose transitions are faster and couple more strongly.
+
+**Measured, each with its date.**
+
+- **One device** (Somoroff and others, March 2021): $T_1=1.20\pm0.03$ ms and Ramsey $T_2=1.16\pm0.05$ ms, [averaged over about 12 hours](https://arxiv.org/pdf/2103.08578v1#page=2); the best single Ramsey reading was 1.48 ± 0.13 ms. Single-qubit gate fidelity [above 0.9999](https://arxiv.org/pdf/2103.08578v1#page=1).
+- **Eight qubits** (Azar and others, preprint, September 2026): [mean $T_1$ per qubit from 85 to 404 µs](https://arxiv.org/pdf/2603.23636v2#page=3); median of the eight, worked out from the table, about 134 µs. For echo $T_2$ it is about 108 µs.
+- **Eight qubits** (Wang and others, preprint version of April 2025): [$T_1$ from 59 µs to 1.07 ms](https://arxiv.org/pdf/2405.05481v2#page=5); median of the eight, worked out from the table, about 167 µs. Some of these decays were not simple exponentials. In a separate run their best device reached [1.168 ms, with echo $T_2$ of 0.943 ms](https://arxiv.org/pdf/2405.05481v2#page=2).
+- **Gates:** single-qubit fidelity [above 99.997%](https://arxiv.org/pdf/2406.08295v1#page=1) (June 2024). A two-qubit CZ gate through a coupler had a [mean of 99.922 ± 0.009% over about an hour](https://arxiv.org/pdf/2304.06087v1#page=1) (April 2023).
+- **An earlier step** (October 2018): [$T_2$ above 100 µs in 7 of 8 devices](https://arxiv.org/pdf/1810.11006v1#page=2).
+
+These come from different chips and methods. Do not rank them.
+
+</Depth>
+
+<Lab title="The fluxonium's two steps" intro="Choose whose circuit energies to use and set the flux. The lab works out the three lowest levels, to about 1 MHz." model="Math calculation" notShown="Lifetimes, noise, pulses, readout, and offset charge that changes.">
+  <Guess {...guess} />
+  <CalcLab id="fluxonium" lab={mathLab} />
+</Lab>

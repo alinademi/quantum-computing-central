@@ -1517,6 +1517,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
+| gidney-2021-honeycomb | Gidney et al. | 2021 | A Fault-Tolerant Honeycomb Memory | arXiv | Paper | Research | - | arXiv:2108.10457 | https://arxiv.org/abs/2108.10457v2 | journal text not read |
+| wootton-2022-floquet | Wootton | 2022 | Measurements of Floquet code plaquette stabilizers | arXiv | Paper | Research | - | arXiv:2210.13154 | https://arxiv.org/abs/2210.13154v1 | preprint |
+| mclauchlan-2026-compass | McLauchlan et al. | 2026 | Error-Corrected Memory and Logic on a Heavy-Hex Superconducting-Qubit Processor | arXiv | Paper | Research | - | arXiv:2610.11658 | https://arxiv.org/abs/2610.11658v1 | preprint |
 
 ## Learn more
 
@@ -2764,8 +2767,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qldpc | panteleev-2022-good | Full paper: asymptotically good qLDPC codes | https://arxiv.org/abs/2111.03654 |
 | qldpc | breuckmann-2021-ldpc | Full paper: qLDPC review | https://arxiv.org/abs/2103.06309 |
 | qldpc | bravyi-2024-gross | Full paper: the gross code | https://arxiv.org/abs/2308.07915 |
-| floquet-codes | hastings-2021-floquet | Full paper: honeycomb code | https://quantum-journal.org/papers/q-2021-10-19-564/pdf/ |
-| floquet-codes | eczoo | Honeycomb Floquet code: Description | https://errorcorrectionzoo.org/c/honeycomb_floquet#description |
+| floquet-codes | hastings-2021-floquet | The honeycomb code, defined | https://arxiv.org/pdf/2107.02194v2#page=2 |
+| floquet-codes | hastings-2021-floquet | Why the order of the checks matters | https://arxiv.org/pdf/2107.02194v2#page=5 |
+| floquet-codes | gidney-2021-honeycomb | Simulated thresholds beside the surface code | https://arxiv.org/pdf/2108.10457v2#page=1 |
 | biased-noise | bonillaataides-2021-xzzx | Full paper: XZZX surface code | https://arxiv.org/abs/2009.07851 |
 | biased-noise | eczoo | XZZX surface code: Description | https://errorcorrectionzoo.org/c/xzzx#description |
 | biased-noise | guillaud-2019-cat | Full paper: repetition code on cat qubits | https://arxiv.org/abs/1904.09474 |

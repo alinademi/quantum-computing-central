@@ -87,7 +87,7 @@ Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `8dea7f11`. Curriculum 
 
 - **P2, fixed.** The engineer level said the linked 2002 paper developed the positive-weight method. That paper is the unweighted method.
 - **P2, fixed.** The student level defined a no witness without "1 on the target". Without it the witness size can be made as small as wanted.
-- **P2, fixed.** The kid level did not say that the score is a lower bound, which the Scope asks for.
+- **P2, fixed.** The kid level did not say that the score is a lower bound, which the Scope asks for. The first fix (`8dea7f11`) said the score is the fewest checks, which is too strong (review of `19e0b7b0`). It is now a floor, up to a constant, `6a0315f7`.
 
 ### Sources read
 

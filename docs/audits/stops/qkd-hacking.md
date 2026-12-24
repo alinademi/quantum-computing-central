@@ -1,6 +1,6 @@
 # qkd-hacking: lesson build (#295)
 
-[Issue #295](https://github.com/alinademi/quantum-computing-central/issues/295). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0e56a5a092e512415215fe117aa81619da62bc1f. Line numbers refer to `src/content/stops/qkd-hacking.mdx` at that commit.
+[Issue #295](https://github.com/alinademi/quantum-computing-central/issues/295). Writer evidence for a new lesson. Audited 2026-12-24 at commit dc72468cb0a7152edff90617eb55a78c9557cf44. Line numbers refer to `src/content/stops/qkd-hacking.mdx` at that commit.
 
 **Scope:** Real devices leak: photon-number splitting, detector blinding, Trojan horse and timing attacks.
 

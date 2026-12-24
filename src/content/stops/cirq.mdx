@@ -1,0 +1,96 @@
+---
+description: "See a Cirq circuit as time slices, add noise to every slice, and find which qubit's error breaks a Bell pair."
+answer: "Cirq is Google's open-source Python library for quantum circuits. A Cirq circuit is a list of moments, or time slices, and it can add noise to every qubit in every slice, also to qubits that are waiting."
+myth:
+  claim: "A qubit that waits picks up no noise."
+  truth: "A real waiting qubit is not safe either: an excited one can relax while it waits. In our run, Cirq's with_noise added noise to every qubit in every moment, waiting or not."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/cirq.ts';
+
+<Depth level="kid">
+
+Cirq is Google's box of steps for quantum programs, written in Python and made with today's small, noisy chips in mind. You line the steps up in time, like beats in music.
+
+In the first beat one [qubit](/learn/qubit/) gets a gate and the other waits. Waiting is not safe: a bump can flip the waiting qubit too, and then the pair no longer matches.
+
+Cirq can also check whether a circuit fits a given chip. A partner program called qsim imitates larger circuits quickly on an ordinary computer.
+
+Where the picture breaks: real noise is not a single bump at a set moment. This is a simple model of it.
+
+</Depth>
+
+<Depth level="student">
+
+**Install.** In a fresh virtual environment (the [install page](https://quantumai.google/cirq/start/install) says how):
+
+```sh
+python -m pip install cirq-core==1.8.0
+```
+
+**Time slices.** A Cirq circuit is a collection of [moments](https://quantumai.google/cirq/build/circuits), each a set of operations that act in the same time slice. A Bell circuit has two: H, then [CNOT](/learn/cnot/). Now add [depolarizing noise](/learn/noise-channels/) with chance 0.01.
+
+```python
+import cirq
+
+a, b = cirq.LineQubit.range(2)
+circuit = cirq.Circuit(cirq.H(a), cirq.CNOT(a, b))
+noisy = circuit.with_noise(cirq.depolarize(0.01))
+print(len(circuit), len(noisy))
+print(noisy)
+```
+
+It printed:
+
+```text
+2 4
+0: ───H───D(0.01)[<virtual>]───@───D(0.01)[<virtual>]───
+                               │
+1: ───────D(0.01)[<virtual>]───X───D(0.01)[<virtual>]───
+```
+
+The two moments became four. Each `D(0.01)` is noise. In our run it came after each step, on both qubits, also on qubit 1 while it waited.
+
+**What the noise does.** Simulate the noisy circuit exactly, with a [density matrix](/learn/density-matrix/):
+
+```python
+import cirq
+
+a, b = cirq.LineQubit.range(2)
+circuit = cirq.Circuit(cirq.H(a), cirq.CNOT(a, b))
+noisy = circuit.with_noise(cirq.depolarize(0.01))
+state = cirq.DensityMatrixSimulator().simulate(noisy)
+print([round(float(p), 6) for p in state.final_density_matrix.diagonal().real])
+```
+
+It printed:
+
+```text
+[0.490133, 0.009867, 0.009867, 0.490133]
+```
+
+The four numbers are the chances of 00, 01, 10 and 11. Without noise the middle two are 0. Now the two bits differ with chance 0.019734.
+
+**Chips and speed.** For a particular chip, Cirq has device objects that [reject circuits which do not fit](https://quantumai.google/cirq/hardware/devices). For faster simulation it works with [qsim](https://quantumai.google/qsim/overview).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Which errors matter.** With chance p, depolarizing applies X, Y or Z, [each with chance p/3](https://github.com/quantumlib/Cirq/blob/v1.8.0/cirq-core/cirq/ops/common_channels.py#L347). X or Y flips a bit: chance 2p/3. An error on qubit 0 after the first slice comes before the CNOT, which copies a flip to both bits, so they still agree. A flip on the waiting qubit 1 there does break the pair. So do flips on either qubit after the CNOT. That makes three places, and the bits differ when an odd number of them flip: (1 − (1 − 4p/3)³)/2, which is 0.019734 at p = 0.01.
+
+**Waiting qubits.** On real hardware an excited qubit [relaxes while it waits](https://arxiv.org/pdf/1904.06560v5#page=15), with the time scale [T1](/learn/t1-t2/). The depolarizing model here is simpler than that.
+
+**Devices and qsim.** Cirq describes hardware with device objects that [reject circuits which do not fit](https://quantumai.google/cirq/hardware/devices). [qsim](https://quantumai.google/qsim/overview) is a C++ simulator that works with Cirq. We ran neither.
+
+**Run on 24 December 2026** with Python 3.12.13, cirq-core 1.8.0, on our own computer with no network.
+
+</Depth>
+
+<Lab title="Noise in every time slice" intro="Choose the error chance and who gets noise: every qubit, or only the ones with a gate." model="Math calculation" notShown="Cirq itself, decay times, real devices and other kinds of noise.">
+  <Guess {...guess} />
+  <CalcLab id="cirq" lab={mathLab} />
+</Lab>

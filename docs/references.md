@@ -3020,7 +3020,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qiskit | javadiabhari-2024-qiskit | Full paper: Qiskit design and layers | https://arxiv.org/abs/2405.08810 |
 | qiskit | qiskit-docs | Introduction to primitives | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives |
 | qiskit | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
-| cirq | cirq-docs | Cirq basics | https://quantumai.google/cirq/start/basics |
+| cirq | cirq-docs | Circuits and moments | https://quantumai.google/cirq/build/circuits |
+| cirq | cirq-docs | Hardware devices | https://quantumai.google/cirq/hardware/devices |
 | cirq | qsim-docs | qsim overview | https://quantumai.google/qsim/overview |
 | pennylane | pennylane-docs | Quantum circuits | https://docs.pennylane.ai/en/stable/introduction/circuits.html |
 | pennylane | pennylane-docs | Gradients and training | https://docs.pennylane.ai/en/stable/introduction/interfaces.html |

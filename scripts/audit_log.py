@@ -129,13 +129,26 @@ def git(root, *args):
 def changed(root, commit, lesson, until=None):
     """Is the lesson's text or its own sim different from what `commit` holds?
 
-    Compared with the files on disk, or with the commit `until`.
+    Compared with the files on disk, or with the commit `until`. Line breaks and
+    spacing in the lesson text do not count: a tiny edit (AGENTS.md) may move them.
     """
-    result = git(root, "diff", "--quiet", commit, *([until] if until else []), "--",
-                 "src/content/stops/%s.mdx" % lesson, "src/lib/sims/%s.ts" % lesson)
-    if result.returncode not in (0, 1):
-        raise Problem("cannot compare %s with %s: %s" % (lesson, commit, result.stderr.strip()))
-    return result.returncode == 1
+    text = "src/content/stops/%s.mdx" % lesson
+
+    def differs(path):
+        result = git(root, "diff", "--quiet", commit, *([until] if until else []), "--", path)
+        if result.returncode not in (0, 1):
+            raise Problem("cannot compare %s with %s: %s" % (lesson, commit, result.stderr.strip()))
+        return result.returncode == 1
+
+    sim = "src/lib/sims/%s.ts" % lesson
+    before = git(root, "cat-file", "blob", "%s:%s" % (commit, text))
+    if before.returncode != 0:  # no text there, or no such commit: differs() says which
+        return differs(text) or differs(sim)
+    if until:
+        after = git(root, "cat-file", "blob", "%s:%s" % (until, text)).stdout
+    else:
+        after = read(root, text) if (root / text).is_file() else ""
+    return before.stdout.split() != after.split() or differs(sim)
 
 
 def changed_parts(text):

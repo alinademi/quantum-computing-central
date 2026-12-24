@@ -97,6 +97,14 @@ class ChangedSince(unittest.TestCase):
         self.lesson.write_text("two\n")
         self.assertTrue(log.changed(self.root, self.pin, "qft"))
 
+    def test_given_only_line_breaks_and_spaces_moved_then_not_changed(self):
+        self.lesson.write_text("\n\n one  \n")
+        self.assertFalse(log.changed(self.root, self.pin, "qft"))
+
+    def test_given_the_lesson_file_removed_then_changed(self):
+        self.lesson.unlink()
+        self.assertTrue(log.changed(self.root, self.pin, "qft"))
+
     def test_given_its_sim_added_after_the_commit_then_changed(self):
         sim = self.root / "src/lib/sims/qft.ts"
         sim.parent.mkdir(parents=True)

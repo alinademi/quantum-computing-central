@@ -71,5 +71,5 @@ export const guess = makeGuess({
   question: 'Each of two links works 1 try in 100. About how many rounds until both hold, with a memory and without one?',
   choices: ['About 150 with memory, 10,000 without', 'About 100 with memory, 200 without', 'About 50 with memory, 100 without'],
   answer: CHOICES.findIndex(([a, b]) => Math.abs(held / a - 1) < 0.05 && Math.abs(none / b - 1) < 0.05),
-  why: 'Without memory both must work at once, 1 time in 10,000. With memory you wait for one, then for the other. Set 200 km and 0.1 in the lab to see it at 1 try in 1,000.',
+  why: 'Without memory both must work at once, 1 time in 10,000; with memory you wait for one, then for the other. Set 100 km and 0.1 in the lab to see it.',
 });

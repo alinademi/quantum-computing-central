@@ -1482,6 +1482,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
+| hyllus-2012-fisher | Hyllus et al. | 2012 | Fisher information and multiparticle entanglement | Physical Review A | Paper | Research | 10.1103/PhysRevA.85.022321 | arXiv:1006.4366 | https://arxiv.org/abs/1006.4366v3 | journal text not read |
+| strobel-2014-fisher | Strobel et al. | 2014 | Fisher information and entanglement of non-Gaussian spin states | Science | Paper | Research | 10.1126/science.1250147 | arXiv:1507.03782 | https://arxiv.org/abs/1507.03782v1 | journal text not read |
 
 ## Learn more
 
@@ -2498,8 +2500,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | heisenberg-limit | giovannetti-2006-metrology | Full paper: quantum metrology | https://arxiv.org/abs/quant-ph/0509179v1 |
 | heisenberg-limit | huelga-1997-frequency | Full paper: frequency standards with noisy entangled atoms | https://arxiv.org/abs/quant-ph/9707014v1 |
 | heisenberg-limit | demkowicz-2012-elusive | Full paper: the elusive Heisenberg limit in quantum-enhanced metrology | https://arxiv.org/abs/1201.3940v2 |
-| fisher-information | pezze-2018-metrology | Section II.B.1, Cramer-Rao bound and Fisher information | https://arxiv.org/abs/1609.01609v3 |
-| fisher-information | giovannetti-2011-metrology | Full paper: advances in quantum metrology (quantum estimation basics) | https://arxiv.org/abs/1102.2318v1 |
+| fisher-information | pezze-2018-metrology | The bound and the quantum Fisher information | https://arxiv.org/pdf/1609.01609v3#page=7 |
+| fisher-information | pezze-2018-metrology | When a value shows entanglement | https://arxiv.org/pdf/1609.01609v3#page=11 |
+| fisher-information | strobel-2014-fisher | Measuring it with a few hundred atoms | https://arxiv.org/pdf/1507.03782v1#page=3 |
 | noise-in-metrology | pezze-2018-metrology | Section VII.A, The influence of noise and decoherence | https://arxiv.org/abs/1609.01609v3 |
 | noise-in-metrology | demkowicz-2012-elusive | Full paper: the elusive Heisenberg limit in quantum-enhanced metrology | https://arxiv.org/abs/1201.3940v2 |
 | noise-in-metrology | escher-2011-noisy | Full paper: general framework for noisy quantum-enhanced metrology | https://arxiv.org/abs/1201.1693v1 |

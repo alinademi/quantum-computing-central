@@ -4,7 +4,8 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:net';
 import { once } from 'node:events';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn, execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, extname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -21,6 +22,20 @@ const profiles=[
   {name:'mobile-shaped',viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,cpu:4,network:{latency:150,downloadThroughput:200000,uploadThroughput:93750,connectionType:'cellular4g'}}
 ];
 const logs=x=>console.log(JSON.stringify(x));
+// CPU used by processes outside this run (not this script, its preview server or its Chromium), in cores, every 10 s.
+// Only the number is kept: no process names or command lines go into the raw files.
+function watchOthers(){
+  const mine=new Set([process.pid]);let prev,at;
+  const sample=async()=>{
+    const {stdout}=await promisify(execFile)('ps',['-Ao','pid=,ppid=,time='],{maxBuffer:1e7}),now=performance.now();
+    const rows=stdout.trim().split('\n').map(l=>l.trim().split(/\s+/)).map(([pid,ppid,time])=>({pid:+pid,ppid:+ppid,cpu:time.split(':').reduce((t,x)=>t*60+Number(x),0)}));
+    for(let more=true;more;){more=false;for(const r of rows)if(!mine.has(r.pid)&&mine.has(r.ppid)){mine.add(r.pid);more=true;}}
+    if(prev)logs({kind:'other-cpu',time:new Date().toISOString(),cores:+(rows.reduce((t,r)=>mine.has(r.pid)?t:t+Math.max(0,r.cpu-(prev.get(r.pid)??0)),0)/((now-at)/1000)).toFixed(2)});
+    prev=new Map(rows.map(r=>[r.pid,r.cpu]));at=now;
+  };
+  sample();
+  return setInterval(sample,10000);
+}
 // Limits (#351). Round up to two significant digits.
 const up=x=>{if(!(x>0))return 0;const f=10**(Math.floor(Math.log10(x))-1);return +(Math.ceil(x/f-1e-9)*f).toPrecision(2);};
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
@@ -35,15 +50,18 @@ async function report(paths){
   const table=(title,head,rows)=>out(['','### '+title,'','| '+head.join(' | ')+' |','|'+head.map(()=>'---').join('|')+'|',...rows.map(r=>'| '+r.join(' | ')+' |')].join('\n'));
   // A pass is void on any page error, a 1-minute load average of 4.0 or more at the start of its main or hero run, or a
   // missing end. The end load includes the run itself, so it is printed and voids nothing. The machine has 10 cores.
+  // It is also void when more than 10% of its 10 s samples show 2 cores or more used by processes outside the run.
   const host=n=>passes[n].filter(x=>x.kind==='host-state').sort((a,b)=>a.time.localeCompare(b.time));
   const why=Object.fromEntries(names.map(n=>{const r=passes[n],h=host(n),w=[];
     const bad=r.filter(x=>x.errors?.length).length;if(bad)w.push(bad+' records with errors');
     if(h.some(x=>x.at==='start'&&x.loadavg[0]>=4))w.push('load average 4.0 or more at a start');
+    const cpu=r.filter(x=>x.kind==='other-cpu'),over=cpu.filter(x=>x.cores>=2).length;
+    if(!cpu.length)w.push('no CPU samples');else if(over>.1*cpu.length)w.push('other programs used 2 cores or more in over 10% of samples');
     if(!h.length||h.filter(x=>x.at==='end').length!==h.filter(x=>x.at==='start').length)w.push('no end record');
     return [n,w.join(', ')];}));
   const valid=names.filter(n=>!why[n]);
-  table('Passes',['Pass','Load records','Runtime','Hero','1-minute load at starts (main, hero)','at ends','Power','Void because'],names.map(n=>{const r=passes[n],c=k=>r.filter(x=>x.kind===k).length,h=host(n),at=k=>h.filter(x=>x.at===k).map(x=>x.loadavg[0].toFixed(2)).join(', ');
-    return [n,c('load'),c('runtime'),c('hero-runtime'),at('start'),at('end'),[...new Set(h.map(x=>x.power.replace(/\s*-InternalBattery-0 \(id=\d+\)/,'').replace(/\s+/g,' ').trim()))].join('; '),why[n]||'valid'];}));
+  table('Passes',['Pass','Load records','Runtime','Hero','1-minute load at starts (main, hero)','at ends','Samples with 2 or more cores of other work','Most other cores in a sample','Power','Void because'],names.map(n=>{const r=passes[n],c=k=>r.filter(x=>x.kind===k).length,h=host(n),at=k=>h.filter(x=>x.at===k).map(x=>x.loadavg[0].toFixed(2)).join(', '),cores=r.filter(x=>x.kind==='other-cpu').map(x=>x.cores);
+    return [n,c('load'),c('runtime'),c('hero-runtime'),at('start'),at('end'),`${cores.filter(x=>x>=2).length} of ${cores.length}`,cores.length?Math.max(...cores):'-',[...new Set(h.map(x=>x.power.replace(/\s*-InternalBattery-0 \(id=\d+\)/,'').replace(/\s+/g,' ').trim()))].join('; '),why[n]||'valid'];}));
 
   const inventories=names.flatMap(n=>passes[n].filter(x=>x.kind==='inventory')),inv=inventories[0];
   const loads=names.flatMap(n=>passes[n].filter(x=>x.kind==='load'));
@@ -110,6 +128,7 @@ const url='http://127.0.0.1:'+port;
 const preview=spawn(process.execPath,[resolve('node_modules/astro/bin/astro.mjs'),'preview','--ignore-lock','--host','127.0.0.1','--port',String(port)],{stdio:'ignore',env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1'}});
 const hostState=at=>logs({kind:'host-state',at,time:new Date().toISOString(),loadavg:loadavg(),power:execFileSync('pmset',['-g','batt'],{encoding:'utf8'})});
 hostState('start');
+const others=watchOthers();
 let browser;
 const rounded=n=>+n.toFixed(2);
 try{
@@ -252,4 +271,4 @@ try{
     }finally{await ctx.close();}
   }
   hostState('end');
-}finally{await browser?.close();if(preview.exitCode===null){const done=once(preview,'exit');preview.kill();await done;}}
+}finally{clearInterval(others);await browser?.close();if(preview.exitCode===null){const done=once(preview,'exit');preview.kill();await done;}}

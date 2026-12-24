@@ -1,0 +1,61 @@
+---
+description: "When one kind of qubit error is far more common, a code can be shaped for it: repetition codes on cat qubits, the XZZX code, and their limits."
+answer: "Biased noise means one kind of error, often the phase flip, happens far more often than the others. A code can spend most of its checks on that kind, which in the models studied needs fewer qubits or tolerates more errors."
+myth:
+  claim: "If one error is a thousand times rarer, you can ignore it."
+  truth: "No. The rare error is not corrected by a repetition code, so each extra qubit adds more chance of it. With 5% phase flips and bit flips 1,000 times rarer, 11 qubits fail more often than 9."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/biased-noise.ts';
+
+<Depth level="kid">
+
+A roof leaks when it rains, and once in a long while the wind lifts a tile. You would spend most of your care on the rain, because it comes far more often.
+
+Some qubits are like that. One kind of mistake happens much more often than the other. So the checks can be arranged to catch mostly that one.
+
+The rare mistake still matters. If you only ever fix the rain, then adding more roof gives the wind more tiles to lift.
+
+Where the picture breaks: a quantum mistake cannot be found by looking at the qubit. Special checks find it without reading what is stored.
+
+</Depth>
+
+<Depth level="student">
+
+**Two kinds of error.** A **bit flip** swaps 0 and 1. A **phase flip** changes the sign between them. When phase flips are far more common, the noise is **biased**. A [cat qubit](/learn/cat-qubits/) is one design built to be like this.
+
+**The simplest answer.** A [repetition code](/learn/repetition-code/) set up against phase flips uses n qubits and takes a majority. It does nothing about bit flips: one bit flip on any qubit changes the stored qubit.
+
+**Worked example.** Phase flips at 5%, bit flips 1,000 times rarer. With 9 qubits the code fails about 0.048% of the time. With 7 it is 0.054%, and with 11 it is 0.056%. Longer helps against the common error and hurts against the rare one.
+
+**The XZZX code.** It is a [surface code](/learn/surface-code/) with every check changed to read two qubits one way and two the other. It can handle both kinds of error, and [its authors report](https://arxiv.org/pdf/2009.07851v3#page=1) that it does especially well when one kind dominates.
+
+**Gates must keep the bias.** A gate can turn a common error into a rare one, and part of the advantage can be lost. Cat qubits allow [some gates that keep it](https://arxiv.org/pdf/1905.00450v1#page=1).
+
+**Limit.** The numbers above assume perfect checks and independent errors. Real checks are noisy.
+
+</Depth>
+
+<Depth level="engineer">
+
+**How much bias.** Papers often use η = p_Z / (p_X + p_Y), for one Pauli error at a time. The lab's "times rarer" is p_Z / p_X for independent bit and phase flips.
+
+**XZZX under phase flips only, on a square patch.** Take d by d qubits, d odd, in the usual rotated layout, with perfect checks. A phase flip is seen only by checks that read X on that qubit, and each check reads X on one diagonal. So the diagonals can be decoded one at a time. Every diagonal but the main one has a check at one end, which fixes its errors exactly. The main diagonal is a d-qubit repetition code. So this square patch gives phase-flip protection like a repetition code of d qubits, not d² qubits. Other boundaries make the chains longer, and the authors [choose their lattices for that](https://arxiv.org/pdf/2009.07851v3#page=2).
+
+**Thresholds depend on what is allowed to fail.** Numbers from different groups below cannot be compared with each other.
+
+- **Only the data qubits fail.** A surface code with some checks changed to Y: [43.7% for pure phase flips and 28.2% at η = 10](https://arxiv.org/pdf/1708.08474v3#page=1), with a tensor-network decoder. For XZZX, its authors report, from [numerical evidence](https://arxiv.org/pdf/2009.07851v3#page=3), a threshold that matches the hashing bound, the error rate that random codes are known to tolerate, for every mix of single-qubit errors, and that appears to go above it for some.
+- **Data and check readings fail.** A tailored surface code with a matching decoder: [6.32% for pure phase flips, about 5% near η = 100](https://arxiv.org/pdf/1907.02554v2#page=3). XZZX with a matching decoder: [about 10% at large bias](https://arxiv.org/pdf/2009.07851v3#page=6).
+- **Every gate fails.** In a simple model with bias 100 and gates that keep it, XZZX has a [threshold of 0.98%](https://arxiv.org/pdf/2104.09539v2#page=9), against 0.50% for the standard surface code, with a modified matching decoder. These numbers are the phase-flip chance p_Z; at 0.98% the two-qubit gate error is close to 2%. With ordinary gates that do not keep the bias, XZZX reaches 0.80%, still above the 0.50%.
+
+**Cost.** In the XZZX paper's model, with large bias, [considerably fewer qubits](https://arxiv.org/pdf/2009.07851v3#page=2) reach a given error rate. How many depends on the model, the lattice and the bias. A repetition code on cat qubits is another route: [Guillaud and Mirrahimi](https://arxiv.org/pdf/1904.09474v4#page=1) propose one with bias-keeping gates, and [cat qubits](/learn/cat-qubits/) reports an experiment.
+
+</Depth>
+
+<Lab title="How long should the repetition code be?" intro="Choose how often phase flips happen, how much rarer bit flips are, and the number of qubits. See what makes the code fail." model="Math calculation" notShown="Noisy checks and gates, errors that hit several qubits at once, the XZZX code, and any device. The two kinds of flip are taken as independent.">
+  <Guess {...guess} />
+  <CalcLab id="biased-noise" lab={mathLab} />
+</Lab>

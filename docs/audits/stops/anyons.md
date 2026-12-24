@@ -1,6 +1,6 @@
 # anyons: lesson build (#145)
 
-[Issue #145](https://github.com/alinademi/quantum-algos/issues/145). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit fe1feaa3c5736c43beab625b14af9665667fa999. Line numbers refer to `src/content/stops/anyons.mdx` at that commit. Sim `src/lib/sims/anyons.ts`, tests `anyons.test.ts`.
+[Issue #145](https://github.com/alinademi/quantum-algos/issues/145). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 184fd090ab91e6ef4f57bafb9e7cfcc6c0625334. Line numbers refer to `src/content/stops/anyons.mdx` at that commit. Sim `src/lib/sims/anyons.ts`, tests `anyons.test.ts`.
 
 **Scope:** particle-like patterns in flat systems that are neither bosons nor fermions; swapping the non-abelian kind can act as a gate on information that no single one holds. **Needs:** entanglement, phase (built).
 

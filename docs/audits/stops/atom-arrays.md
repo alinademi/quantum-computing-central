@@ -1,6 +1,6 @@
 # atom-arrays: lesson build (#142)
 
-[Issue #142](https://github.com/alinademi/quantum-computing-central/issues/142). Writer evidence for a new lesson. Audited 2026-12-24 at commit b558e55cc5d35dc7a260006d7c625d87b21025d7. Line numbers refer to `src/content/stops/atom-arrays.mdx` at that commit. Sim `src/lib/sims/atom-arrays.ts`, tests `atom-arrays.test.ts`.
+[Issue #142](https://github.com/alinademi/quantum-computing-central/issues/142). Writer evidence for a new lesson. Audited 2026-12-24 at commit 184fd090ab91e6ef4f57bafb9e7cfcc6c0625334. Line numbers refer to `src/content/stops/atom-arrays.mdx` at that commit. Sim `src/lib/sims/atom-arrays.ts`, tests `atom-arrays.test.ts`.
 
 **Scope:** sorting atoms into full arrays, moving them mid-circuit, atom loss and reloading. **Needs:** neutral-atoms, connectivity (built).
 

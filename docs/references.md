@@ -1287,6 +1287,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | wang-2020-qudits | Wang et al. | 2020 | Qudits and high-dimensional quantum computing | arXiv | Paper | Research | - | arXiv:2008.00959 | https://arxiv.org/abs/2008.00959 | First arXiv version 2020 |
 | pilatte-2024-correctness | Pilatte | 2024 | Unconditional correctness of recent quantum algorithms for factoring and computing discrete logarithms | arXiv | Paper | Research | - | arXiv:2404.16450 | https://arxiv.org/abs/2404.16450 | First arXiv version 2024; journal version Forum of Mathematics, Pi 14 (2026), e5 |
 | van-apeldoorn-2019-games | van Apeldoorn and Gilyén | 2019 | Quantum algorithms for zero-sum games | arXiv | Paper | Research | - | arXiv:1904.03180 | https://arxiv.org/abs/1904.03180 | First arXiv version 2019 |
+| vazquez-2024-cutting | Carrera Vazquez et al. | 2024 | Combining quantum processors with real-time classical communication | Nature | Paper | Research | 10.1038/s41586-024-08178-2 | arXiv:2402.17833 | - | v2 (6 January 2025) pp. 1-3, 10 |
 | cortes-2021-krylov | Cortes and Gray | 2021 | Quantum Krylov subspace algorithms for ground and excited state energy estimation | arXiv | Paper | Research | - | arXiv:2109.06868 | https://arxiv.org/abs/2109.06868 | First arXiv version 2021 |
 | robledo-moreno-2024-chemistry | Robledo-Moreno et al. | 2025 | Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer | Science Advances | Paper | Research | 10.1126/sciadv.adu9991 | arXiv:2405.05068 | https://arxiv.org/abs/2405.05068 | First arXiv version 2024 |
 | reinholdt-2025-qsci | Reinholdt et al. | 2025 | Critical Limitations in Quantum-Selected Configuration Interaction Methods | arXiv | Paper | Research | - | arXiv:2501.07231 | https://arxiv.org/abs/2501.07231 | Numerical comparison, v5 June 2025 |
@@ -1542,6 +1543,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantinuum-2025-release | Quantinuum | 2025 | Quantinuum Systems Releases November 3rd, 2025 | Quantinuum documentation | Vendor release | Undergraduate | - | - | https://docs.quantinuum.com/product-updates/posts/systems_11_2025/ | Vendor claim |
 | aqt-2026-volume | Alpine Quantum Technologies | 2026 | AQT Sets New European Industry Standard: Introducing the LYNX Series with Record-Breaking Quantum Volume | AQT | Vendor release | Undergraduate | - | - | https://www.aqt.eu/lynx-quantum-volume-record/ | Vendor claim |
 | babbush-2026-ecc | Babbush et al. | 2026 | Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations | arXiv | Paper | Research | - | arXiv:2603.28846 | https://arxiv.org/abs/2603.28846v2 | Preprint |
+| brenner-2025-wire | Brenner, Piveteau and Sutter | 2025 | Optimal wire cutting with classical communication | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2025.3601047 | arXiv:2302.03366 | - | v1 pp. 11-12 |
 | cain-2026-atoms | Cain et al. | 2026 | Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits | arXiv | Paper | Research | - | arXiv:2603.28627 | https://arxiv.org/abs/2603.28627v1 | Preprint |
 | caneva-2011-crab | Caneva, Calarco and Montangero | 2011 | Chopped random-basis quantum optimization | Physical Review A | Paper | Research | 10.1103/PhysRevA.84.022326 | arXiv:1103.0855 | - | v2 pp. 1-3 |
 | webster-2026-pinnacle | Webster et al. | 2026 | The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes | arXiv | Paper | Research | - | arXiv:2602.11457 | https://arxiv.org/abs/2602.11457v2 | Preprint |
@@ -1549,6 +1551,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | werninghaus-2021-control | Werninghaus et al. | 2021 | Leakage reduction in fast superconducting qubit gates via optimal control | npj Quantum Information | Paper | Research | 10.1038/s41534-020-00346-2 | arXiv:2003.05952 | - | v1 pp. 1-4 |
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
+| piveteau-2024-knitting | Piveteau and Sutter | 2024 | Circuit knitting with classical communication | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2023.3310797 | arXiv:2205.00016 | - | v2 pp. 3, 10, 12 |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
 | barrett-2005-efficient | Barrett and Kok | 2005 | Efficient high-fidelity quantum computation using matter qubits and linear optics | Physical Review A | Paper | Research | 10.1103/PhysRevA.71.060310 | arXiv:quant-ph/0408040 | https://arxiv.org/abs/quant-ph/0408040v2 | journal text not read |
 | humphreys-2018-deterministic | Humphreys et al. | 2018 | Deterministic delivery of remote entanglement on a quantum network | Nature | Paper | Research | 10.1038/s41586-018-0200-5 | arXiv:1712.07567 | https://arxiv.org/abs/1712.07567v2 | journal text not read |
@@ -2951,9 +2954,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | optimal-control | machnes-2011-control | GRAPE and other search methods in one framework | https://arxiv.org/pdf/1011.4874v2#page=2 |
 | optimal-control | glaser-2015-control | Roadmap: what optimal control is for | https://arxiv.org/pdf/1508.00442v1#page=4 |
 | optimal-control | werninghaus-2021-control | A search run on a real qubit, and what it gained | https://arxiv.org/pdf/2003.05952v1#page=3 |
-| circuit-cutting | ibm-course-toolsadvantage | Modern workflows: Circuit cutting | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/modern-workflows#circuit-cutting |
-| circuit-cutting | peng-2020-cutting | Full paper: cutting large circuits | https://arxiv.org/abs/1904.00102 |
-| circuit-cutting | mitarai-2021-cutting | Full paper: virtual two-qubit gates | https://arxiv.org/abs/1909.07534 |
+| circuit-cutting | mitarai-2021-cutting | The six choices that replace a gate | https://arxiv.org/pdf/1909.07534v2#page=3 |
+| circuit-cutting | piveteau-2024-knitting | The lowest cost per gate, with and without messages | https://arxiv.org/pdf/2205.00016v2#page=10 |
+| circuit-cutting | vazquez-2024-cutting | An experiment across long links | https://arxiv.org/pdf/2402.17833v2#page=3 |
 | hybrid-loops | qiskit-docs | Introduction to primitives | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives |
 | hybrid-loops | ibm-course-useqc | Your first quantum experiment: Experiment 2, Estimator | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/your-first-quantum-experiment#experiment-2-use-estimator-to-measure-the-energy |
 | hybrid-loops | cerezo-2021-vqa | Full paper: variational algorithms review | https://arxiv.org/abs/2012.09265 |

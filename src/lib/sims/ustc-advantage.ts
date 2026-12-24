@@ -13,7 +13,7 @@ export const squeezed = (r: number, t: number) => Math.sinh(squeezingLeft(r, t))
 /** The most squeezed photons at this share, however large r is. */
 export const cap = (t: number) => (t * t) / (4 * (1 - t));
 
-const show = (v: number) => (Math.abs(v) < 1e-9 ? '0' : Number(v.toPrecision(3)).toLocaleString('en-US'));
+const show = (v: number) => (Math.abs(v) < 1e-9 ? '0' : v.toLocaleString('en-US', { maximumSignificantDigits: 3 }));
 const options = (list: string[]) => list.map((value) => ({ value, label: value }));
 
 export const mathLab: MathLab = {

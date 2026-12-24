@@ -65,6 +65,8 @@ test('Given the lab settings, then every one runs and the guess answer is that t
   assert.equal(value('3', '0.5', 'Photons that arrive'), '50.2');           // sinh²3 = 100.36
   assert.equal(value('3', '0.5', 'Squeezed photons'), '0.124');
   assert.equal(value('3', '0.5', 'Most squeezed'), '0.125');
+  assert.equal(value('0.5', '0.1', 'Squeezed photons'), '0.00107');    // small values keep three figures
+  assert.equal(value('3', '0.1', 'Most squeezed'), '0.00278');           // 0.01 / 3.6
   assert.equal(value('1', '1', 'Most squeezed'), 'No limit without loss');
   assert.equal(value('1', '1', 'Ordinary noise'), '0');
   assert.equal(guess.choices[guess.answer], 'Level off');

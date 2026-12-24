@@ -31,7 +31,7 @@ The picture breaks here: qubits do not hand over points. Gates link them for a m
 
 **Worked example, 4 qubits.** A chain uses CNOT 3→2, 2→1, 1→0, then Rz on qubit 0, then the three CNOTs backwards: 6 CNOTs in 6 layers. A balanced tree does 1→0 and 3→2 together, then 2→0, then Rz, then backwards: still 6 CNOTs, but in 4 layers. These counts are for CNOT layers. The Rz adds one layer to each.
 
-**The catch.** Fewer layers is not fewer gates. The tree also needs qubit pairs that a real chip may not connect directly.
+**The catch.** With 2 or 3 qubits the two shapes tie. And fewer layers is not fewer gates. The tree also needs qubit pairs that a real chip may not connect directly.
 
 </Depth>
 
@@ -53,7 +53,7 @@ where $C$ is any circuit of CNOT gates that leaves $x_1 \oplus \dots \oplus x_n$
 
 </Depth>
 
-<Lab title="Same gate, fewer layers" intro="Arrange the CNOTs as a chain or as a balanced tree. See the layers, the counts and whether the result is still exactly the same rotation." model="Exact simulation" notShown="tket itself: these are our own circuits, not tket's output. Routing, noise and gate times are not shown.">
+<Lab title="Same gate, fewer layers" intro="Arrange the CNOTs as a chain or as a balanced tree. From 4 qubits up the tree has fewer layers; with 2 or 3 they tie. See the layers, the counts and whether the result is still exactly the same rotation." model="Exact simulation" notShown="tket itself: these are our own circuits, not tket's output. Routing, noise and gate times are not shown.">
   <Guess {...guess} />
   <CalcLab id="tket" lab={mathLab} />
 </Lab>

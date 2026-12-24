@@ -51,6 +51,7 @@ test('Given each size from 2 to 8, then both shapes use 2(n-1) CNOTs and the dep
     assert.equal(depth(cnots), want, `${n} ${shape} CNOT depth`);
     assert.equal(depth(gates), want + 1, `${n} ${shape} depth with the Rz layer`);
     assert.equal(tree[n], 2 * Math.ceil(Math.log2(n)));
+    assert.equal(tree[n] < 2 * (n - 1), n >= 4, `the tree is shorter only from 4 qubits, checked at ${n}`);
     assert.equal(gates.filter((g) => g.kind === 'rz').length, 1);
   }
 });

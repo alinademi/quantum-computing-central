@@ -1,0 +1,93 @@
+---
+description: "How three or more people get one shared secret key from GHZ states, how noise limits it, and when separate two-person keys do better."
+answer: "Conference key agreement gives one secret key to several people at once. With shared GHZ states, Z measurements give everyone the same bit, and X measurements check for noise and spying. Whether this beats separate two-person keys depends on the network and the noise."
+myth:
+  claim: "Sharing a GHZ state always gives N−1 times more key than separate two-person links."
+  truth: "Only some networks give that gain, and noise eats it. With noise on each sent qubit, the GHZ rate falls as the group grows."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/conference-key.ts';
+
+<Depth level="kid">
+
+A group wants one secret that only its members know. Each person gets a tiny thing, and the things are linked. When all of them look in the usual way, all see the same answer, 0 or 1, picked by chance. Many such answers make a secret code.
+
+Now and then they look in a second way and tell each other what they saw. With clean linked things, the answers always pass a simple test: the number of "minus" answers is even. Noise or a spy can make the test fail.
+
+Where the picture breaks: this is not like handing out copies of a note. A note can be read without a trace. Here, if a spy reads one of the things in the usual way, the second-way test on that set fails half the time.
+
+</Depth>
+
+<Depth level="student">
+
+**Conference key agreement** gives one secret key to three or more people. They share many [GHZ states](/learn/ghz-w/), $(|000\rangle+|111\rangle)/\sqrt2$ for three people, one qubit each.
+
+- **Most rounds:** all measure Z. All get the same bit, 0 or 1, each half the time. These bits become the key.
+- **A few rounds:** all measure X and get + or −. With a perfect state the number of − answers is always even.
+
+**Example with three people.** In an X round the only possible answers are +++, +−−, −+− and −−+, each one time in four. If they see −++, something is wrong.
+
+**Why the check is needed.** A spy who reads one qubit in Z learns the bit, and the Z rounds still agree. But in X rounds that the spy touched, the check fails half the time.
+
+**From errors to key.** They count two things: $Q$, how often a friend's Z bit differs from the first person's, and $Q_X$, how often the X check fails. More of either means less key. With 4 people, noise on each sent qubit and $Q = 2\%$, the check fails 5.8% of the time. With perfect measuring devices and very many rounds, each GHZ state then gives 0.541 key bits.
+
+**Another way.** One person makes an ordinary two-person key with each of the others, as in [BB84](/learn/bb84/) or [E91](/learn/e91/), and then [uses those keys to pass one key to all](https://arxiv.org/pdf/2003.10186v2#page=1).
+
+**One limit.** In our comparison, GHZ states help when the network can deliver only one thing at a time, and even then separate keys do better with much noise.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The protocol, N-BB84** ([Grasselli and others, p. 5](https://arxiv.org/pdf/1807.04472v4#page=5)). $N$ people: Alice and $N-1$ Bobs.
+
+1. Share $N$-qubit GHZ states.
+2. Measure Z in most rounds and X in a few random rounds, picked with a short key shared beforehand.
+3. Reveal a sample to estimate $Q_{AB_i}$ (Alice and Bob number $i$ differ in Z) and $Q_X$ (the X parity is wrong).
+4. Alice sends the same error-correction message to every Bob.
+5. All apply the same hash to shorten the key (privacy amplification).
+
+**What is trusted.** The $N$ people, their random choices and their [measuring devices](https://arxiv.org/pdf/1807.04472v4#page=2). Messages are public but authenticated, and the spy may attack the [quantum channel in any way](https://arxiv.org/pdf/1807.04472v4#page=1).
+
+**Rate, in the limit of many rounds**, in secret bits per GHZ state ([Murta and others, p. 5, Eq. 25](https://arxiv.org/pdf/2003.10186v2#page=5)):
+
+$$r = 1 - h(Q_X) - \max_i h(Q_{AB_i})$$
+
+where $h(p) = -p\log_2 p - (1-p)\log_2(1-p)$. We cite this formula and do not derive it here. It holds for the trusted devices above. With a finite number of rounds the key is [shorter](https://arxiv.org/pdf/1807.04472v4#page=8).
+
+**Two noise models.** Every Bob has the same $Q$.
+
+- **White noise on the whole state:** with chance $\nu$ all $N$ qubits are replaced by random ones. Then $Q = \nu/2$ and $Q_X = Q$, so [$r = 1 - 2h(Q)$](https://arxiv.org/pdf/1807.04472v4#page=9). By our calculation it reaches zero near 11.0% for every $N$.
+- **Depolarizing noise on each sent qubit:** each Bob's qubit is, with chance $\nu$, replaced by a random one, which gives bit and phase errors alike. Alice's qubit stays clean, and $Q = \nu/2$. Each sent qubit also spoils the X parity with chance $Q$, and the check fails when an odd number of them do: [$Q_X = \big(1-(1-2Q)^{N-1}\big)/2$](https://arxiv.org/pdf/1807.04472v4#page=10).
+
+With noise on each sent qubit, the key reaches zero at these values of $Q$ (our calculation from the formulas above):
+
+- 2 people: 11.0%
+- 3 people: 7.9%
+- 4 people: 6.4%
+- 5 people: 5.5%
+- 8 people: 4.0%
+
+A six-state version, which also measures Y, [tolerates more noise](https://arxiv.org/pdf/2003.10186v2#page=6).
+
+**Against separate keys (our comparison).** Say one use of the network delivers either one GHZ state to all, or one pair to Alice and one Bob, with the same $Q$. Separate keys then need $N-1$ uses for each key bit: $(1-2h(Q))/(N-1)$ per use. For 4 people and noise on each sent qubit:
+
+- $Q = 2\%$: GHZ 0.541, pairs 0.239.
+- $Q = 6\%$: GHZ 0.040, pairs 0.115.
+
+Our own reasoning, not a cited result: if every Bob has a separate link that runs at the same time at no extra cost, one use delivers all $N-1$ pairs. Then pairs give $1-2h(Q)$ per use, at least as much as GHZ in both models.
+
+**Experiments.**
+
+- [Proietti and others (2021)](https://arxiv.org/pdf/2002.01491v2#page=1): 4 users and 1.15 × 10⁶ secure bits, counting the finite number of rounds, with up to 50 km of fibre in total ([20, 10 and 20 km](https://arxiv.org/pdf/2002.01491v2#page=2)).
+- [Pickston and others (2023)](https://arxiv.org/pdf/2207.01643v2#page=3): 4 users on a 6-photon network. Using the many-rounds rate and their measured errors, GHZ gave 2.13 ± 0.06 times the key of separate pairs. Not $N-1 = 3$: on their network one use can give two pairs, so separate keys needed two uses, not three.
+
+</Depth>
+
+<Lab title="One key for the whole group" intro="Pick the group size, where the noise acts and how noisy it is. It uses the many-rounds rate formula with trusted devices, cited above and not derived here." model="Math calculation" notShown="A finite number of rounds, lost photons, how fast GHZ states are made, flaws in the devices, and the proof of the rate formula.">
+<Guess {...guess} />
+<CalcLab id="conference-key" lab={mathLab} />
+</Lab>

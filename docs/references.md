@@ -29,6 +29,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
 | google-2026-neutral | Google Quantum AI | 2026 | Building superconducting and neutral atom quantum computers | Google blog | Vendor blog | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/ | Vendor claim; 24 March 2026; read 24 December 2026 |
 | google-roadmap | Google Quantum AI | - | Roadmap | Google Quantum AI | Vendor release | Intro | - | - | https://quantumai.google/roadmap | Vendor claim; undated, read 24 December 2026 |
+| grasselli-2018-finitekey | Grasselli, Kampermann and Bruß | 2018 | Finite-key effects in multipartite quantum key distribution protocols | New Journal of Physics | Paper | Research | 10.1088/1367-2630/aaec34 | arXiv:1807.04472 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
 | ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
@@ -51,8 +52,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | marxer-2025-gates | Marxer et al. | 2025 | Above 99.9% Fidelity Single-Qubit Gates, Two-Qubit Gates, and Readout in a Single Superconducting Quantum Device | arXiv | Preprint | Research | - | arXiv:2508.16437 | https://arxiv.org/abs/2508.16437v1 | arXiv record names PRX Quantum 7, 020333 (2026) |
 | molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
+| pickston-2023-network | Pickston et al. | 2023 | Conference key agreement in a quantum network | npj Quantum Information | Paper | Research | 10.1038/s41534-023-00750-4 | arXiv:2207.01643 | - | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
 | mitiq-docs | Mitiq developers | 2026 | Mitiq documentation | Mitiq (Read the Docs) | Docs | University | - | - | https://mitiq.readthedocs.io/en/stable/ | Read 24 December 2026 |
+| proietti-2021-cka | Proietti et al. | 2021 | Experimental quantum conference key agreement | Science Advances | Paper | Research | 10.1126/sciadv.abe0395 | arXiv:2002.01491 | - | - |
 | qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
 | pasqal-roadmap | Pasqal | - | Our quantum roadmap | Pasqal | Vendor release | Intro | - | - | https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf | Vendor claim; undated, read 24 December 2026 |
 | psiquantum-2024-australia | PsiQuantum | 2024 | PsiQuantum to build world's first utility-scale, fault-tolerant quantum computer in Australia | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia | Vendor claim; 29 April 2024; read 24 December 2026 |
@@ -2137,7 +2140,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qkd-standards | etsi-2018-wp27 | Role of ETSI and National Agencies | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=20 |
 | qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/abs/1906.01645v1 |
 | qkd-vs-pqc | scarani-2009-qkd | Section VIII.B, QKD versus other solutions | https://arxiv.org/abs/0802.4155v3 |
-| conference-key | murta-2020-conference | Full paper: conference key agreement review | https://arxiv.org/abs/2003.10186v2 |
+| conference-key | murta-2020-conference | Section III, the key rate formula | https://arxiv.org/pdf/2003.10186v2#page=5 |
+| conference-key | grasselli-2018-finitekey | Section 3, two noise models compared | https://arxiv.org/pdf/1807.04472v4#page=8 |
+| conference-key | pickston-2023-network | A test on a small photon network | https://arxiv.org/pdf/2207.01643v2#page=1 |
 | secret-sharing | hillery-1999-sharing | Full paper: quantum secret sharing with GHZ states | https://arxiv.org/abs/quant-ph/9806063v2 |
 | secret-sharing | cleve-1999-sharing | Full paper: how to share a quantum secret | https://arxiv.org/abs/quant-ph/9901025v1 |
 | quantum-money | aaronson-2018-qclec | Sections 7.3 and 8.1, Wiesner's scheme and the attacks on it | https://www.scottaaronson.com/qclec.pdf#page=57 |

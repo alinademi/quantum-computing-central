@@ -1,6 +1,6 @@
 # bit-commitment: lesson build (#124)
 
-[Issue #124](https://github.com/alinademi/quantum-algos/issues/124). Writer evidence for a new lesson; independent review pending. Line numbers refer to `src/content/stops/bit-commitment.mdx` in the commit that adds this file. Sim `src/lib/sims/bit-commitment.ts`, tests `bit-commitment.test.ts`.
+[Issue #124](https://github.com/alinademi/quantum-algos/issues/124). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a298f4f0624edf535441ccfa1094f14224fb279. Line numbers refer to `src/content/stops/bit-commitment.mdx` at that commit. Sim `src/lib/sims/bit-commitment.ts`, tests `bit-commitment.test.ts`.
 
 **Scope:** why quantum states alone cannot give unconditionally secure bit commitment, and what gets around it. **Needs:** schmidt, crypto-basics (both built).
 

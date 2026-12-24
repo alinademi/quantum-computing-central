@@ -1,6 +1,6 @@
 # position-verification: lesson build (#125)
 
-[Issue #125](https://github.com/alinademi/quantum-algos/issues/125). Writer evidence for a new lesson; independent review pending. Line numbers refer to `src/content/stops/position-verification.mdx` in the commit that adds this file. Sim `src/lib/sims/position-verification.ts`, tests `position-verification.test.ts`.
+[Issue #125](https://github.com/alinademi/quantum-algos/issues/125). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a298f4f0624edf535441ccfa1094f14224fb279. Line numbers refer to `src/content/stops/position-verification.mdx` at that commit. Sim `src/lib/sims/position-verification.ts`, tests `position-verification.test.ts`.
 
 **Scope:** can timing of signals prove where someone is, and what entangled cheaters can do. **Needs:** teleportation, no-cloning (both built).
 

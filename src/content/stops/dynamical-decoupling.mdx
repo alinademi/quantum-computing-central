@@ -1,0 +1,96 @@
+---
+description: "How flips on a schedule cancel a steady field and pick up a swinging one that keeps time with them."
+answer: "With ideal pulses at the right times, the phase that a steady field builds in a qubit goes back and forth and cancels, while a field that swings in step with the flips keeps adding up. So one pulse train can suppress slow noise and tune the qubit to a chosen frequency and its odd multiples."
+myth:
+  claim: "A train of decoupling pulses picks up one frequency only."
+  truth: "It also picks up every odd multiple of that frequency, more weakly. With 8 pulses in a window, a signal at 4 cycles per window has response 0.6366 and one at 12 cycles has response -0.2122, one third as large."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/dynamical-decoupling.ts';
+
+<Depth level="kid">
+
+A scoreboard holds one number. While the wind blows right, the number goes up. While it blows left, the number goes down. Now add a rule: at each clap, you swap which way counts as up.
+
+Take a wind that never changes. Clap so that just as much time counts as up as counts as down. Nothing is left on the board.
+
+Now take a wind that swings right, left, right. Clap each time it turns around. Every gust now counts the same way, and the number grows.
+
+The same claps hide a steady wind and catch a swinging one that keeps time with them. A quantum bit can do this when we flip it with short pulses.
+
+The picture breaks here. A qubit does not hold a plain number. It holds a phase, which goes round like a clock hand and starts again after a full turn, and we can only read it as chances. Real flips also take time, are never perfect, and the qubit slowly loses its state.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** A field turns a qubit's phase at a rate set by the size of the field. A π pulse flips the qubit over. After it, the same field turns the phase the other way. So each pulse changes the sign of what the qubit collects.
+
+- **Slow noise cancels.** A field that stays put collects as much before the flips as it takes back after them. With one pulse this is the spin echo (Hahn, 1950, as told by [Degen and others, p. 20](https://arxiv.org/pdf/1611.02427v2#page=20)). More pulses give **dynamical decoupling**. [Error suppression](/learn/error-suppression/) shows what this does to noise.
+- **A matched signal adds up.** Space the pulses by a time τ and put them where a field of period 2τ changes direction. Then every half swing counts the same way. The pulse train has tuned the qubit to the frequency 1/(2τ).
+
+**Worked example.** Take a window of 1 ms with 8 pulses, 125 µs apart. The matched frequency is 4 kHz. Pick a field strong enough that, held at its peak for the whole window with no pulses, it would turn the phase by 1 radian.
+
+- Steady field: 0 radians.
+- A 4 kHz cosine of that peak: 2/π, about 0.64 radians. It is below 1 because a half wave is, on average, 2/π of its peak.
+- A 12 kHz cosine: about −0.21 radians. The train hears it too.
+
+**Limit.** The timing of the signal matters. Start the same 4 kHz wave a quarter period late, as a sine, and the qubit collects 0. These numbers also assume that the field only turns the phase, that pulses are instant and perfect, and that nothing decays.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** One qubit with $H(t)=\tfrac12\,\gamma V(t)\,Z$: the field only turns the phase. There are $n$ π pulses about X, instant and perfect, at $t_j=(j-\tfrac12)\,T/n$, so their spacing is $\tau=T/n$. Nothing decays and there is no other noise. Let $s(t)=\pm1$ start at $+1$ and change sign at each pulse. Starting from $|+\rangle$, the collected phase is
+
+$$
+\varphi=\int_0^T s(t)\,\gamma V(t)\,dt .
+$$
+
+At the end, measure Y, swap the two results if $n$ is odd, and call the $+1$ result 1. Then $P(1)=\tfrac12(1+\sin\varphi)$.
+
+**Signal.** Let $V(t)=V_{pk}\cos(2\pi f t+\alpha)$, with $\theta=\gamma V_{pk}T$, $u=t/T$ and $c=fT$ cycles per window. Then $\varphi=\theta\,W$, where
+
+$$
+W=\int_0^1 s(u)\cos(2\pi c u+\alpha)\,du .
+$$
+
+**Steady field** ($c=0$, $n\ge1$). $s$ integrates to zero over each stretch of length $1/n$, so $W=0$.
+
+**Matched and odd multiples** ($c=mn/2$, $m$ odd, $n\ge1$). Put $x=nu$. Then $s=\operatorname{sgn}\cos\pi x$, and the product $s\cos(\pi m x+\alpha)$ repeats each time $x$ grows by 1, because both factors change sign. So one stretch is enough:
+
+$$
+W=\int_0^1\operatorname{sgn}(\cos\pi x)\,\cos(\pi m x+\alpha)\,dx
+$$
+
+$$
+W=(-1)^{(m-1)/2}\,\frac{2}{\pi m}\cos\alpha .
+$$
+
+**Other frequencies.** For an **even** number of pulses, away from the matched points above (where this form reads 0 times infinity),
+
+$$
+W=\frac{\sin\pi c}{\pi c}\left(1-\sec\frac{\pi c}{n}\right)\cos(\alpha+\pi c).
+$$
+
+This is Eq. 66 of [Degen and others, p. 21](https://arxiv.org/pdf/1611.02427v2#page=21). For an odd number of pulses it does not hold as printed; the lab adds up the stretches directly for every $n$.
+
+**Slow noise.** Let the unwanted detuning $\delta(t)$ change no faster than $a$. Over one stretch of length $\tau$, $s$ integrates to zero, so only the change of $\delta$ from its middle value counts, at most $a\tau^2/4$. Over $n$ stretches,
+
+$$
+\Big|\int_0^T s\,\delta\,dt\Big|\le\frac{aT^2}{4n}.
+$$
+
+**Reading a signal.** A phase is known only up to whole turns, so the field must be weak enough, or the window short enough, for $\varphi$ to stay in a known range. If the start phase $\alpha$ is random and evenly spread from run to run, the average of $\varphi$ is zero and one must look at its spread instead ([Degen and others, p. 22](https://arxiv.org/pdf/1611.02427v2#page=22)).
+
+**One experiment.** A 2011 preprint reports one trapped strontium-88 ion used as such a lock-in detector. With up to 700 pulses at a modulation of 312.5 Hz it kept phase coherence for 1.4(2) s. It also reports a magnetic field sensitivity of 25.5 pT/√Hz at a total time of 560 ms ([Kotler and others, p. 8](https://arxiv.org/pdf/1101.4885v1#page=8)).
+
+</Depth>
+
+<Lab title="What does the pulse train hear?" intro="Choose a number of pulses and a signal. See how much of the signal, and of a steady offset, reaches the qubit." model={["Math calculation", "Ideal probabilities"]} notShown="Pulse errors and the length of a pulse, decay, noise that changes during the window, a start phase that changes from run to run, and counting shots. The only coupling is to the phase.">
+  <Guess {...guess} />
+  <CalcLab id="dynamical-decoupling" lab={mathLab} />
+</Lab>

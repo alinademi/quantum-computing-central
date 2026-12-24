@@ -15,7 +15,7 @@
 | hs-05 | Worked tree: 30, 61, 76 (36-41) | Calculation | PROVEN | tests | toy rule, said easy to undo |
 | hs-06 | A different leaf that reaches the same root needs a collision on the path (43) | Theorem | PROVEN | P2 | said for the tree only, not the whole scheme |
 | hs-07 | Stateful keeps a counter; stateless keeps no record of past signatures (45) | Definition | SOURCE-VERIFIED | SP 800-208 p.10, p.37; SP 800-230 ipd p.9 | the second is from a draft |
-| hs-08 | SLH-DSA assumes preimages and related properties are hard; LMS and XMSS preimages and second preimages (51) | Standard | SOURCE-VERIFIED | FIPS 205 p.11; SP 800-208 p.10 | "nobody has proved" is our statement: no unconditional one-way function is known |
+| hs-08 | SLH-DSA assumes preimages and related properties are hard; LMS and XMSS preimages and second preimages (51) | Standard | SOURCE-VERIFIED | FIPS 205 p.11; SP 800-208 p.10 | "nobody has proved": a proof that one-way functions exist would settle P against NP, which is open |
 | hs-09 | Winternitz: y = F^16(x), reveal F^9(x), 7 more steps; raising the number needs a fix (53) | Construction | SOURCE-VERIFIED | Merkle p.20 | 16 steps is his example |
 | hs-10 | FIPS 205, final, August 2024: trees of WOTS+ keys and FORS; digest picks the FORS key (55) | Standard | SOURCE-VERIFIED | FIPS 205 p.17; csrc.nist.gov/pubs/fips/205/final | none |
 | hs-11 | WOTS+ used twice: forgery feasible; FORS degrades gradually (55) | Standard | SOURCE-VERIFIED | FIPS 205 p.39 | none |

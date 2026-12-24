@@ -1,0 +1,58 @@
+---
+description: "Error checks can be wrong too. See how comparing one round with the next tells a flipped qubit from a bad reading."
+answer: "Error checks can give wrong results, so they are repeated round after round. A detector fires where a result changes between rounds. A decoder uses these changes, in space and time together, to work out which faults probably happened."
+myth:
+  claim: "A check that reports an error means a data qubit was hit."
+  truth: "The check itself can be wrong. Comparing it with the rounds before and after helps to tell the two apart."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/repeated-rounds.ts';
+
+<Depth level="kid">
+
+A guard looks at two lamps and says whether they match. Sometimes the guard gets it wrong. So the guard looks again and again, and writes a note only when the answer changes.
+
+If a lamp really switched, the answer changes and then stays. If the guard slipped, the answer changes and changes straight back.
+
+Where the picture breaks: a quantum computer never looks at the data itself, only at whether pieces match. And two mistakes together can look like a different one.
+
+</Depth>
+
+<Depth level="student">
+
+A code such as the [surface code](/learn/surface-code/), or a simpler [repetition code](/learn/repetition-code/), reads the same [checks](/learn/syndrome/) in round after round. The [readout](/learn/readout/) is not perfect, so one result can be wrong.
+
+A **detector** compares a check with the same check one round earlier. It fires when they differ. In the repetition code:
+
+- A data bit between two checks flips: both checks' detectors fire, at the same time.
+- A data bit at an end flips: it has only one check, so one detector fires.
+- A check reads wrong once: its detector fires twice, in that round and the next.
+
+The last round has no next one. A final readout of the data gives each check one more value to compare with.
+
+Worked example, with at most one fault. Check A reads 0, 1, 0, 0: it changes in round 2 and back in round 3, so the reading was wrong. If it read 0, 1, 1, 1, it changes once, so a bit flipped.
+
+A **decoder** looks for faults that explain all the detectors, in space and time together. The lab only looks up single faults, and two can fool it: if bits 1 and 2 both flip, the pattern is that of bit 3 flipping, and flipping bit 3 back leaves all three flipped.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Detector.** A set of measurements whose parity is fixed when nothing goes wrong; a detection event is that parity coming out the other way ([Gidney, Section 5.6](https://arxiv.org/abs/2103.02202v3)). A change between two rounds is the simplest case.
+
+**Space and time.** For the surface code the checks lie in a plane, and time is the third direction. A data error is a link within one time slice, a wrong reading is a link along time, and only the ends of chains of such links show up ([Dennis and others, Section IV.B](https://arxiv.org/pdf/quant-ph/0110143#page=11)). With faulty checks, correcting from a single round can add many errors, so checks are repeated ([Section III.C](https://arxiv.org/pdf/quant-ph/0110143#page=8)). A single wrong reading is typically two changes in a row on one check ([Fowler and others, Section V](https://arxiv.org/pdf/1208.0928#page=7)).
+
+**Two measured results.** They differ in code, chip and method, so they are not a trend.
+
+- [Google Quantum AI (2021)](https://arxiv.org/abs/2102.06132v1), Sycamore: a 21-qubit phase-flip repetition code over 50 rounds. Roughly 11% of measurements signaled a detection event, apart from the first and last rounds. Leakage was removed by reset in every round.
+- [Google Quantum AI (2024)](https://arxiv.org/abs/2408.13687v1), a 105-qubit chip: surface codes of distance 3, 5 and 7. Detection probabilities were 7.7%, 8.5% and 8.7%.
+
+</Depth>
+
+<Lab title="One fault over four rounds" intro="Choose what goes wrong and when. See the check results, which detectors fire, and what you would fix from one round or from all of them." model={["Ideal probabilities", "Math calculation"]} notShown="Two or more faults, faults inside the check circuit, phase errors, the surface code and how real decoders weigh faults.">
+  <Guess {...guess} />
+  <CalcLab id="repeated-rounds" lab={mathLab} />
+</Lab>

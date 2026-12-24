@@ -2849,9 +2849,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | stabilizer-sim | gidney-2021-stim | Full paper: Stim | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/ |
 | stabilizer-sim | aaronson-2018-notes | Section 28.1, The Gottesman-Knill theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |
 | stabilizer-sim | aaronson-2004-stabilizer | Full paper: CHP stabilizer simulation | https://arxiv.org/abs/quant-ph/0406196 |
-| tensor-network-sim | vidal-2003-simulation | Full paper: slightly entangled states (MPS) | https://arxiv.org/abs/quant-ph/0301063 |
-| tensor-network-sim | markov-2008-tensor | Full paper: tensor network contraction | https://arxiv.org/abs/quant-ph/0511069 |
-| tensor-network-sim | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
+| tensor-network-sim | vidal-2003-simulation | Matrix product states and gate costs | https://arxiv.org/pdf/quant-ph/0301063v2#page=2 |
+| tensor-network-sim | markov-2008-tensor | Contraction cost and circuit shape | https://arxiv.org/pdf/quant-ph/0511069v7#page=1 |
+| tensor-network-sim | tindall-2024-kicked | A network shaped like the chip | https://arxiv.org/pdf/2306.14887v3#page=3 |
 | gpu-sim | qsim-docs | Choosing hardware for your qsim simulation | https://quantumai.google/qsim/choose_hw |
 | gpu-sim | pennylane-docs | Lightning GPU device | https://docs.pennylane.ai/projects/lightning/en/stable/lightning_gpu/device.html |
 | open-systems-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |

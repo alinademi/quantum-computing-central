@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import log from '../../../docs/audits/log.json' with { type: 'json' };
-import { examples, facts, kindOf, openTickets, rows, timeline, when } from '../../lib/audit-log.ts';
+import { examples, facts, kindOf, openTickets, rows, shortDate, timeline, when } from '../../lib/audit-log.ts';
 import { matches } from '../../lib/evidence-filter.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central/';
@@ -57,7 +57,9 @@ test('Given an open ticket with no words for readers, then the build stops', () 
 });
 
 test('Given two dates, then they read as one short range', () => {
-  assert.equal(when('2026-12-05', '2026-12-05'), '5 December 2026');
-  assert.equal(when('2026-12-05', '2026-12-06'), '5 to 6 December 2026');
-  assert.equal(when('2026-11-30', '2026-12-01'), '30 November to 1 December 2026');
+  assert.equal(when('2026-12-05', '2026-12-05'), 'December 5, 2026');
+  assert.equal(when('2026-12-05', '2026-12-06'), 'December 5 to 6, 2026');
+  assert.equal(when('2026-11-30', '2026-12-01'), 'November 30 to December 1, 2026');
+  assert.equal(when('2026-12-31', '2027-01-02'), 'December 31, 2026 to January 2, 2027');
+  assert.equal(shortDate('2026-12-22'), 'Dec 22, 2026');
 });

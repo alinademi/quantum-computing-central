@@ -2798,18 +2798,18 @@ const auditLog = JSON.parse(readFileSync(resolve('docs/audits/log.json'), 'utf8'
 test('audit log: every number in In short, Still open and the timeline is the one in log.json (#617)', { timeout: 180_000 }, () => visit(1280, '/audits/', async page => {
   const all = auditLog.lessons, count = pick => all.filter(pick).length;
   const rounds = Object.values(auditLog.rounds), upTo12 = count(l => l.round <= 12);
-  const day = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const day = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const fact = key => page.locator(`[data-fact="${key}"]`).innerText();
   assert.equal(await fact('reports'), `${count(l => l.report)} of ${all.length}`);
   const latest = all.map(l => l.latest_check).sort().at(-1), first = all.map(l => l.first_audit).sort()[0];
-  assert((await fact('checks')).endsWith(day(latest)) && (await fact('checks')).startsWith(String(Number(first.slice(8)))), await fact('checks'));
+  assert.equal(await fact('checks'), `${day(first).split(', ')[0]} to ${day(latest)}`);
   assert.equal(await fact('second'), `${upTo12} lessons. The other ${all.length - upTo12} had a narrower review.`);
   assert.match(await fact('changed'), new RegExp(`^${count(l => l.changed_after_audit)} lessons\\.`));
   assert.equal(await fact('since'), `${count(l => l.changed_since_check === true)} lessons. For ${count(l => l.changed_since_check === null)} more, no checked version was recorded, so we cannot tell.`);
   assert.match(await fact('sent'), new RegExp(`^At least ${rounds.filter(r => r.ticket_sent_back).length} of the ${rounds.length} rounds\\.`));
   const open = await page.locator('#open').innerText();
   assert.match(open, new RegExp(`For ${count(l => l.record === 'queued')} lessons`));
-  assert.match(open, new RegExp(`${auditLog.access_limits} reading links`));
+  assert.match(open, new RegExp(`cannot open ${auditLog.access_limits} links`));
   const timeline = await page.locator('#timeline').innerText(), n = x => x.toLocaleString('en-GB');
   for (const want of [
     `First audit of ${upTo12} lessons`, `First audit of ${all.length - upTo12} more lessons`,
@@ -2849,6 +2849,13 @@ async function useAuditLog(page) {
   await page.getByRole('button', { name: 'Clear' }).press('Enter');
   assert.equal(await shown.count(), all);
   assert.equal(await found.innerText(), '');
+  assert.equal(await page.locator('#timeline summary').first().evaluate(el => getComputedStyle(el).display), 'list-item', 'The marker shows that it opens');
+  const baselines = await page.locator('#lessons tbody tr').first().evaluate(row => [...row.children].map(cell => {
+    const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode(), range = document.createRange();
+    range.selectNodeContents(text);
+    return Math.round(range.getClientRects()[0].top);
+  }));
+  assert(Math.max(...baselines) - Math.min(...baselines) <= 2, `One text line, got tops ${baselines}`);
   await page.locator('#timeline summary').first().press('Enter');
   assert(await page.locator('#timeline details[open] a').first().isVisible());
   const small = await page.locator('main input:visible, main button:visible, main summary:visible, main .jump a:visible, main .links a:visible, main tbody a:visible').evaluateAll(els => els.map(el => el.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length);

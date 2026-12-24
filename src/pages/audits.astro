@@ -3,7 +3,7 @@
 // The search and filter need JavaScript; without it every lesson shows.
 import Layout from '../layouts/Layout.astro';
 import ScrollTable from '../components/stop/ScrollTable.astro';
-import { day, examples, facts, rows, stillOpen, timeline, when } from '../lib/audit-log.ts';
+import { day, examples, facts, rows, shortDate, stillOpen, timeline, when } from '../lib/audit-log.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central';
 const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Every lesson'], ['limits', 'Limits and method']];
@@ -37,7 +37,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
           <li>{o.text} <a href={o.ticket.url}>{o.ticket.label}</a>{o.lesson && <> · <a href={o.lesson.url}>{o.lesson.name}</a></>}</li>
         ))}
         <li>For {facts.queued} lessons the review passed, but the lesson’s record file, <a href={`${repo}/blob/main/docs/audits/coverage.json`}><code>docs/audits/coverage.json</code></a>, still says “queued”.</li>
-        <li>{facts.accessLimits} reading links refuse or fail an automatic check. They are <a href={`${repo}/blob/main/docs/references.md#known-access-limits`}>listed with the reason</a>.</li>
+        <li>An automatic check cannot open {facts.accessLimits} links in the site’s reference list. They are not missing pages: each is <a href={`${repo}/blob/main/docs/references.md#known-access-limits`}>listed with the reason</a>.</li>
       </ul>
     </section>
 
@@ -94,8 +94,8 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
             {rows.map((r) => (
               <tr data-q={r.q} data-status={r.status} data-kind={r.kind}>
                 <th scope="row"><a href={r.url}>{r.name}</a></th>
-                <td><time datetime={r.first}>{day(r.first, 'short')}</time></td>
-                <td><time datetime={r.latest}>{day(r.latest, 'short')}</time></td>
+                <td><time datetime={r.first}>{shortDate(r.first)}</time></td>
+                <td><time datetime={r.latest}>{shortDate(r.latest)}</time></td>
                 <td>{r.kindWord}</td>
                 <td>{r.since}</td>
                 <td><a href={r.report}>Report<span class="visually-hidden"> on {r.name}</span></a></td>
@@ -169,8 +169,9 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
   .list { display: grid; gap: var(--s3) }
   .list > li { border-top: 1px solid var(--rule); padding-top: var(--s3) }
   .links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3) }
-  .links a, summary { display: inline-block; padding-block: .25rem; min-width: 1.5rem }
-  summary { cursor: pointer }
+  .links a { display: inline-block; padding-block: .25rem; min-width: 1.5rem }
+  /* list-item keeps the marker that shows it opens (as in MoreControls.astro). */
+  summary { display: list-item; width: fit-content; padding-block: .25rem; font-weight: 600; cursor: pointer }
   details a { margin-right: var(--s3) }
   .search { display: grid; gap: var(--s2); max-width: 40rem; min-width: 0 }
   input[type="search"], button { min-width: 0; max-width: 100%; min-height: 3rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans) }
@@ -184,7 +185,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
   .hint { color: var(--ink-2); font-size: .875rem }
   .hint:empty { display: none }
   table { width: 100%; border-collapse: collapse; font-size: .9375rem; text-align: left }
-  th, td { padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: normal }
+  th, td { padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; overflow-wrap: normal }
   th[scope="row"] { font-weight: 600; min-width: 11rem }
   td { white-space: nowrap }
   th a, td a { display: inline-block; padding-block: .25rem; min-width: 1.5rem }

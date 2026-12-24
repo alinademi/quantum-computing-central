@@ -3,18 +3,22 @@
 import log from '../../docs/audits/log.json' with { type: 'json' };
 import { href, regionName, stop } from './curriculum.ts';
 import { fold } from './glossary.ts';
+import { longDate } from './blog-date.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central';
 const file = (path: string) => `${repo}/blob/main/${path}`;
 const issue = (n: number) => ({ label: `Ticket #${n}`, url: `${repo}/issues/${n}` });
-export const day = (iso: string, month: 'long' | 'short' = 'long') =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' });
+const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
+export const day = (iso: string) => longDate(utc(iso));
+export const shortDate = (iso: string) => utc(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-/** "5 December 2026", "5 to 6 December 2026" or "30 November to 1 December 2026". */
+/** "December 5, 2026", "December 5 to 6, 2026" or "November 30 to December 1, 2026". */
 export function when(from: string, to = from) {
-  if (from === to) return day(from);
-  const [d, month, year] = day(from).split(' ');
-  return day(to).endsWith(`${month} ${year}`) ? `${d} to ${day(to)}` : `${d} ${month} to ${day(to)}`;
+  const a = day(from), b = day(to);
+  if (from === to) return a;
+  const [start, year] = a.split(', '), month = `${start.split(' ')[0]} `;
+  if (!b.endsWith(year)) return `${a} to ${b}`;
+  return `${start} to ${b.startsWith(month) ? b.slice(month.length) : b}`;
 }
 
 export const kindWords = { second: 'Second read', lesson: 'Lesson review', group: 'Group review', changed: 'Changed parts' };

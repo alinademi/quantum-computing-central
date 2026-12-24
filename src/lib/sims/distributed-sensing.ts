@@ -54,5 +54,5 @@ export const guess = makeGuess({
   question: 'Four sites with one qubit each, no noise. Entangling across the sites makes the error variance of the average how many times smaller?',
   choices: ['2 times', '4 times', '16 times'],
   answer: gain === 2 ? 0 : gain === 4 ? 1 : 2,
-  why: 'Averaging four lone qubits gives a variance of 1/4. One entangled state over all four gives 1/16. Set 4 sites, 1 probe, share 1.',
+  why: 'Averaging four lone qubits gives a variance of 1/4, one entangled state over all four gives 1/16. Set 4 sites, 1 probe, share 1.',
 });

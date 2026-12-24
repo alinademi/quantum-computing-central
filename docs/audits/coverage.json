@@ -402,6 +402,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "bit-commitment",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bit-commitment.md",
+      "revision": "90257a20ab75cb5fb573a70f48745a33e8ca7fa0",
+      "fingerprint": "eb2e0b04642c998e8f507554255a43590e4eda0edc1d4fcb0f1c955086acbe0c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "blind-qc",
       "kind": "reviewed",
       "report": "docs/audits/stops/blind-qc.md",
@@ -1795,6 +1803,14 @@
       "issue": "https://github.com/alinademi/quantum-algos/issues/22",
       "fingerprint": "004eba3625daf2de2a9f7518f11d1544436d6eb2fb4ed1de0f9e68224772cedd",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "position-verification",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/position-verification.md",
+      "revision": "90257a20ab75cb5fb573a70f48745a33e8ca7fa0",
+      "fingerprint": "0f2140707b20d32ff65330888eed3794262d7a630403a3f94fba412b2cb9b4e8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "positive-matrices",

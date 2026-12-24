@@ -99,6 +99,29 @@ def ticket_facts(number, comments):
             "sent_back": any(re.search(r"\bFAIL\b", line) for _, line in lines)}
 
 
+# Sections of a batch report (rounds 13 to 22) dated after the round passed:
+# (report, heading): (lessons it checked, which must be logged that late; why it is accepted)
+KNOWN_SECTIONS = {
+    ("docs/audits/batch-13.md", "Dated primary-source follow-up, 2026-12-06 (#543)"):
+        (("forrelation", "oracle-separations"), "its table names two lessons, logged from their reports"),
+    ("docs/audits/batch-20.md", "Dated link record, 2026-12-22 (#513)"):
+        ((), "a link record: no lesson, claim or link changed"),
+}
+
+
+def batch_sections(report, text, passed, latest):
+    """Stop on a dated section that could be a check the log does not have."""
+    for heading in re.findall(r"^#{2,4} (.*)$", text, re.M):
+        date = ISO.search(heading)
+        if not date or date.group(0) <= passed:
+            continue
+        if (report, heading) not in KNOWN_SECTIONS:
+            raise Problem("%s: unknown section after the round passed: %s" % (report, heading))
+        for lesson in KNOWN_SECTIONS[(report, heading)][0]:
+            if latest.get(lesson, "") < date.group(0):
+                raise Problem("%s: %s is logged before this section: %s" % (report, lesson, heading))
+
+
 def git(root, *args):
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
 
@@ -306,6 +329,11 @@ def build(root, source):
             "changed_after_audit": changed(root, row["audit_commit"], lesson),
             "changed_since_check": changed(root, pin, lesson) if pin else None,
         })
+    latest = {row["id"]: row["latest_check"] for row in rows}
+    for number in range(13, ROUNDS + 1):
+        report = "docs/audits/batch-%02d.md" % number
+        if (root / report).is_file():  # rounds 16 and 17 have none
+            batch_sections(report, read(root, report), rounds[str(number)]["passed"], latest)
     return {"rounds": rounds, "tickets": facts, "open_tickets": source["open_tickets"],
             "reading_links": reading_links(root), "access_limits": access_limits(root), "lessons": rows}
 

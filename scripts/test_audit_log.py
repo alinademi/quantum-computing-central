@@ -128,6 +128,29 @@ class ChangedPartsCheck(unittest.TestCase):
             log.changed_parts(self.TEXT + "\n## Certification, 2026-12-29 (#1)\n")
 
 
+class BatchReportsOfLaterRounds(unittest.TestCase):
+    """Their checks are logged from the lesson reports, so a batch report may not add one unseen."""
+    LATEST = {"forrelation": "2026-12-06", "oracle-separations": "2026-12-08"}
+    KNOWN = "## Dated primary-source follow-up, 2026-12-06 (#543)\n"
+
+    def look(self, text, latest=None):
+        log.batch_sections("docs/audits/batch-13.md", text, "2026-12-05", latest or self.LATEST)
+
+    def test_given_an_unknown_section_after_the_round_passed_then_it_is_named(self):
+        with self.assertRaisesRegex(log.Problem, "New look"):
+            self.look("## New look, 2026-12-07\n")
+
+    def test_given_a_section_dated_on_or_before_the_pass_then_accepted(self):
+        self.look("## Independent review, 2026-12-05\n## Scope and verdict\n")
+
+    def test_given_a_known_section_whose_lessons_are_logged_then_accepted(self):
+        self.look(self.KNOWN)
+
+    def test_given_a_known_section_whose_lesson_is_logged_earlier_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "forrelation"):
+            self.look(self.KNOWN, {"forrelation": "2026-12-05", "oracle-separations": "2026-12-08"})
+
+
 class Drift(unittest.TestCase):
     OLD = {"tickets_as_of": "2026-12-23", "lessons": [{"id": "qft", "changed_since_check": False},
                                                        {"id": "grover", "changed_since_check": False}]}

@@ -1,0 +1,86 @@
+---
+description: "The Josephson junction, ideally a lossless nonlinear circuit part: how it spaces quantum energy levels unevenly, and the 2025 Nobel Prize work."
+answer: "A Josephson junction is two superconductors with a very thin barrier between them. An ideal one carries a current I0 sin δ, where δ is a phase difference, and acts as a lossless inductor whose value changes with the current. That nonlinearity spaces a circuit's energy levels unevenly."
+myth:
+  claim: "A current through a junction needs a voltage across it."
+  truth: "At zero voltage an ideal junction carries a steady current of any size up to its critical current I0. The phase difference sets the size."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/josephson-junction.ts';
+
+<Depth level="kid">
+
+Electricity usually loses a little energy on its way through a wire. In some materials, made very cold, it can flow without losing any.
+
+Put two pieces of such a material very close together, with a hair-thin wall between them. Electricity still gets through the wall, and in the ideal case still loses nothing. That sandwich is a Josephson junction.
+
+It behaves a little like a swing. For small swings the time is almost the same. For big swings it changes. A junction changes its behavior like that as more electricity flows.
+
+This matters in tiny circuits, which can hold only certain amounts of energy, like rungs on a ladder. With ordinary parts the rungs are evenly spaced. With a junction they are not, so a signal can pick out one step. In 2025 three scientists received the Nobel Prize in physics for showing quantum behavior in a circuit with a junction in it.
+
+Where the picture breaks: nothing swings inside a junction. What plays the part of the swing's angle is a hidden quantity of the material's quantum wave.
+
+</Depth>
+
+<Depth level="student">
+
+**Two rules.** A junction is two superconductors separated by a thin barrier. It has a phase difference δ, an angle that compares the quantum waves on the two sides. In the [ideal junction](https://arxiv.org/pdf/cond-mat/0402415v1#page=4), the current is $I = I_0 \sin\delta$, and a voltage V makes δ turn at the rate $d\delta/dt = 2eV/\hbar$. $I_0$ is the critical current, e the electron's charge, and ħ Planck's constant divided by 2π.
+
+**An inductor that changes.** A coil resists a change of current by a fixed amount, its inductance. The junction does too, but its inductance grows as the current grows. That is what "nonlinear" means here.
+
+**Worked example.** A made-up junction with $I_0$ = 30 nA has an inductance of about 11 nH with no current. At 90% of $I_0$ it is about 25 nH.
+
+**Lossless.** The energy put into an ideal junction depends only on where δ ends up. Go there and come back, and you get all of it back.
+
+**Uneven levels.** A coil and a capacitor together have equally spaced quantum energy levels, so a signal that lifts the circuit one step also fits the next. A junction instead of the coil makes each step a bit different. That is how a [superconducting qubit](/learn/superconducting/) can use just two levels.
+
+**The Nobel Prize.** In experiments of the mid-1980s, John Clarke, Michel Devoret and John Martinis saw a [circuit containing a Josephson junction](https://physics.aps.org/articles/pdf/10.1103/Physics.18.170#page=1) tunnel through an energy barrier and [show separate energy levels](https://physics.aps.org/articles/pdf/10.1103/Physics.18.170#page=2). That work received the 2025 Nobel Prize in physics.
+
+**Limit.** The two rules describe an ideal junction. Real ones have small extra terms and some loss, and in this model no steady current above $I_0$ can flow without a voltage.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** Give each superconductor one amplitude, $\psi_k = \sqrt{n}\,e^{i\theta_k}$ for k = L, R, where n is the density of electron pairs. Assume that the two are coupled by one constant −K, with K > 0; that the outside circuit holds both densities equal to n; and that no current takes another path. With pair energies $U_L - U_R = 2eV$,
+
+$$
+i\hbar\,\dot\psi_L = U_L\psi_L - K\psi_R,
+$$
+
+$$
+i\hbar\,\dot\psi_R = U_R\psi_R - K\psi_L.
+$$
+
+**What follows.** Put $\delta = \theta_R - \theta_L$. The pairs that the first equation moves from left to right per second are proportional to sin δ, so $I = I_0 \sin\delta$, with $I_0$ proportional to K. The real parts give $\hbar\dot\theta_L = -(U_L - K\cos\delta)$ and $\hbar\dot\theta_R = -(U_R - K\cos\delta)$, so $\hbar\dot\delta = 2eV$. These are the relations in [Martinis and Osborne, equation 2.1](https://arxiv.org/pdf/cond-mat/0402415v1#page=4). This is a model, not a microscopic theory of the barrier.
+
+**Energy and inductance.** The power is $VI = \frac{d}{dt}\left(-E_J\cos\delta\right)$ with $E_J = \hbar I_0/2e$, so the stored energy is $-E_J\cos\delta$: nothing is lost in the ideal junction. Differentiating the current gives $V = L_J\,\dot I$ with
+
+$$
+L_J = \frac{\hbar}{2eI_0\cos\delta} = \frac{L_{J0}}{\sqrt{1 - (I/I_0)^2}}
+$$
+
+on the branch with cos δ > 0 ([equation 2.3a](https://arxiv.org/pdf/cond-mat/0402415v1#page=5)).
+
+**Why the gaps shrink.** Put a capacitor C across the junction: $H = 4E_C n^2 - E_J\cos\delta$, with $E_C = e^2/2C$, n the number of pairs moved and $[\delta, n] = i$ near δ = 0. Keep $-E_J\cos\delta \approx -E_J + \tfrac12 E_J\delta^2 - \tfrac1{24}E_J\delta^4$. The first two terms give an oscillator with equal gaps $\sqrt{8E_JE_C}$. To first order in the last term, for $E_J \gg E_C$ and low levels,
+
+$$
+E_{m+1} - E_m \approx \sqrt{8E_JE_C} - (m+1)\,E_C.
+$$
+
+A coil has energy exactly proportional to δ², so it has no such term. The transmon built on this is in [superconducting qubits](/learn/superconducting/).
+
+**Real junctions.** $\sin\delta$ is the ideal form. Two studies disagree on where the extra sin 2δ part comes from, each for its own devices:
+
+- [Willsch and others](https://arxiv.org/pdf/2302.09192v3#page=6) (2024) fitted the spectra of aluminium oxide junctions in transmons from four laboratories. They found a second harmonic of a few percent, about −2.4% even for their most uniform barrier, also after allowing for wire inductance.
+- [Kim and others](https://arxiv.org/pdf/2507.08171v1#page=1) (arXiv 2025, published 2026) measured their own pairs of junctions. They found the second harmonic due almost entirely to the inductance of the wires.
+
+</Depth>
+
+<Lab title="A coil you can tune with current" intro="Pick a made-up junction and send a steady current through it. See the phase difference it settles at and how its inductance changes." model="Math calculation" notShown="Noise, switching to a voltage, other harmonics, energy loss and qubit energy levels.">
+  <Guess {...guess} />
+  <CalcLab id="josephson-junction" lab={mathLab} />
+</Lab>

@@ -610,6 +610,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | konig-2009-operational | Konig, Renner and Schaffner | 2009 | The Operational Meaning of Min- and Max-Entropy | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2009.2025545 | arXiv:0807.1338 | - | - |
 | kop-2023-responsible | Kop et al. | 2023 | Towards responsible quantum technology, safeguarding, engaging and advancing Quantum R&D | arXiv | Paper | University | - | arXiv:2303.16671 | - | - |
 | kozlowski-2023-rfc9340 | Kozlowski et al. | 2023 | Architectural Principles for a Quantum Internet | RFC Editor | Standard | University | 10.17487/RFC9340 | - | https://www.rfc-editor.org/rfc/rfc9340.html | - |
+| martinis-2004-junctions | Martinis and Osborne | 2004 | Superconducting Qubits and the Physics of Josephson Junctions | arXiv (Les Houches lectures) | Lecture notes | Graduate | - | arXiv:cond-mat/0402415 | https://arxiv.org/abs/cond-mat/0402415v1 | v1 read |
+| willsch-2024-harmonics | Willsch et al. | 2024 | Observation of Josephson harmonics in tunnel junctions | Nature Physics | Paper | Research | 10.1038/s41567-024-02400-8 | arXiv:2302.09192 | https://arxiv.org/abs/2302.09192v3 | v3 read |
+| kim-2025-harmonics | Kim et al. | 2026 | Higher-order harmonics in Josephson tunnel junctions due to series inductance | Nature Physics | Paper | Research | 10.1038/s41567-026-03285-5 | arXiv:2507.08171 | https://arxiv.org/abs/2507.08171v1 | arXiv title: "Emergent Harmonics in Josephson Tunnel Junctions Due to Series Inductance"; arXiv v1 read |
+| schirber-2025-nobel | Schirber | 2025 | Nobel Prize: Quantum Tunneling on a Large Scale | Physics (American Physical Society) | Web page | University | 10.1103/Physics.18.170 | - | https://physics.aps.org/articles/pdf/10.1103/Physics.18.170 | News article read 2026-12-24 |
 | krantz-2019-guide | Krantz et al. | 2019 | A quantum engineer's guide to superconducting qubits | Applied Physics Reviews | Review | Graduate | 10.1063/1.5089550 | arXiv:1904.06560 | - | - |
 | krinner-2019-cryogenic | Krinner et al. | 2019 | Engineering cryogenic setups for 100-qubit scale superconducting circuit systems | EPJ Quantum Technology | Paper | University | 10.1140/epjqt/s40507-019-0072-0 | arXiv:1806.07862 | - | - |
 | kubica-2023-erasure | Kubica et al. | 2023 | Erasure Qubits: Overcoming the T1 Limit in Superconducting Circuits | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.041022 | arXiv:2208.05461 | - | - |
@@ -2415,8 +2419,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | superconducting | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | superconducting | kjaergaard-2020-superconducting | Section 2, The hardware of superconducting qubits | https://arxiv.org/abs/1905.13641 |
-| josephson-junction | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
-| josephson-junction | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |
+| josephson-junction | martinis-2004-junctions | Section 2, the nonlinear Josephson inductance | https://arxiv.org/pdf/cond-mat/0402415v1#page=4 |
+| josephson-junction | willsch-2024-harmonics | Full paper: how far a real junction is from sin δ | https://arxiv.org/abs/2302.09192v3 |
+| josephson-junction | schirber-2025-nobel | The 2025 Nobel Prize work, in plain words | https://physics.aps.org/articles/pdf/10.1103/Physics.18.170#page=1 |
 | transmon | koch-2007-transmon | Full paper: the transmon | https://arxiv.org/abs/cond-mat/0703002 |
 | transmon | blais-2021-cqed | Section II.D, The transmon artificial atom | https://arxiv.org/abs/2005.12667 |
 | transmon | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |

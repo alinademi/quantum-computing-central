@@ -49,7 +49,8 @@ test('Given the lab rows, then the noisy rule is named as made up and no program
 });
 
 test('Given a setting that is not listed, then the lab refuses it', () => {
-  for (const bad of [{ program: 'chip' }, { runs: '7' }, { draw: '9' }, { program: '__proto__' }])
+  const unlisted: Record<string, string>[] = [{ program: 'chip' }, { runs: '7' }, { draw: '9' }, { program: '__proto__' }];
+  for (const bad of unlisted)
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), InputError);
 });
 

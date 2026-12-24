@@ -60,9 +60,9 @@ School algebra finds the only answer: s = 5, t = 8. Now add small errors, so tha
 - ML-DSA-44, 65, 87: public key 1312, 1952, 2592; signature 2420, 3309, 4627 ([FIPS 204, Table 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26)).
 - SLH-DSA, twelve parameter sets: public key 32 to 64; signature 7856 to 49,856 ([FIPS 205, Table 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=53)).
 
-**What "believed" means.** These schemes come with no unconditional proof. Take a family of signature schemes with growing key sizes, where checking a signature is quick. If P equalled NP, a forger could also find a passing signature quickly. So a proof that no efficient forger exists would prove that P differs from NP, which is [an open problem](https://www.claymath.org/millennium/p-vs-np/). This argument is about the whole family. It says nothing about one fixed size.
+**What "believed" means.** These schemes come with no unconditional proof. Take a family of signature schemes with growing key sizes, where checking a signature is quick and uses no chance. If P equalled NP, a forger could also find a passing signature quickly. So a proof that no efficient forger exists would prove that P differs from NP, which is [an open problem](https://www.claymath.org/millennium/p-vs-np/). This argument is about the whole family. It says nothing about one fixed size.
 
-**Breaks.** Both were found by ordinary, classical computing.
+**Breaks.** Both attacks run on ordinary, classical computers.
 
 - **Rainbow**, a signature finalist. NIST reports [private key recovery for its category 1 parameters](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=26) in a little over two days on a single laptop (report of July 2022).
 - **SIKE**, a key agreement built on isogenies, maps between elliptic curves. As reported in [Andrew Sutherland's overview of 1 August 2022](https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf#page=2), the attack by Castryck and Decru runs on a classical computer and breaks SIKEp434, a set aimed at NIST's first security level, in less than an hour. NIST later called SIKE [an insecure KEM](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=24).

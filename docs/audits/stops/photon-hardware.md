@@ -1,6 +1,6 @@
 # photon-hardware: lesson build (#196)
 
-[Issue #196](https://github.com/alinademi/quantum-algos/issues/196). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d1d76ab77563233a6314f7f051b8c810cc16bac0. Line numbers refer to `src/content/stops/photon-hardware.mdx` at that commit. Sim `src/lib/sims/photon-hardware.ts`, tests `photon-hardware.test.ts`.
+[Issue #196](https://github.com/alinademi/quantum-algos/issues/196). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1d76ab77563233a6314f7f051b8c810cc16bac0. Line numbers refer to `src/content/stops/photon-hardware.mdx` at that commit. Sim `src/lib/sims/photon-hardware.ts`, tests `photon-hardware.test.ts`.
 
 **Scope:** making single or squeezed photons on demand, catching them with superconducting detectors, and fighting loss. **Needs:** photonic, flying-qubits (built).
 
@@ -58,3 +58,7 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 0fde38eddd7a29f574c842ece8c954dd8893c6cf
+
+PASS. The review is the `Review:` line for this revision on [#196](https://github.com/alinademi/quantum-algos/issues/196).

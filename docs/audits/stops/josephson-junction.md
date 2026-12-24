@@ -1,6 +1,6 @@
 # josephson-junction: lesson build (#195)
 
-[Issue #195](https://github.com/alinademi/quantum-algos/issues/195). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1ffa2e295437009059344d426860e3323897fa01. Line numbers refer to `src/content/stops/josephson-junction.mdx` at that commit. Sim `src/lib/sims/josephson-junction.ts`, tests `josephson-junction.test.ts`.
+[Issue #195](https://github.com/alinademi/quantum-algos/issues/195). Writer evidence for a new lesson. Audited 2026-12-24 at commit 1ffa2e295437009059344d426860e3323897fa01. Line numbers refer to `src/content/stops/josephson-junction.mdx` at that commit. Sim `src/lib/sims/josephson-junction.ts`, tests `josephson-junction.test.ts`.
 
 **Scope:** the lossless nonlinear part that makes circuit energy levels uneven; basis of the 2025 Nobel Prize. **Needs:** superconducting (built).
 
@@ -51,3 +51,7 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 0fde38eddd7a29f574c842ece8c954dd8893c6cf
+
+PASS. The review is the `Review:` line for this revision on [#195](https://github.com/alinademi/quantum-algos/issues/195).

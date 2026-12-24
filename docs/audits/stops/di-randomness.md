@@ -1,6 +1,6 @@
 # di-randomness: lesson build (#194)
 
-[Issue #194](https://github.com/alinademi/quantum-algos/issues/194). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d409b53a17c4eb3b9994ab7889c0670053a0046e. Line numbers refer to `src/content/stops/di-randomness.mdx` at that commit. Sim `src/lib/sims/di-randomness.ts`, tests `di-randomness.test.ts`.
+[Issue #194](https://github.com/alinademi/quantum-algos/issues/194). Writer evidence for a new lesson. Audited 2026-12-24 at commit d409b53a17c4eb3b9994ab7889c0670053a0046e. Line numbers refer to `src/content/stops/di-randomness.mdx` at that commit. Sim `src/lib/sims/di-randomness.ts`, tests `di-randomness.test.ts`.
 
 **Scope:** a Bell violation certifies new random bits from untrusted boxes, under stated assumptions; the CURBy beacon has done this in public. **Needs:** quantum-random, bell-test, randomness-extraction (built).
 
@@ -60,3 +60,7 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 0fde38eddd7a29f574c842ece8c954dd8893c6cf
+
+PASS. The review is the `Review:` line for this revision on [#194](https://github.com/alinademi/quantum-algos/issues/194).

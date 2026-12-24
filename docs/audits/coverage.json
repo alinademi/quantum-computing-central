@@ -2118,6 +2118,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "remote-state-prep",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/121",
+      "fingerprint": "6c9be2487e3f52c26529a57afa106aa4a7e7e47060106ed91a2e63b7890dcf55",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "repetition-code",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/93",

@@ -682,7 +682,7 @@ for (const width of widths) test(`map new-here block and built stops first ${wid
   assert(await page.evaluate(() => document.querySelector('.start').compareDocumentPosition(document.querySelector('.finder')) & Node.DOCUMENT_POSITION_FOLLOWING), 'New here comes before the Finder');
   assert.equal(await page.evaluate(() => document.querySelector('.page-head').compareDocumentPosition(document.querySelector('.start')) & Node.DOCUMENT_POSITION_FOLLOWING), 4, 'and after the page head');
   const s = await mapState(page);
-  assert(s.planned.length > 0 && s.openIds.length > 100, 'The curriculum has built and planned stops');
+  assert(s.openIds.length > 100, 'The curriculum has built stops');
   assert.equal(s.plannedOn, false);
   assert.deepEqual([...s.visible].sort(), [...s.openIds].sort(), 'Only built stops show by default');
   assert.equal(s.found, `${s.openIds.length} of ${s.openIds.length} open lessons`);
@@ -786,7 +786,8 @@ for (const width of widths) test(`map clear filters, region counts and planned s
   assert(Number(await page.locator('#reg-foundations .count').innerText()) >= foundationsOpen);
   // A search that only a planned stop answers: no result while planned are hidden, a result once shown.
   await page.locator('.chips [data-region="foundations"]').press('Enter'); // unpress the region
-  const target = base.planned[0];
+  // Once every stop is built, one is marked planned in the page, so the switch is still checked.
+  const target = base.planned[0] ?? await page.locator('.tile').first().evaluate(el => (el.dataset.open = 'false', el.id));
   const name = await page.locator(`#${target} h4`).innerText();
   await search.fill(name);
   assert(await page.locator(`#${target}`).isVisible());
@@ -808,7 +809,17 @@ for (const width of widths) test(`map clear filters, region counts and planned s
 }));
 
 for (const width of widths) test(`map link to a planned stop shows and focuses its tile ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
-  const { planned, openIds } = await mapState(page);
+  let { planned, openIds } = await mapState(page);
+  if (planned.length < 2) { // Fewer than two planned stops left: serve the Map with built tiles marked planned.
+    const fake = [...planned, ...openIds.slice(-2)].slice(0, 2);
+    await page.route(url => url.pathname === '/map/', async route => {
+      const response = await route.fetch();
+      const body = fake.reduce((html, id) => html.replace(new RegExp(`(id="${id}"[^>]*data-open=")true`), '$1false'), await response.text());
+      await route.fulfill({ response, body });
+    });
+    await page.reload();
+    [planned, openIds] = [fake, openIds.filter(id => !fake.includes(id))];
+  }
   const [id, id2] = planned;
   assert.equal(await page.locator(`#${id}`).isVisible(), false);
   const focused = async want => {
@@ -1992,8 +2003,10 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   await page.keyboard.press('ArrowRight');
   await page.locator('#show-planned').focus();
   await page.keyboard.press('Space');
-  const probe = async selector => {
+  // Lessons keep being built, so a kind of stop can run out. Then one is made in the page from another kind, and its style is still checked.
+  const probe = async (selector, from, [name, on] = []) => {
     const li = page.locator(`.track:visible ${selector}:visible`).first();
+    if (from && !await li.count()) await page.locator(`.track:visible ${from}:visible`).first().evaluate((el, a) => el.classList.toggle(...a), [name, on]);
     assert(await li.count() > 0, `The Map has a visible ${selector}`);
     return li.evaluate(el => {
       const dot = getComputedStyle(el, '::before'), line = getComputedStyle(el, '::after'), a = el.querySelector('a');
@@ -2008,7 +2021,7 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
       };
     });
   };
-  const open = await probe('li.open:not(.x)'), openShared = await probe('li.open.x'), planned = await probe('li:not(.open):not(.x)'), plannedShared = await probe('li.x:not(.open)');
+  const open = await probe('li.open:not(.x)'), openShared = await probe('li.open.x'), planned = await probe('li:not(.open):not(.x)', 'li.open:not(.x)', ['open', false]), plannedShared = await probe('li.x:not(.open)', 'li:not(.open):not(.x)', ['x', true]);
   for (const d of [open, openShared, planned, plannedShared]) {
     assert.deepEqual(d.size, [12, 12], 'Dots are 0.75rem');
     assert.deepEqual(d.line, { width: '1px', image: 'none', bg: c.ink2, position: 'absolute' }, 'One solid 1px line in the muted ink, no dots in it');
@@ -2583,9 +2596,14 @@ for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`$
 }, { colorScheme }));
 
 test('search: an address with ?q= searches at once, and a planned result opens its map tile (#379)', { timeout: 180_000 }, () => visit(390, '/search/', async page => {
-  // Any stop that is still planned: lessons keep being built, so none is named here.
-  const planned = JSON.parse(readFileSync(resolve('dist/search-index.json'), 'utf8')).pages.find(p => p.kind === 'planned');
-  if (!planned) return;
+  // Any stop that is still planned: lessons keep being built, so none is named here. With none left, the index is served with one.
+  const index = JSON.parse(readFileSync(resolve('dist/search-index.json'), 'utf8'));
+  let planned = index.pages.find(p => p.kind === 'planned');
+  if (!planned) {
+    planned = index.pages.find(p => p.kind === 'lesson');
+    Object.assign(planned, { kind: 'planned', url: `/map/#${planned.id}` });
+    await page.route('**/search-index.json', route => route.fulfill({ json: index }));
+  }
   const query = planned.title.toLowerCase();
   await page.goto(`${origin}/search/?q=${encodeURIComponent(query)}`);
   await found(page);

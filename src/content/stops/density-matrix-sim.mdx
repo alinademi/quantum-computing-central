@@ -1,0 +1,70 @@
+---
+description: "Two ways to simulate a noisy circuit: keep a density matrix, or average random runs. What each costs in memory and sampling error."
+answer: "A simulator can hold a noisy state in a density matrix, a table with 4 to the n entries for n qubits, or repeat a run with random errors on 2 to the n numbers and average. The average carries a sampling error that shrinks as runs are added."
+myth:
+  claim: "A noisy simulator with a chip's error data tells you what the chip will output."
+  truth: "It runs a model of the noise. Qiskit Aer's tutorial calls its automatically built device models only an approximation of the real errors."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/density-matrix-sim.ts';
+
+<Depth level="kid">
+
+A real quantum computer makes mistakes. An ordinary computer can pretend to be one, mistakes and all. Here are two ways to do it.
+
+The first way is one big chart that holds all that is needed to predict the pretend machine's results. It gives the exact answer for the pretend machine, but the chart gets far too big very quickly as the machine grows.
+
+The second way is to play the program many times, rolling dice to decide where the mistakes happen, and then take the average. For a big machine, this needs much less room. The average wobbles a little, and more plays make it wobble less.
+
+In both ways, someone has to describe what kind of mistakes a real machine makes. That description is close at best, not perfect.
+
+Where the picture breaks: neither the chart nor one play holds just chances. Both also track how possibilities can add up or cancel, which dice cannot do.
+
+</Depth>
+
+<Depth level="student">
+
+**The noisy state.** A [density matrix](/learn/density-matrix/) describes a state that may be mixed. A noise model says which [noise channel](/learn/noise-channels/) acts after which step. When it is built from a chip's test data, it is still an approximation.
+
+**Two ways to run it.**
+
+- **Density matrix.** Apply every gate and channel to the whole table. The result is exact for the model. The table has $4^n$ entries for $n$ qubits.
+- **Random runs**, also called quantum trajectories. Keep a list of $2^n$ numbers, the [statevector](/learn/statevector-sim/). At each noisy point, [pick one of the channel's possible actions at random](https://arxiv.org/pdf/2111.02396v1#page=4), with the right chances. Doing nothing wrong can be one of them. At the end, compute the quantity you want. Repeat, and average.
+
+**Worked example.** One qubit starts in $\lvert0\rangle$ and flips with chance 0.1. Measure Z, which is +1 for 0 and −1 for 1. The density matrix gives the exact average, $0.9 - 0.1 = 0.8$. A single random run here returns +1 or −1. The runs are independent, and the typical error of their average, the standard error, is $0.6/\sqrt{r}$ for $r$ runs: 0.06 for 100 runs and 0.006 for 10,000.
+
+**Memory.** At 16 bytes per complex number and 30 qubits, a statevector takes 16 GiB. A full density matrix takes 16 EiB, about a billion times more.
+
+**Limit.** The model is not the chip. Qiskit Aer's tutorial (version 0.18.4, read on 24 December 2026) says its automatically built device models are [only an approximation](https://qiskit.github.io/qiskit-aer/tutorials/2_device_noise_simulation.html) of real errors, because they are built from a limited set of inputs tied to average error rates.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Channel.** A noise channel maps $\rho \mapsto \sum_i K_i \rho K_i^\dagger$ with $\sum_i K_i^\dagger K_i = I$. A random run [picks operator](https://arxiv.org/pdf/2111.02396v1#page=4) $K_i$ with probability $p_i = \langle\psi\rvert K_i^\dagger K_i\lvert\psi\rangle$ and replaces $\lvert\psi\rangle$ by $K_i\lvert\psi\rangle/\sqrt{p_i}$.
+
+**Why averaging works.** For one channel, the expected value of $\lvert\psi\rangle\langle\psi\rvert$ after the draw is $\sum_i p_i \, K_i\lvert\psi\rangle\langle\psi\rvert K_i^\dagger/p_i = \sum_i K_i\lvert\psi\rangle\langle\psi\rvert K_i^\dagger$, where terms with $p_i = 0$ are zero. Gates are linear, so repeating this step by step, the expected final $\lvert\psi\rangle\langle\psi\rvert$ is the density matrix of the model.
+
+**Sampling error.** For a quantity $O$ with eigenvalues between −1 and 1, one run returns $x = \langle\psi\rvert O\lvert\psi\rangle$, between −1 and 1. Its expected value is $\mathrm{tr}(O\rho)$. Runs are independent, so the standard error of the average of $r$ runs is at most $1/\sqrt{r}$.
+
+**Memory.** A density matrix stored in full has $4^n$ complex entries, as many as a statevector of $2n$ qubits. It equals its own conjugate transpose, so about half can be skipped, which changes nothing about the growth. A general state is fixed by $4^n - 1$ real numbers.
+
+**Operations, by order only.** A single one-qubit gate or channel touches on the order of $2^n$ numbers in a statevector and $4^n$ in a density matrix. So $r$ runs cost on the order of $r\,2^n$ against $4^n$: gate by gate, runs cost less when $r$ is far below $2^n$. Constants and hardware are left out.
+
+**Software, from documentation.** No program was run for this page.
+
+- Qiskit Aer 0.18.4 (page dated 17 November 2026, read on 24 December 2026): its `statevector` method [samples a noisy circuit for each shot](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html), and `density_matrix` is a dense density-matrix method.
+- Cirq calls the random method [quantum trajectories](https://quantumai.google/cirq/simulate/noisy_simulation).
+- QuTiP, for systems that change continuously in time, has [a master equation solver and a Monte Carlo solver](https://arxiv.org/pdf/1211.6518v1#page=2).
+
+**One comparison with hardware.** In their own test on one chip family, the authors of a preprint on qsim report that, in the examples they compared, their noise model came [closer to data from Google's processor](https://arxiv.org/pdf/2111.02396v1#page=11) than plain depolarizing noise did.
+
+</Depth>
+
+<Lab title="Exact table or many runs" intro="One qubit, starting in 0, with a bit flip chance after each step. The lab evolves the density matrix, draws random runs in your browser, and counts memory for more qubits." model={["Exact simulation", "Sampled from ideal model"]} notShown="Gates between the noisy steps, other kinds of noise, simulations of many qubits, and any real chip.">
+<Guess {...guess} />
+<CalcLab id="density-matrix-sim" lab={mathLab} />
+</Lab>

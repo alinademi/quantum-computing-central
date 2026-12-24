@@ -1,0 +1,69 @@
+---
+description: "How simulators use graphics chips and clusters: how the list of amplitudes is split, what crosses the network and what cuQuantum and qsim are."
+answer: "Large simulators split the list of 2 to the n amplitudes over many graphics chips or computers. A gate on a qubit inside one device needs no data from the others. Some gates on the qubits that choose the device do, and moving that data over the network can take a large part of the time."
+myth:
+  claim: "Twice the GPUs means twice the qubits."
+  truth: "Each added qubit doubles the list. With the same memory in each, twice as many GPUs hold one more qubit, not twice as many."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/gpu-sim.ts';
+
+<Depth level="kid">
+
+A simulator is a normal computer that works out what a quantum computer would do. One common kind keeps a [long list of numbers](/learn/statevector-sim/), and the list doubles with each extra qubit.
+
+Soon one machine cannot hold it. So the list is cut into equal pieces and shared among many helpers. A helper can be a graphics chip, called a GPU, which does many small sums side by side. It can also be a whole computer, and many computers joined by cables are called a cluster.
+
+Many steps each helper can do alone, on its own piece. Some steps mix numbers that sit with two different helpers. Then they must send numbers to each other, which takes time. So good programs arrange the work to send rarely.
+
+Two well-known sets of tools for this are **qsim**, from Google, and **cuQuantum**, from NVIDIA.
+
+Where the picture breaks: a helper does not look after its own qubit. Each one holds a piece of the list, and every piece speaks about all the qubits together.
+
+</Depth>
+
+<Depth level="student">
+
+**Splitting the list.** A list for n qubits has $2^n$ amplitudes, 16 bytes each in double precision and 8 in single. On $2^k$ devices, each holds $2^{n-k}$ of them. The k bits of the index that name the device belong to k of the qubits. The other $n-k$ qubits are called inside the device.
+
+**What crosses the network.** A gate on a qubit inside the device pairs amplitudes that are both there. For a gate on a device-choosing qubit, one [common scheme](https://arxiv.org/pdf/1704.01127v2#page=5) first swaps that qubit with one inside. In this scheme each device sends half of its piece to one other device. Then the gate, and any later gates on that qubit, run inside the devices.
+
+**Some gates need nothing sent.** A gate that only multiplies each amplitude by a number, such as a phase, is one. A flip of a device-choosing qubit only moves whole pieces from one device to another, so a program can rename the devices instead.
+
+**The tools.** [qsim](https://quantumai.google/qsim) is Google's state-vector simulator. [cuQuantum](https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html) is NVIDIA's set of libraries that simulators can build on to use GPUs.
+
+**Worked example.** 36 qubits in single precision take $8 \cdot 2^{36}$ bytes, about 550 GB. On 8 devices each holds 68.7 GB, which fits 80 GB of memory. A swap of one device-choosing qubit has each device send 34.4 GB. At a supposed 25 GB a second that is about 1.4 s. This is arithmetic, not a measured speed.
+
+**One limit.** Only the list is counted. A real program also needs working memory, so "fits" means only that the list fits.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Local and diagonal gates.** A gate on qubit $q < n-k$ combines indices that differ only in bit q. They share the top k bits, so they sit on the same device. A diagonal gate replaces each amplitude by a multiple of itself, on any qubit.
+
+**One swap.** Swapping a device bit with a local bit moves an amplitude only if the two bits of its index differ, which is half of them.
+
+**m swaps at once.** Swap m device bits with m local bits in one all-to-all step, the list split evenly. Within a group of $2^m$ devices, the local bits take each of $2^m$ values on $2^{n-k-m}$ amplitudes. The value becomes the new device number. Only the amplitudes whose value already names their own device stay, so each device sends the share $1-2^{-m}$ of its piece, in equal parts to the other $2^m-1$.
+
+**Another scheme.** A program can keep the qubit where it is and exchange data for each such gate. As [Häner and Steiger](https://arxiv.org/pdf/1704.01127v2#page=5) describe, that takes two exchanges of half the piece per gate, as much as swapping in and straight out again. Swapping pays when many gates run before the qubit is swapped back.
+
+**qsim.** A full [state-vector simulator written in C++](https://quantumai.google/qsim), with gate fusion, vector instructions and threads. Google's [hardware guide](https://quantumai.google/qsim/choose_hw), updated 21 October 2026, gives $8 \cdot 2^N$ bytes as the memory rule. As examples it gives 32 qubits on one 40 GB GPU and 36 on eight of 80 GB. For several GPUs it names NVIDIA's cuQuantum Appliance. Google's [overview](https://quantumai.google/qsim) says up to 40 qubits on a 90-core workstation; by the rule above the list alone then takes about 8.8 TB. These are Google's numbers, read on 24 December 2026.
+
+**cuQuantum.** [cuStateVec](https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html) works on state vectors, from one GPU to many computers. [cuTensorNet](https://docs.nvidia.com/cuda/cuquantum/latest/cutensornet/index.html) works on [tensor networks](/learn/tensor-network-sim/), which keep no full list. Both pages are NVIDIA's documentation, version 26.12.0, read on 24 December 2026.
+
+</Depth>
+
+**Three large runs, as their authors report them.** They are dated points, not a ranking.
+
+- April 2017 (first preprint), Häner and Steiger: 45 qubits in double precision on 8,192 computer nodes, [a random circuit of depth 25](https://arxiv.org/pdf/1704.01127v2#page=8). More on [statevector simulation](/learn/statevector-sim/).
+- February 2021 (date of the benchmark), [Willsch and others](https://arxiv.org/pdf/2104.03293v2#page=4): 42 qubits in double precision on 2,048 GPUs, a Hadamard gate on every qubit, 11 times over. Their table gives [149.4 s for the whole simulation, 122.1 s of it communication](https://arxiv.org/pdf/2104.03293v2#page=5). Both times are divided by 1.31, the authors' way to compare with a 32-qubit run that had fewer gates. The large share of communication belongs to this benchmark, which keeps forcing data across the network.
+- November 2025 (first preprint), [De Raedt and others](https://arxiv.org/pdf/2511.03359v3#page=9): 50 qubits on 16,384 superchips, each with a CPU and a GPU. Hadamard gates, then all qubits measured. Each amplitude is [packed into 2 bytes](https://arxiv.org/pdf/2511.03359v3#page=5) instead of 16. That loses precision for general circuits, though not for the gates of this test.
+
+<Lab title="Split the list" intro="Pick the qubits, the precision and the devices. See what each device holds and what one swap sends in the scheme above." model="Math calculation" notShown="Speed of the sums, working memory, how many swaps a real circuit needs, and delays in the network.">
+<Guess {...guess} />
+<CalcLab id="gpu-sim" lab={mathLab} />
+</Lab>

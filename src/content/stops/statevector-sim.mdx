@@ -1,0 +1,65 @@
+---
+description: "How a simulator keeps every amplitude of a quantum state, changes the list gate by gate, and what that costs."
+answer: "A statevector simulator keeps one complex number for every possible bit string, 2 to the n of them for n qubits, and applies each gate by changing those numbers a few at a time. It can give every amplitude, but the list doubles with each added qubit."
+myth:
+  claim: "A simulator must run the whole circuit again for every shot."
+  truth: "Not for an ideal circuit with all measurements at the end: it builds the list once and draws the shots from it. Noise, or a measurement in the middle, can force a new run for each shot. Noise can also be handled another way, with a density matrix."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/statevector-sim.ts';
+
+<Depth level="kid">
+
+A normal computer can copy a quantum circuit by writing down one number for every possible answer. This list is called the **state vector**. The copy is exact, apart from tiny rounding.
+
+Each step of the circuit is a **gate**, a rule for changing the list. The computer walks down the whole list and changes the numbers a few at a time. For a gate on one qubit, it takes them two by two.
+
+At the end, the list tells the chance of every answer. If the circuit has no noise and only looks at the end, the computer can draw as many pretend results as you like from that one list, because reading its own list does not disturb it. A real quantum computer cannot do that: each look gives one answer and spoils the state.
+
+The list doubles with each added qubit, so it soon gets too big.
+
+One trick saves walking: two or three rules can be joined into one bigger rule first. Then the computer walks the list once. The bigger rule can mean more sums for each number.
+
+Where the picture breaks: the numbers are not chances. They can be negative, or have a direction, and cancel each other. The chance is the size of the number, squared.
+
+</Depth>
+
+<Depth level="student">
+
+**The list.** For $n$ qubits the simulator stores $2^n$ complex numbers, the amplitudes. A one-qubit gate [works on pairs](https://arxiv.org/pdf/1805.04708v2#page=3) whose bit strings differ only in that qubit. A two-qubit gate works on groups of four. So every added qubit doubles both the memory and the work of one gate. How much memory is on the [classical simulators](/learn/simulators/) page.
+
+**Worked example.** Two qubits start as the list $(1,0,0,0)$, for 00, 01, 10 and 11. An H on the right qubit works on the pairs (00, 01) and (10, 11) and gives $(0.707, 0.707, 0, 0)$. A CNOT controlled by the right qubit swaps the places 01 and 11: $(0.707, 0, 0, 0.707)$. So 00 and 11 each have chance one half. A thousand shots are a thousand draws from those chances.
+
+**Gate fusion.** Several small gates can be multiplied into one block first. The list is then read and written fewer times. A bigger block needs more arithmetic for each number, so fusion does not always reduce the multiplications. It can still save time, because [a bigger block can take almost as long as a small one](https://arxiv.org/pdf/1704.01127v2#page=4) when reading memory is the slow part.
+
+**Limit.** This method is exact apart from rounding, but it keeps everything, so the size of the list limits how many qubits fit. Circuits with special structure can be simulated in [other ways](/learn/classical-simulation/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Kernel.** A $k$-qubit gate on $n$ qubits is [$2^{n-k}$ small matrix-vector products of size $2^k$](https://arxiv.org/pdf/1704.01127v2#page=3), done in place on a list of $2^n$ amplitudes. With dense blocks that is $2^n \cdot 2^k$ complex multiplications in one pass. Gates such as CNOT only move numbers, and real simulators treat them more cheaply.
+
+**Fusion.** Three one-qubit gates on the same qubit cost $6 \cdot 2^n$ complex multiplications apart and $2 \cdot 2^n$ fused, with dense blocks. On three different qubits they cost $6 \cdot 2^n$ apart and $8 \cdot 2^n$ in one $8 \times 8$ block. The fused run can still be faster: for a one-qubit gate, [memory speed is the limit on most systems](https://arxiv.org/pdf/1704.01127v2#page=3), not arithmetic. In Qiskit Aer 0.18.4, [fusion is on by default](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html), and for the statevector method it builds blocks of up to 5 qubits once a circuit has 14.
+
+**Precision.** The method is exact apart from rounding. Double precision takes 16 bytes for each amplitude, single precision 8. A shorter code keeps [2 bytes](https://arxiv.org/pdf/1805.04708v2#page=5): one for the size of the number and one for its angle, each with only 256 steps. It saves a factor of 8 in memory and is not exact for general circuits.
+
+**Several machines.** The list is split across them. A gate that mixes numbers held on different machines needs data sent between them. Reordering gates and moving qubits between machines cuts this: one 42-qubit random circuit of depth 25 needed [only two large exchanges of data](https://arxiv.org/pdf/1704.01127v2#page=6).
+
+**Shots and runs.** For an ideal circuit with all measurements at the end, every shot is a draw from the same final list, with chance $|a|^2$ for amplitude $a$. Aer's statevector method [samples such circuits](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html). With noise, it runs a sampled noisy circuit for each shot; a [density matrix](/learn/density-matrix/) method instead keeps the whole effect of the noise in one table of $4^n$ entries. A measurement in the middle picks a random branch, so shots can then take different paths.
+
+**Three large runs, as their authors report them.** These are dated points, not a ranking.
+
+- **2017, Häner and Steiger** (conference paper at SC17; arXiv version read). 45 qubits, a random circuit of depth 25 with 569 gates, the whole list in double precision. The state after the circuit, on 8,192 nodes and 0.5 petabytes, [in 552.61 s](https://arxiv.org/pdf/1704.01127v2#page=8).
+- **2018, De Raedt and others** (preprint, later a journal paper). 48 qubits with the 2-byte code. Two circuits of 48 gates each: [one H on each qubit](https://arxiv.org/pdf/1805.04708v2#page=7), and [one H then a chain of CNOTs](https://arxiv.org/pdf/1805.04708v2#page=8). They computed the X, Y and Z averages of each qubit, which matched the exact values for these circuits.
+- **November 2025, De Raedt and others** (preprint). 50 qubits with the 2-byte code. Hadamard gates, [chosen because the code loses no precision on them](https://arxiv.org/pdf/2511.03359v3#page=9), then the X, Y and Z averages of each qubit. Depth not stated. [55 gate operations, counting the measurement, in 340 s](https://arxiv.org/pdf/2511.03359v3#page=17).
+
+</Depth>
+
+<Lab title="Fewer passes, less work?" intro="Run three gates on three qubits one by one, then as one fused block. Both give the same list. Compare the trips and the complex multiplications, counted with dense gate blocks." model="Exact simulation" notShown="Memory speed, caches, real run time, blocks of other sizes, and the cheaper handling of gates such as CNOT.">
+  <Guess {...guess} />
+  <CalcLab id="statevector-sim" lab={mathLab} />
+</Lab>

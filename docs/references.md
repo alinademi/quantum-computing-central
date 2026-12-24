@@ -179,6 +179,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | preskill-2000-clock | Preskill | 2000 | Quantum clock synchronization and quantum error correction | arXiv | Preprint | Research | - | arXiv:quant-ph/0010098 | https://arxiv.org/abs/quant-ph/0010098v1 | v1 read |
 | proietti-2021-cka | Proietti et al. | 2021 | Experimental quantum conference key agreement | Science Advances | Paper | Research | 10.1126/sciadv.abe0395 | arXiv:2002.01491 | - | - |
 | qir-spec | QIR Alliance | - | Quantum Intermediate Representation specification | Official docs | Docs | Research | - | - | https://github.com/qir-alliance/qir-spec | Read at commit b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c |
+| qiskit-aer-simulator | Qiskit Aer developers | - | AerSimulator (Qiskit Aer 0.18.4 API documentation) | Official docs | Docs | University | - | - | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html | Read 24 December 2026 |
 | qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
 | pasqal-roadmap | Pasqal | - | Our quantum roadmap | Pasqal | Vendor release | Intro | - | - | https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf | Vendor claim; undated, read 24 December 2026 |
 | psiquantum-2024-australia | PsiQuantum | 2024 | PsiQuantum to build world's first utility-scale, fault-tolerant quantum computer in Australia | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia | Vendor claim; 29 April 2024; read 24 December 2026 |
@@ -2910,9 +2911,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | simulators | ibm-course-business | How to become quantum ready: Simulators | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/how-to-become-quantum-ready#simulators |
 | simulators | preskill-nisq | Section 4.1, The 50-qubit barrier | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4 |
 | simulators | deraedt-2019-simulator | Full paper: massively parallel simulator | https://arxiv.org/abs/1805.04708 |
-| statevector-sim | qiskit-docs | Exact and noisy simulation with Qiskit Aer primitives | https://quantum.cloud.ibm.com/docs/en/qiskit/simulate-with-qiskit-aer |
-| statevector-sim | cirq-docs | Simulation | https://quantumai.google/cirq/simulate/simulation |
-| statevector-sim | deraedt-2019-simulator | Full paper: massively parallel simulator | https://arxiv.org/abs/1805.04708 |
+| statevector-sim | deraedt-2019-simulator | How the list is updated, gate by gate | https://arxiv.org/pdf/1805.04708v2#page=3 |
+| statevector-sim | haner-2017-45qubit | Fusing gates and scheduling them | https://arxiv.org/pdf/1704.01127v2#page=3 |
+| statevector-sim | qiskit-aer-simulator | Methods, precision and fusion settings | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html |
 | density-matrix-sim | qiskit-docs | Build noise models | https://quantum.cloud.ibm.com/docs/en/qiskit/build-noise-models |
 | density-matrix-sim | cirq-docs | Noisy simulation | https://quantumai.google/cirq/simulate/noisy_simulation |
 | density-matrix-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |

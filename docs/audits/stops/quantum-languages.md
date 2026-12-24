@@ -1,6 +1,6 @@
 # quantum-languages: lesson build (#228)
 
-[Issue #228](https://github.com/alinademi/quantum-algos/issues/228). Writer evidence for a new lesson. Audited 2026-12-24 at commit b182756b133db445d5e4edd1e0f7a7420e5d6dee. Line numbers refer to `src/content/stops/quantum-languages.mdx` at that commit.
+[Issue #228](https://github.com/alinademi/quantum-algos/issues/228). Writer evidence for a new lesson. Audited 2026-12-24 at commit eb6b006e914b7548badcfb256a0a5f4fa15b4f95. Line numbers refer to `src/content/stops/quantum-languages.mdx` at that commit.
 
 **Scope:** beyond Python libraries: Q#, Silq, Quipper, Guppy; types, uncomputation and safety. **Needs:** software-stack. Reading gate lines stays with circuit-languages, how uncomputing works with uncomputation, reversible gates with reversible. No program listings.
 
@@ -9,7 +9,7 @@
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | ql-01 | A language can undo temporary work and reject some mistakes; the four differ; myth | Report | SOURCE-VERIFIED | the sources below | no ranking |
-| ql-02 | Borrowed bowl (kid) | Picture | PEDAGOGICAL | - | break said |
+| ql-02 | Borrowed bowl (kid) | Picture | PEDAGOGICAL | P1 | break said: dropping a linked helper can change the answer; reading d at once in 0/1 gives the same odds, a later step such as H shows the difference |
 | ql-03 | Q#: within/apply undoes its first part | Report | SOURCE-VERIFIED | conjugations page (updated 19 March 2025) | none |
 | ql-04 | Q#: a qubit must be in 0 at release; the compiler does not check; a simulator can at run time; a processor cannot | Report | SOURCE-VERIFIED | quantum memory management page (updated 19 March 2025) | the overview page says only that failure to reset is a runtime error; the language guide is used. Neither page says a measured qubit may be released |
 | ql-05 | Quipper: embedded in Haskell; with_computed_fun reverses steps; the programmer, not the compiler, asserts 0 (2013) | Report | SOURCE-VERIFIED | Green et al. pp.4, 5, 8 | dated on the page |

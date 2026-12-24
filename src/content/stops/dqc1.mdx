@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/dqc1.ts';
 
 <Depth level="kid">
 
-Imagine a room of random-colored balls and one clear pointer. Each ball makes the pointer turn by a different amount. Reading the average turn tells something about the room, without sorting the balls. For some quantum operations this average looks hard to calculate on an ordinary computer. The picture breaks because the clean pointer is a qubit and its turns interfere.
+Imagine a bag of hidden balls and one clean pointer, like a clock hand. In each run one ball is picked at random, unseen, and turns the hand by that ball’s own amount; some balls may turn it equally. The hand is then checked, which gives only a yes or a no. Many runs, with two kinds of check, estimate the average place where the hand ends up, without ever looking at a ball. Only one quantum bit starts clean, and all the others start completely random. For some quantum operations this average looks hard to work out on an ordinary computer. The picture breaks because the hand is really a quantum bit read through interference, and a real operation can also mix the balls together.
 
 </Depth>
 

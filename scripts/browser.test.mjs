@@ -345,6 +345,12 @@ for (const width of widths) {
       await page.waitForURL(url => new URL(url).pathname === '/words/', { timeout: 5000 });
     }
     if (route === '/words/') await glossaryPage(page, width);
+    if (route === '/mindmap/') {
+      // The description, built from the curriculum, says how many topics there are: the map must draw them all.
+      const topics = Number((await page.locator('meta[name="description"]').getAttribute('content')).match(/(\d+) topics/)?.[1]);
+      assert(topics > 0, 'The description names the number of topics');
+      assert.equal(await page.locator('#mindmap g.markmap-node[data-depth="2"]').count(), topics, 'The mind map draws every topic');
+    }
     if (route === '/map/') {
       const search = page.getByRole('searchbox', { name: 'Search lessons' });
       await search.fill('definitely-not-a-quantum-stop-63');

@@ -1,6 +1,6 @@
 # roadmaps: lesson build (#163)
 
-[Issue #163](https://github.com/alinademi/quantum-algos/issues/163). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7c1c59c1a5699eafce94128922022e454abd319b. Line numbers refer to `src/content/stops/roadmaps.mdx` at that commit. Model `src/lib/sims/roadmaps.ts`, tests `roadmaps.test.ts`.
+[Issue #163](https://github.com/alinademi/quantum-algos/issues/163). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7f3a070a74e26ef81dc2eaf2c318426891d250a2. Line numbers refer to `src/content/stops/roadmaps.mdx` at that commit. Model `src/lib/sims/roadmaps.ts`, tests `roadmaps.test.ts`.
 
 **Scope:** what seven makers say they plan and by when, dated examples of plans met or replaced, and who checks. **Needs:** logical-qubits (built). The old scope asked how often dates slip; no source for a rate was found, so the curriculum line now asks for dated examples.
 
@@ -17,7 +17,7 @@ Every company statement is that company's claim. The evidence shows that the doc
 | rm-05 | IonQ: 2027, 800 logical qubits, below 1e-7 (50) | Vendor statement | SOURCE-VERIFIED | Roadmap page, 2027 card | Page is undated |
 | rm-06 | IonQ: 2030, 40,000 to 80,000 logical qubits, below 1e-12 for shallow memory schemes (51) | Vendor statement | SOURCE-VERIFIED | Post of 13 Jun 2025 | none |
 | rm-07 | Pasqal: 2027E 20 logical, 99.9%; 2029E 200 logical, 99.999%; per what not said (52-53) | Vendor statement | SOURCE-VERIFIED | Chart p. 1, columns 2027E and 2029E | Chart is undated |
-| rm-08 | PsiQuantum: site operational by end of 2027, first system about 1 million physical qubits; later new site and cryoplant date (54) | Vendor statement | SOURCE-VERIFIED | Announcements of 29 Apr 2024, 21 May 2026, 18 Jun 2026 | No new operating date is claimed either way |
+| rm-08 | PsiQuantum: site operational by end of 2027; first utility-scale system in the regime of 1 million physical qubits, with no year in the post; later new site and cryoplant date (54) | Vendor statement | SOURCE-VERIFIED | Announcements of 29 Apr 2024, 21 May 2026, 18 Jun 2026 | No new operating date is claimed either way |
 | rm-09 | Quantinuum: 2027, Sol, 192 physical, about 100 logical, about 1e-5; Sol on track for 2H 2027 (55) | Vendor statement | SOURCE-VERIFIED | Post of 10 Sep 2024, chart; report of 5 Nov 2026 | none |
 | rm-10 | QuEra: Libra 2028, 256 logical, target 1e-6, one error per million operations (56) | Vendor statement | SOURCE-VERIFIED | Roadmap page, last updated November 2026 | none |
 | rm-11 | A rate needs a unit and conditions; only the QuEra line says per what (35, 58) | Reading of the lines above | PROVEN | Inspection of rm-02 to rm-10; lab rows | About the quoted lines only |

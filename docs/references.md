@@ -1184,6 +1184,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chiu-2025-continuous | Chiu et al. | 2025 | Continuous operation of a coherent 3,000-qubit system | Nature | Paper | Research | 10.1038/s41586-025-09596-6 | arXiv:2506.20660 | https://arxiv.org/abs/2506.20660v2 | v2 is dated May 2026, after publication |
 | clements-2016-interferometers | Clements et al. | 2016 | Optimal design for universal multiport interferometers | Optica | Paper | Research | 10.1364/OPTICA.3.001460 | arXiv:1603.08788 | https://arxiv.org/abs/1603.08788v2 || arXiv title: "An Optimal Design for Universal Multiport Interferometers" |
 | branczyk-2017-hom | Brańczyk | 2017 | Hong-Ou-Mandel Interference | arXiv | Lecture notes | Research | - | arXiv:1711.00080 | https://arxiv.org/abs/1711.00080v1 | Section 3, PDF p. 3 |
+| garcia-escartin-2013-swaphom | Garcia-Escartin and Chamorro-Posada | 2013 | The SWAP test and the Hong-Ou-Mandel effect are equivalent | arXiv | Preprint | Research | - | arXiv:1303.6814 | https://arxiv.org/abs/1303.6814v1 | - |
+| mosley-2007-heralded | Mosley et al. | 2007 | Heralded generation of ultrafast single photons in pure quantum states | arXiv | Preprint | Research | - | arXiv:0711.1054 | https://arxiv.org/abs/0711.1054v1 | Purity and indistinguishability |
+| hong-1987-hom | Hong, Ou and Mandel | 1987 | Measurement of subpicosecond time intervals between two photons by interference | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.59.2044 | - | https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.2044 | Abstract read; body not read |
 | eisert-2005-optimizing | Eisert | 2005 | Optimizing Linear Optics Quantum Gates | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.040502 | arXiv:quant-ph/0409156 | https://arxiv.org/abs/quant-ph/0409156v4 | - |
 | knill-2002-postselection | Knill | 2002 | Quantum gates using linear optics and postselection | Physical Review A | Paper | Research | 10.1103/PhysRevA.66.052306 | arXiv:quant-ph/0110144 | https://arxiv.org/abs/quant-ph/0110144v2 | arXiv title: "A Note on Linear Optics Gates by Post-Selection" |
 | knill-2003-bounds | Knill | 2003 | Bounds on the probability of success of postselected nonlinear sign shifts implemented with linear optics | Physical Review A | Paper | Research | 10.1103/PhysRevA.68.064303 | arXiv:quant-ph/0307015 | https://arxiv.org/abs/quant-ph/0307015v1 | arXiv title: "Bounds on the Probability of Success of Postselected Non-linear Sign Shifts Implemented with Linear Optics" |
@@ -2149,7 +2152,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | repeaterless-bound | pirandola-2020-advances | Section XI, Limits of point-to-point QKD | https://arxiv.org/abs/1906.01645v1 |
 | repeaterless-bound | pirandola-2017-limits | Full paper: fundamental limits of repeaterless quantum communications | https://arxiv.org/abs/1510.08863v9 |
 | hom | bouchard-2020-hom | Full paper: two-photon interference, the Hong-Ou-Mandel effect | https://arxiv.org/abs/2006.09335v1 |
-| hom | kok-2007-loqc | Section II.A, Elementary gates (Hong-Ou-Mandel effect) | https://arxiv.org/abs/quant-ph/0512071v2 |
+| hom | branczyk-2017-hom | Section 4.3.2, Purity and Visibility | https://arxiv.org/pdf/1711.00080v1#page=13 |
+| hom | garcia-escartin-2013-swaphom | Full paper: the SWAP test and the Hong-Ou-Mandel effect | https://arxiv.org/abs/1303.6814v1 |
 | bell-measurement | gisin-2007-communication | Section V, Quantum teleportation (partial Bell-state measurement) | https://arxiv.org/abs/quant-ph/0703255v1 |
 | bell-measurement | lutkenhaus-1999-bell | Full paper: Bell measurements for teleportation | https://arxiv.org/abs/quant-ph/9809063v2 |
 | bell-measurement | calsamiglia-2001-bell | Full paper: maximum efficiency of a linear-optical Bell-state analyzer | https://arxiv.org/abs/quant-ph/0007058v1 |

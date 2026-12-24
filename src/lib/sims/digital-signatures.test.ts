@@ -119,7 +119,8 @@ test('the lab: every setting runs, with the numbers of the page', () => {
 test('Guess and input errors', () => {
   assert.equal(guess.answer, 1);
   assert.equal(guess.choices[guess.answer], 'Stays at one half');
-  for (const bad of [{ cheat: 'eve' }, { length: '50' }, { rule: 'x' }, { copies: '2' }, { split: '30' }]) {
+  const wrong: Record<string, string>[] = [{ cheat: 'eve' }, { length: '50' }, { rule: 'x' }, { copies: '2' }, { split: '30' }];
+  for (const bad of wrong) {
     assert.throws(() => row(bad, 'The lines'), InputError);
   }
 });

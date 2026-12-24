@@ -1,6 +1,6 @@
 # quantum-imaging: lesson build (#223)
 
-[Issue #223](https://github.com/alinademi/quantum-algos/issues/223). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1d9bf3934c60566bb44a337059552cc649b35508. Line numbers refer to `src/content/stops/quantum-imaging.mdx` at that commit. Sim `src/lib/sims/quantum-imaging.ts`, tests `quantum-imaging.test.ts`.
+[Issue #223](https://github.com/alinademi/quantum-algos/issues/223). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1f3077cb952acd183a8dec4bae74e03493ca582b. Line numbers refer to `src/content/stops/quantum-imaging.mdx` at that commit. Sim `src/lib/sims/quantum-imaging.ts`, tests `quantum-imaging.test.ts`.
 
 **Scope:** ghost imaging, sub-shot-noise images, and imaging with photons that never hit the camera. **Needs:** entanglement, shot-noise-limit (built). Target detection in noise is on `quantum-illumination` and is only linked.
 

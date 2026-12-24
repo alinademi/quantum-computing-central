@@ -1,6 +1,6 @@
 # anyons: lesson build (#145)
 
-[Issue #145](https://github.com/alinademi/quantum-algos/issues/145). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c1273c4f4746e543207e334e5259dd8eddd736e7. Line numbers refer to `src/content/stops/anyons.mdx` at that commit. Sim `src/lib/sims/anyons.ts`, tests `anyons.test.ts`.
+[Issue #145](https://github.com/alinademi/quantum-algos/issues/145). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit fe1feaa3c5736c43beab625b14af9665667fa999. Line numbers refer to `src/content/stops/anyons.mdx` at that commit. Sim `src/lib/sims/anyons.ts`, tests `anyons.test.ts`.
 
 **Scope:** particle-like patterns in flat systems that are neither bosons nor fermions; swapping the non-abelian kind can act as a gate on information that no single one holds. **Needs:** entanglement, phase (built).
 
@@ -19,7 +19,7 @@
 | an-07 | Nakamura and others: ν = 1/3 interferometer, phase jumps consistent with a loop phase of 2π/3 (44) | Experiment | SOURCE-VERIFIED | Abstract and PDF pp. 1-2 | What it does not show is on the page |
 | an-08 | Bartolomei and others: collisions at a splitter, current noise read through a theory model, swap phase π/3 (45) | Experiment | SOURCE-VERIFIED | Abstract and PDF pp. 1-2 | Model use said on the page |
 | an-09 | Google 2023: gates make and move defects that braid like non-abelian anyons up to an overall phase; no topological protection without added error correction (46) | Experiment | SOURCE-VERIFIED | Abstract, PDF p. 1 and p. 4 | A state made by gates |
-| an-10 | Iqbal and others 2024: 27 ions, non-abelian order by gates, measurement and result-dependent fixes; anyons moved along linked paths and read by interference; 15% of runs thrown out on average; not stabilized during the run (47) | Experiment | SOURCE-VERIFIED | Abstract (PDF p. 1), PDF p. 4 (discard), outlook (PDF p. 6) | A state made by gates and measurement |
+| an-10 | Iqbal and others 2024: 27 ions, non-abelian order by gates, measurement and result-dependent fixes; anyons moved along three paths linked only as a trio (Borromean rings) and read by interference; 15% of runs thrown out on average; not stabilized during the run (47) | Experiment | SOURCE-VERIFIED | Abstract (PDF p. 1), PDF p. 4 (discard), outlook (PDF p. 6) | A state made by gates and measurement |
 | an-11 | Kid picture and its break; myth (5, 6, 16-20) | Picture | PROVEN and SOURCE-VERIFIED | P1, P2; an-07 to an-10 for what has been seen | "So far" kept |
 | an-12 | Worked example, lab rows, Guess, badges and not-shown list (32, 51-53) | Model output | PROVEN | P2; tests `anyons.test.ts` | Shape claim only for the statistics phase |
 

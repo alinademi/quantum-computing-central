@@ -1,6 +1,6 @@
 ---
 description: "Where quantum computers may help: which speedups are proven, which are only plausible and which are unclear, claim by claim."
-answer: "Only some quantum speedups are proven, each inside a stated model: searching a sealed list, estimating an average and one shallow-circuit puzzle. Factoring and simulating how quantum systems change are plausible: strong reasons, no proof. Chemistry energies, optimisation, machine learning on ordinary data and differential equations are unclear, which does not mean no."
+answer: "Some quantum speedups are proven, each inside a stated model; examples are searching a sealed list, estimating an average and one shallow-circuit puzzle. Factoring and simulating how quantum systems change are plausible: strong reasons, no proof. Chemistry energies, optimisation, machine learning on ordinary data and differential equations are unclear, which does not mean no."
 myth:
   claim: "It is proven that quantum computers factor numbers exponentially faster than any classical computer."
   truth: "It is not proven. No one has shown that a classical computer must be slow at factoring. On a large enough error-corrected machine Shor's method would be fast, and the best classical method found so far is much slower for large numbers."
@@ -29,7 +29,7 @@ The map picture breaks in two places. A green shortcut can still be too slow to 
 
 **The rule.** Each claim gets its own status, not each industry. **Proven**: a theorem beats every classical method, in a model that is named. **Plausible**: no such theorem, but a named reason to expect a gap larger than a squaring. **Unclear**: neither, as far as the sources read here show.
 
-**The map.** Proven: searching an unsorted list, estimating an average, and one puzzle for very shallow circuits. Plausible: factoring, and simulating how quantum systems change. Unclear: energies in chemistry, optimisation, machine learning on ordinary data, differential equations.
+**The map of this page's claims.** Proven, as examples and not the full list: searching an unsorted list, estimating an average, and one puzzle for very shallow circuits. Plausible: factoring, and simulating how quantum systems change. Unclear: energies in chemistry, optimisation, machine learning on ordinary data, differential equations.
 
 **Proven, but small.** [Grover's search](/learn/grover/) finds one marked item among a million with about 785 checks. An ordinary computer needs about 500,000 on average. But suppose, only for this example, that one quantum check takes 10 microseconds and one ordinary check 1 nanosecond. Then the quantum search takes 785 × 10 µs = 7.85 ms and the ordinary one 500,000 × 1 ns = 0.5 ms. The ordinary computer wins. For a much longer list the order flips.
 
@@ -43,11 +43,12 @@ The map picture breaks in two places. A green shortcut can still be too slow to 
 
 A claim is **proven** when a published theorem separates the quantum method from every classical method in a stated model, such as queries or circuit depth; **plausible** when there is no such theorem but a named reason to expect more than a quadratic gap; **unclear** otherwise. Sources were read on 24 December 2026. "None found" means none found in those sources, not that none exists.
 
-**Proven.**
+**Proven: examples.**
 
 - **Unstructured search.** Queries to a sealed function on $N$ items: a classical method needs order $N$ queries, [Grover's](https://arxiv.org/abs/quant-ph/9605043) order $\sqrt N$. End-to-end gain: none found. Under its hardware assumptions, [a crossover study](https://arxiv.org/pdf/2307.00523v1#page=4) concludes that quadratic speedups are too small to pay off.
 - **Averaging.** For an average of values between 0 and 1, wanted within $\varepsilon$ with probability at least 2/3, a method that can only draw samples needs order $1/\varepsilon^2$ of them in the worst case. [Amplitude estimation](/learn/amplitude-estimation/) uses order $1/\varepsilon$ calls to the sampler and its inverse ([Brassard et al., Theorem 12](https://arxiv.org/pdf/quant-ph/0005055v1#page=19)). In finance, Chakrabarti and coauthors (2021) studied a benchmark option on [3 assets with 5 payment dates](https://arxiv.org/pdf/2012.03819v3#page=3). To price it in about 1 second, [they estimate](https://arxiv.org/pdf/2012.03819v3#page=20), the machine must run T gates at about 10 million steps a second. [A survey](https://arxiv.org/pdf/2310.03011v2#page=156) reads this as a logical clock of about 50 MHz, far faster than it calls foreseeable.
 - **A shallow-circuit puzzle.** Quantum circuits of constant depth solve the [2D Hidden Linear Function](https://arxiv.org/pdf/1704.00690v1#page=1) problem; classical circuits whose gates have a fixed number of inputs, even with random bits, need depth that grows with the problem size to solve it with high probability (Bravyi, Gosset and König, 2017). No unproven assumption, and no end-to-end use found.
+- **Others, too.** Larger gaps are proven when the input is a sealed box. For [Simon's problem](/learn/simon/) the query separation is [exponential and unconditional](https://arxiv.org/pdf/2310.03011v2#page=361), and the survey says such separations alone do not make an end-to-end advantage.
 
 **Plausible.**
 

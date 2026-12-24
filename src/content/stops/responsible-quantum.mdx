@@ -1,0 +1,102 @@
+---
+description: "Who gets access, what stays private and who answers: what a 2022 World Economic Forum text and a 2026 OECD text say about quantum technology."
+answer: "Some groups have written principles to guide quantum technology while it is still young. They cover who gets access, privacy, security and who answers for how it is used. This lesson reads two such texts. Neither is a law."
+myth:
+  claim: "There are binding world rules for responsible quantum computing."
+  truth: "The two texts in this lesson, read on 24 December 2026, are not such rules. One is a set of principles that a forum wants others to adopt. The other is an OECD Recommendation, and the OECD says its Recommendations are not legally binding. Separate laws can still apply to quantum items."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/responsible-quantum.ts';
+
+<Depth level="kid">
+
+A new library is about to open. Before the first day, people agree on a few things. Everyone gets a turn. What you read stays private. The doors lock. And someone answers when things go wrong.
+
+Quantum technology is a bit like that new library. It is still young, so some groups have written down what they hope people will do with it: share it fairly, keep secrets private, protect computers, and say who is responsible.
+
+Where the picture breaks: a library has rules, and staff who make you follow them. The two texts in this lesson are not laws. They ask. By themselves they do not force anyone.
+
+</Depth>
+
+<Depth level="student">
+
+**Two texts.** The World Economic Forum published [principles for quantum computing](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=5) in January 2022, for quantum computing only. The OECD Council adopted a [Recommendation on Quantum Technologies](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508) on 28 May 2026. It covers computing, communication and sensing. The countries that take it on are called adherents.
+
+**Access.**
+
+- The WEF text says access to quantum computers [should be fairly shared and not held by a few](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=16). One idea it gives: governments that pay for machines could also let the public use them over the internet.
+- The OECD text asks for [wide sharing of the benefits, and for access that fits economic and national security concerns](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508).
+
+**Privacy.**
+
+- The WEF text warns that quantum computers could expose personal data. It asks for sensitive data to be [protected now against being decrypted later](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=26). See [harvest now, decrypt later](/learn/hndl/).
+- The OECD text asks actors to plan for [harmful use, such as unlawful surveillance](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508).
+
+**Security.**
+
+- The WEF text asks to [make protection that resists quantum computers a priority](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=25), following standards bodies.
+- The OECD text asks to promote key services and networks that resist quantum attacks, including by [adopting post-quantum cryptography standards](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508).
+
+**Accountability.**
+
+- One of the WEF text's values is that [people stay accountable](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=9), both in how the technology is designed and in how it is used.
+- The OECD text asks for [open and accountable practices, and clear information](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508) about what the technology can and cannot do, its risks and its timelines. [Reading quantum headlines](/learn/hype/) practices that kind of question.
+
+**Worked example: what is a fair share?** These numbers are invented. A machine has 100 free hours. Three groups ask for 10, 40 and 150 hours.
+
+<ScrollTable>
+
+| Rule | A asks 10 | B asks 40 | C asks 150 |
+|---|---|---|---|
+| Equal shares | 33.3 | 33.3 | 33.3 |
+| In proportion to requests | 5 | 20 | 75 |
+| Smallest requests first | 10 | 40 | 50 |
+
+</ScrollTable>
+
+- **Equal shares:** each group gets a third, whatever it asked. Group A gets 23.3 hours it did not ask for.
+- **In proportion:** the groups ask for 200 hours and there are 100, so each gets half of what it asked.
+- **Smallest first:** go from the smallest request up. Each group gets what it asked, or an equal split of what is left, whichever is less.
+
+**Limit.** The passages on access linked above give no formula. Rules can also agree: if every group asks for at least a third of the hours, smallest first gives the same as equal shares.
+
+Some laws do apply to quantum items. Governments control the export of some quantum computers, as [race, security and export rules](/learn/geopolitics/) explains.
+
+</Depth>
+
+<Depth level="engineer">
+
+**What each text is.**
+
+- World Economic Forum, *Quantum Computing Governance Principles*, January 2022. It is an [initiative of a Forum network](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=3) with many kinds of members, written to be adopted by businesses, governments, universities and others. It has [seven core values](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=9): common good, accountability, inclusiveness, equitability, non-maleficence (do no harm), accessibility and transparency. It has nine themes.
+- OECD, *Recommendation of the Council on Quantum Technologies*, [OECD/LEGAL/0508](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508). It recommends that adherents carry out four principles, and calls on all other actors to do so too. The four: innovation that respects democratic values and human rights; secure access to the technology; collaboration; accountability and trustworthiness. Five more recommendations are for adherents' national policies and work between countries.
+
+**Where the four topics sit.**
+
+<ScrollTable>
+
+| Topic | WEF, 2022 | OECD, 2026 |
+|---|---|---|
+| Access | [Theme 2](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=15), hardware access | Principle 1.2 |
+| Privacy | [Theme 7](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=25), privacy | 1.1 on harms, 1.4 on personal data |
+| Security | [Theme 6](https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf#page=24), cybersecurity | 1.1, post-quantum standards |
+| Accountability | A core value | Principle 1.4 |
+
+</ScrollTable>
+
+**Words the OECD text defines.** *Actors* are organizations and people with an active role in developing and deploying quantum technologies. *Stakeholders* are all who are involved or affected, so actors are some of the stakeholders.
+
+**Legal weight and follow-up.** The OECD states that its Recommendations [are not legally binding](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508). They are a political commitment, and adherents are expected to do their best to carry them out. The text asks for a report on how it is carried out no later than five years after adoption.
+
+**Limits of this page.** The two texts differ in date, authors and coverage, so this page does not merge them into one list. It does not report who follows either text.
+
+</Depth>
+
+<Lab title="Three ways to share machine time" intro="Invented numbers. Three groups ask for hours on one machine. Change them and compare three rules." model="Classical demo" notShown="Who may ask at all, priorities, prices, waiting times, machine quality, and which rule either text would call fair.">
+<Guess {...guess} />
+<CalcLab id="responsible-quantum" lab={mathLab} />
+</Lab>

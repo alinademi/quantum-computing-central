@@ -1,0 +1,67 @@
+---
+description: "A normal computer can copy a quantum circuit by keeping a list of numbers that doubles with every qubit. See where that stops and what other ways exist."
+answer: "A classical simulator is a program that works out what a quantum circuit would do. The plainest kind keeps one number for every possible bit pattern, so each added qubit doubles the memory it needs."
+myth:
+  claim: "A computer with twice the memory can simulate twice as many qubits."
+  truth: "For a full list of amplitudes it can hold just one more qubit, because each qubit doubles the list."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/simulators.ts';
+
+<Depth level="kid">
+
+A quantum computer can be copied on a normal computer. The copy writes down one number for every possible answer. One qubit has two answers, 0 and 1. Two qubits have four. Three have eight.
+
+Fold a sheet of paper and you get 2 layers. Fold again: 4, then 8, then 16. Soon nobody can fold it. The list of numbers grows the same way.
+
+The picture breaks here: the numbers are not layers of anything. They can add up or cancel, and some special circuits have shortcuts that skip the big list.
+
+</Depth>
+
+<Depth level="student">
+
+**The plain way: a state vector.** The program keeps one complex number, an amplitude, for each of the 2ⁿ bit patterns of n [qubits](/learn/multi-qubit/). A gate on one qubit goes through the list and updates the numbers two at a time: 2ⁿ⁻¹ pairs ([De Raedt and others, p. 2](https://arxiv.org/pdf/2511.03359v3#page=2)).
+
+**Memory.** In double precision each amplitude takes 16 bytes:
+
+- 30 qubits: 16 GiB, the whole memory of many laptops
+- 40 qubits: 16 TiB
+- 45 qubits: 512 TiB
+- 50 qubits: 16 PiB
+
+**How far people got** with full lists, the latest we found as of 24 December 2026:
+
+- 2017: 45 qubits, using 0.5 petabytes on 8,192 nodes of a supercomputer ([Häner and Steiger, p. 1](https://arxiv.org/pdf/1704.01127v2#page=1)).
+- 2018: 45 qubits in double precision, and 48 with each amplitude squeezed into 2 bytes, at some loss of precision ([De Raedt and others, p. 2](https://arxiv.org/pdf/1805.04708v2#page=2)).
+- 2025: 50 qubits on the JUPITER supercomputer at 2 bytes per amplitude, which loses precision for general circuits, though not for the ones they timed ([De Raedt and others, p. 5](https://arxiv.org/pdf/2511.03359v3#page=5)). In double precision the same work reaches 47 ([p. 8](https://arxiv.org/pdf/2511.03359v3#page=8)).
+
+In 2018 John Preskill wrote that 50 qubits were beyond brute force on any supercomputer of the time ([Preskill, p. 5](https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=5)). Full lists have only just got there, by shrinking each number.
+
+**The catch.** So storing every amplitude stops near 30 qubits on a laptop, at 16 bytes each, and near 50 on the largest supercomputers, at 2 bytes each. This limit is about keeping the whole list. It is not a limit for every circuit: see the other ways below, and the memory lab in [simulating circuits classically](/learn/classical-simulation/).
+
+</Depth>
+
+<Depth level="engineer">
+
+Other simulators keep something else. What their cost grows with depends on what they keep:
+
+- **State vector:** $16 \cdot 2^n$ bytes in double precision.
+- **Density matrix**, for noisy states: $4^n$ entries, so $16 \cdot 4^n$ bytes. That is exactly the size of a state vector of $2n$ qubits.
+- **Stabilizer:** only for circuits of H, S and CNOT gates and measurements, started from all zeros. $n(2n+1)$ bits describe the state ([Aaronson and Gottesman, p. 3](https://arxiv.org/pdf/quant-ph/0406196v5#page=3)). Their faster method keeps about twice that ([p. 4](https://arxiv.org/pdf/quant-ph/0406196v5#page=4)). See [Gottesman-Knill](/learn/gottesman-knill/).
+- **Tensor network:** one method simulates a circuit of $T$ gates in at most $T^{O(1)} e^{O(w)}$ time, where $w$ is the treewidth, a measure of how far the circuit's wiring is from a tree ([Markov and Shi, p. 3](https://arxiv.org/pdf/quant-ph/0511069v7#page=3)).
+- **Matrix product state**, a chain of small tables: about $(2D^2 + D)\,n$ numbers for bond size $D$ ([Vidal, p. 2](https://arxiv.org/pdf/quant-ph/0301063v2#page=2)). $D$ can grow up to $2^{n/2}$ for a highly entangled state ([p. 4](https://arxiv.org/pdf/quant-ph/0301063v2#page=4)).
+- **Decision diagram:** stores repeated parts of the list once. It is small when the state repeats itself. In the worst case it has $2^n$ nodes and takes about twice the room of the plain list ([Zulehner and Wille, p. 9](https://arxiv.org/pdf/1707.00865v3#page=9)).
+
+**Not every circuit needs the whole list.** In 2017 a group computed every output amplitude of a 49-qubit random circuit of depth 27 with just over 4.5 terabytes, where the full list would have taken 8 petabytes ([Pednault and others, p. 2](https://arxiv.org/pdf/1710.05867v4#page=2)). They cut the circuit into tensor pieces and worked through them.
+
+**Run time grows too.** A gate can change every number on the list. On a supercomputer some gates first need the data sent between its chips: 16,384 GiB per such gate in one 40-qubit example ([De Raedt and others, p. 3](https://arxiv.org/pdf/2511.03359v3#page=3)).
+
+</Depth>
+
+<Lab title="One gate, how many numbers?" intro="Pick a register, a qubit and a gate. See how many amplitudes the simulator keeps and which ones work in pairs. Qubit 0 is the rightmost bit." model="Math calculation" notShown="Working memory, run time, real machines and any way of compressing the list.">
+  <Guess {...guess} />
+  <CalcLab id="simulators" lab={mathLab} />
+</Lab>

@@ -1,6 +1,6 @@
 # modality-compare: lesson build (#201)
 
-[Issue #201](https://github.com/alinademi/quantum-algos/issues/201). Writer evidence for a new lesson. Audited 2026-12-24 at commit fb0bb405b36f4a80b8d9dc9abbb0d2e33b668a7c. Line numbers refer to `src/content/stops/modality-compare.mdx` at that commit. Model `src/lib/sims/modality-compare.ts`, tests `modality-compare.test.ts`.
+[Issue #201](https://github.com/alinademi/quantum-algos/issues/201). Writer evidence for a new lesson. Audited 2026-12-24 at commit bcad763ce4c2c67936495d0d78617966448a122d. Line numbers refer to `src/content/stops/modality-compare.mdx` at that commit. Model `src/lib/sims/modality-compare.ts`, tests `modality-compare.test.ts`.
 
 **Scope:** side by side: gate speed, coherence, fidelity, links, temperature and how far each can grow. No ranking. **Needs:** superconducting, trapped-ions, neutral-atoms, photonic, spin-qubits (built, linked).
 

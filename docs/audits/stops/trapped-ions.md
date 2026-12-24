@@ -1,6 +1,6 @@
 # trapped-ions: lesson build (#140)
 
-[Issue #140](https://github.com/alinademi/quantum-algos/issues/140). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f51c24f9f93e28aa73c5b992f42eb19902ef77de. Line numbers refer to `src/content/stops/trapped-ions.mdx` at that commit. Sim `src/lib/sims/trapped-ions.ts`, tests `trapped-ions.test.ts`.
+[Issue #140](https://github.com/alinademi/quantum-algos/issues/140). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 86f3fa18403418da17d7098ceebf487e74bf2ea8. Line numbers refer to `src/content/stops/trapped-ions.mdx` at that commit. Sim `src/lib/sims/trapped-ions.ts`, tests `trapped-ions.test.ts`.
 
 **Scope:** charged atoms held by electric fields and driven by lasers; long coherence and all-to-all links. **Needs:** qubit (built).
 

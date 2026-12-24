@@ -1,6 +1,6 @@
 # superconducting: lesson build (#141)
 
-[Issue #141](https://github.com/alinademi/quantum-algos/issues/141). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3d00901a91cc69e03da6777d9790104651c3aa3e. Line numbers refer to `src/content/stops/superconducting.mdx` at that commit. Sim `src/lib/sims/superconducting.ts`, tests `superconducting.test.ts`.
+[Issue #141](https://github.com/alinademi/quantum-algos/issues/141). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3657c79ec8367993c31dece1b82def339183fcea. Line numbers refer to `src/content/stops/superconducting.mdx` at that commit. Sim `src/lib/sims/superconducting.ts`, tests `superconducting.test.ts`.
 
 **Scope:** qubits made from small chip circuits that act like artificial atoms near absolute zero. **Needs:** qubit (built).
 

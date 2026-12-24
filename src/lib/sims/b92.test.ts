@@ -89,7 +89,7 @@ test('Given |0⟩ and |+⟩, then she has every bit from 29.3% transmission (5.3
 
 test('Given a line that passes nothing, or an unknown spy, then it is refused', () => {
   for (const line of [0, -0.5, 1.5, Number.NaN]) assert.throws(() => attack(45, 'sure', line), RangeError);
-  assert.throws(() => attack(45, 'magic' as 'none', 0.5), RangeError);
+  assert.throws(() => attack(45, 'wizard' as 'none', 0.5), RangeError);
 });
 
 const rows = (values: Record<string, string>) => runMathLab(mathLab, { ...defaults(mathLab), ...values });

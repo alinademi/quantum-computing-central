@@ -1,0 +1,63 @@
+---
+description: "Key exchange checked by a Bell test, without trusting how the boxes work inside: what is still assumed, why lost clicks matter and what has been run."
+answer: "Alice and Bob check their boxes with a Bell test. A high enough score limits what anyone else can know about the results, however the boxes are built. Some things must still be trusted."
+myth:
+  claim: "With device-independent QKD nothing has to be trusted."
+  truth: "The insides of the boxes need no trust. It is still assumed that quantum theory holds, nothing leaks out of the users' rooms, their choices are private and random, and their computers are honest."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/di-qkd.ts';
+
+<Depth level="kid">
+
+Alice and Bob each get a box with a question button and an answer light. They do not know what is inside. Maybe the maker is a cheat.
+
+So they test the boxes. They ask random questions and later compare some answers. Boxes that only hold **answers written down in advance** can win this game just so often. A linked pair of quantum particles wins more often. If the score is high enough, the answers were not written down before, so the maker does not know them.
+
+There is a catch. A cheating box may **stay silent** when it does not like the question. If Alice and Bob skip those rounds, the cheat can look perfect.
+
+Where the picture breaks: they still need quiet rooms that nothing sneaks out of, and fair random questions.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** Ordinary [QKD](/learn/qkd/) assumes that the devices do what their description says, and [real devices have not](/learn/qkd-hacking/). Here the check is a [Bell test](/learn/bell-test/), as in [E91](/learn/e91/). The CHSH value $S$ is at most 2 for answers fixed in advance, and at most $2\sqrt2 \approx 2.828$ for quantum boxes. A value near the top also [pins down the pair inside](/learn/self-testing/).
+
+**What is still assumed** ([Nadlinger and others](https://arxiv.org/pdf/2109.14600v2#page=1)): quantum theory is right, nothing leaks out of the users' rooms, their choices are private and random, and their computers can be trusted. They also need a line whose messages cannot be forged, started from a short shared key.
+
+**Lost clicks.** Detectors miss. If a missed round is reported as an answer, $+1$, honesty is kept and the score falls. With 95% detectors and a perfect pair, $S = 2.558$, 4.75% of key bits are wrong and the key is 0.251 bits per kept key round. With 90%, $S = 2.311$ still passes the Bell test but the key is gone.
+
+**Why not just drop them?** Then boxes with fixed answers can cheat. The maker picks Alice's question in advance. Her box stays silent for any other question, so with three questions, each asked equally often, it answers one time in three. In the rounds that are counted, the maker can make the numbers look like those of an honest pair, and he knows every bit.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Rate.** [Pironio and others](https://arxiv.org/pdf/0903.4460v1#page=9) show for very long runs and [collective attacks](https://arxiv.org/pdf/0903.4460v1#page=1), where the boxes behave the same way every round:
+
+$$
+r \ge 1 - H(Q) - H\!\left(\frac{1 + \sqrt{(S/2)^2 - 1}}{2}\right),
+$$
+
+with $Q$ the error rate of the key rounds and $H$ the binary entropy. It is used here, not proved. For a pair with white noise this formula gives no key above [an error of about 7.1%](https://arxiv.org/pdf/0903.4460v1#page=10), against 11% for BB84 with trusted devices. With lost clicks reported as $+1$, $S = 2\sqrt2\,\eta^2 + 2(1-\eta)^2$ passes 2 above 82.8% efficiency, but this formula gives key only above about 92.3%. Other methods reach lower.
+
+**The strongest skipping box.** Pick Alice's question $x_0$ and answer $a$ in advance. She answers $a$ if asked $x_0$, else stays silent. Bob answers $a$, except $-a$ when $x_0$ is her second test question and he is asked his second. In the counted rounds the answers agree for every pair of questions but that one, so $S = 4$, more than quantum physics allows. Coin tosses bring it down to whatever an honest pair would show.
+
+**Used boxes.** [Barrett, Colbeck and Kent](https://arxiv.org/pdf/1201.4407v6#page=1): a box with memory can leak an earlier key through what it says in a later run. Proofs for one run do not cover reuse.
+
+**Run in laboratories, published 2022.**
+
+- [Nadlinger and others](https://arxiv.org/pdf/2109.14600v2#page=2): two ions about 2 m apart made [95,628 net key bits from 1.5 million pairs in about eight hours](https://arxiv.org/pdf/2109.14600v2#page=1), with finite data and general attacks; the two sides were [not space-like separated](https://arxiv.org/pdf/2109.14600v2#page=5).
+- [Zhang and others](https://arxiv.org/pdf/2110.00575v1#page=1): two atoms 400 m apart reached [S = 2.578 ± 0.075 with 7.8 ± 0.9% errors](https://arxiv.org/pdf/2110.00575v1#page=5), enough for a positive long-run estimate; no finite key was made.
+- [Liu and others](https://arxiv.org/pdf/2110.01480v1#page=1): photons with 87.49% detection, correlations good enough for a positive long-run rate against collective attacks; the settings were [alternated, not chosen at random](https://arxiv.org/pdf/2110.01480v1#page=3), and the key rate they give is a calculated long-run figure, not key that was handed out.
+
+</Depth>
+
+<Lab title="Can a silent box pass the test?" intro="Choose what is inside the boxes and what happens to a round with no click." model="Exact simulation" notShown="Finite runs, error correction, attacks that change from round to round, memory in the boxes, leaks and any real experiment. The formula is for very long runs against collective attacks.">
+<Guess {...guess} />
+<CalcLab id="di-qkd" lab={mathLab} />
+</Lab>

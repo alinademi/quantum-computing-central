@@ -60,7 +60,8 @@ test('Given the lab, then it stops above the tolerated error and refuses bad inp
   assert.equal(rows({ n: '1000', k: '1000' })[5], 'none');
   for (const n of ['1000', '10000000']) for (const k of ['1000', '10000000']) for (const tolerated of ['0', '15'])
     assert.ok(rows({ n, k, tolerated, seen: '0' }).every((v) => !/NaN|Infinity|undefined/.test(v)));
-  for (const bad of [{ tolerated: '16' }, { seen: '-1' }, { tolerated: 'x' }, { seen: '' }]) assert.throws(() => rows(bad), InputError);
+  const bad: [string, string][] = [['tolerated', '16'], ['seen', '-1'], ['tolerated', 'x'], ['seen', '']];
+  for (const [key, value] of bad) assert.throws(() => rows({ [key]: value }), InputError);
 });
 
 test('Given the guess, then about a thousand is the computed answer', () => {

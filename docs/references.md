@@ -26,6 +26,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
 | gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
+| ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
+| ibm-estimator-options | IBM Quantum | 2026 | Specify Estimator options | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options | Read 24 December 2026 |
+| ibm-mitigation-overview | IBM Quantum | 2026 | Overview of noise management techniques | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques | Read 24 December 2026 |
+| ibm-pec-options | IBM Quantum | 2026 | qiskit_ibm_runtime.options_models.PecOptions | IBM Quantum documentation | Docs | Graduate | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-pec-options | Read 24 December 2026 |
+| ibm-runtime-releases | IBM Quantum | 2026 | IBM Quantum Compute client release notes | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/release-notes | Read 24 December 2026 |
+| ibm-zne-options | IBM Quantum | 2026 | qiskit_ibm_runtime.options_models.ZneOptions | IBM Quantum documentation | Docs | Graduate | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-zne-options | Read 24 December 2026 |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
@@ -34,6 +41,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
+| mitiq-docs | Mitiq developers | 2026 | Mitiq documentation | Mitiq (Read the Docs) | Docs | University | - | - | https://mitiq.readthedocs.io/en/stable/ | Read 24 December 2026 |
+| qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
 | ransford-2025-helios | Ransford et al. | 2025 | Helios: A 98-qubit trapped-ion quantum computer | arXiv | Preprint | Research | - | arXiv:2511.05465 | https://arxiv.org/abs/2511.05465v1 | v1, 7 November 2025 |
 | anwar-2004-parahydrogen | Anwar et al. | 2004 | Preparing high purity initial states for nuclear magnetic resonance quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.93.040501 | arXiv:quant-ph/0312014 | - | - |
 | braunstein-1999-separability | Braunstein et al. | 1999 | Separability of very noisy mixed states and implications for NMR quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.1054 | arXiv:quant-ph/9811018 | - | - |
@@ -2558,7 +2567,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | run-on-hardware | qiskit-docs | View backend details | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information |
 | run-on-hardware | ibm-course-utilityscale | Hardware: 3. Qubit properties | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties |
 | mitigation-tools | larose-2022-mitiq | Full paper: Mitiq | https://quantum-journal.org/papers/q-2022-08-11-774/pdf/ |
-| mitigation-tools | qiskit-docs | Overview of noise management techniques | https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques |
+| mitigation-tools | mitiq-docs | User guide | https://mitiq.readthedocs.io/en/stable/guide/guide.html |
+| mitigation-tools | ibm-estimator-noise | Noise management with the Estimator, resilience levels | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management#resilience-level |
 | qec-tools | gidney-2021-stim | Full paper: Stim | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/ |
 | qec-tools | higgott-2022-pymatching | Full paper: PyMatching | https://arxiv.org/abs/2105.13082 |
 | resource-estimators | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |

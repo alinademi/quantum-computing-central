@@ -1,0 +1,93 @@
+---
+description: "Grow a shared key from entangled pairs: matching settings give key bits, and a Bell test on other settings watches for a spy."
+answer: "E91 lets two people grow a shared secret key from entangled pairs. Each picks one of three measurement directions at random. When the directions match, the results give key bits. Some of the other pairs are used for a Bell test: a spy who disturbs the pairs pulls its value down. As in BB84, the ordinary line between them must be authenticated."
+myth:
+  claim: "If the Bell test value is above 2, nobody is listening."
+  truth: "Not so. In the lesson's attack, a spy on half of all pairs still leaves it at 2.12. What the value gives is a limit: the higher it is, the less a spy can know. Later proofs turn that into a key length, under their own conditions."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/e91.ts';
+
+<Depth level="kid">
+
+Alice and Bob want a shared secret: a row of 0s and 1s. A source makes linked pairs of particles and sends one of each pair to Alice and one to Bob.
+
+Each turns a dial to one of three settings, picked at random, and reads a 0 or a 1. Afterwards they tell each other, over an ordinary line, which settings they used.
+
+- **Same direction:** with clean pairs the two results are always opposite. Bob flips his, and now both have the same bit. These bits are the secret key.
+- **Certain different directions:** they read their results out loud and work out one score from them.
+
+With clean pairs the score is about 2.83. A spy who reads one particle of every pair on the way brings it down to about 1.41. So a low score tells them that something is wrong.
+
+The picture breaks in two places. The particles do not carry answers written in advance, like the two halves of a torn note: see [Bell tests](/learn/bell-test/). And a score above 2 does not mean there is no spy. A spy who reads only some pairs lowers it only part of the way.
+
+</Depth>
+
+<Depth level="student">
+
+**The pairs.** The source sends the singlet $(|01\rangle - |10\rangle)/\sqrt2$, one qubit to each. Measured along the same direction, the two always give opposite results ([Bell states](/learn/bell-states/)).
+
+**The settings.** Alice picks 0°, 45° or 90°. Bob picks 45°, 90° or 135°. Each picks at random ([Pirandola and others, §III.D.1, p. 14](https://arxiv.org/pdf/1906.01645v1#page=14)). Of the nine pairs of settings:
+
+- **Key, 2 of 9:** the same angle, 45° with 45° or 90° with 90°.
+- **Test, 4 of 9:** Alice at 0° or 90° with Bob at 45° or 135°.
+- **Not used, 3 of 9.**
+
+**The test.** For one pair of settings, let each result be +1 or −1 and let E be the average of their product. Four of these give one number:
+
+$$S = E(0,45) - E(0,135) + E(90,45) + E(90,135).$$
+
+Clean pairs give $S = -2\sqrt2 \approx -2.828$. Its size is what matters. Answers fixed in advance could give at most 2 ([Bell tests](/learn/bell-test/)), and no quantum pair can give more than 2.83 ([Tsirelson's bound](/learn/tsirelson/)).
+
+**Worked example.** With clean pairs, $E(0,45) = -0.707$, $E(0,135) = +0.707$, $E(90,45) = -0.707$ and $E(90,135) = -0.707$, so
+
+$$S = -0.707 - 0.707 - 0.707 - 0.707 = -2.828.$$
+
+Now a spy measures Bob's particle along 0° on every pair and sends the result on. The last two terms become 0, and $S = -0.707 - 0.707 + 0 + 0 = -1.414$.
+
+**What the number buys.** At the full 2.83 a spy can know nothing about the key ([Pirandola and others, p. 14](https://arxiv.org/pdf/1906.01645v1#page=14)). Below that she may know something. With some errors, Alice and Bob can still correct them and shorten the key to remove what a spy may know ([Gisin and others, §II.D.3, p. 9](https://arxiv.org/pdf/quant-ph/0101098v2#page=9)).
+
+**The ordinary line** must be authenticated, so that a spy cannot pose as Alice or Bob, just as in [BB84](/learn/bb84/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Convention.** Angles are spin directions in the X-Z plane, measured from Z: $A(\theta) = \cos\theta\, Z + \sin\theta\, X$. For polarized photons, a polarizer turns through half of these angles. The singlet gives
+
+$$E(a, b) = -\cos(a - b),$$
+
+so each of the four terms of S is $-1/\sqrt2$ after its sign, and $S = -2\sqrt2$.
+
+**Noise, in our model.** Let the source send $v\,|\Psi^-\rangle\langle\Psi^-| + (1 - v)\,I/4$. Then $E = -v\cos(a - b)$, so $|S| = 2\sqrt2\, v$ and a share $(1 - v)/2$ of key bits differ. So $|S| > 2$ needs that share below $(1 - 1/\sqrt2)/2 \approx 14.6\%$. That is where S falls to 2. It is not a limit on making a key.
+
+**One attack.** The spy measures Bob's particle along a direction θ in the same plane and sends the result on. For that pair $E = -\cos(a - \theta)\cos(b - \theta)$, and putting this into S gives $-\sqrt2(\cos^2\theta + \sin^2\theta) = -\sqrt2$ for every θ. If she does this to a share f of pairs, with clean pairs otherwise,
+
+$$|S| = \sqrt2\,(2 - f),$$
+
+which stays above 2 while $f < 2 - \sqrt2 \approx 58.6\%$. On a spied key pair the bits differ with chance $\sin^2(a - \theta)/2$, where a is the key angle. With every pair spied:
+
+- **θ = 0°:** 37.5% of key bits differ, and she guesses a key bit with 67.7%.
+- **θ = 45°:** 12.5% differ, and she guesses with 92.7%.
+- **θ = 67.5°:** 7.3% differ, and she guesses with 96.2%.
+
+The test drops by the same amount in all three cases; the error rate does not. This is one attack, not the strongest: a spy may keep a quantum system of her own and learn more for the same errors ([Gisin and others, §VI.E, p. 37](https://arxiv.org/pdf/quant-ph/0101098v2#page=37)).
+
+**The 1991 idea and the later proofs.** Ekert's proposal carried the intuition that a Bell violation can guard a key ([Pironio and others, §1.4, p. 5](https://arxiv.org/pdf/0903.4460v1#page=5)). Proofs that do not trust what the devices do came later.
+
+- [Pironio and others](https://arxiv.org/pdf/0903.4460v1#page=8) (first reported in 2007 by [Acín and others](https://arxiv.org/pdf/quant-ph/0702152v2#page=4)) proved a changed protocol secure: Alice has three settings, Bob two, and one pair of them gives the key. It assumes quantum theory, labs that leak nothing, trusted random settings, error correction with messages one way, very many pairs, and **collective attacks**: the spy treats every pair the same way and the devices have no memory. The key rate is at least $1 - h(Q) - h\big(\tfrac{1 + \sqrt{(S/2)^2 - 1}}{2}\big)$, with Q the error rate and h the binary entropy. For noise of the kind above, in that proof, this is positive for Q below about 7.1% ([p. 10](https://arxiv.org/pdf/0903.4460v1#page=10)).
+- [Vazirani and Vidick](https://arxiv.org/pdf/1210.1810v2#page=1) later proved security for their own protocol against general attacks, assuming quantum theory and isolated labs.
+
+**What E91 as described here trusts.** It trusts the devices to measure what they say, and it keeps only pairs where both sides saw a click, which assumes the lost ones are no different. An untrusted box can abuse that. [Gerhardt and others](https://arxiv.org/pdf/1106.3224v3#page=2) blinded Bob's detectors with bright light and read a CHSH value of 2.381, while Bob received only the spy's ordinary light.
+
+The related BBM92 protocol uses the same pairs but checks errors instead of running a Bell test ([Pirandola and others, §III.D.2, p. 14](https://arxiv.org/pdf/1906.01645v1#page=14)).
+
+</Depth>
+
+<Lab title="Test the pairs" intro="Set the source quality, how many pairs the spy measures and along which direction. See the Bell test value, the key errors and what the spy can guess." model="Math calculation" notShown="Finite runs and chance error, lost photons, tampered detectors, stronger attacks, or error correction. It is exact arithmetic on one model of noise and one attack, not a security proof.">
+  <Guess {...guess} />
+  <CalcLab id="e91" lab={mathLab} />
+</Lab>

@@ -1,0 +1,72 @@
+---
+description: "Measure how often a qubit readout gets 0 and 1 wrong, then undo it in the averages. See what the correction costs and where it fails."
+answer: "Readout error mitigation first measures how often a prepared 0 is read as 1 and a prepared 1 as 0. It then uses these rates to correct averages over many shots. With exact rates the corrected value is right on average, but it spreads more, it can fall outside 0 to 1, and no single result is repaired."
+myth:
+  claim: "After the correction every number is a valid probability."
+  truth: "With a finite number of shots, the corrected value can be below 0 or above 1. With 2% and 5% misread rates, 100 shots and a true chance of 0, about 40% of runs give a negative value."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/readout-mitigation.ts';
+
+<Depth level="kid">
+
+A friend sorts red and blue marbles in dim light and sometimes names the wrong color. So you first test the friend with marbles whose color you know, and count the mistakes each way. Later, from what the friend says about a whole bag, you can work out how many red marbles it probably had.
+
+You cannot work out which marbles were named wrong. Only the total gets better.
+
+Where the picture breaks: the answer is still partly luck. With bad luck the sum can even say the bag had fewer than zero red marbles.
+
+</Depth>
+
+<Depth level="student">
+
+The [readout](/learn/readout/) of a qubit is not perfect: a 0 is sometimes reported as 1, and a 1 as 0. First **calibrate**. Prepare 0 many times and count how often it is read as 1. Prepare 1 and count how often it is read as 0.
+
+Worked example, with made-up rates. A 0 is read as 1 in 10% of shots, a 1 as 0 in 20%. Suppose 30 of 100 shots are truly 1. On average 80% of those 30 are read as 1 (that is 24), and 10% of the other 70 (that is 7), so you see 31. To undo it, take away the 10 you would see even with no true 1, then divide by the share that separates a 1 from a 0, which is 100% − 10% − 20% = 70%: (31 − 10)/70 = 30%.
+
+The same rule applied to a run with only 8 ones gives (8 − 10)/70, which is negative. In counts that is about −2.9 ones and 102.9 zeros. They still add to 100.
+
+This is a form of [error mitigation](/learn/error-mitigation/): it improves an average, not a single shot. The price is spread. Dividing by 0.7 makes the run-to-run wobble about 1.43 times wider.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** Let $A_{yx}$ be the chance of reading $y$ when the true outcome is $x$. Each column adds to 1, and $\vec p_{\rm read}=A\,\vec p_{\rm true}$. This holds when the measurement operators are diagonal in the 0/1 basis ([Bravyi and others, Section II](https://arxiv.org/pdf/2006.14044v2#page=2); [Cai and others, Section III.C](https://arxiv.org/pdf/2210.00921v3#page=9)). The correction applies $A^{-1}$ to the measured frequencies.
+
+**What is assumed.** $A$ can be inverted, is known, does not depend on the circuit, and stays the same from calibration to run. It covers readout only: gate errors stay inside $\vec p_{\rm true}$. In practice $A$ is measured with a finite number of shots, so it has its own error, which more shots of the circuit do not remove. An error in preparing a calibration state is counted as a readout error.
+
+**One qubit.** Write $\epsilon=P(1|0)$ and $\eta=P(0|1)$ with $\epsilon+\eta<1$, $p$ for the true chance of 1 and $\hat f$ for the fraction of 1s in $N$ independent shots. Then $\hat f$ averages $q=\epsilon+(1-\epsilon-\eta)p$, and
+
+$$
+\begin{gathered}
+\hat p=\frac{\hat f-\epsilon}{1-\epsilon-\eta},\qquad \mathbb E\,\hat p=p,\\
+{\rm Var}\,\hat p=\frac{q(1-q)}{N(1-\epsilon-\eta)^2}.
+\end{gathered}
+$$
+
+The spread of $\hat p$ is that of $\hat f$ divided by $1-\epsilon-\eta$, for every $p$ and $N$. With $\epsilon=\eta$, the readout multiplies the average of Z by $1-2\epsilon$. That is the factor 0.96 for a 2% flip in the [zero-noise extrapolation](/learn/zne/) lab, which stretching the gate noise cannot remove.
+
+**Outside 0 to 1.** $A^{-1}$ applied to frequencies gives numbers that add to 1 but can be negative, called quasi-probabilities ([Nation and others, Section I](https://arxiv.org/pdf/2108.12518v1#page=1)). Averages taken from them are still unbiased under the model ([Bravyi and others, Lemma 1](https://arxiv.org/pdf/2006.14044v2#page=3)). Forcing them back into a valid distribution can add a bias. For one qubit, moving a negative value up to 0 puts the average above 0 when the truth is 0.
+
+**Shots: a bound.** Take an observable that is diagonal in the 0/1 basis with values from −1 to 1, and $A$ known exactly. Then $M=4\,\Gamma^2/\delta^2$ shots are enough for the corrected average to be within $\delta$ with chance at least 2/3, where $\Gamma=\max_y\sum_x|(A^{-1})_{xy}|$ ([Bravyi and others, Eqs. 3 and 4](https://arxiv.org/pdf/2006.14044v2#page=3)). With perfect readout $\Gamma=1$. This is an upper bound, not the number you must use. If $n$ qubits misread independently, with $\epsilon_j,\eta_j\le 1/2$,
+
+$$
+\Gamma=\prod_{j=1}^{n}\frac{1+|\epsilon_j-\eta_j|}{1-\epsilon_j-\eta_j}
+$$
+
+([Section III](https://arxiv.org/pdf/2006.14044v2#page=3)). With rates that do not shrink as $n$ grows, the bound grows exponentially.
+
+**Many qubits.** $A$ is $2^n\times 2^n$, and measuring all of it means preparing all $2^n$ basis states. If qubits misread independently, $A$ is a tensor product set by $2n$ rates. A model with correlated errors uses $2n^2$ rates ([Section IV](https://arxiv.org/pdf/2006.14044v2#page=3)). The M3 method never builds the full table: it solves only among the bit strings that were seen, which is an approximation ([Nation and others, Section II](https://arxiv.org/pdf/2108.12518v1#page=2)).
+
+**Averages, not single shots.** Each shot can be given a weight, $-\epsilon/(1-\epsilon-\eta)$ for a 0 and $(1-\epsilon)/(1-\epsilon-\eta)$ for a 1, and the mean weight is $\hat p$. No shot gets a corrected bit. So this does not help where one result steers what happens next, as in teleportation or error correction ([Bravyi and others, Section I](https://arxiv.org/pdf/2006.14044v2#page=1)).
+
+</Depth>
+
+<Lab title="Undo the misreads" intro="Choose the true chance of 1, the misread rates and the number of shots. Compare the raw and corrected values over all possible runs." model={["Ideal probabilities", "Math calculation"]} notShown="Not a device, and no drawn shots. One qubit with fixed rates known exactly. No calibration noise, preparation errors, gate errors or errors shared between qubits.">
+  <Guess {...guess} />
+  <CalcLab id="readout-mitigation" lab={mathLab} />
+</Lab>

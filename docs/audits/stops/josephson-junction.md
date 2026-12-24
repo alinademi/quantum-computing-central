@@ -1,6 +1,6 @@
 # josephson-junction: lesson build (#195)
 
-[Issue #195](https://github.com/alinademi/quantum-algos/issues/195). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f64efdb4af756b5e3ee7a01fc846ad8e3511f2ce. Line numbers refer to `src/content/stops/josephson-junction.mdx` at that commit. Sim `src/lib/sims/josephson-junction.ts`, tests `josephson-junction.test.ts`.
+[Issue #195](https://github.com/alinademi/quantum-algos/issues/195). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1ffa2e295437009059344d426860e3323897fa01. Line numbers refer to `src/content/stops/josephson-junction.mdx` at that commit. Sim `src/lib/sims/josephson-junction.ts`, tests `josephson-junction.test.ts`.
 
 **Scope:** the lossless nonlinear part that makes circuit energy levels uneven; basis of the 2025 Nobel Prize. **Needs:** superconducting (built).
 
@@ -10,16 +10,16 @@
 |---|---|---|---|---|---|
 | jj-01 | Two superconductors with a thin barrier; ideal I = I0 sin delta, d(delta)/dt = 2 e V / hbar (3, 30) | Relations | PROVEN in the stated model; SOURCE-VERIFIED | proof 1; Martinis p. 4, eq. 2.1 | a model, said on the page |
 | jj-02 | Zero voltage carries any steady current up to I0; above I0 no steady current without voltage in the model (5, 6, 42) | Consequence | PROVEN | proof 1: at V = 0 delta is constant and I = I0 sin delta | no other current path assumed |
-| jj-03 | L_J = hbar / (2 e I0 cos delta) = L_J0 / sqrt(1 - (I/I0)^2) (32, 54-58) | Formula | PROVEN; SOURCE-VERIFIED | proof 2; Martinis p. 5, eq. 2.3a | branch cos delta > 0 |
+| jj-03 | L_J = hbar / (2 e I0 cos delta) = L_J0 / sqrt(1 - (I/I0)^2) (32, 60-66) | Formula | PROVEN; SOURCE-VERIFIED | proof 2; Martinis p. 5, eq. 2.3a | branch cos delta > 0 |
 | jj-04 | 30 nA: about 11 nH; 90%: about 25 nH (34) | Calculation | PROVEN | tests from exact h and e | made-up junction |
-| jj-05 | Stored energy -E_J cos delta; all energy returned in the ideal junction (36, 54) | Formula | PROVEN | proof 2; test integrates the power | ideal only |
-| jj-06 | A coil gives equal quantum gaps; a junction does not (38, 64) | Theorem | PROVEN | proof 3 | first order for the junction |
-| jj-07 | E(m+1) - E(m) about sqrt(8 E_J E_C) - (m+1) E_C (60-62) | Approximation | PROVEN to first order | proof 3 | E_J >> E_C, low m |
+| jj-05 | Stored energy -E_J cos delta; all energy returned in the ideal junction (36, 60) | Formula | PROVEN | proof 2; test integrates the power | ideal only |
+| jj-06 | A coil gives equal quantum gaps; a junction does not (38, 74) | Theorem | PROVEN | proof 3 | first order for the junction |
+| jj-07 | E(m+1) - E(m) about sqrt(8 E_J E_C) - (m+1) E_C (68-72) | Approximation | PROVEN to first order | proof 3 | E_J >> E_C, low m |
 | jj-08 | Mid-1980s experiments on a circuit with a junction: tunneling and separate levels; 2025 Nobel Prize to Clarke, Devoret, Martinis (22, 40) | History | SOURCE-VERIFIED | Schirber pp. 1, 2 | the Nobel site is blocked, see the registry's access limits |
-| jj-09 | Willsch: second harmonic of a few percent, about -2.4% for the most uniform barrier, also with wire inductance (68) | Experiment | SOURCE-VERIFIED | Willsch p. 6 | their fit, their devices |
-| jj-10 | Kim: in their devices the second harmonic is almost all wire inductance (69) | Experiment | SOURCE-VERIFIED | Kim p. 1 | arXiv version read, not the journal one |
+| jj-09 | Willsch: second harmonic of a few percent, about -2.4% for the most uniform barrier, also with wire inductance (78) | Experiment | SOURCE-VERIFIED | Willsch p. 6 | their fit, their devices |
+| jj-10 | Kim: in their devices the second harmonic is almost all wire inductance (79) | Experiment | SOURCE-VERIFIED | Kim p. 1 | arXiv version read, not the journal one |
 | jj-11 | Kid picture and its break (16-24) | Picture | PROVEN | plain form of jj-01, jj-03, jj-06, jj-08 | the swing is the pendulum's cosine energy |
-| jj-12 | Lab rows, Guess, badge, not-shown list (73-76) | Model output | PROVEN | josephson-junction.test.ts | bias of 100% and above is refused |
+| jj-12 | Lab rows, Guess, badge, not-shown list (83-86) | Model output | PROVEN | josephson-junction.test.ts | bias of 100% and above is refused |
 
 ## Proofs
 

@@ -66,6 +66,8 @@ test('Given the lab settings, then the rows follow and bad input is refused', ()
   assert.equal(rows({ km: '100' })[5], 'none promised');
   assert.notEqual(rows({ km: '100', source: 'decoy' })[5], 'none promised');
   assert.equal(rows({ source: 'single' })[1], 'one photon in every pulse');
+  assert.ok(rows({ km: '100' })[1].endsWith('(no strength tried gives a key)'));
+  assert.ok(!rows({})[1].includes('no strength'));
   assert.equal(rows({ mu: '0.5', km: '200' })[5], 'none promised');
   for (const source of ['plain', 'decoy', 'single']) for (const mu of ['best', '0.5', '0.1', '0.01', '0.001'])
     for (const km of ['0', '37.5', '200']) assert.ok(rows({ source, mu, km }).every((v) => !/NaN|Infinity|undefined/.test(v)));

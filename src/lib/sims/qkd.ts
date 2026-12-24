@@ -83,7 +83,7 @@ export const mathLab: MathLab = {
     const far = longest(kind, list);
     return [
       { label: 'Fiber loss', value: Number((OLD.lossPerKm * length).toPrecision(3)) + ' dB' },
-      { label: 'Pulse strength used', value: kind === 'single' ? 'one photon in every pulse' : Number(shown.mu.toPrecision(3)) + ' photons on average' },
+      { label: 'Pulse strength used', value: kind === 'single' ? 'one photon in every pulse' : Number(shown.mu.toPrecision(3)) + ' photons on average' + (mu === 'best' && out.key === 0 ? ' (no strength tried gives a key)' : '') },
       { label: 'Chance of a click, per pulse sent', value: tiny(shown.clicks) },
       { label: 'Clicks with a wrong bit', value: percent(shown.error) },
       { label: 'Share of clicks the spy may know everything about', value: percent(shown.open) },

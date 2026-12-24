@@ -1,0 +1,80 @@
+---
+description: "China's Jiuzhang light experiments and Zuchongzhi chips: what each sampled, what classical computers were estimated to need, and the replies."
+answer: "The University of Science and Technology of China built two different sampling machines: Jiuzhang, which uses light, and Zuchongzhi, which uses superconducting qubits. Their teams estimated that classical supercomputers would need far longer than the machines did. Those times were calculated, not run, and later methods reduced several of them, so each figure holds only for its method, machine and date."
+myth:
+  claim: "If a paper says a supercomputer needs 8 years, then classical computers need 8 years."
+  truth: "It was a team's 2021 estimate for one method on one supercomputer. For the chip circuit behind \"8 years\", the same university's 2025 table estimates 5.3 seconds on a newer supercomputer for a million samples; the 2021 run took about 19 million. Neither time was run."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/ustc-advantage.ts';
+
+<Depth level="kid">
+
+A university in China built two quite different machines. **Jiuzhang** uses light. It was first reported in 2020. **Zuchongzhi** is a chip with tiny cold circuits. A version reported in 2025 has 105 of them, called qubits, and used 83 for this test.
+
+Each machine does a job a bit like drawing numbers from a very strange lottery. The teams worked out how long an ordinary supercomputer would need for the same job, and got very long times. Nobody ran those long computer jobs. Later, people found shorter ways for several of them.
+
+The light machine loses some of its light on the way. Think of a leaky hose: pumping harder sends more water through, but the leak stays. In the light machine, much of the extra that gets through behaves like ordinary light. The picture breaks here: water has no special quantum part, and light does.
+
+</Depth>
+
+<Depth level="student">
+
+**Two machines, two jobs.** They are never one number.
+
+**Jiuzhang (light).** It sends **squeezed light**, light whose noise is pushed below ordinary light's in one direction, through many paths and counts where detectors click. This is [Gaussian boson sampling](/learn/gbs/). In 2020 it used 50 squeezed inputs and 100 outputs, with up to 76 clicks. Its team estimated that the Sunway TaihuLight supercomputer would need 2.5 billion years, with their classical method, to make as many samples as the device made in 200 seconds. That was not run. In May 2026 the same university published Jiuzhang 4.0; its preprint reports up to 3,050 photons.
+
+**Zuchongzhi (chips).** It runs [random circuits](/learn/rcs/). In 2021 its team estimated at least 8 years with a [tensor-network](/learn/classical-simulation/) method on the Summit supercomputer, for a task the chip did in about 1.2 hours. In 2025 a 105-qubit version used 83 qubits, and its team estimated 5.9 billion years with such a method on the Frontier supercomputer. Neither time was run.
+
+**Loss.** Light gets lost on the way. Here is one mode, one path for light, with half the light lost. However hard the source is driven, the arriving light holds at most 0.125 squeezed photons; the rest is ordinary noise. This does not show that a real machine, with many modes, is easy to copy.
+
+**Limit.** Every time estimate here belongs to one method, one machine and one date.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Jiuzhang, by date.** Times are the authors' estimates; none was run.
+
+- December 2020: 50 squeezed inputs, 100 modes, [up to 76 clicks](https://arxiv.org/pdf/2012.01625v1#page=1); [2.5 billion years on TaihuLight](https://arxiv.org/pdf/2012.01625v1#page=9) with their Torontonian-based sampling method. The samples were checked against other explanations, not against the exact distribution.
+- June 2021: 144 modes, up to 113 clicks, [a rate $10^{24}$ times brute-force simulation](https://arxiv.org/pdf/2106.15534v2#page=1).
+- April 2023: up to 255 clicks, [about 600 years per sample on Frontier](https://arxiv.org/pdf/2304.12240v3#page=1) with exact methods.
+- May 2026, Jiuzhang 4.0: 1,024 inputs, 8,176 modes, up to 3,050 photons. Its [preprint](https://arxiv.org/pdf/2508.09092v3#page=1) reports a 51% overall efficiency, and estimates more than $10^{42}$ years on the El Capitan supercomputer just to build the tensor network for one classical method. These figures are from the preprint.
+
+**Classical attacks on light with loss.**
+
+- A [theorem](https://arxiv.org/pdf/1905.12075v2#page=1) (Qi and coauthors, 2019): under its model, if an inequality in squeezing, transmission and detector quality holds, the output can be sampled approximately in polynomial time.
+- [Villalonga and coauthors](https://arxiv.org/pdf/2109.11525v2#page=6), 2021: a fast sampler closer to the ideal distribution than the first two Jiuzhang experiments, judged on groups of 1 to 14 modes. This is a benchmark, not a proof about the full output.
+- [Martínez-Cifuentes and coauthors](https://arxiv.org/pdf/2207.10058v6#page=1), 2022: a classical model is not ruled out for Jiuzhang 1.0; for Jiuzhang 2.0 their tests mostly favour the experiment.
+- [Oh and coauthors](https://arxiv.org/pdf/2306.03709v2#page=2), 2023: a tensor-network method that uses the loss. On the score and correlation tests they chose, [Jiuzhang 2.0 and 3.0 showed no clear advantage](https://arxiv.org/pdf/2306.03709v2#page=9) over it. Again a benchmark, not a proof.
+- A search on 24 December 2026 found no classical simulation of the large Jiuzhang 4.0 settings. A [2025 method](https://arxiv.org/pdf/2512.10643v2#page=10) handles its smallest one.
+
+**Zuchongzhi, by date.** Times are estimates for a tensor-network method; none was run.
+
+- June 2021: 56 qubits, 20 cycles, about 19 million strings in 1.2 hours, [score $(6.62\pm0.72)\times10^{-4}$](https://arxiv.org/pdf/2106.14734v1#page=4). Its team estimated [8.2 years on Summit](https://arxiv.org/pdf/2106.14734v1#page=5).
+- September 2021: 60 qubits, 24 cycles, 70 million strings in 4.2 hours; its team estimated [48,000 years on Summit](https://arxiv.org/pdf/2109.03494v2#page=5).
+- December 2021: another group [estimated about 4 days](https://arxiv.org/pdf/2112.15083v1#page=1) on a 4,480-GPU cluster for a million samples of the 56-qubit circuit.
+- 2025: a 105-qubit chip, 83 used, 32 cycles, a million samples in a few hundred seconds. Its team estimated [$5.9\times10^{9}$ years on Frontier](https://physics.aps.org/featured-article-pdf/10.1103/PhysRevLett.134.090601#page=2) with its 9.2 PB of memory, or $5.2\times10^{7}$ years if all its storage counted too.
+- Their 2025 table also gives, for a million noisy samples on Frontier, [5.3 seconds for the 56-qubit circuit and 384 seconds for the 60-qubit one](https://physics.aps.org/featured-article-pdf/10.1103/PhysRevLett.134.090601#page=2). These are estimates, not runs.
+
+The scores of the largest chip circuits are estimated from cut-down circuits, as in [cross-entropy benchmarking](/learn/xeb/) of large chips.
+
+**Loss in one mode.** With vacuum variance 1, squeezing $r$ and transmission $t$, the two quadrature variances are $te^{-2r}+1-t$ and $te^{2r}+1-t$. This state is a pure squeezed state plus classical noise. The least squeezed such pure state has $e^{-2s}=te^{-2r}+1-t$, so as $r$ grows, $\sinh^2 s$ rises only to
+
+$$
+\frac{t^2}{4(1-t)} .
+$$
+
+Oh and coauthors use the same split for many modes, where fewer squeezed photons make their method cheaper. The one-mode cap does not show that a real machine is easy to simulate.
+
+**Use.** The chip papers present sampling as a test of the chip. With Jiuzhang samples, its team [reported a gain over classical random search](https://arxiv.org/pdf/2302.00936v2#page=1) on graph problems. A separate [simulation study](https://arxiv.org/pdf/2302.00536v2#page=1) found the gain from Gaussian boson sampling on such problems "not significant in general"; it did not rerun their data.
+
+</Depth>
+
+<Lab title="What loss leaves" intro="Choose how hard one squeezed-light source is driven and how much of its light arrives. See how many photons arrive and how many still count as squeezed." model="Math calculation" notShown="One mode and loss only. No detectors, no network of many modes, no cost of any simulation and no data from a real machine. A small number here does not show that a machine is easy to simulate.">
+  <Guess {...guess} />
+  <CalcLab id="ustc-advantage" lab={mathLab} />
+</Lab>

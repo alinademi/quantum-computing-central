@@ -1,0 +1,66 @@
+---
+description: "Why the decoder of a quantum computer must keep up with its checks, how a backlog grows, and three reported speeds with their settings."
+answer: "A decoder turns check results into fixes. If it finishes rounds of checks more slowly than they arrive, a backlog grows. If gates must wait for one decoder that works in order, each wait can be longer than the one before."
+myth:
+  claim: "A decoder must answer within one round."
+  truth: "It must finish rounds as fast as they arrive, on average. An answer may come later: in Google's 2024 live run, rounds came every 1.1 µs and the average delay was 63 µs. Gates that wait still pay that delay."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/real-time-decoding.ts';
+
+<Depth level="kid">
+
+Think of one person washing plates while more plates keep arriving. If the plates come faster than they are washed, the pile grows. Now say the cook must stop until every plate used so far is clean. More plates arrive during the wait, so the next wait is even longer.
+
+A quantum computer checks itself for errors over and over. On one common kind of chip the checks come about a million times each second. An ordinary electronic computer, called a decoder, must read them and work out the fixes just as fast.
+
+Where the picture breaks: a decoder can sometimes share the work between several helpers, and not every step of the program has to wait.
+
+</Depth>
+
+<Depth level="student">
+
+**Rounds.** An error correcting code measures its checks again and again. One pass is a round. A [decoder](/learn/decoders/) turns the results into a correction. On superconducting chips a round takes about a microsecond, so there are about a million rounds per second. [In Google's experiment it took 1.1 µs](https://arxiv.org/pdf/2408.13687v1#page=5), about 900,000 per second. Ions and spins run more slowly and [allow more time](https://arxiv.org/pdf/2303.00054v2#page=2).
+
+**Two different times.**
+
+- **Speed:** how many rounds the decoder finishes per second. This must keep up, or rounds pile up.
+- **Delay:** how long one answer takes to arrive. It can be longer than a round.
+
+Some gates, such as the [T gate](https://arxiv.org/pdf/1302.3428v7#page=23), need the current fix before the next step, so the program may have to wait for the decoder.
+
+**Worked example.** A round arrives every 1 µs and the decoder needs 2 µs for each. The program reaches a gate that must wait while 100 rounds are still not decoded. Decoding them takes 200 µs. In that time 200 new rounds arrive. If the next gate that must wait comes right away, it waits 400 µs, and 400 rounds arrive. If each wait follows right after the last, then ten waits after the first, the pile is 102,400 rounds.
+
+**Limit.** This is a simple model. It has one decoder working in order, with fixed speeds. Decoding windows of rounds side by side can raise the speed, so [a backlog is not a law for every design](https://arxiv.org/pdf/2209.08552v2#page=1). That is a proposal tested in simulation.
+
+**One live run.** Google's preprint of 27 August 2024 ran a distance-5 surface code on a 72-qubit superconducting chip and [decoded it live](https://arxiv.org/pdf/2408.13687v1#page=6). Rounds came every 1.1 µs, and the average delay was 63 µs for runs of up to a million rounds. That time runs from the decoder getting the last round to its answer. It does not include feedback to the chip.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** A round arrives every $\tau_r$, about 1 µs on superconducting chips, or about a million rounds per second. One decoder works through the rounds in order and needs $\tau_d$ for each. Let $f = \tau_d/\tau_r$. Each waiting gate needs the decoding of all rounds made before it. Let $D_k$ be the number of rounds not yet decoded when wait $k$ starts. Wait $k$ lasts $D_k\,\tau_d$, and $f D_k$ rounds arrive in that time. So for $f \ge 1$,
+
+$$D_{k+1} \ge f\,D_k,$$
+
+with equality when the next wait starts right away, and then $D_k = f^{\,k-1} D_1$. For $f \ne 1$ the first $k$ such waits add up to $\tau_d D_1 (f^k - 1)/(f - 1)$. This is [Terhal's backlog argument](https://arxiv.org/pdf/1302.3428v7#page=23). [A stored qubit](https://arxiv.org/pdf/1302.3428v7#page=24) that no gate is waiting on is different: if $f > 1$ its pile grows only in step with time, by $1/\tau_r - 1/\tau_d$ rounds per unit of time.
+
+**Three times that are easy to mix up:** the decoding time per round, the delay of the decoder for its last answer, and the full response time, [from the last round to the gate that uses the answer](https://arxiv.org/pdf/2410.05202v1#page=1).
+
+**Three reported results.** They use different codes, data, machines and meanings of time, so they should not be ranked.
+
+- **Google, preprint of 27 August 2024.** Live. Distance-5 surface code, 72-qubit superconducting processor, software on a workstation. [Average delay 63 ± 17 µs](https://arxiv.org/pdf/2408.13687v1#page=6) up to a million rounds of 1.1 µs. The time does not include feedback into the circuit. On the same experiment, the live decoder's error per cycle was 0.35%, against 0.269% for a neural network run later on the stored data, which the paper says needs 24 µs per cycle.
+- **Caune and others, preprint of 8 October 2024.** Live, on a programmable chip (FPGA) wired into the controls of a Rigetti superconducting processor. An 8-qubit stability experiment. It tests whether joint checks are read correctly, not how well a logical qubit is stored. [Decoding below 1 µs per round](https://arxiv.org/pdf/2410.05202v1#page=1). The full response was [9.6 µs for 9 rounds](https://arxiv.org/pdf/2410.05202v1#page=2): 6.5 µs decoding and 3.1 µs communication and control. This time includes the feedback.
+- **Higgott and Gidney, version of 14 January 2025.** On simulated data, not live. Surface code of distance 17 with 0.1% noise in the circuit. [Under 1 µs per round](https://arxiv.org/pdf/2303.15933v2#page=1), for both kinds of check, on [one core of an M1 Max](https://arxiv.org/pdf/2303.15933v2#page=25). Only the decoding is timed.
+
+How the control electronics feed an answer back is part of [control electronics](/learn/control-electronics/).
+
+</Depth>
+
+<Lab title="Does the pile grow?" intro="Set how often a round arrives and how long the decoder needs. The lab follows the pile through waits that come one right after another. The numbers are yours, not from a chip." model="Math calculation" notShown="Decoding windows side by side, decoding times that vary, communication delays, and any real chip.">
+<Guess {...guess} />
+<CalcLab id="real-time-decoding" lab={mathLab} />
+</Lab>

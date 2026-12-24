@@ -549,6 +549,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | khabiboulline-2019-telescopes | Khabiboulline et al. | 2019 | Optical Interferometry with Quantum Networks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.123.070504 | arXiv:1809.01659 | - | - |
 | khatri-2020-principles | Khatri, Lami and Wilde | 2020 | Principles of Quantum Communication Theory: A Modern Approach | arXiv | Textbook (free) | University | - | arXiv:2011.04672 | - | - |
 | killoran-2019-strawberry | Killoran et al. | 2019 | Strawberry Fields: A Software Platform for Photonic Quantum Computing | Quantum | Paper | University | 10.22331/q-2019-03-11-129 | arXiv:1804.03159 | - | - |
+| anand-2023-benchmarking | Anand et al. | 2023 | Classical benchmarking of zero noise extrapolation beyond the exactly-verifiable regime | arXiv | Preprint | Research | - | arXiv:2306.17839 | https://arxiv.org/abs/2306.17839v1 | v1 read |
+| begusic-2023-sparse | Begušić and Chan | 2023 | Fast classical simulation of evidence for the utility of quantum computing before fault tolerance | arXiv | Preprint | Research | - | arXiv:2306.16372 | https://arxiv.org/abs/2306.16372v1 | v1 read |
+| begusic-2024-converged | Begušić, Gray and Chan | 2024 | Fast and converged classical simulations of evidence for the utility of quantum computing before fault tolerance | Science Advances | Paper | Research | 10.1126/sciadv.adk4321 | arXiv:2308.05077 | https://arxiv.org/abs/2308.05077v3 | v3 read |
+| dallatorre-2023-meanfield | Dalla Torre and Roses | 2023 | Dissipative mean-field theory of IBM utility experiment | arXiv | Preprint | Research | - | arXiv:2308.01339 | https://arxiv.org/abs/2308.01339v2 | v2 read |
+| kechedzhi-2024-volume | Kechedzhi et al. | 2024 | Effective quantum volume, fidelity and computational cost of noisy quantum processing experiments | Future Generation Computer Systems | Paper | Research | 10.1016/j.future.2023.12.002 | arXiv:2306.15970 | https://arxiv.org/abs/2306.15970v2 | v2 read |
+| liao-2023-pepo | Liao et al. | 2023 | Simulation of IBM's kicked Ising experiment with Projected Entangled Pair Operator | arXiv | Preprint | Research | - | arXiv:2308.03082 | https://arxiv.org/abs/2308.03082v1 | v1 read |
+| patra-2024-gpeps | Patra et al. | 2024 | Efficient tensor network simulation of IBM's largest quantum processors | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.6.013326 | arXiv:2309.15642 | https://arxiv.org/abs/2309.15642v3 | v3 read |
+| rudolph-2023-lowesa | Rudolph et al. | 2023 | Classical surrogate simulation of quantum systems with LOWESA | arXiv | Preprint | Research | - | arXiv:2308.09109 | https://arxiv.org/abs/2308.09109v1 | v1 read |
 | kim-2023-utility | Kim et al. | 2023 | Evidence for the utility of quantum computing before fault tolerance | Nature | Paper | Research | 10.1038/s41586-023-06096-3 | - | https://www.nature.com/articles/s41586-023-06096-3.pdf | Open full text. |
 | kimble-2008-internet | Kimble | 2008 | The quantum internet | Nature | Review | University | 10.1038/nature07127 | arXiv:0806.4195 | - | - |
 | kimmel-2015-robust | Kimmel, Low and Yoder | 2015 | Robust calibration of a universal single-qubit gate set via robust phase estimation | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.062315 | arXiv:1502.02677 | https://arxiv.org/abs/1502.02677 | - |
@@ -2634,9 +2642,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | sycamore-2019 | zhao-2024-leapfrogging | Full paper: a run that reached the chip's score faster | https://arxiv.org/abs/2406.18889 |
 | ustc-advantage | gao-2025-zuchongzhi | Full paper: Zuchongzhi 3.0 | https://arxiv.org/abs/2412.11924 |
 | ustc-advantage | oh-2024-gbs | Full paper: a classical method that uses photon loss | https://arxiv.org/abs/2306.03709 |
-| utility-2023 | ibm-course-utilityscale | Utility I: Introduction to the utility paper | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/utility-i#1-introduction-to-the-utility-paper |
-| utility-2023 | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
-| utility-2023 | larose-2024-history | Section 2.8, A quickly refuted quantum simulation | https://arxiv.org/abs/2412.14703 |
+| utility-2023 | kim-2023-utility | Full paper: the 127-qubit experiment | https://www.nature.com/articles/s41586-023-06096-3.pdf |
+| utility-2023 | tindall-2024-kicked | Full paper: the first tensor network reply (PDF p. 3) | https://arxiv.org/pdf/2306.14887v3#page=3 |
+| utility-2023 | larose-2024-history | Section 2.8, the experiment and the classical replies (PDF p. 14) | https://arxiv.org/pdf/2412.14703v3#page=14 |
 | willow-2024 | google-2024-threshold | Full paper: QEC below threshold | https://arxiv.org/abs/2408.13687 |
 | willow-2024 | google-2024-willow-spec | Spec sheet, page 1: the two chips and their numbers | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1 |
 | willow-2024 | google-2024-willow-blog | Whole announcement: both results, in the maker's words | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ |

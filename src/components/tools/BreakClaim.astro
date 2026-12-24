@@ -1,0 +1,111 @@
+---
+// Break the claim (#629): pick matrices that make a claim false, or say that none can. Matrices, claims
+// and every message come from the lesson's data file. Nothing is saved.
+import Practice from './Practice.astro';
+interface Claim { text: string; boxes: string[]; names: string[]; messages: Record<string, string>; noneLabel: string; none: string; why: string }
+interface Props { title: string; task: string; matrices: { name: string; rows: string[][] }[]; claims: Claim[] }
+const { title, task, matrices, claims } = Astro.props;
+---
+<Practice title={title}>
+  <qce-break-claim class="tool" data-claims={JSON.stringify(claims.map(({ messages, none }) => ({ messages, none })))}>
+    <p class="task">{task}</p>
+    <ul class="matrices" role="list">
+      {matrices.map(matrix => (
+        <li>
+          <b>{matrix.name}</b>
+          <span class="paren"><table><tbody>{matrix.rows.map(row => <tr>{row.map(value => <td>{value}</td>)}</tr>)}</tbody></table></span>
+        </li>
+      ))}
+    </ul>
+    <form>
+      {claims.map((claim, i) => (
+        <section data-claim hidden={i > 0}>
+          <h3 tabindex="-1">Claim {i + 1} of {claims.length}</h3>
+          <p><strong>{claim.text}</strong></p>
+          <div class="boxes">
+            {claim.boxes.map(box => (
+              <label>{box}
+                <select>
+                  <option value="">Pick</option>
+                  {claim.names.map(name => <option>{name}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <div class="tool-controls">
+            <button type="submit" class="btn btn-sm" disabled>Check</button>
+            <button type="button" class="btn btn-sm btn-line" data-do="none" disabled>{claim.noneLabel}</button>
+          </div>
+        </section>
+      ))}
+      <div class="tool-controls">
+        <button type="button" class="btn btn-sm btn-line" data-do="back" disabled>Back</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="next" disabled>Next claim</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="reset" disabled>Reset</button>
+      </div>
+    </form>
+    <p class="tool-readout" role="status" aria-live="polite"></p>
+    <noscript><p>Turn on JavaScript to try matrices. The answers are below.</p></noscript>
+    <details>
+      <summary>Show the answers</summary>
+      <ol>{claims.map(claim => <li><p>{claim.text}</p><p>{claim.why}</p></li>)}</ol>
+    </details>
+  </qce-break-claim>
+</Practice>
+
+<script>
+  class BreakClaim extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!, status = this.querySelector('[role="status"]')!;
+      const claims: { messages: Record<string, string>; none: string }[] = JSON.parse(this.dataset.claims!);
+      const sections = [...this.querySelectorAll<HTMLElement>('[data-claim]')];
+      const [back, next, reset] = ['back', 'next', 'reset'].map(name => this.querySelector<HTMLButtonElement>(`[data-do="${name}"]`)!);
+      let at = 0;
+      const show = (i: number) => {
+        at = i;
+        sections.forEach((section, j) => { section.hidden = j !== at; });
+        back.disabled = at === 0;
+        next.disabled = at === sections.length - 1;
+        status.textContent = '';
+      };
+      const go = (i: number) => { show(i); sections[at].querySelector('h3')!.focus(); };
+      back.onclick = () => go(at - 1);
+      next.onclick = () => go(at + 1);
+      reset.onclick = () => { form.reset(); show(0); };
+      this.querySelectorAll<HTMLButtonElement>('[data-do="none"]').forEach(button => {
+        button.disabled = false;
+        button.onclick = () => { status.textContent = claims[at].none; };
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const picks = [...sections[at].querySelectorAll('select')].map(select => select.value);
+        status.textContent = picks.every(Boolean) ? claims[at].messages[picks.join(',')]
+          : picks.length > 1 ? 'Pick A and B first.' : 'Pick A first.';
+      });
+      // A changed pick removes the old verdict.
+      form.addEventListener('change', () => { status.textContent = ''; });
+      this.querySelectorAll<HTMLButtonElement>('[type="submit"]').forEach(button => { button.disabled = false; });
+      reset.disabled = false;
+      show(0);
+    }
+  }
+  if (!customElements.get('qce-break-claim')) customElements.define('qce-break-claim', BreakClaim);
+</script>
+
+<style>
+  .task { max-width: var(--read) }
+  .matrices { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0; margin: 0; list-style: none }
+  .matrices li { display: flex; align-items: center; gap: var(--s2); padding: var(--s2); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  /* Round sides, as in the lesson: straight bars would read as a determinant. */
+  .paren { display: inline-block; padding: 0 .2em; border-inline: 2px solid var(--ink); border-radius: 1em }
+  table { width: auto; margin: 0; border-collapse: collapse }
+  td { padding: .1em .4em; border: 0; text-align: center; font-family: var(--mono); white-space: nowrap }
+  form, section { display: grid; gap: var(--s3); min-width: 0 }
+  [hidden] { display: none !important }
+  h3 { font-size: 1.125rem; scroll-margin-top: 6rem }
+  .boxes { display: flex; flex-wrap: wrap; gap: var(--s3) }
+  .boxes label { display: flex; align-items: center; gap: var(--s2) }
+  select { min-width: 6rem; min-height: 2.75rem; padding: var(--s2); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-2); border-radius: var(--r) }
+  ol { display: grid; gap: var(--s3); padding-left: 1.4rem; margin: var(--s2) 0 0; list-style: decimal }
+  .tool-readout { font-weight: 600 }
+</style>

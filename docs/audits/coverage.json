@@ -352,6 +352,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "bb84",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bb84.md",
+      "revision": "841060763b5740dffc2a935d344359bbbd7feb42",
+      "fingerprint": "f525af899fb41df2a3b31b7429176255436f44ca68645851e9891124c23a6dbc",
+      "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
+    },
+    {
       "id": "bbbv",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/21",
@@ -906,6 +914,14 @@
       "report": "docs/audits/stops/entanglement-measures.md",
       "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
       "fingerprint": "03597e2cba9eef100f06350710c106324b61661789d9f85e13b6b1e1b713696b",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "entanglement-swapping",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-swapping.md",
+      "revision": "841060763b5740dffc2a935d344359bbbd7feb42",
+      "fingerprint": "ee48720658a880a60771e01d6820114f3ad97d0b5b52b6ae8c13998b2e9d06f6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2137,6 +2153,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "remote-state-prep",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/remote-state-prep.md",
+      "revision": "841060763b5740dffc2a935d344359bbbd7feb42",
+      "fingerprint": "f235635ff3b768d8be4ce8d49f9743da7bc4d68de79013ff20fafaadd30445b2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "repetition-code",
       "kind": "reviewed",
       "report": "docs/audits/stops/repetition-code.md",
@@ -2194,6 +2218,14 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "86dd247a1ef35862bf6121b36df399b13d1587d5ad55af8b1f7b4b40b7ad87eb",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "secret-sharing",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/secret-sharing.md",
+      "revision": "841060763b5740dffc2a935d344359bbbd7feb42",
+      "fingerprint": "a886d95b19e5b82e4bca8e8efd7e0a5991e0993a9d6f58db807bfea1ce9a6647",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "self-testing",

@@ -10,6 +10,8 @@ import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/shor.ts';
 import ModularOrbit from '../../components/tools/ModularOrbit.astro';
+import FinishExample from '../../components/tools/FinishExample.astro';
+import { finishExample } from '../../lib/learn/shor.ts';
 
 <Depth level="kid">
 
@@ -35,3 +37,5 @@ From $a^r\equiv1\pmod N$, even r implies $(x-1)(x+1)\equiv0\pmod N$ for $x=a^{r/
   <Guess {...guess} />
   <ModularOrbit mode="shor" />
 </Lab>
+
+<FinishExample {...finishExample} />

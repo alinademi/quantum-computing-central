@@ -1,0 +1,85 @@
+---
+// Put the steps in order (#629). All texts, and the message for every order, come from the lesson's data file.
+// Nothing is saved. Cards move with buttons, so there is no drag and no motion.
+import Practice from './Practice.astro';
+interface Props { title: string; task: string; cards: Record<string, string>; start: string; answer: string; results: Record<string, string>; why: string }
+const { title, task, cards, start, answer, results, why } = Astro.props;
+---
+<Practice title={title}>
+  <qce-order-steps class="tool" data-results={JSON.stringify(results)}>
+    <p class="task">{task}</p>
+    <ol class="cards" role="list">
+      {[...start].map(key => (
+        <li data-key={key}>
+          <span>{cards[key]}</span>
+          <span class="moves">
+            <button type="button" class="btn btn-sm btn-line" data-move="up" aria-label={`Up: ${cards[key]}`} disabled>Up</button>
+            <button type="button" class="btn btn-sm btn-line" data-move="down" aria-label={`Down: ${cards[key]}`} disabled>Down</button>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <div class="tool-controls">
+      <button type="button" class="btn btn-sm" data-do="check" disabled>Check my order</button>
+      <button type="button" class="btn btn-sm btn-line" data-do="reset" disabled>Reset</button>
+    </div>
+    <p class="tool-readout" role="status" aria-live="polite"></p>
+    <noscript><p>Turn on JavaScript to move the cards. The answer is below.</p></noscript>
+    <details>
+      <summary>Show the answer</summary>
+      <ol class="solved">{[...answer].map(key => <li>{cards[key]}</li>)}</ol>
+      <p>{why}</p>
+    </details>
+  </qce-order-steps>
+</Practice>
+
+<script>
+  class OrderSteps extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector<HTMLOListElement>('.cards')!, status = this.querySelector('[role="status"]')!;
+      const first = [...list.children] as HTMLElement[];
+      const results: Record<string, string> = JSON.parse(this.dataset.results!);
+      const mark = () => [...list.children].forEach((li, i) => {
+        li.querySelector('[data-move="up"]')!.setAttribute('aria-disabled', String(i === 0));
+        li.querySelector('[data-move="down"]')!.setAttribute('aria-disabled', String(i === first.length - 1));
+      });
+      this.addEventListener('click', (e) => {
+        const button = (e.target as Element).closest('button');
+        if (!button) return;
+        const { move, do: action } = button.dataset;
+        if (move) {
+          const li = button.closest('li')!, other = move === 'up' ? li.previousElementSibling : li.nextElementSibling;
+          if (!other) return;
+          // Move the neighbour, not this card, so the focus stays on the pressed button.
+          if (move === 'up') li.after(other); else li.before(other);
+          mark();
+          // The card moved: keep the pressed button on screen, clear of the site header.
+          button.scrollIntoView({ block: 'nearest' });
+          status.textContent = `Moved to step ${[...list.children].indexOf(li) + 1} of ${first.length}.`;
+        } else if (action === 'check') {
+          status.textContent = results[[...list.children].map(li => (li as HTMLElement).dataset.key).join('')];
+        } else {
+          list.append(...first);
+          mark();
+          status.textContent = '';
+        }
+      });
+      this.querySelectorAll('button').forEach(button => { button.disabled = false; });
+      mark();
+    }
+  }
+  if (!customElements.get('qce-order-steps')) customElements.define('qce-order-steps', OrderSteps);
+</script>
+
+<style>
+  .task { max-width: var(--read) }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); padding: 0; margin: 0; list-style: none; counter-reset: step }
+  .cards li { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); counter-increment: step }
+  .cards li > span:first-child { flex: 1 1 12rem; min-width: 0 }
+  .cards li > span:first-child::before { content: counter(step) '. '; font-family: var(--mono) }
+  .moves { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .moves .btn { min-width: 4rem; justify-content: center; scroll-margin-block: 6rem 1rem }
+  .btn[aria-disabled="true"] { background: transparent; color: var(--ink); opacity: .4; cursor: default }
+  .tool-readout { font-weight: 600 }
+  .solved { padding-left: 1.4rem; margin: var(--s2) 0 }
+</style>

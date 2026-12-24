@@ -998,7 +998,7 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
 // a note for each line the stop ends. Expectations below are counted by hand from the Lines table in docs/curriculum.md, not taken from the site code.
 const nextCases = {
   qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'Step 2 of 11 done.', also: [], finished: null },
-  'no-cloning': { button: 'Next on Secret keys: BB84 (Planned) →', href: '/map/#bb84', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action path.' },
+  'no-cloning': { button: 'Next on Secret keys: BB84 →', href: '/learn/bb84/', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action path.' },
   oracles: { button: 'Next on Classical inside quantum: Quantum arithmetic →', href: '/learn/quantum-arithmetic/', label: 'You are on step 7 of 8 on Classical inside quantum.',
     also: ['Also on Oracle problems (step 1 of 7): next Phase kickback', 'Also on Search (step 1 of 10): next Phase kickback'], finished: null },
   universal: { button: null, also: [], finished: 'You finished the Circuit builder path.' },
@@ -2556,7 +2556,7 @@ for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`$
   await checkAxeFromTop(page, `${width}px ${colorScheme} search results`);
 
   await box.fill('BB84');
-  assert.deepEqual((await titles(page))[0], ['BB84', '/map/#bb84', 'Planned']);
+  assert.deepEqual((await titles(page))[0], ['BB84', '/learn/bb84/', 'Lesson']);
   await box.fill('T1');
   assert.equal((await titles(page))[0][1], '/learn/t1-t2/');
   await box.fill('SCHRODINGER');
@@ -2922,3 +2922,121 @@ test('audit log: without JavaScript every lesson shows and there are no dead con
     await checkLayout(page);
   } finally { await page.close(); }
 });
+
+// The six practice tools (#629), one row each: by keyboard, a wrong answer, then the whole tool done right, then Reset.
+// k.press focuses a control and presses a key, k.type replaces the text of a box, k.says reads the status.
+const practice = [
+  { lesson: 'uncomputation', tool: 'qce-order-steps', async run({ t, k }) {
+    await k.press(t.getByRole('button', { name: 'Check my order' }));
+    await k.says(/^Not yet\./);
+    for (const at of [2, 1, 2]) await k.press(t.locator('.cards li').nth(at).locator('[data-move="up"]'));
+    await k.press(t.getByRole('button', { name: 'Check my order' }));
+    await k.says(/^Right\./);
+  } },
+  { lesson: 'phase-kickback', tool: 'qce-find-step', async run({ t, k }) {
+    for (const [line, message] of [[0, /^This line is right/], [3, /^Yes,/]]) {
+      await k.press(t.getByRole('radio').nth(line), 'Space');
+      await k.press(t.getByRole('button', { name: 'Check this line' }));
+      await k.says(message);
+    }
+  } },
+  { lesson: 'shor', tool: 'qce-finish-example', async run({ t, k }) {
+    const next = () => k.press(t.getByRole('button', { name: 'Next round' }));
+    const answer = async (values) => {
+      const boxes = t.locator('[data-round]:not([hidden]) input[type="text"]');
+      for (const [i, value] of values.entries()) await k.type(boxes.nth(i), value);
+      await k.press(boxes.last());
+    };
+    await next();
+    await answer(['34', '5']);
+    await k.says(/does not divide 35/);
+    await answer(['5', '7']);
+    await k.says(/^Right\./);
+    for (const values of [['25', '3', '13'], ['4', '34', '11', '5']]) {
+      await next();
+      await answer(values);
+      await k.says(/^Right\./);
+    }
+    await next();
+    await k.press(t.locator('[data-round]:not([hidden]) input').first(), 'Space');
+    await k.press(t.getByRole('button', { name: 'Check', exact: true }));
+    await k.says(/^Right\./);
+  } },
+  { lesson: 'bell-test', tool: 'qce-name-reason', async run({ t, k }) {
+    const pick = async (reason) => {
+      await k.press(t.locator('[data-line]:not([hidden]) input').nth(reason), 'Space');
+      await k.press(t.getByRole('button', { name: 'Check' }));
+    };
+    await pick(0);
+    await k.says(/^Not the reason for line 1\./);
+    for (const [line, reason] of [2, 4, 0, 3, 1].entries()) {
+      if (line) await k.press(t.getByRole('button', { name: 'Next line' }));
+      await pick(reason);
+      await k.says(/^Right\./);
+    }
+  } },
+  { lesson: 'gottesman-knill', tool: 'qce-sort-cases', async run({ t, k }) {
+    const pick = (card, bin) => k.press(t.locator('fieldset').nth(card).getByRole('radio').nth(bin), 'Space');
+    const check = () => k.press(t.getByRole('button', { name: 'Check my sorting' }));
+    const why = (card) => t.locator('fieldset').nth(card).locator('.why').textContent();
+    await pick(1, 0);
+    await check();
+    await k.says(/^0 of 1 right\. 5 not picked\./);
+    assert.match(await why(1), /^Not so\. It is not covered:/);
+    for (const [card, bin] of [0, 1, 0, 1, 1, 1].entries()) await pick(card, bin);
+    assert.equal(await why(1), '', 'a new pick removes the old verdicts');
+    await check();
+    await k.says(/^6 of 6 right\./);
+    assert.match(await why(2), /^Right\. It is covered: the theorem/);
+  } },
+  { lesson: 'hermitian-matrices', tool: 'qce-break-claim', async run({ t, k }) {
+    const select = (i) => t.locator('[data-claim]:not([hidden]) select').nth(i);
+    const check = () => k.press(t.locator('[data-claim]:not([hidden]) [type="submit"]'));
+    const next = () => k.press(t.getByRole('button', { name: 'Next claim' }));
+    const none = () => k.press(t.locator('[data-claim]:not([hidden]) [data-do="none"]'));
+    await none();
+    await k.says(/Try X and Z/);
+    await k.type(select(0), 'X');
+    await k.type(select(1), 'Z');
+    await check();
+    await k.says(/^Yes, this breaks it/);
+    await next();
+    await k.type(select(0), 'T');
+    await check();
+    await k.says(/^Yes, this breaks it/);
+    await next();
+    await none();
+    await k.says(/^Yes:/);
+  } },
+];
+for (const { lesson, tool, run } of practice) test(`practice tool by keyboard at 320px: ${lesson} (#629)`, { timeout: 180_000 }, () => visit(320, `/learn/${lesson}/`, async page => {
+  const t = page.locator(tool), status = t.locator('[role="status"]');
+  const k = {
+    press: async (control, key = 'Enter') => { await control.focus(); await page.keyboard.press(key); },
+    type: async (control, text) => {
+      await control.focus();
+      if (await control.evaluate(e => e.tagName !== 'SELECT')) await page.keyboard.press('ControlOrMeta+a');
+      await page.keyboard.type(text);
+    },
+    says: async (message) => assert.match((await status.textContent()).trim(), message),
+  };
+  // What a reader can change: the card order, the boxes, the picks and the step shown.
+  const state = () => t.evaluate(el => [...el.querySelectorAll('li[data-key], input, select, h3, .why')]
+    .filter(e => e.matches('li') || e.offsetParent)
+    .map(e => e.matches('li') ? e.dataset.key : e.matches('h3, .why') ? e.textContent : e.type === 'radio' ? e.checked : e.value).join());
+  const start = await state();
+  assert.equal(await status.count(), 1);
+  await run({ t, k });
+  await checkLayout(page);
+  await k.press(t.getByRole('button', { name: 'Reset' }));
+  assert.equal(await state(), start, 'Reset gives the start state');
+  await k.says(/^$/);
+  await t.locator('summary').press('Enter');
+  assert.equal(await t.locator('summary').evaluate(e => getComputedStyle(e).display), 'list-item', 'The marker shows that it opens');
+  await checkLayout(page);
+  await checkAxeFromTop(page, `practice tool ${lesson}`);
+  // As the all-lessons sweep does: root 200% must not make the page scroll sideways.
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await checkLayout(page);
+  assert.deepEqual(await page.evaluate(() => [Object.keys(localStorage).filter(key => key !== 'qce-depth'), Object.keys(sessionStorage), document.cookie, location.search + location.hash]), [[], [], '', '']);
+}));

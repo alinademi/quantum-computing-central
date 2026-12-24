@@ -1,0 +1,99 @@
+---
+// Finish the example (#629): worked examples that leave more open each round. Texts, answers and hints
+// come from the lesson's data file; blanks.ts picks the message. Nothing is saved.
+import Practice from './Practice.astro';
+import type { Round } from '../../lib/learn/blanks.ts';
+interface Props { title: string; task: string; rounds: Round[] }
+const { title, task, rounds } = Astro.props;
+---
+<Practice title={title}>
+  <qce-finish-example class="tool" data-rounds={JSON.stringify(rounds)}>
+    <p class="task">{task}</p>
+    <form novalidate>
+      {rounds.map((round, i) => (
+        <section data-round hidden={i > 0}>
+          <h3 tabindex="-1">{round.title}</h3>
+          {round.given.map(line => <p>{line}</p>)}
+          {round.blanks.length > 0 && (
+            <div class="boxes">
+              {round.blanks.map(blank => <label>{blank.label} <input type="text" inputmode="numeric" autocomplete="off" /></label>)}
+            </div>
+          )}
+          {round.choices && (
+            <fieldset>
+              <legend>What now?</legend>
+              {round.choices.map((choice, j) => <label class="choice"><input type="radio" name={`finish-${i}`} value={j} /> <span>{choice.text}</span></label>)}
+            </fieldset>
+          )}
+        </section>
+      ))}
+      <div class="tool-controls">
+        <button type="submit" class="btn btn-sm" hidden>Check</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="back" disabled>Back</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="next" disabled>Next round</button>
+        <button type="button" class="btn btn-sm btn-line" data-do="reset" disabled>Reset</button>
+      </div>
+    </form>
+    <p class="tool-readout" role="status" aria-live="polite"></p>
+    <noscript><p>Turn on JavaScript to work through the rounds. The answers are below.</p></noscript>
+    <details>
+      <summary>Show the answers</summary>
+      {rounds.slice(1).map(round => <p><strong>{round.title}.</strong> {round.given[0]} {round.solution}</p>)}
+    </details>
+  </qce-finish-example>
+</Practice>
+
+<script>
+  import { checkRound, type Round } from '../../lib/learn/blanks.ts';
+
+  class FinishExample extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!, status = this.querySelector('[role="status"]')!;
+      const rounds: Round[] = JSON.parse(this.dataset.rounds!);
+      const sections = [...this.querySelectorAll<HTMLElement>('[data-round]')];
+      const check = this.querySelector<HTMLButtonElement>('[type="submit"]')!;
+      const [back, next, reset] = ['back', 'next', 'reset'].map(name => this.querySelector<HTMLButtonElement>(`[data-do="${name}"]`)!);
+      let at = 0;
+      const show = (i: number) => {
+        at = i;
+        sections.forEach((section, j) => { section.hidden = j !== at; });
+        check.hidden = !rounds[at].blanks.length && !rounds[at].choices;
+        back.disabled = at === 0;
+        next.disabled = at === rounds.length - 1;
+        status.textContent = '';
+      };
+      const go = (i: number) => { show(i); sections[at].querySelector('h3')!.focus(); };
+      back.onclick = () => go(at - 1);
+      next.onclick = () => go(at + 1);
+      reset.onclick = () => { form.reset(); show(0); };
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputs = [...sections[at].querySelectorAll('input')];
+        status.textContent = checkRound(rounds[at], rounds[at].choices
+          ? [inputs.find(input => input.checked)?.value ?? '']
+          : inputs.map(input => input.value));
+      });
+      // A changed answer removes the old verdict.
+      for (const type of ['input', 'change']) form.addEventListener(type, () => { status.textContent = ''; });
+      reset.disabled = false;
+      show(0);
+    }
+  }
+  if (!customElements.get('qce-finish-example')) customElements.define('qce-finish-example', FinishExample);
+</script>
+
+<style>
+  .task { max-width: var(--read) }
+  form, section, fieldset { display: grid; gap: var(--s3); min-width: 0 }
+  [hidden] { display: none !important }
+  h3 { font-size: 1.125rem; scroll-margin-top: 6rem }
+  section p { overflow-wrap: anywhere }
+  .boxes { display: flex; flex-wrap: wrap; gap: var(--s3) }
+  .boxes label { display: grid; gap: var(--s1); align-content: start }
+  input[type="text"] { width: 7rem; max-width: 100%; min-height: 2.75rem; padding: var(--s2); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-2); border-radius: var(--r) }
+  fieldset { gap: var(--s2); margin: 0; padding: 0; border: 0 }
+  legend { padding: 0; margin-bottom: var(--s2); font-weight: 600 }
+  .tool .choice { display: flex; align-items: center; gap: var(--s3); min-height: 2.75rem; font-weight: 400; cursor: pointer }
+  input[type="radio"] { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal) }
+  .tool-readout { font-weight: 600; white-space: pre-line }
+</style>

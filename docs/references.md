@@ -986,6 +986,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | jennewein-2001-swapping | Jennewein et al. | 2001 | Experimental Nonlocality Proof of Quantum Teleportation and Entanglement Swapping | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017903 | arXiv:quant-ph/0201134 | https://arxiv.org/abs/quant-ph/0201134v1 | PDF pp. 4–5 |
 | pati-2000-rsp | Pati | 2000 | Minimum classical bit for remote preparation and measurement of a qubit | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.014302 | arXiv:quant-ph/9907022 | https://arxiv.org/abs/quant-ph/9907022v3 | arXiv title: "Minimum cbits for remote preperation and measurement of a qubit" |
 | bennett-2005-rsp | Bennett et al. | 2005 | Remote preparation of quantum states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2004.839476 | arXiv:quant-ph/0307100 | https://arxiv.org/abs/quant-ph/0307100v3 | Theorems 5 and 7, Corollary 6 (PDF p. 4) |
+| bennett-1984-bb84 | Bennett and Brassard | 1984 | Quantum cryptography: Public key distribution and coin tossing | Proc. IEEE International Conference on Computers, Systems and Signal Processing | Paper | Research | - | arXiv:2003.06557 | https://arxiv.org/abs/2003.06557v1 | The authors' scan of the 1984 paper; abstract page 2003 upload, conference pages 175-179 |
+| tomamichel-2017-qkd | Tomamichel and Leverrier | 2017 | A largely self-contained and complete security proof for quantum key distribution | Quantum | Paper | Research | 10.22331/q-2017-07-14-14 | arXiv:1506.08458 | https://arxiv.org/abs/1506.08458v3 | Section 3.1, assumptions (PDF pp. 7-9) |
 
 
 ## Learn more

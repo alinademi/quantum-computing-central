@@ -1,0 +1,71 @@
+---
+description: "Grow a shared secret key with qubits in two bases. With ideal devices, a spy who learns from the qubits has some chance of causing errors."
+answer: "BB84 lets two people grow a shared secret key. One sends qubits in two bases, the other measures each in a randomly picked one of the two, and they keep the bits where the bases match. With ideal devices, a spy who learns anything about what was sent from the qubits themselves must have some chance of causing errors, which comparing a sample of bits can show. It needs an authenticated classical channel, usually set up with a short shared secret."
+myth:
+  claim: "A spy on a BB84 line is always caught."
+  truth: "Errors come only by chance. A weak spy may leave none in the compared bits, and noise causes errors too. So Alice and Bob do not just ask whether an error showed up. They estimate the error rate, stop if it is too high, and otherwise shorten the key to remove what a spy may know."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/bb84.ts';
+
+<Depth level="kid">
+
+Alice and Bob want a shared secret: a row of 0s and 1s that only they know. Later they can use it to hide messages.
+
+Alice sends Bob quantum bits, one at a time. She writes each bit in one of two ways, straight or slanted, and picks the way at random. Bob does not know which she picked. For each quantum bit he picks a way of reading at random. If he reads the same way she wrote, he gets her bit. If not, he gets a coin flip.
+
+Afterwards they tell each other, over an ordinary line, which ways they used, but not the bits. They keep only the bits where the two ways match. That is about half.
+
+A spy on the line does not know the ways either. With perfect equipment, if she learns something from the quantum bits, she has a chance of changing some. So Alice and Bob say a few of their kept bits out loud, check that they agree, and throw those away. If too many differ, they drop everything.
+
+The writing picture breaks in two places. You can look at real writing without changing it, but looking at a quantum bit can change it. And the spy is not always caught: a spy who looks only a little may leave no mistake in the few bits they check.
+
+Alice and Bob must also be sure that the ordinary line really joins the two of them. Usually they start with a short secret for that. So this trick makes a short secret grow. It does not make one from nothing.
+
+</Depth>
+
+<Depth level="student">
+
+Alice sends qubits in two [bases](/learn/bases/). In the 0/1 basis, bit 0 is $|0\rangle$ and bit 1 is $|1\rangle$. In the +/− basis, bit 0 is $|{+}\rangle$ and bit 1 is $|{-}\rangle$, which are $|0\rangle$ and $|1\rangle$ after a [Hadamard gate](/learn/hadamard/).
+
+1. Alice picks a random bit and a random basis for each qubit, and sends it.
+2. Bob picks a random basis for each qubit and [measures](/learn/measurement/) it.
+3. Over an ordinary channel, they say their bases but not their bits. They keep the positions where the bases match, about half. With no noise and no spy, their bits there are equal.
+4. They compare a random part of the kept bits, then throw that part away. Too many errors: they stop.
+5. Error correction makes their two strings equal. Privacy amplification shortens them, so that what a spy may know is almost nothing.
+
+Worked example with 8 qubits. Alice's bits are 10110010. Her bases are 00110101, where 0 means 0/1 and 1 means +/−. Bob's bases are 01100011. The bases match at positions 1, 3, 5 and 8, where Alice's bits are 1100. With no noise and no spy, Bob has 1100 too. They compare positions 1 and 5 (the bits 1 and 0) and throw them away. Positions 3 and 8 give the key 10. A real run uses far more qubits, and also does step 5.
+
+Now add a spy. She measures every qubit in a basis picked at random and sends Bob a new qubit that matches what she saw. Half the time she picks the wrong basis, and then Bob is wrong half the time. So about one kept bit in four is wrong. If Alice and Bob compare 20 kept bits, the chance that all 20 agree is $(3/4)^{20}$, about 0.3%.
+
+The limit: "a spy leaves errors" means that a spy who learns something from the qubits must have a chance of causing errors. It is not certain that an error happens, or that it lands in a compared bit. This holds for ideal devices, and real devices can leak in other ways. A spy cannot simply [copy the qubits](/learn/no-cloning/) and look later.
+
+The ordinary channel must be authenticated: others may read it, but cannot change or fake messages. Usually Alice and Bob use a short secret they already share for this. So BB84 grows a key.
+
+</Depth>
+
+<Depth level="engineer">
+
+Alice sends $|0\rangle$, $|1\rangle$, $|{+}\rangle$ or $|{-}\rangle$, each with chance 1/4. Bob measures in one of the two bases at random. The kept (sifted) bits are those with matching bases, and Q, the quantum bit error rate, is the chance that one of them differs. The protocol is by [Bennett and Brassard (1984)](https://arxiv.org/pdf/2003.06557v1#page=3).
+
+**Learning something means disturbing.** Let Eve take a probe $|e\rangle$ and apply one unitary $U$ to the probe and all the sent qubits together. Any attack that passes every qubit on to Bob can be written this way. Suppose Bob's qubits always arrive unchanged: $U|\psi\rangle|e\rangle=|\psi\rangle|e_\psi\rangle$ for every string $\psi$ of BB84 states. A unitary keeps inner products, so $\langle\psi|\phi\rangle=\langle\psi|\phi\rangle\langle e_\psi|e_\phi\rangle$. Hence $e_\psi=e_\phi$ when $\langle\psi|\phi\rangle\neq0$. For any two strings there is a third one orthogonal to neither (choose it position by position), so all $e_\psi$ are equal and the probe says nothing. So if the probe depends on what was sent, then for some string at least one qubit reaches Bob changed, and measuring it in Alice's basis gives a wrong bit with chance above zero. Waiting for the bases to be said does not avoid this.
+
+**A probe you can tune.** Give Eve one probe qubit per sent qubit, started as 0, and turn it by $R_Y(\gamma)$ when the sent qubit is 1. Since the probe starts at 0, $\gamma=180°$ acts as a CNOT. Errors appear only on bits sent in +/−, with chance $(1-\cos(\gamma/2))/2$. After the bases are said, Eve's best guess of a kept bit is right with chance $(1+\sin(\gamma/2))/2$ for 0/1 and 1/2 for +/−. So Q $=(1-\cos(\gamma/2))/4$.
+
+**The sample.** If each qubit is attacked alone and in the same way, and bits and bases are random, then k compared bits show no error with chance $(1-Q)^k$. At $\gamma=45°$, Q is about 1.9%, and 20 compared bits show no error 68% of the time. Intercept and resend on every qubit in a random one of the two bases gives Q $=1/4$. A sample only estimates the error rate of the other bits.
+
+**The classical channel.** Without authentication, Eve can stand in the middle: she runs BB84 with Alice as if she were Bob, and with Bob as if she were Alice, and holds both keys. A short secret shared beforehand is the usual cure, as [the 1984 paper says](https://arxiv.org/pdf/2003.06557v1#page=4). Public-key signatures are another way, but anyone with unlimited computing power can search for a signature that passes the public check, so they rest on computer-hardness assumptions.
+
+**How many errors are too many.** Reported, not proved here: [Shor and Preskill (2000)](https://arxiv.org/pdf/quant-ph/0003004v2#page=4) proved BB84 secure against any attack on the quantum channel, for a perfect single-photon source and ideal devices, in the limit of long strings, with error correction and privacy amplification built from certain codes. A key can then be made while the bit and phase error rates are below about 11%. Other processing [tolerates more](https://arxiv.org/pdf/0802.4155v3#page=23), so 11% is not a limit for every method.
+
+**Real devices.** A weak laser pulse sometimes holds more than one photon. In principle, a spy with good enough tools can keep one of them and learn that bit [with no error at all](https://arxiv.org/pdf/quant-ph/0101098v2#page=42). Nothing on this page is a claim of security for real devices.
+
+</Depth>
+
+<Lab title="Grow a key, with or without a spy" intro="Choose Alice's bits, both lists of bases, how much the spy copies and how many bits are compared. See which bits are kept, which may be wrong, and how often the spy stays unseen." model="Exact simulation" notShown="Photon loss, noise, real light sources and detectors, error correction, privacy amplification, authentication, attacks on many qubits together and sampled measurement shots.">
+  <Guess {...guess} />
+  <CalcLab id="bb84" lab={mathLab} />
+</Lab>

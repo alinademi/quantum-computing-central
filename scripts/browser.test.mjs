@@ -864,6 +864,42 @@ for (const width of widths) test(`map Learn more links say they leave the site $
   await checkAxeFromTop(page, `map learn more ${width}`);
 }));
 
+// #626: a tile's dot cloud is one path, not an element a dot. Given the Map, when it shows, then each cloud is decoration,
+// 44px square, and paints its dots in its topic's colour.
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map dot clouds are painted, one path each ${width}px ${colorScheme} (#626)`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const shapes = await page.locator('.tile .cloud').evaluateAll(list => list.map(svg => [svg.getAttribute('aria-hidden'), svg.childElementCount, svg.firstElementChild.tagName]));
+  assert.equal(shapes.length, await page.locator('.tile').count(), 'Every tile has a cloud');
+  for (const shape of shapes) assert.deepEqual(shape, ['true', 1, 'path']);
+  const first = await page.locator('.region').evaluateAll(list => list.map(r => r.querySelector('.tile:not(.off)')?.id).filter(Boolean));
+  assert(first.length > 1, 'Several topics are shown');
+  for (const id of first) {
+    const cloud = page.locator(`[id="${id}"] .cloud`);
+    const shot = (await cloud.screenshot()).toString('base64');
+    const seen = await cloud.evaluate(async (svg, shot) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${shot}`;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width; canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const data = ctx.getImageData(0, 0, img.width, img.height).data;
+      const probe = document.createElement('canvas').getContext('2d');
+      probe.fillStyle = getComputedStyle(svg).getPropertyValue('--c').trim();
+      probe.fillRect(0, 0, 1, 1);
+      const want = probe.getImageData(0, 0, 1, 1).data;
+      let pixels = 0;
+      for (let i = 0; i < data.length; i += 4) if ([0, 1, 2].every(k => Math.abs(data[i + k] - want[k]) <= 8)) pixels++;
+      const box = svg.getBoundingClientRect();
+      return { pixels, box: [box.width, box.height] };
+    }, shot);
+    assert.deepEqual(seen.box, [44, 44], id);
+    // The smallest cloud has 7 dots of about 3.7px each.
+    assert(seen.pixels >= 20, `${id}: ${seen.pixels} pixels in the topic colour`);
+  }
+}));
+
 for (const width of widths) test(`map region chips ${width < 640 ? 'scroll in one row' : 'wrap'} ${width}px`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   const chips = () => page.evaluate(() => {
     const box = document.querySelector('.chips'), b = [...box.querySelectorAll('button')];

@@ -103,7 +103,7 @@ export const timeline: Row[] = [
   row(span(after12.map((l) => l.first_audit)), `First audit of ${after12.length} more lessons (rounds 13 to 22).`, reports),
   row(on('2026-12-05'), 'A stricter rule: no lesson passes with a proof or a source still missing. A deep published theorem may be reported with its exact source.',
     issue(519), issue(526)),
-  reviewed((c) => `${c} lessons (rounds 1 to 12) had a second read by another agent.`, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+  reviewed((c) => `${c} lessons (rounds 1 to 12) had a second read.`, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
   reviewed((c) => `${c} lessons (rounds 13 to 15) passed review. Each lesson had its own review.`, 13, 14, 15),
   row(span(later.map((l) => l.latest_check!)), `Fixes and follow-ups were checked on ${later.length} lessons of rounds 13 to 22.`, reports),
   reviewed((c) => `${c} lessons (rounds 16, 17, 18 and 20) passed a group review.`, 16, 17, 18, 20),

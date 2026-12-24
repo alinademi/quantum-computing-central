@@ -29,8 +29,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - A Glossary page (`/words/`) lists every term. A lesson title links to its lesson. Each of the 19 other words has its own page (`/words/born-rule/`) with a definition, notation, an example, a common mistake, its lessons and its sources, written as Markdown in `src/content/words/` ([record](docs/audits/words-352.md)).
 - A search page (`/search/`, linked in the header) finds built lessons at all three levels, glossary words, blog posts, FAQ and timeline text, and planned lessons by title, in an index made at build time. No server.
 - The curriculum and reference registry drive the All lessons page, prerequisites and Learn more picks. Lesson and post files live in `src/content/`.
-- Scientific evidence and release status are separate from built counts. See the [audit standard and evidence index](docs/audits/README.md), [coverage inventory](docs/audits/coverage.json) and [live GitHub issues](https://github.com/alinademi/quantum-algos/issues). A fingerprint match is not a proof or certification.
-- [Previous operating and repair history (pinned)](https://github.com/alinademi/quantum-algos/blob/d88bd2a824250565870addf944d621617d5c5bc7/PRODUCT.md) is preserved in Git; old audit verdicts refer only to their recorded revisions and scope.
+- Scientific evidence and release status are separate from built counts. See the [audit standard and evidence index](docs/audits/README.md), [coverage inventory](docs/audits/coverage.json) and [live GitHub issues](https://github.com/alinademi/quantum-computing-central/issues). A fingerprint match is not a proof or certification.
+- [Previous operating and repair history (pinned)](https://github.com/alinademi/quantum-computing-central/blob/d88bd2a824250565870addf944d621617d5c5bc7/PRODUCT.md) is preserved in Git; old audit verdicts refer only to their recorded revisions and scope.
 
 ## Lesson kit
 

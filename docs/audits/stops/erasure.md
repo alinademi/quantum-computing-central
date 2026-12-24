@@ -19,7 +19,7 @@
 | er-09 | Kubica: at 1% erasure rate, readout error 2p/3, below threshold up to p = 0.51%, 5.2 times the value without knowing places; flags never missed or false (72, 75) | Simulation of a proposal | SOURCE-VERIFIED | Kubica PRX p.3; same in arXiv v1 p.2 | none |
 | er-10 | Ma: 56% of one-qubit and 33% of two-qubit gate errors detected mid-circuit; flagged runs left out (79) | Experiment | SOURCE-VERIFIED | Ma v1 pp.2, 3 | preprint |
 | er-11 | Levine: 1.54% of checks on an erased pair raised no flag; 0.58% of checks on a pair without error raised one (about 0.8% for the superposition state) (80) | Experiment | SOURCE-VERIFIED | Levine v1 p.5 | preprint |
-| er-12 | Scholl: at least 0.9971 with flagged runs discarded and final measurement errors corrected for, 0.9962 without that correction, 0.9985 also correcting undetected preparation errors; dark decays unflagged (81) | Experiment | SOURCE-VERIFIED | Scholl v2 pp.1, 2 | preprint; the share of runs discarded was not found, and the page gives none |
+| er-12 | Scholl: at least 0.9971 with flagged runs discarded and final measurement errors corrected for, 0.9962 without that correction, 0.9985 also correcting undetected preparation errors; dark decays unflagged (81) | Experiment | SOURCE-VERIFIED | Scholl v2 pp.1, 2 | preprint; no share of discarded runs in the abstract (said on the page), and none found in a text search of the paper |
 | er-13 | Lab rows and the guess (87 to 89) | Calculation | PROVEN | P1, P2; unit tests | none |
 
 ## Proofs

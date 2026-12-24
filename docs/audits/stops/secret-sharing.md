@@ -1,6 +1,6 @@
 # secret-sharing: lesson build (#122)
 
-[Issue #122](https://github.com/alinademi/quantum-algos/issues/122). Writer evidence for a new lesson; independent review pending. Line numbers refer to `src/content/stops/secret-sharing.mdx` in the commit that adds this file. Sim `src/lib/sims/secret-sharing.ts`, tests `secret-sharing.test.ts`.
+[Issue #122](https://github.com/alinademi/quantum-algos/issues/122). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 831f04fd882503dbf92ecb4a7f75215aaf6441e9. Line numbers refer to `src/content/stops/secret-sharing.mdx` at that commit. Sim `src/lib/sims/secret-sharing.ts`, tests `secret-sharing.test.ts`.
 
 **Scope:** split a secret, classical or quantum, so only enough parties together can rebuild it. **Needs:** ghz-paradox, crypto-basics (built).
 
@@ -13,7 +13,7 @@
 | share-01 | Two-of-two splitting of a number or bit: each share alone says nothing, together they give the secret (18, 30) | Classical | PROVEN | P1 | none |
 | share-02 | With a polynomial, any k of n holders can be made enough and fewer learn nothing (22, 30) | Classical | PROVEN | P1; Cleve et al. PDF p. 1 cites Blakley and Shamir, 1979 | none |
 | share-03 | A qubit cannot be copied but can be spread so that enough pieces rebuild it (3, 20) | Quantum | PROVEN | P6, P8 | none |
-| share-04 | Two separate groups cannot both rebuild it, so n < 2k; more than half of the pieces are needed (6, 22, 54) | No-go | PROVEN and SOURCE-VERIFIED | P7; Cleve et al. Theorem 2, PDF p. 2 | none |
+| share-04 | Two separate groups cannot both rebuild it, so n < 2k; more than half of the pieces are needed (2, 6, 22, 54) | No-go | PROVEN and SOURCE-VERIFIED | P7; Cleve et al. Theorem 2, PDF p. 2 | none |
 | share-05 | A scheme exists for every k ≤ n < 2k (3, 54) | Construction | PROVEN and SOURCE-VERIFIED | P8; test k = 3, n = 5; Cleve et al. Theorem 5, PDF p. 3 | none |
 | share-06 | GHZ key bit: even numbers of Y fix Bob XOR Charlie, with the XOR 1 for two Y; one of them alone learns nothing (32, 50) | Ideal states | PROVEN and SOURCE-VERIFIED | P2; test "8 basis choices"; Hillery et al. PDF p. 2 | none |
 | share-07 | If all are honest, measurements trusted and the four rules certain, the three qubits are GHZ and nothing outside is linked (50) | Stabilizer | PROVEN | P3; test "state that keeps all four rules" | Does not cover a cheating member |

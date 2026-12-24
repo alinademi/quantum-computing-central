@@ -1,6 +1,6 @@
 # remote-state-prep: lesson build (#121)
 
-[Issue #121](https://github.com/alinademi/quantum-algos/issues/121). Writer evidence for a new lesson; independent review pending. Line numbers refer to `src/content/stops/remote-state-prep.mdx` in the commit that adds this file. Sim `src/lib/sims/remote-state-prep.ts`, tests `remote-state-prep.test.ts`.
+[Issue #121](https://github.com/alinademi/quantum-algos/issues/121). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 831f04fd882503dbf92ecb4a7f75215aaf6441e9. Line numbers refer to `src/content/stops/remote-state-prep.mdx` at that commit. Sim `src/lib/sims/remote-state-prep.ts`, tests `remote-state-prep.test.ts`.
 
 **Scope:** prepare a known state far away with fewer classical bits than teleportation needs. **Needs:** teleportation (built).
 

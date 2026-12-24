@@ -63,7 +63,7 @@ export const mathLab: MathLab = {
       { label: 'What 0 and 1 are', value: MODES[code] },
       { label: 'Chance to read the bit that was sent', value: percent(rightChance(code, sent, noise)) },
       { label: 'Share of photons that give that reading', value: percent(share) + (share < 1 ? ': only the middle arrival slot, with a passive interferometer' : '') },
-      { label: 'Does it act on this code?', value: noise.startsWith('turn') && !turns(code, noise) ? 'No: a polarization turn does not change the arrival time or the frequency' : noise === 'none' ? 'Nothing happens' : 'Yes' },
+      { label: 'Does the change on the way act on this code?', value: noise.startsWith('turn') && !turns(code, noise) ? 'No: a polarization turn does not change the arrival time or the frequency' : noise === 'none' ? 'Nothing happens' : 'Yes' },
       { label: 'Precision', value: 'Ideal values, no shots, rounded to four decimals.' },
     ];
   },

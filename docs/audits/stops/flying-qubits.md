@@ -1,6 +1,6 @@
 [37m# flying-qubits: lesson build (#131)[0m
 
-[37m[Issue #131](https://github.com/alinademi/quantum-algos/issues/131). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit cc6bdd9482e80d85614b3b7de75a5383bb5ed773. Line numbers refer to `src/content/stops/flying-qubits.mdx` at that commit. Sim `src/lib/sims/flying-qubits.ts`, tests `flying-qubits.test.ts`.[0m
+[37m[Issue #131](https://github.com/alinademi/quantum-algos/issues/131). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ca31c2ff66a24e3f0798be313b64b5231b906980. Line numbers refer to `src/content/stops/flying-qubits.mdx` at that commit. Sim `src/lib/sims/flying-qubits.ts`, tests `flying-qubits.test.ts`.[0m
 
 [37m**Scope:** why photons carry qubits between places, and the codes used: polarization, time-bin, frequency. **Needs:** qubit, photonic (built).[0m
 

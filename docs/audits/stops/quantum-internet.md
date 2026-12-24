@@ -1,6 +1,6 @@
 # quantum-internet: lesson build (#130)
 
-[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 290ae5d12da5b82d31c59c42685f13b73e03ef81. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
+[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ca31c2ff66a24e3f0798be313b64b5231b906980. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
 
 **Scope:** six stages from trusted-repeater networks to quantum computing networks, and what each unlocks. **Needs:** teleportation (built).
 

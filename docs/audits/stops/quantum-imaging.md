@@ -1,6 +1,6 @@
 # quantum-imaging: lesson build (#223)
 
-[Issue #223](https://github.com/alinademi/quantum-algos/issues/223). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1f3077cb952acd183a8dec4bae74e03493ca582b. Line numbers refer to `src/content/stops/quantum-imaging.mdx` at that commit. Sim `src/lib/sims/quantum-imaging.ts`, tests `quantum-imaging.test.ts`.
+[Issue #223](https://github.com/alinademi/quantum-algos/issues/223). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 05605b3e1a90ed2467913f4e6e31c9d1bb23b9c0. Line numbers refer to `src/content/stops/quantum-imaging.mdx` at that commit. Sim `src/lib/sims/quantum-imaging.ts`, tests `quantum-imaging.test.ts`.
 
 **Scope:** ghost imaging, sub-shot-noise images, and imaging with photons that never hit the camera. **Needs:** entanglement, shot-noise-limit (built). Target detection in noise is on `quantum-illumination` and is only linked.
 
@@ -19,7 +19,7 @@
 | qi-09 | Three ratios and their faint-object thresholds: eta > 0, 50%, 2/3 (48-52) | Mathematics | PROVEN | proofs 1, 2; Brida eqs. 1 and 2 (pp. 2, 3) for the first two | the third is derived here |
 | qi-10 | Best fraction (1 - alpha) eta; thresholds above 0 and about 62% (54) | Mathematics | PROVEN | proof 3 | needs rough alpha and eta, said so |
 | qi-11 | sigma = 0.452 +/- 0.005; 70% optics; 5% film; more than 30% and 70%, classical cases from the same data (56) | Experiment | SOURCE-VERIFIED | Brida pp. 4, 6, 5 | see source errors |
-| qi-12 | 8000 pixels at 80% of shot noise; up to 1.46 against an ideal laser with a perfect detector, same photons through the sample, absorption up to 50% (56) | Experiment | SOURCE-VERIFIED | Samantaray p. 1; Moreau and others 2017 p. 1 | abstract-level figures; not an image for the second |
+| qi-12 | sigma = 0.8 at 5 um over more than 8000 pixels, beats a split beam (about 1.1 in signal to noise, faint object) and not one beam; variance up to 1.46 times smaller than an ideal laser with a perfect detector, same photons through the sample, absorption up to 50%: 1.2 in signal to noise, 32% fewer photons (56) | Experiment | SOURCE-VERIFIED; conversions PROVEN | Samantaray pp. 4, 5 (eq. 3), 10; Moreau and others 2017 pp. 1, 3 (eq. 4), 4 (Fig. 4); 1/sqrt(0.8) = 1.12, 1/sqrt(1.6) = 0.79, sqrt(1.46) = 1.21, 1 - 1/1.46 = 0.32 | second is not an image |
 | qi-13 | Covariance of the total with pixel x is sigma_I^2 T(x); thermal light in theory; computed reference (58) | Mathematics and theory | PROVEN; SOURCE-VERIFIED | proof 4; Gatti p. 1; Shapiro p. 1 | none |
 | qi-14 | Low gain and perfect overlap: visibility = amplitude transmission; 77 +/- 1% with no object; seeded classical version (60) | Experiment and theory | SOURCE-VERIFIED; visibility also PROVEN | proof 5; Lemos pp. 2, 3, 10; Cardoso p. 1 | none |
 | qi-15 | Lab rows, Guess, badge, not-shown list (66-69) | Model output | PROVEN (numerical) | proofs 1-3; tests | none |
@@ -42,7 +42,7 @@ The list of experiments; better detectors move the measured figures.
 
 ## Source errors and errata
 
-Brida and others: the body says the titanium film absorbs 5% (p. 4), the Figure 1 caption says alpha = 0.5 (p. 6). This ledger and the page use 5%, because the body states it as the object used for the measurements, and the ratios the caption predicts at sigma = 0.35 (about 1.2 and 1.7) follow from the equations at about 5%, not at 50%. Errata search: not run. Journal texts were not read for any source; all were read as arXiv versions. Pittman, Shih, Strekalov and Sergienko (1995, Phys. Rev. A 52, R3429) was not read.
+Brida and others: the body says the titanium film absorbs 5% (p. 4), the Figure 1 caption says alpha = 0.5 (p. 6). This ledger and the page use 5%, because the body states it as the object used for the measurements, and the ratios the caption predicts at sigma = 0.35 (about 1.2 and 1.7) follow from the equations at about 5%, not at 50%. Moreau and others 2017: the body (p. 4) calls the best result a reduction in variance by 46 +/- 6%, but the performance ratio they define (eq. 4, classical variance over measured variance) is 1.46, which is a reduction of 32%, as their abstract and Fig. 4 say. The page uses the ratio. Errata search: not run. Journal texts were not read for any source; all were read as arXiv versions. Pittman, Shih, Strekalov and Sergienko (1995, Phys. Rev. A 52, R3429) was not read.
 
 ## Source manifest
 
@@ -55,8 +55,8 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 | lemos-2014-undetected | https://arxiv.org/pdf/1401.4318v2 | arXiv v2 | 1144030 | `dcf0430c99c3ce8f229eb4f6ea0ff6dd02729b98f628a4a855611e9b49a35e39` | Registry row; title and authors on p. 1 | PDF pp. 1-3, 6-10 |
 | gatti-2004-correlated | https://arxiv.org/pdf/quant-ph/0307187v1 | arXiv v1 | 155948 | `6455ded8138d811889f85c5eae25f183f3bcaed3b9070f2dd2c9a14d5269a147` | Title and arXiv stamp on p. 1; Crossref 10.1103/PhysRevA.70.013802 | PDF pp. 1, 5 |
 | shapiro-2008-computational | https://arxiv.org/pdf/0807.2614v1 | arXiv v1 | 207396 | `e19014a6f108325a3edcd345292307eaa52a8ad4e3337e92860991ac2845a8a7` | Title and arXiv stamp on p. 1; Crossref 10.1103/PhysRevA.78.061802 | PDF p. 1 |
-| samantaray-2017-microscope | https://arxiv.org/pdf/1612.06169v1 | arXiv v1 | 1348955 | `a693be485b02909d9596c49aeea3fd0de1a65946f40921252a89db6990aadd22` | Title and authors on p. 1; Crossref 10.1038/lsa.2017.5 | PDF p. 1 |
-| moreau-2017-absorption | https://arxiv.org/pdf/1611.07871v1 | arXiv v1 | 1637690 | `8ff87ed22c9665c2e9f0b45e2f37d021fdb76d4fe1bd58ce527248b743bf0ad2` | Title and arXiv stamp on p. 1; Crossref 10.1038/s41598-017-06545-w | PDF p. 1 |
+| samantaray-2017-microscope | https://arxiv.org/pdf/1612.06169v1 | arXiv v1 | 1348955 | `a693be485b02909d9596c49aeea3fd0de1a65946f40921252a89db6990aadd22` | Title and authors on p. 1; Crossref 10.1038/lsa.2017.5 | PDF pp. 1, 4, 5, 10 |
+| moreau-2017-absorption | https://arxiv.org/pdf/1611.07871v1 | arXiv v1 | 1637690 | `8ff87ed22c9665c2e9f0b45e2f37d021fdb76d4fe1bd58ce527248b743bf0ad2` | Title and arXiv stamp on p. 1; Crossref 10.1038/s41598-017-06545-w | PDF pp. 1, 3, 4 |
 | cardoso-2018-classical | https://arxiv.org/pdf/1801.09101v1 | arXiv v1 | 804046 | `4a9b0dcdb57679f7576b970b7b7b43ac1407672f6d672a121c05ee233ad9cacb` | Title and arXiv stamp on p. 1; Crossref 10.1103/PhysRevA.97.033827 | PDF p. 1 |
 
 ## Verification

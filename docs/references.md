@@ -1508,6 +1508,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | unruh-2014-position | Unruh | 2014 | Quantum Position Verification in the Random Oracle Model | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-662-44381-1_1 | - | - | Cited without a link: the reference check does not accept the publisher PDF. Theorem 2 (PDF p. 4), Theorem 6 (p. 12) |
 | may-2026-nlqc | May | 2026 | Entanglement cost in non-local quantum computation | arXiv | Lecture notes | Research | - | arXiv:2605.02840 | https://arxiv.org/abs/2605.02840v4 | Lower bounds so far are linear (PDF p. 134) |
 | may-2026-cds | May | 2026 | Conditional disclosure of secrets with polynomial randomness and quantum communication | arXiv | Preprint | Research | - | arXiv:2612.12420 | https://arxiv.org/abs/2612.12420v1 | Not peer reviewed; proofs not checked here |
+| microsoft-resource-estimator | Microsoft | 2026 | Introduction to the resource estimator | Microsoft Learn | Docs | Graduate | - | - | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation | Page dated 17 June 2026; read 24 December 2026 |
 | bogner-2026-routing | Bogner | 2026 | Linear entanglement suffices for f-routing | arXiv | Preprint | Research | - | arXiv:2611.30947 | https://arxiv.org/abs/2611.30947v1 | Not peer reviewed; proofs not checked here |
 | newhouse-2023-sp1800-38 | Newhouse et al. | 2023 | Migration to Post-Quantum Cryptography (SP 1800-38, preliminary draft) | National Institute of Standards and Technology | Standard | University | - | - | https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1) | Publication page; preliminary draft of 19 December 2023 |
 | bipm-2019-si | BIPM | 2019 | The International System of Units (SI), 9th edition | Bureau International des Poids et Mesures | Standard | University | - | - | https://www.bipm.org/en/publications/si-brochure | Version 4.01 read |
@@ -2967,9 +2968,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mitigation-tools | ibm-estimator-noise | Noise management with the Estimator, resilience levels | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management#resilience-level |
 | qec-tools | gidney-2021-stim | Full paper: Stim | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/ |
 | qec-tools | higgott-2022-pymatching | Full paper: PyMatching | https://arxiv.org/abs/2105.13082 |
-| resource-estimators | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
-| resource-estimators | qualtran-docs | Qualtran | https://quantumai.google/qualtran |
-| resource-estimators | harrigan-2024-qualtran | Full paper: Qualtran | https://arxiv.org/abs/2409.04643 |
+| resource-estimators | harrigan-2024-qualtran | Qualtran: from building blocks to physical cost models | https://arxiv.org/pdf/2409.04643v1#page=31 |
+| resource-estimators | beverland-2022-estimation | The counting formulas | https://arxiv.org/pdf/2211.07629v1#page=29 |
+| resource-estimators | microsoft-resource-estimator | What the Microsoft tool asks for and returns | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
 | benchmark-tools | quetschlich-2023-mqtbench | Full paper: MQT Bench | https://quantum-journal.org/papers/q-2023-07-20-1062/pdf/ |
 | benchmark-tools | lubinski-2023-benchmarks | Full paper: QED-C benchmarks | https://arxiv.org/abs/2110.03137 |
 | benchmark-tools | tomesh-2022-supermarq | Full paper: SupermarQ | https://arxiv.org/abs/2202.11045 |

@@ -1,0 +1,62 @@
+---
+description: "From a simulator to a real quantum computer: accounts and keys, reading calibration data, picking qubits, the queue and how cost is counted."
+answer: "You send your circuit to a provider through an account. The circuit is rewritten for the chosen chip, waits in a queue, runs many shots and returns counts. The calibration data tell you how noisy each qubit and gate was when last measured."
+myth:
+  claim: "The pair with the best two-qubit gate is the best pair."
+  truth: "No, not for every circuit. Readout errors count too. For a short circuit, a pair with a worse gate and much better readout can do better."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/run-on-hardware.ts';
+
+<Depth level="kid">
+
+A simulator is like cooking in a toy kitchen: nothing burns. A real quantum computer is a shared oven far away. You need a booking, you wait your turn, and the oven is not perfectly even.
+
+Before you bake, you read the note on the oven that says which shelf heats badly, and you pick another.
+
+Where the picture breaks: the same recipe on the same real chip gives different results from run to run, so you bake many times and count.
+
+</Depth>
+
+<Depth level="student">
+
+Facts about IBM and Amazon Braket below are from their documentation as it was on December 24, 2026.
+
+**The road from simulator to device.**
+
+1. Get an account and a key. IBM's guide uses an [IBM Cloud account and an API token](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/cloud-setup); Amazon Braket needs an [AWS account and permission](https://docs.aws.amazon.com/braket/latest/developerguide/braket-enable-overview.html). Never put a key in code or in a repository.
+2. [Compile](/learn/transpilation/) the circuit: only some gates exist, and only some qubits are [connected](/learn/qubit-routing/).
+3. Wait in the [queue](/learn/cloud/).
+4. Run many [shots](/learn/shots/).
+5. Read counts, not a single answer. Expect [noise](/learn/readout/).
+6. Pay, if the plan is not free.
+
+**Calibration data.** IBM's documentation lists for each qubit and gate values from [regular benchmarking](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information), each with the time it was measured: T1, T2, readout error and two-qubit gate error. They can be out of date when your job runs. See [calibration](/learn/calibration/).
+
+**Picking qubits.** The software can choose for you: one Qiskit step [scores layouts by their average error](https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages). Still look at the table if your circuit cares more about one kind of error, or if the data are old.
+
+**Cost.** On IBM's platform, usage is counted in [resource units](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview), one per minute of time on the quantum processor for standard jobs, and a [cost limit](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/manage-cost) can be set. On Amazon Braket you pay [a fee per task and per shot, or per reserved hour](https://aws.amazon.com/braket/pricing/).
+
+We ran nothing on hardware for this page.
+
+</Depth>
+
+<Depth level="engineer">
+
+Facts about IBM and Amazon Braket below are from their documentation as it was on December 24, 2026.
+
+**What the numbers are.** In IBM's documentation, the readout error is the mean of P(read 0 after preparing 1) and P(read 1 after preparing 0); T2 comes from a Hahn echo; the two-qubit error comes from randomized benchmarking and includes a layer of one-qubit gates.
+
+**Queue.** On IBM's platform it is [generally impossible to guarantee when a job runs](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/fair-share-scheduler). On Amazon Braket, tasks are [processed in the order received](https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html), and each device shows its status and queue depth.
+
+**A rough score.** To compare qubit choices you can multiply the chances of no error: $(1-e_2)^k(1-r_A)(1-r_B)$, with two-qubit error $e_2$, $k$ two-qubit gates and readout errors $r_A$ and $r_B$. This formula is ours. It assumes independent errors and leaves out one-qubit gates, waiting, crosstalk and drift. It ranks choices roughly; it is not the chance that the run succeeds. See [readout mitigation](/learn/readout-mitigation/) for correcting counts afterwards.
+
+</Depth>
+
+<Lab title="Pick the pair" intro="Two pairs of qubits from a made-up calibration table. Choose how many two-qubit gates your circuit has and see which pair scores higher." model="Math calculation" notShown="Any real chip. One-qubit gates, decay while waiting, crosstalk, drift and routing are left out. The score assumes independent errors and is not a success chance.">
+  <Guess {...guess} />
+  <CalcLab id="run-on-hardware" lab={mathLab} />
+</Lab>

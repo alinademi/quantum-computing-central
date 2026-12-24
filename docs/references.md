@@ -993,6 +993,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pironio-2010-random | Pironio et al. | 2010 | Random numbers certified by Bell’s theorem | Nature | Paper | Research | 10.1038/nature09008 | arXiv:0911.3427 | - | - |
 | plenio-2005-measures | Plenio and Virmani | 2005 | An introduction to entanglement measures | arXiv | Review | Graduate | - | arXiv:quant-ph/0504163 | - | - |
 | pompili-2022-stack | Pompili et al. | 2022 | Experimental demonstration of entanglement delivery using a quantum network stack | npj Quantum Information | Paper | Research | 10.1038/s41534-022-00631-2 | arXiv:2111.11332 | - | - |
+| pirker-2019-stack | Pirker and Dür | 2019 | A quantum network stack and protocols for reliable entanglement-based networks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/ab05f7 | arXiv:1810.03556 | - | v1 p. 7 |
+| kozlowski-2020-protocol | Kozlowski, Dahlberg and Wehner | 2020 | Designing a quantum network protocol | Proceedings of the 16th International Conference on emerging Networking EXperiments and Technologies | Paper | Research | 10.1145/3386367.3431293 | arXiv:2010.02575 | - | v1 pp. 6-7 |
+| delledonne-2025-qnodeos | Delle Donne et al. | 2025 | An operating system for executing applications on quantum network nodes | Nature | Paper | Research | 10.1038/s41586-025-08704-w | arXiv:2407.18306 | - | v1 p. 1 (preprint) |
 | portmann-2022-security | Portmann and Renner | 2022 | Security in quantum cryptography | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.94.025008 | arXiv:2102.00021 | - | - |
 | preskill-2012-crossroads | Preskill | 2012 | Quantum computing and the entanglement frontier | arXiv | Paper | University | - | arXiv:1203.5813 | - | - |
 | preskill-2016-shannon | Preskill | 2016 | Quantum Shannon Theory | arXiv | Lecture notes | Graduate | - | arXiv:1604.07450 | - | - |
@@ -2632,8 +2635,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-internet | kimble-2008-internet | Full paper: the quantum internet | https://arxiv.org/abs/0806.4195v1 |
 | quantum-internet | azuma-2023-repeaters | Section VI.A.2, Stages of the quantum internet | https://arxiv.org/abs/2212.10820v2 |
 | network-stack | kozlowski-2023-rfc9340 | Section 5, Architecture of a Quantum Internet | https://www.rfc-editor.org/rfc/rfc9340.html#section-5 |
-| network-stack | dahlberg-2019-linklayer | Full paper: a link layer protocol for quantum networks | https://arxiv.org/abs/1903.09778v1 |
-| network-stack | pompili-2022-stack | Full paper: experimental demonstration of entanglement delivery using a quantum network stack | https://arxiv.org/abs/2111.11332v2 |
+| network-stack | dahlberg-2019-linklayer | A proposed stack of layers, drawn and explained | https://arxiv.org/pdf/1903.09778v1#page=2 |
+| network-stack | pompili-2022-stack | A link layer run on two diamond nodes | https://arxiv.org/pdf/2111.11332v2#page=8 |
 | entanglement-routing | pant-2019-routing | Full paper: routing entanglement in the quantum internet | https://arxiv.org/abs/1708.07142v2 |
 | entanglement-routing | kozlowski-2023-rfc9340 | Section 7, A Thought Experiment Inspired by Classical Networks (routing) | https://www.rfc-editor.org/rfc/rfc9340.html#section-7 |
 | distributed-qc | wang-2024-rfc9583 | Section 4.3, Distributed Quantum Computing | https://www.rfc-editor.org/rfc/rfc9583.html#section-4.3 |

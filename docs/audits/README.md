@@ -394,6 +394,8 @@ provenance; leave them intact as records evolve.
    its record is `reviewed` and its report has the heading
    `## Independent review, <date of the PASS>, revision <commit that passed>`.
    Add both on the lesson's branch, then get a PASS on that commit and merge.
+   Its report's first eight lines give the date and the full commit audited,
+   which already holds the lesson, and name no round ticket or batch.
 
 Limitations: the guard checks that a reviewed SHA resolves to a Git commit and is named in the report, not that the pinned commit has the same inputs as the present tree. The observer must compare the exact candidate inputs. Fingerprinting is deterministic change detection, not a proof,
 source-body verifier, release or accessibility certification. The simple

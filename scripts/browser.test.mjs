@@ -2809,8 +2809,10 @@ test('audit log: every number in In short, Still open and the timeline is the on
   const day = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const fact = key => page.locator(`[data-fact="${key}"]`).innerText();
   assert.equal(await fact('reports'), `${count(l => l.report)} of ${all.length}`);
-  const latest = all.map(l => l.latest_check).filter(Boolean).sort().at(-1), first = all.map(l => l.first_audit).sort()[0];
-  assert.equal(await fact('checks'), `${day(first).split(', ')[0]} to ${day(latest)}`);
+  // An audit with no review yet has a date too.
+  const dates = all.flatMap(l => [l.first_audit, l.latest_check]).filter(Boolean).sort();
+  const first = day(dates[0]), latest = day(dates.at(-1));
+  assert.equal(await fact('checks'), `${first.split(', ')[1] === latest.split(', ')[1] ? first.split(', ')[0] : first} to ${latest}`);
   assert((await fact('second')).startsWith(`${upTo12} lessons. The other ${all.length - upTo12 - waiting} had a narrower review.`));
   assert.match(await fact('changed'), new RegExp(`^${count(l => l.changed_after_audit)} lessons\\.`));
   assert.equal(await fact('since'), `${count(l => l.changed_since_check === true)} lessons. For ${count(l => l.changed_since_check === null)} more, no checked version was recorded, so we cannot tell.`);

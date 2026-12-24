@@ -1,6 +1,6 @@
 # certified-randomness: lesson build (#222)
 
-[Issue #222](https://github.com/alinademi/quantum-algos/issues/222). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2f53c5ea31713a642537c1118b6a557289e5d0d7. Line numbers refer to `src/content/stops/certified-randomness.mdx` at that commit. Sim `src/lib/sims/certified-randomness.ts`, tests `certified-randomness.test.ts`.
+[Issue #222](https://github.com/alinademi/quantum-algos/issues/222). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ffb66c5fc1c1d887fe5d37d99514e968a09b9366. Line numbers refer to `src/content/stops/certified-randomness.mdx` at that commit. Sim `src/lib/sims/certified-randomness.ts`, tests `certified-randomness.test.ts`.
 
 **Scope:** random circuit sampling on a remote quantum computer gives randomness a classical check can certify. **Needs:** di-randomness, advantage (built). The March 2025 run's numbers and the "how strong a cheater" lab are on `verifiable-advantage`; this page owns why a classical score can certify and what must be believed.
 
@@ -18,7 +18,7 @@
 | cr-08 | Bell tests need no computing assumption but need separated devices (41) | Comparison | SOURCE-VERIFIED | AH pp. 5-6; amplification p. 2 | details on `di-randomness` |
 | cr-09 | Trace-norm definition (49) | Definition | SOURCE-VERIFIED | Liu p. 24 | none |
 | cr-10 | Honest score N sum p^2 - 1, likeliest N p_max - 1, never lower (51) | Mathematics | PROVEN | proof 1 | none |
-| cr-11 | LLHA; Theorem 5.11 without entanglement; Theorem 7.17 with entanglement in the random oracle model; checking about 2^n (53) | Research theorem | SOURCE-VERIFIED, reported not re-proved | AH pp. 35, 34, 41, 70, 1, 7 | unproven assumption said so |
+| cr-11 | LLHA; Theorem 5.11 without entanglement; Theorem 7.17 with entanglement in the random oracle model; both conditioned on the client not aborting, on smooth min-entropy given the circuits (7.17: also the eavesdropper's system), with a lost term that depends on the chance p of passing and the smoothing error (5.11: sqrt(m log(2/(eps^2 p^2))); 7.17: sqrt(m (1 + log(1/(p eps))))); checking about 2^n (53) | Research theorem | SOURCE-VERIFIED, reported not re-proved | AH pp. 35, 34, 41, 70, 1, 7 | unproven assumption said so |
 | cr-12 | March 2025 cheater model on H2-1 (55) | Experiment | SOURCE-VERIFIED | Liu p. 11 (model), p. 4 (perfect quantum computer), p. 28 (same simulation method) | no numbers repeated |
 | cr-13 | November 2025 preprint: 98-qubit Helios, 64 qubits, 276 two-qubit gates, 11,961 pairs on Aurora, score 0.586, 30 ms average, weak randomness in, claim needs fast answers (57) | Experiment, preprint | SOURCE-VERIFIED | amplification pp. 1-3 | marked preprint |
 | cr-14 | Lab rows, Guess, badge, not-shown list (61-63) | Model output | PROVEN (numerical) | proof 3; tests | certifies nothing, said so |

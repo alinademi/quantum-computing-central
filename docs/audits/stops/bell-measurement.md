@@ -1,6 +1,6 @@
 # bell-measurement: lesson build (#213)
 
-[Issue #213](https://github.com/alinademi/quantum-algos/issues/213). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6186e8495a91f128f9946c3de8c17541a16d964e. Line numbers refer to `src/content/stops/bell-measurement.mdx` at that commit. Sim `src/lib/sims/bell-measurement.ts`, tests `bell-measurement.test.ts`.
+[Issue #213](https://github.com/alinademi/quantum-algos/issues/213). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6186e8495a91f128f9946c3de8c17541a16d964e. Line numbers refer to `src/content/stops/bell-measurement.mdx` at that commit. One link was added after that commit (75% to Hauser p. 1), in the commit that carries this sentence; line numbers did not move. Sim `src/lib/sims/bell-measurement.ts`, tests `bell-measurement.test.ts`.
 
 **Scope:** linear optics can only tell apart 2 of the 4 Bell states, so success is at most 50%. **Needs:** hom, bell-states (built).
 
@@ -17,7 +17,7 @@
 | bm-07 | Splitter convention and outputs of the four states (44-54) | Derivation | PROVEN | proof 1; test against a two-particle calculation | none |
 | bm-08 | Even with helper bosons and feed-forward, no never-failing linear measurement (56) | Theorem, cited | SOURCE-VERIFIED | Lutkenhaus, Calsamiglia and Suominen p. 1 | none |
 | bm-09 | 3/4 with four single photons, fixed setup; larger helper states closer to 1 (58) | Theory, cited | SOURCE-VERIFIED | Ewert and van Loock pp. 2, 4 | theory, and the page says so |
-| bm-10 | 57.9 +- 1.4% of 62.5%; 69.3 +- 0.3% of 75%; post-selected and corrected (60-63) | Experiment | SOURCE-VERIFIED | Bayerbach pp. 1, 9; Hauser pp. 3, 5 | not chances per try |
+| bm-10 | 57.9 +- 1.4% of 62.5%; 69.3 +- 0.3% of 75%; post-selected and corrected (60-63) | Experiment | SOURCE-VERIFIED | Bayerbach pp. 1, 9; Hauser pp. 1 (75%), 3, 5 | not chances per try |
 | bm-11 | Same joint step in teleportation and swapping (65) | Link | PROVEN | both protocols use a Bell measurement | none |
 | bm-12 | Lab rows, Guess, badge, not-shown list (69-72) | Model output | PROVEN | proofs 1, 2; tests of all 16 settings | none |
 

@@ -1,0 +1,65 @@
+---
+description: "When a qubit slips into a third level outside 0 and 1, why that is not an ordinary error, and how it is cleared."
+answer: "Many qubits have more energy levels than the two used as 0 and 1. Leakage is slipping into one of the extra levels. The qubit can stay there for many rounds and spoil check after check, until it falls back or is reset."
+myth:
+  claim: "Leakage is just another bit flip."
+  truth: "A bit flip leaves the qubit inside 0 and 1. A leaked qubit is outside them, can stay there for many rounds, and can cause errors again and again."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/leakage.ts';
+
+<Depth level="kid">
+
+Think of a ball on a staircase. The bottom step means 0 and the next one means 1. There are more steps above, and nobody wants the ball there.
+
+Sometimes a push sends it higher. Now it is neither 0 nor 1. Anyone who asks what it says gets nonsense, round after round, until the ball rolls down or someone puts it back.
+
+Where the picture breaks: a qubit can be between steps in a quantum way, which a ball cannot.
+
+</Depth>
+
+<Depth level="student">
+
+**The extra steps.** A [transmon](/learn/transmon/) has levels above 0 and 1, spaced only a little differently. So a control pulse meant for 0 and 1 can [also reach the next level](https://arxiv.org/pdf/1904.06560v5#page=30). Shaping the pulse [lowers that](/learn/pulse-control/).
+
+**Why it is worse than a flip.** Error correction checks qubits round after round. A leaked qubit stays wrong across rounds, and its trouble can [spread to neighbors](https://arxiv.org/pdf/2211.04728v1#page=2). The usual assumption that errors [strike independently](https://arxiv.org/pdf/2102.06131v1#page=5) then fails.
+
+**Clearing it.** A reset can push a leaked qubit [back to 0](https://arxiv.org/pdf/2102.06131v1#page=1). On one Google processor running a bit-flip repetition code for 30 rounds, the error suppression factor [was 2.80 with reset of the checking qubits and 1.98 without](https://arxiv.org/pdf/2102.06131v1#page=5). The factor says how many times the logical error rate drops when the code grows a step.
+
+**Data qubits too.** On a Google processor running a small [surface code](/learn/surface-code/), leaked data qubits [reached nearly 5%](https://arxiv.org/pdf/2211.04728v1#page=4) after 30 rounds with no reset. Resetting only the checking qubits left over 1.5%. Also clearing the data qubits [held them near 0.1%](https://arxiv.org/pdf/2211.04728v1#page=5).
+
+**Worked example.** A leaked qubit comes back with chance 0.05 each round. On average it stays leaked 1/0.05 = 20 rounds.
+
+</Depth>
+
+<Depth level="engineer">
+
+**A two-state model.** Each round an unleaked qubit leaks with chance $L_1$, and a leaked one returns with chance $L_2$. If $p_n$ is the chance it is leaked after $n$ rounds, then
+
+$$
+p_{n+1} = (1-L_2)\,p_n + L_1(1-p_n).
+$$
+
+Starting from $p_0 = 0$, this gives
+
+$$
+p_n = \frac{L_1}{L_1+L_2}\left(1-(1-L_1-L_2)^n\right).
+$$
+
+To check it: the fixed point is $L_1/(L_1+L_2)$, and the distance from it shrinks by the factor $1-L_1-L_2$ each round. Leakage benchmarking [fits this same decay](https://arxiv.org/pdf/1704.03081v1#page=3). The stay in the leaked state ends with chance $L_2$ each round, so it lasts $1/L_2$ rounds on average.
+
+**Wrong twice running** means a check is wrong in one round and again in the very next one. Say a leaked qubit's check is a [coin flip](https://arxiv.org/pdf/2102.06131v1#page=4) and an unleaked one is always right. With long-run share $p$, one round is wrong with chance $p/2$, and two in a row with chance $p(1-L_2)/4$. Independent errors at the same rate would give $p^2/4$.
+
+With $L_1 = 0.1$ and $L_2 = 0.4$: $p = 0.2$, one round is wrong 10% of the time, and two in a row 3%. Independent errors would give 1%.
+
+The model assumes the same chances every round and no spreading. Real devices [break both](https://arxiv.org/pdf/2211.04728v1#page=2). For how rounds of checks work, see [repeated rounds](/learn/repeated-rounds/).
+
+</Depth>
+
+<Lab title="How long does it stay?" intro="Set the chance to leak, to fall back and to be reset. The model assumes the same chances every round and that leakage never spreads." model="Math calculation" notShown="Spreading to neighbors, chances that change between rounds, errors added by the reset, ordinary errors, and any real device.">
+<Guess {...guess} />
+<CalcLab id="leakage" lab={mathLab} />
+</Lab>

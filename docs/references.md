@@ -114,6 +114,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | malinowski-2023-wiring | Malinowski, Allcock and Ballance | 2023 | How to wire a 1000-qubit trapped ion quantum computer | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.040313 | arXiv:2305.12773 | https://arxiv.org/abs/2305.12773v1 | v1 read |
 | marxer-2025-gates | Marxer et al. | 2025 | Above 99.9% Fidelity Single-Qubit Gates, Two-Qubit Gates, and Readout in a Single Superconducting Quantum Device | arXiv | Preprint | Research | - | arXiv:2508.16437 | https://arxiv.org/abs/2508.16437v1 | arXiv record names PRX Quantum 7, 020333 (2026) |
 | mceliece-1978-public-key | McEliece | 1978 | A public-key cryptosystem based on algebraic coding theory | DSN Progress Report 42-44, Jet Propulsion Laboratory | Paper | Research | - | - | https://tda.jpl.nasa.gov/progress_report2/42-44/44N.PDF | Scanned report, pages 114 to 116 |
+| mcewen-2021-leakage | McEwen et al. | 2021 | Removing leakage-induced correlated errors in superconducting quantum error correction | Nature Communications | Paper | Research | 10.1038/s41467-021-21982-y | arXiv:2102.06131 | - | v1 pp. 1, 4, 5 |
 | meng-2026-integrated-memory | Meng et al. | 2026 | Efficient integrated quantum memory for light | Nature Photonics | Paper | Research | 10.1038/s41566-026-01845-y | arXiv:2511.05928 | https://arxiv.org/abs/2511.05928v1 | arXiv v1 read |
 | meyer-2020-assessment | Meyer et al. | 2020 | Assessment of Rydberg atoms for wideband electric field sensing | Journal of Physics B | Paper | Research | 10.1088/1361-6455/ab6051 | arXiv:1910.00646 | - | - |
 | melhuish-2013-dilution | Melhuish et al. | 2013 | A tiltable single-shot miniature dilution refrigerator for astrophysical applications | Cryogenics | Paper | Research | 10.1016/j.cryogenics.2013.03.002 | arXiv:1212.2085 | - | - |
@@ -275,6 +276,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | farhi-1998-parity | Farhi et al. | 1998 | A Limit on the Speed of Quantum Computation in Determining Parity | arXiv | Paper | Research | - | arXiv:quant-ph/9802045 | https://arxiv.org/abs/quant-ph/9802045 | - |
 | wang-2021-coherence | Wang et al. | 2021 | Single ion qubit with estimated coherence time exceeding one hour | Nature Communications | Paper | Research | 10.1038/s41467-020-20330-w | arXiv:2008.00251 | https://arxiv.org/abs/2008.00251v1 | arXiv title: "Single ion-qubit exceeding one hour coherence time" |
 | wiesner-1983-conjugate | Wiesner | 1983 | Conjugate coding | ACM SIGACT News | Paper | Research | 10.1145/1008908.1008920 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The scheme is cited from molina-2013-counterfeiting and aaronson-2018-qclec §7.3.1. |
+| wood-2018-leakage | Wood and Gambetta | 2018 | Quantification and characterization of leakage errors | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.032306 | arXiv:1704.03081 | - | v1 p. 3 |
 | xue-2021-cryocontrol | Xue et al. | 2021 | CMOS-based cryogenic control of silicon quantum circuits | Nature | Paper | Research | 10.1038/s41586-021-03469-4 | arXiv:2009.14185 | https://arxiv.org/abs/2009.14185v1 | v1 read (2020) |
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
 | yan-2025-dressed | Yan et al. | 2025 | Multi-dressed-state engineered Rydberg electrometry | arXiv | Preprint | Research | - | arXiv:2506.10541 | https://arxiv.org/abs/2506.10541v6 | v6, 3 June 2026 |
@@ -2559,6 +2561,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | noise-sources | sarovar-2020-crosstalk | Section 6.3.1, Distinct experiments for crosstalk detection | https://quantum-journal.org/papers/q-2020-09-11-321/pdf/#page=16 |
 | leakage | krantz-2019-guide | Section IV.D.3, The DRAG scheme | https://arxiv.org/abs/1904.06560 |
 | leakage | miao-2023-leakage | Full paper: leakage removal in QEC | https://arxiv.org/abs/2211.04728 |
+| leakage | mcewen-2021-leakage | Full paper: reset against leakage, tested on a bit-flip code | https://arxiv.org/abs/2102.06131v1 |
 | qubit-control | krantz-2019-guide | Section IV.D, Single-qubit gates | https://arxiv.org/abs/1904.06560 |
 | qubit-control | bruzewicz-2019-ions | Section III, Trapped ion qubit control | https://arxiv.org/abs/1904.04178 |
 | qubit-control | blais-2021-cqed | Section VII.A, Single-qubit control | https://arxiv.org/abs/2005.12667 |

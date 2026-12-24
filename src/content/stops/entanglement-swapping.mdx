@@ -1,0 +1,63 @@
+---
+description: "Entangle two qubits that never met: a Bell measurement on their partners moves the link to them. They need its two result bits to use it."
+answer: "Entanglement swapping entangles two qubits that never interacted. Each is half of its own Bell pair, and a middle station measures the other two halves together in the Bell basis. The two outer qubits are then in a Bell state named by the result. They can use it only once the two result bits arrive, so nothing travels faster than light."
+myth:
+  claim: "As soon as the middle station measures, the two far qubits are a pair their owners can use."
+  truth: "Until the two result bits arrive, the far qubits look fully random and unlinked, the same as before the measurement. The bits travel no faster than light, so swapping sends no signal faster than light."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/entanglement-swapping.ts';
+
+<Depth level="kid">
+
+Alice and Charlie share a specially linked pair of quantum bits, one each. Bob and Charlie share another such pair. Alice and Bob have never met, and their two bits have never touched.
+
+Charlie now tests his own two bits together. He gets one of four labels: 00, 01, 10 or 11. After that test, Alice's bit and Bob's bit are linked with each other. There are four kinds of link, and only Charlie's label says which kind it is. So he sends the label by an ordinary message. Until it arrives, Alice and Bob cannot tell their two bits from two unrelated random coins.
+
+It is tempting to picture Charlie tying two strings together. The picture breaks: he touches nothing at Alice's or Bob's end, and there is no string. A quantum link is also not a hidden plan written beforehand. And two linked pairs go in, but only one comes out.
+
+</Depth>
+
+<Depth level="student">
+
+Alice holds qubit q0, Charlie holds q1 and q2, and Bob holds q3. The pairs (q0, q1) and (q2, q3) are each in the [Bell state](/learn/bell-states/) $(|00\rangle+|11\rangle)/\sqrt2$.
+
+1. Charlie applies CNOT from q1 to q2, then a Hadamard gate to q1.
+2. He [measures](/learn/measurement/) q1 and q2 in the 0/1 basis and gets two bits, a and b. Each of the four results has probability 1/4.
+3. He sends a and b to Bob. If a = 1, Bob applies Z, which changes the sign of $|1\rangle$. If b = 1, he then applies X, which swaps 0 and 1. Now q0 and q3 are in the state $(|00\rangle+|11\rangle)/\sqrt2$.
+
+Worked example. Charlie reads 10. Then q0 and q3 are in $(|00\rangle-|11\rangle)/\sqrt2$, and Bob applies Z. Suppose Alice and Bob repeat the whole run many times and both measure in 0/1. Before they sort the runs by Charlie's result, their answers agree only half the time. In the runs with result 00 or 10 they always agree. In the runs with 01 or 11 they never agree. The link is there, but it is hidden until the results are known.
+
+The joint measurement matters. If Charlie reads q1 and q2 one at a time in 0/1, q0 and q3 end up with no entanglement, and no gate by Bob can make any.
+
+The limit: the two starting pairs are used up to make one. Noise adds up too. Say each pair is a perfect Bell pair with weight p, mixed with pure noise with weight 1 − p. After swapping, the weight is p². Two pairs with p = 0.9 give 0.81. Two pairs with p = 0.5 are each entangled, but the result has weight 0.25 and is not entangled.
+
+</Depth>
+
+<Depth level="engineer">
+
+With q0 leftmost, write $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ and $|\beta_{ab}\rangle=(I\otimes X^bZ^a)|\Phi^+\rangle$, the four Bell states. Then
+
+$$
+|\Phi^+\rangle_{01}|\Phi^+\rangle_{23}=\frac12\sum_{a,b\in\{0,1\}}|\beta_{ab}\rangle_{12}\,|\beta_{ab}\rangle_{03}.
+$$
+
+Charlie's CNOT and Hadamard turn $|\beta_{ab}\rangle_{12}$ into $|ab\rangle_{12}$. So he reads ab with probability 1/4 and leaves $|\beta_{ab}\rangle$ on q0 and q3. Applying $Z^a$ and then $X^b$ to q3 returns $|\Phi^+\rangle$ up to a global sign.
+
+Without the result, q0 and q3 are in $\sum_{ab}\tfrac14|\beta_{ab}\rangle\langle\beta_{ab}|=I/4$. It was $I/4$ before Charlie acted, and no operation on q1 and q2 alone can change it when its outcome is not told. So there is [no signal](/learn/no-signaling/). If Charlie instead reads q1 and q2 separately, each branch is a product state $|a\rangle|b\rangle$ on q0 and q3.
+
+Swapping is [teleportation](/learn/teleportation/) of one half of an entangled pair: q1 is moved to q3 through the pair (q2, q3), and keeps its link to q0 ([Horodecki et al., Section III.D](https://arxiv.org/pdf/quant-ph/0702225v2#page=12)).
+
+Noise. Let each pair be $\rho_p=p\,|\Phi^+\rangle\langle\Phi^+|+(1-p)I/4$. This is $|\Phi^+\rangle$ with no error with probability (1+3p)/4, and with an X, Y or Z error on one half with probability (1−p)/4 each. Pauli errors pass through the protocol up to a sign and multiply, so after Bob's fix the pair is $\rho_{p_1p_2}$. Its fidelity with $|\Phi^+\rangle$ is $(1+3p_1p_2)/4$, and it is [entangled](/learn/separability/) exactly when $p_1p_2>1/3$. Swapping is used in quantum repeaters ([Horodecki et al., Section III.D](https://arxiv.org/pdf/quant-ph/0702225v2#page=12)). Noise builds up along a chain of swaps, so a repeater also needs steps such as [distillation](/learn/entanglement-distillation/).
+
+History. A 1993 paper by Żukowski, Zeilinger, Horne and Ekert gave the trick the name entanglement swapping (Physical Review Letters 71, p. 4287). In 1998 Pan, Bouwmeester, Weinfurter and Zeilinger ran it with photons (Physical Review Letters 80, 3891). Their station picked out only one of the four Bell states, so about one case in four, and the link was seen in the runs where all four photons were detected. Its visibility was 0.65 ± 0.02, below the 0.71 needed to break a Bell inequality (their p. 3893). A later experiment by [Jennewein, Weihs, Pan and Zeilinger](https://arxiv.org/pdf/quant-ph/0201134v1#page=5) measured a CHSH value of 2.421 ± 0.091, above the classical limit of 2, under the assumption that the detected photons are a fair sample.
+
+</Depth>
+
+<Lab title="Swap the link" intro="Choose what Charlie does, pick one of his results and the quality of the two starting pairs. Compare what Alice and Bob have before they hear the result, after they hear it, and after Bob's fix." model="Exact simulation" notShown="Photon loss, timing, how an optical setup measures Bell states, sampled measurement shots and chains of many swaps.">
+  <Guess {...guess} />
+  <CalcLab id="entanglement-swapping" lab={mathLab} />
+</Lab>

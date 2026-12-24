@@ -2209,7 +2209,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | toric-code | eczoo | Kitaev toric code: Description | https://errorcorrectionzoo.org/c/toric#description |
 | toric-code | dennis-2002-memory | Section III.A, Toric codes | https://arxiv.org/abs/quant-ph/0110143 |
 | repeated-rounds | dennis-2002-memory | Section III.C, Fault-tolerant recovery | https://arxiv.org/abs/quant-ph/0110143 |
-| repeated-rounds | fowler-2012-surface | Section V, Single qubit errors | https://arxiv.org/pdf/1208.0928#page=7 |
+| repeated-rounds | fowler-2012-surface | Section V, Single qubit errors | https://arxiv.org/pdf/1208.0928v2#page=7 |
 | decoders | ibm-course-toolsadvantage | Error correction II: 5.2 Decoder families | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#52-decoder-families-across-code-families |
 | decoders | higgott-2023-blossom | Full paper: fast matching (MWPM) | https://arxiv.org/abs/2303.15933 |
 | decoders | delfosse-2021-unionfind | Full paper: union-find decoder | https://quantum-journal.org/papers/q-2021-12-02-595/pdf/ |

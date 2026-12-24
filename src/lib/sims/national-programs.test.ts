@@ -27,7 +27,9 @@ test('Given every pair, then only the US spent pair gets a sum', () => {
 });
 
 test('Given the page, then every figure is on it with its kind, and nothing ranks', () => {
-  const text = page();
+  // Money is written \$, or MDX reads two signs as a formula.
+  assert.doesNotMatch(page(), /(?<!\\)\$/);
+  const text = page().replaceAll('\\$', '$');
   for (const f of FIGURES) assert.ok(text.includes(f.name.replace(/^[A-Za-z]+, /, '').replace(/ \(FY\d+\)| released/, '').replace('up to ', '')), f.id);
   // The US five-year total, added by hand.
   assert.ok(text.includes('$4,074 million'));

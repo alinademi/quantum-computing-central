@@ -1,6 +1,6 @@
 # digital-signatures: lesson build (#126)
 
-[Issue #126](https://github.com/alinademi/quantum-algos/issues/126). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f544fec9febda362b7aa398229c12c7851ad64bc. Line numbers refer to `src/content/stops/digital-signatures.mdx` at that commit. Sim `src/lib/sims/digital-signatures.ts`, tests `digital-signatures.test.ts`.
+[Issue #126](https://github.com/alinademi/quantum-algos/issues/126). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 5b2c1ebcd452dadba42d4f214e709db7d1bebd4c. Line numbers refer to `src/content/stops/digital-signatures.mdx` at that commit. Sim `src/lib/sims/digital-signatures.ts`, tests `digital-signatures.test.ts`.
 
 **Scope:** sign one bit with quantum public keys: no maths assumption, but trusted key delivery and one-time use. **Needs:** no-cloning, state-discrimination (built).
 

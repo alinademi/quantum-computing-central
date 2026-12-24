@@ -1,6 +1,6 @@
 # fingerprinting: lesson build (#127)
 
-[Issue #127](https://github.com/alinademi/quantum-algos/issues/127). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit eec7d0cb5669e2f739e80da09c54c0805e41c24b. Line numbers refer to `src/content/stops/fingerprinting.mdx` at that commit. Sim `src/lib/sims/fingerprinting.ts`, tests `fingerprinting.test.ts`.
+[Issue #127](https://github.com/alinademi/quantum-algos/issues/127). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 5b2c1ebcd452dadba42d4f214e709db7d1bebd4c. Line numbers refer to `src/content/stops/fingerprinting.mdx` at that commit. Sim `src/lib/sims/fingerprinting.ts`, tests `fingerprinting.test.ts`.
 
 **Scope:** with no shared random numbers and a small fixed chance of error, a referee compares two big files from two quantum fingerprints exponentially shorter than classical ones; a taste of communication complexity. **Needs:** multi-qubit, interference (built).
 

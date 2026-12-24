@@ -802,6 +802,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "digital-signatures",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/126",
+      "fingerprint": "05e7794e8e2fc12b147179b3a37550f398dc776d6c6091a3d9b518c81f46e379",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "dirac-notation",
       "kind": "historical",
       "report": "docs/audits/batch-01.md",
@@ -1036,6 +1043,13 @@
       "report": "docs/audits/stops/fine-print.md",
       "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
       "fingerprint": "a968140232ceed89a28a23b00b6b89eed70f0acf48a3297d09d0032c7abde030",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "fingerprinting",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/127",
+      "fingerprint": "24072fe918be68eb8009533f83d5426b1a437dcd11261cc3291a31df3d66e873",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

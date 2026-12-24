@@ -3,7 +3,7 @@
 // Bit 0: Bob does nothing. Bit 1: Bob applies one fixed fix. Both results are worked out; nothing is sampled.
 import { makeGuess } from '../guess.ts';
 import { c, add, mul, conj, scale, inner, abs2, norm2, apply1, X, Y, Z, matVec, type State, type Matrix } from '../quantum.ts';
-import { defaults, InputError, type MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export type Fix = 'z' | 'zx' | 'x';
 const h = Math.SQRT1_2;

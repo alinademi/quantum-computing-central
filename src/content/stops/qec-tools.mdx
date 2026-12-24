@@ -8,6 +8,7 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
 import CalcLab from '../../components/tools/CalcLab.astro';
 import { mathLab, guess } from '../../lib/sims/qec-tools.ts';
 
@@ -37,6 +38,8 @@ Where the picture breaks: the only mistakes that happen are the kinds someone wr
 
 **Four detectors.** A1 and B1 are the two readings of round 1. A2 and B2 ask whether a reading changed from round 1 to round 2.
 
+<ScrollTable>
+
 | One error | Detectors that fire | Data bit 1 flipped? |
 |---|---|---|
 | bit 1 flips | A1 | yes |
@@ -44,6 +47,8 @@ Where the picture breaks: the only mistakes that happen are the kinds someone wr
 | bit 3 flips | B1 | no |
 | check a read wrong | A1, A2 | no |
 | check b read wrong | B1, B2 | no |
+
+</ScrollTable>
 
 **Wrong readings.** A flipped data bit shows in both rounds, so it never fires A2 or B2. In this model only a wrong reading does. So the decoder knows exactly which readings were wrong.
 

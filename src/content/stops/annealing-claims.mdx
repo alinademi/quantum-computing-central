@@ -1,0 +1,68 @@
+---
+description: "D-Wave's 2025 claim that its annealer simulates spin glasses beyond classical reach, the classical replies, and what is still argued."
+answer: "In March 2025 D-Wave and coauthors reported that several leading classical methods could not match its annealer in reasonable time at simulating how spin glasses change. Classical reports since then have reproduced parts of it. As of 24 December 2026 the claim is still argued."
+myth:
+  claim: "D-Wave showed its annealer solves an optimisation problem that classical computers cannot."
+  truth: "The 2025 claim is about simulating how a spin glass changes, not about finding best answers. Classical reports have since reproduced parts of it, and D-Wave says the rest still stands."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/annealing-claims.ts';
+
+<Depth level="kid">
+
+Picture a big crowd of tiny magnets. Each one is pulled by some of the others, in random ways, so they cannot all be happy. Scientists call this a **spin glass**.
+
+A company called D-Wave built a machine that lets such magnets change and then reads them. In March 2025 its team said the ordinary computer methods they tried could not draw the same result in a reasonable time.
+
+Since then other people have redrawn parts of it with ordinary computers, and they argue about which parts count.
+
+The drawing picture breaks in one place. For the biggest cases there is no answer sheet, so nobody can simply mark either drawing.
+
+</Depth>
+
+<Depth level="student">
+
+**The claim.** A [quantum annealer](/learn/annealing/) slowly turns one set of forces down and another up. D-Wave and coauthors used one to simulate spin glasses while they change, and wrote that such machines can answer questions that ["may remain out of reach for classical computation"](https://arxiv.org/pdf/2403.00910v2#page=1). It is an experimental claim, not a proof: it compares with the classical methods they tried.
+
+**The replies.** A **tensor network** stores a large quantum state as many small linked tables. Teams using tensor networks and other classical methods have since reproduced results on several lattice shapes, up to different sizes. D-Wave answers that [the hardest cases and measurements are still not reproduced](https://www.dwavequantum.com/company/newsroom/press-release/d-wave-s-quantum-supremacy-result-stands/).
+
+**How "as good" is measured.** For each pair of magnets, take how often they agree minus how often they disagree. Say the true values for three pairs are 0.5, −0.5 and 0.5, and a simulation gives 0.5, −0.4 and 0.5. Square the misses and add: 0.01. Square the true values and add: 0.75. The error is the square root of 0.01 / 0.75, about 0.115.
+
+**Limit.** A larger number of magnets is not by itself harder. The shape of the lattice and the time given to the change matter too.
+
+</Depth>
+
+<Depth level="engineer">
+
+With $s = t/t_a$, anneal time $t_a$ and couplings $J_{ij}$ on the lattice edges, [the simulated model](https://arxiv.org/pdf/2403.00910v2#page=2) is
+
+$$
+H(s) = -\Gamma(s)\sum_i \sigma^x_i + \mathcal{J}(s) \sum_{\langle i,j\rangle} J_{ij}\,\sigma^z_i \sigma^z_j ,
+$$
+
+and reports compare $c_{ij} = \langle\sigma^z_i\sigma^z_j\rangle$ at $s = 1$ with a reference $\tilde c_{ij}$ by $\epsilon_c = \sqrt{\sum_{i>j}(c_{ij}-\tilde c_{ij})^2 / \sum_{i>j}\tilde c_{ij}^2}$.
+
+The cost claim: on the largest cases, matrix product states (MPS) [would take millions of years on the Frontier supercomputer per input](https://arxiv.org/pdf/2403.00910v2#page=6) to match the annealer. The authors say this figure covers MPS only and is not a lower bound for all classical methods. Sizes there reach 324 spins (square), 432 (cubic with paired spins), 567 (diamond) and 96 (biclique).
+
+**What followed, by date.** The classical reports are runs, not estimates. The other items are answers from D-Wave’s side.
+
+- 7 March 2025, preprint. Tindall and coauthors, tensor networks with belief propagation: [cylinder to 324, diamond to 50, cubic to 54](https://arxiv.org/pdf/2503.05693v1#page=5), checked against MPS where MPS converges. No biclique.
+- 11 March 2025, preprint. Mauron and Carleo, variational Monte Carlo: [diamond to 128](https://arxiv.org/pdf/2503.08247v1#page=4) at the shortest anneal time, checked against annealer results to 50 and extrapolated above.
+- 25 March 2025, preprint. A comment with D-Wave coauthors: the first reply [left out the biclique, the largest 3D sizes, the longest times and several measured quantities](https://arxiv.org/pdf/2504.06283v1#page=1).
+- 21 August 2025, preprint. Nocera and coauthors, D-Wave among them: re-running the tensor network on [cubic lattices to 128](https://arxiv.org/pdf/2508.15759v1#page=5), with the annealer as reference above 54, they report that the error did not fall with size as the first reply had predicted.
+- May 2026, journal (Science). Tindall and coauthors: [diamond to 900](https://arxiv.org/pdf/2503.05693v4#page=9), with no exact answer at that size; cylinder and cubic sizes as before.
+- 26 May 2026, company statement. D-Wave: the published version [does not reproduce the full scope](https://www.dwavequantum.com/company/newsroom/press-release/d-wave-s-quantum-supremacy-result-stands/).
+- 18 June 2026, preprint. Sels, truncated Wigner method: [biclique to 256 spins](https://arxiv.org/pdf/2606.20187v1#page=3), on unpaired spins, checked exactly to 16 and against theory above.
+- 1 September 2026, preprint. Wiersema, a coauthor of the original, variational Monte Carlo: [all four shapes](https://arxiv.org/pdf/2609.01719v1#page=6), biclique to 72 against the annealer and diamond to 128 with no exact answer.
+
+No item here reruns every size, anneal time, coupling type and measured quantity of the original. That is a statement about these items only.
+
+</Depth>
+
+<Lab title="Who ran which lattice?" intro="Pick a lattice shape. See how far the original went and what each classical report ran on it, and compared with what." model="Real data" notShown="No simulation is run here. A size alone does not compare difficulty: anneal times, couplings and measured quantities differ. No verdict on the claim. Only the reports we read." source="https://arxiv.org/pdf/2403.00910v2#page=6">
+  <Guess {...guess} />
+  <CalcLab id="annealing-claims" lab={mathLab} />
+</Lab>

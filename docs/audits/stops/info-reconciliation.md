@@ -9,20 +9,20 @@
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | ir-01 | Raw keys differ at rate Q; reconciliation makes Bob's equal to Alice's by public talk; what is said tells the spy something (3, 30) | Definition | PROVEN; SOURCE-VERIFIED | proof 1; Scarani pp. 21, 22 | none |
-| ir-02 | r public bits raise the best guess chance at most 2^r times; I(X;M) at most r (6, 48) | Theorem | PROVEN | proof 1 | classical side information |
-| ir-03 | With one message, leak at least n h(Q) - h(eps) - eps n (3, 50-56) | Theorem | PROVEN | proof 2 | one message; nothing claimed for more |
-| ir-04 | The worked Hamming case: 001, 100, 101 = place 5; two errors become three (32, 36) | Calculation | PROVEN | proof 3; test over all words | toy code |
-| ir-05 | At Q = 2%: fails about 0.8% of blocks, f = 3.0 (36) | Calculation | PROVEN | proof 3; test | against the long-block minimum |
-| ir-06 | A final short fingerprint check and longer blocks (36) | Practice | SOURCE-VERIFIED | Mueller pp. 18, 21 | none |
-| ir-07 | Cascade: block parities, halving, many passes and messages; LDPC: a syndrome of parity checks (18, 20, 38) | Methods | SOURCE-VERIFIED | Martinez-Mateo p. 2; Mueller p. 4 | none |
-| ir-08 | f = leak / (n h(Q)), 1 the long-block ideal; beta is a different number (40, 60) | Definition | PROVEN; SOURCE-VERIFIED | proof 2; Scarani p. 34 | none |
-| ir-09 | The public channel must be authenticated, a separate job (22, 42) | Requirement | SOURCE-VERIFIED | Scarani p. 3 | none |
-| ir-10 | For large n the one-message minimum exceeds n h(Q) by a square-root term (58) | Theorem | SOURCE-VERIFIED, reported | Tomamichel p. 2, Theorem 1 | a finite-length theorem, not re-proved; exception: its proof is the work of the paper |
-| ir-11 | About 27 h, 65536-bit blocks, error rate about 1.3% to 5.2%, mean f 1.036 and 1.166, 446 and 3.14 messages, failed Cascade blocks, frame error rate below 0.003 in a 1000-sample simulation, no failed LDPC blocks (62) | Experiment | SOURCE-VERIFIED | Mueller pp. 18, 23, 24 | error range read from Figure 10; no frame error rate is given for the live run |
-| ir-12 | 1 - f h(Q) - h(Q) > 0 allows 11.0%, 10.7%, 9.8% (64) | Calculation from a published rate | PROVEN from eq. 11; rate SOURCE-VERIFIED | Ma, Fung and Lo p. 8; proof 4 | very long keys |
-| ir-13 | Privacy amplification removes what is known afterwards (22, 66) | Pointer | SOURCE-VERIFIED | Scarani p. 22 | not taught here |
+| ir-02 | r public bits raise the best guess chance at most 2^r times; I(X;M) at most r (6, 46) | Theorem | PROVEN | proof 1 | classical side information |
+| ir-03 | With one message, leak at least n h(Q) - h(eps) - eps n (3, 48-54) | Theorem | PROVEN | proof 2 | one message; nothing claimed for more |
+| ir-04 | The worked Hamming case: 001, 100, 101 = place 5; two errors become three (32, 34) | Calculation | PROVEN | proof 3; test over all words | toy code |
+| ir-05 | At Q = 2%: fails about 0.8% of blocks, f = 3.0 (34) | Calculation | PROVEN | proof 3; test | against the long-block minimum |
+| ir-06 | A final short fingerprint check and longer blocks (34) | Practice | SOURCE-VERIFIED | Mueller pp. 18, 21 | none |
+| ir-07 | Cascade: block parities, halving, many passes and messages; LDPC: a syndrome of parity checks (18, 20, 36) | Methods | SOURCE-VERIFIED | Martinez-Mateo p. 2; Mueller p. 4 | none |
+| ir-08 | f = leak / (n h(Q)), 1 the long-block ideal; beta is a different number (38, 58) | Definition | PROVEN; SOURCE-VERIFIED | proof 2; Scarani p. 34 | none |
+| ir-09 | The public channel must be authenticated, a separate job (22, 40) | Requirement | SOURCE-VERIFIED | Scarani p. 3 | none |
+| ir-10 | For large n the one-message minimum exceeds n h(Q) by a square-root term (56) | Theorem | SOURCE-VERIFIED, reported | Tomamichel p. 2, Theorem 1 | a finite-length theorem, not re-proved; exception: its proof is the work of the paper |
+| ir-11 | About 27 h, 65536-bit blocks, error rate about 1.3% to 5.2%, mean f 1.036 and 1.166, 446 and 3.14 messages, failed Cascade blocks, frame error rate below 0.003 in a 1000-sample simulation, no failed LDPC blocks (60) | Experiment | SOURCE-VERIFIED | Mueller pp. 18, 23, 24 | error range read from Figure 10; no frame error rate is given for the live run |
+| ir-12 | 1 - f h(Q) - h(Q) > 0 allows 11.0%, 10.7%, 9.8% (62) | Calculation from a published rate | PROVEN from eq. 11; rate SOURCE-VERIFIED | Ma, Fung and Lo p. 8; proof 4 | very long keys |
+| ir-13 | Privacy amplification removes what is known afterwards (22, 64) | Pointer | SOURCE-VERIFIED | Scarani p. 22 | not taught here |
 | ir-14 | Kid picture and its break (16-24) | Picture | PROVEN | plain form of ir-01, ir-02, ir-07 | none |
-| ir-15 | Lab rows, Guess, badge, not-shown list (70-73) | Model output | PROVEN | info-reconciliation.test.ts | none |
+| ir-15 | Lab rows, Guess, badge, not-shown list (68-71) | Model output | PROVEN | info-reconciliation.test.ts | none |
 
 ## Proofs
 

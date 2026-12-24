@@ -1,0 +1,74 @@
+---
+description: "Cryptography from error-correcting codes: a tiny decoding puzzle by hand, McEliece and HQC, their key sizes, and their status with NIST."
+answer: "The sender hides a message in deliberate errors. The receiver knows a secret structure that finds them. Anyone else faces decoding what looks like a random code, which is believed to be hard."
+myth:
+  claim: "A code system with a long record is proven safe."
+  truth: "A long record is evidence, not proof. In 2026, new papers claimed far cheaper attacks on one old system, Classic McEliece."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/code-crypto.ts';
+
+<Depth level="kid">
+
+You hide a message by making mistakes on purpose. Picture a long list where every line has to follow a rule. You flip a few lines. Your friend has a secret answer sheet that shows which lines were flipped. The positions of those lines are your message.
+
+A stranger sees the list and knows some lines are wrong, but has no good way to find which ones.
+
+Where the picture breaks: real systems use lists of thousands of yes-or-no values, and "no good way" means no way anyone knows. It is not proven.
+
+</Depth>
+
+<Depth level="student">
+
+An **error-correcting code** adds rules to data so that mistakes can be found. These systems are [post-quantum](/learn/post-quantum/): they run on ordinary computers.
+
+**The Hamming code, by hand.** Take a matrix H with 7 columns. Column number j is j written in three bits: 001, 010, 011, 100, 101, 110, 111. Mark some of the 7 positions and add up (bit by bit, with 1 + 1 = 0) the columns at the marked positions. The result is the **syndrome**. With one mark, the syndrome is the column number itself, so you read the position straight off.
+
+**Hide the structure.** The receiver keeps two secrets: a scramble S that mixes the three bits, and a new order for the columns. The sender only gets the public matrix:
+
+111, 110, 001, 011, 100, 010, 101
+
+**One run.**
+
+- The sender's message is position 3, so the sender sends public column 3: **001**.
+- The receiver undoes the scramble: 001 becomes 111, which is 7.
+- Secret column 7 sits at public position 3. The receiver reads **3**.
+
+**Too many errors.** Mark positions 1 and 2: 111 + 110 = 001, the same as position 3 alone. This code corrects one error only, so the receiver reads the wrong thing.
+
+**This toy hides nothing.** An outsider can simply look for 001 among the 7 public columns. Real systems use long codes that correct many errors, so trying every set of positions is out of reach, and the [best known general methods are still slow](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=22).
+
+</Depth>
+
+<Depth level="engineer">
+
+**McEliece, 1978.** The public key is a scrambled generator matrix of a binary Goppa code, and the sender adds random errors to a codeword. McEliece suggested [length 1024, 524 message bits and 50 errors](https://tda.jpl.nasa.gov/progress_report2/42-44/44N.PDF#page=2), and estimated about $2^{65}$ steps for the decoding attack he described. Today's Classic McEliece keeps binary Goppa codes but sends a syndrome, as in the toy, [the Niederreiter form](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=21).
+
+**What is assumed.** One route to security rests on two assumptions: the public matrix [looks like a random one, and decoding a random code is hard](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=21).
+
+McEliece's report says that [general decoding of linear codes was proved NP-complete](https://tda.jpl.nasa.gov/progress_report2/42-44/44N.PDF#page=2) by Berlekamp, McEliece and van Tilborg. That is about the worst cases over all linear codes. It is not a proof that the codes behind these keys are hard.
+
+**HQC** is a different design. No secret structure hides in the code that the keys are built on; its security proof rests on [decoding problems for quasi-cyclic codes](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=17). NIST [selected it on 11 March 2025](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption) as a backup to ML-KEM and expected the final standard in 2027. On 24 December 2026 that standard is not out; NIST describes it as [under development](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11).
+
+**Sizes in bytes.**
+
+- HQC, from [specification version 5.1 of 9 November 2026](https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf#page=44), public key and ciphertext: HQC-1: 2,241 and 4,433. HQC-3: 4,514 and 8,978. HQC-5: 7,237 and 14,421.
+- Classic McEliece, from [NIST's fourth round report](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=14) (March 2025): public keys from 261,120 to 1,357,824, ciphertexts only 96 to 208.
+
+**Classic McEliece's status.** NIST [did not select it](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23) in March 2025, while saying then that it remained confident in its security. It added that [recent progress in attacks somewhat weakens the case](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23) for calling it an especially cautious choice. ISO [standardized it in June 2026](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2#page=1).
+
+On 29 September 2026 Germany's Federal Office for Information Security (BSI) published a [note on new attack papers](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2#page=1). Its words: "Classic McEliece should currently no longer be used in new developments". It says the same for planning new uses.
+
+The same note [adds two limits](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2#page=3). So far the results do not allow a practical attack on the parameter sets BSI recommends. And the newest papers have not yet been through full peer review. One paper it lists claims that a key could be recovered with about $2^{99}$ to $2^{102}$ operations, for the sets BSI recommends. BSI says [HQC is not affected](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2#page=2), and expects to revise its advice in early 2027.
+
+This page reports BSI's summary. The 2026 attack papers were not read for it.
+
+</Depth>
+
+<Lab title="Find the error" intro="Mark one or two positions, then follow the receiver and an outsider. This is a 7-column toy that hides nothing." model="Math calculation" notShown="Goppa codes, real sizes, the original form that adds errors to a coded message, and the 2026 attacks on the hidden structure. The toy gives no security at all.">
+<Guess {...guess} />
+<CalcLab id="code-crypto" lab={mathLab} />
+</Lab>

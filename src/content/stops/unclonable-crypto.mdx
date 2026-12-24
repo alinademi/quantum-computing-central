@@ -37,7 +37,9 @@ Where the picture breaks: these are not things you can hold. They are ideas in m
 
 **Worked example.** The attacker measures in the 0/1 basis and tells both helpers the result. If the bit was written in 0/1, both are right. If it was written in the other basis, the result is a coin flip and both get the same one. So both are right with
 
-$$\tfrac12 \times 1 + \tfrac12 \times \tfrac12 = \tfrac34.$$
+$$
+\tfrac12 \times 1 + \tfrac12 \times \tfrac12 = \tfrac34
+$$
 
 Measuring halfway between the two bases does better, about 0.854. With two qubits that is about 0.73.
 
@@ -59,7 +61,7 @@ $$
 \Pi_\theta=\sum_x |x_\theta\rangle\langle x_\theta|\otimes B^\theta_x\otimes C^\theta_x
 $$
 
-Half of the pair $(A, BC)$ of the channel's Choi state $J$ gives a winning chance of $\tfrac12\,\mathrm{Tr}[(\Pi_0+\Pi_1)J]\le\tfrac12\|\Pi_0+\Pi_1\|$, and for two projectors $\|\Pi_0+\Pi_1\|=1+\|\Pi_0\Pi_1\|$. Now $\Pi_0\le P=\sum_x|x_0\rangle\langle x_0|\otimes B^0_x$ and $\Pi_1\le Q=\sum_y|y_1\rangle\langle y_1|\otimes C^1_y$, so $\|\Pi_0\Pi_1\|\le\|PQ\|$. Because $|\langle x_0|y_1\rangle|^2=\tfrac12$ and the $B$ and $C$ projectors sum to the identity, $PQP=P/2$. So $\|PQ\|=1/\sqrt2$, and the winning chance is at most
+Send half of a Bell pair through the channel and call the joint state $J$, with $A$ the kept half. All four states have real amplitudes, so the winning chance is $\tfrac12\,\mathrm{Tr}[(\Pi_0+\Pi_1)J]\le\tfrac12\|\Pi_0+\Pi_1\|$, and for two projectors $\|\Pi_0+\Pi_1\|=1+\|\Pi_0\Pi_1\|$. Now $\Pi_0\le P=\sum_x|x_0\rangle\langle x_0|\otimes B^0_x$ and $\Pi_1\le Q=\sum_y|y_1\rangle\langle y_1|\otimes C^1_y$, so $\|\Pi_0\Pi_1\|\le\|PQ\|$. Because $|\langle x_0|y_1\rangle|^2=\tfrac12$ and the $B$ and $C$ projectors sum to the identity, $PQP=P/2$. So $\|PQ\|=1/\sqrt2$, and the winning chance is at most
 
 $$
 \tfrac12+\tfrac{1}{2\sqrt2}=\cos^2\tfrac\pi8\approx0.854

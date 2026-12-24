@@ -106,13 +106,13 @@ export const mathLab: MathLab = {
     { key: 'rewrite', label: 'Rewrite', initial: 'neighbours', options: REWRITES.map(([value, label]) => ({ value, label })) },
   ],
   run: ({ circuit, rewrite: mode }) => {
-    const r = judge(circuit as CircuitName, mode as Mode), arrow = (a: number, b: number) => a + ' → ' + b;
+    const r = judge(circuit as CircuitName, mode as Mode), change = (a: number, b: number) => a + ' before, ' + b + ' after';
     return [
       { label: 'Before', value: r.ops.map(text).join(', ') },
       { label: 'After', value: r.after.map(text).join(', ') || 'no gates' },
-      { label: 'Gates', value: arrow(r.before.gates, r.now.gates) },
-      { label: 'CNOT gates', value: arrow(r.before.cnots, r.now.cnots) },
-      { label: 'Layers (depth)', value: arrow(r.before.depth, r.now.depth) },
+      { label: 'Gates', value: change(r.before.gates, r.now.gates) },
+      { label: 'CNOT gates', value: change(r.before.cnots, r.now.cnots) },
+      { label: 'Layers (depth)', value: change(r.before.depth, r.now.depth) },
       { label: 'Largest difference between the two full matrices, after one global phase', value: num(Number(r.gap.toPrecision(3))) },
       { label: 'Verdict', value: r.verdict },
       ...(r.dropped.length ? [{ label: 'Proven limit on the change of any outcome probability', value: num(Number(bound(r.dropped).toPrecision(3))) }] : []),

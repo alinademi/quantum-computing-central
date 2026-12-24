@@ -2941,9 +2941,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | resource-estimation | gidney-2021-rsa | Full paper: RSA-2048 with 20 million qubits | https://quantum-journal.org/papers/q-2021-04-15-433/pdf/ |
 | resource-estimation | gidney-2025-million | Full paper: under a million qubits | https://arxiv.org/abs/2505.15917 |
 | resource-estimation | beverland-2022-estimation | Table IV, what each task needs | https://arxiv.org/pdf/2211.07629v1#page=18 |
-| ftqc-architecture | litinski-2019-game | Full paper: A game of surface codes | https://quantum-journal.org/papers/q-2019-03-05-128/pdf/ |
+| ftqc-architecture | litinski-2019-game | Section 4: putting the parts together, with numbers | https://arxiv.org/pdf/1808.02892v3#page=16 |
+| ftqc-architecture | yoder-2025-gross | Section 1.2: a modular design with qLDPC codes (preprint) | https://arxiv.org/pdf/2506.03094v1#page=5 |
 | ftqc-architecture | ibm-course-toolsadvantage | Error correction II: 5.3 Modular architecture | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#53-modular-architecture-connectivity-couplers-and-chip-lineage |
-| ftqc-architecture | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |
 | error-suppression | cywinski-2008-filter | Sections III and IV: Gaussian dephasing and filter functions | https://arxiv.org/abs/0712.2225 |
 | error-suppression | krantz-2019-guide | Section III.E.3, Dynamical error suppression | https://arxiv.org/abs/1904.06560 |
 | error-suppression | viola-1999-decoupling | Full paper: dynamical decoupling | https://arxiv.org/abs/quant-ph/9809071 |

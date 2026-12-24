@@ -51,6 +51,14 @@ export function bill(name: Name, error: string, clock: Clock) {
   return { d, patch: 2 * d * d, dataQubits: 2 * d * d * task.logical, seconds: task.steps * (4 * gate + 2 * measure) * d };
 }
 
+/** T states from the counts of a program, by appendix D of the paper: each rotation takes
+ * ceil(0.53 log2(rotations / (budget / 3)) + 5.3) T gates and each Toffoli four. */
+export function formulaTStates(rotations: number, toffolis: number, tGates: number, budget: number): number {
+  return Math.ceil(0.53 * Math.log2(rotations / (budget / 3)) + 5.3) * rotations + 4 * toffolis + tGates;
+}
+// Table IV prints 2.4 million for the spin simulation. The counts on p. 33 (30,100 rotations) do not give that.
+const SPIN_T = formulaTStates(30100, 0, 0, 0.001);
+
 export function duration(seconds: number): string {
   const [size, unit] = seconds < 60 ? [1, 'seconds'] : seconds < 3600 ? [60, 'minutes'] : seconds < 86400 ? [3600, 'hours']
     : seconds < 31557600 ? [86400, 'days'] : [31557600, 'years'];
@@ -70,6 +78,8 @@ export const mathLab: MathLab = {
       { label: 'Logical qubits', value: task.logical.toLocaleString('en-US') },
       { label: 'Logical time steps', value: task.steps.toLocaleString('en-US') },
       { label: 'T states, one for each T gate', value: task.tStates.toLocaleString('en-US') },
+      ...(name === 'spin' || name === 'fewer' ? [{ label: 'About this T count', value: 'Copied from the paper. Its own formula gives '
+        + SPIN_T.toLocaleString('en-US') + ' from the counts it prints. Which is right is not known.' }] : []),
       { label: 'Failure chance allowed for the whole run', value: task.budgetText },
       { label: 'Code distance d', value: String(b.d) },
       { label: 'Physical qubits for each logical qubit (2d²)', value: b.patch.toLocaleString('en-US') },

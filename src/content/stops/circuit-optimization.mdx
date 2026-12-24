@@ -1,0 +1,67 @@
+---
+description: "How to rewrite a quantum circuit with fewer two-qubit gates and fewer layers, and how to check that it still does the same thing."
+answer: "Circuit optimization rewrites a circuit with fewer gates or layers: cancel two inverse gates that are side by side, merge turns about one axis, and move gates past each other when their order does not matter. An exact rewrite keeps the same operation, up to a global phase. Dropping a small turn is only approximate. Finding the best circuit is hard in the worst case, so tools for large circuits rely on rules of thumb."
+myth:
+  claim: "If two equal gates are not next to each other, they cannot cancel."
+  truth: "They can when what is between them can be moved out of the way. Two CNOTs with a Z turn on the control and an X turn on the target between them both cancel. But not always: with a CNOT(1,2) between two CNOT(0,1) gates, simply crossing out the pair changes what the circuit does."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/circuit-optimization.ts';
+
+<Depth level="kid">
+
+Think of a list of directions. "Step left" followed by "step right" does nothing, so you can cross out both lines. "Turn a quarter" followed by "turn a quarter" can become one line: turn a half. Some lines can also swap places without changing the result, like "put on your socks" and "put on your hat". A swap may bring two lines that undo each other side by side, and then you can cross them out.
+
+A quantum circuit is such a list, for a quantum computer. A shorter list helps, because every step can go wrong. Steps that use two qubits (pieces of quantum information) at once are usually the ones to remove first, since on today's hardware they tend to make more mistakes. Steps on different qubits can also happen at the same time, so a good order needs fewer rounds.
+
+Where the picture breaks: with socks and hats you can see what gets in the way. Quantum steps are harder to judge, so every swap needs a rule that has been proved, or a check of every possible input. And no quick method is known that always finds the shortest list.
+
+</Depth>
+
+<Depth level="student">
+
+**Notation.** CNOT(c,t) flips qubit t when qubit c is 1. RZ and RX are [turns](/learn/rotations/) about the Z and X axes.
+
+**Three moves.**
+
+- *Cancel.* Two equal CNOTs side by side do nothing, and so do two H gates ([circuit identities](/learn/circuit-identities/)).
+- *Merge.* Turns about the same axis on the same qubit add: RZ(a) then RZ(b) is RZ(a+b).
+- *Reorder.* Two gates commute when either order gives the same operation. Gates on different qubits commute. An RZ turn on a CNOT's control commutes with it, and so does an RX turn on its target. Two CNOTs that share a control, or share a target, commute. CNOT(0,1) and CNOT(1,2) do not.
+
+**Worked example.** CNOT(0,1), then RZ(90°) on qubit 0 and RX(90°) on qubit 1, then CNOT(0,1) again. Both turns commute with the CNOT, so move the second CNOT to the left, past them. Now the two CNOTs are side by side and cancel. The circuit goes from 4 gates, 2 CNOTs and 3 layers to 2 gates, no CNOT and 1 layer.
+
+**Depth.** A layer holds gates on different qubits, run together, and the [depth](/learn/circuit-cost/) is the number of layers. CNOT(0,1), CNOT(0,2), CNOT(3,2) and CNOT(3,1) all commute. In that order each gate waits for the one before, so there are 4 layers. In the order CNOT(0,1), CNOT(3,2), CNOT(0,2), CNOT(3,1) there are 2. Two is the least for these four gates, because qubit 0 is in two of them.
+
+**Limit.** These moves do not find everything. CNOT(0,1), CNOT(1,2), CNOT(0,1) does the same as CNOT(0,2), CNOT(1,2): 2 CNOTs instead of 3. No cancelling or reordering of the three gates gets there.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Goal.** For a circuit with unitary U, find a cheaper one with unitary $V = e^{i\phi}U$. The global phase cannot be seen, but it can once the block is used under [control](/learn/controlled-gates/).
+
+**Why the rules hold.** Write $\text{CNOT} = |0\rangle\langle0|\otimes I + |1\rangle\langle1|\otimes X$, control first. RZ(θ) is diagonal, so on the control it commutes with both projectors. $R_X(\theta) = \cos(\theta/2)\,I - i\sin(\theta/2)\,X$, so on the target it commutes with I and X. For two CNOTs that share only a control or only a target, each basis state of the control qubits applies X or nothing to each target, and these commute. For CNOT(0,1) and CNOT(1,2), the input |100⟩ ends as |111⟩ in one order and |110⟩ in the other. A rule that allows a swap is enough for it, not needed: a 360° turn is minus the identity and commutes with everything. Turns add because $R(\alpha)R(\beta) = R(\alpha+\beta)$.
+
+**What an approximation costs.** Let $\varepsilon = \min_\phi \lVert U - e^{i\phi}V\rVert$ in the operator norm. For every input state and every set of outcomes E,
+
+$$
+|p_U(E) - p_V(E)| \le \varepsilon,
+$$
+
+so the sum of $|p_U(x) - p_V(x)|$ over all outcomes x is at most 2ε. Proof: for $a = U\psi$ and $b = e^{i\phi}V\psi$, $\lVert a-b\rVert^2 = 2 - 2\,\mathrm{Re}\langle a|b\rangle \ge 1 - |\langle a|b\rangle|^2$, and no set of outcomes separates two pure states by more than $\sqrt{1-|\langle a|b\rangle|^2}$. Errors add at most: $\lVert U_2U_1 - V_2V_1\rVert \le \lVert U_2-V_2\rVert + \lVert U_1-V_1\rVert$. Dropping one turn RZ(θ) or RX(θ) with |θ| ≤ π gives $\varepsilon = 2\sin(|\theta|/4)$, which is 0.0245 for θ = π/64.
+
+**Cost of checking.** A full comparison on n qubits has $4^n$ matrix entries: 256 for 4 qubits and more than $10^{60}$ for 100. So an optimizer applies rules that were proved once on a few qubits.
+
+**How hard is the best circuit?** Take a circuit of H, S, T and CNOT gates and a number k, and ask: does some circuit of these gates with at most k CNOTs do the same unitary? This problem is NP-hard under polynomial-time Turing reductions, a weaker sense than the usual many-one NP-hardness ([van de Wetering and Amy, preprint of 2023, revised 2024, Theorem 5](https://arxiv.org/pdf/2310.05958v3#page=3)). It is a statement about the worst case: a given circuit may still be easy to shorten.
+
+**Rules in a real tool.** Nam and others (2018) move gates with commutation patterns that are [sufficient but not necessary](https://arxiv.org/pdf/1710.07345v2#page=13), then cancel and merge. For the largest Quipper library adder in their tests (size 2,048), their stronger setting left [28,654 CNOTs, against 77,763 before optimization](https://arxiv.org/pdf/1710.07345v2#page=6). That is one result on one kind of circuit.
+
+</Depth>
+
+<Lab title="Shorten the circuit" intro="Pick a short circuit and a way to rewrite it. The lab builds the full matrices before and after, and says whether they are equal." model="Exact simulation" notShown="Routing, native gates, noise, gate times and any real compiler. The lab knows only the few rules on this page, packs layers one at a time without searching, and does not claim that a result is the best.">
+  <Guess {...guess} />
+  <CalcLab id="circuit-optimization" lab={mathLab} />
+</Lab>

@@ -646,6 +646,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
 | vandersypen-2005-nmr | Vandersypen and Chuang | 2005 | NMR techniques for quantum control and computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.76.1037 | arXiv:quant-ph/0404064 | - | - |
 | vandewetering-2020-zx | van de Wetering | 2020 | ZX-calculus for the working quantum computer scientist | arXiv | Review | Graduate | - | arXiv:2012.13966 | - | - |
+| vandewetering-amy-2023-hard | van de Wetering and Amy | 2023 | Optimising quantum circuits is generally hard | arXiv | Preprint | Research | - | arXiv:2310.05958 | https://arxiv.org/abs/2310.05958v3 | Preprint; v3 of 12 August 2024 |
 | vatan-2004-optimal | Vatan and Williams | 2004 | Optimal quantum circuits for general two-qubit gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032315 | arXiv:quant-ph/0308006 | - | - |
 | vazirani-2004-cs294 | Vazirani | 2004 | CS 294-2 Quantum Computation, Fall 2004: Lecture Notes | UC Berkeley | Lecture notes | University | - | - | https://people.eecs.berkeley.edu/~vazirani/f04quantum/quantum.html | - |
 | vazirani-2009-cs294 | Vazirani | 2009 | CS 294 Quantum Computation, Spring 2009: Lecture Notes | UC Berkeley | Lecture notes | University | - | - | https://people.eecs.berkeley.edu/~vazirani/s09quantum.html | - |
@@ -2364,8 +2365,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gate-synthesis | ross-2014-synthesis | Full paper: exact Clifford+T rotations | https://arxiv.org/abs/1403.2975 |
 | gate-synthesis | vatan-2004-optimal | Full paper: two-qubit gates (KAK) | https://arxiv.org/abs/quant-ph/0308006 |
 | circuit-optimization | ibm-course-utilityscale | Quantum circuit optimization: 2. Circuit optimization matters | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/quantum-circuit-optimization#2-circuit-optimization-matters |
-| circuit-optimization | nam-2018-optimization | Full paper: automated circuit optimization | https://arxiv.org/abs/1710.07345 |
-| circuit-optimization | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages |
+| circuit-optimization | nam-2018-optimization | Section 4.4, cancelling gates with commutation rules | https://arxiv.org/pdf/1710.07345v2#page=13 |
+| circuit-optimization | vandewetering-amy-2023-hard | Theorem 5, counting CNOTs is NP-hard (preprint) | https://arxiv.org/pdf/2310.05958v3#page=3 |
 | pulse-control | alexander-2020-pulse | Full paper: Qiskit Pulse | https://arxiv.org/abs/2004.06755 |
 | pulse-control | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
 | optimal-control | glaser-2015-control | Full paper: quantum optimal control roadmap | https://arxiv.org/abs/1508.00442 |

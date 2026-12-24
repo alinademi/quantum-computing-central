@@ -19,10 +19,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | acin-2007-device-independent | Acín et al. | 2007 | Device-independent security of quantum cryptography against collective attacks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.230501 | arXiv:quant-ph/0702152 | - | - |
+| backes-2024-antenna | Backes et al. | 2024 | Performance of antenna-based and Rydberg quantum RF sensors in the electrically small regime | Applied Physics Letters | Paper | Research | 10.1063/5.0222827 | arXiv:2408.14704 | - | - |
 | bahrami-2026-transmon | Bahrami et al. | 2026 | High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime | arXiv | Preprint | Research | - | arXiv:2612.10217 | https://arxiv.org/abs/2612.10217v1 | v1, 7 December 2026 |
 | bao-2015-scattering | Bao et al. | 2015 | Universal Quantum Computation by Scattering in the Fermi-Hubbard Model | New Journal of Physics | Paper | Research | 10.1088/1367-2630/17/9/093028 | arXiv:1409.3585 | https://arxiv.org/abs/1409.3585 | - |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
+| chandra-2026-lowfreq | Chandra, Paensin and Dumke | 2026 | Electrometry of extremely-low frequencies from kHz to sub-Hz with a Rydberg-atom sensor | EPJ Quantum Technology | Paper | Research | 10.1140/epjqt/s40507-026-00550-7 | arXiv:2603.13827 | - | - |
+| braginsky-1996-qnd | Braginsky and Khalili | 1996 | Quantum nondemolition measurements: the route from toys to tools | Reviews of Modern Physics | Review | Research | 10.1103/RevModPhys.68.1 | - | - | Not free; not read; not linked |
+| dandrea-2019-cryoac | D'Andrea | 2019 | Opening the low-background and high-spectral-resolution domain with the ATHENA large X-ray observatory: Development of the Cryogenic AntiCoincidence Detector for the X-ray Integral Field Unit | arXiv | Thesis | Graduate | - | arXiv:1904.03307 | https://arxiv.org/abs/1904.03307v1 | v1; PhD thesis |
 | ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
 | darpa-qbi | DARPA | 2026 | Quantum Benchmarking Initiative | DARPA | Report | Intro | - | - | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | Performer list current to 8 October 2026; read 24 December 2026 |
 | darpa-qbi-stage-c-2026 | DARPA | 2026 | Four more teams enter Quantum Benchmarking Initiative's final stage | DARPA | Report | Intro | - | - | https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage | 7 October 2026; read 24 December 2026 |
@@ -31,6 +35,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | google-2026-neutral | Google Quantum AI | 2026 | Building superconducting and neutral atom quantum computers | Google blog | Vendor blog | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/ | Vendor claim; 24 March 2026; read 24 December 2026 |
 | google-roadmap | Google Quantum AI | - | Roadmap | Google Quantum AI | Vendor release | Intro | - | - | https://quantumai.google/roadmap | Vendor claim; undated, read 24 December 2026 |
 | hsiao-2018-eit-memory | Hsiao et al. | 2018 | Highly Efficient Coherent Optical Memory Based on Electromagnetically Induced Transparency | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.183602 | arXiv:1605.08519 | https://arxiv.org/abs/1605.08519v2 | arXiv v2 read |
+| holloway-2014-probe | Holloway et al. | 2014 | Broadband Rydberg atom-based electric-field probe for SI-traceable, self-calibrated measurements | IEEE Transactions on Antennas and Propagation | Paper | Research | 10.1109/TAP.2014.2360208 | arXiv:1405.7066 | - | arXiv title: "Broadband Rydberg Atom-Based Electric-Field Probe: From Self-Calibrated Measurements to Sub-Wavelength Imaging" |
+| grangier-1998-qnd | Grangier, Levenson and Poizat | 1998 | Quantum non-demolition measurements in optics | Nature | Review | Research | 10.1038/25059 | - | - | No reachable free copy used; not read; not linked |
+| guerlin-2007-collapse | Guerlin et al. | 2007 | Progressive field-state collapse and quantum non-demolition photon counting | Nature | Paper | Research | 10.1038/nature06057 | arXiv:0707.3880 | - | - |
+| hazra-2025-readout | Hazra et al. | 2025 | Benchmarking the readout of a superconducting qubit for repeated measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.100601 | arXiv:2407.10934 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
 | ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
@@ -47,7 +55,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ionq-2025-accelerated | IonQ | 2025 | IonQ's accelerated roadmap | IonQ blog | Vendor blog | Intro | - | - | https://ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality | Vendor claim; 13 June 2025; read 24 December 2026 |
 | ionq-roadmap | IonQ | - | Roadmap | IonQ | Vendor release | Intro | - | - | https://ionq.com/roadmap | Vendor claim; undated, read 24 December 2026 |
 | itano-1993-projection-noise | Itano et al. | 1993 | Quantum projection noise: Population fluctuations in two-level systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.47.3554 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953 | NIST copy; scanned pages |
+| huie-2023-readout | Huie et al. | 2023 | Repetitive readout and real-time control of nuclear spin qubits in 171Yb atoms | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.030337 | arXiv:2305.02926 | - | - |
+| hume-2007-repetitive | Hume, Rosenband and Wineland | 2007 | High-Fidelity Adaptive Qubit Detection through Repetitive Quantum Nondemolition Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.99.120502 | arXiv:0705.1870 | - | arXiv title: "High-Fidelity, Adaptive Qubit Measurements through Repetitive Information Transfer" |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
+| jing-2020-superhet | Jing et al. | 2020 | Atomic superheterodyne receiver based on microwave-dressed Rydberg spectroscopy | Nature Physics | Paper | Research | 10.1038/s41567-020-0918-5 | arXiv:1902.11063 | - | arXiv title: "Quantum superhet based on microwave-dressed Rydberg atoms" |
+| kurilovich-2025-readout | Kurilovich et al. | 2025 | High-frequency dispersive readout of a superconducting qubit | arXiv | Preprint | Research | - | arXiv:2501.09161 | https://arxiv.org/abs/2501.09161v2 | v2, 12 November 2026 |
+| kawabata-2026-cryoelectronics | Kawabata | 2026 | Integration and Resource Estimation of Cryoelectronics for Superconducting Fault-Tolerant Quantum Computers | arXiv | Preprint | Research | - | arXiv:2601.03922 | https://arxiv.org/abs/2601.03922v2 | v2, 3 May 2026 |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
 | lutomirski-2010-online | Lutomirski | 2010 | An online attack against Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1010.0256 | - | - |
@@ -55,6 +68,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ma-2021-onehour-storage | Ma et al. | 2021 | One-hour coherent optical storage in an atomic frequency comb memory | Nature Communications | Paper | Research | 10.1038/s41467-021-22706-y | arXiv:2012.14605 | https://arxiv.org/abs/2012.14605v3 | arXiv v3 read |
 | marxer-2025-gates | Marxer et al. | 2025 | Above 99.9% Fidelity Single-Qubit Gates, Two-Qubit Gates, and Readout in a Single Superconducting Quantum Device | arXiv | Preprint | Research | - | arXiv:2508.16437 | https://arxiv.org/abs/2508.16437v1 | arXiv record names PRX Quantum 7, 020333 (2026) |
 | meng-2026-integrated-memory | Meng et al. | 2026 | Efficient integrated quantum memory for light | Nature Photonics | Paper | Research | 10.1038/s41566-026-01845-y | arXiv:2511.05928 | https://arxiv.org/abs/2511.05928v1 | arXiv v1 read |
+| meyer-2020-assessment | Meyer et al. | 2020 | Assessment of Rydberg atoms for wideband electric field sensing | Journal of Physics B | Paper | Research | 10.1088/1361-6455/ab6051 | arXiv:1910.00646 | - | - |
+| melhuish-2013-dilution | Melhuish et al. | 2013 | A tiltable single-shot miniature dilution refrigerator for astrophysical applications | Cryogenics | Paper | Research | 10.1016/j.cryogenics.2013.03.002 | arXiv:1212.2085 | - | - |
 | molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
@@ -173,6 +188,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
 | wang-2019-qubit-memory | Wang et al. | 2019 | Efficient quantum memory for single-photon polarization qubits | Nature Photonics | Paper | Research | 10.1038/s41566-019-0368-8 | arXiv:2004.03123 | https://arxiv.org/abs/2004.03123v1 | arXiv v1 read |
 | wei-2024-multimode-memory | Wei et al. | 2024 | Quantum storage of 1650 modes of single photons at telecom wavelength | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00812-1 | arXiv:2209.00802 | https://arxiv.org/abs/2209.00802v2 | arXiv v2 read |
+| wang-2025-cavity | Wang et al. | 2025 | High-precision measurement of microwave electric field by cavity-enhanced critical behavior in a many-body Rydberg atomic system | Science China Physics, Mechanics & Astronomy | Paper | Research | 10.1007/s11433-024-2622-x | arXiv:2502.19761 | - | - |
+| wan-2026-aluminum | Wan et al. | 2026 | Near-single-domain superconducting aluminum films on GaAs(111)A with exceptional crystalline quality for scalable quantum circuits | arXiv | Preprint | Research | - | arXiv:2602.17249 | https://arxiv.org/abs/2602.17249v1 | v1 |
 | werner-2026-tfim | Werner | 2026 | Polynomial equivalence of the global transverse-field Ising model and the gate model of quantum computation | arXiv | Preprint | Research | - | arXiv:2607.01227 | https://arxiv.org/abs/2607.01227v1 | v1, 1 July 2026, not peer-reviewed |
 | imoto-2024-tfim | Imoto et al. | 2024 | Universal quantum computation using quantum annealing with the transverse-field Ising Hamiltonian | arXiv | Preprint | Research | - | arXiv:2402.19114 | https://arxiv.org/abs/2402.19114v2 | v2, 12 March 2025, not peer-reviewed |
 | belovs-2012-distinct | Belovs | 2012 | Adversary Lower Bound for Element Distinctness | arXiv | Paper | Research | - | arXiv:1204.5074 | https://arxiv.org/abs/1204.5074 | - |
@@ -182,6 +199,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | wang-2021-coherence | Wang et al. | 2021 | Single ion qubit with estimated coherence time exceeding one hour | Nature Communications | Paper | Research | 10.1038/s41467-020-20330-w | arXiv:2008.00251 | https://arxiv.org/abs/2008.00251v1 | arXiv title: "Single ion-qubit exceeding one hour coherence time" |
 | wiesner-1983-conjugate | Wiesner | 1983 | Conjugate coding | ACM SIGACT News | Paper | Research | 10.1145/1008908.1008920 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The scheme is cited from molina-2013-counterfeiting and aaronson-2018-qclec §7.3.1. |
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
+| yan-2025-dressed | Yan et al. | 2025 | Multi-dressed-state engineered Rydberg electrometry | arXiv | Preprint | Research | - | arXiv:2506.10541 | https://arxiv.org/abs/2506.10541v6 | v6, 3 June 2026 |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
 | bouwmeester-1997-teleportation | Bouwmeester et al. | 1997 | Experimental quantum teleportation | Nature | Paper | Research | 10.1038/37539 | arXiv:1901.11004 | https://arxiv.org/abs/1901.11004 | Authors' own arXiv posting (2019) of the 1997 paper |
@@ -592,6 +610,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | konig-2009-operational | Konig, Renner and Schaffner | 2009 | The Operational Meaning of Min- and Max-Entropy | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2009.2025545 | arXiv:0807.1338 | - | - |
 | kop-2023-responsible | Kop et al. | 2023 | Towards responsible quantum technology, safeguarding, engaging and advancing Quantum R&D | arXiv | Paper | University | - | arXiv:2303.16671 | - | - |
 | kozlowski-2023-rfc9340 | Kozlowski et al. | 2023 | Architectural Principles for a Quantum Internet | RFC Editor | Standard | University | 10.17487/RFC9340 | - | https://www.rfc-editor.org/rfc/rfc9340.html | - |
+| martinis-2004-junctions | Martinis and Osborne | 2004 | Superconducting Qubits and the Physics of Josephson Junctions | arXiv (Les Houches lectures) | Lecture notes | Graduate | - | arXiv:cond-mat/0402415 | https://arxiv.org/abs/cond-mat/0402415v1 | v1 read |
+| willsch-2024-harmonics | Willsch et al. | 2024 | Observation of Josephson harmonics in tunnel junctions | Nature Physics | Paper | Research | 10.1038/s41567-024-02400-8 | arXiv:2302.09192 | https://arxiv.org/abs/2302.09192v3 | v3 read |
+| kim-2025-harmonics | Kim et al. | 2026 | Higher-order harmonics in Josephson tunnel junctions due to series inductance | Nature Physics | Paper | Research | 10.1038/s41567-026-03285-5 | arXiv:2507.08171 | https://arxiv.org/abs/2507.08171v1 | arXiv title: "Emergent Harmonics in Josephson Tunnel Junctions Due to Series Inductance"; arXiv v1 read |
+| schirber-2025-nobel | Schirber | 2025 | Nobel Prize: Quantum Tunneling on a Large Scale | Physics (American Physical Society) | Web page | University | 10.1103/Physics.18.170 | - | https://physics.aps.org/articles/pdf/10.1103/Physics.18.170 | News article read 2026-12-24 |
 | krantz-2019-guide | Krantz et al. | 2019 | A quantum engineer's guide to superconducting qubits | Applied Physics Reviews | Review | Graduate | 10.1063/1.5089550 | arXiv:1904.06560 | - | - |
 | krinner-2019-cryogenic | Krinner et al. | 2019 | Engineering cryogenic setups for 100-qubit scale superconducting circuit systems | EPJ Quantum Technology | Paper | University | 10.1140/epjqt/s40507-019-0072-0 | arXiv:1806.07862 | - | - |
 | kubica-2023-erasure | Kubica et al. | 2023 | Erasure Qubits: Overcoming the T1 Limit in Superconducting Circuits | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.041022 | arXiv:2208.05461 | - | - |
@@ -806,6 +828,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | lydersen-2010-blinding | Lydersen et al. | 2010 | Hacking commercial quantum cryptography systems by tailored bright illumination | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.214 | arXiv:1008.4593 | https://arxiv.org/abs/1008.4593v2 | - |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
 | sivarajah-2020-tket | Sivarajah et al. | 2020 | t\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
+| ding-2025-source | Ding et al. | 2025 | High-efficiency single-photon source above the loss-tolerant threshold for efficient linear optical quantum computing | Nature Photonics | Paper | Research | 10.1038/s41566-025-01639-8 | arXiv:2311.08347 | https://arxiv.org/abs/2311.08347v2 | arXiv v2 read 2026-12-24 |
+| psiquantum-2025-platform | PsiQuantum team | 2025 | A manufacturable platform for photonic quantum computing | Nature | Paper | Research | 10.1038/s41586-025-08820-7 | arXiv:2404.17570 | https://arxiv.org/abs/2404.17570v1 | arXiv v1 read, not the journal version |
+| shen-2025-squeezing | Shen et al. | 2025 | Strong nanophotonic quantum squeezing exceeding 3.5 dB in a foundry-compatible Kerr microresonator | Optica | Paper | Research | 10.1364/optica.542968 | arXiv:2411.11679 | https://arxiv.org/abs/2411.11679v1 | arXiv v1 read |
+| chang-2021-detectors | Chang et al. | 2021 | Detecting telecom single photons with 99.5−2.07+0.5% system detection efficiency and high time resolution | APL Photonics | Paper | Research | 10.1063/5.0039772 | arXiv:2011.08941 | https://arxiv.org/abs/2011.08941v1 | arXiv title: "Detecting Infrared Single Photons with Near-Unity System Detection Efficiency"; v1 read |
+| marsili-2013-detectors | Marsili et al. | 2013 | Detecting single infrared photons with 93% system efficiency | Nature Photonics | Paper | Research | 10.1038/nphoton.2013.13 | arXiv:1209.5774 | https://arxiv.org/abs/1209.5774v1 | arXiv v1 read 2026-12-24 |
+| rini-2016-squeezing | Rini | 2016 | A Tight Squeeze | Physics (American Physical Society) | Web page | University | 10.1103/Physics.9.s96 | - | https://physics.aps.org/articles/v9/s96 | Synopsis read 2026-12-24 |
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
 | smith-2008-superactivation | Smith and Yard | 2008 | Quantum Communication with Zero-Capacity Channels | Science | Paper | Research | 10.1126/science.1162242 | arXiv:0807.4935 | - | - |
 | smith-2016-quil | Smith, Curtis and Zeng | 2016 | A Practical Quantum Instruction Set Architecture | arXiv | Paper | University | - | arXiv:1608.03355 | - | - |
@@ -882,6 +910,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | yin-2017-satellite | Yin et al. | 2017 | Satellite-based entanglement distribution over 1200 kilometers | Science | Paper | Research | 10.1126/science.aan3211 | arXiv:1707.01339 | - | - |
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
+| zhang-2023-scaling | Zhang et al. | 2023 | Quantum scaling atomic superheterodyne receiver | EPJ Quantum Technology | Paper | Research | 10.1140/epjqt/s40507-023-00198-7 | arXiv:2307.15492 | - | - |
 | zhang-2026-calibration | Zhang et al. | 2026 | High-Precision Calibration Workflow Achieves Above 99.9% CZ Gate Fidelity on a Scalable Superconducting Processor | arXiv | Preprint | Research | - | arXiv:2607.01422 | https://arxiv.org/abs/2607.01422v1 | v1, 1 July 2026 |
 | zhao-2020-software | Zhao | 2020 | Quantum Software Engineering: Landscapes and Horizons | arXiv | Review | Research | - | arXiv:2007.07047 | - | - |
 | zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://arxiv.org/abs/2406.18889 | Published online 12 September 2024; 2025 issue. |
@@ -1073,6 +1102,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bach-2013-double | Bach et al. | 2013 | Controlled double-slit electron diffraction | New Journal of Physics | Paper | Research | 10.1088/1367-2630/15/3/033018 | arXiv:1210.6243 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 | Published dimensions differ from preprint |
 | gerlach-1922-quantization | Gerlach and Stern | 1922 | Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld | Zeitschrift für Physik | Paper | Research | 10.1007/BF01326983 | - | https://arxiv.org/abs/2301.11343 | English translation by Bauer (2023); Results |
 | jennewein-2000-random | Jennewein et al. | 2000 | A fast and compact quantum random number generator | Review of Scientific Instruments | Paper | Research | 10.1063/1.1150518 | arXiv:quant-ph/9912118 | https://arxiv.org/abs/quant-ph/9912118 | Sections II–IV |
+| kavuri-2025-curby | Kavuri et al. | 2025 | Traceable random numbers from a non-local quantum advantage | Nature | Paper | Research | 10.1038/s41586-025-09054-3 | arXiv:2411.05247 | https://arxiv.org/abs/2411.05247v1 | arXiv v1 read, not the journal version |
+| liu-2021-expansion | Liu et al. | 2021 | Device-independent randomness expansion against quantum side information | Nature Physics | Paper | Research | 10.1038/s41567-020-01147-2 | arXiv:1912.11159 | https://arxiv.org/abs/1912.11159v2 | arXiv v2 read |
+| pironio-2013-private | Pironio and Massar | 2013 | Security of practical private randomness generation | Physical Review A | Paper | Research | 10.1103/physreva.87.012336 | arXiv:1111.6056 | https://arxiv.org/abs/1111.6056v5 | arXiv v5 read |
+| fehr-2013-composability | Fehr, Gelles and Schaffner | 2013 | Security and composability of randomness expansion from Bell inequalities | Physical Review A | Paper | Research | 10.1103/physreva.87.012335 | arXiv:1111.6052 | https://arxiv.org/abs/1111.6052v3 | arXiv v3 read |
 | bierhorst-2018-random | Bierhorst et al. | 2018 | Experimentally generated randomness certified by the impossibility of superluminal signals | Nature | Paper | Research | 10.1038/s41586-018-0019-0 | arXiv:1803.06219 | https://arxiv.org/abs/1803.06219 | Main results and supplementary security model |
 | itano-1990-zeno | Itano et al. | 1990 | Quantum Zeno effect | Physical Review A | Paper | Research | 10.1103/PhysRevA.41.2295 | - | https://tf.nist.gov/general/pdf/858.pdf#page=4 | Table I and comparison with experiment |
 | misra-1977-zeno | Misra and Sudarshan | 1977 | The Zeno’s paradox in quantum theory | Journal of Mathematical Physics | Paper | Research | 10.1063/1.523304 | - | https://web2.ph.utexas.edu/~gsudama/pub/1977_005.pdf#page=4 | Theorem 1 |
@@ -2344,23 +2377,25 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nv-centers | degen-2017-sensing | Section III.E.2, NV center ensembles | https://arxiv.org/abs/1611.02427v2 |
 | nv-centers | barry-2020-nv | Section I.A, NV-diamond magnetometry overview | https://arxiv.org/abs/1903.08176v2 |
 | nv-centers | doherty-2013-nv | Full paper: the nitrogen-vacancy colour centre in diamond | https://arxiv.org/abs/1302.3288v1 |
-| rydberg-sensors | degen-2017-sensing | Section III.C, Rydberg atoms | https://arxiv.org/abs/1611.02427v2 |
-| rydberg-sensors | sedlacek-2012-microwave | Full paper: microwave electrometry with Rydberg atoms | https://arxiv.org/abs/1205.4461v1 |
+| rydberg-sensors | holloway-2014-probe | How the split gives a field traceable to SI units | https://arxiv.org/pdf/1405.7066v1#page=3 |
+| rydberg-sensors | sedlacek-2012-microwave | The first demonstration in a glass cell | https://arxiv.org/pdf/1205.4461v1#page=1 |
+| rydberg-sensors | backes-2024-antenna | When a small antenna does better | https://arxiv.org/pdf/2408.14704v1#page=1 |
 | quantum-imaging | lemos-2014-undetected | Full paper: quantum imaging with undetected photons | https://arxiv.org/abs/1401.4318 |
 | quantum-illumination | shapiro-2020-illumination | Full paper: the quantum illumination story | https://arxiv.org/abs/1910.12277v4 |
 | quantum-illumination | lloyd-2008-illumination | Full paper: enhanced sensitivity via quantum illumination | https://arxiv.org/abs/0803.2022v2 |
 | quantum-illumination | tan-2008-illumination | Full paper: quantum illumination with Gaussian states | https://arxiv.org/abs/0810.0534v1 |
-| qnd-measurement | clerk-2010-noise | Section III, Quantum Measurements (back-action) | https://arxiv.org/abs/0810.4729v2 |
-| qnd-measurement | clerk-2010-noise | Section IV.B, Quantum limit on QND detection of a qubit | https://arxiv.org/abs/0810.4729v2 |
 | quantum-standards | bipm-2019-si | Section 2.2, Definition of the SI | https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=13 |
 | quantum-standards | bipm-2026-mep-ampere | Sections 4 and 5, the volt and the ohm | https://www.bipm.org/documents/20126/41489676/SI-App2-ampere-2026.pdf/0987a90e-051b-dd7f-827d-3f7b32751a61?version=2.1&t=1793624332807#page=2 |
 | quantum-standards | janssen-2012-graphene | Full paper: the same quantum Hall value in graphene and gallium arsenide | https://arxiv.org/abs/1202.2985v1 |
+| qnd-measurement | clerk-2010-noise | Section III, what a measurement disturbs and what QND means | https://arxiv.org/pdf/0810.4729v2#page=9 |
+| qnd-measurement | guerlin-2007-collapse | Counting photons without absorbing them | https://arxiv.org/pdf/0707.3880v1#page=1 |
+| qnd-measurement | hazra-2025-readout | Why readout fidelity can hide lost qubits | https://arxiv.org/pdf/2407.10934v2#page=1 |
 | new-physics-sensing | safronova-2018-newphysics | Section I.C, Search for new physics with precision measurements | https://arxiv.org/abs/1710.01833v3 |
 | new-physics-sensing | backes-2021-axions | Full paper: quantum-enhanced search for dark matter axions | https://arxiv.org/abs/2008.01853v1 |
 | randomness-extraction | herrero-2017-qrng | Section X.A, Randomness extractors | https://arxiv.org/abs/1604.03304v2 |
 | randomness-extraction | turan-2018-sp80090b | Section 2.2, The Entropy Source Model | https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf#page=13 |
 | randomness-extraction | ma-2016-qrng | Full paper: quantum random number generation (review) | https://arxiv.org/abs/1510.08957v2 |
-| di-randomness | aaronson-2018-qclec | Lecture 15, Einstein-Certified Randomness | https://www.scottaaronson.com/qclec.pdf#page=116 |
+| di-randomness | kavuri-2025-curby | Full paper: a public beacon built on a Bell test | https://arxiv.org/abs/2411.05247v1 |
 | di-randomness | acin-2016-certified | Full paper: certified randomness in quantum physics | https://arxiv.org/abs/1708.00265v1 |
 | di-randomness | pironio-2010-random | Full paper: random numbers certified by Bell's theorem | https://arxiv.org/abs/0911.3427v3 |
 | certified-randomness | aaronson-2023-certified | Full paper: certified randomness from quantum supremacy | https://arxiv.org/abs/2303.01625v1 |
@@ -2390,8 +2425,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
 | superconducting | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | superconducting | kjaergaard-2020-superconducting | Section 2, The hardware of superconducting qubits | https://arxiv.org/abs/1905.13641 |
-| josephson-junction | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
-| josephson-junction | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |
+| josephson-junction | martinis-2004-junctions | Section 2, the nonlinear Josephson inductance | https://arxiv.org/pdf/cond-mat/0402415v1#page=4 |
+| josephson-junction | willsch-2024-harmonics | Full paper: how far a real junction is from sin δ | https://arxiv.org/abs/2302.09192v3 |
+| josephson-junction | schirber-2025-nobel | The 2025 Nobel Prize work, in plain words | https://physics.aps.org/articles/pdf/10.1103/Physics.18.170#page=1 |
 | transmon | koch-2007-transmon | Full paper: the transmon | https://arxiv.org/abs/cond-mat/0703002 |
 | transmon | blais-2021-cqed | Section II.D, The transmon artificial atom | https://arxiv.org/abs/2005.12667 |
 | transmon | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |
@@ -2400,8 +2436,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | fluxonium | somoroff-2023-coherence | Full paper: millisecond fluxonium | https://arxiv.org/abs/2103.08578 |
 | circuit-qed | blais-2021-cqed | Section III, Light-matter interaction in circuit QED | https://arxiv.org/abs/2005.12667 |
 | circuit-qed | krantz-2019-guide | Section V.A, Dispersive readout | https://arxiv.org/abs/1904.06560 |
-| cryogenics | krinner-2019-cryogenic | Section 3.1, Dilution refrigerator | https://arxiv.org/abs/1806.07862 |
-| cryogenics | krinner-2019-cryogenic | Section 2, Sources of heat loads | https://arxiv.org/abs/1806.07862 |
+| cryogenics | krinner-2019-cryogenic | Sources of heat and the cooling power of each floor | https://arxiv.org/pdf/1806.07862v1#page=4 |
+| cryogenics | dandrea-2019-cryoac | Section 5.2, how dilution cooling works (a PhD thesis) | https://arxiv.org/pdf/1904.03307v1#page=95 |
+| cryogenics | kjaergaard-2020-superconducting | Why the chip is kept cold | https://arxiv.org/pdf/1905.13641v3#page=4 |
 | control-electronics | bravyi-2022-future | Section III.B, Supporting hardware | https://arxiv.org/abs/2209.06841 |
 | control-electronics | krinner-2019-cryogenic | Section 3.2, Drive line configuration | https://arxiv.org/abs/1806.07862 |
 | control-electronics | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware-ibm-quantum-processors |
@@ -2422,7 +2459,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | photonic | slussarenko-2019-photonic | Section I.A, Optical quantum computing | https://arxiv.org/abs/1907.06331 |
 | photonic | knill-2001-linear | Full paper: optical computing with auxiliary photons, measurement and feedback | https://arxiv.org/abs/quant-ph/0006088 |
 | photon-hardware | slussarenko-2019-photonic | Section II, Photon technology | https://arxiv.org/abs/1907.06331 |
-| photon-hardware | kok-2007-loqc | Section IV, Realistic optical components | https://arxiv.org/abs/quant-ph/0512071 |
+| photon-hardware | ding-2025-source | Full paper: a single-photon source and how its efficiency is counted | https://arxiv.org/abs/2311.08347v2 |
+| photon-hardware | psiquantum-2025-platform | Full paper: sources, detectors and loss measured on chips | https://arxiv.org/abs/2404.17570v1 |
 | linear-optics | kok-2007-loqc | Section II, A new paradigm for optical quantum computing (KLM) | https://arxiv.org/abs/quant-ph/0512071 |
 | linear-optics | knill-2001-linear | Full paper: KLM scheme | https://arxiv.org/abs/quant-ph/0006088 |
 | linear-optics | obrien-2007-optical | Full paper: optical quantum computing | https://arxiv.org/abs/0803.1554 |

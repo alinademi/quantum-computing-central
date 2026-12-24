@@ -1,0 +1,67 @@
+---
+description: "How a dilution refrigerator reaches about 10 millikelvin, why it needs helium-3, and how wires use up its cooling."
+answer: "A dilution refrigerator cools by pulling helium-3 from a helium-3 rich liquid into a liquid that is mostly helium-4. That crossing takes up heat. The helium-3 is pumped round again, so the cooling goes on. The cooling is small, it falls fast as the temperature drops, and every wire to the chip uses some of it."
+myth:
+  claim: "The helium-3 is used up while the fridge runs."
+  truth: "It goes round in a closed loop. A still takes it out of the mixture and it is pumped back."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/cryogenics.ts';
+
+<Depth level="kid">
+
+When you get out of a swimming pool you feel cold. Water leaves your skin, and it takes some warmth with it.
+
+A dilution refrigerator does something a little like this, very far down in the cold. It has two liquid layers. Atoms of a rare kind of helium, helium-3, move from one layer into the other. Each one takes a tiny bit of warmth with it. Pumps bring the atoms round again.
+
+The fridge is built in floors, each colder than the one above. Wires must go down to the chip at the bottom, and they carry warmth down too, like a metal spoon in hot tea.
+
+Where the picture breaks: nothing flies off into the air at the cold end. The atoms go from one liquid into another.
+
+</Depth>
+
+<Depth level="student">
+
+**Why so cold.** One microwave photon of 5 GHz, a common qubit frequency, has as much energy as heat gives at about 0.24 K. At 0.01 K there are almost no stray photons of that kind: on average about 4 in 100 billion. Aluminium, a metal [used in these chips](https://arxiv.org/pdf/1905.13641v3#page=3), already superconducts below [about 1.2 K](https://arxiv.org/pdf/2602.17249v1#page=11). So the chip sits [near 10 mK](https://arxiv.org/pdf/1905.13641v3#page=4) for quiet, much more than for superconducting.
+
+**How it cools.** Cool a mix of helium-3 and helium-4 far enough and it [splits into two layers](https://arxiv.org/pdf/1904.03307v1#page=95). The lower one is mostly helium-4, but even close to absolute zero about 6.5% of it is helium-3. A part called the still takes helium-3 out of that layer. More helium-3 then crosses over from the top layer to replace it, and the crossing takes up heat. The helium-3 is pumped back to the start.
+
+**Floors and their cooling power.** Cooling power is how much heat a floor can take away each second, and it only means something with a temperature. For the one fridge Krinner and others used, [their table gives](https://arxiv.org/pdf/1806.07862v1#page=5):
+
+- 30 W at 45 K
+- 1.5 W at 4.2 K
+- 40 mW at 1.2 K
+- 200 µW at 140 mK
+- 19 µW at 20 mK
+
+A recent preprint puts typical fridges at [a few tens of µW at 10 to 20 mK and around 1 mW near 100 mK](https://arxiv.org/pdf/2601.03922v2#page=2).
+
+**Wires.** Each cable to the chip brings heat two ways. It [conducts heat down](https://arxiv.org/pdf/1806.07862v1#page=4) from warmer floors, and the signals sent through it lose power on the way, mostly in parts called attenuators, which turns into heat.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Cooling power.** The heat taken up is the flow of helium-3 times [the difference in its enthalpy between the two layers](https://arxiv.org/pdf/1212.2085v2#page=1). In a first approximation, from [a PhD thesis (D'Andrea), Eqs. 5.9 and 5.10](https://arxiv.org/pdf/1904.03307v1#page=96), cited here and not derived:
+
+$$\dot Q=\dot n_3\,\big(95\,T^2-11\,T_{in}^2\big)\ \text{W},$$
+
+with $\dot n_3$ in mol/s, T the mixing chamber and $T_{in}$ the incoming helium-3, in kelvin. With ideal heat exchangers $T_{in}=T$, and then
+
+$$\dot Q=84\,\dot n_3\,T^2\quad(T_{in}=T).$$
+
+At the same flow, half the temperature leaves a quarter of the cooling. At 600 µmol/s and 20 mK this gives 20 µW. Let the helium come back at 50 mK and only 6.3 µW is left.
+
+**Noise photons.** The average number of thermal photons at frequency ν is $1/(e^{h\nu/k_BT}-1)$ ([Krinner and others](https://arxiv.org/pdf/1806.07862v1#page=6)). To bring room temperature noise at 6 GHz down to about 0.001 photons, a drive line needs [at least 60 dB of attenuation](https://arxiv.org/pdf/1806.07862v1#page=7), spread over the floors so that the coldest ones stay within their cooling.
+
+**A heat budget.** For 50 qubits with 124 radio lines, Krinner and others predict from measured loads that the two coldest floors run at [about 30% of their cooling power](https://arxiv.org/pdf/1806.07862v1#page=25), about half from conduction and half from signals, with the chamber at 14 mK. That is their fridge and their wiring, not a general limit.
+
+</Depth>
+
+<Lab title="The heat budget at the bottom" intro="Pick how much heat reaches the coldest plate and how much helium-3 flows." model="Math calculation" notShown="Real heat exchangers, which make it worse; the warmer floors; the lowest temperature a real fridge can reach; how a heater on the still changes the flow; and how long cooling down takes.">
+<Guess {...guess} />
+<CalcLab id="cryogenics" lab={mathLab} />
+</Lab>

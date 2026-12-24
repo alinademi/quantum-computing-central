@@ -1,0 +1,73 @@
+---
+description: "How a glass cell of Rydberg atoms reads radio and microwave fields, how sensitive it has been, and when an antenna does better."
+answer: "A Rydberg atom sensor shines two lasers through a glass cell of atoms and reads how much light gets through. A radio wave splits that light signal, and the size of the split gives the field through Planck's constant and a calculated property of the atom. It can be tuned over a wide range of frequencies. It is not always more sensitive than an ordinary antenna."
+myth:
+  claim: "Rydberg atom receivers already beat ordinary antennas."
+  truth: "It depends on the frequency, the size and the antenna. One calculation for 1 cm sensors from 30 kHz to 30 MHz finds today's atom sensors less sensitive than a small antenna with an amplifier."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/rydberg-sensors.ts';
+
+<Depth level="kid">
+
+An atom can be lifted so high in energy that its outer electron sits very far out. It is then a giant among atoms, and a radio wave can push it easily.
+
+Fill a glass cell with atoms and shine two colours of laser light through it. Set just right, the atoms let one colour pass through a narrow "window". When a radio wave arrives, the window splits in two. The stronger the wave, the wider the split.
+
+So to measure a radio wave, you look at light.
+
+Where the picture breaks: the atoms react this strongly only near certain radio frequencies, and lasers have to pick which one.
+
+</Depth>
+
+<Depth level="student">
+
+**Rydberg atoms** are atoms with one electron in a very high level. Used to measure something, they are a [quantum sensor](/learn/quantum-sensing/). Two neighbouring high levels are [strongly linked by a radio or microwave field](https://arxiv.org/pdf/1205.4461v1#page=4). [Neutral-atom computers](/learn/neutral-atoms/) use the same kind of state.
+
+**Reading the field.** Two lasers make a [transparency window](https://arxiv.org/pdf/1405.7066v1#page=3) in the cell. A radio field tuned to the gap between two Rydberg levels splits it in two. The split, in frequency, comes from the field strength and the atom's **dipole moment**, a number that says how strongly the field grips that pair of levels. The dipole moment is calculated, and Planck's constant is fixed, so the field measurement [traces back to the SI units](https://arxiv.org/pdf/1405.7066v1#page=4). Picking other levels tunes the sensor [from about 1 to 500 GHz](https://arxiv.org/pdf/1405.7066v1#page=3).
+
+**Sensitivity** is written as a field per $\sqrt{\text{Hz}}$. If the noise is white, the smallest field you can see in a band B hertz wide is the sensitivity times $\sqrt B$. A faster signal needs a wider band, so more noise comes in. A sensitivity says little without the band.
+
+**First demonstration in a cell.** [Sedlacek and others (2012)](https://arxiv.org/pdf/1205.4461v1#page=1) reported about 30 µV/cm per √Hz.
+
+**When an antenna does better.** [Backes and others](https://arxiv.org/pdf/2408.14704v1#page=1) compared sensors about 1 cm in size, from 30 kHz to 30 MHz. They calculate that today's atom sensors are less sensitive than a small room-temperature antenna of similar size with an amplifier. The same work says an ideal atom sensor at the quantum limit may do far better.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The field from the split.** With the coupling laser and the radio field on resonance, the split in the atom is $\Delta f_0=\wp E/h$, with ℘ the calculated dipole moment and E the field amplitude ([Holloway and others, Eqs. 7 and 8](https://arxiv.org/pdf/1405.7066v1#page=4)). If the probe laser is the one scanned, moving atoms change the split that is seen, and [the field is](https://arxiv.org/pdf/1405.7066v1#page=7)
+
+$$E=\frac{h\,\Delta f}{\wp}\,\frac{\lambda_p}{\lambda_c},$$
+
+with Δf the split seen, and $\lambda_p$, $\lambda_c$ the probe and coupling wavelengths.
+
+**Why the factor.** The probe picks out atoms with speed $v=\Delta_p/k_p$ along the beams, where $\Delta_p$ is its detuning. The two beams run head on, so for those atoms the two-photon detuning is $\Delta_p-(k_p-k_c)v=\Delta_p\,\lambda_p/\lambda_c$. So the split seen is the atom's split times $\lambda_c/\lambda_p$, which is smaller. The first arXiv version of [Sedlacek and others](https://arxiv.org/pdf/1205.4461v1#page=5) states this factor the other way round.
+
+**Worked example.** With 780 and 480 nm lasers, a split of 1 MHz seen on the probe, and $\wp=1.37\times10^{-26}$ C m, the value Sedlacek and others give for their levels, E is about 786 µV/cm.
+
+**A local oscillator.** A strong resonant microwave added to the weak signal makes the readout [respond in proportion to the weak field, with its phase](https://arxiv.org/pdf/1902.11063v1#page=2).
+
+**Results, each with its conditions.**
+
+- [2012](https://arxiv.org/pdf/1205.4461v1#page=1): about 30 µV/cm per √Hz at 14.23 GHz. Bandwidth not given. Limited by the laser linewidth.
+- [2020, Jing and others](https://arxiv.org/pdf/1902.11063v1#page=4): 55 nV/cm per √Hz at 6.94 GHz, with a local oscillator. Bandwidth and limit not given.
+- [Yan and others, preprint](https://arxiv.org/pdf/2506.10541v6#page=1): 222.6 nV/cm per √Hz at 16.03 GHz, with 76.8 MHz instantaneous bandwidth. Limit not given.
+- [Wang and others](https://arxiv.org/pdf/2502.19761v2#page=4): an **equivalent** 2.6 nV/cm per √Hz at 6.76 GHz in an optical cavity, 50.3 without it. It is the spread of repeated 5 µs readings, 1.19 µV/cm, times √(5 µs), taken near a phase transition. It is not a weakest signal that was detected. Bandwidth and limit not given.
+
+**Limits.** Read through the transparency window, the usual [instantaneous bandwidth is of order 10 MHz](https://arxiv.org/pdf/1910.00646v2#page=2). More atoms help: in the ideal case the smallest field [falls as 1 over the square root of the atom number](https://arxiv.org/pdf/2307.15492v1#page=1).
+
+**Against classical receivers.**
+
+- A 1 cm passive dipole is calculated to [detect lower fields than the atoms](https://arxiv.org/pdf/1910.00646v2#page=9) at its half-wave frequencies, near 15 GHz. The atoms can be retuned with a laser.
+- [Chandra and others](https://arxiv.org/pdf/2603.13827v2#page=10) measured 819 µV/cm per √Hz at 1 Hz and 2 µV/cm per √Hz at 1 kHz, limited by probe laser noise and drift. Against a **calculated** 3 cm dipole they are one to two orders of magnitude better at the lowest frequencies, and the two come close above about 1 kHz.
+
+</Depth>
+
+<Lab title="Which field can it still see?" intro="Pick a reported receiver and the bandwidth your signal needs." model="Math calculation" notShown="Noise that is not white, noise arriving from outside, calibration error, how fast the receiver can be retuned, and the antennas it would be compared with.">
+<Guess {...guess} />
+<CalcLab id="rydberg-sensors" lab={mathLab} />
+</Lab>

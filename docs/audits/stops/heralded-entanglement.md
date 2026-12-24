@@ -1,6 +1,6 @@
 # heralded-entanglement: lesson build (#254)
 
-[Issue #254](https://github.com/alinademi/quantum-algos/issues/254). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit afc1cdbdbe27a6ec091a3e767f56f998d0e7642f. Line numbers refer to `src/content/stops/heralded-entanglement.mdx` at that commit. Sim `src/lib/sims/heralded-entanglement.ts`, tests `heralded-entanglement.test.ts`.
+[Issue #254](https://github.com/alinademi/quantum-algos/issues/254). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 96842891b7fa226d8853e44f76dca104f5e26365. Line numbers refer to `src/content/stops/heralded-entanglement.mdx` at that commit. Sim `src/lib/sims/heralded-entanglement.ts`, tests `heralded-entanglement.test.ts`.
 
 **Scope:** entangle two distant matter qubits and get a signal saying when it worked. **Needs:** bell-measurement, entanglement-swapping (built). The linear-optics one-half limit, swapping and distillation are linked, not taught again.
 

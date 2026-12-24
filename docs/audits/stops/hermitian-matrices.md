@@ -2,9 +2,9 @@
 
 The lesson's audit of record is [batch 01](../batch-01.md). This file holds only the claims added later. It is not a new whole-lesson audit.
 
-## Changed claims, 2026-12-24, revision 56ec5a8a1a6dbe4f99bbdaec1364f7533e4fda26
+## Changed claims, 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719
 
-Ticket #629. Added "Break the claim": `src/components/tools/BreakClaim.astro`, `src/lib/learn/hermitian-matrices.ts`, and one tag in `src/content/stops/hermitian-matrices.mdx`. Review pending. No new source and no new reader link.
+Ticket #629. Added "Break the claim": `src/components/tools/BreakClaim.astro`, `src/lib/learn/hermitian-matrices.ts`, and one tag in `src/content/stops/hermitian-matrices.mdx`. Independent review passed on 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719. No new source and no new reader link.
 
 | ID | Claim (in the tool) | Status | Proof |
 |---|---|---|---|

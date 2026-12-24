@@ -2,9 +2,9 @@
 
 The lesson's audit of record is [batch 06](../batch-06.md). This file holds only the claims added later. It is not a new whole-lesson audit.
 
-## Changed claims, 2026-12-24, revision 0e034fc827ca0c35a0299347dc8d2aef02c25c75
+## Changed claims, 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719
 
-Ticket #629. Added "Find the first wrong line": `src/components/tools/FindWrongStep.astro`, `src/lib/learn/phase-kickback.ts`, and one tag in `src/content/stops/phase-kickback.mdx`. Review pending. No new source and no new reader link.
+Ticket #629. Added "Find the first wrong line": `src/components/tools/FindWrongStep.astro`, `src/lib/learn/phase-kickback.ts`, and one tag in `src/content/stops/phase-kickback.mdx`. Independent review passed on 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719. No new source and no new reader link.
 
 | ID | Claim (in the tool) | Status | Proof |
 |---|---|---|---|

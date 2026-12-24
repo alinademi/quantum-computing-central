@@ -2,9 +2,9 @@
 
 The lesson's audit of record is [batch 07](../batch-07.md). This file holds only the claims added later. It is not a new whole-lesson audit.
 
-## Changed claims, 2026-12-24, revision aad0d975a246f46b82f49815249621b5d32c1183
+## Changed claims, 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719
 
-Ticket #629. Added "Sort the cases": `src/components/tools/SortCases.astro`, `src/lib/learn/gottesman-knill.ts`, and one tag in `src/content/stops/gottesman-knill.mdx`. Review pending. No new source and no new reader link.
+Ticket #629. Added "Sort the cases": `src/components/tools/SortCases.astro`, `src/lib/learn/gottesman-knill.ts`, and one tag in `src/content/stops/gottesman-knill.mdx`. Independent review passed on 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719. No new source and no new reader link.
 
 | ID | Claim (in the tool) | Status | Proof |
 |---|---|---|---|

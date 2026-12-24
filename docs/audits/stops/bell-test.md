@@ -2,9 +2,9 @@
 
 The lesson's audit of record is [batch 03](../batch-03.md). This file holds only the claims added later. It is not a new whole-lesson audit.
 
-## Changed claims, 2026-12-24, revision 19b30222745571098f171ac78af6e0d8bbdc41df
+## Changed claims, 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719
 
-Ticket #629. Added "Name the reason": `src/components/tools/NameReason.astro`, `src/lib/learn/bell-test.ts`, and one tag in `src/content/stops/bell-test.mdx`. Review pending. No new source and no new reader link.
+Ticket #629. Added "Name the reason": `src/components/tools/NameReason.astro`, `src/lib/learn/bell-test.ts`, and one tag in `src/content/stops/bell-test.mdx`. Independent review passed on 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719. No new source and no new reader link.
 
 | ID | Claim (in the tool) | Status | Proof |
 |---|---|---|---|

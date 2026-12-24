@@ -2,9 +2,9 @@
 
 The lesson's audit of record is [batch 06](../batch-06.md). This file holds only the claims added later. It is not a new whole-lesson audit.
 
-## Changed claims, 2026-12-24, revision df02630661d5acabc33d3096a783eb0f9861bc16
+## Changed claims, 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719
 
-Ticket #629. Added "Put the steps in order": `src/components/tools/OrderSteps.astro`, `src/lib/learn/uncomputation.ts`, and one tag in `src/content/stops/uncomputation.mdx`. Review pending. No new source and no new reader link.
+Ticket #629. Added "Put the steps in order": `src/components/tools/OrderSteps.astro`, `src/lib/learn/uncomputation.ts`, and one tag in `src/content/stops/uncomputation.mdx`. Independent review passed on 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719. No new source and no new reader link.
 
 Gates: A is Toffoli(a, b to s), B is Toffoli(s, c to t), C is CNOT(t to o). The cards are two A, two B and one C.
 

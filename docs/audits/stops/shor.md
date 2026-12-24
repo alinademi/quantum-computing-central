@@ -2,9 +2,9 @@
 
 The lesson's audit of record is [batch 08](../batch-08.md). This file holds only the claims added later. It is not a new whole-lesson audit.
 
-## Changed claims, 2026-12-24, revision dc7dc04f5fb8ac2a5f24e02ddfb437818a8a774e
+## Changed claims, 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719
 
-Ticket #629. Added "Finish the example": `src/components/tools/FinishExample.astro`, `src/lib/learn/shor.ts`, and one tag in `src/content/stops/shor.mdx`. Review pending. No new source and no new reader link.
+Ticket #629. Added "Finish the example": `src/components/tools/FinishExample.astro`, `src/lib/learn/shor.ts`, and one tag in `src/content/stops/shor.mdx`. Independent review passed on 2026-12-24, revision db67011f44db58617558ba1acceddd863da62719. No new source and no new reader link.
 
 | ID | Claim (in the tool) | Status | Proof |
 |---|---|---|---|

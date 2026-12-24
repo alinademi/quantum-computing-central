@@ -1088,6 +1088,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dariano-2007-commitment | D'Ariano et al. | 2007 | Reexamination of quantum bit commitment: The possible and the impossible | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.032328 | arXiv:quant-ph/0605224 | https://arxiv.org/abs/quant-ph/0605224v2 | Definitions 1 and 2, Theorem 4 (PDF pp. 8 and 16) |
 | morimae-2022-commitments | Morimae and Yamakawa | 2022 | Quantum Commitments and Signatures Without One-Way Functions | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-031-15802-5_10 | arXiv:2112.06369 | https://arxiv.org/abs/2112.06369v3 | Theorem 1.1 |
 | kaniewski-2013-relativistic | Kaniewski et al. | 2013 | Secure Bit Commitment From Relativistic Constraints | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2013.2247463 | arXiv:1206.1740 | https://arxiv.org/abs/1206.1740v3 | Theorem V.1 (PDF p. 10) |
+| dfrss-2007-uncertainty | Damgård, Fehr, Renner, Salvail and Schaffner | 2007 | A tight high-order entropic quantum uncertainty relation with applications | CRYPTO | Paper | Research | 10.1007/978-3-540-74143-5_20 | arXiv:quant-ph/0612014 | https://arxiv.org/abs/quant-ph/0612014v2 | - |
+| buhrman-2012-insecurity | Buhrman, Christandl and Schaffner | 2012 | Complete insecurity of quantum protocols for classical two-party computation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.160501 | arXiv:1201.0849 | https://arxiv.org/abs/1201.0849v2 | - |
+| dupuis-2015-sampling | Dupuis, Fawzi and Wehner | 2015 | Entanglement sampling and applications | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2014.2371464 | arXiv:1305.1316 | https://arxiv.org/abs/1305.1316v3 | - |
 | damgard-2008-bounded | Damgård et al. | 2008 | Cryptography in the Bounded-Quantum-Storage Model | SIAM Journal on Computing | Paper | Research | 10.1137/060651343 | arXiv:quant-ph/0508222 | https://arxiv.org/abs/quant-ph/0508222v2 | Definitions 4.3 and 4.4, Theorem 4.5 (PDF pp. 23-24) |
 | konig-2012-noisy | Konig, Wehner and Wullschleger | 2012 | Unconditional Security From Noisy Quantum Storage | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2011.2177772 | arXiv:0906.1030 | https://arxiv.org/abs/0906.1030v4 | Theorem I.1, informal (PDF p. 3) |
 | chailloux-2011-commitment | Chailloux and Kerenidis | 2011 | Optimal Bounds for Quantum Bit Commitment | 2011 IEEE 52nd Annual Symposium on Foundations of Computer Science | Paper | Research | 10.1109/FOCS.2011.42 | arXiv:1102.1678 | https://arxiv.org/abs/1102.1678v1 | Theorems 1 and 2 (PDF p. 3) |
@@ -2011,9 +2014,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | coin-flipping | broadbent-2015-beyond | Section 3.6, Quantum Protocols for Coin Flipping and Cheat-Sensitive Primitives | https://arxiv.org/abs/1510.06120v2 |
 | coin-flipping | chailloux-2009-coin | Full paper: optimal strong coin flipping | https://arxiv.org/abs/0904.1511v1 |
 | coin-flipping | aharonov-2016-coin | Full paper: weak coin flipping with arbitrarily small bias | https://arxiv.org/abs/1402.7166v1 |
-| oblivious-transfer | broadbent-2015-beyond | Section 3.4, Limited-Quantum-Storage Models | https://arxiv.org/abs/1510.06120v2 |
-| oblivious-transfer | wehner-2008-noisy | Full paper: noisy-storage model | https://arxiv.org/abs/0711.2895v3 |
-| oblivious-transfer | lo-1997-insecurity | Full paper: insecurity of quantum secure computations | https://arxiv.org/abs/quant-ph/9611031v2 |
+| oblivious-transfer | broadbent-2015-beyond | Section 3.4, Limited-Quantum-Storage Models (PDF p. 14) | https://arxiv.org/pdf/1510.06120v2#page=14 |
+| oblivious-transfer | wehner-2008-noisy | The noisy-storage protocol, from the start (PDF p. 1) | https://arxiv.org/pdf/0711.2895v3#page=1 |
+| oblivious-transfer | lo-1997-insecurity | Section II, one-sided secure computation and the attack (PDF p. 6) | https://arxiv.org/pdf/quant-ph/9611031v2#page=6 |
 | position-verification | broadbent-2015-beyond | Section 4.5, Position-Based Quantum Cryptography | https://arxiv.org/abs/1510.06120v2 |
 | position-verification | buhrman-2014-position | Full paper: position-based quantum cryptography | https://arxiv.org/abs/1009.2490v4 |
 | digital-signatures | pirandola-2020-advances | Section XV, Quantum Digital Signatures | https://arxiv.org/abs/1906.01645v1 |

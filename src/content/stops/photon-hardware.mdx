@@ -1,0 +1,85 @@
+---
+description: "Making single and squeezed light, catching photons with superconducting detectors, and losing them on the way: what each hardware figure counts."
+answer: "Photonic hardware needs sources of single or squeezed light, detectors such as cold superconducting nanowires, and paths that lose little. Each efficiency counts from one named point to another, at one wavelength and temperature. Loss also mixes ordinary vacuum noise into squeezed light, which limits how much squeezing survives."
+myth:
+  claim: "A 99% detector means 99% of the photons are caught."
+  truth: "The figure starts at one named point, for example light already in the fiber, at one wavelength. The source, the chip and the connections lose photons before that point."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/photon-hardware.ts';
+
+<Depth level="kid">
+
+Light comes in tiny packets called photons. Some quantum computers use them, and they need three things.
+
+First, something that gives out one packet when asked. A lamp gives them out whenever it likes. A tiny speck of special material can give one each time it is flashed, though it sometimes misses.
+
+Second, something that notices a single packet. A very thin, very cold wire can do it. It carries electricity with no loss, until one packet hits and stops that for a moment. That makes a click.
+
+Third, a path that does not leak packets. Every leak is a loss.
+
+There is also squeezed light. Light always jitters a little. In squeezed light the jitter is pressed down in one way and pushed up in another. Leaks let ordinary jitter back in.
+
+Builders fight this by making every part leak less.
+
+Where the picture breaks: a photon is not a little ball. It also behaves like a wave.
+
+</Depth>
+
+<Depth level="student">
+
+**Sources.** A quantum dot, a tiny island in a crystal, can give [one photon per laser flash](https://arxiv.org/pdf/2311.08347v2#page=1), on demand but not every time. Another kind of source makes photons [in pairs, at random](https://arxiv.org/pdf/1907.06331v2#page=4): catching one announces the other. Squeezed light comes from a strong pump laser in a special material, for example a [small ring on a chip](https://arxiv.org/pdf/2411.11679v1#page=1).
+
+**Detectors.** In a superconducting nanowire detector, a current runs through a very thin wire, close to the most it can carry without resistance. One photon's energy [makes part of the wire resist](https://arxiv.org/pdf/1907.06331v2#page=3), and a voltage pulse appears. It works only within a few degrees of absolute zero.
+
+**Loss.** Losses multiply along the path. Fighting loss means making every part lose less and keeping the path short. A related lesson follows [a single photon through loss](/learn/photonic/). For squeezed light, the lost part is replaced by vacuum noise.
+
+**Worked example.** Count the noise of vacuum as 1. Squeezing by 15 dB leaves noise 0.032. Lose half the light and the noise is 0.5 × 0.032 + 0.5 = 0.516, which is only 2.88 dB of squeezing.
+
+**Limit.** No source, detector or connection here is perfect, and figures from different experiments cannot simply be multiplied into one machine. Whether two photons are [alike](/learn/hom/) matters too.
+
+</Depth>
+
+<Depth level="engineer">
+
+Each figure below says from where to where it counts. "Not given" means the pages read do not state it.
+
+**Sources.**
+
+- [Single photons from a quantum dot](https://arxiv.org/pdf/2311.08347v2#page=3) (Ding and others, published 2025): 0.712(18), from one laser pulse to a photon at the end of a single-mode fiber, with the detector's own 79% taken out. [884.5 nm, at 4 K](https://arxiv.org/pdf/2311.08347v2#page=2). [Purity 0.9795(6) and indistinguishability 0.9856(13)](https://arxiv.org/pdf/2311.08347v2#page=1) describe the photons, not the chance of getting one.
+- Pairs from a chip source: [spectral purity 99.5 ± 0.1%](https://arxiv.org/pdf/2404.17570v1#page=2) for one source design, not for one whole machine (PsiQuantum preprint, 2024). It is not a chance of success. Telecom C band; temperature not given.
+- Squeezed twin beams from a silicon nitride ring: [3.7 ± 0.2 dB directly detected](https://arxiv.org/pdf/2411.11679v1#page=1) in the difference of the two beams' brightness (Shen and others). This counts from the ring to the electric signal, through a [77% path and a 79% detector](https://arxiv.org/pdf/2411.11679v1#page=3). 10.7 dB is what they infer on the chip. The pumped [ring resonance is at 1553.5 nm](https://arxiv.org/pdf/2411.11679v1#page=4); temperature not given.
+- A record of 15 dB at 1064 nm, [as reported by APS Physics](https://physics.aps.org/articles/v9/s96) in 2016. The points it counts between and the temperature are not given there.
+
+**Superconducting nanowire detectors.**
+
+- [94 to 99.5 (±2.07)% system detection efficiency](https://arxiv.org/pdf/2011.08941v1#page=1) over 1280 to 1500 nm, as reported by Chang and others (published 2021), from light in the fiber to a click. [99% at 1350 nm; timing jitter 15 to 26 ps](https://arxiv.org/pdf/2011.08941v1#page=2); 2.5 K.
+- [About 93% around 1550 nm](https://arxiv.org/pdf/1209.5774v1#page=3), fiber to click, [at 120 mK](https://arxiv.org/pdf/1209.5774v1#page=4) (Marsili and others, 2013). Dark counts, clicks with no signal photon: about 1000 per second from the warm surroundings seen through the fiber, and [about 0.01 per second](https://arxiv.org/pdf/1209.5774v1#page=1) with the device shielded from them.
+- On a chip: [median 93.4%, mean 88.9 ± 3.1%](https://arxiv.org/pdf/2404.17570v1#page=2), from a photon already in the waveguide to a click, for screened separate detectors and not one whole machine (PsiQuantum). Telecom C band, about 2 K.
+
+**Loss** in [the same preprint](https://arxiv.org/pdf/2404.17570v1#page=6), for best separate parts and not one machine; exact wavelength and temperature not given:
+
+- Single-mode silicon nitride waveguide: 1.58 ± 0.50 dB per metre of guide. One metre passes about 70%, ten metres about 3%.
+- From the chip's waveguide into standard fiber: 0.120 ± 0.017 dB, about 97% passes.
+
+**Loss on squeezed light.** Model the loss as a beam splitter that keeps the fraction η, with vacuum at its other input. The output quadrature is $x_\text{out} = \sqrt{\eta}\,x_\text{in} + \sqrt{1-\eta}\,x_\text{vac}$. The two inputs are independent and vacuum has mean zero and variance 1 in these units, so
+
+$$
+V_\text{out} = \eta V_\text{in} + (1 - \eta),
+$$
+
+$$
+\text{squeezing left} = -10\log_{10}V_\text{out}\ \text{dB}.
+$$
+
+Since $V_\text{out} \ge 1 - \eta$, no input squeezing can give more than $-10\log_{10}(1-\eta)$ dB out. What quadratures are is in [continuous variables](/learn/cv-model/); their use in sampling is in [Gaussian boson sampling](/learn/gbs/).
+
+</Depth>
+
+<Lab title="Squeezed light through a leak" intro="Choose how much squeezing is made and how much light is lost. See the noise and the squeezing that remain." model="Math calculation" notShown="Phase noise, detector noise, the other quadrature, more than one mode and any real device.">
+  <Guess {...guess} />
+  <CalcLab id="photon-hardware" lab={mathLab} />
+</Lab>

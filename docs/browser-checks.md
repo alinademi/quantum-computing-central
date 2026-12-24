@@ -30,7 +30,8 @@ node --test --test-name-pattern='^320px /learn/hadamard/$' scripts/browser.test.
 | Home | Tab to the skip link and activate it, then open the Glossary from the menu |
 | Map | Search with no results, then locate Hadamard. Also (#580): built stops only until "Show planned stops" is on; the New here block and its First steps line link; Clear filters (also in the empty state) leaves the planned switch alone; region counts equal visible cards; `/map/#<planned-id>` shows and focuses that tile, on load and on hash change; Learn more links name the outside host; under 640px the region chips are one row that scrolls sideways |
 | Glossary (`/words/`) | The menu link, search ("dens" gives two terms and a count, a miss says "No term matches.", accents ignored), keyboard Clear, and the seven merged duplicates showing once (#581) |
-| Timeline, FAQ, Search, Tools, Evidence and one blog entry | Load the built page |
+| Mindmap | Every topic counted in the page description is drawn |
+| Timeline, FAQ, Search, Tools, Evidence, the blog list and one blog entry | Load the built page |
 | Binary | Valid XOR, invalid-input stale result removal, reset |
 | CNOT | Keyboard Next/Back, concurrence 0 → 1 → 0 and back |
 | Hadamard | Independent wrong and right Guess, answer reveal, keyboard slider and preset, deterministic reduced-motion batch result |

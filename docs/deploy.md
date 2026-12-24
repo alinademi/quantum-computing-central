@@ -21,7 +21,7 @@ Done 2026-12-12.
 6. Owner: add custom domain `quantumcomputingcentral.com`.
    `www.quantumcomputingcentral.com` is also a Worker custom domain. A zone Redirect Rule sends `https://www.*` to `https://${1}` (the root domain) with a 301 and the query string kept.
    Always Use HTTPS is on: http:// gets a 301 to https://.
-7. Owner: leave the AI-crawler setting alone. It is handled in #558.
+7. Owner: leave the AI-crawler setting alone. It is handled in #559.
 
 ## Release
 

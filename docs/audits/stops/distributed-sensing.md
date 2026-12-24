@@ -1,6 +1,6 @@
 # distributed-sensing: lesson build (#256)
 
-[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3b81350901840627329c977f9174e6e0b3425cc5. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
+[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ba9cdf29cc009045b48f36b948324f250b399597. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
 
 **Scope:** sensors at many sites measuring one global number, the average; what entanglement between sites adds beyond averaging; noise; what was tested. Shot noise, the 1/N limit, noise thresholds, GHZ states and squeezing belong to their own lessons and are linked. No clocks.
 
@@ -18,7 +18,7 @@
 | ds-08 | With noise and M = 1, across sites beats none only above N^(-1/(2(N-1))) (63) | Derived | PROVEN | proof 2; also on the heisenberg-limit lesson | not derived again in the text |
 | ds-09 | A lost probe of a shared GHZ state leaves that run without a phase (67) | Derived | PROVEN | proof 3 | GHZ only |
 | ds-10 | Continuous-variable version: ideal error 1/M against 1/sqrt M; with loss the scaling breaks at many sites (67) | Survey | SOURCE-VERIFIED | Zhang and Zhuang pp. 4, 8 | their resource counting, linked |
-| ds-11 | 2019: four nodes, 0.099 +/- 0.003 against 0.118 +/- 0.002 rad at the same photons per sample; coherent light worse (71) | Experiment, reported | SOURCE-VERIFIED | Guo and others pp. 1, 2, 4 | small changes around a known phase; journal text not read |
+| ds-11 | 2019: four nodes, smallest shift of the average resolvable in one shot (signal equal to noise) 0.099 +/- 0.003 against 0.118 +/- 0.002 rad at the same photons per sample; coherent light worse (71) | Experiment, reported | SOURCE-VERIFIED | Guo and others pp. 1, 2, 4 | small changes around a known phase; journal text not read |
 | ds-12 | 2020: three sites, 2.7, 1.56, 1.43 dB below the no-entanglement limit; post-selected (72) | Experiment, reported | SOURCE-VERIFIED | Liu and others pp. 3, 4 | lost photons not counted, said so |
 | ds-13 | 2021: 240 m of fiber, weighted difference of two phases, 0.916 dB below the limit for the same photons, no post-selection (73) | Experiment, reported | SOURCE-VERIFIED | Zhao and others pp. 1, 2, 4, 6 | journal text not read |
 | ds-14 | Lab rows, Guess, badge, not-shown list (77-79) | Model output | PROVEN (numerical) | proof 1; tests | standard errors at the best point of the fringe |

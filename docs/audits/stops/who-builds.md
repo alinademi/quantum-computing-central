@@ -1,10 +1,10 @@
 # who-builds: lesson build (#240)
 
-[Issue #240](https://github.com/alinademi/quantum-algos/issues/240). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 31ac8e8cb312eace99f46e643a7ceb47d4727239. Line numbers refer to `src/content/stops/who-builds.mdx` at that commit. Data and lab `src/lib/sims/who-builds.ts`, tests `who-builds.test.ts`.
+[Issue #240](https://github.com/alinademi/quantum-algos/issues/240). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 412b097f54ae917fb7ecfaaf7754f9093f76738c. Line numbers refer to `src/content/stops/who-builds.mdx` at that commit. Data and lab `src/lib/sims/who-builds.ts`, tests `who-builds.test.ts`.
 
 **Scope:** main builders by qubit type, from big tech to startups and national labs. **Needs:** modality-compare (built).
 
-**Rule for an entry:** a research paper with the maker's researchers as authors that reports work on hardware of that type, or, for one entry marked on the page, the maker's own announcement. No ranking, no counts, no money. A to Z. The curriculum's planned source (a consulting firm's market report) is not used.
+**Rule for an entry:** a research paper with the maker's researchers as authors that reports work on hardware of that type, or, for one entry marked on the page, the maker's own announcement. No ranking, no counts, no money. A to Z. The curriculum's Sources cell now names what was used; the consulting firm's market report planned there was not used.
 
 ## Claim ledger
 
@@ -17,7 +17,7 @@
 | wb-05 | A paper shows work done then, not a product or a rank (engineer, from 50) | Scope of evidence | PROVEN | the entry rule above | none |
 | wb-06 | National laboratories lead five US Energy Department quantum centers, renewed November 2025 (engineer) | Government statement | SOURCE-VERIFIED | energy.gov article, 4 November 2025; science.osti.gov center list | the centers are not entries |
 | wb-07 | Microsoft's topological results are disputed (engineer, list) | Status | SOURCE-VERIFIED in the linked lesson | topological | not re-audited here |
-| wb-08 | Lab rows, Guess, badge "Real data", not-shown list (from 62) | Lab output | PROVEN (numerical) | tests: each type returns a hand-written list | the data are the entries below |
+| wb-08 | Lab rows, Guess, badge "Math calculation" (a filtered list), not-shown list (from 62) | Lab output | PROVEN (numerical) | tests: each type returns a hand-written list | the data are the entries below |
 | wb-09 | The list and each link (from 67) | Sourced fact | SOURCE-VERIFIED | entries table | university co-authors on several papers, as the page says |
 
 ## Entries

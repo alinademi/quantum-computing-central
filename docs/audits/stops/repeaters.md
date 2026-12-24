@@ -1,6 +1,6 @@
 # repeaters: lesson build (#255)
 
-[Issue #255](https://github.com/alinademi/quantum-algos/issues/255). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 71ba3d21c2685b584fbcb70499d9beb090568880. Line numbers refer to `src/content/stops/repeaters.mdx` at that commit. Sim `src/lib/sims/repeaters.ts`, tests `repeaters.test.ts`.
+[Issue #255](https://github.com/alinademi/quantum-algos/issues/255). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit df4f11d55b4d07ee88996a38daee64fe0ed82a1d. Line numbers refer to `src/content/stops/repeaters.mdx` at that commit. Sim `src/lib/sims/repeaters.ts`, tests `repeaters.test.ts`.
 
 **Scope:** beat loss by chaining swaps and distillation; three generations, up to all-photonic designs. **Needs:** entanglement-swapping, entanglement-distillation, quantum-memories, repeaterless-bound (built). Loss, the bound, swapping, distillation and memories are linked, not taught again.
 
@@ -22,7 +22,7 @@
 | re-12 | A three-node network has swapped entanglement (56) | Experiment, reported | covered elsewhere | the network-milestones lesson | not re-audited here |
 | re-13 | 2020: emulated loss, key per use 4.1 +/- 0.5 times the memoryless ideal, above the repeaterless bound at 99.2% (58) | Experiment, reported | SOURCE-VERIFIED | Bhaskar pp. 1-3 | per channel use, emulated loss, said so |
 | re-14 | 2023: 50 km of spools, 128 times over the same hardware without memory; beating direct still open (59) | Experiment, reported | SOURCE-VERIFIED | Krutyanskiy pp. 1-3, 28 | the open statement is as of that paper |
-| re-15 | Herald chance per try above the repeaterless bound past about 230 km; one laboratory; 420 km concurrence 0.016 +/- 0.022 and 0.046 +/- 0.022 (60) | Experiment, reported | SOURCE-VERIFIED | Luo pp. 1, 2, 5, 6 | heralds, not distilled pairs; PRL text not read |
+| re-15 | Herald chance per try above the repeaterless bound past about 230 km; one laboratory; 420 km concurrence 0.016 +/- 0.022 and 0.046 +/- 0.022; fiber is coils plus 10.1 km of field fiber (60) | Experiment, reported | SOURCE-VERIFIED | Luo pp. 1, 2, 3, 5, 6 | heralds, not distilled pairs; PRL text not read |
 | re-16 | 2026: stored entanglement 550 ms against 450 ms average to make it, 10 km (61) | Experiment, reported | SOURCE-VERIFIED | Liu pp. 4, 8, 9 | preprint; fiber on spools |
 | re-17 | 2026: one distillation step midway succeeds more often than direct sending at about the same fidelity, added loss on a table (62) | Experiment, reported | SOURCE-VERIFIED | Ghafari pp. 1, 4, 5 | heralded states keep a large empty part; no memory, no chain |
 | re-18 | No chain of swapped links found that delivers usable pairs better than direct (64) | Search result | UNRESOLVED as a fact about the world; reported as not found | sources above and one search for the newest result | dated in the text |

@@ -1011,6 +1011,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | may-2026-cds | May | 2026 | Conditional disclosure of secrets with polynomial randomness and quantum communication | arXiv | Preprint | Research | - | arXiv:2612.12420 | https://arxiv.org/abs/2612.12420v1 | Not peer reviewed; proofs not checked here |
 | bogner-2026-routing | Bogner | 2026 | Linear entanglement suffices for f-routing | arXiv | Preprint | Research | - | arXiv:2611.30947 | https://arxiv.org/abs/2611.30947v1 | Not peer reviewed; proofs not checked here |
 
+| shaw-2023-loading | Shaw et al. | 2023 | Dark-State Enhanced Loading of an Optical Tweezer Array | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.193402 | arXiv:2302.10855 | https://arxiv.org/abs/2302.10855v1 | Introduction and abstract, PDF p. 1 |
+| endres-2016-assembly | Endres et al. | 2016 | Cold Matter Assembled Atom-by-Atom | arXiv | Paper | Research | - | arXiv:1607.03044 | https://arxiv.org/abs/1607.03044v1 | Journal version in Science |
+| chiu-2025-continuous | Chiu et al. | 2025 | Continuous operation of a coherent 3,000-qubit system | Nature | Paper | Research | 10.1038/s41586-025-09596-6 | arXiv:2506.20660 | https://arxiv.org/abs/2506.20660v2 | v2 is dated May 2026, after publication |
 
 ## Learn more
 
@@ -2103,7 +2106,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rydberg | henriet-2020-neutral | Section 2.2, Quantum processing with atomic qubits | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=7 |
 | atom-arrays | henriet-2020-neutral | Section 2.1.1, Register loading | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=5 |
 | atom-arrays | bluvstein-2022-transport | Full paper: moving entangled atoms | https://arxiv.org/abs/2112.03923 |
-| atom-arrays | manetsch-2024-tweezer | Full paper: 6100-atom array | https://arxiv.org/abs/2403.12021 |
+| atom-arrays | chiu-2025-continuous | Full paper: reloading a large array while it runs | https://arxiv.org/abs/2506.20660 |
 | photonic | obrien-2007-optical | Full paper: optical quantum computing | https://arxiv.org/abs/0803.1554 |
 | photonic | slussarenko-2019-photonic | Section I.A, Optical quantum computing | https://arxiv.org/abs/1907.06331 |
 | photonic | knill-2001-linear | Full paper: optical computing with auxiliary photons, measurement and feedback | https://arxiv.org/abs/quant-ph/0006088 |

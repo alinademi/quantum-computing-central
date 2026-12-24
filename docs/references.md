@@ -65,6 +65,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chen-2024-forte | Chen et al. | 2024 | Benchmarking a trapped-ion quantum computer with 30 qubits | Quantum | Paper | Research | 10.22331/q-2024-11-07-1516 | arXiv:2308.05071 | - | - |
 | boneh-2023-course | Boneh and Shoup | 2023 | A Graduate Course in Applied Cryptography | Authors' website | Book | Graduate | - | - | https://toc.cryptobook.us/book.pdf | Version 0.6, January 2023; read 24 December 2026 |
 | cccs-2025-itsm40001 | Canadian Centre for Cyber Security | 2025 | Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001) | Canadian Centre for Cyber Security | Standard | University | - | - | https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001 | First release 23 June 2025; read 24 December 2026 |
+| darmawan-2021-kerrcat | Darmawan et al. | 2021 | Practical quantum error correction with the XZZX code and Kerr-cat qubits | arXiv | Preprint | Research | - | arXiv:2104.09539 | https://arxiv.org/abs/2104.09539v2 | v2; read 24 December 2026 |
 | delgado-2022-batteries | Delgado et al. | 2022 | Simulating key properties of lithium-ion batteries with a fault-tolerant quantum computer | Physical Review A | Paper | Research | 10.1103/PhysRevA.106.032428 | arXiv:2204.11890 | https://arxiv.org/abs/2204.11890 | - |
 | ding-2023-ftf | Ding et al. | 2023 | High-Fidelity, Frequency-Flexible Two-Qubit Fluxonium Gates with a Transmon Coupler | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.031035 | arXiv:2304.06087 | - | - |
 | doe-he3-supply-demand | US DOE Isotope Program | - | Supply and Demand of Helium-3 (He-3) | isotopes.gov | Docs | University | - | - | https://www.isotopes.gov/Supply-and-Demand-of-Helium-3 | undated page; read 24 December 2026 |
@@ -231,6 +232,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pogorelov-2021-compact | Pogorelov et al. | 2021 | A compact ion-trap quantum computing demonstrator | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.020343 | arXiv:2101.11390 | https://arxiv.org/abs/2101.11390v3 | journal text not read; read 24 December 2026 |
 | preskill-2000-clock | Preskill | 2000 | Quantum clock synchronization and quantum error correction | arXiv | Preprint | Research | - | arXiv:quant-ph/0010098 | https://arxiv.org/abs/quant-ph/0010098v1 | v1 read |
 | proietti-2021-cka | Proietti et al. | 2021 | Experimental quantum conference key agreement | Science Advances | Paper | Research | 10.1126/sciadv.abe0395 | arXiv:2002.01491 | - | - |
+| puri-2019-bias-preserving | Puri et al. | 2019 | Bias-preserving gates with stabilized cat qubits | arXiv | Preprint | Research | - | arXiv:1905.00450 | https://arxiv.org/abs/1905.00450v1 | v1; read 24 December 2026 |
 | pymatching-readme-v2-3 | PyMatching developers | - | PyMatching README, version 2.3.1 | GitHub | Docs | University | - | - | https://github.com/oscarhiggott/PyMatching/blob/v2.3.1/README.md | Read 24 December 2026 |
 | putterman-2024-phase | Putterman et al. | 2024 | Preserving phase coherence and linearity in cat qubits with exponential bit-flip suppression | arXiv | Preprint | Research | - | arXiv:2409.17556 | https://arxiv.org/abs/2409.17556v2 | read 24 December 2026 |
 | qir-spec | QIR Alliance | - | Quantum Intermediate Representation specification | Official docs | Docs | Research | - | - | https://github.com/qir-alliance/qir-spec | Read at commit b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c |
@@ -284,6 +286,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | deraedt-2025-juqcs50 | De Raedt et al. | 2025 | Universal quantum computer simulation of 50 qubits on Europe's first exascale supercomputer harnessing its heterogeneous CPU-GPU architecture | arXiv | Preprint | Research | - | arXiv:2511.03359 | https://arxiv.org/abs/2511.03359v3 | v3, 20 May 2026 |
 | haner-2017-45qubit | Häner and Steiger | 2017 | 0.5 Petabyte simulation of a 45-qubit quantum circuit | arXiv | Paper | Research | - | arXiv:1704.01127 | https://arxiv.org/abs/1704.01127v2 | v2 |
 | sivak-2022-breakeven | Sivak et al. | 2022 | Real-time quantum error correction beyond break-even | arXiv | Preprint | Research | - | arXiv:2211.09116 | https://arxiv.org/abs/2211.09116v1 | v1; read 24 December 2026 |
+| tuckett-2017-biased | Tuckett, Bartlett and Flammia | 2017 | Ultrahigh Error Threshold for Surface Codes with Biased Noise | arXiv | Preprint | Research | - | arXiv:1708.08474 | https://arxiv.org/abs/1708.08474v3 | v3; read 24 December 2026 |
+| tuckett-2019-biased | Tuckett et al. | 2019 | Fault-tolerant thresholds for the surface code in excess of 5% under biased noise | arXiv | Preprint | Research | - | arXiv:1907.02554 | https://arxiv.org/abs/1907.02554v2 | v2; read 24 December 2026 |
 | willsch-2022-juqcsg | Willsch et al. | 2022 | GPU-accelerated simulations of quantum annealing and the quantum approximate optimization algorithm | Computer Physics Communications | Paper | Research | 10.1016/j.cpc.2022.108411 | arXiv:2104.03293 | - | v2 pp. 2-5 |
 | pednault-2017-deferral | Pednault et al. | 2017 | Pareto-efficient quantum circuit simulation using tensor contraction deferral | arXiv | Preprint | Research | - | arXiv:1710.05867 | https://arxiv.org/abs/1710.05867v4 | v4, August 2020 |
 | pytket-pypi | Quantinuum | 2026 | pytket 2.18.6 release page | PyPI | Docs | Intro | - | - | https://pypi.org/project/pytket/2.18.6/ | released 16 December 2026 |
@@ -2988,9 +2992,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | floquet-codes | hastings-2021-floquet | The honeycomb code, defined | https://arxiv.org/pdf/2107.02194v2#page=2 |
 | floquet-codes | hastings-2021-floquet | Why the order of the checks matters | https://arxiv.org/pdf/2107.02194v2#page=5 |
 | floquet-codes | gidney-2021-honeycomb | Simulated thresholds beside the surface code | https://arxiv.org/pdf/2108.10457v2#page=1 |
-| biased-noise | bonillaataides-2021-xzzx | Full paper: XZZX surface code | https://arxiv.org/abs/2009.07851 |
-| biased-noise | eczoo | XZZX surface code: Description | https://errorcorrectionzoo.org/c/xzzx#description |
-| biased-noise | guillaud-2019-cat | Full paper: repetition code on cat qubits | https://arxiv.org/abs/1904.09474 |
+| biased-noise | bonillaataides-2021-xzzx | The XZZX code and biased noise | https://arxiv.org/pdf/2009.07851v3#page=1 |
+| biased-noise | guillaud-2019-cat | A repetition code on cat qubits | https://arxiv.org/pdf/1904.09474v4#page=1 |
+| biased-noise | darmawan-2021-kerrcat | Thresholds when every gate is noisy | https://arxiv.org/pdf/2104.09539v2#page=9 |
 | erasure | wu-2022-erasure | Full paper: erasure conversion | https://arxiv.org/abs/2201.03540 |
 | erasure | kubica-2023-erasure | Full paper: erasure qubits | https://arxiv.org/abs/2208.05461 |
 | bosonic-codes | michael-2016-binomial | Binomial codes and the losses they correct | https://arxiv.org/pdf/1602.00008v3#page=1 |

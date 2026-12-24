@@ -2305,12 +2305,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | distributed-sensing | guo-2019-distributed | Full paper: distributed quantum sensing in a CV entangled network | https://arxiv.org/abs/1905.09408v2 |
 | quantum-sensing | giovannetti-2004-enhanced | Full paper: quantum-enhanced measurements, beating the standard quantum limit | https://arxiv.org/abs/quant-ph/0412078v1 |
 | quantum-sensing | degen-2017-sensing | Section II, Definitions (quantum sensing and the three types of quantum sensor) | https://arxiv.org/abs/1611.02427v2 |
-| shot-noise-limit | giovannetti-2004-enhanced | Full paper: quantum-enhanced measurements, beating the standard quantum limit | https://arxiv.org/abs/quant-ph/0412078v1 |
-| shot-noise-limit | giovannetti-2011-metrology | Full paper: advances in quantum metrology | https://arxiv.org/abs/1102.2318v1 |
-| shot-noise-limit | degen-2017-sensing | Section V.A.1, Quantum projection noise | https://arxiv.org/abs/1611.02427v2 |
+| shot-noise-limit | degen-2017-sensing | Section V.A.1, Quantum projection noise | https://arxiv.org/pdf/1611.02427v2#page=15 |
 | ramsey | ramsey-1990-lecture | Ramsey's Nobel lecture: The method of successive oscillatory fields | https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf |
 | ramsey | degen-2017-sensing | Section IV.C, First example: Ramsey measurement | https://arxiv.org/pdf/1611.02427v2#page=13 |
 | ramsey | itano-1993-projection-noise | Section II, the fringe and its noise for one and many atoms | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=3 |
+| shot-noise-limit | itano-1993-projection-noise | Section II.B, the noise of N atoms | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=4 |
+| shot-noise-limit | giovannetti-2004-enhanced | Independent probes and the shot noise limit | https://arxiv.org/pdf/quant-ph/0412078v1#page=3 |
 | dynamical-decoupling | degen-2017-sensing | Section VI.C, Multipulse sensing sequences | https://arxiv.org/abs/1611.02427v2 |
 | dynamical-decoupling | barry-2020-nv | Section IV.A, Dynamical decoupling for AC magnetometry | https://arxiv.org/abs/1903.08176v2 |
 | dynamical-decoupling | viola-1999-decoupling | Full paper: dynamical decoupling of open quantum systems | https://arxiv.org/abs/quant-ph/9809071v2 |

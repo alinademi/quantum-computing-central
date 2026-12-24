@@ -438,6 +438,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dassarma-2015-majorana | Das Sarma, Freedman and Nayak | 2015 | Majorana Zero Modes and Topological Quantum Computation | arXiv | Review | Graduate | - | arXiv:1501.02813 | - | - |
 | dawson-2005-solovay | Dawson and Nielsen | 2006 | The Solovay-Kitaev algorithm | Quantum Information and Computation | Paper | Graduate | 10.26421/QIC6.1-6 | arXiv:quant-ph/0505030 | - | - |
 | degen-2017-sensing | Degen, Reinhard and Cappellaro | 2017 | Quantum sensing | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.89.035002 | arXiv:1611.02427 | - | - |
+| kotler-2011-lockin | Kotler et al. | 2011 | Single-ion quantum lock-in amplifier | Nature | Paper | Research | 10.1038/nature10010 | arXiv:1101.4885 | https://arxiv.org/abs/1101.4885v1 | v1; one trapped strontium ion |
 | huelga-1997-frequency | Huelga et al. | 1997 | Improvement of Frequency Standards with Quantum Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.79.3865 | arXiv:quant-ph/9707014 | - | arXiv title: "On the Improvement of Frequency Stardards with Quantum Entanglement" |
 | delfosse-2021-unionfind | Delfosse and Nickerson | 2021 | Almost-linear time decoding algorithm for topological codes | Quantum | Paper | Research | 10.22331/q-2021-12-02-595 | - | - | - |
 | demkowicz-2012-elusive | Demkowicz-Dobrzański, Kołodyński and Guţă | 2012 | The elusive Heisenberg limit in quantum-enhanced metrology | Nature Communications | Paper | Research | 10.1038/ncomms2067 | arXiv:1201.3940 | - | - |
@@ -2419,9 +2420,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ramsey | itano-1993-projection-noise | Section II, the fringe and its noise for one and many atoms | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=3 |
 | shot-noise-limit | itano-1993-projection-noise | Section II.B, the noise of N atoms | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=4 |
 | shot-noise-limit | giovannetti-2004-enhanced | Independent probes and the shot noise limit | https://arxiv.org/pdf/quant-ph/0412078v1#page=3 |
-| dynamical-decoupling | degen-2017-sensing | Section VI.C, Multipulse sensing sequences | https://arxiv.org/abs/1611.02427v2 |
-| dynamical-decoupling | barry-2020-nv | Section IV.A, Dynamical decoupling for AC magnetometry | https://arxiv.org/abs/1903.08176v2 |
-| dynamical-decoupling | viola-1999-decoupling | Full paper: dynamical decoupling of open quantum systems | https://arxiv.org/abs/quant-ph/9809071v2 |
+| dynamical-decoupling | degen-2017-sensing | Section VI.C, Multipulse sensing sequences | https://arxiv.org/pdf/1611.02427v2#page=20 |
+| dynamical-decoupling | kotler-2011-lockin | Full paper: a lock-in detector made of one ion | https://arxiv.org/abs/1101.4885v1 |
+| dynamical-decoupling | barry-2020-nv | Section IV.A, Dynamical decoupling for AC magnetometry | https://arxiv.org/pdf/1903.08176v2#page=22 |
 | heisenberg-limit | giovannetti-2011-metrology | Full paper: advances in quantum metrology | https://arxiv.org/abs/1102.2318v1 |
 | heisenberg-limit | degen-2017-sensing | Section IX.B, Heisenberg limit | https://arxiv.org/abs/1611.02427v2 |
 | heisenberg-limit | giovannetti-2006-metrology | Full paper: quantum metrology | https://arxiv.org/abs/quant-ph/0509179v1 |

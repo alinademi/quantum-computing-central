@@ -74,3 +74,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 ## Not read
 
 Journal versions (the arXiv versions above were read), the Hoefler article on the CACM site, and any source on finance besides the two listed. No search for newer results was made beyond the sources listed, so a status can be out of date.
+
+## Independent review, 2026-12-24, revision 714ab0eb3d89129cc996d93655fc44419c21e7bf
+
+PASS. The review is the `Review:` line for this revision on [#172](https://github.com/alinademi/quantum-computing-central/issues/172).

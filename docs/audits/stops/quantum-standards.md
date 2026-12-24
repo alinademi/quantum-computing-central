@@ -1,6 +1,6 @@
 # quantum-standards: lesson build (#190)
 
-[Issue #190](https://github.com/alinademi/quantum-algos/issues/190). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit be87bfc9ff8f7bc6a0e9f2d4bff57a1b639b5b41. Line numbers refer to `src/content/stops/quantum-standards.mdx` at that commit. Sim `src/lib/sims/quantum-standards.ts`, tests `quantum-standards.test.ts`.
+[Issue #190](https://github.com/alinademi/quantum-algos/issues/190). Writer evidence for a new lesson. Audited 2026-12-24 at commit be87bfc9ff8f7bc6a0e9f2d4bff57a1b639b5b41. Line numbers refer to `src/content/stops/quantum-standards.mdx` at that commit. Sim `src/lib/sims/quantum-standards.ts`, tests `quantum-standards.test.ts`.
 
 **Scope:** the volt and ohm now come from the Josephson and quantum Hall effects, tied to fixed constants since 2019. **Needs:** quantum-sensing (built). The page says laboratories *can* realize the two units this way: the mise en pratique also allows a capacitance route for the ohm (p. 3).
 
@@ -54,3 +54,7 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 714ab0eb3d89129cc996d93655fc44419c21e7bf
+
+PASS. The review is the `Review:` line for this revision on [#190](https://github.com/alinademi/quantum-algos/issues/190).

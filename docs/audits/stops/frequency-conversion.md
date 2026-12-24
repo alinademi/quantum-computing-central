@@ -1,6 +1,6 @@
 # frequency-conversion: lesson build (#186)
 
-[Issue #186](https://github.com/alinademi/quantum-algos/issues/186). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a470a4270455c2510d1bf6650ad17f789f7acba. Line numbers refer to `src/content/stops/frequency-conversion.mdx` at that commit. Sim `src/lib/sims/frequency-conversion.ts`, tests `frequency-conversion.test.ts`.
+[Issue #186](https://github.com/alinademi/quantum-algos/issues/186). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3a470a4270455c2510d1bf6650ad17f789f7acba. Line numbers refer to `src/content/stops/frequency-conversion.mdx` at that commit. Sim `src/lib/sims/frequency-conversion.ts`, tests `frequency-conversion.test.ts`.
 
 **Scope:** shift photons to telecom colors, and work toward turning superconducting chip signals into light. The curriculum line was changed from "convert microwave qubits ... to light" because no experiment found does that with a chosen qubit state. **Needs:** flying-qubits, superconducting (built).
 
@@ -75,3 +75,7 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 714ab0eb3d89129cc996d93655fc44419c21e7bf
+
+PASS. The review is the `Review:` line for this revision on [#186](https://github.com/alinademi/quantum-algos/issues/186).

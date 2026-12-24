@@ -1,0 +1,74 @@
+---
+description: "Who writes rules for quantum key distribution: an ETSI interface, an ITU-T network overview, and security tests from ETSI, ISO/IEC and BSI."
+answer: "Several bodies write documents about quantum key distribution. One says how an app asks for keys, one describes how key networks are built, and others deal with testing security. These are three different jobs, and doing one does not do the others."
+myth:
+  claim: "A QKD system with the ETSI 014 key interface is certified secure."
+  truth: "ETSI GS QKD 014 says how an application asks for keys and gets them. It takes for granted that the nodes holding keys are run securely. It is not a security test and it gives no certificate."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qkd-standards.ts';
+
+<Depth level="kid">
+
+Think of the sockets in a wall. One rule says what shape a plug has, so that a lamp fits the socket. A plan shows how the wires run through the house. And a checklist says what to test before a lamp is called safe.
+
+Quantum key distribution is a way for two places to get the same secret key, using light. It has the same three kinds of paper: how a program asks for a key, how a network of key stations is laid out, and what to test to see whether the machines keep the secret.
+
+Where the picture breaks: a plug that fits is not yet a safe lamp. And a checklist does not mean that any machine has passed it.
+
+</Depth>
+
+<Depth level="student">
+
+[Quantum key distribution](/learn/qkd/) (QKD) sets up the same secret key in two places using quantum signals. Three jobs need writing down.
+
+- **Interface.** ETSI, the European Telecommunications Standards Institute, published [GS QKD 014 version 1.1.1](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=6) in February 2019. It says how an application asks for keys. What it does not do: it [leaves out how keys are passed across the network](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=8).
+- **Architecture.** ITU-T, the standards part of the International Telecommunication Union, published Recommendation Y.3800 in 2019 and a correction in 2020. It [gives an overview of networks that support QKD](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items#page=7). What it does not do: it [leaves the details of security outside its scope](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items#page=10).
+- **Security evaluation.** ISO and IEC published ISO/IEC 23837 in two parts in 2023. [Part 1](https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec23837-1%7Bed1.0%7Den.pdf#page=7) is about security requirements and [part 2](https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec23837-2%7Bed1.0%7Den.pdf#page=9) about how to test them. The full texts are sold, and this page read only the free preview of each. What it does not do: a standard is not a certificate for any device.
+
+**A protection profile.** This is a list of security requirements for one kind of product, and the list itself has been checked. ETSI wrote one for QKD, [GS QKD 016 version 2.1.1](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/016/02.01.01_60/gs_qkd016v020101p.pdf#page=10), dated January 2024. The German Federal Office for Information Security (BSI) [certified that list](https://www.commoncriteriaportal.org/files/ppfiles/pp0120a_pdf.pdf#page=3) on 18 January 2024, valid until 17 January 2034. The certificate is for the list, not for a device or a link.
+
+**Worked example: one key, two sides.** The numbers are invented. Each end of a QKD link has a key manager, and both managers hold the same 5 keys. App A and app B want to share keys.
+
+<ScrollTable>
+
+| Step | Left on side A | Left on side B |
+|---|---|---|
+| Start | 5 | 5 |
+| A calls *Get key* for 2 keys | 3 | 5 |
+| A tells B the two key IDs | 3 | 5 |
+| B calls *Get key with key IDs* | 3 | 3 |
+
+</ScrollTable>
+
+At the end, 3 keys are left on each side. The text says that a key handed to an application is removed from that manager's store: for [*Get key*](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=12) and for [*Get key with key IDs*](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=13).
+
+**Limit.** This example counts keys. It says nothing about how the keys were made or whether anyone else has seen them. For that, see [QKD security proofs](/learn/qkd-security-proofs/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Interface: ETSI GS QKD 014 V1.1.1.** A [REST-style API over HTTPS](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=8) between an application (SAE, secure application entity) and a key manager (KME, key management entity). The methods are *Get status*, *Get key* and *Get key with key IDs*. It [assumes that each trusted node is securely operated and managed](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=8), and relaying keys between nodes is outside its scope.
+
+**Architecture: ITU-T Y.3800 with Corrigendum 1.** QKD modules joined by QKD links, key managers, and the control and management of the network. It states as an [essential assumption](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items#page=14) that a QKD node is a *trusted node*: secured against intrusion and attack by people who have no right to it. When keys are relayed through such nodes, the nodes hold them. The text calls this [the only widely adopted solution for long-range fibre networks](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items#page=10) at the time it was written.
+
+**Security evaluation.**
+
+- ISO/IEC 23837-1:2023 (August 2023): from its preview, a [general framework for the security evaluation of QKD under the ISO/IEC 15408 series](https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec23837-1%7Bed1.0%7Den.pdf#page=7), known as Common Criteria.
+- ISO/IEC 23837-2:2023 (September 2023): from its preview, [test and evaluation methods](https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec23837-2%7Bed1.0%7Den.pdf#page=9) for that evaluation.
+- ETSI GS QKD 016 V2.1.1: a Common Criteria protection profile for a [pair of prepare-and-measure QKD modules](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/016/02.01.01_60/gs_qkd016v020101p.pdf#page=10) joined by a point-to-point link. Its assurance level is EAL4 with two stricter parts added, named AVA_VAN.5 and ALC_DVS.2. The profile says the first [requires the established keys to resist attackers with high attack potential](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/016/02.01.01_60/gs_qkd016v020101p.pdf#page=16).
+- What BSI's certificate (BSI-CC-PP-0120-2024) covers: the profile, which is a [set of requirements that does not depend on any one product](https://www.commoncriteriaportal.org/files/ppfiles/pp0120a_pdf.pdf#page=6). A product has to go through its own evaluation.
+
+**Versions.** On 24 December 2026, ETSI listed only version 1.1.1 of GS QKD 014 and version 2.1.1 as the newest of GS QKD 016, and ITU showed Y.3800 (2019) with its 2020 correction as in force. Newer editions of ISO/IEC 23837 were not looked for.
+
+</Depth>
+
+<Lab title="Follow a key to both sides" intro="Invented counts. App A takes keys, then app B fetches the same ones by their IDs. The call names are those of ETSI GS QKD 014." model="Classical demo" notShown="Quantum signals, how keys are made or relayed, errors, access control, real message formats and any security test.">
+<Guess {...guess} />
+<CalcLab id="qkd-standards" lab={mathLab} />
+</Lab>

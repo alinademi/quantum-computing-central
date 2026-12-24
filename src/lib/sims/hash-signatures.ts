@@ -49,7 +49,7 @@ export const mathLab: MathLab = {
     return [
       { label: 'Published hashes, for 0 and 1', value: PUBLIC.map((p, i) => `bit ${i + 1}: ${listed(p)}`).join('; ') },
       ...signed.map((m) => ({ label: `Signature of ${m}: revealed secrets`, value: `${listed(sign(m))} (each hashes to its published value)` })),
-      { label: 'Bits where the signed messages differ', value: d ? `d = ${d} (bit ${differingBits(first, second).join(' and ')})` : 'd = 0: only one message was signed' },
+      { label: 'Bits where the signed messages differ', value: d ? `d = ${d} (${d === 1 ? 'bit' : 'bits'} ${listed(differingBits(first, second))})` : 'd = 0: only one message was signed' },
       { label: 'Messages the forger can sign', value: `${listed(all)}. Two secrets at each differing bit and one at each other bit give 2^${d} = ${all.length}` },
       { label: 'New forgeries', value: fresh.length ? `${listed(fresh)} (2^${d} − ${signed.length} = ${fresh.length})` : 'none from the revealed secrets' },
     ];

@@ -18,9 +18,9 @@ export const spyGets = (method: Method, failures: readonly Failure[]): boolean =
 const WHY: Record<Method, Record<Failure, string>> = {
   qkd: {
     none: 'The proof holds, and the node is in honest hands.',
-    later: 'The key was not made from any math problem. Solving one afterwards does not change what she recorded into a key, even if a signature only proved who was talking.',
+    later: 'The key was not made from any math problem, so solving one does not turn what she recorded into a key. This holds even if a signature built on math proved who was talking.',
     device: 'The proof is about a model of the devices. A device that leaks outside the model can give her the key.',
-    node: 'The node makes a key with each side and handles the final key in the clear. Whoever runs the node has it.',
+    node: 'The node shares a key with each side, so it can read the key that passes from Alice to Bob. Whoever controls the node has it.',
   },
   pqc: {
     none: 'She sees every message but cannot solve the math problem.',

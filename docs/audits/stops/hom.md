@@ -1,6 +1,6 @@
 # hom: lesson build (#184)
 
-[Issue #184](https://github.com/alinademi/quantum-computing-central/issues/184). Writer evidence for a new lesson. Audited 2026-12-24 at commit a16a41a12d8d4dcb8ea3901de67d14ecaf471d16. Line numbers refer to `src/content/stops/hom.mdx`.
+[Issue #184](https://github.com/alinademi/quantum-computing-central/issues/184). Writer evidence for a new lesson. Audited 2026-12-24 at commit 427fbc1c685d60dc53f374411ff3551fedfc8b72. Line numbers refer to `src/content/stops/hom.mdx`.
 
 **Scope:** on a half-and-half beam splitter, two photons that are alike in every way leave together; the test of how alike two photons are. **Needs:** interference, flying-qubits (built). The curriculum line was reworded in this build, as approved on the ticket round: the old words, "always leave together", left out both conditions.
 

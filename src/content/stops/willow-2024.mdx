@@ -1,0 +1,76 @@
+---
+description: "Two Google results on two Willow chips: errors that fell as a code grew, and a random circuit run with an estimated classical cost."
+answer: "In December 2024 Google reported two separate results on two Willow chips. On one, an error-correcting memory made fewer errors per cycle as its code grew: this was measured. On the other, a random circuit on 103 qubits ran in minutes, and Google estimates that the Frontier supercomputer would need 10^25 years: that time is an estimate, and nothing was run on Frontier for it."
+myth:
+  claim: "A supercomputer was timed against Willow and needed 10^25 years."
+  truth: "No supercomputer ran that long. 10^25 years is Google's estimate for the Frontier supercomputer, resting on assumptions about its memory and disks."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/willow-2024.ts';
+
+<Depth level="kid">
+
+Willow is a quantum chip from Google. There are two different stories about it, from **two different chips** with the same name. Both chips are of a design with 105 qubits, the small parts that hold quantum information.
+
+**Story one: a better safety net (chip 1).** A quantum computer drops things: its information slips. To hold on to one piece of information, many qubits work together as a net. Google made the net bigger, and it dropped less. They counted this on the real chip.
+
+**Story two: a very fast puzzle (chip 2).** The chip played a mixing puzzle with 103 of its qubits and was done in about 5 minutes. Google worked out how long a huge ordinary computer would need: longer than the age of the universe, many times over. Nobody ran that. It is a worked-out guess. The puzzle is a test, not a useful job.
+
+Where the picture breaks: a bigger net only helps when every part of it is already good enough. With poor parts, a bigger net drops more.
+
+</Depth>
+
+<Depth level="student">
+
+**Two results, two chips.** Google's [spec sheet (PDF p. 1)](https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1) lists "Chip 1" for error correction and "Chip 2" for random circuit sampling, with different error rates and lifetimes. Each chip has 105 qubits. A number from one is not a number for the other.
+
+**Result 1: error correction (chip 1).** A [surface code](/learn/surface-code/) builds one protected qubit, called a logical qubit, from a grid of physical qubits. Its [distance](/learn/code-distance/) d says how large the grid is. One *cycle* is one round of checking the grid for errors.
+
+The [paper (PDF p. 1)](https://arxiv.org/pdf/2408.13687v1#page=1) reports, as measured:
+
+- distance 7, on 101 qubits: a logical error of 0.143% ± 0.003% per cycle, with the checks worked out afterwards by a neural network;
+- each step of two in distance divided the error by 2.14 ± 0.02 (distances 3, 5 and 7);
+- the distance-7 memory lasted 2.4 ± 0.3 times longer than the best single physical qubit used in it.
+
+Errors that fall as the code grows is what being [below the threshold](/learn/threshold/) means.
+
+**Worked example.** If the factor 2.14 stayed the same, distance 9 would give 0.143% ÷ 2.14, about 0.067% per cycle. This was not measured: it is extrapolated from one measured point and one fitted factor.
+
+**Limit.** This is a memory: it keeps information and does not compute with it. And 0.143% per cycle is far from what large programs need. The paper [extrapolates (PDF p. 6)](https://arxiv.org/pdf/2408.13687v1#page=6) that one error in a million cycles, not per computation, would need distance 27 and 1,457 physical qubits for each logical qubit.
+
+**Result 2: random circuits (chip 2).** [Random circuit sampling](/learn/rcs/) runs a randomly chosen circuit and reads out bit strings. It is a test of the chip, not a useful job. The spec sheet gives:
+
+- 103 qubits, depth 40 (40 layers of gates);
+- a [cross-entropy score](/learn/xeb/) of 0.1%. Neither the sheet nor the announcement says how it was obtained;
+- an estimated time of 5 minutes on Willow against 10^25 years on a classical supercomputer.
+
+The [announcement of 9 December 2024](https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/) says the chip did it in under five minutes. The 10^25 years is Google's estimate for the Frontier supercomputer. It grants Frontier the use of its disks with no cost in speed, which Google calls generous and unrealistic. Neither page names the simulation method. Google also says it expects classical methods to improve.
+
+Searches on 24 December 2026 found no published classical simulation of this 103-qubit, depth-40 run.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Two processors, two results.** [Spec sheet, PDF p. 1](https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1):
+
+- **Chip 1, error correction:** mean two-qubit gate error 0.33% (CZ gate), mean lifetime T1 68 µs, error suppression 2.14 ± 0.02.
+- **Chip 2, random circuits:** mean two-qubit gate error 0.14% (iSWAP-like gate), mean lifetime T1 98 µs, 103 qubits at depth 40, XEB score 0.1%.
+
+**Error suppression.** The [paper, eq. 1 (PDF p. 1)](https://arxiv.org/pdf/2408.13687v1#page=1), uses the approximate relation $\varepsilon_d \propto (p/p_\text{thr})^{(d+1)/2}$ for the logical error per cycle $\varepsilon_d$ at physical error rate $p$ and threshold $p_\text{thr}$, and defines $\Lambda = \varepsilon_d / \varepsilon_{d+2}$. A distance-$d$ surface code has $d^2$ data qubits and $d^2-1$ measure qubits. If $\Lambda$ is the same at every step, then $\varepsilon_d = \varepsilon_7 / \Lambda^{(d-7)/2}$: the lab computes this.
+
+**What was measured.** With the offline neural network decoder: $\varepsilon_7 = 0.143\% \pm 0.003\%$ and $\Lambda = 2.14 \pm 0.02$. The distance-7 run used 101 qubits of a 105-qubit processor, four of them to remove leakage. Real-time decoding was a separate test on another, [72-qubit processor at distance 5 (PDF p. 6)](https://arxiv.org/pdf/2408.13687v1#page=6): $\varepsilon_5 = 0.35\% \pm 0.01\%$ and $\Lambda = 2.0 \pm 0.1$, a little worse than offline decoding of the same data. The paper cited here is the preprint version of Google Quantum AI, Nature 638, 920 (2025).
+
+**Correlated errors.** Repetition code tests on the 72-qubit processor found rare bursts of correlated errors, about once an hour, whose [cause was not yet understood (PDF p. 2)](https://arxiv.org/pdf/2408.13687v1#page=2). They set a floor near $10^{-10}$ in those tests. A simple extrapolation by $\Lambda$ does not include them.
+
+**Random circuit sampling.** The sheet reports XEB fidelity 0.1% for 103 qubits at depth 40 and no method for that figure. See [cross-entropy benchmarking](/learn/xeb/) for what the score means. The sheet puts 5 minutes on Willow against $10^{25}$ years on a classical supercomputer. The classical time is an estimate: the [announcement](https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/) says the cost depends heavily on available memory, considers cases from unlimited memory to GPUs, and quotes Frontier with full use of secondary storage and no bandwidth overhead. It is not a proof that no faster classical method exists.
+
+</Depth>
+
+<Lab title="Grow the code" intro="Pick a code distance. See the error per cycle that the factor 2.14 gives, and the qubits it takes." model="Resource model" notShown="The random circuit result, how a real chip behaves at larger distances, and correlated errors. Only distance 7 is measured here.">
+  <Guess {...guess} />
+  <CalcLab id="willow-2024" lab={mathLab} />
+</Lab>

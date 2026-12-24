@@ -1,6 +1,6 @@
 # mitigation-tools: lesson build (#162)
 
-[Issue #162](https://github.com/alinademi/quantum-algos/issues/162). Writer evidence for a new lesson. Audited 2026-12-24 at commit 720f1b653c2fc27edf9ff00b6fb3d98ca99d6d23. Line numbers refer to `src/content/stops/mitigation-tools.mdx` at that commit. Sim `src/lib/sims/mitigation-tools.ts`, tests `mitigation-tools.test.ts`.
+[Issue #162](https://github.com/alinademi/quantum-algos/issues/162). Writer evidence for a new lesson. Audited 2026-12-24 at commit a46ff57b198e39048d55500e39d256971a37a226. Line numbers refer to `src/content/stops/mitigation-tools.mdx` at that commit. Sim `src/lib/sims/mitigation-tools.ts`, tests `mitigation-tools.test.ts`.
 
 **Scope:** using Mitiq or the IBM Estimator options to apply ZNE, PEC and readout fixes, with their defaults and costs. **Needs:** error-mitigation (built).
 

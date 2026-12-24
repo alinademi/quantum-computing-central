@@ -1,6 +1,6 @@
 # quantum-imaging: lesson build (#223)
 
-[Issue #223](https://github.com/alinademi/quantum-algos/issues/223). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 05605b3e1a90ed2467913f4e6e31c9d1bb23b9c0. Line numbers refer to `src/content/stops/quantum-imaging.mdx` at that commit. Sim `src/lib/sims/quantum-imaging.ts`, tests `quantum-imaging.test.ts`.
+[Issue #223](https://github.com/alinademi/quantum-algos/issues/223). Writer evidence for a new lesson. Audited 2026-12-24 at commit 05605b3e1a90ed2467913f4e6e31c9d1bb23b9c0. Line numbers refer to `src/content/stops/quantum-imaging.mdx` at that commit. Sim `src/lib/sims/quantum-imaging.ts`, tests `quantum-imaging.test.ts`.
 
 **Scope:** ghost imaging, sub-shot-noise images, and imaging with photons that never hit the camera. **Needs:** entanglement, shot-noise-limit (built). Target detection in noise is on `quantum-illumination` and is only linked.
 
@@ -62,3 +62,11 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#223](https://github.com/alinademi/quantum-algos/issues/223).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
+
+P3, not fixed here: the microscope's sigma fell below 0.5 at 15 µm, p. 10.

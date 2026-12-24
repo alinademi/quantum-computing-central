@@ -59,4 +59,8 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 
 **Not checked:** the journal version of the Hoefler paper (cacm.acm.org answered 403 and was not retried); errata; newer estimates of Toffoli time, which would change the examples; screen readers (#587).
 
-**Independent review:** Pending.
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#239](https://github.com/alinademi/quantum-algos/issues/239).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

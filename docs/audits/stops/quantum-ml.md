@@ -1,6 +1,6 @@
 # quantum-ml: lesson build (#244)
 
-[Issue #244](https://github.com/alinademi/quantum-algos/issues/244). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f3ebee86cb7fe710e58c8458e000f57e4dd4554c. Line numbers refer to `src/content/stops/quantum-ml.mdx` at that commit. Sim `src/lib/sims/quantum-ml.ts`, tests `quantum-ml.test.ts`.
+[Issue #244](https://github.com/alinademi/quantum-algos/issues/244). Writer evidence for a new lesson. Audited 2026-12-24 at commit f3ebee86cb7fe710e58c8458e000f57e4dd4554c. Line numbers refer to `src/content/stops/quantum-ml.mdx` at that commit. Sim `src/lib/sims/quantum-ml.ts`, tests `quantum-ml.test.ts`.
 
 **Scope:** promise and problems: loading data, barren plateaus and classical dequantized rivals. **Needs:** use-cases, variational (built). Each method has its own lesson and is linked: dequantization, hhl, qram, data-encoding, barren-plateaus, quantum-kernels, quantum-data-advantage.
 
@@ -64,3 +64,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#244](https://github.com/alinademi/quantum-algos/issues/244).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

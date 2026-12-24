@@ -31,3 +31,9 @@ Fetched on 2026-12-24, logged out. Pages are PDF pages.
 | stamatopoulos-2024-qsp | https://arxiv.org/pdf/2307.14310v2 | 932126 | `e06bd0e05c184d5d072cbe707a5cae796cafc49cbdba2eb26c6cd3c2f9d74636` | title and authors on p.1 | 10, 11, 12 |
 
 **Not checked:** the other claims of this lesson, which were not reopened; the journal versions; screen readers (#587).
+
+## Changed claims, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#637](https://github.com/alinademi/quantum-computing-central/issues/637).
+
+Every changed claim read in full, its figures checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. Not run: full browser suite, screen reader (#587).

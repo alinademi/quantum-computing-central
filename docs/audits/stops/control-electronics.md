@@ -68,3 +68,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | malinowski-2023-wiring | https://arxiv.org/pdf/2305.12773v1 | v1 | 1257516 | `6d84a4a67e6c89b3a04fc5a30ad5bcdf33754870eb5c7d81e46e86231b142308` | 1-2 |
 
 Not read: Reilly, npj Quantum Information 1, 15011 (2015), named by the curriculum. Its publisher site was not requested, and a U.S. government repository copy refused the request (HTTP 403).
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#224](https://github.com/alinademi/quantum-computing-central/issues/224).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

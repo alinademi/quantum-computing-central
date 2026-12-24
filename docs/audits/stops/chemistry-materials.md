@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 | yoshioka-2024-crossover | https://arxiv.org/pdf/2210.14109v3 | 8710823 | `aeff0ccc3e091dbbbb074ada8ff3618db7047facd8a6e189071eb19a280b898a` | title on p.1; Crossref 10.1038/s41534-024-00839-4 | 1, 8, 9 |
 
 **Not checked:** the journal texts of all these papers (the arXiv versions were read; for Zhai and others only the journal record and abstract were checked); errata; how Low's and Delgado's numbers would change with newer methods; screen readers (#587).
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#242](https://github.com/alinademi/quantum-algos/issues/242).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -54,3 +54,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | kva-2022-background | https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf | as served | 904191 | `992559795da415a365d28b1f2ead88cdb6ca5f2e46dcf219fb16719e66522e7e` | 16, 17; passages of 3, 8-12; the rest searched |
 | kva-2025-popular | https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-popular-science-5.pdf | as served | 552802 | `fe8e630da44091bc97adb16252e88105b06a6cc7fceafe082c61c280bc907b1f` | 1, 6 |
 | kva-2025-background | https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-scientific-background_ed8rhfgb03.pdf | as served | 648590 | `6e1bdd6f69fffe4203cf83f16fa594cbe3a15a72a9045854cead6ee047017bae` | 1, 12; reference list on 13-14 |
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#236](https://github.com/alinademi/quantum-computing-central/issues/236).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

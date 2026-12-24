@@ -1,6 +1,6 @@
 # finance: lesson build (#243)
 
-[Issue #243](https://github.com/alinademi/quantum-algos/issues/243). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2d3eaf6f47111a9907c9acb2ba7ba8a60eb19b9c. Line numbers refer to `src/content/stops/finance.mdx` at that commit. Sim `src/lib/sims/finance.ts`, tests `finance.test.ts`.
+[Issue #243](https://github.com/alinademi/quantum-algos/issues/243). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2d3eaf6f47111a9907c9acb2ba7ba8a60eb19b9c. Line numbers refer to `src/content/stops/finance.mdx` at that commit. Sim `src/lib/sims/finance.ts`, tests `finance.test.ts`.
 
 **Scope:** faster Monte Carlo pricing and risk; one estimate needs about 8,000 logical qubits. **Needs:** use-cases, amplitude-estimation (built). Payoff encoding is on `option-pricing`, the query count on `mc-speedup`; both are linked, not repeated. No investment advice; no bank or product is named.
 
@@ -61,3 +61,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#243](https://github.com/alinademi/quantum-algos/issues/243).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

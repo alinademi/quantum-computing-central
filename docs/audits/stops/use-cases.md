@@ -85,4 +85,10 @@ PASS. The review is the `Review:` line for this revision on [#172](https://githu
 
 ## Follow-up, 2026-12-24: the pricing rate (#636)
 
-[Issue #636](https://github.com/alinademi/quantum-computing-central/issues/636). Changed at commit 04c19ae2a3d7de0aea4baf35b84ba5b197466e8b: one sentence group in line 49. Only uc-05 was checked again; the other rows stand as reviewed above. The lab text for this claim says only that the case needs a much faster machine than the survey foresees, which still holds. `option-pricing` quotes the qubit and T-depth figures and no rate. The curriculum line for `finance` (about 7,500 logical qubits, from the first arXiv versions) changes with #243. Stamatopoulos and Zeng: https://arxiv.org/pdf/2307.14310v2, p. 1, SHA-256 `e06bd0e05c184d5d072cbe707a5cae796cafc49cbdba2eb26c6cd3c2f9d74636`, 932126 bytes. Independent review: not yet done.
+[Issue #636](https://github.com/alinademi/quantum-computing-central/issues/636). Changed at commit 04c19ae2a3d7de0aea4baf35b84ba5b197466e8b: one sentence group in line 49. Only uc-05 was checked again; the other rows stand as reviewed above. The lab text for this claim says only that the case needs a much faster machine than the survey foresees, which still holds. `option-pricing` quotes the qubit and T-depth figures and no rate. The curriculum line for `finance` (about 7,500 logical qubits, from the first arXiv versions) changes with #243. Stamatopoulos and Zeng: https://arxiv.org/pdf/2307.14310v2, p. 1, SHA-256 `e06bd0e05c184d5d072cbe707a5cae796cafc49cbdba2eb26c6cd3c2f9d74636`, 932126 bytes.
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#636](https://github.com/alinademi/quantum-computing-central/issues/636).
+
+The changed claim (uc-05) read in full, its figures checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. The other rows stand as reviewed above. Not run: full browser suite, screen reader (#587).

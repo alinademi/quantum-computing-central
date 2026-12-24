@@ -1241,6 +1241,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "hndl",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/129",
+      "fingerprint": "1d5d75c4ff3bdc465aefa6878c0ac2e8be1f1e8b3d4a4c2811eab9e748381dea",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "holevo-bound",
       "kind": "reviewed",
       "report": "docs/audits/stops/holevo-bound.md",
@@ -2228,6 +2235,13 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "3dd5e58cf65f97e7c204fd7ef24a87bc29c9c3bb1f547e74c540e054c995627d",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "rsa",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/128",
+      "fingerprint": "c21e77be9b1d43c05b00a882114e98ef934a0fb09c2950ff9b3c056fb58f131d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "schmidt",

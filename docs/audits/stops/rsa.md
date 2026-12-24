@@ -1,6 +1,6 @@
 # rsa: lesson build (#128)
 
-[Issue #128](https://github.com/alinademi/quantum-computing-central/issues/128). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 01eda0fbf3247a71c85d3be64b90fbad7e2b2098. Line numbers refer to `src/content/stops/rsa.mdx` at that commit. Sim `src/lib/sims/rsa.ts`, tests `rsa.test.ts`.
+[Issue #128](https://github.com/alinademi/quantum-computing-central/issues/128). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 4b4513a48341668b48f0f2b9333eb31c26d45710. Line numbers refer to `src/content/stops/rsa.mdx` at that commit. Sim `src/lib/sims/rsa.ts`, tests `rsa.test.ts`.
 
 **Scope:** Shor's algorithm factors and takes discrete logs, which breaks RSA, Diffie-Hellman and elliptic curves. **Needs:** shor, crypto-basics (built).
 

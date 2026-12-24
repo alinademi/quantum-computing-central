@@ -1,6 +1,6 @@
 # transmon: lesson build (#221)
 
-[Issue #221](https://github.com/alinademi/quantum-algos/issues/221). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0eadac9fca2c30781f7011175b6280334c557c61. Line numbers refer to `src/content/stops/transmon.mdx` at that commit. Sim `src/lib/sims/transmon.ts`, tests `transmon.test.ts`.
+[Issue #221](https://github.com/alinademi/quantum-algos/issues/221). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0eadac9fca2c30781f7011175b6280334c557c61. Line numbers refer to `src/content/stops/transmon.mdx` at that commit. Sim `src/lib/sims/transmon.ts`, tests `transmon.test.ts`.
 
 **Scope:** the workhorse superconducting qubit, made less sensitive to charge noise. **Needs:** josephson-junction (built). The charge-basis model and recent lifetimes are on `superconducting`; this page owns the added capacitor, the spread of each level and the price in level spacing.
 
@@ -86,3 +86,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 50a1b03d75834f3c1c807ba7210ce20cecce1743
+
+PASS. The review is the `Review:` line for this revision on [#221](https://github.com/alinademi/quantum-algos/issues/221).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

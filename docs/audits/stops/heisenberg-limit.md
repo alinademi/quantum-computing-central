@@ -69,3 +69,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | boixo-2007-limits | https://arxiv.org/pdf/quant-ph/0609179v2 | v2 | 146648 | `1aaf87b245f976d5b618fcc89c2668dfc3c2e8b2553d16b744bf34bdd0c78e68` | 1 |
 | monz-2011-ghz | https://arxiv.org/pdf/1009.6126v2 | v2 | 206628 | `8cdef3b8fed94c976fabdfb58ee97075519ac54c81e75b603e3aa04e5e967213` | 1, 4 |
 | resch-2007-phase | https://arxiv.org/pdf/quant-ph/0511214v2 | v2 | 624102 | `beb015856ad81322537057ba4ae56a23c03287503bf01b749754d95a42cbe4d7` | 1 |
+
+## Independent review, 2026-12-24, revision 50a1b03d75834f3c1c807ba7210ce20cecce1743
+
+PASS. The review is the `Review:` line for this revision on [#217](https://github.com/alinademi/quantum-computing-central/issues/217).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

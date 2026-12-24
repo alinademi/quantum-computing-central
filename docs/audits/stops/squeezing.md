@@ -60,3 +60,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | lsc-2011-geo600 | https://arxiv.org/pdf/1109.2295v1 | v1 | 414847 | `3e99f73272c03bb82f27face2f5fa0cc4b620f8b9b7dbfd46e0c6e9a40a5bade` | 6-7 |
 | ganapathy-2023-squeezing | https://par.nsf.gov/servlets/purl/10557007 | journal copy | 3884972 | `3e14a9083468d8bde06a24eabdf60449f04d79cc08975e6d43cca46c9a779d7f` | 1-6 |
 | pedrozo-2020-clock | https://arxiv.org/pdf/2006.07501v2 | v2 | 642262 | `4a53d55e5aa7eca863ff9b5a21500496ccde157188f689811372c74ba2112c10` | 1 |
+
+## Independent review, 2026-12-24, revision 50a1b03d75834f3c1c807ba7210ce20cecce1743
+
+PASS. The review is the `Review:` line for this revision on [#216](https://github.com/alinademi/quantum-computing-central/issues/216).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -1392,9 +1392,10 @@
     },
     {
       "id": "gravimeters",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/218",
-      "fingerprint": "117cfb3fb37b1ace539c8e0c443afcd28d8ad56fb5d3ef34f34df53ca9e8081d",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/gravimeters.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "19084b55a9afd63c21d86e58f991f2c3688a2fcfc9d9a158b7cf21fc5675dc76",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1457,9 +1458,10 @@
     },
     {
       "id": "heisenberg-limit",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/217",
-      "fingerprint": "c75cba85c5cb25ccb810550db311fb9a1878188c5c03b6ead962849f89f12b58",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/heisenberg-limit.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "6851e7d3d8516559f89acb72f879ed76854a0e5f4b18e52215df21a0b6305227",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1540,9 +1542,10 @@
     },
     {
       "id": "inertial-navigation",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/220",
-      "fingerprint": "faf7d1bdaf7430d931a1c8895fe4e7511d49f82aba631e182d20707776a6f84f",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/inertial-navigation.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "1e42eddb811ac6222ae190c7986082a63d322115cf2b4596049cf4735c7f235d",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1725,9 +1728,10 @@
     },
     {
       "id": "magnetometers",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/219",
-      "fingerprint": "fc6d5b4f841f2f07dd67de3a730edc627469c9ea30bd79ad8b5deba08f286d79",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/magnetometers.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "36296c59c987708fabc333e322d9e91d8062c79179fee7d3d3b76de0b82f8bc0",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -3006,9 +3010,10 @@
     },
     {
       "id": "squeezing",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/216",
-      "fingerprint": "c699b6814d7131945f34a7fa52498ec4824a792f195c6177b93998fa1c404626",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/squeezing.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "04a3909f7e490cfd7d2ea4ef077bce46fb2ea2fa9bad30cf4fbed12accb677bf",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -3298,9 +3303,10 @@
     },
     {
       "id": "transmon",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/221",
-      "fingerprint": "76e29318feab0ac0fa20aa43e041e651008b7b641931842adf802381dedccf18",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/transmon.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "4b1571513f08f7876727c1918e1a5288ed62890a9020a05bfa626489a83f7b01",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

@@ -50,4 +50,8 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 
 **Not checked:** journal versions where an arXiv version is used; errata; pages not listed above; screen readers (#587).
 
-**Independent review:** Pending.
+## Independent review, 2026-12-24, revision 50a1b03d75834f3c1c807ba7210ce20cecce1743
+
+PASS. The review is the `Review:` line for this revision on [#219](https://github.com/alinademi/quantum-algos/issues/219).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

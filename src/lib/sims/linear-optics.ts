@@ -60,10 +60,10 @@ const verdicts: Record<Kept, string> = {
 export const mathLab: MathLab = {
   controls: [
     { key: 'photons', label: 'Photons in the signal', initial: '2', options: INPUTS.map((k) => ({ value: String(k), label: String(k) })) },
-    { key: 'kept', label: 'Keep the run when', initial: '10', options: [
-      { value: '10', label: 'Detector 1 counts 1, detector 2 counts 0' },
-      { value: '01', label: 'Detector 1 counts 0, detector 2 counts 1' },
-      { value: 'click', label: 'Detector 1 clicks, detector 2 stays silent (no counting)' }] },
+    { key: 'kept', label: 'Keep it if detectors 1, 2 show', initial: '10', options: [
+      { value: '10', label: 'Counts 1 and 0' },
+      { value: '01', label: 'Counts 0 and 1' },
+      { value: 'click', label: 'Click, no click' }] },
   ],
   run: ({ photons, kept }) => {
     const k = Number(photons), rule = kept as Kept;

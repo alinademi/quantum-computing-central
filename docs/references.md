@@ -1011,6 +1011,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | may-2026-cds | May | 2026 | Conditional disclosure of secrets with polynomial randomness and quantum communication | arXiv | Preprint | Research | - | arXiv:2612.12420 | https://arxiv.org/abs/2612.12420v1 | Not peer reviewed; proofs not checked here |
 | bogner-2026-routing | Bogner | 2026 | Linear entanglement suffices for f-routing | arXiv | Preprint | Research | - | arXiv:2611.30947 | https://arxiv.org/abs/2611.30947v1 | Not peer reviewed; proofs not checked here |
 
+| clements-2016-interferometers | Clements et al. | 2016 | Optimal design for universal multiport interferometers | Optica | Paper | Research | 10.1364/OPTICA.3.001460 | arXiv:1603.08788 | https://arxiv.org/abs/1603.08788v2 || arXiv title: "An Optimal Design for Universal Multiport Interferometers" |
+| branczyk-2017-hom | Brańczyk | 2017 | Hong-Ou-Mandel Interference | arXiv | Lecture notes | Research | - | arXiv:1711.00080 | https://arxiv.org/abs/1711.00080v1 | Section 3, PDF p. 3 |
+| eisert-2005-optimizing | Eisert | 2005 | Optimizing Linear Optics Quantum Gates | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.040502 | arXiv:quant-ph/0409156 | https://arxiv.org/abs/quant-ph/0409156v4 | - |
+| knill-2002-postselection | Knill | 2002 | Quantum gates using linear optics and postselection | Physical Review A | Paper | Research | 10.1103/PhysRevA.66.052306 | arXiv:quant-ph/0110144 | https://arxiv.org/abs/quant-ph/0110144v2 | arXiv title: "A Note on Linear Optics Gates by Post-Selection" |
+| knill-2003-bounds | Knill | 2003 | Bounds on the probability of success of postselected nonlinear sign shifts implemented with linear optics | Physical Review A | Paper | Research | 10.1103/PhysRevA.68.064303 | arXiv:quant-ph/0307015 | https://arxiv.org/abs/quant-ph/0307015v1 | arXiv title: "Bounds on the Probability of Success of Postselected Non-linear Sign Shifts Implemented with Linear Optics" |
+| ralph-2002-cnot | Ralph et al. | 2002 | Linear optical controlled-NOT gate in the coincidence basis | Physical Review A | Paper | Research | 10.1103/PhysRevA.65.062324 | arXiv:quant-ph/0112088 | https://arxiv.org/abs/quant-ph/0112088v1 | arXiv title: "Linear Optical CNOT Gate in the Coincidence Basis" |
+| okamoto-2011-cnot | Okamoto et al. | 2011 | Realization of a Knill-Laflamme-Milburn controlled-NOT photonic quantum circuit combining effective optical nonlinearities | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.1018839108 | arXiv:1006.4743 | https://arxiv.org/abs/1006.4743v1 | arXiv title: "Realization of a Knill-Laflamme-Milburn C-NOT gate -a photonic quantum circuit combining effective optical nonlinearities" |
 
 ## Learn more
 

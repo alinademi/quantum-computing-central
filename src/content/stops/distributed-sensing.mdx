@@ -1,0 +1,80 @@
+---
+description: "When entangling sensors at many sites helps measure their average, what plain averaging already gives, what noise takes away and what was tested."
+answer: "Sensors at several sites can share one entangled state to measure a combined number, such as the average of what they see. Plain averaging already helps. Entanglement across the sites can add a further gain for the combined number, not for each site's own value, and noise can erase that gain."
+myth:
+  claim: "Entangling sensors makes each sensor's own reading better."
+  truth: "When each site measures its own single number, correlations between sites cannot make those numbers more precise. They can help a combined number, such as the average."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/distributed-sensing.ts';
+
+<Depth level="kid">
+
+Four friends in four towns each measure how warm it is, to find the average. Every reading has a small random mistake. Averaging four readings already helps: the mistakes partly cancel.
+
+Quantum sensors allow one more trick. The four can share a special link called **entanglement**. Then they can answer the question about the average together, almost as one bigger sensor, and the mistake in the average gets smaller still.
+
+The price: the link answers only the shared question. It does not make any one friend's own reading better. And if the link is disturbed, it can do worse than no link at all.
+
+Where the picture breaks: thermometers cannot be linked like this. The link needs delicate quantum sensors, such as single particles of light, and it breaks easily.
+
+</Depth>
+
+<Depth level="student">
+
+**The job.** Each site has a sensor that picks up a **phase**, a small turn set by what is being measured there. The wanted number is the average over the sites.
+
+**Two different gains.** Keep the same number of **probes** (here one qubit per site, four in all) and one round of measurement.
+
+- **Averaging.** Four lone probes: the error variance of the average is 1/4 of one probe's. The typical error drops from 1 to 0.5 radians in the ideal model. No entanglement is needed.
+- **Entanglement across sites.** The four share one [GHZ state](/learn/ghz-paradox/), which adds up all four phases together. The variance drops to 1/16, a typical error of 0.25 radians.
+
+**Noise.** Say each probe keeps 90% of its **phase contrast**, how strongly its reading still swings. The shared state needs all four, and it still wins: 0.38 against 0.56 radians. At 70% it loses: 1.04 against 0.71.
+
+**Limit.** The shared state answers one combined question. To learn each site's own number, correlations between sites do not help.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Setting.** Site $k$ of $N$ has a phase $\varphi_k$. The goal is $\bar\varphi=\frac1N\sum_k\varphi_k$. Each site has $M$ qubit probes, so every strategy uses the same $NM$ probes, and each is run once; $\nu$ repeats divide every variance by $\nu$. Each probe keeps a share $\eta$ of its off-diagonal term. Errors are at the best point of a fringe, so the phases must already be roughly known.
+
+**No entanglement.** One probe read in the X basis has mean $\eta\cos\varphi_k$, so its error variance is at best $1/\eta^2$. Averaging all $NM$ of them:
+
+$$
+\sigma^2_{\text{none}}=\frac{1}{NM\eta^2}
+$$
+
+**Entangled inside each site.** A GHZ state of $M$ qubits turns $M$ times faster and keeps $\eta^M$. Averaging the $N$ sites:
+
+$$
+\sigma^2_{\text{site}}=\frac{1}{NM^2\eta^{2M}}
+$$
+
+**Entangled across all sites.** One GHZ state of $NM$ qubits reads $NM\bar\varphi$ and keeps $\eta^{NM}$:
+
+$$
+\sigma^2_{\text{all}}=\frac{1}{(NM)^2\eta^{2NM}}
+$$
+
+Without noise, the $1/N$ comes from averaging, the next $1/M$ from entanglement inside a site, and the last $1/N$ from entanglement between sites. With noise and $M=1$, entangling across sites beats none only if $\eta>N^{-1/(2(N-1))}$, the threshold on the [Heisenberg limit](/learn/heisenberg-limit/) page.
+
+**When correlations cannot help.** If each site measures one number of its own, [correlations between sites do not improve](https://arxiv.org/pdf/1702.04271v1#page=1) the estimate of those numbers. For one linear function, such as the average, the gain can grow with the number of sites.
+
+**Loss and light.** If one probe of a shared GHZ state is lost, that run carries no phase. There are also versions with [squeezed light](/learn/squeezing/), where the ideal error falls like [$1/N$ instead of $1/\sqrt N$](https://arxiv.org/pdf/2010.14744v2#page=4); with loss, that scaling [breaks down for many sites](https://arxiv.org/pdf/2010.14744v2#page=8).
+
+**Experiments**, each with what it was compared with. Years are of publication; the links open the free copies that were read.
+
+- **2019, four nodes, squeezed light.** The smallest shift of the average that one shot could tell from noise was [0.099 ± 0.003 radians with the shared state against 0.118 ± 0.002 with separate squeezed probes](https://arxiv.org/pdf/1905.09408v2#page=4), at the same number of photons through each sample. Plain laser light did worse than both.
+- **2020, three sites, photon pairs.** For the average of three phases, the error was below the no-entanglement limit by [2.7 dB with entanglement both across and inside sites, 1.56 dB with only across and 1.43 dB with only inside](https://arxiv.org/pdf/2102.11679v1#page=4). Only runs where the photons arrived were counted.
+- **2021, two sites in the field, [240 m of fiber between them](https://arxiv.org/pdf/2011.02807v1#page=4).** For a weighted difference of two phases, the error was [0.916 dB below the limit for the same number of photons without entanglement](https://arxiv.org/pdf/2011.02807v1#page=1), with no runs thrown away.
+
+</Depth>
+
+<Lab title="Averaging or entangling?" intro="Choose the sites, the probes at each and how much contrast a probe keeps. All three strategies use the same number of probes and one round." model="Math calculation" notShown="Loss that removes probes, preparing the entangled state, finding the rough value of the phase first, and noise shared between probes.">
+  <Guess {...guess} />
+  <CalcLab id="distributed-sensing" lab={mathLab} />
+</Lab>

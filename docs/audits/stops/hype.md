@@ -1,6 +1,6 @@
 # hype: lesson build (#245)
 
-[Issue #245](https://github.com/alinademi/quantum-algos/issues/245). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2f9749dce6d27359b10f2db066180426435aa1dd. Line numbers refer to `src/content/stops/hype.mdx` at that commit.
+[Issue #245](https://github.com/alinademi/quantum-algos/issues/245). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3bb04a4859875b91a5479c30f97ec15026373863. Line numbers refer to `src/content/stops/hype.mdx` at that commit.
 
 **Scope:** how to read a headline: what ran, compared with what, checked by whom, useful for what. **Needs:** advantage, use-cases. Four dated cases, three that did not last as heard and one that held up.
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | hy-01 | Four questions; they show what is still unknown and give no score (16-23, 29-35, 46) | Method | PEDAGOGICAL | - | said to prove nothing |
 | hy-02 | December 2022 preprint, universities and institutes in China: 48-bit number, 10 qubits; "372 physical qubits and a depth of thousands" (37) | Reported claim | SOURCE-VERIFIED | Yan p.1 | preprint said |
-| hy-03 | Hybrid: classical steps and a quantum step that tries to improve them (39) | Method report | SOURCE-VERIFIED | Yan p.1, p.2 | not said that the chip factored alone |
+| hy-03 | Hybrid method; the chip was used to get one sr-pair in each of three cases, the others obtained numerically; 221 independent relations listed for the 48-bit case (39) | Method report | SOURCE-VERIFIED | Yan p.1, p.3, p.25 | said as one step for one relation; 221 is the number listed, not claimed as the minimum |
 | hy-04 | A 48-bit number is easy for a laptop: at most about 17 million trial divisions (39) | Calculation | PROVEN | P1, test | none |
 | hy-05 | Compared with earlier numbers factored on quantum devices (40) | Report | SOURCE-VERIFIED | Yan p.3 | none |
 | hy-06 | July 2023 preprint, two authors at Google (US, Ireland): built the method; at the problem size said to be enough it works to 70 bits and fails from 80 (41) | Reported result | SOURCE-VERIFIED | Khattar p.1, p.3 Table I | see source errors |
@@ -21,10 +21,10 @@
 | hy-11 | Sycamore: 53 qubits, a million samples in about 200 s, 10,000 years estimated; matched by 2024 (58) | Repeated from our page | AS AUDITED | `sycamore-2019.mdx` answer | not rechecked here |
 | hy-12 | 127-qubit experiment 2023: beyond brute force; other classical methods within weeks, mostly agreeing (60) | Repeated from our page | AS AUDITED | `utility-2023.mdx` answer and myth | not rechecked here |
 | hy-13 | Delft 2015: known gaps closed; 245 trials, S = 2.42 ± 0.20, bound 2, p = 0.039 (62) | Experiment report | SOURCE-VERIFIED | Hensen p.1 | "modest" said of p = 0.039 |
-| hy-14 | Vienna and NIST, later in 2015, photons, far stronger evidence (62) | Experiment reports | SOURCE-VERIFIED | Giustina p.5 (p = 3.74 x 10^-31); Shalm p.1 (p as small as 5.9 x 10^-9) | none |
+| hy-14 | Vienna and NIST, later in 2015, photons, main gaps closed, far stronger evidence (62) | Experiment reports | SOURCE-VERIFIED | Giustina p.1 (most significant loopholes), p.5 (p = 3.74 x 10^-31); Shalm p.1 (p as small as 5.9 x 10^-9) | none |
 | hy-15 | Small data and better than quadratic speedups for practical advantage (64) | Published conclusion | SOURCE-VERIFIED | Hoefler p.1 | attributed |
 | hy-16 | Myth, answer (3-6) | Summary | SOURCE-VERIFIED | Khattar p.1 | none |
-| hy-17 | Lab rows and guess (68-71) | Calculation and reports | PROVEN | P1, P2, tests; Yan p.1; Khattar p.1 | `notShown` said |
+| hy-17 | Lab rows and guess: the chip's largest case is 48 bits, 10 qubits, for one relation of many (68-71) | Calculation and reports | PROVEN | P1, P2, tests; Yan p.1, p.3; Khattar p.1 | `notShown` said |
 
 ## Proofs
 
@@ -47,7 +47,7 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 
 | Key | Version | Bytes | SHA-256 | Pages read |
 |---|---|---|---|---|
-| yan-2022-factoring | https://arxiv.org/pdf/2212.12372v1 | 6510078 | `57c8c0cf7a25abb92e42ed8f5dad43e2938f1825f21ebfabc77002a555f5620d` | 1-3, 5 |
+| yan-2022-factoring | https://arxiv.org/pdf/2212.12372v1 | 6510078 | `57c8c0cf7a25abb92e42ed8f5dad43e2938f1825f21ebfabc77002a555f5620d` | 1-3, 5, 25 |
 | khattar-2023-factoring | https://arxiv.org/pdf/2307.09651v2 | 154259 | `efe360b2fe43c918eb521033f7d2b93f6d13af34ff1971cf815a36d4633a7b8a` | 1-4 |
 | larose-2024-history | https://arxiv.org/pdf/2412.14703v3 | 841209 | `a5076f216ba4ac31fbd9ec2740ecc85ef7711c65b2c7e1df42f9f9dc8014cc06` | 1, 2 |
 | hensen-2015-loophole | https://arxiv.org/pdf/1508.05949v1 | 3314850 | `c4acd5fca880cdc64fd3273f6d80e0c7d3055954b4522f1aa89111891f212d06` | 1, 6 |

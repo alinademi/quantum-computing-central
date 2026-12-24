@@ -574,6 +574,13 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "braket",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/271",
+      "fingerprint": "9707f3a4b46a5bae8a5620f95bfb4da917de41340b1c55b92095cd40ec729f0a",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "calculus-odes",
       "kind": "historical",
       "report": "docs/audits/batch-02.md",
@@ -693,6 +700,13 @@
       "report": "docs/audits/batch-06.md",
       "fingerprint": "53013346569d8041d86460b42f225b73b1d16141805770139ec3adcbedac6104",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "cirq",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/269",
+      "fingerprint": "c411d8dcfeaab381568a25dff6fdae707ae17379e870033284f792a955f81793",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "classical-capacity",
@@ -965,6 +979,13 @@
       "report": "docs/audits/batch-09.md",
       "fingerprint": "18657fcbc4325464979d2db86b74751d537cac0acc7c49bd07e5cb05b74d113b",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "cuda-q",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/273",
+      "fingerprint": "a70ef4fa1bf8358a398c8738f2985e5a64d3da2417697446bc64532f31882586",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "cv-model",
@@ -2089,6 +2110,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "mdi-qkd",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/309",
+      "fingerprint": "836a653b38164a02f5e734ef69817bb3c81e969dd6de903fc60ad674d08718d1",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "measurement",
       "kind": "historical",
       "report": "docs/audits/batch-03.md",
@@ -2555,6 +2583,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "pennylane",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/270",
+      "fingerprint": "f41b48215d5a7a7c595e76e32ab2beb9a9eeaf489e8d0e973554e679ef5d34c5",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "phase",
       "kind": "historical",
       "report": "docs/audits/batch-03.md",
@@ -2833,6 +2868,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "qiskit",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/266",
+      "fingerprint": "3ed05e08e52634ea62d45cdaf5691bd341ca2429eab8ab7f5650e95133f50c68",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "qkd",
       "kind": "reviewed",
       "report": "docs/audits/stops/qkd.md",
@@ -2916,6 +2958,13 @@
       "report": "docs/audits/batch-12.md",
       "fingerprint": "ea7dcc54f9473f2a0ea57ed099f71388a2afd902c7de4558a063ffd1af2e6a1c",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "qsharp",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/268",
+      "fingerprint": "8e91671a2246e5b457ebc113ebfe73fc06f555635261053a158d3101f8a61287",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "qsp",
@@ -3404,6 +3453,13 @@
       "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
       "fingerprint": "a93d36acf99aa5016f8cedeb52164245e059ba285c884c6666486c62aafb7366",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "sdk-zoo",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/272",
+      "fingerprint": "99d024729d6decc87f616c683829acd06c8509a6be781ae65cd730faa6aecc13",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "sdp-solvers",

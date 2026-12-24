@@ -592,6 +592,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ross-2014-synthesis | Ross and Selinger | 2014 | Optimal ancilla-free Clifford+T approximation of z-rotations | arXiv | Paper | Research | - | arXiv:1403.2975 | - | - |
 | roszak-2021-spin-echo | Roszak and Cywiński | 2021 | Qubit-environment-entanglement generation and the spin echo | Physical Review A | Paper | Research | 10.1103/PhysRevA.103.032208 | arXiv:2007.02656 | https://arxiv.org/abs/2007.02656 | - |
 | saffman-2010-rydberg | Saffman, Walker and Mølmer | 2010 | Quantum information with Rydberg atoms | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.2313 | arXiv:0909.4777 | - | - |
+| jaksch-2000-fast | Jaksch et al. | 2000 | Fast quantum gates for neutral atoms | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.2208 | arXiv:quant-ph/0004038 | - | - |
+| levine-2019-parallel | Levine et al. | 2019 | Parallel implementation of high-fidelity multiqubit gates with neutral atoms | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.123.170503 | arXiv:1908.06101 | - | - |
+| evered-2023-parallel | Evered et al. | 2023 | High-fidelity parallel entangling gates on a neutral-atom quantum computer | Nature | Paper | Research | 10.1038/s41586-023-06481-y | arXiv:2304.05420 | - | - |
+| evered-2026-entangling | Evered et al. | 2026 | High-fidelity entangling gates and nonlocal circuits with neutral atoms | arXiv | Preprint | Research | - | arXiv:2604.25987 | - | - |
 | safronova-2018-newphysics | Safronova et al. | 2018 | Search for new physics with atoms and molecules | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.025008 | arXiv:1710.01833 | - | - |
 | sarovar-2020-crosstalk | Sarovar et al. | 2020 | Detecting crosstalk errors in quantum information processors | Quantum | Paper | Research | 10.22331/q-2020-09-11-321 | arXiv:1908.09855 | - | - |
 | scarani-2005-cloning | Scarani et al. | 2005 | Quantum cloning | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.77.1225 | arXiv:quant-ph/0511088 | - | - |
@@ -2171,7 +2175,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | neutral-atoms | henriet-2020-neutral | Section 2.1, Operating an atomic qubit register | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=4 |
 | neutral-atoms | saffman-2010-rydberg | Section I, Introduction | https://arxiv.org/abs/0909.4777 |
 | neutral-atoms | manetsch-2024-tweezer | Abstract, large-scale array and scope of demonstrated control | https://arxiv.org/abs/2403.12021 |
-| rydberg | saffman-2010-rydberg | Section III.A, Blockade interaction | https://arxiv.org/abs/0909.4777 |
+| rydberg | saffman-2010-rydberg | Section III.B, Two-atom blockade gate | https://arxiv.org/pdf/0909.4777v3#page=13 |
 | rydberg | henriet-2020-neutral | Section 2.2, Quantum processing with atomic qubits | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=7 |
 | atom-arrays | henriet-2020-neutral | Section 2.1.1, Register loading | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=5 |
 | atom-arrays | bluvstein-2022-transport | Full paper: moving entangled atoms | https://arxiv.org/abs/2112.03923 |

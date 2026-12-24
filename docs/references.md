@@ -129,6 +129,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | negrevergne-2006-12qubit | Negrevergne et al. | 2006 | Benchmarking quantum control methods on a 12-qubit system | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.96.170501 | arXiv:quant-ph/0603248 | - | - |
 | noiri-2022-silicon | Noiri et al. | 2022 | Fast universal quantum gate above the fault-tolerance threshold in silicon | Nature | Paper | Research | 10.1038/s41586-021-04182-y | arXiv:2108.02626 | - | arXiv title: "Fast universal quantum control above the fault-tolerance threshold in silicon" |
 | rodriguez-2026-spinwave | Rodríguez-Moldes et al. | 2026 | Long-lived telecom-heralded single-photon storage in an absorptive spin-rephased quantum memory | arXiv | Preprint | Research | - | arXiv:2609.02579 | https://arxiv.org/abs/2609.02579v1 | v1 read |
+| sanders-2020-heuristics | Sanders et al. | 2020 | Compilation of Fault-Tolerant Quantum Heuristics for Combinatorial Optimization | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.1.020312 | arXiv:2007.07391 | https://arxiv.org/abs/2007.07391 | - |
 | schack-1999-nmr | Schack and Caves | 1999 | Classical model for bulk-ensemble NMR quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.4354 | arXiv:quant-ph/9903101 | - | - |
 | schulman-1998-nmr | Schulman and Vazirani | 1998 | Scalable NMR quantum computation | arXiv | Preprint | Research | - | arXiv:quant-ph/9804060 | https://arxiv.org/abs/quant-ph/9804060v1 | Short version at STOC 1999, under the title Molecular scale heat engines and scalable quantum computation |
 | cowtan-2019-gadgets | Cowtan et al. | 2019 | Phase Gadget Synthesis for Shallow Circuits | arXiv | Paper | Research | - | arXiv:1906.01734 | https://arxiv.org/abs/1906.01734v1 | v1 |
@@ -2820,8 +2821,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | use-cases | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | use-cases | dalzell-2023-survey | Full survey: applications and end-to-end costs | https://arxiv.org/abs/2310.03011 |
 | use-cases | babbush-2021-focus | Full paper: beyond quadratic speedups | https://arxiv.org/abs/2011.04149 |
-| speedup-check | babbush-2021-focus | Full paper: beyond quadratic speedups | https://arxiv.org/abs/2011.04149 |
-| speedup-check | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
+| speedup-check | babbush-2021-focus | Break-even table (Table I) | https://arxiv.org/pdf/2011.04149v2#page=6 |
+| speedup-check | hoefler-2023-disentangling | Machine assumed, slow data in and out | https://arxiv.org/pdf/2307.00523v1#page=2 |
+| speedup-check | sanders-2020-heuristics | An optimisation case worked out | https://arxiv.org/pdf/2007.07391v2#page=1 |
 | chemistry-materials | reiher-2017-femoco | Full paper: FeMoco on a quantum computer | https://arxiv.org/abs/1605.03590 |
 | chemistry-materials | lee-2023-evidence | Full paper: evidence for exponential advantage | https://arxiv.org/abs/2208.02199 |
 | chemistry-materials | dalzell-2023-survey | Chapter 2, Quantum chemistry | https://arxiv.org/abs/2310.03011 |

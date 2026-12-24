@@ -1,0 +1,61 @@
+---
+description: "Fewer steps do not mean less time. Find how long a run must be before a slow error-corrected computer beats a fast ordinary one."
+answer: "Fewer steps are not yet less time. Error-corrected quantum steps are slow, so a quadratic speedup pays off only after a long run, in one 2021 study from hours to far longer than a lifetime. Larger speedups cross over much sooner."
+myth:
+  claim: "A quadratic speedup pays off once the quantum computer is big enough."
+  truth: "In the simple break-even model here, size does not appear: the time per step does. A bigger machine helps only if it uses the extra qubits to make each step take less time, for example by doing parts of it side by side."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/speedup-check.ts';
+
+<Depth level="kid">
+
+A clever friend finds a lost key by checking only a few drawers, but takes a long time over each one. You check many more drawers, very fast. In a small house you win. Only in a huge house does your friend's trick pay off.
+
+A quantum computer can be like that friend: fewer tries, but each try is slow, because it must keep correcting its own mistakes. The smaller the saving in tries, the bigger the house has to be.
+
+Where the picture breaks: a quantum computer does not peek into drawers one by one, and not every problem has a trick at all.
+
+</Depth>
+
+<Depth level="student">
+
+**The question.** A [speedup](/learn/speedup-types/) counts steps. You care about time. So ask: how big must the problem be before fewer, slower steps finish first?
+
+**Worked example, with made-up times.** A quantum step takes 1 ms and a classical step 1 ns, a million times less. With a quadratic speedup, a job needing M quantum steps needs M² classical ones. The two tie at M = 1,000,000: each side then takes 1,000 seconds, about 17 minutes. Any shorter job is faster on the ordinary computer.
+
+Now let the classical side use 1,000 processors at once. The tie moves to 1,000,000,000 quantum steps, and 1,000,000 seconds, about 12 days.
+
+With a quartic speedup (M⁴ classical steps) and one processor, the tie is at M = 100 and takes a tenth of a second.
+
+**Limit.** Time to load data and read answers is left out here. It can only make the quantum side worse ([reading the fine print](/learn/fine-print/)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The break-even model.** The quantum method makes exactly M calls of time $t_Q$, one after another. The classical method makes exactly $M^d$ calls of time $t_C$, split perfectly over S processors, with $d>1$. Both succeed equally often. No loading, no readout, no constant factors in the counts and no error bars on the times. Then quantum is faster exactly when $M\,t_Q < M^d t_C/S$, so
+
+$$M^{*}=\left(\frac{t_Q\,S}{t_C}\right)^{1/(d-1)},\qquad T^{*}=t_Q\,M^{*}.$$
+
+$T^{*}$ is the quantum run time at the tie. Only longer runs come out ahead.
+
+**What is proven.** For searching a sealed list, [Grover's](/learn/grover/) quadratic saving is a theorem about the number of queries, against every classical method. The break-even time is not a theorem; it comes from a model of hardware. For [factoring](/learn/shor/), no one has proved that classical methods must be slow.
+
+**Why steps are slow (a 2021 estimate).** Babbush and others take a surface code with a 1 µs cycle, code distance about 30 and physical error rates around 0.1%. One Toffoli gate then needs 5.5 × 30 cycles, [about 170 µs](https://arxiv.org/pdf/2011.04149v2#page=3).
+
+**Their two examples** ([Table I](https://arxiv.org/pdf/2011.04149v2#page=6)), logical steps only. A very small step of 100 Toffoli gates, 17 ms, against 33 ns on one classical core: a quadratic speedup ties after 2.4 hours; against 1,000 times the classical power, after 100 days. A step of simulated annealing, a common optimisation method, 440 ms against 7 ns: 320 days on one core. With a quartic speedup the second example ties after about 3 minutes on one core.
+
+**Another study (2023).** Hoefler, Häner and Troyer assume an optimistic machine of [10,000 logical qubits with a 10 µs logical gate](https://arxiv.org/pdf/2307.00523v1#page=2), against one classical chip, and a run of at most $10^6$ seconds, about two weeks. With a quadratic speedup, [each call could then afford less than one 16-bit or 32-bit arithmetic operation](https://arxiv.org/pdf/2307.00523v1#page=3), and they conclude that [quadratic speedups are not enough](https://arxiv.org/pdf/2307.00523v1#page=4). They also count how slowly data gets in and out.
+
+**Bigger speedups.** The same study says at least cubic or quartic gains are needed, and names as most promising [problems with small data and exponential speedups](https://arxiv.org/pdf/2307.00523v1#page=4), with chemistry and materials first. "Promising" is not a promise: an exponential gap is often [not proven](/learn/use-cases/).
+
+</Depth>
+
+<Lab title="When do fewer steps win?" intro="Choose the size of the speedup, the time of one step on each side and the number of classical processors." model="Resource model" notShown="Loading data, reading answers, constant factors in the step counts, memory, several quantum gate factories, imperfect parallel work and chance of failure.">
+<Guess {...guess} />
+<CalcLab id="speedup-check" lab={mathLab} />
+</Lab>

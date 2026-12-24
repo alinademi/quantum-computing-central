@@ -71,3 +71,9 @@ Fetched with curl, client name reference-check/1.0, logged out.
 | putterman-2024-phase | arXiv:2409.17556v2 | 10171544 | 21e413f4fc03daebd39a01d8eadbdf30b25ab4ff2a1f39bef97c1c21030ef582 | 1, 14 |
 
 Not checked: journal versions of any of these; the appendices not listed; the live links; screen readers (#587); the lab tests were written after the model, not before it.
+
+## Independent review, 2026-12-24, revision d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b
+
+PASS. The review is the `Review:` line for this revision on [#289](https://github.com/alinademi/quantum-computing-central/issues/289).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

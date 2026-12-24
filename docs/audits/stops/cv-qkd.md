@@ -71,3 +71,9 @@ Added: `garcia-patron-2006-gaussian`, `grosshans-2003-gaussian`, `leverrier-2010
 | arXiv 0802.4155v3 | 1179575 | dd1e1948a272ee049e1777ee426c84fb001035c9482105c456227d89e2823c5a |
 
 Not checked: journal versions (arXiv versions were read), live link replay, the full browser suite, screen readers (#587).
+
+## Independent review, 2026-12-24, revision d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b
+
+PASS. The review is the `Review:` line for this revision on [#299](https://github.com/alinademi/quantum-computing-central/issues/299).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

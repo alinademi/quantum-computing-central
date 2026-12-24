@@ -582,9 +582,10 @@
     },
     {
       "id": "cat-qubits",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/289",
-      "fingerprint": "572c2b8ee4e6b46b69bff788d29c9259e077ed88bf6384bd32074e43eafdfcdb",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/cat-qubits.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "d4a22efe034922c0093459f8d055bad46fd2c78f2b0f3b9dfeb07d7d5190523c",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
@@ -958,9 +959,10 @@
     },
     {
       "id": "cv-qkd",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/299",
-      "fingerprint": "72bee40b8159334675a08e12ffb6c29bd2a50e1f3dbd9809645250ffb0542ae5",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/cv-qkd.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "252519d5d4c30467ea9849b39184e15a0b8f727762f5bc091361d79489ccdb3a",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1656,9 +1658,10 @@
     },
     {
       "id": "hello-quantum",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/227",
-      "fingerprint": "850616d5193ba61e995f2daf1fb42dc8dd117d8d6fc9355da35adf7abd21cf74",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hello-quantum.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "0f5042c34abaf015b4910397d993445219087baed4ea7cfc6d9eaf60d286e56b",
       "layout_fingerprint": "188ca30dfd5555d01289888acc0298b01e5b99cf484dc55b2f7da073d5ea4437"
     },
     {
@@ -2129,9 +2132,10 @@
     },
     {
       "id": "modularity",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/294",
-      "fingerprint": "add22db452200e01f3ab94c696af42ac47bf6c3bdf63bf3d89576ef43fb51c60",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/modularity.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "8311f158d4909881bdb5fe14d6ead709dced02c6aeb5fafa64a4de3e5d8b9223",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2766,9 +2770,10 @@
     },
     {
       "id": "qkd-hacking",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/295",
-      "fingerprint": "eb4eb10f9ca3952a2b62c01e3f8eddadb5e8d103b0a4c62e49ce1b809477fa56",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qkd-hacking.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "50a08a677a574e3d05d799a977e298843ba270a75188fd6bec0e3860a535eed2",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2781,16 +2786,18 @@
     },
     {
       "id": "qkd-standards",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/298",
-      "fingerprint": "eb1ff27a39df16572c8c0d8c1fc40979e14a0f758019e61495316e95476885fa",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qkd-standards.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "87a95839263ad2090b4b9cf97f4a21599fa9c160a81a2e53a7d1da7748c88718",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
       "id": "qkd-vs-pqc",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/300",
-      "fingerprint": "4fe5ad40afd2c429d6602493339769df2d82752319b1fc594982c4a8ad2d2daf",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qkd-vs-pqc.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "fc135ef01082b45326a400c0b3e0ff15a9c31c82e90a8901c5689cdf6c03d097",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3228,9 +3235,10 @@
     },
     {
       "id": "responsible-quantum",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/297",
-      "fingerprint": "c00ec9428a71990f8e8d9a6018e668e5061753bca7bc1d4b50a5d650c1942452",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/responsible-quantum.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "04f83c315d53e1c500ce77908e8203c17d0a4b0517579876dd10db3312a4a51f",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
@@ -3288,9 +3296,10 @@
     },
     {
       "id": "satellites",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/301",
-      "fingerprint": "ca37136e3f2b9910ae92b630dbba55f78cd82b5176168b576137bbac1fdaeb09",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/satellites.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "10f3e8da19b42ee59f890870a3a616052311454dde2bd8ee556a9c2e85f05e86",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3386,9 +3395,10 @@
     },
     {
       "id": "silicon-fab",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/290",
-      "fingerprint": "3173b22ef7f810395c1f8deeb5a8cb5df321cdfc1f2fb8d276c21e5b92e170a5",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/silicon-fab.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "ef68d6e4f2fce3901f3fb1c2119807e1ba6fbff113cb41ff37cc4c1c3c52ae45",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
@@ -3889,9 +3899,10 @@
     },
     {
       "id": "trusted-nodes",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/303",
-      "fingerprint": "46fb2d945e757cf32c938846e92c43103bfa35f16fd2815b8e5e6067210ade62",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/trusted-nodes.md",
+      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
+      "fingerprint": "8cf646ffa9ff5d221baf13d3d24e190cb24231869f0b273adce9c2ec58d895da",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {

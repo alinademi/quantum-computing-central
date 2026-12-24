@@ -77,3 +77,9 @@ Fetched on 2026-12-24 with `curl -sSL`, user agent `reference-check/1.0`, no coo
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/bit-ordering | 474004 | `0f729336c0bd5bbca1e79e581a1d8ed0c25344d424e30f9dd6e40858fbfe0a39` | the text on integers and bit 0 |
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/install-qiskit | 398421 | `874ca00b1235557c446baf95bff4c32b822e395daf93769f2749c05437a7a5c1` | install command |
 | cirq-docs | https://quantumai.google/cirq/start/install | 93750 | `0f6782218749265ca17b600c0b79ae37161980f24ac5e82db60ff71d1bf409b7` | install command, virtual environment |
+
+## Independent review, 2026-12-24, revision d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b
+
+PASS. The review is the `Review:` line for this revision on [#227](https://github.com/alinademi/quantum-computing-central/issues/227).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

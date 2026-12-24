@@ -61,3 +61,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; no experiment was repeated; no device was tested; attacks and fixes after 2014 beyond the BSI summary; the version 1 files of Gerhardt and Gisin were compared with the linked versions only for the fiber length and the monitor detector; screen readers (#587).
 
 **Join:** qkd and qkd-security-proofs could link `/learn/qkd-hacking/` where they mention the 2010 detector work.
+
+## Independent review, 2026-12-24, revision d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b
+
+PASS. The review is the `Review:` line for this revision on [#295](https://github.com/alinademi/quantum-computing-central/issues/295).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

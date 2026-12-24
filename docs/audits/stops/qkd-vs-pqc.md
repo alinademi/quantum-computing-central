@@ -68,3 +68,9 @@ The lesson links `/learn/hybrid-crypto/`, built under #288.
 | S, NIST SP 800-227 | 902987 | 41e427a461c1ae0ceed2a68dc29507400983d1d495c35631306d0f4803ca4614 |
 
 Not checked: the NSA statement at its source, live link replay, the full browser suite, screen readers (#587).
+
+## Independent review, 2026-12-24, revision d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b
+
+PASS. The review is the `Review:` line for this revision on [#300](https://github.com/alinademi/quantum-computing-central/issues/300).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

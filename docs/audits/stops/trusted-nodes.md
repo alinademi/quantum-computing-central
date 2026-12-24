@@ -54,3 +54,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** the journal versions of Salvail, Sasaki and Stucki; the journal paper on the China network (the release was read through a page reader, not saved as a file); no network was tested; screen readers (#587).
 
 **Join:** network-milestones and quantum-internet could link `/learn/trusted-nodes/`.
+
+## Independent review, 2026-12-24, revision d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b
+
+PASS. The review is the `Review:` line for this revision on [#303](https://github.com/alinademi/quantum-computing-central/issues/303).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

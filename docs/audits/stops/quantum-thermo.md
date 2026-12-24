@@ -84,3 +84,7 @@ Command: `perl -e 'alarm 2700; exec @ARGV' python3 -u scripts/check-ref.py docs/
 In-scope result for `quantum-thermo` (batch 17): None.
 
 **Source gap, 2026-12-11 (finding on the Verga copy).** The Landauer 1961 reader link was a personal copy at cpt.univ-mrs.fr/~verga/pdfs, not an author, publisher or repository release, so it is dropped under the #399 and #504 rule. `quantum-thermo.mdx:38` and `reversible.mdx:28` (the same registry row) now cite Landauer (1961) as paywalled with no reader link; registry row `landauer-1961-heat` has URL `-` and a paid, body-not-read note, and the `reversible` pick row for it is removed. No lawful free copy was found (OpenAlex: closed, no repository full text; the IBM Journal PDF path is not served). Legal route: IBM Journal of Research and Development 5(3) 183 (DOI 10.1147/rd.53.0183) or a library. The claim keeps its free support: Goold et al. 2016, Example 3 (arXiv:1505.07835, linked in the same sentence) and Reeb and Wolf 2014 Theorem 3 (arXiv:1306.4352, linked just before it) give Q >= k_B T ln 2 for resetting a bit. The Landauer manifest row above, if any, is history and is no longer used as evidence.
+
+## Coverage pin (Claude Sonnet writer, 2026-12-24, #622)
+
+Reviewed revision of `quantum-thermo` for [coverage.json](../coverage.json): `2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a`, the batch 17 candidate that passed the observer on #67 (2026-12-12). The inputs the checker tracks for this stop, this report included, were the same there as on `main` at `3fbfd777`. This pin adds no new check of the lesson.

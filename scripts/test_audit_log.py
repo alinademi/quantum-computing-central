@@ -97,6 +97,14 @@ class ChangedSince(unittest.TestCase):
         self.lesson.write_text("two\n")
         self.assertTrue(log.changed(self.root, self.pin, "qft"))
 
+    def test_given_only_line_breaks_and_spaces_moved_then_not_changed(self):
+        self.lesson.write_text("\n\n one  \n")
+        self.assertFalse(log.changed(self.root, self.pin, "qft"))
+
+    def test_given_the_lesson_file_removed_then_changed(self):
+        self.lesson.unlink()
+        self.assertTrue(log.changed(self.root, self.pin, "qft"))
+
     def test_given_its_sim_added_after_the_commit_then_changed(self):
         sim = self.root / "src/lib/sims/qft.ts"
         sim.parent.mkdir(parents=True)
@@ -159,6 +167,12 @@ class Drift(unittest.TestCase):
         new = {"tickets_as_of": "2026-12-23", "lessons": [{"id": "qft", "changed_since_check": True},
                                                           {"id": "grover", "changed_since_check": False}]}
         self.assertEqual(log.differences(self.OLD, new), ["lesson qft: changed_since_check False -> True"])
+
+    def test_given_one_round_differs_when_compared_then_the_round_is_named(self):
+        old = {"rounds": {"1": {"passed": "a"}, "2": {"passed": "b"}}, "access_limits": 7}
+        new = {"rounds": {"1": {"passed": "a"}, "2": {"passed": "c"}}, "access_limits": 8}
+        self.assertEqual(log.differences(old, new),
+                         ["access_limits: 7 -> 8", "rounds 2: {'passed': 'b'} -> {'passed': 'c'}"])
 
     def test_given_only_the_ticket_copy_date_differs_then_no_difference(self):
         self.assertEqual(log.differences(self.OLD, dict(self.OLD, tickets_as_of="2026-12-30")), [])

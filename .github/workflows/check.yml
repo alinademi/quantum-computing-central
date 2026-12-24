@@ -71,6 +71,12 @@ jobs:
       - name: Scientific audit evidence coverage and freshness
         if: steps.scope.outputs.mode != 'reuse'
         run: python3 -B scripts/check_audit_evidence.py
+      - name: Audit log regression tests
+        if: steps.scope.outputs.mode != 'reuse'
+        run: python3 -B -m unittest discover -s scripts -p test_audit_log.py
+      - name: Audit log matches its sources
+        if: steps.scope.outputs.mode != 'reuse'
+        run: python3 -B scripts/audit_log.py
       - name: Review gate regression tests
         if: steps.scope.outputs.mode != 'reuse'
         run: python3 -B -m unittest discover -s scripts -p test_check_review_gate.py

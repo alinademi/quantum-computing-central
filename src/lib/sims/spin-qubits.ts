@@ -18,7 +18,7 @@ export const mathLab: MathLab = {
     { key: 'exchange', label: 'Exchange strength J', initial: '10', options: exchanges.map((value) => ({ value, label: `${value} MHz` })) },
     { key: 'difference', label: 'Difference between the two spins’ own frequencies', initial: '0', options: differences.map((value) => ({ value, label: `${value} MHz` })) },
     { key: 'time', label: 'How long exchange is switched on, in nanoseconds', initial: '50', hint: 'A number from 0 to 1000.' },
-    { key: 'start', label: 'Start', initial: 'up-down', options: [{ value: 'up-down', label: 'Up-down: left spin up, right spin down' }, { value: 'up-up', label: 'Up-up: both spins up' }] },
+    { key: 'start', label: 'Start', initial: 'up-down', options: [{ value: 'up-down', label: 'Up-down (left is up)' }, { value: 'up-up', label: 'Up-up (both are up)' }] },
   ],
   run: (values) => {
     if (!exchanges.includes(values.exchange) || !differences.includes(values.difference) || !['up-down', 'up-up'].includes(values.start)) throw new InputError('Choose from the menus.');

@@ -1,0 +1,98 @@
+---
+description: "How real quantum key distribution works: weak laser pulses, detectors, key rate against distance, and the steps that turn clicks into a key."
+answer: "Real quantum key distribution often sends very weak laser pulses to single-photon detectors. Extra decoy pulses let the two sides bound what a spy could learn from pulses with more than one photon. Loss and false clicks limit the distance. The raw bits are sifted, checked, corrected and shortened over an ordinary line that cannot be faked."
+myth:
+  claim: "Longer fiber only makes quantum key distribution slower."
+  truth: "Past some length the false clicks of the detectors make too large a share of the clicks wrong, and the security formulas promise no key at all. With the numbers of one older experiment, that happens beyond 40 km without decoy pulses and beyond 142 km with them. Better equipment moves that length farther."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qkd.ts';
+
+<Depth level="kid">
+
+Ann and Ben want the same secret list of zeros and ones, so that they can lock messages later. Ann sends Ben very faint flashes of light down a glass fiber. The way each flash is set carries one bit.
+
+A single speck of light, a photon, cannot be copied. A spy who measures many of them causes mistakes that Ann and Ben can count. But the cheap way to make faint flashes is to dim a laser, and then a flash sometimes holds two specks. A spy with good enough tools could quietly keep one.
+
+So Ann makes some flashes brighter and some dimmer, and says which only afterwards. A spy cannot tell them apart while they pass. By comparing how often each kind arrives, Ann and Ben can work out how much of what arrived came from single specks. Only that part goes into the key.
+
+Ben's detector also clicks now and then with no light at all. On a long fiber very few flashes arrive, and the false clicks drown them. Then there is no key.
+
+After the flashes, Ann and Ben talk on an ordinary line. They keep only the useful clicks, count the mistakes, fix them, and then squeeze the list shorter, so that what a spy may know about it is gone. Nobody must be able to pretend to be Ann or Ben on that line. And the spy must not get inside their two boxes.
+
+Where the picture breaks: a photon is not a marble that a spy picks out of a flash by hand, and no single flash shows a spy. The checks work only on counts over very many flashes.
+
+</Depth>
+
+<Depth level="student">
+
+**What it gives and what it needs.** It gives two people a shared secret key, with a small stated chance of failure, inside a stated model. It needs:
+
+- an ordinary line on which messages [cannot be faked](/learn/authentication/);
+- boxes the spy cannot get into, and random choices that she does not know ([Scarani and others, p. 10](https://arxiv.org/pdf/0802.4155v3#page=10));
+- a source and detectors that behave as the security proof assumes;
+- for long chains, [middle stations that must be trusted](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=4).
+
+**From flashes to key.** The chain is described by [Scarani and others, p. 9](https://arxiv.org/pdf/0802.4155v3#page=9).
+
+1. Ann sends pulses, with random bits and bases, as in [BB84](/learn/bb84/).
+2. Ben measures each one in a random basis. Most pulses give no click.
+3. **Sifting:** they keep the clicks where their bases match.
+4. **Estimation:** they compare a sample of bits, and how often each pulse strength arrived.
+5. **[Error correction](/learn/info-reconciliation/):** they make the two lists equal, which leaks some bits.
+6. **[Privacy amplification](/learn/privacy-amplification/):** a random hash shortens the list, to remove what a spy may know.
+
+Every message in steps 3 to 6 goes over the authenticated line.
+
+**Weak laser pulses.** A laser pulse with a random phase holds n photons with the [Poisson chance](https://arxiv.org/pdf/0802.4155v3#page=15) $e^{-\mu}\mu^n/n!$, where μ is the average number. At μ = 0.5, about 9 pulses in 100 hold two or more.
+
+**Detectors.** Two numbers matter most: how often an arriving photon is seen, and how often there is a click with no signal. A real detector can also be steered. In 2010, researchers used bright light to control the detectors of [two commercial systems of that time](https://arxiv.org/pdf/1008.4593v2#page=1), in a way that does not show up as errors. They write that they [told both makers first, that one had added countermeasures](https://arxiv.org/pdf/1008.4593v2#page=4), and that such defenses belong in the security proof.
+
+**Worked example.** Take the numbers of one older experiment, as [Ma and others](https://arxiv.org/pdf/quant-ph/0503005v5#page=7) print them: the fiber loses 0.21 dB per km, Bob sees 4.5 of every 100 photons that reach him, and there are 1.7 background clicks per million pulses. Over 100 km the fiber passes 1 photon in 126. With μ = 0.5 a click then comes about 1.8 times in 10,000 pulses, and about 1 click in 100 of those is background. But 9 pulses in 100 held two or more photons, 500 times more than the clicks. A spy with good enough tools and a line that loses nothing could make every click come from such a pulse, and know every bit. So without decoys there is no key here. With decoys, Ann and Ben can bound how many clicks came from single photons, and a small key remains.
+
+**One limit.** A security proof is about a model. It does not certify a box.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** Each pulse holds n photons with chance $p_n = e^{-\mu}\mu^n/n!$. Each photon gives a click with chance $\eta = \eta_B\,10^{-\alpha L/10}$ (Bob's efficiency, loss α per km, length L). A background click comes with chance $Y_0$, on its own. Then an n-photon pulse clicks with chance $Y_n = 1-(1-Y_0)(1-\eta)^n$. Since $\sum_n p_n(1-\eta)^n = e^{-\eta\mu}$, the chance of a click and the share of wrong bits are
+
+$$
+Q = 1-(1-Y_0)\,e^{-\eta\mu}, \qquad E\,Q = \tfrac12 Y_0 + e_d\,(1-e^{-\eta\mu}),
+$$
+
+where $e_d$ is the chance that a signal hits the wrong detector. [Ma and others, eqs. 7 to 11](https://arxiv.org/pdf/quant-ph/0503005v5#page=5), use this model and print a small-$Y_0$ form of Q.
+
+**Rates.** Both are published security results for runs of unlimited length, random-phase pulses and devices that otherwise match the model. They are used here, not proved. H is the binary entropy, f the extra cost of real error correction (1.22 here), and ½ the share of clicks with matching bases.
+
+- With decoys ([Lo, Ma and Chen, eq. 11](https://arxiv.org/pdf/quant-ph/0411004v4#page=3)): $R \ge \tfrac12\{-f\,Q\,H(E) + Q_1[1-H(e_1)]\}$, with $Q_1 = Y_1\,\mu e^{-\mu}$ and $e_1$ the error rate of single photons.
+- Without decoys ([Gottesman, Lo, Lütkenhaus and Preskill, eq. 50](https://arxiv.org/pdf/quant-ph/0212066v3#page=17)): every pulse with two or more photons is counted against you. With $\Delta = [1-(1+\mu)e^{-\mu}]/Q$: $R \ge \tfrac12 Q\{-f\,H(E) + (1-\Delta)[1-H(E/(1-\Delta))]\}$, and nothing once $\Delta \ge 1$.
+
+**Why decoys work.** Pulses of different strength are made to look the same in every other way. A spy then sees only the photon number, not the strength Ann chose. So $Y_n$ and $e_n$ are the same for every strength, and each strength gives one equation $Q_\mu = \sum_n p_n(\mu)\,Y_n$. Enough strengths pin down $Y_1$ and $e_1$. The lab takes them as exact. Real runs use a few strengths and bounds from finite counts.
+
+**Why no decoys means the square of the loss.** A key needs Δ < 1, so the chance of two or more photons must be below Q. For μ ≤ 1 that chance is at least $\mu^2/2-\mu^3/3 \ge \mu^2/6$: its derivative is $\mu e^{-\mu} \ge \mu(1-\mu)$. And $Q \le Y_0 + \eta\mu$. So $\mu^2 - 6\eta\mu - 6Y_0 < 0$, which gives $\mu < 3\eta + \sqrt{9\eta^2+6Y_0}$. While $Y_0$ is much smaller than $\eta^2$, μ is at most about 6η, and the key, at most Q/2, is at most about $3\eta^2$. With decoys μ can stay near a fixed value, and the key falls like η.
+
+**Longer fibers.** A direct link is under the [repeaterless bound](/learn/repeaterless-bound/). Twin-field protocols put a station in the middle that nobody has to trust, and [their key falls like √η](https://arxiv.org/pdf/1811.06826v1#page=1).
+
+</Depth>
+
+**What has been run.** Numbers as each preprint gives them.
+
+- July 2018, [Boaron and others](https://arxiv.org/pdf/1807.03222v1#page=3): three states with one decoy, a relative of BB84. 421 km of fiber, 71.9 dB, 0.25 key bits per second. Runs of limited length; the proof covers collective attacks, where the spy treats every pulse the same way.
+- March 2023, [Liu and others](https://arxiv.org/pdf/2303.15795v1#page=9): twin-field. 1002 km, 156.5 dB, 0.0034 bits per second, with the formula for unlimited runs.
+- Same paper: [952 km](https://arxiv.org/pdf/2303.15795v1#page=10), [148.7 dB over its two halves](https://arxiv.org/pdf/2303.15795v1#page=29), 0.0031 bits per second. Runs of limited length, against any attack.
+- July 2023, [Li and others](https://arxiv.org/pdf/2307.02364v1#page=9): BB84 with one decoy. 10 km, 2.2 dB, 115.8 million bits per second. Runs of limited length, against any attack.
+
+**What some agencies say.**
+
+- The UK National Cyber Security Centre, [5 August 2025](https://www.ncsc.gov.uk/paper/quantum-networking-technologies): "The NCSC will not support the use of QKD for government or military applications." It names post-quantum cryptography as the main answer to quantum computers, and says other sectors should not rely on QKD alone. It also says that QKD with keys shared in advance for authentication can work in some controlled settings.
+- The cyber security agencies of France, Germany, the Netherlands and Sweden, in a [joint paper](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1) dated [26 January 2024](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html): for now it can be used in practice only in some niche cases, and it is not yet mature enough in security. The first priority should be post-quantum cryptography, keys shared in advance, or both. They say research should go on.
+
+<Lab title="Key rate against distance" intro="Pick a source and a fiber length. See how often a click comes, how many are wrong and how much key these formulas promise per pulse." model="Math calculation" notShown="Runs of limited length, side channels, the pulse rate, any product, and estimating from real decoy counts: the lab takes that estimate as exact.">
+<Guess {...guess} />
+<CalcLab id="qkd" lab={mathLab} />
+</Lab>

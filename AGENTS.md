@@ -82,7 +82,7 @@ Review: <who>, FAIL, <full SHA>
 - Small, surgical, meaningful commits: one lesson or one fix each. A ticket can have several; each references its issue number, with `Refs #N` on branch commits.
 - Never overwrite another agent's work. Never force push.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
-- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket, or several light issues, may share one candidate SHA and one closing merge. Each issue still gets its own Lock (with several writers) and Unlock, its own `issue-N-` branch at that SHA, and its own PASS on that SHA. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
+- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket, or several light issues, may share one candidate SHA and one closing merge. So may any tickets that change no file in common and do not depend on each other (owner decision, 2026-12-23). Each issue still gets its own Lock (with several writers) and Unlock, its own `issue-N-` branch at that SHA, and its own PASS on that SHA. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
 
 ## Light work (owner decision, 2026-12-13)
 

@@ -28,8 +28,8 @@ test('Given 23 mW per qubit, then a million qubits make 23 kW', () => {
 
 test('Given no qubits, a part of a qubit or an empty group, then the input is refused', () => {
   for (const [N, M] of [[0, 7], [-1, 7], [1.5, 7], [50, 0], [NaN, 7], [Infinity, 7]]) assert.throws(() => lines(N, M), InputError);
-  for (const bad of [{ qubits: '51' }, { group: '6' }, { flux: 'constructor' }]) {
-    assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), InputError);
+  for (const [key, value] of [['qubits', '51'], ['group', '6'], ['flux', 'constructor']]) {
+    assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [key]: value }), InputError);
   }
 });
 

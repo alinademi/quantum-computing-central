@@ -58,6 +58,6 @@ test('the lab: every setting, and bad input', () => {
 
 test('Given the page, then three headings, the assumption and the error rate stand in it', () => {
   const page = readFileSync(new URL('../../content/stops/optimization-logistics.mdx', import.meta.url), 'utf8');
-  for (const text of ['**Proven.**', '**Heuristic.**', '**Estimated.**', 'specially built instances', 'inverting RSA', 'up to 40 qubits', 'physical error rate of 0.1%', 'not a logistics problem']) assert.ok(page.includes(text), text);
+  for (const text of ['**Proven.**', '**Heuristic.**', '**Estimated.**', 'specially built instances', 'inverting RSA', 'up to 40 qubits', 'physical error rate is 0.1%', 'favor the quantum side', 'exactly quadratically fewer steps', 'not the final word', 'A portfolio study (2023)', 'not a logistics problem']) assert.ok(page.includes(text), text);
   assert.doesNotMatch(page, /revolution|1\.24|optimis|favour/i);
 });

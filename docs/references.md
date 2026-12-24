@@ -1446,6 +1446,15 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
+| duan-2001-dlcz | Duan et al. | 2001 | Long-distance quantum communication with atomic ensembles and linear optics | Nature | Paper | Research | 10.1038/35106500 | arXiv:quant-ph/0105105 | https://arxiv.org/abs/quant-ph/0105105v1 | journal text not read |
+| sangouard-2011-ensembles | Sangouard et al. | 2011 | Quantum repeaters based on atomic ensembles and linear optics | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.83.33 | arXiv:0906.2699 | https://arxiv.org/abs/0906.2699v2 | journal text not read |
+| muralidharan-2016-architectures | Muralidharan et al. | 2016 | Optimal architectures for long distance quantum communication | Scientific Reports | Paper | Research | 10.1038/srep20463 | arXiv:1509.08435 | https://arxiv.org/abs/1509.08435v1 | journal text not read |
+| azuma-2015-all-photonic | Azuma, Tamaki and Lo | 2015 | All-photonic quantum repeaters | Nature Communications | Paper | Research | 10.1038/ncomms7787 | arXiv:1309.7207 | https://arxiv.org/abs/1309.7207v1 | journal text not read |
+| bhaskar-2020-memory | Bhaskar et al. | 2020 | Experimental demonstration of memory-enhanced quantum communication | Nature | Paper | Research | 10.1038/s41586-020-2103-5 | arXiv:1909.01323 | https://arxiv.org/abs/1909.01323v1 | journal text not read |
+| krutyanskiy-2023-node | Krutyanskiy et al. | 2023 | Telecom-wavelength quantum repeater node based on a trapped-ion processor | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.213601 | arXiv:2210.05418 | https://arxiv.org/abs/2210.05418v2 | journal text not read |
+| luo-2026-420km | Luo et al. | 2026 | Entangling quantum memories through a 420 km long fiber | Physical Review Letters | Paper | Research | 10.1103/ccd6-rf1s | arXiv:2504.05660 | https://arxiv.org/abs/2504.05660v1 | arXiv title: "Entangling quantum memories over 420 km in fiber"; journal text not read |
+| liu-2026-ion-memory | Liu et al. | 2026 | Long-lived remote ion–ion entanglement for scalable quantum repeaters | Nature | Paper | Research | 10.1038/s41586-026-10177-4 | arXiv:2602.08472 | https://arxiv.org/abs/2602.08472v1 | arXiv title: "A building block of quantum repeaters for scalable quantum networks"; journal text not read |
+| ghafari-2026-distillation | Ghafari et al. | 2026 | Entanglement distillation rates exceeding the direct transmission bound | Science Advances | Paper | Research | 10.1126/sciadv.aeh0530 | arXiv:2503.21133 | https://arxiv.org/abs/2503.21133v1 | journal text not read |
 
 ## Learn more
 
@@ -2427,9 +2436,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | frequency-conversion | lauk-2020-transduction | Full paper: perspectives on quantum transduction | https://arxiv.org/abs/1910.04821v1 |
 | frequency-conversion | krutyanskiy-2019-50km | Full paper: an ion's photon converted and sent over 50 km | https://arxiv.org/abs/1901.06317v1 |
 | frequency-conversion | brubaker-2022-transducer | Full paper: a microwave to optical transducer and how to judge it | https://arxiv.org/abs/2112.13429v1 |
-| repeaters | azuma-2023-repeaters | Section III.B, Generations of quantum repeaters | https://arxiv.org/abs/2212.10820v2 |
-| repeaters | pirandola-2020-advances | Section XII.D, Practical designs for quantum repeaters | https://arxiv.org/abs/1906.01645v1 |
-| repeaters | briegel-1998-repeaters | Full paper: quantum repeaters | https://arxiv.org/abs/quant-ph/9803056v1 |
+| repeaters | azuma-2023-repeaters | The three generations of quantum repeaters | https://arxiv.org/pdf/2212.10820v2#page=17 |
+| repeaters | sangouard-2011-ensembles | How long two links take | https://arxiv.org/pdf/0906.2699v2#page=45 |
+| repeaters | bhaskar-2020-memory | A memory beats its own memoryless limit | https://arxiv.org/pdf/1909.01323v1#page=3 |
 | quantum-internet | wang-2024-rfc9583 | Section 5, General Requirements (six stages of the Quantum Internet) | https://www.rfc-editor.org/rfc/rfc9583.html#section-5 |
 | quantum-internet | kimble-2008-internet | Full paper: the quantum internet | https://arxiv.org/abs/0806.4195v1 |
 | quantum-internet | azuma-2023-repeaters | Section VI.A.2, Stages of the quantum internet | https://arxiv.org/abs/2212.10820v2 |

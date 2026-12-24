@@ -1,0 +1,71 @@
+---
+description: "How a quantum repeater fights fiber loss without amplifying: short links, swapping, memories and distillation, and what experiments have shown."
+answer: "A quantum repeater builds entanglement over short pieces of a long line, holds a finished piece in a memory, and joins pieces by entanglement swapping. It does not amplify or copy the signal. Parts have been shown in experiments. In what we read, up to December 2026, no chain of joined links delivers usable pairs better than sending directly."
+myth:
+  claim: "A quantum repeater boosts a weak signal, like an amplifier in a phone line."
+  truth: "It does not. An unknown quantum state cannot be boosted every time without adding noise. A repeater makes short entangled links and joins them, and the state is then teleported over the joined link."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/repeaters.ts';
+
+<Depth level="kid">
+
+Ann wants to share a special quantum link with Ben, who is very far away. She could send tiny flashes of light down one long glass fiber. But almost all of them get lost on the way, and a quantum flash cannot be copied or made stronger.
+
+So people put a helper station halfway. Ann and the helper make a link over the first half. The helper and Ben make a link over the second half. Each half is much easier than the whole way.
+
+The halves rarely succeed at the same moment. So the helper **remembers** the first finished half while it keeps trying the other. When both are ready, the helper joins them into one link from Ann to Ben. A station that does this is called a **quantum repeater**.
+
+Where the picture breaks: the helper does not catch a weak signal and shout it louder, as a phone line amplifier does. It only joins links. And its memory forgets after a while.
+
+</Depth>
+
+<Depth level="student">
+
+**The problem.** In a fiber, the share of light that arrives shrinks by the same factor for every extra kilometer. It cannot be [amplified](/learn/fiber-loss/) like an ordinary signal.
+
+**The idea.** Cut the line into pieces. Entangle the two ends of each piece, with a signal that says when it worked. Store each finished pair in a [quantum memory](/learn/quantum-memories/). Then join neighbors by [entanglement swapping](/learn/entanglement-swapping/). Each join adds noise, so good pairs may have to be made from several noisy ones by [distillation](/learn/entanglement-distillation/).
+
+**Why memory matters.** Say each of two pieces works 1 try in 10. Without memory both must work in the same round: 1 round in 100. With a perfect memory you wait for one and then for the other: about 15 rounds on average.
+
+**Why that helps with distance.** Each piece is half as long, so its share of light is the square root of the whole. With memory, the waiting grows with one piece, not with both at once.
+
+**Limit.** Real memories lose what they hold, swaps can fail, and every station adds errors. Being better than plain fiber on paper is much easier than in the laboratory.
+
+</Depth>
+
+<Depth level="engineer">
+
+**What it must beat.** A lossy fiber passes a share $\eta=10^{-\alpha L/10}$ of the light. With no station in between, at most $-\log_2(1-\eta)$ secret bits, or entangled pairs, per use can be had, the [repeaterless bound](/learn/repeaterless-bound/).
+
+**The recipe.** Entangle neighboring stations, keep the successes, [swap](/learn/entanglement-swapping/) to reach farther, and [distill](/learn/entanglement-distillation/) to remove noise. [Briegel and others](https://arxiv.org/pdf/quant-ph/9803056v1#page=3) showed that doing this in nested levels lets the resources grow only polynomially with distance, for their error model. [Duan, Lukin, Cirac and Zoller](https://arxiv.org/pdf/quant-ph/0105105v1#page=2) proposed a version with clouds of atoms and simple optics.
+
+**Waiting for two links.** Let each link work with chance $p$ in each round. Without memory both must work at once, so the mean wait is $1/p^2$ rounds. With an ideal memory the wait is the later of two independent waits:
+
+$$
+\langle n\rangle=\frac{2}{p}-\frac{1}{p(2-p)}=\frac{3-2p}{p(2-p)}
+$$
+
+It is about $3/(2p)$ for small $p$ ([Sangouard and others](https://arxiv.org/pdf/0906.2699v2#page=45) derive the same). If the swap works with chance $s$ and a failure means starting again, the rate is $s/\langle n\rangle$ pairs per round. For one station in the middle $p$ goes like $\sqrt\eta$, so the rate with memory goes like $\sqrt\eta$ and without memory like $\eta$.
+
+**Three generations** ([Muralidharan and others](https://arxiv.org/pdf/1509.08435v1#page=2); [review by Azuma and others](https://arxiv.org/pdf/2212.10820v2#page=17)). The first uses heralded links and distillation, and needs messages back and forth. The second still uses heralded links but corrects operation errors with [error correction](/learn/error-correction/). The third corrects loss too, sending encoded states one way. Later generations need fewer messages and better hardware. [All-photonic designs](https://arxiv.org/pdf/1309.7207v1#page=1) replace the matter memory with large entangled states of light; this is a proposal.
+
+**Shown so far**, each with the comparison it made. A three-node network has [swapped entanglement](/learn/network-milestones/). Years are of publication; the links open the free copies that were read.
+
+- **2020, one diamond memory.** In a laboratory, loss was emulated and the secret key per use was [4.1 ± 0.5 times the ideal limit of the same protocol without memory, and above the repeaterless bound with 99.2% confidence](https://arxiv.org/pdf/1909.01323v1#page=3).
+- **2023, ions, 50 km of fiber on spools.** The memory raised the success chance [128 times over the same hardware without it](https://arxiv.org/pdf/2210.05418v2#page=3). This was not a win over direct sending, which the authors call [still open](https://arxiv.org/pdf/2210.05418v2#page=28).
+- **2026, more heralds per try than direct sending allows** (preprint 2025). The chance of a herald per try was [above the repeaterless bound past about 230 km](https://arxiv.org/pdf/2504.05660v1#page=5), with both memories in one laboratory, while at 420 km the entanglement after one of the two heralds, [0.016 ± 0.022](https://arxiv.org/pdf/2504.05660v1#page=6), cannot be told from zero. The other gave 0.046 ± 0.022, also very weak. It compares heralds, not usable pairs, and it is not a repeater that delivers pairs over 420 km.
+- **2026, ion memory** (preprint). Over 10 km of fiber, the stored entanglement [lasted 550 ms, longer than the 450 ms it took on average to make it](https://arxiv.org/pdf/2602.08472v1#page=4). A repeater needs this before it can join links.
+- **2026, one distillation step** (preprint 2025). On an optics table with added loss, a heralded step placed midway [succeeded more often than direct sending would](https://arxiv.org/pdf/2503.21133v1#page=5) at about the same quality. It used no memory and joined no links.
+
+In what was read for this lesson, up to December 2026, no chain of several links, joined by swapping, delivers usable pairs better than sending directly.
+
+</Depth>
+
+<Lab title="Two links and one station" intro="Set the fiber from end to end (0.2 dB per km), how good the devices are and how often the swap works. Compare a station with and without memory with plain fiber." model="Math calculation" notShown="Memory decay, errors and distillation, the time for signals to travel, and more than two links. Pairs are counted per try, not per second.">
+  <Guess {...guess} />
+  <CalcLab id="repeaters" lab={mathLab} />
+</Lab>

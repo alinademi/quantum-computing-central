@@ -154,6 +154,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kret-2024-pqxdh | Kret and Schmidt | 2024 | The PQXDH Key Agreement Protocol | Signal | Docs | Graduate | - | - | https://signal.org/docs/specifications/pqxdh/ | Revision 3, updated 23 January 2024 |
 | kurilovich-2025-readout | Kurilovich et al. | 2025 | High-frequency dispersive readout of a superconducting qubit | arXiv | Preprint | Research | - | arXiv:2501.09161 | https://arxiv.org/abs/2501.09161v2 | v2, 12 November 2026 |
 | kawabata-2026-cryoelectronics | Kawabata | 2026 | Integration and Resource Estimation of Cryoelectronics for Superconducting Fault-Tolerant Quantum Computers | arXiv | Preprint | Research | - | arXiv:2601.03922 | https://arxiv.org/abs/2601.03922v2 | v2, 3 May 2026 |
+| lambert-2026-qutip5 | Lambert et al. | 2026 | QuTiP 5: The Quantum Toolbox in Python | Physics Reports | Paper | Graduate | 10.1016/j.physrep.2025.10.001 | arXiv:2412.04705 | https://arxiv.org/pdf/2412.04705v2 | Read arXiv v2 of 1 October 2025; journal text not read |
 | lee-2019-asymmetric | Lee et al. | 2019 | Asymmetric delay attack on an entanglement-based bidirectional clock synchronization protocol | arXiv | Preprint | Research | - | arXiv:1907.09661 | https://arxiv.org/abs/1907.09661v1 | v1 read |
 | levine-2023-dualrail | Levine et al. | 2023 | Demonstrating a long-coherence dual-rail erasure qubit using tunable transmons | arXiv | Preprint | Research | - | arXiv:2307.08737 | https://arxiv.org/pdf/2307.08737v1 | Preprint of July 2023; read 24 December 2026 |
 | lescanne-2019-cat | Lescanne et al. | 2019 | Exponential suppression of bit-flips in a qubit encoded in an oscillator | arXiv | Preprint | Research | - | arXiv:1907.11729 | https://arxiv.org/abs/1907.11729v1 | v1, 26 July 2019; journal version not read |
@@ -229,6 +230,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | putterman-2024-phase | Putterman et al. | 2024 | Preserving phase coherence and linearity in cat qubits with exponential bit-flip suppression | arXiv | Preprint | Research | - | arXiv:2409.17556 | https://arxiv.org/abs/2409.17556v2 | read 24 December 2026 |
 | qir-spec | QIR Alliance | - | Quantum Intermediate Representation specification | Official docs | Docs | Research | - | - | https://github.com/qir-alliance/qir-spec | Read at commit b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c |
 | qiskit-aer-simulator | Qiskit Aer developers | - | AerSimulator (Qiskit Aer 0.18.4 API documentation) | Official docs | Docs | University | - | - | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html | Read 24 December 2026 |
+| qiskit-dynamics-repo | Qiskit community | - | Qiskit Dynamics | GitHub | Docs | University | - | - | https://github.com/qiskit-community/qiskit-dynamics | Archived 31 October 2025; read 24 December 2026 |
 | qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
 | pasqal-roadmap | Pasqal | - | Our quantum roadmap | Pasqal | Vendor release | Intro | - | - | https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf | Vendor claim; undated, read 24 December 2026 |
 | psiquantum-2024-australia | PsiQuantum | 2024 | PsiQuantum to build world's first utility-scale, fault-tolerant quantum computer in Australia | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia | Vendor claim; 29 April 2024; read 24 December 2026 |
@@ -3071,7 +3073,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gpu-sim | qsim-docs | Choosing hardware for your qsim simulation | https://quantumai.google/qsim/choose_hw |
 | gpu-sim | cuquantum-docs | cuStateVec, the state vector library | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html |
 | gpu-sim | haner-2017-45qubit | How one list is split over many nodes | https://arxiv.org/pdf/1704.01127v2#page=5 |
-| open-systems-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |
+| open-systems-sim | lambert-2026-qutip5 | Section 3.2.3: solving the Lindblad equation | https://arxiv.org/pdf/2412.04705v2#page=15 |
+| open-systems-sim | lambert-2026-qutip5 | Section 3.2.7: random jump runs | https://arxiv.org/pdf/2412.04705v2#page=24 |
 | gate-synthesis | giles-2012-exact | Theorem 1, which matrices Clifford+T builds exactly (PDF p. 1) | https://arxiv.org/pdf/1212.0506v3#page=1 |
 | gate-synthesis | ross-2014-synthesis | Section 1, approximating a turn about Z with Clifford+T (PDF p. 1) | https://arxiv.org/pdf/1403.2975v3#page=1 |
 | gate-synthesis | dawson-2005-solovay | Sections 1 to 3, the Solovay-Kitaev algorithm (PDF p. 1) | https://arxiv.org/pdf/quant-ph/0505030v2#page=1 |

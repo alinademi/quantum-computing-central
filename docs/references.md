@@ -1542,6 +1542,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | zhao-2021-field | Zhao et al. | 2021 | Field demonstration of distributed quantum sensing without post-selection | Physical Review X | Paper | Research | 10.1103/PhysRevX.11.031009 | arXiv:2011.02807 | https://arxiv.org/abs/2011.02807v1 | journal text not read |
 | hyllus-2012-fisher | Hyllus et al. | 2012 | Fisher information and multiparticle entanglement | Physical Review A | Paper | Research | 10.1103/PhysRevA.85.022321 | arXiv:1006.4366 | https://arxiv.org/abs/1006.4366v3 | journal text not read |
 | strobel-2014-fisher | Strobel et al. | 2014 | Fisher information and entanglement of non-Gaussian spin states | Science | Paper | Research | 10.1126/science.1250147 | arXiv:1507.03782 | https://arxiv.org/abs/1507.03782v1 | journal text not read |
+| brown-2023-imaging | Brown et al. | 2023 | Interferometric imaging using shared quantum entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.131.210801 | arXiv:2212.07395 | https://arxiv.org/abs/2212.07395v4 | journal text not read |
+| stas-2026-interferometry | Stas et al. | 2026 | Entanglement-assisted non-local optical interferometry in a quantum network | Nature | Paper | Research | 10.1038/s41586-026-10171-w | arXiv:2509.09464 | https://arxiv.org/abs/2509.09464v2 | journal text not read |
+| tenbrummelaar-2005-chara | ten Brummelaar et al. | 2005 | First results from the CHARA array, II: a description of the instrument | The Astrophysical Journal | Paper | Research | 10.1086/430729 | arXiv:astro-ph/0504082 | https://arxiv.org/abs/astro-ph/0504082v1 | journal text not read |
+| tsang-2011-interferometry | Tsang | 2011 | Quantum nonlocality in weak-thermal-light interferometry | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.270402 | arXiv:1108.1829 | https://arxiv.org/abs/1108.1829v2 | journal text not read |
+| wang-2025-interferometer | Wang et al. | 2025 | Memory-assisted nonlocal interferometer towards long-baseline telescopes | arXiv | Paper | Research | - | arXiv:2511.10988 | https://arxiv.org/abs/2511.10988v1 | preprint; no journal version found |
 
 ## Learn more
 
@@ -2543,11 +2548,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | distributed-qc | cirac-1999-distributed | Full paper: distributed quantum computation over noisy channels | https://arxiv.org/abs/quant-ph/9803017v2 |
 | clock-sync | komar-2014-clocks | Full paper: a quantum network of clocks | https://arxiv.org/abs/1310.6045v1 |
 | clock-sync | jozsa-2000-clock | Full paper: quantum clock synchronization | https://arxiv.org/abs/quant-ph/0004105v3 |
-| quantum-telescopes | gottesman-2012-telescopes | Full paper: longer-baseline telescopes using quantum repeaters | https://arxiv.org/abs/1107.2939v2 |
-| quantum-telescopes | khabiboulline-2019-telescopes | Full paper: optical interferometry with quantum networks | https://arxiv.org/abs/1809.01659v3 |
 | distributed-sensing | proctor-2018-networked | When correlations between sensors help | https://arxiv.org/pdf/1702.04271v1#page=1 |
 | distributed-sensing | zhang-2021-distributed | Review: the gain for a combined number | https://arxiv.org/pdf/2010.14744v2#page=4 |
 | distributed-sensing | guo-2019-distributed | Four nodes against separate probes | https://arxiv.org/pdf/1905.09408v2#page=4 |
+| quantum-telescopes | gottesman-2012-telescopes | The proposal: telescopes linked by entanglement | https://arxiv.org/pdf/1107.2939v2#page=1 |
+| quantum-telescopes | khabiboulline-2019-telescopes | The proposal with memories that save pairs | https://arxiv.org/pdf/1809.01659v3#page=1 |
+| quantum-telescopes | stas-2026-interferometry | A laboratory test with two diamond memories | https://arxiv.org/pdf/2509.09464v2#page=1 |
 | quantum-sensing | giovannetti-2004-enhanced | Full paper: quantum-enhanced measurements, beating the standard quantum limit | https://arxiv.org/abs/quant-ph/0412078v1 |
 | quantum-sensing | degen-2017-sensing | Section II, Definitions (quantum sensing and the three types of quantum sensor) | https://arxiv.org/abs/1611.02427v2 |
 | shot-noise-limit | degen-2017-sensing | Section V.A.1, Quantum projection noise | https://arxiv.org/pdf/1611.02427v2#page=15 |

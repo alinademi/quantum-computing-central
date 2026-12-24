@@ -1,0 +1,65 @@
+---
+description: "How shared entanglement could link far-apart telescopes for finer detail, what it would save and what tests have shown. No star has been seen this way."
+answer: "Telescopes far apart can resolve finer detail when the light they catch is compared. Shared entanglement is a proposed way to compare it without carrying the starlight over the long path. In what was read for this lesson, up to December 2026, no star has been observed this way: every test used laboratory light."
+myth:
+  claim: "Entanglement lets linked telescopes gather more light."
+  truth: "They catch no more light than before. The entanglement stands in for carrying the starlight over a long path."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-telescopes.ts';
+
+<Depth level="kid">
+
+Two friends stand far apart and look at the same star. If they could compare exactly how its light arrives at each of them, together they could see detail as fine as one giant telescope as wide as the gap between them.
+
+The usual way is to bring both bits of light to one place. Over a long way, much of the light gets lost.
+
+The new idea: before looking, the two friends share special linked pairs, called **entanglement**. Each mixes the starlight with their half, right where they are. Then they compare notes by ordinary message.
+
+Where the picture breaks: nobody sends a picture of the star by magic, and no extra light is caught. So far this has only been tried with light made in laboratories.
+
+</Depth>
+
+<Depth level="student">
+
+**Why far apart.** Light from a source reaches one telescope slightly after the other. That delay shows as a **phase** difference. The farther apart the telescopes, the faster the phase changes as you move across the sky, so the finer the detail. At a wavelength of 1.55 micrometres, two telescopes 1 km apart work on a scale of about 0.32 milliarcseconds (thousandths of 1/3600 of a degree).
+
+**The problem.** Starlight is faint: often a single **photon** to share between the two places. Carry it a long way and it may be lost: in usual glass fiber, [about 0.2 dB per kilometer](/learn/fiber-loss/). Today's arrays do carry it: the [CHARA array](https://arxiv.org/pdf/astro-ph/0504082v1#page=2), with spacings up to 331 m, sends the light through vacuum tubes.
+
+**The idea.** The two sites share an [entangled](/learn/entanglement-distribution/) photon. Each site mixes it with whatever starlight arrived. In the simplest scheme, half of the tries show the star's phase and half show nothing.
+
+**The cost.** Every moment in which the star photon might arrive needs its own entangled pair. A [memory](/learn/quantum-memories/) code could name the moment instead: for 1,000 moments, 10 binary digits are enough.
+
+**Limit.** All of this needs pairs delivered fast and memories that hold, which is the hard part of quantum repeaters.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The light.** For weak thermal light with mean photon number $\epsilon\ll1$ per time-frequency mode, the two sites hold vacuum with chance about $1-\epsilon$, or one shared photon. Its off-diagonal term carries $g$, the mutual coherence of the two sites ([Tsang, Eq. 4, p. 4](https://arxiv.org/pdf/1108.1829v2#page=4)). For a point source at angle $\theta$ and spacing $b$, its phase is $2\pi b\sin\theta/\lambda$, so one full fringe corresponds to a step of $\lambda/b$ in $\sin\theta$. Interfering both modes with a phase shift $\delta$ gives
+
+$$
+P_\pm=\frac{\epsilon}{2}\big(1\pm\mathrm{Re}\,(g\,e^{-i\delta})\big)
+$$
+
+**Why not measure at each site.** For weak thermal light, and measured by the Fisher information about $g$, any scheme that measures each site separately (with ordinary messages in between) gets at most [order $\epsilon^2$ per mode](https://arxiv.org/pdf/1108.1829v2#page=7); interfering gets order $\epsilon$. This does not hold for laser-like or strong light.
+
+**Shared photon.** [Gottesman, Jennewein and Croke](https://arxiv.org/pdf/1107.2939v2#page=1) proposed in 2012 to replace the long path by entangled photons sent ahead with quantum repeaters. One shared photon per mode gives the same information as direct interference [reduced by a factor of 2](https://arxiv.org/pdf/1108.1829v2#page=5).
+
+**Memories.** [Khabiboulline and others](https://arxiv.org/pdf/1809.01659v3#page=1) proposed storing the arrival time of a photon in a binary code, so the pairs needed grow like the logarithm of the number of time bins. They estimate that about 20 qubits per node and pair rates near 200 kHz could be useful. It is a proposal.
+
+**Tested, all with laboratory light.**
+
+- **2023, a tabletop.** Entangled photons served as the reference for a [simulated thermal source](https://arxiv.org/pdf/2212.07395v4#page=1). No memory.
+- **2026, two diamond memories** (preprint 2025). The stations stood about 6 m apart; [fiber on spools](https://arxiv.org/pdf/2509.09464v2#page=6) stood for a spacing of up to 1.55 km. That is a fiber length, not a distance between places. There the visibility (how strongly the signal swings: 0 not at all, 1 fully) was [0.11 ± 0.04](https://arxiv.org/pdf/2509.09464v2#page=6), and the authors say [improvements are needed](https://arxiv.org/pdf/2509.09464v2#page=6) before there is a practical gain.
+- **2025, two atom-cloud memories** (preprint). The memories stood 2 m apart and each was joined to a third station by [10.1 km of deployed fiber](https://arxiv.org/pdf/2511.10988v1#page=2). With simulated thermal light and a short time window the visibility was [0.51 ± 0.04](https://arxiv.org/pdf/2511.10988v1#page=4). The authors call this a 20 km fiber-link baseline; it is a fiber length, not a distance between places.
+
+</Depth>
+
+<Lab title="Two telescopes, one photon" intro="Choose how far apart the telescopes are and into how many time bins the arrival is cut. These are counts from formulas, not a simulated observation." model="Resource model" notShown="Air turbulence, which the proposals face too, detector noise, memory errors, the brightness of the star, and the delay lines a real array needs.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-telescopes" lab={mathLab} />
+</Lab>

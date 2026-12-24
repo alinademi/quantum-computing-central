@@ -622,6 +622,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
+| petrovich-2025-hollow | Petrovich et al. | 2025 | Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre | Nature Photonics | Paper | Research | 10.1038/s41566-025-01747-5 | arXiv:2503.21467 | - | arXiv title: "First broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre" |
+| ralph-2008-noiseless | Ralph and Lund | 2008 | Nondeterministic noiseless linear amplification of quantum systems | arXiv | Paper | Research | - | arXiv:0809.0326 | - | - |
+| xiang-2010-noiseless | Xiang et al. | 2010 | Heralded noiseless linear amplification and distillation of entanglement | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.35 | arXiv:0907.3638 | - | arXiv title: "Noiseless Linear Amplification and Distillation of Entanglement" |
 | pirandola-2018-teleportation-simulation | Pirandola, Laurenza and Braunstein | 2018 | Teleportation simulation of bosonic Gaussian channels: strong and uniform convergence | The European Physical Journal D | Paper | Research | 10.1140/epjd/e2018-90253-1 | arXiv:1712.01615v5 | https://arxiv.org/abs/1712.01615v5 | Sections III–IV and VI.B: strong/bounded-uniform simulation and adaptive peeling; proof follow-up #486, no learner pick. |
 | pirandola-2020-advances | Pirandola et al. | 2020 | Advances in quantum cryptography | Advances in Optics and Photonics | Review | Graduate | 10.1364/AOP.361502 | arXiv:1906.01645 | - | - |
 | pironio-2010-random | Pironio et al. | 2010 | Random numbers certified by Bell’s theorem | Nature | Paper | Research | 10.1038/nature09008 | arXiv:0911.3427 | - | - |
@@ -2107,6 +2110,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | flying-qubits | azuma-2023-repeaters | Section II.E, Photonic encodings | https://arxiv.org/abs/2212.10820v2 |
 | fiber-loss | gisin-2002-qkd | Section III.B.1, Singlemode fibers | https://arxiv.org/abs/quant-ph/0101098v2 |
 | fiber-loss | gisin-2002-qkd | Section II.F, Optical amplification, quantum nondemolition measurements and optimal quantum cloning | https://arxiv.org/abs/quant-ph/0101098v2 |
+| fiber-loss | xiang-2010-noiseless | Introduction, why no amplifier is noise-free | https://arxiv.org/pdf/0907.3638v1#page=1 |
 | repeaterless-bound | pirandola-2020-advances | Section XI, Limits of point-to-point QKD | https://arxiv.org/abs/1906.01645v1 |
 | repeaterless-bound | pirandola-2017-limits | Full paper: fundamental limits of repeaterless quantum communications | https://arxiv.org/abs/1510.08863v9 |
 | hom | bouchard-2020-hom | Full paper: two-photon interference, the Hong-Ou-Mandel effect | https://arxiv.org/abs/2006.09335v1 |

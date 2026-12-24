@@ -390,7 +390,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | id | Stop | Needs | Deeper | Level | Kind | Scope | Sources |
 |---|---|---|---|---|---|---|---|
 | flying-qubits | Photons as flying qubits | qubit, photonic | - | Beginner | - | Why photons carry qubits between places, and the codes used: polarization, time-bin, frequency. | Gisin and Thew, Nat. Photon. 1, 165 (2007); Kok et al., RMP 79, 135 (2007) |
-| fiber-loss | Loss: why light fades | flying-qubits, no-cloning | - | Beginner | - | Fiber loses photons with every kilometer, and no-cloning forbids a quantum amplifier. | Gisin et al., RMP 74, 145 (2002); Liu et al., PRL 130, 210801 (2023) |
+| fiber-loss | Loss: why light fades | flying-qubits, no-cloning | - | Beginner | - | Fiber loses photons with every kilometer, and an unknown quantum signal cannot be amplified without adding noise or sometimes failing. | Gisin et al., RMP 74, 145 (2002); Liu et al., PRL 130, 210801 (2023) |
 | repeaterless-bound | The repeaterless bound | fiber-loss | - | Intermediate | - | Without repeaters, secret key rate falls with fiber transmission (about 1.44 bits times transmissivity at high loss). | Pirandola et al., Nat. Commun. 8, 15043 (2017); Takeoka, Guha, Wilde, Nat. Commun. 5, 5235 (2014) |
 | hom | Hong-Ou-Mandel effect | interference, flying-qubits | - | Intermediate | - | Two identical photons on a beam splitter always leave together; the test for identical photons. | Hong, Ou, Mandel, PRL 59, 2044 (1987) |
 | bell-measurement | Bell measurement with photons | hom, bell-states | - | Intermediate | - | Linear optics can only tell apart 2 of the 4 Bell states, so success is at most 50%. | Calsamiglia and Lutkenhaus, Appl. Phys. B 72, 67 (2001) |

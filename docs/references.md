@@ -18,6 +18,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| ibm-estimator-io | IBM Quantum | - | Estimator inputs and outputs | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-input-output | Read 2026-12-24 |
+| ibm-execution-modes | IBM Quantum | - | Introduction to execution modes | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/execution-modes | Read 2026-12-24 |
+| ibm-sampler-io | IBM Quantum | - | Sampler inputs and outputs | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/sampler-input-output | Read 2026-12-24 |
 | schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Theorem and proof read in Watrous TQI §5.3.2 and Wilde §18.2 |
 | brandao-2013-thermal | Brandão et al. | 2013 | Resource Theory of Quantum States Out of Thermal Equilibrium | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.250404 | arXiv:1111.3882 | https://arxiv.org/abs/1111.3882 | arXiv title: "The Resource Theory of Quantum States Out of Thermal Equilibrium" |
 | landauer-1961-heat | Landauer | 1961 | Irreversibility and Heat Generation in the Computing Process | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.53.0183 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Landauer's principle is read in Goold et al. 2016 Example 3 (arXiv:1505.07835) |

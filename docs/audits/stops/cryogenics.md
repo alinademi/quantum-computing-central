@@ -1,6 +1,6 @@
 # cryogenics: lesson build (#193)
 
-[Issue #193](https://github.com/alinademi/quantum-algos/issues/193). Writer evidence for a new lesson. Audited 2026-12-24 at commit 779f79099eaf80a10ec3272d17a39c8af586891b. Line numbers refer to `src/content/stops/cryogenics.mdx` at that commit. Model `src/lib/sims/cryogenics.ts`, tests `cryogenics.test.ts`.
+[Issue #193](https://github.com/alinademi/quantum-algos/issues/193). Writer evidence for a new lesson. Audited 2026-12-24 at commit f9eaca6b3c24f0cc06e22801019d487f3aa68b49. Line numbers refer to `src/content/stops/cryogenics.mdx` at that commit. Model `src/lib/sims/cryogenics.ts`, tests `cryogenics.test.ts`.
 
 **Scope:** how a dilution refrigerator reaches about 10 mK, why it needs helium-3, and the heat budget of wires. **Needs:** superconducting (built). Control electronics and helium-3 supply are planned lessons and are left to them.
 
@@ -14,7 +14,7 @@
 | cr-04 | Aluminium is used in these chips and superconducts below about 1.2 K (28) | Source fact | SOURCE-VERIFIED | Kjaergaard p.3; Wan p.11 (bulk, about 1.21 K) | Wan is a preprint |
 | cr-05 | The chip sits near 10 mK, for quiet more than for superconducting (28) | Source fact and inference | PROVEN | Kjaergaard p.4; cr-03 and cr-04 | none |
 | cr-06 | Two layers; about 6.5% helium-3 stays near absolute zero; the still (30) | Source fact | SOURCE-VERIFIED | D'Andrea p.95 | none |
-| cr-07 | Cooling power of one fridge at five temperatures (32-38) | Measurement | SOURCE-VERIFIED | Krinner p.5, Table 1 | One fridge, said |
+| cr-07 | Cooling power of one fridge at five temperatures (32-38) | Specification | SOURCE-VERIFIED | Krinner p.5, Table 1 | One fridge, said. The caption says specifications; Fig. 10 (p.25) calls them measured |
 | cr-08 | A few tens of µW at 10 to 20 mK, about 1 mW near 100 mK (40) | Source fact | SOURCE-VERIFIED | Kawabata p.2 | Preprint, marked |
 | cr-09 | Cables conduct heat; signal power turns into heat (42) | Source fact | SOURCE-VERIFIED | Krinner p.3-4 | none |
 | cr-10 | Heat taken up is flow times enthalpy difference (48) | Theorem | SOURCE-VERIFIED | Melhuish p.1, Eq. 1 | none |

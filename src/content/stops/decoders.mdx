@@ -1,0 +1,90 @@
+---
+description: "How check results become a fix: matching, union-find, belief propagation with OSD, and neural decoders, tried on one 9-qubit patch."
+answer: "A decoder is the classical program that turns the results of a code's checks into a correction. Matching, union-find, belief propagation with ordered statistics, and neural networks are ways to do it. None of them sees the error itself."
+myth:
+  claim: "The decoder finds out which error happened."
+  truth: "It does not. It sees which checks lit up, and many errors light the same ones. It picks an explanation, and sometimes the pick is wrong."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/decoders.ts';
+
+<Depth level="kid">
+
+Imagine tiles in a dark room. You cannot see them, only some alarm lamps. When tiles get bumped, lamps light up. A helper must say which tiles to push back.
+
+Many different bumps light the same lamps, so the helper picks the most believable story. There are several kinds of helper:
+
+- one **joins the lit lamps in pairs** by the shortest ways,
+- one **grows a puddle** around each lamp until the puddles make sense,
+- one lets lamps and tiles **pass notes** about which tile looks guilty,
+- one has **learned from many examples**.
+
+Where the picture breaks: the helper is only a computer program, and it can never peek to check its story.
+
+</Depth>
+
+<Depth level="student">
+
+**The job.** A code's checks give a pattern of results, the syndrome. The **decoder** takes the pattern and returns a correction. With faulty checks it works on [changes over many rounds](/learn/repeated-rounds/).
+
+**The patch.** Nine qubits in a 3×3 square, numbered row by row, a small [surface code](/learn/surface-code/). Here only bit flips happen and the checks are perfect.
+
+- Check A watches qubits 1, 2, 4, 5.
+- Check B watches qubits 5, 6, 8, 9.
+- Check C watches qubits 3, 6.
+- Check D watches qubits 4, 7.
+
+A check lights when an odd number of its qubits flipped.
+
+**Worked example.** Only C lights. A flip of qubit 3 explains that. So do two flips, such as 6 and 8. If each qubit flips 1 time in 100, one flip is far likelier than a given pair, so the decoder flips qubit 3. If really 6 and 8 had flipped, that "fix" flips the stored qubit.
+
+**Four methods.**
+
+- **Matching** (MWPM, minimum-weight perfect matching) joins lit checks, to each other or to the edge, as cheaply as possible.
+- **Union-find** grows a cluster around each lit check until every cluster can be explained.
+- **Belief propagation with OSD** passes odds back and forth between checks and qubits. If that fails, a second stage (ordered statistics decoding) builds an explanation from the most suspect qubits.
+- **Neural decoders** are networks trained on examples.
+
+**Limit.** No decoder is always right. On this patch, at 1 flip in 100, even the best possible one fails about 17 times in 10,000.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The problem.** Given a syndrome, choose a correction with that syndrome. It succeeds if correction and error together change nothing stored. Explanations fall into two **classes** that act differently on the stored qubit. Here: whether they flip the top row (1, 2, 3) an odd number of times.
+
+**The best decoder picks the likeliest class**: it adds up the chances of all errors in each class. **Matching finds the likeliest error, not always the likeliest class.** For independent flips the chance of an error is proportional to the product of $p_q/(1-p_q)$ over its qubits, so the likeliest error has the least total weight $\ln\frac{1-p_q}{p_q}$. When no qubit is in more than two checks, as here, minimum-weight matching finds it.
+
+A worked case. Every qubit flips with 10%, but qubit 7 only with 1.5%, and only check D lights.
+
+- The likeliest single error is a flip of qubit 7: 0.65%.
+- Flips of qubits 1 and 4, or of 2 and 4, fit too: 0.52% each, in the other class.
+- Adding every error that fits: 0.78% for the class of qubit 7, 1.07% for the other.
+
+Matching flips qubit 7. The best decoder picks the other class. With equal chances of 1, 5 or 10% on this patch, matching does as well as the best.
+
+**Union-find** ([Delfosse and Nickerson](https://arxiv.org/pdf/1709.06218v3#page=3), 2017). All clusters with an odd number of lit checks grow by half a link at once and merge when they meet. A cluster that is even, or reaches the edge, stops. Then a correction is peeled off inside the clusters. On this patch it gives up some accuracy: when A, B and D light, the version here flips qubits 1, 4 and 5, although two flips (5 and 7) fit, and the two answers are in different classes.
+
+**Belief propagation.** Qubits 1 and 2 sit in check A and nowhere else. With all messages updated together, their odds are always equal, so it flips both, which leaves A dark, or neither. So this simple version (all messages updated together, 30 rounds) cannot explain **4** of the 9 single flips: 1, 2, 8 and 9.
+
+**OSD, order 0** ([Roffe and others](https://arxiv.org/pdf/2005.07016v2#page=7), 2020). Order the qubits from most to least suspect. Keep the first ones whose check patterns are independent, and solve for those alone. With it, on this patch and at all three settings of the lab, the result is as good as matching.
+
+**Neural.** [AlphaQubit](https://arxiv.org/pdf/2310.05900v1#page=7) (2023) is a transformer network. On data from Google's Sycamore chip, twenty such networks voting together had a logical error per round of 2.901% at distance 3 and 2.748% at distance 5. The most accurate decoder reported for that data before, a tensor-network one, had 3.028% and 2.915%. Plain matching had 4.015% and 4.356%.
+
+**Reported figures.** Each belongs to its own set-up; do not rank them against each other.
+
+- **Matching, speed:** [sparse blossom](https://arxiv.org/pdf/2303.15933v2#page=1) (preprint of 2023, revised 2025) took under 1 µs per round at distance 17, simulated circuit noise of 0.1%, on one core of an Apple M1 Max.
+- **Union-find:** its time grows [almost in step with the number of qubits](https://arxiv.org/pdf/1709.06218v3#page=1). Simulated threshold on the toric code: 9.9% with perfect checks, 2.6% with faulty ones (2017).
+- **Belief propagation with OSD:** in simulations of the toric code with perfect checks (2020), [belief propagation alone showed no threshold](https://arxiv.org/pdf/2005.07016v2#page=8). With OSD the threshold was [9.2% at order 0 and 9.9% with a wider search](https://arxiv.org/pdf/2005.07016v2#page=9).
+
+In Google's 2024 experiment, a matching-based decoder kept up [while the chip ran](https://arxiv.org/pdf/2408.13687v1#page=1), at distance 5, with an average delay of 63 µs and a cycle of 1.1 µs.
+
+</Depth>
+
+<Lab title="Try four decoders" intro="Nine qubits, four checks, bit flips only. The chances are summed over all 512 possible errors. A fix that leaves a check lit counts as a failure." model="Math calculation" notShown="Neural decoders, faulty checks, phase flips, larger codes, speed, and other versions of each method.">
+  <Guess {...guess} />
+  <CalcLab id="decoders" lab={mathLab} />
+</Lab>

@@ -561,7 +561,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | degen-2017-sensing | Degen, Reinhard and Cappellaro | 2017 | Quantum sensing | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.89.035002 | arXiv:1611.02427 | - | - |
 | kotler-2011-lockin | Kotler et al. | 2011 | Single-ion quantum lock-in amplifier | Nature | Paper | Research | 10.1038/nature10010 | arXiv:1101.4885 | https://arxiv.org/abs/1101.4885v1 | v1; one trapped strontium ion |
 | huelga-1997-frequency | Huelga et al. | 1997 | Improvement of Frequency Standards with Quantum Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.79.3865 | arXiv:quant-ph/9707014 | - | arXiv title: "On the Improvement of Frequency Stardards with Quantum Entanglement" |
-| delfosse-2021-unionfind | Delfosse and Nickerson | 2021 | Almost-linear time decoding algorithm for topological codes | Quantum | Paper | Research | 10.22331/q-2021-12-02-595 | - | - | - |
+| delfosse-2021-unionfind | Delfosse and Nickerson | 2021 | Almost-linear time decoding algorithm for topological codes | Quantum | Paper | Research | 10.22331/q-2021-12-02-595 | arXiv:1709.06218 | https://arxiv.org/abs/1709.06218v3 | read as arXiv v3; journal text not compared |
 | demkowicz-2012-elusive | Demkowicz-Dobrzański, Kołodyński and Guţă | 2012 | The elusive Heisenberg limit in quantum-enhanced metrology | Nature Communications | Paper | Research | 10.1038/ncomms2067 | arXiv:1201.3940 | - | - |
 | bollinger-1996-optimal | Bollinger et al. | 1996 | Optimal frequency measurements with maximally correlated states | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.R4649 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104859 | Public repository copy |
 | boixo-2007-limits | Boixo et al. | 2007 | Generalized limits for single-parameter quantum estimation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.090401 | arXiv:quant-ph/0609179 | - | - |
@@ -676,7 +676,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | heshami-2016-memories | Heshami et al. | 2016 | Quantum memories: emerging applications and recent advances | Journal of Modern Optics | Review | Graduate | 10.1080/09500340.2016.1148212 | arXiv:1511.04018 | - | - |
 | higgott-2019-excited | Higgott, Wang and Brierley | 2019 | Variational Quantum Computation of Excited States | Quantum | Paper | Research | 10.22331/q-2019-07-01-156 | arXiv:1805.08138 | https://quantum-journal.org/papers/q-2019-07-01-156/ | - |
 | higgott-2022-pymatching | Higgott | 2022 | PyMatching: A Python Package for Decoding Quantum Codes with Minimum-Weight Perfect Matching | ACM Transactions on Quantum Computing | Paper | Research | 10.1145/3505637 | arXiv:2105.13082 | - | - |
-| higgott-2023-blossom | Higgott and Gidney | 2023 | Sparse Blossom: correcting a million errors per core second with minimum-weight matching | arXiv | Paper | Research | - | arXiv:2303.15933 | - | - |
+| higgott-2023-blossom | Higgott and Gidney | 2025 | Sparse Blossom: correcting a million errors per core second with minimum-weight matching | Quantum | Paper | Research | 10.22331/q-2025-01-20-1600 | arXiv:2303.15933 | https://arxiv.org/abs/2303.15933v2 | preprint of 2023, read as arXiv v2; journal text not compared |
 | hilgevoord-2016-uncertainty | Hilgevoord and Uffink | 2016 | The Uncertainty Principle | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qt-uncertainty/ | - |
 | hillery-1999-sharing | Hillery, Bužek and Berthiaume | 1999 | Quantum secret sharing | Physical Review A | Paper | Research | 10.1103/PhysRevA.59.1829 | arXiv:quant-ph/9806063 | - | - |
 | hoefler-2023-disentangling | Hoefler, Häner and Troyer | 2023 | Disentangling Hype from Practicality: On Realistically Achieving Quantum Advantage | Communications of the ACM | Paper | University | 10.1145/3571725 | arXiv:2307.00523 | https://arxiv.org/abs/2307.00523 | - |
@@ -1587,6 +1587,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | sun-2025-floquet-bacon-shor | Sun et al. | 2025 | Logical Operations with a Dynamical Qubit in Floquet-Bacon-Shor Code | Physical Review Letters | Paper | Research | 10.1103/425n-6k9s | arXiv:2503.03867 | https://arxiv.org/abs/2503.03867v4 | read as arXiv v4; journal text not compared |
 | wootton-2022-floquet | Wootton | 2022 | Measurements of Floquet code plaquette stabilizers | arXiv | Paper | Research | - | arXiv:2210.13154 | https://arxiv.org/abs/2210.13154v1 | preprint |
 | mclauchlan-2026-compass | McLauchlan et al. | 2026 | Error-Corrected Memory and Logic on a Heavy-Hex Superconducting-Qubit Processor | arXiv | Paper | Research | - | arXiv:2610.11658 | https://arxiv.org/abs/2610.11658v1 | preprint |
+| roffe-2020-bposd | Roffe et al. | 2020 | Decoding across the quantum low-density parity-check code landscape | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.2.043423 | arXiv:2005.07016 | https://arxiv.org/abs/2005.07016v2 | read as arXiv v2; journal text not compared |
+| bausch-2024-alphaqubit | Bausch et al. | 2024 | Learning high-accuracy error decoding for quantum processors | Nature | Paper | Research | 10.1038/s41586-024-08148-8 | arXiv:2310.05900 | https://arxiv.org/abs/2310.05900v1 | read as arXiv v1 (2023), titled Learning to Decode the Surface Code; journal text not compared |
 
 ## Learn more
 
@@ -2813,9 +2815,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | toric-code | alicki-2009-thermalization | Why heat defeats it, abstract | https://arxiv.org/pdf/0810.4584v1#page=1 |
 | repeated-rounds | dennis-2002-memory | Section III.C, Fault-tolerant recovery | https://arxiv.org/abs/quant-ph/0110143 |
 | repeated-rounds | fowler-2012-surface | Section V, Single qubit errors | https://arxiv.org/pdf/1208.0928v2#page=7 |
-| decoders | ibm-course-toolsadvantage | Error correction II: 5.2 Decoder families | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#52-decoder-families-across-code-families |
-| decoders | higgott-2023-blossom | Full paper: fast matching (MWPM) | https://arxiv.org/abs/2303.15933 |
-| decoders | delfosse-2021-unionfind | Full paper: union-find decoder | https://quantum-journal.org/papers/q-2021-12-02-595/pdf/ |
+| decoders | higgott-2023-blossom | Fast matching, and what matching does | https://arxiv.org/pdf/2303.15933v2#page=1 |
+| decoders | delfosse-2021-unionfind | The union-find algorithm | https://arxiv.org/pdf/1709.06218v3#page=3 |
+| decoders | roffe-2020-bposd | The steps of ordered statistics decoding | https://arxiv.org/pdf/2005.07016v2#page=7 |
 | real-time-decoding | google-2024-threshold | Section V, Real-time decoding | https://arxiv.org/abs/2408.13687 |
 | real-time-decoding | ibm-course-toolsadvantage | Error correction II: 5.1 The decoder as the classical half of QEC | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#51-the-decoder-as-the-classical-half-of-qec |
 | threshold | watrous-2025-understanding | Threshold theorem | https://arxiv.org/pdf/2507.11536v1#page=486 |

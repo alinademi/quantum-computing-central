@@ -523,6 +523,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nation-2021-readout | Nation et al. | 2021 | Scalable Mitigation of Measurement Errors on Quantum Computers | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.040326 | arXiv:2108.12518 | - | - |
 | nayak-1999-rac | Nayak | 1999 | Optimal lower bounds for quantum automata and random access codes | 40th Annual Symposium on Foundations of Computer Science (Cat. No.99CB37039) | Paper | Research | 10.1109/SFFCS.1999.814608 | arXiv:quant-ph/9904093 | - | - |
 | nayak-2008-anyons | Nayak et al. | 2008 | Non-Abelian anyons and topological quantum computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.80.1083 | arXiv:0707.1889 | - | - |
+| nakamura-2020-braiding | Nakamura et al. | 2020 | Direct observation of anyonic braiding statistics | Nature Physics | Paper | Research | 10.1038/s41567-020-1019-1 | arXiv:2006.14115 | - | - |
+| bartolomei-2020-collisions | Bartolomei et al. | 2020 | Fractional statistics in anyon collisions | Science | Paper | Research | 10.1126/science.aaz5601 | arXiv:2006.13157 | - | - |
+| andersen-2023-braiding | Google Quantum AI and Collaborators | 2023 | Non-Abelian braiding of graph vertices in a superconducting processor | Nature | Paper | Research | 10.1038/s41586-023-05954-4 | arXiv:2210.10255 | - | - |
+| iqbal-2024-nonabelian | Iqbal et al. | 2024 | Non-Abelian topological order and anyons on a trapped-ion processor | Nature | Paper | Research | 10.1038/s41586-023-06934-4 | arXiv:2305.03766 | - | - |
 | nielsen-2004-ssa | Nielsen and Petz | 2004 | A simple proof of the strong subadditivity inequality | arXiv | Paper | Graduate | - | arXiv:quant-ph/0408130 | - | - |
 | nielsen-2021-gst | Nielsen et al. | 2021 | Gate Set Tomography | Quantum | Review | Graduate | 10.22331/q-2021-10-05-557 | arXiv:2009.07301 | https://quantum-journal.org/papers/q-2021-10-05-557/ | - |
 | nist-2024-fips203 | National Institute of Standards and Technology (US) | 2024 | Module-lattice-based key-encapsulation mechanism standard | National Institute of Standards and Technology (U.S.) | Standard | Graduate | 10.6028/NIST.FIPS.203 | - | https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf | - |
@@ -2116,6 +2120,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | spin-qubits | ling-2016-up3 | Section 8.3, Electron Spin | https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin |
 | spin-qubits | burkard-2023-spin | Section II, Basics of spin qubits | https://arxiv.org/abs/2112.08863 |
 | silicon-fab | george-2024-cmos | Full paper: qubits from a 300 mm line | https://arxiv.org/abs/2410.16583 |
+| anyons | nayak-2008-anyons | Section II.A.1, Non-Abelian braiding statistics | https://arxiv.org/pdf/0707.1889v2#page=3 |
 | anyons | nayak-2008-anyons | Section IV, Quantum computing with anyons | https://arxiv.org/abs/0707.1889 |
 | anyons | kitaev-2003-anyons | Full paper: computing by anyons | https://arxiv.org/abs/quant-ph/9707021 |
 | topological | dassarma-2015-majorana | Full paper: Majorana zero modes | https://arxiv.org/abs/1501.02813 |

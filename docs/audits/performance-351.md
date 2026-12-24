@@ -9,14 +9,14 @@ Measured on 2026-12-23, three passes. Raw files: `docs/audits/performance-351-pa
 - Size limits do not depend on the machine.
 - Timing limits hold only on this machine and this browser build.
 - These are lab numbers from one Mac. They are not field data from real readers.
-- Two things in today's state are already outside a limit. See "Outside a limit today".
+- Three things are already outside a limit. See "Outside a limit today".
 
 The owner started the 2026-12-23 run with this method as its stated default, and can change the limits later.
 
 ## What was measured
 
 - Source: the build measured was `main` at `1c30445fab2ed18805c2ee034b953f1618e9f40a`. The branch commit at the time, `c66cdc6b`, added only files in `docs/audits/`.
-- `main` has moved since, to `b5aa4145bf3a1c169648405dd39e830ea4dde74d`. Changed files: `PRODUCT.md`, `docs/audits/reader-links-9.md`, `docs/browser-checks.md`, `docs/deploy.md`, `public/llms.txt`, `scripts/browser.test.mjs`. Only `public/llms.txt` is part of the built site (three added lines). It was not measured again.
+- `main` has moved since, to `b5aa4145bf3a1c169648405dd39e830ea4dde74d`. Changed files: `PRODUCT.md`, `docs/audits/reader-links-9.md`, `docs/browser-checks.md`, `docs/deploy.md`, `public/llms.txt`, `scripts/browser.test.mjs`. Only `public/llms.txt` is part of the built site (three added lines). Nothing was timed again. A build after merging `main` was compared for size: only the `.txt` total changed (see "Outside a limit today").
 - Machine: Apple M1 Pro, 10 cores, 32 GB, macOS 27.3 (Darwin 27.3.0), Node 24.18.0.
 - Browser: Chromium 159.0.8154.6 (headless), Playwright 1.65.2.
 - Server: `astro preview` on the same machine. Outside `https` requests are blocked.
@@ -88,6 +88,7 @@ Weak limits, to read with care:
 
 ## Outside a limit today
 
+- **`.txt` files, on current `main`.** They are 2,011 bytes, above the 1,700 byte limit. The cause is the three lines added to `public/llms.txt` on `main` after the measured build. The other size limits hold on the merged build. Raising this limit is the owner's choice.
 - **DOM nodes.** In pass 2, phone shaped, run 4, the Precession page had 1,938 nodes after cycles 1 to 4 and 1,939 after cycle 5. The limit is 0 growth, so today's state breaks it, in 1 of 30 runs. The data does not show what the node is.
 - **Desktop, Precession resumed playing.** One run in pass 3 took 0.47 s of task time. The limit is 0.43 s, set by passes 1 and 2 (worst 0.34 s). So this limit can fail with no change to the site.
 

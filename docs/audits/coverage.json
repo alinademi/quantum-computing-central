@@ -356,6 +356,20 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "authentication",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/175",
+      "fingerprint": "a86184f1041d5865cc427d3000733610466cffce9e78c244d657588b4ef2bfc7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "b92",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/173",
+      "fingerprint": "c8a5245375155251e1061653eaeaa7572b45945836250653e740026289e7cd8f",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "backtracking",
       "kind": "historical",
       "report": "docs/audits/batch-09.md",
@@ -935,6 +949,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "e91",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/177",
+      "fingerprint": "ad8a448e93bd4fb59a4133598a881ceab9092250efedd275752aaa9a842a8162",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ea-capacity",
       "kind": "reviewed",
       "report": "docs/audits/stops/ea-capacity.md",
@@ -1370,6 +1391,13 @@
       "report": "docs/audits/batch-01.md",
       "fingerprint": "5115ffdd7a05d39c3b29c8847cf6573f0cc554fe579ceabbd4e870fa97dd0eeb",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "intercept-resend",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/174",
+      "fingerprint": "bf7973ce2040d2a3e6ab2b3aad21c308e1e60c6ac0b214366b9c55f12cbe4a4c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "interference",
@@ -2214,6 +2242,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "quantum-money",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/178",
+      "fingerprint": "141bb9355873fc235da08f06aae18c5e96350ae263600dacde60f9f76d209a4c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-one-time-pad",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-one-time-pad.md",
@@ -2572,6 +2607,13 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "f165c42a4dda9960b7d92b9882d36d759a075cb1703953e0c6a2009558b16f9c",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "six-state",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/176",
+      "fingerprint": "967f2aafb2ffec5245594a252b79e75382b3a52ab32c0436507958d57d006ac6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "software-stack",

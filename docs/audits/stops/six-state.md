@@ -1,6 +1,6 @@
 # six-state: lesson build (#176)
 
-[Issue #176](https://github.com/alinademi/quantum-computing-central/issues/176). Writer evidence for a new lesson. Audited 2026-12-24 at commit ba59ded8ddb46df4aed3d2527fc6cb6ba80212c7. Line numbers refer to `src/content/stops/six-state.mdx`.
+[Issue #176](https://github.com/alinademi/quantum-computing-central/issues/176). Writer evidence for a new lesson. Audited 2026-12-24 at commit 64548a732267b783ad3280d556428575ddc66e02. Line numbers refer to `src/content/stops/six-state.mdx`.
 
 **Scope:** use three bases instead of two, which tolerates more noise at a lower sifting rate. **Needs:** bb84, bloch (built). The scope line holds for the same kind of processing and for bases chosen equally often; the lesson says both.
 

@@ -9,10 +9,10 @@ type Step = { year: number; kind: keyof typeof KINDS; what: string; from: string
 export const THREADS: Record<'factoring' | 'machine' | 'correction', { name: string; steps: Step[] }> = {
   factoring: { name: 'Factoring', steps: [
     { year: 1994, kind: 'proof', what: 'Shor: a quantum algorithm that factors numbers.', from: "Shor's paper, short version of 1994", source: 'shor-1997-algorithms' },
-    { year: 2001, kind: 'experiment', what: 'Vandersypen and others: 15 factored with 7 nuclear spins, using a simplified circuit.', from: 'their paper, PDF pp. 2 and 7', source: 'vandersypen-2001-shor' },
+    { year: 2001, kind: 'experiment', what: 'Vandersypen and others: 15 factored with 7 nuclear spins, using a simplified circuit.', from: 'their paper, PDF pp. 2, 7 and 8', source: 'vandersypen-2001-shor' },
   ] },
   machine: { name: 'The machine', steps: [
-    { year: 1980, kind: 'idea', what: 'Manin: a mathematical theory of quantum automata is needed.', from: 'his 1999 talk, PDF p. 25', source: 'manin-1999-computing' },
+    { year: 1980, kind: 'idea', what: 'Manin: perhaps a mathematical theory of quantum automata is needed.', from: 'his 1999 talk, PDF p. 25', source: 'manin-1999-computing' },
     { year: 1980, kind: 'proof', what: 'Benioff: a quantum mechanical model of a Turing machine.', from: 'as reported by Preskill, PDF p. 4', source: 'benioff-1980-computer' },
     { year: 1982, kind: 'idea', what: 'Feynman: simulate physics with a quantum computer (a talk of 1981).', from: 'as reported by Preskill, PDF p. 3', source: 'feynman-1982-simulation' },
     { year: 1985, kind: 'proof', what: 'Deutsch: a definition of a universal quantum computer.', from: "Deutsch's paper", source: 'deutsch-1985-universal' },

@@ -68,3 +68,13 @@ PASS. The review is the `Review:` line for this revision on [#251](https://githu
 Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
 
 Open, P3: the page says the standard bars the deterministic form where side channels are a concern, but drops "and where they cannot be otherwise mitigated" (FIPS 204 p. 21).
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+| ID | Claim or change (line) | Status | Proof or source |
+|---|---|---|---|
+| ml-dsa-r01 | The deterministic form "should not be used on platforms where side channels are a concern and cannot be otherwise mitigated" (60) | SOURCE-VERIFIED | [FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=21), PDF p. 21. |
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

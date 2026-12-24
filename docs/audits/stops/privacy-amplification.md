@@ -58,3 +58,11 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 PASS. The review is the `Review:` line for this revision on [#248](https://github.com/alinademi/quantum-algos/issues/248).
 
 Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+Link only (54): "quantum key distribution" now links `/learn/qkd/`. No claim changed.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

@@ -1,0 +1,94 @@
+---
+description: "The shared middle format that lets many quantum languages reach many machines: QIR, built on LLVM, and the MLIR route."
+answer: "An intermediate representation is a shared form between a programming language and a machine. QIR writes quantum programs inside LLVM IR, the internal language of the LLVM compiler tools, using agreed names and rules. Profiles say which parts a target must support."
+myth:
+  claim: "QIR is a new language that you write programs in by hand."
+  truth: "QIR is LLVM IR with agreed names and rules. It is a form for tools to pass programs along, from a language on one side to a target on the other."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qir.ts';
+
+<Depth level="kid">
+
+People speak many languages and want to send instructions to many machines. A translator for every pair would be a lot of translators. Instead, everyone translates into one middle language, and each machine learns to read only that one.
+
+Where the picture breaks: a middle language cannot make a machine do something it has no way to do.
+
+</Depth>
+
+<Depth level="student">
+
+**A middle form.** Compilers often turn a program into an [intermediate representation](https://learn.microsoft.com/en-us/azure/quantum/concepts-qir) before they target a machine. QIR, from the QIR Alliance, is one for quantum programs: a common form between languages on one side and quantum computing platforms on the other.
+
+**Built on LLVM.** LLVM is a set of compiler tools used for many classical languages. QIR [needs no extension or change to LLVM](https://learn.microsoft.com/en-us/azure/quantum/concepts-qir). A gate is a call to a function with an agreed name.
+
+**Profiles.** Many machines cannot run everything, so the specification defines [profiles](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/README.md#profiles): coherent sets of features a target can support. The [Base Profile](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md#base-profile) is the minimal one: gates first, then measurements at the end.
+
+**Worked example.** With 4 languages and 5 machines, a separate translator for every pair would make 4 × 5 = 20. With one middle form it is 4 + 5 = 9. Real projects share less neatly than this.
+
+How a circuit is written for people is on [OpenQASM](/learn/openqasm/), and how it is fitted to one chip on [transpilation](/learn/transpilation/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**What this describes.** QIR 2.0, Base Profile, as in the file [specification/profiles/Base_Profile.md](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md) at commit b1dd5be, read on 24 December 2026.
+
+**A Bell pair.** This file was written by the small generator behind the lab:
+
+```llvm
+@0 = internal constant [3 x i8] c"t0\00"
+@1 = internal constant [3 x i8] c"r0\00"
+@2 = internal constant [3 x i8] c"r1\00"
+
+define i64 @main() #0 {
+entry:
+  call void @__quantum__rt__initialize(ptr null)
+  br label %body
+body:
+  call void @__quantum__qis__h__body(ptr null)
+  call void @__quantum__qis__cnot__body(ptr null, ptr inttoptr (i64 1 to ptr))
+  br label %measurements
+measurements:
+  call void @__quantum__qis__mz__body(ptr null, ptr writeonly null)
+  call void @__quantum__qis__mz__body(ptr inttoptr (i64 1 to ptr), ptr writeonly inttoptr (i64 1 to ptr))
+  br label %output
+output:
+  call void @__quantum__rt__tuple_record_output(i64 2, ptr @0)
+  call void @__quantum__rt__result_record_output(ptr null, ptr @1)
+  call void @__quantum__rt__result_record_output(ptr inttoptr (i64 1 to ptr), ptr @2)
+  ret i64 0
+}
+
+declare void @__quantum__qis__h__body(ptr)
+declare void @__quantum__qis__cnot__body(ptr, ptr)
+declare void @__quantum__qis__mz__body(ptr, ptr writeonly) #1
+declare void @__quantum__rt__initialize(ptr)
+declare void @__quantum__rt__tuple_record_output(i64, ptr)
+declare void @__quantum__rt__result_record_output(ptr, ptr)
+
+attributes #0 = { "entry_point" "qir_profiles"="base_profile" "output_labeling_schema"="labels" "required_num_qubits"="2" "required_num_results"="2" }
+attributes #1 = { "irreversible" }
+
+!llvm.module.flags = !{!0, !1, !2, !3}
+!0 = !{i32 1, !"qir_major_version", i32 2}
+!1 = !{i32 7, !"qir_minor_version", i32 0}
+!2 = !{i32 1, !"dynamic_qubit_management", i1 false}
+!3 = !{i32 1, !"dynamic_result_management", i1 false}
+```
+
+**Reading it.** QIR 2.0 uses [opaque pointers](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md#program-structure), written `ptr`. A qubit or a result is [named by a number passed as a pointer](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md#data-types-and-values): `null` is number 0. The entry point is [a function with no parameters that returns an exit code](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md#entry-point-definition), split into blocks for set-up, gates, measurements and output.
+
+**Two Base Profile rules.** Branches must be [unconditional](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md#classical-instructions), and a qubit must not be used [after an irreversible step](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md#qubit-and-result-usage) such as measurement. Acting on a result belongs to another profile: the Adaptive Profile has [forward branching](https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Adaptive_Profile.md#bullet-3-forward-branching).
+
+**The MLIR route.** MLIR is a part of the LLVM project for building intermediate forms in layers. One published route defines a quantum dialect in MLIR and [lowers it to LLVM IR that follows QIR](https://arxiv.org/pdf/2101.11365v1#page=1) (McCaskey and Nguyen, January 2021).
+
+</Depth>
+
+<Lab title="What goes into the file" intro="Pick a small circuit. See the QIR calls it becomes, and whether the Base Profile can hold it." model="Classical demo" notShown="The whole specification, the Adaptive Profile in detail, MLIR, and whether any machine or tool accepts a file.">
+<Guess {...guess} />
+<CalcLab id="qir" lab={mathLab} />
+</Lab>

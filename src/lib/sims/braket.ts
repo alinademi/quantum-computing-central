@@ -1,5 +1,5 @@
 // Two atoms under one drive with constant strength Ω for the time of a half turn (Ω·t = π), no detuning.
-// The interaction is V = C6 / r^6 with the C6 of the Braket local simulator. Exact: the start is symmetric
+// The interaction is V = C6 / d^6 with the C6 of the Braket local simulator. Exact: the start is symmetric
 // in the two atoms, so three states are enough (none, one of the two, both excited).
 import { makeGuess } from '../guess.ts';
 import { InputError, type MathLab } from './math-lab.ts';

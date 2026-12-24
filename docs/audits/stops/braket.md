@@ -16,7 +16,7 @@
 | bk-04 | Install line and versions (26, 29, 88) | Recorded run | SOURCE-VERIFIED | README; "The run" | none |
 | bk-05 | braket_sv is a gate simulator and braket_ahs a neutral-atom simulator, both local, with no account (32) | Description and recorded run | SOURCE-VERIFIED | Hello AHS guide; "The run" with network access denied | none |
 | bk-06 | Printed counts; circuit counts changed between two runs; at 5 um no shot had both atoms excited, at 50 um every shot did (69, 70, 71, 74) | Recorded run | SOURCE-VERIFIED | "The run" | none |
-| bk-07 | Hamiltonian with drive Omega and V = C6/r^6 per excited pair, C6 = 5.42e-24 in SI units (80) | Definition | SOURCE-VERIFIED | `constants.py` line 26; helpers lines 127 and 660 | none |
+| bk-07 | Hamiltonian with drive Omega and V = C6/d^6 per excited pair, C6 = 5.42e-24 in SI units (80) | Definition | SOURCE-VERIFIED | `constants.py` line 26; helpers lines 127 and 660 | none |
 | bk-08 | Far apart both atoms turn fully; in strong blockade one excitation with chance sin^2(pi/sqrt2), about 0.633; V/Omega about 22 at 5 um (82) | Theorem | PROVEN | P1, P2; test | none |
 | bk-09 | This local simulator does not offer shots=0 for atom programs (84) | Description | SOURCE-VERIFIED | `rydberg_simulator.py` lines 167-168 | none |
 | bk-10 | With an AWS account the same call reaches AWS simulators and machines from AQT, IonQ, IQM, QuEra and Rigetti (86) | Description | SOURCE-VERIFIED | Devices page; README (account setup) | none |

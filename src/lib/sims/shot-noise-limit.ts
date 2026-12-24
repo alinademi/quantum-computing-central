@@ -27,7 +27,7 @@ export const mathLab: MathLab = {
       { label: 'Error of the phase from one run', value: rad(error(N, s)) },
       { label: 'With no shared jitter it would be 1/√N', value: rad(error(N, 0)) },
       { label: 'Floor that more probes in one run cannot pass', value: s ? rad(floor(s)) : 'none: the error keeps shrinking' },
-      { label: 'Average of 100 such runs', value: rad(error(N, s) / 10) },
+      { label: 'Error after averaging 100 such runs', value: rad(error(N, s) / 10) },
       { label: 'Precision', value: 'Straight-line error rule at phase 0, three digits. It is only a rough guide when the error is large, as with very few probes.' },
     ];
   },

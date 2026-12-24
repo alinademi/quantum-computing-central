@@ -21,7 +21,7 @@ test('the lab: it lists the table’s row for a role, and says when nothing pass
   assert.throws(() => role('astronaut'), InputError);
 });
 
-// The level page says that no listed role has all four of math, physics, software and lab.
+// The kid level says no listed role asked for all of math, physics, programs and building or testing.
 test('Given the groups on the page, then no role has all of math, physics, software and lab', () => {
   const groups = [
     ['Theoretical mathematics or statistics'],

@@ -70,6 +70,18 @@ def later_checks(text, path):
     return checks
 
 
+def round_report(lesson, report, text, record):
+    """(later checks, full reads) from the own report of a lesson from the rounds.
+
+    A full read is an "Independent review" heading; it needs a reviewed record.
+    """
+    full = PASSED.findall(text)
+    require(not full or record == "reviewed",
+            "%s: %s has an 'Independent review' heading, but its record in coverage.json is %s, not reviewed"
+            % (report, lesson, record))
+    return later_checks(PASSED.sub("", text), report), full
+
+
 def review_sections(text):
     """{lesson: (date, ticket)} from the "Independent review, part k of 2" sections."""
     found = {}
@@ -230,7 +242,7 @@ def commit_time(root, commit):
     return int(result.stdout)
 
 
-def historical_rounds(root, assignments):
+def historical_rounds(root, assignments, records):
     """Rounds 1 to 12: one report for 20 lessons, then a second review and a changed-parts check."""
     lessons, tickets = {}, {}
     for report in sorted(set(assignments.values())):
@@ -258,13 +270,15 @@ def historical_rounds(root, assignments):
                 require(not changed(root, audited, lesson, cert["commit"]),
                         "%s: %s is listed unchanged but differs" % (report, lesson))
             lessons[lesson] = {"round": number, "report": report, "first_audit": date, "audit_commit": commit,
-                               "checks": [], "pins": [cert["commit"]],
+                               "checks": [], "full": [], "pins": [cert["commit"]],
                                "dec22": "changed" if lesson in cert["changed"] else "unchanged"}
             if lesson in cert["changed"]:
                 lessons[lesson]["checks"].append((cert["date"], None))
             extra = "docs/audits/stops/%s.md" % lesson
             if (root / extra).is_file():
-                lessons[lesson]["checks"] += later_checks(read(root, extra), extra)
+                checks, lessons[lesson]["full"] = round_report(
+                    lesson, extra, read(root, extra), records[lesson]["kind"])
+                lessons[lesson]["checks"] += checks
     return lessons, tickets
 
 
@@ -295,7 +309,8 @@ def later_rounds(root, ids, records):
         row = {"round": None, "report": report, "first_audit": date, "audit_commit": commit, "dec22": None}
         if found:
             row["round"] = int(found.group(1)) - FIRST_BATCH_TICKET if found.group(1) else int(found.group(2))
-            row["checks"], row["pins"] = later_checks(text, report), []
+            row["checks"], row["full"] = round_report(lesson, report, text, records[lesson]["kind"])
+            row["pins"] = []
         else:
             held = git(root, "cat-file", "-e", "%s:src/content/stops/%s.mdx" % (commit, lesson))
             require(held.returncode == 0,
@@ -317,6 +332,39 @@ def round_reviews(facts, tickets):
             any(facts[str(n)]["sent_back"] for n in tickets))
 
 
+def log_row(root, lesson, row, record, rounds, facts):
+    """One line of log.json."""
+    number, full = row["round"], row.get("full", [])
+    passed = rounds[str(number)]["passed"] if number else row["passed"]
+    read_again = max((date for date, _ in full), default=None)
+    dates = [date for date, _ in row["checks"]]
+    latest = max([passed] + dates + [date for date, _ in full]) if passed else None
+    pins = row["pins"] + [commit for _, commit in row["checks"] + full if commit]
+    if record["kind"] == "reviewed":
+        pins.append(record["revision"])
+    if number and number > 12 and facts[str(rounds[str(number)]["tickets"][0])]["version"]:
+        pins.append(facts[str(rounds[str(number)]["tickets"][0])]["version"])
+    pin = max(pins, key=lambda commit: commit_time(root, commit)) if pins else None
+    line = {
+        "id": lesson, "round": number, "record": record["kind"], "report": row["report"],
+        "first_audit": row["first_audit"], "audit_commit": row["audit_commit"],
+        "latest_check": latest,
+        "latest_kind": None if not passed else
+                       "second_read" if latest == read_again else
+                       "changed_parts" if latest > passed else
+                       "lesson_review" if not number else
+                       "second_read" if number <= 12 else "round_review",
+        "dec22": row["dec22"], "checked_commit": pin,
+        "changed_after_audit": changed(root, row["audit_commit"], lesson),
+        "changed_since_check": changed(root, pin, lesson) if pin else None,
+    }
+    if full:  # only on such lessons, so every other line stays as it was
+        # follow_up: a fix check after the round passed, which the full read must not hide
+        line["full_read"] = read_again
+        line["follow_up"] = max((date for date in dates if date > passed), default=None)
+    return line
+
+
 def reading_links(root):
     rows = [json.loads(line) for line in read(root, "docs/audits/reader-links-9.jsonl").splitlines()]
     require(all(row["http"] == 200 for row in rows), "a reading link did not answer HTTP 200")
@@ -336,7 +384,7 @@ def build(root, source):
     records = {row["id"]: row for row in coverage["records"]}
     built = {path.stem for path in (root / "src/content/stops").glob("*.mdx")}
     require(set(records) == built, "coverage.json and the lesson files differ: %s" % sorted(set(records) ^ built))
-    historical, review_tickets = historical_rounds(root, coverage["historical_assignments"])
+    historical, review_tickets = historical_rounds(root, coverage["historical_assignments"], records)
     lessons = dict(historical)
     lessons.update(later_rounds(root, sorted(built - set(historical)), records))
 
@@ -352,30 +400,8 @@ def build(root, source):
         rounds[str(number)] = {"tickets": tickets, "passed": passed, "ticket_sent_back": sent_back}
     round_reviews(facts, [CHANGED_PARTS_TICKET])
 
-    rows = []
-    for lesson in sorted(lessons):
-        row, record = lessons[lesson], records[lesson]
-        number = row["round"]
-        passed = rounds[str(number)]["passed"] if number else row["passed"]
-        latest = max([passed] + [date for date, _ in row["checks"]]) if passed else None
-        pins = row["pins"] + [commit for _, commit in row["checks"] if commit]
-        if record["kind"] == "reviewed":
-            pins.append(record["revision"])
-        if number and number > 12 and facts[str(rounds[str(number)]["tickets"][0])]["version"]:
-            pins.append(facts[str(rounds[str(number)]["tickets"][0])]["version"])
-        pin = max(pins, key=lambda commit: commit_time(root, commit)) if pins else None
-        rows.append({
-            "id": lesson, "round": row["round"], "record": record["kind"], "report": row["report"],
-            "first_audit": row["first_audit"], "audit_commit": row["audit_commit"],
-            "latest_check": latest,
-            "latest_kind": None if not passed else
-                           "changed_parts" if latest > passed else
-                           "lesson_review" if not number else
-                           "second_read" if number <= 12 else "round_review",
-            "dec22": row["dec22"], "checked_commit": pin,
-            "changed_after_audit": changed(root, row["audit_commit"], lesson),
-            "changed_since_check": changed(root, pin, lesson) if pin else None,
-        })
+    rows = [log_row(root, lesson, lessons[lesson], records[lesson], rounds, facts)
+            for lesson in sorted(lessons)]
     latest = {row["id"]: row["latest_check"] for row in rows}
     for number in range(13, ROUNDS + 1):
         report = "docs/audits/batch-%02d.md" % number

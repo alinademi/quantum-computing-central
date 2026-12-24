@@ -399,6 +399,12 @@ provenance; leave them intact as records evolve.
    commit. Commit the records on top, push only that commit for CI, and give it
    its own Unlock and PASS.
 
+8. A lesson from the audit rounds that is read again in full (every level,
+   myth and answer, and each worked value checked) gets the same heading,
+   `## Independent review, <date of the PASS>, revision <commit that passed>`,
+   once its record is `reviewed`. `/audits/` then shows a second read. Do not
+   use it for a check of changed parts.
+
 Limitations: the guard checks that a reviewed SHA resolves to a Git commit and is named in the report, not that the pinned commit has the same inputs as the present tree. The observer must compare the exact candidate inputs. Fingerprinting is deterministic change detection, not a proof,
 source-body verifier, release or accessibility certification. The simple
 import/test discovery covers current repository conventions; it is not a

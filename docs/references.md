@@ -1446,7 +1446,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
-| liu-2021-distributed | Liu et al. | 2021 | Distributed quantum phase estimation with entangled photons | Nature Photonics | Paper | Research | 10.1038/s41566-020-00718-2 | arXiv:2102.11679 | https://arxiv.org/abs/2102.11679v1 | journal text not read |
+| liu-2020-distributed | Liu et al. | 2020 | Distributed quantum phase estimation with entangled photons | Nature Photonics | Paper | Research | 10.1038/s41566-020-00718-2 | arXiv:2102.11679 | https://arxiv.org/abs/2102.11679v1 | journal text not read |
 | zhao-2021-field | Zhao et al. | 2021 | Field demonstration of distributed quantum sensing without post-selection | Physical Review X | Paper | Research | 10.1103/PhysRevX.11.031009 | arXiv:2011.02807 | https://arxiv.org/abs/2011.02807v1 | journal text not read |
 
 ## Learn more

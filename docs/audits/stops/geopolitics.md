@@ -38,7 +38,7 @@ The 2024 rule had errors, corrected by 89 FR 105448; none is in the passages use
 
 ## Registry changes
 
-Added: bis-2024-quantum-rule, bis-2026-quantum-rule, ecfr-2026-15-774, eo-2026-14413, uk-2024-export-regulations, uk-2024-export-memorandum, ec-2025-dual-use-update, ec-2026-dual-use-update, and two picks. Already listed: eo-2026-14412, chen-2016-ir8105. The curriculum row is unchanged; its sources column still names an OECD overview that this lesson does not use. The offline reference check passes; the live link check was not run.
+Added: bis-2024-quantum-rule, bis-2026-quantum-rule, ecfr-2026-15-774, eo-2026-14413, uk-2024-export-regulations, uk-2024-export-memorandum, ec-2025-dual-use-update, ec-2026-dual-use-update, and two picks. Already listed: eo-2026-14412, chen-2016-ir8105. The curriculum row's sources column now names the rule, the UK regulations and the two orders. The offline reference check passes; the live link check was not run.
 
 ## Source manifest
 

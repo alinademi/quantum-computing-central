@@ -1,0 +1,63 @@
+---
+description: "Alice prepares a state she knows at Bob's end. One Bell pair and one bit work for special states, not for every qubit."
+answer: "Remote state preparation makes a distant receiver hold a quantum state that the sender knows, using shared entanglement and classical bits. One Bell pair and one bit are exact for qubit states on a great circle of the Bloch sphere agreed in advance, but not for every qubit. For many qubits the cost can approach one bit per qubit, half that of teleportation."
+myth:
+  claim: "Because Alice knows the state, one classical bit is always enough to send any qubit."
+  truth: "One Bell pair and one bit work exactly for states on one circle agreed in advance. They do not work exactly, every time, for every qubit. For arbitrary states, the rate of one bit per qubit is reached only in the limit of many qubits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/remote-state-prep.ts';
+
+<Depth level="kid">
+
+Picture a qubit as an arrow on a ball. Alice knows which way an arrow should point. She wants Bob, far away, to hold a qubit with that arrow. They share a specially linked pair of qubits, one each.
+
+Alice tests her half. She chooses how to test it from the arrow she wants. She gets one of two results, at random. After the first result, Bob's arrow already points the right way. After the second, it points exactly the opposite way. So Alice sends Bob one bit: "keep it" or "turn it".
+
+Turning is the hard part. If they agreed beforehand that the arrow lies on one ring around the ball, one fixed turn always works. If the arrow can point anywhere, no single turn works for all arrows.
+
+The picture breaks here: Bob cannot look at his one qubit and read the arrow. Measuring it gives just one answer, 0 or 1, and changes it.
+
+</Depth>
+
+<Depth level="student">
+
+In [teleportation](/learn/teleportation/) nobody needs to know the state. Here Alice knows it, for example as a point on the [Bloch sphere](/learn/bloch/). Alice and Bob share the pair $(|00\rangle+|11\rangle)/\sqrt2$.
+
+1. Alice wants Bob to hold $|\psi\rangle$. She measures her half in the basis made of $|\psi^*\rangle$ and the state at right angles to it. The star means: replace i by −i in the amplitudes.
+2. Each result has probability 1/2. With result 0, Bob's qubit is $|\psi\rangle$. With result 1, it is the state opposite to $|\psi\rangle$ on the sphere.
+3. She sends the result. For 0 Bob does nothing. For 1 he applies a fix agreed in advance: Z for states on the equator, Z then X for states with real amplitudes.
+
+Before the bit arrives, Bob's qubit is fully random, so nothing has been signalled.
+
+Worked example. $|\psi\rangle=(\sqrt3|0\rangle+|1\rangle)/2$ has real amplitudes. With the fix "Z, then X", Bob gets exactly $|\psi\rangle$ for both results, up to an overall sign that no measurement can see. Suppose they had agreed on the equator fix Z instead. This state is not on the equator. For result 1, the fidelity (how close Bob's qubit is to the target, 1 is exact) is 3/4. The average over both results is 7/8.
+
+The limit: one bit is enough here only because the state comes from a small family. For any state at all, known methods reach one bit per qubit only for large blocks of qubits, and Bob still gets just one copy.
+
+</Depth>
+
+<Depth level="engineer">
+
+The identity behind the protocol is $(\langle a|\otimes I)|\Phi^+\rangle=|a^*\rangle/\sqrt2$, with $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$. So the result $\psi^*$ leaves Bob with $|\psi\rangle$ and the other result leaves $|\psi^\perp\rangle$, each with probability 1/2 ([Bennett et al., pp. 1–2](https://arxiv.org/pdf/quant-ph/0006044v5#page=1)).
+
+One bit, exactly. A fix that is a half turn of the Bloch sphere about an axis r sends $\psi^\perp$ to a state with fidelity $1-(n\cdot r)^2$ to $\psi$, where n is the Bloch vector of $\psi$. It is exact when n lies on the great circle at right angles to r: the equator for Z, real amplitudes for Z then X ([Pati](https://arxiv.org/pdf/quant-ph/9907022v3#page=1)). In this protocol, where Bob does nothing for 0 and applies a fixed gate for 1, the states that come out exactly always lie on one great circle.
+
+No full solution with one pair. With one Bell pair, one bit, exact, every time, no protocol prepares every qubit state. This holds even if Alice may use any measurement, Bob any operation that depends on the bit, and both may share random numbers. It says nothing about protocols that use more entanglement.
+
+No entanglement. With k classical bits and no entangled pair, at most $2^k$ pure states can be prepared exactly, so no fixed number of bits covers every qubit. Teleporting an unknown qubit uses one Bell pair and needs 2 bits ([Bennett et al., p. 1](https://arxiv.org/pdf/quant-ph/0006044v5#page=1)). Preparing n qubits exactly, even known ones, needs at least n bits: with fewer, Alice could send a message faster than light ([Bennett et al. 2005, Theorem 7](https://arxiv.org/pdf/quant-ph/0307100v3#page=4)).
+
+Many qubits. Alice wants n qubit states at Bob. They share $m=n\,2^n$ columns of n Bell pairs. She measures each column as above. A column is a success, all n results good, with probability $2^{-n}$. She sends the number of one successful column, and Bob keeps that column. The chance that no column works is $(1-2^{-n})^m\le e^{-n}$, and then she teleports the n states on fresh pairs ([Bennett et al., pp. 1–2](https://arxiv.org/pdf/quant-ph/0006044v5#page=1)). The bits per qubit approach 1, but the number of pairs, $n^2 2^n$, grows exponentially.
+
+For n = 10: there are 10,240 columns, with 102,400 pairs. A column number, or "none worked", takes 14 bits, against 20 for teleportation. That is the usual cost. When no column works, she also teleports, which costs 20 more bits, so 34 in total. The chance of that is about 0.0045%.
+
+Reported, not proved here: for a sender who knows the state, shared Bell pairs and one-way classical bits, [Bennett, Hayden, Leung, Shor and Winter (2005), Theorem 5 and Corollary 6](https://arxiv.org/pdf/quant-ph/0307100v3#page=4) reach one Bell pair and one bit per qubit for large numbers of qubits, with a small chance of failure.
+
+</Depth>
+
+<Lab title="Prepare a state from far away" intro="Choose the fix that Alice and Bob agree on, the state Alice wants and her result. See what Bob holds before and after the fix." model="Exact simulation" notShown="Methods for many qubits at once, physical noise, losses and sampled measurement shots. The cost counted is classical bits and Bell pairs, not the work of choosing or making the measurement.">
+  <Guess {...guess} />
+  <CalcLab id="remote-state-prep" lab={mathLab} />
+</Lab>

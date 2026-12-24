@@ -981,6 +981,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | stamatopoulos-2024-qsp | Stamatopoulos and Zeng | 2024 | Derivative Pricing using Quantum Signal Processing | Quantum | Paper | Research | 10.22331/q-2024-04-30-1322 | arXiv:2307.14310 | https://arxiv.org/abs/2307.14310 | Section 6 and Table 1 |
 | lubotzky-1988-ramanujan | Lubotzky, Phillips and Sarnak | 1988 | Ramanujan graphs | Combinatorica | Paper | Research | 10.1007/BF02126799 | - | https://math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf#page=9 | Theorem 4.1 and Eq. (1.5), proof dependency for qLDPC |
 | cleve-2016-design | Cleve et al. | 2015 | Near-linear constructions of exact unitary 2-designs | arXiv | Paper | Research | - | arXiv:1501.04592 | https://arxiv.org/abs/1501.04592v3 | QIC 16 (2016), Secs. 4 and 6, proof dependency for mitigation limits |
+| zukowski-1993-swapping | Żukowski et al. | 1993 | ''Event-ready-detectors'' Bell experiment via entanglement swapping | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.71.4287 | - | - | Free to Read at the publisher (full PDF without login, 2026-12-24); no reader link, as the link rules allow no APS Letters pages; p. 4287 names entanglement swapping |
+| pan-1998-swapping | Pan et al. | 1998 | Experimental Entanglement Swapping: Entangling Photons That Never Interacted | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.80.3891 | - | - | Free to Read at the publisher (full PDF without login, 2026-12-24); no reader link, as the link rules allow no APS Letters pages; pp. 3892–3893 |
+| jennewein-2001-swapping | Jennewein et al. | 2001 | Experimental Nonlocality Proof of Quantum Teleportation and Entanglement Swapping | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017903 | arXiv:quant-ph/0201134 | https://arxiv.org/abs/quant-ph/0201134v1 | PDF pp. 4–5 |
+| pati-2000-rsp | Pati | 2000 | Minimum classical bit for remote preparation and measurement of a qubit | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.014302 | arXiv:quant-ph/9907022 | https://arxiv.org/abs/quant-ph/9907022v3 | arXiv title: "Minimum cbits for remote preperation and measurement of a qubit" |
+| bennett-2005-rsp | Bennett et al. | 2005 | Remote preparation of quantum states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2004.839476 | arXiv:quant-ph/0307100 | https://arxiv.org/abs/quant-ph/0307100v3 | Theorems 5 and 7, Corollary 6 (PDF p. 4) |
 
 
 ## Learn more
@@ -1790,8 +1795,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | superdense | watrous-2025-understanding | Superdense coding, Protocol | https://jhwatrous.github.io/UQIC.pdf#page=111 |
 | superdense | aaronson-2018-qclec | Section 9.1, Superdense Coding | https://www.scottaaronson.com/qclec.pdf#page=66 |
 | superdense | watrous-tqi | Proposition 6.54, dense coding: unitary operators averaging to the completely depolarizing channel | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=376 |
-| entanglement-swapping | aaronson-2018-qclec | Section 10.1.1, Multi-Qubit Teleportation and Entanglement Swapping | https://www.scottaaronson.com/qclec.pdf#page=71 |
-| entanglement-swapping | horodecki-2009-entanglement | Section III.D, Entanglement swapping | https://arxiv.org/abs/quant-ph/0702225v2 |
+| entanglement-swapping | horodecki-2009-entanglement | Section III.D, Entanglement swapping (one Bell measurement on two pairs) | https://arxiv.org/pdf/quant-ph/0702225v2#page=12 |
+| entanglement-swapping | aaronson-2018-qclec | Section 10.1.1: swapping built from three Bell pairs and two teleportations, not one Bell measurement | https://www.scottaaronson.com/qclec.pdf#page=71 |
 | remote-state-prep | bennett-2001-rsp | Full paper: remote state preparation | https://arxiv.org/abs/quant-ph/0006044v5 |
 | remote-state-prep | lo-2000-rsp | Full paper: classical communication cost of remote state preparation | https://arxiv.org/abs/quant-ph/9912009v2 |
 | quantum-one-time-pad | dewolf-notes | Chapter 18, Exercise 5 (quantum one-time pad) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=173 |

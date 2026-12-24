@@ -1,6 +1,6 @@
 # distributed-sensing: lesson build (#256)
 
-[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ba9cdf29cc009045b48f36b948324f250b399597. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
+[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson. Audited 2026-12-24 at commit ba9cdf29cc009045b48f36b948324f250b399597. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
 
 **Scope:** sensors at many sites measuring one global number, the average; what entanglement between sites adds beyond averaging; noise; what was tested. Shot noise, the 1/N limit, noise thresholds, GHZ states and squeezing belong to their own lessons and are linked. No clocks.
 
@@ -59,3 +59,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#256](https://github.com/alinademi/quantum-algos/issues/256).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

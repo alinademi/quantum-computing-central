@@ -46,3 +46,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** the algorithms line by line against an implementation; the failure-rate scripts; side channels; screen readers (#587). The FIPS and IR files were fetched earlier the same day or before for other tickets; hashes are of the files read.
 
 **Join:** none needed. hybrid-crypto, pqc-in-tls and ml-dsa are not built, so the page does not link them.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#249](https://github.com/alinademi/quantum-algos/issues/249).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

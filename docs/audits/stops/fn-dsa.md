@@ -58,3 +58,9 @@ The forum page changes as replies are added, so its hash fixes only the copy rea
 ## Checks
 
 `src/lib/sims/fn-dsa.test.ts`: 8 tests. Changing the rounding from round to floor makes the file fail. Falcon's sampler, real parameters and any attack were not looked at.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#252](https://github.com/alinademi/quantum-computing-central/issues/252).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -55,3 +55,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; how each limit was computed; other axion experiments; narrow frequency slices cut for radio noise; whether newer results exist beyond one web search per topic on 2026-12-24; screen readers (#587). The browser check runs typed lab values in one extra script, at 320 px.
 
 **Join:** squeezing and atomic-clocks could link `/learn/new-physics-sensing/` in a later link batch.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#261](https://github.com/alinademi/quantum-algos/issues/261).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

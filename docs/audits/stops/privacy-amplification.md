@@ -52,3 +52,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; the proof of Prop. 7.7 line by line; Bennett, Brassard, Crepeau and Maurer (1995), not open, not cited on the page; screen readers (#587).
 
 **Join:** info-reconciliation ends with an outside link for privacy amplification; it could point to `/learn/privacy-amplification/` instead.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#248](https://github.com/alinademi/quantum-algos/issues/248).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

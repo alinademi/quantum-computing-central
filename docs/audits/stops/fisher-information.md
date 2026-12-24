@@ -1,6 +1,6 @@
 # fisher-information: lesson build (#257)
 
-[Issue #257](https://github.com/alinademi/quantum-algos/issues/257). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b7057f7e6c238e5ca344a9e7907f638854502719. Line numbers refer to `src/content/stops/fisher-information.mdx` at that commit. Sim `src/lib/sims/fisher-information.ts`, tests `fisher-information.test.ts`.
+[Issue #257](https://github.com/alinademi/quantum-algos/issues/257). Writer evidence for a new lesson. Audited 2026-12-24 at commit b7057f7e6c238e5ca344a9e7907f638854502719. Line numbers refer to `src/content/stops/fisher-information.mdx` at that commit. Sim `src/lib/sims/fisher-information.ts`, tests `fisher-information.test.ts`.
 
 **Scope:** the number that sets the best possible precision (quantum Cramer-Rao bound). **Needs:** heisenberg-limit, distance-measures (built). The 1/N proof and noise thresholds belong to heisenberg-limit, 1/sqrt(N) to shot-noise-limit, fidelity to distance-measures.
 
@@ -64,3 +64,9 @@ The bodies were fetched at the unversioned address for Hyllus and Strobel; the v
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#257](https://github.com/alinademi/quantum-algos/issues/257).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

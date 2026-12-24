@@ -60,3 +60,11 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 ## Checks
 
 `src/lib/sims/ml-dsa.test.ts`: 8 tests. Changing the range test from `>=` to `>` makes 3 of them fail. Known-answer tests, encodings and side-channel papers were not looked at.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#251](https://github.com/alinademi/quantum-computing-central/issues/251).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
+
+Open, P3: the page says the standard bars the deterministic form where side channels are a concern, but drops "and where they cannot be otherwise mitigated" (FIPS 204 p. 21).

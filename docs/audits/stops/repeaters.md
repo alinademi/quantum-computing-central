@@ -1,6 +1,6 @@
 # repeaters: lesson build (#255)
 
-[Issue #255](https://github.com/alinademi/quantum-algos/issues/255). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ce3b20f012abb4bb069e0ad5564515e3c0b69778. Line numbers refer to `src/content/stops/repeaters.mdx` at that commit. Sim `src/lib/sims/repeaters.ts`, tests `repeaters.test.ts`.
+[Issue #255](https://github.com/alinademi/quantum-algos/issues/255). Writer evidence for a new lesson. Audited 2026-12-24 at commit ce3b20f012abb4bb069e0ad5564515e3c0b69778. Line numbers refer to `src/content/stops/repeaters.mdx` at that commit. Sim `src/lib/sims/repeaters.ts`, tests `repeaters.test.ts`.
 
 **Scope:** beat loss by chaining swaps and distillation; three generations, up to all-photonic designs. **Needs:** entanglement-swapping, entanglement-distillation, quantum-memories, repeaterless-bound (built). Loss, the bound, swapping, distillation and memories are linked, not taught again.
 
@@ -67,3 +67,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#255](https://github.com/alinademi/quantum-algos/issues/255).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

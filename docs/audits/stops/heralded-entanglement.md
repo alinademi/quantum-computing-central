@@ -1,6 +1,6 @@
 # heralded-entanglement: lesson build (#254)
 
-[Issue #254](https://github.com/alinademi/quantum-algos/issues/254). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a7391c27291c7455a0db94c6e40cdf30695ffa21. Line numbers refer to `src/content/stops/heralded-entanglement.mdx` at that commit. Sim `src/lib/sims/heralded-entanglement.ts`, tests `heralded-entanglement.test.ts`.
+[Issue #254](https://github.com/alinademi/quantum-algos/issues/254). Writer evidence for a new lesson. Audited 2026-12-24 at commit a7391c27291c7455a0db94c6e40cdf30695ffa21. Line numbers refer to `src/content/stops/heralded-entanglement.mdx` at that commit. Sim `src/lib/sims/heralded-entanglement.ts`, tests `heralded-entanglement.test.ts`.
 
 **Scope:** entangle two distant matter qubits and get a signal saying when it worked. **Needs:** bell-measurement, entanglement-swapping (built). The linear-optics one-half limit, swapping and distillation are linked, not taught again.
 
@@ -68,3 +68,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 8b70f48fbd500506cb9151e08c5f334316e4f7d9
+
+PASS. The review is the `Review:` line for this revision on [#254](https://github.com/alinademi/quantum-algos/issues/254).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

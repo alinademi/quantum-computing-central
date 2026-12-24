@@ -1525,6 +1525,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
+| barrett-2005-efficient | Barrett and Kok | 2005 | Efficient high-fidelity quantum computation using matter qubits and linear optics | Physical Review A | Paper | Research | 10.1103/PhysRevA.71.060310 | arXiv:quant-ph/0408040 | https://arxiv.org/abs/quant-ph/0408040v2 | journal text not read |
+| humphreys-2018-deterministic | Humphreys et al. | 2018 | Deterministic delivery of remote entanglement on a quantum network | Nature | Paper | Research | 10.1038/s41586-018-0200-5 | arXiv:1712.07567 | https://arxiv.org/abs/1712.07567v2 | journal text not read |
+| matsukevich-2008-bell | Matsukevich et al. | 2008 | Bell inequality violation with two remote atomic qubits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.100.150404 | arXiv:0801.2184 | https://arxiv.org/abs/0801.2184v1 | journal text not read |
+| stephenson-2020-network | Stephenson et al. | 2020 | High-rate, high-fidelity entanglement of qubits across an elementary quantum network | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.124.110501 | arXiv:1911.10841 | https://arxiv.org/abs/1911.10841v2 | journal text not read |
 
 ## Learn more
 
@@ -2493,9 +2497,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bell-measurement | bayerbach-2023-bsm | Full paper: an experiment above the one half limit, with helper photons | https://arxiv.org/abs/2208.02271v1 |
 | bell-measurement | ewert-2014-ancillas | Full paper: going past one half with single helper photons | https://arxiv.org/abs/1403.4841v1 |
 | bell-measurement | calsamiglia-2001-bell | Full paper: maximum efficiency of a linear-optical Bell-state analyzer | https://arxiv.org/abs/quant-ph/0007058v1 |
-| heralded-entanglement | azuma-2023-repeaters | Section V.C, Distant entanglement generation | https://arxiv.org/abs/2212.10820v2 |
-| heralded-entanglement | bernien-2013-heralded | Full paper: heralded entanglement between qubits 3 m apart | https://arxiv.org/abs/1212.6136v1 |
-| heralded-entanglement | hensen-2015-loophole | Full paper: heralded entanglement over 1.3 km (loophole-free Bell test) | https://arxiv.org/abs/1508.05949v1 |
+| heralded-entanglement | bernien-2013-heralded | Heralded pairs 3 m apart: rates and fidelities | https://arxiv.org/pdf/1212.6136v1#page=5 |
+| heralded-entanglement | humphreys-2018-deterministic | Trading fidelity for rate | https://arxiv.org/pdf/1712.07567v2#page=4 |
+| heralded-entanglement | stolk-2024-metro | Heralded pairs over city fiber | https://arxiv.org/pdf/2404.03723v1#page=6 |
 | entanglement-distribution | lu-2022-micius | Section II.B.2, Entanglement distribution | https://arxiv.org/abs/2208.10236v1 |
 | entanglement-distribution | neumann-2022-248km | Full paper: entanglement over 248 km of installed fiber | https://arxiv.org/abs/2203.12417v1 |
 | entanglement-distribution | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339v1 |

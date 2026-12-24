@@ -1,0 +1,81 @@
+---
+description: "How two distant memories get entangled with a signal that says when it worked, what that signal leaves open, and what experiments have reached."
+answer: "Two memories far apart, such as single atoms, ions or defects in diamond, each send light toward a station between them. A certain pattern of clicks there is the herald: it picks out a try that should have left the two memories entangled, and says which kind of pair. It does not say how good that pair is."
+myth:
+  claim: "A herald means the two memories now share a good entangled pair."
+  truth: "The herald says which try worked and which Bell state was aimed for. Noise can still spoil the pair. In a 2024 test between two cities, heralded pairs had a fidelity of 0.534, only just above the line of 0.5."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/heralded-entanglement.ts';
+
+<Depth level="kid">
+
+Ann and Ben live far apart. Each has a tiny memory, such as a single atom. They want the two memories to become **entangled**: linked in a special quantum way, so that they can be used together later.
+
+The memories cannot touch. So each one sends a tiny flash of light to a helper in the middle. The helper mixes the two flashes and watches two light detectors. Most tries fail, because flashes get lost. Now and then the detectors click in just the right way. The helper then tells Ann and Ben: "That try worked." This message is called a **herald**.
+
+The herald tells them which try to keep. It does not tell them how good the link is. A stray click or a disturbed memory can give a poor link with a good-looking herald. So scientists must test many heralded tries.
+
+Where the picture breaks: nothing travels from Ann's memory to Ben's. The message from the helper takes time, no faster than light, and until it arrives Ann and Ben do not know that the try worked.
+
+</Depth>
+
+<Depth level="student">
+
+**The job.** Two **matter qubits**, such as ions or electron spins, sit far apart. Each is made to send out a photon that is linked to it. The two photons meet at a middle station, which tries a [Bell measurement](/learn/bell-measurement/). When it succeeds, the link passes to the two qubits. This is [entanglement swapping](/learn/entanglement-swapping/).
+
+**Two photons.** Both qubits send a photon, and both must arrive. Say each photon is detected 1 time in 10. Both are 1 time in 100, and a detector setup with mirrors and beam splitters can name only half of those cases. So 1 try in 200 is heralded.
+
+**One photon.** Each qubit sends a photon only sometimes, say 1 time in 10, and one click heralds. Then about 1 try in 50 is heralded, four times more often. The price: sometimes both sent a photon, and the click looks the same. That gives a wrong pair. In the ideal formula the **fidelity** (1 means exactly the wanted pair) drops to about 0.90.
+
+**Why the herald matters.** Without it, the few good tries are mixed with all the failed ones. It also says which Bell state to expect. With it, the two sides keep only marked tries and can then use the pair, for example to [teleport](/learn/teleportation/) a state.
+
+**Limit.** A herald is only as good as the detectors and the light. Every fidelity below is for heralded tries, not for all tries.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Setting.** A station sits halfway along a fiber of length $L$ between the two nodes. A photon from one node is detected there with chance $\eta = q \cdot 10^{-\alpha L/20}$, where $\alpha$ is the loss in dB per km and $q$ covers emission, collection and detectors. The **fidelity** of a pair $\rho$ with a Bell state $\psi$ is $F=\langle\psi|\rho|\psi\rangle$, see [distance measures](/learn/distance-measures/).
+
+**Two-photon scheme.** Each node entangles its qubit with a photon it sends. A two-click pattern heralds, with chance [per try](https://arxiv.org/pdf/1212.6136v1#page=6)
+
+$$
+p_2=\tfrac12\,\eta_A\,\eta_B
+$$
+
+The product is because both photons must arrive; the half is the [limit of linear optics](/learn/bell-measurement/). With equal arms $p_2$ falls like $10^{-\alpha L/10}$, the same way as sending one photon the whole distance. A related scheme with [two rounds of single clicks](https://arxiv.org/pdf/quant-ph/0408040v2#page=3) also falls like $\eta^2$.
+
+**One-photon scheme.** Each node makes $\sqrt{a}\,|{\uparrow},1\rangle+\sqrt{1-a}\,|{\downarrow},0\rangle$: with chance $a$ the qubit is up and a photon leaves. One click heralds. Assume equal $a$ and $\eta$ on both sides, a known optical phase, no dark counts, and that when both photons arrive they go to the same detector and give one click (identical photons, detectors that do not count). Without these, $p$ and $F$ change. Then
+
+$$
+p_1 = a\eta\,(2-a\eta), \qquad F = \frac{2(1-a)}{2-a\eta}
+$$
+
+Exactly one node up, with its photon detected, happens in $2a(1-a)\eta$ of tries and leaves the wanted pair. Both up gives a click in $a^2\eta(2-\eta)$ of tries and leaves both qubits up, which is not the wanted pair. Adding them gives $p_1$. At high loss $F$ tends to $1-a$, and $p_1$ falls like $10^{-\alpha L/20}$. Small $a$ gives a better pair and fewer of them. [Humphreys and others](https://arxiv.org/pdf/1712.07567v2#page=4) measured this trade.
+
+**Rate.** Take the nodes really $L$ apart, so the answer travels back as far as the light came. If each try waits for it, there are at most $v/L$ tries a second, with $v$ the speed of light in the fiber.
+
+**What the herald does not say.** Photons that are not identical, two photons from one node, dark counts and an unsteady phase all lower $F$ while the click pattern looks right. The 2018 test above lists a share for [each of these](https://arxiv.org/pdf/1712.07567v2#page=4). The memory also decays while it waits.
+
+**Reported.** Every fidelity is for heralded pairs. The distance between the nodes and the length of fiber are different numbers. Years are of publication; the links open the free copies that were read.
+
+- **2008, ions, one laboratory.** Nodes about 1 m apart. [One pair in 39 s](https://arxiv.org/pdf/0801.2184v1#page=3), [fidelity 0.81](https://arxiv.org/pdf/0801.2184v1#page=3).
+- **2013, diamond defects, one laboratory.** Nodes 3 m apart. [One pair in 10 minutes](https://arxiv.org/pdf/1212.6136v1#page=6). Fidelity [at least 0.69 ± 0.05 for one click pattern and 0.58 ± 0.06 for the other](https://arxiv.org/pdf/1212.6136v1#page=5).
+- **2015, diamond defects, a university campus.** Nodes 1.3 km apart, 1.7 km of fiber in all. [A few heralds an hour; fidelity 0.92 ± 0.03](https://arxiv.org/pdf/1508.05949v1#page=5), estimated from checks of the parts.
+- **2018, diamond defects, one laboratory.** Nodes 2 m apart. [6 pairs a second at fidelity 0.81, or 39 a second at 0.60](https://arxiv.org/pdf/1712.07567v2#page=4). With storage, the same work also [handed over a pair at every set time](https://arxiv.org/pdf/1712.07567v2#page=1), about every 0.1 s, with average fidelity above 0.5 and no runs thrown away.
+- **2020, ions, one laboratory.** Nodes 2 m apart. [182 pairs a second, fidelity 0.94](https://arxiv.org/pdf/1911.10841v2#page=4).
+- **2022, atoms, long fiber mostly on spools.** Nodes 400 m apart, [33 km of fiber](https://arxiv.org/pdf/2111.15526v1#page=1). [One pair in 208 s, fidelity at least 0.622](https://arxiv.org/pdf/2111.15526v1#page=4). On spools the answer can take a shorter path: its [9,700 tries a second](https://arxiv.org/pdf/2111.15526v1#page=4) are more than the rate rule above allows for 33 km, about 6,000.
+- **2024, diamond defects, laid city fiber.** Nodes 10 km apart, [25 km of installed fiber](https://arxiv.org/pdf/2404.03723v1#page=1). [0.022 pairs a second, fidelity 0.534 ± 0.015](https://arxiv.org/pdf/2404.03723v1#page=6), corrected for readout errors.
+
+**The line of 0.5.** No unentangled pair of qubits has a fidelity above 0.5 with a Bell state. So above 0.5 the pair is surely entangled, and many such pairs can be [distilled](/learn/entanglement-distillation/) into fewer better ones. A value only just above 0.5 is entangled but weak.
+
+</Depth>
+
+<Lab title="Waiting for the herald" intro="Pick a scheme, the fiber between the two nodes (0.2 dB per km, light at 200,000 km a second) and how good the devices are. The rate takes the nodes to be that far apart, with the answer traveling back as far as the light came. See how often a try is heralded and how good the pair can be." model="Math calculation" notShown="Dark counts, photons that are not identical, phase drift, memory decay, time to prepare and read the qubits, and real pulse rates.">
+  <Guess {...guess} />
+  <CalcLab id="heralded-entanglement" lab={mathLab} />
+</Lab>

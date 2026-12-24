@@ -1,0 +1,61 @@
+---
+description: "Simulate Clifford circuits on thousands of qubits with a table of rules, and see how Stim samples errors by tracking only which results to flip."
+answer: "A stabilizer simulator stores a quantum state as a short table of rules instead of a long list of amplitudes. That lets it run Clifford circuits on thousands of qubits. Stim is a fast simulator of this kind, built for error-correction circuits."
+myth:
+  claim: "Stim can simulate any circuit with thousands of qubits."
+  truth: "No. It is fast for stabilizer circuits: Clifford gates, Pauli measurements, resets, Pauli noise and simple Pauli feedback. T and Toffoli gates are not supported, at any size."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/stabilizer-sim.ts';
+
+<Depth level="kid">
+
+Some quantum circuits are special. A normal computer does not need a huge list to copy them. It can keep a short list of **rules** that are true about the qubits, such as "these two will always agree". Each step of the circuit changes the rules. So the computer can handle thousands of qubits.
+
+People use this to test **error correction**, the ways of spotting and fixing mistakes in a quantum computer. A test on a normal computer copies the same circuit many times, with random mistakes each time.
+
+A program called Stim has a trick for this. It runs the circuit once without mistakes. After that it does not redo the whole work. It only follows each mistake forward and marks which answers to flip. It is like keeping one finished answer sheet, then adding a few marks on a copy for each slip.
+
+Where the picture breaks: quantum answers are often random, so there is no single right sheet. The marks only turn a run without the mistake into an equally likely run with it. Sometimes every answer is marked and still nothing you can see changes. And the trick works only for the special circuits.
+
+</Depth>
+
+<Depth level="student">
+
+**The table.** A [stabilizer state](/learn/stabilizer-states/) on $n$ qubits is fixed by $n$ rules, each a row of letters I, X, Y or Z with a sign. A [Clifford gate](/learn/clifford-group/) changes only the columns of the qubits it touches. For 1,000 qubits that is 1,000 rows of 1,000 letters, not $2^{1000}$ amplitudes.
+
+**Worked example.** Three qubits start with rules ZII, IZI, IIZ. An H on qubit 0 (the left letter) changes the first rule to XII. A CNOT from qubit 0 to 1 gives XXI, ZZI, IIZ. A CNOT from 1 to 2 gives XXX, ZZI, IZZ: the GHZ state.
+
+**Following an error.** Put an X on qubit 1 just after the first CNOT. The second CNOT copies an X from its control to its target. So at the end there are two X's, on qubits 1 and 2, and those two result bits are marked as flipped. The frame pairs each run without the error with a run with it: the same bits, except that the marked ones are flipped. The two are equally likely. A record of the bit flips and phase flips as they move is a **Pauli frame**. Stim combines frames with [one reference run](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=8) to get samples with errors. This suits error-correction circuits, which have to be sampled again and again.
+
+**Not every mark shows.** An X on qubit 0 just after the H does nothing to the state: $|0\rangle + |1\rangle$ stays the same when 0 and 1 swap. The frame still marks all three bits, which only pairs 000 with 111.
+
+**Limit.** A T gate can turn one row of letters into a mix of rows, so this method does not cover it.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Tableau.** Aaronson and Gottesman's simulator keeps $n$ stabilizers and $n$ more rows called destabilizers, [$2n(2n+1)$ bits](https://arxiv.org/pdf/quant-ph/0406196v5#page=4). A gate updates one or two columns in every row, so it takes time of order $n$. A measurement takes [at most order $n^2$](https://arxiv.org/pdf/quant-ph/0406196v5#page=4); the destabilizers are what avoid a slower matrix inversion. Their program was built to [handle thousands of qubits](https://arxiv.org/pdf/quant-ph/0406196v5#page=5).
+
+**Stim** was built [for error-correction circuits](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=3), which have many measurements and are sampled millions of times. It makes three changes, from [its paper](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=3):
+
+- It tracks the inverse of the tableau, so a measurement with a fixed result takes [order $n$ instead of $n^2$](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=10).
+- It processes 256 bits at a time, with data laid out to suit the computer's memory.
+- It runs the full tableau only once, for a reference sample, then moves [Pauli frames](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=8) through the circuit, many at once. A frame takes order $n$ bits and constant time per gate. Random Z's added to the frame at the start and after each reset and measurement give fresh random results.
+
+**What the frame cannot do.** It only says which results to flip, so it needs the reference sample, and the noise has to be [Pauli noise](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=8). Relaxation to the ground state is not Pauli noise.
+
+**What Stim accepts.** Its [gate list](https://github.com/quantumlib/Stim/blob/ffe0d043598ed5df0851a3e6b4920359a23fafbd/doc/gates.md) has Clifford gates, single and joint Pauli measurements, resets and Pauli noise. The [README](https://github.com/quantumlib/Stim/blob/ffe0d043598ed5df0851a3e6b4920359a23fafbd/README.md) says circuit files also take feedback where one earlier result switches a Pauli gate, and that T and Toffoli gates are not supported.
+
+**Speed, as the author reports it** (paper of July 2021): Stim can analyze a distance-100 surface code circuit, with 20,000 qubits, 8 million gates and 1 million measurements, [in 15 seconds and then draw shots at 1 kHz](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=1). That sentence does not name the computer. The paper's comparisons with other programs ran on [a laptop with an Intel i7-8650U processor](https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=18).
+
+</Depth>
+
+<Lab title="Follow one error" intro="A 3-qubit circuit makes a GHZ state: H on qubit 0, CNOT from 0 to 1, CNOT from 1 to 2, then measure all. Put one error somewhere and see which result bits the Pauli frame marks as flipped. The marks turn a run without the error into an equally likely run with it. Qubit 0 is the left digit." model="Exact simulation" notShown="Measurements in the middle, resets, random noise, the tableau itself, and any speed.">
+  <Guess {...guess} />
+  <CalcLab id="stabilizer-sim" lab={mathLab} />
+</Lab>

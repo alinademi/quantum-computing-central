@@ -265,6 +265,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | smolin-2013-factoring | Smolin, Smith and Vargo | 2013 | Pretending to factor large numbers on a quantum computer | arXiv | Preprint | Research | - | arXiv:1301.7007 | https://arxiv.org/abs/1301.7007v1 | Published as Oversimplifying quantum factoring, Nature 499, 163 (2013) |
 | stefanazzi-2022-qick | Stefanazzi et al. | 2022 | The QICK (Quantum Instrumentation Control Kit): Readout and control for qubits and detectors | Review of Scientific Instruments | Paper | Research | 10.1063/5.0076249 | arXiv:2110.00557 | https://arxiv.org/abs/2110.00557v1 | v1 read (2021) |
 | steinacker-2025-foundry | Steinacker et al. | 2025 | Industry-compatible silicon spin-qubit unit cells exceeding 99% fidelity | Nature | Paper | Research | 10.1038/s41586-025-09531-9 | arXiv:2410.15590 | - | arXiv title: "A 300 mm foundry silicon spin qubit unit cell exceeding 99% fidelity in all operations" |
+| stim-gates | Stim developers | - | Gates supported by Stim | GitHub | Docs | University | - | - | https://github.com/quantumlib/Stim/blob/ffe0d043598ed5df0851a3e6b4920359a23fafbd/doc/gates.md | Read 24 December 2026 |
+| stim-readme | Stim developers | - | Stim README | GitHub | Docs | University | - | - | https://github.com/quantumlib/Stim/blob/ffe0d043598ed5df0851a3e6b4920359a23fafbd/README.md | Read 24 December 2026 |
 | stray-2022-gravity | Stray et al. | 2022 | Quantum sensing for gravity cartography | Nature | Paper | Research | 10.1038/s41586-021-04315-3 | - | https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf | University of Birmingham repository copy, CC BY; read 24 December 2026 |
 | strathclyde-2025-harlequin | University of Strathclyde | 2025 | Quantum navigation system successfully tested at sea | University of Strathclyde News | Report | Intro | - | - | https://www.strath.ac.uk/whystrathclyde/news/2025/quantumnavigationsystemsuccessfullytestedatsea/ | 18 December 2025; read 24 December 2026 |
 | takeda-2026-fidelity | Takeda et al. | 2026 | Assessing fidelity-limiting factors and achieving single-qubit gate fidelity beyond 99.999% in driven silicon spin qubits | arXiv | Preprint | Research | - | arXiv:2608.11072 | https://arxiv.org/abs/2608.11072v1 | v1, August 2026 |
@@ -2922,9 +2924,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | density-matrix-sim | qiskit-docs | Build noise models | https://quantum.cloud.ibm.com/docs/en/qiskit/build-noise-models |
 | density-matrix-sim | cirq-docs | Noisy simulation | https://quantumai.google/cirq/simulate/noisy_simulation |
 | density-matrix-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |
-| stabilizer-sim | gidney-2021-stim | Full paper: Stim | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/ |
+| stabilizer-sim | gidney-2021-stim | How Stim tracks errors as frames | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=8 |
+| stabilizer-sim | aaronson-2004-stabilizer | The tableau method | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | stabilizer-sim | aaronson-2018-notes | Section 28.1, The Gottesman-Knill theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |
-| stabilizer-sim | aaronson-2004-stabilizer | Full paper: CHP stabilizer simulation | https://arxiv.org/abs/quant-ph/0406196 |
 | tensor-network-sim | vidal-2003-simulation | Full paper: slightly entangled states (MPS) | https://arxiv.org/abs/quant-ph/0301063 |
 | tensor-network-sim | markov-2008-tensor | Full paper: tensor network contraction | https://arxiv.org/abs/quant-ph/0511069 |
 | tensor-network-sim | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |

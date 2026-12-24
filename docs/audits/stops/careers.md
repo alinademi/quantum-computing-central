@@ -1,6 +1,6 @@
 # careers: lesson build (#247)
 
-[Issue #247](https://github.com/alinademi/quantum-algos/issues/247). Writer evidence for a new lesson. Audited 2026-12-24 at commit b8835abec8433bd264132f1276e7ee5d9067b8f1. Line numbers refer to `src/content/stops/careers.mdx` at that commit.
+[Issue #247](https://github.com/alinademi/quantum-algos/issues/247). Writer evidence for a new lesson. Audited 2026-12-24 at commit aad7830e266a49483ec35abe64988a1af6aab0c4. Line numbers refer to `src/content/stops/careers.mdx` at that commit.
 
 **Scope:** job types and who hires. **Needs:** use-cases. **Neighbours:** skills (not built) owns what to learn and where; who-builds is not on main at this base.
 
@@ -18,6 +18,8 @@
 | ca-08 | Quantum skills are not needed for all jobs; unknown bias in who answered | Report | SOURCE-VERIFIED | Hughes p.3, p.4 | none |
 | ca-09 | Europe: most interviews in Germany (13), then France (6); all companies already working on quantum technology | Study method | SOURCE-VERIFIED | Greinert p.6, p.7 | kept apart from US figures |
 | ca-10 | 12 of 34 companies spoke of a shortage; greatest shortage seems to be of engineers; shift from PhD to master's, above all in start-ups | Interview findings | SOURCE-VERIFIED | Greinert p.8, p.9, p.31 | the authors' "seems" kept |
+| ca-12 | A PhD was marked (more than half of those answering) for error correction scientist, experimental physicist, theoretical physicist, computational chemist, photonics or optics engineer or scientist, quantum algorithm developer (also master's), data scientist (also master's), control systems engineer (also master's and bachelor's); myth says "many research roles" | Survey table | SOURCE-VERIFIED | Hughes p.5 Table I, page rendered | 8 of 19 named roles; the "other" row is not named |
+| ca-13 | 95% of the 21 companies (20) had at least one employee with a physics PhD | Report | SOURCE-VERIFIED | Fox p.9 Fig. 3, page rendered; text p.8 | said as companies, not jobs |
 | ca-11 | Lab rows and guess | Calculation | PROVEN | P1, tests | `notShown` said |
 
 ## Proofs
@@ -39,7 +41,7 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 
 | Key | Version | Bytes | SHA-256 | Pages read |
 |---|---|---|---|---|
-| fox-2020-industry | https://arxiv.org/pdf/2006.16444v2 | 3023785 | `45b85e2af1cd4bab939c5988a8b5041acd85e9de6270094744ade1ce3a75183b` | 1, 3, 5, 6, 10, 11, 15, 16 |
+| fox-2020-industry | https://arxiv.org/pdf/2006.16444v2 | 3023785 | `45b85e2af1cd4bab939c5988a8b5041acd85e9de6270094744ade1ce3a75183b` | 1, 3, 5, 6, 8-11, 15, 16 |
 | hughes-2021-needs | https://arxiv.org/pdf/2109.03601v1 | 481278 | `38670ce76109e8c30e9a853b2e7b0433ff53339d9ab6657954cbdcd075a035db` | 1-5, 7, 9 |
 | greinert-2024-industry | https://arxiv.org/pdf/2407.21598v1 | 3809730 | `72c817eadecf7dd0948f30e190b302acddf97c2267d16d5d3786312aa69eb6d8` | 1, 6-9, 31 |
 

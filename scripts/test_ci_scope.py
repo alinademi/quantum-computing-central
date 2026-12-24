@@ -37,7 +37,7 @@ class ScopeTests(unittest.TestCase):
         return {'before': before or self.base, 'after': self.git('rev-parse', 'HEAD'),
                 'ref': 'refs/heads/' + branch, 'repository': {'default_branch': 'main'}}
 
-    def lookup(self, sha, branch):
+    def lookup(self, sha, branch, busy=False):
         name, run = self.green.get(sha, ('', None))
         return run if branch == name or branch is None and name != 'main' else None
 
@@ -57,7 +57,8 @@ class ScopeTests(unittest.TestCase):
     def test_runtime_inputs(self):
         for path, expected in [('docs/curriculum.md', 'app'), ('src/content/stops/a.mdx', 'app'),
                                ('docs/references.md', 'full'), ('scripts/check-ref.py', 'full'),
-                               ('package-lock.json', 'full'), ('.github/workflows/check.yml', 'full'),
+                               ('package-lock.json', 'app'), ('package.json', 'app'),
+                               ('.github/workflows/check.yml', 'full'), ('sub/package.json', 'full'),
                                ('unknown.conf', 'full'), ('docs/unknown.md', 'full'),
                                ('docs/deploy.md', 'docs'), ('docs/repo-settings.md', 'docs'),
                                ('docs/blog-strategy.md', 'docs'), ('docs/science-rules.md', 'docs'),
@@ -72,6 +73,15 @@ class ScopeTests(unittest.TestCase):
                 self.git('reset', '--hard', self.base)
                 self.commit(path, 'change')
                 self.assertEqual(self.plan().mode, expected)
+
+    def test_package_files_with_references_or_a_checker_are_full(self):
+        for other in ('docs/references.md', 'scripts/check-ref.py'):
+            with self.subTest(other=other):
+                self.git('reset', '--hard', self.base)
+                self.commit('package.json', 'change')
+                self.commit('package-lock.json', 'change')
+                self.commit(other, 'change')
+                self.assertEqual(self.plan().mode, 'full')
 
     def test_claim_records_are_site_changes(self):
         # /evidence/ is built from them, so an edit must build and browse the site.
@@ -221,7 +231,7 @@ class ScopeTests(unittest.TestCase):
 
     def test_same_sha_lookup_error_uses_normal_scope(self):
         head = self.commit('docs/audits/repair.md', 'report')
-        def lookup(sha, branch):
+        def lookup(sha, branch, busy=False):
             if sha == head:
                 raise RuntimeError('API unavailable')
             return self.lookup(sha, branch)
@@ -373,6 +383,83 @@ class HeavyTests(unittest.TestCase):
         for name in ci.HEAVY_STEPS:
             self.assertIn(f'- name: {name}\n', workflow)
         self.assertIn('python3 -B scripts/ci_scope.py heavy', workflow)
+
+
+class BusyMainTests(unittest.TestCase):
+    """May a branch use a main commit whose `check` job passed while `heavy` still runs?"""
+    repo = 'owner/repo'
+    setUp_repo, git, commit, event = ScopeTests.setUp, ScopeTests.git, ScopeTests.commit, ScopeTests.event
+
+    def setUp(self):
+        self.setUp_repo()
+        self.commit('docs/audits/repair.md', 'report')
+        self.run = {'id': 7, 'event': 'push', 'head_sha': self.base, 'head_branch': 'main',
+                    'head_repository': {'full_name': self.repo}, 'path': ci.WORKFLOW,
+                    'status': 'in_progress', 'conclusion': None}
+        self.check = {'name': 'check', 'status': 'completed', 'conclusion': 'success'}
+        self.heavy = {'name': 'heavy', 'status': 'in_progress', 'conclusion': None}
+        self.jobs = {'total_count': 2, 'jobs': [self.check, self.heavy]}
+
+    def api(self, query):
+        if '/jobs?' in query:
+            if isinstance(self.jobs, Exception):
+                raise self.jobs
+            return self.jobs
+        runs = [self.run] if self.base in query else []
+        return {'total_count': len(runs), 'workflow_runs': runs}
+
+    def mode(self, event=None):
+        with patch.object(ci, 'gh_api', self.api), patch.dict('os.environ', {'GITHUB_REPOSITORY': self.repo}):
+            return ci.plan('push', event or self.event(), self.git, ci.lookup).mode
+
+    def test_passed_check_with_heavy_running_or_waiting_is_a_baseline(self):
+        for status in ('in_progress', 'queued'):
+            with self.subTest(heavy=status):
+                self.heavy['status'] = status
+                self.assertEqual(self.mode(), 'docs')
+
+    def test_check_job_not_passed_is_full(self):
+        for status, conclusion in [('completed', 'failure'), ('completed', 'cancelled'), ('completed', 'skipped'),
+                                   ('in_progress', None), ('queued', None)]:
+            with self.subTest(status=status, conclusion=conclusion):
+                self.check.update(status=status, conclusion=conclusion)
+                self.assertEqual(self.mode(), 'full')
+
+    def test_completed_failed_run_is_full_even_if_check_passed(self):
+        for conclusion in ('failure', 'cancelled', 'timed_out', None):
+            with self.subTest(conclusion=conclusion):
+                self.run.update(status='completed', conclusion=conclusion)
+                self.assertEqual(self.mode(), 'full')
+
+    def test_failed_job_in_a_run_still_in_progress_is_full(self):
+        self.heavy.update(status='completed', conclusion='failure')
+        self.assertEqual(self.mode(), 'full')
+
+    def test_run_not_in_progress_is_full(self):
+        for status in ('queued', 'waiting', 'pending', None):
+            with self.subTest(status=status):
+                self.run['status'] = status
+                self.assertEqual(self.mode(), 'full')
+
+    def test_missing_odd_or_unreadable_jobs_are_full(self):
+        for reply in ({'total_count': 1, 'jobs': [self.heavy]}, {'total_count': 0, 'jobs': []},
+                      {'total_count': 3, 'jobs': [self.check, self.heavy]},
+                      {'total_count': 3, 'jobs': [self.check, self.check, self.heavy]},
+                      {'jobs': [self.check]}, {'total_count': 1, 'jobs': None}, {'message': 'Not Found'},
+                      None, RuntimeError('API unavailable')):
+            with self.subTest(reply=reply):
+                self.jobs = reply
+                self.assertEqual(self.mode(), 'full')
+
+    def test_push_to_main_still_needs_a_completed_baseline(self):
+        self.git('checkout', 'main')
+        self.commit('docs/audits/other.md', 'report')
+        self.assertEqual(self.mode(self.event(branch='main')), 'full')
+
+    def test_issue_branch_run_still_in_progress_is_never_reused(self):
+        self.run.update(head_branch='issue-1-test')
+        with patch.object(ci, 'gh_api', self.api), patch.dict('os.environ', {'GITHUB_REPOSITORY': self.repo}):
+            self.assertIsNone(ci.lookup(self.base, None, busy=True))
 
 
 class RunTests(unittest.TestCase):

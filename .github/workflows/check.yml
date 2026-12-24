@@ -1,5 +1,5 @@
 # Branch pushes run the fast `check` job: the applicable checks against a verified
-# green main baseline. Unknown scope runs all.
+# main baseline (green, or its `check` job passed while `heavy` runs). Unknown scope runs all.
 # The `heavy` job (browser, accessibility and reproducible-build suites) runs on
 # pushes to main and in the weekly run, not on branches.
 # Weekly, run the complete suite. The live link replay is weekly-links.yml, so a

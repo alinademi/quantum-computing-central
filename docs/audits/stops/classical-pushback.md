@@ -1,6 +1,6 @@
 # classical-pushback: lesson build (#278)
 
-[Issue #278](https://github.com/alinademi/quantum-algos/issues/278). Writer evidence for a new lesson. Audited 2026-12-24 at commit 53defe1af0ba9185852560ed2028deb1e353343d. Line numbers refer to `src/content/stops/classical-pushback.mdx` at that commit.
+[Issue #278](https://github.com/alinademi/quantum-computing-central/issues/278). Writer evidence for a new lesson. Audited 2026-12-24 at commit 53defe1af0ba9185852560ed2028deb1e353343d. Line numbers refer to `src/content/stops/classical-pushback.mdx` at that commit.
 
 **Scope:** Advantage claims can meet better classical methods later, so the line between quantum and classical keeps moving.
 

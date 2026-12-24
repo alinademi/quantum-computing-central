@@ -1,6 +1,6 @@
 # gpu-sim: lesson build (#276)
 
-[Issue #276](https://github.com/alinademi/quantum-algos/issues/276). Writer evidence for a new lesson. Audited 2026-12-24 at commit b833555799a9f7b926a73f60b4b5af1d291e9164. Line numbers refer to `src/content/stops/gpu-sim.mdx` at that commit.
+[Issue #276](https://github.com/alinademi/quantum-computing-central/issues/276). Writer evidence for a new lesson. Audited 2026-12-24 at commit b833555799a9f7b926a73f60b4b5af1d291e9164. Line numbers refer to `src/content/stops/gpu-sim.mdx` at that commit.
 
 **Scope:** Speeding simulators with GPUs and clusters (cuQuantum, qsim).
 

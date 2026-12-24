@@ -1,6 +1,6 @@
 # network-stack: lesson build (#287)
 
-[Issue #287](https://github.com/alinademi/quantum-algos/issues/287). Writer evidence for a new lesson. Audited 2026-12-24 at commit e2bb19627b52c0b9280050c85e1d23183c7d7afb. Line numbers refer to `src/content/stops/network-stack.mdx` at that commit.
+[Issue #287](https://github.com/alinademi/quantum-computing-central/issues/287). Writer evidence for a new lesson. Audited 2026-12-24 at commit e2bb19627b52c0b9280050c85e1d23183c7d7afb. Line numbers refer to `src/content/stops/network-stack.mdx` at that commit.
 
 **Scope:** Layers and protocols for quantum networks, like the internet's TCP/IP stack.
 

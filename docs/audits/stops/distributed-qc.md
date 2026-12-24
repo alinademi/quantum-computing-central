@@ -1,6 +1,6 @@
 # distributed-qc: lesson build (#286)
 
-[Issue #286](https://github.com/alinademi/quantum-algos/issues/286). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5f648d047f81c6985507548260cb958fea02330e. Line numbers refer to `src/content/stops/distributed-qc.mdx` at that commit.
+[Issue #286](https://github.com/alinademi/quantum-computing-central/issues/286). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5f648d047f81c6985507548260cb958fea02330e. Line numbers refer to `src/content/stops/distributed-qc.mdx` at that commit.
 
 **Scope:** Link small quantum processors into one bigger machine with teleported gates.
 

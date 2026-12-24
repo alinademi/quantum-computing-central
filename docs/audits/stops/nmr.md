@@ -1,6 +1,6 @@
 # nmr: lesson build (#146)
 
-[Issue #146](https://github.com/alinademi/quantum-algos/issues/146). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 7d43aecab0f46c2ae84be498a55937caee1f89f4. Line numbers refer to `src/content/stops/nmr.mdx` at that commit. Sim `src/lib/sims/nmr.ts`, tests `nmr.test.ts`.
+[Issue #146](https://github.com/alinademi/quantum-algos/issues/146). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7d43aecab0f46c2ae84be498a55937caee1f89f4. Line numbers refer to `src/content/stops/nmr.mdx` at that commit. Sim `src/lib/sims/nmr.ts`, tests `nmr.test.ts`.
 
 **Scope:** spins in liquid molecules ran the first small algorithms, including factoring 15 in 2001, but the method used does not scale. The curriculum row said "cannot scale", which claimed too much, and is changed here. **Needs:** qubit-control (built).
 
@@ -67,3 +67,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | smolin-2013-factoring | https://arxiv.org/pdf/1301.7007v1 | arXiv v1 | 200, 301532 | `8f3e200123a615c80a3bf7fb63e4b820ffc80c8f96c4e852cdc77bacb972601f` | Title and authors | PDF pp. 1, 5 |
 | jones-1998-deutsch | https://arxiv.org/pdf/quant-ph/9801027v2 | arXiv v2 | 200, 194471 | `f08a1323bee51ba54245b8ad0aae7548226c92a5a6b0e6580adaf25e4d9d215c` | Title and authors | PDF p. 1 |
 | chuang-1998-algorithm | https://arxiv.org/pdf/quant-ph/9801037v2 | arXiv v2 | 200, 340085 | `ae6ce3a7ab15f44185613cbbaf63c8afe5dc55405f703b5ddc66a6495430c367` | Title and authors | PDF p. 1 |
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#146](https://github.com/alinademi/quantum-algos/issues/146).

@@ -1,6 +1,6 @@
 # repeated-rounds: lesson build (#149)
 
-[Issue #149](https://github.com/alinademi/quantum-algos/issues/149). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f29f3e6b7f0e1a46ee398403db22d8eb52d464cd. Line numbers refer to `src/content/stops/repeated-rounds.mdx` at that commit. Sim `src/lib/sims/repeated-rounds.ts`, tests `repeated-rounds.test.ts`.
+[Issue #149](https://github.com/alinademi/quantum-algos/issues/149). Writer evidence for a new lesson. Audited 2026-12-24 at commit f29f3e6b7f0e1a46ee398403db22d8eb52d464cd. Line numbers refer to `src/content/stops/repeated-rounds.mdx` at that commit. Sim `src/lib/sims/repeated-rounds.ts`, tests `repeated-rounds.test.ts`.
 
 **Scope:** the checks can be wrong too, so they repeat and are decoded in space and time together. **Needs:** surface-code, readout (built).
 
@@ -47,3 +47,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | gidney-2021-stim | https://arxiv.org/pdf/2103.02202 | arXiv v3 | 200, 980894 | `789820e870a064974449cd2a3dcaa2e47062f9e34fcb5d7bfe8f958308162bc9` | Title and author | Section 5.6, PDF p. 15 |
 | google-2021-repetition | https://arxiv.org/pdf/2102.06132 | arXiv v1 | 200, 10700330 | `d296436979f11006368a4846ca0e5269be9771f4964f137ebd80d39e1318eb76` | Title | PDF p. 2 |
 | google-2024-threshold | https://arxiv.org/pdf/2408.13687 | arXiv v1 | 200, 3825803 | `9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368` | Title | Detection probabilities, main text and supplement |
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#149](https://github.com/alinademi/quantum-algos/issues/149).

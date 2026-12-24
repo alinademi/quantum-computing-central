@@ -729,9 +729,10 @@
     },
     {
       "id": "correlated-errors",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/148",
-      "fingerprint": "a3f9780185b10c22c4b0eed8e61c85cf0a6e8616841bc5ee92d1b34e0f42a40b",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/correlated-errors.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "87727b5c02f1ce439576ebc4d4634487234bece88c1c3c6bf3ca4b19dfac4f7f",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1654,9 +1655,10 @@
     },
     {
       "id": "nmr",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/146",
-      "fingerprint": "f573b35b138723e7d692fb25bef380f86141e0bc743ab26d29f176a48cbdbf62",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/nmr.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "ac909311d39af2c41fe350efb1ae918ee6e78d5ac933b58c91fca5017cb61e8b",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2211,9 +2213,10 @@
     },
     {
       "id": "quantum-volume",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/150",
-      "fingerprint": "776be11cd0e18ee9829b781ec843ba72583871df96800b2aebae013cda2b29c1",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-volume.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "c7fb0fef716ba9c5dfad854949ad62e6a7b26c002bb0cf6200bf91858306bd9d",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2314,9 +2317,10 @@
     },
     {
       "id": "readout-mitigation",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/153",
-      "fingerprint": "605e2ee7e409280dfc327d0ea9169160ed18c8bf3879629f062e8574a70f667a",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/readout-mitigation.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "b5f37b376b39833ca6b91723b688d5eddb99bb9d1f16d21aad3c12d5e677ab14",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2343,9 +2347,10 @@
     },
     {
       "id": "repeated-rounds",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/149",
-      "fingerprint": "921114fbf195b7b108b154c566836ba57196a7bd671224eff97fc18be1827aa9",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/repeated-rounds.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "0b9979aeb5ccaa4491d91abbb63a18f876ee86bc75de96cdbd3d0442c8564b75",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2358,9 +2363,10 @@
     },
     {
       "id": "resource-estimation",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/151",
-      "fingerprint": "9a84679a4e0571ab66f89686196313e7370577f837231a2f20e607985cb0a032",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/resource-estimation.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "36b289cce61b6f44277f328400dc445f62687ff707def366d413f5803ae59aaa",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2513,9 +2519,10 @@
     },
     {
       "id": "software-stack",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/152",
-      "fingerprint": "6750a21750197525cfb65ce4fbee83c9c3709c0368b4aa5dc1788f3348fde030",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/software-stack.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "a81ade7b5b0d4de195589d64b8da68feeeda5358dfcff7d3828d42ad3b7faf82",
       "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
     },
     {
@@ -2563,9 +2570,10 @@
     },
     {
       "id": "spin-qubits",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/147",
-      "fingerprint": "74ec04752012f4bdc6119966e88df97f404992ba738945818a92f3af1af5b85d",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/spin-qubits.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "0c63f83419a28cbf6066f495c76690a8c6f86ce3d4b34dff9d0e8b03594a9d55",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

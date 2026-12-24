@@ -1,6 +1,6 @@
 # software-stack: lesson build (#152)
 
-[Issue #152](https://github.com/alinademi/quantum-algos/issues/152). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 5ba5433883fc42ca1479b94cdd63bf6a982a1e2f. Line numbers refer to `src/content/stops/software-stack.mdx` at that commit. Sim `src/lib/sims/software-stack.ts`, tests `software-stack.test.ts`.
+[Issue #152](https://github.com/alinademi/quantum-algos/issues/152). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5ba5433883fc42ca1479b94cdd63bf6a982a1e2f. Line numbers refer to `src/content/stops/software-stack.mdx` at that commit. Sim `src/lib/sims/software-stack.ts`, tests `software-stack.test.ts`.
 
 **Scope:** layers from app to algorithm, circuit, compiler, pulses and chip, and where each tool sits. **Needs:** circuits (built).
 
@@ -55,3 +55,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | QIR specification repository | https://github.com/qir-alliance/qir-spec | default branch | 249143 | `d31ea377433a6e00f788103d79b4d9bb12c02cea0576f7bcb4a2524fd1d682c7` | QIR Alliance's repository | README, first paragraph |
 | Amazon Braket, pulse control | https://docs.aws.amazon.com/braket/latest/developerguide/braket-pulse-control.html | latest | 17637 | `3128e2ef4c7ef5164a2965b1d7be238fa84f36276415c6f0dded687c19c4403f` | Vendor's own documentation | First paragraphs |
 | OpenPulse grammar | https://openqasm.com/language/openpulse.html | live specification | 129889 | `192278bb93b4f6cc256eba3987aa4395048e44764e8eda432fc7a0c26747eaaf` | Project's own site | Opening note |
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#152](https://github.com/alinademi/quantum-algos/issues/152).

@@ -1,6 +1,6 @@
 # spin-qubits: lesson build (#147)
 
-[Issue #147](https://github.com/alinademi/quantum-algos/issues/147). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c68edf093f038995aad44153261bed121c77e79d. Line numbers refer to `src/content/stops/spin-qubits.mdx` at that commit. Sim `src/lib/sims/spin-qubits.ts`, tests `spin-qubits.test.ts`.
+[Issue #147](https://github.com/alinademi/quantum-algos/issues/147). Writer evidence for a new lesson. Audited 2026-12-24 at commit c68edf093f038995aad44153261bed121c77e79d. Line numbers refer to `src/content/stops/spin-qubits.mdx` at that commit. Sim `src/lib/sims/spin-qubits.ts`, tests `spin-qubits.test.ts`.
 
 **Scope:** qubits made from electron or nuclear spins in silicon dots or donors, one spin or a few per qubit, close to normal chip making. The curriculum row said "Single electron or nuclear spins", which left out qubits of two or three spins, and is changed here. **Needs:** qubit (built).
 
@@ -62,3 +62,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | ibm-2026-spin-qec | https://arxiv.org/pdf/2612.31343v2 | arXiv v2 | 200, 2741593 | `04c24d7092a45d1f80b5ab705e961aad59e464ea4a5c7ddb6eba332fe12c3de2` | Title and authors | PDF pp. 1-6 |
 | takeda-2026-fidelity | https://arxiv.org/pdf/2608.11072v1 | arXiv v1 | 200, 6281757 | `281dc4d25f4b3bb146c34500e8204bb61801c8501fdfad042e32cd62edff28bb` | Title and authors | PDF p. 1 |
 | harvey-2022-spin | https://arxiv.org/pdf/2204.04261v1 | arXiv v1 | 200, 1775971 | `3a08bd43e1f8183b692338c81cfc81e23b12afb4e7817627743a31029b159720` | Title and author | Reading pick: section III, single-spin qubits |
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#147](https://github.com/alinademi/quantum-algos/issues/147).

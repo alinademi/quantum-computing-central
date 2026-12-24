@@ -1,6 +1,6 @@
 # readout-mitigation: lesson build (#153)
 
-[Issue #153](https://github.com/alinademi/quantum-algos/issues/153). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f86af2074236201e7ac365d7ce3c2261eb150ba6. Line numbers refer to `src/content/stops/readout-mitigation.mdx` at that commit. Sim `src/lib/sims/readout-mitigation.ts`, tests `readout-mitigation.test.ts`.
+[Issue #153](https://github.com/alinademi/quantum-algos/issues/153). Writer evidence for a new lesson. Audited 2026-12-24 at commit f86af2074236201e7ac365d7ce3c2261eb150ba6. Line numbers refer to `src/content/stops/readout-mitigation.mdx` at that commit. Sim `src/lib/sims/readout-mitigation.ts`, tests `readout-mitigation.test.ts`.
 
 **Scope:** measure how often 0 reads as 1 and 1 as 0, then undo it in the averages. **Needs:** readout, error-mitigation (built). The curriculum line changed in this build: the old one named only 0 read as 1, and said "in the counts".
 
@@ -62,3 +62,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | nation-2021-readout | https://arxiv.org/pdf/2108.12518v1 | arXiv v1 | 200, 1436177 | `70b49440f26ed9a35d4d4d67d7a9bf5aa49471cc08340b3589df6437f9a661ba` | Title, authors, journal reference | Sections I to V, PDF pp. 1-5 |
 | cai-2023-mitigation | https://arxiv.org/pdf/2210.00921v3 | arXiv v3 | 200, 1365805 | `0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe` | Title, authors | Section III.C, PDF pp. 9-11 |
 | ibm-course-toolsadvantage | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation | page as served | 200, 3334363 | `2073c1ad4b0512b736623b8508999087b6e1c44d192919c877033eb0a7a27a32` | Course page | Anchor `#m3`: the assignment matrix and M3 |
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#153](https://github.com/alinademi/quantum-algos/issues/153).

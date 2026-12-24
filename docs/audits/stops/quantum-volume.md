@@ -78,3 +78,7 @@ The three searches behind "largest we found": highest quantum volume announced i
 ## Not checked
 
 The journal bodies (preprints were read); the asymptotic result for model circuits was not re-proved; the vendor values were not reproduced; no full search of all makers.
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#150](https://github.com/alinademi/quantum-computing-central/issues/150).

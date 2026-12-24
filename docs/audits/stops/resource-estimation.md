@@ -63,3 +63,7 @@ PDFs fetched on 2026-12-24 with `curl` and a generic client name, no cookies, lo
 ## Not checked
 
 Journal versions, including the Quantum version of Gidney and Ekerå (the arXiv v3 was read); none of the estimates was reproduced beyond the arithmetic above; Pinnacle Table VI beyond its 1 µs rows.
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#151](https://github.com/alinademi/quantum-computing-central/issues/151).

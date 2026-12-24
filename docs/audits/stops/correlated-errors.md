@@ -1,6 +1,6 @@
 # correlated-errors: lesson build (#148)
 
-[Issue #148](https://github.com/alinademi/quantum-algos/issues/148). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0f153f3d63a5277b502d031f86aa954cf05b3423. Line numbers refer to `src/content/stops/correlated-errors.mdx` at that commit. Sim `src/lib/sims/correlated-errors.ts`, tests `correlated-errors.test.ts`.
+[Issue #148](https://github.com/alinademi/quantum-algos/issues/148). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0f153f3d63a5277b502d031f86aa954cf05b3423. Line numbers refer to `src/content/stops/correlated-errors.mdx` at that commit. Sim `src/lib/sims/correlated-errors.ts`, tests `correlated-errors.test.ts`.
 
 **Scope:** bursts that hit many qubits at once break the "errors are independent" rule codes rely on. **Needs:** noise-sources, threshold (built).
 
@@ -54,3 +54,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | google-2024-threshold | https://arxiv.org/pdf/2408.13687 | arXiv v1 | 200, 3825803 | `9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368` | Title | Section IV |
 | kurilovich-2026-bursts | https://arxiv.org/pdf/2506.18228 | arXiv v1 | 200, 3160125 | `49234dc0906a9496af851ac360e27f67698bf857b6b4ff544ce9dc99c6a2c9c6` | Authors; arXiv title differs by one word from the published one | PDF pp. 1-2, 10, appendices |
 | aharonov-2006-correlated | https://arxiv.org/pdf/quant-ph/0510231 | arXiv v1 | 200, 108807 | `768edb7788ec7835cba13964ab345829ec95e57aed82312b7db05b80c560639d` | Title and authors | Whole paper, PDF pp. 1-4 |
+
+## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
+
+PASS. The review is the `Review:` line for this revision on [#148](https://github.com/alinademi/quantum-algos/issues/148).

@@ -1,0 +1,64 @@
+---
+description: "How random circuits on a remote quantum computer can give randomness that a classical client checks, and what the client has to trust and assume."
+answer: "A client sends a remote quantum computer random circuits, wants output strings back fast and later scores some of them. A passing run guarantees fresh randomness only under assumptions: the client trusts itself, its secret seeds, its clock and its checking computer, and assumes that the server cannot fake the score within the time limit."
+myth:
+  claim: "A high score proves that the bits are random."
+  truth: "A server with enough time can compute every output's odds and always send the likeliest string. On a random circuit it scores higher than an honest server, and anyone who knows the circuit can predict its answer. A score test alone does not stop it. The time limit has to."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/certified-randomness.ts';
+
+<Depth level="kid">
+
+You want lottery numbers that nobody could have chosen in advance. You ask a quantum computer far away to make them, but you cannot see inside it. How would you know it did not just make them up?
+
+Send it a brand new puzzle every time: a random set of quantum operations. Each puzzle has its own favorite answers, a bit like a lopsided die that nobody has seen before. An honest quantum computer just rolls that die and answers fast. Later you spend a long time with a big ordinary computer working out the die's odds, and check that the answers tended to be likely ones.
+
+Now picture a cheater who works out the odds first and then always picks the top answer. If working them out takes much longer than the time you allow, its answer arrives too late.
+
+Where the picture breaks: nobody has proved that no cheater can be fast enough. The promise rests on how much computing a cheater has. Your own secrets, your clock and your checking computer must also be safe.
+
+</Depth>
+
+<Depth level="student">
+
+**The loop** ([Aaronson and Hung, p. 6](https://arxiv.org/pdf/2303.01625v1#page=6)):
+
+1. The client makes [random circuits](/learn/rcs/) from a short secret seed.
+2. It sends them to the server. Each answer must arrive within a time limit.
+3. Later, on its own classical computers, it scores some answers with [cross-entropy benchmarking](/learn/xeb/) (XEB).
+4. If time and score pass, an [extractor](/learn/randomness-extraction/) turns the raw strings into nearly uniform bits.
+
+**Worked example**, with made-up odds. A circuit has 4 outputs with odds 0.5, 0.25, 0.15 and 0.1. The score of one answer is 4 times its odds, minus 1. An honest server draws from these odds and expects 0.38, and each answer has 1 bit of min-entropy. A cheater who always sends the first string expects 1.0, with 0 bits.
+
+So the score alone proves nothing. For this cheater the time limit does the work. It finds the likeliest string by computing all 2ⁿ odds for n qubits, so its time grows fast with n, and a short enough limit shuts it out.
+
+**Certified**, in the paper that ran it, means this. For a small number ε, the result is within ε of an ideal that either stops, or outputs bits that are uniform and unrelated to what an outsider holds ([Liu and others, p. 4](https://arxiv.org/pdf/2503.20498v1#page=4)).
+
+**Limit.** The guarantee depends on what computers can do. [Bell tests](/learn/di-randomness/) need no such assumption, but need separated devices.
+
+</Depth>
+
+<Depth level="engineer">
+
+**What the client trusts.** Itself, the secrecy of its seeds (for the circuits, the test rounds and the extractor), its timer and the classical computers that check ([Liu and others, p. 11](https://arxiv.org/pdf/2503.20498v1#page=11), [p. 35](https://arxiv.org/pdf/2503.20498v1#page=35)). The server, its hardware and the channel are not trusted ([p. 28](https://arxiv.org/pdf/2503.20498v1#page=28)).
+
+**The definition.** With K the output, I the side information and "pass" the event of not stopping, the protocol is ε-sound if, in trace norm, $\rho_{KI}$ restricted to passing is within ε of $\tau_K \otimes \rho_I$ restricted to passing, where $\tau_K$ is the uniform state ([p. 24](https://arxiv.org/pdf/2503.20498v1#page=24)).
+
+**Why a score cannot be enough.** For output odds p over $N = 2^n$ strings, an honest server expects the score $N\sum p^2 - 1$. Always sending the likeliest string gives $N p_{\max} - 1$. Since $\sum p^2 \le p_{\max}\sum p = p_{\max}$, this cheater never scores lower, with zero entropy.
+
+**1. Theory (2023), under an unproven assumption.** Aaronson and Hung assume the Long List Hardness Assumption: no protocol of a certain kind (quantum-classical Arthur-Merlin, with quantum advice) can, in time about $2^B$ up to polynomial factors, tell a long list of circuits with their own samples from circuits with uniform strings ([p. 35](https://arxiv.org/pdf/2303.01625v1#page=35)). Assuming it, their [Theorem 5.11](https://arxiv.org/pdf/2303.01625v1#page=41) covers a server that [shares no entanglement](https://arxiv.org/pdf/2303.01625v1#page=34) with an eavesdropper. It speaks only about runs that the client accepts. It bounds the smooth min-entropy of the answers given the circuits: the randomness left, up to a small error ε, for someone who knows the circuits. Over m rounds that is at least an amount growing as m times B, less a term growing like √m, which is larger when passing was unlikely. With entanglement, their [Theorem 7.17](https://arxiv.org/pdf/2303.01625v1#page=70) holds [in the random oracle model](https://arxiv.org/pdf/2303.01625v1#page=1), where the circuits are black boxes. It has the same conditions, and the randomness is left even for an eavesdropper who holds the entangled system. Checking takes time about $2^n$ ([p. 7](https://arxiv.org/pdf/2303.01625v1#page=7)). These are their research theorems, reported and not re-proved here.
+
+**2. Experiment (March 2025), against a limited cheater.** A run on Quantinuum's H2-1 gives its guarantee against a cheater that runs some circuits on a quantum computer, once each, simulates the others classically with at most a set computing power, and does not choose which rounds to answer ([Liu and others, p. 11](https://arxiv.org/pdf/2503.20498v1#page=11)). That quantum computer [is taken as perfect](https://arxiv.org/pdf/2503.20498v1#page=4), and the cheater [has no better simulation method](https://arxiv.org/pdf/2503.20498v1#page=28) than the client. Anything outside that model is not covered. [Checkable advantage](/learn/verifiable-advantage/) gives its numbers.
+
+**3. Preprint (November 2025).** Liu and others ran a new protocol on Quantinuum's 98-qubit Helios computer: circuits of 64 qubits and 276 two-qubit gates, 11,961 circuit and answer pairs checked on the Aurora supercomputer, score 0.586, and on average 30 ms between sending the measurement bases and receiving the string ([p. 3](https://arxiv.org/pdf/2511.03686v1#page=3)). It turns weak randomness into nearly perfect randomness. The March run needed perfect randomness as input ([p. 2](https://arxiv.org/pdf/2511.03686v1#page=2)). Its security claim requires answers too fast to be simulated ([p. 1](https://arxiv.org/pdf/2511.03686v1#page=1)).
+
+</Depth>
+
+<Lab title="Can a score prove randomness?" intro="Choose a circuit and how the server answers. Compare the score with the randomness in one answer. This lab certifies nothing." model="Exact simulation" notShown="The time limit, the cost of simulating, drawn answers, the extractor and any security proof. It certifies nothing: score and entropy come from the ideal odds of a small simulated circuit.">
+  <Guess {...guess} />
+  <CalcLab id="certified-randomness" lab={mathLab} />
+</Lab>

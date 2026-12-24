@@ -1664,6 +1664,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mclauchlan-2026-compass | McLauchlan et al. | 2026 | Error-Corrected Memory and Logic on a Heavy-Hex Superconducting-Qubit Processor | arXiv | Paper | Research | - | arXiv:2610.11658 | https://arxiv.org/abs/2610.11658v1 | preprint |
 | roffe-2020-bposd | Roffe et al. | 2020 | Decoding across the quantum low-density parity-check code landscape | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.2.043423 | arXiv:2005.07016 | https://arxiv.org/abs/2005.07016v2 | read as arXiv v2; journal text not compared; arXiv title: "Decoding Across the Quantum LDPC Code Landscape" |
 | bausch-2024-alphaqubit | Bausch et al. | 2024 | Learning high-accuracy error decoding for quantum processors | Nature | Paper | Research | 10.1038/s41586-024-08148-8 | arXiv:2310.05900 | https://arxiv.org/abs/2310.05900v1 | read as arXiv v1 (2023), titled Learning to Decode the Surface Code; journal text not compared; arXiv title: "Learning to Decode the Surface Code with a Recurrent, Transformer-Based Neural Network" |
+| vanmeter-2012-path-selection | Van Meter et al. | 2012 | Path Selection for Quantum Repeater Networks | arXiv | Preprint | Research | - | arXiv:1206.5655 | https://arxiv.org/abs/1206.5655v1 | v1; read 24 December 2026 |
+| shchukin-2021-swapping | Shchukin and van Loock | 2021 | Optimal entanglement swapping in quantum repeaters | arXiv | Preprint | Research | - | arXiv:2109.00793 | https://arxiv.org/abs/2109.00793v1 | v1; read 24 December 2026 |
+| mai-2025-swapping-orders | Mai et al. | 2025 | Towards Optimal Orders for Entanglement Swapping in Path Graphs: A Greedy Approach | arXiv | Preprint | Research | - | arXiv:2504.14040 | https://arxiv.org/abs/2504.14040v3 | v3 of 10 September 2025; read 24 December 2026 |
 
 ## Learn more
 
@@ -2658,8 +2661,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | network-stack | kozlowski-2023-rfc9340 | Section 5, Architecture of a Quantum Internet | https://www.rfc-editor.org/rfc/rfc9340.html#section-5 |
 | network-stack | dahlberg-2019-linklayer | A proposed stack of layers, drawn and explained | https://arxiv.org/pdf/1903.09778v1#page=2 |
 | network-stack | pompili-2022-stack | A link layer run on two diamond nodes | https://arxiv.org/pdf/2111.11332v2#page=8 |
-| entanglement-routing | pant-2019-routing | Full paper: routing entanglement in the quantum internet | https://arxiv.org/abs/1708.07142v2 |
-| entanglement-routing | kozlowski-2023-rfc9340 | Section 7, A Thought Experiment Inspired by Classical Networks (routing) | https://www.rfc-editor.org/rfc/rfc9340.html#section-7 |
+| entanglement-routing | pant-2019-routing | Choosing paths when everyone knows which links worked | https://arxiv.org/pdf/1708.07142v2#page=5 |
+| entanglement-routing | shchukin-2021-swapping | Finding the fastest order of swaps in a chain | https://arxiv.org/pdf/2109.00793v1#page=1 |
+| entanglement-routing | kozlowski-2023-rfc9340 | Routing and signaling, a thought experiment | https://www.rfc-editor.org/rfc/rfc9340.html#section-7 |
 | distributed-qc | wang-2024-rfc9583 | Section 4.3, Distributed Quantum Computing | https://www.rfc-editor.org/rfc/rfc9583.html#section-4.3 |
 | distributed-qc | main-2025-distributed | A teleported gate between two ion modules, measured | https://arxiv.org/pdf/2407.00835v1#page=3 |
 | distributed-qc | cirac-1999-distributed | When noisy shared pairs are worth it | https://arxiv.org/pdf/quant-ph/9803017v2#page=1 |

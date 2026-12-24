@@ -1,0 +1,67 @@
+---
+description: "How a quantum network picks a path and the order of its swaps to deliver a Bell pair, and why the shortest path is not always best."
+answer: "Entanglement routing picks which links of a network to use, and in what order to join them, so that two users get a Bell pair. Links and joins fail by chance, so a longer path or a different order can deliver sooner."
+myth:
+  claim: "The path with the fewest links is always the best path."
+  truth: "Not always. With swaps that work 90% of the time, two links that each work 30% of the time succeed together in 0.081 of rounds, but four links at 80% succeed in 0.30."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/entanglement-routing.ts';
+
+<Depth level="kid">
+
+You want to cross a region with many small bridges. Some mornings a bridge is open and some mornings it is not. If you pick your road the night before, one closed bridge stops you. If you first hear which bridges are open, you can often find another way round.
+
+A quantum network has the same choice. It tries to make shared pairs on many short links, then joins the links that worked into one long pair between two users. It must also pick which joins to make first.
+
+Where the picture breaks: a closed bridge costs you only time, but a failed join destroys the pairs it used, and they must be made again. The news of which links worked also takes time to travel, and the pairs fade while they wait.
+
+</Depth>
+
+<Depth level="student">
+
+**The pieces.** Neighboring stations make [Bell pairs](/learn/bell-states/) on their link, which works only some of the time. A station holding one pair to each side can [swap](/learn/entanglement-swapping/) them into one longer pair. [Repeaters](/learn/repeaters/) do this along a line. In a mesh network there are many lines to choose from.
+
+**Choosing the path.** Take six stations in two rows of three, linked like a ladder, and route from one corner to the opposite one. Four paths exist, with 3, 3, 3 and 5 links. Let each link work with chance 0.6 in a round and each swap with chance 0.9.
+
+- One 3-link path fixed in advance needs all three links and both swaps: 0.6³ × 0.9² = 0.175.
+- If the path is chosen after hearing which links worked, any of the four will do: 0.392.
+
+**Fewest links is not always best.** Links differ. With swaps at 0.9, two links at 0.3 give 0.3² × 0.9 = 0.081. Four links at 0.8 give 0.8⁴ × 0.9³ = 0.30.
+
+**Choosing the order.** Take a chain of three links, with swaps that work half the time. The two end links often work (0.9 and 0.9) but suppose the right one is weak (0.9, 0.9, 0.1). Joining the two good links first takes 20.6 rounds on average. Insisting on joining the right pair first takes 40.1.
+
+**Limit.** These numbers assume that stored pairs never fade and that news arrives at once. Real memories and real distances change both.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model of the lab.** Time runs in rounds. In each round every link that is not already holding a pair tries once, and succeeds with its chance. Then swaps are made at once. A failed swap loses both pairs it used. Stored pairs never fade, each link holds at most one pair, and only one end-to-end pair is counted per round on the grid.
+
+**Path choice.** On the grid, with links at chance $p$ and swaps at $q$, one fixed 3-link path gives $p^3q^2$. Choosing after hearing gives
+$$
+\begin{aligned}
+P&=q^2\,(3p^3-2p^5-p^6+p^7)\\
+&\quad+q^4\,p^5(1-p)^2 .
+\end{aligned}
+$$
+The first term is the chance that some 3-link path works, the second that only the 5-link path does.
+
+**What is known.** On a square grid, in a model where everyone is told which links worked, [Pant and others](https://arxiv.org/pdf/1708.07142v2#page=5) show that a simple rule, taking shortest working paths first, reaches at least a quarter of the best possible rate, and they call the best rule an open problem. With perfect stations and one route, Pirandola shows for a [class of links](https://arxiv.org/pdf/1601.00966v4#page=24) that includes plain loss that the best route is the one whose weakest link is strongest. For links of unequal quality, Van Meter and others report that the classical [shortest-path method of Dijkstra](https://arxiv.org/pdf/1206.5655v1#page=1) works well in their simulations when each link costs the seconds it needs per pair.
+
+**Swap order.** A chain can be joined in many orders, and the pattern that halves the chain again and again is [not always the fastest](https://arxiv.org/pdf/2109.00793v1#page=1): Shchukin and van Loock find the best scheme by treating the chain as a Markov decision process. For longer chains of unequal links, Mai and others propose a [greedy rule](https://arxiv.org/pdf/2504.14040v3#page=1) for choosing the order.
+
+**Who knows what.** A path can be chosen in one place or step by step by the stations, and the stations need classical messages before they can act. [RFC 9340](https://www.rfc-editor.org/rfc/rfc9340.html#section-7) sketches routing and signaling like that of today's networks, as a thought experiment and not a standard.
+
+**Numbers of the lab.** Chain means are exact solutions of the Markov chain of the three links. With chances 0.5, 0.5, 0.5, swapping as soon as two neighbors are ready takes 10.3 rounds, against 11.2 for a fixed order. When both swaps are possible at once, the lab's rule makes the left one first. With chances 0.9, 0.9, 0.1 that rule takes 20.8 rounds, a little more than always starting on the left (20.6), so "as soon as possible" is not always the best order.
+
+</Depth>
+
+<Lab title="Pick the path, then the order" intro="Two small networks. In the grid, compare a path fixed in advance with a path chosen after hearing which links worked. In the chain, compare three orders of swapping." model="Math calculation" notShown="Fading memories, the time messages take, the quality of the pairs and their purification, several pairs or users at once, and larger networks.">
+  <Guess {...guess} />
+  <CalcLab id="entanglement-routing" lab={mathLab} />
+</Lab>

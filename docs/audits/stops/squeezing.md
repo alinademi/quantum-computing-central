@@ -28,7 +28,7 @@
 
 ## Proofs
 
-**P1.** Modes a (coherent, real α) and b (squeezed vacuum, ⟨b†b⟩ = sinh²r = s², ⟨b²⟩ = −sinh r cosh r). At mid fringe the count difference after the second beam splitter is D = i(b†a − a†b), up to sign, and its slope in the phase is a†a − b†b. ⟨D⟩ = 0. ⟨D²⟩ = ⟨a†a⟩(s² + 1) + (⟨a†a⟩ + 1)s² − ⟨a†²⟩⟨b²⟩ − ⟨a²⟩⟨b†²⟩ = α²(s² + 1) + (α² + 1)s² + 2α² sinh r cosh r = α²(cosh r + sinh r)² + s². With b² of the other sign, ⟨b²⟩ = +sinh r cosh r, the last term changes sign and gives α² e^(−2r) + s², the squeezing angle used. The slope is α² − s². Error propagation: Δθ² = (α² e^(−2r) + sinh²r)/(α² − sinh²r)².
+**P1.** Modes a (coherent, real α) and b (squeezed vacuum, ⟨b†b⟩ = sinh²r = s², and ⟨b²⟩ = +sinh r cosh r, which is the squeezing angle used). At mid fringe the count difference after the second beam splitter is D = i(b†a − a†b), up to sign, and its slope in the phase is a†a − b†b. ⟨D⟩ = 0. ⟨D²⟩ = ⟨a†a⟩(s² + 1) + (⟨a†a⟩ + 1)s² − ⟨a†²⟩⟨b²⟩ − ⟨a²⟩⟨b†²⟩ = α²(s² + 1) + (α² + 1)s² − 2α² sinh r cosh r = α²(cosh r − sinh r)² + s² = α² e^(−2r) + s². The slope is α² − s². Error propagation: Δθ² = (α² e^(−2r) + sinh²r)/(α² − sinh²r)².
 
 **P2.** Turn the state by θ about n, across the mean direction s. For small θ, J_⊥ changes on average by ±θ⟨J_s⟩, so Δθ = ΔJ_⊥/|⟨J_s⟩| per run = ξ/√N.
 

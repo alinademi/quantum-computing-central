@@ -1,0 +1,61 @@
+---
+description: "How atomic clocks keep time, how cesium sets the second, and how two very good clocks can tell which one is higher."
+answer: "An atomic clock counts the waves that move atoms between two energy levels. Cesium sets the second. Optical clocks use light, can be far more accurate than cesium clocks, and can tell a height difference, because a clock higher up ticks a little faster. A new definition of the second is being worked on."
+myth:
+  claim: "Atomic clocks work by radioactive decay."
+  truth: "An atomic clock counts the cycles of a wave that moves an atom between two energy levels. Nothing has to decay to make it tick. The second is set by cesium-133, which is stable."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/atomic-clocks.ts';
+
+<Depth level="kid">
+
+A clock needs something that repeats, and a way to count it. An old clock counts the swings of a pendulum. An atomic clock counts waves: the ones that make an atom jump from one state to another.
+
+As far as we know, every atom of one kind is exactly like every other. So, left alone, they all answer to the same wave. By agreement, one second is 9,192,631,770 waves for the atom cesium.
+
+Newer clocks use light. Light waves come more than ten thousand times faster, so the ticks are much finer, and the best of these clocks are more exact.
+
+A clock higher up ticks a tiny bit faster. This is an effect of gravity. The difference is far too small to feel, but two very good clocks can be compared, and then they tell which one is higher. People are also working on a new way to define the second with these clocks.
+
+Where the picture breaks: there are no hands and no gears, and one clock on its own notices nothing. The difference shows only when two clocks are compared.
+
+</Depth>
+
+<Depth level="student">
+
+**How it works.** A very steady source of microwaves or laser light is tuned until the atoms respond most, and [its cycles are counted](https://arxiv.org/abs/1407.3493v2). The second is defined by cesium: the [unperturbed cesium-133 frequency is 9,192,631,770 Hz](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=16). [NIST shows how a cesium beam clock does it](https://www.nist.gov/atomic-clocks/how-atomic-clocks-work/beams-atoms-first-atomic-clocks).
+
+**Optical clocks** use light, with hundreds of trillions of cycles per second or more. The best optical devices are [up to 100 times more accurate](https://www.bipm.org/en/committees/cg/cgpm/28-2026/resolution-4) than the best realizations of the cesium definition.
+
+**Height.** A clock higher by $h$ ticks faster by the fraction $g h / c^2$, where $g$ is the pull of gravity near the ground and $c$ the speed of light. For 1 cm that is about $1.09 \times 10^{-18}$.
+
+**Worked example.** Two clocks, one 1 m higher. The fraction is $9.80665 \times 1 / 299792458^2 \approx 1.09 \times 10^{-16}$. In one day, 86,400 seconds, the higher clock gains $86400 \times 1.09 \times 10^{-16}$ s, about 9.4 picoseconds (millionths of a millionth of a second).
+
+**Two kinds of doubt.** Systematic uncertainty is how far off the clock may be because shifts from its surroundings are not known exactly. Stability is how much its readings scatter, and how long one must average. A small number for one does not give a small number for the other. The smallest evaluated uncertainty we found, as of December 24, 2026, is about $1.2 \times 10^{-19}$, for a [lutetium-ion clock in Singapore](https://arxiv.org/abs/2512.07346v2) (published in Nature on 23 September 2026). It is the authors' own uncertainty budget.
+
+**The second may change.** In October 2026 the General Conference on Weights and Measures asked for work [towards a proposal for the new definition of the second](https://www.bipm.org/en/committees/cg/cgpm/28-2026/resolution-4), and a proposal for the date of its implementation, to be presented at its 29th meeting in 2030.
+
+**Limits.** To read a height, the two clocks must be linked, and compared for long enough to average out noise. The formula is for clocks at rest and heights that are small next to the Earth.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The rule.** For two clocks at rest on the Earth, to first order in the weak field, $\Delta f / f = \Delta U / c^2$, where $U$ is the [gravity potential](https://arxiv.org/abs/2309.14953v3), counted so that it rises with height and including the effect of the Earth's spin. Near the ground $\Delta U \approx g h$. What counts is the difference in potential, not the strength of the field: in a field of equal strength everywhere, two clocks at different heights would still differ.
+
+**Checked in the lab.** [Chou and co-authors (2010)](https://tf.nist.gov/general/pdf/2447.pdf#page=3) raised one aluminum-ion clock by 33 cm and saw the shift. [Bothwell and co-authors (2021 preprint)](https://arxiv.org/abs/2109.12238) resolved it inside one millimetre-scale sample of strontium atoms. [Grotti and co-authors](https://arxiv.org/abs/2309.14953v3) compared clocks 457 km apart with an uncertainty equal to 27 cm of height.
+
+**Uncertainty and stability** are treated as [two separate things](https://arxiv.org/abs/1407.3493v2): the error left after correcting known shifts, and the scatter from noise, which averaging can reduce.
+
+**Where the redefinition stands.** The second is still defined by the cesium-133 frequency, although the best optical standards are up to 100 times more accurate than its best realizations. [Resolution 4 of 2026](https://www.bipm.org/en/committees/cg/cgpm/28-2026/resolution-4) records that there is no agreement yet on the atom or atoms to use, that some comparisons between optical standards do not agree as well as they should, and that some of the conditions set for a change are not yet met.
+
+</Depth>
+
+<Lab title="How small a height can two clocks tell apart?" intro="Set how much higher one clock is, and how good the comparison is. The page works out the rate difference and the height at which it equals that uncertainty." model="Math calculation" notShown="Noise and averaging time, how the two clocks are linked, tides, motion of the clocks and the true shape of the Earth's gravity. Results are rounded to two or three digits.">
+  <Guess {...guess} />
+  <CalcLab id="atomic-clocks" lab={mathLab} />
+</Lab>

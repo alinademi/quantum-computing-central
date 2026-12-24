@@ -325,6 +325,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "annealing-claims",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/171",
+      "fingerprint": "39e7d2f050857204d28960b67db3bb64e82d72335eac28393fa7faa2c6e77ae9",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ansatz",
       "kind": "historical",
       "report": "docs/audits/batch-11.md",
@@ -345,6 +352,13 @@
       "report": "docs/audits/stops/atom-arrays.md",
       "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
       "fingerprint": "a822f91225a6e87d7b89ef772a65068be4099d1cfe1c6f532148df77aa24d1b2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "atom-interferometry",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/189",
+      "fingerprint": "19d81a555fba8a110be205fa091cae8bf567afdd2a6b6d9a7ed877023036923c",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1200,6 +1214,13 @@
       "report": "docs/audits/batch-06.md",
       "fingerprint": "cf702132f6432e56c6737fe6b83099a855ad642803efe0947fdf1f56f6831c63",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "frequency-conversion",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/186",
+      "fingerprint": "c2047b628bdc94371117a1781128a60bfa17e8648ec50ad35f88ec9415f0b1dd",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "ft-algorithm-demos",
@@ -2318,6 +2339,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "quantum-memories",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/185",
+      "fingerprint": "0c738db16544a9aa8e76f232f0c0096515e7f785c74a45acbe745065c84ecef2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-money",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-money.md",
@@ -2353,6 +2381,13 @@
       "report": "docs/audits/stops/quantum-sensing.md",
       "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
       "fingerprint": "ad4f019a7347c6e150dbccaabf5c6a8da34041cedfdd31f081db3d0f381d17a8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "quantum-standards",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/190",
+      "fingerprint": "3c500189effa7d1821c702d06783e279f9e49da1aa809b47d33eda2e0537f888",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2435,6 +2470,13 @@
       "report": "docs/audits/batch-12.md",
       "fingerprint": "682054ac249737372486d6ab118fa4bd88c21c6e10a7b5b03207eb3948f3e2bb",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "ramsey",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/187",
+      "fingerprint": "d26bbbba42f129ce85094c0000910f8a13687d3c09f29c8922dc0f9933f335fc",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "random-access-codes",
@@ -2648,6 +2690,13 @@
       "report": "docs/audits/stops/shor-code.md",
       "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
       "fingerprint": "7e786efa9c68baf1987a022a5d1c74b1e97c3948a67dc4191f7b978d9e6b9fe2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "shot-noise-limit",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/188",
+      "fingerprint": "a69a38cd715aa917591d9517cbff41b1026d7f45ffed1a9c890aed03c7153f58",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -3124,11 +3173,25 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "use-cases",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/172",
+      "fingerprint": "6a1f081ca86d60631f631294586287b7f0783ad4d48f3d733b36b2321003d551",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ustc-advantage",
       "kind": "reviewed",
       "report": "docs/audits/stops/ustc-advantage.md",
       "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
       "fingerprint": "11d65f1a31e3c6247948819ae88bfc18531d2286c14b2378fd74c16239d19f99",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "utility-2023",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/167",
+      "fingerprint": "82083c9970d0b0ffdd0b056428bfbc9d69bacf67d6d21d3b355e250bf4e7a6ba",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

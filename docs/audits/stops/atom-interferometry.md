@@ -1,6 +1,6 @@
 # atom-interferometry: lesson build (#189)
 
-[Issue #189](https://github.com/alinademi/quantum-algos/issues/189). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ecb39594a14675b58f1523d8fbe1c32b3de21757. Line numbers refer to `src/content/stops/atom-interferometry.mdx` at that commit. Sim `src/lib/sims/atom-interferometry.ts`, tests `atom-interferometry.test.ts`.
+[Issue #189](https://github.com/alinademi/quantum-algos/issues/189). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a470a4270455c2510d1bf6650ad17f789f7acba. Line numbers refer to `src/content/stops/atom-interferometry.mdx` at that commit. Sim `src/lib/sims/atom-interferometry.ts`, tests `atom-interferometry.test.ts`.
 
 **Scope:** split an atom's wave and rejoin it to measure gravity, rotation and acceleration. **Needs:** interference, quantum-sensing (built).
 

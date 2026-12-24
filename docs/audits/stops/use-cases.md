@@ -1,6 +1,6 @@
 # use-cases: lesson build (#172)
 
-[Issue #172](https://github.com/alinademi/quantum-computing-central/issues/172). Writer evidence for a new lesson. Audited 2026-12-24 at commit ed4c260cd62922b87b3521a0ead52e33df8cf237. Line numbers refer to `src/content/stops/use-cases.mdx`.
+[Issue #172](https://github.com/alinademi/quantum-computing-central/issues/172). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3a470a4270455c2510d1bf6650ad17f789f7acba. Line numbers refer to `src/content/stops/use-cases.mdx`.
 
 **Scope:** a map of candidate application areas with a status for each: proven, plausible or unclear. **Needs:** advantage (built). The curriculum line now states the rule and adds two sources, as approved for this ticket round.
 

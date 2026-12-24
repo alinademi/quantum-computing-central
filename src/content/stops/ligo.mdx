@@ -33,7 +33,7 @@ Where the picture breaks: LIGO does not hear sound. "Hiss" here means random fli
 
 **Worked example.** 6 decibels of squeezing cuts noise power to about a quarter, so the noise amplitude to about half. In an ideal detector, at a frequency where only shot noise counts, that is what you get. Real detectors lose some light and get less.
 
-**In the field.** LIGO has used squeezed light in its observing runs [since April 2019](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=2). In a 2023 paper, squeezed light in the two LIGO gravitational-wave detectors in the United States cut the noise amplitude near 1 kHz by [4.0 decibels at Hanford and 5.8 decibels at Livingston](https://par.nsf.gov/servlets/purl/10557007#page=2). Those data, from February to May 2023, used the new frequency-dependent squeezing.
+**In the field.** LIGO has used squeezed light in its observing runs [since April 2019](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=2). In a 2023 paper, squeezed light in the two LIGO gravitational-wave detectors in the United States cut the noise amplitude near 1 kHz by [4.0 decibels at Hanford and 5.8 decibels at Livingston](https://par.nsf.gov/servlets/purl/10557007#page=2). Those data are from February to May 2023. The 1 kHz figures are cuts in shot noise. With the new frequency-dependent squeezing the noise also [fell at low frequencies](https://par.nsf.gov/servlets/purl/10557007#page=5), where one fixed angle made it worse.
 
 **Limit.** Squeezing is fragile, since every lost photon lets ordinary noise back in. It also does nothing against noise that does not come from the light, such as heat moving the mirrors' coatings.
 
@@ -41,7 +41,7 @@ Where the picture breaks: LIGO does not hear sound. "Hiss" here means random fli
 
 <Depth level="engineer">
 
-**Model.** In an ideal, lossless interferometer, the outgoing light quadratures are $b_1=a_1$ and $b_2=a_2-K a_1$, plus the signal in $b_2$ ([Kimble and others, Eq. 16](https://arxiv.org/pdf/gr-qc/0008026v2#page=8)). The number $K$ depends on frequency and is large at low frequencies. With ordinary vacuum entering, the noise power in units of the standard quantum limit is [(Eq. 26)](https://arxiv.org/pdf/gr-qc/0008026v2#page=9)
+**Model.** In an ideal, lossless interferometer, the outgoing light quadratures are $b_1=a_1$ and $b_2=a_2-K a_1$, plus the signal in $b_2$ ([Kimble and others, Eq. 16](https://arxiv.org/pdf/gr-qc/0008026v2#page=8)). The number $K$ depends on frequency and is large at low frequencies. With ordinary vacuum entering, the noise power in units of the standard quantum limit is [(Eq. 27)](https://arxiv.org/pdf/gr-qc/0008026v2#page=9)
 
 $$
 \frac{S_h}{h_{\mathrm{SQL}}^2}=\frac12\left(\frac1K+K\right)
@@ -49,7 +49,7 @@ $$
 
 The first term is shot noise, the second radiation pressure. The sum is never below 1.
 
-**Squeezed vacuum.** With squeeze factor $r$ and one angle that suits shot noise, then with an angle [turned to suit each frequency](https://arxiv.org/pdf/gr-qc/0008026v2#page=12):
+**Squeezed vacuum.** With squeeze factor $r$, one angle that suits shot noise gives the first line below ([Eq. 53](https://arxiv.org/pdf/gr-qc/0008026v2#page=12)). An angle turned to suit each frequency gives the second ([Eq. 48](https://arxiv.org/pdf/gr-qc/0008026v2#page=11)).
 
 $$
 \frac12\left(\frac{e^{-2r}}{K}+Ke^{2r}\right)
@@ -59,11 +59,11 @@ $$
 \frac{e^{-2r}}{2}\left(\frac1K+K\right)
 $$
 
-The second needs an angle that depends on $K$. LIGO turns it by reflecting the squeezed light off a [300 m filter cavity](https://par.nsf.gov/servlets/purl/10557007#page=6). Decibels here compare noise amplitudes, $20\log_{10}$ of the ratio.
+The second needs an angle that depends on $K$. LIGO turns it by reflecting the squeezed light off a [300 m filter cavity](https://par.nsf.gov/servlets/purl/10557007#page=5). Decibels here compare noise amplitudes, $20\log_{10}$ of the ratio.
 
 **Reported, with dates.**
 
-- **Late 2011, Hanford** (published 2013). A test at LIGO lowered shot noise, which is the limit above 400 Hz, by [2.15 dB (28%)](https://arxiv.org/pdf/1310.0383v1#page=5).
+- **Late 2011, Hanford** (published 2013). A test at LIGO lowered shot noise, which is the limit above 400 Hz, by [2.15 dB](https://arxiv.org/pdf/1310.0383v1#page=5), which is about 22% lower noise amplitude.
 - **2019 run** (published December 2019). In both detectors, squeezing improved sensitivity to signals [above 50 Hz by up to 3 dB](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=2). Livingston ran with 2.7 dB (measured at 1.1 to 1.4 kHz) and Hanford with 2.0 dB, which [raised the range for colliding neutron stars by 14% and 12%](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=3) over no squeezing.
 - **February to May 2023** (published October 2023). Frequency-dependent squeezing raised that range by [15% to 18% over no squeezing](https://par.nsf.gov/servlets/purl/10557007#page=5). The same squeezing at all frequencies would have [cut it by 10% to 15%](https://par.nsf.gov/servlets/purl/10557007#page=5).
 - **Below the limit** (preprint April 2024; the data date is not stated). At Livingston, in a setup typical of the fourth run, the inferred quantum part, other noise subtracted, was [up to 3 dB below the standard quantum limit](https://arxiv.org/pdf/2404.14569v3#page=4) between 35 and 75 Hz. Noise that is not quantum was about twice as large there, in amplitude, so the quantum part had to be inferred.

@@ -1,0 +1,59 @@
+---
+description: "How to test a quantum program: read the state in a simulator, run it backwards, and judge random counts with a stated false alarm rate."
+answer: "You cannot, in general, look inside a running quantum program without changing it. So you test it in a simulator, run many shots and apply a statistical test whose error rates you state, or undo the program and check that you are back at the start."
+myth:
+  claim: "If the counts look right, the program is right."
+  truth: "No. A Bell pair with a minus sign gives the same chances of 00 and 11 as the correct one. An H on both qubits before reading shows the difference in every shot."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/debugging.ts';
+
+<Depth level="kid">
+
+A cook tastes a spoonful to check the soup. With a quantum program, tasting usually changes the soup. Each look gives only a small answer, and the pot must be cooked again for the next one.
+
+So the cook has other ways. Cook on paper first, where every step can be read. Cook many pots and count how often each answer comes. Or follow the recipe backwards and see whether the raw food comes back.
+
+Where the picture breaks: a soup is not undone by cooking backwards. A quantum program without measurements can be.
+
+</Depth>
+
+<Depth level="student">
+
+**No peeking.** Looking at a qubit in the middle of a program gives a 0 or 1 and in general changes the state. A [simulator](/learn/simulators/) is different: it keeps every amplitude, so your test can read them.
+
+**Forbidden outcomes.** A correct Bell program, on ideal qubits, gives only 00 and 11. Drop the CNOT and half of the shots give 10, writing the first qubit first. The chance that $N$ shots all miss that is $(1/2)^N$: after 5 shots, about 3%.
+
+**One basis is not enough.** Change the plus of the Bell pair into a minus. The counts of 00 and 11 stay the same for ever. Put an H on both qubits before reading, and the wrong pair gives 01 or 10 every time.
+
+**Undo it.** Run the program, then the correct circuit backwards. A correct program ends in 00 every time. This says nothing about other starting states.
+
+**Random answers need a rule.** A fair qubit should give about half ones. Rule: with 20 shots, pass from 6 to 14 ones. A correct program still fails 4.14% of the time: the **false alarm** rate. A wrong qubit with a 3/4 chance of 1 passes 38% of the time: a **miss**. More shots can lower both, if the pass range is chosen to fit the number of shots. See [statistics](/learn/statistics/) and [shots](/learn/shots/).
+
+**Many checks, many false alarms.** With 20 separate checks, each with a false alarm rate of exactly 5%, at least one fires 64% of the time on a correct program.
+
+**Bit order.** A Bell pair reads the same from both ends, so it cannot show that your program reads the digits in reverse. Test with an X on one qubit. See [your first program](/learn/hello-quantum/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Forbidden outcomes, exactly.** If a bug puts chance $q$ on outcomes the correct program never gives, $N$ independent shots miss it with chance $(1-q)^N$, and a correct ideal program never fails. On a noisy device a correct program does fail, so the rule must become a share with a stated false alarm rate.
+
+**Inverse test.** Let $V$ be the reference circuit and $U$ the tested one. $V^\dagger U$ applied to $|0\dots0\rangle$ gives all zeros with certainty exactly when $U|0\dots0\rangle=V|0\dots0\rangle$ up to a global phase.
+
+**All inputs.** Suppose the inverse test passes with certainty on all 2ⁿ basis inputs and on the input with every qubit in |+⟩. Then $U=V$ up to a global phase. The basis inputs make $V^\dagger U$ diagonal, and the all-plus input makes all its phases equal. This needs inputs prepared and undone without error and exact probabilities, and the number of inputs grows as 2ⁿ.
+
+**Invariants.** "The probabilities add to 1" holds for every unitary, so it catches no wrong gate. A useful invariant depends on the program: for example, that a helper qubit ends in 0.
+
+**Assertions.** [Huang and Martonosi](https://arxiv.org/pdf/1905.09721v1#page=3) propose chi-square tests on counts from a simulator, at [points marked in a program](https://arxiv.org/pdf/1905.09721v1#page=4). A correlation seen in one basis is not by itself a proof of entanglement. [Zhao's survey](https://arxiv.org/pdf/2007.07047v2#page=12) reviews testing methods.
+
+</Depth>
+
+<Lab title="Catch the bug" intro="Put one bug in a Bell program and pick a test. See the chance that the test notices. Below it, judge a coin-like qubit with a share test." model="Math calculation" notShown="Noise, drawn shots, reading amplitudes in the middle of a program, and larger programs.">
+  <Guess {...guess} />
+  <CalcLab id="debugging" lab={mathLab} />
+</Lab>

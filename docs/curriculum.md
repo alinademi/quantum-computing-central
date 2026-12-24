@@ -559,7 +559,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | qec-tools | QEC software | stabilizer-sim, decoders | - | Advanced | - | Build, simulate and decode codes with Stim, Sinter and PyMatching. | Gidney (2021); Higgott and Gidney (2023); Stim, Sinter and PyMatching documentation |
 | resource-estimators | Resource estimators | resource-estimation | - | Advanced | - | Tools that turn an algorithm into qubit and time counts (Microsoft Quantum resource estimator, Qualtran). | Beverland et al. (2022); Harrigan et al., arXiv:2409.04643 (2024) |
 | benchmark-tools | Benchmark suites | quantum-volume, transpilation | - | Intermediate | - | Shared test sets for devices and compilers (QED-C suite, SupermarQ, MQT Bench, Benchpress). | Lubinski et al., IEEE TQE 4 (2023); Tomesh et al., HPCA (2022); Quetschlich et al., Quantum 7, 1062 (2023) |
-| debugging | Testing and debugging | hello-quantum, simulators | - | Intermediate | - | You cannot peek mid-run, so test with simulators, statistical checks and assertions. | Huang and Martonosi, ISCA (2019); Zhao, arXiv:2007.07047 (2020) |
+| debugging | Testing and debugging | hello-quantum, simulators | - | Intermediate | - | Looking mid-run in general changes the state, so test with simulators, statistical checks and assertions. | Huang and Martonosi, ISCA (2019), arXiv:1905.09721; Zhao, arXiv:2007.07047 (2020) |
 | hybrid-hpc | Quantum plus supercomputers | hybrid-loops, cloud | - | Advanced | - | QPUs as accelerators next to CPUs and GPUs, with schedulers and fast links (NVQLink). | Alexeev et al., Future Gener. Comput. Syst. 160, 666 (2024); NVIDIA NVQLink release (2025) |
 
 ## Industry and business (`industry`)

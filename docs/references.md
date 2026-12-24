@@ -365,6 +365,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | buhrman-2014-position | Buhrman et al. | 2014 | Position-Based Quantum Cryptography: Impossibility and Constructions | SIAM Journal on Computing | Paper | Research | 10.1137/130913687 | arXiv:1009.2490 | - | - |
 | burkard-2023-spin | Burkard et al. | 2023 | Semiconductor spin qubits | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.025003 | arXiv:2112.08863 | - | - |
 | cai-2023-mitigation | Cai et al. | 2023 | Quantum error mitigation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045005 | arXiv:2210.00921 | - | - |
+| ewert-2014-ancillas | Ewert and van Loock | 2014 | 3/4-efficient Bell measurement with passive linear optics and unentangled ancillae | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140403 | arXiv:1403.4841 | https://arxiv.org/abs/1403.4841v1 | arXiv v1 read |
+| bayerbach-2023-bsm | Bayerbach et al. | 2023 | Bell-state measurement exceeding 50% success probability with linear optics | Science Advances | Paper | Research | 10.1126/sciadv.adf4080 | arXiv:2208.02271 | https://arxiv.org/abs/2208.02271v1 | arXiv v1 read |
+| hauser-2025-boosted-bsm | Hauser et al. | 2025 | Boosted Bell-state measurements for photonic quantum computation | npj Quantum Information | Paper | Research | 10.1038/s41534-025-00986-2 | arXiv:2410.16380 | https://arxiv.org/abs/2410.16380v1 | arXiv v1 read |
 | calsamiglia-2001-bell | Calsamiglia and Lütkenhaus | 2001 | Maximum efficiency of a linear-optical Bell-state analyzer | Applied Physics B | Paper | Research | 10.1007/s003400000484 | arXiv:quant-ph/0007058 | - | - |
 | campbell-2019-qdrift | Campbell | 2019 | Random Compiler for Fast Hamiltonian Simulation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.123.070503 | arXiv:1811.08017 | https://arxiv.org/abs/1811.08017 | - |
 | cerezo-2021-local-cost | Cerezo et al. | 2021 | Cost function dependent barren plateaus in shallow parametrized quantum circuits | Nature Communications | Paper | Research | 10.1038/s41467-021-21728-w | arXiv:2001.00550 | https://arxiv.org/abs/2001.00550 | - |
@@ -2300,8 +2303,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hom | bouchard-2020-hom | Full paper: two-photon interference, the Hong-Ou-Mandel effect | https://arxiv.org/abs/2006.09335v1 |
 | hom | branczyk-2017-hom | Section 4.3.2, Purity and Visibility | https://arxiv.org/pdf/1711.00080v1#page=13 |
 | hom | garcia-escartin-2013-swaphom | Full paper: the SWAP test and the Hong-Ou-Mandel effect | https://arxiv.org/abs/1303.6814v1 |
-| bell-measurement | gisin-2007-communication | Section V, Quantum teleportation (partial Bell-state measurement) | https://arxiv.org/abs/quant-ph/0703255v1 |
-| bell-measurement | lutkenhaus-1999-bell | Full paper: Bell measurements for teleportation | https://arxiv.org/abs/quant-ph/9809063v2 |
+| bell-measurement | bayerbach-2023-bsm | Full paper: an experiment above the one half limit, with helper photons | https://arxiv.org/abs/2208.02271v1 |
+| bell-measurement | ewert-2014-ancillas | Full paper: going past one half with single helper photons | https://arxiv.org/abs/1403.4841v1 |
 | bell-measurement | calsamiglia-2001-bell | Full paper: maximum efficiency of a linear-optical Bell-state analyzer | https://arxiv.org/abs/quant-ph/0007058v1 |
 | heralded-entanglement | azuma-2023-repeaters | Section V.C, Distant entanglement generation | https://arxiv.org/abs/2212.10820v2 |
 | heralded-entanglement | bernien-2013-heralded | Full paper: heralded entanglement between qubits 3 m apart | https://arxiv.org/abs/1212.6136v1 |

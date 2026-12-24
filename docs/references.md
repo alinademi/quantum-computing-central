@@ -64,6 +64,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | darpa-qbi | DARPA | 2026 | Quantum Benchmarking Initiative | DARPA | Report | Intro | - | - | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | Performer list current to 8 October 2026; read 24 December 2026 |
 | darpa-qbi-stage-c-2026 | DARPA | 2026 | Four more teams enter Quantum Benchmarking Initiative's final stage | DARPA | Report | Intro | - | - | https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage | 7 October 2026; read 24 December 2026 |
 | eo-2026-14412 | President of the United States | 2026 | Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks | Federal Register | Standard | University | - | - | https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf | Signed 22 June 2026, published 25 June 2026; read 24 December 2026 |
+| epo-oecd-2025-ecosystem | EPO and OECD | 2025 | Mapping the Global Quantum Ecosystem | European Patent Office | Report | University | - | - | https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf | December 2025; read 24 December 2026 |
 | ethereum-org-2026-quantum | ethereum.org | 2026 | Preparing Ethereum for quantum computers | ethereum.org | Docs | University | - | - | https://ethereum.org/roadmap/security/quantum-resistance/ | - |
 | filzinger-2023-clocks | Filzinger et al. | 2023 | Improved Limits on the Coupling of Ultralight Bosonic Dark Matter to Photons from Optical Atomic Clock Comparisons | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.253001 | arXiv:2301.03433 | - | v1 pp. 1, 2, 5 |
 | freier-2015-gain | Freier et al. | 2015 | Mobile quantum gravity sensor with unprecedented stability | arXiv | Paper | Research | - | arXiv:1512.05660 | - | - |
@@ -3000,6 +3001,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | roadmaps | ibm-2025-ftqc | Full post: IBM's plan to 2029 | https://www.ibm.com/quantum/blog/large-scale-ftqc |
 | roadmaps | google-roadmap | Six milestones | https://quantumai.google/roadmap |
 | roadmaps | darpa-qbi | Stages and current performers | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative |
+| investment | epo-oecd-2025-ecosystem | Section 4.4, investment in quantum firms | https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=79 |
+| investment | quantinuum-2026-q3 | One company's revenue and net loss for a quarter | https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook |
 | skills | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | skills | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
 

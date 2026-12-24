@@ -1,6 +1,6 @@
 # qnd-measurement: lesson build (#192)
 
-[Issue #192](https://github.com/alinademi/quantum-algos/issues/192). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2e9c016a92d01d67ae9cbfd89501cc5ced2a3089. Line numbers refer to `src/content/stops/qnd-measurement.mdx` at that commit. Model `src/lib/sims/qnd-measurement.ts`, tests `qnd-measurement.test.ts`.
+[Issue #192](https://github.com/alinademi/quantum-algos/issues/192). Writer evidence for a new lesson. Audited 2026-12-24 at commit bf56c4d637896152be80be25777a61cd800c7cf6. Line numbers refer to `src/content/stops/qnd-measurement.mdx` at that commit. Model `src/lib/sims/qnd-measurement.ts`, tests `qnd-measurement.test.ts`.
 
 **Scope:** what measuring changes, what a QND measurement keeps, and the trade-off for one qubit. **Needs:** measurement, quantum-sensing (both built). Readout of superconducting qubits is in the readout lesson and is linked.
 

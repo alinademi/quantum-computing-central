@@ -151,6 +151,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | acin-2016-certified | Acín and Masanes | 2016 | Certified randomness in quantum physics | Nature | Review | Graduate | 10.1038/nature20119 | arXiv:1708.00265 | - | - |
 | aggarwal-2018-bitcoin | Aggarwal et al. | 2018 | Quantum Attacks on Bitcoin, and How to Protect Against Them | Ledger | Paper | Research | 10.5195/ledger.2018.127 | arXiv:1710.10377 | - | - |
 | aharonov-2007-adiabatic | Aharonov et al. | 2007 | Adiabatic Quantum Computation is Equivalent to Standard Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539705447323 | arXiv:quant-ph/0405098 | https://arxiv.org/abs/quant-ph/0405098 | - |
+| aharonov-2006-correlated | Aharonov, Kitaev and Preskill | 2006 | Fault-Tolerant Quantum Computation with Long-Range Correlated Noise | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.96.050504 | arXiv:quant-ph/0510231 | - | - |
 | aharonov-2009-jones | Aharonov, Jones and Landau | 2008 | A Polynomial Quantum Algorithm for Approximating the Jones Polynomial | Algorithmica | Paper | Research | 10.1007/s00453-008-9168-0 | arXiv:quant-ph/0511096 | https://arxiv.org/abs/quant-ph/0511096 | - |
 | aharonov-2006-joneshard | Aharonov and Arad | 2006 | The BQP-hardness of approximating the Jones Polynomial | arXiv | Paper | Research | - | arXiv:quant-ph/0605181 | https://arxiv.org/abs/quant-ph/0605181 | Audit source for #434 |
 | aharonov-2016-coin | Aharonov et al. | 2016 | A Simpler Proof of the Existence of Quantum Weak Coin Flipping with Arbitrarily Small Bias | SIAM Journal on Computing | Paper | Research | 10.1137/14096387X | arXiv:1402.7166 | - | - |
@@ -545,6 +546,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mccaskey-2021-mlir | McCaskey and Nguyen | 2021 | A MLIR Dialect for Quantum Assembly Languages | arXiv | Paper | Research | - | arXiv:2101.11365 | - | - |
 | mcclean-2017-hierarchy | McClean et al. | 2017 | Hybrid quantum-classical hierarchy for mitigation of decoherence and determination of excited states | Physical Review A | Paper | Research | 10.1103/PhysRevA.95.042308 | arXiv:1603.05681 | https://arxiv.org/abs/1603.05681 | - |
 | mcewen-2021-cosmic | McEwen et al. | 2021 | Resolving catastrophic error bursts from cosmic rays in large arrays of superconducting qubits | Nature Physics | Paper | Research | 10.1038/s41567-021-01432-8 | arXiv:2104.05219 | - | - |
+| mcewen-2024-gap | McEwen et al. | 2024 | Resisting High-Energy Impact Events through Gap Engineering in Superconducting Qubit Arrays | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.133.240601 | arXiv:2402.15644 | - | - |
+| harrington-2025-cosmic | Harrington et al. | 2025 | Synchronous detection of cosmic rays and correlated errors in superconducting qubit arrays | Nature Communications | Paper | Research | 10.1038/s41467-025-61385-x | arXiv:2402.03208 | - | - |
+| kurilovich-2026-bursts | Kurilovich et al. | 2026 | Correlated Phase Error Bursts in a Gap-Engineered Superconducting Qubit Array | Physical Review X | Paper | Research | 10.1103/1bl4-b2f7 | arXiv:2506.18228 | - | - |
 | mcgrew-2019-rfc8554 | McGrew, Curcio and Fluhrer | 2019 | Leighton-Micali Hash-Based Signatures | RFC Editor | Standard | Graduate | 10.17487/RFC8554 | - | https://www.rfc-editor.org/rfc/rfc8554.html | - |
 | mckay-2023-layer | McKay et al. | 2023 | Benchmarking Quantum Processor Performance at Scale | arXiv | Paper | Research | - | arXiv:2311.05933 | - | - |
 | mi-2021-scrambling | Mi et al. | 2021 | Information scrambling in quantum circuits | Science | Paper | Research | 10.1126/science.abg5029 | arXiv:2101.08870 | https://arxiv.org/abs/2101.08870 | arXiv title: "Information Scrambling in Computationally Complex Quantum Circuits" |
@@ -2341,6 +2345,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bosonic-codes | gottesman-2001-gkp | Full paper: GKP code | https://arxiv.org/abs/quant-ph/0008040 |
 | correlated-errors | mcewen-2021-cosmic | Full paper: cosmic-ray error bursts | https://arxiv.org/abs/2104.05219 |
 | correlated-errors | google-2024-threshold | Section IV, Probing the ultra-low error regime | https://arxiv.org/abs/2408.13687 |
+| correlated-errors | kurilovich-2026-bursts | Full paper: bursts after gap engineering | https://arxiv.org/abs/2506.18228 |
 | logical-qubits | google-2024-threshold | Section II, A surface code memory below threshold | https://arxiv.org/abs/2408.13687 |
 | logical-qubits | bluvstein-2023-logical | Full paper: 48 logical qubits on atoms | https://arxiv.org/abs/2312.03982 |
 | logical-qubits | lavasani-2026-color | Abstract: below-threshold color code results, October 2026 preprint | https://arxiv.org/abs/2610.24077 |

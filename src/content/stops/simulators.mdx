@@ -27,7 +27,7 @@ The picture breaks here: the numbers are not layers of anything. They can add up
 
 **Memory.** In double precision each amplitude takes 16 bytes:
 
-- 30 qubits: 16 GiB, the whole memory of many laptops
+- 30 qubits: 16 GiB, all the memory of a 16 GiB laptop
 - 40 qubits: 16 TiB
 - 45 qubits: 512 TiB
 - 50 qubits: 16 PiB
@@ -38,7 +38,7 @@ The picture breaks here: the numbers are not layers of anything. They can add up
 - 2018: 45 qubits in double precision, and 48 with each amplitude squeezed into 2 bytes, at some loss of precision ([De Raedt and others, p. 2](https://arxiv.org/pdf/1805.04708v2#page=2)).
 - 2025: 50 qubits on the JUPITER supercomputer at 2 bytes per amplitude, which loses precision for general circuits, though not for the ones they timed ([De Raedt and others, p. 5](https://arxiv.org/pdf/2511.03359v3#page=5)). In double precision the same work reaches 47 ([p. 8](https://arxiv.org/pdf/2511.03359v3#page=8)).
 
-In 2018 John Preskill wrote that 50 qubits were beyond brute force on any supercomputer of the time ([Preskill, p. 5](https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=5)). Full lists have only just got there, by shrinking each number.
+In 2018 John Preskill wrote that 50 qubits were beyond brute force on any supercomputer of the time ([Preskill, p. 5](https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=5)). The 2025 authors say theirs is the first 50-qubit run, and it got there by shrinking each number.
 
 **The catch.** So storing every amplitude stops near 30 qubits on a laptop, at 16 bytes each, and near 50 on the largest supercomputers, at 2 bytes each. This limit is about keeping the whole list. It is not a limit for every circuit: see the other ways below, and the memory lab in [simulating circuits classically](/learn/classical-simulation/).
 

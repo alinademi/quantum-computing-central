@@ -2865,8 +2865,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-ml | dewolf-notes | Chapter 19, Quantum machine learning | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=175 |
 | quantum-ml | tang-2019-recommendation | Full paper: dequantized recommendation | https://arxiv.org/abs/1807.04271 |
 | quantum-ml | cerezo-2022-qml | Full paper: QML challenges | https://arxiv.org/abs/2303.09491 |
-| hype | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
+| hype | khattar-2023-factoring | Full comment: a factoring claim tested by running it | https://arxiv.org/abs/2307.09651v2 |
 | hype | larose-2024-history | Section 2.1, General remarks on quantum advantage | https://arxiv.org/abs/2412.14703 |
+| hype | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | geopolitics | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact on crypto) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
 | responsible-quantum | kop-2023-responsible | Full paper: responsible quantum technology | https://arxiv.org/abs/2303.16671 |
 | responsible-quantum | schmidt-2025-resqt | Full paper: ResQT community perspective | https://arxiv.org/abs/2509.19815 |

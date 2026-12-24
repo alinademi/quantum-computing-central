@@ -1,6 +1,6 @@
 # spin-qubits: lesson build (#147)
 
-[Issue #147](https://github.com/alinademi/quantum-algos/issues/147). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 972d09be0de17fb16170de7ba2060c5c304db1d0. Line numbers refer to `src/content/stops/spin-qubits.mdx` at that commit. Sim `src/lib/sims/spin-qubits.ts`, tests `spin-qubits.test.ts`.
+[Issue #147](https://github.com/alinademi/quantum-algos/issues/147). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c68edf093f038995aad44153261bed121c77e79d. Line numbers refer to `src/content/stops/spin-qubits.mdx` at that commit. Sim `src/lib/sims/spin-qubits.ts`, tests `spin-qubits.test.ts`.
 
 **Scope:** qubits made from electron or nuclear spins in silicon dots or donors, one spin or a few per qubit, close to normal chip making. The curriculum row said "Single electron or nuclear spins", which left out qubits of two or three spins, and is changed here. **Needs:** qubit (built).
 
@@ -23,8 +23,8 @@
 | sp-11 | Model, formula and 0.39% for Noiri's numbers (51-55) | Theorem and consequence | PROVEN | P1; tests; Burkard et al. p. 29 | The device also drives the spins; 0.39% is the model only |
 | sp-12 | Five results above 99%, each with its method (59-63) | Experiments | SOURCE-VERIFIED | Xue p. 1; Noiri p. 4; Mills p. 3; Mądzik p. 1; Steinacker p. 1 | One device each; not a ranking |
 | sp-13 | 12-dot rows; 11 qubits at 99.5% to 99.99%; 54 dots, up to 18 exchange-only qubits, CNOT error 0.3% mean, 0.09% lowest (65) | Experiments | SOURCE-VERIFIED | George p. 1; Edlbauer p. 1; HRL pp. 1, 3 | "Largest we found" is dated |
-| sp-14 | 35.6 s nucleus and 0.56 s electron with refocusing pulses (67) | Experiment | SOURCE-VERIFIED | Muhonen et al. p. 2 | One device (device B) |
-| sp-15 | IBM preprint: three codes at distance 3; repetition codes to distance 9 with factor about 9.5; larger surface codes only modelled, factor short of 1 (69-73) | Preprint | SOURCE-VERIFIED | IBM pp. 2, 4, 6 | Not peer reviewed; dated |
+| sp-14 | 35.6 s for an ionized donor nucleus (31P+) and 0.56 s for an electron with refocusing pulses (67) | Experiment | SOURCE-VERIFIED | Muhonen et al. p. 2 | One device (device B) |
+| sp-15 | IBM preprint: three codes at distance 3; repetition codes to distance 9 with factor about 9.5, about 12 with leakage warnings used; larger surface codes only modelled, factor short of 1 (69-73) | Preprint | SOURCE-VERIFIED | IBM pp. 2, 4-6 | Not peer reviewed; dated |
 | sp-16 | 99.99920% quarter-turn fidelity in tuned conditions (75) | Preprint | SOURCE-VERIFIED | Takeda et al. p. 1 | "Newest we found" |
 | sp-17 | Lab: J 1, 3, 10, 19 MHz; D 0, 10, 100, 300 MHz; 0 to 1000 ns; up-down or up-up; "Exact simulation" (79-82) | Model output | PROVEN | Tests; browser pass | none |
 

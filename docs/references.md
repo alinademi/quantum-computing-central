@@ -26,12 +26,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bernstein-2009-collision | Bernstein | 2009 | Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? | Author's website | Preprint | Research | - | - | https://cr.yp.to/hash/collisioncost-20090823.pdf | Version of 23 August 2009; read 24 December 2026 |
 | beullens-2022-ibm-note | Beullens | 2022 | Breaking Rainbow takes a weekend on a laptop | IBM Research blog | Docs | University | - | - | https://research.ibm.com/blog/breaking-rainbow-quantum-safe | Published 13 October 2022; an account of the paper, not the paper; read 24 December 2026 |
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
+| biamonte-2017-qml | Biamonte et al. | 2017 | Quantum machine learning | Nature | Review | Graduate | 10.1038/nature23474 | arXiv:1611.09347 | https://arxiv.org/abs/1611.09347v2 | journal text not read |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
 | boto-2018-wearable | Boto et al. | 2018 | Moving magnetoencephalography towards real-world applications with a wearable system | Nature | Paper | Research | 10.1038/nature26147 | - | https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf | University of Birmingham repository, peer reviewed version; read 24 December 2026 |
 | boeing-2025-flight | Boeing | 2025 | Beyond GPS | Boeing Innovation Quarterly | Vendor release | Intro | - | - | https://www.boeing.com/innovation/innovation-quarterly/2025/03/beyond-gps-quantum-navigation-flight-test | Company claim, 11 March 2025; read 24 December 2026 |
 | brida-2010-subshot | Brida et al. | 2010 | Experimental realization of sub-shot-noise quantum imaging | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.29 | arXiv:1004.1274 | https://arxiv.org/abs/1004.1274v1 | - |
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
+| bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
 | chandra-2026-lowfreq | Chandra, Paensin and Dumke | 2026 | Electrometry of extremely-low frequencies from kHz to sub-Hz with a Rydberg-atom sensor | EPJ Quantum Technology | Paper | Research | 10.1140/epjqt/s40507-026-00550-7 | arXiv:2603.13827 | - | - |
 | braginsky-1996-qnd | Braginsky and Khalili | 1996 | Quantum nondemolition measurements: the route from toys to tools | Reviews of Modern Physics | Review | Research | 10.1103/RevModPhys.68.1 | - | - | Not free; not read; not linked |
 | dalzell-2023-portfolio | Dalzell et al. | 2023 | End-To-End Resource Analysis for Quantum Interior-Point Methods and Portfolio Optimization | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.040325 | arXiv:2211.12489 | https://arxiv.org/abs/2211.12489 | - |
@@ -63,8 +65,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | grangier-1998-qnd | Grangier, Levenson and Poizat | 1998 | Quantum non-demolition measurements in optics | Nature | Review | Research | 10.1038/25059 | - | - | No reachable free copy used; not read; not linked |
 | guerlin-2007-collapse | Guerlin et al. | 2007 | Progressive field-state collapse and quantum non-demolition photon counting | Nature | Paper | Research | 10.1038/nature06057 | arXiv:0707.3880 | - | - |
 | hazra-2025-readout | Hazra et al. | 2025 | Benchmarking the readout of a superconducting qubit for repeated measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.100601 | arXiv:2407.10934 | - | - |
+| huang-2021-power | Huang et al. | 2021 | Power of data in quantum machine learning | Nature Communications | Paper | Research | 10.1038/s41467-021-22539-9 | arXiv:2011.01938 | https://arxiv.org/abs/2011.01938v2 | journal text not read |
 | huang-2023-kelvin | Huang et al. | 2023 | High-fidelity operation and algorithmic initialisation of spin qubits above one kelvin | arXiv | Preprint | Research | - | arXiv:2308.02111 | https://arxiv.org/abs/2308.02111v2 | v2, 18 August 2023 |
 | grasselli-2018-finitekey | Grasselli, Kampermann and Bruß | 2018 | Finite-key effects in multipartite quantum key distribution protocols | New Journal of Physics | Paper | Research | 10.1088/1367-2630/aaec34 | arXiv:1807.04472 | - | - |
+| huang-2025-generative | Huang et al. | 2025 | Generative quantum advantage for classical and quantum problems | arXiv | Preprint | Research | - | arXiv:2509.09033 | https://arxiv.org/abs/2509.09033v1 | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
 | ibm-2023-layer-fidelity | Wack and McKay | 2023 | Updating how we measure quantum quality and speed | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/quantum-metric-layer-fidelity | Vendor announcement; 20 November 2023; read 24 December 2026 |
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
@@ -2900,9 +2904,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | finance | dalzell-2023-survey | Finance: option pricing, caveats and cost | https://arxiv.org/pdf/2310.03011v2#page=153 |
 | finance | chakrabarti-2021-threshold | Full paper: threshold for derivative pricing | https://quantum-journal.org/papers/q-2021-06-01-463/pdf/ |
 | finance | herman-2022-survey | Full paper: finance survey | https://arxiv.org/abs/2201.02773v4 |
-| quantum-ml | dewolf-notes | Chapter 19, Quantum machine learning | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=175 |
-| quantum-ml | tang-2019-recommendation | Full paper: dequantized recommendation | https://arxiv.org/abs/1807.04271 |
-| quantum-ml | cerezo-2022-qml | Full paper: QML challenges | https://arxiv.org/abs/2303.09491 |
+| quantum-ml | aaronson-2015-fineprint | Full article: the four conditions to check | https://www.scottaaronson.com/papers/qml.pdf |
+| quantum-ml | cerezo-2022-qml | Full paper: challenges, training included | https://arxiv.org/abs/2303.09491v1 |
+| quantum-ml | dalzell-2023-survey | Machine learning with classical data: caveats | https://arxiv.org/pdf/2310.03011v2#page=158 |
 | hype | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | hype | larose-2024-history | Section 2.1, General remarks on quantum advantage | https://arxiv.org/abs/2412.14703 |
 | geopolitics | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact on crypto) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |

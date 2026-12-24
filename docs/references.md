@@ -989,6 +989,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bennett-1984-bb84 | Bennett and Brassard | 1984 | Quantum cryptography: Public key distribution and coin tossing | Proc. IEEE International Conference on Computers, Systems and Signal Processing | Paper | Research | - | arXiv:2003.06557 | https://arxiv.org/abs/2003.06557v1 | The authors' scan of the 1984 paper; abstract page 2003 upload, conference pages 175-179 |
 | tomamichel-2017-qkd | Tomamichel and Leverrier | 2017 | A largely self-contained and complete security proof for quantum key distribution | Quantum | Paper | Research | 10.22331/q-2017-07-14-14 | arXiv:1506.08458 | https://arxiv.org/abs/1506.08458v3 | Section 3.1, assumptions (PDF pp. 7-9) |
 | qin-2007-qss | Qin et al. | 2007 | Cryptanalysis of the Hillery-Bužek-Berthiaume quantum secret-sharing protocol | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.062324 | arXiv:0801.2418 | https://arxiv.org/abs/0801.2418v2 | Participant attack on the key-sharing protocol, PDF pp. 1-4 |
+| rivest-1978-rsa | Rivest, Shamir and Adleman | 1978 | A Method for Obtaining Digital Signatures and Public-Key Cryptosystems | Communications of the ACM | Paper | Research | 10.1145/359340.359342 | - | https://people.csail.mit.edu/rivest/Rsapaper.pdf | Author copy; section VI |
+| diffie-1976-directions | Diffie and Hellman | 1976 | New Directions in Cryptography | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.1976.1055638 | - | https://ee.stanford.edu/~hellman/publications/24.pdf | Author copy |
+| boneh-1999-rsa | Boneh | 1999 | Twenty Years of Attacks on the RSA Cryptosystem | Notices of the American Mathematical Society | Paper | Research | - | - | https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf | Author copy |
+| certicom-2009-sec1 | Certicom Research | 2009 | SEC 1: Elliptic Curve Cryptography, version 2.0 | Standards for Efficient Cryptography Group | Standard | Graduate | - | - | https://www.secg.org/sec1-v2.pdf | - |
+| proos-2003-ecc | Proos and Zalka | 2003 | Shor's discrete logarithm quantum algorithm for elliptic curves | arXiv | Paper | Research | - | arXiv:quant-ph/0301141 | https://arxiv.org/abs/quant-ph/0301141 | - |
+| yan-2022-factoring | Yan et al. | 2022 | Factoring integers with sublinear resources on a superconducting quantum processor | arXiv | Preprint | Research | - | arXiv:2212.12372 | https://arxiv.org/abs/2212.12372v1 | Claim tested in khattar-2023-factoring |
+| khattar-2023-factoring | Khattar and Yosri | 2023 | A comment on "Factoring integers with sublinear resources on a superconducting quantum processor" | arXiv | Preprint | Research | - | arXiv:2307.09651 | https://arxiv.org/abs/2307.09651v2 | - |
+
 
 
 ## Learn more

@@ -573,6 +573,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "certified-randomness",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/222",
+      "fingerprint": "02293d8b05b1e61a2feba5fb2959560278137ab924f2df9a2e1f36def0b3a726",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "channel-representations",
       "kind": "historical",
       "report": "docs/audits/batch-05.md",
@@ -585,6 +592,13 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "81b62ba13acefe3b6dda01f9e623859cfa9ea6271355cfdab5938de02a7072ee",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "chemistry-materials",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/242",
+      "fingerprint": "1a687c0d9937307b6a7870420a82749ea40459f2609ff72875f68e8ff06e343f",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "circuit-cost",
@@ -807,6 +821,13 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "6a10cf80230aef5f9b1220eb2f3e39171c6d2f7df49a2948fdc6d3b1d7033f06",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "control-electronics",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/224",
+      "fingerprint": "e33a359c3d091c426e56af910a20cc16984b15a1cfd9a5272dff5ccbcce8dfff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "controlled-gates",
@@ -1232,6 +1253,13 @@
       "report": "docs/audits/stops/fiber-loss.md",
       "revision": "15f673f6e864ad74a498df4f5ad09ea82e8c9ec7",
       "fingerprint": "da26f7919f4f5120a8fc59d99de405cf2e7331a4f26d811f2787575ee477356c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "finance",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/243",
+      "fingerprint": "3282064168fcfc7f15c7c4350da8c0498a128512f89b133506a770f078fc4a9b",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1956,6 +1984,13 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "nobel-prizes",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/236",
+      "fingerprint": "fbcf15ecf0cd01aa7b6212c06fab2cccddfbd56c740e10b0cc6b289a4ce90d36",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "noise-channels",
       "kind": "historical",
       "report": "docs/audits/batch-04.md",
@@ -2029,6 +2064,13 @@
       "report": "docs/audits/stops/openqasm.md",
       "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
       "fingerprint": "3d0bc881e47063badbb7bae200469abe4cfc295990585d17278020c11b17e7eb",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "optimization-logistics",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/241",
+      "fingerprint": "28b5b2120fdb991f74bdedc8caa414f0d36c724ac7108e68c937e8f48fba9c24",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2503,6 +2545,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "quantum-imaging",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/223",
+      "fingerprint": "929901ce7fc72d08bd1ca1ace6a23fae93d4885a336364289c80ec83a5c597c1",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-internet",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-internet.md",
@@ -2523,6 +2572,13 @@
       "report": "docs/audits/stops/quantum-memories.md",
       "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
       "fingerprint": "be1345813abd1276dd68a3693ab1ac443c44c9e1f964849f75844f35e5619bff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "quantum-ml",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/244",
+      "fingerprint": "ca39e314f26f5c9c019564f59d8319c4c5fd16f4eaa5dd646c5a2257e8483a3e",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2977,6 +3033,13 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "ebc3e32ec1134ed2f05bf4a61cda0a2ea8fd443d321e8dcee308df8a3d74ca44",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "speedup-check",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/239",
+      "fingerprint": "35480d2cd5d57e84aa52f1e0fa6c0d459afe927adc5f434382103580c2a84bd9",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "speedup-needs-structure",

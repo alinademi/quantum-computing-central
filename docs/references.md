@@ -1003,6 +1003,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rescorla-2026-ech | Rescorla, Oku, Sullivan and Wood | 2026 | TLS Encrypted Client Hello | RFC Editor (RFC 9849) | Standard | Graduate | 10.17487/RFC9849 | - | https://www.rfc-editor.org/rfc/rfc9849.html | - |
 | barnes-2022-hpke | Barnes, Bhargavan, Lipp and Wood | 2022 | Hybrid Public Key Encryption | RFC Editor (RFC 9180) | Standard | Graduate | 10.17487/RFC9180 | - | https://www.rfc-editor.org/rfc/rfc9180.html | - |
 | newhouse-2023-sp1800-38 | Newhouse et al. | 2023 | Migration to Post-Quantum Cryptography (SP 1800-38, preliminary draft) | National Institute of Standards and Technology | Standard | University | - | - | https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1) | Publication page; preliminary draft of 19 December 2023 |
+| bipm-2019-si | BIPM | 2019 | The International System of Units (SI), 9th edition | Bureau International des Poids et Mesures | Standard | University | - | - | https://www.bipm.org/en/publications/si-brochure | Version 4.01 read |
+| cgpm-2026-second | General Conference on Weights and Measures | 2026 | On the future definition of the second | Bureau International des Poids et Mesures (Resolution 4) | Standard | University | 10.59161/CGPM2026RES4E | - | https://www.bipm.org/en/committees/cg/cgpm/28-2026/resolution-4 | - |
+| nist-beam-clocks | National Institute of Standards and Technology | 2026 | Beams of Atoms: The First Atomic Clocks | National Institute of Standards and Technology | Encyclopedia | Undergraduate | - | - | https://www.nist.gov/atomic-clocks/how-atomic-clocks-work/beams-atoms-first-atomic-clocks | Web page read 2026-12-24 |
+| chou-2010-clocks | Chou et al. | 2010 | Optical Clocks and Relativity | Science | Paper | Research | 10.1126/science.1192720 | - | https://tf.nist.gov/general/pdf/2447.pdf | NIST copy |
+| bothwell-2021-redshift | Bothwell et al. | 2021 | Resolving the gravitational redshift within a millimeter atomic sample | arXiv | Preprint | Research | - | arXiv:2109.12238 | https://arxiv.org/abs/2109.12238 | - |
+| grotti-2023-levelling | Grotti et al. | 2023 | Long-distance chronometric leveling with a portable optical clock | arXiv | Preprint | Research | - | arXiv:2309.14953 | https://arxiv.org/abs/2309.14953v3 | v3 read |
+| arnold-2026-lutetium | Arnold et al. | 2026 | Lu+ optical frequency references with accuracy verified at the 19th digit | Nature | Paper | Research | 10.1038/s41586-026-11072-8 | arXiv:2512.07346 | https://arxiv.org/abs/2512.07346v2 | Nature version open access, read 2026-12-24 |
+| iaea-livechart | IAEA Nuclear Data Section | 2026 | Live Chart of Nuclides | International Atomic Energy Agency | Encyclopedia | University | - | - | https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=133cs | Data row for cesium-133 |
 
 ## Learn more
 
@@ -1932,6 +1940,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hybrid-crypto | stebila-2026-rfc9954 | Section 1.2, Motivation for Use of Hybrid Key Exchange | https://www.rfc-editor.org/rfc/rfc9954.html#section-1.2 |
 | hybrid-crypto | kwiatkowski-2026-rfc10024 | Section 2, Motivation (X25519MLKEM768) | https://www.rfc-editor.org/rfc/rfc10024.html#section-2 |
 | hybrid-crypto | alagic-2025-sp800227 | Section 4.6, Multi-Algorithm KEMs and PQ/T Hybrids | https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=34 |
+| atomic-clocks | bipm-2019-si | Section 2.3.1, The second | https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=16 |
+| atomic-clocks | ludlow-2015-clocks | Section IV.A, Clock cycles and interrogation schemes | https://arxiv.org/abs/1407.3493v2 |
+| atomic-clocks | chou-2010-clocks | Height change of 33 cm and the gravitational shift | https://tf.nist.gov/general/pdf/2447.pdf#page=3 |
 | crypto-agility | barker-2025-cswp39 | Section 1, Introduction | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=7 |
 | crypto-agility | barker-2025-cswp39 | Section 5, Crypto Agility Strategic Plan for Managing Organizations' Crypto Risks | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=27 |
 | pqc-migration | moody-2026-ir8547 | Section 4, PQC Standards Transition Timeline | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=20 |

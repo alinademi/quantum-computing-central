@@ -225,6 +225,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cowtan-2019-gadgets | Cowtan et al. | 2019 | Phase Gadget Synthesis for Shallow Circuits | arXiv | Paper | Research | - | arXiv:1906.01734 | https://arxiv.org/abs/1906.01734v1 | v1 |
 | deraedt-2025-juqcs50 | De Raedt et al. | 2025 | Universal quantum computer simulation of 50 qubits on Europe's first exascale supercomputer harnessing its heterogeneous CPU-GPU architecture | arXiv | Preprint | Research | - | arXiv:2511.03359 | https://arxiv.org/abs/2511.03359v3 | v3, 20 May 2026 |
 | haner-2017-45qubit | Häner and Steiger | 2017 | 0.5 Petabyte simulation of a 45-qubit quantum circuit | arXiv | Paper | Research | - | arXiv:1704.01127 | https://arxiv.org/abs/1704.01127v2 | v2 |
+| willsch-2022-juqcsg | Willsch et al. | 2022 | GPU-accelerated simulations of quantum annealing and the quantum approximate optimization algorithm | Computer Physics Communications | Paper | Research | 10.1016/j.cpc.2022.108411 | arXiv:2104.03293 | - | v2 pp. 2-5 |
 | pednault-2017-deferral | Pednault et al. | 2017 | Pareto-efficient quantum circuit simulation using tensor contraction deferral | arXiv | Preprint | Research | - | arXiv:1710.05867 | https://arxiv.org/abs/1710.05867v4 | v4, August 2020 |
 | pytket-pypi | Quantinuum | 2026 | pytket 2.18.6 release page | PyPI | Docs | Intro | - | - | https://pypi.org/project/pytket/2.18.6/ | released 16 December 2026 |
 | dimod-qubo-to-ising | D-Wave | 2026 | dimod 0.12.24: utilities.py (qubo_to_ising) | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dimod/blob/0.12.24/dimod/utilities.py | release 0.12.24 |
@@ -958,6 +959,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | proctor-2024-benchmarking | Proctor et al. | 2024 | Benchmarking quantum computers | arXiv | Review | Research | - | arXiv:2407.08828 | - | - |
 | qdk-docs | Microsoft | - | Azure Quantum and Quantum Development Kit documentation | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/azure/quantum/ | - |
 | qiskit-docs | IBM Quantum | - | Qiskit documentation | Official docs | Docs | Intro | - | - | https://quantum.cloud.ibm.com/docs | - |
+| cuquantum-docs | NVIDIA | - | cuQuantum documentation | Official docs | Docs | University | - | - | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html | read 2026-12-24, version 26.12.0 |
 | qsim-docs | Google Quantum AI | - | qsim documentation | Official docs | Docs | University | - | - | https://quantumai.google/qsim | - |
 | qualtran-docs | Google Quantum AI | - | Qualtran documentation | Official docs | Docs | University | - | - | https://quantumai.google/qualtran | - |
 | quek-2024-limits | Quek et al. | 2024 | Exponentially tighter bounds on limitations of quantum error mitigation | Nature Physics | Paper | Research | 10.1038/s41567-024-02536-7 | arXiv:2210.11505 | - | - |
@@ -2936,7 +2938,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | tensor-network-sim | markov-2008-tensor | Contraction cost and circuit shape | https://arxiv.org/pdf/quant-ph/0511069v7#page=1 |
 | tensor-network-sim | tindall-2024-kicked | A network shaped like the chip | https://arxiv.org/pdf/2306.14887v3#page=3 |
 | gpu-sim | qsim-docs | Choosing hardware for your qsim simulation | https://quantumai.google/qsim/choose_hw |
-| gpu-sim | pennylane-docs | Lightning GPU device | https://docs.pennylane.ai/projects/lightning/en/stable/lightning_gpu/device.html |
+| gpu-sim | cuquantum-docs | cuStateVec, the state vector library | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html |
+| gpu-sim | haner-2017-45qubit | How one list is split over many nodes | https://arxiv.org/pdf/1704.01127v2#page=5 |
 | open-systems-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |
 | gate-synthesis | giles-2012-exact | Theorem 1, which matrices Clifford+T builds exactly (PDF p. 1) | https://arxiv.org/pdf/1212.0506v3#page=1 |
 | gate-synthesis | ross-2014-synthesis | Section 1, approximating a turn about Z with Clifford+T (PDF p. 1) | https://arxiv.org/pdf/1403.2975v3#page=1 |

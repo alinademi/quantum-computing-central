@@ -1,0 +1,68 @@
+---
+description: "Why navigating without GPS drifts, what cold-atom accelerometers and gyroscopes could improve, and what trials have reported."
+answer: "Inertial navigation adds up measured accelerations and turns to work out where you are, so small errors in the sensors become errors in position. Cold-atom sensors can hold their readings very steady, which would slow that drift. It would not remove it."
+myth:
+  claim: "A good enough sensor can navigate for ever without GPS."
+  truth: "A better sensor makes the drift slower. In the simple model here, a constant gyroscope error, however small, keeps pushing the position further off, and nothing inside the box takes it out."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/inertial-navigation.ts';
+
+<Depth level="kid">
+
+Close your eyes in a car. You can feel it speed up, brake and turn. From that you can guess where you are. But each small wrong guess carries on into the next, and after a while you are lost.
+
+A cold-atom sensor watches very cold atoms fall, to feel those pushes and turns. If it feels them more truly, you get lost more slowly.
+
+Where the picture breaks: a navigation box does not guess. It adds up numbers, and the round shape of the Earth changes how its errors grow.
+
+</Depth>
+
+<Depth level="student">
+
+**Inertial navigation.** Start from a known place and speed. **Accelerometers** measure how the speed changes and **gyroscopes** measure how you turn. Adding these up over time gives your position, with no signal from outside.
+
+**Where cold atoms come in.** [Atom interferometry](/learn/atom-interferometry/) can measure an acceleration or a rotation. That lesson also explains why such sensors are paired with ordinary ones.
+
+**Worked example.** An accelerometer reads too high by a constant 7.7 millionths of g, about 0.000076 m/s². At first the position error is half that times the time squared. After 10 minutes (600 s) that is about 14 m. On a round Earth the model below gives about 13 m.
+
+**Three words.** *Sensitivity* says how noisy a short measurement is. *Stability* says how much averaged readings still scatter after a stated time. *Accuracy* says how far a value may be from the true one.
+
+**Limit.** A steady reading in a quiet laboratory does not show how well a sensor navigates in a moving, shaking vehicle.
+
+</Depth>
+
+<Depth level="engineer">
+
+**A small model of drift.** Its assumptions: one level direction, a round Earth of [mean radius R = 6,371 km](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html) that does not turn, small errors, a constant sensor bias and nothing else wrong, and no outside fix. Height is left out; it behaves differently.
+
+The box works out which way is down from where it thinks it is. A position error x therefore tilts its idea of level by x/R, and gravity leaks in against the error. For an accelerometer bias b,
+
+$$\ddot x = b-\omega^2x,\qquad x(t)=\frac{b}{\omega^2}\,(1-\cos\omega t),\qquad \omega=\sqrt{g/R}.$$
+
+The error swings with a period of $2\pi/\omega$, about 84.4 minutes. A gyroscope bias Ω tilts the box a little more each second, so
+
+$$\dddot x+\omega^2\dot x=g\,\Omega,\qquad x(t)=\Omega R\left(t-\frac{\sin\omega t}{\omega}\right),$$
+
+which keeps growing. Early on the two are close to $bt^2/2$ and $g\Omega t^3/6$.
+
+**Sensor figures.** A [2020 review](https://arxiv.org/pdf/2003.12516v1#page=12) puts the present stability limit of cold-atom gyroscopes between 10⁻⁹ and 10⁻¹⁰ rad/s, and expects their first uses where steadiness matters and it is quiet, such as in a submarine. A [2022 preprint](https://arxiv.org/pdf/2209.13209v1#page=4) combined three atom accelerometer axes with ordinary ones, **standing still in a laboratory**: stability 6 × 10⁻⁸ g after 24 hours, [50 times better than the ordinary ones alone](https://arxiv.org/pdf/2209.13209v1#page=2), and an estimated accuracy of 7.7 millionths of g. It measured no position, so it is not a navigation test.
+
+**Trials of cold-atom inertial hardware.** These are examples, not a full list or a ranking.
+
+- **Research paper, 2011.** A cold-atom accelerometer [worked aboard an aircraft flying parabolas](https://arxiv.org/pdf/1109.5905v1#page=1), with ordinary accelerometers beside it. It resolved signals over 300 times smaller than the aircraft's acceleration swings. Not a navigation test.
+- **Government statement, 13 May 2024.** UK Research and Innovation reports a [flight on 9 May 2024](https://www.ukri.org/news/un-jammable-quantum-tech-takes-flight-to-boost-uks-resilience/) carrying an atomic clock and core parts of a quantum inertial sensor. No measured position error given.
+- **Company statement, 11 March 2025.** Boeing reports [flights in 2024](https://www.boeing.com/innovation/innovation-quarterly/2025/03/beyond-gps-quantum-navigation-flight-test) with a quantum inertial unit built with AOSense, tested with a magnetic system and a star tracker, and four hours without GPS. No measured position error given.
+- **University statements, 18 December 2025.** Imperial College London reports [a sea trial in the Arctic](https://www.imperial.ac.uk/news/articles/2025/imperial-built-quantum-sensor-travels-to-the-arctic-forgps-free-navigation/) with the Royal Navy, and the University of Strathclyde reports [a sea trial of a cold-atom accelerometer](https://www.strath.ac.uk/whystrathclyde/news/2025/quantumnavigationsystemsuccessfullytestedatsea/). No measured position error given.
+
+**A different idea: reading a magnetic map.** This is not inertial sensing. A quantum magnetometer measures the magnetic field and software finds where on a map that pattern fits. In a [preprint by Q-CTRL](https://arxiv.org/pdf/2504.08167v1#page=5), the company that built the system (April 2025), GPS gave the true position to compare with in flights of February 2025. With the aircraft's airspeed as the only speed input, after 365 km the [magnetic system was 515 m off and an inertial system fed the same airspeed 19 km off](https://arxiv.org/pdf/2504.08167v1#page=7). The preprint's best figure, 22 m, used a speed input [taken from GPS](https://arxiv.org/pdf/2504.08167v1#page=3), so it is not a result without GPS.
+
+</Depth>
+
+<Lab title="How far off without GPS?" intro="Choose how long you travel and the constant errors of the sensors." model="Math calculation" notShown="Noise, errors that change over time, a second direction, height, the Earth turning, the vehicle's own manoeuvres and any outside fix.">
+<Guess {...guess} />
+<CalcLab id="inertial-navigation" lab={mathLab} />
+</Lab>

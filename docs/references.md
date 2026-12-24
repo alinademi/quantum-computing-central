@@ -1082,6 +1082,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ma-2007-entangled | Ma, Fung and Lo | 2007 | Quantum key distribution with entangled photon sources | Physical Review A | Paper | Research | 10.1103/physreva.76.012307 | arXiv:quant-ph/0703122 | https://arxiv.org/abs/quant-ph/0703122v1 | arXiv v1 read |
 | machnes-2011-control | Machnes et al. | 2011 | Comparing, optimizing, and benchmarking quantum-control algorithms in a unifying programming framework | Physical Review A | Paper | Research | 10.1103/PhysRevA.84.022305 | arXiv:1011.4874 | - | v2 pp. 1-2, 8 |
 | scarani-2009-qkd | Scarani et al. | 2009 | The security of practical quantum key distribution | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.1301 | arXiv:0802.4155 | - | - |
+| salvail-2010-trusted | Salvail et al. | 2010 | Security of trusted repeater quantum key distribution networks | Journal of Computer Security | Paper | Research | 10.3233/JCS-2010-0373 | arXiv:0904.4072 | https://arxiv.org/abs/0904.4072v1 | - |
+| peev-2009-secoqc | Peev et al. | 2009 | The SECOQC quantum key distribution network in Vienna | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/7/075001 | - | https://iogs.hal.science/hal-00559693v1/document | Repository copy of the open access article |
+| sasaki-2011-tokyo | Sasaki et al. | 2011 | Field test of quantum key distribution in the Tokyo QKD Network | Optics Express | Paper | Research | 10.1364/OE.19.010387 | arXiv:1103.3566 | https://arxiv.org/abs/1103.3566v1 | - |
+| stucki-2011-swissquantum | Stucki et al. | 2011 | Long-term performance of the SwissQuantum quantum key distribution network in a field environment | New Journal of Physics | Paper | Research | 10.1088/1367-2630/13/12/123001 | arXiv:1203.4940 | https://arxiv.org/abs/1203.4940v1 | - |
+| cas-2021-network | Chinese Academy of Sciences | 2021 | World's First Integrated Quantum Communication Network | Chinese Academy of Sciences news | Report | University | - | - | https://english.cas.cn/newsroom/research_news/phys/202101/t20210107_261465.shtml | Institute release of 7 January 2021; the journal paper was not opened |
 | schlosshauer-2019-decoherence | Schlosshauer | 2019 | Quantum decoherence | Physics Reports | Review | University | 10.1016/j.physrep.2019.10.001 | arXiv:1911.06282 | - | - |
 | schmidt-2025-resqt | Schmidt et al. | 2025 | Current and Future Directions for Responsible Quantum Technologies: A ResQT Community Perspective | arXiv | Paper | Research | - | arXiv:2509.19815 | - | - |
 | schuld-2019-feature | Schuld and Killoran | 2019 | Quantum Machine Learning in Feature Hilbert Spaces | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.122.040504 | arXiv:1803.07128 | https://arxiv.org/abs/1803.07128 | - |
@@ -2677,8 +2682,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius (PDF p. 26) | https://arxiv.org/pdf/2208.10236v1#page=26 |
 | satellites | liao-2018-relay | A satellite as a trusted relay between China and Austria (PDF p. 2) | https://arxiv.org/pdf/1801.04418v1#page=2 |
 | satellites | li-2025-microsatellite | Keys from a small satellite (PDF p. 4) | https://arxiv.org/pdf/2408.10994v1#page=4 |
-| trusted-nodes | azuma-2023-repeaters | Section V.H.1, Trusted large-scale repeater networks | https://arxiv.org/abs/2212.10820v2 |
-| trusted-nodes | scarani-2009-qkd | Section VIII.A.5, QKD in networks | https://arxiv.org/abs/0802.4155v3 |
+| trusted-nodes | azuma-2023-repeaters | Section V.H.1, Trusted large-scale repeater networks (PDF p. 45) | https://arxiv.org/pdf/2212.10820v2#page=45 |
+| trusted-nodes | salvail-2010-trusted | What a chain of relay stations does and whom it trusts (PDF p. 2) | https://arxiv.org/pdf/0904.4072v1#page=2 |
+| trusted-nodes | peev-2009-secoqc | The Vienna network of 2008 (PDF p. 4) | https://iogs.hal.science/hal-00559693v1/document#page=4 |
 | quantum-memories | lvovsky-2009-memory | What a quantum memory is and how it is judged | https://arxiv.org/pdf/1002.4659v3#page=1 |
 | quantum-memories | heshami-2016-memories | Full paper: quantum memories, applications and advances | https://arxiv.org/abs/1511.04018v2 |
 | quantum-memories | wang-2019-qubit-memory | Storing and releasing single-photon qubits | https://arxiv.org/pdf/2004.03123v1#page=1 |
@@ -3293,7 +3299,6 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | certification, randomized-benchmarking | kliesch-2021-certification, helsen-2022-rb (PRX Quantum, open access) | https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.010201 | journals.aps.org: 403 |
 | ligo | ganapathy-2023-squeezing (PRX, open access) | https://journals.aps.org/prx/abstract/10.1103/PhysRevX.13.041021 | journals.aps.org: 403 |
 | magic | veitch-2014-magic (New J. Phys., open access) | https://iopscience.iop.org/article/10.1088/1367-2630/16/1/013009 | iopscience.iop.org: 403 |
-| trusted-nodes | peev-2009-secoqc (New J. Phys., open access) | https://iopscience.iop.org/article/10.1088/1367-2630/11/7/075001 | iopscience.iop.org: 403 |
 | qkd-standards | langer-2009-standardization (New J. Phys., open access) | https://iopscience.iop.org/article/10.1088/1367-2630/11/5/055051 | iopscience.iop.org: 403 |
 | blind-qc, repeaterless-bound, noise-in-metrology, entanglement-routing, network-stack, randomness-extraction, gravimeters | fitzsimons-2017-private, pirandola-2017-limits, takeoka-2014-tradeoff, demkowicz-2012-elusive, pant-2019-routing, pompili-2022-stack, ma-2016-qrng, stray-2022-gravity (npj QI, Nat. Commun., Nature) | https://www.nature.com/articles/ncomms15043 (and the same pattern for the others) | www.nature.com: proxy refused |
 | open-systems | manzano-2020-lindblad (AIP Advances, open access) | DOI 10.1063/1.5115323 on pubs.aip.org | pubs.aip.org: proxy refused |

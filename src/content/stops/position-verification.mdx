@@ -1,0 +1,68 @@
+---
+description: "Can timing signals prove where you are? Quantum signals stop some cheaters, but two who share enough entanglement get through."
+answer: "Position verification tries to prove where someone is by timing replies to signals sent at light speed from two or more places. Classical signals cannot do it, since two cheaters can copy and forward them. Some quantum schemes stop cheaters who share no entanglement. With enough shared entanglement, every scheme that rests only on the replies and their timing can be broken."
+myth:
+  claim: "No-cloning stops a cheater being in two places, so timing proves where you are."
+  truth: "Not by itself. Two cheaters who share entanglement can use teleportation to answer as if one device stood at the claimed place. With enough of it, they can break every scheme in which the checkers judge only the replies and their timing."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/position-verification.ts';
+
+<Depth level="kid">
+
+You say you are standing in the middle of a long hall. A checker waits at each end. Each one shouts part of a question, and you must shout the answer back to both, fast. Only someone in the middle can hear both parts and answer both checkers in time.
+
+Two friends who are not in the middle try to cheat, one near each checker. If the question is ordinary words, each friend copies what they hear and passes it to the other. It works.
+
+If part of the question is a qubit, it cannot be copied. But friends who prepared specially linked pairs of qubits beforehand can still pull it off.
+
+The picture breaks here: the signals go at the speed of light, not of sound, and real devices need time, which this ideal story ignores.
+
+</Depth>
+
+<Depth level="student">
+
+Put two checkers at −1 and +1 on a line, and the claimed place at 0. Light speed is 1. At time 0 both send a message, so both messages reach 0 at time 1, and each answer is due at time 2. The claim being tested: one device at one place, taking no time to work, answers both checkers.
+
+Such a device at place x has both messages only at time 1 + |x|. Its answer reaches the left checker at 1 + |x| + |x+1| and the right one at 1 + |x| + |1−x|. Both are at most 2 only if x = 0.
+
+Now the quantum scheme. The left checker sends a qubit in one of four states: 0 or 1, or + or −. The right checker sends which pair was used, the basis. The honest device measures in that basis and sends the result to both.
+
+Two cheaters stand between the checkers, one on each side, with nobody at 0.
+
+- **Measure at once** in the 0/1 basis, and tell each other. On time. Right 75% of the time, averaged over the four states.
+- **Measure at once** halfway between the two bases. On time. Right 85.4% of the time, the best possible in one round for cheaters who share no entanglement.
+- **Wait** until the basis arrives. Always right, but one checker gets the answer late.
+- **Share one entangled pair.** Always right and on time.
+
+Worked example. The left checker sends + and the basis is +/−. The left cheater [teleports](/learn/teleportation/) the qubit at once. The right cheater measures its half in the +/− basis at once. Suppose the left cheater's result says the teleported qubit carries a Z flip. Then the right cheater reads −. One message across tells it about the flip, it changes − to +, and both answers still arrive at time 2.
+
+Repeating helps against cheaters without entanglement: over 10 rounds, 85.4% falls to about 20.5%. It does not help against cheaters who have one pair for every round.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Classical signals.** Classical messages can be copied. Each cheater keeps a copy of what it hears, sends a copy to the other, and computes the honest reply for its own side. Both replies arrive when honest ones would. So no classical scheme works here without further assumptions (Chandran, Goyal, Moriarty and Ostrovsky, Position Based Cryptography, CRYPTO 2009, Theorem 1).
+
+**The one-pair attack.** Teleportation leaves the right cheater with $X^{m_x} Z^{m_z}|\psi\rangle$, where $(m_z, m_x)$ is the left cheater's Bell result. It measures in basis θ at once. In the 0/1 basis only X changes the outcome, and in the +/− basis only Z does, so the sent bit is the outcome XOR $m_x$ or $m_z$. Both sides have that after one crossing message ([Kent, Munro and Spiller](https://arxiv.org/pdf/1008.2147v6#page=5), [Buhrman and others, p. 4](https://arxiv.org/pdf/1009.2490v4#page=4)).
+
+**Every such scheme.** Published, not proved here. In the plain model, where the checkers judge only the replies and their timing and the honest device holds no secret, no scheme is secure against cheaters with enough shared entanglement ([Buhrman and others, Section 5](https://arxiv.org/pdf/1009.2490v4#page=13)). The attack fails with a chance that can be made as small as wanted, but its general form needs a doubly exponential number of pairs. A later approximate method needs a number exponential in the number of qubits ([Beigi and König, Theorem III.1](https://arxiv.org/pdf/1101.1065v3#page=9)). These are upper limits on what cheaters need, not practical attacks.
+
+**How much is needed.** For the scheme above with n qubits sent at once, cheaters with no entangled state when the messages arrive pass with chance at most $(\cos^2(\pi/8))^n$. With at most αn shared qubits, for any α below about 0.228, that chance is still exponentially small in n ([Tomamichel and others, Proposition 6 and Corollary 7](https://arxiv.org/pdf/1210.4359v3#page=14)). If the basis is a function of two n-bit strings, one from each side, with n at least 10, then for almost every function, cheaters holding at most n/2 − 5 qubits each are caught with chance at least 2% per round ([Bluhm, Christandl and Speelman, Theorems 1.1 and 1.2](https://arxiv.org/pdf/2104.06301v3#page=9)). Proved lower bounds on what cheaters must share grow at most linearly ([May's lecture notes, p. 134](https://arxiv.org/pdf/2605.02840v4#page=134)).
+
+Two preprints from November and December 2026, not peer reviewed and not checked here, report that for routing schemes (the qubit must go left or right by a rule on two bit strings) every rule has an attack with far fewer pairs than the general ones: polynomially many, with small error ([May](https://arxiv.org/pdf/2612.12420v1#page=4)), or 2n+2 pairs with an exponentially long message ([Bogner](https://arxiv.org/abs/2611.30947v1)).
+
+**A different assumption.** If cheaters can query a perfectly random function only a limited number of times (the quantum random oracle model), a scheme can be secure with any amount of shared entanglement. With at most q queries the chance to pass is at most $2q\,2^{-\ell/2} + \left(2^{h(\gamma)}(1+\sqrt{1/2})/2\right)^n$, where ℓ is the length of the classical strings, n the number of qubits, γ the share of wrong bits the checkers accept and h the binary entropy. For γ at most 0.037 and large enough n and ℓ this is tiny (Unruh, Quantum Position Verification in the Random Oracle Model, CRYPTO 2014, Theorem 2; Theorem 6 covers more dimensions). This is not a proof for any real hash function.
+
+Everything above is on a line unless it says otherwise. Unruh writes that an earlier argument for three dimensions seems incorrect (same paper, introduction).
+
+</Depth>
+
+<Lab title="Cheat on a position check" intro="Choose who answers and how, and the number of rounds. See how often the answer is right, when it arrives and the chance to pass." model="Exact simulation" notShown="General schemes and what it costs to break them, schemes with long classical strings or a random function, noise and lost qubits, delay inside devices, and more than one dimension.">
+  <Guess {...guess} />
+  <CalcLab id="position-verification" lab={mathLab} />
+</Lab>

@@ -1,6 +1,6 @@
 # conference-key: lesson build (#203)
 
-[Issue #203](https://github.com/alinademi/quantum-algos/issues/203). Writer evidence for a new lesson. Audited 2026-12-24 at commit ce484806f06bca2e53dcdd00acf24455ea334d9f. Line numbers refer to `src/content/stops/conference-key.mdx` at that commit. Model `src/lib/sims/conference-key.ts`, tests `conference-key.test.ts`.
+[Issue #203](https://github.com/alinademi/quantum-algos/issues/203). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0d35c12d6b3fefc87024a369226cc6855e12fb51. Line numbers refer to `src/content/stops/conference-key.mdx` at that commit. Model `src/lib/sims/conference-key.ts`, tests `conference-key.test.ts`.
 
 **Scope:** give one shared key to many parties at once using GHZ states. **Needs:** ghz-paradox, e91 (both built). Two-person keys are in bb84 and e91 and are linked.
 

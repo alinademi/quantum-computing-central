@@ -1,6 +1,6 @@
 # gate-synthesis: lesson build (#157)
 
-[Issue #157](https://github.com/alinademi/quantum-algos/issues/157). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0651d54ea3ff942e451fff7ecb62392bd519c12d. Line numbers refer to `src/content/stops/gate-synthesis.mdx` at that commit. Sim `src/lib/sims/gate-synthesis.ts`, tests `gate-synthesis.test.ts`.
+[Issue #157](https://github.com/alinademi/quantum-algos/issues/157). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0651d54ea3ff942e451fff7ecb62392bd519c12d. Line numbers refer to `src/content/stops/gate-synthesis.mdx` at that commit. Sim `src/lib/sims/gate-synthesis.ts`, tests `gate-synthesis.test.ts`.
 
 **Scope:** turning a unitary into gates, exactly where the gate set allows and approximately where it does not. **Needs:** universal, rotations, decomposition, two-qubit-synthesis (all built).
 
@@ -71,3 +71,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | kliuchnikov-2022-shorter | https://arxiv.org/pdf/2203.10064v2 | 2203.10064v2 | 2975807 | `f63d1d14526eb18eec55f9cae07b6448c3abdab66a55d0ca5e0833bab3a20553` | Title, authors | Diamond norm, PDF p. 7; Table 1, PDF p. 8; Figure 1, PDF p. 3 |
 | bocharov-2014-rus | https://arxiv.org/pdf/1404.5320v2 | 1404.5320v2 | 1540399 | `35f72121a891402be4fd7ba4ce77509d88d06608362109937fbfd1f04b82cb8a` | Title, authors | Abstract, PDF p. 1; distance d, PDF p. 2 |
 | Lindemann's theorem | https://encyclopediaofmath.org/wiki/Lindemann_theorem | page | 24431 | `c7faa53f88d04c03ac0ab5578a470906c7bdffbc0fd2c3a8c66b19cdec7f26bf` | Encyclopedia of Mathematics | First paragraph |
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#157](https://github.com/alinademi/quantum-algos/issues/157).

@@ -1,6 +1,6 @@
 # simulators: lesson build (#155)
 
-[Issue #155](https://github.com/alinademi/quantum-algos/issues/155). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit fd6c408f9f6f681bed6c5c1109aa9f2fb098751d. Line numbers refer to `src/content/stops/simulators.mdx` at that commit. Sim `src/lib/sims/simulators.ts`, tests `simulators.test.ts`.
+[Issue #155](https://github.com/alinademi/quantum-algos/issues/155). Writer evidence for a new lesson. Audited 2026-12-24 at commit fd6c408f9f6f681bed6c5c1109aa9f2fb098751d. Line numbers refer to `src/content/stops/simulators.mdx` at that commit. Sim `src/lib/sims/simulators.ts`, tests `simulators.test.ts`.
 
 **Scope:** why memory doubles with each qubit, so storing every amplitude stops near 30 qubits on a laptop and near 50 on the largest supercomputers. The curriculum row said "normal computers stop near 50 qubits", which was wrong for a normal computer, and is changed here. **Needs:** multi-qubit (built). The memory lab and the structured descriptions stay in classical-simulation.
 
@@ -58,3 +58,7 @@ Fetched on 2026-12-24 with `curl -sSL`, generic client name, no cookies, logged 
 | zulehner-2017-dd | https://arxiv.org/pdf/1707.00865v3 | v3 | 200, 3300258 | `573c6644b6db958a194680dcd9785b268eb9e03e66a8a947e26e82294ca5abca` | Title and authors | PDF pp. 1, 9 |
 | pednault-2017-deferral | https://arxiv.org/pdf/1710.05867v4 | v4 | 200, 1637762 | `26a5d1c12fd5869553caee59ebae90ba5f3b5ebe5311872fb68b6fed995e4043` | Title and authors | PDF pp. 1-3 |
 | ibm-course-business | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/how-to-become-quantum-ready | live | 200, 421778 | `b5f1677f9ec00418caa27963fd07ec25def7b6f90b688333a5c9c274cba68bca` | Title and authors | Reading pick: Simulators |
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#155](https://github.com/alinademi/quantum-algos/issues/155).

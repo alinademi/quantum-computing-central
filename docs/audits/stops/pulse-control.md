@@ -75,3 +75,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 ## Not checked
 
 Journal versions (the arXiv versions were read); the OpenPulse grammar page; what sample steps machines use today (one 2020 experiment in Alexander used 0.222 ns); the Braket device list beyond the guide's example; any real hardware; native screen-reader checks (#587).
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#159](https://github.com/alinademi/quantum-computing-central/issues/159).

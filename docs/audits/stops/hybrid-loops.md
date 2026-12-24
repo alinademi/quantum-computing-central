@@ -1,6 +1,6 @@
 # hybrid-loops: lesson build (#160)
 
-[Issue #160](https://github.com/alinademi/quantum-algos/issues/160). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a841b1dde886124ac565902904e9c3b86696b3bd. Line numbers refer to `src/content/stops/hybrid-loops.mdx` at that commit. Sim `src/lib/sims/hybrid-loops.ts`, tests `hybrid-loops.test.ts`.
+[Issue #160](https://github.com/alinademi/quantum-algos/issues/160). Writer evidence for a new lesson. Audited 2026-12-24 at commit a841b1dde886124ac565902904e9c3b86696b3bd. Line numbers refer to `src/content/stops/hybrid-loops.mdx` at that commit. Sim `src/lib/sims/hybrid-loops.ts`, tests `hybrid-loops.test.ts`.
 
 **Scope:** a classical optimizer calls the QPU for samples or expectation values (Sampler, Estimator). **Needs:** variational, shots (built).
 
@@ -55,3 +55,7 @@ Fetched on 2026-12-24 with `curl -sSL` or `gh api`, generic client name, no cook
 | ibm-execution-modes | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/execution-modes | live | 200, 334534 | `18d02aaa5fa8f5764d5e1106f7f6887be0b95dbff04e23193732271f29dccd1d` | Page title | Job, batch, session |
 | ibm-sampler-io | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/sampler-input-output | live | 200, 635432 | `b9e8fe1fc0e1ec8cb47b8805f983bb90226feb887133fa40d121ae319b2de348` | Page title | Inputs and outputs |
 | ibm-estimator-io | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-input-output | live | 200, 571337 | `093e1c9b57084fe09d4892de74bc4514c7b2f344ec0d37ab0243246b5cd563d8` | Page title | Inputs and outputs |
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#160](https://github.com/alinademi/quantum-algos/issues/160).

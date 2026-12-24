@@ -1,6 +1,6 @@
 # qubo: lesson build (#161)
 
-[Issue #161](https://github.com/alinademi/quantum-algos/issues/161). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a841b1dde886124ac565902904e9c3b86696b3bd. Line numbers refer to `src/content/stops/qubo.mdx` at that commit. Sim `src/lib/sims/qubo.ts`, tests `qubo.test.ts`.
+[Issue #161](https://github.com/alinademi/quantum-algos/issues/161). Writer evidence for a new lesson. Audited 2026-12-24 at commit a841b1dde886124ac565902904e9c3b86696b3bd. Line numbers refer to `src/content/stops/qubo.mdx` at that commit. Sim `src/lib/sims/qubo.ts`, tests `qubo.test.ts`.
 
 **Scope:** write a problem as QUBO or Ising, embed it on the chip graph, sample answers. **Needs:** annealing (built).
 
@@ -56,3 +56,7 @@ Fetched on 2026-12-24 with `curl -sSL` or `gh api`, generic client name, no cook
 | dwave-chain-strength | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_strength.py | 1.37.0 | 200, 6494 | `813faf08fe3a6a89f391fae43939d89a185b2444af48cb33014aec006240b958` | Path at the tag | uniform_torque_compensation |
 | dwave-chain-breaks | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_breaks.py | 1.37.0 | 200, 15457 | `6c802c0af70d119929fd47b414e3d2d2071907c3de17a65a0b853ea20b9905be` | Path at the tag | majority_vote |
 | dimod-qubo-to-ising | https://github.com/dwavesystems/dimod/blob/0.12.24/dimod/utilities.py | 0.12.24 | 200, 19502 | `e131487405a10449b0ff3467241182494c441bbae1784c34a36683e638db8625` | Path at the tag | qubo_to_ising |
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#161](https://github.com/alinademi/quantum-algos/issues/161).

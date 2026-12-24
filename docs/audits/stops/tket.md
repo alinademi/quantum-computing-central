@@ -1,6 +1,6 @@
 # tket: lesson build (#154)
 
-[Issue #154](https://github.com/alinademi/quantum-algos/issues/154). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit fd6c408f9f6f681bed6c5c1109aa9f2fb098751d. Line numbers refer to `src/content/stops/tket.mdx` at that commit. Sim `src/lib/sims/tket.ts`, tests `tket.test.ts`.
+[Issue #154](https://github.com/alinademi/quantum-algos/issues/154). Writer evidence for a new lesson. Audited 2026-12-24 at commit fd6c408f9f6f681bed6c5c1109aa9f2fb098751d. Line numbers refer to `src/content/stops/tket.mdx` at that commit. Sim `src/lib/sims/tket.ts`, tests `tket.test.ts`.
 
 **Scope:** Quantinuum's platform-neutral compiler and SDK (pytket). **Needs:** transpilation (built).
 
@@ -53,3 +53,7 @@ Fetched on 2026-12-24 with `curl -sSL`, generic client name, no cookies, logged 
 | tket-docs | https://docs.quantinuum.com/tket/api-docs/circuit.html | 2.18.6 | 200, 1079523 | `92fec50a9751a7bb4b2c1d6092aa5f5e693199604cb591792a7c90a672577902` | Page title | PauliExpBox, angle units |
 | tket-docs | https://docs.quantinuum.com/tket/api-docs/extensions.html | 2.18.6 | 200, 101994 | `1d99fe308e6924dd2d4e071d7469b8f460cd035a43004272985ff98d0b59ef6e` | Page title | Extension list and backends |
 | pytket-pypi | https://pypi.org/pypi/pytket/json | 2.18.6 | 200, 1721100 | `8319b1fbad80bd3c7f0b88c35af270fb08f8f574de9dca6b14b88e7e80e35414` | Project name and version | Version, license, upload time |
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#154](https://github.com/alinademi/quantum-algos/issues/154).

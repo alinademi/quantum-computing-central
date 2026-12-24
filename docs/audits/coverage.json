@@ -561,9 +561,10 @@
     },
     {
       "id": "circuit-optimization",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/158",
-      "fingerprint": "50d08bf5b100eb9316d5565cc10e81176135ec65e509a58dd31a70f1f8c4e11b",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/circuit-optimization.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "945fc26f007d8d3d065ac9a01ab9ec9c0de2883b518a0af32cb355ae196f0383",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1170,9 +1171,10 @@
     },
     {
       "id": "gate-synthesis",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/157",
-      "fingerprint": "571ebbfced523bc27425f54aa840587e7457f603fb761d6d320a2470fae5da7e",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/gate-synthesis.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "0c5f35f4ee0240867658c7df276bc5bbaab61a41b71859bb85e9804d97e1fee0",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1341,9 +1343,10 @@
     },
     {
       "id": "hybrid-loops",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/160",
-      "fingerprint": "b16981a324597e729f2732e7c6e3d5c13e3613484c366c0ae92bbfd608a51045",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hybrid-loops.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "840cdbf60ed7069bf5cdad55872ea8462a84c2636721a3aa10522490b11f08c6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1774,9 +1777,10 @@
     },
     {
       "id": "openqasm",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/156",
-      "fingerprint": "bcdffa10622823c068f6c9550b0862186826ee71de9e81ea11f1f69d50184f7d",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/openqasm.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "3d0bc881e47063badbb7bae200469abe4cfc295990585d17278020c11b17e7eb",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2051,9 +2055,10 @@
     },
     {
       "id": "pulse-control",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/159",
-      "fingerprint": "10ff2ebdf60c1dcb0949bc3fc2325fb3a38d8069464d4c64d8f94a1f742db3b8",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/pulse-control.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "75caa4850d255bbf7552be4bd9ca0b2bbcb9fee1c286a01d23b7b97cef997f1d",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2299,9 +2304,10 @@
     },
     {
       "id": "qubo",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/161",
-      "fingerprint": "da15ddb15314b9692fbac3105d5180bac37e2c5c5f9749159506df83ac880c61",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qubo.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "011ce1fd1b07c541cc67f2f27cbea2ce4a048407671300b3d0a4bb9c24ad5891",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2554,9 +2560,10 @@
     },
     {
       "id": "simulators",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/155",
-      "fingerprint": "60bcec76a3d4d86468128685a037e225a76b782c5b514e61ab8a2f04c6d4281d",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/simulators.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "23f2a454a3bbddbcd10283dc9df9b6ec2523fc818feef358a888665405a39a19",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2844,9 +2851,10 @@
     },
     {
       "id": "tket",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/154",
-      "fingerprint": "196e13f2cbf1611597e99da37e8209dc3fac9692518dacabdc0622853f773690",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/tket.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "a244f7937dbba7f83a14419f505e9843eeeb8adee3f97158ecdcf0d4e7c8dcf6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

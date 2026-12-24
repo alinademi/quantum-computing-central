@@ -74,3 +74,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 ## Not checked
 
 The journal version of Nam and others (arXiv v2 was read); their benchmarks were not rerun; the IBM course section was not read in full; native screen-reader checks (#587).
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#158](https://github.com/alinademi/quantum-computing-central/issues/158).

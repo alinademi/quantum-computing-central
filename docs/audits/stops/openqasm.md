@@ -1,6 +1,6 @@
 # openqasm: lesson build (#156)
 
-[Issue #156](https://github.com/alinademi/quantum-algos/issues/156). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a0284f39f30d9f944b522be51eeac7f9e22c76f4. Line numbers refer to `src/content/stops/openqasm.mdx` at that commit. Sim `src/lib/sims/openqasm.ts`, tests `openqasm.test.ts`.
+[Issue #156](https://github.com/alinademi/quantum-algos/issues/156). Writer evidence for a new lesson. Audited 2026-12-24 at commit a0284f39f30d9f944b522be51eeac7f9e22c76f4. Line numbers refer to `src/content/stops/openqasm.mdx` at that commit. Sim `src/lib/sims/openqasm.ts`, tests `openqasm.test.ts`.
 
 **Scope:** the text format for circuits; version 3 adds richer classical control, timing and pulse hooks. **Needs:** circuits, circuit-languages (both built).
 
@@ -63,3 +63,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | 3.1 stdgates.inc | https://raw.githubusercontent.com/openqasm/openqasm/spec/v3.1.0/examples/stdgates.inc | tag spec/v3.1.0 | 2413 | `b2b60afcbc0c2195bd3cb3ec0347c4c9f7447fd22efb28b36b5ab7ee721c11c0` | Project's repository | h, x, z, cx, rx, ry, rz definitions |
 | 3.1 standard library | https://openqasm.com/versions/3.1/language/standard_library.html | 3.1 | 59682 | `234cbf4ad561d4847219554d03452aed4a8b3862effcd83ab1b6fb380cd9dfbf` | Project's own site | Rotation gates (see source errors) |
 | live standard library | https://openqasm.com/language/standard_library.html | live | 59710 | `a3cddf67d4aa84224779f2fd04c4a06c585b414d0b41fa64dc94b99c13a7bc15` | Project's own site | Rotation gates |
+
+## Independent review, 2026-12-24, revision 81c07d27c49864a7eaaaf9c41efc0ff7a65beb85
+
+PASS. The review is the `Review:` line for this revision on [#156](https://github.com/alinademi/quantum-algos/issues/156).

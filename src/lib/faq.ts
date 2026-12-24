@@ -10,7 +10,7 @@ export function lessonFaq(name: string, answer: string, myth: { claim: string; t
   ];
 }
 
-// Questions about the site itself. Every sentence is backed by PRODUCT.md, CONTRIBUTING.md or LICENSES.md.
+// Questions about the site itself. Every sentence is backed by PRODUCT.md, CONTRIBUTING.md, LICENSES.md, AGENTS.md or the audit log page.
 const repo = 'https://github.com/alinademi/quantum-computing-central';
 export interface SiteQa extends Qa { link?: { text: string; href: string } }
 export const siteFaq: SiteQa[] = [
@@ -20,7 +20,7 @@ export const siteFaq: SiteQa[] = [
   },
   {
     q: 'Who writes and checks the lessons?',
-    a: 'We write and check the lessons. We do not accept pull requests from outside the project. Anyone can report a mistake.',
+    a: 'AI agents help write the lessons. AI agents also did the checks for scientific errors: one agent audited a lesson and another reviewed the work. The records show no review by a human expert. This is not peer review. We do not accept pull requests from outside the project. Anyone can report a mistake.',
   },
   {
     q: 'How are the lessons checked?',

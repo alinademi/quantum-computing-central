@@ -18,8 +18,8 @@
 | lg-08 | Squeezing loses to light loss and does nothing for non-quantum noise (38) | Physics | PROVEN for loss in the squeezing lesson; textbook for the rest | squeezing lesson | none |
 | lg-09 | b1 = a1, b2 = a2 - K a1; vacuum noise (1/K + K)/2; fixed and turned formulas; K large at low frequencies (44-62) | Theorem | PROVEN; SOURCE-VERIFIED | proofs 1-3; Kimble and others Eqs. 16, 26, 51, 53 | lossless model |
 | lg-10 | 300 m filter cavity turns the angle (62) | Fact, reported | SOURCE-VERIFIED | Ganapathy and others pp. 2, 6 | none |
-| lg-11 | Late 2011 Hanford: shot noise 2.15 dB (28%) lower (66) | Experiment, reported | SOURCE-VERIFIED | Aasi and others p. 5 | arXiv version |
-| lg-12 | 2019 run: up to 3 dB above 50 Hz; 2.7 and 2.0 dB; neutron star range +14% and +12% over no squeezing (67) | Experiment, reported | SOURCE-VERIFIED | Tse and others pp. 2, 3 | range gain against that paper's own comparison |
+| lg-11 | Late 2011 Hanford: shot noise, the limit above 400 Hz, 2.15 dB (28%) lower (66) | Experiment, reported | SOURCE-VERIFIED | Aasi and others p. 5 | arXiv version |
+| lg-12 | 2019 run: up to 3 dB above 50 Hz; 2.7 dB (at 1.1-1.4 kHz, Livingston) and 2.0 dB (Hanford, band not stated); neutron star range +14% and +12% over no squeezing (67) | Experiment, reported | SOURCE-VERIFIED | Tse and others pp. 2, 3 | range gain against that paper's own comparison |
 | lg-13 | 2023: range +15% to 18% over no squeezing; same angle at all frequencies would cut it 10% to 15% (68) | Experiment, reported | SOURCE-VERIFIED | Ganapathy and others p. 5 | same comparison |
 | lg-14 | Inferred quantum part, other noise subtracted, up to 3 dB below the standard quantum limit, 35-75 Hz, Livingston; other noise about twice as large in amplitude; data date not stated (69) | Experiment, reported | SOURCE-VERIFIED | Jia and others pp. 2, 4 | inferred, not the total noise; said so |
 | lg-15 | From April 2024: up to 5.2 dB Hanford, 6.1 dB Livingston around 2 kHz (70) | Experiment, reported | SOURCE-VERIFIED | Capote and others pp. 3, 18 | preprint version read |

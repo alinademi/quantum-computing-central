@@ -1,6 +1,6 @@
 # position-verification: lesson build (#125)
 
-[Issue #125](https://github.com/alinademi/quantum-algos/issues/125). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a298f4f0624edf535441ccfa1094f14224fb279. Line numbers refer to `src/content/stops/position-verification.mdx` at that commit. Sim `src/lib/sims/position-verification.ts`, tests `position-verification.test.ts`.
+[Issue #125](https://github.com/alinademi/quantum-algos/issues/125). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3a298f4f0624edf535441ccfa1094f14224fb279. Line numbers refer to `src/content/stops/position-verification.mdx` at that commit. Sim `src/lib/sims/position-verification.ts`, tests `position-verification.test.ts`.
 
 **Scope:** can timing of signals prove where someone is, and what entangled cheaters can do. **Needs:** teleportation, no-cloning (both built).
 
@@ -68,3 +68,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | may-2026-cds | https://arxiv.org/pdf/2612.12420v1 | arXiv v1 | 200, 679956 | `5d3b5371a52c173055fb3297477c46f85fc61fee624918b44f41dcd14345bd7c` | arXiv distribution license | Title and authors, PDF p. 1 | Abstract and introduction, PDF pp. 1-5 (statement only) |
 | bogner-2026-routing | https://arxiv.org/pdf/2611.30947v1 | arXiv v1 | 200, 415287 | `8699ac51d151fc2f728b54fbd68896ef54a10b5bbca8c6ab6eb07b33620435c7` | arXiv distribution license | Title and authors, PDF p. 1 | Abstract and Section 1.1 (statement only) |
 | unruh-2014-position | https://link.springer.com/content/pdf/10.1007/978-3-662-44381-1_1.pdf | publisher version | 200, 497311 | `19dad9689bc4657de65cb1d1c768b323b662b77d3a3f4c3e3311beee85441b39` | © publisher, free to read logged out on 2026-12-24 | Title and authors, PDF p. 1 | Introduction (PDF p. 3), Theorem 2 (p. 4), Theorem 6 (p. 12) |
+
+## Independent review, 2026-12-24, revision 90257a20ab75cb5fb573a70f48745a33e8ca7fa0
+
+PASS. The review is the `Review:` line for this revision on [#125](https://github.com/alinademi/quantum-algos/issues/125).

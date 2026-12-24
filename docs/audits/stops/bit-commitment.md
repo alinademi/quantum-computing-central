@@ -1,6 +1,6 @@
 # bit-commitment: lesson build (#124)
 
-[Issue #124](https://github.com/alinademi/quantum-algos/issues/124). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a298f4f0624edf535441ccfa1094f14224fb279. Line numbers refer to `src/content/stops/bit-commitment.mdx` at that commit. Sim `src/lib/sims/bit-commitment.ts`, tests `bit-commitment.test.ts`.
+[Issue #124](https://github.com/alinademi/quantum-algos/issues/124). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3a298f4f0624edf535441ccfa1094f14224fb279. Line numbers refer to `src/content/stops/bit-commitment.mdx` at that commit. Sim `src/lib/sims/bit-commitment.ts`, tests `bit-commitment.test.ts`.
 
 **Scope:** why quantum states alone cannot give unconditionally secure bit commitment, and what gets around it. **Needs:** schmidt, crypto-basics (both built).
 
@@ -63,3 +63,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | konig-2012-noisy | https://arxiv.org/pdf/0906.1030v4 | arXiv v4 | 200, 526735 | `5755782cfd9daab6344e0341ed181fafc0a260bd850b552947d93077d7c16a22` | arXiv distribution license | Title and authors, PDF p. 1 | Model (introduction), Theorem I.1 (PDF p. 3) |
 | chailloux-2011-commitment | https://arxiv.org/pdf/1102.1678v1 | arXiv v1 | 200, 213742 | `c8aa0c6983e8a8abfc99bad5ca5c177bb8e057eeb164854df291942580ca0654` | arXiv distribution license | Title and authors, PDF p. 1 | Theorems 1 and 2 (PDF p. 3) |
 | hardy-2004-cheat | https://arxiv.org/pdf/quant-ph/9911043v5 | arXiv v5 | 200, 126908 | `d07b5a075043ff0900c7614c83fe834d189d6c3454b7c6a374b6bf7d34636b98` | arXiv distribution license | Title and authors, PDF p. 1 | Abstract, protocol and proof of cheat sensitivity |
+
+## Independent review, 2026-12-24, revision 90257a20ab75cb5fb573a70f48745a33e8ca7fa0
+
+PASS. The review is the `Review:` line for this revision on [#124](https://github.com/alinademi/quantum-algos/issues/124).

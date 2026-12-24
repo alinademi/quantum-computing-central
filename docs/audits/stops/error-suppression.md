@@ -157,3 +157,14 @@ Ticket #611. The rows above stay as they were found. Each finding below was chec
 | Row | Words now in the lesson | Commit | Proof or source | Status now |
 |---|---|---|---|---|
 | error-suppression-03, error-suppression-36 | "None of it detects an error and then corrects it." "It never detects an error and then repairs it," (line 3, 36) | `0f56b25d` | Q3: an echo does undo phase already built up; no error is measured | PROVEN |
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+| ID | Claim or change (line) | Status | Proof or source |
+|---|---|---|---|
+| error-suppression-r01 | "Hahn (1950) found the spin echo" (30) | SOURCE-VERIFIED | [Degen and others](https://arxiv.org/pdf/1611.02427v2#page=20), p. 20. The 1950 paper was not read from a lawful copy. |
+| error-suppression-r02 | "Carr and Purcell (1954) used trains of equally spaced π pulses" (30) | SOURCE-VERIFIED | [Degen and others](https://arxiv.org/pdf/1611.02427v2#page=21), p. 21. The 1954 paper was not read from a lawful copy. |
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

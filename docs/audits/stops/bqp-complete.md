@@ -173,3 +173,13 @@ Not checked: screen reader (#587); keyboard order by hand; the full link replay.
 ## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
 
 PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+| ID | Claim or change (line) | Status | Proof or source |
+|---|---|---|---|
+| bqp-complete-r01 | "membership follows efficient product-formula simulation" (28): cited to the Childs notes in place of a course-site copy of Lloyd 1996 | SOURCE-VERIFIED | [Childs notes](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141), sections 27.2 and 27.3, PDF pp. 141–143: k-local Hamiltonians are simulated with the Lie product formula. |
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

@@ -60,3 +60,11 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 ## Independent review, 2026-12-24, revision 0fde38eddd7a29f574c842ece8c954dd8893c6cf
 
 PASS. The review is the `Review:` line for this revision on [#192](https://github.com/alinademi/quantum-algos/issues/192).
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+Lab label only (70): "Exact simulation" to "Math calculation", because not every row the lab prints is a probability. No claim or number changed.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

@@ -65,3 +65,11 @@ Each reading-list row and inline link of the lesson, fetched logged out on 2026-
 - Recomputed: 1100 encodes to 0111100; flipping position 5 gives 0111000 with syndrome 101.
 - Real browser (Playwright Chromium, preview of a fresh build of `main` at `43ad07bb`; the later commits up to this revision touch only the map): 320, 390, 768 and 1280px, light and dark, reduced motion. All three levels, the right Guess answer, every lab choice, Calculate and Reset, no overflow, no console errors. Axe 4.14.1 flags the 20px radio dot of the Guess (rule target-size) at 768px, light and dark. Each dot sits inside its label, which is at least 188 by 44 px, so the clickable target meets 24 px. Reported for the reviewer, not changed.
 - Not run: screen reader (see #587); Safari and Firefox; the full live link replay (#7, #9).
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+Link only: the Hamming 1950 pick moved from a course-site copy to the Internet Archive `bstj-archives` scan, [p. 4](https://archive.org/download/bstj29-2-147/bstj29-2-147_text.pdf#page=4). No claim changed. Status of the claims is as above.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

@@ -25,7 +25,7 @@ export const mathLab: MathLab = {
     const ns = parseDecimal(values.time, 'The time', 0, 1000);
     const j = Number(values.exchange), d = Number(values.difference), up = values.start === 'up-up';
     return [
-      { label: 'Chance the two spins have swapped now', value: up ? NOTHING : percent(swapChance(j, d, ns)) },
+      { label: up ? 'Chance the two spins have swapped, starting up-up' : 'Chance up-down has turned into down-up', value: up ? NOTHING : percent(swapChance(j, d, ns)) },
       { label: 'Largest swap chance any time can give', value: up ? NOTHING : percent(largest(j, d)) },
       { label: 'Time of the first largest swap chance', value: up ? NOTHING : `${Number((500 / Math.hypot(j, d)).toPrecision(3))} ns` },
     ];

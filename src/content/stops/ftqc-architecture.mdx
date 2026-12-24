@@ -1,0 +1,79 @@
+---
+description: "How a fault-tolerant quantum computer is laid out: where logical qubits sit, factories for magic states, decoders and the control loop that sets its speed."
+answer: "A surface-code design such as Litinski's has a data block for logical qubits, factories that make magic states, and a decoder that reads the checks. The slowest part sets the pace."
+myth:
+  claim: "Twice the magic-state factories make the computer twice as fast."
+  truth: "Only while the factories are the slowest part. On Litinski's smallest 100-qubit machine a magic state can take up to 9 time steps to use, so a second factory cuts his count from about 4 hours to about 3.25 hours, not to 2."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/ftqc-architecture.ts';
+
+<Depth level="kid">
+
+Think of a kitchen. Shelves hold the dishes being worked on. A few slow ovens make one special ingredient that many steps need. A helper reads the thermometers all the time. And some steps may not start until the helper says what the reading means.
+
+A quantum computer that corrects its errors is planned in a similar way:
+
+- **The shelves** are where the working qubits are stored. This part is called the data block.
+- **The ovens** are factories that make "magic states", which some steps use up.
+- **The helper** is an ordinary computer, the decoder, that reads check results and finds errors.
+- **The waiting** is the control loop: measure, work out what it means, choose the next move.
+
+A faster kitchen needs the right mix. More ovens do not help if the cook can only take one dish at a time.
+
+Where the picture breaks: a logical qubit is not a dish. It is spread over many physical qubits that must be checked over and over, even while nothing is being done with it.
+
+</Depth>
+
+<Depth level="student">
+
+**A board of tiles.** [Litinski](https://arxiv.org/pdf/1808.02892v3#page=3) draws a surface-code machine as a board of square tiles. With code distance $d$, a tile is $d \times d$ data qubits, and one time step is about $d$ rounds of checks. A logical qubit is a patch on one or more tiles.
+
+**The parts.**
+
+- **Data block.** It holds the logical qubits and the free room around them. Gates are done by joining and splitting patches, called [lattice surgery](/learn/lattice-surgery/).
+- **Magic state factories.** A T gate uses up one [magic state](/learn/magic-states/). The small factory in the paper takes [11 tiles and gives one state every 11 time steps](https://arxiv.org/pdf/1808.02892v3#page=17), with 99.9% success. Storage tiles can hold states until they are used.
+- **Decoder.** An ordinary computer turns check results into corrections, [fast enough to keep up](/learn/real-time-decoding/).
+- **Control loop.** After a T gate, what is measured next depends on an earlier result. The time from a measurement to the move it decides is the reaction time. [Control electronics](/learn/control-electronics/) carry the signals.
+
+**Three layouts for 100 logical qubits.** [The paper's blocks](https://arxiv.org/pdf/1808.02892v3#page=7) trade room for speed:
+
+- Compact: 153 tiles, up to 9 steps to use one magic state.
+- Intermediate: 204 tiles, up to 5 steps.
+- Fast: 231 tiles, 1 step.
+
+**Worked example.** The task uses 100 million magic states. The paper assumes [each physical step goes wrong with chance 0.0001 and a round of checks takes 1 µs](https://arxiv.org/pdf/1808.02892v3#page=16), and both are assumptions, not today's hardware. With distance 13 a time step is 13 µs.
+
+- [Compact block, 1 factory](https://arxiv.org/pdf/1808.02892v3#page=17): 164 tiles, 11 steps per state, about 4 hours, about 55,400 qubits.
+- [Intermediate block, 2 factories](https://arxiv.org/pdf/1808.02892v3#page=18): 226 tiles, 5.5 steps per state, about 2 hours, 76,400 qubits.
+- [Fast block, 11 factories](https://arxiv.org/pdf/1808.02892v3#page=18): 363 tiles, 1 step per state, about 22 minutes, 123,000 qubits.
+
+**Limit.** This is a count, not a built machine. It counts tiles and time steps. It does not show wiring or a real decoder, and it treats factories as never failing, though the paper gives the small factory a 0.1% chance to fail.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Count.** Take $N$ magic states, $k$ factories that each make one state per 11 time steps, and a data block that is charged $b$ time steps to use one. With states stored as they come, the time is about
+
+$$T_{\text{machine}} = N \max\!\left(b, \tfrac{11}{k}\right) d\, t_c,$$
+
+where $t_c$ is the time of one round of checks. The term $11N/k$ is a floor: the factories cannot supply faster. The $b$ is [up to 9 for the compact block and up to 5 for the intermediate one](https://arxiv.org/pdf/1808.02892v3#page=3). So when the block is the limit, a real circuit with easier gates could be faster than this.
+
+**The other clock.** If each of $L$ layers of T gates must wait for answers from the layer before, then the run takes at least $L\, t_r$, with $t_r$ the reaction time. That floor does not depend on the distance or on the number of factories. In the paper's schemes that are limited by the number of T gates, classical processing [faster than one time step on average](https://arxiv.org/pdf/1808.02892v3#page=19) does not slow the run. With much more room, [several layers run at once](https://arxiv.org/pdf/1808.02892v3#page=20) until only this clock is left: in the paper's example, 1 million layers at 1 µs take about a second.
+
+**Room and errors.** A tile counts as $2d^2$ physical qubits, with the qubits that read the checks. The paper uses a [fit for the logical error](https://arxiv.org/pdf/1808.02892v3#page=17) per logical qubit per round, $p_L = 0.1\,(100p)^{(d+1)/2}$. Adding it over every tile and every round bounds the chance of any error. The lab counts factory tiles too, and also rounds spent waiting for answers, which is our choice. For the smallest machine at $p = 10^{-4}$ this gives 19.8% at $d = 11$ and about 0.2% at $d = 13$, so 13 is used. The paper's aim for this part is below 1%. How a distance is chosen is in [resource estimation](/learn/resource-estimation/).
+
+**Load on the decoder.** A distance-$d$ patch of the rotated surface code has $d^2 - 1$ checks. Counting one patch per tile gives our estimate, not the paper's: 164 tiles at $d = 13$ and 1 µs rounds make about 28 billion check results per second.
+
+**Another design.** Surface codes are not the only plan. A [June 2025 preprint by IBM authors](https://arxiv.org/pdf/2506.03094v1#page=5) builds the machine from separate modules: memory modules using [codes with fewer physical qubits](/learn/qldpc/), a small processing unit on each, and factory modules, with [links between them](/learn/distributed-qc/). [Its authors estimate](https://arxiv.org/pdf/2506.03094v1#page=1) that logical circuits about ten times larger fit in the same number of physical qubits as with surface codes, under their simulated noise model. This is a preprint, not a reviewed paper.
+
+</Depth>
+
+<Lab title="Which part is the slow one?" intro="Choose a data block and the number of factories for a task with 100 million magic states. The lab counts tiles, qubits and time, and names what sets the pace. Error chance 0.0001 per physical step and 1 µs per round of checks are fixed, as assumed in the paper; they are not today's hardware." model="Resource model" notShown="Factories that fail, wiring, whether mixes other than the paper's three fit on a chip, a real decoder, and any hardware. The fast block is the drawn one, 231 tiles (figure 23a; the formula gives about 229 before rounding), with one storage tile for each factory. Mixes other than the paper's three are our own count.">
+<Guess {...guess} />
+<CalcLab id="ftqc-architecture" lab={mathLab} />
+</Lab>

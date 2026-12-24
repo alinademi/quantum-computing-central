@@ -28,6 +28,7 @@
 | resource-estimation-16 | Lab rows, the published column, its note that three rows do not add up, badge "Resource model" (68-70) | Model output | PROVEN for computed rows; SOURCE-VERIFIED for published ones | Tests run all 16 settings against Table IV | See errata |
 | resource-estimation-17 | Guess: about 2 times more physical qubits per logical qubit, for about 10 million times more logical work (lab) | Model output | PROVEN | P3; test | The two runs have different budgets, said in the answer |
 | resource-estimation-18 | A large building as the everyday picture, and where it breaks (16, 22) | Analogy | SOURCE-VERIFIED (as an analogy) | No science claim beyond rows 01 and 02 | none |
+| resource-estimation-19 | Lab, both spin settings: 2,400,000 T states is copied from the paper; its formula gives 602,000 from the counts it prints; the published totals fit the printed count; which is right is not known (lab) | Published count and arithmetic | SOURCE-VERIFIED for the printed number; 602,000 PROVEN from eq. (D4) | Beverland Table IV p. 18 and p. 33; eq. (D4) p. 30; P5; tests. Totals: the factory numbers of p. 33 for the 50 ns, 0.01% runs, 199 factories of 46.8 µs in 0.55 s (about 2.3 x 10^6 states) and, slowed, 17 in 6.78 s (about 2.5 x 10^6), one state per factory run | The paper does not agree with itself; see errata. The printed count stays, with this note (#638) |
 
 ## Proofs
 
@@ -39,9 +40,14 @@
 
 **P4.** 4.3 x 10^4 days / 365.25 = 118 years. 1.0 x 10^4 days / 365.25 = 27 years.
 
+**P5.** Eq. (D4), p. 30: T states = k M_R + 4 M_Tof + M_T with k = ceil(0.53 lg(M_R / eps_syn) + 5.3). For the spin run M_R = 30,100, M_Tof = M_T = 0 and eps_syn = 0.001/3 (p. 31: each part at most a third). lg(30,100 / 0.000333) = 26.43, so k = ceil(19.31) = 20 and the count is 20 x 30,100 = 602,000. The printed 2.4 x 10^6 is 4 times that. Eq. (D3) with the printed 1,400,000 measurements and D_R = 501 gives 1,400,000 + 30,100 + 20 x 501 = 1,440,120 steps, against the printed 1.5 x 10^5.
+
 ## Source errors and errata
 
 - Beverland v1, p. 34: "MTof = 3.73 x 10^10" cannot be right. The same paragraph gives C_min = 1.23 x 10^10 and M = 1.49 x 10^10 T states, which fit 3.73 x 10^9. Checked on the page image. The lesson does not use the Toffoli count.
+- Beverland v1, p. 33 and Table IV, spin simulation, T states: the printed 2.4 x 10^6 does not follow from eq. (D4) with the printed counts, which gives 602,000 (P5). The same formula gives 5.45 x 10^11 for chemistry against the printed 5.44 x 10^11. Which spin number is right is not known. Resting on the printed 2.4 x 10^6: the lab's T count for both spin settings, and, as far as the factory numbers on p. 33 show (199 factories of 46.8 µs in 0.55 s make about 2.3 x 10^6 states), the published physical qubit totals and factory shares of the spin runs. Distance, data qubits and run time do not use the T count.
+- Beverland v1, p. 33, spin simulation, measurements: 1,400,000 printed measurements give 1.44 x 10^6 steps by eq. (D3), not the printed 1.5 x 10^5 (P5). The printed run time of 0.55 s fits 1.5 x 10^5, so the measurement count looks wrong. The lesson does not show the measurement count.
+- A second version of the paper was not found on arXiv (the v2 PDF address returned 404).
 - Beverland v1, Table IV: in three gate-based rows the printed total and factory share leave less room than 2 d^2 Q data qubits need: chemistry (µs, 10^-4) 1.58 million data qubits against 1.6 million total with 5.9% factories; factoring (µs, 10^-4) 8.61 against 8.6 with 0.8%; factoring (ns, 10^-3) 37.15 against 37 with 1.3%. Each is within 3%. The tests pin these three and the lab says so.
 - Cain v1: the title says "as few as 10,000"; its Fig. 3 gives 11,033 qubits as the smallest RSA-2048 setting.
 - Webster v2 says it corrects a technical error in v1. v2 is cited.
@@ -53,7 +59,7 @@ PDFs fetched on 2026-12-24 with `curl` and a generic client name, no cookies, lo
 
 | Registry key | URL opened | Version | Bytes | SHA-256 | Identity | Locations checked |
 |---|---|---|---|---|---|---|
-| beverland-2022-estimation | https://arxiv.org/pdf/2211.07629v1 | arXiv v1 | 4047190 | `61e443fac514aa7a1073b381e70da8795c7a3fb1a823b8f45bcd7186389ad5c8` | Title, authors, arXiv stamp | pp. 12, 18, 21, 29, 31, 33-34 |
+| beverland-2022-estimation | https://arxiv.org/pdf/2211.07629v1 | arXiv v1 | 4047190 | `61e443fac514aa7a1073b381e70da8795c7a3fb1a823b8f45bcd7186389ad5c8` | Title, authors, arXiv stamp | pp. 12, 18, 21, 29-31, 33-34 |
 | gidney-2021-rsa | https://arxiv.org/pdf/1905.09749v3 | arXiv v3 | 1285111 | `297bfeafbc0705e915e2c886103e77676cd0b483699a79bb51ea75a077727912` | Title, authors, arXiv stamp | pp. 1, 11 |
 | gidney-2025-million | https://arxiv.org/pdf/2505.15917v1 | arXiv v1 | 4175818 | `3c42eedf9aa4a060d3ffb587dbcebb926e015a20113672c025b6cd32fbc8f189` | Title, author, arXiv stamp | pp. 1, 18, 20 |
 | webster-2026-pinnacle | https://arxiv.org/pdf/2602.11457v2 | arXiv v2 | 1188743 | `912b37f47e311f3b88ce22d3c885f09fddd0fec4960049d47f638e441f2408ec` | Title, authors, arXiv stamp | pp. 1-2, 18 |
@@ -63,6 +69,10 @@ PDFs fetched on 2026-12-24 with `curl` and a generic client name, no cookies, lo
 ## Not checked
 
 Journal versions, including the Quantum version of Gidney and Ekerå (the arXiv v3 was read); none of the estimates was reproduced beyond the arithmetic above; Pinnacle Table VI beyond its 1 µs rows.
+
+## Changed claims, 2026-12-24 (#638)
+
+Added row 19, proof P5 and two errata. The lab gained one result row for the two spin settings; no other number and no lesson text changed. Code and tests at revision 3ff88daadf66f3a4f5cf413ccad2e3c12d62a80a; the source file is the one in the manifest (same SHA-256). The review below is of the earlier revision and does not cover this change.
 
 ## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
 

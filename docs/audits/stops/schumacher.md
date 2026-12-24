@@ -73,3 +73,7 @@ Command: `perl -e 'alarm 2700; exec @ARGV' python3 -u scripts/check-ref.py docs/
 In-scope result for `schumacher` (batch 16): None.
 
 **Source gap, 2026-12-11 (finding on the Verga copy).** The reader link was a personal copy at cpt.univ-mrs.fr/~verga/pdfs, which is not an author, publisher or repository release, so it is dropped under the #399 and #504 rule. `schumacher.mdx:28` now cites Schumacher (1995) as paywalled with no reader link; registry row `schumacher-1995-coding` has URL `-` and a paid, body-not-read note, and its pick row is removed. No lawful free copy was found (OpenAlex: closed, no repository full text; no arXiv posting). Legal route: APS (Phys. Rev. A 51, 2738, DOI 10.1103/PhysRevA.51.2738) or a library. The claim keeps its free support: Watrous TQI §5.3.2 (linked in the same paragraph, PDF p. 297) and Wilde §18.2 (PDF p. 524) state and prove the source coding theorem and the fidelity criteria. The manifest row for the Verga copy above is history and is no longer used as evidence.
+
+## Coverage pin (Claude Sonnet writer, 2026-12-24, #622)
+
+Reviewed revision of `schumacher` for [coverage.json](../coverage.json): `162fa8d4e64b19bc388f00bbccd74aef707080d5`, the batch 16 candidate that passed the observer on #54 (2026-12-12). The inputs the checker tracks for this stop, this report included, were the same there as on `main` at `3fbfd777`. This pin adds no new check of the lesson.

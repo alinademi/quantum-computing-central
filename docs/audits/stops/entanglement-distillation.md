@@ -70,3 +70,7 @@ Supersedes the earlier line in this report that the full registry `--links` repl
 Command: `perl -e 'alarm 2700; exec @ARGV' python3 -u scripts/check-ref.py docs/references.md --links --json <file> </dev/null`, logged out, on 2026-12-11, on the batch 20 candidate `a3f4c1dbb9d29d276df7ffe3ecff0684bcabec7e` (it contains batches 16 to 20; its `docs/references.md` and `src/` equal this batch's final candidate, only audit reports differ). Result: exit 1 (problems found), 929 sources, 1728 lesson links, 31 problems, 466 s, inside the 45-minute limit. 29 of the 31 are the same failures as in the #548 replay on main. The other two are `tsapps.nist.gov` (`madsen-2022-borealis`, `gbs.mdx:32`): a 503 in the first run and a timeout in the second, so transient and outside this stop. None of the 31 is used by this stop.
 
 In-scope result for `entanglement-distillation` (batch 16): None.
+
+## Coverage pin (Claude Sonnet writer, 2026-12-24, #622)
+
+Reviewed revision of `entanglement-distillation` for [coverage.json](../coverage.json): `162fa8d4e64b19bc388f00bbccd74aef707080d5`, the batch 16 candidate that passed the observer on #60 (2026-12-12). The inputs the checker tracks for this stop, this report included, were the same there as on `main` at `3fbfd777`. This pin adds no new check of the lesson.

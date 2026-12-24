@@ -14,7 +14,7 @@
 | rsa-02 | No fast classical method is known; none is proved not to exist (3, 24, 52) | Open question | SOURCE-VERIFIED | Shor PDF p. 20 (the fastest method known is sub-exponential); batch 08 | none |
 | rsa-03 | RSA returns every message from 0 to N − 1 (30, 46) | Theorem | PROVEN | P1; test "every message 0 to 54" | none |
 | rsa-04 | The factors of N give d (32, 48) | Algorithm | PROVEN | P2 | none |
-| rsa-05 | It is not known that reading RSA messages requires factoring (48) | Open problem | SOURCE-VERIFIED | Boneh, Open Problem 1, PDF p. 3 | A 1999 survey; no later proof found by web search |
+| rsa-05 | It is not known that reading RSA messages requires factoring (48) | Open problem | SOURCE-VERIFIED | Boneh, Open Problem 1, PDF p. 3 | A 1999 survey; a web search on 2026-12-24 found the question still described as open |
 | rsa-06 | Both sides get the same key, and any x with g^x = A (or xP = aP) gives Eve the key (34, 36, 50) | Theorem | PROVEN | P3; tests for every pair of secrets | none |
 | rsa-07 | Whether a discrete logarithm is necessary is another question; the 1976 authors had no proof (50) | Historical | SOURCE-VERIFIED | Diffie and Hellman PDF p. 6 | none |
 | rsa-08 | Points of a curve over a prime field have an addition rule that makes a group (36, 52) | Theorem | SOURCE-VERIFIED for general curves; PROVEN for the toy curve | SEC 1 section 2.2.1; test "19 points form a group" checks all triples | The general theorem is textbook and not re-proved here |
@@ -37,7 +37,8 @@
 
 ## Source errors and errata
 
-- No erratum or correction was found for the sources by web search on 2026-12-24. This does not show none exists.
+- Web searches on 2026-12-24 for the 1976, 1978, 1997, 1999, Roetteler and Proos-Zalka sources turned up no erratum, and the NIST page for IR 8547 lists none. SEC 1 and the two 2022 and 2023 preprints had one combined search with nothing relevant. These are not full errata checks.
+- A news article of 26 September 2026 (privacyguides.org) reports a classical signature forgery against 1024-bit RSA that uses a signing oracle and does not factor the key. The paper (eprint.iacr.org 2026/2131) was not read: that site refuses automated fetches. The lesson makes no claim that it contradicts.
 - Dated fact check, 2026-12-24: two large factoring results announced in September 2026 ([RSA-260](https://cognition.com/blog/factoring-rsa-260), [RSA-896](https://saweis.net/posts/rsa-896.html)) used classical computers on public challenge numbers. Neither page reports a broken key in use. A third announcement (November 2026, mersenneforum.org) answered HTTP 403 and was not read. The lesson names no factoring record.
 
 ## Source manifest

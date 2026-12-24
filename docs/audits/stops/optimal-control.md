@@ -1,6 +1,6 @@
 # optimal-control: lesson build (#234)
 
-[Issue #234](https://github.com/alinademi/quantum-algos/issues/234). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/optimal-control.mdx` at that commit.
+[Issue #234](https://github.com/alinademi/quantum-computing-central/issues/234). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/optimal-control.mdx` at that commit.
 
 **Scope:** numerically designing pulses for faster, cleaner gates (GRAPE, CRAB). **Needs:** pulse-control. Pulse samples, the third level and DRAG stay with pulse-control, the drive with qubit-control, tuning known settings with calibration, timed flips with dynamical-decoupling.
 
@@ -50,3 +50,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; Khaneja 2005; any device; a third level or noise in the model; screen readers (#587).
 
 **Join:** pulse-control or calibration could link `/learn/optimal-control/` in a later link batch.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#234](https://github.com/alinademi/quantum-computing-central/issues/234).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

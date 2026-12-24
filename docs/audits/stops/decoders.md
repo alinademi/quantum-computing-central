@@ -1,6 +1,6 @@
 # decoders: lesson build (#226)
 
-[Issue #226](https://github.com/alinademi/quantum-computing-central/issues/226). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 8a4388b7bb4e8255f5efe23773dcb4c4c54b61ec. Line numbers refer to `src/content/stops/decoders.mdx` at that commit. Sim `src/lib/sims/decoders.ts`, tests `decoders.test.ts`.
+[Issue #226](https://github.com/alinademi/quantum-computing-central/issues/226). Writer evidence for a new lesson. Audited 2026-12-24 at commit 8a4388b7bb4e8255f5efe23773dcb4c4c54b61ec. Line numbers refer to `src/content/stops/decoders.mdx` at that commit. Sim `src/lib/sims/decoders.ts`, tests `decoders.test.ts`.
 
 **Scope:** turning syndromes into fixes: matching (MWPM), union-find, belief propagation plus OSD, and neural decoders like AlphaQubit. **Needs:** repeated-rounds (built). Rounds and detectors belong to repeated-rounds, the code to surface-code; real-time decoding (not built) gets one sentence.
 
@@ -67,3 +67,9 @@ Bodies fetched at unversioned addresses: the version is the stamp printed on p. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#226](https://github.com/alinademi/quantum-computing-central/issues/226).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

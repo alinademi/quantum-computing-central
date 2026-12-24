@@ -1,6 +1,6 @@
 # quantum-languages: lesson build (#228)
 
-[Issue #228](https://github.com/alinademi/quantum-algos/issues/228). Writer evidence for a new lesson. Audited 2026-12-24 at commit eb6b006e914b7548badcfb256a0a5f4fa15b4f95. Line numbers refer to `src/content/stops/quantum-languages.mdx` at that commit.
+[Issue #228](https://github.com/alinademi/quantum-computing-central/issues/228). Writer evidence for a new lesson. Audited 2026-12-24 at commit eb6b006e914b7548badcfb256a0a5f4fa15b4f95. Line numbers refer to `src/content/stops/quantum-languages.mdx` at that commit.
 
 **Scope:** beyond Python libraries: Q#, Silq, Quipper, Guppy; types, uncomputation and safety. **Needs:** software-stack. Reading gate lines stays with circuit-languages, how uncomputing works with uncomputation, reversible gates with reversible. No program listings.
 
@@ -48,3 +48,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** no program was run in any of the four languages; newer versions of the Quipper or Silq tools; screen readers (#587).
 
 **Join:** circuit-languages or uncomputation could link `/learn/quantum-languages/` in a later link batch.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#228](https://github.com/alinademi/quantum-computing-central/issues/228).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

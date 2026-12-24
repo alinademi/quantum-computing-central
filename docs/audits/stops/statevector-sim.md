@@ -67,3 +67,9 @@ Fetched on 2026-12-24 with `curl -sSL`, generic client name, no cookies, logged 
 Given/When/Then tests in `src/lib/sims/statevector-sim.test.ts`: the three final lists against hand calculations; fused against gate-by-gate from all eight starts, and for a pair of gates whose order matters; the multiplication counts; bad input; the guess. Multiplying the block in the wrong order made the order test fail, and it was restored.
 
 Not checked: GPU speeds, noise models, Cirq and qsim, and any run of a real simulator.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#231](https://github.com/alinademi/quantum-computing-central/issues/231).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

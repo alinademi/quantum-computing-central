@@ -1,6 +1,6 @@
 # qir: lesson build (#229)
 
-[Issue #229](https://github.com/alinademi/quantum-algos/issues/229). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/qir.mdx` at that commit.
+[Issue #229](https://github.com/alinademi/quantum-computing-central/issues/229). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/qir.mdx` at that commit.
 
 **Scope:** LLVM- and MLIR-based middle formats that let many languages target many machines. **Needs:** openqasm, transpilation. Reading OpenQASM stays with openqasm, fitting a chip with transpilation, where tools sit with software-stack.
 
@@ -49,3 +49,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** whether any tool or machine accepts the file; QIR profile rules by any tool; MLIR itself; the rest of the Adaptive Profile; screen readers (#587).
 
 **Join:** software-stack or openqasm could link `/learn/qir/` in a later link batch.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#229](https://github.com/alinademi/quantum-computing-central/issues/229).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

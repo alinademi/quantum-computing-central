@@ -62,3 +62,9 @@ Fetched on 2026-12-24 with `curl -sSL`, generic client name, no cookies, logged 
 Given/When/Then tests in `src/lib/sims/stabilizer-sim.test.ts`: for every error (X, Y, Z), qubit and place, the frame applied to the ideal state equals a state-vector run with the error, up to phase, and the outcome chances are the ideal ones with the X bits flipped; the named cases; for the seven settings where the error leaves the state unchanged, that the frame leaves the final state unchanged and the lab says the chances stay; the lab rows; bad input; the guess. Writing the CNOT phase-flip rule the wrong way round made a test fail, and it was restored.
 
 Not checked: Stim itself, any timing, noise sampling, measurements in the middle.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#230](https://github.com/alinademi/quantum-computing-central/issues/230).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

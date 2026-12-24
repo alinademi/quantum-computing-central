@@ -1,6 +1,6 @@
 # leakage: lesson build (#262)
 
-[Issue #262](https://github.com/alinademi/quantum-algos/issues/262). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5836cbf7918632af933bd15757b6ef410cd604f4. Line numbers refer to `src/content/stops/leakage.mdx` at that commit.
+[Issue #262](https://github.com/alinademi/quantum-computing-central/issues/262). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5836cbf7918632af933bd15757b6ef410cd604f4. Line numbers refer to `src/content/stops/leakage.mdx` at that commit.
 
 **Scope:** leakage out of 0 and 1: what it is, why one error model misses it, how it is cleared, and a two-state model. **Needs:** noise-sources, transmon. DRAG and pulses stay with pulse-control, anharmonicity with transmon, round-by-round checking with repeated-rounds.
 
@@ -48,3 +48,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; supplementary material; any device; screen readers (#587). The browser check runs typed lab values in one extra script, at 320 px.
 
 **Join:** noise-sources or transmon could link `/learn/leakage/` in a later link batch.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#262](https://github.com/alinademi/quantum-computing-central/issues/262).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

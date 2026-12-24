@@ -70,9 +70,9 @@ PDFs fetched on 2026-12-24 with `curl` and a generic client name, no cookies, lo
 
 Journal versions, including the Quantum version of Gidney and Ekerå (the arXiv v3 was read); none of the estimates was reproduced beyond the arithmetic above; Pinnacle Table VI beyond its 1 µs rows.
 
-## Changed claims, 2026-12-24 (#638)
+## Changed claims, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
 
-Added row 19, proof P5 and two errata. The lab gained one result row for the two spin settings; no other number and no lesson text changed. Code and tests at revision 3ff88daadf66f3a4f5cf413ccad2e3c12d62a80a; the source file is the one in the manifest (same SHA-256). The review below is of the earlier revision and does not cover this change.
+Added row 19, proof P5 and two errata. The lab gained one result row for the two spin settings; no other number and no lesson text changed. Code and tests at revision 3ff88daadf66f3a4f5cf413ccad2e3c12d62a80a; the source file is the one in the manifest (same SHA-256).
 
 ## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
 

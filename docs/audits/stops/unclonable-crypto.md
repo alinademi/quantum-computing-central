@@ -1,6 +1,6 @@
 # unclonable-crypto: lesson build (#207)
 
-[Issue #207](https://github.com/alinademi/quantum-algos/issues/207). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit dccf85cc1604e03669568924235b073919001e61. Line numbers refer to `src/content/stops/unclonable-crypto.mdx` at that commit. Sim `src/lib/sims/unclonable-crypto.ts`, tests `unclonable-crypto.test.ts`.
+[Issue #207](https://github.com/alinademi/quantum-computing-central/issues/207). Writer evidence for a new lesson. Audited 2026-12-24 at commit dccf85cc1604e03669568924235b073919001e61. Line numbers refer to `src/content/stops/unclonable-crypto.mdx` at that commit. Sim `src/lib/sims/unclonable-crypto.ts`, tests `unclonable-crypto.test.ts`.
 
 **Scope:** copy protection, unclonable encryption and quantum lightning: crypto that only no-cloning makes possible. **Needs:** quantum-money (built). Copying limits belong to no-cloning; bank notes and public-key money to quantum-money, which names lightning once; that page is not changed. Its statement on the group-action scheme (secure in a black-box model if D2X/min holds, Theorem 4.13) and this lesson agree.
 
@@ -74,3 +74,9 @@ Bodies fetched at unversioned addresses: the version is the stamp printed on p. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#207](https://github.com/alinademi/quantum-computing-central/issues/207).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -62,3 +62,9 @@ Fetched on 2026-12-24 with `curl -sSL`, generic client name, no cookies, logged 
 Given/When/Then tests in `src/lib/sims/tensor-network-sim.test.ts`: kept weight against a brute-force sum over all 2^k products up to 8 pairs; 1 at chi = 2^k and at angle 0; chi / 2^k for Bell pairs; never falls as chi grows; entropy limits; every lab choice and bad input; the guess. Swapping the two weights in the formula made two tests fail, and it was restored.
 
 Not checked: any tensor network library or run, more than one cut in the lab, contraction-order search.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#232](https://github.com/alinademi/quantum-computing-central/issues/232).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -1,6 +1,6 @@
 # floquet-codes: lesson build (#225)
 
-[Issue #225](https://github.com/alinademi/quantum-computing-central/issues/225). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/floquet-codes.mdx` at that commit. Sim `src/lib/sims/floquet-codes.ts`, tests `floquet-codes.test.ts`.
+[Issue #225](https://github.com/alinademi/quantum-computing-central/issues/225). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/floquet-codes.mdx` at that commit. Sim `src/lib/sims/floquet-codes.ts`, tests `floquet-codes.test.ts`.
 
 **Scope:** codes whose checks change each round (honeycomb code), built only from two-qubit measurements. **Needs:** stabilizers, repeated-rounds (both built). Fixed-check codes, rounds and detectors, the toric code and decoding belong to their own lessons.
 
@@ -66,3 +66,9 @@ Bodies fetched at unversioned addresses: the version is the stamp printed on p. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision bc784b087ddd1df0045c55417fc1949f8e5cf328
+
+PASS. The review is the `Review:` line for this revision on [#225](https://github.com/alinademi/quantum-computing-central/issues/225).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -1,0 +1,61 @@
+---
+description: "What cyber security agencies say about quantum key distribution and post-quantum cryptography, what two researchers answer, and when a spy gets the key."
+answer: "Cyber security agencies in Britain, France, Germany, the Netherlands and Sweden advise post-quantum cryptography first and are wary of quantum key distribution (QKD), mostly for practical reasons: special hardware, cost, distance, authentication and testing. Answering similar points from the US agency NSA, the researchers Renner and Wolf say QKD security rests on physics, not unproven math problems, and accept several practical limits."
+myth:
+  claim: "The agencies say quantum key distribution does not work."
+  truth: "The agency papers cited here do not say that. The four-agency paper says that, at least in theory, its protocols stay secure even against unlimited computing power. The objections are about real devices, cost, distance, authentication and maturity."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qkd-vs-pqc.ts';
+
+<Depth level="kid">
+
+Alice and Bob need a secret code word between them. There are two newer ways to get one that are meant to hold up against quantum computers.
+
+One way hides it behind a math problem so hard that, as far as anyone knows, even a quantum computer cannot solve it. It runs on ordinary computers. The other way sends very faint light, so that a listener leaves traces. It needs special machines and a special line.
+
+Several government offices that look after computer security say: rely on the math way first. The light way costs a lot, does not reach far without stations in between that must be trusted, and still needs another way to check who is talking.
+
+Two scientists, Renner and Wolf, have answered similar points from a US agency: nobody has proved that the math problem stays hard. The light way rests on the laws of physics, and they expect better machines to fix many of its weak spots.
+
+Where the picture breaks: the light way is not safe just because physics is. The real machine has to behave the way the proof says it does.
+
+</Depth>
+
+<Depth level="student">
+
+**The two tools.** [Quantum key distribution](/learn/qkd/) (QKD) sends quantum states over a special link. [Post-quantum cryptography](/learn/post-quantum/) (PQC) is ordinary software built on math problems believed to be hard for quantum computers too.
+
+**The agencies.** The French, German, Dutch and Swedish agencies wrote on [26 January 2024](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1) that QKD can for now be used in practice only in niche cases and is not yet mature enough in security. The UK National Cyber Security Centre wrote on [5 August 2025](https://www.ncsc.gov.uk/paper/quantum-networking-technologies) that it will not support QKD for government or military use. Both put PQC or other established methods first.
+
+**Why.** QKD needs [special hardware](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=3), long distances today need trusted nodes, and it cannot by itself [check who is on the other end](/learn/authentication/).
+
+**The other side.** Renner and Wolf [answer the US agency NSA](https://arxiv.org/pdf/2307.15116v1#page=1): every kind of cryptography needs some way to check identity, and QKD's security does not rest on an unproven math problem. They agree that today the hardware is costly, trusted relays are needed and real devices are the weak point.
+
+**Worked example.** A record must stay secret for 30 years. A spy copies everything sent today and waits ([harvest now, decrypt later](/learn/hndl/)). If the math problem falls in year 15, a key from a post-quantum exchange opens. A QKD key does not, because it was never made from that problem. But if the QKD device leaked, or a trusted node was in the wrong hands, the QKD key was open from the start, and the post-quantum key was not. A key combined from both stays closed in each of these cases.
+
+**Limit.** The cases show what follows if a failure happens. They do not say how likely any failure is. Two failures together, a solved problem and a taken node, open the combined key too. All of this is about the key, not the message: a message is only as safe as the encryption that uses the key, and the four-agency paper says that safety against unlimited computing power [also needs one-time pad encryption](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=2).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Four agencies, 2024.** Scope in their words: ["For the vast majority of use cases where classical key agreement schemes are currently used it is not possible to use QKD in practice."](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1) The paper states no limit to government or sensitive data. It names PQC and/or shared symmetric keys as the priorities, and in its [conclusion](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=5) PQC combined with symmetric keys or classical public-key methods. Research on QKD should go on. Missing in [January 2024, in their view](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=4): standardized protocols, complete security proofs for practical ones and a full way to evaluate devices.
+
+**UK center, 2025** (page changed 10 April 2026). ["The NCSC will not support the use of QKD for government or military applications."](https://www.ncsc.gov.uk/paper/quantum-networking-technologies) For other sectors, "QKD should not be solely relied upon for generating and distributing cryptographic keys." It recommends PQC as the primary answer, and notes that QKD with keys shared in advance for authentication can work in some controlled settings.
+
+**NSA, only as Renner and Wolf report it.** They write that it [does not recommend QKD until a list of challenges is overcome](https://arxiv.org/pdf/2307.15116v1#page=1): authentication, special equipment, cost and insider risk of relays, securing and validating devices, and denial of service. They read the NSA page on [26 July 2023](https://arxiv.org/pdf/2307.15116v1#page=12).
+
+**Renner and Wolf's replies.** If authentication relies on a computational signature, breaking it [after the run does not reveal the key](https://arxiv.org/pdf/2307.15116v1#page=4). PQC protocols rest on unproven problems; one candidate, SIKE, [was broken in 2022](https://arxiv.org/pdf/2307.15116v1#page=4). On how well each kind of security is understood, [their table](https://arxiv.org/pdf/2307.15116v1#page=5) rates QKD good for the protocol and bad today for the implementation, and PQC bad for the protocol, now and later, and reasonably good for the implementation. They expect quantum repeaters to replace trusted relays, and say repeaters have [not yet been realized](https://arxiv.org/pdf/2307.15116v1#page=6). They call the limits significant but [due to early hardware](https://arxiv.org/pdf/2307.15116v1#page=9), and argue that combining QKD with PQC is the most secure choice today.
+
+**The lab's definitions.** QKD runs over two links that meet at one trusted node. The post-quantum exchange runs from Alice to Bob, and the node only passes its messages on. All ordinary messages are authenticated and recorded by the spy. Each failure stays in its own part: the math problem is solved after the run; a QKD device leaks the key outside its proof's model; the node is taken over. The combined key comes from a sound combiner, one that keeps the result secret while either input is secret, as in [hybrid key exchange](/learn/hybrid-crypto/). The US standards institute NIST states the [same aim for combining two key exchange methods](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=39) and says that the combiner must be chosen with care against active attackers. See also [planning a migration](/learn/pqc-migration/).
+
+</Depth>
+
+<Lab title="Who gets the key?" intro="Pick how the key is made and one thing that goes wrong. The answer follows from the definitions in the engineer text." model="Classical demo" notShown="How likely any failure is, cost, distance, speed, denial of service, flaws in post-quantum software and two failures at once.">
+  <Guess {...guess} />
+  <CalcLab id="qkd-vs-pqc" lab={mathLab} />
+</Lab>

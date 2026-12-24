@@ -1310,6 +1310,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | marton-2026-ibb | Márton et al. | 2026 | Exact classical bounds of bipartite correlation Bell inequalities using improved branch-and-bound | arXiv | Preprint | Research | - | arXiv:2611.22893 | https://arxiv.org/abs/2611.22893v1 | Preprint, Table 4: exact classical bound, numerical vector value; #491 rational witness |
 | zhang-2024-werner-steering | Zhang and Chitambar | 2024 | Exact Steering Bound for Two-Qubit Werner States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250201 | arXiv:2309.09960 | https://arxiv.org/abs/2309.09960 | Exact single-round POVM steering threshold |
 | renner-2024-qubit-compatibility | Renner | 2024 | Compatibility of Generalized Noisy Qubit Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250202 | arXiv:2309.12290 | https://arxiv.org/abs/2309.12290 | Local models for Werner states with arbitrary POVMs |
+| renner-wolf-2023-rebuttal | Renner and Wolf | 2023 | The debate over QKD: A rebuttal to the NSA's objections | arXiv | Preprint | Graduate | - | arXiv:2307.15116 | https://arxiv.org/abs/2307.15116v1 | v1, 27 July 2023; quotes the NSA page as read 26 July 2023 |
 | hausel-2000-cube | Hausel, Makai and Szűcs | 2000 | Inscribing cubes and covering by rhombic dodecahedra via equivariant topology | Mathematika | Paper | Research | 10.1112/S0025579300015965 | arXiv:math/9906066 | https://arxiv.org/abs/math/9906066v2 | Theorem 1 and Proposition 4, §2; cube lemma for #492 proof supplement |
 | quintino-2015-general | Quintino et al. | 2015 | Inequivalence of entanglement, steering, and Bell nonlocality for general measurements | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.032107 | arXiv:1501.03332 | - | - |
 | barrett-2002-povm | Barrett | 2002 | Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality | Physical Review A | Paper | Research | 10.1103/PhysRevA.65.042302 | arXiv:quant-ph/0107045 | - | - |
@@ -2577,8 +2578,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qkd-standards | etsi-2019-qkd014 | Section 1, Scope (key delivery API) | https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=6 |
 | qkd-standards | etsi-2018-wp27 | Role of ETSI and National Agencies | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=20 |
 | qkd-standards | itu-2020-y3800 | The network overview, with its 2020 correction | https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items#page=7 |
-| qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/abs/1906.01645v1 |
-| qkd-vs-pqc | scarani-2009-qkd | Section VIII.B, QKD versus other solutions | https://arxiv.org/abs/0802.4155v3 |
+| qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/pdf/1906.01645v1#page=3 |
+| qkd-vs-pqc | scarani-2009-qkd | Section VIII.B, QKD versus other solutions | https://arxiv.org/pdf/0802.4155v3#page=43 |
+| qkd-vs-pqc | renner-wolf-2023-rebuttal | Two researchers answer the NSA point by point | https://arxiv.org/pdf/2307.15116v1#page=1 |
 | conference-key | murta-2020-conference | Section III, the key rate formula | https://arxiv.org/pdf/2003.10186v2#page=5 |
 | conference-key | grasselli-2018-finitekey | Section 3, two noise models compared | https://arxiv.org/pdf/1807.04472v4#page=8 |
 | conference-key | pickston-2023-network | A test on a small photon network | https://arxiv.org/pdf/2207.01643v2#page=1 |
@@ -3221,6 +3223,7 @@ No stop is left empty. Weak spots:
 - `quantum-standards`: `-`. BIPM is blocked; von Klitzing 1980 and Josephson 1962 are not free.
 - One pick only: `conference-key`, `quantum-imaging`.
 - Scope facts the picks do not back: Jinan-1 12,900 km key (2025) in `satellites`; the 2019 and 2023 dates in `ligo`; flight trials 2024 to 2025 in `inertial-navigation`; NCSC and EU dates in `pqc-migration`; agency positions in `qkd-vs-pqc` (the picks give the QKD side); ITU-T Y.3800 and ISO/IEC 23837 in `qkd-standards`; HAWK withdrawal (July 2026) in `other-pqc`; draft FIPS 206 in `fn-dsa` (no draft found on csrc.nist.gov); the 2026 Pinnacle preprint in `q-day`; the Cloudflare traffic share in `hybrid-crypto`; NIST's CURBy beacon in `di-randomness`.
+- Closed on 24 December 2026, after the line above was written: agency positions in `qkd-vs-pqc` now have picks for both sides.
 
 ### Hardware, error correction, software, industry
 
@@ -3310,6 +3313,7 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | shannon-entropy | mackay-2003-itila | http://www.inference.org.uk/mackay/itila/book.html | host does not resolve |
 | hndl, lattice-crypto | Mosca 2015 and Peikert 2015 on IACR ePrint | https://eprint.iacr.org/ (paper numbers not checked) | eprint.iacr.org: proxy refused |
 | qkd-vs-pqc, pqc-migration | NCSC, NSA, BSI and ANSSI position papers; EU PQC roadmap | not checked | ncsc.gov.uk, nsa.gov, bsi.bund.de, cyber.gouv.fr, digital-strategy.ec.europa.eu: proxy refused |
+| qkd-vs-pqc | NSA, statement on QKD (for this lesson, this row replaces the row for two lessons above) | read only as renner-wolf-2023-rebuttal reports it; the NSA page was not read | nsa.gov and media.defense.gov: HTTP 403 (24 December 2026) |
 
 ### Hardware, error correction, software, industry
 

@@ -1,0 +1,72 @@
+---
+description: "Moving ions on a chip: separate zones instead of one long chain, what a shuttle speed really says, and why cooling and moving took most of the time."
+answer: "The QCCD design keeps small groups of ions in separate zones of a chip and moves them with changing voltages, so chosen pairs can be brought together for a gate. The price is time, and motion that has to be cooled away."
+myth:
+  claim: "In an ion computer, the two-qubit gate is what takes the time."
+  truth: "Not in the 2021 and 2023 machines: cooling and moving took far longer. In one published 32-qubit circuit of 2023, gates and measurement were about 1% of the run."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qccd.ts';
+
+<Depth level="kid">
+
+Picture marbles in a tray with grooves. Two marbles can play together only when they sit in the same hollow. So to let two far-apart marbles play, you slide them along the grooves, push them into one hollow, and pull them apart again afterwards.
+
+Sliding makes them rattle. Rattling marbles play badly, so before the game you calm them down. In a real machine of 2021, moving and calming took much longer than the game.
+
+The picture breaks here. Ions are single charged atoms held in empty space by electric fields, so nothing touches them. They never stop trembling completely. And they are calmed with laser light on a second kind of ion beside them, which barely disturbs the one that holds the stored bit.
+
+</Depth>
+
+<Depth level="student">
+
+**Why move them.** In one long [chain of trapped ions](/learn/trapped-ions/), gates generally get slower and the shared motions get harder to tell apart as ions are added ([Bruzewicz and others, p. 27](https://arxiv.org/pdf/1904.04178v1#page=27)). In 2002 Kielpinski, Monroe and Wineland proposed another way: a chip with many trap zones, one set to store ions and another for gates, with ions shuttled between them by changing the voltages on the electrodes. They wrote that single-trap schemes looked limited to tens of ions ([p. 1](https://tf.nist.gov/general/pdf/1566.pdf#page=1)). The name is QCCD, after the charge-coupled device in a camera. Quantinuum's H-series machines and its Helios machine are built this way.
+
+**The moves.** A shift slides ions along. A split pulls one group into two, and a combine joins two. A swap turns a pair round. A junction is a crossroads where ions change track.
+
+**Bringing two ions together, with numbers.** Honeywell published these times in 2021, for a trap design that Quantinuum’s 2023 paper calls its first generation, with pairs of ytterbium and barium ions ([Pino and others, p. 8](https://arxiv.org/pdf/2003.01293v4#page=8)):
+
+| Step | Time |
+|---|---|
+| shift from one zone to the other | 283 µs |
+| combine the two groups | 128 µs |
+| three cooling stages | 550 + 850 + 650 µs |
+| the two-qubit gate | 25 µs |
+| split them again | 128 µs |
+
+Added end to end that is 2614 µs, and the gate is about 1% of it. This is a sum, not the machine's schedule: the paper uses the first two cooling stages while ions move, and runs some moves at once.
+
+**Heat from moving.** A trapped ion can vibrate, and the energy of that vibration comes in steps called **quanta**. Gates use the shared vibration, so these machines cool the ions again before a gate.
+
+**A speed means little alone.** Ask which trap, how far, which ion, and what was counted as heating. These are reports from different experiments. They measure different things, so they do not line up as a contest.
+
+- **2002, two joined traps, one beryllium ion:** 1.2 mm one way in 54 µs, about 22 m/s on average, with 0.01 ± 0.03 quanta gained along the trap axis over the trip there and back. At 28 µs each way the gain was 0.6 ± 0.2 ([Rowe and others, p. 7](https://arxiv.org/pdf/quant-ph/0205094v1#page=7)).
+- **2021, Honeywell's chip, ytterbium with barium:** 110 µm inside a zone in 58 µs, under 1 quantum per vibration mode.
+- **2022, a Sandia trap, one calcium ion:** 210 µm at 35 m/s, at most 0.36 ± 0.08 quanta gained over the trip there and back ([Sterk and others, pp. 1-2](https://arxiv.org/pdf/2201.07358v1#page=1)).
+- **2023, through an X-shaped junction:** 4 m/s on average to zones 375 µm from the crossing. A ytterbium ion alone gained 0.013 to 0.014 quanta per round trip; with a barium partner, 0.013 to 0.030 in the motion where both swing together ([Burton and others, p. 1](https://arxiv.org/pdf/2206.11888v1#page=1)).
+- **2023, between two separate chips, ytterbium:** 684 µm, 2424 transfers a second, with an error from lost ions below 7 × 10⁻⁸ ([Akhtar and others, p. 3](https://arxiv.org/pdf/2203.14062v3#page=3)). A check at 1250 a second found no measurable loss of the stored state’s phase ([p. 5](https://arxiv.org/pdf/2203.14062v3#page=5)). No heating figure is given for the transfer.
+- **2024, a grid trap, ytterbium with barium and barium with strontium:** 62.5 µm each way at 6 m/s. In the motion where both swing together, about 12 thousandths of a quantum per round trip ([Delaney and others, p. 4](https://arxiv.org/pdf/2403.00756v2#page=4)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Architecture.** Electrodes on a chip make many potential wells. Changing their voltages moves a well, splits it, merges two, or turns a two-ion crystal round. The 2021 demonstration names three transport types, linear transport, split or combine, and swap, and moves ytterbium-barium pairs; the barium ion takes the cooling light (sympathetic cooling), far from any ytterbium resonance ([p. 2](https://arxiv.org/pdf/2003.01293v4#page=2), [p. 3](https://arxiv.org/pdf/2003.01293v4#page=3)). Kielpinski and others also proposed storing each qubit in a two-ion state that a uniform drift of phase leaves unchanged ([p. 2](https://tf.nist.gov/general/pdf/1566.pdf#page=2)).
+
+**Time budget.** If nothing overlapped, a circuit would take $T = \sum_i n_i t_i$ over its primitives. Real schedules run zones side by side, so this sum is a guide to where time goes, not a prediction. The paper's own list of times leaves out about 10% of electronics delay ([p. 8](https://arxiv.org/pdf/2003.01293v4#page=8)), and names cooling as the runtime bottleneck of that machine ([p. 3](https://arxiv.org/pdf/2003.01293v4#page=3)).
+
+**A later machine.** Quantinuum's 32-qubit racetrack trap (2023) reported transport as 60% of circuit time on average ([Moses and others, p. 4](https://arxiv.org/pdf/2305.03828v2#page=4)). For its 32-qubit random circuit the estimate is 1% gates and measurement, 67% transport and 32% cooling, 0.72 s a shot ([Table I, p. 5](https://arxiv.org/pdf/2305.03828v2#page=5)). These are figures from that paper, not from the lab below.
+
+**What gates cost there.** The 2021 machine's two-qubit error was 7.9(4) × 10⁻³ by randomized benchmarking one zone at a time, which leaves out transport between zones ([p. 3](https://arxiv.org/pdf/2003.01293v4#page=3), [p. 4](https://arxiv.org/pdf/2003.01293v4#page=4)). Moving also costs waiting time, during which qubits lose phase: Quantinuum's Helios data sheet of June 2026 gives a memory error per qubit of 6 × 10⁻⁴ typical, 10 × 10⁻⁴ at most, for each layer of an average circuit ([p. 4](https://docs.quantinuum.com/systems/data_sheets/Quantinuum%20Helios%20Product%20Data%20Sheet.pdf#page=4)). Helios moves ions round a ring and through a junction; [trapped ions](/learn/trapped-ions/) has its gate figures.
+
+**Limits.** A faster move can excite more vibration, more zones need more control voltages, and joined chips add a new kind of step. None of the figures above says what a machine of a different size would do.
+
+</Depth>
+
+<Lab title="Add up the moves" intro="Choose how many of each step to add. The times are from one machine, as reported in 2021." model="Resource model" notShown="Moves or cooling done at the same time, the roughly 10% of electronics delay the paper mentions, routing, errors, or any newer machine. The paper uses two of the cooling stages while ions move, so this sum is not the machine’s schedule.">
+  <Guess {...guess} />
+  <CalcLab id="qccd" lab={mathLab} />
+</Lab>

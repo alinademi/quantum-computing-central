@@ -1,0 +1,59 @@
+---
+description: "Noisy equations that hide a bit, what Regev's theorem does and does not say, and which NIST standards rest on lattices."
+answer: "Lattice cryptography hides secrets behind problems about regular grids of points. A main one, learning with errors, asks for secret numbers from sums that are each slightly wrong. It is believed hard, also for a quantum computer, but nobody has proved it."
+myth:
+  claim: "Lattice cryptography is proven safe against quantum computers."
+  truth: "No such proof exists. A theorem links one noisy-equation problem to hard-looking lattice problems, under conditions. That those problems are hard at the sizes chosen is an assumption."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/lattice-crypto.ts';
+
+<Depth level="kid">
+
+A friend has two secret numbers. She shows you many sums made from them, such as "3 times the first plus 9 times the second". If every answer were exact, school methods would find the two numbers quickly.
+
+Now she nudges each answer up or down a little. With two small numbers you could still try every pair. With hundreds of numbers there are far too many to try, and no good shortcut is known.
+
+That puzzle can work as a lock. Anyone can add a few of her sums together and hide a yes or a no inside. She knows the secret numbers, so she can take them out and see what is left. The small nudges stay small, and the yes or no shows.
+
+Where the picture breaks: real locks use far bigger numbers arranged in a more complicated way, and nobody has proved the puzzle hard. It is not something to build yourself.
+
+</Depth>
+
+<Depth level="student">
+
+**The problem.** Learning with errors: find secret numbers from many equations that are each off by a little, keeping only remainders. It goes on from the toy on the [post-quantum page](/learn/post-quantum/).
+
+**Worked example.** Work mod 23. The secret is s = (5, 8). Each public row is (a₁, a₂, b), where b is 5a₁ + 8a₂ plus an error of −1, 0 or 1. The four rows are (3, 9, 19), (14, 2, 17), (7, 11, 7) and (10, 5, 22). Row 1: 3×5 + 9×8 = 87, plus 1 is 88, which leaves 19.
+
+To hide the bit 1, add rows 1, 3 and 4. That gives u = (20, 2) and a sum of 48. Add 11, about half of 23, to get v = 59, which leaves 13. The owner computes v − (5×20 + 8×2), which leaves 12. It is nearer 11 than 0, so the bit was 1. This is the [idea behind such encryption](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=22).
+
+**Limit.** The toy is not secure: there are only 529 secrets to try. The errors must also stay small. Once their sum is larger than 5, about a quarter of 23, the owner can read the wrong bit.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Learning with errors.** A secret vector s in (ℤ mod p)ⁿ. Each sample is a random vector a and the number a·s + e mod p, with e drawn from a known noise distribution. The task is to find s.
+
+**What is proved.** Reported here, not proved: [Regev, Theorem 1.1](https://arxiv.org/pdf/2401.03703v1#page=2). Let α lie between 0 and 1 with αp > 2√n. If an efficient algorithm solves this problem with his noise Ψ̄α, then there is an efficient quantum algorithm that approximates two lattice problems, GapSVP and SIVP, to within a factor Õ(n/α) in the worst case.
+
+The word quantum matters, and so does approximate. Peikert later gave a [classical reduction for GapSVP](https://arxiv.org/pdf/2401.03703v1#page=6), at the price of a huge modulus or a less standard version of the problem.
+
+**What it does not cover.** In the paper's [definition of the noise](https://arxiv.org/pdf/2401.03703v1#page=14), α/√(2π) is the standard deviation before scaling by p. So, counted in whole numbers mod p, the condition asks for a standard deviation above 2√n/√(2π), which is about 18 for n = 512. Computed from [ML-KEM's settings](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=48), its drawn errors have a standard deviation of only 1 to 1.2. So Theorem 1.1 as stated does not cover it. The theorem is also about the plain problem, not the module form. NIST's 2022 report adds that [the lattice instances used in practice](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=32) are outside the range known to be NP-hard.
+
+**The standards.**
+
+- **ML-KEM** (FIPS 203) rests on [Module-LWE](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=22), where lists of numbers are replaced by lists of polynomials. Its hardness is presumed.
+- **ML-DSA** (FIPS 204) needs two problems: Module-LWE and [SelfTargetMSIS](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=19), a nonstandard variant of a problem about short solutions.
+- **FN-DSA**, built on Falcon, uses NTRU lattices. The public key is a polynomial h = g/f with f and g small. The [NTRU assumption](https://falcon-sign.info/falcon.pdf#page=12) is that small polynomials with this ratio are hard to find. In October 2026, NIST said its FIPS was [still being developed](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11).
+
+</Depth>
+
+<Lab title="Hide one bit in noisy equations" intro="This toy is not secure. Pick a bit, the rows to add and the size of the errors, and see whether the key owner reads the bit back." model="Math calculation" notShown="Real sizes, polynomials, the checks that stop tampering in a real key exchange, and signatures.">
+  <Guess {...guess} />
+  <CalcLab id="lattice-crypto" lab={mathLab} />
+</Lab>

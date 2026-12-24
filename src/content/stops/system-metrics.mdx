@@ -1,0 +1,84 @@
+---
+description: "CLOPS, layer fidelity, EPLG and algorithmic qubits: what each score of a quantum computer counts and what it leaves out."
+answer: "No single number says how good a quantum computer is. CLOPS counts speed, layer fidelity and EPLG count errors in wide layers of gates, and #AQ scores test programs. Each follows its own rules and leaves something out."
+myth:
+  claim: "The machine with the biggest benchmark number is the best one."
+  truth: "Each score measures one thing under its own rules. A fast machine can be noisy, and two scores with similar names can count different things."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/system-metrics.ts';
+
+<Depth level="kid">
+
+To judge a car you ask several things: how fast it goes, how much it carries and how often it breaks down. No one number tells you which car is best.
+
+A quantum computer is judged the same way: how many qubits it has, how fast it runs, how often a step goes wrong, and how big a test program it can get right.
+
+Where the picture breaks: companies do not always measure "speed" by the same rules, so even two speed numbers may not match.
+
+</Depth>
+
+<Depth level="student">
+
+- **Quantum volume:** the largest [square test circuit](/learn/quantum-volume/) a machine passes, using its best qubits.
+- **CLOPS:** how many layers of test circuits run each second. It is about speed, not about mistakes.
+- **Layer fidelity:** how clean one wide layer of two-qubit gates is, across many qubits at once.
+- **EPLG:** the same result turned into an error for one gate.
+- **#AQ (algorithmic qubits):** how large a set of test programs still gives good enough answers.
+
+**Worked example.** A chain of 100 qubits has 99 neighbouring pairs, so one layer of the chain uses 99 gates. If each gate works 99 times in 100, and errors do not depend on each other, the whole layer is clean $0.99^{99}$, about 37% of the time.
+
+**One limit.** Each score has its own rules. Two machines can each lead on a different one.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Quantum volume** ([Cross and others, IBM, 2019](https://arxiv.org/pdf/1811.12926v2#page=1)).
+
+- Counts: the largest square random circuit passed. See [quantum volume](/learn/quantum-volume/).
+- Leaves out: the rest of a big chip, because it reports on [the best subset of qubits](https://arxiv.org/pdf/2311.05933v1#page=1).
+
+**CLOPS** ([Wack and others, IBM, 2021](https://arxiv.org/pdf/2110.14108v2#page=4)).
+
+- Counts: quantum-volume layers per second. It runs 100 circuit templates, updates each 10 times and takes 100 shots each, and divides all layers run by the total time, classical updates included ([p. 5](https://arxiv.org/pdf/2110.14108v2#page=5)).
+- Leaves out: how good the answers are.
+- Example: a 5-qubit IBM device of that time, [1419 CLOPS](https://arxiv.org/pdf/2110.14108v2#page=5).
+
+**CLOPS_h** (IBM, [announced November 2023](https://www.ibm.com/quantum/blog/quantum-metric-layer-fidelity); defined in full by [Wack, preprint 2026](https://arxiv.org/pdf/2608.18044v2#page=8)).
+
+- Counts: layers per second in steady running, where a layer is one round of gates that share no qubit, under the same settings as the layer fidelity test.
+- Leaves out: quality. The paper calls it [a speed benchmark, not a quality one](https://arxiv.org/pdf/2608.18044v2#page=8).
+- It counts a different layer from CLOPS, so do not compare a CLOPS number with a CLOPS_h number.
+- On IBM systems (the device is not named): 950 in June 2022, 250,000 in March 2025 and 330,000 in November 2025 ([Table III, p. 9](https://arxiv.org/pdf/2608.18044v2#page=9)).
+- The same author splits the gain from June 2022 to March 2025, about 250 times: about 4 times from hardware, the remaining 60 times or so from software and control, [mostly by compiling once](https://arxiv.org/pdf/2608.18044v2#page=9).
+
+**Layer fidelity and EPLG** ([McKay and others, IBM, 2023](https://arxiv.org/pdf/2311.05933v1#page=2)).
+
+- Layer fidelity $LF$: split a wide layer into groups of gates that share no qubit, benchmark each group with all its gates running together, and multiply the results.
+- EPLG: $1 - LF^{1/n_{2Q}}$, with $n_{2Q}$ the number of two-qubit gates ($N-1$ for a chain of $N$ qubits).
+- Counts: errors including [crosstalk between gates](https://arxiv.org/pdf/2311.05933v1#page=1) that run together.
+- Leaves out: [state preparation and readout errors](https://arxiv.org/pdf/2311.05933v1#page=3). It assumes noise without memory, and with crosstalk it is a lower bound.
+- What the numbers look like, on 80-qubit chains in 2023 ([p. 1](https://arxiv.org/pdf/2311.05933v1#page=1)): on a 127-qubit chip (Eagle), $LF = 0.26$ and EPLG 1.7%; on a 133-qubit chip (Heron), $LF = 0.61$ and EPLG 0.62%. This is not a ranking of machines today.
+
+**Two different EPLGs.** The paper's EPLG is a process error. IBM's platform page [quotes an average gate error](https://quantum.cloud.ibm.com/docs/en/guides/qpu-information) instead, which is 4/5 of it (read 24 December 2026). The reason, for a gate on $d = 4$ levels (two qubits), is that average and process fidelity obey
+
+$$F_{\text{avg}} = \frac{d\,F_{\text{pro}} + 1}{d + 1}, \qquad \text{so} \qquad 1 - F_{\text{avg}} = \tfrac45\,(1 - F_{\text{pro}}).$$
+
+**#AQ, algorithmic qubits** (IonQ's own metric, here as in [Chen and others, IonQ, 2023](https://arxiv.org/pdf/2308.05071v2#page=8)).
+
+- Counts: the largest $n$ such that IonQ's chosen test programs with up to $n$ qubits and up to $n^2$ two-qubit gates, counted before compiling, all reach a fidelity above $1/e \approx 0.37$.
+- Leaves out: what the hardware does alone. The score [includes the gains](https://arxiv.org/pdf/2308.05071v2#page=8) from the compiler and from error mitigation, and covers only those programs.
+- Their Forte machine: [#AQ 29](https://arxiv.org/pdf/2308.05071v2#page=9), using a vote over [25 versions of each circuit](https://arxiv.org/pdf/2308.05071v2#page=4).
+
+**Why no single number wins.** Each score answers a different question under its own rules. A review puts it this way: [no single benchmark or metric can capture all the important parts](https://arxiv.org/pdf/2407.08828v2#page=3) of a quantum computer's performance.
+
+</Depth>
+
+<Lab title="One chip, three scores" intro="A made-up chip and three toy scores. The first two use gate errors only, not the real protocol of any metric. The third uses only times." model="Math calculation" notShown="Readout errors, crosstalk, idle qubits, error mitigation, classical computing time and the real test protocols.">
+<Guess {...guess} />
+<CalcLab id="system-metrics" lab={mathLab} />
+</Lab>

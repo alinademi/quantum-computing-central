@@ -1,0 +1,72 @@
+---
+description: "How big a quantum computer would break RSA? Compare published estimates from 2012 to 2026 and the assumptions behind each."
+answer: "No quantum computer today can break RSA-2048. Published estimates of the machine that could have fallen from about a billion physical qubits (2012, for a 2000-bit number) to under 100,000 (a 2026 preprint). Each number holds only under its own assumptions, and nobody knows when such a machine will exist."
+myth:
+  claim: "Experts know when Q-Day will come."
+  truth: "Nobody knows. In a survey published in March 2026, 26 experts gave very different chances. The estimates of the size needed also keep changing, each with its own assumptions."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/q-day.ts';
+
+<Depth level="kid">
+
+Much of the internet is locked with math puzzles that today's computers cannot solve in any useful time. One of these locks is called RSA. A large quantum computer could open it. The day that happens is often called Q-Day.
+
+How large is large? Scientists answer with estimates, the way a builder estimates the bricks for a bridge that nobody has built yet. In 2012 one team estimated about a billion qubits. A qubit is a piece of quantum information. In 2019 a team said 20 million. In 2025 one researcher said under a million. In 2026 a company said under 100,000.
+
+The numbers fell because people found smarter ways to build and to run the job. They did not fall because such a machine was built. None exists.
+
+Where the picture breaks: a brick is easy to get. A very large number of good qubits is not something anyone has.
+
+</Depth>
+
+<Depth level="student">
+
+[RSA](/learn/rsa/) is safe only while factoring a large number is out of reach. [Shor's algorithm](/learn/shor/) factors it on a large quantum computer that corrects its own errors. In such a machine many noisy physical qubits work together as one [logical qubit](/learn/logical-qubits/).
+
+A [resource estimate](/learn/resource-estimation/) says how many physical qubits and how much time the job would need. It is a design on paper. Change the assumptions and the number changes.
+
+**Two estimates on the same machine.** In 2019 Gidney and Ekerå estimated that 20 million noisy qubits could factor a 2048-bit RSA number in 8 hours. In 2025 [Gidney estimated](https://arxiv.org/pdf/2505.15917v1#page=1) under 1 million qubits and under a week, with the same assumed hardware.
+
+**Worked example.** 20 million divided by 1 million is 20. So the 2025 design needs over 20 times fewer qubits. It asks for more time: not 8 hours but, on paper, something under a week. That is a bound the paper states, not an exact or measured time.
+
+**One limit.** A smaller estimate does not tell you that the machine is near. It tells you that the target is smaller than people thought.
+
+**What can be at risk now.** Someone can record encrypted messages today and try to open them years later. NIST calls this [harvest now, decrypt later](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=8). For a message to be read this way, three things must happen: someone records it, the key exchange that protected it is broken later, and the message still matters then. The [harvest now lesson](/learn/hndl/) has the arithmetic. It does not mean that a machine exists today, or that your messages are being recorded.
+
+**What to do.** Organizations plan the move to new methods; the dates are below. For one person there is little to decide: keep apps and browsers updated. An update cannot protect a message that was already recorded.
+
+</Depth>
+
+<Depth level="engineer">
+
+**No machine today.** NIST wrote in October 2026 that there are [no existing cryptanalytically relevant quantum computers](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15) that threaten current security levels.
+
+**Four estimates for factoring.** All four are designs on paper. Each line was read on 24 December 2026.
+
+- **August 2012, published in Physical Review A.** [Fowler and others](https://arxiv.org/pdf/1208.0928v2#page=3): a 2000-bit number, about a billion physical qubits, about a day. Surface code, 100 ns measurements, error rate about a tenth of the code's threshold.
+- **May 2019, published in Quantum in 2021.** [Gidney and Ekerå](https://arxiv.org/pdf/1905.09749v3#page=1), of Google and KTH: 2048 bits, 20 million qubits, 8 hours. A square grid with nearest-neighbor links, 0.1% gate errors, 1 µs surface code cycle, 10 µs reaction time.
+- **May 2025, preprint.** [Gidney](https://arxiv.org/pdf/2505.15917v1#page=1), Google's own estimate: under 1 million qubits, under a week, the same assumed machine. The paper says the saving comes mainly from a newer way to do the arithmetic, denser storage of idle logical qubits and less room for making magic states, the special states that costly gates use.
+- **February 2026, version of May 2026, preprint.** [Iceberg Quantum](https://arxiv.org/pdf/2602.11457v2#page=1) on its own Pinnacle design: under 100,000 qubits with the same error rate, cycle and reaction time, for [a run of about a month](https://arxiv.org/pdf/2602.11457v2#page=18). It uses qLDPC codes, which need links that reach further than a grid's, though still of bounded length.
+
+**Read the gaps with care.** Only the 2019 and 2025 lines assume the same number size and the same machine. The 2012 line is for a smaller number and other speeds. The 2026 line asks for different links between qubits.
+
+Newer preprints assume other machines, such as movable atoms or cat qubits. The lab sets them side by side and says which assumptions differ.
+
+**Elliptic curves are a separate problem.** The figures above are for RSA. For the 256-bit curve secp256k1, a [2026 preprint by Google and others](https://arxiv.org/pdf/2603.28846v2#page=1) estimates fewer than 500,000 physical qubits and minutes, with 0.1% errors and a flat grid. It does not publish the circuits; it backs them with a zero-knowledge proof.
+
+**One forecast, and whose it is.** For a [report published in March 2026](https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/#page=24), Mosca and Piani asked 26 experts how likely it is that a quantum computer able to factor a 2048-bit number in under 24 hours will be built within 5, 10, 15, 20 and 30 years. Within 10 years, the report's summary of the answers runs [from about 28% to about 49%](https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/#page=36), depending on how the answer ranges are read. These are opinions, not measurements. The target of 24 hours is stricter than a run of a week or a month. The authors work at evolutionQ, which sells quantum-safe security products and services, as the report declares.
+
+**Dates for moving away.** NIST IR 8547, final, October 2026, says NIST [will deprecate all quantum-vulnerable cryptography after 2030](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24) and disallow its use under NIST standards and guidelines after 2035. The UK's National Cyber Security Centre asks organizations to [complete the move by 2035](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) (guidance of March 2025). These are planning dates. They are not a forecast of Q-Day.
+
+**Not covered.** Whether any of these designs would work, how the counts are made (see [resource estimation](/learn/resource-estimation/)), and the new methods themselves.
+
+</Depth>
+
+<Lab title="What changed?" intro="Pick two published estimates for factoring. See what each assumes, when it was posted, and whether the two can be compared." model="Resource model" notShown="Whether any of these designs would work, how the counts are made, elliptic curves, and when such a machine might be built.">
+  <Guess {...guess} />
+  <CalcLab id="q-day" lab={mathLab} />
+</Lab>

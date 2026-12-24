@@ -30,8 +30,9 @@ export function parseQubits(text: string): number {
 
 /** A percent with at most four decimals, from 0 to 100, as a whole number of 0.0001%. */
 export function parseError(text: string): number {
-  const parts = /^(\d{1,3})(?:\.(\d{1,4}))?$/.exec(numericInput(text));
-  const units = parts ? Number(parts[1]) * 10000 + Number((parts[2] ?? '').padEnd(4, '0')) : NaN;
+  const s = numericInput(text);
+  const parts = /^(\d{0,3})(?:\.(\d{0,4}))?$/.exec(s);
+  const units = parts && /\d/.test(s) ? Number(parts[1]) * 10000 + Number((parts[2] ?? '').padEnd(4, '0')) : NaN;
   if (!(units >= 0 && units <= 1_000_000)) throw new InputError('Gate error: enter a percent from 0 to 100, with at most four decimals.');
   return units;
 }

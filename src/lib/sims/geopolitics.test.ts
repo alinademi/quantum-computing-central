@@ -28,7 +28,8 @@ test('Given the eight lines, then they follow each other with no gap and only th
 
 test('Given bad input, then it is refused', () => {
   for (const q of ['0', '1,000', '2.5', 'many', '10000001']) assert.throws(() => parseQubits(q), InputError, q);
-  for (const e of ['-1', '100.1', '0.00001', 'low', '']) assert.throws(() => parseError(e), InputError, e);
+  for (const e of ['-1', '100.1', '0.00001', 'low', '', '.']) assert.throws(() => parseError(e), InputError, e);
+  assert.equal(parseError('.1'), parseError('0.1'));
 });
 
 test('the lab: it says which numbers match and never gives a legal answer', () => {

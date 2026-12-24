@@ -596,6 +596,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | oh-2024-gbs | Oh et al. | 2024 | Classical algorithm for simulating experimental Gaussian boson sampling | Nature Physics | Paper | Research | 10.1038/s41567-024-02535-8 | arXiv:2306.03709 | https://arxiv.org/abs/2306.03709 | - |
 | ollivier-2001-discord | Ollivier and Zurek | 2001 | Quantum Discord: A Measure of the Quantumness of Correlations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017901 | arXiv:quant-ph/0105072 | - | arXiv title: "Introducing Quantum Discord" |
 | openqasm-3-spec | OpenQASM contributors | 2022 | OpenQASM 3.0 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.0/language/gates.html | - |
+| openqasm-31-spec | OpenQASM contributors | 2024 | OpenQASM 3.1 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.1/language/gates.html | - |
 | pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | https://arxiv.org/abs/2111.03011 | - |
 | pant-2019-routing | Pant et al. | 2019 | Routing entanglement in the quantum internet | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0139-x | arXiv:1708.07142 | - | - |
 | pati-2000-deleting | Kumar Pati and Braunstein | 2000 | Impossibility of deleting an unknown quantum state | Nature | Paper | Research | 10.1038/35004532 | arXiv:quant-ph/9911090 | - | - |
@@ -2420,9 +2421,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | sdk-zoo | smith-2016-quil | Full paper: Quil and pyQuil | https://arxiv.org/abs/1608.03355 |
 | quantum-languages | green-2013-quipper | Full paper: Quipper | https://arxiv.org/abs/1304.3390 |
 | quantum-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
-| openqasm | cross-2022-openqasm | Full paper: OpenQASM 3 | https://arxiv.org/abs/2104.14722 |
-| openqasm | qiskit-docs | Introduction to OpenQASM | https://quantum.cloud.ibm.com/docs/en/qiskit/introduction-to-qasm |
-| openqasm | cross-2017-openqasm | Full paper: OpenQASM 2 | https://arxiv.org/abs/1707.03429 |
+| openqasm | cross-2022-openqasm | Section 3, comparison to OpenQASM 2 (PDF p. 8) | https://arxiv.org/pdf/2104.14722v2#page=8 |
+| openqasm | openqasm-31-spec | Gates: applying, defining and the built-in gates | https://openqasm.com/versions/3.1/language/gates.html |
+| openqasm | cross-2017-openqasm | Section 3, example programs in OpenQASM 2 (PDF p. 10) | https://arxiv.org/pdf/1707.03429v2#page=10 |
 | qir | qdk-docs | Quantum Intermediate Representation | https://learn.microsoft.com/en-us/azure/quantum/concepts-qir |
 | qir | mccaskey-2021-mlir | Full paper: MLIR dialect for quantum | https://arxiv.org/abs/2101.11365 |
 | simulators | ibm-course-business | How to become quantum ready: Simulators | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/how-to-become-quantum-ready#simulators |

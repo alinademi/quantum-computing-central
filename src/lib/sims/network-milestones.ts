@@ -4,9 +4,9 @@ import { InputError, type MathLab } from './math-lab.ts';
 
 /** Elliott and others, quant-ph/0503058v2, PDF pp. 10-11; Knaut and others, arXiv:2310.01316v2, PDF p. 2. */
 export const LINKS: Record<string, { name: string; km: number; db: number }> = {
-  'harvard-bbn': { name: 'DARPA network: Harvard to BBN (2005 report)', km: 10.2, db: 5.1 },
-  'bbn-bu': { name: 'DARPA network: BBN to Boston University (2005 report)', km: 19.6, db: 11.5 },
-  boston: { name: 'Boston memory experiment: city fiber loop (2024)', km: 35, db: 17 },
+  'harvard-bbn': { name: 'DARPA: Harvard to BBN', km: 10.2, db: 5.1 },
+  'bbn-bu': { name: 'DARPA: BBN to Boston U.', km: 19.6, db: 11.5 },
+  boston: { name: 'Boston city loop (2024)', km: 35, db: 17 },
 };
 
 /** Share of the light that comes out after a loss of db decibels. */

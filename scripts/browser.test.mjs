@@ -21,7 +21,7 @@ import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/evidence/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/evidence/', '/blog/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 

@@ -867,6 +867,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | turan-2018-sp80090b | Turan et al. | 2018 | Recommendation for the entropy sources used for random bit generation | National Institute of Standards and Technology | Standard | Graduate | 10.6028/NIST.SP.800-90B | - | https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf | - |
 | barker-2025-sp80090c | Barker et al. | 2025 | Recommendation for Random Bit Generator (RBG) Constructions | National Institute of Standards and Technology | Standard | Graduate | 10.6028/NIST.SP.800-90C | - | https://csrc.nist.gov/pubs/sp/800/90/c/final | - |
 | uola-2020-steering | Uola et al. | 2020 | Quantum steering | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.015001 | arXiv:1903.06663 | - | - |
+| inagaki-2013-300km | Inagaki et al. | 2013 | Entanglement distribution over 300 km of fiber | Optics Express | Paper | Research | 10.1364/OE.21.023241 | arXiv:1310.5473 | https://arxiv.org/abs/1310.5473v1 | arXiv v1 read |
+| wengerowsky-2019-submarine | Wengerowsky et al. | 2020 | Passively stable distribution of polarisation entanglement over 192 km of deployed optical fibre | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0238-8 | arXiv:1907.04864 | https://arxiv.org/abs/1907.04864v1 | arXiv v1 (2019) read |
+| neumann-2022-248km | Neumann et al. | 2022 | Continuous entanglement distribution over a transnational 248 km fiber link | Nature Communications | Paper | Research | 10.1038/s41467-022-33919-0 | arXiv:2203.12417 | https://arxiv.org/abs/2203.12417v1 | arXiv v1 read |
+| zhuang-2025-404km | Zhuang et al. | 2025 | Ultrabright Entanglement Based Quantum Key Distribution over a 404 km Optical Fiber | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.230801 | arXiv:2408.04361 | https://arxiv.org/abs/2408.04361v3 | arXiv v3 read |
+| du-2025-155km | Du et al. | 2025 | Entanglement distribution over 155 km metropolitan fiber using a CMOS-compatible silicon chip | Newton | Paper | Research | 10.1016/j.newton.2025.100303 | arXiv:2409.17558 | https://arxiv.org/abs/2409.17558v2 | arXiv v2 read |
 | ursin-2007-144km | Ursin et al. | 2007 | Entanglement-based quantum communication over 144 km | Nature Physics | Paper | Research | 10.1038/nphys629 | arXiv:quant-ph/0607182 | - | arXiv title: "Free-Space distribution of entanglement and single photons over 144 km" |
 | vanapeldoorn-2020-sdp | van Apeldoorn et al. | 2020 | Quantum SDP-Solvers: Better upper and lower bounds | Quantum | Paper | Research | 10.22331/q-2020-02-14-230 | arXiv:1705.01843 | https://quantum-journal.org/papers/q-2020-02-14-230/ | - |
 | van-apeldoorn-2019-improved-sdp | van Apeldoorn and Gilyén | 2019 | Improvements in Quantum SDP-Solving with Applications | ICALP | Paper | Research | 10.4230/LIPIcs.ICALP.2019.99 | arXiv:1804.05058 | https://arxiv.org/abs/1804.05058 | - |
@@ -2307,8 +2312,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | heralded-entanglement | bernien-2013-heralded | Full paper: heralded entanglement between qubits 3 m apart | https://arxiv.org/abs/1212.6136v1 |
 | heralded-entanglement | hensen-2015-loophole | Full paper: heralded entanglement over 1.3 km (loophole-free Bell test) | https://arxiv.org/abs/1508.05949v1 |
 | entanglement-distribution | lu-2022-micius | Section II.B.2, Entanglement distribution | https://arxiv.org/abs/2208.10236v1 |
-| entanglement-distribution | ursin-2007-144km | Full paper: free-space entanglement distribution over 144 km | https://arxiv.org/abs/quant-ph/0607182 |
-| entanglement-distribution | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339 |
+| entanglement-distribution | neumann-2022-248km | Full paper: entanglement over 248 km of installed fibre | https://arxiv.org/abs/2203.12417v1 |
+| entanglement-distribution | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339v1 |
 | satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius | https://arxiv.org/abs/2208.10236v1 |
 | satellites | pirandola-2020-advances | Section VI, Satellite quantum communications | https://arxiv.org/abs/1906.01645v1 |
 | satellites | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339 |

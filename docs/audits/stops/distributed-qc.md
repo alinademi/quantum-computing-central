@@ -1,6 +1,6 @@
 # distributed-qc: lesson build (#286)
 
-[Issue #286](https://github.com/alinademi/quantum-algos/issues/286). Writer evidence for a new lesson. Audited 2026-12-24 at commit b597fb0781b3a4a7cfa220f6d05616e2bc784a6e. Line numbers refer to `src/content/stops/distributed-qc.mdx` at that commit.
+[Issue #286](https://github.com/alinademi/quantum-algos/issues/286). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5f648d047f81c6985507548260cb958fea02330e. Line numbers refer to `src/content/stops/distributed-qc.mdx` at that commit.
 
 **Scope:** Link small quantum processors into one bigger machine with teleported gates.
 
@@ -19,9 +19,9 @@
 | dq-09 | Nickerson and others: in a simulation, a topological code memory works with 10% noisy pairs if errors inside cells are below about 0.75% | Report of simulation | SOURCE-VERIFIED, reported | pp. 1-4 | called a simulation; noise model in a few words |
 | dq-10 | Humphreys and others, December 2017: 6 a second at 0.81 or 39 at 0.60, 2 m; with storage a pair at every set time, about 0.1 s, above 0.5, no runs thrown away; readout correction not stated in the main text | Experiment | SOURCE-VERIFIED | pp. 1, 2, 4 | the supplement is not in the arXiv file and was not read |
 | dq-11 | Chou and others, January 2018: teleported CNOT, process fidelity 79% with encoding and decoding taken out, 68% without | Experiment | SOURCE-VERIFIED | p. 5 | none |
-| dq-12 | Stephenson and others, November 2019: 94%, 182 a second, 2 m, nothing taken out for control and readout errors | Experiment | SOURCE-VERIFIED | pp. 1, 4, 9 | none |
-| dq-13 | Daiss and others, March 2021: CNOT over 60 m of fiber between two laboratories, truth table 85.1%, states 76.6%, counted on detection, about 6 in 1,000 | Experiment | SOURCE-VERIFIED | pp. 1, 3 | none |
-| dq-14 | Main and others, July 2024: about 2 m, teleported CZ 86.1% with preparation and readout errors taken out of the reconstruction, pairs 97.15% at 9.7 a second, two qubit search 71% | Experiment | SOURCE-VERIFIED | pp. 1, 3-7 | experiments not ranked, said on the page |
+| dq-12 | Stephenson and others, November 2019: 94%, 182 a second, 2 m, nothing taken out for control and readout errors | Experiment | SOURCE-VERIFIED | pp. 3 (figure 3, the 2 m), 4, 9 | none |
+| dq-13 | Daiss and others, March 2021: CNOT over 60 m of fiber between two laboratories, truth table 85.1%, states 76.6%, counted on detection, about 6 in 1,000; no correction stated | Experiment | SOURCE-VERIFIED | pp. 1, 3 | none |
+| dq-14 | Main and others, 30 June 2024 (stamp on v1): about 2 m, teleported CZ 86.1% with preparation and readout errors taken out of the reconstruction, pairs 97.15% with imperfect tomographic measurements accounted for, at 9.7 a second, two qubit search 71% with no correction stated | Experiment | SOURCE-VERIFIED | pp. 1, 3-7 | experiments not ranked, said on the page |
 | dq-15 | Lab, guess (one pair per memory time leaves half), badge Math calculation, three picks | Model output | PROVEN | tests | notShown said |
 
 ## Proofs
@@ -48,11 +48,11 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 | eisert-2000-nonlocal | https://arxiv.org/pdf/quant-ph/0005101v2 | 131683 | `7b4f9d5449c74d5fed37f451b786680de6d33bbeb2d12a0bb52f2ddcf8aea07d` | 1-2 |
 | main-2025-distributed | https://arxiv.org/pdf/2407.00835v1 | 12744972 | `46ca59d87927a5dd344f9930fde9ec8c74f8d4e5a3544684cbc8fc5df3eb2123` | 1, 3-7 |
 | daiss-2021-nonlocal-gate | https://arxiv.org/pdf/2103.13095v1 | 1266732 | `6a1936c267c48291e8d9cdc3e3440c578700aa3642069883e7b028004b72300e` | 1, 3 |
-| stephenson-2020-network | https://arxiv.org/pdf/1911.10841v2 | 1090469 | `9d1b3e8f79a4442c02aa7eb143a9cd64f131c8ef7df90e507b103ad81ae6ec03` | 1, 4, 9 |
+| stephenson-2020-network | https://arxiv.org/pdf/1911.10841v2 | 1090469 | `9d1b3e8f79a4442c02aa7eb143a9cd64f131c8ef7df90e507b103ad81ae6ec03` | 3, 4, 9 |
 | nickerson-2013-noisy-network | https://arxiv.org/pdf/1211.2217v1 | 1701918 | `50fb54a8a8fbf7a19b43076abaf696475ee0a2c10ef1057a48414310e91e1b11` | 1-4 |
 | humphreys-2018-deterministic | https://arxiv.org/pdf/1712.07567v2 | 5270517 | `fa07e0e3579ca2eed32df9c069cdfac5c705ce15635b844f84f3f6b96769d16e` | 1, 2, 4 |
 | chou-2018-teleported-gate | https://arxiv.org/pdf/1801.05283v1 | 4800695 | `2eb733e13510d8a80d97325aecada0299ac574b110e474251e11d34e207c9f99` | 5 |
 
-**Not checked:** journal versions; supplements of the experiments; the simulations of Cirac and Nickerson were not rerun; screen readers (#587).
+**Not checked:** dates are the stamps on the first arXiv versions, read for all five experiments; journal versions; supplements of the experiments; the simulations of Cirac and Nickerson were not rerun; screen readers (#587).
 
 **Join:** gate-teleportation and heralded-entanglement could link `/learn/distributed-qc/`.

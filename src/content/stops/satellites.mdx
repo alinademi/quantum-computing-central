@@ -43,13 +43,13 @@ Where the picture breaks: the satellite does not carry a paper note. The numbers
 **Geometry.** Take a round Earth of radius R and a satellite in a circular orbit at height h. A station sees it at e degrees above the horizon at distance
 
 $$
-d = \sqrt{(R+h)^2 - R^2\cos^2 e} - R\sin e.
+d = \sqrt{(R+h)^2 - R^2\cos^2(e)} - R\sin(e).
 $$
 
 This is the law of cosines in the triangle of Earth's center, station and satellite, whose angle at the station is 90° + e. In the same triangle, the angle at the center is
 
 $$
-\gamma = \arccos\frac{R\cos e}{R+h} - e.
+\gamma = \arccos\left(\frac{R\cos(e)}{R+h}\right) - e.
 $$
 
 A station sees the satellite at e or higher when it is within γ of the point under the satellite. So two stations can see it at once only if they are at most $2R\gamma$ apart along the ground. A circular orbit turns at $\sqrt{GM/(R+h)^3}$ radians a second, so a pass straight overhead, with the Earth held still, lasts $2\gamma$ divided by that. With [R = 6371 km and GM = 398,600 km³/s²](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), h = 500 km and e = 10°: d = 1695 km, 2Rγ = 3126 km, 443 s. At e = 0 the largest separation is 4891 km.

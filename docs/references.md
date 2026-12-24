@@ -679,6 +679,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | openqasm-3-spec | OpenQASM contributors | 2022 | OpenQASM 3.0 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.0/language/gates.html | - |
 | openqasm-31-spec | OpenQASM contributors | 2024 | OpenQASM 3.1 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.1/language/gates.html | - |
 | pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | https://arxiv.org/abs/2111.03011 | - |
+| huang-2020-sycamore | Huang et al. | 2020 | Classical Simulation of Quantum Supremacy Circuits | arXiv | Preprint | Research | - | arXiv:2005.06787 | https://arxiv.org/abs/2005.06787v1 | - |
+| pan-2021-sycamore | Pan and Zhang | 2021 | Simulating the Sycamore quantum supremacy circuits | arXiv | Preprint | Research | - | arXiv:2103.03074 | https://arxiv.org/abs/2103.03074v1 | - |
+| zhu-2021-zuchongzhi | Zhu et al. | 2021 | Quantum Computational Advantage via 60-Qubit 24-Cycle Random Circuit Sampling | arXiv | Preprint | Research | - | arXiv:2109.03494 | https://arxiv.org/abs/2109.03494v2 | - |
+| liu-2021-sunway | Liu et al. | 2021 | Closing the "Quantum Supremacy" Gap: Achieving Real-Time Simulation of a Random Quantum Circuit Using a New Sunway Supercomputer | SC21 | Paper | Research | 10.1145/3458817.3487399 | arXiv:2110.14502 | https://arxiv.org/abs/2110.14502v2 | - |
+| fu-2024-energetic | Fu et al. | 2024 | Achieving Energetic Superiority Through System-Level Quantum Circuit Simulation | arXiv | Preprint | Research | - | arXiv:2407.00769 | https://arxiv.org/abs/2407.00769v1 | - |
 | pant-2019-routing | Pant et al. | 2019 | Routing entanglement in the quantum internet | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0139-x | arXiv:1708.07142 | - | - |
 | pati-2000-deleting | Kumar Pati and Braunstein | 2000 | Impossibility of deleting an unknown quantum state | Nature | Paper | Research | 10.1038/35004532 | arXiv:quant-ph/9911090 | - | - |
 | pednault-2019-sycamore | Pednault et al. | 2019 | Leveraging Secondary Storage to Simulate Deep 54-qubit Sycamore Circuits | arXiv | Paper | Research | - | arXiv:1910.09534 | - | - |
@@ -2624,8 +2629,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | advantage | preskill-2012-crossroads | Full paper: where "supremacy" was coined | https://arxiv.org/abs/1203.5813 |
 | sycamore-2019 | larose-2024-history | Section 2.2, The first demonstration of quantum advantage | https://arxiv.org/abs/2412.14703 |
 | sycamore-2019 | pednault-2019-sycamore | Full paper: IBM 2.5-day estimate | https://arxiv.org/abs/1910.09534 |
-| sycamore-2019 | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
 | ustc-advantage | larose-2024-history | Sections 2.3 and 2.4, the light and chip experiments | https://arxiv.org/abs/2412.14703 |
+| sycamore-2019 | zhao-2024-leapfrogging | Full paper: a run that reached the chip's score faster | https://arxiv.org/abs/2406.18889 |
 | ustc-advantage | gao-2025-zuchongzhi | Full paper: Zuchongzhi 3.0 | https://arxiv.org/abs/2412.11924 |
 | ustc-advantage | oh-2024-gbs | Full paper: a classical method that uses photon loss | https://arxiv.org/abs/2306.03709 |
 | utility-2023 | ibm-course-utilityscale | Utility I: Introduction to the utility paper | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/utility-i#1-introduction-to-the-utility-paper |

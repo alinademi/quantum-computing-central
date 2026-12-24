@@ -1028,6 +1028,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | may-2026-cds | May | 2026 | Conditional disclosure of secrets with polynomial randomness and quantum communication | arXiv | Preprint | Research | - | arXiv:2612.12420 | https://arxiv.org/abs/2612.12420v1 | Not peer reviewed; proofs not checked here |
 | bogner-2026-routing | Bogner | 2026 | Linear entanglement suffices for f-routing | arXiv | Preprint | Research | - | arXiv:2611.30947 | https://arxiv.org/abs/2611.30947v1 | Not peer reviewed; proofs not checked here |
 
+| babbush-2026-ecc | Babbush et al. | 2026 | Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations | arXiv | Paper | Research | - | arXiv:2603.28846 | https://arxiv.org/abs/2603.28846v2 | Preprint |
+| cain-2026-atoms | Cain et al. | 2026 | Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits | arXiv | Paper | Research | - | arXiv:2603.28627 | https://arxiv.org/abs/2603.28627v1 | Preprint |
+| webster-2026-pinnacle | Webster et al. | 2026 | The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes | arXiv | Paper | Research | - | arXiv:2602.11457 | https://arxiv.org/abs/2602.11457v2 | Preprint |
 
 ## Learn more
 
@@ -2255,7 +2258,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | logical-qubits | lavasani-2026-color | Abstract: below-threshold color code results, October 2026 preprint | https://arxiv.org/abs/2610.24077 |
 | resource-estimation | gidney-2021-rsa | Full paper: RSA-2048 with 20 million qubits | https://quantum-journal.org/papers/q-2021-04-15-433/pdf/ |
 | resource-estimation | gidney-2025-million | Full paper: under a million qubits | https://arxiv.org/abs/2505.15917 |
-| resource-estimation | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |
+| resource-estimation | beverland-2022-estimation | Table IV, what each task needs | https://arxiv.org/pdf/2211.07629v1#page=18 |
 | ftqc-architecture | litinski-2019-game | Full paper: A game of surface codes | https://quantum-journal.org/papers/q-2019-03-05-128/pdf/ |
 | ftqc-architecture | ibm-course-toolsadvantage | Error correction II: 5.3 Modular architecture | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#53-modular-architecture-connectivity-couplers-and-chip-lineage |
 | ftqc-architecture | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |

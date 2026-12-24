@@ -1578,6 +1578,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | coladangelo-2021-cosets | Coladangelo et al. | 2021 | Hidden Cosets and Applications to Unclonable Cryptography | arXiv | Paper | Research | - | arXiv:2107.05692 | https://arxiv.org/abs/2107.05692v3 | conference text not read |
 | coladangelo-2026-bb84 | Coladangelo, Liu and Xie | 2026 | Unclonable encryption from BB84 states: a simultaneous Goldreich-Levin reduction | arXiv | Paper | Research | - | arXiv:2608.17629 | https://arxiv.org/abs/2608.17629v2 | preprint |
 | ragavan-2026-pauli | Ragavan | 2026 | Efficient Unclonable Encryption from Pauli Eigenstates | arXiv | Paper | Research | - | arXiv:2607.21811 | https://arxiv.org/abs/2607.21811v2 | preprint |
+| gidney-2021-honeycomb | Gidney et al. | 2021 | A Fault-Tolerant Honeycomb Memory | Quantum | Paper | Research | 10.22331/q-2021-12-20-605 | arXiv:2108.10457 | https://arxiv.org/abs/2108.10457v2 | read as arXiv v2; journal text not compared |
+| sun-2025-floquet-bacon-shor | Sun et al. | 2025 | Logical Operations with a Dynamical Qubit in Floquet-Bacon-Shor Code | Physical Review Letters | Paper | Research | 10.1103/425n-6k9s | arXiv:2503.03867 | https://arxiv.org/abs/2503.03867v4 | read as arXiv v4; journal text not compared |
+| wootton-2022-floquet | Wootton | 2022 | Measurements of Floquet code plaquette stabilizers | arXiv | Paper | Research | - | arXiv:2210.13154 | https://arxiv.org/abs/2210.13154v1 | preprint |
+| mclauchlan-2026-compass | McLauchlan et al. | 2026 | Error-Corrected Memory and Logic on a Heavy-Hex Superconducting-Qubit Processor | arXiv | Paper | Research | - | arXiv:2610.11658 | https://arxiv.org/abs/2610.11658v1 | preprint |
 
 ## Learn more
 
@@ -2833,8 +2837,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qldpc | panteleev-2022-good | Full paper: asymptotically good qLDPC codes | https://arxiv.org/abs/2111.03654 |
 | qldpc | breuckmann-2021-ldpc | Full paper: qLDPC review | https://arxiv.org/abs/2103.06309 |
 | qldpc | bravyi-2024-gross | Full paper: the gross code | https://arxiv.org/abs/2308.07915 |
-| floquet-codes | hastings-2021-floquet | Full paper: honeycomb code | https://quantum-journal.org/papers/q-2021-10-19-564/pdf/ |
-| floquet-codes | eczoo | Honeycomb Floquet code: Description | https://errorcorrectionzoo.org/c/honeycomb_floquet#description |
+| floquet-codes | hastings-2021-floquet | The honeycomb code, defined | https://arxiv.org/pdf/2107.02194v2#page=2 |
+| floquet-codes | hastings-2021-floquet | Why the order of the checks matters | https://arxiv.org/pdf/2107.02194v2#page=5 |
+| floquet-codes | gidney-2021-honeycomb | Simulated thresholds beside the surface code | https://arxiv.org/pdf/2108.10457v2#page=1 |
 | biased-noise | bonillaataides-2021-xzzx | Full paper: XZZX surface code | https://arxiv.org/abs/2009.07851 |
 | biased-noise | eczoo | XZZX surface code: Description | https://errorcorrectionzoo.org/c/xzzx#description |
 | biased-noise | guillaud-2019-cat | Full paper: repetition code on cat qubits | https://arxiv.org/abs/1904.09474 |

@@ -2,7 +2,7 @@
 
 [Issue #157](https://github.com/alinademi/quantum-algos/issues/157). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0651d54ea3ff942e451fff7ecb62392bd519c12d. Line numbers refer to `src/content/stops/gate-synthesis.mdx` at that commit. Sim `src/lib/sims/gate-synthesis.ts`, tests `gate-synthesis.test.ts`.
 
-**Scope:** turning a unitary into gates, exactly where the gate set allows and approximately where it does not. **Needs:** universal, two-qubit-synthesis, clifford-t, solovay-kitaev (all built).
+**Scope:** turning a unitary into gates, exactly where the gate set allows and approximately where it does not. **Needs:** universal, rotations, decomposition, two-qubit-synthesis (all built).
 
 **Model:** every one-qubit Clifford+T operator up to 10 T gates, compared with a turn about Z in operator norm after the best global phase. No ancillas, no measurement. Floating point.
 

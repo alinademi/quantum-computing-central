@@ -132,7 +132,7 @@ test('every lesson ends with two questions: its answer and its myth truth, as vi
     const answer = quoted(fm, 'answer'), truth = quoted(fm, 'truth'), claim = quoted(fm, 'claim');
     const body = readFileSync(p.file, 'utf8');
     const title = strip(body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
-    const expected = [[`What does the ${title} lesson teach?`, answer], [`Is this true? ${claim}`, truth]];
+    const expected = [[`What does the ${title.replace(/^(the|an?) /i, '')} lesson teach?`, answer], [`Is this true? ${claim}`, truth]];
     const section = body.split('id="faq-title"')[1]?.split('</section>')[0];
     assert.ok(section, `${id}: Questions section`);
     assert.equal(strip(body.match(/<h2 id="faq-title"[^>]*>([\s\S]*?)<\/h2>/)[1]), 'Questions');

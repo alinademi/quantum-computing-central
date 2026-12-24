@@ -836,6 +836,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | tomamichel-2012-finitekey | Tomamichel et al. | 2012 | Tight finite-key analysis for quantum cryptography | Nature Communications | Paper | Research | 10.1038/ncomms1631 | arXiv:1103.4130 | - | v2 pp. 3-7 |
 | devetak-2005-distillation | Devetak and Winter | 2005 | Distillation of secret key and entanglement from quantum states | Proceedings of the Royal Society A | Paper | Research | 10.1098/rspa.2004.1372 | arXiv:quant-ph/0306078 | - | v1 p. 2 |
 | christandl-2009-postselection | Christandl, König and Renner | 2009 | Postselection technique for quantum channels with applications to quantum cryptography | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.102.020504 | arXiv:0809.3019 | - | v1 pp. 1-3 |
+| ma-2005-practical | Ma et al. | 2005 | Practical decoy state for quantum key distribution | Physical Review A | Paper | Research | 10.1103/PhysRevA.72.012326 | arXiv:quant-ph/0503005 | - | v5 pp. 3, 5-7 |
+| boaron-2018-distance | Boaron et al. | 2018 | Secure quantum key distribution over 421 km of optical fiber | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.121.190502 | arXiv:1807.03222 | - | v1 pp. 1-3 |
+| li-2023-rate | Li et al. | 2023 | High-rate quantum key distribution exceeding 110 Mb s-1 | Nature Photonics | Paper | Research | 10.1038/s41566-023-01166-4 | arXiv:2307.02364 | - | v1 pp. 3, 9 |
+| anssi-2024-qkd-position | ANSSI, BSI, NLNCSA and Swedish NCSA | 2024 | Position Paper on Quantum Key Distribution | BSI | Standard | University | - | - | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4 | Dated 26 January 2024 on the BSI page; read 24 December 2026 |
 | liu-2025-certified | Liu et al. | 2025 | Certified randomness using a trapped-ion quantum processor | Nature | Paper | Research | 10.1038/s41586-025-08737-1 | arXiv:2503.20498 | - | - |
 | liu-2026-jiuzhang | Liu et al. | 2026 | Gaussian boson sampling with 1,024 squeezed states in 8,176 modes | Nature | Paper | Research | 10.1038/s41586-026-10523-6 | arXiv:2508.09092 | https://arxiv.org/abs/2508.09092 | arXiv title: "Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling" |
 | liu-2026-otoc-classical | Liu et al. | 2026 | An efficient classical algorithm for OTOCs in chaotic quantum dynamics | arXiv | Paper | Research | - | arXiv:2611.12773 | https://arxiv.org/abs/2611.12773 | Preprint, 9 November 2026, not peer-reviewed |
@@ -2470,9 +2474,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | authentication | portmann-2022-security | Section VII.A, Authentication | https://arxiv.org/pdf/2102.00021v2#page=35 |
 | authentication | mosca-2012-qkd-ake | Theorem 2, signatures and long-term secrecy | https://arxiv.org/pdf/1206.6150v1#page=10 |
 | authentication | ncsc-2025-quantum-networking | What the UK agency says about authentication | https://www.ncsc.gov.uk/paper/quantum-networking-technologies |
-| qkd | scarani-2009-qkd | Section II, The elements of practical QKD | https://arxiv.org/abs/0802.4155v3 |
-| qkd | pirandola-2020-advances | Section V, Experimental DV-QKD protocols | https://arxiv.org/abs/1906.01645v1 |
-| qkd | xu-2020-realistic | Section III, QKD implementation | https://arxiv.org/abs/1903.09051v3 |
+| qkd | scarani-2009-qkd | What the protocol needs, before anything is measured | https://arxiv.org/pdf/0802.4155v3#page=10 |
+| qkd | lydersen-2010-blinding | Detectors steered with bright light, 2010 | https://arxiv.org/pdf/1008.4593v2#page=1 |
+| qkd | anssi-2024-qkd-position | Four European agencies on what limits it, January 2024 | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1 |
 | qkd-hacking | etsi-2018-wp27 | Specific examples (side channels and attacks) | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=14 |
 | qkd-hacking | xu-2020-realistic | Section IV, Quantum hacking | https://arxiv.org/abs/1903.09051v3 |
 | qkd-hacking | pirandola-2020-advances | Section X, Quantum hacking | https://arxiv.org/abs/1906.01645v1 |

@@ -1,6 +1,6 @@
 # speedup-check: lesson build (#239)
 
-[Issue #239](https://github.com/alinademi/quantum-algos/issues/239). Writer evidence for a new lesson. Audited 2026-12-24 at commit b76e99ce04df500b2f8bb682bd750b130b0143dc. Line numbers refer to `src/content/stops/speedup-check.mdx` at that commit. Model `src/lib/sims/speedup-check.ts`, tests beside it.
+[Issue #239](https://github.com/alinademi/quantum-algos/issues/239). Writer evidence for a new lesson. Audited 2026-12-24 at commit 029798bda5afe1ef405fa205a7f2dd779f87c1e8. Line numbers refer to `src/content/stops/speedup-check.mdx` at that commit. Model `src/lib/sims/speedup-check.ts`, tests beside it.
 
 **Scope:** the break-even size and run time when the quantum step is slow. **Needs:** use-cases, grover, shor. It links to them and to speedup-types and fine-print; loading and reading belong to fine-print.
 
@@ -11,7 +11,7 @@
 | sc-01 | Fewer steps need not mean less time (2-3, 16-18, 26) | Consequence | PROVEN | P1 | none |
 | sc-02 | Error-corrected steps are slow; a quadratic speedup pays off only after a long run, in one 2021 study from hours to far longer than a lifetime (3) | Published estimate | SOURCE-VERIFIED | Babbush p.3, p.6 Table I | "in one 2021 study" is said |
 | sc-03 | Larger speedups cross over much sooner (3, 18) | Consequence | PROVEN | P2 | holds when the quantum step, times S, is the slower one, as in every lab setting |
-| sc-04 | In the model the machine's size does not appear; a bigger machine helps by shortening the step (5-6) | Consequence of the model | PROVEN | P1; Babbush p.6 Table II and its caption (factor R, ten factories) | "simple break-even model" is said |
+| sc-04 | The size of the computer is absent because the model runs the calls one after another; a bigger machine helps only by cutting the total time, with faster steps or split work; splitting a blind search into K parts cuts the calls in a row by about √K (5-6) | Consequence of the model, and an algorithm | PROVEN | P1, P6; Babbush p.5, p.6 Table II (several factories or computers) | said of the simple model and of blind search |
 | sc-05 | Each try is slow because of error correction; not every problem has a trick (18, 20) | Principle | PROVEN | Babbush p.3; P4 | picture, with its break said |
 | sc-06 | A quantum computer does not peek into drawers one by one (20) | Model | PROVEN | a query may be a superposition of inputs, which defines the query model of the grover lesson | picture |
 | sc-07 | Made-up example: 17 minutes, 12 days, a tenth of a second (28-32) | Calculation | PROVEN | P3, tests | times said to be made up |
@@ -27,7 +27,7 @@
 
 ## Proofs
 
-**P1.** M quantum calls take M tQ. M^d classical calls on S processors, split perfectly, take M^d tC / S. For M > 0, M tQ < M^d tC / S exactly when M^(d−1) > tQ S / tC. For d > 1 the function x^(1/(d−1)) increases, so this is M > (tQ S / tC)^(1/(d−1)) = M*. The quantum time at the tie is tQ M*. The number of qubits or the size of the machine is not in the expression.
+**P1.** M quantum calls take M tQ. M^d classical calls on S processors, split perfectly, take M^d tC / S. For M > 0, M tQ < M^d tC / S exactly when M^(d−1) > tQ S / tC. For d > 1 the function x^(1/(d−1)) increases, so this is M > (tQ S / tC)^(1/(d−1)) = M*. The quantum time at the tie is tQ M*. The model has one quantum computer running the calls one after another, so the number of qubits is not in the expression.
 
 **P2.** Let r = tQ S / tC. Then M* = r^(1/(d−1)). For r > 1 this falls as d grows, and so does T* = tQ M*. T* is proportional to S^(1/(d−1)): for d = 2 it grows 1,000 times when S does, for d = 4 it grows 1,000^(1/3) = 10 times.
 
@@ -36,6 +36,8 @@
 **P4.** If the answer is the content of one known drawer, an ordinary computer needs one look. No method can use no look, since its output would then not depend on the drawers. So no method uses fewer looks than the ordinary one.
 
 **P5.** One marked item, uniformly random among N. A classical method picks up to k < N items to look at, adaptively and maybe at random. Until it finds the mark, the mark is uniform among the unseen items, so the chance that some look hits it is at most k/N. If none hits, a guess among the N − k unseen items is right with chance 1/(N − k). The total is at most k/N + (1 − k/N)/(N − k) = (k + 1)/N. A success chance fixed above zero needs k proportional to N. Grover's algorithm needs O(√N) queries (grover lesson).
+
+**P6.** Split N items, one of them marked, into K blocks of N/K items (K divides N). Give each block its own quantum computer and run Grover's search on all blocks side by side. Each block needs of order √(N/K) calls, one after another, whether or not it holds the mark, and every found item can be checked with one more call. So the calls in a row fall from order √N to order √(N/K): a factor of about √K, while the calls of all machines together grow to order √(KN). This is what splitting gives; no claim is made here that no other parallel method does better.
 
 ## Source errors and errata
 

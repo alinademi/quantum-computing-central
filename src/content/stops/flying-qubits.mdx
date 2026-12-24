@@ -1,0 +1,53 @@
+---
+description: "Why photons carry qubits between places, and three codes for it: polarization, time-bin and frequency-bin."
+answer: "Photons are the usual carriers of qubits between places: they are fast, and they travel through fiber and air. One photon can hold a qubit in two polarizations, in two arrival times or in two frequencies. Each code has its own weak spot, and every code loses the qubit when the photon is lost."
+myth:
+  claim: "Pick the right code and the fiber delivers the qubit unchanged."
+  truth: "No code is perfect. Fiber can turn polarization, reading some time-bin states needs a very steady interferometer, mixing frequencies needs active devices, and lost photons hit all three."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/flying-qubits.ts';
+
+<Depth level="kid">
+
+A qubit that must travel needs something to ride on. The usual ride is a photon, one tiny piece of light. Light is fast, and glass fibers can steer it for a long way.
+
+A photon can carry the qubit in different ways. It can use which way the light shakes, up and down or side to side. It can use when the photon arrives, a bit early or a bit late. It can use its color, one shade or a shade next to it. A qubit can also be a mix of the two choices.
+
+The picture breaks here: "a bit early or late" means billionths of a second, the two colors are so close that you could not tell them apart, and a mix is not the same as not knowing which one it is.
+
+</Depth>
+
+<Depth level="student">
+
+All three codes have the same shape. There is one photon and two ways for it to be, called modes. The qubit is $\alpha|0\rangle + \beta|1\rangle$, where $|0\rangle$ and $|1\rangle$ mean the photon is in one mode or the other.
+
+- **Polarization:** horizontal or vertical. Easy to turn with simple optics, but fiber turns it too. Air changes it very little.
+- **Time-bin:** early or late. Reading 0 or 1 means timing the click.
+- **Frequency-bin:** one of two close frequencies. Mixing them needs active devices.
+
+Worked example. Alice sends horizontal light, which means 0. The fiber turns the polarization by 45 degrees, so it arrives diagonal. Bob reads horizontal or vertical and gets each answer half the time. The qubit is not gone: if Bob knew the turn, he could undo it.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Why light.** Photons are the natural choice for moving qubits ([Gisin and Thew, p. 1](https://arxiv.org/pdf/quant-ph/0703255v1#page=1), [Azuma and others, p. 13](https://arxiv.org/pdf/2212.10820v2#page=13)). The price is loss: the longer the fiber, the fewer photons arrive.
+
+**Polarization.** Asymmetries and stress give a fiber birefringence: the two polarizations travel at different speeds, so the state is changed on the way. If the change is stable or drifts slowly, the two ends can compensate it ([Gisin and others, pp. 15-16](https://arxiv.org/pdf/quant-ph/0101098v2#page=15)). Air has almost no birefringence ([same, p. 24](https://arxiv.org/pdf/quant-ph/0101098v2#page=24)).
+
+**Time-bin.** A basis state is an arrival time, so a change of polarization does not change the bit ([Azuma and others, p. 11](https://arxiv.org/pdf/2212.10820v2#page=11)). Superpositions are not immune: how well the two bins interfere still depends on their polarization (Gisin and others, p. 15). To make and read superpositions, each side uses an interferometer with a short and a long arm. With a passive splitter, a photon takes each arm at random: short then short arrives first, long then long last, and the two mixed routes meet in the middle. Those three slots get 1/4, 1/2 and 1/4 of the photons, and only the middle one interferes ([Gisin and others, p. 25](https://arxiv.org/pdf/quant-ph/0101098v2#page=25)). With a switch in place of the first splitter, a receiver can use all the photons ([same, footnote 35](https://arxiv.org/pdf/quant-ph/0101098v2#page=26), said there of an eavesdropper). The interferometers must stay steady to a fraction of a wavelength (p. 25).
+
+**Frequency-bin.** A photon at one frequency means 0 and at another means 1. Operations that mix them need electro-optic phase modulators and pulse shapers ([Lukens and Lougovski, p. 2](https://arxiv.org/pdf/1612.03131v1#page=2)).
+
+**The toy lab's limit.** The lab gives each disturbance one job: a turn mixes the two polarizations, a phase shifts one mode against the other. Real birefringence does both to polarization at once. The lab also lets a turn leave the time-bin and frequency-bin codes alone, although in a real setup polarization can still weaken their interference.
+
+</Depth>
+
+<Lab title="Send one photon" intro="Choose a code, a state and what happens on the way. See the chance to read the bit that was sent." model="Ideal probabilities" notShown="Lost photons, dark counts, pulses that spread, and devices that convert one code to another.">
+  <Guess {...guess} />
+  <CalcLab id="flying-qubits" lab={mathLab} />
+</Lab>

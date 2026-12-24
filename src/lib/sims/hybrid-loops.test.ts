@@ -70,6 +70,8 @@ test('lab: the values the lesson states', () => {
   assert.equal(row(at('0', '1', '10'), 'Chance the energy ends'), '64.7%');
   assert.equal(row(at('0', '100', '10'), 'Chance the energy ends'), '0.6%');
   assert.equal(row(at('0', '10', '1'), 'Chance the first step moves'), '82.4%');
+  for (const [shots, steps, value] of [['1', '10', '−0.812'], ['100', '10', '0.290'], ['1', '20', '−0.925'], ['100', '20', '−0.967']])
+    assert.equal(row(at('0', shots, steps), 'Average energy with shots'), value);
   assert.equal(row(at('1', '1', '20'), 'Average energy with shots'), '−0.927');
   assert.equal(row(at('1', '10', '20'), 'Average energy with shots'), '−0.992');
   assert.equal(row(at('1', '10', '1'), 'Energy with exact gradients'), '0.149');

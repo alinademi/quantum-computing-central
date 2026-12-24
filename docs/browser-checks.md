@@ -4,7 +4,7 @@
 
 ## Run
 
-With Node 22 (as in CI):
+With the Node version in `.nvmrc` (as in CI):
 
 ```sh
 npm ci
@@ -46,7 +46,7 @@ Limits: this is a representative Chromium regression gate, not full coverage of 
 
 ## Dependency choice
 
-Playwright 1.65.2 and axe-core 4.14.1 are exact dev-only dependencies. Both are stable and compatible with CI's Node 22. Playwright drives actual controls and the browser layout; axe provides a maintained rule engine rather than a hand-written accessibility approximation. Node's existing test runner handles assertions and failure status; there is no second test framework.
+Playwright 1.65.2 and axe-core 4.14.1 are exact dev-only dependencies. Both are stable and compatible with the Node version in `.nvmrc`. Playwright drives actual controls and the browser layout; axe provides a maintained rule engine rather than a hand-written accessibility approximation. Node's existing test runner handles assertions and failure status; there is no second test framework.
 
 Official documentation: [Playwright library](https://playwright.dev/docs/library), [browser install](https://playwright.dev/docs/browsers), [release notes](https://playwright.dev/docs/release-notes#version-165), [axe-core v4.14.1 release](https://github.com/dequelabs/axe-core/releases/tag/v4.14.1) and [axe-core API at v4.14.1](https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/API.md).
 

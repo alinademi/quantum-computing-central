@@ -60,7 +60,7 @@ Fetched on 2026-12-24 with `curl` from `https://arxiv.org/pdf/`, client name `re
 | manetsch-2024-tweezer | 2403.12021v4 | 14686003 | `abd0eef3e6be178d68037230a4e8ec8b43e88c93881d5771377cc825ea78bb70` | arXiv identifier | 1, 2, 5 |
 | muhonen-2014-seconds | 1402.7140v1 | 1755895 | `67053a1c94ef49a4b2d0b31f1a20a6aa189cd60f811478ddec42519e61311c3f` | arXiv identifier | 2 |
 | slussarenko-2019-photonic | 1907.06331v2 | 1843370 | `05f15e504690e892a30bc06c6243cb3a60120ddcf4627d192d764b1fcb86e023` | arXiv identifier | 1, 2, 8, 10 |
-| psiquantum-2024-manufacturable | 2404.17570v1 | 13773004 | `8b603c62faee874e35eb070b0a6c3e67a71e6c7dd4b8f7ed00c12788578254e0` | arXiv identifier and title page | 1-4 |
+| psiquantum-2025-platform | 2404.17570v1 | 13773004 | `8b603c62faee874e35eb070b0a6c3e67a71e6c7dd4b8f7ed00c12788578254e0` | arXiv identifier and title page | 1-4 |
 | kjaergaard-2020-superconducting | 1905.13641v3 | 4327899 | `26ab3c0bf7e27105e30b4b34547ff01b4a0ff6f5654272981607539b528d99f3` | arXiv identifier | 4, 23 |
 | bruzewicz-2019-ions | 1904.04178v1 | 7884880 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` | arXiv identifier | 3, 4, 14, 44 |
 | henriet-2020-neutral | 2006.12326v2 | 8032720 | `15da5c5074a1ae1d105ae4fc648ca5395b8aab7095a1931b3a45b2c706165b3b` | arXiv identifier | 5 |

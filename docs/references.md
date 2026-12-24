@@ -39,6 +39,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chen-2024-forte | Chen et al. | 2024 | Benchmarking a trapped-ion quantum computer with 30 qubits | Quantum | Paper | Research | 10.22331/q-2024-11-07-1516 | arXiv:2308.05071 | - | - |
 | boneh-2023-course | Boneh and Shoup | 2023 | A Graduate Course in Applied Cryptography | Authors' website | Book | Graduate | - | - | https://toc.cryptobook.us/book.pdf | Version 0.6, January 2023; read 24 December 2026 |
 | cccs-2025-itsm40001 | Canadian Centre for Cyber Security | 2025 | Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001) | Canadian Centre for Cyber Security | Standard | University | - | - | https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001 | First release 23 June 2025; read 24 December 2026 |
+| delgado-2022-batteries | Delgado et al. | 2022 | Simulating key properties of lithium-ion batteries with a fault-tolerant quantum computer | Physical Review A | Paper | Research | 10.1103/PhysRevA.106.032428 | arXiv:2204.11890 | https://arxiv.org/abs/2204.11890 | - |
 | ec-2026-nis2-proposal | European Commission | 2026 | Proposal COM(2026) 13 amending Directive (EU) 2022/2555 (NIS2) | EUR-Lex | Standard | University | - | - | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0013 | Proposal of 20 January 2026, not law; read 24 December 2026 |
 | castryck-2023-sidh-slides | Castryck and Decru | 2023 | An efficient key recovery attack on SIDH (Eurocrypt 2023 slides) | IACR | Lecture notes | Research | - | - | https://iacr.org/submit/files/slides/2023/eurocrypt/eurocrypt2023/409/slides.pdf | Authors' talk slides, not the paper; read 24 December 2026 |
 | bsi-2026-mceliece | Bundesamt für Sicherheit in der Informationstechnik (BSI) | 2026 | Notes on recent developments concerning Classic McEliece | BSI | Standard | University | - | - | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2 | Dated 29 September 2026; read 24 December 2026 |
@@ -100,6 +101,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kva-2025-release | Royal Swedish Academy of Sciences | 2025 | The Nobel Prize in Physics 2025: press release | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/en/news/the-nobel-prize-in-physics-2025/ | - |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | liu-2025-amplification | Liu et al. | 2025 | Certified randomness amplification by dynamically probing remote random quantum states | arXiv | Preprint | Research | - | arXiv:2511.03686 | https://arxiv.org/abs/2511.03686v1 | - |
+| low-2025-spectral | Low et al. | 2025 | Fast Quantum Simulation of Electronic Structure by Spectral Amplification | Physical Review X | Paper | Research | 10.1103/pb2g-j9cw | arXiv:2502.15882 | https://arxiv.org/abs/2502.15882 | arXiv title: "Fast quantum simulation of electronic structure by spectrum amplification" |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
 | lutomirski-2010-online | Lutomirski | 2010 | An online attack against Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1010.0256 | - | - |
 | lv-2025-minute-memory | Lv et al. | 2025 | Minute-Scale Photonic Quantum Memory | arXiv | Preprint | Research | - | arXiv:2511.12537 | https://arxiv.org/abs/2511.12537v2 | v2 read |
@@ -271,6 +273,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2021-cryocontrol | Xue et al. | 2021 | CMOS-based cryogenic control of silicon quantum circuits | Nature | Paper | Research | 10.1038/s41586-021-03469-4 | arXiv:2009.14185 | https://arxiv.org/abs/2009.14185v1 | v1 read (2020) |
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
 | yan-2025-dressed | Yan et al. | 2025 | Multi-dressed-state engineered Rydberg electrometry | arXiv | Preprint | Research | - | arXiv:2506.10541 | https://arxiv.org/abs/2506.10541v6 | v6, 3 June 2026 |
+| yoshioka-2024-crossover | Yoshioka et al. | 2024 | Hunting for quantum-classical crossover in condensed matter problems | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00839-4 | arXiv:2210.14109 | https://arxiv.org/abs/2210.14109 | - |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
 | bouwmeester-1997-teleportation | Bouwmeester et al. | 1997 | Experimental quantum teleportation | Nature | Paper | Research | 10.1038/37539 | arXiv:1901.11004 | https://arxiv.org/abs/1901.11004 | Authors' own arXiv posting (2019) of the 1997 paper |
@@ -2887,12 +2890,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | speedup-check | babbush-2021-focus | Break-even table (Table I) | https://arxiv.org/pdf/2011.04149v2#page=6 |
 | speedup-check | hoefler-2023-disentangling | Machine assumed, slow data in and out | https://arxiv.org/pdf/2307.00523v1#page=2 |
 | speedup-check | sanders-2020-heuristics | An optimization case worked out | https://arxiv.org/pdf/2007.07391v2#page=1 |
-| chemistry-materials | reiher-2017-femoco | Full paper: FeMoco on a quantum computer | https://arxiv.org/abs/1605.03590 |
-| chemistry-materials | lee-2023-evidence | Full paper: evidence for exponential advantage | https://arxiv.org/abs/2208.02199 |
-| chemistry-materials | dalzell-2023-survey | Chapter 2, Quantum chemistry | https://arxiv.org/abs/2310.03011 |
 | optimization-logistics | abbas-2024-optimization | Full paper: quantum optimization review | https://arxiv.org/pdf/2312.02279v3#page=1 |
 | optimization-logistics | dalzell-2023-survey | Combinatorial optimization: what Grover gives | https://arxiv.org/pdf/2310.03011v2#page=76 |
 | optimization-logistics | dalzell-2023-portfolio | A portfolio resource estimate (Table I) | https://arxiv.org/pdf/2211.12489v2#page=4 |
+| chemistry-materials | lee-2023-evidence | Is there an exponential advantage? | https://arxiv.org/pdf/2208.02199v3#page=2 |
+| chemistry-materials | dalzell-2023-survey | Quantum chemistry: what stands in the way | https://arxiv.org/pdf/2310.03011v2#page=48 |
+| chemistry-materials | zhai-2026-femoco | A classical estimate for FeMoco (error bars) | https://arxiv.org/pdf/2601.04621v2#page=11 |
 | finance | chakrabarti-2021-threshold | Full paper: threshold for derivative pricing | https://quantum-journal.org/papers/q-2021-06-01-463/pdf/ |
 | finance | herman-2022-survey | Full paper: finance survey | https://arxiv.org/abs/2201.02773 |
 | finance | dalzell-2023-survey | Chapter 8, Finance | https://arxiv.org/abs/2310.03011 |

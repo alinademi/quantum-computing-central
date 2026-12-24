@@ -45,3 +45,52 @@ FIX P2 for source-strength inflation and bounded-error rationale; all central pa
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#426](https://github.com/alinademi/quantum-algos/issues/426).
+
+## Full read for #631 (Claude Sonnet writer), waiting for review
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `d581945b`. Curriculum Scope: lower bounds from the degree of polynomials that match acceptance odds; parity needs n/2 queries. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| T bit queries give acceptance degree at most 2T | 2, 3, 22, 28 | PROVEN | Induction on amplitudes; de Wolf §11.2; Beals Lemmas 4.1-4.2 |
+| Parity has approximate degree n and needs at least ⌈n/2⌉ queries | 3, 22, 28 | PROVEN | Correlation with the parity character; Beals; childs-notes 21.5 |
+| Myth: one query gives two-bit parity, not a long row | 5, 6 | PROVEN | ⌈3/2⌉ = 2 |
+| Kid: weighted sum of products; a check adds at most two switches; one product must hold all; half n checks; two at once, not three | 16 | PROVEN | Same facts in plain words |
+| Two-bit parity x₁+x₂−2x₁x₂; four bits need degree 4 even with error below half | 22 | PROVEN | Expansion; same correlation argument |
+| Pairing with Deutsch achieves ⌈n/2⌉; calls, not time | 22 | PROVEN | XOR of a pair in one query |
+| Parity = (1−∏(1−2xᵢ))/2; a final unpaired bit costs one query | 28 | PROVEN | Product expansion |
+| Farhi et al. proved the parity lower bound | 28 | SOURCE-VERIFIED | N/2 even for success just above 1/2 |
+| Bounded error needs approximate degree, not exact; for parity they are equal | 28 | PROVEN | OR on two bits: (x₁+x₂+1)/3 has error 1/3 at degree 1 |
+| Lab rows, notShown, Guess 2 | 35-37 | PROVEN | All 5 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The kid level said a check raises "the degree of its answer odds" and never said what that is.
+- P3, not fixed: `truth` says "not a long row" where "not three or more" is exact; the engineer level says "a final unpaired bit costs one query" without first saying that pairs are queried together; the lab intro says it computes all coefficients but shows the top one and a count.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | Version | SHA-256 | Read at |
+|---|---|---|---|---|
+| beals-2001-polynomials | https://arxiv.org/pdf/quant-ph/9802049 | v3 | `afec116657493976b70df7dcb8b174c8c0be55a9337d9e035afd5f1fc4d9cd4c` | Lemmas 4.1-4.2, Theorem 4.8, Table 1 |
+| farhi-1998-parity | https://arxiv.org/pdf/quant-ph/9802045 | v2 | `b3b8edaf09a105b089ddfe8af9204f775642e15683e9fe78c1fbf6887c5e4946` | abstract and the final N/2 argument |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=102 | copy of this date | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | §11.2 starts on PDF page 102 |
+| childs-notes | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=106 | copy of this date | `6e3a32f0aede35e954d665c909fec41f716b955f041957e723e2724ae3efabd1` | §21.3 starts on PDF page 106 |
+
+### Own computation
+
+Coefficients by inclusion-exclusion over subsets (not the sim's transform) for n = 2 to 6: degree n, top coefficient, term count and bound match the lab rows.
+
+### Newer work
+
+The arXiv API shows no newer version of the two papers. The parity bound is tight, so it cannot improve.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay; arXiv abstract pages were not opened (the PDFs and the arXiv API record were).

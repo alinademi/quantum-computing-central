@@ -1,6 +1,6 @@
 # di-randomness: lesson build (#194)
 
-[Issue #194](https://github.com/alinademi/quantum-algos/issues/194). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c512b5152e891f3c21c8bcdc810bb50f375acd5f. Line numbers refer to `src/content/stops/di-randomness.mdx` at that commit. Sim `src/lib/sims/di-randomness.ts`, tests `di-randomness.test.ts`.
+[Issue #194](https://github.com/alinademi/quantum-algos/issues/194). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d409b53a17c4eb3b9994ab7889c0670053a0046e. Line numbers refer to `src/content/stops/di-randomness.mdx` at that commit. Sim `src/lib/sims/di-randomness.ts`, tests `di-randomness.test.ts`.
 
 **Scope:** a Bell violation certifies new random bits from untrusted boxes, under stated assumptions; the CURBy beacon has done this in public. **Needs:** quantum-random, bell-test, randomness-extraction (built).
 
@@ -13,17 +13,17 @@
 | dr-03 | Random input bits are needed; the method expands a seed (3, 22, 46) | Requirement | SOURCE-VERIFIED | Pironio p. 3 | not from nothing |
 | dr-04 | S at most 2 for answers fixed in advance, about 2.828 for quantum theory (32) | Theorem | PROVEN | proof 1 at m = 0; proof 2 | also in the bell-test lesson |
 | dr-05 | S = 2.5: guess at most about 83%, 0.27 bits (36) | Calculation | PROVEN | proof 1; test | one round, S known exactly |
-| dr-06 | P_guess bound, quantum theory, quantum side information (56-63) | Theorem | PROVEN | proof 1 | reached by a tilted pair, test |
-| dr-07 | P_guess bound, no signalling only (64-66, 70) | Theorem | PROVEN | proof 2 | reached by a mixed box, test |
-| dr-08 | At the quantum maximum 1 bit against 0.33; side information does not help (68) | Consequence | PROVEN | proofs 1-3 | none |
-| dr-09 | Pironio: 42 bits, 99% confidence, two atoms (74) | Experiment | SOURCE-VERIFIED | Pironio pp. 1, 5 | the bound as first stated was improper (dr-10) |
-| dr-10 | That bound was later restated for classical side information (74) | Correction | SOURCE-VERIFIED | Pironio and Massar pp. 1, 3; Fehr and others p. 1 | the corrections do not restate the 42 |
-| dr-11 | Bierhorst: 1024 bits within 1e-12, no signalling, side information effectively classical (75) | Experiment | SOURCE-VERIFIED | Bierhorst pp. 1, 3 | reported |
-| dr-12 | Liu: net gain 2.57e8 bits, 19.2 h, soundness 3.09e-12, quantum adversaries (76) | Experiment | SOURCE-VERIFIED | Liu p. 1 | reported |
-| dr-13 | CURBy: 512 bits a pulse, 7434 of 7454 in 40 days, error 2^-64, its assumptions, classical side information (24, 48, 77) | Experiment | SOURCE-VERIFIED | Kavuri pp. 2, 4, 16 | preprint read; the beacon's site was not checked for pulses today |
-| dr-14 | Trusted-device generators are simpler but need a model (79) | Comparison | PROVEN | a device trusted to follow a model needs that model | none |
+| dr-06 | P_guess bound, quantum theory, quantum side information (56-64) | Theorem | PROVEN | proof 1 | reached by a tilted pair, test |
+| dr-07 | P_guess bound, no signalling only (66-70, 74) | Theorem | PROVEN | proof 2 | reached by a mixed box, test |
+| dr-08 | At the quantum maximum 1 bit against 0.33; side information does not help (72) | Consequence | PROVEN | proofs 1-3 | none |
+| dr-09 | Pironio: 42 bits, 99% confidence, two atoms (78) | Experiment | SOURCE-VERIFIED | Pironio pp. 1, 5 | the bound as first stated was improper (dr-10) |
+| dr-10 | That bound was later restated for classical side information (78) | Correction | SOURCE-VERIFIED | Pironio and Massar pp. 1, 3; Fehr and others p. 1 | the corrections do not restate the 42 |
+| dr-11 | Bierhorst: 1024 bits within 1e-12, no signalling, side information effectively classical (79) | Experiment | SOURCE-VERIFIED | Bierhorst pp. 1, 3 | reported |
+| dr-12 | Liu: net gain 2.57e8 bits, 19.2 h, soundness 3.09e-12, quantum adversaries (80) | Experiment | SOURCE-VERIFIED | Liu p. 1 | reported |
+| dr-13 | CURBy: 512 bits a pulse, 7434 of 7454 in 40 days, error 2^-64, its assumptions, classical side information (24, 48, 81) | Experiment | SOURCE-VERIFIED | Kavuri pp. 2, 4, 16 | preprint read; the beacon's site was not checked for pulses today |
+| dr-14 | Trusted-device generators are simpler but need a model (83) | Comparison | PROVEN | a device trusted to follow a model needs that model | none |
 | dr-15 | Kid picture and its break (16-26) | Picture | PROVEN | plain form of dr-01 to dr-03 and dr-13 | none |
-| dr-16 | Lab rows, Guess, badge, not-shown list (83-86) | Model output | PROVEN | di-randomness.test.ts | none |
+| dr-16 | Lab rows, Guess, badge, not-shown list (87-90) | Model output | PROVEN | di-randomness.test.ts | none |
 
 ## Proofs
 

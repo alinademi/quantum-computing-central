@@ -6,13 +6,13 @@ import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 // Written by hand from the sources, not derived from the list under test.
 const BY_TYPE: Record<string, string[]> = {
-  superconducting: ['Alice & Bob', 'Amazon (AWS)', 'Google', 'IBM', 'IQM', 'Lawrence Berkeley National Laboratory', 'Origin Quantum', 'Rigetti', 'RIKEN'],
+  circuit: ['Alice & Bob', 'Amazon (AWS)', 'Google', 'IBM', 'IQM', 'Lawrence Berkeley National Laboratory', 'Origin Quantum', 'Rigetti', 'RIKEN'],
   ion: ['AQT', 'IonQ', 'NIST', 'Quantinuum'],
   atom: ['Atom Computing', 'Google', 'Infleqtion', 'Pasqal', 'QuEra'],
   light: ['ORCA Computing', 'PsiQuantum', 'Quandela', 'Xanadu'],
   spin: ['Diraq', 'Intel', 'Quantum Motion', 'Silicon Quantum Computing'],
-  annealing: ['D-Wave'],
-  topological: ['Microsoft'],
+  anneal: ['D-Wave'],
+  topo: ['Microsoft'],
 };
 const names = (type: string) => runMathLab(mathLab, { type }).map((row) => row.label);
 const az = (a: string, b: string) => a.localeCompare(b, 'en');
@@ -35,7 +35,7 @@ test('Given each qubit type, then the lab shows exactly its makers from A to Z',
 });
 
 test('Given all types, then the lab shows every entry with its type, kind of group and read date', () => {
-  assert.deepEqual(defaults(mathLab), { type: 'superconducting' }); // a short first view; the page lists all below
+  assert.deepEqual(defaults(mathLab), { type: 'circuit' }); // a short first view; the page lists all below
   const rows = runMathLab(mathLab, { type: 'all' });
   assert.equal(rows.length, Object.values(BY_TYPE).flat().length);
   assert.match(rows.find((r) => r.label === 'NIST')!.value, /^Trapped ions, government lab, read 24 December 2026$/);

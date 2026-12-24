@@ -1,0 +1,113 @@
+---
+description: "Write a Bell circuit in Qiskit and in Cirq, run it on a simulator on your own computer, and read the counts."
+answer: "A first quantum program builds a small circuit, runs it many times on a simulator and counts the results. For the Bell circuit only 00 and 11 come out, each with chance one half. The simulator is a program on an ordinary computer, not quantum hardware."
+myth:
+  claim: "Getting only 00 and 11 shows that the two qubits are entangled."
+  truth: "Not by itself. An ordinary coin that sets both bits alike gives the same counts. A second reading, with an H on each qubit first, tells the two apart."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hello-quantum.ts';
+
+<Depth level="kid">
+
+A quantum program is a short list of steps for [qubits](/learn/qubit/). Our first one is for two of them. Start both at 0. Set the first so that it can come out 0 or 1. Link the second to it, so that the two come out alike. Then read both.
+
+You do not write this from nothing. A software development kit, or SDK, is a box of ready-made steps. Here we use two such kits, called Qiskit and Cirq.
+
+Then you run the list on a **simulator**: a program on an ordinary computer that works out what an ideal quantum computer would give. Ask it to run the list 1000 times and it hands back a tally. Ours read 00 507 times and 11 493 times, and never 01 or 10. You may get other numbers with other settings.
+
+Where the picture breaks: two coins glued to show the same face would give a tally like this too. The tally alone does not show anything quantum.
+
+</Depth>
+
+<Depth level="student">
+
+The program makes a [Bell state](/learn/bell-states/). Both qubits start at 0. A [Hadamard gate](/learn/hadamard/) H on the first gives it equal amplitudes for 0 and 1. A [CNOT](/learn/cnot/) then flips the second when the first is 1. The state is now (|00⟩ + |11⟩)/√2, so [measuring](/learn/measurement/) gives 00 or 11, each with chance one half.
+
+**Install.** Make a fresh virtual environment, then install the two packages in the versions used here. The install pages of [Qiskit](https://quantum.cloud.ibm.com/docs/en/qiskit/install-qiskit) and [Cirq](https://quantumai.google/cirq/start/install) say how. No account is needed to run these listings.
+
+```sh
+python -m pip install qiskit==2.6.3 cirq-core==1.8.0
+```
+
+**In Qiskit.** `measure_all()` adds the measurements, and `shots` says how many times to run.
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+circuit = QuantumCircuit(2)
+circuit.h(0)
+circuit.cx(0, 1)
+circuit.measure_all()
+
+sampler = StatevectorSampler(seed=1)
+job = sampler.run([circuit], shots=1000)
+print(job.result()[0].data.meas.get_counts())
+```
+
+It printed:
+
+```text
+{'11': 493, '00': 507}
+```
+
+**In Cirq.** Here you name the qubits, give the measurement a key, and ask for repetitions. The small function `text` turns each result into a string.
+
+```python
+import cirq
+
+a, b = cirq.LineQubit.range(2)
+circuit = cirq.Circuit(
+    cirq.H(a),
+    cirq.CNOT(a, b),
+    cirq.measure(a, b, key='m'),
+)
+
+def text(bits):
+    return ''.join(str(int(x)) for x in bits)
+
+simulator = cirq.Simulator(seed=1)
+result = simulator.run(circuit, repetitions=1000)
+print(result.histogram(key='m', fold_func=text))
+```
+
+It printed:
+
+```text
+Counter({'00': 507, '11': 493})
+```
+
+**Read the counts.** Each entry is a result and the number of shots that gave it. 507 + 493 = 1000. A share of 507 in 1000 is near the chance of one half, not equal to it.
+
+**Which bit is which.** The two kits write the bits in different orders here. Replace the H and CNOT lines with one X on the first qubit, `circuit.x(0)` or `cirq.X(a)`. Qiskit then printed `{'01': 1000}`: its [bit 0 is on the right](https://quantum.cloud.ibm.com/docs/en/qiskit/bit-ordering). The Cirq listing printed `Counter({'10': 1000})`: it writes the qubits in the order named. More on this in [circuit languages](/learn/circuit-languages/).
+
+**What the run does not show.** It ran on an ordinary computer, with no quantum chip, and the simulator added no noise. Change the seed and the counts change: with seed 2, both listings gave 503 for 00 and 497 for 11.
+
+</Depth>
+
+<Depth level="engineer">
+
+**What the two calls do.** `StatevectorSampler` computes the whole state vector and draws shots from its probabilities. It [cannot handle measurements in the middle of a circuit](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/statevector_sampler.py#L54-L57). `measure_all()` puts the results in a classical register [named `meas`](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/circuit/quantumcircuit.py#L4679), hence `data.meas`. Without `fold_func`, Cirq's `histogram` returns [whole numbers, with the first measured qubit as the highest bit](https://github.com/quantumlib/Cirq/blob/v1.8.0/cirq-core/cirq/study/result.py#L318-L319). Here [the software stack](/learn/software-stack/) is short: the circuit goes straight to a simulator, with no chip to compile for.
+
+**How far from one half.** For an ideal sampler the number of 00 results in 1000 shots is binomial, with mean 500 and standard deviation √250, about 15.8. The 507 is less than half a standard deviation above the mean.
+
+**Why the two counts matched.** In these versions both draw with NumPy's `default_rng(1)` from the same four probabilities: [Qiskit](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/quantum_info/states/quantum_state.py#L265), [Cirq](https://github.com/quantumlib/Cirq/blob/v1.8.0/cirq-core/cirq/sim/state_vector.py#L226). We ran with NumPy 2.5.5. This is how these two versions work, not a promise. With other versions or tools the counts may agree or differ.
+
+**What would show entanglement.** Add an H on each qubit before measuring. The Bell pair is unchanged by this, and both listings gave 507 and 493 again (the same seed and the same probabilities). The coin pair now gives all four results, each with chance one quarter.
+
+In general, let E be the chance that the two answers agree minus the chance that they differ. Take E once as measured directly and once with the two H first. For every state that is not entangled, the two absolute values add to at most 1. For two qubits prepared separately, each E is a product, z₁z₂ and x₁x₂, of one number from each qubit, with z² + x² ≤ 1 for each. So |z₁z₂| + |x₁x₂| ≤ 1 by the Cauchy–Schwarz inequality. Random mixtures of such pairs cannot do better. The Bell pair gives 1 + 1 = 2.
+
+So a sum clearly above 1 shows entanglement, if the gates and measurements really are the ones described and there are enough shots to rule out chance. [A Bell test](/learn/bell-test/) asks for much less trust in the devices.
+
+**Run on 24 December 2026** with Python 3.12.13, qiskit 2.6.3 and cirq-core 1.8.0. Later versions may change names or output.
+
+</Depth>
+
+<Lab title="Read the counts" intro="Choose a small program, the number of shots and a run number. Then add an H on each qubit and compare the Bell pair with the coin." model={["Exact simulation", "Sampled from ideal model"]} notShown="Qiskit and Cirq themselves (the counts here come from this site's own random numbers, so they differ from the ones above), noise and real hardware.">
+  <Guess {...guess} />
+  <CalcLab id="hello-quantum" lab={mathLab} />
+</Lab>

@@ -601,6 +601,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chitambar-2019-resource | Chitambar and Gour | 2019 | Quantum resource theories | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.91.025001 | arXiv:1806.06107 | - | - |
 | cirac-1999-distributed | Cirac et al. | 1999 | Distributed quantum computation over noisy channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.59.4249 | arXiv:quant-ph/9803017 | - | - |
 | cirq-docs | Google Quantum AI | - | Cirq documentation | Official docs | Docs | Intro | - | - | https://quantumai.google/cirq | - |
+| cirq-source-1-8-0 | Cirq developers | - | Cirq 1.8.0 source code | GitHub | Docs | University | - | - | https://github.com/quantumlib/Cirq/tree/v1.8.0 | Public source code; read 24 December 2026 |
 | clerk-2010-noise | Clerk et al. | 2010 | Introduction to quantum noise, measurement, and amplification | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.1155 | arXiv:0810.4729 | - | - |
 | cleve-1999-order | Cleve | 1999 | The query complexity of order-finding | arXiv | Paper | Research | - | arXiv:quant-ph/9911124 | https://arxiv.org/abs/quant-ph/9911124 | - |
 | cleve-1999-sharing | Cleve, Gottesman and Lo | 1999 | How to Share a Quantum Secret | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.648 | arXiv:quant-ph/9901025 | - | - |
@@ -1049,6 +1050,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qdk-docs | Microsoft | - | Azure Quantum and Quantum Development Kit documentation | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/azure/quantum/ | - |
 | qiskit-docs | IBM Quantum | - | Qiskit documentation | Official docs | Docs | Intro | - | - | https://quantum.cloud.ibm.com/docs | - |
 | cuquantum-docs | NVIDIA | - | cuQuantum documentation | Official docs | Docs | University | - | - | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html | read 2026-12-24, version 26.12.0 |
+| qiskit-source-2-6-3 | Qiskit developers | - | Qiskit 2.6.3 source code | GitHub | Docs | University | - | - | https://github.com/Qiskit/qiskit/tree/2.6.3 | Public source code; read 24 December 2026 |
 | qsim-docs | Google Quantum AI | - | qsim documentation | Official docs | Docs | University | - | - | https://quantumai.google/qsim | - |
 | qualtran-docs | Google Quantum AI | - | Qualtran documentation | Official docs | Docs | University | - | - | https://quantumai.google/qualtran | - |
 | quek-2024-limits | Quek et al. | 2024 | Exponentially tighter bounds on limitations of quantum error mitigation | Nature Physics | Paper | Research | 10.1038/s41567-024-02536-7 | arXiv:2210.11505 | - | - |

@@ -58,3 +58,11 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 PASS. The review is the `Review:` line for this revision on [#283](https://github.com/alinademi/quantum-computing-central/issues/283).
 
 Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
+
+## Changed claims, 2026-12-24, revision 6f8fbec7838e4b43432b2ee82b2ef97205d46959
+
+The review is the `Review:` line for this revision on [#642](https://github.com/alinademi/quantum-computing-central/issues/642).
+
+Link only (line 43): "outside what the proofs assume" now links `/learn/qkd-hacking/`. No claim changed. Status of the claims is as above.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. Not run: browser suite, screen reader (#587).

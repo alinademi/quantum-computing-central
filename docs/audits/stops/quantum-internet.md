@@ -78,3 +78,11 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 ## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
 
 PASS. The review is the `Review:` line for this revision on [#130](https://github.com/alinademi/quantum-algos/issues/130).
+
+## Changed claims, 2026-12-24, revision 6f8fbec7838e4b43432b2ee82b2ef97205d46959
+
+The review is the `Review:` line for this revision on [#642](https://github.com/alinademi/quantum-computing-central/issues/642).
+
+Link only (line 28): "trust every station" now links `/learn/trusted-nodes/`. No claim changed. Status of the claims is as above.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. Not run: browser suite, screen reader (#587).

@@ -383,7 +383,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | crypto-agility | Crypto agility and inventory | crypto-basics | - | Beginner | - | Know where your crypto is and build systems whose algorithms can be replaced without large changes. | NIST CSWP 39-upd1 (Dec 2025, updated Jun 2026); NIST NCCoE SP 1800-38 (preliminary draft, Dec 2023) |
 | pqc-migration | Migration timelines | hndl, crypto-agility, post-quantum | - | Intermediate | - | Official deadlines: NIST deprecates RSA and ECC after 2030, disallows after 2035; NCSC 2028, 2031, 2035; EU 2026, 2030, 2035. | NIST IR 8547 (final, Oct 2026); NCSC PQC migration timelines; EU PQC roadmap (Jun 2025) |
 | crypto-coins | Blockchains and the quantum threat | rsa, hash-signatures | - | Intermediate | - | Why exposed public keys on Bitcoin and Ethereum are at risk, and what fixes are proposed. | Aggarwal et al., Ledger 3 (2018); Google et al., arXiv:2603.28846 (2026) |
-| pqc-in-tls | Post-quantum crypto in practice | hybrid-crypto, ml-kem, ml-dsa | - | Intermediate | - | Real deployment: TLS, certificates, hybrid key exchange, bigger keys and signatures, side channels, compatibility and migration testing. | Source to verify: IETF TLS hybrid key exchange documents and 2026 engineering guidance |
+| pqc-in-tls | Post-quantum crypto in practice | hybrid-crypto, ml-kem, ml-dsa | - | Intermediate | - | Real deployment: TLS, certificates, hybrid key exchange, bigger keys and signatures, side channels, compatibility and migration testing. | RFC 9954 and RFC 10024 (hybrid key exchange in TLS 1.3); RFC 9881 (ML-DSA in certificates); NIST SP 1800-38C, preliminary draft (2023) |
 
 ## Networks and sensing (`networks`)
 

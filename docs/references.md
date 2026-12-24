@@ -1712,6 +1712,15 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mclauchlan-2026-compass | McLauchlan et al. | 2026 | Error-Corrected Memory and Logic on a Heavy-Hex Superconducting-Qubit Processor | arXiv | Paper | Research | - | arXiv:2610.11658 | https://arxiv.org/abs/2610.11658v1 | preprint |
 | roffe-2020-bposd | Roffe et al. | 2020 | Decoding across the quantum low-density parity-check code landscape | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.2.043423 | arXiv:2005.07016 | https://arxiv.org/abs/2005.07016v2 | read as arXiv v2; journal text not compared; arXiv title: "Decoding Across the Quantum LDPC Code Landscape" |
 | bausch-2024-alphaqubit | Bausch et al. | 2024 | Learning high-accuracy error decoding for quantum processors | Nature | Paper | Research | 10.1038/s41586-024-08148-8 | arXiv:2310.05900 | https://arxiv.org/abs/2310.05900v1 | read as arXiv v1 (2023), titled Learning to Decode the Surface Code; journal text not compared; arXiv title: "Learning to Decode the Surface Code with a Recurrent, Transformer-Based Neural Network" |
+| iyengar-2021-rfc9000 | Iyengar and Thomson | 2021 | QUIC: A UDP-Based Multiplexed and Secure Transport | RFC Editor (RFC 9000) | Standard | Graduate | 10.17487/RFC9000 | - | https://www.rfc-editor.org/rfc/rfc9000.html | read 24 December 2026 |
+| chu-2013-rfc6928 | Chu et al. | 2013 | Increasing TCP's Initial Window | RFC Editor (RFC 6928) | Standard | Graduate | 10.17487/RFC6928 | - | https://www.rfc-editor.org/rfc/rfc6928.html | Experimental; April 2013; read 24 December 2026 |
+| turner-2009-rfc5480 | Turner et al. | 2009 | Elliptic Curve Cryptography Subject Public Key Information | RFC Editor (RFC 5480) | Standard | Graduate | 10.17487/RFC5480 | - | https://www.rfc-editor.org/rfc/rfc5480.html | read 24 December 2026 |
+| jones-2015-rfc7518 | Jones | 2015 | JSON Web Algorithms (JWA) | RFC Editor (RFC 7518) | Standard | Graduate | 10.17487/RFC7518 | - | https://www.rfc-editor.org/rfc/rfc7518.html | read 24 December 2026 |
+| laurie-2013-rfc6962 | Laurie, Langley and Kasper | 2013 | Certificate Transparency | RFC Editor (RFC 6962) | Standard | Graduate | 10.17487/RFC6962 | - | https://www.rfc-editor.org/rfc/rfc6962.html | Experimental; read 24 December 2026 |
+| hollebeek-2026-tls-mldsa | Hollebeek, Schmieg and Westerbaan | 2026 | Use of ML-DSA in TLS 1.3 | IETF Internet-Draft | Docs | Graduate | - | - | https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/ | Revision 06 of 11 September 2026, in the RFC Editor queue; read 24 December 2026 |
+| benjamin-2026-mtc | Benjamin et al. | 2026 | Merkle Tree Certificates | IETF Internet-Draft | Docs | Graduate | - | - | https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/ | Revision of 2 December 2026, a draft; read 24 December 2026 |
+| tldr-fail-2023-buggy-servers | tldr.fail | 2023 | Buggy servers that fail on a post-quantum ClientHello | tldr.fail | Web page | University | - | - | https://tldr.fail/ | read 24 December 2026 |
+| bernstein-2024-kyberslash | Bernstein et al. | 2024 | KyberSlash: division timings depending on secrets in Kyber software | kyberslash.cr.yp.to | Web page | Graduate | - | - | https://kyberslash.cr.yp.to/index.html | Introduction page, version of 24 June 2024; read 24 December 2026 |
 
 ## Learn more
 
@@ -2656,9 +2665,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | crypto-coins | aggarwal-2018-bitcoin | Section III.B, Attacks on signatures | https://arxiv.org/abs/1710.10377v1 |
 | crypto-coins | roetteler-2017-ecc | Full paper: quantum resource estimates for elliptic curve discrete logs | https://arxiv.org/abs/1706.06752v3 |
 | crypto-coins | babbush-2026-ecc | Section III.A: how public keys are exposed on Bitcoin | https://arxiv.org/abs/2603.28846v2 |
-| pqc-in-tls | kwiatkowski-2026-rfc10024 | Section 1, Introduction | https://www.rfc-editor.org/rfc/rfc10024.html#section-1 |
-| pqc-in-tls | massimo-2025-rfc9881 | Section 1, Introduction | https://www.rfc-editor.org/rfc/rfc9881.html#section-1 |
-| pqc-in-tls | moody-2026-ir8547 | Section 3, Migration Considerations | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15 |
+| pqc-in-tls | massimo-2025-rfc9881 | Section 9, what to watch for when running ML-DSA | https://www.rfc-editor.org/rfc/rfc9881.html#section-9 |
+| pqc-in-tls | newhouse-2023-sp1800-38 | Preliminary NIST tests of larger certificate chains | https://nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38c-preliminary-draft.pdf#page=41 |
+| pqc-in-tls | tldr-fail-2023-buggy-servers | Why some old servers drop the new first message | https://tldr.fail/#content |
 | flying-qubits | gisin-2007-communication | Section III, Quantum key distribution: from entanglement to weak laser pulses (wavelength and encoding) | https://arxiv.org/abs/quant-ph/0703255v1 |
 | flying-qubits | gisin-2002-qkd | Section IV.B, Polarization coding | https://arxiv.org/abs/quant-ph/0101098v2 |
 | flying-qubits | azuma-2023-repeaters | Section II.E, Photonic encodings | https://arxiv.org/abs/2212.10820v2 |

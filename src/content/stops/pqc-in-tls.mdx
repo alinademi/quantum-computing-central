@@ -1,0 +1,70 @@
+---
+description: "What changes when post-quantum cryptography goes into TLS: larger messages, certificates, old servers that fail, timing leaks and testing."
+answer: "In TLS 1.3, post-quantum key exchange adds about two kilobytes, and post-quantum signatures in certificates add far more. The larger messages can cost extra round trips and break faulty servers, so teams measure and test before they switch."
+myth:
+  claim: "A server that does not know the new option just uses the old one."
+  truth: "It should, but some fail. A larger first message can arrive in two pieces, and a faulty server that reads only the first piece can drop the connection."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/pqc-in-tls.ts';
+
+<Depth level="kid">
+
+When your browser opens a secure web page, the two computers first agree on a secret, and the server shows papers that say who it is. New methods are being added that are built to stand up to large quantum computers of the future. Their keys and seals are much bigger.
+
+Think of sending papers by post. The new seals are so big that one envelope is not enough. Sometimes the sender must wait for a reply before posting the rest. And a careless clerk may open only the first envelope, see half a letter and throw it away.
+
+So people try the new papers on a test counter before they use them on real customers. They also check that the person stamping them does not give the secret away by how long the stamping takes.
+
+Where the picture breaks: the pieces are not envelopes that a person opens. They are packets of data, and programs put them back together.
+
+</Depth>
+
+<Depth level="student">
+
+**Where it goes.** TLS 1.3 protects most web connections. In it, the two sides agree on a secret (the key exchange), and the server proves who it is with [certificates](/learn/authentication/) and a signature. Post-quantum methods change both parts, and they are not equally far along.
+
+**Key exchange.** The [hybrid](/learn/hybrid-crypto/) X25519MLKEM768 uses the old X25519 and [ML-KEM](/learn/ml-kem/) together. The client [sends 1216 bytes](https://www.rfc-editor.org/rfc/rfc10024.html#section-4.1) and the server [answers with 1120](https://www.rfc-editor.org/rfc/rfc10024.html#section-4.2). X25519 alone sends 32 each way.
+
+**Signatures are the bigger cost.** Public key and signature, in bytes:
+
+- ECDSA P-256 (old): key [65](https://www.rfc-editor.org/rfc/rfc5480.html#section-2.2), signature [64](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4).
+- ML-DSA-44: key [1312, signature 2420](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26).
+
+The 64 is the two numbers of the signature side by side. TLS and certificates wrap them in a format called DER, usually a few bytes longer.
+
+A server sends its own certificate, often one or more in between it and a trusted root, and one signature made during the connection. Certificates on the web also carry signatures from public logs.
+
+**Worked example.** ML-DSA-44, one certificate in between, no log signatures, X25519MLKEM768. Two certificates hold 2 × (1312 + 2420) = 7464 bytes. Add the handshake signature, 2420, and the key share, 1120. That is 11,004 bytes before names, dates and everything else. The same with ECDSA P-256 is 1442.
+
+**Why size matters.** A server may send only so much before it hears back. Past that, it waits, which costs at least one [round trip](https://www.rfc-editor.org/rfc/rfc9000.html#section-8.1). NIST published a preliminary draft in December 2023 with tests over QUIC, a transport that carries TLS 1.3, at about 60 ms round trip: in these preliminary tests, with certificate chains of bloated RSA certificates made as large as the post-quantum ones, chains of [10 KB and 18 KB added one round trip and 22 KB added two](https://nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38c-preliminary-draft.pdf#page=41) (sizes in the PEM text format).
+
+**Old servers can fail.** A server that does not know a new method should ignore it and pick an old one. But the new first message no longer fits in one packet, and [some faulty servers](https://tldr.fail/#content) read only once and then reject the connection.
+
+**Limit.** Byte counts do not give speed. That also depends on the network, the software and the settings.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The first flight over QUIC.** Before the server has checked the client's address, it [must not send more than three times](https://www.rfc-editor.org/rfc/rfc9000.html#section-8.1) the bytes it has received. A client pads its first datagrams to [at least 1200 bytes](https://www.rfc-editor.org/rfc/rfc9000.html#section-14.1). One such datagram allows 3600 bytes in reply and two allow 7200. A hybrid key share of 1216 bytes does not fit in one 1200-byte datagram.
+
+**The first flight over TCP.** A sender starts with a limited window. An experimental RFC of 2013 proposed [10 segments, at most 14,600 bytes](https://www.rfc-editor.org/rfc/rfc6928.html#section-1). It is a common starting value, not a law, and it is set by each system.
+
+**Certificates and signatures.** ML-DSA in X.509 certificates is specified in [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881.html#section-1). Its use for the TLS 1.3 handshake signature was in [revision 06 of an IETF draft](https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/) (11 September 2026), in the RFC Editor queue on 24 December 2026. Public certificate logs add [signed timestamps](https://www.rfc-editor.org/rfc/rfc6962.html#section-3), and browser log policies [often require two or more](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/). One proposal to carry fewer large signatures is [Merkle tree certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/), an IETF draft (revision of 2 December 2026), not a finished standard.
+
+**Side channels.** A side channel leaks a secret through something other than the output, such as time or power use. [KyberSlash](https://kyberslash.cr.yp.to/index.html) (page version of 24 June 2024) reports that various software libraries for Kyber, the design [ML-KEM](/learn/ml-kem/) came from, divided secret numbers in a way whose timing leaked information. For ML-DSA, [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881.html#section-9) says implementations must still take great care: key recovery has been demonstrated from a leak in one signing step, using a large sample of signatures. Protections such as masking cost speed. The TLS hybrid groups text [encourages resistant implementations](https://www.rfc-editor.org/rfc/rfc10024.html#section-6), especially against remote attackers. A correct algorithm does not make the code that runs it safe.
+
+**Compatibility and migration testing.** Test the whole path, including the middle boxes and old servers, not only the two ends. One test for the fault above is to [send half of the first message, wait, then send the rest](https://tldr.fail/#content), and see that the server answers. NIST's preliminary draft describes [interoperability testing between products](https://nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38c-preliminary-draft.pdf#page=2) outside production. Measure handshake time and failures with your own certificates and network, keep a way back, and then widen the rollout.
+
+**Order of the work.** Recorded traffic can be [opened later](/learn/hndl/), so key exchange is at risk now. A forged signature only helps an attacker who has the quantum computer at the time of the connection. That is one reason [key exchange has moved first](https://tldr.fail/#content), while certificates, which take long to replace, still need an early start. See [migration](/learn/pqc-migration/) for planning.
+
+</Depth>
+
+<Lab title="How big is the server's first answer?" intro="Choose the signature method and the certificates. The lab adds up the bytes of keys, signatures and the server's key share, and compares them with two common limits." model="Math calculation" notShown="Names, dates, extensions, framing and packet headers, so the real messages are longer. Speed, lost packets, certificate compression, and servers that already know the client's address.">
+  <Guess {...guess} />
+  <CalcLab id="pqc-in-tls" lab={mathLab} />
+</Lab>

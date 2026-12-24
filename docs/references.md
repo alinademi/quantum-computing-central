@@ -94,6 +94,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shen-1992-ip-simplified | Shen | 1992 | IP = PSPACE: Simplified Proof | Journal of the ACM | Paper | Research | 10.1145/146585.146613 | - | https://www.lirmm.fr/~ashen/mathtext/ip/1992/ip-pspace-simplified.pdf#page=1 | Sections 1–2, degree-reduction proof; Crossref title typo: IP = SPACE (printed title verified on p. 1; DBLP Shen92 confirms DOI) |
 | fortnow-1988-conp | Fortnow and Sipser | 1988 | Are there interactive protocols for co-NP languages? | Information Processing Letters | Paper | Research | 10.1016/0020-0190(88)90199-8 | - | https://lance.fortnow.com/papers/files/conpipl.pdf#page=1 | - |
 | baker-1975-relativizations | Baker, Gill and Solovay | 1975 | Relativizations of the P =? NP Question | SIAM Journal on Computing | Paper | Research | 10.1137/0204037 | - | https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1 | - |
+| bravyi-2021-mitigation | Bravyi et al. | 2021 | Mitigating measurement errors in multiqubit experiments | Physical Review A | Paper | Research | 10.1103/PhysRevA.103.042605 | arXiv:2006.14044 | - | arXiv title: "Mitigating measurement errors in multi-qubit experiments" |
 | bravyi-2021-forrelation | Bravyi et al. | 2021 | Classical algorithms for Forrelation | arXiv | Paper | Research | - | arXiv:2102.06963 | https://arxiv.org/abs/2102.06963 | - |
 | aaronson-2014-structure | Aaronson and Ambainis | 2009 | The Need for Structure in Quantum Speedups | arXiv | Paper | Research | - | arXiv:0911.0996 | https://arxiv.org/abs/0911.0996 | Theory of Computing 2014 |
 | aaronson-2021-degree | Aaronson et al. | 2020 | Degree vs. Approximate Degree and Quantum Implications of Huang’s Sensitivity Theorem | arXiv | Paper | Research | - | arXiv:2010.12629 | https://arxiv.org/abs/2010.12629 | STOC 2021 |
@@ -2376,8 +2377,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pec | cai-2023-mitigation | Section III.B, Probabilistic error cancellation | https://arxiv.org/abs/2210.00921 |
 | pec | vandenberg-2023-pec | Full paper: PEC with learned noise | https://arxiv.org/abs/2201.09866 |
 | readout-mitigation | ibm-course-toolsadvantage | Error mitigation: M3 | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#m3 |
-| readout-mitigation | cai-2023-mitigation | Section III.C, Measurement error mitigation | https://arxiv.org/abs/2210.00921 |
-| readout-mitigation | nation-2021-readout | Full paper: M3 readout mitigation | https://arxiv.org/abs/2108.12518 |
+| readout-mitigation | cai-2023-mitigation | Section III.C, Measurement error mitigation | https://arxiv.org/pdf/2210.00921v3#page=9 |
+| readout-mitigation | bravyi-2021-mitigation | Section II, Unbiased error mitigation | https://arxiv.org/pdf/2006.14044v2#page=2 |
 | twirling | dankert-2009-twirl | Full paper: unitary designs and twirling | https://arxiv.org/abs/quant-ph/0606161 |
 | twirling | wallman-2016-twirling | Full paper: randomized compiling | https://arxiv.org/abs/1512.01098 |
 | twirling | hashim-2021-rc | Full paper: randomized compiling on a superconducting processor | https://arxiv.org/abs/2010.00215 |

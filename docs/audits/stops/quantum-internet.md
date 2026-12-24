@@ -1,6 +1,6 @@
 # quantum-internet: lesson build (#130)
 
-[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit db27210fecc5e6c23ec3dc8ca2842d7e626d5111. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
+[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 290ae5d12da5b82d31c59c42685f13b73e03ef81. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
 
 **Scope:** six stages from trusted-repeater networks to quantum computing networks, and what each unlocks. **Needs:** teleportation (built).
 
@@ -24,12 +24,32 @@
 | qi-12 | 2024: two diamond qubits 10 km apart entangled through 25 km of installed fiber with heralding (47) | Experiment | SOURCE-VERIFIED | Stolk et al. p. 1 | none |
 | qi-13 | 2024: two atomic memories 12.5 km apart entangled in a three-node testbed in Hefei, over city fiber (47) | Experiment | SOURCE-VERIFIED | Liu et al. p. 1; deployed fiber in Methods, PDF p. 20 | none |
 | qi-14 | Those two papers report experiments, not a network end users can sign up for (47) | Reading of the sources | SOURCE-VERIFIED | Stolk et al. (a link between two nodes); Liu et al. (a testbed) | Said of these two papers only |
+| qi-17 | November 2026 preprint: keys from entangled photons between sites in three Slovak cities over installed fiber, no trusted station; post-selected, so stage 2; key processing may exceed the strict bound (47) | Preprint claim | SOURCE-VERIFIED (that they report it) | Borges et al. abstract and Section 2; Wehner et al. p. 4 for the stage | Not peer reviewed; security not checked here |
 | qi-15 | Picture limit (20) | Model | PROVEN | P1 uses XOR, not boxes | none |
 | qi-16 | Lab: five switches, stage, trust and examples, "Classical demo" (51-53) | Model output | PROVEN | Tests run all 32 settings | none |
 
 ## Proofs
 
 **P1. XOR relay.** The station holds hop keys k1 (with Alice) and k2 (with Bob) and announces a = k1 XOR k2. Bob computes a XOR k2 = k1. The station knows k1 and k2, so it knows k1. Let k2 be uniform, secret and independent of k1. For each value of a and each k1 there is exactly one k2 with k1 XOR k2 = a, so P(a given k1) = 2^-n for every k1. The announcement therefore says nothing about k1.
+
+## Search for newer results
+
+Done on 2026-12-24, for work from January 2025 to December 2026.
+
+**Searched.**
+- arXiv API, submission dates 2025-01-01 to 2026-12-31, the newest 40 results of each query: entanglement with deployed fiber; entanglement with metropolitan network; heralded entanglement with kilometers, metropolitan or deployed; entanglement distribution with users and network; quantum memory with entanglement, field, deployed or urban and km; quantum network with end users, operational, commercial or open access; satellite entanglement distribution with ground and experiment; teleportation with metropolitan or deployed; device-independent key distribution with km or deployed.
+- Crossref, journal articles from 2025: "quantum internet stage network demonstration" and "entanglement distribution deployed metropolitan network users".
+- Web search for announced networks and entanglement services.
+
+**Found, and used.** A preprint of November 2026 on a Slovak national network segment (Borges et al., arXiv:2611.17265v1): in the lesson, qi-17.
+
+**Found, not used, because they do not change what the lesson says.**
+- Heralded entanglement between two memories 14.5 km apart over city fiber in Hefei, with a Bell violation (arXiv:2508.17940v2; Nature Photonics 2026). Same kind of result as the two 2024 experiments.
+- Entanglement swapping over installed fiber in New York City (arXiv:2602.15653v2) and atom to photon entanglement over 24 km of installed fiber (arXiv:2607.08513v1). Experiments.
+- Device-independent key distribution over spooled fiber in a laboratory (arXiv:2602.09596v1), and a memory to memory result over 420 km that uses coiled fiber (arXiv:2504.05660v1).
+- A company page for a commercial network in Chattanooga (https://quantum.epb.com/about-our-network/) that offers companies access to entangled photons. It claims no stage of the list and is not a paper.
+
+**What the search cannot rule out.** It read titles of the newest results, then abstracts of the closest ones, not every paper. Work outside arXiv and Crossref, in other languages, or not announced in public can be missing. So can private or government networks. No search can show that no network above stage 1 is in use anywhere, and the lesson does not say that.
 
 ## Reported theorems
 
@@ -50,4 +70,5 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | azuma-2023-repeaters | https://arxiv.org/pdf/2212.10820v2 | arXiv v2 | 200, 14420039 | `c2cb2bd70519786b3eba25502e54e0874a3fba2ed969285fa5370d302ca09fcf` | Title and authors | PDF pp. 49-50 |
 | yin-2017-satellite | https://arxiv.org/pdf/1707.01339v1 | arXiv v1 | 200, 1410199 | `9aec57ed86d6e900d6c5568ad3a9c1a36406235e37415bc241aef7a0032e9d18` | Title and authors | PDF p. 1 |
 | stolk-2024-metro | https://arxiv.org/pdf/2404.03723v1 | arXiv v1 | 200, 6357228 | `70dc79cfc6027ceed8c2690ee8ee91fd277fd39d554be1272774d2cab35385f6` | Title and authors | PDF p. 1 |
+| borges-2026-network | https://arxiv.org/pdf/2611.17265v1 | arXiv v1 | 200, 11207996 | `7f017b7ffb2da701255ff7a5dfcacafc588a1369fb8da428dd45c2c61ce89077` | Title and authors | PDF pp. 1, 8, 10 |
 | liu-2024-metro | https://arxiv.org/pdf/2309.00221v1 | arXiv v1 | 200, 9704773 | `9340020cf8a8e1581814c01de1108df7743ea705ccd9278055b8360797ef7981` | Title and authors | PDF pp. 1 and 20 |

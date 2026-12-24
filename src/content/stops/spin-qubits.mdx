@@ -1,0 +1,82 @@
+---
+description: "The spin of an electron or a nucleus in silicon can be a qubit. See the main kinds, how two spins are coupled and what experiments have reached."
+answer: "A spin qubit stores 0 and 1 in the spins of electrons or of an atomic nucleus, held in silicon by tiny electrodes or by a donor atom. Neighbouring qubits are coupled by letting their electrons overlap, which is called exchange."
+myth:
+  claim: "Switching on exchange always swaps two spin qubits."
+  truth: "Steady exchange swaps fully only if both spins turn at the same frequency. If their frequencies differ a lot compared with the exchange strength, the swap is blocked, and experiments use that to build other two-qubit gates."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/spin-qubits.ts';
+
+<Depth level="kid">
+
+Electrons act like tiny magnets. This property is called spin. In a magnetic field a spin can point up or down, and those two are the 0 and 1 of a [qubit](/learn/qubit/).
+
+To keep one electron in place, engineers put tiny electrodes on a chip of silicon and make a small trap, called a quantum dot. Another way is to place a single phosphorus atom in the silicon, which holds an electron by itself.
+
+When two trapped electrons are brought close, their spins can trade places. That is one way two spin qubits work together.
+
+The picture breaks here: a spin is not a ball turning, and it can be in a [superposition](/learn/superposition/) of up and down.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea** was proposed for quantum dots by [Loss and DiVincenzo, p. 3](https://arxiv.org/pdf/cond-mat/9701055v3#page=3). One review lists four types ([Burkard and others, p. 1](https://arxiv.org/pdf/2112.08863v1#page=1)):
+
+- **Single spin:** one electron in a dot is one qubit.
+- **Donor:** an atom such as phosphorus in silicon. Kane proposed using its nucleus ([p. 5](https://arxiv.org/pdf/2112.08863v1#page=5)).
+- **Singlet-triplet:** one qubit shared by two spins.
+- **Exchange-only:** one qubit shared by three spins.
+
+This lesson is about silicon. Germanium, gallium arsenide and diamond also hold spin qubits, and their numbers are not mixed in here.
+
+**Coupling two spins.** Let the two electrons overlap, and exchange makes the pair up-down (left up, right down) turn towards down-up. Switched on for the right time, it swaps them ([Burkard and others, p. 28](https://arxiv.org/pdf/2112.08863v1#page=28)). Half that time gives the square root of swap, which with one-qubit turns builds a controlled-NOT ([Loss and DiVincenzo, p. 4](https://arxiv.org/pdf/cond-mat/9701055v3#page=4)).
+
+**Unequal spins.** Often each spin is given its own frequency, so that one can be addressed alone. Then steady exchange cannot swap them fully. One silicon device had a frequency difference of about 300 MHz ([Noiri and others, p. 3](https://arxiv.org/pdf/2108.02626v2#page=3)) and used it on purpose for a controlled-rotation gate. Others use the same situation for a controlled-phase gate ([Mills and others, p. 2](https://arxiv.org/pdf/2111.11937v1#page=2)).
+
+**Why silicon.** Only 4.7% of natural silicon atoms have a nuclear spin that disturbs the electron, and they can be removed ([Burkard and others, p. 43](https://arxiv.org/pdf/2112.08863v1#page=43)).
+
+**Worked example.** Two equal spins with an exchange strength of 10 MHz swap fully after 50 ns, and half way after 25 ns. Give them frequencies 100 MHz apart, and the swap chance never goes above 1%.
+
+**The catch.** These chips work far below 1 K, one at about 0.15 K ([HRL team, p. 1](https://arxiv.org/pdf/2604.16216v2#page=1)). Wiring every tiny electrode crowds the chip ([IBM team, p. 1](https://arxiv.org/pdf/2612.31343v2#page=1)). Noise still disturbs the gates: see [T1 and T2](/learn/t1-t2/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** $H/h = J\,\mathbf S_1\cdot\mathbf S_2 + \Delta\,(S_{1z}-S_{2z})/2$, plus a common field term that does not move up-down or down-up ([Burkard and others, p. 29](https://arxiv.org/pdf/2112.08863v1#page=29)). Starting from up-down,
+
+$$P_{\text{swap}}(t) = \frac{J^2}{J^2+\Delta^2}\,\sin^2\!\left(\pi t\sqrt{J^2+\Delta^2}\right).$$
+
+This is exact for this two-spin model with constant $J$ and $\Delta$ and no noise. For Noiri's numbers, $J = 18.85$ MHz ([p. 4](https://arxiv.org/pdf/2108.02626v2#page=4)) and $\Delta \approx 300$ MHz, it never passes 0.39%.
+
+**Fidelities above 99%**, each with its method. One device each, so they do not rank groups:
+
+- 2022, two dots, gate set tomography: all one- and two-qubit gates above 99.5% ([Xue and others, p. 1](https://arxiv.org/pdf/2107.00628v1#page=1)).
+- 2022, two dots, interleaved randomized benchmarking: CNOT 99.51 ± 0.02% ([Noiri and others, p. 4](https://arxiv.org/pdf/2108.02626v2#page=4)).
+- 2022, two dots, interleaved randomized benchmarking: controlled-Z 99.81 ± 0.17% ([Mills and others, p. 3](https://arxiv.org/pdf/2111.11937v1#page=3)).
+- 2022, two phosphorus nuclei, gate set tomography: average two-qubit 99.37 ± 0.11% ([Madzik and others, p. 1](https://arxiv.org/pdf/2106.03082v3#page=1)).
+- 2025, a chip from a 300 mm foundry, gate set tomography: all one- and two-qubit gates above 99%, preparation and readout above 99.9%, $T_1$ up to 6.3 s ([Steinacker and others, p. 1](https://arxiv.org/pdf/2410.15590v2#page=1)).
+
+**Larger chips.** Intel reported 12-dot rows made on a 300 mm line ([George and others, p. 1](https://arxiv.org/pdf/2410.16583v2#page=1)). A processor of 11 qubits, made of phosphorus nuclei and their electrons, reported gate fidelities from 99.5% to 99.99% by randomized benchmarking ([Edlbauer and others, 2025, p. 1](https://arxiv.org/pdf/2506.03567v1#page=1)). A 2026 chip of 54 dots holds up to 18 exchange-only qubits ([HRL team, p. 1](https://arxiv.org/pdf/2604.16216v2#page=1)). By blind randomized benchmarking its mean CNOT error was 0.3%, and the lowest that could be repeated 0.09% ([p. 3](https://arxiv.org/pdf/2604.16216v2#page=3)). It is the largest silicon processor we found, as of 24 December 2026.
+
+**Long memory.** On one device, with many refocusing pulses, a phosphorus nucleus kept its phase for 35.6 s and an electron for 0.56 s ([Muhonen and others, 2014, p. 2](https://arxiv.org/pdf/1402.7140v1#page=2)).
+
+**Error correction**, a preprint of 22 December 2026 on a 54-dot chip ([IBM team, p. 2](https://arxiv.org/pdf/2612.31343v2#page=2)):
+
+- It ran a [surface code](/learn/surface-code/), a Shor code and a color code over many rounds, each at one small size (distance 3).
+- With [repetition codes](/learn/repetition-code/) up to distance 9, a simpler code that guards against only one kind of error, the logical error fell about 9.5 times each time the distance grew by two ([p. 4](https://arxiv.org/pdf/2612.31343v2#page=4)).
+- Larger surface codes were not run. The authors' model says that on this layout their error would not yet fall with size: the factor comes out "just short of the Λ > 1 needed for error suppression" ([p. 6](https://arxiv.org/pdf/2612.31343v2#page=6)).
+
+**Newest one-qubit figure** we found: 99.99920% for a quarter turn by randomized benchmarking, in conditions tuned for it, a preprint of August 2026 ([Takeda and others, p. 1](https://arxiv.org/pdf/2608.11072v1#page=1)).
+
+</Depth>
+
+<Lab title="One knob, two spins" intro="Up-down means the left spin is up and the right one down. Up-up means both are up. Switch exchange on and see whether the spins trade places." model="Exact simulation" notShown="Noise, the phase gates, readout, electron motion and any real device.">
+  <Guess {...guess} />
+  <CalcLab id="spin-qubits" lab={mathLab} />
+</Lab>

@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/trapped-ions.ts';
 
 Take one electron away from an atom and the atom has an electric charge. It is now called an ion. Electric fields can hold ions in empty space, away from every wall.
 
-Put several in one trap and they line up, because they push each other away. Each ion can hold one [qubit](/learn/qubit/).
+Put several in a long, narrow trap and they form a line, spaced apart because they push each other away. Each ion can hold one [qubit](/learn/qubit/).
 
 Now picture marbles in a long bowl, with invisible springs between them. Nudge one and the others move too. An ion computer uses such a shared wobble to let two qubits work together, even two at opposite ends of the row.
 
@@ -45,7 +45,7 @@ The picture breaks here: there are no springs and no bowl, only electric forces.
 
 **Sideways motions.** From the matrix of Zhu, Monroe and Duan, who proposed gates that use these motions ([p. 1](https://arxiv.org/pdf/quant-ph/0601159v1#page=1)), the squared sideways frequencies are $\beta^2 + \tfrac12 - \mu/2$. Here $\beta$ is the sideways trap frequency over the lengthwise one. The line stays straight only while all of these are positive: $\beta^2 > (\mu_{max} - 1)/2$. That is $\beta > 1$ for 2 ions and $\beta > 4.60$ for 10.
 
-**Crowding, with a number.** A longer line needs a larger $\beta$ to stay straight. Choose $\beta$ 1.5 times that limit (our choice). The closest two sideways motions then differ by about 25% of the sideways trap frequency for 2 ions, and by 0.32% for 20. With $\beta$ held fixed, the top two do not move closer; they close up because $\beta$ has to grow.
+**Crowding, with a number.** A longer line needs a larger $\beta$ to stay straight. Choose $\beta$ 1.5 times that limit (our choice). The closest two sideways motions then differ by about 25% of the sideways trap frequency for 2 ions, and by 0.32% for 20. With $\beta$ held fixed, the top two stay equally far apart however many ions there are; they close up only because $\beta$ has to grow.
 
 **Moving ions.** One way past one long chain is to move ions between zones of a chip. Quantinuum's 98-qubit Helios does this to link any pair; it runs two-qubit gates in four of its eight operation zones at a time ([Ransford and others, preprint of 7 November 2025, p. 5](https://arxiv.org/pdf/2511.05465v1#page=5)). That is one machine's design, not a rule for all.
 

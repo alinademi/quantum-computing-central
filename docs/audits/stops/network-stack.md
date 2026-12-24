@@ -48,3 +48,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; a full search for lab runs of network layer protocols (one web search on 2026-12-24 found none, and the page says nothing either way); screen readers (#587). Dates are the stamps on the first arXiv versions; for Pirker and Dur the stamp of v1.
 
 **Join:** quantum-internet, repeaters and entanglement-swapping could link `/learn/network-stack/`.
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#287](https://github.com/alinademi/quantum-computing-central/issues/287).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -56,3 +56,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** dates are the stamps on the first arXiv versions, read for all five experiments; journal versions; supplements of the experiments; the simulations of Cirac and Nickerson were not rerun; screen readers (#587).
 
 **Join:** gate-teleportation and heralded-entanglement could link `/learn/distributed-qc/`.
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#286](https://github.com/alinademi/quantum-computing-central/issues/286).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

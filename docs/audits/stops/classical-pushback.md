@@ -64,3 +64,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** no reply was rerun; journal versions of the preprints; replies after the ones named were not searched for beyond the review and the annealing lesson; screen readers (#587).
 
 **Join:** sycamore-2019, utility-2023 and annealing-claims could link `/learn/classical-pushback/` under their replies.
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#278](https://github.com/alinademi/quantum-computing-central/issues/278).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

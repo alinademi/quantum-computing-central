@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; the runs were not repeated; qsim and cuQuantum were not installed or run; screen readers (#587).
 
 **Join:** statevector-sim could link `/learn/gpu-sim/` at its paragraph on several machines.
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#276](https://github.com/alinademi/quantum-computing-central/issues/276).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

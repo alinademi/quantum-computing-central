@@ -59,3 +59,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | scholl-2023-erasure | arXiv 2305.03406v2 | 24836084 | `55046908e27fdd691602bdcba3ad58c4842b905b5df5659edff80c3d974bec9e` | PDF pp. 1, 2 and the erasure passage of Methods |
 
 **Not checked:** journal versions of Ma, Levine and Scholl; later experiments; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#293](https://github.com/alinademi/quantum-computing-central/issues/293).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

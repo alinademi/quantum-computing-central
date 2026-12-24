@@ -695,9 +695,10 @@
     },
     {
       "id": "classical-pushback",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/278",
-      "fingerprint": "4aeefeeda50e918d5d3d9845e5b92c1f236b0ddcad8eba88c20caaea57846fe0",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/classical-pushback.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "866b433a5a8e0b390bd74ab119b3dc38a3663dc53ff144ed4d7d49e1031b6579",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1001,9 +1002,10 @@
     },
     {
       "id": "density-matrix-sim",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/274",
-      "fingerprint": "a5532c65f9243d184a8c61d7e2d165f91254e07e46885ebd5c2ab172b98cf2de",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/density-matrix-sim.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "13f8b1b9944fc82ae8696991ca844d4376386e77a9eadd893cc99e45e40f86c8",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1096,9 +1098,10 @@
     },
     {
       "id": "distributed-qc",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/286",
-      "fingerprint": "01449673abc4741a564eb999d38aea9d72656a2aa6fa54120a68b1c3083165ca",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/distributed-qc.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "d85cfa04253d5ce0878710a6b931796c912007dcdf9c2759cc1db7ce842c79ab",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1262,9 +1265,10 @@
     },
     {
       "id": "erasure",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/293",
-      "fingerprint": "a4370b6255877e091b3143c377b09f23f2b4fd2f9994a2fcc0799aa1b7a11716",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/erasure.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "00f31c272ef2748b8b488a4fc28d8b7359f8aac7a369c408f641c6e8360f9707",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
@@ -1542,9 +1546,10 @@
     },
     {
       "id": "gpu-sim",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/276",
-      "fingerprint": "211d90aa6badc0ad84f96cdc2ed0b76591cd068a21e2583119b2504e3661e6ef",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/gpu-sim.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "c32345e08d4c347966c3d110d6d025dfc0d5b4ec566b7177d593195baad8edb9",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1698,9 +1703,10 @@
     },
     {
       "id": "hybrid-crypto",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/288",
-      "fingerprint": "c6b03262b4b49743897da575c37a52478859641d3a2db3b0e68f073860efc081",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hybrid-crypto.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "b0603c504c9c0e0ad4567513d9add56fe40fe09d6db9060b3ae88e77f2c9a197",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2153,9 +2159,10 @@
     },
     {
       "id": "network-stack",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/287",
-      "fingerprint": "ad0134d9dc1fae89ed2db9acfb542e2ce032f24ebc4246b39c64134e2fa225bb",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/network-stack.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "ab57596c43a856213c99b8cfbf955c643268aaa4e8ed6c68d03cd6ffe20b0a95",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2237,9 +2244,10 @@
     },
     {
       "id": "noise-in-metrology",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/291",
-      "fingerprint": "5ba233028a1bb98eab2a9af839561e32251b753be6fc43f7b028154e92b272d5",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/noise-in-metrology.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "a7e7b1f77e196749580d30221b01944fed843452a45f01db052612b7f562387e",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2699,9 +2707,10 @@
     },
     {
       "id": "qec-tools",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/279",
-      "fingerprint": "acce1ac2053d29f5c617d992289be7ce733bec633b32091cb2a89f6e35a45431",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qec-tools.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "852812b50f2f89844cafa4c7d1b61c974b9f52e69eeb8776a4dfeab2db247c08",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
@@ -3084,9 +3093,10 @@
     },
     {
       "id": "real-time-decoding",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/265",
-      "fingerprint": "1feccb180be78f74f9f00812be707aa11e51930ed9f0eddd4b1eb565f5f45b76",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/real-time-decoding.md",
+      "revision": "96df3223845043eed71d86050e994779b4d676ae",
+      "fingerprint": "e87500439ba4d5fc00178fbaab24d21b9bef25e6ab5e52cb3121872ed5ee1c26",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {

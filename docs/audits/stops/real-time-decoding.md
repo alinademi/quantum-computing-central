@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | ibm-course-toolsadvantage (text form) | page | 110910 | `9c4d5df8d326d8b538c490e29bd98fad52a6fda34f2cdb234e3e1c5fd44d3041` | Section 5.1 |
 
 **Not checked:** the journal versions of the Google and Higgott and Gidney papers; later versions of the preprints; decoders on other platforms; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#265](https://github.com/alinademi/quantum-computing-central/issues/265).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

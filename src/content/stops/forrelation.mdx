@@ -1,6 +1,6 @@
 ---
 description: "Compare a sign function with the Fourier transform of another."
-answer: "Forrelation distinguishes high Fourier correlation from near zero with constant quantum queries versus Ω(√N/log N) randomized classical queries."
+answer: "Forrelation distinguishes high Fourier correlation from near zero with constant quantum queries versus Ω(√N/log N) randomized classical queries, where N is the length of each table."
 myth:
   claim: "One quantum query can replace exponentially many classical queries in the table size N."
   truth: "For fixed additive accuracy and failure probability, the acceptance probability of any one-query quantum algorithm with an N-bit oracle can be estimated using O(√N) randomized classical queries. This does not simulate the full state or bound total classical time. Forrelation nearly attains this gap (up to logs), not an exponential gap in N."

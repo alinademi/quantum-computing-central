@@ -1,6 +1,6 @@
 // HAYSTAC Phase II limits on axions. Mass in µeV, coupling in units of the KSVZ benchmark.
 // Each `from` is a 90% aggregate exclusion over its window, not a statement about one frequency.
-// 16.96-17.28: arXiv:2301.09721v2 p. 12 (corrects 1.38 of arXiv:2008.01853v1 to 1.95).
+// 16.96-17.12 and 17.14-17.28: arXiv:2301.09721v2 p. 12 (corrects 1.38 of arXiv:2008.01853v1 to 1.95).
 // 18.44-18.71: the same, p. 13. 17.28-19.46 and the two mode crossings: arXiv:2409.08998v4 p. 5.
 import { makeGuess } from '../guess.ts';
 import { parseDecimal, type MathLab } from './math-lab.ts';

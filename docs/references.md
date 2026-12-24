@@ -23,9 +23,27 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
 | ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
+| darpa-qbi | DARPA | 2026 | Quantum Benchmarking Initiative | DARPA | Report | Intro | - | - | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | Performer list current to 8 October 2026; read 24 December 2026 |
+| darpa-qbi-stage-c-2026 | DARPA | 2026 | Four more teams enter Quantum Benchmarking Initiative's final stage | DARPA | Report | Intro | - | - | https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage | 7 October 2026; read 24 December 2026 |
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
 | gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
+| google-2026-neutral | Google Quantum AI | 2026 | Building superconducting and neutral atom quantum computers | Google blog | Vendor blog | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/ | Vendor claim; 24 March 2026; read 24 December 2026 |
+| google-roadmap | Google Quantum AI | - | Roadmap | Google Quantum AI | Vendor release | Intro | - | - | https://quantumai.google/roadmap | Vendor claim; undated, read 24 December 2026 |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
+| ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
+| ibm-estimator-options | IBM Quantum | 2026 | Specify Estimator options | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options | Read 24 December 2026 |
+| ibm-mitigation-overview | IBM Quantum | 2026 | Overview of noise management techniques | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques | Read 24 December 2026 |
+| ibm-pec-options | IBM Quantum | 2026 | qiskit_ibm_runtime.options_models.PecOptions | IBM Quantum documentation | Docs | Graduate | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-pec-options | Read 24 December 2026 |
+| ibm-runtime-releases | IBM Quantum | 2026 | IBM Quantum Compute client release notes | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/release-notes | Read 24 December 2026 |
+| ibm-zne-options | IBM Quantum | 2026 | qiskit_ibm_runtime.options_models.ZneOptions | IBM Quantum documentation | Docs | Graduate | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-zne-options | Read 24 December 2026 |
+| ibm-2020-roadmap | Gambetta | 2020 | IBM's roadmap for scaling quantum technology | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/ibm-quantum-roadmap | Vendor claim; 15 September 2020; read 24 December 2026 |
+| ibm-2022-roadmap | IBM Quantum | 2022 | Expanding the IBM Quantum roadmap to anticipate the future of quantum-centric supercomputing | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/ibm-quantum-roadmap-2025 | Vendor claim; 10 May 2022, with a later note that the roadmap was updated; read 24 December 2026 |
+| ibm-2023-roadmap | IBM Quantum | 2023 | The hardware and software for the era of quantum utility is here | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/quantum-roadmap-2033 | Vendor claim; 4 December 2023; read 24 December 2026 |
+| ibm-2025-ftqc | Mandelbaum et al. | 2025 | How IBM will build the world's first large-scale, fault-tolerant quantum computer | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/large-scale-ftqc | Vendor claim; 10 June 2025; read 24 December 2026 |
+| ibm-roadmap-page | IBM | - | IBM Quantum roadmap | IBM | Vendor release | Intro | - | - | https://www.ibm.com/roadmaps/quantum/ | Vendor claim; undated, read 24 December 2026 |
+| ionq-2025-accelerated | IonQ | 2025 | IonQ's accelerated roadmap | IonQ blog | Vendor blog | Intro | - | - | https://ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality | Vendor claim; 13 June 2025; read 24 December 2026 |
+| ionq-roadmap | IonQ | - | Roadmap | IonQ | Vendor release | Intro | - | - | https://ionq.com/roadmap | Vendor claim; undated, read 24 December 2026 |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
@@ -34,6 +52,16 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
+| mitiq-docs | Mitiq developers | 2026 | Mitiq documentation | Mitiq (Read the Docs) | Docs | University | - | - | https://mitiq.readthedocs.io/en/stable/ | Read 24 December 2026 |
+| qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
+| pasqal-roadmap | Pasqal | - | Our quantum roadmap | Pasqal | Vendor release | Intro | - | - | https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf | Vendor claim; undated, read 24 December 2026 |
+| psiquantum-2024-australia | PsiQuantum | 2024 | PsiQuantum to build world's first utility-scale, fault-tolerant quantum computer in Australia | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia | Vendor claim; 29 April 2024; read 24 December 2026 |
+| psiquantum-2026-ground | PsiQuantum | 2026 | PsiQuantum breaks ground in Australia on site of world's first utility-scale quantum computer | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-breaks-ground-in-australia-on-site-of-worlds-first-utility-scale-quantum-computer | Vendor claim; 18 June 2026; read 24 December 2026 |
+| psiquantum-2026-site | PsiQuantum | 2026 | PsiQuantum unveils new Australian site at Moreton Bay Central | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-unveils-new-australian-site-at-moreton-bay-central | Vendor claim; 21 May 2026; read 24 December 2026 |
+| quantinuum-2024-roadmap | Quantinuum | 2024 | Quantinuum accelerates the path to universal fully fault-tolerant quantum computing | Quantinuum blog | Vendor blog | Intro | - | - | https://www.quantinuum.com/blog/quantinuum-accelerates-the-path-to-universal-fault-tolerant-quantum-computing-supports-microsofts-ai-and-quantum-powered-compute-platform-and-the-path-to-a-quantum-supercomputer | Vendor claim; 10 September 2024; read 24 December 2026 |
+| quantinuum-2026-q3 | Quantinuum | 2026 | Quantinuum reports third quarter 2026 results | Quantinuum | Vendor release | Intro | - | - | https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook | Vendor claim; 5 November 2026; read 24 December 2026 |
+| quera-2024-phases | QuEra | 2024 | The road to large-scale fault-tolerant quantum computers | QuEra blog | Vendor blog | Intro | - | - | https://www.quera.com/blog-posts/the-road-to-large-scale-fault-tolerant-quantum-computers | Vendor claim; 24 April 2024, with a later update note; read 24 December 2026 |
+| quera-roadmap | QuEra | 2026 | The road to commercially valuable fault-tolerant quantum computing | QuEra | Vendor release | Intro | - | - | https://www.quera.com/our-quantum-roadmap | Vendor claim; Last updated November 2026; read 24 December 2026 |
 | ransford-2025-helios | Ransford et al. | 2025 | Helios: A 98-qubit trapped-ion quantum computer | arXiv | Preprint | Research | - | arXiv:2511.05465 | https://arxiv.org/abs/2511.05465v1 | v1, 7 November 2025 |
 | anwar-2004-parahydrogen | Anwar et al. | 2004 | Preparing high purity initial states for nuclear magnetic resonance quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.93.040501 | arXiv:quant-ph/0312014 | - | - |
 | braunstein-1999-separability | Braunstein et al. | 1999 | Separability of very noisy mixed states and implications for NMR quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.1054 | arXiv:quant-ph/9811018 | - | - |
@@ -181,6 +209,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aaronson-2023-certified | Aaronson and Hung | 2023 | Certified Randomness from Quantum Supremacy | Proceedings of the 55th Annual ACM Symposium on Theory of Computing | Paper | Research | 10.1145/3564246.3585145 | arXiv:2303.01625 | - | - |
 | aasi-2013-squeezed | Aasi et al. | 2013 | Enhanced sensitivity of the LIGO gravitational wave detector by using squeezed states of light | Nature Photonics | Paper | Research | 10.1038/nphoton.2013.177 | arXiv:1310.0383 | - | - |
 | abanin-2025-echoes | Google Quantum AI and Collaborators | 2025 | Observation of constructive interference at the edge of quantum ergodicity | Nature | Paper | Research | 10.1038/s41586-025-09526-6 | arXiv:2506.10191 | https://arxiv.org/abs/2506.10191 | arXiv title: "Constructive interference at the edge of quantum ergodic dynamics" |
+| google-2025-echoes-blog | Mi and Kechedzhi | 2025 | A verifiable quantum advantage | Google Research blog | Vendor blog | Research | - | - | https://research.google/blog/a-verifiable-quantum-advantage/ | 22 October 2025; read 24 December 2026 |
 | abbas-2024-optimization | Abbas et al. | 2024 | Challenges and opportunities in quantum optimization | Nature Reviews Physics | Review | Graduate | 10.1038/s42254-024-00770-9 | arXiv:2312.02279 | - | - |
 | abramson-2021-precalc | Abramson | 2021 | Precalculus 2e | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/precalculus-2e | - |
 | acin-2016-certified | Acín and Masanes | 2016 | Certified randomness in quantum physics | Nature | Review | Graduate | 10.1038/nature20119 | arXiv:1708.00265 | - | - |
@@ -430,6 +459,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | glaser-2015-control | Glaser et al. | 2015 | Training Schrödinger’s cat: quantum optimal control | The European Physical Journal D | Review | Graduate | 10.1140/epjd/e2015-60464-1 | arXiv:1508.00442 | - | - |
 | google-2024-threshold | Google Quantum AI and Collaborators et al. | 2024 | Quantum error correction below the surface code threshold | Nature | Paper | Research | 10.1038/s41586-024-08449-y | arXiv:2408.13687 | - | - |
 | google-2024-willow-spec | Google Quantum AI | 2024 | Willow Spec Sheet | Google Quantum AI | Report | University | - | - | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1 | Hardware metrics, December 9, 2024. |
+| google-2024-willow-blog | Neven | 2024 | Meet Willow, our state-of-the-art quantum chip | Google blog | News release | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ | Announcement of 9 December 2024; the maker's own claims. |
 | goold-2016-thermo | Goold et al. | 2016 | The role of quantum information in thermodynamics: a topical review | Journal of Physics A: Mathematical and Theoretical | Review | Graduate | 10.1088/1751-8113/49/14/143001 | arXiv:1505.07835 | - | - |
 | gottesman-1999-gate | Gottesman and Chuang | 1999 | Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations | Nature | Paper | Research | 10.1038/46503 | arXiv:quant-ph/9908010 | - | arXiv title: "Quantum Teleportation is a Universal Computational Primitive" |
 | gottesman-2001-gkp | Gottesman, Kitaev and Preskill | 2001 | Encoding a qubit in an oscillator | Physical Review A | Paper | Research | 10.1103/PhysRevA.64.012310 | arXiv:quant-ph/0008040 | - | - |
@@ -651,6 +681,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | openqasm-3-spec | OpenQASM contributors | 2022 | OpenQASM 3.0 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.0/language/gates.html | - |
 | openqasm-31-spec | OpenQASM contributors | 2024 | OpenQASM 3.1 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.1/language/gates.html | - |
 | pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | https://arxiv.org/abs/2111.03011 | - |
+| huang-2020-sycamore | Huang et al. | 2020 | Classical Simulation of Quantum Supremacy Circuits | arXiv | Preprint | Research | - | arXiv:2005.06787 | https://arxiv.org/abs/2005.06787v1 | - |
+| pan-2021-sycamore | Pan and Zhang | 2021 | Simulating the Sycamore quantum supremacy circuits | arXiv | Preprint | Research | - | arXiv:2103.03074 | https://arxiv.org/abs/2103.03074v1 | - |
+| liu-2021-sunway | Liu et al. | 2021 | Closing the "Quantum Supremacy" Gap: Achieving Real-Time Simulation of a Random Quantum Circuit Using a New Sunway Supercomputer | SC21 | Paper | Research | 10.1145/3458817.3487399 | arXiv:2110.14502 | https://arxiv.org/abs/2110.14502v2 | - |
+| fu-2024-energetic | Fu et al. | 2024 | Achieving Energetic Superiority Through System-Level Quantum Circuit Simulation | arXiv | Preprint | Research | - | arXiv:2407.00769 | https://arxiv.org/abs/2407.00769v1 | - |
 | pant-2019-routing | Pant et al. | 2019 | Routing entanglement in the quantum internet | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0139-x | arXiv:1708.07142 | - | - |
 | pati-2000-deleting | Kumar Pati and Braunstein | 2000 | Impossibility of deleting an unknown quantum state | Nature | Paper | Research | 10.1038/35004532 | arXiv:quant-ph/9911090 | - | - |
 | pednault-2019-sycamore | Pednault et al. | 2019 | Leveraging Secondary Storage to Simulate Deep 54-qubit Sycamore Circuits | arXiv | Paper | Research | - | arXiv:1910.09534 | - | - |
@@ -811,6 +845,17 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | zhao-2020-software | Zhao | 2020 | Quantum Software Engineering: Landscapes and Horizons | arXiv | Review | Research | - | arXiv:2007.07047 | - | - |
 | zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://arxiv.org/abs/2406.18889 | Published online 12 September 2024; 2025 issue. |
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
+| zhu-2021-zuchongzhi | Zhu et al. | 2021 | Quantum Computational Advantage via 60-Qubit 24-Cycle Random Circuit Sampling | arXiv | Preprint | Research | - | arXiv:2109.03494 | https://arxiv.org/abs/2109.03494v2 | - |
+| wu-2021-zuchongzhi | Wu et al. | 2021 | Strong quantum computational advantage using a superconducting quantum processor | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.180501 | arXiv:2106.14734 | https://arxiv.org/abs/2106.14734v1 | - |
+| kalachev-2021-sampling | Kalachev et al. | 2021 | Classical Sampling of Random Quantum Circuits with Bounded Fidelity | arXiv | Preprint | Research | - | arXiv:2112.15083 | https://arxiv.org/abs/2112.15083v1 | - |
+| zhong-2021-jiuzhang2 | Zhong et al. | 2021 | Phase-Programmable Gaussian Boson Sampling Using Stimulated Squeezed Light | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.180502 | arXiv:2106.15534 | https://arxiv.org/abs/2106.15534v2 | - |
+| deng-2023-jiuzhang3 | Deng et al. | 2023 | Gaussian Boson Sampling with Pseudo-Photon-Number Resolving Detectors and Quantum Computational Advantage | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.131.150601 | arXiv:2304.12240 | https://arxiv.org/abs/2304.12240v3 | - |
+| liu-2025-jiuzhang4 | Liu et al. | 2025 | Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling | arXiv | Preprint | Research | - | arXiv:2508.09092 | https://arxiv.org/abs/2508.09092v3 | Nature text (2026) not read |
+| qi-2020-noisy | Qi et al. | 2020 | Regimes of classical simulability for noisy Gaussian boson sampling | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.124.100502 | arXiv:1905.12075 | https://arxiv.org/abs/1905.12075v2 | - |
+| martinez-cifuentes-2023-squashed | Martínez-Cifuentes et al. | 2023 | Classical models may be a better explanation of the Jiuzhang 1.0 Gaussian Boson Sampler than its targeted squeezed light model | Quantum | Paper | Research | 10.22331/q-2023-08-08-1076 | arXiv:2207.10058 | https://arxiv.org/abs/2207.10058v6 | - |
+| liu-2025-low-entanglement | Liu et al. | 2025 | Efficient simulation of low-entanglement bosonic Gaussian states in polynomial time | arXiv | Preprint | Research | - | arXiv:2512.10643 | https://arxiv.org/abs/2512.10643v2 | - |
+| deng-2023-graphs | Deng et al. | 2023 | Solving Graph Problems Using Gaussian Boson Sampling | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.190601 | arXiv:2302.00936 | https://arxiv.org/abs/2302.00936v2 | - |
+| oh-2024-graphs | Oh et al. | 2024 | Quantum-inspired classical algorithm for graph problems by Gaussian boson sampling | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.020341 | arXiv:2302.00536 | https://arxiv.org/abs/2302.00536v2 | - |
 | zhu-2006-transverse | Zhu, Monroe and Duan | 2006 | Trapped ion quantum computation with transverse phonon modes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.97.050505 | arXiv:quant-ph/0601159 | https://arxiv.org/abs/quant-ph/0601159v1 | - |
 | zulehner-2017-dd | Zulehner and Wille | 2017 | Advanced simulation of quantum computations | arXiv | Paper | Research | - | arXiv:1707.00865 | https://arxiv.org/abs/1707.00865v3 | v3 |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
@@ -2558,7 +2603,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | run-on-hardware | qiskit-docs | View backend details | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information |
 | run-on-hardware | ibm-course-utilityscale | Hardware: 3. Qubit properties | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties |
 | mitigation-tools | larose-2022-mitiq | Full paper: Mitiq | https://quantum-journal.org/papers/q-2022-08-11-774/pdf/ |
-| mitigation-tools | qiskit-docs | Overview of noise management techniques | https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques |
+| mitigation-tools | mitiq-docs | User guide | https://mitiq.readthedocs.io/en/stable/guide/guide.html |
+| mitigation-tools | ibm-estimator-noise | Noise management with the Estimator, resilience levels | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management#resilience-level |
 | qec-tools | gidney-2021-stim | Full paper: Stim | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/ |
 | qec-tools | higgott-2022-pymatching | Full paper: PyMatching | https://arxiv.org/abs/2105.13082 |
 | resource-estimators | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
@@ -2584,20 +2630,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | advantage | preskill-2012-crossroads | Full paper: where "supremacy" was coined | https://arxiv.org/abs/1203.5813 |
 | sycamore-2019 | larose-2024-history | Section 2.2, The first demonstration of quantum advantage | https://arxiv.org/abs/2412.14703 |
 | sycamore-2019 | pednault-2019-sycamore | Full paper: IBM 2.5-day estimate | https://arxiv.org/abs/1910.09534 |
-| sycamore-2019 | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
-| ustc-advantage | larose-2024-history | Section 2.3, Two Gaussian boson sampling experiments | https://arxiv.org/abs/2412.14703 |
-| ustc-advantage | zhong-2020-jiuzhang | Full paper: Jiuzhang | https://arxiv.org/abs/2012.01625 |
+| ustc-advantage | larose-2024-history | Sections 2.3 and 2.4, the light and chip experiments | https://arxiv.org/abs/2412.14703 |
+| sycamore-2019 | zhao-2024-leapfrogging | Full paper: a run that reached the chip's score faster | https://arxiv.org/abs/2406.18889 |
 | ustc-advantage | gao-2025-zuchongzhi | Full paper: Zuchongzhi 3.0 | https://arxiv.org/abs/2412.11924 |
+| ustc-advantage | oh-2024-gbs | Full paper: a classical method that uses photon loss | https://arxiv.org/abs/2306.03709 |
 | utility-2023 | ibm-course-utilityscale | Utility I: Introduction to the utility paper | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/utility-i#1-introduction-to-the-utility-paper |
 | utility-2023 | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
 | utility-2023 | larose-2024-history | Section 2.8, A quickly refuted quantum simulation | https://arxiv.org/abs/2412.14703 |
 | willow-2024 | google-2024-threshold | Full paper: QEC below threshold | https://arxiv.org/abs/2408.13687 |
-| willow-2024 | morvan-2024-rcs | Full paper: random circuit sampling phases | https://arxiv.org/abs/2304.11119 |
+| willow-2024 | google-2024-willow-spec | Spec sheet, page 1: the two chips and their numbers | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1 |
+| willow-2024 | google-2024-willow-blog | Whole announcement: both results, in the maker's words | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ |
 | annealing-claims | king-2025-beyond | Full paper: D-Wave beyond-classical claim | https://arxiv.org/abs/2403.00910 |
 | annealing-claims | tindall-2025-dynamics | Full paper: tensor-network reply | https://arxiv.org/abs/2503.05693 |
 | annealing-claims | larose-2024-history | Section 2.9, A quantum simulation experiment by D-Wave | https://arxiv.org/abs/2412.14703 |
 | verifiable-advantage | liu-2025-certified | Full paper: certified randomness on H2 | https://arxiv.org/abs/2503.20498 |
 | verifiable-advantage | abanin-2025-echoes | Full paper: Quantum Echoes (OTOC) | https://arxiv.org/abs/2506.10191 |
+| verifiable-advantage | wuttig-2026-otoc | Full preprint: classical replies to three echo experiments | https://arxiv.org/abs/2612.25068v1 |
 | classical-pushback | larose-2024-history | Section 2, Quantum advantage experiments | https://arxiv.org/abs/2412.14703 |
 | classical-pushback | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
 | classical-pushback | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
@@ -2625,6 +2673,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | responsible-quantum | schmidt-2025-resqt | Full paper: ResQT community perspective | https://arxiv.org/abs/2509.19815 |
 | careers | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | careers | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
+| roadmaps | ibm-2025-ftqc | Full post: IBM's plan to 2029 | https://www.ibm.com/quantum/blog/large-scale-ftqc |
+| roadmaps | google-roadmap | Six milestones | https://quantumai.google/roadmap |
+| roadmaps | darpa-qbi | Stages and current performers | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative |
 | skills | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | skills | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
 

@@ -1661,6 +1661,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "mitigation-tools",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/mitigation-tools.md",
+      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
+      "fingerprint": "5badf496116c938eeaa10a078a3b930c052b5f94f3fade7c235c806f7594b3e5",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "mitigation-zoo",
       "kind": "reviewed",
       "report": "docs/audits/stops/mitigation-zoo.md",
@@ -2537,6 +2545,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "roadmaps",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/roadmaps.md",
+      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
+      "fingerprint": "c93a5e73e258028ddbe188ae1dff6a5045ff1c13920be1cb3399b9a81b114b39",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "roots-of-unity",
       "kind": "historical",
       "report": "docs/audits/batch-01.md",
@@ -2902,6 +2918,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "sycamore-2019",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/sycamore-2019.md",
+      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
+      "fingerprint": "b57de254375e36c27c8135372fb3f2fde5a2b98b98a21348e5a2a504010598b2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "syndrome",
       "kind": "reviewed",
       "report": "docs/audits/stops/syndrome.md",
@@ -3100,6 +3124,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "ustc-advantage",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ustc-advantage.md",
+      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
+      "fingerprint": "11d65f1a31e3c6247948819ae88bfc18531d2286c14b2378fd74c16239d19f99",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "variational",
       "kind": "historical",
       "report": "docs/audits/batch-11.md",
@@ -3119,6 +3151,14 @@
       "report": "docs/audits/batch-01.md",
       "fingerprint": "e936c29ed59bb06aeda814b5ce37cc889d2c07ae6c76061b55ab3e606da97adb",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "verifiable-advantage",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/verifiable-advantage.md",
+      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
+      "fingerprint": "8f4a62a0b9349b5799daa1fa6108be7c0d5adb2d9a6d86eb996381132fa4f7a5",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "verification",
@@ -3149,6 +3189,14 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "8ad8eb93bfbc753fb6157d3470af92694c26cde061e4fa2389e8f12112856074",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "willow-2024",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/willow-2024.md",
+      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
+      "fingerprint": "d99db7c9ca5197a69cb002f9199e0eb2ba67d61738799c184be2003620937153",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "xeb",

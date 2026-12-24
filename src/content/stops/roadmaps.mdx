@@ -1,0 +1,77 @@
+---
+description: "What IBM, Google, Quantinuum, IonQ, QuEra, Pasqal and PsiQuantum say they plan, by when, and who checks the plans."
+answer: "A quantum hardware roadmap is a company's own dated plan, for example a number of logical qubits and an error rate by a given year. It is a claim, not a delivery. Some dated plans have been met and others replaced. In the United States, DARPA's Quantum Benchmarking Initiative is checking the plans of several companies."
+myth:
+  claim: "A roadmap date is a delivery date."
+  truth: "It is the maker's plan on the day of the document, and makers change plans. QuEra planned 100 logical qubits for 2026, and later said that its roadmap had been updated."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/roadmaps.ts';
+
+<Depth level="kid">
+
+A builder shows you a plan for a bridge: what it will look like, and the year it should open. The plan is useful. It is not a bridge.
+
+Companies that build quantum computers publish plans like this, called roadmaps. A roadmap says who is building, when they hope to finish, how many qubits the machine will have, and how rarely those qubits should make mistakes.
+
+Some plans on this page were kept. Others were changed later. So read each plan together with its date.
+
+Where the picture breaks: people have built many bridges. A large quantum computer that corrects its own errors is still being worked out.
+
+</Depth>
+
+<Depth level="student">
+
+A [logical qubit](/learn/logical-qubits/) is one protected qubit made from many physical ones. Roadmaps count both, and they are very different numbers.
+
+When you read a roadmap line, look for four things:
+
+- Who says it, and on what date.
+- When: the target year.
+- How many logical qubits.
+- How often they fail. A figure like $10^{-6}$ means one in a million. Ask: one in a million of what?
+
+**Worked example.** Take an error rate of one in a million per operation, and run a million operations. Suppose each operation is one chance to fail, and failures are independent. Then the chance that nothing fails is $(1 - 10^{-6})^{1{,}000{,}000}$, about 37%. A small error rate is only small compared with the length of the program.
+
+**Limits.** A roadmap is not a measurement. Pasqal calls its chart [management's estimates](https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf#page=1), and IBM says its goals are [subject to change or withdrawal](https://www.ibm.com/roadmaps/quantum/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The lines.** Every line below is the maker's own claim. All were read on 24 December 2026. "Undated" means that no date was found on the document itself.
+
+- **Google, no year in this line.** [Google Quantum AI roadmap](https://quantumai.google/roadmap), undated: milestone 6 is a large error-corrected computer with $10^6$ physical qubits and a logical qubit error rate of $10^{-13}$.
+- **Google, by the end of this decade.** [Google post](https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/), 24 March 2026: commercially relevant quantum computers built on superconducting qubits.
+- **IBM, 2029.** [IBM article](https://www.ibm.com/quantum/blog/large-scale-ftqc), 10 June 2025: Starling, running circuits of 100 million gates on 200 logical qubits.
+- **IonQ, 2027.** [IonQ roadmap](https://ionq.com/roadmap), undated: 800 logical qubits, with a logical error below $10^{-7}$.
+- **IonQ, 2030.** [IonQ post](https://ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality), 13 June 2025: 40,000 to 80,000 logical qubits, with a logical error below $10^{-12}$ for shallow memory schemes.
+- **Pasqal, 2027 (estimate).** [Pasqal roadmap chart](https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf#page=1), undated: 20 logical qubits, logical fidelity 99.9%.
+- **Pasqal, 2029 (estimate).** [Pasqal roadmap chart](https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf#page=1), undated: 200 logical qubits, logical fidelity 99.999%.
+- **PsiQuantum, by the end of 2027.** [PsiQuantum announcement](https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia), 29 April 2024: a site in Brisbane operational. The post gives no year for its first utility-scale system, in the regime of 1 million physical qubits. Later announcements name another site, [Moreton Bay Central](https://www.psiquantum.com/news-import/psiquantum-unveils-new-australian-site-at-moreton-bay-central) (21 May 2026) and say the [cooling plant is due in the second half of 2027](https://www.psiquantum.com/news-import/psiquantum-breaks-ground-in-australia-on-site-of-worlds-first-utility-scale-quantum-computer) (18 June 2026).
+- **Quantinuum, 2027.** [Quantinuum post](https://www.quantinuum.com/blog/quantinuum-accelerates-the-path-to-universal-fault-tolerant-quantum-computing-supports-microsofts-ai-and-quantum-powered-compute-platform-and-the-path-to-a-quantum-supercomputer), 10 September 2024, roadmap chart: Sol, with 192 physical qubits, about 100 logical qubits and a logical error rate of about $10^{-5}$. A [report of 5 November 2026](https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook) says Sol is on track for the second half of 2027.
+- **QuEra, 2028.** [QuEra roadmap](https://www.quera.com/our-quantum-roadmap), November 2026: Libra, with 256 logical qubits and a target logical error rate of $10^{-6}$, described there as about one error per million operations.
+
+**Reading a figure.** A fidelity or an error rate needs more than a number: per what, on which qubits, under which conditions. Of the lines above, only QuEra's says per what. IonQ's $10^{-12}$ comes with a condition, shallow memory schemes. Google's milestone 6 and PsiQuantum's line count physical qubits and give no logical count.
+
+**Plans met.** "Met" means only what the plan named: a chip with that many qubits, introduced that year. It says nothing about how well the chip works.
+
+- IBM [planned](https://www.ibm.com/quantum/blog/ibm-quantum-roadmap) a 1,121-qubit Condor processor for 2023 (15 September 2020), and [introduced it](https://www.ibm.com/quantum/blog/quantum-roadmap-2033) on 4 December 2023.
+- Quantinuum's [2024 chart](https://www.quantinuum.com/blog/quantinuum-accelerates-the-path-to-universal-fault-tolerant-quantum-computing-supports-microsofts-ai-and-quantum-powered-compute-platform-and-the-path-to-a-quantum-supercomputer) put Helios, with 96 physical qubits, in 2025. A [paper of 7 November 2025](https://arxiv.org/abs/2511.05465v1) describes Helios with 98 qubits.
+
+**Plans replaced.** The earlier and the later statement of the same maker.
+
+- IBM, [10 May 2022](https://www.ibm.com/quantum/blog/ibm-quantum-roadmap-2025): in 2025, a 1,386-qubit Kookaburra chip, with three of them joined into 4,158 qubits. IBM, [10 June 2025](https://www.ibm.com/quantum/blog/large-scale-ftqc): Kookaburra is scheduled for 2026, as a processor module that stores information and processes it. The 2022 post now carries IBM's own note that the roadmap has since been updated.
+- QuEra, [24 April 2024](https://www.quera.com/blog-posts/the-road-to-large-scale-fault-tolerant-quantum-computers): 100 logical qubits in 2026. The same post now says that this roadmap has been updated, and that the plan is Libra in 2028.
+
+**Who checks.** DARPA's [Quantum Benchmarking Initiative](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative) asks whether an industrially useful quantum computer can be built by 2033. Stage A is a concept, stage B a research and development plan, and stage C checks whether the design can be built and work as intended. DARPA says the initiative is not a competition. Its list, current to 8 October 2026, shows only companies with active work: Google in stage A, Quantinuum and QuEra in stage B, and IBM, IonQ and PsiQuantum in stage C. Entering stage C is not proof: DARPA [calls it the start](https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage) of moving "from plans to proof" (7 October 2026).
+
+</Depth>
+
+<Lab title="What does the line say?" intro="Pick a target year and what one line must give. Every line is a maker's own claim." model="Classical demo" notShown="No forecast and no check of any claim. Not every target of any maker. “End of this decade” is filed under 2030.">
+  <Guess {...guess} />
+  <CalcLab id="roadmaps" lab={mathLab} />
+</Lab>

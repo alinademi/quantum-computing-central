@@ -1,0 +1,74 @@
+---
+description: "Google's 2019 sampling experiment on 53 qubits and the classical replies: what was run, what was only estimated, and which samples count."
+answer: "In 2019 Google's Sycamore chip used 53 qubits to draw a million samples from a random circuit in about 200 seconds, and Google estimated 10,000 years for a classical supercomputer. IBM soon estimated 2.5 days, without running it. By 2024, runs on clusters of graphics processors had reached the chip's score for the same number of samples in less time than the chip took."
+myth:
+  claim: "IBM simulated Google's circuit in 2.5 days."
+  truth: "IBM estimated that the Summit supercomputer could do it in about 2.5 days, using its disks. The authors wrote that they did not carry out the computation."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/sycamore-2019.ts';
+
+<Depth level="kid">
+
+In 2019 Google built a chip called Sycamore and used 53 of its **qubits**, the quantum version of bits. The chip followed a random recipe and wrote down a string of 0s and 1s, a million times. That took about 200 seconds. Google estimated that a top supercomputer would need 10,000 years with the method Google tried.
+
+Then people looked for better ways. IBM estimated that a big computer with lots of disk space could do it in 2.5 days. IBM did not try it. By 2024, researchers had used many graphics chips together to make just as many strings, doing at least as well on Google's test, in less time than the chip took.
+
+Think of a race where one runner never starts. "10,000 years" was a guess about how long that runner would need, and then shorter routes were found. The picture breaks here: nobody ran the long route, so it was never a measured time.
+
+</Depth>
+
+<Depth level="student">
+
+**The experiment.** Sycamore used 53 qubits. It drew a million bit strings from [random circuits](/learn/rcs/) in about 200 seconds. Each circuit was 20 layers deep. Google's test, the [cross-entropy score](/learn/xeb/), rewards strings that the ideal circuit makes likely. The chip scored about 0.2%.
+
+**The claim and the first reply.** Google estimated 10,000 years for a classical supercomputer. IBM estimated 2.5 days on the Summit supercomputer. Neither was run. 10,000 years is about 1.6 billion times 200 seconds; 2.5 days is 1,080 times.
+
+**Better methods.** [Tensor networks](/learn/classical-simulation/) cut the work. One kind of shortcut makes many strings that share some bits. Those are **correlated**, and they are not what the chip did. In November 2021, Pan, Chen and Zhang made about a million **independent** strings in 15 hours. That is the first such run in our list that reached the chip's quality.
+
+**Faster than the chip.** In 2024, Zhao and coauthors made 3 million strings in 86.4 seconds. The chip took 600 seconds for 3 million. So by 2024, runs on clusters of graphics processors had reached the chip's score for the same number of samples in less time than the chip took.
+
+**The catch in "the same score".** Zhao's run raised its score by keeping the strings it computed as likely. Its computed **state fidelity**, a measure of how close the computed quantum state is to the ideal one, was only 0.018%.
+
+**Limit.** Each figure belongs to one method, machine and date. It says nothing about later chips with larger circuits.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The experiment.** 53 qubits, 20 cycles, a million strings in [about 200 seconds](https://storage.googleapis.com/gweb-research2023-media/pubtools/5302.pdf#page=1). For the largest circuits the score [could not be computed](https://storage.googleapis.com/gweb-research2023-media/pubtools/5302.pdf#page=4). The team used two kinds of cut-down circuits that are easier to simulate, and reported $(2.24\pm0.21)\times10^{-3}$ on ten circuits with 30 million strings. The full-circuit data was archived, not checked.
+
+**The chain of replies**, in date order.
+
+1. Google, October 2019: [10,000 years, estimated](https://arxiv.org/pdf/1910.11333v2#page=57) by extrapolating one Schrödinger-Feynman method to a million processor cores.
+2. IBM, October 2019: [about 2.5 days, estimated](https://arxiv.org/pdf/1910.09534v2#page=1) for the full state on Summit's memory and disks. Not run.
+3. Huang and coauthors, May 2020: [under 20 days, estimated](https://arxiv.org/pdf/2005.06787v1#page=2).
+4. Pan and Zhang, March 2021: [5 days on 60 graphics processors (GPUs)](https://arxiv.org/pdf/2103.03074v1#page=1), run. A million correlated strings.
+5. [Zhu and coauthors](/learn/ustc-advantage/), September 2021: [15.9 days on Summit, estimated](https://arxiv.org/pdf/2109.03494v2#page=5) for 3 million samples.
+6. Liu and coauthors, October 2021: 304 seconds on a Sunway supercomputer, run. The authors [say the result is correlated](https://arxiv.org/pdf/2110.14502v2#page=19), and so do [Zhao and coauthors](https://arxiv.org/pdf/2406.18889v1#page=1).
+7. Pan, Chen and Zhang, November 2021: [15 hours on 512 GPUs](https://arxiv.org/pdf/2111.03011v2#page=1), run. $2^{20}$ independent samples, estimated fidelity 0.37%.
+8. Zhao and coauthors, June 2024: [86.4 seconds on 1,432 GPUs](https://arxiv.org/pdf/2406.18889v1#page=5), run. 3 million independent samples at score 0.2%, computed state fidelity 0.018%.
+9. Fu and coauthors, June 2024: [14.22 seconds on 2,304 GPUs](https://arxiv.org/pdf/2407.00769v1#page=10), run, without picking strings. 3 million samples, score 0.212%.
+10. Gao and coauthors, published 2025: [1.6 seconds on Frontier, estimated](https://physics.aps.org/featured-article-pdf/10.1103/PhysRevLett.134.090601#page=2) for a million noisy samples.
+
+IBM estimated 2.5 days. By 2024, GPU runs had reached the chip's score for the same number of samples in less time than the chip took.
+
+**What counts as doing the task.** The samples must be independent and at least as good as the chip's. A correlated batch can score far higher (0.739 in item 4) and still not be what the chip produced.
+
+**Why so many samples.** For independent samples from a circuit with Porter-Thomas output chances and a small fidelity $F$, one score has variance $1+2F-F^2$, close to 1. So $N$ samples give a standard error near $1/\sqrt N$: [about $1.8\times10^{-4}$ for 30 million](https://arxiv.org/pdf/1910.11333v2#page=39).
+
+**Why score and fidelity can differ.** Suppose the ideal and the computed amplitudes are jointly Gaussian with squared correlation $F$, so both give Porter-Thomas chances. Draw candidate strings uniformly and keep the share $a$ with the largest computed chances. The kept strings score $F\ln(1/a)$ on average, while plain sampling from the computed state scores $F$. The kept strings are not distributed like the circuit's output.
+
+**Use.** Google's paper names one possible use, [certified random numbers](https://storage.googleapis.com/gweb-research2023-media/pubtools/5302.pdf#page=1), and cites work that was not yet published then.
+
+**Limits.** This list is what we found as of 24 December 2026. It is not complete, and no figure here was rerun for this lesson. Large [simulators](/learn/simulators/) and better algorithms keep changing these times. Google's later chip, [Willow](/learn/willow-2024/) (2024), ran larger circuits; these replies are about the 2019 circuits only.
+
+</Depth>
+
+<Lab title="Which replies were run?" intro="Pick one of ten reports on how long a classical computer needs for the 2019 task. See who said it, whether it was run, what came out, and the time next to the chip." model={["Real data", "Resource model"]} notShown="No report is rerun here. Energy and money costs are left out. The reports use different methods and machines, and the list is not complete." source="https://storage.googleapis.com/gweb-research2023-media/pubtools/5302.pdf">
+  <Guess {...guess} />
+  <CalcLab id="sycamore-2019" lab={mathLab} />
+</Lab>

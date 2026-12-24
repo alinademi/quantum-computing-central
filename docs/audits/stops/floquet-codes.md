@@ -1,6 +1,6 @@
 # floquet-codes: lesson build (#225)
 
-[Issue #225](https://github.com/alinademi/quantum-algos/issues/225). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a7480d48bc55618aa666bee56598bc5dea73756a. Line numbers refer to `src/content/stops/floquet-codes.mdx` at that commit. Sim `src/lib/sims/floquet-codes.ts`, tests `floquet-codes.test.ts`.
+[Issue #225](https://github.com/alinademi/quantum-algos/issues/225). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1bd95bf167fbcbf7d011059020742e89ba4e8788. Line numbers refer to `src/content/stops/floquet-codes.mdx` at that commit. Sim `src/lib/sims/floquet-codes.ts`, tests `floquet-codes.test.ts`.
 
 **Scope:** codes whose checks change each round (honeycomb code), built only from two-qubit measurements. **Needs:** stabilizers, repeated-rounds (both built). Fixed-check codes, rounds and detectors, the toric code and decoding belong to their own lessons.
 
@@ -19,8 +19,8 @@
 | fc-09 | Order matters; inner logical fixed, outer updated each step, period six (57) | Theorem, reported | SOURCE-VERIFIED | Hastings and Haah pp. 5-7 | not proved here |
 | fc-10 | A threshold exists, also with faulty checks (59) | Theorem, reported | SOURCE-VERIFIED | Hastings and Haah pp. 12-13 | stated as their argument |
 | fc-11 | Thresholds: SD6 0.2-0.3% against surface 0.5-0.7%; EM3 1.5-2.0% (59-62) | Simulation, reported | SOURCE-VERIFIED | Gidney and others pp. 1, 3, 6 | simulated, correlated matching, December 2021; surface compared only in SD6 |
-| fc-12 | No honeycomb logical memory found; plaquettes run on IBM chips; compass code 4.4%/2.9% and 4.11%/2.56% per round (64) | Experiment; search result | SOURCE-VERIFIED; first part UNRESOLVED as a fact about the world | Wootton pp. 1-2; McLauchlan and others pp. 2, 5, 18 | both preprints; different code; which runs were left out is stated |
-| fc-13 | Lab rows, Guess, badge, not-shown list (68-71) | Model output | PROVEN (numerical) | proofs 2-4; tests | none |
+| fc-12 | No honeycomb logical memory found; plaquettes run on IBM chips; other Floquet codes have run: Floquet-Bacon-Shor with error detection, and a compass code 4.4%/2.9% and 4.11%/2.56% per round (64-68) | Experiment; search result | SOURCE-VERIFIED; first part UNRESOLVED as a fact about the world | Wootton pp. 1-2; Sun and others pp. 1-2; McLauchlan and others pp. 2, 3, 5, 18 | Wootton and McLauchlan are preprints; neither run is a honeycomb code; which runs were left out is stated |
+| fc-13 | Lab rows, Guess, badge, not-shown list (72-75) | Model output | PROVEN (numerical) | proofs 2-4; tests | none |
 
 ## Proofs
 
@@ -35,12 +35,11 @@
 ## Not used
 
 - Planar versions (Haah and Hastings, arXiv:2110.09545) and Majorana performance (Paetznick and others, arXiv:2202.11829).
-- The Floquet-Bacon-Shor experiment (arXiv:2503.03867): another code; the lesson makes no claim that would need it.
 - The curriculum's journal text of Hastings and Haah (Quantum 5, 564): arXiv v2 was read.
 
 ## Experiments
 
-Web searches on 2026-12-24 (honeycomb Floquet code logical memory on hardware) found none. Theory, simulation and circuit design only.
+Web searches on 2026-12-24 (honeycomb Floquet code logical memory on hardware) found no experiment with the honeycomb code's logical qubits: for that code, theory, simulation, circuit design and Wootton's check measurements only. Other Floquet codes have run (fc-12).
 
 ## What goes out of date
 
@@ -59,6 +58,7 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 | hastings-2021-floquet | https://arxiv.org/pdf/2107.02194v2 | 750564 | `a8f76fa6c335330eb754b6ff969152c58ddd4a8837b99ecd0d9b1ec3d524f763` | title and authors on p. 1 | PDF pp. 1-7, 12, 13 |
 | gidney-2021-honeycomb | https://arxiv.org/pdf/2108.10457v2 | 5009051 | `057ea087e8fadfa3c4be3b62f1602e03282a04c0372654d30ddb8559e91de751` | title and authors on p. 1 | PDF pp. 1-3, 6 |
 | wootton-2022-floquet | https://arxiv.org/pdf/2210.13154v1 | 673991 | `f2394f87cc5989459ce9506d6c0e3c9820f3498b02298778928dcb7c54aa0a93` | title and authors on p. 1 | PDF pp. 1, 2 |
+| sun-2025-floquet-bacon-shor | https://arxiv.org/pdf/2503.03867v4 | 4299534 | `752b9e255e776deeaec0aafebc57de95ad238fcd297635f62eb553f62fa6c745` | title and authors on p. 1 | PDF pp. 1-4 |
 | mclauchlan-2026-compass | https://arxiv.org/pdf/2610.11658v1 | 1955683 | `b0f6c474043714156120b7de91381bc7364fa3ffc5fb9d4704f745b05f8fa9ef` | title and authors on p. 1 | PDF pp. 1-3, 5, 18 |
 
 Bodies fetched at unversioned addresses: the version is the stamp printed on p. 1. Gidney and others' journal version (Quantum 5, 605) was identified through api.crossref.org.

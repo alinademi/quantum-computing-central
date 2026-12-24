@@ -1,0 +1,65 @@
+---
+description: "How a quantum state that is easy to disturb becomes a sensitive probe, the three kinds of quantum sensor, and what limits them."
+answer: "Quantum sensing measures something with a quantum object, with a superposition, or with entangled probes. A quantum state is easy to disturb, so it can be a sensitive probe. How sensitive is limited by the chance in each readout, by noise and by time."
+myth:
+  claim: "Quantum sensors work because they are shielded from everything."
+  truth: "A sensor has to feel what it measures. It is shielded as well as possible from noise you do not want, never from the signal. The weakness that disturbs a quantum state is what makes it a probe."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-sensing.ts';
+
+<Depth level="kid">
+
+A weather vane turns in a very faint breeze because it is easy to move. Quantum states are like that: very easy to disturb. A quantum sensor turns this weakness into a tool. Let the thing you want to measure push a quantum state, then look at what changed.
+
+People use the name "quantum sensor" in three ways: a tiny quantum thing that measures, such as a single atom; a thing that measures with a mix of two states that add up like waves; and several of them linked together to measure better.
+
+A sensitive thing also feels what you do not want: shaking, heat, stray magnets. So the probe is protected from those as well as possible, and what still gets through limits it.
+
+Where the picture breaks: you can see a vane's angle at a glance. One look at a quantum probe gives only a yes or a no. You have to ask many times and count.
+
+</Depth>
+
+<Depth level="student">
+
+**Three kinds.** A review by [Degen, Reinhard and Cappellaro](https://arxiv.org/pdf/1611.02427v2#page=3) says "quantum sensing" is typically used for one of these:
+
+- **I.** A quantum object with separate energy levels measures something: an electron spin, an atom, an ion.
+- **II.** A [superposition](/learn/superposition/), which behaves like a wave, measures something.
+- **III.** [Entanglement](/learn/entanglement/) makes a measurement better than is possible without it.
+
+The first two are broad and even take in some things that are not strictly quantum. The third is the strict one.
+
+**One probe, step by step.** Start the probe at 0. Make a half-and-half state. Wait. During the wait the signal turns the state's [phase](/learn/phase/), an angle that grows with time. A last pulse turns that angle into the chance of reading 1.
+
+Worked example. You guess the signal's frequency and set the last pulse so that a right guess gives 50%. The real frequency is 100 Hz higher. With no noise, the chance after 100 µs is 53.1%, and after 1,000 µs it is 79.4%: a longer wait gives a bigger change. To see a change you count. At a chance of 50%, the usual error of the share of 1s is 0.05 after 100 tries and 0.005 after 10,000.
+
+**Limit.** Noise scrambles the phase. The swing of the chance fades as $e^{-t/T_2}$, where t is the wait and T2 is how long the probe keeps its phase. A very long wait then sees almost nothing, so there is a best wait.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definitions** ([Degen and others, Section II](https://arxiv.org/pdf/1611.02427v2#page=3)): sensing with a quantum object (type I), with quantum coherence (type II), or with entanglement "to improve the sensitivity or precision of a measurement, beyond what is possible classically" (type III). A quantum sensor has discrete energy levels, can be initialized and read out, can usually be driven coherently, and couples to the quantity measured.
+
+**One Ramsey probe.** With detuning $\delta f$ from the known frequency and the last pulse at the steepest point,
+
+$$P(1)=\tfrac12\big(1+e^{-t/T_2}\sin 2\pi\,\delta f\,t\big).$$
+
+The readout is 0 or 1, so the share of 1s has standard error $\sqrt{p(1-p)/N}$, which is [projection noise](https://arxiv.org/pdf/1611.02427v2#page=15). With $N=T/t$ tries in a total time T, at the steepest point,
+
+$$\sigma_f=\frac{e^{t/T_2}}{2\pi\sqrt{tT}} .$$
+
+It is smallest at $t=T_2/2$, where $\sigma_f=\sqrt{2e/(T_2T)}/2\pi$ ([Degen and others, Eq. 43](https://arxiv.org/pdf/1611.02427v2#page=17)). With no noise it falls as t grows, so the best is one try that lasts all of T. Two conditions hide here. You must already know the frequency well inside $\pm 1/(4t)$, or you are not at the steepest point. And preparation and readout take time, which is left out.
+
+**Many probes.** M separate probes improve the error by $\sqrt M$, the [standard quantum limit](https://arxiv.org/pdf/1611.02427v2#page=32). Entangled probes can reach $1/M$ without noise. When each probe loses its phase on its own, maximally entangled probes only tie with separate ones, while certain partly entangled states do better than both ([Huelga and others, 1997](https://arxiv.org/abs/quant-ph/9707014v1)).
+
+</Depth>
+
+<Lab title="How long should the probe wait?" intro="One probe. Choose the wait, the noise and the total time. See how far a small signal moves the chance, how large the error of the frequency is and which wait is best." model={["Ideal probabilities", "Math calculation"]} notShown="Time to prepare and read the probe, readout errors, noise that is not a steady exponential loss of phase, many probes and entanglement.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-sensing" lab={mathLab} />
+</Lab>

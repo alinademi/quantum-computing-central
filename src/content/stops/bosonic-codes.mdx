@@ -1,0 +1,61 @@
+---
+description: "Store a qubit in one oscillator: cat, binomial and GKP codes, how a parity check spots a lost photon, and what break-even reports mean."
+answer: "A bosonic code stores one qubit in the many levels of one oscillator, such as microwaves in a cavity. Checks that do not read the qubit reveal some errors, such as one lost photon or a small shift, so they can be undone."
+myth:
+  claim: "Beating break-even means the error problem is solved."
+  truth: "No. It means the stored qubit lasted longer than the best uncorrected one in the same device. It still decays, and working gates on it are another task."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/bosonic-codes.ts';
+
+<Depth level="kid">
+
+A tall ladder has many rungs. Most qubits use only two. A bosonic code uses several rungs of one ladder to hide a single qubit.
+
+The rungs count tiny packets of light, called photons, in a box for microwaves. Suppose your two messages are built only from even rungs. If one photon leaks out, you are suddenly on an odd rung. A check can ask "odd or even?" without learning which message it was, and then put the photon back.
+
+Where the picture breaks: a qubit can be in both messages at once, and the check must not disturb that. And if two photons leak, the rung is even again. The check sees nothing, and the message is now wrong.
+
+</Depth>
+
+<Depth level="student">
+
+**One oscillator, many levels.** A microwave cavity can hold 0, 1, 2, 3 and more photons. A [stabilizer code](/learn/stabilizers/) on many qubits uses extra qubits for room. A bosonic code uses the extra levels of one [oscillator](/learn/cv-model/).
+
+**The smallest binomial code.** Logical 0 is "0 photons and 4 photons at once", (|0⟩ + |4⟩)/√2. Logical 1 is 2 photons, |2⟩. Both hold 2 photons on average, and both are even.
+
+**One photon lost.** Logical 0 becomes 3 photons and logical 1 becomes 1 photon. Both are odd, so the parity check sees the loss. The weights of 0 and 1 are unchanged, so moving 3 back to logical 0 and 1 back to logical 1 restores any mix.
+
+**Two photons lost.** The count is even again and the check reports nothing. Logical 0 has turned into 2 photons, which is logical 1. Logical 1 has turned into 0 photons, which is half logical 0 and half outside the code.
+
+**Cat codes.** A cat code builds 0 and 1 from steady waves instead. In the version used in one [2016 experiment](https://arxiv.org/pdf/1602.04768v1#page=2), both are even, so a lost photon shows up as odd parity. In the [two-wave cat qubit](/learn/cat-qubits/), one of the two mixes is odd already, and there a lost photon is a phase flip that parity cannot show.
+
+**Break-even** means the corrected qubit lasts as long as the best qubit in the same device with no code. Reports, in preprint versions; the journal versions may differ:
+
+- Ofek and others, 15 February 2016, cat code: [320 µs, 10% longer](https://arxiv.org/pdf/1602.04768v1#page=1) than a qubit kept in 0 or 1 photons in the same cavity.
+- Hu and others, 23 May 2018, binomial code: 2.8 times longer than the same code without correction, but [did not reach break-even](https://arxiv.org/pdf/1805.09072v1#page=3): less than 8% short of the 0 or 1 photon qubit.
+- Sivak and others, 16 November 2022, GKP code: a gain of [2.27 ± 0.07](https://arxiv.org/pdf/2211.09116v1#page=40) over the best physical qubit, there the 0 or 1 photon qubit.
+- Ni and others, version of 5 April 2023, binomial code: [16% longer](https://arxiv.org/pdf/2211.09319v2#page=2) than the 0 or 1 photon qubit.
+- Brock and others, version of 8 October 2024, GKP with three and four levels: gains of [1.82 ± 0.03 and 1.87 ± 0.03](https://arxiv.org/pdf/2409.15065v2#page=1) over the best uncoded three- and four-level states in the same cavity.
+
+**Limit.** These are stored qubits. A memory that lasts longer is not yet a computer.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Binomial code and loss.** With a the lowering operator, a|0_L⟩ = √2 |3⟩ and a|1_L⟩ = √2 |1⟩. The norms are equal and the images orthogonal, so one loss is correctable exactly. After two losses, c₀|0_L⟩ + c₁|1_L⟩ is proportional to √3 c₀|2⟩ + c₁|0⟩. [Michael and others](https://arxiv.org/pdf/1602.00008v3#page=1) build binomial codes that correct more losses at the price of more photons.
+
+**Losing no photon also changes the state.** In the time t with no loss, at loss rate κ, the amplitude of |n⟩ is multiplied by e^(−κtn/2). Logical 0 becomes (|0⟩ + e^(−2κt)|4⟩)/√2 and logical 1 becomes e^(−κt)|2⟩. Their lengths agree only to first order in κt. So with real, continuous loss the correction is approximate. The lab counts only whole lost photons.
+
+**GKP code.** The [Gottesman, Kitaev and Preskill](https://arxiv.org/pdf/quant-ph/0008040v3#page=5) code puts the qubit on a grid in position x and momentum p, with [x, p] = i. In the square code, logical 0 and 1 differ by a shift of √π. The ideal code corrects shifts of x and of p that are each smaller than √π/2. A shift of x by u is measured only up to whole multiples of √π, and the fix picks the nearest one: right below √π/2, a logical flip between √π/2 and √π, and a tie at exactly √π/2. Ideal grid states need unlimited energy; real ones are approximations.
+
+</Depth>
+
+<Lab title="Lose a photon, shift a grid" intro="Lose 0, 1 or 2 photons from a binomial qubit and compare it with a plain 0 or 1 photon qubit. Then shift a GKP grid and see what the fix does." model="Math calculation" notShown="Loss over time and the change while no photon is lost, noisy checks and corrections, real GKP states of finite energy, shifts in two directions at once, and any device.">
+  <Guess {...guess} />
+  <CalcLab id="bosonic-codes" lab={mathLab} />
+</Lab>

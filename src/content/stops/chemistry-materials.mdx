@@ -1,0 +1,61 @@
+---
+description: "Why chemistry is named as a use for quantum computers: what accuracy is for, what classical methods reach, and what the estimates assume."
+answer: "Chemistry and materials are often named as the most promising use, because electrons follow quantum rules. The large estimates assume error-corrected machines. No general exponential advantage has been shown, and classical methods keep improving."
+myth:
+  claim: "It is proven that quantum computers are exponentially faster at chemistry."
+  truth: "Not for chemistry in general. A 2023 study looked for evidence of an exponential gain in finding the lowest energy of molecules and did not find it across chemistry. Quantum computers may still prove useful there."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/chemistry-materials.ts';
+
+<Depth level="kid">
+
+What a molecule does depends on its electrons, and electrons follow quantum rules. Chemists want to know which shape costs the least energy, and how high the hill is between one shape and another.
+
+Ordinary computers use clever shortcuts and do well for many molecules. Some molecules, with many electrons that depend strongly on each other, are much harder. A quantum computer runs on the same kind of rules, so people hope it can help there.
+
+Where the picture breaks: a quantum computer does not turn into the molecule. An algorithm must first build a good starting guess and then read a number out, and both cost time.
+
+</Depth>
+
+<Depth level="student">
+
+**What accuracy is for.** How fast a reaction goes depends on energy differences, and it [depends on them exponentially](https://arxiv.org/pdf/1605.03590v2#page=2). A small energy error can become a large rate error. So chemists often aim for about 1 kcal/mol, called chemical accuracy. That is about 1.6 millihartree, a unit used inside the computation.
+
+**Worked example.** Suppose the height of an energy hill is wrong by 1 kcal/mol, at room temperature (298 K), and nothing else changes. By the Arrhenius rule, the predicted rate is then wrong by a factor of $e^{\Delta E/RT}$, about 5.4.
+
+**Batteries.** A voltage is an energy per moved charge. An energy error of 1 kcal/mol for each electron moved is a voltage error of about 0.043 V.
+
+**The rival.** Approximate classical methods [work well for a wide range of problems](https://arxiv.org/pdf/2310.03011v2#page=48). A quantum method must beat them, not just beat exact calculation, which [runs out of reach quickly](https://arxiv.org/pdf/1605.03590v2#page=3).
+
+**Limit.** The example changes one energy and holds all else fixed. A real prediction has more sources of error.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Where it is proposed.** Electronic structure is used to study [catalysts and battery materials](https://arxiv.org/pdf/2310.03011v2#page=36), and simulating it has been [repeatedly named as one of the most promising uses](https://arxiv.org/pdf/2310.03011v2#page=48) of quantum computing. The usual plan is [phase estimation](/learn/phase-estimation/) on an error-corrected machine, from a good [starting state](/learn/ground-state-prep/). Near-term methods such as [VQE](/learn/vqe/) have been run on small molecules, but a survey says [current noise is too high to beat classical methods](https://arxiv.org/pdf/2310.03011v2#page=47).
+
+**Exponential gain: not shown in general.** Lee and others (2023) collected the evidence for ground-state energies and concluded that [an exponential advantage across chemistry has yet to be found](https://arxiv.org/pdf/2208.02199v3#page=2).
+
+**One model, two kinds of numbers.** FeMoco is the metal cluster that helps some bacteria turn nitrogen from the air into ammonia. A standard model of it (113 electrons in 76 orbitals) is used in many quantum estimates.
+
+- Classical, carried out: Zhai and others (2026) used about 2.8 million CPU core hours for one method and about 40,000 for another, then extrapolated. They [estimate the lowest energy to about ±1.3 kcal/mol](https://arxiv.org/pdf/2601.04621v2#page=11). The extrapolations have no formal theory, and the result is for the model, not the whole protein.
+- Classical, projected: a calculation to the same accuracy without extrapolating would take [about 23 hours on the Frontier supercomputer at ideal speed](https://arxiv.org/pdf/2601.04621v2#page=12). It was not run.
+- Quantum, projected: Low and others (2025) estimate [1,459 logical qubits, about $10^9$ Toffoli gates](https://arxiv.org/pdf/2502.15882v1#page=3), or [4.5 million physical qubits for 8.6 hours](https://arxiv.org/pdf/2502.15882v1#page=14) at a physical error rate of 0.1%. This assumes the starting state is always right. [Preparing that state costs about as much again](https://arxiv.org/pdf/2502.15882v1#page=15). No machine has run it.
+
+These numbers do not settle whether quantum computers will help with other molecules or other quantities. The history of FeMoco estimates is in [resource estimates for chemistry](/learn/femoco/).
+
+**Batteries.** For one cathode material, a 2022 study estimated [2,375 to 6,652 logical qubits](https://arxiv.org/pdf/2204.11890v2#page=21). At an optimistic 100 MHz clock, [one run takes from under a day to about a year](https://arxiv.org/pdf/2204.11890v2#page=22), depending on the basis size, and a few weeks for the size the authors call appropriate.
+
+**Magnets and materials models.** A 2024 study found that for two-dimensional [spin and Hubbard models](/learn/condensed-matter/) on a 10 × 10 lattice, an error-corrected computer could [overtake strong classical methods within hours](https://arxiv.org/pdf/2210.14109v3#page=1), using a few hundred thousand physical qubits. These are simplified models, and the figure is an estimate.
+
+</Depth>
+
+<Lab title="What an energy error does" intro="Choose an error in an energy and a temperature. See what it does to a predicted rate and to a voltage." model="Math calculation" notShown="No molecule is computed. One energy is wrong and everything else is held fixed.">
+<Guess {...guess} />
+<CalcLab id="chemistry-materials" lab={mathLab} />
+</Lab>

@@ -1,0 +1,72 @@
+---
+description: "Why simple mirrors and splitters can name only half of the four entangled states of two photons, and what it takes to do better."
+answer: "A Bell measurement asks which of four entangled states two photons are in. With linear parts set in advance, no helper photons and ideal detectors, at best half of all tries can get a certain answer, when the four are equally likely. A few splitters and four detectors reach that half."
+myth:
+  claim: "Quantum physics limits Bell measurements to one half."
+  truth: "The half is a limit of one toolbox: linear optical parts set in advance, no helper photons and ideal detectors. Helper photons raise it, and a measurement built from ideal two-qubit gates tells all four apart."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/bell-measurement.ts';
+
+<Depth level="kid">
+
+Two tiny flashes of light are linked in one of four secret ways. You want to know which.
+
+So you let them meet at a half-mirror, which lets half the light through, and you watch which detectors click. One kind of link makes clicks that no other kind can make. With a smarter set of detectors, a second kind gets its own clicks too. The last two always look alike. All you can say then is "one of these two".
+
+So half of the time you know, and half of the time you must say you are not sure.
+
+Where the picture breaks: the flashes are not little balls that carry a label. Which detector clicks is pure chance each time. Only the pattern tells you anything.
+
+</Depth>
+
+<Depth level="student">
+
+**The job.** The [four Bell states](/learn/bell-states/) are four ways two qubits can be entangled. A Bell measurement says which one you have. Here each qubit is the [polarization of a photon](/learn/flying-qubits/), H or V, and the two photons enter a half-and-half [beam splitter](/learn/hom/), one from each side.
+
+**Worked example.** Behind each output, a polarizing splitter sends H and V to separate detectors. That makes four detectors.
+
+- Ψ+: two different detectors on the same side click.
+- Ψ−: two detectors on different sides click, one H and one V.
+- Φ+ and Φ−: both photons land in one detector. Each of the four detectors is equally likely, for both states.
+
+If the four states come equally often, you name Ψ+ and Ψ− every time and the two Φ states never. That is (1 + 1 + 0 + 0) / 4 = 1/2.
+
+**Limit.** That half assumes perfect detectors. If each photon is caught 9 times in 10, both are caught 0.81 of the time, so the chance of a certain answer per try is 0.81 × 1/2, about 0.4. A detector that cannot count also confuses two photons with one.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Splitter.** Use the convention a† → (c† + d†)/√2 and b† → (c† − d†)/√2 for each polarization, with a and b the inputs and c and d the outputs. Then
+
+$$
+\Psi^- \to \frac{c_V^\dagger d_H^\dagger - c_H^\dagger d_V^\dagger}{\sqrt2}\,|0\rangle
+$$
+
+$$
+\Psi^+ \to \frac{c_H^\dagger c_V^\dagger - d_H^\dagger d_V^\dagger}{\sqrt2}\,|0\rangle
+$$
+
+For the other two, the output is a sum of two photons in one mode: $\Phi^\pm = (|2_{cH}\rangle - |2_{dH}\rangle \pm |2_{cV}\rangle \mp |2_{dV}\rangle)/2$. Both give each of the four patterns with chance 1/4. Ψ− is the only one of the four that is antisymmetric in polarization, and so the only one that sends one photon to each side. With two detectors and no polarizing splitters, it alone can be named.
+
+**The limit, cited, not proved here.** Calsamiglia and Lütkenhaus show that the chance of a certain answer is [at most 1/2](https://arxiv.org/pdf/quant-ph/0007058v1#page=2) under all of these: linear optical elements; a fixed setup, with nothing changed after a first click; any extra modes empty, so no helper photons; ideal detectors that count photons; the four states equally likely; and no wrong answers allowed. Even with helper bosons and switching on earlier clicks, linear optics [cannot give a measurement that never fails](https://arxiv.org/pdf/quant-ph/9809063v2#page=1).
+
+**Beyond the toolbox.** Helper photons break the empty-mode assumption. In theory, four single helper photons reach [3/4 with a fixed setup](https://arxiv.org/pdf/1403.4841v1#page=2), and larger helper states come [closer to 1](https://arxiv.org/pdf/1403.4841v1#page=4).
+
+**Reported.** Both figures count only runs where all photons were caught, after corrections, so they are not the chance per try.
+
+- Two single helper photons: [57.9 ± 1.4%](https://arxiv.org/pdf/2208.02271v1#page=1), where their scheme allows 62.5% in theory.
+- An entangled helper pair: [69.3 ± 0.3%](https://arxiv.org/pdf/2410.16380v1#page=5), where the scheme allows [75% in theory](https://arxiv.org/pdf/2410.16380v1#page=1).
+
+The same measurement is the joint step in [teleportation](/learn/teleportation/) and [entanglement swapping](/learn/entanglement-swapping/), so a failed try there is a lost try.
+
+</Depth>
+
+<Lab title="Which state was it?" intro="Send one of the four Bell states into the splitter. Pick the detectors and see which click patterns can happen, and which of them name the state." model="Exact simulation" notShown="Loss, dark counts, photons that are not perfectly alike, helper photons and switching on earlier clicks.">
+  <Guess {...guess} />
+  <CalcLab id="bell-measurement" lab={mathLab} />
+</Lab>

@@ -27,6 +27,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bardin-2019-cryomodulator | Bardin et al. | 2019 | A 28nm Bulk-CMOS 4-to-8GHz <2mW Cryogenic Pulse Modulator for Scalable Quantum Computing | IEEE International Solid-State Circuits Conference | Paper | Research | 10.1109/isscc.2019.8662480 | arXiv:1902.10864 | https://arxiv.org/abs/1902.10864v1 | v1 read |
 | bernstein-2009-collision | Bernstein | 2009 | Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? | Author's website | Preprint | Research | - | - | https://cr.yp.to/hash/collisioncost-20090823.pdf | Version of 23 August 2009; read 24 December 2026 |
 | beullens-2022-ibm-note | Beullens | 2022 | Breaking Rainbow takes a weekend on a laptop | IBM Research blog | Docs | University | - | - | https://research.ibm.com/blog/breaking-rainbow-quantum-safe | Published 13 October 2022; an account of the paper, not the paper; read 24 December 2026 |
+| bichsel-2020-silq | Bichsel et al. | 2020 | Silq: a high-level quantum language with safe uncomputation and intuitive semantics | Proceedings of the 41st ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/3385412.3386007 | - | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf | pp. 1-3 |
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
 | biamonte-2017-qml | Biamonte et al. | 2017 | Quantum machine learning | Nature | Review | Graduate | 10.1038/nature23474 | arXiv:1611.09347 | https://arxiv.org/abs/1611.09347v2 | journal text not read |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
@@ -69,6 +70,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | google-2026-neutral | Google Quantum AI | 2026 | Building superconducting and neutral atom quantum computers | Google blog | Vendor blog | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/ | Vendor claim; 24 March 2026; read 24 December 2026 |
 | google-roadmap | Google Quantum AI | - | Roadmap | Google Quantum AI | Vendor release | Intro | - | - | https://quantumai.google/roadmap | Vendor claim; undated, read 24 December 2026 |
 | graham-2022-neutral | Graham et al. | 2022 | Multi-qubit entanglement and algorithms on a neutral-atom quantum computer | Nature | Paper | Research | 10.1038/s41586-022-04603-6 | arXiv:2112.14589 | https://arxiv.org/abs/2112.14589v3 | journal text not read; read 24 December 2026; arXiv title: "Demonstration of multi-qubit entanglement and algorithms on a programmable neutral atom quantum computer" |
+| guppy-docs | Quantinuum | - | Guppy documentation | Official docs | Docs | Intro | - | - | https://docs.quantinuum.com/guppy/ | Version 1.3.0 read, ownership page |
 | gupta-2024-magic | Gupta et al. | 2024 | Encoding a magic state with beyond break-even fidelity | Nature | Paper | Research | 10.1038/s41586-023-06846-3 | arXiv:2305.13581 | https://arxiv.org/abs/2305.13581v2 | journal text not read; read 24 December 2026 |
 | hashim-2021-swap | Hashim et al. | 2021 | Optimized fermionic SWAP networks with equivalent circuit averaging for QAOA | arXiv | Preprint | Research | - | arXiv:2111.04572 | https://arxiv.org/abs/2111.04572v2 | read 24 December 2026 |
 | greinert-2024-industry | Greinert et al. | 2024 | Advancing quantum technology workforce: industry insights into qualification and training needs | arXiv | Preprint | Research | - | arXiv:2407.21598 | https://arxiv.org/abs/2407.21598v1 | - |
@@ -2831,6 +2833,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | sdk-zoo | killoran-2019-strawberry | Full paper: Strawberry Fields | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/ |
 | sdk-zoo | smith-2016-quil | Full paper: Quil and pyQuil | https://arxiv.org/abs/1608.03355 |
 | quantum-languages | green-2013-quipper | Full paper: Quipper | https://arxiv.org/abs/1304.3390 |
+| quantum-languages | bichsel-2020-silq | Sections 1 and 2: why automatic uncomputation | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=1 |
 | quantum-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | openqasm | cross-2022-openqasm | Section 3, comparison to OpenQASM 2 (PDF p. 8) | https://arxiv.org/pdf/2104.14722v2#page=8 |
 | openqasm | openqasm-31-spec | Gates: applying, defining and the built-in gates | https://openqasm.com/versions/3.1/language/gates.html |

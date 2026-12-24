@@ -1,0 +1,65 @@
+// /audits/ (#617): what the page reads from docs/audits/log.json. It names no lesson id on purpose:
+// the evidence check reads a test that names a lesson as that lesson's science test.
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import log from '../../../docs/audits/log.json' with { type: 'json' };
+import { examples, facts, kindOf, openTickets, rows, shortDate, timeline, when } from '../../lib/audit-log.ts';
+import { matches } from '../../lib/evidence-filter.ts';
+
+const repo = 'https://github.com/alinademi/quantum-computing-central/';
+
+test('Given log.json, when the page counts, then each count is the one in the data', () => {
+  assert.equal(facts.lessons, readdirSync('src/content/stops').filter((f) => f.endsWith('.mdx')).length);
+  assert.equal(facts.reports, log.lessons.filter((l) => existsSync(l.report)).length);
+  assert.equal(facts.secondRead, log.lessons.filter((l) => l.round <= 12).length);
+  assert.equal(facts.changedAfterAudit, log.lessons.filter((l) => l.changed_after_audit === true).length);
+  assert.equal(facts.changedSinceCheck, log.lessons.filter((l) => l.changed_since_check === true).length);
+  assert.equal(facts.noVersion, log.lessons.filter((l) => l.changed_since_check === null).length);
+  assert.equal(facts.rounds, Object.keys(log.rounds).length);
+  assert.equal(facts.sentBack, Object.values(log.rounds).filter((r) => r.ticket_sent_back).length);
+  assert.equal(facts.queued, log.lessons.filter((l) => l.record === 'queued').length);
+  assert.equal(log.reading_links.uses, readFileSync('docs/audits/reader-links-9.jsonl', 'utf8').trim().split('\n').length);
+});
+
+test('Given a latest check, then its kind says how far the review went', () => {
+  assert.equal(kindOf({ latest_kind: 'second_read', round: 1 }), 'second');
+  assert.equal(kindOf({ latest_kind: 'round_review', round: 13 }), 'lesson');
+  for (const round of [16, 17, 18, 19, 20, 21, 22]) assert.equal(kindOf({ latest_kind: 'round_review', round }), 'group');
+  assert.equal(kindOf({ latest_kind: 'changed_parts', round: 3 }), 'changed');
+  // A round whose review nobody has read for this page must stop the build, not borrow a description.
+  assert.throws(() => kindOf({ latest_kind: 'round_review', round: 14 }), /round 14/);
+  assert.equal(rows.length, log.lessons.length);
+});
+
+test('Given the changed-since filter, then only the changed lessons match', () => {
+  const found = rows.filter((r) => matches(r, { q: '', status: 'changed', kind: '' }));
+  assert.equal(found.length, facts.changedSinceCheck);
+});
+
+test('Given the timeline and the examples, then every report they link is in the repo, at the named lines', () => {
+  const links = [...timeline.flatMap((t) => t.links), ...examples.flatMap((e) => [e.report])];
+  for (const { url } of links) {
+    const file = url.match(/\/blob\/[\w.-]+\/([^?#]+)/)?.[1];
+    if (!file) { assert.match(url.slice(repo.length), /^(issues\/\d+|tree\/main\/docs\/audits)$/, url); continue; }
+    assert(existsSync(file), url);
+    const last = Number(url.match(/L(\d+)$/)?.[1] ?? 0);
+    assert(last <= readFileSync(file, 'utf8').split('\n').length, url);
+  }
+  assert.equal(examples.length, 3);
+  const starts = timeline.map((t) => t.from);
+  assert.deepEqual(starts, [...starts].sort(), 'Oldest first');
+});
+
+test('Given an open ticket with no words for readers, then the build stops', () => {
+  assert.deepEqual(openTickets(log.open_tickets).map((t) => t.number), log.open_tickets);
+  assert.throws(() => openTickets([999]), /999/);
+});
+
+test('Given two dates, then they read as one short range', () => {
+  assert.equal(when('2026-12-05', '2026-12-05'), 'December 5, 2026');
+  assert.equal(when('2026-12-05', '2026-12-06'), 'December 5 to 6, 2026');
+  assert.equal(when('2026-11-30', '2026-12-01'), 'November 30 to December 1, 2026');
+  assert.equal(when('2026-12-31', '2027-01-02'), 'December 31, 2026 to January 2, 2027');
+  assert.equal(shortDate('2026-12-22'), 'Dec 22, 2026');
+});

@@ -84,6 +84,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kitaev-2002-computation | Kitaev, Shen and Vyalyi | 2002 | Classical and Quantum Computation | American Mathematical Society | Book | Graduate | 10.1090/gsm/047 | - | - | Paid; body not read here. kempe-2006-local §1 p. 2: the class, also called BQNP, was first studied in Knill 1996 and this book; marriott-2005-amplify §3 cite its Section 14.2 for Kitaev's amplification theorem |
 | ambainis-2017-pointer | Ambainis et al. | 2015 | Separations in Query Complexity Based on Pointer Functions | arXiv | Paper | Research | - | arXiv:1506.04719 | https://arxiv.org/abs/1506.04719 | Journal version 2017 |
 | chia-2018-linear | Chia, Lin and Wang | 2018 | Quantum-inspired sublinear classical algorithms for solving low-rank linear systems | arXiv | Paper | Research | - | arXiv:1811.04852 | https://arxiv.org/abs/1811.04852 | Rank, condition number, Frobenius norm and precision dependence |
+| ambainis-2004-coin | Ambainis | 2004 | A new protocol and lower bounds for quantum coin flipping | Journal of Computer and System Sciences | Paper | Research | 10.1016/j.jcss.2003.07.010 | arXiv:quant-ph/0204022 | https://arxiv.org/abs/quant-ph/0204022v1 | - |
+| ambainis-2004-multiparty | Ambainis, Buhrman, Dodis and Röhrig | 2004 | Multiparty quantum coin flipping | IEEE Conference on Computational Complexity | Paper | Research | 10.1109/CCC.2004.1313848 | arXiv:quant-ph/0304112 | https://arxiv.org/abs/quant-ph/0304112v2 | - |
+| mochon-2007-coin | Mochon | 2007 | Quantum weak coin flipping with arbitrarily small bias | arXiv | Preprint | Research | - | arXiv:0711.4114 | https://arxiv.org/abs/0711.4114v1 | Not peer reviewed; aharonov-2016-coin is the peer-reviewed proof |
+| miller-2020-coin | Miller | 2020 | The impossibility of efficient quantum weak coin flipping | Symposium on Theory of Computing | Paper | Research | 10.1145/3357713.3384276 | arXiv:1909.10103 | https://arxiv.org/abs/1909.10103v2 | - |
+| hanggi-2011-coin | Hänggi and Wullschleger | 2011 | Tight bounds for classical and quantum coin flipping | Theory of Cryptography Conference | Paper | Research | 10.1007/978-3-642-19571-6_28 | arXiv:1009.4741 | https://arxiv.org/abs/1009.4741v2 | - |
 | ambainis-2000-private | Ambainis, Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels | FOCS | Paper | Research | 10.1109/SFCS.2000.892142 | - | https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1 | 2n bits necessary and sufficient |
 | barak-2021-spoof | Barak, Chou and Gao | 2020 | Spoofing Linear Cross-Entropy Benchmarking in Shallow Quantum Circuits | arXiv | Paper | Research | - | arXiv:2005.02421 | https://arxiv.org/abs/2005.02421 | ITCS 2021 |
 | marriott-2005-amplify | Marriott and Watrous | 2005 | Quantum Arthur-Merlin Games | arXiv | Paper | Research | - | arXiv:cs/0506068 | https://arxiv.org/abs/cs/0506068 | QMA amplification |
@@ -2008,9 +2013,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bit-commitment | dewolf-notes | Section 18.4, The impossibility of perfect bit commitment | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=171 |
 | bit-commitment | broadbent-2015-beyond | Section 4.1, Impossibility of Quantum Bit Commitment | https://arxiv.org/abs/1510.06120v2 |
 | bit-commitment | mayers-1997-commitment | Full paper: unconditionally secure bit commitment is impossible | https://arxiv.org/abs/quant-ph/9605044v2 |
-| coin-flipping | broadbent-2015-beyond | Section 3.6, Quantum Protocols for Coin Flipping and Cheat-Sensitive Primitives | https://arxiv.org/abs/1510.06120v2 |
-| coin-flipping | chailloux-2009-coin | Full paper: optimal strong coin flipping | https://arxiv.org/abs/0904.1511v1 |
-| coin-flipping | aharonov-2016-coin | Full paper: weak coin flipping with arbitrarily small bias | https://arxiv.org/abs/1402.7166v1 |
+| coin-flipping | broadbent-2015-beyond | Section 3.6, Quantum Protocols for Coin Flipping and Cheat-Sensitive Primitives (PDF p. 17) | https://arxiv.org/pdf/1510.06120v2#page=17 |
+| coin-flipping | chailloux-2009-coin | Optimal strong coin flipping, from the start (PDF p. 1) | https://arxiv.org/pdf/0904.1511v1#page=1 |
+| coin-flipping | aharonov-2016-coin | Weak coin flipping with arbitrarily small bias, from the start (PDF p. 1) | https://arxiv.org/pdf/1402.7166v1#page=1 |
 | oblivious-transfer | broadbent-2015-beyond | Section 3.4, Limited-Quantum-Storage Models | https://arxiv.org/abs/1510.06120v2 |
 | oblivious-transfer | wehner-2008-noisy | Full paper: noisy-storage model | https://arxiv.org/abs/0711.2895v3 |
 | oblivious-transfer | lo-1997-insecurity | Full paper: insecurity of quantum secure computations | https://arxiv.org/abs/quant-ph/9611031v2 |

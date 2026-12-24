@@ -92,7 +92,7 @@ test('Given lab settings, then the numbers follow the formulas', () => {
   // One-photon at 110 km: each arm 11 dB, eta = 0.00794, p = 0.00159, F = 0.90.
   const far = text({ scheme: 'one', km: '110' });
   for (const part of ['0.00794', '0.00159', '0.9', '1,820']) assert.ok(far.includes(part), part + ' in ' + far);
-  for (const bad of [{ scheme: 'three' }, { km: '7' }, { device: '1' }, { a: '0.5' }])
+  for (const bad of [{ scheme: 'three' }, { km: '7' }, { device: '1' }, { a: '0.5' }] as Record<string, string>[])
     assert.throws(() => text(bad), InputError);
 });
 

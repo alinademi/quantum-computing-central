@@ -31,10 +31,8 @@ Where the picture breaks: the pieces are not envelopes that a person opens. They
 
 **Signatures are the bigger cost.** Public key and signature, in bytes:
 
-| Method | Public key | Signature |
-| --- | --- | --- |
-| ECDSA P-256 (old) | [65](https://www.rfc-editor.org/rfc/rfc5480.html#section-2.2) | [64](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4) |
-| [ML-DSA-44](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26) | 1312 | 2420 |
+- ECDSA P-256 (old): key [65](https://www.rfc-editor.org/rfc/rfc5480.html#section-2.2), signature [64](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4).
+- ML-DSA-44: key [1312, signature 2420](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26).
 
 The 64 is the two numbers of the signature side by side. TLS and certificates wrap them in a format called DER, usually a few bytes longer.
 

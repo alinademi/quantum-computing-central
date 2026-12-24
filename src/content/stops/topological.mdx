@@ -53,7 +53,7 @@ The picture breaks here. In real wires the two ends are not perfectly apart, a s
 
 <Depth level="engineer">
 
-**What the times mean.** Each device's read value jumps between two levels. The times quoted are mean times between jumps, found either from the lengths of the stays or from how fast the signal forgets itself, $\propto e^{-2|\Delta t|/\tau}$, with $\tau = 2/(\tau_\uparrow^{-1} + \tau_\downarrow^{-1})$ ([p. 4](https://arxiv.org/pdf/2507.08795v2#page=4)). If flips come at random and both directions have the same mean time $\tau$:
+**What the times mean.** Each device's read value jumps between two levels. The times quoted are mean times between jumps. Both Z times come from the lengths of the stays. The X time comes from how fast the signal forgets itself, $\propto e^{-2|\Delta t|/\tau}$, with $\tau = 2/(\tau_\uparrow^{-1} + \tau_\downarrow^{-1})$ ([p. 4](https://arxiv.org/pdf/2507.08795v2#page=4)). If flips come at random and both directions have the same mean time $\tau$:
 
 $$
 P(\text{no flip in } t) = e^{-t/\tau}
@@ -75,7 +75,7 @@ The second is larger, because a second flip undoes the first.
 
 </Depth>
 
-<Lab title="How often does it flip?" intro="Pick a device and a wait. The times are the ones the two preprints report." model="Math calculation" notShown="Errors in reading the value, any gate or braid, unequal rates in the two directions, or whether these are Majorana zero modes. A time between flips is not the same as a working qubit.">
+<Lab title="How often does it flip?" intro="Pick a device and a wait. Each time is a preprint’s mean time between flips." model="Math calculation" notShown="Errors in reading the value, any gate or braid, unequal rates in the two directions, or whether these are Majorana zero modes. A time between flips is not the same as a working qubit.">
   <Guess {...guess} />
   <CalcLab id="topological" lab={mathLab} />
 </Lab>

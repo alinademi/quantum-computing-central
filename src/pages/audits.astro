@@ -3,10 +3,11 @@
 // The search and filter need JavaScript; without it every lesson shows.
 import Layout from '../layouts/Layout.astro';
 import ScrollTable from '../components/stop/ScrollTable.astro';
-import { day, examples, facts, rows, shortDate, stillOpen, timeline, when } from '../lib/audit-log.ts';
+import { day, examples, facts, queuedWords, rows, shortDate, stillOpen, timeline, when } from '../lib/audit-log.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central';
 const newer = `${facts.notReviewed} newer ${facts.notReviewed === 1 ? 'lesson' : 'lessons'}`;
+const queued = queuedWords(facts.queued);
 const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Every lesson'], ['limits', 'Limits and method']];
 ---
 <Layout title="Audit log" description={`When and how each of the ${facts.lessons} lessons was checked for scientific errors, what changed since, and what is still open.`}>
@@ -37,7 +38,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
         {stillOpen.map((o) => (
           <li>{o.text} <a href={o.ticket.url}>{o.ticket.label}</a>{o.lesson && <> · <a href={o.lesson.url}>{o.lesson.name}</a></>}</li>
         ))}
-        <li>For {facts.queued} lessons the review passed, but the lesson’s record file, <a href={`${repo}/blob/main/docs/audits/coverage.json`}><code>docs/audits/coverage.json</code></a>, still says “queued”.</li>
+        {queued && <li>{queued} the review passed, but the lesson’s record file, <a href={`${repo}/blob/main/docs/audits/coverage.json`}><code>docs/audits/coverage.json</code></a>, still says “queued”.</li>}
         {facts.notReviewed > 0 && <li>For {newer}, no passed review is on record yet.</li>}
         <li>An automatic check cannot open {facts.accessLimits} links in the site’s reference list. They are not missing pages: each is <a href={`${repo}/blob/main/docs/references.md#known-access-limits`}>listed with the reason</a>.</li>
       </ul>

@@ -1,6 +1,6 @@
 # willow-2024: lesson build (#170)
 
-[Issue #170](https://github.com/alinademi/quantum-algos/issues/170). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a61cc27a51c846888b9d723f0674f0f9502ded8c. Line numbers refer to `src/content/stops/willow-2024.mdx` at that commit. Sim `src/lib/sims/willow-2024.ts`, tests `willow-2024.test.ts`.
+[Issue #170](https://github.com/alinademi/quantum-algos/issues/170). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit e74636c987a0deaa014b1e0b16ef07597f1fd4ea. Line numbers refer to `src/content/stops/willow-2024.mdx` at that commit. Sim `src/lib/sims/willow-2024.ts`, tests `willow-2024.test.ts`.
 
 **Scope:** 105 qubits; surface code errors fall as the code grows; on 103 qubits of a second chip, a random circuit run Google puts at 5 minutes vs 10^25 years. **Needs:** threshold, rcs (built).
 
@@ -20,7 +20,7 @@
 | wi-08 | One error per million cycles needs distance 27 and 1,457 qubits, extrapolated (42) | Paper's extrapolation | SOURCE-VERIFIED; PROVEN under a constant factor | Paper p. 6 (outlook); tests | said per cycle, not per computation |
 | wi-09 | Relation of eq. 1, definition of the factor, d^2 data and d^2 - 1 measure qubits; constant factor gives the lab formula (63) | Approximate relation; derivation | SOURCE-VERIFIED; PROVEN | Paper p. 1; proof below | the relation is approximate and said so |
 | wi-10 | Real-time decoding at distance 5 on a 72-qubit processor: 0.35% and factor 2.0, worse than offline (65) | Experiment | SOURCE-VERIFIED | Paper §V, p. 6 | none |
-| wi-11 | Rare correlated bursts in repetition code tests, about hourly, cause not understood, floor near 10^-10 (67, lab) | Experiment | SOURCE-VERIFIED | Paper pp. 1, 2 and 6 | found in repetition codes, said so |
+| wi-11 | Rare correlated bursts in repetition code tests, about hourly, cause not understood, floor near 10^-10 (67, lab) | Experiment | SOURCE-VERIFIED | Paper pp. 1 and 5 | found in repetition codes, said so |
 | wi-12 | 103 qubits, depth 40, XEB 0.1% (46, 47, 61, 69) | Maker's statement | SOURCE-VERIFIED (that the sheet says it) | Spec sheet p. 1 | **No method is given for 0.1%** by the sheet or the announcement; the page says so |
 | wi-13 | 5 minutes on the chip (20, 48, 50, 69) | Maker's statement | SOURCE-VERIFIED (that they say it) | Spec sheet ("estimated time"); announcement ("under five minutes") | number of samples not stated |
 | wi-14 | 10^25 years on Frontier is Google's estimate, with disks at no bandwidth cost; neither page names the method; classical methods expected to improve (3, 6, 48-50, 69) | Estimate | SOURCE-VERIFIED (that it is Google's estimate) | Announcement, random circuit section | **Not reproduced, not proved.** Stated only as their estimate |
@@ -50,7 +50,7 @@ Fetched on 2026-12-24 with `curl -sL`, default client, no cookies, logged out. A
 
 | Registry key | URL opened | Version | Bytes | SHA-256 | Identity | Locations checked |
 |---|---|---|---|---|---|---|
-| google-2024-threshold | https://arxiv.org/pdf/2408.13687v1 | arXiv v1 | 3825803 | `9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368` | Title and collaboration in the body; the announcement links the Nature article of the same result | PDF pp. 1, 2, 6 |
+| google-2024-threshold | https://arxiv.org/pdf/2408.13687v1 | arXiv v1 | 3825803 | `9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368` | Title and collaboration in the body; the announcement links the Nature article of the same result | PDF pp. 1, 2, 5, 6 |
 | google-2024-willow-spec | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf | dated 9 December 2024 | 1459143 | `53f451a593cb70106920223e82cc24171991c454178fcf2eba8c7c88a0aab2e4` | Google Quantum AI's own site | PDF pp. 1-2 |
 | google-2024-willow-blog | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ | page of 9 December 2024 | 461908 | `66e6d0e64403725138d0339c276b7506f71a800638ca68f07b3e270e653f6a6f` | Google's own blog; author and date on the page | Both result sections; closing section |
 

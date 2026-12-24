@@ -1,0 +1,63 @@
+---
+description: "How one excited atom stops its neighbor from being excited, how three laser pulses turn that into a two-qubit gate, and what limits it."
+answer: "In a Rydberg blockade gate, one excited atom shifts the energy its neighbor needs, so the laser cannot excite both. Three pulses then give a sign that depends on both atoms, which makes an entangling gate. A finite blockade and the decay of the excited state cause errors."
+myth:
+  claim: "In a blockade gate both atoms are excited and push each other."
+  truth: "Ideally at most one atom is excited at a time. The strong interaction moves the second atom's level, so the laser cannot reach it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/rydberg.ts';
+
+<Depth level="kid">
+
+Some [atoms held by light](/learn/neutral-atoms/) can be puffed up to a huge size. Put two close together. When one is puffed up, the other cannot be puffed up too. So what one atom does depends on the other. A computer needs exactly that: a step where one bit affects another.
+
+Three quick flashes of light in the right order can then link the two atoms.
+
+Where the picture breaks: an atom can be in a mix of normal and puffed up at the same time, and the blocking is never perfect.
+
+</Depth>
+
+<Depth level="student">
+
+A Rydberg state is a very high energy level. Two atoms in it push strongly on each other's energies. So once one atom is there, the laser tuned for the second atom no longer matches. That is **blockade**.
+
+**Three pulses** ([Jaksch and others, 2000](https://arxiv.org/abs/quant-ph/0004038v2)). Each atom's 1 can be driven up to the Rydberg state; 0 is left alone. Pulse π (a half turn) on the first atom, then 2π (a full turn) on the second, then π on the first again.
+
+- 00: nothing happens.
+- 01 or 10: the driven atom goes round and comes back with a minus sign.
+- 11: only the first atom gets excited, so there is one minus sign, not two.
+
+Undo one sign on each atom and only 11 has a minus sign left: that is a CZ, one of the [native gates](/learn/native-gates/) such a machine can use.
+
+Worked example. Take a drive that makes a full turn in about 0.29 µs. The three pulses add up to two full turns: about 0.57 µs.
+
+**Limit.** The excited state decays, and a blockade of finite strength leaves small errors.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** Each driven atom has $H=\tfrac{\hbar\Omega}{2}\big(|1\rangle\langle r|+|r\rangle\langle 1|\big)$, and $V\,|rr\rangle\langle rr|$ is always on. Far apart, in the van der Waals regime, $V=C_6/r^6$; this form does not hold at short range. A common definition of the blockade radius is the distance where $V=\hbar\Omega$.
+
+**Finite blockade.** With $v=V/\hbar\Omega$ and $s=\sqrt{1+v^2}$, input 11 returns with amplitude $-a$, where
+
+$$a=e^{-i\pi v}\Big(\cos\pi s+i\,\frac{v}{s}\sin\pi s\Big).$$
+
+The chance that any atom stays in a Rydberg state is $\sin^2(\pi s)/s^2$. It oscillates and is at most $1/s^2$. The other three inputs are exact for every v. The perfect gate is only the limit v → ∞: for large v the gate angle is about $180°+90°/v$. Turning single atoms cannot change that angle, so an exact CZ needs different pulses or another two-qubit step. Decay of the Rydberg state adds more error ([Saffman and others, Section III.B](https://arxiv.org/pdf/0909.4777v3#page=13)).
+
+**Measured, by date.** Each figure comes from its own method and gate, so they are not a ranking.
+
+- [Levine and others (2019)](https://arxiv.org/abs/1908.06101v2): a two-pulse CZ gate, fidelity at least 97.4(3)%, average of five atom pairs, corrected for preparation and readout errors.
+- [Evered and others (2023)](https://arxiv.org/abs/2304.05420v1): a single-pulse CZ gate, 99.5% with up to 60 atoms worked on in parallel, preparation and readout errors separated by fitting repeated gates.
+- [Evered and others (2026, a preprint)](https://arxiv.org/abs/2604.25987v1): a single-pulse CZ gate on rubidium atoms, tested in a processor with 17 gate sites: 99.854(4)%, and 99.941(3)% when runs that lost an atom are thrown out. This is the highest two-qubit neutral-atom figure we found, as of 24 December 2026.
+
+</Depth>
+
+<Lab title="Run the three pulses on 11" intro="Choose how strong the interaction is compared with the drive. See the extra phase, the gate angle and what stays excited." model={["Ideal probabilities", "Math calculation"]} notShown="Decay, atom motion, laser noise, other pulse schemes and the three inputs that the interaction does not touch.">
+  <Guess {...guess} />
+  <CalcLab id="rydberg" lab={mathLab} />
+</Lab>

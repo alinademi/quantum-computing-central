@@ -40,8 +40,8 @@ export const mathLab: MathLab = {
     return [
       { label: 'Two short pulses, a wait T apart: chance of a flip', value: percent(chanceTwo(f, T)) },
       { label: 'One long pulse lasting T: chance of a flip', value: percent(chanceOne(f, T)) },
-      { label: 'Two pulses: width of the middle peak, at half height', value: hertz(widthTwo(T)) },
-      { label: 'One long pulse: width of the peak, at half height', value: hertz(widthOne(T)) },
+      { label: 'Two pulses: full width at half height of the middle peak', value: hertz(widthTwo(T)) },
+      { label: 'One long pulse: full width at half height of the peak', value: hertz(widthOne(T)) },
       { label: 'The two-pulse pattern repeats every', value: hertz(1 / T) },
       { label: 'Precision', value: 'Ideal values for one atom speed, no shots, no noise. The two pulses are taken as very short next to T and next to one over the offset.' },
     ];
@@ -54,5 +54,5 @@ export const guess = makeGuess({
   question: 'You have the same time T both ways: two very short pulses with a wait T between them, or one long pulse that lasts T. You change the drive frequency and watch the chance of a flip. Which peak is narrower?',
   choices,
   answer: ratio < 0.95 ? 0 : ratio > 1.05 ? 2 : 1,
-  why: 'With T at 100 ms the widths at half height are 5 Hz for two pulses and 7.99 Hz for one long pulse.',
+  why: 'With T at 100 ms the full width at half height is 5 Hz for two pulses and 7.99 Hz for one long pulse.',
 });

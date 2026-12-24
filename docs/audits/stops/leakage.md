@@ -1,6 +1,6 @@
 # leakage: lesson build (#262)
 
-[Issue #262](https://github.com/alinademi/quantum-algos/issues/262). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5b4ca60b658d7d908e8ee1518f2118d757a84012. Line numbers refer to `src/content/stops/leakage.mdx` at that commit.
+[Issue #262](https://github.com/alinademi/quantum-algos/issues/262). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5836cbf7918632af933bd15757b6ef410cd604f4. Line numbers refer to `src/content/stops/leakage.mdx` at that commit.
 
 **Scope:** leakage out of 0 and 1: what it is, why one error model misses it, how it is cleared, and a two-state model. **Needs:** noise-sources, transmon. DRAG and pulses stay with pulse-control, anharmonicity with transmon, round-by-round checking with repeated-rounds.
 
@@ -16,8 +16,8 @@
 | lk-06 | One processor, bit-flip repetition code, 30 rounds: suppression 2.80 with reset of measure qubits, 1.98 without | Report | SOURCE-VERIFIED | McEwen pp.4, 5 (Fig. 6) | bounded to that device and code, said in the sentence |
 | lk-07 | One processor, distance-3 surface code, data qubits: nearly 5% leaked after 30 rounds with no reset, over 1.5% with measure-qubit reset, about 0.1% with data-qubit removal too | Report | SOURCE-VERIFIED | Miao pp.4, 5 (Fig. 3, page image) | used instead of the abstract tenfold, which is not quoted |
 | lk-08 | Recurrence, closed form of p_n, long-run share, mean stay 1/L2 | Theorem | PROVEN | P1; test steps the recurrence; Wood p.3 for the same decay | none |
-| lk-09 | Wrong twice running: p(1-L2)/4 against p^2/4; worked 0.1, 0.4 gives 3% against 1% | Calculation under a model | PROVEN | P2; hand-worked test | coin-flip check is an assumption, said; McEwen p.4 saw a random readout on an injected measure qubit |
-| lk-10 | Real devices break both assumptions (same chances, no spreading) | Report | SOURCE-VERIFIED | Miao p.2 | none |
+| lk-09 | Wrong twice running: p(1-L2)/4 against p^2/4; worked 0.1, 0.4 gives 3% against 1% | Calculation under a model | PROVEN | P2; hand-worked test | the coin-flip check is an assumption of the model, said on the page; no source is claimed for it |
+| lk-10 | Same chances and no spreading are simplifications; leakage spreads to neighbors on a real device | Report | SOURCE-VERIFIED | Miao p.2 | no claim is made that the chances change |
 | lk-11 | Lab and guess | Calculation | PROVEN | P1, P2; tests | `notShown` said |
 
 ## Proofs

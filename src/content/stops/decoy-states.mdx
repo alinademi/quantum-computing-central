@@ -1,0 +1,75 @@
+---
+description: "How pulses of other strengths let two users bound what single photons did, limiting what a spy who splits photons off a weak laser pulse can gain."
+answer: "Alice sends pulses of a few strengths, picked at random. Comparing how often each strength clicks tells her and Bob how often single photons got through, and only those make key."
+myth:
+  claim: "Decoy pulses catch a spy by the errors she causes."
+  truth: "The photon-number-splitting spy need not cause any extra errors. What limits her is that the key is counted only from what single photons must have done, worked out from how often pulses of different strength click."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/decoy-states.ts';
+
+<Depth level="kid">
+
+Alice sends secret bits as tiny flashes of light. Her laser is not exact. Most flashes carry no light particle or one, and a few carry two or more.
+
+A spy likes the flashes with two. She can [keep one particle and pass on the other](/learn/qkd-hacking/). Bob still gets a flash, and nothing looks wrong. To hide that she throws away other flashes, she passes on the double ones over a better line.
+
+The trick against her: Alice sometimes sends **weaker** or **empty** flashes, picked at random, and only later says which was which. The spy cannot tell them apart while they fly. A weak flash almost never has two particles, so the spy cannot treat it the way she treats a strong one and still keep every count as it should be. Alice and Bob compare the counts.
+
+Where the picture breaks: they do not catch her on one flash. They count millions and work out the worst she can have done.
+
+</Depth>
+
+<Depth level="student">
+
+**The problem.** A [weak laser pulse with a random phase](/learn/qkd/) holds $n$ photons with the Poisson chance $e^{-\mu}\mu^n/n!$, where $\mu$ is the average. A spy can [split a photon off the larger pulses](/learn/qkd-hacking/) and learn their bits after the bases are announced.
+
+**The idea.** Alice picks the strength of each pulse at random: a **signal** strength, a **weak** one and **no light**. A spy cannot tell a decoy pulse from a signal pulse while it travels: all she can see is its photon number. So the chance that an $n$-photon pulse ends in a click is the same for every strength. Three strengths give three click rates, and from them follows a floor on how often **single photons** clicked.
+
+**Who.** [Hwang](https://arxiv.org/pdf/quant-ph/0211153v5#page=1) put the idea forward in a preprint of 2002, with stronger decoy pulses of many photons, not the weak and empty ones used here. [Lo, Ma and Chen](https://arxiv.org/pdf/quant-ph/0411004v4#page=2) and [Wang](https://arxiv.org/pdf/quant-ph/0410075v5#page=1) turned it into general methods in preprints of 2004.
+
+**Worked example.** Numbers of one older experiment, as [printed by Ma and others](https://arxiv.org/pdf/quant-ph/0503005v5#page=7): 0.21 dB of loss per km and 1.7 background clicks per million pulses. Signal 0.48 photons, weak 0.05, 50 km.
+
+- **Only the fiber.** Signal pulses click with chance 0.00192, weak ones with 0.000202. Single photon pulses click at least 0.00395 of the time. Key: 0.00021 bits per signal pulse.
+- **With the splitting spy.** Signal pulses still click with chance 0.00192. Weak ones only with 0.000026. The floor for single photons is 0. Key: none.
+
+The signal clicks look perfect. The weak clicks are about an eighth of what the fiber gives.
+
+**Limit.** The users do not learn whether a spy was there. They learn a safe floor. At very short distances her changes are small, and the weak clicks can even go up. The safety does not rest on noticing her: it rests on counting key only from single photons.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Assumptions.** Each pulse has a random phase, so it is a Poisson mix of photon numbers. Signal and decoy pulses are the same in every other way. Then the click chance $Y_n$ and error rate $e_n$ of an $n$-photon pulse [do not depend on the strength](https://arxiv.org/pdf/quant-ph/0411004v4#page=2), and for each strength $\mu$ the counted click rate $Q_\mu$ and error rate $E_\mu$ obey
+
+$$
+Q_\mu\,e^{\mu} = \sum_n Y_n\,\frac{\mu^n}{n!}, \qquad E_\mu Q_\mu\,e^{\mu} = \sum_n e_n Y_n\,\frac{\mu^n}{n!}.
+$$
+
+**Bounds.** With signal $\mu$, weak $\nu < \mu$ and empty pulses, which give $Y_0$ and $e_0 = \tfrac12$, [these follow](https://arxiv.org/pdf/quant-ph/0503005v5#page=12):
+
+$$
+\begin{aligned}
+Y_1 &\ge \frac{\mu}{\mu\nu-\nu^2}\Big(Q_\nu e^{\nu} - Q_\mu e^{\mu}\frac{\nu^2}{\mu^2} - \frac{\mu^2-\nu^2}{\mu^2}Y_0\Big), \\
+e_1 &\le \frac{E_\nu Q_\nu e^{\nu} - \tfrac12 Y_0}{Y_1\,\nu}.
+\end{aligned}
+$$
+
+**Key.** With $Q_1 = Y_1\,\mu e^{-\mu}$, the [published rate](https://arxiv.org/pdf/quant-ph/0411004v4#page=3) is $R \ge \tfrac12\{-f\,Q_\mu H(E_\mu) + Q_1[1 - H(e_1)]\}$. It is a security result for runs of unlimited length. It is used here, not proved. $H$ is the binary entropy, $f = 1.22$ the cost of real error correction and $\tfrac12$ the share of matching bases.
+
+**How close.** With the numbers above, [the two decoys keep a key up to 140.55 km](https://arxiv.org/pdf/quant-ph/0503005v5#page=16), against 142.05 km if the single photon numbers were known exactly. With a finite run the bounds need error bars. The same authors simulate [6 billion pulses and reach about 125 km](https://arxiv.org/pdf/quant-ph/0503005v5#page=23).
+
+**In the lab of the time.** A preprint of 2005 by [Zhao and others](https://arxiv.org/pdf/quant-ph/0503192v4#page=1) added one weak strength to a commercial system and ran it over [15 km of fiber](https://arxiv.org/pdf/quant-ph/0503192v4#page=4). Current results are on the [practice](/learn/qkd/) page.
+
+**What decoys do not fix.** They deal with the number of photons. A source that leaks the chosen strength some other way, and [detectors that a spy can steer](/learn/qkd-hacking/), are separate problems.
+
+</Depth>
+
+<Lab title="Can she keep every count the same?" intro="Three kinds of pulse cross a fiber. Put a splitting spy on the line and see which counts she can keep and which move. The fiber and detector numbers are those of one older experiment." model="Math calculation" notShown="Error bars from a finite run, other spies than the splitting one (the bounds cover them, the lab does not play them), leaks from the source, detector attacks and any product.">
+<Guess {...guess} />
+<CalcLab id="decoy-states" lab={mathLab} />
+</Lab>

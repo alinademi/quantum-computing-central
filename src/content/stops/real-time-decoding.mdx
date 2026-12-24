@@ -42,11 +42,11 @@ Some gates, such as the [T gate](https://arxiv.org/pdf/1302.3428v7#page=23), nee
 
 <Depth level="engineer">
 
-**Model.** A round arrives every τ_r, about 1 µs on superconducting chips, or about a million rounds per second. One decoder works through the rounds in order and needs τ_d for each. Let f = τ_d/τ_r. Each waiting gate needs the decoding of all rounds made before it. Let D_k be the number of rounds not yet decoded when wait k starts. Wait k lasts D_k τ_d, and f D_k rounds arrive in that time. So for f ≥ 1,
+**Model.** A round arrives every $\tau_r$, about 1 µs on superconducting chips, or about a million rounds per second. One decoder works through the rounds in order and needs $\tau_d$ for each. Let $f = \tau_d/\tau_r$. Each waiting gate needs the decoding of all rounds made before it. Let $D_k$ be the number of rounds not yet decoded when wait $k$ starts. Wait $k$ lasts $D_k\,\tau_d$, and $f D_k$ rounds arrive in that time. So for $f \ge 1$,
 
-D_(k+1) ≥ f D_k, with equality when the next wait starts right away,
+$$D_{k+1} \ge f\,D_k,$$
 
-and then D_k = f^(k−1) D_1. For f ≠ 1 the first k waits add up to τ_d D_1 (f^k − 1)/(f − 1). This is [Terhal's backlog argument](https://arxiv.org/pdf/1302.3428v7#page=23). [A stored qubit](https://arxiv.org/pdf/1302.3428v7#page=24) that no gate is waiting on is different: if f > 1 its pile grows only in step with time, by 1/τ_r − 1/τ_d rounds per unit of time.
+with equality when the next wait starts right away, and then $D_k = f^{\,k-1} D_1$. For $f \ne 1$ the first $k$ such waits add up to $\tau_d D_1 (f^k - 1)/(f - 1)$. This is [Terhal's backlog argument](https://arxiv.org/pdf/1302.3428v7#page=23). [A stored qubit](https://arxiv.org/pdf/1302.3428v7#page=24) that no gate is waiting on is different: if $f > 1$ its pile grows only in step with time, by $1/\tau_r - 1/\tau_d$ rounds per unit of time.
 
 **Three times that are easy to mix up:** the decoding time per round, the delay of the decoder for its last answer, and the full response time, [from the last round to the gate that uses the answer](https://arxiv.org/pdf/2410.05202v1#page=1).
 

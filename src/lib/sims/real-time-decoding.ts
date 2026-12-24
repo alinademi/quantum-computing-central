@@ -67,5 +67,5 @@ export const guess = makeGuess({
   question: 'The decoder is 2 times slower than the rounds arrive. The program waits for it again and again. Ten waits after the first one, how much bigger is the pile?',
   choices,
   answer: growth > 500 ? 2 : growth > 15 ? 1 : 0,
-  why: 'Each wait doubles the pile, so ten waits multiply it by 2^10 = 1,024. The starting settings of the lab show it.',
+  why: 'Each wait doubles the pile, so ten waits multiply it by 1,024. The starting settings of the lab show it.',
 });

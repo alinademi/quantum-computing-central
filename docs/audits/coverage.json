@@ -1241,6 +1241,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "hndl",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hndl.md",
+      "revision": "1f13c7ce81fc050a02075af9ccc865362651db43",
+      "fingerprint": "d28b32278700f7f6759401aa89a9ae5f3a885a955209e0ee2dfa04f6c8a29fc0",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "holevo-bound",
       "kind": "reviewed",
       "report": "docs/audits/stops/holevo-bound.md",
@@ -2228,6 +2236,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "3dd5e58cf65f97e7c204fd7ef24a87bc29c9c3bb1f547e74c540e054c995627d",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "rsa",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/rsa.md",
+      "revision": "1f13c7ce81fc050a02075af9ccc865362651db43",
+      "fingerprint": "267e2cdf7e1480e1a6f651b7b284398e5b4f98cff52610643f2f825820a186e7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "schmidt",

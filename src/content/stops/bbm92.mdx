@@ -1,0 +1,64 @@
+---
+description: "BB84 run on entangled pairs: why it matches BB84, what an untrusted source can and cannot do, and where it has run on installed fibre."
+answer: "BBM92 is BB84 run on entangled pairs. Alice and Bob each measure one half of a pair in one of two bases, keep the rounds where the bases match, and check how often their results differ. With an ideal pair, an ideal measurement by Alice and her qubit out of the spy's reach, it matches Alice sending BB84 states."
+myth:
+  claim: "No errors means nobody can know the key."
+  truth: "Only if the devices really measure a qubit in the basis asked for. Boxes that print bits stored in advance show no errors, and whoever stored the bits knows every one."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/bbm92.ts';
+
+<Depth level="kid">
+
+A machine in the middle sends out two coins at a time, one to Alice and one to Bob. These are special coins. Each friend looks at their coin through one of two windows, round or square, picked at random.
+
+When they happen to pick the same window, they see the same face, and that face goes into their secret. When they pick different windows, they throw the round away. Then they compare a few rounds out loud. If too many faces differ, someone has been meddling, and they stop.
+
+Because the faces match through either window, neither friend has to make up the secret or send it to the other. It appears at both ends.
+
+Where the picture breaks: real coins have a face before anyone looks. These pairs do not work like that. And the friends must trust their own windows: a window that shows a picture stored inside it can fool them completely.
+
+</Depth>
+
+<Depth level="student">
+
+**The protocol.** A source sends one qubit of an entangled pair to Alice and one to Bob. Each measures in the Z or the X basis, as in [BB84](/learn/bb84/), picked at random. Afterwards they say which bases they used, never the results. They keep the matching rounds and compare a sample. It is [E91](/learn/e91/) without the Bell test.
+
+**Worked example.** Alice picks Z and gets 0. Bob's qubit is then in the state 0. If Bob also picks Z, he gets 0 and the bit is kept. If he picks X, his result is a coin flip and the round is dropped. It is as if Alice had [chosen the bit 0 and sent it](/learn/intercept-resend/).
+
+**Limit.** Her result was not chosen by her: the pair and the measurement gave it. And a source can look perfect in one basis and still fail in the other, so errors are checked in both.
+
+**Where it runs.** Two reports use BBM92 on installed fibre.
+
+- Nice, [preprint of December 2025](https://arxiv.org/pdf/2511.02578v2#page=1) (published in 2026; the preprint is what was read): pairs correlated in time and energy. Secret keys for more than 325 hours between two sites over 50 km, [about 7 kbit per second](https://arxiv.org/pdf/2511.02578v2#page=6) on average. A link of 100 km is also reported.
+- Stuttgart, [preprint of October 2026](https://arxiv.org/pdf/2610.37268v1#page=1): pairs from a quantum dot, moved to a telecom wavelength, over 1.59 km of installed fibre. 206 secret bits per second over 19 hours, with [4.7% of results differing](https://arxiv.org/pdf/2610.37268v1#page=5).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Why it is BB84.** Assume three things. The source makes exactly one pair (|00⟩+|11⟩)/√2. A spy can act on Bob's qubit only. Alice measures her qubit exactly in Z or X, each with chance one half.
+
+Proof: for a state |a⟩ of either basis, both of which have real amplitudes,
+
+$$
+(\langle a| \otimes I)\,\tfrac{1}{\sqrt2}\left(|00\rangle + |11\rangle\right) = \tfrac{1}{\sqrt2}\,|a\rangle
+$$
+
+So Alice gets each result with chance one half, and Bob's qubit is then in the same state. What the spy does to Bob's qubit commutes with Alice's measurement, so the order does not matter. The run is the same as Alice picking a random bit and basis and sending that state. This proves the match for this ideal source only.
+
+**A source you do not trust** needs a different result. [Koashi and Preskill](https://arxiv.org/pdf/quant-ph/0208155v2#page=1) prove BB84 secure when the states sent, averaged over Alice's bit, are the same for both bases, the basis is chosen at random, and Bob's device applies one channel, the same for both bases, down to a qubit that it measures in Z or X. An entangled source fits this: if Alice's choice only picks between two measurements on her own system, Bob's average state is the same either way, but that is enough only together with Bob's trusted qubit measurement. With both, the proof holds even if the spy built the source. A bad source can raise the error rate and shorten the key, or stop the run.
+
+**The error limit.** Their key rate for long keys is [1 − 2h(Q)](https://arxiv.org/pdf/quant-ph/0208155v2#page=2) per sifted bit, with h the binary entropy and the same error rate Q in both bases. It is positive for Q below about 11%. This assumes error correction that leaks no more than h(Q) per bit. Real codes leak more, so the limit is lower.
+
+**Not device independent.** Let the source give both boxes the same two random bits, one for Z and one for X, and let each box print the one for the basis asked. No round differs, and the spy knows every bit. These boxes can never pass a Bell test: for fixed answers a₀, a₁, b₀, b₁, each +1 or −1, the sum a₀(b₀+b₁) + a₁(b₀−b₁) is +2 or −2, so the average score S is at most 2. [E91](/learn/e91/) covers that test.
+
+</Depth>
+
+<Lab title="Five sources, two bases" intro="Choose what the source and boxes do. Compare the errors in each basis, the best Bell score the source's state could give, and what a spy learns." model="Math calculation" notShown="Lost and extra photons, finite statistics, error correction, privacy amplification and authentication. The values are worked out beforehand, not simulated live.">
+  <Guess {...guess} />
+  <CalcLab id="bbm92" lab={mathLab} />
+</Lab>

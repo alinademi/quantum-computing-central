@@ -4,7 +4,7 @@
 
 **Scope:** split a secret, classical or quantum, so only enough parties together can rebuild it. **Needs:** ghz-paradox, crypto-basics (built).
 
-**Model:** ideal states, gates and measurements. GHZ: qubit 0 the secret, 1 Alice's, 2 Bob's, 3 Charlie's, 0 leftmost. Qutrits: shares for Bob, Charlie and Dana, sums mod 3. Alice makes and delivers the shares safely.
+**Model:** ideal states, gates and measurements. GHZ: qubit 0 the secret, 1 Alice's, 2 Bob's, 3 Charlie's, 0 leftmost. Bell names are the site's: Φ± = (|00⟩±|11⟩)/√2, Ψ± = (|01⟩±|10⟩)/√2. Hillery et al. eq. (15), PDF p. 4, use them the other way round, so their eqs (16)-(19) read here with Φ and Ψ swapped. Qutrits: shares for Bob, Charlie and Dana, sums mod 3. Alice makes and delivers the shares safely.
 
 ## Claim ledger
 
@@ -17,7 +17,7 @@
 | share-05 | A scheme exists for every k ≤ n < 2k (3, 54) | Construction | PROVEN and SOURCE-VERIFIED | P8; test k = 3, n = 5; Cleve et al. Theorem 5, PDF p. 3 | none |
 | share-06 | GHZ key bit: even numbers of Y fix Bob XOR Charlie, with the XOR 1 for two Y; one of them alone learns nothing (32, 50) | Ideal states | PROVEN and SOURCE-VERIFIED | P2; test "8 basis choices"; Hillery et al. PDF p. 2 | none |
 | share-07 | If all are honest, measurements trusted and the four rules certain, the three qubits are GHZ and nothing outside is linked (50) | Stabilizer | PROVEN | P3; test "state that keeps all four rules" | Does not cover a cheating member |
-| share-08 | GHZ split: Alice's Bell measurement, one helper reads ±, the other fixes and has the secret (34, 48) | Ideal circuit | PROVEN and SOURCE-VERIFIED | P4; tests; Hillery et al. eq. (19), PDF p. 5 | none |
+| share-08 | GHZ split: Alice's Bell measurement, one helper reads ±, the other fixes and has the secret (34, 48) | Ideal circuit | PROVEN and SOURCE-VERIFIED | P4; tests; Hillery et al. eq. (19), PDF p. 5 (names swapped); test "the site gives that name" | none |
 | share-09 | One helper with Alice's result holds the chances of 0 and 1, maybe swapped, not the phase; before it, I/2; so not a strict threshold scheme (34, 46, 48) | Reduced state | PROVEN and SOURCE-VERIFIED | P4; test "one helper alone"; Hillery et al. eqs (17), (18), PDF p. 5 | none |
 | share-10 | Qutrit code: each share alone is the same for every secret; any two rebuild; worked example (36, 38, 54) | Code | PROVEN and SOURCE-VERIFIED | P6; tests "one share" and "three pairs"; Cleve et al. eqs (1), (2), PDF p. 1 | none |
 | share-11 | A dishonest member with access to the other's qubit learns both results in all four valid settings, and no check fails (3, 40, 52) | Attack | PROVEN and SOURCE-VERIFIED | P5; test "a dishonest helper"; Qin et al. PDF pp. 1-4 | See Source errors |
@@ -32,7 +32,7 @@
 
 **P3.** XXX, −XYY, −YXY and −YYX commute, and XXX, −XYY, −YXY are independent. Three independent commuting signed Pauli operators on three qubits have a common +1 space of dimension 1, spanned by (|000⟩ + |111⟩)/√2. A reduced state inside it is pure, so it is uncorrelated with everything else.
 
-**P4.** Projecting qubits 0 and 1 of (α|0⟩+β|1⟩)(|000⟩+|111⟩)/√2 on (|00⟩±|11⟩)/√2 leaves (α|00⟩ ± β|11⟩)/2 on Bob and Charlie; on (|01⟩±|10⟩)/√2 it leaves (β|00⟩ ± α|11⟩)/2 up to a global sign. Each has squared norm 1/4. The X result ± of one helper leaves the other with those two amplitudes, the second multiplied by ±1, so Z and X undo the change. Tracing out one helper gives diag(|α|², |β|²) or diag(|β|², |α|²); averaging over Alice's four results gives I/2.
+**P4.** Projecting qubits 0 and 1 of (α|0⟩+β|1⟩)(|000⟩+|111⟩)/√2 on Φ± leaves (α|00⟩ ± β|11⟩)/2 on Bob and Charlie; on Ψ± it leaves (β|00⟩ ± α|11⟩)/2 up to a global sign. Each has squared norm 1/4. The X result ± of one helper leaves the other with those two amplitudes, the second multiplied by ±1, so Z and X undo the change. Tracing out one helper gives diag(|α|², |β|²) or diag(|β|², |α|²); averaging over Alice's four results gives I/2.
 
 **P5.** Apply H to B and then CNOT from B to E (started in |0⟩) on (|000⟩+|111⟩)/√2 of A, B, C: the result is ½ Σ_ij (−1)^{ij} |i⟩_A |j⟩_B |i⟩_C |j⟩_E. For any orthonormal bases {a} of A and {e} of E, the unnormalized states of B, C are φ_ae = ½ Σ_ij (−1)^{ij} ⟨a|i⟩⟨e|j⟩ |j⟩_B |i⟩_C, and ⟨φ_a'e'|φ_ae⟩ = ¼ δ_aa' δ_ee'. So A and E see independent even results, as with honest GHZ, and once the bases are said Bob measures B, C in the basis {2φ_ae} and learns a and e exactly. A round is kept when the three said bases have an even number of Y; Bob then announces a⊕e, flipped for two Y, and every check holds.
 

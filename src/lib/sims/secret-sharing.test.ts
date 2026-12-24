@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { c, abs2, add, conj, mul, sub, inner, apply1, cnot, tensor, ket0, H, S, X, Y, Z, I, dagger, matMul, matVec, kron, type C, type State, type Matrix } from '../quantum.ts';
 import { ghz } from './ghz-paradox.ts';
-import { SECRETS, BELLS, held, alone, encode, rebuild, shareState, mathLab, guess, type Bell } from './secret-sharing.ts';
+import { bellName } from './superdense.ts';
+import { SECRETS, BELLS, BELL_STATES, held, alone, encode, rebuild, shareState, mathLab, guess, type Bell } from './secret-sharing.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 const EPS = 1e-10;
@@ -11,8 +12,9 @@ const same = (a: Matrix, b: Matrix) => a.forEach((row, i) => row.forEach((z, j) 
 const diag = (...p: number[]): Matrix => p.map((x, i) => p.map((_, j) => c(i === j ? x : 0)));
 const r = 1 / Math.sqrt(2);
 // Typed by hand from the paper's eq. (19): Alice's result, the helper's x result, the fix on the last qubit.
+// The paper calls the first two states here Ψ± and the last two Φ±; these are the site's names.
 const FIX: Record<Bell, Record<'+' | '-', Matrix>> = {
-  'Ψ+': { '+': I, '-': Z }, 'Ψ−': { '+': Z, '-': I }, 'Φ+': { '+': X, '-': matMul(X, Z) }, 'Φ−': { '+': matMul(X, Z), '-': X },
+  'Φ+': { '+': I, '-': Z }, 'Φ−': { '+': Z, '-': I }, 'Ψ+': { '+': X, '-': matMul(X, Z) }, 'Ψ−': { '+': matMul(X, Z), '-': X },
 };
 const secrets: State[] = [...Object.values(SECRETS), [c(0.6), c(0, 0.8)], [c(0.28, 0.96), c(0)]];
 const row = (values: Record<string, string>, start: string) => runMathLab(mathLab, values).find((x) => x.label.startsWith(start))!.value;
@@ -23,8 +25,13 @@ test('Given the four secrets of the lab, then each is a unit qubit as named', ()
   near(SECRETS.tilted[0].re, Math.sqrt(3) / 2); near(SECRETS.tilted[1].re, 0.5);
 });
 
+// The site's names, as the superdense lesson writes them: Φ± = (|00⟩±|11⟩)/√2 and Ψ± = (|01⟩±|10⟩)/√2.
+test('Given Alice’s four results, then each name is the Bell state the site gives that name', () => {
+  for (const name of BELLS) assert.ok(bellName(BELL_STATES[name]).startsWith(name + ' = '), name + ' is ' + bellName(BELL_STATES[name]));
+});
+
 test('GHZ split: given every secret, Alice result and helper result, then the fix of eq. (19) gives the secret', () => {
-  assert.deepEqual(BELLS, ['Ψ+', 'Ψ−', 'Φ+', 'Φ−']);
+  assert.deepEqual(BELLS, ['Φ+', 'Φ−', 'Ψ+', 'Ψ−']);
   for (const secret of secrets) for (const bell of BELLS) for (const x of ['+', '-'] as const) {
     const { chance, state } = held(secret, bell, x);
     near(chance, 1 / 8);
@@ -35,8 +42,8 @@ test('GHZ split: given every secret, Alice result and helper result, then the fi
 test('GHZ split: given one helper alone, then he holds only the 0 and 1 chances, or nothing without Alice’s result', () => {
   for (const secret of secrets) {
     const a = abs2(secret[0]), b = abs2(secret[1]);
-    same(alone(secret, 'Ψ+'), diag(a, b)); same(alone(secret, 'Ψ−'), diag(a, b));
-    same(alone(secret, 'Φ+'), diag(b, a)); same(alone(secret, 'Φ−'), diag(b, a));
+    same(alone(secret, 'Φ+'), diag(a, b)); same(alone(secret, 'Φ−'), diag(a, b));
+    same(alone(secret, 'Ψ+'), diag(b, a)); same(alone(secret, 'Ψ−'), diag(b, a));
     same(alone(secret, null), diag(0.5, 0.5));
   }
 });
@@ -168,10 +175,10 @@ test('the lab: all 24 settings run, with the numbers of the page', () => {
   for (const method of ['ghz', 'qutrit']) for (const secret of Object.keys(SECRETS)) for (const who of ['bob', 'charlie', 'both'])
     assert.ok(runMathLab(mathLab, { method, secret, who }).every((x) => x.label && x.value && !x.value.includes('NaN')));
   const d = defaults(mathLab);
-  assert.equal(row(d, 'Charlie holds after Alice says Ψ'), '0: 75%, 1: 25%, no phase');
-  assert.equal(row(d, 'Charlie holds after Alice says Φ'), '0: 25%, 1: 75%, no phase');
+  assert.equal(row(d, 'Charlie holds after Alice says Φ'), '0: 75%, 1: 25%, no phase');
+  assert.equal(row(d, 'Charlie holds after Alice says Ψ'), '0: 25%, 1: 75%, no phase');
   assert.equal(row(d, 'Charlie holds before Alice says'), '0: 50%, 1: 50%, no phase');
-  assert.equal(row({ ...d, secret: 'plus' }, 'Charlie holds after Alice says Ψ'), '0: 50%, 1: 50%, no phase');
+  assert.equal(row({ ...d, secret: 'plus' }, 'Charlie holds after Alice says Φ'), '0: 50%, 1: 50%, no phase');
   assert.equal(row({ ...d, who: 'both' }, 'Match with the secret'), '100%');
   assert.equal(row({ ...d, method: 'qutrit' }, 'Charlie’s share alone'), '0: 33.3%, 1: 33.3%, 2: 33.3%, no phase');
   assert.equal(row({ ...d, method: 'qutrit', who: 'both' }, 'Match with the secret'), '100%');

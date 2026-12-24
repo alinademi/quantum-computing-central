@@ -11,18 +11,18 @@ export const SECRETS: Record<'zero' | 'one' | 'plus' | 'tilted', State> = {
   zero: [c(1), c(0)], one: [c(0), c(1)], plus: [c(R), c(R)], tilted: [c(Math.sqrt(3) / 2), c(0.5)],
 };
 
-/** Alice's four Bell results on her two qubits, named as in the paper: Ψ± = (|00⟩±|11⟩)/√2, Φ± = (|01⟩±|10⟩)/√2. */
-export const BELLS = ['Ψ+', 'Ψ−', 'Φ+', 'Φ−'] as const;
+/** Alice's four Bell results on her two qubits, named as on the site: Φ± = (|00⟩±|11⟩)/√2, Ψ± = (|01⟩±|10⟩)/√2. The paper swaps Φ and Ψ. */
+export const BELLS = ['Φ+', 'Φ−', 'Ψ+', 'Ψ−'] as const;
 export type Bell = (typeof BELLS)[number];
-const BELL: Record<Bell, State> = {
-  'Ψ+': [c(R), c(0), c(0), c(R)], 'Ψ−': [c(R), c(0), c(0), c(-R)],
-  'Φ+': [c(0), c(R), c(R), c(0)], 'Φ−': [c(0), c(R), c(-R), c(0)],
+export const BELL_STATES: Record<Bell, State> = {
+  'Φ+': [c(R), c(0), c(0), c(R)], 'Φ−': [c(R), c(0), c(0), c(-R)],
+  'Ψ+': [c(0), c(R), c(R), c(0)], 'Ψ−': [c(0), c(R), c(-R), c(0)],
 };
 
 /** The two helper qubits (not normalized) after Alice reads the given result. Its squared length is the chance of that result. */
 function helpers(secret: State, bell: Bell): State {
   const all = tensor(secret, ghz());
-  return [0, 1, 2, 3].map((bc) => BELL[bell].reduce((t, amp, sa) => add(t, mul(conj(amp), all[sa * 4 + bc])), c(0)));
+  return [0, 1, 2, 3].map((bc) => BELL_STATES[bell].reduce((t, amp, sa) => add(t, mul(conj(amp), all[sa * 4 + bc])), c(0)));
 }
 
 /** After Alice's result and one helper's +/− result x: the chance of that pair, and the other helper's qubit before any fix. */
@@ -92,8 +92,8 @@ const size = (z: C) => Math.sqrt(abs2(z));
 const show = (rho: Matrix) => rho.map((row, i) => i + ': ' + percent(row[i].re)).join(', ') +
   (rho.every((row, i) => row.every((z, j) => i === j || size(z) < 1e-12)) ? ', no phase' : ', with a phase between them');
 
-// The fix on the last qubit, by Alice's result and the helper's + or − (eq. 19 of the paper).
-const FIXES: [Bell, string, string][] = [['Ψ+', 'nothing', 'Z'], ['Ψ−', 'Z', 'nothing'], ['Φ+', 'X', 'Z then X'], ['Φ−', 'Z then X', 'X']];
+// The fix on the last qubit, by Alice's result and the helper's + or − (eq. 19 of the paper, renamed).
+const FIXES: [Bell, string, string][] = [['Φ+', 'nothing', 'Z'], ['Φ−', 'Z', 'nothing'], ['Ψ+', 'X', 'Z then X'], ['Ψ−', 'Z then X', 'X']];
 const apply = (fix: string, [a, b]: State): State => {
   const z: State = fix.includes('Z') ? [a, scale(b, -1)] : [a, b];
   return fix.includes('X') ? [z[1], z[0]] : z;
@@ -124,8 +124,8 @@ export const mathLab: MathLab = {
     const exact = { label: 'Precision', value: 'Ideal values, no shots. Percent rounded to three digits.' };
     if (method === 'ghz') {
       if (who !== 'both') return [
-        { label: name + ' holds after Alice says Ψ+ or Ψ−', value: show(alone(state, 'Ψ+')) },
         { label: name + ' holds after Alice says Φ+ or Φ−', value: show(alone(state, 'Φ+')) },
+        { label: name + ' holds after Alice says Ψ+ or Ψ−', value: show(alone(state, 'Ψ+')) },
         { label: name + ' holds before Alice says anything', value: show(alone(state, null)) },
         exact,
       ];
@@ -149,7 +149,7 @@ export const mathLab: MathLab = {
   },
 };
 
-const got = alone(SECRETS.tilted, 'Ψ+');
+const got = alone(SECRETS.tilted, 'Φ+');
 const sure = (x: number, y: number) => Math.abs(x - y) < 1e-12;
 const choices = [
   'Nothing: half 0 and half 1, whatever Alice said',
@@ -160,5 +160,5 @@ export const guess = makeGuess({
   question: 'GHZ split. The secret is (√3|0⟩ + |1⟩)/2 and Charlie has Alice’s result, but no help from Bob. What does Charlie hold?',
   choices,
   answer: sure(got[0][0].re, 0.5) ? 0 : sure(size(got[0][1]), 0) ? 1 : 2,
-  why: 'Keep the starting settings. After Ψ+ or Ψ− Charlie reads 0 with chance 75% and 1 with 25%, with no phase. After Φ+ or Φ− the two chances swap.',
+  why: 'Keep the starting settings. After Φ+ or Φ− Charlie reads 0 with chance 75% and 1 with 25%, with no phase. After Ψ+ or Ψ− the two chances swap.',
 });

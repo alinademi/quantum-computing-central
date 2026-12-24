@@ -1517,7 +1517,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
-| gidney-2021-honeycomb | Gidney et al. | 2021 | A Fault-Tolerant Honeycomb Memory | arXiv | Paper | Research | - | arXiv:2108.10457 | https://arxiv.org/abs/2108.10457v2 | journal text not read |
+| gidney-2021-honeycomb | Gidney et al. | 2021 | A Fault-Tolerant Honeycomb Memory | Quantum | Paper | Research | 10.22331/q-2021-12-20-605 | arXiv:2108.10457 | https://arxiv.org/abs/2108.10457v2 | read as arXiv v2; journal text not compared |
 | wootton-2022-floquet | Wootton | 2022 | Measurements of Floquet code plaquette stabilizers | arXiv | Paper | Research | - | arXiv:2210.13154 | https://arxiv.org/abs/2210.13154v1 | preprint |
 | mclauchlan-2026-compass | McLauchlan et al. | 2026 | Error-Corrected Memory and Logic on a Heavy-Hex Superconducting-Qubit Processor | arXiv | Paper | Research | - | arXiv:2610.11658 | https://arxiv.org/abs/2610.11658v1 | preprint |
 

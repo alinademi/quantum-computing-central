@@ -1119,6 +1119,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | knill-2003-bounds | Knill | 2003 | Bounds on the probability of success of postselected nonlinear sign shifts implemented with linear optics | Physical Review A | Paper | Research | 10.1103/PhysRevA.68.064303 | arXiv:quant-ph/0307015 | https://arxiv.org/abs/quant-ph/0307015v1 | arXiv title: "Bounds on the Probability of Success of Postselected Non-linear Sign Shifts Implemented with Linear Optics" |
 | ralph-2002-cnot | Ralph et al. | 2002 | Linear optical controlled-NOT gate in the coincidence basis | Physical Review A | Paper | Research | 10.1103/PhysRevA.65.062324 | arXiv:quant-ph/0112088 | https://arxiv.org/abs/quant-ph/0112088v1 | arXiv title: "Linear Optical CNOT Gate in the Coincidence Basis" |
 | okamoto-2011-cnot | Okamoto et al. | 2011 | Realization of a Knill-Laflamme-Milburn controlled-NOT photonic quantum circuit combining effective optical nonlinearities | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.1018839108 | arXiv:1006.4743 | https://arxiv.org/abs/1006.4743v1 | arXiv title: "Realization of a Knill-Laflamme-Milburn C-NOT gate -a photonic quantum circuit combining effective optical nonlinearities" |
+| baldwin-2022-volume | Baldwin et al. | 2022 | Re-examining the quantum volume test: Ideal distributions, compiler optimizations, confidence intervals, and scalable resource estimations | Quantum | Paper | Research | 10.22331/q-2022-05-09-707 | arXiv:2110.14808 | https://arxiv.org/abs/2110.14808v3 | - |
+| jurcevic-2021-volume | Jurcevic et al. | 2021 | Demonstration of quantum volume 64 on a superconducting quantum computing system | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/abe519 | arXiv:2008.08571 | https://arxiv.org/abs/2008.08571v2 | - |
+| moses-2023-racetrack | Moses et al. | 2023 | A Race-Track Trapped-Ion Quantum Processor | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.041052 | arXiv:2305.03828 | https://arxiv.org/abs/2305.03828v2 | - |
+| quantinuum-2025-volume-blog | Quantinuum | 2025 | Quantinuum Dominates the Quantum Landscape: New World-Record in Quantum Volume | Quantinuum blog | Vendor blog | Undergraduate | - | - | https://www.quantinuum.com/blog/quantum-volume-milestone | Vendor claim |
+| quantinuum-2025-release | Quantinuum | 2025 | Quantinuum Systems Releases November 3rd, 2025 | Quantinuum documentation | Vendor release | Undergraduate | - | - | https://docs.quantinuum.com/product-updates/posts/systems_11_2025/ | Vendor claim |
+| aqt-2026-volume | Alpine Quantum Technologies | 2026 | AQT Sets New European Industry Standard: Introducing the LYNX Series with Record-Breaking Quantum Volume | AQT | Vendor release | Undergraduate | - | - | https://www.aqt.eu/lynx-quantum-volume-record/ | Vendor claim |
 
 ## Learn more
 
@@ -2245,6 +2251,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | modality-compare | linke-2017-architectures | Full paper: ions vs superconducting links | https://arxiv.org/abs/1702.01852 |
 | quantum-volume | cross-2019-volume | Full paper: quantum volume | https://arxiv.org/abs/1811.12926 |
 | quantum-volume | wack-2021-clops | Section III.B, Quantum volume | https://arxiv.org/abs/2110.14108 |
+| quantum-volume | baldwin-2022-volume | Section 6, the newer pass rule | https://arxiv.org/pdf/2110.14808v3#page=18 |
 | system-metrics | wack-2021-clops | Section III.C, Circuit layer operations per second | https://arxiv.org/abs/2110.14108 |
 | system-metrics | mckay-2023-layer | Full paper: layer fidelity and EPLG | https://arxiv.org/abs/2311.05933 |
 | system-metrics | proctor-2024-benchmarking | Full paper: benchmarking review | https://arxiv.org/abs/2407.08828 |

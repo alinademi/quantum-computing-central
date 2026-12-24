@@ -1,0 +1,74 @@
+---
+description: "What the quantum volume test measures: random circuits, heavy outputs, a pass mark of two thirds, and what the one number leaves out."
+answer: "Quantum volume is one number, 2 to the power m, for the largest size m at which a machine passes a test on random circuits with m qubits and m layers. Passing means that heavy outputs, those above the middle of the ideal chances, turn up clearly more than two times in three. It does not measure speed, qubits beyond that size, or how any particular program runs."
+myth:
+  claim: "Passing the quantum volume test at size m means that circuits of that size run correctly."
+  truth: "Passing only needs heavy outputs clearly more than two times in three, and random output gives them about half the time. If noise simply mixes in random output, a share of ideal output of about one half (48% for wide circuits, 49% in the lab at 4 qubits) lifts the average to two thirds. So under that kind of noise, about half of what a passing machine puts out could be noise."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-volume.ts';
+
+<Depth level="kid">
+
+Picture an obstacle course for a team. The team and the course grow together: 2 players and 2 rounds, then 3 and 3, then 4 and 4. The courses are made up at random. The team moves up a size only if it does well often enough. Its score comes from the largest size it still passes.
+
+A quantum computer's score works like this. The players are its qubits, its pieces of quantum information. The rounds are layers of random moves. An ordinary computer first works out which answers a perfect machine would give more often than the rest. Call them the heavy answers. On large courses a perfect machine gives a heavy answer about 85 times in 100. In the small lab below, with 4 qubits, it is about 84. A machine that just answers at random does so about 50 times in 100. To pass a size, a machine must clearly do better than 2 times in 3.
+
+If the largest size passed is 5, the quantum volume is 2 × 2 × 2 × 2 × 2 = 32. That is one handy number.
+
+Where the picture breaks: a team learns from practice, and the machine does not. And the number hides a lot. It does not say how fast the team ran, how many players sat on the bench, or how well the machine does one job you care about.
+
+</Depth>
+
+<Depth level="student">
+
+**The test.** It uses *model circuits* with m qubits and m layers. Each layer pairs the qubits at random and applies a random two-qubit gate to each pair. It needs [links between qubits](/learn/connectivity/): pairs that are not connected must be brought together with extra gates, which adds errors.
+
+**Heavy outputs.** For each circuit, an ordinary computer works out the ideal chance of every output. The heavy outputs are those above the middle value (the median). The score of a run is how often the machine gives one of them.
+
+**A small example.** Two qubits with ideal chances 0.4, 0.3, 0.2 and 0.1. The median is 0.25, so the first two outputs are heavy. A perfect machine gives a heavy one with chance 0.4 + 0.3 = 0.7. A machine that answers at random does so with chance 0.5. If half the runs are ideal and half random, the chance is 0.6, below two thirds.
+
+**The number.** The test asks for many different circuits and a safety margin below the average. The largest size m that passes gives the quantum volume $V_Q = 2^m$.
+
+**The margin.** Take an average of 0.68. In the rule of the 2019 paper, on 100 circuits it takes a margin off and compares 0.587 with two thirds: fail. On 5,000 circuits the margin is smaller, so it compares 0.6668: pass, barely.
+
+**Limit.** A machine with many qubits but noisy gates gets a small number, and its other qubits do not show up in it. Single gates are better studied with [randomized benchmarking](/learn/randomized-benchmarking/). The number also says nothing about speed, about error-corrected qubits, or about one program you want to run.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definition** ([Cross and others, section II](https://arxiv.org/pdf/1811.12926v2#page=1)). A model circuit on m qubits has d layers. Each layer applies a random permutation and then a Haar-random SU(4) gate to each of the ⌊m/2⌋ pairs. A compiler may rewrite or approximate the circuit, but must make an honest attempt to run it. With ideal chances $p(x)$, the heavy set is $H = \{x : p(x) > p_\text{med}\}$, and the heavy probability of a run is $h = \sum_{x \in H} q(x)$, where q is what the machine really does. With d(m) the largest depth such that every depth up to it passes, $\log_2 V_Q = \max_m \min(m, d(m))$. The newer rule below and the lab use square circuits, d = m.
+
+**The 2019 pass rule** ([appendix C](https://arxiv.org/pdf/1811.12926v2#page=11)). Use at least $n_c = 100$ circuits, each run $n_s$ times, count the $n_h$ heavy results, and put $\hat h = n_h/(n_c n_s)$. Pass if
+
+$$
+\frac{n_h - 2\sqrt{n_h(n_s - n_h/n_c)}}{n_c n_s} = \hat h - 2\sqrt{\frac{\hat h(1-\hat h)}{n_c}} > \frac23 .
+$$
+
+The number of runs per circuit drops out: only the number of circuits narrows the margin. The paper calls two standard errors a 97.5% one-sided level. That figure rests on treating the average as normally distributed.
+
+**A newer rule.** [Baldwin and others (2022)](https://arxiv.org/pdf/2110.14808v3#page=18) build the lower bound by resampling the data (a bootstrap). It is tighter at the usual number of runs per circuit. [In their own example](https://arxiv.org/pdf/2110.14808v3#page=21) at size 10, the test passes after 213 circuits instead of 707. So always ask which rule was used.
+
+**What a perfect machine scores.** For wide circuits the ideal heavy probability tends to $(1+\ln 2)/2 \approx 0.847$. For a uniformly random state on $D = 2^m$ outputs the average is exactly $\tfrac12 + \tfrac12(H_D - H_{D/2})$, with $H_n = 1 + \tfrac12 + \dots + \tfrac1n$; that is 0.792 at two qubits. Small model circuits need not follow either value. The lab's own averages, for its 100 fixed circuits, are 0.774, 0.831 and 0.843 at 2, 3 and 4 qubits.
+
+**Cost and speed.** Finding the heavy set means computing all $2^m$ ideal chances on an ordinary computer, which grows out of reach as m grows. Speed is a separate measure, such as circuit layers per second ([Wack and others](https://arxiv.org/pdf/2110.14108v2#page=4)).
+
+**Dated values.** A list by date, not a ranking. The largest we found, as of 2026-12-24, in three searches, is $2^{25}$.
+
+- 2019 (paper): Cross and others, IBM devices, [volume 16](https://arxiv.org/pdf/1811.12926v2#page=5).
+- August 2020 (paper): Jurcevic and others, IBM, [volume 64](https://arxiv.org/pdf/2008.08571v2#page=1).
+- May 2023 (paper): Moses and others, Quantinuum H2, [volume $2^{16}$ = 65,536](https://arxiv.org/pdf/2305.03828v2#page=1).
+- May 2025 (vendor blog): Quantinuum H2, [volume $2^{23}$ = 8,388,608](https://www.quantinuum.com/blog/quantum-volume-milestone).
+- November 2025 (vendor release): Quantinuum H2-2, [volume $2^{25}$ = 33,554,432](https://docs.quantinuum.com/product-updates/posts/systems_11_2025/).
+- May 2026 (vendor release): AQT LYNX, [volume $2^{15}$ = 32,768](https://www.aqt.eu/lynx-quantum-volume-record/).
+
+</Depth>
+
+<Lab title="Pass the test" intro="Choose the size of the circuits and how much of the ideal signal survives. The lab works out 100 fixed random circuits. The number of circuits you pick changes only a what-if: the lower bound you would get if the average stayed the same." model="Exact simulation" notShown="Real hardware noise (here random output is simply mixed in), sampled runs, compiling, connectivity, the newer bootstrap rule and any machine's data.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-volume" lab={mathLab} />
+</Lab>

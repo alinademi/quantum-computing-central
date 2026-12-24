@@ -1,0 +1,74 @@
+---
+description: "Why quantum key distribution needs an ordinary line that cannot be faked, how a shared secret or signatures give one, and what each costs."
+answer: "QKD protects a key only if Eve cannot change or fake the messages on the ordinary line. With no check, she can run one key exchange with Alice and another with Bob, and learn both keys. The first run needs a short shared secret, used for message tags, or signatures checked with public keys that are already trusted. Later runs can use key from earlier runs."
+myth:
+  claim: "QKD is protected by physics, so Alice and Bob need nothing in advance."
+  truth: "Physics does not say who is at the other end. With no check, Eve runs QKD with Alice and again with Bob, and with ideal devices neither sees an error. Before the first run they need a short shared secret, or signatures with public keys they already trust."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/authentication.ts';
+
+<Depth level="kid">
+
+Alice and Bob want a shared secret. In [BB84](/learn/bb84/) they send quantum bits, and then talk over an ordinary line.
+
+Now put a stranger, Eve, in the middle of both lines. To Alice she acts as Bob. To Bob she acts as Alice. She does the whole exchange once with each of them. Alice ends with a secret, and so does Bob, but each secret is shared with Eve. With perfect equipment, neither of them sees a mistake.
+
+So Alice and Bob must be able to tell each other's messages from fakes. There are two usual ways. They can share a short secret beforehand, and use it to add a tag to each message. Or they can use digital signatures, checked with public keys they already trust.
+
+Think of a tag as a secret mark at the end of a note. The picture breaks in two places. A real mark looks the same each time, but a tag is worked out from the note and the secret. With large numbers, a change to the note almost always calls for a different tag. And with the tags on this page, the whole secret of one tag must not be used again for the next, or Eve can work out a new tag herself.
+
+With the first way, the secret is small. When a run goes well, part of the new key can be kept for tags in the next run.
+
+</Depth>
+
+<Depth level="student">
+
+**The attack.** Eve cuts both the quantum line and the ordinary line. She runs one BB84 exchange with Alice and another with Bob. In both, the error rate is zero with ideal devices. Eve now reads anything Alice locks with her key, locks it again with Bob's key, and passes it on. Two keys of n bits, made this way, are equal only by chance, 1 in $2^n$. To stop this, Alice and Bob need a short shared secret for tags, or signatures checked with public keys they already trust.
+
+**A tag.** Pick a prime p, say 11. The secret is two random numbers below p, a and b. For a message that is one number m, the tag is the remainder of $am+b$ after dividing by p.
+
+Worked example. Let a = 3, b = 5 and m = 4. Then $3\cdot4+5=17$, so the tag is 6. Eve sees the message 4 and the tag 6. She does not know a or b: 11 pairs still fit, one for each value of a. Whatever other message she sends, with whatever tag, exactly one of the 11 pairs accepts it. Her chance in one try is 1 in 11. With a large p, the chance is tiny.
+
+**Use the key once.** Say Alice also tags the message 7 with the same a and b: $3\cdot7+5=26$, so the tag is 4. The two pairs (4, 6) and (7, 4) fit only a = 3, b = 5. Eve can now tag anything.
+
+**The other way.** With digital signatures, each side signs its messages with a private key, and the other checks them with the matching public key. The public key must already be trusted. This rests on forging being too hard to compute, at least until the run ends.
+
+**Limits.** A tag or a signature does not hide the message. Neither stops Eve from blocking the line, which can leave one or both of them without a key.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Tags.** Let p be prime. A message is $m=(m_1,\dots,m_L)$ with each $m_i$ below p, of a fixed length $L<p$. The key (a, b) is uniform and secret. The tag is
+
+$$
+t=m_1a+m_2a^2+\dots+m_La^L+b \pmod p .
+$$
+
+- **Nothing seen.** Any message and tag is accepted with chance 1/p, since b is uniform.
+- **One try after one message and its tag.** Every a still fits, each with one b. A pair $(m',t')$ with $m'\ne m$ passes exactly when a is a root of a nonzero polynomial of degree at most L. So the chance is at most L/p, and some choice reaches it.
+- **Several tries.** A rejection rules out at most L values of a. Over q tries, the chance that any passes is at most qL/p: until one passes she has had only rejections, so each try is fixed by the message and tag she saw, and passes with chance at most L/p. Add the q chances.
+- **Fixed length.** If lengths may differ, adding zeros at the end of a message leaves its tag unchanged.
+
+**Using part of the key again.** Keep a and take a new, uniform, secret b for each message. Each tag is then uniform whatever a is, because its b is fresh and uniform, so the tags say nothing about a. One try to change a tagged message still passes with chance at most L/p, and one try with a new b with chance 1/p. The receiver must accept each b only once. Rejected tries do tell Eve something about a, as above.
+
+**Using all of it again** breaks the tag for every L. From $(m_1,t_1)$ and $(m_2,t_2)$ with $m_1\ne m_2$ and the same a and b, the pair $(2m_1-m_2,\;2t_1-t_2)$ always passes (for p > 2), because the sum without b is linear in the message. With one number per message, Eve also learns a and b.
+
+Tags from strongly universal hash families go back to Wegman and Carter (1981), as [Portmann and Renner, Section VII.A](https://arxiv.org/pdf/2102.00021v2#page=35) explain. The bounds above are for the polynomial form shown. [Privacy amplification](/learn/randomness-extraction/) also uses hash functions, for a different aim.
+
+**Counting the key.** Our own example: a message of 1 MB (8 million bits), p = $2^{127}-1$, cut into numbers of 126 bits, gives L = 63,493 and a forging chance of about $2^{-111}$ per try. The key is about 254 random bits for the first message and, keeping a, 127 for each later one. A tag of the form $am+b$ over one field as large as the message would need about 16 million. For the shared secret to last, each run of QKD must make more key than its tags use. A bound on the failure chance of the whole is the [sum of the bounds](https://arxiv.org/pdf/2102.00021v2#page=38) for QKD and for the tags.
+
+**Signatures.** Reported, not proved here: [Mosca, Stebila and Ustaoglu, Theorem 2](https://arxiv.org/pdf/1206.6150v1#page=10), in their model of BB84 with genuine public keys. Suppose attackers with limited classical and quantum computers have only a negligible chance to break the signature scheme. Then the key stays secret even from an attacker who has unlimited computing power after the run, when the messages can no longer be changed. If Eve can forge signatures during the run, the attack above works.
+
+**One agency's position.** The UK National Cyber Security Centre's paper [Quantum networking technologies](https://www.ncsc.gov.uk/paper/quantum-networking-technologies) (version 1.0, 5 August 2025) says: "QKD does not provide authentication, nor do any other quantum techniques." It names two ways to add it: post-quantum cryptography, or symmetric-key tags with pre-shared keys. This is a national agency's position, not a theorem.
+
+</Depth>
+
+<Lab title="Stand in the middle" intro="Choose how the ordinary line is checked, the size of p and the length of the message. See what Eve can get accepted." model="Math calculation" notShown="The qubits, noise, any signature scheme, blocking the line, the rest of the protocol and any real device. Messages and keys are small made-up numbers. Real tags use a far larger p.">
+  <Guess {...guess} />
+  <CalcLab id="authentication" lab={mathLab} />
+</Lab>

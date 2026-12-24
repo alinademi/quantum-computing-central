@@ -1,0 +1,84 @@
+---
+description: "Wiesner's bank notes hold qubits only the bank can check. See how often a forger succeeds, and why money anyone can check is far harder."
+answer: "Quantum money is a bank note that holds qubits in secret states. Only the bank has the list, so only the bank can check a note. A forger with one note cannot always copy it, but can get lucky: per qubit, both notes pass with chance 3/4 at best if he cannot ask the bank. Money that anyone can check is much harder and rests on extra assumptions."
+myth:
+  claim: "Quantum states cannot be copied, so quantum money cannot be forged."
+  truth: "No-cloning only rules out a perfect copy every time. A forger with one note can make two that both pass with chance 3/4 for each qubit, and a bank that hands checked notes back can be made to give the whole secret away."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-money.ts';
+
+<Depth level="kid">
+
+A bank prints a note with a serial number and a row of 20 tiny quantum things, called qubits. Each qubit is set in one of four ways, picked at random. The bank writes the secret list in its own book.
+
+To check a note you take it to the bank. The bank reads each qubit in the way its list says.
+
+A forger does not have the list. A qubit read the wrong way changes. Say the forger reads every qubit the same way and makes two notes from what he saw. For one qubit, both notes pass 5 times in 8. For all 20, about 8 times in 100,000. Without help from the bank, the best possible copying machine does better: about 3 times in 1,000.
+
+So forging is unlikely, not impossible. And a careless bank that hands notes back after checking them can be tricked into giving the secret away.
+
+The bank note picture breaks in one place: keeping qubits safe for a long time is still very hard, so you could not carry such a note in a wallet.
+
+</Depth>
+
+<Depth level="student">
+
+**Wiesner's notes.** Stephen Wiesner proposed them around 1970; the paper appeared in 1983. Each qubit is $|0\rangle$, $|1\rangle$, $|+\rangle$ or $|-\rangle$, all equally likely, the same four states as in [BB84](/learn/bb84/). The bank keeps the list under the serial number and measures each qubit in its own basis. A forger cannot make a perfect copy of an unknown state ([no-cloning](/learn/no-cloning/)), but he can try for a copy that often passes.
+
+**Worked example.** The forger measures one qubit in the 0/1 basis and prepares two qubits showing the result. Half the time the bank's basis is 0/1, and both pass. Half the time it is +/−, and each passes like a coin flip, so both pass 1 time in 4. So both pass with
+
+$$\tfrac12 \times 1 + \tfrac12 \times \tfrac14 = \tfrac58.$$
+
+Turning the measuring basis to any other angle in the same plane gives 5/8 again.
+
+**The best a forger can do with one note.** If he cannot ask the bank anything, two notes both pass with chance at most $(3/4)^n$ for n qubits, and a copier that reaches it exists ([Molina, Vidick and Watrous, Theorem 1](https://arxiv.org/pdf/1202.4010v1#page=2)). For 20 qubits that is 0.32%, against 0.0083% for measure and copy.
+
+**The bank can leak.** Suppose the forger may hand in a note many times.
+
+- If the bank gives the note back even when it fails, one check per qubit reads the whole list ([Lutomirski](https://arxiv.org/pdf/1010.0256v1#page=1)).
+- If the bank keeps every failed note and returns only good ones, a careful forger can still learn the list, with as small a chance of being caught as he likes, by asking many times ([Nagaj and others](https://arxiv.org/pdf/1404.1507v4#page=2)).
+
+One fix: after each check the bank hands out a fresh note, not the one it checked. That stops both attacks. The bank still has to be asked every time.
+
+**Money anyone can check.** This is called public-key quantum money. It is much harder. If the check is public, a forger with unlimited computing power could search for a state that passes it, so security needs an assumption about what a forger can compute ([Aaronson's notes, §8.1.2](https://www.scottaaronson.com/qclec.pdf#page=62)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Measure and copy.** In a measuring basis at angle θ from 0/1, a result with probability p gives two copies that both pass with chance p². Averaging $p^3 + (1 - p)^3 = 1 - 3p(1-p)$ over the four states gives 5/8 for every θ. One copy alone passes with 3/4.
+
+**The optimal copier** takes one qubit to two, $\Phi(\rho) = A_0 \rho A_0^\dagger + A_1 \rho A_1^\dagger$ with
+
+$$A_0 = \tfrac{1}{\sqrt{12}}\begin{pmatrix}3&0\\0&1\\0&1\\1&0\end{pmatrix},\qquad A_1 = \tfrac{1}{\sqrt{12}}\begin{pmatrix}0&1\\1&0\\1&0\\0&3\end{pmatrix}$$
+
+([§3.2](https://arxiv.org/pdf/1202.4010v1#page=7)). Both copies pass with 3/4, and either one alone with 5/6. The theorem that nothing does better covers one note in, two out, no bank access, and the four states used equally often.
+
+**The probe attack on a strict bank.** A check is one hand-in of the note. To learn one qubit, the forger starts a probe in $|0\rangle$ and N times turns it by $\pi/2N$, applies X to the money qubit if the probe is 1, and hands in the note. For $|+\rangle$ the X does nothing, so the probe turns all the way to 1. For $|0\rangle$ or $|1\rangle$ each check puts the probe back to 0, and the forger survives all N with chance $c = \cos^{2N}(\pi/2N)$. A second run with $-X$ picks out $|-\rangle$, with the same risk c for $|0\rangle$ and $|1\rangle$. Neither $|+\rangle$ nor $|-\rangle$ is ever caught, in either run. Anything left is 0 or 1 and is safe to measure. With both runs on all n qubits that is $2Nn$ checks, and over random notes the chance of never being caught is
+
+$$\Big(\tfrac{1 + c^2}{2}\Big)^n.$$
+
+For 20 qubits: 1.3% with N = 10, 61.4% with N = 100 and 95.2% with N = 1000. N is even here.
+
+**Public-key money, as of December 2026.** In 2022, Liu, Montgomery and Zhandry wrote that no publicly checkable scheme was yet proven secure from standard assumptions ([p. 1](https://arxiv.org/pdf/2211.11994v2#page=1)). Some results, each with its conditions:
+
+- **Hidden subspaces, idealized.** Aaronson and Christiano's scheme is secure with no hardness assumption if the checks are black boxes the forger can only query ([Theorem 27](https://arxiv.org/pdf/1203.4740v3#page=32)). Real code is not a black box.
+- **Hidden subspaces from random polynomials.** For the version over $\mathbb F_2$ with polynomials of constant degree at least 3, a polynomial-time quantum algorithm recovers the subspace from one note ([Bilyk, Doliskani and Gong](https://arxiv.org/pdf/2205.10488v2#page=6)).
+- **Hidden subspaces with obfuscation.** Secure if injective one-way functions and indistinguishability obfuscation both exist and resist quantum computers ([Zhandry, Corollary 6.6](https://arxiv.org/pdf/1711.02276v3#page=43)).
+- **Stabilizer states.** Aaronson's first explicit scheme is insecure for most choices of its parameters ([Lutomirski and others](https://arxiv.org/pdf/0912.3825v1#page=6)).
+- **Degree-2 hashes.** For Zhandry's scheme built on them, the same paper by Bilyk and others gives an algorithm that copies notes ([Bilyk and others, p. 3](https://arxiv.org/pdf/2205.10488v2#page=3)).
+- **A family of lattice schemes.** When a note is a superposition of short vectors y with $A^T y = u \bmod q$ and A is random, the scheme cannot be both secure and publicly checkable, also with a few public short vectors in the kernel. This covers Khesin, Lu and Shor's scheme ([Liu and others](https://arxiv.org/pdf/2211.11994v2#page=3)).
+- **Group actions.** Zhandry's scheme is secure in a model where the forger uses the group action only as a black box, if a new strengthening of the discrete logarithm assumption, called D2X/min, holds ([Theorem 4.13](https://arxiv.org/pdf/2307.12120v5#page=35)).
+
+A stronger notion, where even the mint cannot make two identical notes, is called quantum lightning ([Zhandry](https://arxiv.org/pdf/1711.02276v3#page=1)).
+
+</Depth>
+
+<Lab title="Forge a note" intro="Pick what the forger does and how long the note is. Only the two bank attacks ask the bank; a strict bank keeps any note that fails. See how often two notes pass and how often the bank was asked." model="Math calculation" notShown="Real photons, storing qubits, noise or a bank that forgives some wrong qubits, other attacks, or any public-key scheme.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-money" lab={mathLab} />
+</Lab>

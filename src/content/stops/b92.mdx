@@ -1,0 +1,83 @@
+---
+description: "B92 shares a key with only two overlapping quantum states. See how much Bob keeps, and how a lossy line can hide a spy."
+answer: "B92 is a key protocol that uses only two states, not at right angles. Bob keeps the signals whose result rules one state out. With |0⟩ and |+⟩ that is 1 in 4, and on a lossy line a spy can hide by sending on only the signals she can identify for sure."
+myth:
+  claim: "If two states cannot be told apart every time, a spy must leave errors."
+  truth: "Part of the time a measurement can tell them apart for sure. A spy who sends on only those signals leaves no errors, only loss."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/b92.ts';
+
+<Depth level="kid">
+
+Alice and Bob want to share secret bits. This way is simpler than BB84, the best-known one: Alice sends each quantum bit in just one of two ways. One way means 0, the other means 1. The two ways overlap, so no reading can tell them apart every time.
+
+Bob tries a test on each one. Sometimes it says "that was not the first way", so he knows it was the second. Sometimes it says "not the second". Often it says nothing, and they drop that one. What he keeps, he knows.
+
+A spy can play too. When her test makes her sure, she sends Bob a new quantum bit in the right way. When she is not sure, she sends nothing. Lines lose many quantum bits anyway. If the line already loses enough, Bob sees nothing strange, and she knows every bit he keeps.
+
+So with only these two signals, a lossy line can hide a spy, with no mistakes to give her away.
+
+Where the picture breaks: a real thing can be tested again and again. Testing a quantum bit often changes it.
+
+</Depth>
+
+<Depth level="student">
+
+B92, proposed by Charles Bennett in 1992, is a simpler cousin of [BB84](/learn/bb84/) with only two states: $|0\rangle$ for bit 0 and $|{+}\rangle$ for bit 1. They overlap, so no measurement names them correctly every time.
+
+Bob measures in the 0/1 basis or in the +/− basis, picked at random.
+
+- In 0/1, the result 1 means Alice did not send $|0\rangle$. So the bit is 1.
+- In +/−, the result − means she did not send $|{+}\rangle$. So the bit is 0.
+- Any other result says nothing, and he drops it.
+
+He tells Alice which positions he kept, not what he got.
+
+Worked count: Alice sends $|0\rangle$. The 0/1 test never gives 1. The +/− test, picked half the time, gives − half the time. So Bob keeps this signal with chance 1/2 × 1/2 = 1/4, and the same for $|{+}\rangle$. With no noise and no spy he is never wrong. A better measurement that is never wrong keeps about 29% ([telling states apart](/learn/state-discrimination/)).
+
+**A spy who guesses.** She measures each signal in the best way to guess and sends her guess. Bob keeps as many as before, but for this pair 14.6% of them are wrong.
+
+**A spy who waits to be sure.** She uses the never-wrong measurement. It succeeds on about 29% of signals. She sends exactly those on a perfect line of her own and drops the rest. She makes no errors. If Alice and Bob expect about 29% or less to arrive, she knows every kept bit and they see the numbers they expect. If they expect half, she does this to some signals only and still learns about 41% of the kept bits, with no errors.
+
+One limit: this counts one photon per signal and perfect devices. Security proofs for B92 exist, each with its own conditions.
+
+</Depth>
+
+<Depth level="engineer">
+
+**States and test.** Alice sends $u_0$ or $u_1$, each half the time, with overlap $c = |\langle u_0|u_1\rangle|$ and $0 < c < 1$. Let $u^\perp$ be the state at right angles to u. Bob uses the [POVM](/learn/povm/)
+
+$$
+F_0 = \tfrac12 |u_1^\perp\rangle\langle u_1^\perp|,\quad F_1 = \tfrac12 |u_0^\perp\rangle\langle u_0^\perp|,\quad F_\text{none} = I - F_0 - F_1 .
+$$
+
+$F_0$ never clicks on $u_1$, so it means bit 0, and the other way round. Bob keeps $(1 - c^2)/2$ of the signals that arrive, for either bit. The best never-wrong measurement would keep $1 - c$.
+
+**[Guess and resend](/learn/intercept-resend/).** The spy measures the signals one at a time so as to guess with the least error, sends the guessed state, and drops some signals at random to match the line. Bob keeps the same fraction, because it does not depend on which of the two states arrives. A wrong guess then gives only wrong bits at that same rate, so the error rate is the chance of a wrong guess, $(1 - \sqrt{1 - c^2})/2$: 14.6% for $|0\rangle$ and $|{+}\rangle$. No spy who measures every signal, sends one of the two states and drops signals only at random gets fewer errors.
+
+**Send only when sure.** Never-wrong discrimination succeeds with chance $1 - c$. Let the honest line pass a share t of the signals. The spy measures a share $g = \min(1, (1-t)/c)$, sends the true state when sure and nothing otherwise, and lets the rest through, all on a lossless line. Then $1 - gc$ of the signals are left, and she drops more if that is above t. So t arrive and $t(1-c^2)/2$ are kept per signal sent, both as with no spy, with no errors. The share of kept bits she knows is
+
+$$
+K = \min\left(1,\ \frac{(1-t)(1-c)}{c\,t}\right).
+$$
+
+For $|0\rangle$ and $|{+}\rangle$, K = 1 when t is at most $1 - c \approx 29.3\%$, that is, from 5.3 dB of loss on. At t = 50%, K ≈ 41%. That is enough for the attack, not a border of safety: at any loss at all, K is above 0. It assumes one photon per signal, one signal measured at a time, a lossless line for her, and that Bob checks only how many arrive, how many he keeps and the errors.
+
+**Why not BB84.** To be sure that one of BB84's four states was sent, a measurement result must have no chance on the other three. Two different states span a qubit, so such a result has no chance at all. No measurement on one qubit is ever sure which of the four it got. (Weak laser pulses open another way in, as [BB84](/learn/bb84/) says.)
+
+**What is proven.** Reported, not proved here.
+
+- [Tamaki, Koashi and Imoto (2003)](https://arxiv.org/pdf/quant-ph/0212162v2#page=4) prove B92 secure against any attack with perfect devices and a channel with no loss, in the limit of many signals. For depolarizing noise, $\rho \to (1-p)\rho + \frac{p}{3}(X\rho X + Y\rho Y + Z\rho Z)$, their proof gives a key up to p of about 0.034. That is the bound of this proof, not a known maximum.
+- [Tamaki and Lütkenhaus (2004)](https://arxiv.org/pdf/quant-ph/0308048v2#page=1) extend it to a channel with loss and noise. They assume a perfect single-photon source, a perfect measurement at Bob and a counter that tells one photon from none or several.
+- A different design sends a bright reference pulse with each faint one. Bob watches the bright one, so the spy cannot remove the faint one without causing errors, as [Gisin and others describe](https://arxiv.org/pdf/quant-ph/0101098v2#page=9). This page does not state a security proof for it.
+
+</Depth>
+
+<Lab title="Two states and a lossy line" intro="Choose the two states, the spy and how many signals arrive on the honest line. See what Bob keeps, the errors and what the spy learns." model="Ideal probabilities" notShown="Noise, detector dark counts, weak laser pulses, the bright reference pulse, attacks on many signals together, error correction, privacy amplification, authentication and sampled shots.">
+  <Guess {...guess} />
+  <CalcLab id="b92" lab={mathLab} />
+</Lab>

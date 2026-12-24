@@ -18,12 +18,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| acin-2007-device-independent | Acín et al. | 2007 | Device-independent security of quantum cryptography against collective attacks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.230501 | arXiv:quant-ph/0702152 | - | - |
 | bahrami-2026-transmon | Bahrami et al. | 2026 | High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime | arXiv | Preprint | Research | - | arXiv:2612.10217 | https://arxiv.org/abs/2612.10217v1 | v1, 7 December 2026 |
+| bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
+| ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
+| gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
+| liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
+| lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
+| lutomirski-2010-online | Lutomirski | 2010 | An online attack against Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1010.0256 | - | - |
 | marxer-2025-gates | Marxer et al. | 2025 | Above 99.9% Fidelity Single-Qubit Gates, Two-Qubit Gates, and Readout in a Single Superconducting Quantum Device | arXiv | Preprint | Research | - | arXiv:2508.16437 | https://arxiv.org/abs/2508.16437v1 | arXiv record names PRX Quantum 7, 020333 (2026) |
+| molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
+| nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
+| pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
 | ransford-2025-helios | Ransford et al. | 2025 | Helios: A 98-qubit trapped-ion quantum computer | arXiv | Preprint | Research | - | arXiv:2511.05465 | https://arxiv.org/abs/2511.05465v1 | v1, 7 November 2025 |
 | anwar-2004-parahydrogen | Anwar et al. | 2004 | Preparing high purity initial states for nuclear magnetic resonance quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.93.040501 | arXiv:quant-ph/0312014 | - | - |
 | braunstein-1999-separability | Braunstein et al. | 1999 | Separability of very noisy mixed states and implications for NMR quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.1054 | arXiv:quant-ph/9811018 | - | - |
@@ -117,6 +127,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aaronson-2021-degree | Aaronson et al. | 2020 | Degree vs. Approximate Degree and Quantum Implications of Huang’s Sensitivity Theorem | arXiv | Paper | Research | - | arXiv:2010.12629 | https://arxiv.org/abs/2010.12629 | STOC 2021 |
 | turturean-2026-aa | Turturean | 2026 | A proof of the Aaronson-Ambainis conjecture | arXiv | Preprint | Research | - | arXiv:2611.09773 | https://arxiv.org/abs/2611.09773v1 | v1, 6 November 2026, not peer-reviewed |
 | huffstutler-2026-aa | Huffstutler, Miloschewsky and Podder | 2026 | A short proof of the Aaronson-Ambainis Conjecture via the completion framework | arXiv | Preprint | Research | - | arXiv:2611.12795 | https://arxiv.org/abs/2611.12795v1 | v1, 9 November 2026, not peer-reviewed |
+| vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
 | werner-2026-tfim | Werner | 2026 | Polynomial equivalence of the global transverse-field Ising model and the gate model of quantum computation | arXiv | Preprint | Research | - | arXiv:2607.01227 | https://arxiv.org/abs/2607.01227v1 | v1, 1 July 2026, not peer-reviewed |
 | imoto-2024-tfim | Imoto et al. | 2024 | Universal quantum computation using quantum annealing with the transverse-field Ising Hamiltonian | arXiv | Preprint | Research | - | arXiv:2402.19114 | https://arxiv.org/abs/2402.19114v2 | v2, 12 March 2025, not peer-reviewed |
 | belovs-2012-distinct | Belovs | 2012 | Adversary Lower Bound for Element Distinctness | arXiv | Paper | Research | - | arXiv:1204.5074 | https://arxiv.org/abs/1204.5074 | - |
@@ -124,6 +135,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aaronson-2016-cheats | Aaronson, Ben-David and Kothari | 2015 | Separations in query complexity using cheat sheets | arXiv | Paper | Research | - | arXiv:1511.01937 | https://arxiv.org/abs/1511.01937 | STOC 2016 |
 | farhi-1998-parity | Farhi et al. | 1998 | A Limit on the Speed of Quantum Computation in Determining Parity | arXiv | Paper | Research | - | arXiv:quant-ph/9802045 | https://arxiv.org/abs/quant-ph/9802045 | - |
 | wang-2021-coherence | Wang et al. | 2021 | Single ion qubit with estimated coherence time exceeding one hour | Nature Communications | Paper | Research | 10.1038/s41467-020-20330-w | arXiv:2008.00251 | https://arxiv.org/abs/2008.00251v1 | arXiv title: "Single ion-qubit exceeding one hour coherence time" |
+| wiesner-1983-conjugate | Wiesner | 1983 | Conjugate coding | ACM SIGACT News | Paper | Research | 10.1145/1008908.1008920 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The scheme is cited from molina-2013-counterfeiting and aaronson-2018-qclec §7.3.1. |
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
@@ -274,6 +286,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | brown-2001-binomial | Brown, Cai and DasGupta | 2001 | Interval Estimation for a Binomial Proportion | Statistical Science | Paper | Graduate | 10.1214/ss/1009213286 | - | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf | - |
 | brunner-2014-bell | Brunner et al. | 2014 | Bell nonlocality | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.86.419 | arXiv:1303.2849 | - | - |
 | bruss-1998-sixstate | Bruß | 1998 | Optimal Eavesdropping in Quantum Cryptography with Six States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.3018 | arXiv:quant-ph/9805019 | - | - |
+| gottesman-lo-2003-two-way | Gottesman and Lo | 2003 | Proof of security of quantum key distribution with two-way classical communications | arXiv | Preprint | Research | - | arXiv:quant-ph/0105121 | https://arxiv.org/abs/quant-ph/0105121v2 | Error rates for BB84 and six-state; why the resend spy rules out a key |
+| kraus-2005-bounds | Kraus, Gisin and Renner | 2005 | Lower and upper bounds on the secret key rate for QKD protocols using one-way classical communication | arXiv | Preprint | Research | - | arXiv:quant-ph/0410215 | https://arxiv.org/abs/quant-ph/0410215v2 | One-way upper bounds |
+| smith-2008-structured | Smith, Renes and Smolin | 2008 | Structured codes improve the Bennett-Brassard-84 quantum key rate | arXiv | Preprint | Research | - | arXiv:quant-ph/0607018 | https://arxiv.org/abs/quant-ph/0607018v2 | - |
+| kern-2007-one-way | Kern and Renes | 2007 | Improved one-way rates for BB84 and 6-state protocols | arXiv | Preprint | Research | - | arXiv:0712.1494 | https://arxiv.org/abs/0712.1494v1 | - |
+| chau-2002-two-way | Chau | 2002 | Practical scheme to share a secret key through an up to 27.6% bit error rate quantum channel | arXiv | Preprint | Research | - | arXiv:quant-ph/0205060 | https://arxiv.org/abs/quant-ph/0205060v1 | - |
+| shi-2026-thresholds | Shi et al. | 2026 | Tight error tolerance thresholds for quantum key distribution | arXiv | Preprint | Research | - | arXiv:2612.15380 | https://arxiv.org/abs/2612.15380v1 | Not peer reviewed |
 | bruzewicz-2019-ions | Bruzewicz et al. | 2019 | Trapped-ion quantum computing: Progress and challenges | Applied Physics Reviews | Review | Graduate | 10.1063/1.5088164 | arXiv:1904.04178 | - | - |
 | brownnutt-2015-heating | Brownnutt et al. | 2015 | Ion-trap measurements of electric-field noise near surfaces | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.87.1419 | arXiv:1409.6572 | https://arxiv.org/abs/1409.6572 | Cited in noise-sources, Section II.C.1, equations 11 and 12 |
 | budker-2007-magnetometry | Budker and Romalis | 2007 | Optical magnetometry | Nature Physics | Review | Graduate | 10.1038/nphys566 | arXiv:physics/0611246 | - | - |
@@ -680,6 +698,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shapiro-2009-coherent | Shapiro and Lloyd | 2009 | Quantum illumination versus coherent-state target detection | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/6/063045 | arXiv:0902.0986 | https://arxiv.org/abs/0902.0986v1 | - |
 | guha-2009-receivers | Guha and Erkmen | 2009 | Gaussian-state quantum-illumination receivers for target detection | Physical Review A | Paper | Research | 10.1103/PhysRevA.80.052310 | arXiv:0911.0950 | https://arxiv.org/abs/0911.0950v1 | - |
 | lopaeva-2013-illumination | Lopaeva et al. | 2013 | Experimental Realization of Quantum Illumination | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.110.153603 | arXiv:1303.4304 | https://arxiv.org/abs/1303.4304v1 | arXiv title: "Experimental realisation of quantum illumination" |
+| zhandry-2025-group-actions | Zhandry | 2025 | Quantum Money from Abelian Group Actions | TheoretiCS | Paper | Research | 10.46298/theoretics.25.18 | arXiv:2307.12120 | - | - |
 | zhang-2015-illumination | Zhang et al. | 2015 | Entanglement-Enhanced Sensing in a Lossy and Noisy Environment | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.114.110506 | arXiv:1411.5969 | https://arxiv.org/abs/1411.5969v1 | - |
 | chang-2019-radar | Chang et al. | 2019 | Quantum-enhanced noise radar | Applied Physics Letters | Paper | Research | 10.1063/1.5085002 | arXiv:1812.03778 | https://arxiv.org/abs/1812.03778v1 | - |
 | luong-2020-radar | Luong et al. | 2020 | Receiver Operating Characteristics for a Prototype Quantum Two-Mode Squeezing Radar | IEEE Transactions on Aerospace and Electronic Systems | Paper | Research | 10.1109/TAES.2019.2951213 | arXiv:1903.00101 | https://arxiv.org/abs/1903.00101v1 | - |
@@ -689,6 +708,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shepherd-2009-iqp | Shepherd and Bremner | 2009 | Temporally unstructured quantum computation | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2008.0443 | arXiv:0809.0847 | https://arxiv.org/abs/0809.0847 | arXiv title: "Instantaneous Quantum Computation" |
 | shor-1995-memory | Shor | 1995 | Scheme for reducing decoherence in quantum computer memory | Physical Review A | Paper | Research | 10.1103/PhysRevA.52.R2493 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11; a course-site scan is not used). gottesman-2009-intro §2.1 p. 2 (ref. [43]) and aaronson-2018-notes §27.2.1 p. 242 credit the nine-qubit code to Shor 1995. |
 | shor-2000-simple | Shor and Preskill | 2000 | Simple Proof of Security of the BB84 Quantum Key Distribution Protocol | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.441 | arXiv:quant-ph/0003004 | - | - |
+| bennett-1992-b92 | Bennett | 1992 | Quantum cryptography using any two nonorthogonal states | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.68.3121 | - | - | Paid; body not read here (no free copy at the publisher or in an open repository by OpenAlex, 2026-12-24). The B92 lesson credits the protocol through gisin-2002-qkd section II.D.1 |
+| tamaki-2003-b92 | Tamaki, Koashi and Imoto | 2003 | Unconditionally secure key distribution based on two nonorthogonal states | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.90.167904 | arXiv:quant-ph/0212162 | https://arxiv.org/abs/quant-ph/0212162v2 | - |
+| tamaki-2004-b92-loss | Tamaki and Lütkenhaus | 2004 | Unconditional security of the Bennett 1992 quantum key-distribution over lossy and noisy channel | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032316 | arXiv:quant-ph/0308048 | https://arxiv.org/abs/quant-ph/0308048v2 | - |
+| lydersen-2010-blinding | Lydersen et al. | 2010 | Hacking commercial quantum cryptography systems by tailored bright illumination | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.214 | arXiv:1008.4593 | https://arxiv.org/abs/1008.4593v2 | - |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
 | sivarajah-2020-tket | Sivarajah et al. | 2020 | t\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
@@ -1114,6 +1137,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dierks-2008-tls12 | Dierks and Rescorla | 2008 | The Transport Layer Security (TLS) Protocol Version 1.2 | RFC Editor (RFC 5246) | Standard | Graduate | 10.17487/RFC5246 | - | https://www.rfc-editor.org/rfc/rfc5246.html | Obsoleted by RFC 8446 and then 9846; cited for TLS 1.2 |
 | litinski-2023-ecc | Litinski | 2023 | How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates | arXiv | Preprint | Research | - | arXiv:2306.08585 | https://arxiv.org/abs/2306.08585 | - |
 | ncsc-2025-pqc | National Cyber Security Centre | 2025 | Timelines for migration to post-quantum cryptography | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | Published 20 March 2025 |
+| ncsc-2025-quantum-networking | National Cyber Security Centre | 2025 | Quantum networking technologies | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/paper/quantum-networking-technologies | Version 1.0, 5 August 2025; read 24 December 2026 |
+| mosca-2012-qkd-ake | Mosca, Stebila and Ustaoglu | 2012 | Quantum key distribution in the classical authenticated key exchange framework | arXiv | Preprint | Research | - | arXiv:1206.6150 | https://arxiv.org/abs/1206.6150v1 | QKD with computationally secure signatures; long-term secrecy |
 | rescorla-2026-ech | Rescorla, Oku, Sullivan and Wood | 2026 | TLS Encrypted Client Hello | RFC Editor (RFC 9849) | Standard | Graduate | 10.17487/RFC9849 | - | https://www.rfc-editor.org/rfc/rfc9849.html | - |
 | barnes-2022-hpke | Barnes, Bhargavan, Lipp and Wood | 2022 | Hybrid Public Key Encryption | RFC Editor (RFC 9180) | Standard | Graduate | 10.17487/RFC9180 | - | https://www.rfc-editor.org/rfc/rfc9180.html | - |
 | lo-chau-1997-commitment | Lo and Chau | 1997 | Is Quantum Bit Commitment Really Possible? | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.3410 | arXiv:quant-ph/9603004 | https://arxiv.org/abs/quant-ph/9603004v2 | The same attack, exact and approximate cases (PDF p. 3) |
@@ -1979,16 +2004,18 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bb84 | aaronson-2018-qclec | Section 8.2, The BB84 Protocol | https://www.scottaaronson.com/qclec.pdf#page=63 |
 | bb84 | dewolf-notes | Section 18.2, Quantum key distribution (BB84) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
 | bb84 | gisin-2002-qkd | Section II.C.1, Principle (the BB84 protocol) | https://arxiv.org/abs/quant-ph/0101098v2 |
-| intercept-resend | gisin-2002-qkd | Section II.C.3, Intercept-resend strategy | https://arxiv.org/abs/quant-ph/0101098v2 |
-| intercept-resend | aaronson-2018-qclec | Section 8.2, The BB84 Protocol (Eve measures in the wrong basis) | https://www.scottaaronson.com/qclec.pdf#page=63 |
-| b92 | gisin-2002-qkd | Section II.D.1, 2-state protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
-| b92 | pirandola-2020-advances | Section III.B.3, B92 protocol | https://arxiv.org/abs/1906.01645v1 |
-| six-state | gisin-2002-qkd | Section II.D.2, 6-state protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
-| six-state | pirandola-2020-advances | Section III.B.2, Six-state protocol | https://arxiv.org/abs/1906.01645v1 |
+| b92 | gisin-2002-qkd | Section II.D.1, the two-state protocol and its weakness under loss (PDF p. 8) | https://arxiv.org/pdf/quant-ph/0101098v2#page=8 |
+| b92 | pirandola-2020-advances | Section III.B.3, B92 protocol (PDF p. 11) | https://arxiv.org/pdf/1906.01645v1#page=11 |
+| b92 | tamaki-2003-b92 | The security proof and its conditions (PDF p. 1) | https://arxiv.org/pdf/quant-ph/0212162v2#page=1 |
+| intercept-resend | gisin-2002-qkd | Section II.C.3, Intercept-resend strategy (PDF p. 6) | https://arxiv.org/pdf/quant-ph/0101098v2#page=6 |
+| intercept-resend | aaronson-2018-qclec | Section 8.2, a spy who measures in the wrong basis (PDF p. 64) | https://www.scottaaronson.com/qclec.pdf#page=64 |
+| intercept-resend | lydersen-2010-blinding | An attack on real detectors that leaves no errors (PDF p. 1) | https://arxiv.org/pdf/1008.4593v2#page=1 |
 | six-state | bruss-1998-sixstate | Full paper: optimal eavesdropping with six states | https://arxiv.org/abs/quant-ph/9805019v2 |
+| six-state | gisin-2002-qkd | Section II.D.2, 6-state protocol | https://arxiv.org/pdf/quant-ph/0101098v2#page=9 |
+| six-state | gottesman-lo-2003-two-way | Table 1: what error rates are tolerated | https://arxiv.org/pdf/quant-ph/0105121v2#page=4 |
 | e91 | gisin-2002-qkd | Section II.D.3, EPR protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
 | e91 | pirandola-2020-advances | Section III.D.1, E91 protocol | https://arxiv.org/abs/1906.01645v1 |
-| e91 | horodecki-2009-entanglement | Section III.A, Quantum key distribution based on entanglement | https://arxiv.org/abs/quant-ph/0702225v2 |
+| e91 | pironio-2009-diqkd | Section 2, the later proof that does not trust the devices | https://arxiv.org/abs/0903.4460v1 |
 | bbm92 | pirandola-2020-advances | Section III.D.2, BBM92 protocol | https://arxiv.org/abs/1906.01645v1 |
 | bbm92 | gisin-2002-qkd | Section II.D.3, EPR protocol (BBM92 variant) | https://arxiv.org/abs/quant-ph/0101098v2 |
 | info-reconciliation | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |
@@ -1997,9 +2024,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | privacy-amplification | portmann-2022-security | Section V.D, Privacy amplification | https://arxiv.org/abs/2102.00021v2 |
 | privacy-amplification | tomamichel-2016-finite | Section 7.3, Randomness Extraction (Leftover Hash Lemma) | https://arxiv.org/abs/1504.00233v5 |
 | privacy-amplification | pirandola-2020-advances | Section IX.B.1, Privacy amplification | https://arxiv.org/abs/1906.01645v1 |
-| authentication | dewolf-notes | Chapter 18, footnote 1 (the authenticated classical channel) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=168 |
-| authentication | portmann-2022-security | Section VII.A, Authentication | https://arxiv.org/abs/2102.00021v2 |
-| authentication | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |
+| authentication | portmann-2022-security | Section VII.A, Authentication | https://arxiv.org/pdf/2102.00021v2#page=35 |
+| authentication | mosca-2012-qkd-ake | Theorem 2, signatures and long-term secrecy | https://arxiv.org/pdf/1206.6150v1#page=10 |
+| authentication | ncsc-2025-quantum-networking | What the UK agency says about authentication | https://www.ncsc.gov.uk/paper/quantum-networking-technologies |
 | qkd | scarani-2009-qkd | Section II, The elements of practical QKD | https://arxiv.org/abs/0802.4155v3 |
 | qkd | pirandola-2020-advances | Section V, Experimental DV-QKD protocols | https://arxiv.org/abs/1906.01645v1 |
 | qkd | xu-2020-realistic | Section III, QKD implementation | https://arxiv.org/abs/1903.09051v3 |
@@ -2031,7 +2058,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | conference-key | murta-2020-conference | Full paper: conference key agreement review | https://arxiv.org/abs/2003.10186v2 |
 | secret-sharing | hillery-1999-sharing | Full paper: quantum secret sharing with GHZ states | https://arxiv.org/abs/quant-ph/9806063v2 |
 | secret-sharing | cleve-1999-sharing | Full paper: how to share a quantum secret | https://arxiv.org/abs/quant-ph/9901025v1 |
-| quantum-money | aaronson-2018-qclec | Section 7.3.1, Wiesner's Quantum Money Scheme | https://www.scottaaronson.com/qclec.pdf#page=57 |
+| quantum-money | aaronson-2018-qclec | Sections 7.3 and 8.1, Wiesner's scheme and the attacks on it | https://www.scottaaronson.com/qclec.pdf#page=57 |
 | quantum-money | broadbent-2015-beyond | Section 3.1, Conjugate Coding (Wiesner money, public-key money) | https://arxiv.org/abs/1510.06120v2 |
 | quantum-money | aaronson-2012-money | Full paper: quantum money from hidden subspaces | https://arxiv.org/abs/1203.4740v3 |
 | unclonable-crypto | aaronson-2009-copyprotection | Full paper: quantum copy-protection and quantum money | https://arxiv.org/abs/1110.5353v1 |

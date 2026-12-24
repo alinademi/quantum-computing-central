@@ -356,6 +356,22 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "authentication",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/authentication.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "63740a1dbef58e01361d0508adf387d6834d495e9f646e215cd081cd4a473f4a",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "b92",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/b92.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "167c75dc77b1b5cb38412177e8f9c5faeb7abfe7942d734ab635ce436be90cae",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "backtracking",
       "kind": "historical",
       "report": "docs/audits/batch-09.md",
@@ -935,6 +951,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "e91",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/e91.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "68a8158ddd82d5e235311ad3cd5993f1ddc50f49046312114fda5ad5337d6498",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ea-capacity",
       "kind": "reviewed",
       "report": "docs/audits/stops/ea-capacity.md",
@@ -1370,6 +1394,14 @@
       "report": "docs/audits/batch-01.md",
       "fingerprint": "5115ffdd7a05d39c3b29c8847cf6573f0cc554fe579ceabbd4e870fa97dd0eeb",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "intercept-resend",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/intercept-resend.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "e48396feb4316b4b251def28258b3ef0916497ce80be7ff0059aab30937cdeda",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "interference",
@@ -2214,6 +2246,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "quantum-money",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-money.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "3b620b5e41eea477b3f05ed7ed0585476ee5e95de1ee9bcf35b6c106ec79e5a6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-one-time-pad",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-one-time-pad.md",
@@ -2572,6 +2612,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "f165c42a4dda9960b7d92b9882d36d759a075cb1703953e0c6a2009558b16f9c",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "six-state",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/six-state.md",
+      "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
+      "fingerprint": "75cdbe6c1bd2258574fb226e6eb441e3fdeac96c45206dc9e59bb1abe9a26e37",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "software-stack",

@@ -1,0 +1,73 @@
+---
+description: "Key distribution with three bases: what it gains in tolerated errors over BB84, and what it pays in kept bits when bases are picked equally often."
+answer: "The six-state protocol is BB84 with a third basis. With the same kind of processing it tolerates a higher error rate: for the plain one-way method, with ideal devices and very long keys, a key is proven possible below 12.62% errors, against 11.00% for BB84. When the bases are picked equally often, it keeps about one qubit in three, against one in two."
+myth:
+  claim: "Six-state tolerates more errors, so it survives a spy who touches more qubits."
+  truth: "Take a spy who reads qubits, each in a basis picked at random, and sends on what she read. She causes more errors in six-state: about one in three of the kept bits she touched is wrong, against one in four. If she does this to 40% of the qubits, then with ideal devices and very long runs BB84 with the plain one-way method can still make a key and six-state with that method cannot."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/six-state.ts';
+
+<Depth level="kid">
+
+In [BB84](/learn/bb84/), Alice writes each bit into a quantum bit in one of two ways, and Bob picks a way to read it. The six-state protocol has three ways. Three ways, each with a 0 and a 1, make six different states that a quantum bit can be sent in. That gives the name.
+
+Alice and Bob keep a bit only when they chose the same way. When they pick the ways equally often, that happens about one time in three, instead of one time in two. So they throw more away.
+
+A spy has a harder time too. She does not know the way, and now she guesses it wrong more often. Say she reads a quantum bit and sends on a new one that matches what she saw. In the kept bits she touched, this leaves a mistake about one time in three, instead of one time in four. With perfect equipment, very long runs and the same method for cleaning up the key, Alice and Bob can live with a few more mistakes than in BB84 and still end up with a secret.
+
+The picture of writing breaks here: you can read real writing without changing it. Reading a quantum bit the wrong way gives a random answer, and what the spy sends on may no longer be what Alice sent.
+
+</Depth>
+
+<Depth level="student">
+
+**Three bases.** Alice uses the 0/1 basis, the +/− basis and a third one, $|{\pm}i\rangle=(|0\rangle\pm i|1\rangle)/\sqrt2$. On the [Bloch sphere](/learn/bloch/) they are the ends of three axes at right angles. A state from one basis, measured in another, gives each answer with chance 1/2.
+
+**Worked count.** A spy measures every qubit in a basis picked at random and [sends on what she read](/learn/intercept-resend/). Alice and Bob keep the positions where their bases match. There she had the same basis 1 time in 3 and caused no error. The other 2 times in 3, Bob is wrong half the time. So one kept bit in three is wrong. Send 600 qubits: on average six-state keeps 200 of them, with about 67 wrong. BB84 keeps 300, with about 75 wrong.
+
+**What the spy learns.** Once the bases are said, this spy can guess a kept bit with chance 2/3, against 3/4 in BB84.
+
+**At 10% errors,** with ideal devices and each basis picked equally often, the plain one-way method gives, in a very long run, about 0.051 secret bits per qubit sent with six-state and 0.031 with BB84. At low error rates, below about 8%, BB84 gives more, because it keeps more.
+
+**The price is not fixed.** Both protocols can instead pick one basis almost always and use the others only for a small test sample. In very long runs they then keep nearly everything ([Scarani and others, p. 44](https://arxiv.org/pdf/0802.4155v3#page=44)).
+
+**Limit.** These are ideal devices. Real detectors need extra care.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Plain one-way rates.** Take a perfect single-photon source and ideal devices, very long keys, perfect error correction, messages from one side only, no added noise, and error rate Q in every basis. Per kept bit,
+
+$$
+r_{\rm BB84}=1-2h(Q),\qquad r_{6}=1-H\!\left(1-\tfrac{3Q}{2},\tfrac Q2,\tfrac Q2,\tfrac Q2\right),
+$$
+
+with h the binary entropy and H the entropy of four chances. For six-state, picture Alice and Bob sharing an entangled pair for each bit: the three error rates fix its four Bell-state weights, which are those four numbers. The spy learns at most H − h(Q) per bit, and Bob gets 1 − h(Q). That the worst attack can be taken as the same on every qubit, and the key rate as this difference, are published theorems used here ([Scarani and others, Appendix A](https://arxiv.org/pdf/0802.4155v3#page=44)). BB84 sees only two error rates, so the worst case over the rest is taken. The rates reach zero at 11.00% and 12.62%. The first is the [BB84 lesson](/learn/bb84/)'s "about 11%", with the same conditions.
+
+**What is proven at other rates.** Each line assumes ideal devices, long keys and equal error rates.
+
+- **One way, plain.** A key is proven possible below 11.00% (BB84) and 12.62% (six-state). Source: [Scarani and others, p. 45](https://arxiv.org/pdf/0802.4155v3#page=45). Status: proven; the six-state number follows from the formula above. Found on 24 December 2026, short search.
+- **One way, with added noise and block codes.** A key is possible below about 12.9% (BB84) and 14.59% (six-state). Source: [Smith, Renes and Smolin](https://arxiv.org/pdf/quant-ph/0607018v2#page=1) and [Kern and Renes](https://arxiv.org/pdf/0712.1494v1#page=1). Status: the papers' calculations, not checked here. Found on 24 December 2026, short search.
+- **Two way.** A key is possible below 20% (BB84) and 27.6% (six-state). Source: [Chau](https://arxiv.org/pdf/quant-ph/0205060v1#page=1). Status: the paper's proof, not checked here. Found on 24 December 2026, short search.
+- **One way: no key** above about 14.6% (BB84) and from 16.23% (six-state). Source: [Kraus, Gisin and Renner, p. 4](https://arxiv.org/pdf/quant-ph/0410215v2#page=4). Status: the paper's result, not checked here. Found on 24 December 2026, short search.
+- **Any method: no key** at 25% (BB84) and 33.3% (six-state). Source: [Gottesman and Lo, p. 4](https://arxiv.org/pdf/quant-ph/0105121v2#page=4). Status: proven; the argument is below. Found on 24 December 2026, short search.
+
+**Why no method works there.** A spy who reads every qubit, each in a basis picked at random, and sends on what she read causes exactly these rates and keeps a note of what she sent; given her note and the public talk, Alice's data and Bob's stay independent, so her best guess of Alice's key is right at least as often as Bob's key matches it.
+
+A preprint of 9 December 2026 by [Shi and others](https://arxiv.org/pdf/2612.15380v1#page=1) claims that 20% and 27.64% are the exact limits for processing in both directions; it is not peer reviewed and has not been checked here.
+
+**Attacks on one qubit at a time.** [Bruß (1998)](https://arxiv.org/pdf/quant-ph/9805019v2#page=3) worked out the best such attack that treats all six states alike: for the same error rate, the spy learns less than against BB84.
+
+**Real detectors.** [Scarani and others, p. 27](https://arxiv.org/pdf/0802.4155v3#page=27) note that the six-state measurement does not in general have a squashing model, a shortcut that lets a proof treat a real detector as measuring one qubit. One exists when the basis is chosen passively by the optics, and a proof can also do without the shortcut.
+
+</Depth>
+
+<Lab title="Two bases or three" intro="Choose the protocol and how many qubits a spy reads and sends on. The spy picks a basis at random for each qubit she reads. See what is kept and whether the plain one-way method can still make a key. The key rate uses the error rate alone and assumes the worst attack that causes it. This spy is one way to cause it." model={["Exact simulation", "Math calculation"]} notShown="Noise, loss, short keys, real light sources and detectors, uneven choice of bases, other processing and other ways to spy.">
+  <Guess {...guess} />
+  <CalcLab id="six-state" lab={mathLab} />
+</Lab>

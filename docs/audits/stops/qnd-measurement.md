@@ -4,7 +4,7 @@
 
 **Scope:** what measuring changes, what a QND measurement keeps, and the trade-off for one qubit. **Needs:** measurement, quantum-sensing (both built). Readout of superconducting qubits is in the readout lesson and is linked.
 
-The curriculum scope line says every measurement kicks the system. The lesson says less: an ideal look does not change a state that already has a sure answer.
+The curriculum scope line was changed to match the lesson: it had said that every measurement kicks the system, but an ideal look does not change a state that already has a sure answer.
 
 ## Claim ledger
 

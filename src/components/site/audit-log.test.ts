@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import log from '../../../docs/audits/log.json' with { type: 'json' };
-import { examples, facts, factsOf, followUp, kindOf, openTickets, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
+import { examples, facts, factsOf, followUp, kindOf, openTickets, queuedWords, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
 import { matches } from '../../lib/evidence-filter.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central/';
@@ -64,6 +64,12 @@ test('Given a lesson of rounds 13 to 22 read again in full, then it counts as re
   // An earlier fix check stays in the timeline after the full read.
   assert.equal(followUp({ ...read, follow_up: '2026-12-08' }), '2026-12-08');
   assert.equal(followUp({ ...base, latest_kind: 'changed_parts', latest_check: '2026-12-06' }), '2026-12-06');
+});
+
+test('Given 0, 1 or 11 lessons still queued, then the line is hidden, singular or plural', () => {
+  assert.equal(queuedWords(0), null);
+  assert.equal(queuedWords(1), 'For 1 lesson');
+  assert.equal(queuedWords(11), 'For 11 lessons');
 });
 
 test('Given the changed-since filter, then only the changed lessons match', () => {

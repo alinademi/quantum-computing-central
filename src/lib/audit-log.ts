@@ -45,6 +45,8 @@ const firstRead = (l: Lesson) => l.round !== null && l.round <= 12;
 const upTo12 = lessons.filter(firstRead), after12 = lessons.filter((l) => l.round !== null && l.round > 12);
 /** The date of the latest check of changed parts, also when a full read came after it. */
 export const followUp = (l: Lesson) => l.follow_up ?? (l.latest_kind === 'changed_parts' ? l.latest_check : null);
+/** How the "still queued" line starts, or null to leave it out. */
+export const queuedWords = (n: number) => n === 0 ? null : `For ${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 const span = (dates: string[]) => { const s = [...dates].sort(); return { from: s[0], to: s[s.length - 1] }; };
 
 export const rows = lessons.map((l) => {

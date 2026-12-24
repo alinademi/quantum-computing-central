@@ -1406,7 +1406,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gurvits-2003-separability | Gurvits | 2003 | Classical deterministic complexity of Edmonds’ problem and Quantum Entanglement | arXiv | Paper | Research | - | arXiv:quant-ph/0303055 | https://arxiv.org/abs/quant-ph/0303055v1 | Section 6, rational weak-membership complexity, not a fixed-dimensional PPT runtime |
 
 | jansen-2007-adiabatic | Jansen, Ruskai and Seiler | 2007 | Bounds for the adiabatic approximation with applications to quantum computation | Journal of Mathematical Physics | Paper | Research | 10.1063/1.2798382 | arXiv:quant-ph/0603175 | https://arxiv.org/abs/quant-ph/0603175 | Theorems 3–4 |
-| simon-1997-power | Simon | 1997 | On the Power of Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796298637 | - | https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6 | Theorem 3.2 and §3.2 |
+| simon-1997-power | Simon | 1997 | On the Power of Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796298637 | - | - | No lawful free copy reached; not read from a lawful copy. Separation read from dewolf-notes, Chapter 3 |
 | shor-1997-algorithms | Shor | 1997 | Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293172 | arXiv:quant-ph/9508027 | https://arxiv.org/abs/quant-ph/9508027 | Sections 4–6; first arXiv version 1995 |
 | ettinger-1999-hsp | Ettinger, Høyer and Knill | 1999 | Hidden Subgroup States are Almost Orthogonal | arXiv | Preprint | Research | - | arXiv:quant-ph/9901034 | https://arxiv.org/abs/quant-ph/9901034 | Theorem 1, bounded-error query complexity |
 | hallgren-2007-pell | Hallgren | 2007 | Polynomial-Time Quantum Algorithms for Pell’s Equation and the Principal Ideal Problem | Journal of the ACM | Paper | Research | 10.1145/1206035.1206039 | - | https://www.cse.psu.edu/~sjh26/pell.pdf#page=12 | Theorems 1–3 and Corollary 5.1; author's copy |
@@ -2031,7 +2031,6 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bernstein-vazirani | bernstein-1997-complexity | Section 8.4, the parity problem and Fourier sampling | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |
 | simon | watrous-2025-understanding | Quantum query algorithms: Simon's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm |
 | simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
-| simon | simon-1997-power | Theorem 3.2 and Section 3.2 | https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6 |
 | hidden-shift | vandam-2006-shift | Full paper: hidden shift problems | https://arxiv.org/abs/quant-ph/0211140 |
 | hidden-shift | roetteler-2008-bent | Theorem 6, bent hidden shifts | https://arxiv.org/abs/0811.3208 |
 | hidden-shift | childs-2010-isogenies | Sections 1.1 and 5, isogeny hidden shift under GRH | https://arxiv.org/abs/1012.4019 |

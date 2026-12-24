@@ -84,7 +84,8 @@ Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `c504574e`. Curriculum 
 - **P2, fixed.** The student level gave a test with "a constant acceptance gap" and never stated the promise, so the task was not defined.
 - **P2, fixed.** The kid level used "up to log factors" and "change of basis".
 - Fixed in the same sentence: the student example was not a sentence ("For four values f=... has the same...").
-- P3, not fixed: the `answer` uses N without saying it is the table length; the engineer level says the lab flips half of g, which is only the second setting; the Guess `why` does not name the setting.
+- P3, fixed in `f5ee71cc`: the `answer` used N without saying it is the table length.
+- P3, not fixed: the engineer level says the lab flips half of g, which is only the second setting; the Guess `why` does not name the setting.
 
 ### Sources read
 

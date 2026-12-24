@@ -97,3 +97,51 @@ Fix a surjection {0,1}^⌈log|Σ|⌉ → Σ and let f̃(x) = f(decode(x)). Any b
 ### G5. Symmetric promise context
 
 [Aaronson–Ambainis v3](https://arxiv.org/abs/0911.0996v3) Theorem 5 states R(f) = O(Q(f)⁷ polylog Q(f)) for every partial function f : [M]^N → {0, 1, ∗} that is symmetric under permuting inputs and outputs. It concerns randomized against quantum complexity for symmetric promise problems, not deterministic complexity of total functions, so it neither uses nor implies the pointer-function result. The lesson's sentence "also study polynomial limits for symmetric promise problems" matches it.
+
+## Full read for #631 (Claude Sonnet writer), waiting for review
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `917d1e71`. Curriculum Scope: for total functions quantum is at most polynomially faster; exponential gaps need a promise or structure. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Total Boolean functions: classical and quantum bit-query costs are polynomially related; superpolynomial gaps need a promise or another task or access model | 2, 3 | PROVEN, SOURCE-VERIFIED | Aaronson et al. Theorem 2; earlier P1 |
+| Myth: Deutsch-Jozsa needs O(1) random calls at fixed error | 5, 6 | PROVEN | Miss probability at most 2^(1-k) |
+| Kid: promise, then one fixed yes-or-no answer per row, peeks at most like the fourth power; a promise alone gives no huge gap | 16 | PROVEN | D = O(Q^4); the coin game above |
+| Total against partial; polynomial relation; Simon's gap; eight values need 5 exact classical calls and 1 quantum; two calls miss with 3/7 | 22 | PROVEN | Pigeonhole; 2·C(4,2)/C(8,2) = 3/7 |
+| Beals sixth power; fourth power; tight up to logs by pointer functions | 28 | SOURCE-VERIFIED | Beals: D in O(Q2^6); Aaronson et al. Theorem 2; Ambainis et al. abstract |
+| Aaronson-Ambainis study symmetric promise problems | 28 | SOURCE-VERIFIED | Theorem 5: R = O(Q^7 polylog Q) |
+| Deutsch-Jozsa amplitude, N/2+1, miss formula, constant calls; Simon uses another promise | 28 | PROVEN | Direct |
+| Lab rows, notShown, Guess 5 | 38-41 | PROVEN | All 12 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The kid level said the fixed-power rule holds "when an answer must be given for every possible list of bits". Search tasks also answer every input and can have exponential quantum speedups. The rule is for one fixed yes-or-no answer.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | SHA-256 | Read at |
+|---|---|---|---|
+| beals-2001-polynomials | https://arxiv.org/pdf/quant-ph/9802049 | `afec116657493976b70df7dcb8b174c8c0be55a9337d9e035afd5f1fc4d9cd4c` | §5 |
+| Aaronson et al. 2021 | https://arxiv.org/pdf/2010.12629 | `445a34b0653042ad482bd95bc2c333d476df7ade6ce5d9ec45714f5b249e39ab` | v1, Theorems 1-2 |
+| Ambainis et al. 2017 | https://arxiv.org/pdf/1506.04719 | `1b7803487ac696b1f8d81ee7bc26d55ed7a3c4ff4b78928faa269b71358fe66c` | v3, abstract; the construction was checked in #433 |
+| aaronson-2014-structure | https://arxiv.org/pdf/0911.0996 | `9f8364b904ebda332808a76448578ea3bd8bbd60e7f03893cbcd24e63b46f09d` | v3, Theorem 5 |
+| Blanc et al. 2026 | https://arxiv.org/pdf/2611.11626 | `dfd3d09f76577a97e1dff277ff83611f1b9985960a6c7fd01c9409c3c3ff97ef` | abstract, §1 (newer work, not a lesson link) |
+| Huffstutler et al. 2026 | https://arxiv.org/pdf/2611.12795 | `c5c1d6cebb8f4cc7efed8b081586f42c6a07b638a5ea6d01519d8992f6a2ad70` | abstract, §1 (newer work, not a lesson link) |
+
+### Own computation
+
+Miss probability by listing every balanced input and every set of k positions, for all 12 settings: matches the lab within 5e-10.
+
+### Newer work
+
+The Aaronson-Ambainis conjecture was proved in November 2026 (Turturean's preprint; two expositions above, not peer reviewed as far as found). With it, a quantum decision algorithm can be simulated classically on most inputs with polynomially many queries. The lesson never calls the conjecture open and nothing in it becomes false. Adding this result would be a new Scope point: an owner or reviewer decision, not made here.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay.

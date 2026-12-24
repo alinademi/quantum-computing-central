@@ -16,7 +16,7 @@
 | in-06 | Quantinuum: revenue US$9.1 million, GAAP net loss US$118 million, quarter to 30 September 2026 (45) | Company statement | SOURCE-VERIFIED | release of 5 November 2026 | dated; no judgement |
 | in-07 | The release says its results include large non-cash charges, mainly stock-based compensation on the reorganization and remeasured warrants (45, 57) | Company statement | SOURCE-VERIFIED | same release, non-GAAP section | none |
 | in-08 | Average and median definitions; nine of 5 and one of 465 give 51 and 5 (43, 53) | Math | PROVEN | P1, tests | deals said to be made up |
-| in-09 | Database from Crunchbase and Dealroom matched with patents; funding kinds; seed and grants about 29% and 25% of deals (55) | Method | SOURCE-VERIFIED | EPO-OECD pp.67, 85, 147 | none |
+| in-09 | Database from Crunchbase and Dealroom matched with patents; funding covers grants, venture capital, debt-linked, IPO-related and other less common forms; seed and grants about 29% and 25% of deals (55) | Method | SOURCE-VERIFIED | EPO-OECD p.67 (databases), p.79 text (kinds covered), p.85 (shares of deals); grants with amounts also in Table A3.2, p.146 | none |
 | in-10 | The chart by kind leaves out deals of unknown size (55) | Method | SOURCE-VERIFIED | EPO-OECD p.84, figure note | said for that chart only |
 | in-11 | The company defines its own adjusted figures and says others may differ (57) | Company statement | SOURCE-VERIFIED | release | none |
 | in-12 | The field is at a pre-commercial stage (59) | Study's reading | SOURCE-VERIFIED | EPO-OECD p.128 | none |
@@ -43,7 +43,7 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 
 | Key | Bytes | SHA-256 | Read |
 |---|---|---|---|
-| epo-oecd-2025-ecosystem | 10958305 | `5b76667cb2db3eae7a473c7e42ecb16b55b6662d75a4dbd564fc8deabd818f00` | PDF pp. 67, 79-81, 84, 85, 128, 147 |
+| epo-oecd-2025-ecosystem | 10958305 | `5b76667cb2db3eae7a473c7e42ecb16b55b6662d75a4dbd564fc8deabd818f00` | PDF pp. 67, 79-81, 84, 85, 128, 146, 147 |
 | quantinuum-2026-q3 | 212720 | `a68b0d7334d8b547370d38db2f0eb46116a4194a049ba3d9ead33a594676e891` | release text; its appendix tables are not on the page |
 
 **Not checked:** the company's filings (sec.gov refused the request) and its release tables (its investor site refused); other companies; the live link check; screen readers (#587).

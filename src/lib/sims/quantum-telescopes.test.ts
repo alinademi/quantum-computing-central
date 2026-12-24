@@ -86,7 +86,7 @@ const text = (settings: Record<string, string>) =>
 test('Given lab settings, then the numbers follow the formulas', () => {
   assert.deepEqual(defaults(mathLab), { km: '1', bins: '1000' });
   const start = text({});
-  for (const part of ['0.32 milliarcseconds', '98%', '1,000', '10', 'vacuum pipes']) assert.ok(start.includes(part), part + ' in ' + start);
+  for (const part of ['0.32 milliarcseconds', '98%', '1,000', '10', 'vacuum tubes']) assert.ok(start.includes(part), part + ' in ' + start);
   const far = text({ km: '100', bins: '1000000' });
   for (const part of ['10%', '1,000,000', '20']) assert.ok(far.includes(part), part + ' in ' + far);
   for (const bad of [{ km: '7' }, { bins: '3' }] as Record<string, string>[]) assert.throws(() => text(bad), InputError);

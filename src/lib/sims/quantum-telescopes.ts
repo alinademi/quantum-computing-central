@@ -38,7 +38,7 @@ export const mathLab: MathLab = {
     if (!LENGTHS.includes(km) || !BINS.includes(bins)) throw new InputError('Choose from the menus.');
     return [
       { label: 'Finest angle scale, at a wavelength of 1.55 micrometres', value: `${Number(angleMas(Number(km)).toPrecision(2))} milliarcseconds` },
-      { label: 'If the light were carried in fiber to a halfway point (real arrays use vacuum pipes instead), share left', value: `${Math.round(100 * fiberShare(Number(km)))}%` },
+      { label: 'Share left if the light went by fiber to a halfway point (the CHARA telescope array uses vacuum tubes instead)', value: `${Math.round(100 * fiberShare(Number(km)))}%` },
       { label: 'Entangled pairs for each star photon, one for every time bin', value: whole(Number(bins)) },
       { label: 'Entangled pairs with a memory code, in theory', value: whole(codedPairs(Number(bins))) },
     ];

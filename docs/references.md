@@ -1482,6 +1482,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
+| brown-2023-imaging | Brown et al. | 2023 | Interferometric imaging using shared quantum entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.131.210801 | arXiv:2212.07395 | https://arxiv.org/abs/2212.07395v4 | journal text not read |
+| stas-2026-interferometry | Stas et al. | 2026 | Entanglement-assisted non-local optical interferometry in a quantum network | Nature | Paper | Research | 10.1038/s41586-026-10171-w | arXiv:2509.09464 | https://arxiv.org/abs/2509.09464v2 | journal text not read |
+| tenbrummelaar-2005-chara | ten Brummelaar et al. | 2005 | First results from the CHARA array, II: a description of the instrument | The Astrophysical Journal | Paper | Research | 10.1086/430729 | arXiv:astro-ph/0504082 | https://arxiv.org/abs/astro-ph/0504082v1 | journal text not read |
+| tsang-2011-interferometry | Tsang | 2011 | Quantum nonlocality in weak-thermal-light interferometry | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.270402 | arXiv:1108.1829 | https://arxiv.org/abs/1108.1829v2 | journal text not read |
+| wang-2025-interferometer | Wang et al. | 2025 | Memory-assisted nonlocal interferometer towards long-baseline telescopes | arXiv | Paper | Research | - | arXiv:2511.10988 | https://arxiv.org/abs/2511.10988v1 | preprint; no journal version found |
 
 ## Learn more
 
@@ -2479,8 +2484,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | distributed-qc | cirac-1999-distributed | Full paper: distributed quantum computation over noisy channels | https://arxiv.org/abs/quant-ph/9803017v2 |
 | clock-sync | komar-2014-clocks | Full paper: a quantum network of clocks | https://arxiv.org/abs/1310.6045v1 |
 | clock-sync | jozsa-2000-clock | Full paper: quantum clock synchronization | https://arxiv.org/abs/quant-ph/0004105v3 |
-| quantum-telescopes | gottesman-2012-telescopes | Full paper: longer-baseline telescopes using quantum repeaters | https://arxiv.org/abs/1107.2939v2 |
-| quantum-telescopes | khabiboulline-2019-telescopes | Full paper: optical interferometry with quantum networks | https://arxiv.org/abs/1809.01659v3 |
+| quantum-telescopes | gottesman-2012-telescopes | The proposal: telescopes linked by entanglement | https://arxiv.org/pdf/1107.2939v2#page=1 |
+| quantum-telescopes | khabiboulline-2019-telescopes | The proposal with memories that save pairs | https://arxiv.org/pdf/1809.01659v3#page=1 |
+| quantum-telescopes | stas-2026-interferometry | A laboratory test with two diamond memories | https://arxiv.org/pdf/2509.09464v2#page=1 |
 | distributed-sensing | zhang-2021-distributed | Full paper: distributed quantum sensing (review) | https://arxiv.org/abs/2010.14744v2 |
 | distributed-sensing | proctor-2018-networked | Full paper: multiparameter estimation in networked quantum sensors | https://arxiv.org/abs/1702.04271v1 |
 | distributed-sensing | guo-2019-distributed | Full paper: distributed quantum sensing in a CV entangled network | https://arxiv.org/abs/1905.09408v2 |

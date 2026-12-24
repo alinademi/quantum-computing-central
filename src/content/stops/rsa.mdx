@@ -1,0 +1,63 @@
+---
+description: "Why a large quantum computer would break RSA, Diffie-Hellman and elliptic-curve cryptography, shown on toy keys."
+answer: "RSA falls if large numbers can be factored fast. Diffie-Hellman and elliptic-curve cryptography fall if a problem called the discrete logarithm can be solved fast. No fast classical method is known for these. Shor's algorithms solve both on a large enough error-corrected quantum computer, so such a machine would break all three."
+myth:
+  claim: "A quantum computer has already broken RSA."
+  truth: "In October 2026 the US standards institute NIST wrote that no existing quantum computer able to attack cryptography threatens today's security levels. One widely shared 2022 paper factored numbers of up to 48 bits, and only estimated what a 2048-bit RSA key would need."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/rsa.ts';
+
+<Depth level="kid">
+
+Much of the secrecy on the internet rests on sums that are easy one way and very hard the other way.
+
+Here is one. Take two large prime numbers (numbers that only 1 and themselves divide) and multiply them. Multiplying is quick. Finding the two numbers again from the answer is called factoring. For very large numbers, nobody knows a quick way to do it with an ordinary computer. A lock called RSA uses this puzzle.
+
+Here is another. Start somewhere on a dial that wraps around and take the same kind of step again and again. Where you end up is easy to work out. Finding how many steps someone took, from where they ended, is very hard for the dials used. This puzzle is the discrete logarithm. Diffie-Hellman, where two friends agree on a secret over an open line, uses it. So does elliptic-curve cryptography, where the steps move between points on a special curve.
+
+Shor's algorithms are methods for a quantum computer. They do not try every answer. They find a repeating pattern hidden in the puzzle, and that pattern gives the answer. So a large and reliable quantum computer would open all three locks. In late 2026 there was no such machine.
+
+Where the picture breaks: these locks are not metal, they are sums. And nobody has proved that the sums are hard for ordinary computers. People have only failed to find a quick way.
+
+</Depth>
+
+<Depth level="student">
+
+**RSA.** Alice picks two primes p and q and publishes $N = pq$ and a number $e$ that shares no divisor above 1 with $(p-1)(q-1)$. She keeps a number $d$, chosen so that $ed$ leaves remainder 1 when divided by $(p-1)(q-1)$. To lock a message $m$, a number from 0 to $N-1$, Bob computes $c = m^e \bmod N$. Alice opens it with $c^d \bmod N$, which gives $m$ again. Here $\bmod N$ means the remainder after dividing by $N$.
+
+Small numbers: $p = 5$, $q = 11$, so $N = 55$. Take $e = 3$ and $d = 27$, since $3 \times 27 = 81 = 2 \times 40 + 1$. The message 9 locks to $9^3 \bmod 55 = 14$, and $14^{27} \bmod 55$ is 9 again. Anyone who can factor 55 can work out $d$, and then open every message.
+
+**Diffie-Hellman.** Public: a prime $p$ and a number $g$. Alice picks a secret $a$ and sends $A = g^a \bmod p$. Bob picks a secret $b$ and sends $B = g^b \bmod p$. Both get the same key: Alice computes $B^a \bmod p$ and Bob computes $A^b \bmod p$. With $p = 23$, $g = 5$, $a = 6$ and $b = 15$: $A = 8$, $B = 19$ and the key is 2. Finding $a$ from $A$ is a discrete logarithm. With it, Eve computes the key herself.
+
+**Elliptic curves.** Now the things are points $(x, y)$ on a curve, with a rule for adding two of them. $kP$ means $k$ copies of $P$ added together. Alice sends $aP$, Bob sends $bP$, and both get $abP$. Finding $a$ from $P$ and $aP$ is again a discrete logarithm. On the curve $y^2 \equiv x^3 + 2x + 2 \pmod{17}$ with $P = (5, 1)$: Alice's secret 7 gives $7P = (0, 6)$, Bob's secret 3 gives $3P = (10, 6)$, and the shared point is $(6, 3)$.
+
+**Shor.** [Shor's factoring algorithm](/learn/shor/) factors $N$. His [discrete logarithm algorithm](/learn/discrete-log/) finds the secret in the other two systems. Neither tries every value. On a large enough error-corrected quantum computer both take polynomial time: the work grows like a fixed power of the number of bits.
+
+**Limits.** This needs a large quantum computer that corrects its own errors. The toy versions also leave out protections that real systems need. Plain RSA locks the same message the same way every time, so Eve can test a guess, and it leaves 0 and 1 unchanged. Plain Diffie-Hellman does not check who is at the other end. See [keys and public-key basics](/learn/crypto-basics/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**RSA opens what it locks.** Let $p$ and $q$ be different primes, $N = pq$ and $ed \equiv 1 \pmod{(p-1)(q-1)}$. Then $m^{ed} \equiv m \pmod N$ for every $m$ from 0 to $N-1$. Proof: write $ed = 1 + k(p-1)(q-1)$. If $p$ does not divide $m$, Fermat's little theorem gives $m^{p-1} \equiv 1 \pmod p$, so $m^{ed} \equiv m \pmod p$. If $p$ divides $m$, both sides are $0 \bmod p$. The same holds mod $q$. Since $p$ and $q$ are different primes that both divide $m^{ed} - m$, so does $N$. The method is due to [Rivest, Shamir and Adleman (1978), section VI](https://people.csail.mit.edu/rivest/Rsapaper.pdf#page=7).
+
+**What breaks it.** Whoever factors $N$ computes $d$ from $e$ with the extended Euclidean algorithm. The converse is not known: nobody has proved that reading RSA messages requires factoring $N$ ([Boneh 1999, Open Problem 1](https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf#page=3)).
+
+**The discrete logarithm attack.** Suppose $x$ satisfies $g^x \equiv A \pmod p$. Then $B^x \equiv g^{bx} = (g^x)^b \equiv A^b \pmod p$, the shared key. Any such $x$ works, not only Alice's. On a curve, $xP = aP$ gives $x(bP) = b(xP) = abP$. So one discrete logarithm is enough. Whether it is also necessary is another question: [Diffie and Hellman (1976)](https://ee.stanford.edu/~hellman/publications/24.pdf#page=6) wrote that they had no proof of it.
+
+**Shor's results.** [Shor (1997), sections 5 and 6](https://arxiv.org/pdf/quant-ph/9508027v2#page=15), factors integers and takes discrete logarithms modulo a prime, with bounded error, using a number of gates that is polynomial in the number of bits, in an ideal circuit model. The discrete logarithm method also works on the points of an elliptic curve over a prime field, given reversible circuits for adding points ([Proos and Zalka 2003](https://arxiv.org/abs/quant-ph/0301141)). The addition rule is in [SEC 1, section 2.2.1](https://www.secg.org/sec1-v2.pdf#page=13). No classical polynomial-time algorithm is known for these problems, and none has been proved not to exist. For factoring and for discrete logarithms modulo a prime, the best known methods are sub-exponential (the number field sieve, with a runtime that rests on heuristics). For well-chosen curves the best known methods take about the square root of the group size in steps ([discrete logarithm](/learn/discrete-log/)).
+
+**Which is easier for a quantum computer?** [Roetteler, Naehrig, Svore and Lauter (2017)](https://arxiv.org/pdf/1706.06752v3#page=1) estimated that, for the key sizes in use and at comparable classical security levels, attacking elliptic curves needs fewer qubits than attacking RSA. They read this as a sign that elliptic curves are the easier target. This is an estimate for their circuits, not a theorem.
+
+**Where things stand.** [NIST IR 8547 (October 2026), section 3](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15) says there are "no existing cryptanalytically relevant quantum computers that currently threaten levels of security". A 2022 preprint by [Yan and co-authors](https://arxiv.org/abs/2212.12372v1) factored numbers of up to 48 bits and estimated that 372 qubits could challenge RSA-2048. A [2023 preprint by Khattar and Yosri](https://arxiv.org/abs/2307.09651v2) built the method and reported that, at the problem size Yan and co-authors said was enough, it works only up to about 70 bits and fails for random numbers of 80 bits and more, even with a perfect optimizer in place of the quantum one.
+
+</Depth>
+
+<Lab title="Break a toy key" intro="Pick a system and a hidden number. The page shows what Eve sees, finds the hard number by trying every value, then does her ordinary arithmetic. A quantum computer running Shor's algorithm would not try every value." model="Classical demo" notShown="Shor's quantum circuit and how it finds the hidden number (see the Shor and discrete logarithm lessons), real key sizes, padding, checking who sent what, error correction, and any cost or speed.">
+  <Guess {...guess} />
+  <CalcLab id="rsa" lab={mathLab} />
+</Lab>

@@ -802,6 +802,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "digital-signatures",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/digital-signatures.md",
+      "revision": "3e588ae4d8659bf3e0bd1bce468501f581be809d",
+      "fingerprint": "4aacf0bde903553cae7118f58ef4bcedf75333b35f471de64395462a76b7e79a",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "dirac-notation",
       "kind": "historical",
       "report": "docs/audits/batch-01.md",
@@ -1039,6 +1047,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "fingerprinting",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fingerprinting.md",
+      "revision": "3e588ae4d8659bf3e0bd1bce468501f581be809d",
+      "fingerprint": "7f3453cf2174e35d6dbadcff7cde16e664c0c4cdcfcce48a6b31d7467f0fceb6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "five-qubit-code",
       "kind": "reviewed",
       "report": "docs/audits/stops/five-qubit-code.md",
@@ -1223,6 +1239,14 @@
       "report": "docs/audits/batch-08.md",
       "fingerprint": "46f004ac087a3e845f36d062d40b2bb108ab7f6541f453e2d45983e9cc170fe4",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "hndl",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hndl.md",
+      "revision": "1f13c7ce81fc050a02075af9ccc865362651db43",
+      "fingerprint": "d28b32278700f7f6759401aa89a9ae5f3a885a955209e0ee2dfa04f6c8a29fc0",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "holevo-bound",
@@ -2212,6 +2236,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "3dd5e58cf65f97e7c204fd7ef24a87bc29c9c3bb1f547e74c540e054c995627d",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "rsa",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/rsa.md",
+      "revision": "1f13c7ce81fc050a02075af9ccc865362651db43",
+      "fingerprint": "267e2cdf7e1480e1a6f651b7b284398e5b4f98cff52610643f2f825820a186e7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "schmidt",

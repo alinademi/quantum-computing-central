@@ -1,0 +1,64 @@
+---
+description: "Sign one bit with quantum public keys handed out in limited numbers. No maths assumption, but trusted key delivery and one-time use."
+answer: "A quantum digital signature hands out quantum public keys in limited numbers, so that a forger cannot learn the private key from them. It needs no computer-hardness assumption. Each key set signs one bit once, and recipients must trust how the keys reached them."
+myth:
+  claim: "Only quantum physics can give signatures that need no maths assumption."
+  truth: "Classical signature schemes with that kind of security exist. They rest on secrets shared in advance, sent over secret channels, or handed out by a trusted party. Quantum schemes aim to need less of these."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/digital-signatures.ts';
+
+<Depth level="kid">
+
+Alice wants to send "yes" or "no" so that Bob can tell it really came from her, and can show it to Charlie later.
+
+Before that, she makes many secrets: one long row for "yes" and another for "no". For each secret she makes a quantum object, a kind of sealed sample. She gives Bob and Charlie their own samples, and only a few copies exist. Later she sends "yes" with the secrets for "yes". Bob tests each secret against his sample. If almost all fit, he believes her.
+
+A stranger cannot work out the secrets from a few samples. That is why the number of samples is limited. Each set of secrets is used for one message only, because sending it gives it away.
+
+The sample picture breaks in two places. A real wax seal can be looked at again and again, but testing a quantum sample uses it up. And the whole thing works only if Bob and Charlie are sure that their samples are the ones Alice made, and that they match each other.
+
+</Depth>
+
+<Depth level="student">
+
+A digital signature should stop two cheats. **Forging:** someone else signs in Alice's name. **Denying:** Alice signs so that Bob believes it, but Charlie does not, and later she says it was not hers.
+
+[Gottesman and Chuang](https://arxiv.org/pdf/quant-ph/0105032v2#page=3) sign one bit like this.
+
+1. For the bit 0 and for the bit 1, Alice picks M random secret keys each. These are her private keys.
+2. For every secret key she prepares a quantum state, the public key. Each recipient gets copies. She limits how many copies exist.
+3. To sign, she sends the bit and the M private keys for that bit over an ordinary channel.
+4. A recipient turns each key into its state and checks it against his copy. He counts the keys that fail.
+5. Few failures: he accepts, and trusts that others will accept too. Many failures: he rejects. In between: it is valid, but others might not agree.
+6. All keys are then thrown away.
+
+The limit on copies matters. A [quantum bit carries at most one bit of information](/learn/holevo-bound/) that can be read out. So a few copies of a small state cannot reveal a long key, and the states [cannot be copied](/learn/no-cloning/) to get more.
+
+**What recipients must trust.** Their public keys have to be genuine and the same for everyone. One way is a trusted key centre with authenticated links. Another is that Alice hands out the keys herself, in person or over an authenticated quantum channel, and the recipients then compare their copies with [swap tests](/learn/swap-test/) ([Gottesman and Chuang, Section 6](https://arxiv.org/pdf/quant-ph/0105032v2#page=4)).
+
+Worked example: a toy key. Each secret is one of 0, 1, + or −, and the public key is that one qubit. A forger who holds one copy measures it in a random one of the two [bases](/learn/bases/) and declares what she saw. When the basis is right, the key passes. When it is wrong, it fails half the time. So each forged key passes with chance 3/4, and no other method does better. With 100 keys and a reject line of 15 failures, her chance of not being rejected is about 0.54%. With 400 keys and a line of 60 it is about 0.00004%.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Public keys.** A private key k of L bits gives a state of n qubits, $|f_k\rangle$, with $|\langle f_k|f_{k'}\rangle|\le\delta<1$ for different keys ([quantum one-way function](https://arxiv.org/pdf/quant-ph/0105032v2#page=2)). With T copies in circulation a forger holds a state in a space of dimension at most $2^{Tn}$. So for a uniformly random key, her chance to name it is at most $2^{Tn-L}$. A wrongly guessed key then passes a check with chance at most $\delta^2$.
+
+**Why 3/4.** Call the four toy states $\psi$, each with chance 1/4. A forger's measurement has one result for each state g that she may declare. The key passes on the real state with chance $|\langle g|\psi\rangle|^2$, so declaring g is weighted by $\frac14\sum_\psi|\langle g|\psi\rangle|^2\,|\psi\rangle\langle\psi| = \frac14\left(|g\rangle\langle g|+\tfrac12 I\right)$. Its largest eigenvalue is 3/8, and the measurement operators have total trace 2, so the pass chance is at most 3/4.
+
+**Two lines.** Accept and pass on if the number of failures is at most $c_1M$, reject if it is at least $c_2M$. Against forging, $c_2$ must lie below what a forger can reach. Against denial, the gap $c_2-c_1$ matters. A swap test only forces Bob's and Charlie's keys to be symmetric, not equal. Alice can give them $(|\psi\rangle_B|\phi\rangle_C+|\phi\rangle_B|\psi\rangle_C)/\sqrt2$ with orthogonal $\psi$ and $\phi$. It passes every swap test, and on checking the key $\psi$ exactly one of the two sees a failure. She cannot choose which one ([Gottesman and Chuang, p. 4](https://arxiv.org/pdf/quant-ph/0105032v2#page=4)). With r such keys, Bob's failures are a fair coin count out of r. Without a gap she gets her way with chance exactly 1/2: split $2c_1M+1$ keys.
+
+**Later schemes.** Gottesman and Chuang's recipients must store quantum states. [Dunjko, Wallden and Andersson (2014)](https://arxiv.org/pdf/1309.1375v1#page=2) send weak light pulses that are measured at once, and replace the swap test with an optical device. They assume authenticated classical and quantum channels, three parties with at most one cheat, and leave the most general forging attacks open. [Amiri, Wallden, Kent and Andersson (2016)](https://arxiv.org/pdf/1507.02975v2#page=2) need no quantum memory and no trusted quantum channel. They do need authenticated classical channels, a secret key from [QKD](/learn/bb84/) between the two recipients, and at most one cheat among three.
+
+**Classical schemes.** Signatures that need no maths assumption also exist classically, for example with an authenticated broadcast channel and pairwise secret channels, or with a trusted party that hands out keys ([Amiri and Andersson, review](https://arxiv.org/pdf/1508.01893v1#page=5)). The known ones use shared secret keys. What is impossible classically is narrower: a public key that anyone may copy, secure against unlimited computing.
+
+</Depth>
+
+<Lab title="Sign one bit" intro="Choose who cheats, how many keys protect the bit and where the accept and reject lines are. See the chance that the cheat works. The keys are a toy: one qubit each, in the state 0, 1, + or −." model={["Exact simulation", "Math calculation"]} notShown="The Gottesman-Chuang scheme itself, noise and loss, how keys are delivered, the swap test circuit, attacks on the channels and measurements across many keys at once. The lab's forger works key by key.">
+  <Guess {...guess} />
+  <CalcLab id="digital-signatures" lab={mathLab} />
+</Lab>

@@ -669,6 +669,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aws-braket-devices | Amazon Web Services | - | Amazon Braket supported devices and simulators | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html | Read 24 December 2026 |
 | aws-braket-quotas | Amazon Web Services | - | Amazon Braket quotas | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html | Read 24 December 2026 |
 | aws-braket-results | Amazon Web Services | - | Result types | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-result-types.html | Read 24 December 2026 |
+| braket-simulator-1-43-4 | Amazon Web Services | - | Amazon Braket default simulator 1.43.4 | GitHub | Docs | University | - | - | https://github.com/amazon-braket/amazon-braket-default-simulator-python/tree/v1.43.4 | Read 24 December 2026 |
+| braket-sdk-1-129-0 | Amazon Web Services | - | Amazon Braket Python SDK 1.129.0 | GitHub | Docs | University | - | - | https://github.com/amazon-braket/amazon-braket-sdk-python/tree/v1.129.0 | Read 24 December 2026 |
+| aws-braket-local | Amazon Web Services | - | Testing a quantum task with the local simulator | Official docs | Docs | Intro | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html | Read 24 December 2026 |
+| aws-braket-ahs | Amazon Web Services | - | Hello AHS: Run your first Analog Hamiltonian Simulation | Official docs | Docs | Intro | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-hello-ahs.html | Read 24 December 2026 |
 | azure-quantum-providers | Microsoft | 2026 | List of quantum computing providers on Azure Quantum | Microsoft Learn | Docs | University | - | - | https://learn.microsoft.com/en-us/azure/quantum/qc-target-list | Page dated 23 April 2026; read 24 December 2026 |
 | ibm-fair-share | IBM Quantum | - | Fair-share scheduler | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler | Read 24 December 2026 |
 | ibm-qpu-information | IBM Quantum | - | QPU information | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | Read 24 December 2026 |
@@ -3078,6 +3082,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qir | qdk-docs | Quantum Intermediate Representation | https://learn.microsoft.com/en-us/azure/quantum/concepts-qir |
 | qir | mccaskey-2021-mlir | Full paper: MLIR dialect for quantum | https://arxiv.org/abs/2101.11365 |
 | qir | qir-spec | Base Profile, at the commit this lesson was read against | https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md |
+| braket | aws-braket-ahs | Hello AHS: the neutral-atom simulator | https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-hello-ahs.html |
+| braket | aws-braket-local | Local simulators | https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html |
+| braket | aws-braket-devices | Supported devices | https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html |
 | simulators | ibm-course-business | How to become quantum ready: Simulators | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/how-to-become-quantum-ready#simulators |
 | simulators | preskill-nisq | Section 4.1, The 50-qubit barrier | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4 |
 | simulators | deraedt-2019-simulator | Full paper: massively parallel simulator | https://arxiv.org/abs/1805.04708 |

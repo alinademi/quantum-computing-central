@@ -459,6 +459,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | glaser-2015-control | Glaser et al. | 2015 | Training Schrödinger’s cat: quantum optimal control | The European Physical Journal D | Review | Graduate | 10.1140/epjd/e2015-60464-1 | arXiv:1508.00442 | - | - |
 | google-2024-threshold | Google Quantum AI and Collaborators et al. | 2024 | Quantum error correction below the surface code threshold | Nature | Paper | Research | 10.1038/s41586-024-08449-y | arXiv:2408.13687 | - | - |
 | google-2024-willow-spec | Google Quantum AI | 2024 | Willow Spec Sheet | Google Quantum AI | Report | University | - | - | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1 | Hardware metrics, December 9, 2024. |
+| google-2024-willow-blog | Neven | 2024 | Meet Willow, our state-of-the-art quantum chip | Google blog | News release | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ | Announcement of 9 December 2024; the maker's own claims. |
 | goold-2016-thermo | Goold et al. | 2016 | The role of quantum information in thermodynamics: a topical review | Journal of Physics A: Mathematical and Theoretical | Review | Graduate | 10.1088/1751-8113/49/14/143001 | arXiv:1505.07835 | - | - |
 | gottesman-1999-gate | Gottesman and Chuang | 1999 | Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations | Nature | Paper | Research | 10.1038/46503 | arXiv:quant-ph/9908010 | - | arXiv title: "Quantum Teleportation is a Universal Computational Primitive" |
 | gottesman-2001-gkp | Gottesman, Kitaev and Preskill | 2001 | Encoding a qubit in an oscillator | Physical Review A | Paper | Research | 10.1103/PhysRevA.64.012310 | arXiv:quant-ph/0008040 | - | - |
@@ -2638,7 +2639,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | utility-2023 | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
 | utility-2023 | larose-2024-history | Section 2.8, A quickly refuted quantum simulation | https://arxiv.org/abs/2412.14703 |
 | willow-2024 | google-2024-threshold | Full paper: QEC below threshold | https://arxiv.org/abs/2408.13687 |
-| willow-2024 | morvan-2024-rcs | Full paper: random circuit sampling phases | https://arxiv.org/abs/2304.11119 |
+| willow-2024 | google-2024-willow-spec | Spec sheet, page 1: the two chips and their numbers | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1 |
+| willow-2024 | google-2024-willow-blog | Whole announcement: both results, in the maker's words | https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/ |
 | annealing-claims | king-2025-beyond | Full paper: D-Wave beyond-classical claim | https://arxiv.org/abs/2403.00910 |
 | annealing-claims | tindall-2025-dynamics | Full paper: tensor-network reply | https://arxiv.org/abs/2503.05693 |
 | annealing-claims | larose-2024-history | Section 2.9, A quantum simulation experiment by D-Wave | https://arxiv.org/abs/2412.14703 |

@@ -18,12 +18,16 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| acin-2007-device-independent | Acín et al. | 2007 | Device-independent security of quantum cryptography against collective attacks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.230501 | arXiv:quant-ph/0702152 | - | - |
 | bahrami-2026-transmon | Bahrami et al. | 2026 | High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime | arXiv | Preprint | Research | - | arXiv:2612.10217 | https://arxiv.org/abs/2612.10217v1 | v1, 7 December 2026 |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
+| ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
+| gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | marxer-2025-gates | Marxer et al. | 2025 | Above 99.9% Fidelity Single-Qubit Gates, Two-Qubit Gates, and Readout in a Single Superconducting Quantum Device | arXiv | Preprint | Research | - | arXiv:2508.16437 | https://arxiv.org/abs/2508.16437v1 | arXiv record names PRX Quantum 7, 020333 (2026) |
+| pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
 | ransford-2025-helios | Ransford et al. | 2025 | Helios: A 98-qubit trapped-ion quantum computer | arXiv | Preprint | Research | - | arXiv:2511.05465 | https://arxiv.org/abs/2511.05465v1 | v1, 7 November 2025 |
 | schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Theorem and proof read in Watrous TQI §5.3.2 and Wilde §18.2 |
 | brandao-2013-thermal | Brandão et al. | 2013 | Resource Theory of Quantum States Out of Thermal Equilibrium | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.250404 | arXiv:1111.3882 | https://arxiv.org/abs/1111.3882 | arXiv title: "The Resource Theory of Quantum States Out of Thermal Equilibrium" |
@@ -74,6 +78,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aaronson-2021-degree | Aaronson et al. | 2020 | Degree vs. Approximate Degree and Quantum Implications of Huang’s Sensitivity Theorem | arXiv | Paper | Research | - | arXiv:2010.12629 | https://arxiv.org/abs/2010.12629 | STOC 2021 |
 | turturean-2026-aa | Turturean | 2026 | A proof of the Aaronson-Ambainis conjecture | arXiv | Preprint | Research | - | arXiv:2611.09773 | https://arxiv.org/abs/2611.09773v1 | v1, 6 November 2026, not peer-reviewed |
 | huffstutler-2026-aa | Huffstutler, Miloschewsky and Podder | 2026 | A short proof of the Aaronson-Ambainis Conjecture via the completion framework | arXiv | Preprint | Research | - | arXiv:2611.12795 | https://arxiv.org/abs/2611.12795v1 | v1, 9 November 2026, not peer-reviewed |
+| vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
 | werner-2026-tfim | Werner | 2026 | Polynomial equivalence of the global transverse-field Ising model and the gate model of quantum computation | arXiv | Preprint | Research | - | arXiv:2607.01227 | https://arxiv.org/abs/2607.01227v1 | v1, 1 July 2026, not peer-reviewed |
 | imoto-2024-tfim | Imoto et al. | 2024 | Universal quantum computation using quantum annealing with the transverse-field Ising Hamiltonian | arXiv | Preprint | Research | - | arXiv:2402.19114 | https://arxiv.org/abs/2402.19114v2 | v2, 12 March 2025, not peer-reviewed |
 | belovs-2012-distinct | Belovs | 2012 | Adversary Lower Bound for Element Distinctness | arXiv | Paper | Research | - | arXiv:1204.5074 | https://arxiv.org/abs/1204.5074 | - |
@@ -1915,7 +1920,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | six-state | bruss-1998-sixstate | Full paper: optimal eavesdropping with six states | https://arxiv.org/abs/quant-ph/9805019v2 |
 | e91 | gisin-2002-qkd | Section II.D.3, EPR protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
 | e91 | pirandola-2020-advances | Section III.D.1, E91 protocol | https://arxiv.org/abs/1906.01645v1 |
-| e91 | horodecki-2009-entanglement | Section III.A, Quantum key distribution based on entanglement | https://arxiv.org/abs/quant-ph/0702225v2 |
+| e91 | pironio-2009-diqkd | Section 2, the later proof that does not trust the devices | https://arxiv.org/abs/0903.4460v1 |
 | bbm92 | pirandola-2020-advances | Section III.D.2, BBM92 protocol | https://arxiv.org/abs/1906.01645v1 |
 | bbm92 | gisin-2002-qkd | Section II.D.3, EPR protocol (BBM92 variant) | https://arxiv.org/abs/quant-ph/0101098v2 |
 | info-reconciliation | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |

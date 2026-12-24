@@ -1,0 +1,90 @@
+---
+description: "An erasure is an error whose place is known. Why codes fix more of them, what hardware can turn into erasures, and what reports show so far."
+answer: "An erasure is an error at a place the hardware has flagged. With perfect checks, a code of distance d, at least 3, is sure to fix d−1 flagged qubits, at least twice as many as it is sure to fix at unknown places. Only part of the noise can be flagged."
+myth:
+  claim: "Turning errors into erasures removes them."
+  truth: "A flag only says where to look. The code still has to repair the qubit, and an error that raises no flag stays hidden."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/erasure.ts';
+
+<Depth level="kid">
+
+Think of a page with a few smudged letters. If you can see which letters are smudged, you can often fill them in from the rest of the word. A wrong letter that looks normal is harder, because first you have to find it.
+
+Researchers are building qubits that raise a flag for some kinds of error. That is like seeing the smudge. The part that repairs errors then knows where to work.
+
+Where the picture breaks: nobody can read the qubits like letters. The computer asks yes or no questions about groups of them. And a flag can be missed, or raised by mistake.
+
+</Depth>
+
+<Depth level="student">
+
+**Erasure.** An error at a known place. The hardware flags the qubit, and a fresh one can take its place. One example is [leakage](/learn/leakage/), where a qubit leaves the levels 0 and 1: if that is noticed, it can be treated as an erasure.
+
+**How many can be fixed.** A code of [distance](/learn/code-distance/) d, with perfect checks and repair, is sure to fix:
+
+<ScrollTable>
+
+| Distance d | Unknown places | Flagged places |
+|---|---|---|
+| 3 | 1 | 2 |
+| 4 | 1 | 3 |
+| 5 | 2 | 4 |
+
+</ScrollTable>
+
+That is (d−1)/2 rounded down, against d−1. For d of 3 or more it is at least twice as many, and for even d more than twice. These counts hold for any pattern of that size. Some patterns of d or more can also be fixed.
+
+**Worked example.** The [five-qubit code](/learn/five-qubit-code/) has distance 3 and four checks. Flag qubits 2 and 4. Each may carry nothing, X, Y or Z, which makes 16 cases. All 16 give different check results, so the results say which case happened.
+
+Now take away the flags. Let X hit qubit 2 and Z hit qubit 4. The checks read exactly as if a single X had hit qubit 1. The usual guess is the single error, and that repair goes wrong.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Setup.** A code of distance d detects every error E on at most d−1 qubits: $PEP = c_E P$, where P projects onto the code space.
+
+**Flagged places.** Let S be the flagged qubits, with |S| ≤ d−1, and let the noise act only on S. For any two errors $E_a, E_b$ on S, the product $E_a^\dagger E_b$ still acts only on S. So $PE_a^\dagger E_bP = c_{ab}P$. This is the error correction condition, so a repair that uses S exists.
+
+**Unknown places.** With up to t errors at unknown places, $E_a^\dagger E_b$ can act on 2t qubits, so the same argument needs 2t ≤ d−1.
+
+**d flagged qubits are not always enough.** Distance d means some operator E on some d qubits breaks the condition above. Flag those qubits and take $E_a = I$, $E_b = E$.
+
+**Some larger sets still work.** In the [Shor code](/learn/shor-code/), of distance 3, flagged qubits 1, 2 and 4 can be repaired: no error on just these three passes all checks and changes the stored qubit.
+
+**Why a fresh random qubit looks like a random Pauli.** Suppose the place is known, the old qubit is thrown away, the new one is fully random (the state I/2), and the chance of a flag did not depend on what the old qubit held. Write one qubit as $\rho = (I + aX + bY + cZ)/2$. Each of X, Y and Z, applied on both sides, keeps its own term and flips the sign of the other two. So
+
+$$\tfrac14\left(\rho + X\rho X + Y\rho Y + Z\rho Z\right) = I/2.$$
+
+The same rule works on one qubit of a larger entangled state. So the fresh qubit acts like I, X, Y or Z, each with chance one quarter, at a known place. An atom that has left the qubit levels and is not replaced is a different case.
+
+**What can be flagged depends on the hardware.**
+
+- A proposal with neutral ytterbium atoms: gate errors that leave the atom outside its qubit levels can be [seen by their light](https://arxiv.org/pdf/2201.03540v1#page=3). A decay straight back into 0 or 1 cannot.
+- A proposal with superconducting pairs of qubits (dual rail): [loss of energy is detected](https://journals.aps.org/prx/pdf/10.1103/PhysRevX.13.041022#page=1). Other errors, which the authors expect to be mostly loss of phase, stay ordinary errors.
+
+**Two simulations of proposals.** In both, a flag is never missed or false.
+
+- Wu and others, preprint of 10 January 2022, neutral atoms, surface code. The threshold for the two-qubit gate error [rises from 0.937% to 4.15%](https://arxiv.org/pdf/2201.03540v1#page=1) when 98% of errors are flagged. The 98% is an assumption, taken from the authors' estimate. Errors happen [only in two-qubit gates](https://arxiv.org/pdf/2201.03540v1#page=4). In the 0.937% case nothing is flagged: each gate fails with some chance, with one of 15 two-qubit Pauli errors, all equally likely, at an unknown place.
+- Kubica and others, published 1 November 2023, superconducting, surface code. At a 1% erasure rate, with check readings wrong at two thirds of the Pauli error rate, the code stays below threshold up to a [Pauli error rate of 0.51%](https://journals.aps.org/prx/pdf/10.1103/PhysRevX.13.041022#page=3). That is 5.2 times what the same noise allows when the places are unknown.
+
+**Three experiments.**
+
+- Ma and others, preprint of 9 May 2023, neutral ytterbium atoms. Images taken in the middle of test circuits [caught 56% of one-qubit gate errors](https://arxiv.org/pdf/2305.05493v1#page=2) and [33% of two-qubit gate errors](https://arxiv.org/pdf/2305.05493v1#page=3). Flagged runs were left out of the error rate. No code repaired anything.
+- Levine and others, preprint of 17 July 2023, a superconducting dual-rail pair. Of the checks on a pair that had lost its energy, [1.54% raised no flag](https://arxiv.org/pdf/2307.08737v1#page=5). Of the checks on a pair with no error, [0.58% raised a false flag](https://arxiv.org/pdf/2307.08737v1#page=5) for one stored state, and about 0.8% for another.
+- Scholl and others, preprint of 12 October 2023, strontium atoms. With flagged runs thrown away and final measurement errors corrected for, an entangled pair reached [a fidelity of at least 0.9971](https://arxiv.org/pdf/2305.03406v2#page=2) (0.9962 without that correction). A figure of 0.9985 also corrects for preparation errors the flag missed. Decays into states that cannot be seen raise no flag. Throwing runs away is not error correction.
+
+These use different machines and count different things, so they should not be ranked.
+
+</Depth>
+
+<Lab title="Does knowing the place help?" intro="Choose which qubits of the five-qubit code are flagged and what happened to them. Compare the repair with and without the flags." model="Math calculation" notShown="Missed or false flags, errors while checking, noise over many rounds, larger codes and any real hardware.">
+<Guess {...guess} />
+<CalcLab id="erasure" lab={mathLab} />
+</Lab>

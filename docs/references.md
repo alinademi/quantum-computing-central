@@ -749,6 +749,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pennylane-docs | Xanadu | - | PennyLane documentation | Official docs | Docs | Intro | - | - | https://docs.pennylane.ai | - |
 | peres-1996-separability | Peres | 1996 | Separability Criterion for Density Matrices | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.77.1413 | arXiv:quant-ph/9604005 | - | - |
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
+| kitagawa-1993-squeezed | Kitagawa and Ueda | 1993 | Squeezed spin states | Physical Review A | Paper | Research | 10.1103/PhysRevA.47.5138 | - | https://ir.library.osaka-u.ac.jp/repo/ouka/all/77656/PhysRevA_47_06_005138.pdf | University repository copy |
+| schnabel-2017-squeezed | Schnabel | 2017 | Squeezed states of light and their applications in laser interferometers | Physics Reports | Review | Graduate | 10.1016/j.physrep.2017.04.001 | arXiv:1611.03986 | - | - |
+| ganapathy-2023-squeezing | Ganapathy et al. | 2023 | Broadband Quantum Enhancement of the LIGO Detectors with Frequency-Dependent Squeezing | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.041021 | - | https://par.nsf.gov/servlets/purl/10557007 | Public repository copy |
+| lsc-2011-geo600 | LIGO Scientific Collaboration | 2011 | A gravitational wave observatory operating beyond the quantum shot-noise limit | Nature Physics | Paper | Research | 10.1038/nphys2083 | arXiv:1109.2295 | - | - |
+| pedrozo-2020-clock | Pedrozo-Peñafiel et al. | 2020 | Entanglement on an optical atomic-clock transition | Nature | Paper | Research | 10.1038/s41586-020-3006-1 | arXiv:2006.07501 | - | - |
+| caves-1981-noise | Caves | 1981 | Quantum-mechanical noise in an interferometer | Physical Review D | Paper | Research | 10.1103/PhysRevD.23.1693 | - | - | No free copy found |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
 | petrovich-2025-hollow | Petrovich et al. | 2025 | Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre | Nature Photonics | Paper | Research | 10.1038/s41566-025-01747-5 | arXiv:2503.21467 | - | arXiv title: "First broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre" |
@@ -2360,9 +2366,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | noise-in-metrology | pezze-2018-metrology | Section VII.A, The influence of noise and decoherence | https://arxiv.org/abs/1609.01609v3 |
 | noise-in-metrology | demkowicz-2012-elusive | Full paper: the elusive Heisenberg limit in quantum-enhanced metrology | https://arxiv.org/abs/1201.3940v2 |
 | noise-in-metrology | escher-2011-noisy | Full paper: general framework for noisy quantum-enhanced metrology | https://arxiv.org/abs/1201.1693v1 |
-| squeezing | pezze-2018-metrology | Section II.C.5, Metrological spin squeezing | https://arxiv.org/abs/1609.01609v3 |
-| squeezing | degen-2017-sensing | Section IX.C.2, Squeezing | https://arxiv.org/abs/1611.02427v2 |
-| squeezing | pezze-2018-metrology | Section IV.C, Quadrature squeezing and squeezed-vacuum state | https://arxiv.org/abs/1609.01609v3 |
+| squeezing | kitagawa-1993-squeezed | Full paper: squeezed spin states | https://ir.library.osaka-u.ac.jp/repo/ouka/all/77656/PhysRevA_47_06_005138.pdf |
+| squeezing | schnabel-2017-squeezed | Section 5, Quantum noise in laser interferometers | https://arxiv.org/pdf/1611.03986v3#page=57 |
+| squeezing | pezze-2018-metrology | Section II.C.5, Metrological spin squeezing | https://arxiv.org/pdf/1609.01609v3#page=13 |
 | ligo | degen-2017-sensing | Section III.I.3, Photons (squeezed light in gravitational wave detectors) | https://arxiv.org/abs/1611.02427v2 |
 | ligo | aasi-2013-squeezed | Full paper: squeezed light in the LIGO detector | https://arxiv.org/abs/1310.0383v1 |
 | atom-interferometry | cronin-2009-interferometry | Full paper: optics and interferometry with atoms and molecules | https://arxiv.org/abs/0712.3703v1 |

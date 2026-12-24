@@ -1,0 +1,74 @@
+---
+description: "With no shared random numbers and some allowed error, two quantum fingerprints exponentially shorter than classical ones let a referee compare big files."
+answer: "Quantum fingerprinting lets a referee check whether two big files are equal from two short quantum messages. When two senders who share no random numbers each send one message to a referee, and a fixed chance of error is allowed, about log n qubits each do what needs about √n classical bits each."
+myth:
+  claim: "Quantum fingerprints beat any classical way to compare files."
+  truth: "Only under one set of rules: two senders, one referee, no shared random numbers and a small chance of error. With shared random numbers a few classical bits are enough. If one side can send straight to the other, about log n classical bits are enough."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/fingerprinting.ts';
+
+<Depth level="kid">
+
+Alice and Bob each have a very long book. They want to know if the two books are the same. They cannot talk to each other. Each may send one note to a teacher, and the teacher says "same" or "different". A rare mistake is allowed.
+
+They could send the whole books, but that is a lot of paper. With ordinary notes, and no secret numbers agreed before, there are clever ways to send much less, yet the notes still grow fast as the books get longer.
+
+With quantum notes they can be tiny. Each note is a quantum "fingerprint" of the book. The teacher tests the two notes together. If the books are the same, the test always says "same". If they differ, it sometimes says "different". A few pairs of notes make it very likely that a difference is caught.
+
+The fingerprint picture breaks in two places. A real fingerprint can be compared again and again, but the test uses up a quantum one. And nobody can read the book back from it.
+
+</Depth>
+
+<Depth level="student">
+
+**The rules.** Alice holds a file of n bits, and so does Bob. Each sends one message to a referee, who must say if the files are equal. They share no random numbers. A small fixed chance of error is allowed.
+
+**The quantum way** ([Buhrman, Cleve, Watrous and de Wolf](https://arxiv.org/pdf/quant-ph/0102001v1#page=3)).
+
+1. Both use the same error-correcting code. It turns a file into a longer code word, and two different files get words that differ in at least a quarter of the places.
+2. Alice makes a state that holds all places at once, each with the bit of her code word there. It needs only about log n qubits. This is her fingerprint.
+3. Bob does the same with his file.
+4. The referee runs a [swap test](/learn/swap-test/) on the two states.
+
+Equal files always give "same". Different files give "different" with chance at least 7/32 in one test. With 19 pairs of fingerprints the chance to miss a difference is below 1%.
+
+**Without quantum states.** Under the same rules classical messages need about √n bits each, and that many are enough. A simple method: write the code word as a square. Alice sends a random row and Bob a random column. The referee compares the one bit where they cross.
+
+**Change the rules and the gap goes.** With shared random numbers, both send the parity of the same random set of their bits: equal files always agree, different files disagree half the time. If Alice may send straight to Bob, she sends a random place of her code word and the bit there.
+
+What each sender sends, for the simple methods above, at 1% error. "Quantum" and "square method" use no shared numbers. Both use a code that is proved to exist, not one built here.
+
+- **1 kB:** quantum 323 qubits; square method 3,638 bits; straight to Bob 289 bits; shared numbers 7 bits.
+- **1 MB:** quantum 513 qubits; square method 110,908 bits; straight to Bob 459 bits; shared numbers 7 bits.
+- **1 GB:** quantum 703 qubits; square method 3,500,436 bits; straight to Bob 629 bits; shared numbers 7 bits.
+
+Here 1 kB is 1,000 bytes. When Alice sends straight to Bob, only she sends. Better methods may exist for each.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Fingerprint.** For a code $E:\{0,1\}^n\to\{0,1\}^m$ with $m=O(n)$,
+
+$$|h_x\rangle=\frac1{\sqrt m}\sum_{i=1}^m|i\rangle|E_i(x)\rangle ,$$
+
+on $\lceil\log_2 m\rceil+1$ qubits. If two code words agree in at most a fraction δ of places, then $|\langle h_x|h_y\rangle|\le\delta$. The swap test says "different" with chance $\tfrac12\big(1-|\langle h_x|h_y\rangle|^2\big)$, which is 0 for equal files.
+
+**The code exists.** Take a random linear code with $m\ge n/(1-H(1/4))$, about 5.3n, where H is the binary entropy. Each nonzero code word is then uniformly random, so it has weight at most m/4 with chance at most $2^{-m(1-H(1/4))}\le 2^{-n}$. There are $2^n-1$ of them, so with positive chance every pair of words differs in more than m/4 places.
+
+**The gap, stated in full.** For two senders with private random numbers only, one message each to a referee and a fixed error, equality needs $\Theta(\sqrt n)$ classical bits (Newman and Szegedy; Ambainis, as reported in [the paper](https://arxiv.org/pdf/quant-ph/0102001v1#page=2)) and $O(\log n)$ qubits. In the same model $\Omega(\log n)$ qubits are needed. With shared random numbers a constant number of classical bits is enough.
+
+**Both messages must be quantum.** If only one sender is quantum, the two together still need $\Omega(\sqrt{n/\log n})$ bits and qubits ([Gavinsky, Regev and de Wolf](https://arxiv.org/pdf/0807.2758v2#page=2)).
+
+**Holevo is not broken.** q qubits carry at most q bits that can be read out ([Holevo bound](/learn/holevo-bound/)). So the referee cannot learn the files from the fingerprints. It only has to learn one thing: equal or not.
+
+</Depth>
+
+<Lab title="Same file?" intro="Give Alice and Bob two 4-bit files. See their code words, how much the two fingerprints overlap and how often the swap test notices a difference. A 4-bit file is too small to save anything: its fingerprint has 4 qubits. The message sizes show what happens with big files." model={["Exact simulation", "Resource model"]} notShown="A code for long files (the lab's code turns 4 bits into 8), noise and loss, how the qubits reach the referee, better methods than the simple ones, and the proofs that no classical method can do much better.">
+  <Guess {...guess} />
+  <CalcLab id="fingerprinting" lab={mathLab} />
+</Lab>

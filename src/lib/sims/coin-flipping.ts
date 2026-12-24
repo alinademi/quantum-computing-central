@@ -60,5 +60,5 @@ export const guess = makeGuess({
   question: 'Alice and Bob run the protocol with t = 0.5. One of them cheats as well as anyone can. What is that cheater’s cheating chance?',
   choices: ['50%', 'About 71%', '75%', '100%'],
   answer: [0.5, Math.SQRT1_2, 0.75, 1].findIndex((p) => Math.abs(best - p) < 0.005),
-  why: 'Bob guesses Alice’s bit 75% of the time, and Alice passes 75% of the time with the bit she needs. The floor of about 71% for any protocol is not reached here. The lab starts with this setting.',
+  why: 'Bob guesses Alice’s bit 75% of the time, and Alice passes 75% of the time with the bit she needs. No strong protocol can bring both cheaters below about 71%; this one gives both 75%. The lab starts with this setting.',
 });

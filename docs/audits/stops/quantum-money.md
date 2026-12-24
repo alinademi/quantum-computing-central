@@ -1,6 +1,6 @@
 # quantum-money: lesson build (#178)
 
-[Issue #178](https://github.com/alinademi/quantum-algos/issues/178). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 481269a38553dd473c9850b1737f950a6d2264b8. Line numbers refer to `src/content/stops/quantum-money.mdx` at that commit. Sim `src/lib/sims/quantum-money.ts`, tests `quantum-money.test.ts`.
+[Issue #178](https://github.com/alinademi/quantum-algos/issues/178). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 303067978e8097746aeaa5b9baf9404b2a4a0bf0. Line numbers refer to `src/content/stops/quantum-money.mdx` at that commit. Sim `src/lib/sims/quantum-money.ts`, tests `quantum-money.test.ts`.
 
 **Scope:** Wiesner's bank notes, how well they can be forged, and why public-key quantum money is much harder. **Needs:** no-cloning, bb84 (built).
 

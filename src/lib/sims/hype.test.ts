@@ -28,6 +28,6 @@ test('the lab: every setting', () => {
 
 test('Given the page, then it shows both kinds of ending and keeps each scope', () => {
   const page = readFileSync(new URL('../../content/stops/hype.mdx', import.meta.url), 'utf8');
-  for (const text of ['held up', 'did not use a quantum chip', 'hybrid', 'is a different method', 'Beyond brute force', 'preprint']) assert.ok(page.includes(text), text);
+  for (const text of ['held up', 'did not use a quantum chip', 'hybrid', 'one step for one relation', 'also closed', 'is a different method', 'Beyond brute force', 'preprint']) assert.ok(page.includes(text), text);
   assert.doesNotMatch(page, /revolution|debunk|scam|fooled|\bfraud/i);
 });

@@ -20,8 +20,8 @@ export const mathLab: MathLab = {
     const n = Number(values.n);
     return [
       { label: 'Qubits the 2022 paper’s formula gives', value: String(formulaQubits(n)) },
-      { label: 'Largest number run with a quantum chip in that paper', value: `${RUN_BITS} bits, on 10 qubits` },
-      { label: 'Times as many bits as that run', value: (n / RUN_BITS).toFixed(1) },
+      { label: 'Largest case in which that paper used its chip', value: `${RUN_BITS} bits, 10 qubits, for one relation of many` },
+      { label: 'Times as many bits as that case', value: (n / RUN_BITS).toFixed(1) },
       { label: 'What the 2023 reply found when it ran the method', value: 'It worked up to 70 bits and failed from 80' },
     ];
   },
@@ -29,8 +29,8 @@ export const mathLab: MathLab = {
 
 const choices = ['48 bits', '372 bits', '2048 bits'];
 export const guess = makeGuess({
-  question: 'In that experiment, how big was the number factored with a quantum chip taking part?',
+  question: 'In that experiment, the chip helped with one step for a number of what size?',
   choices,
   answer: choices.indexOf(`${RUN_BITS} bits`),
-  why: 'In that experiment it was 48 bits, by a hybrid method: classical computers and a 10-qubit step. Trying divisors one by one, at most about 17 million of them, would also find the factors.',
+  why: 'In that experiment it was 48 bits. A 10-qubit chip was used to get one number relation; the others were computed. Trying divisors one by one, at most about 17 million of them, would also find the factors.',
 });

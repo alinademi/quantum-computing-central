@@ -12,7 +12,7 @@
 | sc-02 | One group used a customized version of a maker's fridge (28) | Fact | SOURCE-VERIFIED | Krinner v1 p.11 | one laboratory |
 | sc-03 | An ion machine typically needs 6 to 10 types of laser, an atom machine up to a dozen (29) | Company statement | SOURCE-VERIFIED | TOPTICA page | seller's own words, said so |
 | sc-04 | IBM sells access; its new chips are made on 300 mm wafers at the Albany NanoTech Complex (30) | Company statement | SOURCE-VERIFIED | IBM plans page; IBM blog of 12 November 2025 | company's own words, said so |
-| sc-05 | DOE's only helium-3 source is nuclear security agency work, as tritium decays (3 to 6, 32) | Official page | SOURCE-VERIFIED | DOE page | said for the US government only |
+| sc-05 | DOE's only helium-3 source is nuclear security agency work, as tritium decays (6, 32); small amounts can also come from some natural gas deposits (37); myth that it mostly comes out of gas wells (5) | Official page; article | SOURCE-VERIFIED | DOE page for the US government's supply; War on the Rocks, 20 October 2025, for tritium as the main source and gas deposits as a small one | DOE's statement is said for the US government only |
 | sc-06 | Demand up to 70,000 litres a year outpaced government supply in 2008; neutron detectors; Russian exports fell (34) | Official page | SOURCE-VERIFIED | DOE page | undated page, read date said |
 | sc-07 | Federal demand now projected under 6,000 litres a year; needs met for decades is DOE's projection (35) | Official projection | SOURCE-VERIFIED | DOE page | not our forecast |
 | sc-08 | The DOE page says nothing about quantum demand (37) | Absence | CHECKED | the page's text has no "quantum", "cryo" or "dilution" | none |
@@ -34,7 +34,7 @@
 
 ## Source errors and errata
 
-War on the Rocks says small amounts of helium-3 also come from natural gas deposits, so the lesson does not say that none does; it speaks only of the US government's supply. No erratum was searched for.
+War on the Rocks says small amounts of helium-3 also come from natural gas deposits. The lesson says so next to the US government's figures, and the myth says "mostly". No erratum was searched for.
 
 ## Registry changes
 

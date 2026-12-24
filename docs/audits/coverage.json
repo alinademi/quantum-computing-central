@@ -1661,6 +1661,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "mitigation-tools",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/162",
+      "fingerprint": "4014cdec96e915ffde38db029d9b49a03299be8cc4ff0b4a4035a81e8ab3232b",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "mitigation-zoo",
       "kind": "reviewed",
       "report": "docs/audits/stops/mitigation-zoo.md",
@@ -2537,6 +2544,13 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "roadmaps",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/163",
+      "fingerprint": "2965d963904f00211ed22c7c547bc23ad753db152c890ece8d7087b9a7fb4cc7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "roots-of-unity",
       "kind": "historical",
       "report": "docs/audits/batch-01.md",
@@ -2902,6 +2916,13 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "sycamore-2019",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/168",
+      "fingerprint": "55141cd1965d384df7d9554fb07c25b76864c4781e5f71d8098d00259ba671df",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "syndrome",
       "kind": "reviewed",
       "report": "docs/audits/stops/syndrome.md",
@@ -3100,6 +3121,13 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "ustc-advantage",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/166",
+      "fingerprint": "14fa2351d2180e1ee9f0f37c326c6bc4192dc1f0a4a38cdf22530306db68b6bb",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "variational",
       "kind": "historical",
       "report": "docs/audits/batch-11.md",
@@ -3119,6 +3147,13 @@
       "report": "docs/audits/batch-01.md",
       "fingerprint": "e936c29ed59bb06aeda814b5ce37cc889d2c07ae6c76061b55ab3e606da97adb",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "verifiable-advantage",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/169",
+      "fingerprint": "e56a10ab3e3be917ff520eed92dc0bafe0d96789b736ff09b56711261ada28ef",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "verification",
@@ -3149,6 +3184,13 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "8ad8eb93bfbc753fb6157d3470af92694c26cde061e4fa2389e8f12112856074",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "willow-2024",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/170",
+      "fingerprint": "7cf06f7ad893793fccc815c349f20eadc94861b36a03171fe17786e7204e69c0",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "xeb",

@@ -1,6 +1,6 @@
 # sycamore-2019: lesson build (#168)
 
-[Issue #168](https://github.com/alinademi/quantum-computing-central/issues/168). Writer evidence for a new lesson. Audited 2026-12-24 at commit b1c8af282f7ea0a44bb2cb31ecc244e0ac5721c9. Line numbers refer to `src/content/stops/sycamore-2019.mdx`.
+[Issue #168](https://github.com/alinademi/quantum-computing-central/issues/168). Writer evidence for a new lesson. Audited 2026-12-24 at commit 72625e2f9e5b4405164435830e6d8adb1bb5272c. Line numbers refer to `src/content/stops/sycamore-2019.mdx`.
 
 **Scope:** 53 qubits, about 200 s against a claimed 10,000 years; IBM estimated 2.5 days; by 2024 runs on GPU clusters reached the chip's score for the same number of samples in less time than the chip took. **Needs:** rcs (built). The curriculum line and its sources were reworded in this build, as approved for this ticket round: the old words said only that later methods "closed more of the gap", and gave PRL 129, 090502 to two of its three authors.
 

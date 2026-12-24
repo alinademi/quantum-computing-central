@@ -1,6 +1,6 @@
 # biased-noise: lesson build (#306)
 
-[Issue #306](https://github.com/alinademi/quantum-computing-central/issues/306). Writer evidence for a new lesson. Written 2026-12-24 for commit 7e6eb78803b26bdc387b7fbfe0ec1843356e06ce. Line numbers refer to `src/content/stops/biased-noise.mdx` at that commit.
+[Issue #306](https://github.com/alinademi/quantum-computing-central/issues/306). Writer evidence for a new lesson. Written 2026-12-24 for commit 56405cf8a9e4ae19c2f9cabb56102894afff0ba7. Line numbers refer to `src/content/stops/biased-noise.mdx` at that commit.
 
 **Scope:** codes shaped for one dominant error: repetition codes on cat qubits and the XZZX surface code, their thresholds by noise model, and the limits. **Needs:** surface-code, cat-qubits. AWS repetition code numbers are linked, not repeated.
 

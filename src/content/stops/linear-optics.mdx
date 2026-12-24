@@ -1,0 +1,63 @@
+---
+description: "How beam splitters, bunching photons and detectors give a gate for light that works some of the time and says when."
+answer: "Mirrors and beam splitters cannot make one photon qubit control another every time when the two qubit photons are all there is. With helper photons and detectors, a gate works some of the time and signals when it did. Knill, Laflamme and Milburn showed that this can scale up, in principle."
+myth:
+  claim: "Photons barely affect each other, so light can never do a two-qubit gate."
+  truth: "With extra photons, detectors and a signal that says whether it worked, light can do a two-qubit gate, only some of the time. Knill, Laflamme and Milburn showed how in 2001."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/linear-optics.ts';
+
+<Depth level="kid">
+
+Cross the beams of two torches and they pass through each other as if nothing was there. That is a problem for a computer made of light, because its pieces of information must sometimes change each other.
+
+Light comes in tiny packets called photons. A half-and-half mirror does not have to choose for a photon. Until something checks, the way through and the way of bouncing both stay open, and the two can add up or cancel like water waves. Send two photons that are exactly alike into a perfect half-and-half mirror from two sides at the same moment. They leave together on one side or the other, never one on each side.
+
+In 2001 three scientists, Knill, Laflamme and Milburn, showed on paper that a trick works. Add helper photons, mix them with the working ones using such mirrors, and then look only at the helpers. When the helper detectors click in just the right way, the working photons have changed as if they had touched. When the detectors click another way, that try has failed. The basic trick works only some of the time, but the clicks tell you when. With many more helpers, got ready in advance, and by using what the detectors said to adjust the light afterwards, success can in principle be made more and more likely.
+
+Where the picture breaks: a photon is not a tiny ball with a path you can watch. And the clicks tell the truth only with very good equipment. Real photons get lost and real detectors miss some.
+
+</Depth>
+
+<Depth level="student">
+
+**Beam splitters.** A beam splitter is a partly reflecting mirror. It mixes two paths, so a photon from one side leaves in a superposition of both. Beam splitters and phase shifters together can make any unitary mixing of any number of paths ([Clements and others](https://arxiv.org/pdf/1603.08788v2#page=1)). With no losses, they never change the number of photons.
+
+**Bunching.** Send one photon into each side of a half-and-half splitter. If the two photons are identical, "both go through" and "both bounce" cancel. With one common choice of signs, $|1,1\rangle$ becomes $(|2,0\rangle - |0,2\rangle)/\sqrt2$, where the numbers count photons in each path. This is [Hong-Ou-Mandel bunching](https://arxiv.org/pdf/1711.00080v1#page=3). The [boson sampling lab](/learn/boson-sampling/) shows it.
+
+**A gate from measurement.** We want to flip the sign of the two-photon part only: $a|0\rangle + b|1\rangle + c|2\rangle$ should become $a|0\rangle + b|1\rangle - c|2\rangle$. Knill, Laflamme and Milburn add one helper photon and one empty path to the signal path (here $|2\rangle$ means two photons in the signal path), mix the three paths, and count the photons in the two helper paths. If the counts are 1 and 0, the signal has changed in exactly this way. That happens 1 time in 4.
+
+**Two words.** A gate is *heralded* when other detectors say it worked and the qubits are still there to use. It is *post-selected* when you learn it worked only by detecting the qubits themselves, and throw the other runs away. The sign gate above is heralded: its 1 in 4 comes with a signal from the helper detectors.
+
+**A small example.** A controlled-Z gate flips the sign only when both qubits are 1. Each qubit is one photon in one of [two paths](/learn/photonic/). Mix the two paths that mean 1 in a half-and-half splitter. Only when both qubits are 1 do two photons arrive there, and they bunch. Put a sign gate on each output, then undo the splitter. Only $|11\rangle$ picks up the minus sign. Each sign gate succeeds 1 time in 4, so both succeed with chance $\tfrac14 \times \tfrac14 = \tfrac1{16}$. This gate is heralded.
+
+**Scaling.** Knill, Laflamme and Milburn also showed how to do better: prepare the gate on spare photons first, teleport the qubits into it, and change the later optics according to what the detectors counted. That last step is called *feed-forward*. In principle, with enough helpers, success can come as close to 1 as you like.
+
+**Limit.** A failed try can destroy the qubits, so you cannot simply try again on the same data.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Amplitudes.** A passive network acts on creation operators by a unitary U: the operator of input path j becomes $\sum_i U_{ij}\, b_i^\dagger$. The amplitude from input counts s to output counts t is the permanent of the matrix that takes row i of U $t_i$ times and column j $s_j$ times, divided by $\sqrt{\prod_i t_i! \prod_j s_j!}$.
+
+**Why the two qubit photons are not enough.** In the dual-rail code a qubit is one photon in one of two paths. An input where the two qubits are independent is a product of two sums of creation operators, and a passive network keeps it such a product. A controlled-Z turns the input with both qubits in equal superposition into a state that cannot be written that way: as a quadratic form in the creation operators it has rank 4, and a product of two sums has rank at most 2. So no passive network does it every time, however many empty paths it has.
+
+**The sign gate.** [Knill, Laflamme and Milburn, section V](https://arxiv.org/pdf/quant-ph/0006088v1#page=3), use one 3 × 3 unitary, with the signal in path 1, the helper photon in path 2 and path 3 empty. With counts 1 and 0 in paths 2 and 3 kept, the factors on 0, 1 and 2 signal photons are $U_{22}$, $U_{11}U_{22} + U_{12}U_{21}$ and $U_{11}(U_{11}U_{22} + 2U_{12}U_{21})$, equal to ½, ½ and −½ for their matrix. This assumes perfect single photons, no loss and detectors that count photons.
+
+**Teleporting the gate.** A failed gate on the data is costly, so Knill, Laflamme and Milburn first prepare the gate on spare photons and then teleport the data into it. The detector counts say which path now holds the qubit and which phase correction to apply (feed-forward). With helper states of size n, each qubit is teleported with chance n/(n+1), and a controlled-Z with chance $n^2/(n+1)^2$, assuming the helper state is already made, which itself takes probabilistic gates. For n = 1 this is 1/4; for n = 4 it is 16/25. It reaches 1 only in the limit of large n. Using error correction and ideal parts, they argue that the method scales ([sections VI and VIII](https://arxiv.org/pdf/quant-ph/0006088v1#page=4)).
+
+**How good can one gate be?** These are published theorems, each with its conditions. For the sign gate, with linear optics, any number of helper paths and photons, accepting certain detector results and no feed-forward, the success chance is at most 1/4 ([Eisert, 2005](https://arxiv.org/pdf/quant-ph/0409156v4#page=1)), so this heralded gate is the best of that kind. For controlled-Z with single helper photons, photon counting and no feedback, it is at most 3/4 ([Knill, 2003](https://arxiv.org/pdf/quant-ph/0307015v1#page=1)). The best heralded controlled-Z we found, in a short search in December 2026, succeeds with chance 2/27 with two helper photons ([Knill, 2002](https://arxiv.org/pdf/quant-ph/0110144v2#page=1)). A post-selected CNOT built from beam splitters alone, with no helper photons, succeeds with chance 1/9 ([Ralph and others](https://arxiv.org/pdf/quant-ph/0112088v1#page=3)).
+
+**Experiment.** In 2011, [Okamoto and others](https://arxiv.org/pdf/1006.4743v1#page=6) built a CNOT from two of these sign gates and reported a process fidelity of 0.78. They counted a run only when four detectors fired together, so that test was post-selected.
+
+</Depth>
+
+<Lab title="The click that makes a gate" intro="Choose how many photons are in the signal and which detector result you keep. The network adds one helper photon and one empty path. Counts mean photons counted; click means only that a detector fired, without counting." model="Exact simulation" notShown="Real photon sources and detectors, loss, photons that are not identical, the two-qubit gate, teleportation, feed-forward and any hardware measurements.">
+  <Guess {...guess} />
+  <CalcLab id="linear-optics" lab={mathLab} />
+</Lab>

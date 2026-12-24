@@ -66,3 +66,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. We
 | darpa-qbi | 51189 | `a2dfcdbd67c9e7d694714017de7e37fbf546b702f99bea99f57123b648e8455e` | page |
 
 **Not checked:** other countries; programs' own accounts outside the US and India; the live link check; whether the two bills have moved since; screen readers (#587).
+
+## Independent review, 2026-12-24, revision 74c2cf41cbab289cf3eed77573adc11e8b1e127d
+
+PASS. The review is the `Review:` line for this revision on [#246](https://github.com/alinademi/quantum-algos/issues/246).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

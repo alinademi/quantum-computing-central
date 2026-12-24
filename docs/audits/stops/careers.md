@@ -51,3 +51,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; current job numbers and pay; employers outside companies; screen readers (#587).
 
 **Join:** `who-builds` is in the same batch; linked at line 63.
+
+## Independent review, 2026-12-24, revision 74c2cf41cbab289cf3eed77573adc11e8b1e127d
+
+PASS. The review is the `Review:` line for this revision on [#247](https://github.com/alinademi/quantum-algos/issues/247).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

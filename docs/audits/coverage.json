@@ -566,9 +566,10 @@
     },
     {
       "id": "careers",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/247",
-      "fingerprint": "114c83952c961ebd2338719a4fdbe77f8956989c40b04a2f109dea506fb00953",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/careers.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "1447c720b380e2b6440664d60b60ed8436a322360192430b727d6f2b299c48b7",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1558,9 +1559,10 @@
     },
     {
       "id": "hybrid-hpc",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/238",
-      "fingerprint": "3d9d7a6b39f4a51acf2943298b7a9374e77d889fdbcabe145ae6ba4310954135",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hybrid-hpc.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "0f3ffaa985a02ced23018466e17758f20cc882fa0eeafe0443768dafe566d4f6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1573,9 +1575,10 @@
     },
     {
       "id": "hype",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/245",
-      "fingerprint": "0e26e6abfdb2896bd308e4beebc8b4f4206b3e3dd49690a85995f64a922c214b",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hype.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "fd08de73f8b69fdae875f93cb51830d0df0e7610ce84815b60ab10e9ab0bc6f9",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1941,9 +1944,10 @@
     },
     {
       "id": "national-programs",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/246",
-      "fingerprint": "730a4b8b1067771f09c3f1b1827d59c7e0a2a4cb50bf8d6cae90cab25e4c1021",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/national-programs.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "fe32779309178e96f8cee9717ef90a818436cd89d539c316d08233848731d869",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -3596,9 +3600,10 @@
     },
     {
       "id": "who-builds",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/240",
-      "fingerprint": "462a7767acbce46919e3517d676534cf364141dc817604298f6f93594747c1bb",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/who-builds.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "cd5b52c9ca56c8ed4c6b3f0dc09c70e500ab6cc052ab89bf0d0acc0883245e73",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

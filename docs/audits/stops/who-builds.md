@@ -1,6 +1,6 @@
 # who-builds: lesson build (#240)
 
-[Issue #240](https://github.com/alinademi/quantum-algos/issues/240). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 412b097f54ae917fb7ecfaaf7754f9093f76738c. Line numbers refer to `src/content/stops/who-builds.mdx` at that commit. Data and lab `src/lib/sims/who-builds.ts`, tests `who-builds.test.ts`.
+[Issue #240](https://github.com/alinademi/quantum-algos/issues/240). Writer evidence for a new lesson. Audited 2026-12-24 at commit 412b097f54ae917fb7ecfaaf7754f9093f76738c. Line numbers refer to `src/content/stops/who-builds.mdx` at that commit. Data and lab `src/lib/sims/who-builds.ts`, tests `who-builds.test.ts`.
 
 **Scope:** main builders by qubit type, from big tech to startups and national labs. **Needs:** modality-compare (built).
 
@@ -108,3 +108,9 @@ Company names, what each maker builds, the centers' funding and the announcement
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 74c2cf41cbab289cf3eed77573adc11e8b1e127d
+
+PASS. The review is the `Review:` line for this revision on [#240](https://github.com/alinademi/quantum-algos/issues/240).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

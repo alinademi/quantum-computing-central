@@ -58,3 +58,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | zhai-2026-femoco | https://arxiv.org/pdf/2601.04621v2 | v2 | 23596681 | `5ce200f36aa0edff51bef4fee9f43e0600e72dbfcfcb31278b5f663ee697563a` | 2, 5 |
 
 Earlier versions 2405.05068v2 and 2501.07231v2 were fetched first and are not the basis of any claim.
+
+## Independent review, 2026-12-24, revision 74c2cf41cbab289cf3eed77573adc11e8b1e127d
+
+PASS. The review is the `Review:` line for this revision on [#238](https://github.com/alinademi/quantum-computing-central/issues/238).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -1,6 +1,6 @@
 # decoders: lesson build (#226)
 
-[Issue #226](https://github.com/alinademi/quantum-algos/issues/226). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c2bf3bd18da33ff44c1d55b13a9360745e69d136. Line numbers refer to `src/content/stops/decoders.mdx` at that commit. Sim `src/lib/sims/decoders.ts`, tests `decoders.test.ts`.
+[Issue #226](https://github.com/alinademi/quantum-algos/issues/226). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 8a4388b7bb4e8255f5efe23773dcb4c4c54b61ec. Line numbers refer to `src/content/stops/decoders.mdx` at that commit. Sim `src/lib/sims/decoders.ts`, tests `decoders.test.ts`.
 
 **Scope:** turning syndromes into fixes: matching (MWPM), union-find, belief propagation plus OSD, and neural decoders like AlphaQubit. **Needs:** repeated-rounds (built). Rounds and detectors belong to repeated-rounds, the code to surface-code; real-time decoding (not built) gets one sentence.
 
@@ -18,7 +18,7 @@
 | dc-08 | Union-find rule; fails to take the two-flip fix when A, B, D light (69) | Definition; computed | PROVEN for this version; rule SOURCE-VERIFIED | Delfosse and Nickerson pp. 3, 5; test | edge rule is this version's own |
 | dc-09 | Belief passing: qubits 1, 2 identical; 4 of 9 single flips unexplained (71) | Theorem for this schedule; computed | PROVEN | proof 4; tests | flooding, 30 rounds, sum-product |
 | dc-10 | OSD order 0 steps; with it the patch result equals matching at the three settings (73) | Definition; computed | PROVEN (numerical); steps SOURCE-VERIFIED | Roffe and others p. 7; tests | their runs use min-sum, this sim sum-product |
-| dc-11 | AlphaQubit ensemble 2.901% and 2.748% against matching 4.015% and 4.356% (75) | Experiment data, reported | SOURCE-VERIFIED | Bausch and others pp. 7, 8 | arXiv v1 of October 2023 |
+| dc-11 | AlphaQubit ensemble 2.901% and 2.748%; tensor network, the best reported before on that data, 3.028% and 2.915%; plain matching 4.015% and 4.356% (75) | Experiment data, reported | SOURCE-VERIFIED | Bausch and others pp. 7, 8 | arXiv v1 of October 2023 |
 | dc-12 | Reported figures: sparse blossom speed; union-find time and thresholds; BP and BP+OSD thresholds (77-81) | Simulation, reported | SOURCE-VERIFIED | Higgott and Gidney p. 1; Delfosse and Nickerson p. 1; Roffe and others pp. 8, 9 Table III | each tied to its set-up, not ranked |
 | dc-13 | Google 2024: real-time, distance 5, 63 us average delay, 1.1 us cycle (83) | Experiment, reported | SOURCE-VERIFIED | Google p. 1 | one sentence by design |
 | dc-14 | Lab rows, Guess, badge, not-shown list (87-90) | Model output | PROVEN (numerical) | tests | all 512 errors; ties broken by qubit order |

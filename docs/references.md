@@ -30,6 +30,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
 | biamonte-2017-qml | Biamonte et al. | 2017 | Quantum machine learning | Nature | Review | Graduate | 10.1038/nature23474 | arXiv:1611.09347 | https://arxiv.org/abs/1611.09347v2 | journal text not read |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
+| bip-360-p2mr | Beast et al. | 2024 | BIP 360: Pay-to-Merkle-Root (P2MR) | Bitcoin Improvement Proposals | Docs | Research | - | - | https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki | Draft, version 0.13.0 |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
 | boto-2018-wearable | Boto et al. | 2018 | Moving magnetoencephalography towards real-world applications with a wearable system | Nature | Paper | Research | 10.1038/nature26147 | - | https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf | University of Birmingham repository, peer reviewed version; read 24 December 2026 |
 | boeing-2025-flight | Boeing | 2025 | Beyond GPS | Boeing Innovation Quarterly | Vendor release | Intro | - | - | https://www.boeing.com/innovation/innovation-quarterly/2025/03/beyond-gps-quantum-navigation-flight-test | Company claim, 11 March 2025; read 24 December 2026 |
@@ -59,6 +60,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | darpa-qbi | DARPA | 2026 | Quantum Benchmarking Initiative | DARPA | Report | Intro | - | - | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | Performer list current to 8 October 2026; read 24 December 2026 |
 | darpa-qbi-stage-c-2026 | DARPA | 2026 | Four more teams enter Quantum Benchmarking Initiative's final stage | DARPA | Report | Intro | - | - | https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage | 7 October 2026; read 24 December 2026 |
 | eo-2026-14412 | President of the United States | 2026 | Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks | Federal Register | Standard | University | - | - | https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf | Signed 22 June 2026, published 25 June 2026; read 24 December 2026 |
+| ethereum-org-2026-quantum | ethereum.org | 2026 | Preparing Ethereum for quantum computers | ethereum.org | Docs | University | - | - | https://ethereum.org/roadmap/security/quantum-resistance/ | - |
 | freier-2015-gain | Freier et al. | 2015 | Mobile quantum gravity sensor with unprecedented stability | arXiv | Paper | Research | - | arXiv:1512.05660 | - | - |
 | gatti-2004-correlated | Gatti et al. | 2004 | Correlated imaging, quantum and classical | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.013802 | arXiv:quant-ph/0307187 | https://arxiv.org/abs/quant-ph/0307187v1 | journal text not read |
 | field-2024-modular | Field et al. | 2024 | Modular Superconducting Qubit Architecture with a Multi-chip Tunable Coupler | Phys. Rev. Applied | Paper | Research | 10.1103/PhysRevApplied.21.054063 | arXiv:2308.09240 | https://arxiv.org/abs/2308.09240v2 | journal text not read; read 24 December 2026 |
@@ -2465,6 +2467,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pqc-migration | nis-cg-2025-pqc-roadmap | EU timeline: 2026, 2030, 2035 | https://ec.europa.eu/newsroom/dae/redirection/document/117507#page=7 |
 | crypto-coins | aggarwal-2018-bitcoin | Section III.B, Attacks on signatures | https://arxiv.org/abs/1710.10377v1 |
 | crypto-coins | roetteler-2017-ecc | Full paper: quantum resource estimates for elliptic curve discrete logs | https://arxiv.org/abs/1706.06752v3 |
+| crypto-coins | babbush-2026-ecc | Section III.A: how public keys are exposed on Bitcoin | https://arxiv.org/abs/2603.28846v2 |
 | pqc-in-tls | kwiatkowski-2026-rfc10024 | Section 1, Introduction | https://www.rfc-editor.org/rfc/rfc10024.html#section-1 |
 | pqc-in-tls | massimo-2025-rfc9881 | Section 1, Introduction | https://www.rfc-editor.org/rfc/rfc9881.html#section-1 |
 | pqc-in-tls | moody-2026-ir8547 | Section 3, Migration Considerations | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15 |

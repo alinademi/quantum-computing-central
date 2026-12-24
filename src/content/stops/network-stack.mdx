@@ -1,0 +1,75 @@
+---
+description: "Layers and protocols for quantum networks: what each layer does, how they differ from the internet's TCP/IP and what has run on hardware."
+answer: "A quantum network stack splits the work of a quantum network into layers, as TCP/IP does for the internet. Low layers make entangled pairs between neighbors, a higher one joins them over long distances, and programs sit on top. Groups propose different layers, and some of them have run on real hardware."
+myth:
+  claim: "The quantum internet already has its TCP/IP."
+  truth: "RFC 9340 of March 2023, on the architecture of a quantum internet, is a research group document, for information; not an Internet standard. Published designs also split the layers differently."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/network-stack.ts';
+
+<Depth level="kid">
+
+Sending a message on the internet takes many jobs. One moves signals down a cable. Another finds the way. Another checks that nothing is missing. Each job uses the one below it. This pile of jobs is called a stack, and the internet's is often called TCP/IP. The agreed rules that two machines follow to do a job together are called a protocol.
+
+A quantum network needs a stack too. A low job makes linked pairs of particles between two machines that are joined directly. A higher job joins short links into a long one. At the top, programs use the long link.
+
+A lost particle cannot simply be copied and sent again, so a new pair has to be made. And joining two links that are not perfect gives a link that is worse than either.
+
+Where the picture breaks: an internet parcel carries its own label. A linked pair is split between two machines and carries none, so the notes about it travel separately on an ordinary line.
+
+</Depth>
+
+<Depth level="student">
+
+**Why not reuse TCP/IP as it is?** The basic unit of a quantum network is an entangled pair: two qubits in two places. They [carry no header](https://www.rfc-editor.org/rfc/rfc9340.html#section-5.1), so all control information goes over separate ordinary channels. An unknown qubit also [cannot be copied](/learn/no-cloning/), so a lost one is not simply resent.
+
+**One proposed stack** ([Dahlberg and others, 2019](https://arxiv.org/pdf/1903.09778v1#page=2)):
+
+- **Physical:** tries to make a pair between two connected nodes, with a [signal that says when it worked](/learn/heralded-entanglement/).
+- **Link:** turns those tries into a dependable service for neighbors.
+- **Network:** makes pairs between nodes far apart.
+- **Transport:** sends qubits, for example by [teleportation](/learn/teleportation/).
+- **Application:** the programs.
+
+**Others differ.** [Pirker and Dür, 2018](https://arxiv.org/pdf/1810.03556v1#page=7), propose four layers called physical, connectivity, link and network, built around states shared by many devices. Their link layer is not the one above.
+
+**Worked example.** Four links, each of fidelity 0.95, joined by three perfect [swaps](/learn/entanglement-swapping/) give an end pair of fidelity about 0.819. A fifth link brings it to about 0.781. So a program that asks for 0.80 can have four links, not five.
+
+**One limit.** Fidelity is only one thing a program cares about. How fast pairs come and how long qubits last matter too.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The link layer as a service.** As in TCP/IP, a layer offers a service to the one above and hides how it does it. In Dahlberg and others, a higher layer [asks for a number of pairs, with a minimum fidelity and a longest waiting time](https://arxiv.org/pdf/1903.09778v1#page=10). The link layer picks hardware settings and drives the physical layer until it has them or the time runs out. The authors tested their design in a [simulator checked against hardware](https://arxiv.org/pdf/1903.09778v1#page=2).
+
+**A network layer protocol.** [Kozlowski, Dahlberg and Wehner, 2020](https://arxiv.org/pdf/2010.02575v1#page=6), build on that link service. Separate routing and signaling first set up a fixed path between the two end nodes, a virtual circuit. Nodes on the way then swap link pairs, and [drop a qubit that has waited too long](https://arxiv.org/pdf/2010.02575v1#page=7). The authors test the protocol in a quantum network simulator.
+
+**What a join costs.** Write a link pair as $\rho = w\,\Phi + (1-w)\,I/4$, where $\Phi$ is the Bell state $|\Phi^+\rangle$, so its fidelity is $F = (3w+1)/4$. Swap two such pairs, with weights $w_1$ and $w_2$, using a perfect Bell measurement and correction.
+
+- Two parts $\Phi$ give $\Phi$ between the ends.
+- If either pair is the fully mixed $I/4$, the measurement cannot link the ends: each end qubit is fully mixed and independent of the other, so they are in $I/4$.
+
+So the end pair is of the same form with weight $w_1 w_2$. By induction, $n$ equal links give
+
+$$
+F_{end} = \frac14 + \frac34\left(\frac{4F-1}{3}\right)^{n}.
+$$
+
+</Depth>
+
+**On hardware.** Dates are those of the first preprint.
+
+- November 2021, [Pompili and others](https://arxiv.org/pdf/2111.11332v2#page=8): a physical and a link layer on two diamond nodes. Pair fidelity 0.783, after correcting for known readout errors and dropping events where a node was in the wrong charge state; [0.681 without either](https://arxiv.org/pdf/2111.11332v2#page=15).
+- July 2024, [Delle Donne and others](https://arxiv.org/pdf/2407.18306v1#page=1): QNodeOS, an operating system that ran programs written in high-level software on two diamond nodes, among them a computation handed from one node to the other. It also ran different programs side by side.
+
+The [stages of a quantum internet](/learn/quantum-internet/) say what a network can do for its users. The stack says how the work is split.
+
+<Lab title="Can the chain deliver it?" intro="Set the number of links, how good each link pair is and what the program asks for." model="Math calculation" notShown="How fast pairs come, decay while a qubit waits, errors in the swaps, purification, routing and other kinds of noise.">
+<Guess {...guess} />
+<CalcLab id="network-stack" lab={mathLab} />
+</Lab>

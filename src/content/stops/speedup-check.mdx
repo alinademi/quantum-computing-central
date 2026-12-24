@@ -3,7 +3,7 @@ description: "Fewer steps need not mean less time. Find how long a run must be b
 answer: "Fewer steps are not yet less time. Error-corrected quantum steps are slow, so a quadratic speedup pays off only after a long run, in one 2021 study from hours to far longer than a lifetime. Larger speedups cross over much sooner."
 myth:
   claim: "A quadratic speedup pays off once the quantum computer is big enough."
-  truth: "In the simple break-even model here, the size of the quantum computer does not appear: only the time of each step does. A bigger machine helps only if it uses the extra qubits to make each step take less time, for example by doing parts of it side by side."
+  truth: "In the simple break-even model here, the size of the quantum computer does not appear, because the model runs the calls one after another. A bigger machine helps only if the extra qubits cut the total time, by faster steps or by splitting the work. Splitting a blind search into K parts cuts the calls in a row only by about √K."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -47,9 +47,9 @@ $T^{*}$ is the quantum run time at the tie. Only longer runs come out ahead.
 
 **Why steps are slow (a 2021 estimate).** Babbush and others take a surface code with a 1 µs cycle, code distance about 30 and physical error rates around 0.1%. One Toffoli gate then needs 5.5 × 30 cycles, [about 170 µs](https://arxiv.org/pdf/2011.04149v2#page=3).
 
-**Their two examples** ([Table I](https://arxiv.org/pdf/2011.04149v2#page=6)). A very small step of 100 Toffoli gates, 17 ms, against 33 ns on one classical core: a quadratic speedup ties after 2.4 hours; against 1,000 classical cores sharing the work perfectly, after 100 days. A step of simulated annealing, a common optimisation method, 440 ms against 7 ns: 320 days on one core. With a quartic speedup the second example would tie after about 3 minutes on one core. The authors do not expect such a speedup there; it is only for comparison.
+**Their two examples** ([Table I](https://arxiv.org/pdf/2011.04149v2#page=6)). A very small step of 100 Toffoli gates, 17 ms, against 33 ns on one classical core: a quadratic speedup ties after 2.4 hours; against 1,000 classical cores sharing the work perfectly, after 100 days. A step of simulated annealing, a common optimization method, 440 ms against 7 ns: 320 days on one core. With a quartic speedup the second example would tie after about 3 minutes on one core. The authors do not expect such a speedup there; it is only for comparison.
 
-**Another study (2023).** Hoefler, Häner and Troyer assume an optimistic machine of [10,000 logical qubits with a 10 µs logical gate](https://arxiv.org/pdf/2307.00523v1#page=2), against one classical chip, and a run of at most $10^6$ seconds, about two weeks. With a quadratic speedup, [each call could then afford less than one 16-bit or 32-bit arithmetic operation](https://arxiv.org/pdf/2307.00523v1#page=3), and they conclude that [quadratic speedups are not enough](https://arxiv.org/pdf/2307.00523v1#page=4). They also count how slowly data gets in and out.
+**Another study (2023).** Hoefler, Häner and Troyer assume an optimistic machine of [10,000 logical qubits with a 10 µs logical gate](https://arxiv.org/pdf/2307.00523v1#page=2), against one classical chip, and a run of at most $10^6$ seconds, about 12 days. With a quadratic speedup, [each call could then afford less than one 16-bit or 32-bit arithmetic operation](https://arxiv.org/pdf/2307.00523v1#page=3), and they conclude that [quadratic speedups are not enough](https://arxiv.org/pdf/2307.00523v1#page=4). They also count how slowly data gets in and out.
 
 **Bigger speedups.** The same study says at least cubic or quartic gains are needed, and names as most promising [problems with small data and exponential speedups](https://arxiv.org/pdf/2307.00523v1#page=4), with chemistry and materials first. "Promising" is not a promise: an exponential gap is often [not proven](/learn/use-cases/).
 

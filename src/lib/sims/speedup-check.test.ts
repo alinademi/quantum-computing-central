@@ -54,6 +54,6 @@ test('the lab: the start, every setting, and bad input', () => {
 test('Given the page, then the formula stands with its assumptions and the estimate with its hardware', () => {
   const page = readFileSync(new URL('../../content/stops/speedup-check.mdx', import.meta.url), 'utf8');
   for (const text of ['exactly M calls', 'split perfectly over S processors', 'with $d>1$', 'No loading, no readout', 'no error bars',
-    '1 µs cycle', 'code distance about 30', 'error rates around 0.1%', 'about 170 µs', 'uses the extra qubits']) assert.ok(page.includes(text), text);
+    '1 µs cycle', 'code distance about 30', 'error rates around 0.1%', 'about 170 µs', 'one after another', 'by about √K', 'about 12 days']) assert.ok(page.includes(text), text);
   assert.doesNotMatch(page, /revolution|Google|binary operation|68/i);
 });

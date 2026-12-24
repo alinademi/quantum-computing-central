@@ -31,7 +31,7 @@ export const mathLab: MathLab = {
     return [
       { label: 'Quantum steps at the tie', value: count(calls) },
       { label: 'Classical steps at the tie', value: count(calls ** d) },
-      { label: 'Run time at the tie (longer runs favour quantum)', value: span(seconds) },
+      { label: 'Run time at the tie (longer runs favor quantum)', value: span(seconds) },
     ];
   },
 };

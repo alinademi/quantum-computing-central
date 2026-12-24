@@ -2823,7 +2823,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | use-cases | babbush-2021-focus | Full paper: beyond quadratic speedups | https://arxiv.org/abs/2011.04149 |
 | speedup-check | babbush-2021-focus | Break-even table (Table I) | https://arxiv.org/pdf/2011.04149v2#page=6 |
 | speedup-check | hoefler-2023-disentangling | Machine assumed, slow data in and out | https://arxiv.org/pdf/2307.00523v1#page=2 |
-| speedup-check | sanders-2020-heuristics | An optimisation case worked out | https://arxiv.org/pdf/2007.07391v2#page=1 |
+| speedup-check | sanders-2020-heuristics | An optimization case worked out | https://arxiv.org/pdf/2007.07391v2#page=1 |
 | chemistry-materials | reiher-2017-femoco | Full paper: FeMoco on a quantum computer | https://arxiv.org/abs/1605.03590 |
 | chemistry-materials | lee-2023-evidence | Full paper: evidence for exponential advantage | https://arxiv.org/abs/2208.02199 |
 | chemistry-materials | dalzell-2023-survey | Chapter 2, Quantum chemistry | https://arxiv.org/abs/2310.03011 |

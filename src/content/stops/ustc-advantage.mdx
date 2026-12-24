@@ -29,7 +29,7 @@ The light machine loses some of its light on the way. Think of a leaky hose: pum
 
 **Zuchongzhi (chips).** It runs [random circuits](/learn/rcs/). In 2021 its team estimated at least 8 years with a [tensor-network](/learn/classical-simulation/) method on the Summit supercomputer, for a task the chip did in about 1.2 hours. In 2025 a 105-qubit version used 83 qubits, and its team estimated 5.9 billion years with such a method on the Frontier supercomputer. Neither time was run.
 
-**Loss.** Light gets lost on the way. Here is one mode, one path for light, with half the light lost. However hard the source is driven, the arriving light holds at most 0.125 squeezed photons; the rest is ordinary noise. This does not show that a real machine, with many modes, is easy to copy.
+**Loss.** Light gets lost on the way. Here is one mode, one path for light, with half the light lost. However hard the source is driven, the arriving light can be written as a squeezed part of at most 0.125 photons plus ordinary noise. This does not show that a real machine, with many modes, is easy to copy.
 
 **Limit.** Every time estimate here belongs to one method, one machine and one date.
 
@@ -39,7 +39,7 @@ The light machine loses some of its light on the way. Think of a leaky hose: pum
 
 **Jiuzhang, by date.** Times are the authors' estimates; none was run.
 
-- December 2020: 50 squeezed inputs, 100 modes, [up to 76 clicks](https://arxiv.org/pdf/2012.01625v1#page=1); [2.5 billion years on TaihuLight](https://arxiv.org/pdf/2012.01625v1#page=9) with their Torontonian-based sampling method. The samples were checked against other explanations, not against the exact distribution.
+- December 2020: 50 squeezed inputs, 100 modes, [up to 76 clicks](https://arxiv.org/pdf/2012.01625v1#page=1); [2.5 billion years on TaihuLight](https://arxiv.org/pdf/2012.01625v1#page=9), with their Torontonian-based sampling method, for as many samples as the device made in 200 seconds. The samples were checked against other explanations, not against the exact distribution.
 - June 2021: 144 modes, up to 113 clicks, [a rate $10^{24}$ times brute-force simulation](https://arxiv.org/pdf/2106.15534v2#page=1).
 - April 2023: up to 255 clicks, [about 600 years per sample on Frontier](https://arxiv.org/pdf/2304.12240v3#page=1) with exact methods.
 - May 2026, Jiuzhang 4.0: 1,024 inputs, 8,176 modes, up to 3,050 photons. Its [preprint](https://arxiv.org/pdf/2508.09092v3#page=1) reports a 51% overall efficiency, and estimates more than $10^{42}$ years on the El Capitan supercomputer just to build the tensor network for one classical method. These figures are from the preprint.
@@ -60,7 +60,7 @@ The light machine loses some of its light on the way. Think of a leaky hose: pum
 - 2025: a 105-qubit chip, 83 used, 32 cycles, a million samples in a few hundred seconds. Its team estimated [$5.9\times10^{9}$ years on Frontier](https://physics.aps.org/featured-article-pdf/10.1103/PhysRevLett.134.090601#page=2) with its 9.2 PB of memory, or $5.2\times10^{7}$ years if all its storage counted too.
 - Their 2025 table also gives, for a million noisy samples on Frontier, [5.3 seconds for the 56-qubit circuit and 384 seconds for the 60-qubit one](https://physics.aps.org/featured-article-pdf/10.1103/PhysRevLett.134.090601#page=2). These are estimates, not runs.
 
-The scores of the largest chip circuits are estimated from cut-down circuits, as in [cross-entropy benchmarking](/learn/xeb/) of large chips.
+The [scores](/learn/xeb/) of the largest chip circuits are [estimated from cut-down circuits](https://arxiv.org/pdf/2106.14734v1#page=4), which can still be simulated.
 
 **Loss in one mode.** With vacuum variance 1, squeezing $r$ and transmission $t$, the two quadrature variances are $te^{-2r}+1-t$ and $te^{2r}+1-t$. This state is a pure squeezed state plus classical noise. The least squeezed such pure state has $e^{-2s}=te^{-2r}+1-t$, so as $r$ grows, $\sinh^2 s$ rises only to
 

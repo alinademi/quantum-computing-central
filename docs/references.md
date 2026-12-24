@@ -80,6 +80,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hashim-2021-swap | Hashim et al. | 2021 | Optimized fermionic SWAP networks with equivalent circuit averaging for QAOA | arXiv | Preprint | Research | - | arXiv:2111.04572 | https://arxiv.org/abs/2111.04572v2 | read 24 December 2026 |
 | greinert-2024-industry | Greinert et al. | 2024 | Advancing quantum technology workforce: industry insights into qualification and training needs | arXiv | Preprint | Research | - | arXiv:2407.21598 | https://arxiv.org/abs/2407.21598v1 | - |
 | hawk-2026-withdrawal | HAWK team | 2026 | Hawk: withdrawal notice | HAWK website | Docs | University | - | - | https://hawk-sign.info/ | Notice dated 29 July 2026; read 24 December 2026 |
+| hertzberg-2021-lasiq | Hertzberg et al. | 2021 | Laser-annealing Josephson junctions for yielding scaled-up superconducting quantum processors | npj Quantum Information | Paper | Research | 10.1038/s41534-021-00464-5 | arXiv:2009.00781 | - | - |
 | hqc-2026-spec | Gaborit et al. | 2026 | Hamming Quasi-Cyclic (HQC) specification | HQC team website | Docs | Graduate | - | - | https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf | Version 5.1 of 9 November 2026; read 24 December 2026 |
 | hsiao-2018-eit-memory | Hsiao et al. | 2018 | Highly Efficient Coherent Optical Memory Based on Electromagnetically Induced Transparency | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.183602 | arXiv:1605.08519 | https://arxiv.org/abs/1605.08519v2 | arXiv v2 read |
 | holloway-2014-probe | Holloway et al. | 2014 | Broadband Rydberg atom-based electric-field probe for SI-traceable, self-calibrated measurements | IEEE Transactions on Antennas and Propagation | Paper | Research | 10.1109/TAP.2014.2360208 | arXiv:1405.7066 | - | arXiv title: "Broadband Rydberg Atom-Based Electric-Field Probe: From Self-Calibrated Measurements to Sub-Wavelength Imaging" |
@@ -116,6 +117,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | jewell-2023-haystac | Jewell et al. | 2023 | New results from HAYSTAC's phase II operation with a squeezed state receiver | Physical Review D | Paper | Research | 10.1103/PhysRevD.107.072007 | arXiv:2301.09721 | - | v2 pp. 1, 3, 12, 13; corrects the 2020 limit |
 | jing-2020-superhet | Jing et al. | 2020 | Atomic superheterodyne receiver based on microwave-dressed Rydberg spectroscopy | Nature Physics | Paper | Research | 10.1038/s41567-020-0918-5 | arXiv:1902.11063 | - | arXiv title: "Quantum superhet based on microwave-dressed Rydberg atoms" |
+| klimov-2024-snake | Klimov et al. | 2024 | Optimizing quantum gates towards the scale of logical qubits | Nature Communications | Paper | Research | 10.1038/s41467-024-46623-y | arXiv:2308.02321 | - | - |
 | kurilovich-2025-readout | Kurilovich et al. | 2025 | High-frequency dispersive readout of a superconducting qubit | arXiv | Preprint | Research | - | arXiv:2501.09161 | https://arxiv.org/abs/2501.09161v2 | v2, 12 November 2026 |
 | kawabata-2026-cryoelectronics | Kawabata | 2026 | Integration and Resource Estimation of Cryoelectronics for Superconducting Fault-Tolerant Quantum Computers | arXiv | Preprint | Research | - | arXiv:2601.03922 | https://arxiv.org/abs/2601.03922v2 | v2, 3 May 2026 |
 | ling-2016-up1 | Ling, Sanny and Moebs | 2016 | University Physics Volume 1 | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/university-physics-volume-1 | - |
@@ -2719,9 +2721,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | system-metrics | wack-2021-clops | Section III, how the speed score is run | https://arxiv.org/pdf/2110.14108v2#page=4 |
 | system-metrics | mckay-2023-layer | Layer fidelity and error per layered gate | https://arxiv.org/pdf/2311.05933v1#page=2 |
 | system-metrics | proctor-2024-benchmarking | What benchmarks can and cannot tell | https://arxiv.org/pdf/2407.08828v2#page=3 |
-| scaling | bravyi-2022-future | Section III, The path to large quantum systems | https://arxiv.org/abs/2209.06841 |
-| scaling | preskill-nisq | Section 7, The daunting climb to scalability | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=14 |
-| scaling | krinner-2019-cryogenic | Section 2, Sources of heat loads | https://arxiv.org/abs/1806.07862 |
+| scaling | bravyi-2022-future | Section III.D, Modularity (preprint v2) | https://arxiv.org/pdf/2209.06841v2#page=10 |
+| scaling | hertzberg-2021-lasiq | Frequency spread and chip yield (preprint v4) | https://arxiv.org/pdf/2009.00781v4#page=6 |
+| scaling | klimov-2024-snake | Section X, Runtime scalability (preprint v3) | https://arxiv.org/pdf/2308.02321v3#page=7 |
 | modularity | monroe-2014-modular | Full paper: modular ion architecture | https://arxiv.org/abs/1208.0391 |
 | modularity | main-2025-distributed | Full paper: two-module distributed algorithm | https://arxiv.org/abs/2407.00835 |
 | modularity | bravyi-2022-future | Section III.B, Supporting hardware (types of modularity) | https://arxiv.org/abs/2209.06841 |

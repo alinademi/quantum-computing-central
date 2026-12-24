@@ -1,0 +1,67 @@
+---
+description: "What gets hard from 100 to a million qubits on superconducting chips: wiring, heat, yield, size and tuning time, with dated figures."
+answer: "Going from a hundred qubits to a million is hard because many costs grow with the count: signal lines, heat, space, time to tune, and the chance that something is faulty. Each has ideas for a fix. The figures here are for superconducting chips."
+myth:
+  claim: "A million-qubit machine is just a 100-qubit chip copied many times."
+  truth: "Wires, heat, space and tuning time grow with the count, and a fault that is rare for one qubit becomes likely somewhere among a million."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/scaling.ts';
+
+<Depth level="kid">
+
+One toy robot is easy to look after. A million of them is another matter.
+
+Each needs its own instructions, so there are strings everywhere. Each makes things a little warm. They take up a whole hall. Someone has to check and adjust every one. And even if a broken one is rare, among a million there are sure to be some.
+
+Where the picture breaks: qubits must be kept far colder than anything in a house, and a few broken ones can sometimes be worked around.
+
+</Depth>
+
+<Depth level="student">
+
+Five things get hard. The numbers here are for **superconducting chips**. [Trapped ions](/learn/trapped-ions/) and [neutral atoms](/learn/neutral-atoms/) meet other limits.
+
+- **Wiring.** Every qubit needs signals, and one cable each stops working long before a million ([control electronics](/learn/control-electronics/)).
+- **Heat.** Each cable brings warmth into a fridge that can remove very little ([cryogenics](/learn/cryogenics/)).
+- **Yield,** the share of chips that come out good. Neighboring qubits must not clash in frequency, and that gets harder to arrange as chips grow.
+- **Size.** A common microwave connector is [8 mm across](https://arxiv.org/pdf/1912.05114v1#page=3) (2019).
+- **Tuning time.** Every qubit's settings must be found and kept up to date ([calibration](/learn/calibration/)).
+
+**Worked example.** Say each qubit works with chance 99.9%, and faults are independent. All 1,000 work with chance $0.999^{1000}$, about 37%. So most such chips would have at least one faulty qubit.
+
+**Limit.** Real faults are not fully independent, and [error-correcting codes](/learn/surface-code/) can be laid out around some bad spots. So this is not the share of usable chips.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Yield with independent faults.** If each of N parts works with chance p, on its own,
+
+$$
+P(\text{all work})=p^N,
+\qquad
+E[\text{faulty}]=N(1-p).
+$$
+
+For half of all chips to be flawless, each part needs $p=0.5^{1/N}$: about 99.93% for N = 1,000 and 99.99993% for a million.
+
+**Frequency clashes.** On chips whose qubit frequencies are fixed, neighbors that come out too close spoil gates. In a 2020 study by IBM, frequencies [as made spread by 132 MHz](https://arxiv.org/pdf/2009.00781v4#page=2). Trimming 31 qubits with a laser brought the spread to [14 MHz](https://arxiv.org/pdf/2009.00781v4#page=6). Their simulation says 14 MHz gives practical yield up to 100 to 200 qubits, and that roughly another factor of two is needed toward 1,000. Their plot models spreads from 14 down to 6 MHz.
+
+**Tuning time.** A 2024 study chose the operating settings of 68 qubits by computer search, and simulated larger chips. The search took about [3.6 s more for each added qubit](https://arxiv.org/pdf/2308.02321v3#page=7): about 1.4 hours for 1,057 qubits, over the 0.5 hours they allow. Their answer is to search regions side by side and join them, which they say should keep about 10,000 qubits within that time in principle. This is one step of calibration, not all of it.
+
+**Size.** A test chip from the 2020 study has capacitors of [500 by 320 µm](https://arxiv.org/pdf/2009.00781v4#page=3). Our own arithmetic on that one published size: a million of them would cover 0.16 m², capacitors alone. Nobody proposes such a chip.
+
+**Testing.** IBM authors note that many faults [show only once the chip is cold](https://arxiv.org/pdf/2209.06841v2#page=9), which makes it hard to catch bad parts early.
+
+**The plan, a promise and not a result here.** The same 2022 review proposes [machines built from modules](https://arxiv.org/pdf/2209.06841v2#page=10): chips joined by short couplers, by longer cables in one fridge and by optical links between fridges. It says long links cost gate speed and quality.
+
+</Depth>
+
+<Lab title="How often is every qubit good?" intro="Pick a chip size and the chance that each qubit works. Faults are taken to be independent." model="Resource model" notShown="Faults that come in clusters, frequency clashes between neighbors, and codes that work around dead qubits.">
+  <Guess {...guess} />
+  <CalcLab id="scaling" lab={mathLab} />
+</Lab>

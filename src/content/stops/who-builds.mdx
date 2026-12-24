@@ -1,0 +1,98 @@
+---
+description: "Who builds quantum computers, by qubit type: big tech firms, startups and government labs, each with a source you can open. Not a ranking."
+answer: "Large technology companies, startups and government laboratories all build quantum computer hardware, and they use different kinds of qubits, such as superconducting circuits, trapped ions, neutral atoms, light and spins in silicon. This page lists examples with a source for each. It does not say which is ahead."
+myth:
+  claim: "Only big tech companies build quantum computers."
+  truth: "Startups and other specialist companies such as IonQ and QuEra build them too, and government laboratories such as NIST in the United States work on the hardware."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/who-builds.ts';
+
+<Depth level="kid">
+
+A quantum computer is built from tiny parts called qubits. There is more than one way to make them.
+
+Think of early flying. Some people built balloons and some built wings. They all wanted to fly, with very different machines.
+
+Three sorts of groups work on quantum computers:
+
+- **Big technology companies**, such as Google and IBM.
+- **Startups and other specialist companies**, such as IonQ and QuEra.
+- **Government laboratories**, such as NIST in the United States.
+
+Where the picture breaks: there is no finish line everyone agrees on, and being on this page says nothing about who is winning.
+
+</Depth>
+
+<Depth level="student">
+
+Builders are easiest to sort by what their qubit is made of.
+
+- [Superconducting circuits](/learn/superconducting/): a tiny circuit, kept very cold.
+- [Trapped ions](/learn/trapped-ions/): a charged atom held by electric fields.
+- [Neutral atoms](/learn/neutral-atoms/): an atom held by laser light.
+- [Light](/learn/photonic/): a single photon or a light beam.
+- [Spins in silicon](/learn/spin-qubits/): the spin of an electron or a nucleus.
+- [Quantum annealing](/learn/annealing/): superconducting qubits in a machine made for optimization.
+- [Topological](/learn/topological/): a proposed qubit spread out to resist noise.
+
+**One example.** For neutral atoms the list below has Atom Computing, Infleqtion, Pasqal and QuEra, all specialist companies, and Google, a big technology company that announced its own work in 2026.
+
+**One limit.** The list is not complete. A maker is missing if no suitable paper of theirs was read for this page.
+
+To compare the types side by side, see [comparing qubit types](/learn/modality-compare/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**What gets a maker listed.** A research paper with its researchers as authors that reports work on hardware of that type. One entry, marked, rests on a company announcement instead. Several papers have university co-authors.
+
+**What a paper shows.** What was built or measured at that time. It does not show that a machine is on sale, how good it is today or how it compares with others.
+
+**Big tech, startups, national labs.** The list mixes all three. National laboratories also lead five quantum research centers funded by the [US Energy Department](https://www.energy.gov/articles/energy-department-announces-625-million-advance-next-phase-national-quantum-information) (renewed in November 2025). The government labs listed here are mostly American, with RIKEN from Japan; other countries have their own.
+
+**Claims to read with care.** An announcement is a plan, not a result. Microsoft's topological results are [disputed](/learn/topological/).
+
+</Depth>
+
+<Lab title="Find the builders" intro="Pick a qubit type to see who on this list works on it. Every entry has its own source in the list under the lab." model="Real data" source="https://arxiv.org/abs/2408.13687v1" notShown="Machine size, quality, money or who is ahead. The list is not complete.">
+  <Guess {...guess} />
+  <CalcLab id="who-builds" lab={mathLab} />
+</Lab>
+
+## Every entry and its source
+
+From A to Z, not by rank. Each source was read on 24 December 2026.
+
+- **Alice & Bob**: superconducting circuits (cat qubits). [Paper on a cat qubit](https://arxiv.org/abs/2307.06617v2).
+- **Amazon (AWS)**: superconducting circuits (cat qubits). [Paper on error correction with cat qubits](https://arxiv.org/abs/2409.13025v2).
+- **AQT**: trapped ions. [Paper on a compact ion computer](https://arxiv.org/abs/2101.11390v3).
+- **Atom Computing**: neutral atoms. [Paper on filling a large array of atoms](https://arxiv.org/abs/2401.16177v3).
+- **D-Wave**: quantum annealing. [Paper on a simulation run on its annealers](https://arxiv.org/abs/2403.00910v2). Its site also names a [gate-model system](https://www.dwavequantum.com/products/systems/gate-model-system/).
+- **Diraq**: spins in silicon. [Paper on spin qubits made in a chip factory](https://arxiv.org/abs/2410.15590v2).
+- **Google**: superconducting circuits. [Paper on error correction on its chips](https://arxiv.org/abs/2408.13687v1).
+- **Google**: neutral atoms. [Google's announcement](https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/). Announced in March 2026.
+- **IBM**: superconducting circuits. [Paper on preparing a magic state](https://arxiv.org/abs/2305.13581v2).
+- **Infleqtion**: neutral atoms. [Paper on algorithms with neutral atoms](https://arxiv.org/abs/2112.14589v3). Published under its old name, [ColdQuanta](https://infleqtion.com/coldquanta-announces-new-corporate-brand-amp-name-infleqtion/).
+- **Intel**: spins in silicon. [Paper on arrays of 12 spin qubits](https://arxiv.org/abs/2410.16583v2).
+- **IonQ**: trapped ions. [Paper testing an 11-qubit computer](https://arxiv.org/abs/1903.08181v1).
+- **IQM**: superconducting circuits. [Paper on its 20-qubit computer](https://arxiv.org/abs/2408.12433v1).
+- **Lawrence Berkeley National Laboratory**: superconducting circuits, government lab. [Paper on circuits run on its testbed](https://arxiv.org/abs/2111.04572v2).
+- **Microsoft**: topological. [Paper on a parity measurement](https://arxiv.org/abs/2401.09549v4). Announced, and [disputed](/learn/topological/).
+- **NIST**: trapped ions, government lab. [Paper on gates with ion qubits](https://arxiv.org/abs/1604.00032v1).
+- **ORCA Computing**: light. [Paper on a quantum memory](https://arxiv.org/abs/2503.14212v3).
+- **Origin Quantum**: superconducting circuits. [Paper on gates on a superconducting chip](https://arxiv.org/abs/2407.06687v3).
+- **Pasqal**: neutral atoms. [Paper on arranging single atoms](https://arxiv.org/abs/2405.19503v1).
+- **PsiQuantum**: light. [Paper on its photonic chip platform](https://arxiv.org/abs/2404.17570v1).
+- **Quandela**: light. [Paper on a single-photon computer](https://arxiv.org/abs/2306.00874v1).
+- **Quantinuum**: trapped ions. [Paper on a race track ion processor](https://arxiv.org/abs/2305.03828v2).
+- **Quantum Motion**: spins in silicon. [Paper on testing 1,024 silicon quantum dots](https://arxiv.org/abs/2310.20434v1).
+- **QuEra**: neutral atoms. [White paper on a 256-qubit computer](https://arxiv.org/abs/2306.11727v1).
+- **Rigetti**: superconducting circuits. [Paper on linking two chips](https://arxiv.org/abs/2308.09240v2).
+- **RIKEN**: superconducting circuits, government lab. [Paper on a control system](https://arxiv.org/abs/2606.13010v1).
+- **Silicon Quantum Computing**: spins in silicon. [Paper on a search run on four qubits](https://arxiv.org/abs/2404.08741v2).
+- **Xanadu**: light. [Paper on circuits on a photonic chip](https://arxiv.org/abs/2103.02109v1).

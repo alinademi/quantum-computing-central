@@ -1,0 +1,68 @@
+---
+description: "Where quantum companies get money, what revenue and net loss are, and why money raised is not a measurement of a machine."
+answer: "Money can come from grants, from investors who buy part of a company, from loans, from a listing on a stock market and from customers. Money raised shows what funders put in. It is not a measurement of what a machine can do."
+myth:
+  claim: "More money raised means a better machine."
+  truth: "Money raised is not a measurement of what a machine can do. That takes tests of the machine."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/investment.ts';
+
+This page is not investment advice.
+
+<Depth level="kid">
+
+Think of a lemonade stand. It can get money in different ways. Someone can give it as a present for a project. A neighbor can pay to own part of the stand. A parent can lend money that must be paid back. The stand can sell small parts of itself to many people at a market for such parts. And people can buy lemonade.
+
+Companies that build quantum computers can get money in the same ways. Only the last one comes from customers.
+
+A big pile of money shows how much came in. It does not show how good the lemonade is. For that you have to taste it.
+
+Where the picture breaks: you can taste lemonade in a second. Testing what a quantum computer can do takes careful work.
+
+</Depth>
+
+<Depth level="student">
+
+**Kinds of money.**
+
+- **Grant:** money from a government or another body for stated work, not paid back as a loan is.
+- **Venture capital:** investors pay for part of a young company.
+- **Debt:** a loan, to be paid back.
+- **Stock listing:** shares are sold on a stock market, so that many people can own part of the company.
+- **Revenue:** money from customers. A **net loss** means that over a period, costs and other charges were larger than income.
+
+**What one study counted.** A [study by the European Patent Office and the OECD](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=67) (December 2025) looked at "core" companies: those centered on quantum technology or on key parts for it. In the database the study used, as of October 2025:
+
+- [587 of 830 core companies had some funding](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=79), grants included. That high share is partly by design: companies found by keyword search were kept only if they had funding or a patent.
+- These companies raised close to US$5 billion in 2021, and again in 2024.
+
+**Worked example: average and median.** Take ten made-up deals, in millions: nine of 5 and one of 465. Together they are 510, so the average is 51. Put them in order and the middle is 5. One large deal lifts the average and leaves the median where it was. The study's figures are far apart in the same way: [about US$51 million a deal on average, while the median firm receives US$5 million](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=79).
+
+**One company, one quarter.** In its [release of 5 November 2026](https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook), Quantinuum, which sells quantum computing, reported revenue of US$9.1 million and a net loss of US$118 million under US accounting rules, both for the three months to 30 September 2026. The release says the company's results include large non-cash charges, mainly pay in shares booked when the company was reorganized and a new valuation of warrants (rights to buy shares).
+
+**Limit.** A funding total or a revenue figure holds no test of a machine. To judge a claim about what a machine did, see [hype and how to check it](/learn/hype/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definitions.** For deal sizes $x_1, \dots, x_n$, the average is $\frac1n\sum_i x_i$. The median is the middle value after sorting; for an even count it is the average of the two middle values.
+
+**What the database holds.** Companies and deals come from [two commercial databases, Crunchbase and Dealroom, matched with patent records](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=67). "Funding" covers [grants, venture capital, debt-linked funding, funding tied to stock listings and other less common forms](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=79). By number of deals, [early venture "seed" rounds and grants were the most common](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=85), about 29% and 25%. The study's chart of money by kind [leaves out deals of unknown size](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=84), so read totals as what was recorded, not all that was paid.
+
+**Reading company figures.** A net loss is not the same as cash spent, because it can include charges that move no cash. The same release also gives ["adjusted" figures that the company defines itself](https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook) and says that other companies may define theirs differently.
+
+**Stage of the field.** The study concludes that the quantum field as a whole is [still at a stage before commercial use](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=128). So a funding total cannot be read as proof that a use has been shown.
+
+Public money is a separate subject, in [national programs](/learn/national-programs/). The builders are listed in [who builds quantum computers](/learn/who-builds/). Using quantum computers on money problems is another subject again, [finance](/learn/finance/).
+
+</Depth>
+
+<Lab title="Average deal, middle deal" intro="Type made-up deal sizes and see what one large deal does." model="Math calculation" notShown="Real deals, what any company is worth, or whether a machine works.">
+<Guess {...guess} />
+<CalcLab id="investment" lab={mathLab} />
+</Lab>

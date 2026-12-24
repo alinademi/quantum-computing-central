@@ -3067,6 +3067,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | supply-chain | epo-oecd-2025-ecosystem | Section 7, trade in quantum-relevant goods | https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=103 |
 | supply-chain | doe-he3-supply-demand | Where the US supply of helium-3 comes from | https://www.isotopes.gov/Supply-and-Demand-of-Helium-3 |
 | supply-chain | ibm-2025-300mm | One maker on its own chip production | https://www.ibm.com/quantum/blog/300mm-fab |
+| investment | epo-oecd-2025-ecosystem | Section 4.4, investment in quantum firms | https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=79 |
+| investment | quantinuum-2026-q3 | One company's revenue and net loss for a quarter | https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook |
 | skills | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | skills | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
 

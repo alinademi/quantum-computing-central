@@ -1,6 +1,6 @@
 # code-crypto: lesson build (#211)
 
-[Issue #211](https://github.com/alinademi/quantum-algos/issues/211). Writer evidence for a new lesson. Audited 2026-12-24 at commit e372e9e3f4ab7fce9ba6e928dfe4b5f0030842d2. Line numbers refer to `src/content/stops/code-crypto.mdx` at that commit. Model `src/lib/sims/code-crypto.ts`, tests `code-crypto.test.ts`.
+[Issue #211](https://github.com/alinademi/quantum-algos/issues/211). Writer evidence for a new lesson. Audited 2026-12-24 at commit ab40f7ede397c2beb853217bf89e9584239d19e8. Line numbers refer to `src/content/stops/code-crypto.mdx` at that commit. Model `src/lib/sims/code-crypto.ts`, tests `code-crypto.test.ts`.
 
 **Scope:** hide a message in deliberate errors; McEliece and HQC; NIST status; sizes; what is assumed. **Needs:** post-quantum (built, linked). Families and broken schemes stay with post-quantum and other-pqc; dates for migration with pqc-migration.
 

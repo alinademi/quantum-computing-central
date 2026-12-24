@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
         if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: steps.scope.outputs.run == 'true'
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
         if: steps.scope.outputs.run == 'true'

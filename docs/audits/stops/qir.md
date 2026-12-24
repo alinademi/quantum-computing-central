@@ -1,6 +1,6 @@
 # qir: lesson build (#229)
 
-[Issue #229](https://github.com/alinademi/quantum-algos/issues/229). Writer evidence for a new lesson. Audited 2026-12-24 at commit 00e92faaeebbbd8fe06c78bd91e29aa779de346a. Line numbers refer to `src/content/stops/qir.mdx` at that commit.
+[Issue #229](https://github.com/alinademi/quantum-algos/issues/229). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/qir.mdx` at that commit.
 
 **Scope:** LLVM- and MLIR-based middle formats that let many languages target many machines. **Needs:** openqasm, transpilation. Reading OpenQASM stays with openqasm, fitting a chip with transpilation, where tools sit with software-stack.
 

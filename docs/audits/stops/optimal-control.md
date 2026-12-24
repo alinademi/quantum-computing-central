@@ -1,6 +1,6 @@
 # optimal-control: lesson build (#234)
 
-[Issue #234](https://github.com/alinademi/quantum-algos/issues/234). Writer evidence for a new lesson. Audited 2026-12-24 at commit d4e4983f7bd59db771f1d461583c43f5cb642b72. Line numbers refer to `src/content/stops/optimal-control.mdx` at that commit.
+[Issue #234](https://github.com/alinademi/quantum-algos/issues/234). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/optimal-control.mdx` at that commit.
 
 **Scope:** numerically designing pulses for faster, cleaner gates (GRAPE, CRAB). **Needs:** pulse-control. Pulse samples, the third level and DRAG stay with pulse-control, the drive with qubit-control, tuning known settings with calibration, timed flips with dynamical-decoupling.
 

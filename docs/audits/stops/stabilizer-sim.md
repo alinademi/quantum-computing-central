@@ -1,6 +1,6 @@
 # stabilizer-sim: lesson build (#230)
 
-[Issue #230](https://github.com/alinademi/quantum-computing-central/issues/230). Writer evidence for a new lesson. Audited 2026-12-24 at commit 82aa430f7b7ddc90f188c7b98b8d10723d9f1ca8. Line numbers refer to `src/content/stops/stabilizer-sim.mdx` at that commit.
+[Issue #230](https://github.com/alinademi/quantum-computing-central/issues/230). Writer evidence for a new lesson. Audited 2026-12-24 at commit d1214120de8e23bbc729c7e62b3cf776573ff062. Line numbers refer to `src/content/stops/stabilizer-sim.mdx` at that commit.
 
 **Scope:** simulate Clifford circuits on thousands of qubits; Stim was built for error-correction circuits. The curriculum row was changed to these words: the old line called Stim the engine of most error-correction studies, and no source for "most" was found. This lesson covers the tableau simulator's cost, Stim's three changes and Pauli frames. The theorem is in [gottesman-knill](gottesman-knill.md) and the rule updates in the stabilizer-states lesson (batch record [batch-05](../batch-05.md)).
 

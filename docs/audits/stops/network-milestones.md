@@ -1,8 +1,8 @@
 # network-milestones: lesson build (#135)
 
-[Issue #135](https://github.com/alinademi/quantum-algos/issues/135). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b703fd63a023423fda24ac60cfc7880662e80b06. Line numbers refer to `src/content/stops/network-milestones.mdx` at that commit. Sim `src/lib/sims/network-milestones.ts`, tests `network-milestones.test.ts`.
+[Issue #135](https://github.com/alinademi/quantum-algos/issues/135). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit e882de15479d60c338ef37fd7147c6a2aac608a1. Line numbers refer to `src/content/stops/network-milestones.mdx` at that commit. Sim `src/lib/sims/network-milestones.ts`, tests `network-milestones.test.ts`.
 
-**Scope:** three milestones: the DARPA key network (2003), the Delft three-node entanglement network (2021), and the Boston memory link through 35 km of city fiber (2024). **Needs:** none. Entanglement, swapping and BB84 are linked on the page.
+**Scope:** three milestones: the DARPA key network (in the lab 2003, over city fiber from June 2004), the Delft three-node entanglement network (2021), and the Boston memory link through 35 km of city fiber (2024). **Needs:** none. Entanglement, swapping and BB84 are linked on the page.
 
 The old curriculum line called all three "key firsts". The Boston paper claims no first, so the line now says milestones.
 
@@ -13,7 +13,7 @@ The old curriculum line called all three "key firsts". The Boston paper claims n
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | nm-01 | DARPA: its builders call it the world's first quantum cryptography network (42) | Reported priority | SOURCE-VERIFIED | Elliott and others 2005, abstract, PDF p. 1 | Stated as their claim; their further "perhaps also" claim is left out |
-| nm-02 | Fully working in BBN's laboratory October 2003; 6 nodes over fiber between Harvard, Boston University and BBN from June 2004 (3, 42) | History | SOURCE-VERIFIED | Elliott and others 2005, abstract and PDF p. 2 | none |
+| nm-02 | Fully working in BBN's laboratory October 2003; 6 nodes over fiber between Harvard, Boston University and BBN from June 2004 (3, 32, 42) | History | SOURCE-VERIFIED | Elliott and others 2005, abstract and PDF p. 2 | none |
 | nm-03 | Multi-user quantum key distribution on optical fiber was studied in the 1990s by Townsend and colleagues (42) | Context | SOURCE-VERIFIED (through a review) | Gisin and others, Section IV.F, PDF p. 30 | Townsend's papers not read |
 | nm-04 | The design mixes optical switches with trusted relays that hold key material in the clear; keys, with photons on one light path at a time (32, 42) | Design | SOURCE-VERIFIED | Elliott, Pearson and Troxel 2003, PDF p. 10; Elliott and others 2005, PDF pp. 10-11 (2x2 switch, key relay) | Stated as the design |
 | nm-05 | February 2005: Harvard to BBN about 1,000 secret bits per second at 3% errors; BBN to Boston University no secret key (42) | Result | SOURCE-VERIFIED | Elliott and others 2005, PDF p. 11 | Dated on the page |

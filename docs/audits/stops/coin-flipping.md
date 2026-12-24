@@ -1,6 +1,6 @@
 # coin-flipping: lesson build (#179)
 
-[Issue #179](https://github.com/alinademi/quantum-algos/issues/179). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b215744e26b1cb88ce3478b45c544810db387665. Line numbers refer to `src/content/stops/coin-flipping.mdx` at that commit. Sim `src/lib/sims/coin-flipping.ts`, tests `coin-flipping.test.ts`.
+[Issue #179](https://github.com/alinademi/quantum-algos/issues/179). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b7b4c151a318839faf85449dec7db49b2c2bcaa7. Line numbers refer to `src/content/stops/coin-flipping.mdx` at that commit. Sim `src/lib/sims/coin-flipping.ts`, tests `coin-flipping.test.ts`.
 
 **Scope:** weak coin flipping can have bias as small as you like; strong coin flipping has Kitaev's 1/sqrt(2) cheating limit. **Needs:** bit-commitment (built). The limit 1/sqrt(2) is a cheating chance; as a bias it is 1/sqrt(2) - 1/2.
 
@@ -10,22 +10,22 @@
 
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
-| cf-01 | Strong, weak, cheating chance, bias; an abort is not a win for a strong cheater (30-32, 53) | Definition | SOURCE-VERIFIED | Ambainis, PDF p. 1; Mochon, section 1.1; Chailloux and Kerenidis, section 2 | Bias and cheating chance kept apart |
-| cf-02 | In weak flipping an honest player who catches the other can declare herself the winner (53) | Convention | SOURCE-VERIFIED | Mochon, PDF p. 7 | none |
+| cf-01 | Strong, weak, cheating chance, bias; an abort is not a win for a strong cheater (30-32, 57) | Definition | SOURCE-VERIFIED | Ambainis, PDF p. 1; Mochon, section 1.1; Chailloux and Kerenidis, section 2 | Bias and cheating chance kept apart |
+| cf-02 | In weak flipping an honest player who catches the other can declare herself the winner (57) | Convention | SOURCE-VERIFIED | Mochon, PDF p. 7 | none |
 | cf-03 | The protocol; honest runs pass and give a fair coin (34-39) | Protocol | PROVEN | P1; Ambainis, PDF p. 6; tests | none |
-| cf-04 | Cheating Bob: 3/4, and 1 - t/2 with a tilt (41, 57) | Calculation, optimal | PROVEN | P2; tests (random measurements) | none |
-| cf-05 | Cheating Alice: 3/4, and (1+t)/2 with a tilt, entangled Alice included (43, 59-65) | Calculation, optimal | PROVEN | P3; tests (random entangled strategies) | none |
-| cf-06 | For each value, P_A P_B >= 1/2, under the stated conditions (3, 6, 22, 67-71) | Theorem | PROVEN | P4 | Uses strong duality (Watrous, Theorem 1.18) |
-| cf-07 | Classical, under the stated conditions: Alice can force 0 or Bob can force 1, and the same swapped (45, 78-80) | Theorem | PROVEN | P5 | Honest runs never abort and always agree |
-| cf-08 | With aborts in honest runs the classical limits differ (82) | Reported | SOURCE-VERIFIED | Hänggi and Wullschleger, Theorem 1 | Only that they differ is used |
-| cf-09 | With computing assumptions classical protocols exist, against limited cheaters (45, 82) | Reported | SOURCE-VERIFIED | Chailloux and Kerenidis, PDF p. 1 | No scheme is described |
-| cf-10 | Weak: bias eps for every eps > 0; Mochon preprint, peer-reviewed proof 2016 (3, 6, 22, 75) | Theorem, reported | SOURCE-VERIFIED | R1 | Deep theorem, reported |
-| cf-11 | Rounds (1/eps)^O(1/eps) for those protocols; at least exp(Omega(1/sqrt eps)) for any (22, 75) | Theorem, reported | SOURCE-VERIFIED | R2 | Rounds only |
-| cf-12 | Strong: both cheating chances at most 1/sqrt 2 + eps, built from weak (76) | Theorem, reported | SOURCE-VERIFIED | R3 | none |
-| cf-13 | The first message is a weak form of bit commitment (84) | Statement | PROVEN | P2, P3: hiding and binding are both partial | none |
-| cf-14 | A lost or disturbed system makes an honest Alice fail the check (47) | Statement | PROVEN | A disturbed state passes a projection onto the sent state with chance below 1 | none |
+| cf-04 | Cheating Bob: 3/4, and 1 - t/2 with a tilt (41, 61) | Calculation, optimal | PROVEN | P2; tests (random measurements) | none |
+| cf-05 | Cheating Alice: 3/4, and (1+t)/2 with a tilt, entangled Alice included (43, 63-69) | Calculation, optimal | PROVEN | P3; tests (random entangled strategies) | none |
+| cf-06 | For each value, P_A P_B >= 1/2, under the stated conditions (3, 6, 22, 47, 71-75) | Theorem | PROVEN | P4 | Uses strong duality (Watrous, Theorem 1.18) |
+| cf-07 | Classical, under the stated conditions: Alice can force 0 or Bob can force 1, and the same swapped (49, 82-84) | Theorem | PROVEN | P5 | Honest runs never abort and always agree |
+| cf-08 | With aborts in honest runs the classical limits differ (86) | Reported | SOURCE-VERIFIED | Hänggi and Wullschleger, Theorem 1 | Only that they differ is used |
+| cf-09 | With computing assumptions classical protocols exist, against limited cheaters (49, 86) | Reported | SOURCE-VERIFIED | Chailloux and Kerenidis, PDF p. 1 | No scheme is described |
+| cf-10 | Weak: bias eps for every eps > 0; Mochon preprint, peer-reviewed proof 2016 (3, 6, 22, 47, 79) | Theorem, reported | SOURCE-VERIFIED | R1 | Deep theorem, reported |
+| cf-11 | Rounds (1/eps)^O(1/eps) for those protocols; at least exp(Omega(1/sqrt eps)) for any (22, 79) | Theorem, reported | SOURCE-VERIFIED | R2 | Rounds only |
+| cf-12 | Strong: both cheating chances at most 1/sqrt 2 + eps, built from weak (80) | Theorem, reported | SOURCE-VERIFIED | R3 | none |
+| cf-13 | The first message is a weak form of bit commitment (88) | Statement | PROVEN | P2, P3: hiding and binding are both partial | none |
+| cf-14 | A lost or disturbed system makes an honest Alice fail the check (51) | Statement | PROVEN | A disturbed state passes a projection onto the sent state with chance below 1 | none |
 | cf-15 | Kid picture and its break (16-24) | Picture | PROVEN | P2-P4 in plain words | none |
-| cf-16 | Lab rows, Guess, badge, not-shown list (88-90) | Model output | PROVEN | P2, P3; tests | none |
+| cf-16 | Lab rows, Guess, badge, not-shown list (92-94) | Model output | PROVEN | P2, P3; tests | none |
 
 ## Proofs
 

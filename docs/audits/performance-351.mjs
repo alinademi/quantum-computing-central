@@ -33,15 +33,17 @@ async function report(paths){
   }
   const names=Object.keys(passes),out=x=>console.log(x),n2=v=>v===undefined?'-':+v.toFixed(v<10?3:1);
   const table=(title,head,rows)=>out(['','### '+title,'','| '+head.join(' | ')+' |','|'+head.map(()=>'---').join('|')+'|',...rows.map(r=>'| '+r.join(' | ')+' |')].join('\n'));
-  // A pass is void on any page error, a 1-minute load average of 2.0 or more at a start or end, or a missing end.
-  const why=Object.fromEntries(names.map(n=>{const r=passes[n],h=r.filter(x=>x.kind==='host-state'),w=[];
+  // A pass is void on any page error, a 1-minute load average of 4.0 or more at the start of its main or hero run, or a
+  // missing end. The end load includes the run itself, so it is printed and voids nothing. The machine has 10 cores.
+  const host=n=>passes[n].filter(x=>x.kind==='host-state').sort((a,b)=>a.time.localeCompare(b.time));
+  const why=Object.fromEntries(names.map(n=>{const r=passes[n],h=host(n),w=[];
     const bad=r.filter(x=>x.errors?.length).length;if(bad)w.push(bad+' records with errors');
-    if(h.some(x=>x.loadavg[0]>=2))w.push('load average 2.0 or more');
+    if(h.some(x=>x.at==='start'&&x.loadavg[0]>=4))w.push('load average 4.0 or more at a start');
     if(!h.length||h.filter(x=>x.at==='end').length!==h.filter(x=>x.at==='start').length)w.push('no end record');
     return [n,w.join(', ')];}));
   const valid=names.filter(n=>!why[n]);
-  table('Passes',['Pass','Load records','Runtime','Hero','1-minute load at starts and ends','Power','Void because'],names.map(n=>{const r=passes[n],c=k=>r.filter(x=>x.kind===k).length,h=r.filter(x=>x.kind==='host-state');
-    return [n,c('load'),c('runtime'),c('hero-runtime'),h.map(x=>x.loadavg[0].toFixed(2)).join(', '),[...new Set(h.map(x=>x.power.replace(/\s*-InternalBattery-0 \(id=\d+\)/,'').replace(/\s+/g,' ').trim()))].join('; '),why[n]||'valid'];}));
+  table('Passes',['Pass','Load records','Runtime','Hero','1-minute load at starts (main, hero)','at ends','Power','Void because'],names.map(n=>{const r=passes[n],c=k=>r.filter(x=>x.kind===k).length,h=host(n),at=k=>h.filter(x=>x.at===k).map(x=>x.loadavg[0].toFixed(2)).join(', ');
+    return [n,c('load'),c('runtime'),c('hero-runtime'),at('start'),at('end'),[...new Set(h.map(x=>x.power.replace(/\s*-InternalBattery-0 \(id=\d+\)/,'').replace(/\s+/g,' ').trim()))].join('; '),why[n]||'valid'];}));
 
   const inventories=names.flatMap(n=>passes[n].filter(x=>x.kind==='inventory')),inv=inventories[0];
   const loads=names.flatMap(n=>passes[n].filter(x=>x.kind==='load'));

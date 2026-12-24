@@ -1,0 +1,53 @@
+---
+description: "Three real quantum networks: the DARPA key network, the Delft three-node network and a Boston memory link, and exactly what each one showed."
+answer: "Three milestones: the DARPA network shared secret keys (in the lab in 2003, over Boston-area city fiber from June 2004). Delft joined three small quantum machines with entanglement (2021). A Boston team entangled two quantum memories through 35 km of city fiber (2024). The last two used machines only meters apart."
+myth:
+  claim: "The Boston experiment linked quantum memories 35 km apart."
+  truth: "The two memories sat in separate labs about 6 m apart. The light between them went through a 35 km loop of city fiber that goes out and comes back."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/network-milestones.ts';
+
+<Depth level="kid">
+
+A quantum network sends single bits of light between places. Here are three steps people have built.
+
+First, a city network that hands out secret codes. It links a few places through glass threads under the streets.
+
+Second, three tiny quantum machines in a row. The middle one joins the two outer ones, so they share a special link called [entanglement](/learn/entanglement/).
+
+Third, two tiny quantum memories, joined by light that travels through a very long loop of city cable.
+
+Where the picture breaks: "a network" sounds far apart. In the second and third steps the machines sat only a few meters from each other.
+
+</Depth>
+
+<Depth level="student">
+
+Ask two things about each: what was shared, and how far. For the key network, also ask whom you must trust.
+
+- **DARPA network** (United States; working in the lab in 2003, over city fiber from June 2004). Shared: secret keys, ordinary bits made with [quantum methods](/learn/bb84/). Far: about 10 km and 20 km of city fiber. Trust: the design can pass a key further through relay computers, and they see it.
+- **Delft** (Netherlands, 2021). Shared: entanglement between three machines. The middle one passed it on by [entanglement swapping](/learn/entanglement-swapping/), so the outer two became entangled. Far: a few meters, with up to 30 m of fiber.
+- **Boston** (2024). Shared: entanglement stored in two memories. Far: a 35 km loop of fiber, but the two ends were about 6 m apart.
+
+Worked example. Fiber loses light. Loss is counted in decibels (dB): each 10 dB leaves one tenth. The Boston loop lost 17 dB. That leaves 10 to the power −1.7, about 0.02: one photon in 50 comes out.
+
+</Depth>
+
+<Depth level="engineer">
+
+**DARPA.** Its builders call it the world's first quantum cryptography network ([Elliott and others, 2005](https://arxiv.org/abs/quant-ph/0503058v2)). It was fully working in BBN's laboratory in October 2003, and from June 2004 ran 6 nodes over fiber between Harvard, Boston University and BBN. Multi-user quantum key distribution on optical fiber had been studied in the 1990s by Townsend and colleagues ([Gisin and others, Section IV.F](https://arxiv.org/pdf/quant-ph/0101098v2#page=30)). The [design](https://arxiv.org/pdf/quant-ph/0307049v1#page=10) mixes optical switches, which only pass light on, with trusted relays, which hold key material in the clear. As of February 2005 the Harvard to BBN link gave about 1,000 secret bits per second at 3% errors, while the BBN to Boston University link gave no secret key.
+
+**Delft.** Three nodes built on nitrogen-vacancy centers in diamond, in two labs: one node 7 m from the other two, which were about 2 m apart ([Pompili and others](https://arxiv.org/abs/2102.04471v1)). The nodes made a three-party GHZ state with fidelity 0.538(18), above the 0.5 that shows all three are entangled, and a signal announced when it was ready. In the swapping protocol the outer nodes got fidelity 0.551(13), about once every 40 s. The authors call this the first entanglement swapping "from previously stored remote entangled states": the first link was made and stored in memory, then the second was made, and only then the swap.
+
+**Boston.** Two silicon-vacancy centers in diamond, each with a nuclear spin as memory, in separate labs 6 m apart ([Knaut and others](https://arxiv.org/abs/2310.01316v2)). The photon was converted to a telecom wavelength (total efficiency of the conversion 5.4%, a further loss) and sent around a 35 km deployed loop with 17 dB of loss. The two memories were entangled with fidelity 0.69(7), using error detection. The paper claims no "first" for this, so read it as a milestone.
+
+</Depth>
+
+<Lab title="Light lost on the way" intro="Pick a real link. See how much of the light comes out of its fiber, and how long a standard fiber would lose as much." model={["Real data", "Math calculation"]} source="https://arxiv.org/pdf/quant-ph/0503058v2#page=10" notShown="Detectors, frequency conversion, errors and the rate of keys or entanglement.">
+  <Guess {...guess} />
+  <CalcLab id="network-milestones" lab={mathLab} />
+</Lab>

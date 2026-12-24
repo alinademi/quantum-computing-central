@@ -839,6 +839,17 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | zhao-2020-software | Zhao | 2020 | Quantum Software Engineering: Landscapes and Horizons | arXiv | Review | Research | - | arXiv:2007.07047 | - | - |
 | zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://arxiv.org/abs/2406.18889 | Published online 12 September 2024; 2025 issue. |
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
+| zhu-2021-zuchongzhi | Zhu et al. | 2021 | Quantum Computational Advantage via 60-Qubit 24-Cycle Random Circuit Sampling | arXiv | Preprint | Research | - | arXiv:2109.03494 | https://arxiv.org/abs/2109.03494v2 | - |
+| wu-2021-zuchongzhi | Wu et al. | 2021 | Strong quantum computational advantage using a superconducting quantum processor | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.180501 | arXiv:2106.14734 | https://arxiv.org/abs/2106.14734v1 | - |
+| kalachev-2021-sampling | Kalachev et al. | 2021 | Classical Sampling of Random Quantum Circuits with Bounded Fidelity | arXiv | Preprint | Research | - | arXiv:2112.15083 | https://arxiv.org/abs/2112.15083v1 | - |
+| zhong-2021-jiuzhang2 | Zhong et al. | 2021 | Phase-Programmable Gaussian Boson Sampling Using Stimulated Squeezed Light | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.180502 | arXiv:2106.15534 | https://arxiv.org/abs/2106.15534v2 | - |
+| deng-2023-jiuzhang3 | Deng et al. | 2023 | Gaussian Boson Sampling with Pseudo-Photon-Number Resolving Detectors and Quantum Computational Advantage | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.131.150601 | arXiv:2304.12240 | https://arxiv.org/abs/2304.12240v3 | - |
+| liu-2025-jiuzhang4 | Liu et al. | 2025 | Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling | arXiv | Preprint | Research | - | arXiv:2508.09092 | https://arxiv.org/abs/2508.09092v3 | Nature text (2026) not read |
+| qi-2020-noisy | Qi et al. | 2020 | Regimes of classical simulability for noisy Gaussian boson sampling | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.124.100502 | arXiv:1905.12075 | https://arxiv.org/abs/1905.12075v2 | - |
+| martinez-cifuentes-2023-squashed | Martínez-Cifuentes et al. | 2023 | Classical models may be a better explanation of the Jiuzhang 1.0 Gaussian Boson Sampler than its targeted squeezed light model | Quantum | Paper | Research | 10.22331/q-2023-08-08-1076 | arXiv:2207.10058 | https://arxiv.org/abs/2207.10058v6 | - |
+| liu-2025-low-entanglement | Liu et al. | 2025 | Efficient simulation of low-entanglement bosonic Gaussian states in polynomial time | arXiv | Preprint | Research | - | arXiv:2512.10643 | https://arxiv.org/abs/2512.10643v2 | - |
+| deng-2023-graphs | Deng et al. | 2023 | Solving Graph Problems Using Gaussian Boson Sampling | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.190601 | arXiv:2302.00936 | https://arxiv.org/abs/2302.00936v2 | - |
+| oh-2024-graphs | Oh et al. | 2024 | Quantum-inspired classical algorithm for graph problems by Gaussian boson sampling | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.020341 | arXiv:2302.00536 | https://arxiv.org/abs/2302.00536v2 | - |
 | zhu-2006-transverse | Zhu, Monroe and Duan | 2006 | Trapped ion quantum computation with transverse phonon modes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.97.050505 | arXiv:quant-ph/0601159 | https://arxiv.org/abs/quant-ph/0601159v1 | - |
 | zulehner-2017-dd | Zulehner and Wille | 2017 | Advanced simulation of quantum computations | arXiv | Paper | Research | - | arXiv:1707.00865 | https://arxiv.org/abs/1707.00865v3 | v3 |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
@@ -2614,9 +2625,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | sycamore-2019 | larose-2024-history | Section 2.2, The first demonstration of quantum advantage | https://arxiv.org/abs/2412.14703 |
 | sycamore-2019 | pednault-2019-sycamore | Full paper: IBM 2.5-day estimate | https://arxiv.org/abs/1910.09534 |
 | sycamore-2019 | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
-| ustc-advantage | larose-2024-history | Section 2.3, Two Gaussian boson sampling experiments | https://arxiv.org/abs/2412.14703 |
-| ustc-advantage | zhong-2020-jiuzhang | Full paper: Jiuzhang | https://arxiv.org/abs/2012.01625 |
+| ustc-advantage | larose-2024-history | Sections 2.3 and 2.4, the light and chip experiments | https://arxiv.org/abs/2412.14703 |
 | ustc-advantage | gao-2025-zuchongzhi | Full paper: Zuchongzhi 3.0 | https://arxiv.org/abs/2412.11924 |
+| ustc-advantage | oh-2024-gbs | Full paper: a classical method that uses photon loss | https://arxiv.org/abs/2306.03709 |
 | utility-2023 | ibm-course-utilityscale | Utility I: Introduction to the utility paper | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/utility-i#1-introduction-to-the-utility-paper |
 | utility-2023 | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
 | utility-2023 | larose-2024-history | Section 2.8, A quickly refuted quantum simulation | https://arxiv.org/abs/2412.14703 |

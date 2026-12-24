@@ -42,7 +42,7 @@ const cases: Case[] = [
   {
     text: 'Qubits start at |0⟩. Between Clifford gates, some qubits are measured in Z, and a fast classical rule (polynomial time) uses the results to choose the next Clifford gates.',
     start: zero, gates: ['H', 'S', 'CNOT', 'CZ'], measure: Z,
-    reason: 'The theorem allows Pauli measurements and classical feed-forward that takes polynomial time.',
+    reason: 'the theorem allows Pauli measurements and classical feed-forward that takes polynomial time.',
   },
   {
     text: 'Every qubit starts in the state T|+⟩. Then come Clifford gates and Z measurements.',

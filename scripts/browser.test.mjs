@@ -2974,12 +2974,16 @@ const practice = [
   { lesson: 'gottesman-knill', tool: 'qce-sort-cases', async run({ t, k }) {
     const pick = (card, bin) => k.press(t.locator('fieldset').nth(card).getByRole('radio').nth(bin), 'Space');
     const check = () => k.press(t.getByRole('button', { name: 'Check my sorting' }));
+    const why = (card) => t.locator('fieldset').nth(card).locator('.why').textContent();
     await pick(1, 0);
     await check();
-    await k.says(/^Case 2: Not so\./);
+    await k.says(/^0 of 1 right\. 5 not picked\./);
+    assert.match(await why(1), /^Not so\. It is not covered:/);
     for (const [card, bin] of [0, 1, 0, 1, 1, 1].entries()) await pick(card, bin);
+    assert.equal(await why(1), '', 'a new pick removes the old verdicts');
     await check();
-    await k.says(/^Case 1: Right[\s\S]*Case 6: Right/);
+    await k.says(/^6 of 6 right\./);
+    assert.match(await why(2), /^Right\. It is covered: the theorem/);
   } },
   { lesson: 'hermitian-matrices', tool: 'qce-break-claim', async run({ t, k }) {
     const select = (i) => t.locator('[data-claim]:not([hidden]) select').nth(i);
@@ -3013,9 +3017,9 @@ for (const { lesson, tool, run } of practice) test(`practice tool by keyboard at
     says: async (message) => assert.match((await status.textContent()).trim(), message),
   };
   // What a reader can change: the card order, the boxes, the picks and the step shown.
-  const state = () => t.evaluate(el => [...el.querySelectorAll('li[data-key], input, select, h3')]
+  const state = () => t.evaluate(el => [...el.querySelectorAll('li[data-key], input, select, h3, .why')]
     .filter(e => e.matches('li') || e.offsetParent)
-    .map(e => e.matches('li') ? e.dataset.key : e.matches('h3') ? e.textContent : e.type === 'radio' ? e.checked : e.value).join());
+    .map(e => e.matches('li') ? e.dataset.key : e.matches('h3, .why') ? e.textContent : e.type === 'radio' ? e.checked : e.value).join());
   const start = await state();
   assert.equal(await status.count(), 1);
   await run({ t, k });

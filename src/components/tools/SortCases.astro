@@ -1,6 +1,6 @@
 ---
 // Sort cases into two bins (#629). Cases, bins and reasons come from the lesson's data file.
-// Only the cases that have a pick are checked. Nothing is saved.
+// Only the cases that have a pick are checked. Each reason shows under its case. Nothing is saved.
 import Practice from './Practice.astro';
 import { keepKets } from '../../lib/learn/kets.ts';
 interface Props { title: string; task: string; note: string; bins: string[]; cards: { text: string; answer: number; reason: string }[] }
@@ -15,6 +15,7 @@ const { title, task, note, bins, cards } = Astro.props;
         <fieldset>
           <legend><b>Case {i + 1}.</b> {keepKets(card.text)}</legend>
           {bins.map((bin, j) => <label><input type="radio" name={`case-${i}`} value={j} /> <span>{bin}</span></label>)}
+          <p class="why"></p>
         </fieldset>
       ))}
       <div class="tool-controls">
@@ -36,16 +37,26 @@ const { title, task, note, bins, cards } = Astro.props;
     connectedCallback() {
       const form = this.querySelector('form')!, status = this.querySelector('[role="status"]')!;
       const cards: { answer: number; reason: string }[] = JSON.parse(this.dataset.cards!);
+      const reasons = [...this.querySelectorAll('.why')];
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const lines = cards.flatMap((card, i) => {
-          const picked = form.querySelector<HTMLInputElement>(`input[name="case-${i}"]:checked`);
-          return picked ? [`Case ${i + 1}: ${Number(picked.value) === card.answer ? 'Right' : 'Not so'}. ${card.reason}`] : [];
+        let picked = 0, right = 0;
+        cards.forEach((card, i) => {
+          const pick = form.querySelector<HTMLInputElement>(`input[name="case-${i}"]:checked`);
+          const ok = pick !== null && Number(pick.value) === card.answer;
+          if (pick) picked++;
+          if (ok) right++;
+          reasons[i].textContent = pick ? `${ok ? 'Right' : 'Not so'}. ${card.reason}` : '';
         });
-        status.textContent = lines.join('\n\n') || 'Pick a box for at least one case.';
+        const rest = cards.length - picked;
+        status.textContent = picked
+          ? `${right} of ${picked} right.${rest ? ` ${rest} not picked.` : ''} The reason is under each picked case.`
+          : 'Pick a box for at least one case.';
       });
       // A new pick, or Reset, removes the old verdicts.
-      for (const type of ['change', 'reset']) form.addEventListener(type, () => { status.textContent = ''; });
+      for (const type of ['change', 'reset']) form.addEventListener(type, () => {
+        for (const element of [status, ...reasons]) element.textContent = '';
+      });
       form.querySelectorAll('button').forEach(button => { button.disabled = false; });
     }
   }
@@ -62,5 +73,7 @@ const { title, task, note, bins, cards } = Astro.props;
   input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal) }
   label span { min-width: 0 }
   ol { display: grid; gap: var(--s3); padding-left: 1.4rem; margin: var(--s2) 0 0; list-style: decimal }
-  .tool-readout { font-weight: 600; white-space: pre-line }
+  .why { font-weight: 600 }
+  .why:empty { display: none }
+  .tool-readout { font-weight: 600 }
 </style>

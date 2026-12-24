@@ -5,10 +5,10 @@ import { makeGuess } from '../guess.ts';
 import { type MathLab } from './math-lab.ts';
 
 export const lattices = [
-  ['square', 'Square grid (2D), rolled into a cylinder'],
+  ['square', 'Square grid (2D)'],
   ['diamond', 'Diamond (3D)'],
   ['cubic', 'Cubic with paired spins (3D)'],
-  ['biclique', 'Biclique: two groups, fully linked to each other'],
+  ['biclique', 'Biclique (two linked groups)'],
 ] as const;
 export type Lattice = (typeof lattices)[number][0];
 

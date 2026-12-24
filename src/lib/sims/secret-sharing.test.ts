@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { c, abs2, add, conj, mul, sub, inner, apply1, cnot, tensor, ket0, H, S, X, Y, Z, I, dagger, matMul, matVec, kron, type C, type State, type Matrix } from '../quantum.ts';
 import { ghz } from './ghz-paradox.ts';
-import { bellName } from './superdense.ts';
 import { SECRETS, BELLS, BELL_STATES, held, alone, encode, rebuild, shareState, mathLab, guess, type Bell } from './secret-sharing.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
@@ -25,9 +24,12 @@ test('Given the four secrets of the lab, then each is a unit qubit as named', ()
   near(SECRETS.tilted[0].re, Math.sqrt(3) / 2); near(SECRETS.tilted[1].re, 0.5);
 });
 
-// The site's names, as the superdense lesson writes them: Φ± = (|00⟩±|11⟩)/√2 and Ψ± = (|01⟩±|10⟩)/√2.
+// The site's names, written out here by hand as its Bell state lessons write them: Φ± = (|00⟩±|11⟩)/√2 and Ψ± = (|01⟩±|10⟩)/√2.
 test('Given Alice’s four results, then each name is the Bell state the site gives that name', () => {
-  for (const name of BELLS) assert.ok(bellName(BELL_STATES[name]).startsWith(name + ' = '), name + ' is ' + bellName(BELL_STATES[name]));
+  const h = Math.SQRT1_2;
+  const site = { 'Φ+': [h, 0, 0, h], 'Φ−': [h, 0, 0, -h], 'Ψ+': [0, h, h, 0], 'Ψ−': [0, h, -h, 0] };
+  assert.deepEqual([...BELLS], Object.keys(site));
+  for (const name of BELLS) BELL_STATES[name].forEach((z, i) => { near(z.re, site[name][i]); near(z.im, 0); });
 });
 
 test('GHZ split: given every secret, Alice result and helper result, then the fix of eq. (19) gives the secret', () => {

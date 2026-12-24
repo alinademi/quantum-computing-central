@@ -31,6 +31,8 @@ Where the picture breaks: real lists have many thousands of places, and computer
 
 **Worked example.** Alice holds 1011001, Bob holds 1011101. Number the places 1 to 7. Each makes a three-bit check value: write in binary the numbers of the places that hold a 1, then for each column write 1 if it has an odd count of ones, else 0. Alice's is 001 and Bob's is 100. Where the two differ, 101, is the number 5. Bob flips place 5. Only Alice's 3 bits had to be sent.
 
+At Q = 2% this code fails on about 0.8% of blocks, when two or more places differ. Its f is 3.0: it sends 3 bits where the long-block minimum is about 1.
+
 **Limit of the toy.** With two errors the same rule flips a third place, and Bob ends with three wrong. So real systems [compare a short fingerprint](https://arxiv.org/pdf/2408.15758v1#page=18) of the corrected blocks at the end, and use much longer blocks.
 
 **Cascade and LDPC.** [Cascade](https://arxiv.org/pdf/1407.3257v2#page=2) compares parities of blocks, then halves a block that disagrees until it finds one error, in many passes and many messages. An LDPC method sends a [long string of parity checks](https://arxiv.org/pdf/2408.15758v1#page=4) and lets Bob work out the errors.
@@ -45,7 +47,7 @@ Where the picture breaks: real lists have many thousands of places, and computer
 
 **What r bits can cost.** Let X be the key and M any r bits sent. A spy's best chance of guessing X after seeing M is $\sum_m \max_x P(x, m) \le 2^r \max_x P(x)$. So each parity bit costs at most one bit of min-entropy. In Shannon's measure too, r bits tell at most r bits: $I(X;M) \le H(M) \le r$. Both are for a spy who holds ordinary, classical data.
 
-**The least that must be sent, for one message.** Take n uniform bits X, Bob's Y differing from X in each place independently with probability Q, and one message M of $\ell$ bits from Alice. Suppose Bob gets X wrong with probability at most ε. Then
+**The least that must be sent, for one message.** Take n uniform bits X, Bob's Y differing from X in each place independently with probability Q, and one message M of $\ell$ bits from Alice. Suppose Bob gets X wrong with probability at most ε, itself at most one half. Then
 
 $$
 \ell \ge n\,h(Q) - h(\varepsilon) - \varepsilon n
@@ -53,7 +55,7 @@ $$
 
 where $h(Q) = -Q\log_2 Q - (1-Q)\log_2(1-Q)$. Proof: $\ell \ge H(M) \ge I(X;M\mid Y) = H(X\mid Y) - H(X\mid Y,M)$. The first term is $n\,h(Q)$. Fano's inequality bounds the second by $h(\varepsilon) + \varepsilon n$. This is a bound for one message. This page proves none for methods that talk back and forth, such as Cascade.
 
-**Finite blocks cost more.** For one-way methods, [Tomamichel and others, Theorem 1](https://arxiv.org/pdf/1401.5194v2#page=2), show that for large n the least leak exceeds n H(X|Y) by a term that grows like the square root of n. Reported here, not proved.
+**Finite blocks cost more.** For one-way methods, [Tomamichel and others, Theorem 1](https://arxiv.org/pdf/1401.5194v2#page=2), show that for large n, Q between 0 and one half and ε below one half, the least leak exceeds n h(Q) by a term that grows like the square root of n. Reported here, not proved.
 
 **Efficiency.** $f = \ell / (n\,h(Q))$. Some work on continuous-variable keys quotes [β](https://arxiv.org/pdf/0802.4155v3#page=34) instead, the share of the mutual information kept. They are different numbers.
 

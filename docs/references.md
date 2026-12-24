@@ -274,6 +274,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | brown-2001-binomial | Brown, Cai and DasGupta | 2001 | Interval Estimation for a Binomial Proportion | Statistical Science | Paper | Graduate | 10.1214/ss/1009213286 | - | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf | - |
 | brunner-2014-bell | Brunner et al. | 2014 | Bell nonlocality | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.86.419 | arXiv:1303.2849 | - | - |
 | bruss-1998-sixstate | Bruß | 1998 | Optimal Eavesdropping in Quantum Cryptography with Six States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.3018 | arXiv:quant-ph/9805019 | - | - |
+| gottesman-lo-2003-two-way | Gottesman and Lo | 2003 | Proof of security of quantum key distribution with two-way classical communications | arXiv | Preprint | Research | - | arXiv:quant-ph/0105121 | https://arxiv.org/abs/quant-ph/0105121v2 | Error rates for BB84 and six-state; why the resend spy rules out a key |
+| kraus-2005-bounds | Kraus, Gisin and Renner | 2005 | Lower and upper bounds on the secret key rate for QKD protocols using one-way classical communication | arXiv | Preprint | Research | - | arXiv:quant-ph/0410215 | https://arxiv.org/abs/quant-ph/0410215v2 | One-way upper bounds |
+| smith-2008-structured | Smith, Renes and Smolin | 2008 | Structured codes improve the Bennett-Brassard-84 quantum key rate | arXiv | Preprint | Research | - | arXiv:quant-ph/0607018 | https://arxiv.org/abs/quant-ph/0607018v2 | - |
+| kern-2007-one-way | Kern and Renes | 2007 | Improved one-way rates for BB84 and 6-state protocols | arXiv | Preprint | Research | - | arXiv:0712.1494 | https://arxiv.org/abs/0712.1494v1 | - |
+| chau-2002-two-way | Chau | 2002 | Practical scheme to share a secret key through an up to 27.6% bit error rate quantum channel | arXiv | Preprint | Research | - | arXiv:quant-ph/0205060 | https://arxiv.org/abs/quant-ph/0205060v1 | - |
+| shi-2026-thresholds | Shi et al. | 2026 | Tight error tolerance thresholds for quantum key distribution | arXiv | Preprint | Research | - | arXiv:2612.15380 | https://arxiv.org/abs/2612.15380v1 | Not peer reviewed |
 | bruzewicz-2019-ions | Bruzewicz et al. | 2019 | Trapped-ion quantum computing: Progress and challenges | Applied Physics Reviews | Review | Graduate | 10.1063/1.5088164 | arXiv:1904.04178 | - | - |
 | brownnutt-2015-heating | Brownnutt et al. | 2015 | Ion-trap measurements of electric-field noise near surfaces | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.87.1419 | arXiv:1409.6572 | https://arxiv.org/abs/1409.6572 | Cited in noise-sources, Section II.C.1, equations 11 and 12 |
 | budker-2007-magnetometry | Budker and Romalis | 2007 | Optical magnetometry | Nature Physics | Review | Graduate | 10.1038/nphys566 | arXiv:physics/0611246 | - | - |
@@ -1991,9 +1997,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | intercept-resend | gisin-2002-qkd | Section II.C.3, Intercept-resend strategy (PDF p. 6) | https://arxiv.org/pdf/quant-ph/0101098v2#page=6 |
 | intercept-resend | aaronson-2018-qclec | Section 8.2, a spy who measures in the wrong basis (PDF p. 64) | https://www.scottaaronson.com/qclec.pdf#page=64 |
 | intercept-resend | lydersen-2010-blinding | An attack on real detectors that leaves no errors (PDF p. 1) | https://arxiv.org/pdf/1008.4593v2#page=1 |
-| six-state | gisin-2002-qkd | Section II.D.2, 6-state protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
-| six-state | pirandola-2020-advances | Section III.B.2, Six-state protocol | https://arxiv.org/abs/1906.01645v1 |
 | six-state | bruss-1998-sixstate | Full paper: optimal eavesdropping with six states | https://arxiv.org/abs/quant-ph/9805019v2 |
+| six-state | gisin-2002-qkd | Section II.D.2, 6-state protocol | https://arxiv.org/pdf/quant-ph/0101098v2#page=9 |
+| six-state | gottesman-lo-2003-two-way | Table 1: what error rates are tolerated | https://arxiv.org/pdf/quant-ph/0105121v2#page=4 |
 | e91 | gisin-2002-qkd | Section II.D.3, EPR protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
 | e91 | pirandola-2020-advances | Section III.D.1, E91 protocol | https://arxiv.org/abs/1906.01645v1 |
 | e91 | horodecki-2009-entanglement | Section III.A, Quantum key distribution based on entanglement | https://arxiv.org/abs/quant-ph/0702225v2 |

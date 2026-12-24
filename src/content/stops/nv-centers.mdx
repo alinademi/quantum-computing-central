@@ -1,0 +1,63 @@
+---
+description: "A flaw in diamond that senses magnetic fields at room temperature. How light sets and reads it, and what the two microwave dips mean."
+answer: "An NV center is a nitrogen atom next to a missing carbon in diamond. Its spin can be set and read with light, at room temperature. A magnetic field moves two microwave frequencies at which the glow dims, and the gap between them gives the field."
+myth:
+  claim: "An NV sensor must be kept near absolute zero."
+  truth: "The NV spin can be set and read with light at room temperature. That is about what this sensor needs. It is not a claim that it beats other sensors."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/nv-centers.ts';
+
+<Depth level="kid">
+
+A diamond is a tight net of carbon atoms. Sometimes one carbon is swapped for a nitrogen atom and the place next to it is empty. That small flaw is called a nitrogen-vacancy, or NV, center.
+
+It acts a bit like a tiny compass held inside the stone. Green light sets it and makes it glow red. Microwaves of just the right pitch make the glow a little dimmer. A magnet nearby changes which pitch does it, so finding the dim spots tells you about the magnet.
+
+Where the picture breaks: the flaw is not a needle that swings smoothly. It has a few quantum states, and the glow of one flaw is so faint that it is measured again and again.
+
+</Depth>
+
+<Depth level="student">
+
+**The flaw.** A [nitrogen next to a vacancy](https://arxiv.org/pdf/1903.08176v2#page=2). In its charged form it has a spin with three states, called 0, +1 and −1.
+
+**Light does two jobs.** A green laser [drives the spin into state 0](https://arxiv.org/pdf/1903.08176v2#page=2), and state 0 glows more brightly than the other two. So the same light [sets and reads](https://arxiv.org/pdf/1903.08176v2#page=3) the spin, at room temperature. The glow is [red](https://arxiv.org/pdf/1302.3288v1#page=4).
+
+**The dips.** With no field, microwaves near 2.87 GHz move the spin from 0 to ±1, and the glow drops. A field along the flaw's axis [splits that dip in two](https://arxiv.org/pdf/1903.08176v2#page=5). Sweeping the microwaves and watching the glow is one way to [read a steady field](https://arxiv.org/pdf/1903.08176v2#page=9).
+
+**Worked example.** The dips move by about 28 MHz for each millitesla. At 1 mT along the axis they sit at 2.842 and 2.898 GHz. The gap, 56 MHz, divided by 2 × 28 MHz per mT gives back 1 mT.
+
+**One center or many.** [Many centers together](https://arxiv.org/pdf/1611.02427v2#page=7) give a stronger signal. A [single one on a tip](https://arxiv.org/pdf/1611.02427v2#page=8) can map magnetic fields in detail finer than 100 nanometers.
+
+How this compares with other field sensors is on [quantum magnetometers](/learn/magnetometers/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** With $\gamma = g\mu_B/h$ and the z axis along the flaw, the [ground-state spin](https://arxiv.org/pdf/1903.08176v2#page=4) obeys
+
+$$
+H/h = D S_z^2 + \gamma\,\vec B\cdot\vec S,
+$$
+
+with $D \approx 2.87$ GHz. The g-factor is [about 2.003](https://arxiv.org/pdf/1903.08176v2#page=4), which with the [Bohr magneton](https://physics.nist.gov/cuu/pdf/all.pdf#page=1) makes γ about 28 GHz per tesla.
+
+**Along the axis.** H is diagonal, with levels 0 and $D \pm \gamma B$. So the dips are at $D \pm \gamma B$ and their gap is $2\gamma B$, whatever D is.
+
+**Across the axis.** Take $B$ along x and write w = γB. The state $(|{+1}\rangle - |{-1}\rangle)/\sqrt2$ does not couple and stays at D. The other two, $|0\rangle$ and $(|{+1}\rangle + |{-1}\rangle)/\sqrt2$, form a 2 × 2 matrix with diagonal 0 and D and coupling w. Its levels are $(D \mp \sqrt{D^2+4w^2})/2$. So the gap is $(\sqrt{D^2+4w^2}-D)/2$, about $w^2/D$: at 1 mT only 0.27 MHz. In between, the lab solves the three-level matrix.
+
+**Why read the gap.** D [shifts with temperature](https://arxiv.org/pdf/1903.08176v2#page=18), by −74 kHz per kelvin. Reading one dip alone, a change of 1 K would look like about 2.6 µT. In the along-axis case the gap does not contain D.
+
+**Real centers** also feel strain, electric fields and [nearby nuclear spins](https://arxiv.org/pdf/1903.08176v2#page=4), which this page leaves out. Qubits made from spins in silicon are a [different subject](/learn/spin-qubits/).
+
+</Depth>
+
+<Lab title="Find the two dips" intro="Choose a field and its angle to the NV axis. The page works out the two microwave frequencies from the three-level model." model="Exact simulation" notShown="Strain, temperature, nuclear spins, line widths, noise, the light and the readout, and several centers pointing different ways. No real sensor is modeled.">
+<Guess {...guess} />
+<CalcLab id="nv-centers" lab={mathLab} />
+</Lab>

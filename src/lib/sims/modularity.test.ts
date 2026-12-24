@@ -35,7 +35,8 @@ test('Given the lab, then the start values show six rows and bad values are refu
   assert.deepEqual(rows.map((r) => r.value), ['2,720', '1,105', '2.461', 'less than 0.01%', '0.01054%', '2.50e+7']);
   for (const bad of [{ chips: '3' }, { good: '98' }, { qubits: '10.5' }, { error: '60' }, { uses: '0' }, { round: '0' }, { pairs: '10001' }])
     assert.throws(() => mathLab.run({ ...defaults(mathLab), ...bad }), InputError);
-  for (const good of [{ qubits: '9999', good: '99', chips: '1', uses: '1000000000', error: '50' }, { good: '100', error: '0' }])
+  const edges: Record<string, string>[] = [{ qubits: '9999', good: '99', chips: '1', uses: '1000000000', error: '50' }, { good: '100', error: '0' }];
+  for (const good of edges)
     assert.ok(runMathLab(mathLab, { ...defaults(mathLab), ...good }).every((r) => !/NaN|Infinity|undefined/.test(r.value)));
 });
 

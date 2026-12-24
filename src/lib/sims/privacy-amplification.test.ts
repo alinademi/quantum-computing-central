@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { N, columns, distance, knownSets, compare, mathLab, guess } from './privacy-amplification.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
@@ -71,4 +72,10 @@ test('Given the three-bit rule, then one known bit tells nothing, but the parity
 // The page's length example.
 test('Given 700 bits of doubt, 200 bits sent and distance 1e-10, then 435 bits of key', () => {
   assert.equal(Math.floor(700 - 200 - 2 * Math.log2(1e10) + 2), 435);
+});
+
+test('Given a quantum spy, then the page gives the same bound, not a shorter key', () => {
+  const page = readFileSync(new URL('../../content/stops/privacy-amplification.mdx', import.meta.url), 'utf8');
+  assert.ok(page.includes('the same key length follows'));
+  assert.doesNotMatch(page, /two bits less/);
 });

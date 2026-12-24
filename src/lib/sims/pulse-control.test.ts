@@ -133,3 +133,8 @@ test('Given 1 ns samples, then at 10 ns the recipe leaks more than the plain pul
   const plain = run(10, 1, 'none'), recipe = run(10, 1, 'recipe');
   assert.ok(recipe.leak > plain.leak && recipe.error < plain.error);
 });
+
+test('Given a chance just under 1, then the lab does not show it as 100%', () => {
+  const rows = runMathLab(mathLab, { length: '20', second: 'recipe', step: '0.25' });
+  assert.equal(rows.find((r) => r.label.startsWith('Chance of level 1'))!.value, '99.999997%');
+});

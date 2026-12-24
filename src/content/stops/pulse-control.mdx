@@ -67,7 +67,7 @@ The lab's main signal is a Gaussian of width half the pulse length, lowered to z
 
 </Depth>
 
-<Lab title="Write the pulse" intro="Choose how long a half-turn pulse lasts, which second signal it has and how long each sample lasts. The lab plays the list on a three-level model with the paper's example values." model="Exact simulation" notShown="Noise, decay, distortion of the signal, calibration, readout, two-qubit gates, levels above the third and any real device. The gate error is an average over six starting states (eq. 6 of the paper). In the scale 0.5 and scale 1 settings the drive frequency is not shifted, so they test the second signal alone; only the recipe shifts it.">
+<Lab title="Write the pulse" intro="Choose how long a half-turn pulse lasts, which second signal it has and how long each sample lasts. The lab plays the list on a three-level model with the example values of Motzoi and others." model="Exact simulation" notShown="Noise, decay, distortion of the signal, calibration, readout, two-qubit gates, levels above the third and any real device. The gate error is an average over six starting states, the two ends of each axis of the Bloch sphere (eq. 6 of Motzoi and others). In the scale 0.5 and scale 1 settings the drive frequency is not shifted, so they test the second signal alone; only the full recipe shifts it. That is why scale 1 can leak very little and still have a large error.">
   <Guess {...guess} />
   <CalcLab id="pulse-control" lab={mathLab} />
 </Lab>

@@ -13,7 +13,7 @@ export const SECOND = {
   none: { label: 'None: the smooth main signal alone', scale: 0, recipe: false },
   half: { label: 'Scale 0.5, drive frequency not shifted', scale: 0.5, recipe: false },
   one: { label: 'Scale 1, drive frequency not shifted', scale: 1, recipe: false },
-  recipe: { label: 'Paper’s recipe: scale 1, shifted frequency, trimmed main signal', scale: 1, recipe: true },
+  recipe: { label: 'Full recipe: scale 1, shifted frequency, trimmed main signal', scale: 1, recipe: true },
 };
 export type Kind = keyof typeof SECOND;
 export type Sample = { x: number; y: number; shift: number };
@@ -72,7 +72,7 @@ export function run(tg: number, dt: number, kind: Kind) {
 }
 
 const MHZ = 1000 / (2 * Math.PI);
-const percent = (p: number) => Number((p * 100).toPrecision(p > 0.99 ? 6 : 2)) + '%';
+const percent = (p: number) => Number((p * 100).toPrecision(p > 0.99 ? 8 : 2)) + '%';
 export const mathLab: MathLab = {
   controls: [
     { key: 'length', label: 'Pulse length', initial: '6', options: ['6', '10', '20'].map((v) => ({ value: v, label: v + ' ns' })) },

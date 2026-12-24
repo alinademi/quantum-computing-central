@@ -13,7 +13,7 @@ For issue #620. All pages were opened on 2026-12-23. Prices and limits change.
 |---|---|---|
 | Search Console | Google searches, clicks, pages, countries. AI Overviews and AI Mode clicks by page. | Rare searches. The words typed before a Google AI answer. |
 | Bing Webmaster Tools | Bing searches. Pages cited in Copilot and Bing AI answers. | Citations are not clicks. |
-| Cloudflare Web Analytics | Page views, referrers, countries, speed. | People who block it. Maybe all EU visitors (choice 1). |
+| Cloudflare Web Analytics | Page views, referrers, countries, speed. | People who block it. All visitors from the EEA, the UK and Switzerland (choice 1). |
 | Cloudflare traffic data | All requests, also from blockers and bots. AI crawler visits. | Free plan does not cleanly split people from bots. |
 | GoatCounter (later) | Lab use, failed searches, reading depth. | Most ad blockers block it. |
 
@@ -21,14 +21,21 @@ For issue #620. All pages were opened on 2026-12-23. Prices and limits change.
 
 ## Your choices
 
-### 1. Check if EU visitors are counted (do now)
+### 1. Visitors from the EEA, UK and Switzerland: keep the setting or change it (do now)
 
-Cloudflare says the Web Analytics that it [turns on by default for free sites leaves out EU visitors][cf-rum]. I do not know which setting our site has.
+Our site is on [**Enable, excluding visitor data in the EU (EEA, GB, CH)**][cf-start]. It was read in the dashboard on 2026-12-23. Nothing was changed. The setting text reads: "The JS Snippet will not be injected for visitors from the European Economic Area, United Kingdom, or Switzerland." Cloudflare says [it turns this on by default for free sites][cf-rum].
+
+- **Keep it:** Web Analytics does not load for these visitors and does not count them. Search Console, Bing and Cloudflare traffic data still include them.
+- **Change to Enable:** they are counted too, and the script loads for them: see [Consent](#consent-what-others-say).
+
+My pick: **keep it**, because the consent question for these countries has no answer yet.
+
+To change it:
 
 1. Open the Cloudflare dashboard, then **Web Analytics**.
 2. On the site card, select **Manage site**.
-3. Read which option is selected. The [options include][cf-start] **Enable**, **Enable, excluding visitor data in the EU** and **Enable with JS Snippet installation**.
-4. Decide. Leaving EU visitors out means less data. Counting them means the script runs for them too: see [Consent](#consent-what-others-say).
+3. Select **Enable**.
+4. Select **Update**.
 
 ### 2. Save a copy once a month (do now)
 
@@ -83,7 +90,7 @@ Second choice: our own small Cloudflare Worker that writes to [Workers Analytics
 | Searches on our site with no result | Nothing (search runs in the browser) | Needs an event. |
 | Where readers stop in a lesson | Nothing | Needs an event. |
 | Returning readers | Nothing: [Web Analytics keeps nothing on the device][cf-cwv] | Stays unknown. GoatCounter [links visits for 8 hours only][gc-ses]. |
-| Countries | Web Analytics, traffic data, Search Console | EU may be missing in Web Analytics. |
+| Countries | Web Analytics, traffic data, Search Console | Web Analytics leaves out the EEA, the UK and Switzerland. |
 | Broken links people hit | Search Console [shows 404s Google found][gsc-404]. Our live 404 page loads the Cloudflare script, so bad addresses should show in Web Analytics paths (not checked in the dashboard). | Not marked as 404 there. The GraphQL API [can filter by status and path][cf-gql] (needs a token). |
 | Real user speed | Web Analytics [Core Web Vitals][cf-cwv] | Misses blockers. One of the three scores works only in Chromium browsers. |
 
@@ -154,12 +161,11 @@ This is not legal advice, and I draw no conclusion.
 - France: the CNIL says [audience measurement can be exempt under conditions][cnil] (page in French). It says some tools whose makers reuse the data for themselves are outside this exemption.
 - UK: since 2026-02-05 there is an [exception for statistics used to improve the site][uk]. The data must not be shared for other purposes, and visitors need clear information and a free, simple way to object.
 
-These may also matter for the Cloudflare script that is already on the site.
+The Cloudflare script that is already on the site is not loaded for visitors from the European Economic Area, the UK or Switzerland today. These rules may matter for it if you change that (choice 1).
 
 ## Not checked
 
-- Anything inside a dashboard. No account was opened or used. Menu names come from vendor pages.
-- Which Web Analytics EU setting our site has. A request from Canada got the script, which says nothing about the EU.
+- Anything else inside a dashboard. Only the Web Analytics setting in choice 1 was read. Menu names come from vendor pages.
 - The UK regulator's guidance (its site refused the request).
 - How far back one GraphQL request can read on our plan.
 - Real script sizes for a real GA4 property or Clarity project. PostHog may load more files after the first one.

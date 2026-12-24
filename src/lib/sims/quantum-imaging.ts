@@ -43,7 +43,7 @@ export const mathLab: MathLab = {
 const faint = ratio(0.4, 0.01, 'plain', 'same');
 
 export const guess = makeGuess({
-  question: 'Each detector counts 40% of the photons. You subtract the whole reference count. For a faint object, compared with one laser beam and the same detector, is the reading what?',
+  question: 'Each detector counts 40% of the photons. You subtract the whole reference count. For a faint object, how clear is the reading compared with one laser beam on the same detector?',
   choices: ['Clearer', 'About the same', 'Less clear'],
   answer: faint > 1.005 ? 0 : faint < 0.995 ? 2 : 1,
   why: 'Set the detectors to 40% and the object to 1%: the ratio is 0.91. Too many photons lose their partner, so subtracting adds more noise than it removes.',

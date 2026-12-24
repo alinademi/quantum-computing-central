@@ -86,3 +86,49 @@ Local working copies are kept outside Git; none of these licenses allows redistr
 - `python3 scripts/check-ref.py docs/references.md`: 911 sources, 1693 lesson links, 0 problems.
 - `docs/audits/batch-13-browser.mjs` (Chromium 1243 headless, axe-core 4.14.1), all 10 batch 13 stops at 320/390/768/1280 px in light and dark: 0 problems, 0 axe violations, no console errors, no overflow; correct and wrong Guess verdicts and every control exercised. axe leaves `color-contrast` for manual review on qma, which is #432.
 - `python3 scripts/check-ref.py docs/references.md --links`: 911 sources, 1693 lesson links, 101 problems, none on a qma reference (an observer rerun got 109: the same items plus 8 transient read timeouts, also not qma; the count varies with timeouts). 97 are links this environment's network blocks (60 hosts), and 4 are page mismatches on other stops (fredkin, bernstein-vazirani, superdense, grover-symmetric). All are tracked in [#523](https://github.com/alinademi/quantum-algos/issues/523).
+
+## Full read for #631 (Claude Sonnet writer), waiting for review
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `53f720ab`. Curriculum Scope: quantum NP: problems where a quantum proof can be checked by a quantum computer. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Polynomial-size quantum witness, polynomial-time quantum verifier, completeness and soundness gap | 2, 3 | PROVEN | Definition |
+| Myth: checking is not finding; BQP = QMA would imply NP in BQP, open | 5, 6 | PROVEN | NP is in QMA |
+| Kid: untrusted giver, quantum check, two in three against one in three, key may be destroyed | 16 | PROVEN | Plain form of the definition |
+| Thresholds 2/3 and 1/3; Bell test; 1 and 1/2; toy is not hardness | 22 | PROVEN | Own computation |
+| Origin of the names; formal definition; largest eigenvalue; amplification with the same witness; containments | 28 | SOURCE-VERIFIED, PROVEN | Kempe-Kitaev-Regev §1; Marriott-Watrous Theorem 3.3; earlier P1-P3 |
+| Lab rows, notShown, Guess Yes | 31-38 | PROVEN | All 8 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The kid level never said that a quantum computer does the check, that it is quick, or that the key giver need not be trusted.
+- P3, not fixed: the `answer` does not say QMA is a class of problems; the student level says a class "runs" an algorithm.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | SHA-256 | Read at |
+|---|---|---|---|
+| kempe-2006-local | https://arxiv.org/pdf/quant-ph/0406180v2 | `6a38cefb1a1beb397fa7e90d62818aab6de9c21adfa6505426e9eec9fbf2e0fd` | §1 |
+| marriott-2005-amplify | https://arxiv.org/pdf/cs/0506068v1 | `8c41b42e397c33de3d011528eaf21baa4766e7960710fb856bc3fc8eef1f2e2c` | Theorems 3.2-3.3 |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=127 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | §14.1 |
+| watrous-2006-qcnotes | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=6 | `e893949a1d8e1d784fde47b7e90296624a8704eebfa4ffc8a98bf4cfcd5df45d` | PDF page 6, definition |
+| complexity-zoo | https://complexityzoo.net/Complexity_Zoo:Q#qma | `806d11c9c743513d7b08a0850f7ac15652f2262aa0ac1106bee2309dbcf03a1d` | anchor qma present |
+
+### Own computation
+
+The acceptance operator built from the gates (CNOT, then H, then projection on 00), its largest eigenvalue by power iteration, and all 8 lab settings: within 4e-16.
+
+### Newer work
+
+Recent work separates QMA from QCMA relative to classical oracles. The lesson says nothing about QCMA.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay.

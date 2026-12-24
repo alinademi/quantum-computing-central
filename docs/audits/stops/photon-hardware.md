@@ -1,6 +1,6 @@
 # photon-hardware: lesson build (#196)
 
-[Issue #196](https://github.com/alinademi/quantum-algos/issues/196). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 21a267546b84b44373a2744b29312d415c0e80d3. Line numbers refer to `src/content/stops/photon-hardware.mdx` at that commit. Sim `src/lib/sims/photon-hardware.ts`, tests `photon-hardware.test.ts`.
+[Issue #196](https://github.com/alinademi/quantum-algos/issues/196). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d1d76ab77563233a6314f7f051b8c810cc16bac0. Line numbers refer to `src/content/stops/photon-hardware.mdx` at that commit. Sim `src/lib/sims/photon-hardware.ts`, tests `photon-hardware.test.ts`.
 
 **Scope:** making single or squeezed photons on demand, catching them with superconducting detectors, and fighting loss. **Needs:** photonic, flying-qubits (built).
 
@@ -23,9 +23,9 @@
 | ph-13 | Marsili: about 93% around 1550 nm; dark counts about 1000 per second from room radiation, about 0.01 per second shielded; 120 mK (60) | Measurement | SOURCE-VERIFIED | Marsili pp. 1, 3, 4 | one detector system |
 | ph-14 | PsiQuantum on chip: median 93.4%, mean 88.9 +- 3.1%, screened separate detectors, about 2 K (61) | Measurement | SOURCE-VERIFIED | PsiQuantum p. 2 | not one machine; said |
 | ph-15 | Loss: 1.58 +- 0.50 dB/m single-mode SiN; 0.120 +- 0.017 dB chip to fiber; 70%, 3%, 97% pass (65, 66) | Measurement and calculation | SOURCE-VERIFIED; PROVEN | PsiQuantum p. 6; proof 2 | best separate parts; said |
-| ph-16 | V_out = eta V_in + 1 - eta; no input can exceed -10 log10(1 - eta) dB (68-72) | Theorem | PROVEN | proof 1 | vacuum at the other input |
+| ph-16 | V_out = eta V_in + 1 - eta; no input can exceed -10 log10(1 - eta) dB (68-78) | Theorem | PROVEN | proof 1 | vacuum at the other input |
 | ph-17 | Kid picture and its break (16-28) | Picture | PROVEN | plain form of ph-02, ph-05, ph-06, ph-16; the wave behaviour of a photon is the interference used in the hom lesson | none |
-| ph-18 | Lab rows, Guess, badge, not-shown list (76-79) | Model output | PROVEN | photon-hardware.test.ts | one quadrature, one mode |
+| ph-18 | Lab rows, Guess, badge, not-shown list (82-85) | Model output | PROVEN | photon-hardware.test.ts | one quadrature, one mode |
 
 ## Proofs
 

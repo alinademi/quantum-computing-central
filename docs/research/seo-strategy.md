@@ -1,34 +1,24 @@
 # Search and AI answer plan
 
-Issue: #559. **Draft, waits for the owner.** Web pages were read 2026-12-23. No dashboard was opened.
+Issue: #559. **Approved by the owner 2026-12-23.** Web pages were read 2026-12-23. The setup was done the same day in the owner's accounts.
 
-## What the owner does
+## What was chosen and done
 
-| # | Choice | Recommended | Why |
+| Item | Chosen and done | Why | Date |
 |---|---|---|---|
-| 1 | Approve this plan | Approve | It builds on normal SEO, which [Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [Bing](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) say also serves their AI answers. |
-| 2 | Cloudflare AI crawlers | **Allow (do not block)** for Search, Agent and Training | We want to be found, and our text is already open (CC BY 4.0). |
-| 3 | Google Search Console | Yes, **Domain** property | It shows our Google searches. One record covers all addresses of the domain. |
-| 4 | Bing Webmaster Tools | Yes, import from Google | It shows which pages Copilot cites. No second ownership record. |
-| 5 | Extra markup on word pages (DefinedTerm) | No | We found no Google search feature that uses it ([below](#word-page-markup-definedterm)). |
+| Plan | Approved | It builds on normal SEO, which [Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [Bing](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) say also serves their AI answers. | 2026-12-23 |
+| Cloudflare: Search, Agent, Training | **Allow (do not block)**. All three were already set so; nothing was changed. Bot Preference Sync, AI Labyrinth and Bot fight mode are off. | We want to be found, and our text is already open (CC BY 4.0). | 2026-12-23 |
+| Google Search Console | **Domain** property, verified with a TXT record on the root domain. Sitemap submitted; its row said "Couldn't fetch" right after. **Search generative AI** is on Include. | It shows our Google searches. One record covers all addresses of the domain. | 2026-12-23 |
+| Bing Webmaster Tools | Imported from Google Search Console, this site only. The sitemap did not come with the import, so it was submitted by hand; status "Processing". | It shows which pages Copilot cites. No second ownership record. | 2026-12-23 |
+| Extra markup on word pages (DefinedTerm) | No | We found no Google search feature that uses it ([below](#word-page-markup-definedterm)). | 2026-12-23 |
 
-Clicks:
+## To keep and check
 
-- **2.** [Cloudflare](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/): dashboard, the domain, **Security > Settings**, filter **Bot traffic**, **AI Crawler and Agent access policies**. Set all three, **Save**. Do not pick **Block** for Training ([why](#crawlers)).
-- **3.** Google: in Search Console, property menu, [**+ Add property**](https://support.google.com/webmasters/answer/34592), website, **Domain**: `quantumcomputingcentral.com`. Copy the TXT record. In Cloudflare [DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/): **Add record**, type TXT, name `@`, paste, **Save** (if Google offers to add it for you, that also works). Back in Search Console, [**Verify**](https://support.google.com/webmasters/answer/9008080); it can take two or three days. Keep the record. Then [Sitemaps](https://support.google.com/webmasters/answer/7451001), **Add a new sitemap**: `https://quantumcomputingcentral.com/sitemap.xml`, **Submit**. Leave [**Settings > Search generative AI**](https://support.google.com/webmasters/answer/16908024) on Include.
-- **4.** Bing, after step 3: in Bing Webmaster Tools, [**Import** from Google Search Console](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b). This lets Bing read your Search Console account (you can disconnect it later). Pick the site, **Import**. It is then verified. If our sitemap is not listed: [**Submit sitemaps**](https://www.bing.com/webmasters/help/sitemaps-3b5cf6ed) with the same link.
-
-**Before or after the next deploy?** Steps 1 to 4 do not wait for it. Google [reads the sitemap again by itself](https://support.google.com/webmasters/answer/7451001). Only this waits: looking for the word pages, `/tools/` and `/evidence/` in either console. They are not live yet.
-
-Paste on #559 (change or delete what is not true):
-
-```
-1. Plan: approved.
-2. Cloudflare: Allow (do not block) for Search, Agent and Training, saved. Why: we want to be found and cited.
-3. Google: Domain property verified, sitemap submitted.
-4. Bing: imported from Google, sitemap listed.
-5. DefinedTerm: no.
-```
+- **Keep the TXT record** in Cloudflare DNS. Without it Google [drops the verification](https://support.google.com/webmasters/answer/9008080).
+- **Sitemap:** `https://quantumcomputingcentral.com/sitemap.xml`. On 2026-12-23 the live file answered 200, was valid XML and had 348 links. Nobody has seen Google or Bing read it yet. Look in a day or two, in the Sitemaps report of each console.
+- **After the next deploy:** look for the word pages, `/tools/` and `/evidence/` in both consoles. They are not live yet. Google [reads the sitemap again by itself](https://support.google.com/webmasters/answer/7451001).
+- **To change the Cloudflare choice:** the domain, **Security > Settings**, filter **Bot traffic**, [**AI Crawler and Agent access policies**](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/).
+- **Where to look for results:** [What we track](#what-we-track-with-no-new-analytics).
 
 ## Who we write for
 
@@ -58,27 +48,27 @@ What helps: a short answer near the top, clear facts, all levels in the HTML.
 
 ## Crawlers
 
-This is the detail behind choice 2. For Training, **Block** also hits crawlers used for both search and training, Cloudflare says. To refuse training, pick **Disallow**: it asks through `robots.txt`, and with **Bot Preference Sync** on it [also adds `robots.txt` rules](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) and blocks training-only crawlers. New domains start on Allow, Cloudflare says. We have not seen ours, and we did not check which options our plan has.
+All three Cloudflare policies are on Allow, and our `robots.txt` allows all. For Training, **Block** also hits crawlers used for both search and training, Cloudflare says. To refuse training, pick **Disallow**: it asks through `robots.txt`, and with **Bot Preference Sync** on it [also adds `robots.txt` rules](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) and blocks training-only crawlers. New domains start on Allow, Cloudflare says.
 
-| Crawler or robots.txt name | Run by | What it does | Suggestion |
-|---|---|---|---|
-| [Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) | Google | Google Search | Allow |
-| [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) | Google | A name only: limits training and grounding of some Google AI; no effect on Search ranking | Allow |
-| [bingbot](https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0) | Microsoft | Bing's standard crawler | Allow |
-| [OAI-SearchBot](https://developers.openai.com/api/docs/bots) | OpenAI | ChatGPT search | Allow |
-| [GPTBot](https://developers.openai.com/api/docs/bots) | OpenAI | AI training | Allow; your call |
-| [ChatGPT-User](https://developers.openai.com/api/docs/bots) | OpenAI | Fetches when a user asks; `robots.txt` rules may not apply | Allow |
-| [ClaudeBot](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Anthropic | AI training | Allow; your call |
-| [Claude-SearchBot, Claude-User](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Anthropic | Search; fetch for a user | Allow |
-| [PerplexityBot](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | Perplexity | Search, not training | Allow |
-| [Perplexity-User](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | Perplexity | Fetches when a user asks; generally ignores `robots.txt` | Allow |
-| [Applebot](https://support.apple.com/en-us/119829) | Apple | Siri, Spotlight, Safari search; data may also train | Allow |
-| [Applebot-Extended](https://support.apple.com/en-us/119829) | Apple | A name only: opts out of training | Allow; your call |
-| [CCBot](https://commoncrawl.org/ccbot) | Common Crawl, non-profit | Open web archive anyone can use | Allow; your call |
+| Crawler or robots.txt name | Run by | What it does |
+|---|---|---|
+| [Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) | Google | Google Search |
+| [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) | Google | A name only: limits training and grounding of some Google AI; no effect on Search ranking |
+| [bingbot](https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0) | Microsoft | Bing's standard crawler |
+| [OAI-SearchBot](https://developers.openai.com/api/docs/bots) | OpenAI | ChatGPT search |
+| [GPTBot](https://developers.openai.com/api/docs/bots) | OpenAI | AI training |
+| [ChatGPT-User](https://developers.openai.com/api/docs/bots) | OpenAI | Fetches when a user asks; `robots.txt` rules may not apply |
+| [ClaudeBot](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Anthropic | AI training |
+| [Claude-SearchBot, Claude-User](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Anthropic | Search; fetch for a user |
+| [PerplexityBot](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | Perplexity | Search, not training |
+| [Perplexity-User](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | Perplexity | Fetches when a user asks; generally ignores `robots.txt` |
+| [Applebot](https://support.apple.com/en-us/119829) | Apple | Siri, Spotlight, Safari search; data may also train |
+| [Applebot-Extended](https://support.apple.com/en-us/119829) | Apple | A name only: opts out of training |
+| [CCBot](https://commoncrawl.org/ccbot) | Common Crawl, non-profit | Open web archive anyone can use |
 
 ## What the site does now
 
-### In the code (`main` at `1c30445f`)
+### In the code (`main` at `b5aa4145`)
 
 - Every page has a canonical link and `og:url`.
 - `/sitemap.xml` lists fixed pages, lessons, word pages and posts, with no last-change date.
@@ -106,7 +96,7 @@ The `deploy` branch is at `6d31dffd` (2026-12-15), and its Cloudflare build pass
 - Cloudflare Web Analytics, already on (#576): [visits, page views](https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/), [referring sites](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/).
 - Cloudflare [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/features/manage-ai-crawlers/): which AI crawlers ask for pages. On the free plan it goes by the name they send.
 
-Proposal: look monthly; set targets after three months.
+Plan: look monthly; set targets after three months. Research on more free analytics tools is #620.
 
 ## Word page markup (DefinedTerm)
 
@@ -116,17 +106,7 @@ This is schema.org markup that says "this page defines this term". #558 listed i
 - Google says [its own pages, not schema.org, decide](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) what Search does, and its AI features [need no special markup](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 - Bing says structured data [may support clearer grounding but guarantees nothing](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a).
 
-Recommendation: **no**. It is small to build, but it is one more thing to keep true, for no known gain. Look again if Google adds a feature for it.
-
-## Record of choices
-
-| Item | Chosen | Why | Date |
-|---|---|---|---|
-| Plan | | | |
-| Cloudflare: Search, Agent, Training | | | |
-| Google Search Console and sitemap | | | |
-| Bing Webmaster Tools and sitemap | | | |
-| DefinedTerm on word pages | | | |
+Chosen: **no**. It is small to build, but it is one more thing to keep true, for no known gain. Look again if Google adds a feature for it.
 
 ## Missing
 

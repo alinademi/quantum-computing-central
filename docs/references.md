@@ -46,6 +46,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
 | boto-2018-wearable | Boto et al. | 2018 | Moving magnetoencephalography towards real-world applications with a wearable system | Nature | Paper | Research | 10.1038/nature26147 | - | https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf | University of Birmingham repository, peer reviewed version; read 24 December 2026 |
 | boeing-2025-flight | Boeing | 2025 | Beyond GPS | Boeing Innovation Quarterly | Vendor release | Intro | - | - | https://www.boeing.com/innovation/innovation-quarterly/2025/03/beyond-gps-quantum-navigation-flight-test | Company claim, 11 March 2025; read 24 December 2026 |
+| braunstein-2012-side-channel | Braunstein and Pirandola | 2012 | Side-Channel-Free Quantum Key Distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.108.130502 | arXiv:1109.2330 | - | v3 p. 1; v1 September 2011 |
 | brida-2010-subshot | Brida et al. | 2010 | Experimental realization of sub-shot-noise quantum imaging | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.29 | arXiv:1004.1274 | https://arxiv.org/abs/1004.1274v1 | - |
 | brock-2024-qudits | Brock et al. | 2024 | Quantum Error Correction of Qudits Beyond Break-even | arXiv | Preprint | Research | - | arXiv:2409.15065 | https://arxiv.org/abs/2409.15065v2 | v2; read 24 December 2026 |
 | bros-2026-falcon-keygen | Bros et al. | 2026 | Black-box validation of Falcon key generation under numerical instability | NIST publication record | Report | Research | - | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961306 | Read 24 December 2026 |
@@ -284,6 +285,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rodriguez-2026-spinwave | Rodríguez-Moldes et al. | 2026 | Long-lived telecom-heralded single-photon storage in an absorptive spin-rephased quantum memory | arXiv | Preprint | Research | - | arXiv:2609.02579 | https://arxiv.org/abs/2609.02579v1 | v1 read |
 | roussy-2023-eedm | Roussy et al. | 2023 | An improved bound on the electron's electric dipole moment | Science | Paper | Research | 10.1126/science.adg4084 | arXiv:2212.11841 | - | arXiv title: "A new bound on the electron's electric dipole moment"; v3 pp. 1, 5 |
 | rower-2024-fluxonium | Rower et al. | 2024 | Suppressing Counter-Rotating Errors for Fast Single-Qubit Gates with Fluxonium | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.040342 | arXiv:2406.08295 | - | - |
+| rubenok-2013-mdi | Rubenok et al. | 2013 | Real-World Two-Photon Interference and Proof-of-Principle Quantum Key Distribution Immune to Detector Attacks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.130501 | arXiv:1304.2463 | - | v1 pp. 1, 3-4 |
 | samantaray-2017-microscope | Samantaray et al. | 2017 | Realisation of the first sub shot noise wide field microscope | Light: Science & Applications | Paper | Research | 10.1038/lsa.2017.5 | arXiv:1612.06169 | https://arxiv.org/abs/1612.06169v1 | journal text not read |
 | sanders-2020-heuristics | Sanders et al. | 2020 | Compilation of Fault-Tolerant Quantum Heuristics for Combinatorial Optimization | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.1.020312 | arXiv:2007.07391 | https://arxiv.org/abs/2007.07391 | - |
 | schack-1999-nmr | Schack and Caves | 1999 | Classical model for bulk-ensemble NMR quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.4354 | arXiv:quant-ph/9903101 | - | - |
@@ -429,6 +431,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | wurtz-2023-aquila | Wurtz et al. | 2023 | Aquila: QuEra's 256-qubit neutral-atom quantum computer | arXiv | Preprint | Research | - | arXiv:2306.11727 | https://arxiv.org/abs/2306.11727v1 | read 24 December 2026 |
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
 | yan-2025-dressed | Yan et al. | 2025 | Multi-dressed-state engineered Rydberg electrometry | arXiv | Preprint | Research | - | arXiv:2506.10541 | https://arxiv.org/abs/2506.10541v6 | v6, 3 June 2026 |
+| yin-2016-mdi | Yin et al. | 2016 | Measurement-Device-Independent Quantum Key Distribution Over a 404 km Optical Fiber | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.190501 | arXiv:1606.06821 | - | v1 pp. 2, 6 |
 | yoshioka-2024-crossover | Yoshioka et al. | 2024 | Hunting for quantum-classical crossover in condensed matter problems | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00839-4 | arXiv:2210.14109 | https://arxiv.org/abs/2210.14109 | - |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
@@ -2592,9 +2595,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | decoy-states | lo-2005-decoy | The decoy idea and why it works | https://arxiv.org/pdf/quant-ph/0411004v4#page=2 |
 | decoy-states | ma-2005-practical | Section 3.4, vacuum plus weak decoy | https://arxiv.org/pdf/quant-ph/0503005v5#page=12 |
 | decoy-states | xu-2020-realistic | Section V.A, Decoy-state method | https://arxiv.org/pdf/1903.09051v3#page=31 |
-| mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/abs/1903.09051v3 |
-| mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/abs/1906.01645v1 |
-| mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/abs/1109.1473v2 |
+| mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/pdf/1903.09051v3#page=36 |
+| mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/pdf/1906.01645v1#page=22 |
+| mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/pdf/1109.1473v2#page=1 |
 | twin-field | pirandola-2020-advances | Section IV.H, Twin-field QKD | https://arxiv.org/abs/1906.01645v1 |
 | twin-field | lucamarini-2018-twinfield | Full paper: twin-field QKD | https://arxiv.org/abs/1811.06826v1 |
 | twin-field | liu-2023-twinfield | Full paper: twin-field QKD over 1002 km | https://arxiv.org/abs/2303.15795v1 |

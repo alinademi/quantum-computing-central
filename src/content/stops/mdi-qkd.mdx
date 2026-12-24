@@ -1,0 +1,64 @@
+---
+description: "Two users send photons to a station they do not trust. It only says how the two compare, so fooling its detectors no longer gives away the key."
+answer: "Alice and Bob each send a photon to a station in the middle. The station measures the pair and says only how the two relate. All detectors sit there, so none of them has to be trusted."
+myth:
+  claim: "With this protocol no device needs to be trusted."
+  truth: "Only the station in the middle needs no trust. Alice's and Bob's own sources must still be trusted to send the states they say, and their rooms must not leak."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/mdi-qkd.ts';
+
+<Depth level="kid">
+
+Alice and Bob want a shared secret. Each sends a tiny flash of light to a helper **in the middle**.
+
+The helper does not learn what either of them sent. It looks at the two flashes together and says only how they compare: **same** or **opposite**. Or it says nothing.
+
+Alice hears "opposite". She knows what she sent, so now she knows what Bob sent. Someone who only hears "opposite" knows neither.
+
+So the helper can be a stranger, even a spy. If it tries to peek at the flashes one by one, some of its "same" and "opposite" come out wrong. Alice and Bob give up some bits to check.
+
+Where the picture breaks: the two flashes must meet at just the right moment and look alike, and one mistake proves nothing. They count many.
+
+</Depth>
+
+<Depth level="student">
+
+**The problem.** In ordinary [QKD](/learn/qkd/) the receiver's detectors must behave. Attacks have [steered detectors](/learn/qkd-hacking/) with bright light.
+
+**The idea.** Move every detector to a station in the middle, and give it no trust at all.
+
+- Alice and Bob each send a photon in one of four states: 0, 1, + or −, picked at random, with [decoy strengths](/learn/decoy-states/) when lasers are used.
+- The station does a [Bell measurement](/learn/bell-measurement/). With simple optics it can name two of the four Bell states, Ψ+ and Ψ−. It says which, or says nothing.
+- Alice and Bob then tell each other the bases, not the bits, and keep the rounds with the same basis.
+- Bob flips his bit so that it matches. In 0/1 rounds he always flips. In +/− rounds he flips only after Ψ−.
+
+**Why both bases.** A station that reads both photons in 0/1 makes no errors in the 0/1 rounds and knows every one of those bits. Only the +/− rounds show it: half of them come out wrong.
+
+**Worked example.** The station reads in 0/1 in 20% of rounds. It announces rounds as often as before. Errors: 0% in 0/1, 10% in +/−. The key left per announced 0/1 round is $1 - H(0) - H(0.1) = 0.531$, where $H$ is the binary entropy.
+
+**Limit.** This removes attacks on the detectors. It does not remove attacks on the two senders.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Why the station cannot hide.** Suppose Alice makes a Bell pair, keeps one half and sends the other. Measuring her half in 0/1 or +/− later gives exactly the statistics of sending one of the four states. Her measurement acts on a qubit the station never touches, so its order does not matter: she may wait until the station has spoken. Bob may do the same. Then all the station can do is decide, by what it announces, which shared state the two kept qubits are in. Errors in both bases bound what anyone else knows about that state. This step rests on the senders preparing their states as they say, [almost perfectly in the simplest form](https://arxiv.org/pdf/1109.1473v2#page=1).
+
+**Key.** With single photons and runs of unlimited length, the key per announced 0/1 round is at least $1 - H(e_X) - H(e_Z)$. With weak laser pulses the [published rate](https://arxiv.org/pdf/1109.1473v2#page=2) is $R = Q^{1,1}[1 - H(e^{1,1}_X)] - Q\,f(E_Z)\,H(E_Z)$. $Q^{1,1}$ and $e^{1,1}_X$ belong to rounds where both pulses held one photon, bounded with [decoy states](/learn/decoy-states/). $Q$ and $E_Z$ are what is counted over all 0/1 rounds. It is used here, not proved.
+
+**Loss.** Both photons must arrive. If the two halves of the line let through $\eta_A$ and $\eta_B$, the chance is at most $\eta_A \eta_B$, the whole line's $\eta$. Putting the station in the middle does not change how the rate falls with distance. Its authors' simulation with weak pulses [tolerates more than 40 dB of loss](https://arxiv.org/pdf/1109.1473v2#page=3), which is 200 km at 0.2 dB/km, with their detector numbers.
+
+**Where the idea came from.** Two preprints of September 2011: [Lo, Curty and Qi](https://arxiv.org/pdf/1109.1473v2#page=1), and [Braunstein and Pirandola](https://arxiv.org/pdf/1109.2330v3#page=1), whose version uses quantum memories.
+
+**In the field.** Rubenok and others sent weak pulses over [81.57 km of spooled fiber and 18.6 km of deployed fiber](https://arxiv.org/pdf/1304.2463v1#page=3) in Calgary and [measured rates that would give key](https://arxiv.org/pdf/1304.2463v1#page=4). They call it a proof of principle. In 2016 Yin and others reported [2584 key bits over 404 km](https://arxiv.org/pdf/1606.06821v1#page=6) of very low-loss fiber, collected over three months, with the finite data counted.
+
+</Depth>
+
+<Lab title="Can a station peek and still look honest?" intro="Alice and Bob send single photons. Choose what the station really does and watch the two error rates." model="Exact simulation" notShown="Loss, noise, weak laser pulses, decoy states, finite runs, leaks from the senders and any real device.">
+<Guess {...guess} />
+<CalcLab id="mdi-qkd" lab={mathLab} />
+</Lab>

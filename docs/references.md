@@ -692,6 +692,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bennett-1992-b92 | Bennett | 1992 | Quantum cryptography using any two nonorthogonal states | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.68.3121 | - | - | Paid; body not read here (no free copy at the publisher or in an open repository by OpenAlex, 2026-12-24). The B92 lesson credits the protocol through gisin-2002-qkd section II.D.1 |
 | tamaki-2003-b92 | Tamaki, Koashi and Imoto | 2003 | Unconditionally secure key distribution based on two nonorthogonal states | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.90.167904 | arXiv:quant-ph/0212162 | https://arxiv.org/abs/quant-ph/0212162v2 | - |
 | tamaki-2004-b92-loss | Tamaki and Lütkenhaus | 2004 | Unconditional security of the Bennett 1992 quantum key-distribution over lossy and noisy channel | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032316 | arXiv:quant-ph/0308048 | https://arxiv.org/abs/quant-ph/0308048v2 | - |
+| lydersen-2010-blinding | Lydersen et al. | 2010 | Hacking commercial quantum cryptography systems by tailored bright illumination | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.214 | arXiv:1008.4593 | https://arxiv.org/abs/1008.4593v2 | - |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
 | sivarajah-2020-tket | Sivarajah et al. | 2020 | t\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
@@ -1982,11 +1983,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bb84 | aaronson-2018-qclec | Section 8.2, The BB84 Protocol | https://www.scottaaronson.com/qclec.pdf#page=63 |
 | bb84 | dewolf-notes | Section 18.2, Quantum key distribution (BB84) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
 | bb84 | gisin-2002-qkd | Section II.C.1, Principle (the BB84 protocol) | https://arxiv.org/abs/quant-ph/0101098v2 |
-| intercept-resend | gisin-2002-qkd | Section II.C.3, Intercept-resend strategy | https://arxiv.org/abs/quant-ph/0101098v2 |
-| intercept-resend | aaronson-2018-qclec | Section 8.2, The BB84 Protocol (Eve measures in the wrong basis) | https://www.scottaaronson.com/qclec.pdf#page=63 |
 | b92 | gisin-2002-qkd | Section II.D.1, the two-state protocol and its weakness under loss (PDF p. 8) | https://arxiv.org/pdf/quant-ph/0101098v2#page=8 |
 | b92 | pirandola-2020-advances | Section III.B.3, B92 protocol (PDF p. 11) | https://arxiv.org/pdf/1906.01645v1#page=11 |
 | b92 | tamaki-2003-b92 | The security proof and its conditions (PDF p. 1) | https://arxiv.org/pdf/quant-ph/0212162v2#page=1 |
+| intercept-resend | gisin-2002-qkd | Section II.C.3, Intercept-resend strategy (PDF p. 6) | https://arxiv.org/pdf/quant-ph/0101098v2#page=6 |
+| intercept-resend | aaronson-2018-qclec | Section 8.2, a spy who measures in the wrong basis (PDF p. 64) | https://www.scottaaronson.com/qclec.pdf#page=64 |
+| intercept-resend | lydersen-2010-blinding | An attack on real detectors that leaves no errors (PDF p. 1) | https://arxiv.org/pdf/1008.4593v2#page=1 |
 | six-state | gisin-2002-qkd | Section II.D.2, 6-state protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
 | six-state | pirandola-2020-advances | Section III.B.2, Six-state protocol | https://arxiv.org/abs/1906.01645v1 |
 | six-state | bruss-1998-sixstate | Full paper: optimal eavesdropping with six states | https://arxiv.org/abs/quant-ph/9805019v2 |

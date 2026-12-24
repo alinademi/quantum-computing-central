@@ -1,0 +1,84 @@
+---
+description: "See why a spy who measures and resends BB84 qubits causes about 25% errors, and how checking bits can show it."
+answer: "A spy who measures each BB84 qubit in the 0/1 or +/− basis, picked at random, and sends a new one makes one kept bit in four wrong on average. Alice and Bob compare some kept bits to estimate the error rate, the alarm for a spy."
+myth:
+  claim: "An error rate below 25% means nobody is listening."
+  truth: "A spy who touches only some signals makes fewer errors: one in ten gives 2.5% on average, which noise alone can also give. A low rate does not show that nobody is there."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/intercept-resend.ts';
+
+<Depth level="kid">
+
+Alice sends Bob secret bits, one quantum bit at a time. Each is written in one of two ways, straight or slanted.
+
+A spy stands in the middle. To learn a bit she must read it, and she has to pick a way of reading before she knows how it was written. Then she writes a new quantum bit for Bob, the way she read it.
+
+Half the time she picks the right way, and Bob gets what Alice sent. Half the time she picks the wrong way. Then Bob gets a coin flip, even when he reads the way Alice wrote. So about one in four of the bits they keep comes out different.
+
+Alice and Bob say a few of those bits out loud. Differences are the alarm. A spy who reads only a few quantum bits leaves only a few differences, so finding none does not prove that nobody looked. Finding some does not always mean throwing everything away either: lines and machines make mistakes too.
+
+Where the picture breaks: real writing can be read without changing it. A quantum bit often cannot.
+
+</Depth>
+
+<Depth level="student">
+
+In [BB84](/learn/bb84/), Alice sends $|0\rangle$, $|1\rangle$, $|{+}\rangle$ or $|{-}\rangle$, and she and Bob keep the positions where their [bases](/learn/bases/) matched. The share of kept bits that differ is the error rate, or QBER (quantum bit error rate).
+
+The simplest spy measures each qubit in the 0/1 or +/− basis, picked at random, and sends Bob a new qubit in the state she saw. How often is Bob then wrong in a kept bit?
+
+- Alice sends $|0\rangle$: spy in 0/1, never wrong. Spy in +/−, wrong half the time.
+- Alice sends $|1\rangle$: spy in 0/1, never. Spy in +/−, half the time.
+- Alice sends $|{+}\rangle$: spy in 0/1, half the time. Spy in +/−, never.
+- Alice sends $|{-}\rangle$: spy in 0/1, half the time. Spy in +/−, never.
+
+The eight cases are equally likely, so the average is one in four: 25%. She knows the bit for sure when her basis matched Alice's, which is half the time.
+
+Worked example: she touches only one signal in 10. Errors fall to 2.5% on average, and she knows 5% of the kept bits. Check 20 bits on a line with no noise. All 20 agree with chance $0.975^{20}$, about 60%, so you see an error about 40% of the time. Against a spy on every signal, 17 checked bits show at least one error more than 99 times in 100.
+
+Real lines have noise, so one error means little by itself. Alice and Bob estimate the rate from the checked bits and stop if it is above a limit. An estimate from a few bits can miss a spy, or raise the alarm with no spy.
+
+One limit: this is the simplest spy. Stronger spies keep a quantum system of their own, and the 25% says nothing about them.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** One qubit per signal. Alice sends each of the four states with equal chance. Bob measures in a random basis. Q is the chance that a kept bit is wrong.
+
+**The attack, counted.** Let the spy measure and resend a share f of the signals, picked at random, each in a random one of the two bases. From the table, $Q = f/4$, and once the bases are said she knows a share $f/2$ of the kept bits for sure. The [1984 BB84 paper](https://arxiv.org/pdf/2003.06557v1#page=4) gives the half and the quarter for a spy who always uses the 0/1 basis. [Gisin and others, section II.C.3](https://arxiv.org/pdf/quant-ph/0101098v2#page=6) treat a random basis.
+
+**No spy of this kind gets below 25%.** Let her measure each qubit alone, with [any measurement](/learn/povm/), and send a new qubit in any state chosen from the result. Write one result as $M = w(I + \vec m\cdot\vec\sigma)$ with $w > 0$, and the qubit she then sends by its [Bloch vector](/learn/bloch/) $\vec s$, with $|\vec m| \le 1$ and $|\vec s| \le 1$. Alice's states have Bloch vectors $\pm\hat a$, where $\hat a$ is $\hat x$ or $\hat z$. One of them gives this result with chance $\mathrm{tr}(M\rho) = w(1 \pm \hat a\cdot\vec m)$, and Bob, in Alice's basis, is then wrong with chance $(1 \mp \hat a\cdot\vec s)/2$. Adding over the four states,
+
+$$
+\frac{\text{wrong}}{\text{all}} = \frac{w\,(2 - m_x s_x - m_z s_z)}{4w} = \frac12 - \frac{m_x s_x + m_z s_z}{4} \ge \frac14 .
+$$
+
+So each result alone gives at least 25% errors, and so does any mix of results. This is the average over the two bases: a spy who always measures in 0/1 leaves no errors there and 50% in +/−.
+
+**If she may send nothing.** The bound still holds for the kept bits that arrive: each result on which she sends something meets it, and each result occurs equally often for the two bases. This assumes that Bob's chance of a click does not depend on the state.
+
+**A middle basis.** Let her measure in the basis that starts with $\cos 22.5^\circ|0\rangle + \sin 22.5^\circ|1\rangle$ and resend what she saw. Q is still 1/4. Her guess of a kept bit is right with chance $\cos^2 22.5^\circ \approx 85\%$, against 75% with a random basis, but she is never sure.
+
+**The chance to notice.** For n checked bits, each attacked alone with a random bit and basis, on a line with no noise, at least one error shows with chance $1 - (1 - f/4)^n$. Reaching 99% takes 17 bits at f = 1 and 182 at f = 0.1.
+
+**Noise and the alarm.** If the line also flips a kept bit with chance e, on its own, then $Q = q(1-e) + (1-q)\,e$ with $q = f/4$. The checked bits only estimate Q. A rule that stops above a limit can therefore stay quiet with a spy there, or fire with none.
+
+**What errors say.** Errors do not by themselves mean that the key is lost, and a low rate does not mean that nobody is there. Under the conditions of a security proof, the rate limits what a spy can know, and privacy amplification, step 5 in [BB84](/learn/bb84/), removes that part.
+
+**Not covered.**
+
+- Stronger spies. She can let a probe of her own interact with each qubit and measure it later. The [adjustable probe in BB84](/learn/bb84/), at its weak setting, makes about 1.9% errors and still learns something. She passes Alice's own qubit on, so the 25% bound is not about her.
+- How many errors are too many. Reported, not proved here: [Shor and Preskill (2000)](https://arxiv.org/pdf/quant-ph/0003004v2#page=4) proved BB84 secure against any attack on the quantum channel, for a perfect single-photon source and ideal devices, in the limit of long strings, with error correction and privacy amplification built from certain codes. A key can then be made while the bit and phase error rates are below about 11%. Checking a few bits against 11% is not that proof.
+- Real devices. In 2010, [Lydersen and others](https://arxiv.org/pdf/1008.4593v2#page=1) showed that they could control the detectors of two commercial systems of that time, Clavis2 from ID Quantique and QPN 5505 from MagiQ, with bright light. From this they proposed an intercept-resend attack that would copy the raw key and leave no trace. This says nothing about today's products.
+
+</Depth>
+
+<Lab title="Catch the spy" intro="Choose how much of the traffic the spy intercepts, how noisy the line is and how many kept bits are checked. See the error rate and the chance that the check notices." model="Ideal probabilities" notShown="Stronger attacks, photon loss, real devices, error correction, privacy amplification, authentication and sampled shots. Noise is a flip of a kept bit, on its own.">
+  <Guess {...guess} />
+  <CalcLab id="intercept-resend" lab={mathLab} />
+</Lab>

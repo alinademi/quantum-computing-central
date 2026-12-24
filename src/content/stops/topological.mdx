@@ -1,0 +1,81 @@
+---
+description: "Majorana qubits: the idea, what Microsoft claims, what its papers measured, and the objections and replies, with dates."
+answer: "A topological qubit would keep its bit in a property shared by the two far ends of a wire, so that a bump at one spot cannot read or change it. Microsoft says it has built such qubits. Whether its devices work that way is disputed."
+myth:
+  claim: "A qubit with a 20-second lifetime keeps its state for 20 seconds."
+  truth: "The 20 seconds reported in June 2026 is a mean time between flips of one kind. The preprint read gives no time for the other kind."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/topological.ts';
+
+<Depth level="kid">
+
+Two friends far apart hold the two ends of one rope. The rope as a whole is marked "odd" or "even". Standing at one end, you cannot tell which. So a bump at one end cannot easily read the mark or change it.
+
+A topological qubit tries to store a bit like that: in something shared by two places, not held in one.
+
+The picture breaks here. In real wires the two ends are not perfectly apart, a stray particle can still flip the mark, and whether the special ends exist in the devices built so far is still argued about.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** Theory predicts that a thin superconducting wire, tuned the right way, has a special state at each end, called a **Majorana zero mode**. The two together hold one bit: whether the number of electrons is even or odd, the **parity**. This is related to [non-abelian anyons](/learn/anyons/). Theory also predicts that most errors on such a qubit can be pushed down exponentially by improving the device ([Microsoft Quantum, 2025 preprint, p. 1](https://arxiv.org/pdf/2507.08795v2#page=1)). Braiding these modes would not by itself give [every gate](/learn/topological-model/).
+
+**The device.** Microsoft's design, a **tetron**, is two wires joined by a third, with four end states. The qubit can flip in two ways, read in two different measurement loops, called Z and X ([p. 1](https://arxiv.org/pdf/2507.08795v2#page=1)).
+
+**Is it settled?** No. As read on 24 December 2026, whether these devices are in the topological state is disputed. Below, **claimed** means a company said it, **measured** means a paper reports it, and **disputed** means a published objection, with the reply where there is one.
+
+**Claimed**
+
+- **Company statement, 19 February 2025.** Majorana 1 is "the world's first Quantum Processing Unit (QPU) powered by a Topological Core" ([Microsoft Azure Quantum blog](https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/)). The same day, on the company news site: the Nature paper marks "peer-reviewed confirmation that Microsoft has not only been able to create Majorana particles" ([Microsoft Source](https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/)).
+- **Company statement, 2 June 2026.** Majorana 2 has "a mean qubit lifetime of 20 seconds and instances lasting as long as one minute" ([Microsoft Source](https://news.microsoft.com/source/features/innovation/majorana-2-microsoft-discovery-agentic-ai)).
+
+**Measured**
+
+- **Parity read in one shot**, in an indium arsenide and aluminium device: a 1% chance of reading it wrong, and stays of more than 1 ms in each of the two read values. The same paper says that, by itself, this "does not unequivocally distinguish" Majorana zero modes from an ordinary kind of low-energy state that can look like them ([preprint of the 2025 Nature paper, p. 1](https://arxiv.org/pdf/2401.09549v4#page=1)).
+- **Both loops**, same materials, preprint of 2025: about 12.4 ms between flips in Z and 14.5 µs in X. The authors write that "one cannot rule out non-topological explanations", and argue that other models would need fine-tuning ([p. 7](https://arxiv.org/pdf/2507.08795v2#page=7)).
+- **A lead version**, preprint of June 2026: about 22 s between flips in the Z loop of one wire ([p. 8](https://arxiv.org/pdf/2606.03884v2#page=8)). The authors write that in a tetron such times "directly translate into qubit lifetimes" ([p. 2](https://arxiv.org/pdf/2606.03884v2#page=2)). No X time is given in the preprint read (version 2); it expects the change to help X ([p. 9](https://arxiv.org/pdf/2606.03884v2#page=9)).
+
+**Disputed**
+
+- **The test for a gap in the 2025 parity paper.** A March 2025 comment says the company's test can call the same region gapped or gapless, and that the conductance data show no clear gap ([Legg, p. 1](https://arxiv.org/pdf/2503.08944v1#page=1)). **Reply** of April 2025: the claim is incorrect, and the data show there is a gap ([Microsoft Quantum, p. 2](https://arxiv.org/pdf/2504.13240v1#page=2)).
+- **The 2023 paper on that test.** A comment says its definitions and code are not consistent and that data choices change the outcome ([Legg, p. 1](https://arxiv.org/pdf/2502.19560v2#page=1); version 2, of October 2026). **Reply** of April 2025, to the first version: the objections are unfounded; false positives may occur, with a small probability ([pp. 1-2](https://arxiv.org/pdf/2504.13240v1#page=1)).
+- **June 2026, in Nature.** A comment on detecting the gap and a reply to it were published; both records are dated 24 June 2026 (Legg, *Nature* 654, E22-E26, and the reply at E27-E28; text not read).
+- **October 2026.** A preprint by other authors says that the fast changes implied by the estimated leftover energy between end states are "not exactly consistent with a topologically protected quantum memory" ([Stanescu and Tewari, p. 11](https://arxiv.org/pdf/2610.07169v1#page=11)). No reply to it was read.
+
+**From the journal records** (texts not read): the 2023 paper (*Physical Review B* 107, 245423) has a publisher’s correction dated 29 March 2024. A different, earlier paper, "Quantized Majorana conductance" (Nature, 2018), was retracted in March 2021 (*Nature* 591, E30).
+
+</Depth>
+
+<Depth level="engineer">
+
+**What the times mean.** Each device's read value jumps between two levels. The times quoted are mean times between jumps. Both Z times come from the lengths of the stays. The X time comes from how fast the signal forgets itself, $\propto e^{-2|\Delta t|/\tau}$, with $\tau = 2/(\tau_\uparrow^{-1} + \tau_\downarrow^{-1})$ ([p. 4](https://arxiv.org/pdf/2507.08795v2#page=4)). If flips come at random and both directions have the same mean time $\tau$:
+
+$$
+P(\text{no flip in } t) = e^{-t/\tau}
+$$
+
+$$
+P(\text{same as start}) = \tfrac{1}{2}\left(1 + e^{-2t/\tau}\right)
+$$
+
+The second is larger, because a second flip undoes the first.
+
+**Worked example.** Wait 1 ms in the aluminium device. Z, with $\tau = 12.4$ ms: no flip in 92.3% of tries. X, with $\tau = 14.5$ µs: about 69 mean times have passed, so a run without a flip is practically never seen, and the value reads like a coin toss. The longer of the two times does not protect a state that needs both.
+
+**Where the flips come from.** The 2025 preprint attributes Z flips to stray quasiparticles from outside, and X flips to thermal and quantum jumps caused by a small leftover energy splitting between end states ([p. 1](https://arxiv.org/pdf/2507.08795v2#page=1)). Deep in the topological state, theory has that splitting fall exponentially with wire length, measured against a coherence length ([June 2026 preprint, p. 9](https://arxiv.org/pdf/2606.03884v2#page=9)). Read errors also count: the 2025 preprint estimates 16% for X and 0.5% for Z ([p. 1](https://arxiv.org/pdf/2507.08795v2#page=1)).
+
+**What a tune-up test can say.** The "topological gap protocol" is a statistical test used to choose where to run a device. The company's reply states a false discovery rate below 8% from simulations, and says passing it gives high confidence, while false positives may still occur ([p. 2](https://arxiv.org/pdf/2504.13240v1#page=2)). The dispute is partly about that rate and partly about what the underlying data show.
+
+**The plan.** Microsoft's roadmap goes from one tetron to braiding by measurement, then to error detection and lattice surgery on two logical qubits ([p. 1](https://arxiv.org/pdf/2502.12252v3#page=1)). It is a plan, not a result.
+
+</Depth>
+
+<Lab title="How often does it flip?" intro="Pick a device and a wait. Each time is a preprint’s mean time between flips." model="Math calculation" notShown="Errors in reading the value, any gate or braid, unequal rates in the two directions, or whether these are Majorana zero modes. A time between flips is not the same as a working qubit.">
+  <Guess {...guess} />
+  <CalcLab id="topological" lab={mathLab} />
+</Lab>

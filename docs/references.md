@@ -730,6 +730,21 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nation-2021-readout | Nation et al. | 2021 | Scalable Mitigation of Measurement Errors on Quantum Computers | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.040326 | arXiv:2108.12518 | - | - |
 | nayak-1999-rac | Nayak | 1999 | Optimal lower bounds for quantum automata and random access codes | 40th Annual Symposium on Foundations of Computer Science (Cat. No.99CB37039) | Paper | Research | 10.1109/SFFCS.1999.814608 | arXiv:quant-ph/9904093 | - | - |
 | nayak-2008-anyons | Nayak et al. | 2008 | Non-Abelian anyons and topological quantum computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.80.1083 | arXiv:0707.1889 | - | - |
+| mq-2025-parity | Microsoft Azure Quantum | 2025 | Interferometric single-shot parity measurement in InAs-Al hybrid devices | Nature | Paper | Research | 10.1038/s41586-024-08445-2 | arXiv:2401.09549 | https://arxiv.org/abs/2401.09549v4 | Preprint v4 read, not the journal text |
+| mq-2025-roadmap | Microsoft Quantum | 2025 | Roadmap to fault tolerant quantum computation using topological qubit arrays | arXiv | Preprint | Research | - | arXiv:2502.12252 | https://arxiv.org/abs/2502.12252v3 | v3; a plan |
+| mq-2025-xz | Microsoft Quantum | 2025 | Distinct Lifetimes for X and Z Loop Measurements in a Majorana Tetron Device | arXiv | Preprint | Research | - | arXiv:2507.08795 | https://arxiv.org/abs/2507.08795v2 | v2 |
+| mq-2026-lead | Microsoft Quantum | 2026 | 20 Second Parity Lifetime in an InAs-Pb Tetron Device | arXiv | Preprint | Research | - | arXiv:2606.03884 | https://arxiv.org/abs/2606.03884v2 | v2 |
+| legg-2025-parity-comment | Legg | 2025 | Comment on "Interferometric single-shot parity measurement in InAs-Al hybrid devices", Microsoft Quantum, Nature 638, 651-655 (2025) | arXiv | Preprint | Research | - | arXiv:2503.08944 | https://arxiv.org/abs/2503.08944v1 | v1 |
+| legg-2025-tgp-comment | Legg | 2025 | Comment on "InAs-Al hybrid devices passing the topological gap protocol", Microsoft Quantum, Phys. Rev. B 107, 245423 (2023) | arXiv | Preprint | Research | - | arXiv:2502.19560 | https://arxiv.org/abs/2502.19560v2 | v2, 21 October 2026 |
+| mq-2025-response | Microsoft Quantum | 2025 | Response to recent comments on Phys. Rev. B 107, 245423 (2023) and Subsection S4.3 of the Supp. Info. for Nature 638, 651-655 (2025) | arXiv | Preprint | Research | - | arXiv:2504.13240 | https://arxiv.org/abs/2504.13240v1 | v1 |
+| stanescu-2026-tetron | Stanescu and Tewari | 2026 | Proposing one-sided tetrons as topological qubits for Majorana-based quantum computation | arXiv | Preprint | Research | - | arXiv:2610.07169 | https://arxiv.org/abs/2610.07169v1 | v1 |
+| legg-2026-gap | Legg | 2026 | On the robustness of topological gap detection via transport | Nature | Paper | Research | 10.1038/s41586-026-10567-8 | - | - | Record read; text not read |
+| mq-2026-gap-reply | Microsoft Azure Quantum | 2026 | Reply to: On the robustness of topological gap detection via transport | Nature | Paper | Research | 10.1038/s41586-026-10568-7 | - | - | Record read; text not read |
+| mq-2023-tgp | Aghaee et al. | 2023 | InAs-Al hybrid devices passing the topological gap protocol | Physical Review B | Paper | Research | 10.1103/PhysRevB.107.245423 | - | - | Record read, correction dated 29 March 2024; text not read |
+| zhang-2021-retraction | Zhang et al. | 2021 | Retraction Note: Quantized Majorana conductance | Nature | Paper | Research | 10.1038/s41586-021-03373-x | - | - | Record read; text not read |
+| mq-2025-announcement | Nayak | 2025 | Microsoft unveils Majorana 1, the world's first quantum processor powered by topological qubits | Microsoft Azure Quantum Blog | Vendor blog | Intro | - | - | https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/ | Vendor claim; 19 February 2025; read 24 December 2026 |
+| ms-2025-majorana1 | Microsoft | 2025 | Microsoft's Majorana 1 chip carves new path for quantum computing | Microsoft Source | Vendor release | Intro | - | - | https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/ | Vendor claim; 19 February 2025; read 24 December 2026 |
+| ms-2026-majorana2 | Microsoft | 2026 | Majorana 2, made more reliable with Microsoft Discovery agentic AI | Microsoft Source | Vendor release | Intro | - | - | https://news.microsoft.com/source/features/innovation/majorana-2-microsoft-discovery-agentic-ai | Vendor claim; 2 June 2026; read 24 December 2026 |
 | nakamura-2020-braiding | Nakamura et al. | 2020 | Direct observation of anyonic braiding statistics | Nature Physics | Paper | Research | 10.1038/s41567-020-1019-1 | arXiv:2006.14115 | - | - |
 | bartolomei-2020-collisions | Bartolomei et al. | 2020 | Fractional statistics in anyon collisions | Science | Paper | Research | 10.1126/science.aaz5601 | arXiv:2006.13157 | - | - |
 | andersen-2023-braiding | Google Quantum AI and Collaborators | 2023 | Non-Abelian braiding of graph vertices in a superconducting processor | Nature | Paper | Research | 10.1038/s41586-023-05954-4 | arXiv:2210.10255 | - | - |
@@ -2504,8 +2519,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | anyons | nayak-2008-anyons | Section II.A.1, Non-Abelian braiding statistics | https://arxiv.org/pdf/0707.1889v2#page=3 |
 | anyons | nayak-2008-anyons | Section IV, Quantum computing with anyons | https://arxiv.org/abs/0707.1889 |
 | anyons | kitaev-2003-anyons | Full paper: computing by anyons | https://arxiv.org/abs/quant-ph/9707021 |
-| topological | dassarma-2015-majorana | Full paper: Majorana zero modes | https://arxiv.org/abs/1501.02813 |
-| topological | nayak-2008-anyons | Section II.D, Other proposed non-Abelian systems | https://arxiv.org/abs/0707.1889 |
+| topological | mq-2025-roadmap | Section I: the plan in four device steps | https://arxiv.org/pdf/2502.12252v3#page=1 |
+| topological | legg-2025-parity-comment | Page 1: the objections to the 2025 paper | https://arxiv.org/pdf/2503.08944v1#page=1 |
+| topological | mq-2025-response | Pages 1-2: the company's point-by-point reply | https://arxiv.org/pdf/2504.13240v1#page=1 |
 | cat-qubits | mirrahimi-2014-cat | Full paper: cat qubits | https://arxiv.org/abs/1312.2017 |
 | cat-qubits | kjaergaard-2020-superconducting | Section 2.4, Bosonic encoded qubits | https://arxiv.org/abs/1905.13641 |
 | cat-qubits | blais-2021-cqed | Section VII.C, Encoding a qubit in an oscillator | https://arxiv.org/abs/2005.12667 |

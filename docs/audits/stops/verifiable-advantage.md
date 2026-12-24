@@ -1,6 +1,6 @@
 # verifiable-advantage: lesson build (#169)
 
-[Issue #169](https://github.com/alinademi/quantum-computing-central/issues/169). Writer evidence for a new lesson. Audited 2026-12-24 at commit 00d34e950cd87c2374ed9524ed4a5d3376071600. Line numbers refer to `src/content/stops/verifiable-advantage.mdx`.
+[Issue #169](https://github.com/alinademi/quantum-computing-central/issues/169). Writer evidence for a new lesson. Audited 2026-12-24 at commit 97ac4259878c07da6e38175bf7b323ca84908d8d. Line numbers refer to `src/content/stops/verifiable-advantage.mdx`.
 
 **Scope:** certified randomness on Quantinuum H2 (preprint, March 2025) and Google Quantum Echoes (October 2025). **Needs:** rcs, advantage (built). The curriculum line and sources were reworded in this build, as approved for this ticket round: the check of the certified run was made by its own authors against a restricted attacker, and the echo claim is disputed by December 2026 preprints. The protocol's proof belongs to the planned certified randomness lesson (#222) and the echo method to the built `otoc-echoes` lesson.
 

@@ -1,6 +1,6 @@
 # quantum-sensing: lesson build (#134)
 
-[Issue #134](https://github.com/alinademi/quantum-algos/issues/134). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ac641bcb735815d0650b1b54b221e3ee23fcd702. Line numbers refer to `src/content/stops/quantum-sensing.mdx` at that commit. Sim `src/lib/sims/quantum-sensing.ts`, tests `quantum-sensing.test.ts`.
+[Issue #134](https://github.com/alinademi/quantum-algos/issues/134). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/quantum-sensing.mdx` at that commit. Sim `src/lib/sims/quantum-sensing.ts`, tests `quantum-sensing.test.ts`.
 
 **Scope:** using fragile quantum states as sensitive probes, up to the limits that chance and noise set; the three types of quantum sensor. **Needs:** superposition, measurement (built). Phase and entanglement are explained or linked on the page.
 

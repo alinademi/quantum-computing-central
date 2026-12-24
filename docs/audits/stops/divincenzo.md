@@ -1,6 +1,6 @@
 # divincenzo: lesson build (#137)
 
-[Issue #137](https://github.com/alinademi/quantum-algos/issues/137). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 37af89bcf4b441ae42d8d6a07bb761d3b9547ba0. Line numbers refer to `src/content/stops/divincenzo.mdx` at that commit. Sim `src/lib/sims/divincenzo.ts`, tests `divincenzo.test.ts`.
+[Issue #137](https://github.com/alinademi/quantum-algos/issues/137). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/divincenzo.mdx` at that commit. Sim `src/lib/sims/divincenzo.ts`, tests `divincenzo.test.ts`.
 
 **Scope:** the DiVincenzo checklist every qubit type must pass: make, start, keep, compute, read. **Needs:** qubit, measurement (built).
 

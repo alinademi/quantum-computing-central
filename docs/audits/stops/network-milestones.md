@@ -1,6 +1,6 @@
 # network-milestones: lesson build (#135)
 
-[Issue #135](https://github.com/alinademi/quantum-algos/issues/135). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit e882de15479d60c338ef37fd7147c6a2aac608a1. Line numbers refer to `src/content/stops/network-milestones.mdx` at that commit. Sim `src/lib/sims/network-milestones.ts`, tests `network-milestones.test.ts`.
+[Issue #135](https://github.com/alinademi/quantum-algos/issues/135). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/network-milestones.mdx` at that commit. Sim `src/lib/sims/network-milestones.ts`, tests `network-milestones.test.ts`.
 
 **Scope:** three milestones: the DARPA key network (in the lab 2003, over city fiber from June 2004), the Delft three-node entanglement network (2021), and the Boston memory link through 35 km of city fiber (2024). **Needs:** none. Entanglement, swapping and BB84 are linked on the page.
 

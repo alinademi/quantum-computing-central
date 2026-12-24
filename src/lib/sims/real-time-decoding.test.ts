@@ -44,7 +44,7 @@ test('the lab: it reads times in fitting units, holds huge numbers and refuses b
   assert.match(time(backlog(1, 2, 100, 50).lastWait), /years$/);
   assert.equal(count(Infinity), 'more than 10^300');
   assert.equal(runMathLab(mathLab, { round: '0.001', decode: '1000000', first: '1000000', waits: '100' })[1].value, 'more than 10^300');
-  for (const bad of [{ round: '0' }, { decode: '-1' }, { first: '0' }, { waits: '101' }, { waits: '2.5' }]) {
+  for (const bad of [{ round: '0' }, { decode: '-1' }, { first: '0' }, { waits: '101' }, { waits: '2.5' }] as Record<string, string>[]) {
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), InputError, JSON.stringify(bad));
   }
 });
@@ -56,5 +56,5 @@ test('Given the guess, then ten more waits multiply the pile by about a thousand
 
 test('Given the page, then each result says live or simulated and what its time includes', () => {
   const page = readFileSync(new URL('../../content/stops/real-time-decoding.mdx', import.meta.url), 'utf8');
-  for (const text of ['live', 'simulated data', '27 August 2024', '8 October 2024', '14 January 2025', 'does not include feedback', 'includes the feedback', 'superconducting', 'not be ranked']) assert.ok(page.includes(text), text);
+  for (const text of ['live', 'simulated data', '27 August 2024', '8 October 2024', '14 January 2025', 'does not include feedback', 'includes the feedback', 'superconducting chips', 'not be ranked']) assert.ok(page.includes(text), text);
 });

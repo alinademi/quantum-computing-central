@@ -48,7 +48,7 @@ test('the lab: it shows both values side by side and refuses bad input', () => {
   assert.equal(rows[0], '0.8000');
   assert.equal(rows[3], '0.0600');
   assert.deepEqual(rows.slice(4), ['16 GiB', '16 EiB']);
-  for (const bad of [{ p: '1.1' }, { p: '-0.1' }, { steps: '0' }, { steps: '21' }, { runs: '0' }, { runs: '100001' }, { qubits: '41' }, { seed: 'x' }]) {
+  for (const bad of [{ p: '1.1' }, { p: '-0.1' }, { steps: '0' }, { steps: '21' }, { runs: '0' }, { runs: '100001' }, { qubits: '41' }, { seed: 'x' }] as Record<string, string>[]) {
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), InputError, JSON.stringify(bad));
   }
   assert.equal(guess.choices[guess.answer], '10,000');

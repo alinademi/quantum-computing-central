@@ -1,0 +1,112 @@
+---
+description: "Ask PennyLane for the slope of a circuit's result, move one step downhill, and see how finite shots blur the slope."
+answer: "PennyLane is Xanadu's open-source Python library in which a quantum circuit is a function whose slope you can ask for. It can get the slope from two shifted runs of the circuit, and the same function runs on more than one simulator."
+myth:
+  claim: "The library gets the exact slope from the quantum computer."
+  truth: "With a finite number of shots the slope is an estimate that changes from run to run. An exact simulation without shots is another matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/pennylane.ts';
+
+<Depth level="kid">
+
+A quantum circuit can have a knob: an angle you can turn. Turning it changes how often a [qubit](/learn/qubit/) reads 0 or 1.
+
+PennyLane, from the company Xanadu, can tell you which way to turn the knob to lower a score. It tries the knob a quarter turn higher and a quarter turn lower, and compares. Some quantum programs are trained by turning knobs like this, and the same steps can run on many simulators and machines.
+
+Where the picture breaks: on a real machine each try gives a noisy tally, so the advice is a little different every time.
+
+</Depth>
+
+<Depth level="student">
+
+PennyLane comes from Xanadu. [Its paper](https://arxiv.org/pdf/1811.04968v4#page=1) describes it as a framework for differentiable programming of quantum computers, with plugins that connect it to other simulators and hardware.
+
+**Install.** In a fresh virtual environment (PennyLane's [install notes](https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/README.md) say how):
+
+```sh
+python -m pip install pennylane==0.45.1
+```
+
+**One step downhill.** This is the worked example of [variational circuits](/learn/variational/): turn one qubit by θ, read the average of Z, which is cos θ, and lower it. `diff_method='parameter-shift'` asks for the slope by the [parameter-shift rule](/learn/parameter-shift/).
+
+```python
+import pennylane as qml
+from pennylane import numpy as np
+
+def make_energy(name):
+    device = qml.device(name, wires=1)
+
+    @qml.qnode(device, diff_method='parameter-shift')
+    def energy(theta):
+        qml.RY(theta, wires=0)
+        return qml.expval(qml.PauliZ(0))
+
+    return energy
+
+theta = np.array(1.0, requires_grad=True)
+for name in ['default.qubit', 'lightning.qubit']:
+    energy = make_energy(name)
+    slope = qml.grad(energy)(theta)
+    step = theta - 0.5 * slope
+    print(f'{name}: {energy(theta):.3f} {slope:.3f} {step:.3f} {energy(step):.3f}')
+```
+
+It printed:
+
+```text
+default.qubit: 0.540 -0.841 1.421 0.149
+lightning.qubit: 0.540 -0.841 1.421 0.149
+```
+
+Each line gives the energy at θ = 1, the slope, the new angle and the new energy. The same code ran on two simulators, `default.qubit` and `lightning.qubit`, and only the device name changed.
+
+This loop of score, slope and step is how [quantum machine learning](/learn/quantum-ml/) models are trained. Plugins let the same circuit code run on other backends.
+
+</Depth>
+
+<Depth level="engineer">
+
+**With shots.** Now each of the two shifted circuits runs 1000 times, and we ask for the slope five times.
+
+```python
+import pennylane as qml
+from pennylane import numpy as np
+
+device = qml.device('default.qubit', seed=1)
+
+@qml.set_shots(1000)
+@qml.qnode(device, diff_method='parameter-shift')
+def energy(theta):
+    qml.RY(theta, wires=0)
+    return qml.expval(qml.PauliZ(0))
+
+theta = np.array(1.0, requires_grad=True)
+print([round(float(qml.grad(energy)(theta)), 3) for _ in range(5)])
+```
+
+It printed:
+
+```text
+[-0.844, -0.826, -0.822, -0.853, -0.854]
+```
+
+The exact slope is −sin 1 = −0.841. All five are within 0.02 of it. With another seed or version you get other numbers.
+
+**How much they spread.** Each shot gives +1 or −1. At the angle θ ± π/2 the average is ∓sin θ, so one shot has variance 1 − sin²θ = cos²θ, and the mean of N shots has variance cos²θ/N. The slope is half the difference of two independent means, so its variance is cos²θ/(2N). The standard error is |cos θ|/√(2N): 0.012 at θ = 1 with N = 1000. Four times the shots halves it.
+
+**What the library does.** The [parameter-shift option](https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/workflow/qnode.py#L254) uses the shift rule for the operations it supports and falls back to finite differences otherwise. [`default.qubit`](https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/devices/default_qubit.py#L368) is a simulator written in Python.
+
+**Run on 24 December 2026** with Python 3.12.13, pennylane 0.45.1 and pennylane_lightning 0.45.0, on our own computer with no network.
+
+**Backends and learning.** The paper lists plugins for other simulators and hardware, and names [quantum machine learning](https://arxiv.org/pdf/1811.04968v4#page=2) among the uses. We ran only the two simulators above.
+
+</Depth>
+
+<Lab title="A slope from shots" intro="Choose an angle and a number of shots. Compare one estimate of the slope with the exact value, then change the run number." model="Sampled from ideal model" notShown="PennyLane itself (the lab uses this site's random numbers, so its estimates differ from the ones above), noise and real hardware.">
+  <Guess {...guess} />
+  <CalcLab id="pennylane" lab={mathLab} />
+</Lab>

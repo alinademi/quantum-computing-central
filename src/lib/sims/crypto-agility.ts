@@ -74,5 +74,5 @@ export const guess = makeGuess({
   question: 'Both sides support the old and the new algorithm, and both still allow the old one. Nothing protects the choice. Someone removes “new” from the offer. Which algorithm is used?',
   choices: ['The new one, because both sides support it', 'The old one', 'None: the connection always stops'],
   answer: ({ new: 0, old: 1, none: 2, stopped: 2 } as const)[negotiate(asked)],
-  why: rows[3].value + ' Set “Someone removes new” to Yes and “protected” to No in the lab.',
+  why: rows[3].value + ' To see it, set the last two choices in the lab to Yes and No.',
 });

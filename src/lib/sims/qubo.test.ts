@@ -76,6 +76,6 @@ test('lab: the values the lesson states', () => {
 
 test('lab: refused values', () => {
   const start = defaults(mathLab);
-  for (const bad of [{ k: '3' }, { penalty: '3' }, { strength: '-1' }, { costs: '1' }])
+  for (const bad of [{ k: '3' }, { penalty: '3' }, { strength: '-1' }, { costs: '1' }] as Record<string, string>[])
     assert.throws(() => runMathLab(mathLab, { ...start, ...bad }), InputError);
 });

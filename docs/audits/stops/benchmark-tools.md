@@ -22,7 +22,7 @@
 | bt-12 | Cost of scoring; depth basis (82-84) | Reported | SOURCE-VERIFIED | Lubinski pp. 6, 9 | none |
 | bt-13 | SupermarQ features, program communication formula (86) | Definition | SOURCE-VERIFIED | Tomesh pp. 4, 5 | none |
 | bt-14 | MQT four levels (88) | Definition | SOURCE-VERIFIED | Quetschlich p. 3 | none |
-| bt-15 | Benchpress 1,066 tests on seven kits, versions of 30 August 2024; overdone noise-aware choices can hurt; output quality not measured (90) | Reported | SOURCE-VERIFIED | Nation pp. 2, 4 | preprint v2, February 2025 |
+| bt-15 | Benchpress has 1,066 tests, tried with seven kits (versions of 30 August 2024), and skips some per kit; overdone noise-aware choices can hurt; output quality not measured (90) | Reported | SOURCE-VERIFIED | Nation p. 2 (with Fig. 1b: statuses, 22 tests skipped for every kit), p. 4 | preprint v2, February 2025; wording corrected after review |
 | bt-16 | Lab rows, Guess, badge, not-shown list (94-96) | Model output | PROVEN (numerical) | proof 1; tests | 16 results, flat ideal answers |
 
 ## Proofs

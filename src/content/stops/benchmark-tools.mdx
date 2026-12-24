@@ -87,7 +87,7 @@ Real noise is not a plain mix with uniform output, so on hardware the score is n
 
 **Levels of a circuit.** MQT Bench gives each circuit at [four levels](https://arxiv.org/pdf/2204.13719v3#page=3): algorithm, gates not tied to a device, a device's own gates, and placed on the device's qubits. So a tool can be tested on the input it really takes.
 
-**Software tests.** Benchpress (preprint version of February 2025) ran [1,066 tests on each of seven kits](https://arxiv.org/pdf/2409.08844v2#page=2), in versions current on 30 August 2024. A smaller compiled circuit is not a promise of a better result: it notes that [noise-aware choices pushed too hard can hurt](https://arxiv.org/pdf/2409.08844v2#page=4), and it does not measure output quality.
+**Software tests.** The Benchpress suite (preprint version of February 2025) has [1,066 tests, tried with seven kits](https://arxiv.org/pdf/2409.08844v2#page=2) in versions current on 30 August 2024. A test is skipped when a kit has no function for it or the circuit does not fit the target device, so a count of passed tests also shows how much a kit can do. A smaller compiled circuit is not a promise of a better result: it notes that [noise-aware choices pushed too hard can hurt](https://arxiv.org/pdf/2409.08844v2#page=4), and it does not measure output quality.
 
 </Depth>
 

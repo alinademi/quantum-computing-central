@@ -1,6 +1,6 @@
 # info-reconciliation: lesson build (#204)
 
-[Issue #204](https://github.com/alinademi/quantum-algos/issues/204). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 41c00835fadb6fb9b8cb199a9348c37a7d0f6bba. Line numbers refer to `src/content/stops/info-reconciliation.mdx` at that commit. Sim `src/lib/sims/info-reconciliation.ts`, tests `info-reconciliation.test.ts`.
+[Issue #204](https://github.com/alinademi/quantum-algos/issues/204). Writer evidence for a new lesson. Audited 2026-12-24 at commit 41c00835fadb6fb9b8cb199a9348c37a7d0f6bba. Line numbers refer to `src/content/stops/info-reconciliation.mdx` at that commit. Sim `src/lib/sims/info-reconciliation.ts`, tests `info-reconciliation.test.ts`.
 
 **Scope:** fix the errors between two raw keys over a public channel (Cascade, LDPC codes) while leaking little. **Needs:** intercept-resend (built).
 
@@ -65,3 +65,9 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision fe6973b056c1929ca8d51c2f4805041c7c08b04d
+
+PASS. The review is the `Review:` line for this revision on [#204](https://github.com/alinademi/quantum-algos/issues/204).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

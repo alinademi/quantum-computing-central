@@ -1,6 +1,6 @@
 # lattice-crypto: lesson build (#206)
 
-[Issue #206](https://github.com/alinademi/quantum-algos/issues/206). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 85bf4d2541a9845f5e9dde196447652d52eb2bf7. Line numbers refer to `src/content/stops/lattice-crypto.mdx` at that commit. Sim `src/lib/sims/lattice-crypto.ts`, tests `lattice-crypto.test.ts`.
+[Issue #206](https://github.com/alinademi/quantum-algos/issues/206). Writer evidence for a new lesson. Audited 2026-12-24 at commit 85bf4d2541a9845f5e9dde196447652d52eb2bf7. Line numbers refer to `src/content/stops/lattice-crypto.mdx` at that commit. Sim `src/lib/sims/lattice-crypto.ts`, tests `lattice-crypto.test.ts`.
 
 **Scope:** lattice problems: learning with errors (behind ML-KEM and, with a short-solution problem, ML-DSA) and NTRU lattices (behind FN-DSA). The curriculum line put ML-DSA on learning with errors alone; FIPS 204 names a second problem, so it was changed. **Needs:** post-quantum (built).
 
@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision fe6973b056c1929ca8d51c2f4805041c7c08b04d
+
+PASS. The review is the `Review:` line for this revision on [#206](https://github.com/alinademi/quantum-algos/issues/206).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

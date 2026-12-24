@@ -1,6 +1,6 @@
 # bbm92: lesson build (#205)
 
-[Issue #205](https://github.com/alinademi/quantum-algos/issues/205). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0eadaa7feb767054e43f087db9bbcc3476a65051. Line numbers refer to `src/content/stops/bbm92.mdx` at that commit. Sim `src/lib/sims/bbm92.ts`, tests `bbm92.test.ts`. After that commit, review changed only line 61: the lab's badge is now Math calculation, because the lab reads a table of derived values and evolves no state, and its not-shown list says so.
+[Issue #205](https://github.com/alinademi/quantum-algos/issues/205). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0eadaa7feb767054e43f087db9bbcc3476a65051. Line numbers refer to `src/content/stops/bbm92.mdx` at that commit. Sim `src/lib/sims/bbm92.ts`, tests `bbm92.test.ts`. After that commit, review changed only line 61: the lab's badge is now Math calculation, because the lab reads a table of derived values and evolves no state, and its not-shown list says so.
 
 **Scope:** BB84 run on Bell pairs; used in recent deployed entanglement links. The curriculum line said "the form most entanglement-based links actually use"; no source counts links, so it was changed. **Needs:** e91 (built).
 
@@ -54,3 +54,9 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision fe6973b056c1929ca8d51c2f4805041c7c08b04d
+
+PASS. The review is the `Review:` line for this revision on [#205](https://github.com/alinademi/quantum-algos/issues/205).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

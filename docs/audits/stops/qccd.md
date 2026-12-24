@@ -56,3 +56,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out, HTTP 200. Bo
 | moses-2023-racetrack | https://arxiv.org/pdf/2305.03828v2 | v2 | 5027304 | `f92fefd0e9bbf959c03972ffc6bdfe08c4d6228ec4037363c1a5a6ce6d1e3b8b` | 1, 2, 4, 5 |
 | bruzewicz-2019-ions | https://arxiv.org/pdf/1904.04178v1 | v1 | 7884880 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` (from the trapped-ions record, not refetched) | 27, as recorded there |
 | quantinuum-2026-helios-sheet | https://docs.quantinuum.com/systems/data_sheets/Quantinuum%20Helios%20Product%20Data%20Sheet.pdf | 1.2, 9 June 2026 | 722111 | `3bc08d79e78d0cce39cba453fd283af4713182c827228b48fae7cd6805864430` | 3, 4 |
+
+## Independent review, 2026-12-24, revision fe6973b056c1929ca8d51c2f4805041c7c08b04d
+
+PASS. The review is the `Review:` line for this revision on [#198](https://github.com/alinademi/quantum-algos/issues/198).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

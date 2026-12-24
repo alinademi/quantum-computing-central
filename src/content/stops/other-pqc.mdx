@@ -1,0 +1,71 @@
+---
+description: "Multivariate and isogeny cryptography, the 2022 attacks on SIKE and Rainbow, and NIST's extra round of signature candidates."
+answer: "Some post-quantum designs use equations in many variables, others use maps between elliptic curves. In 2022, attacks on ordinary computers recovered private keys of SIKE and of Rainbow's first-level parameters."
+myth:
+  claim: "Post-quantum means proven safe."
+  truth: "It means no efficient quantum attack is known. SIKE and Rainbow's category 1 parameters got far in NIST's process and then fell to attacks on ordinary computers."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/other-pqc.ts';
+
+<Depth level="kid">
+
+A new kind of lock is only trusted after many people have tried hard to pick it. For some locks, someone finds a trick. Then the lock is dropped, even if it looked strong for years.
+
+That happened in 2022 to two new locks that were meant to stand up to quantum computers. The tricks did not need a quantum computer at all.
+
+Where the picture breaks: a trick against one lock design says nothing by itself about the others. Each has to be checked on its own.
+
+</Depth>
+
+<Depth level="student">
+
+[Post-quantum cryptography](/learn/post-quantum/) has several families. This lesson is about two, and about the newer signature candidates.
+
+**Multivariate.** The public key is a list of equations in many unknowns, where unknowns are multiplied in pairs. Solving such lists is [NP-hard in general](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=31). NIST warns that this does not show that the equations built by a real scheme are hard.
+
+**Oil and vinegar.** The signer needs a shortcut. The secret equations split the unknowns into "oil" and "vinegar", and [never multiply oil by oil](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=60). So once the signer picks vinegar values, what is left for the oil values is ordinary linear equations. A secret change of variables hides which unknown is which.
+
+**Isogenies.** An isogeny is a particular kind of map from one elliptic curve to another. The idea is that two curves are public, and [finding a map between them is hard](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23). This is a different use of elliptic curves from the one [Shor's algorithm](/learn/shor/) attacks.
+
+Try the oil and vinegar trick below.
+
+</Depth>
+
+<Depth level="engineer">
+
+**SIKE**, a key agreement built on isogenies, was a fourth-round candidate. Its public key also carried [where the secret map sends some chosen points](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23). In mid-2022 researchers showed that this lets the secret map be recovered efficiently; the first attack was by Castryck and Decru, and others extended it.
+
+- The first attack [broke SIKEp434, aimed at security level 1, in less than an hour](https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf#page=2), and SIKEp503, SIKEp610 and SIKEp751 in about 2, 8 and 20 hours, on an ordinary computer (Andrew Sutherland's overview of 1 August 2022).
+- NIST calls SIKE [an insecure KEM and has removed it](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=24).
+- Not every isogeny scheme is affected. The attack [needs those extra points](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=24), and the authors' slides say it [does not apply to CSIDH or SQIsign](https://iacr.org/submit/files/slides/2023/eurocrypt/eurocrypt2023/409/slides.pdf#page=90).
+
+**Rainbow**, a signature finalist, was a layered oil and vinegar scheme.
+
+- In 2022 Ward Beullens recovered a private key for its [category 1 parameters in a little over two days on a single laptop](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=26). [His account](https://research.ibm.com/blog/breaking-rainbow-quantum-safe) gives 53 hours.
+- NIST's report says that earlier attacks had already put [all Rainbow parameter sets below their targets](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=60). NIST did not select it.
+
+**The extra signature round.** NIST asked for more signature designs, and in May 2026 moved [nine to a third round](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf#page=5).
+
+- The second round brought attacks on several oil and vinegar designs. For UOV, the sets uov-Ip, uov-III and uov-V [fell below their target strengths](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf#page=24). NIST reports this as falling below a target, not as a key recovered.
+- Some sets of MAYO and SNOVA were hit too. NIST notes that [each of these schemes still has sets that were never broken](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf#page=12), and [kept them](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf#page=14).
+- HAWK, the lattice candidate, was [withdrawn by its team on 29 July 2026, which cites a new attack](https://hawk-sign.info/).
+
+**The eight that remain**, as listed on [NIST's third-round page](https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures) read on 24 December 2026:
+
+- Isogeny: SQIsign.
+- Multivariate: MAYO, QR-UOV, SNOVA, UOV.
+- Multi-party computation in the head: MQOM, SDitH.
+- Symmetric-based: FAEST.
+
+They are candidates, not standards.
+
+</Depth>
+
+<Lab title="Why vinegar helps" intro="Sign a two-number target with a toy oil and vinegar scheme over the numbers 0 to 6, with sums taken as remainders after dividing by 7. It gives no security." model="Math calculation" notShown="The attacks on Rainbow, UOV or SIKE, how real parameters are chosen, and hashing the message. With four unknowns anyone can try every input, so this toy protects nothing.">
+<Guess {...guess} />
+<CalcLab id="other-pqc" lab={mathLab} />
+</Lab>

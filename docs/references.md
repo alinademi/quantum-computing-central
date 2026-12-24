@@ -1560,6 +1560,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | tenbrummelaar-2005-chara | ten Brummelaar et al. | 2005 | First results from the CHARA array, II: a description of the instrument | The Astrophysical Journal | Paper | Research | 10.1086/430729 | arXiv:astro-ph/0504082 | https://arxiv.org/abs/astro-ph/0504082v1 | journal text not read |
 | tsang-2011-interferometry | Tsang | 2011 | Quantum nonlocality in weak-thermal-light interferometry | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.270402 | arXiv:1108.1829 | https://arxiv.org/abs/1108.1829v2 | journal text not read |
 | wang-2025-interferometer | Wang et al. | 2025 | Memory-assisted nonlocal interferometer towards long-baseline telescopes | arXiv | Paper | Research | - | arXiv:2511.10988 | https://arxiv.org/abs/2511.10988v1 | preprint; no journal version found |
+| capote-2025-o4 | Capote et al. | 2025 | Advanced LIGO detector performance in the fourth observing run | Physical Review D | Paper | Research | 10.1103/PhysRevD.111.062002 | arXiv:2411.14607 | https://arxiv.org/abs/2411.14607v1 | journal text not read |
+| jia-2024-sql | Jia et al. | 2024 | Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit | Science | Paper | Research | 10.1126/science.ado8069 | arXiv:2404.14569 | https://arxiv.org/abs/2404.14569v3 | journal text not read |
+| kimble-2001-qnd | Kimble et al. | 2001 | Conversion of conventional gravitational-wave interferometers into quantum nondemolition interferometers by modifying their input and/or output optics | Physical Review D | Paper | Research | 10.1103/PhysRevD.65.022002 | arXiv:gr-qc/0008026 | https://arxiv.org/abs/gr-qc/0008026v2 | journal text not read |
+| tse-2019-squeezing | Tse et al. | 2019 | Quantum-Enhanced Advanced LIGO Detectors in the Era of Gravitational-Wave Astronomy | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.123.231107 | - | https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf | free library copy |
 
 ## Learn more
 
@@ -2591,8 +2595,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | squeezing | kitagawa-1993-squeezed | Full paper: squeezed spin states | https://ir.library.osaka-u.ac.jp/repo/ouka/all/77656/PhysRevA_47_06_005138.pdf |
 | squeezing | schnabel-2017-squeezed | Section 5, Quantum noise in laser interferometers | https://arxiv.org/pdf/1611.03986v3#page=57 |
 | squeezing | pezze-2018-metrology | Section II.C.5, Metrological spin squeezing | https://arxiv.org/pdf/1609.01609v3#page=13 |
-| ligo | degen-2017-sensing | Section III.I.3, Photons (squeezed light in gravitational wave detectors) | https://arxiv.org/abs/1611.02427v2 |
-| ligo | aasi-2013-squeezed | Full paper: squeezed light in the LIGO detector | https://arxiv.org/abs/1310.0383v1 |
+| ligo | tse-2019-squeezing | Squeezed light in the 2019 run | https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=2 |
+| ligo | ganapathy-2023-squeezing | How the squeeze angle is turned with frequency | https://par.nsf.gov/servlets/purl/10557007#page=6 |
+| ligo | jia-2024-sql | Quantum noise below the standard quantum limit | https://arxiv.org/pdf/2404.14569v3#page=4 |
 | atom-interferometry | cronin-2009-interferometry | Full paper: optics and interferometry with atoms and molecules | https://arxiv.org/abs/0712.3703v1 |
 | atom-interferometry | geiger-2020-inertial | Full paper: high-accuracy inertial measurements with cold-atom sensors | https://arxiv.org/abs/2003.12516v1 |
 | gravimeters | stray-2022-gravity | Full paper: a tunnel found with a quantum gradiometer | https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=2 |

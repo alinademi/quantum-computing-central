@@ -1070,6 +1070,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | grotti-2023-levelling | Grotti et al. | 2023 | Long-distance chronometric leveling with a portable optical clock | arXiv | Preprint | Research | - | arXiv:2309.14953 | https://arxiv.org/abs/2309.14953v3 | v3 read |
 | arnold-2026-lutetium | Arnold et al. | 2026 | Lu+ optical frequency references with accuracy verified at the 19th digit | Nature | Paper | Research | 10.1038/s41586-026-11072-8 | arXiv:2512.07346 | https://arxiv.org/abs/2512.07346v2 | Nature version open access, read 2026-12-24 |
 | iaea-livechart | IAEA Nuclear Data Section | 2026 | Live Chart of Nuclides | International Atomic Energy Agency | Encyclopedia | University | - | - | https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=133cs | Data row for cesium-133 |
+| shaw-2023-loading | Shaw et al. | 2023 | Dark-State Enhanced Loading of an Optical Tweezer Array | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.193402 | arXiv:2302.10855 | https://arxiv.org/abs/2302.10855v1 | Introduction and abstract, PDF p. 1 |
+| endres-2016-assembly | Endres et al. | 2016 | Cold Matter Assembled Atom-by-Atom | arXiv | Paper | Research | - | arXiv:1607.03044 | https://arxiv.org/abs/1607.03044v1 | Journal version in Science |
+| chiu-2025-continuous | Chiu et al. | 2025 | Continuous operation of a coherent 3,000-qubit system | Nature | Paper | Research | 10.1038/s41586-025-09596-6 | arXiv:2506.20660 | https://arxiv.org/abs/2506.20660v2 | v2 is dated May 2026, after publication |
 
 ## Learn more
 
@@ -2165,7 +2168,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rydberg | henriet-2020-neutral | Section 2.2, Quantum processing with atomic qubits | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=7 |
 | atom-arrays | henriet-2020-neutral | Section 2.1.1, Register loading | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=5 |
 | atom-arrays | bluvstein-2022-transport | Full paper: moving entangled atoms | https://arxiv.org/abs/2112.03923 |
-| atom-arrays | manetsch-2024-tweezer | Full paper: 6100-atom array | https://arxiv.org/abs/2403.12021 |
+| atom-arrays | chiu-2025-continuous | Full paper: reloading a large array while it runs | https://arxiv.org/abs/2506.20660 |
 | photonic | obrien-2007-optical | Full paper: optical quantum computing | https://arxiv.org/abs/0803.1554 |
 | photonic | slussarenko-2019-photonic | Section I.A, Optical quantum computing | https://arxiv.org/abs/1907.06331 |
 | photonic | knill-2001-linear | Full paper: optical computing with auxiliary photons, measurement and feedback | https://arxiv.org/abs/quant-ph/0006088 |

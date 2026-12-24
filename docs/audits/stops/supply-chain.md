@@ -55,3 +55,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | epo-oecd-2025-ecosystem | 10958305 | `5b76667cb2db3eae7a473c7e42ecb16b55b6662d75a4dbd564fc8deabd818f00` | PDF pp. 103, 104, 109, 110, 112, 128, 129 |
 
 **Not checked:** real market shares for any quantum part; helium-3 supply outside the US government; a GAO report that refused the request (403) and was not read; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#280](https://github.com/alinademi/quantum-computing-central/issues/280).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

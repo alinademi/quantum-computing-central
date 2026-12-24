@@ -58,3 +58,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | chen-2016-ir8105 | 199673 | `da3c1c6915e4043131a901d487c7a06de3b88d2e05ffe8a083e800f4e752559a` | PDF p. 6 |
 
 **Not checked:** other countries' rules; license exceptions and end-user rules; whether the EU update of 2025 or 2026 is in force (the Official Journal site refused an earlier request); UK changes after April 2024; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#282](https://github.com/alinademi/quantum-computing-central/issues/282).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -50,3 +50,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** the two tools were not run; the Qualtran documentation site was not read; screen readers (#587).
 
 **Join:** resource-estimation could link `/learn/resource-estimators/` in a later link batch.
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#233](https://github.com/alinademi/quantum-computing-central/issues/233).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

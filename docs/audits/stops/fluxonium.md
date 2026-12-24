@@ -1,6 +1,6 @@
 # fluxonium: lesson build (#263)
 
-[Issue #263](https://github.com/alinademi/quantum-computing-central/issues/263). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 774f47cf8ce94abf7cc03ea2499ab7dfb728c6f0. Line numbers refer to `src/content/stops/fluxonium.mdx` at that commit. Sim `src/lib/sims/fluxonium.ts`, tests `fluxonium.test.ts`.
+[Issue #263](https://github.com/alinademi/quantum-computing-central/issues/263). Writer evidence for a new lesson. Audited 2026-12-24 at commit 774f47cf8ce94abf7cc03ea2499ab7dfb728c6f0. Line numbers refer to `src/content/stops/fluxonium.mdx` at that commit. Sim `src/lib/sims/fluxonium.ts`, tests `fluxonium.test.ts`.
 
 **Scope:** a low-frequency circuit qubit with very long coherence, traded for harder control. **Needs:** transmon (built). Charge levels of the transmon belong to transmon, lifetimes in general to t1-t2, pulses to qubit-control. No result is called a record.
 
@@ -70,3 +70,9 @@ Versions are the stamps on p. 1. Journal versions identified through api.crossre
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#263](https://github.com/alinademi/quantum-computing-central/issues/263).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

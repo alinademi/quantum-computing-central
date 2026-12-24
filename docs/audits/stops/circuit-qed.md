@@ -1,6 +1,6 @@
 # circuit-qed: lesson build (#264)
 
-[Issue #264](https://github.com/alinademi/quantum-computing-central/issues/264). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b9eeea5fa42ac0b66d7c0f92ea610dddbeb309f5. Line numbers refer to `src/content/stops/circuit-qed.mdx` at that commit. Sim `src/lib/sims/circuit-qed.ts`, tests `circuit-qed.test.ts`.
+[Issue #264](https://github.com/alinademi/quantum-computing-central/issues/264). Writer evidence for a new lesson. Audited 2026-12-24 at commit b9eeea5fa42ac0b66d7c0f92ea610dddbeb309f5. Line numbers refer to `src/content/stops/circuit-qed.mdx` at that commit. Sim `src/lib/sims/circuit-qed.ts`, tests `circuit-qed.test.ts`.
 
 **Scope:** qubits coupled to microwave resonators: readout, couplers and bosonic qubits. **Needs:** transmon, readout (built). Signal, errors, device numbers and the photon limit belong to readout, transmon levels to transmon. Cat and bosonic qubits are only named.
 
@@ -66,3 +66,9 @@ Versions are the stamps on p. 1. Journal versions identified through api.crossre
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#264](https://github.com/alinademi/quantum-computing-central/issues/264).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

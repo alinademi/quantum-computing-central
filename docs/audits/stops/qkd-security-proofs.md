@@ -52,3 +52,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** journal versions; the proofs of Shor-Preskill, GLLP, Tomamichel and others, Devetak-Winter and Christandl and others; the uncertainty relation beyond the built lesson; screen readers (#587).
 
 **Join:** after both branches are on main, this page could link `/learn/qkd/` for weak laser pulses; privacy-amplification and entropic-uncertainty could link `/learn/qkd-security-proofs/`.
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#283](https://github.com/alinademi/quantum-computing-central/issues/283).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

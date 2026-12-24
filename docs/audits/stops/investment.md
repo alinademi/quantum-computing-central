@@ -47,3 +47,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | quantinuum-2026-q3 | 212720 | `a68b0d7334d8b547370d38db2f0eb46116a4194a049ba3d9ead33a594676e891` | release text; its appendix tables are not on the page |
 
 **Not checked:** the company's filings (sec.gov refused the request) and its release tables (its investor site refused); other companies; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#281](https://github.com/alinademi/quantum-computing-central/issues/281).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

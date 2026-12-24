@@ -1,6 +1,6 @@
 # scaling: lesson build (#267)
 
-[Issue #267](https://github.com/alinademi/quantum-computing-central/issues/267). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c40b73fdcfdc0025a9a0c375fe18817f96fb96c5. Line numbers refer to `src/content/stops/scaling.mdx` at that commit. Sim `src/lib/sims/scaling.ts`, tests `scaling.test.ts`.
+[Issue #267](https://github.com/alinademi/quantum-computing-central/issues/267). Writer evidence for a new lesson. Audited 2026-12-24 at commit c40b73fdcfdc0025a9a0c375fe18817f96fb96c5. Line numbers refer to `src/content/stops/scaling.mdx` at that commit. Sim `src/lib/sims/scaling.ts`, tests `scaling.test.ts`.
 
 **Scope:** what breaks going from 100 to a million qubits: wiring, heat, yield, size, calibration time. **Needs:** control-electronics, connectivity (built). Line counts belong to control-electronics, cooling to cryogenics, tuning steps to calibration, company dates to roadmaps (none repeated), qubit counts for tasks to resource-estimation. Figures are for superconducting chips. No forecast is made.
 
@@ -60,3 +60,9 @@ Versions are the stamps on p. 1. Journal versions identified through api.crossre
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#267](https://github.com/alinademi/quantum-computing-central/issues/267).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -1,6 +1,6 @@
 # benchmark-tools: lesson build (#237)
 
-[Issue #237](https://github.com/alinademi/quantum-computing-central/issues/237). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c78c136a9a03b7d42476babc17676039ddb1770c. Line numbers refer to `src/content/stops/benchmark-tools.mdx` at that commit. Sim `src/lib/sims/benchmark-tools.ts`, tests `benchmark-tools.test.ts`.
+[Issue #237](https://github.com/alinademi/quantum-computing-central/issues/237). Writer evidence for a new lesson. Audited 2026-12-24 at commit c78c136a9a03b7d42476babc17676039ddb1770c. Line numbers refer to `src/content/stops/benchmark-tools.mdx` at that commit. Sim `src/lib/sims/benchmark-tools.ts`, tests `benchmark-tools.test.ts`.
 
 **Scope:** shared test sets for devices and compilers: QED-C suite, SupermarQ, MQT Bench, Benchpress. **Needs:** quantum-volume, transpilation (built). The one-number volume test belongs to quantum-volume, chip-wide speed and layer scores to system-metrics. No suite or machine is ranked and no vendor score is quoted.
 
@@ -65,3 +65,9 @@ Versions are the stamps on p. 1. Journal versions: IEEE TQE, HPCA and Quantum as
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision f9b478944933e506c3166d766a0e23bc0fadaacc
+
+PASS. The review is the `Review:` line for this revision on [#237](https://github.com/alinademi/quantum-computing-central/issues/237).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

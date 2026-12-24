@@ -43,7 +43,7 @@ Added: epo-oecd-2025-ecosystem (same row as the other lessons of this batch), gr
 
 ## Source manifest
 
-Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out, except the IBM course page, read as text with a web fetch tool. Web pages change with each load, so their hashes record the copy read.
+Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out. The IBM course page was read in its text form, the same address with `.md` added. Web pages change with each load, so their hashes record the copy read.
 
 | Key | Bytes | SHA-256 | Read |
 |---|---|---|---|

@@ -1,0 +1,49 @@
+---
+description: "What a CUDA-Q kernel is, where it can run, and how one function writes circuits of many sizes."
+answer: "CUDA-Q is NVIDIA's open platform for programs that use ordinary processors, graphics processors and quantum processors together. Its quantum part is a kernel: a function, which may use loops, that runs on a chosen target such as a simulator or a quantum computer."
+myth:
+  claim: "CUDA-Q needs an NVIDIA graphics card."
+  truth: "No. Its documentation lists a simulator that runs on an ordinary processor, qpp-cpu, and says the macOS build uses the processor only."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/cuda-q.ts';
+
+<Depth level="kid">
+
+CUDA-Q is NVIDIA's [open kit](https://github.com/NVIDIA/cuda-quantum) for quantum programs. It mixes ordinary computing, graphics chips and quantum chips. You write the quantum steps as a small recipe that can repeat a step for each [qubit](/learn/qubit/). Ask for three qubits and the recipe writes three steps. Ask for six and it writes six. Then you say where to cook it: on a simulator or on a quantum computer.
+
+Where the picture breaks: you cannot taste as you cook. Reading a qubit usually changes it.
+
+</Depth>
+
+<Depth level="student">
+
+**We did not run CUDA-Q for this page.** What it says about CUDA-Q comes from the documentation of version 0.17.0.
+
+**Kernels.** The documentation calls a quantum kernel a [function that runs on a quantum processor or a simulated one](https://github.com/NVIDIA/cuda-quantum/blob/0.17.0/docs/sphinx/using/basics/kernel_intro.rst#L4). Because it is a function it can take a number of qubits and loop over them.
+
+**Ways to ask.** `sample` collects counts, `run` returns the value of each single run, and `observe` computes the [average value](/learn/expectation-values/) of a quantity ([running kernels](https://github.com/NVIDIA/cuda-quantum/blob/0.17.0/docs/sphinx/using/basics/run_kernel.rst#L6)). `sample` and `observe` match the two jobs of the Sampler and Estimator in [Qiskit](/learn/qiskit/).
+
+**Worked example.** One H, then a CNOT from each qubit to the next, gives all zeros or all ones, half each, for any number of qubits. This is a [GHZ state](/learn/ghz-w/). Try it in the lab.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Targets.** The same kernel runs on the target you choose. [`qpp-cpu`](https://github.com/NVIDIA/cuda-quantum/blob/0.17.0/docs/sphinx/using/backends/simulators.rst#L23) is a state vector simulator on an ordinary processor, and the [install guide](https://github.com/NVIDIA/cuda-quantum/blob/0.17.0/docs/sphinx/using/install/local_installation.rst#L272) says the macOS build is processor only. The [backends page](https://nvidia.github.io/cuda-quantum/0.17.0/using/backends/backends.html) lists graphics processor simulators and quantum computers.
+
+**NVQLink.** On 28 October 2025 NVIDIA [announced](https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing) NVQLink, an architecture that connects graphics processors to quantum processors, reached through CUDA-Q. This is the maker's announcement, not a test by others.
+
+**Speed.** We give no speed figures. They depend on the circuit, the hardware and the settings.
+
+**Read on 24 December 2026.** Later versions may differ.
+
+</Depth>
+
+<Lab title="One function, many circuits" intro="Change the number of qubits and see the gates that the same loop writes." model="Exact simulation" notShown="CUDA-Q itself, graphics processors, real machines and noise.">
+  <Guess {...guess} />
+  <CalcLab id="cuda-q" lab={mathLab} />
+</Lab>

@@ -74,12 +74,12 @@ export function probeRun(state: number[], sign: number, N: number) {
 export const strictSurvive = (n: number, N: number) => mean((state) => probeRun(state, 1, N).survive * probeRun(state, -1, N).survive) ** n;
 
 const attacks = [
-  { value: 'measure0', label: 'Measure in the 0/1 basis, send two copies' },
-  { value: 'measure22', label: 'Measure halfway (22.5°), send two copies' },
-  { value: 'measure45', label: 'Measure in the +/− basis, send two copies' },
-  { value: 'copier', label: 'Best copying machine, without asking the bank' },
-  { value: 'returns', label: 'Ask a bank that hands every note back' },
-  { value: 'strict', label: 'Ask a strict bank that keeps failed notes (probe)' },
+  { value: 'measure0', label: 'Measure in 0/1 and copy' },
+  { value: 'measure22', label: 'Measure at 22.5° and copy' },
+  { value: 'measure45', label: 'Measure in +/− and copy' },
+  { value: 'copier', label: 'Best copying machine' },
+  { value: 'returns', label: 'Bank returns every note' },
+  { value: 'strict', label: 'Strict bank (probe)' },
 ];
 const sizes = ['1', '4', '10', '20', '100'], steps = ['10', '100', '1000'];
 const options = (values: string[]) => values.map((value) => ({ value, label: value }));

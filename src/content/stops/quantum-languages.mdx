@@ -1,0 +1,58 @@
+---
+description: "What a quantum language adds to a list of gates: cleaning up helper qubits, types, and checks before a program runs."
+answer: "A quantum language can do more than list gates. It can undo temporary work for you and reject some mistakes before the program runs. Q#, Silq, Quipper and Guppy each draw that line in a different place."
+myth:
+  claim: "A quantum language is just a Python library with new gate names."
+  truth: "Some live inside another language and some stand alone. What differs is more than gate names: what gets checked, when it is checked, and who cleans up helper qubits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-languages.ts';
+
+<Depth level="kid">
+
+You borrow a bowl to mix something on the side. Before you give it back, you wash it. A good kitchen has a rule about that.
+
+A quantum program often borrows a spare qubit, called a helper. Some languages wash it for you. Some check that you did. Some only trust you.
+
+Where the picture breaks: a dirty bowl just sits there. A helper that still holds something is linked to your answer, and throwing it away can change the answer.
+
+</Depth>
+
+<Depth level="student">
+
+For a small circuit, [languages and circuit libraries look alike](/learn/circuit-languages/). They differ when a program borrows helpers, which must usually be [undone](/learn/uncomputation/) before they are let go.
+
+- **Q#**, a language of its own. A `within … apply` block [undoes its first part for you](https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/conjugations). A qubit [must be in state 0 when it is released](https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/quantummemorymanagement). The compiler does not check this. A simulator can check it while the program runs; a quantum processor cannot (page last updated March 2025).
+- **Quipper**, inside the language Haskell. Its `with_computed_fun` [reverses the in-between steps](https://arxiv.org/pdf/1304.3390v1#page=8). When a program lets a helper go, [the programmer, not the compiler, states that it is 0](https://arxiv.org/pdf/1304.3390v1#page=5) (2013 paper).
+- **Silq**, a language of its own. Its authors say it [undoes temporary values by itself, and that its types reject programs where that would be unsafe](https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=1) (2020 paper).
+- **Guppy**, inside Python. A qubit [cannot be used after it is measured or discarded, be given twice to one gate, or be dropped silently](https://docs.quantinuum.com/guppy/language_guide/ownership.html). This is checked before the program runs (version 1.3.0 of the documentation).
+
+**Worked example.** A data qubit is put in an even superposition and a helper copies it. Undo the copy, apply H again, and the data qubit reads 0 every time. Let the helper go without undoing it, and it reads 0 only half the time.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Why a dirty helper matters.** Start with data qubit $d$ and helper $h$ in $|00\rangle$. An H on $d$ and a CNOT from $d$ to $h$ give
+
+$$
+\tfrac{1}{\sqrt2}\left(|0\rangle_d|0\rangle_h + |1\rangle_d|1\rangle_h\right).
+$$
+
+**Undone:** a second CNOT gives $|+\rangle_d|0\rangle_h$, and H turns $|+\rangle$ into $|0\rangle$. So $d$ reads 0 with chance 1.
+
+**Dropped:** the helper is 0 or 1 with chance 1/2 each. Ignoring it leaves $d$ in the mixture $\rho = \tfrac12|0\rangle\langle0| + \tfrac12|1\rangle\langle1| = I/2$. Then $H\rho H = I/2$, and $d$ reads 0 with chance 1/2.
+
+**What a type can see.** Counting how often a qubit is used needs only the program text. Knowing that a helper is 0 depends on the state. The Q# guide says checking it in the compiler would [need a costly symbolic evaluation](https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/quantummemorymanagement). The Quipper authors wrote in 2013 that Haskell has no linear types, so [some properties are checked only at run time](https://arxiv.org/pdf/1304.3390v1#page=4). The Silq authors say [linear types alone still leave the undoing to the programmer](https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=3); their types add [marks that say which values can be safely undone](https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=1).
+
+[Gates that can be run backwards](/learn/reversible/) are what make undoing possible at all.
+
+</Depth>
+
+<Lab title="Check a helper" intro="Pick a short list of steps. Two toy rules of our own, not any compiler's, judge it: one only reads the steps, one looks at the state." model="Exact simulation" notShown="What any real language or compiler does with these steps, noise, and larger programs.">
+<Guess {...guess} />
+<CalcLab id="quantum-languages" lab={mathLab} />
+</Lab>

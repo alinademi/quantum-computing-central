@@ -27,7 +27,7 @@ A quantum computer has a shortcut. For 10 times closer it needs only about 10 ti
 
 **Sampling.** Draw $M$ futures and average the payments. The usual error of that average is $\sigma/\sqrt M$, where $\sigma$ is how much the payments spread. One more correct digit needs 100 times more samples.
 
-**Amplitude estimation.** Put the model into a circuit that makes every future in superposition, with the chance of one marked outcome equal to the scaled average. [Amplitude estimation](/learn/amplitude-estimation/) reads that chance using about $1/\varepsilon$ calls to the circuit for error $\varepsilon$, where sampling needs about $1/\varepsilon^2$. One more correct digit then costs about 10 times more. The [Monte Carlo speedup](/learn/mc-speedup/) page shows the count, and [option pricing](/learn/option-pricing/) shows how a payment goes into a circuit.
+**Amplitude estimation.** Put the model into a circuit that makes every future in superposition, with the chance of one marked outcome equal to the scaled average. [Amplitude estimation](/learn/amplitude-estimation/) reads that chance using about $1/\varepsilon$ calls to the circuit to reach error $\varepsilon$. Sampling needs about $1/\varepsilon^2$. One more correct digit then costs about 10 times more. The [Monte Carlo speedup](/learn/mc-speedup/) page shows the count, and [option pricing](/learn/option-pricing/) shows how a payment goes into a circuit.
 
 **Risk.** Value at risk asks for the loss that is passed only with a small chance, such as 1%. Amplitude estimation can estimate the chance that the loss stays below a chosen level. Then [halve the search range until the level is found](https://arxiv.org/pdf/1806.06893v1#page=2).
 
@@ -71,7 +71,7 @@ Choosing which assets to hold is an optimization problem, a different task from 
 
 </Depth>
 
-<Lab title="How long would one price take?" intro="Pick a published estimate and how many T layers a machine finishes each second. The 2021 authors quoted current targets of about 10,000." model="Resource model" notShown="Physical qubits, error correction, training of the loading circuit and any real machine. The two years use different error targets. The classical side is only the authors' 1 second target. The estimate for the 1 asset contract states no separate target.">
+<Lab title="How long would one price take?" intro="Pick a published estimate and how many T layers a machine finishes each second. The 2021 authors quoted targets for a logical clock of about 10,000 ticks a second." model="Resource model" notShown="Physical qubits, error correction, training of the loading circuit and any real machine. The two years use different error targets. The classical side is only the authors' 1 second target. The estimate for the 1 asset contract states no separate target.">
   <Guess {...guess} />
   <CalcLab id="finance" lab={mathLab} />
 </Lab>

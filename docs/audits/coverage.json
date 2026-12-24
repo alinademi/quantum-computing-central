@@ -433,6 +433,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "bell-measurement",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bell-measurement.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "3f028d1ff42893983c4956b44b4d187aa4e365428ade33f1575b70e78beb791d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "bell-states",
       "kind": "historical",
       "report": "docs/audits/batch-06.md",
@@ -679,6 +687,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "1efac71455cef460e99e6ee531d8f187a8410790bbd95e4927361866b1e35112",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "code-crypto",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/code-crypto.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "6de6753fb7224668a3679f57a7891bbb7fcfae51e51792276c222d7d82baf665",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "code-distance",
@@ -1015,6 +1031,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "dynamical-decoupling",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/dynamical-decoupling.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "164f6b03c978a36e76bb485e99addb0af48ff6d3ff6e0208d97ccaf5f4b7e165",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "e91",
       "kind": "reviewed",
       "report": "docs/audits/stops/e91.md",
@@ -1071,6 +1095,14 @@
       "report": "docs/audits/stops/entanglement-distillation.md",
       "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
       "fingerprint": "90cd3b645956ebcf0b94309220e09c91a0f719c48233da154cb5330347de6548",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "entanglement-distribution",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-distribution.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "abfe168a389bb8a55987106a38fa8432794f2e3fbce5abdd073b31f0abac14f7",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1407,6 +1439,14 @@
       "report": "docs/audits/batch-10.md",
       "fingerprint": "8ceb2fae12e4c4cc17d250c868d0348f10171d609b6ed7ae8fb60d68cbf4d802",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "hash-signatures",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hash-signatures.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "04b58f550064ba6d4198eec52828748f77fc69e554b099a8f25299e9beb8a473",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "hermitian-matrices",
@@ -1989,6 +2029,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "other-pqc",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/other-pqc.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "b451da226c8294b96b17d08d42fc57c96f52fe321033d7c4b4613c6730835019",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "otoc-echoes",
       "kind": "historical",
       "report": "docs/audits/batch-12.md",
@@ -2191,6 +2239,14 @@
       "report": "docs/audits/batch-01.md",
       "fingerprint": "ed3d419a31bef116f2a2bc0cff507b4f0a0c6cb337ddba35215b7e89c720dc4c",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "pqc-migration",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/pqc-migration.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "d6e02676655c19aa4bf605e4b7f8447800c415f661d1b459fedffab2c74c8867",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "private-capacity",
@@ -2647,6 +2703,14 @@
       "report": "docs/audits/stops/repeated-rounds.md",
       "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
       "fingerprint": "0b9979aeb5ccaa4491d91abbb63a18f876ee86bc75de96cdbd3d0442c8564b75",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "repeaterless-bound",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/repeaterless-bound.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "a2d7e81efda8c6ad5059babac9f6b1aa5fefd5f01b21e04aa56be1b847c144c9",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

@@ -19,7 +19,7 @@ export const verdict = (r: number) => (r > 1 ? 'The entangled signal is ahead' :
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'receiver', label: 'Receiver', initial: 'best', options: [{ value: 'best', label: 'The best possible (very hard to build)' }, { value: 'simpler', label: 'A simpler design' }] },
+    { key: 'receiver', label: 'Receiver', initial: 'best', options: [{ value: 'best', label: 'Best (very hard to build)' }, { value: 'simpler', label: 'A simpler design' }] },
     { key: 'lost', label: 'Kept partner (idler) lost while waiting', initial: 'none', options: [{ value: 'none', label: 'None' }, { value: 'half', label: 'Half' }, { value: 'quarter', label: 'Three quarters' }] },
     { key: 'cells', label: 'Places looked at with one pulse', initial: '1', options: CELLS.map((k) => ({ value: String(k), label: String(k) })) },
   ],
@@ -30,7 +30,7 @@ export const mathLab: MathLab = {
     return [
       { label: 'Error exponent compared with a coherent signal of the same mean photon number, in the limit', value: `${x} ${x === 1 ? 'time' : 'times'} (${(10 * Math.log10(x)).toFixed(1)} dB)` },
       { label: 'Which is better', value: verdict(x) },
-      { label: 'What the figure is', value: 'The limit for an ever fainter signal in bright noise. With 0.01 signal photons per mode, noise of 20 photons and 1% coming back, the best case is about 3.2, not 4' },
+      { label: 'What the figure is', value: 'The limit for an ever fainter signal in bright noise. With 0.01 signal photons per mode, noise of 20 photons and 1% coming back, the best figure is about 3.2' },
     ];
   },
 };
@@ -39,5 +39,5 @@ export const guess = makeGuess({
   question: 'The best receiver is used, but three quarters of the kept partner is lost while it waits. In the limit of a very faint signal and bright noise, what gain in the error exponent is left over a coherent signal of the same mean photon number?',
   choices: ['4 times', '2 times', 'No gain: a tie'],
   answer: [4, 2, 1].indexOf(ratio('best', 'quarter', 1)),
-  why: 'In the limit, the exponent ratio is 4 times the share of the partner that is left: 4 times one quarter is 1.',
+  why: 'In the limit, the best receiver gives 4 times the exponent of a coherent signal of the same mean photon number, times the share of the partner that is left. 4 times one quarter is 1.',
 });

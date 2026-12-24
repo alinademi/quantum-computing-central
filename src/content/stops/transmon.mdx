@@ -1,0 +1,82 @@
+---
+description: "How a large capacitor turns a charge qubit into the transmon: what it gains against stray charge, what it costs in level spacing, and the numbers."
+answer: "A transmon is a superconducting qubit made of a Josephson junction with a large capacitor across it. The capacitor makes the energy levels far less sensitive to stray electric charge, and the price is that the energy steps become more nearly equal."
+myth:
+  claim: "A transmon does not feel stray charge."
+  truth: "The lowest levels barely do. Higher ones still do: at a Josephson to charging energy ratio of 50 and a charging energy over Planck's constant of 332 MHz, level 3 moves by about 7 MHz between offset charge 0 and 1/2."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/transmon.ts';
+
+<Depth level="kid">
+
+A transmon is a tiny circuit on a chip. It holds energy in steps, like the rungs of a ladder, and two of the rungs serve as 0 and 1. It is the most widely used of the [superconducting qubits](/learn/superconducting/).
+
+Small bits of electric charge sit around any chip and wander about. In an older design they shift the rungs, so the qubit keeps losing its tune.
+
+Picture a weight on a stick that can swing round a pivot. The stray charge can only be felt when the weight goes all the way over the top. Make the weight heavy and it stays near the bottom, so it almost never goes over. The large capacitor is what makes the weight heavy.
+
+The price: the rungs get spaced more evenly, so it takes more care to push the circuit up exactly one rung. High rungs are also less protected than low ones.
+
+Where the picture breaks: the circuit does not climb over the top. It passes through the barrier, which quantum physics allows and a real weight cannot do.
+
+</Depth>
+
+<Depth level="student">
+
+**The circuit** is a [Josephson junction](/learn/josephson-junction/) with a capacitor across it. Two energies describe it. The Josephson energy E_J is set by the junction. The charging energy E_C = e²/2C is what it costs to move charge onto the capacitance C, where e is the electron's charge.
+
+**The idea.** A larger capacitor lowers E_C, so the ratio E_J/E_C goes up. At large ratios the effect of stray charge falls exponentially, while the difference between neighboring steps shrinks only slowly ([Koch and others, 2007, p. 4](https://arxiv.org/pdf/cond-mat/0703002v2#page=4)). A transmon is a charge qubit redesigned this way, with a ratio of about 50 or more ([Kjaergaard and others, p. 5](https://arxiv.org/pdf/1905.13641v3#page=5)). As of 2020 it was the most widely used qubit for computing with gates ([p. 7](https://arxiv.org/pdf/1905.13641v3#page=7)).
+
+**Worked example**, from an ideal model. Take E_J divided by Planck's constant h to be 15 GHz, and C = 65 fF (femtofarads, 10⁻¹⁵ farad). Then E_C/h is 298 MHz and the ratio is 50.3. The step from 0 to 1 is 5.665 GHz, the next step is 342 MHz smaller, and between offset charge 0 and 1/2 the qubit step differs by 11.1 kHz. With only 11 fF the ratio is 8.5 and that difference is 681 MHz.
+
+"Offset charge" is the stray charge, counted in electron pairs.
+
+**Measured.** In a preprint of December 2007, the Yale group tuned one transmon and saw the range of its qubit frequency shrink from 74 MHz to 0.8 MHz as the ratio went from 10.4 to 28.6 ([Schreier and others, p. 3](https://arxiv.org/pdf/0712.3581v1#page=3)).
+
+**Limit.** The model is a bare circuit. It has no loss, no noise that changes in time and no jumps of single electrons across the junction. A transmon still loses its state for other reasons: see [T1 and T2](/learn/t1-t2/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model** is that of the [charge qubit](https://arxiv.org/pdf/cond-mat/0703002v2#page=3), $H = 4E_C(n - n_g)^2 - E_J\cos\varphi$, with n the number of electron pairs moved across the junction and $n_g$ the offset charge. $E_C = e^2/2C$, where C is the total capacitance: junction, added shunt and gate. The lab diagonalises this matrix in the basis of charges from −30 to 30.
+
+**Charge spread.** Write $\varepsilon_m = E_m(n_g{=}\tfrac12) - E_m(n_g{=}0)$ for level m, and $x = E_J/2E_C$. For a large ratio, to leading order ([Koch and others, equation 2.5](https://arxiv.org/pdf/cond-mat/0703002v2#page=4)):
+
+$$
+\varepsilon_m \approx (-1)^m E_C\,\frac{2^{4m+5}}{m!}
+$$
+
+$$
+\times \sqrt{\tfrac{2}{\pi}}\; x^{\frac m2+\frac34}\, e^{-4\sqrt{x}}
+$$
+
+This is the width of a band of Mathieu's equation ([DLMF 28.8.2](https://dlmf.nist.gov/28.8#E2)), which also gives the next correction.
+
+**How far off the formula is.** Formula divided by the exact value, for levels 0, 1, 2 and 3:
+
+- ratio 10: 1.12, 1.65, 3.99, 16.67
+- ratio 20: 1.08, 1.37, 2.20, 5.30
+- ratio 50: 1.05, 1.20, 1.54, 2.24
+- ratio 100: 1.03, 1.14, 1.34, 1.69
+
+So it is a guide, not a value. Every model number on this page comes from the matrix.
+
+**The price.** The second step minus the first is about $-E_C$, so relative to the first step it falls only as $(8E_J/E_C)^{-1/2}$ ([equation 2.12](https://arxiv.org/pdf/cond-mat/0703002v2#page=6)). At offset charge 0 the exact value at ratio 50 is $-1.149\,E_C$. It is positive at small ratios and changes sign near 9, at offset charge 1/2 ([p. 5](https://arxiv.org/pdf/cond-mat/0703002v2#page=5)). With pulses 10 ns long, Koch and others estimate a workable range of $20 \lesssim E_J/E_C \ll 5\times10^4$ ([p. 6](https://arxiv.org/pdf/cond-mat/0703002v2#page=6)), a rough figure.
+
+**Driving it still works.** The charge matrix element between levels j and j+1 grows as $\sqrt{(j+1)/2}\,(E_J/8E_C)^{1/4}$ ([p. 8](https://arxiv.org/pdf/cond-mat/0703002v2#page=8)), so a large ratio does not cut the circuit off from its drive.
+
+**Not in the model.** A single electron (a quasiparticle) crossing the junction shifts $n_g$ by 1/2, which switches the circuit between the two ends of the spread. Schreier and others [saw both curves](https://arxiv.org/pdf/0712.3581v1#page=3).
+
+**Measured coherence, 2007.** On a third transmon, with a ratio of about 50 and $E_C/h$ about 380 MHz, the preprint reports $T_1 = 1.87 \pm 0.02$ µs and $T_2^* = 2.22 \pm 0.03$ µs ([p. 4](https://arxiv.org/pdf/0712.3581v1#page=4)). These are early numbers; [Superconducting qubits](/learn/superconducting/) gives recent ones.
+
+</Depth>
+
+<Lab title="What the large capacitor buys" intro="Set the capacitance and pick a level. The Josephson energy over Planck's constant stays at 15 GHz. Compare how far stray charge moves each level, and what happens to the steps." model="Math calculation" notShown="Time, pulses, energy loss, noise, single electrons crossing the junction, the readout resonator and any real chip. Numbers come from diagonalising a matrix, to better than the digits shown.">
+  <Guess {...guess} />
+  <CalcLab id="transmon" lab={mathLab} />
+</Lab>

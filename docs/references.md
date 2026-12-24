@@ -39,6 +39,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | castryck-2023-sidh-slides | Castryck and Decru | 2023 | An efficient key recovery attack on SIDH (Eurocrypt 2023 slides) | IACR | Lecture notes | Research | - | - | https://iacr.org/submit/files/slides/2023/eurocrypt/eurocrypt2023/409/slides.pdf | Authors' talk slides, not the paper; read 24 December 2026 |
 | bsi-2026-mceliece | Bundesamt für Sicherheit in der Informationstechnik (BSI) | 2026 | Notes on recent developments concerning Classic McEliece | BSI | Standard | University | - | - | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2 | Dated 29 September 2026; read 24 December 2026 |
 | dang-2010-serf | Dang, Maloof and Romalis | 2009 | Ultra-high sensitivity magnetic field and magnetization measurements with an atomic magnetometer | arXiv | Paper | Research | - | arXiv:0910.2206 | - | - |
+| dlmf-28-8-mathieu | NIST | 2010 | Digital Library of Mathematical Functions, Section 28.8, asymptotic expansions of Mathieu functions for large q | NIST | Web page | Research | - | - | https://dlmf.nist.gov/28.8 | - |
 | ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
 | darpa-qbi | DARPA | 2026 | Quantum Benchmarking Initiative | DARPA | Report | Intro | - | - | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | Performer list current to 8 October 2026; read 24 December 2026 |
 | darpa-qbi-stage-c-2026 | DARPA | 2026 | Four more teams enter Quantum Benchmarking Initiative's final stage | DARPA | Report | Intro | - | - | https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage | 7 October 2026; read 24 December 2026 |
@@ -142,6 +143,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | noiri-2022-silicon | Noiri et al. | 2022 | Fast universal quantum gate above the fault-tolerance threshold in silicon | Nature | Paper | Research | 10.1038/s41586-021-04182-y | arXiv:2108.02626 | - | arXiv title: "Fast universal quantum control above the fault-tolerance threshold in silicon" |
 | rodriguez-2026-spinwave | Rodríguez-Moldes et al. | 2026 | Long-lived telecom-heralded single-photon storage in an absorptive spin-rephased quantum memory | arXiv | Preprint | Research | - | arXiv:2609.02579 | https://arxiv.org/abs/2609.02579v1 | v1 read |
 | schack-1999-nmr | Schack and Caves | 1999 | Classical model for bulk-ensemble NMR quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.4354 | arXiv:quant-ph/9903101 | - | - |
+| schreier-2008-transmon-experiment | Schreier et al. | 2008 | Suppressing charge noise decoherence in superconducting charge qubits | Physical Review B | Paper | Research | 10.1103/PhysRevB.77.180502 | arXiv:0712.3581 | https://arxiv.org/abs/0712.3581v1 | journal text not read |
 | schulman-1998-nmr | Schulman and Vazirani | 1998 | Scalable NMR quantum computation | arXiv | Preprint | Research | - | arXiv:quant-ph/9804060 | https://arxiv.org/abs/quant-ph/9804060v1 | Short version at STOC 1999, under the title Molecular scale heat engines and scalable quantum computation |
 | cowtan-2019-gadgets | Cowtan et al. | 2019 | Phase Gadget Synthesis for Shallow Circuits | arXiv | Paper | Research | - | arXiv:1906.01734 | https://arxiv.org/abs/1906.01734v1 | v1 |
 | deraedt-2025-juqcs50 | De Raedt et al. | 2025 | Universal quantum computer simulation of 50 qubits on Europe's first exascale supercomputer harnessing its heterogeneous CPU-GPU architecture | arXiv | Preprint | Research | - | arXiv:2511.03359 | https://arxiv.org/abs/2511.03359v3 | v3, 20 May 2026 |
@@ -2535,9 +2537,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | josephson-junction | martinis-2004-junctions | Section 2, the nonlinear Josephson inductance | https://arxiv.org/pdf/cond-mat/0402415v1#page=4 |
 | josephson-junction | willsch-2024-harmonics | Full paper: how far a real junction is from sin δ | https://arxiv.org/abs/2302.09192v3 |
 | josephson-junction | schirber-2025-nobel | The 2025 Nobel Prize work, in plain words | https://physics.aps.org/articles/pdf/10.1103/Physics.18.170#page=1 |
-| transmon | koch-2007-transmon | Full paper: the transmon | https://arxiv.org/abs/cond-mat/0703002 |
-| transmon | blais-2021-cqed | Section II.D, The transmon artificial atom | https://arxiv.org/abs/2005.12667 |
-| transmon | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/abs/1904.06560 |
+| transmon | koch-2007-transmon | Section II, how the transmon works | https://arxiv.org/pdf/cond-mat/0703002v2#page=3 |
+| transmon | krantz-2019-guide | Section II.A, From quantum harmonic oscillator to the transmon | https://arxiv.org/pdf/1904.06560v5#page=3 |
+| transmon | blais-2021-cqed | Section II.D, The transmon artificial atom | https://arxiv.org/pdf/2005.12667v1#page=9 |
 | fluxonium | krantz-2019-guide | Section II.B.2, Flux qubit and fluxonium | https://arxiv.org/abs/1904.06560 |
 | fluxonium | manucharyan-2009-fluxonium | Full paper: fluxonium | https://arxiv.org/abs/0906.0831 |
 | fluxonium | somoroff-2023-coherence | Full paper: millisecond fluxonium | https://arxiv.org/abs/2103.08578 |

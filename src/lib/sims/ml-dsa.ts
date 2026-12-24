@@ -9,19 +9,19 @@ export const SETS = {
   65: { k: 6, l: 5, eta: 4, tau: 49, lambda: 192, gamma1: 2 ** 19, gamma2: (8380417 - 1) / 32, omega: 55 },
   87: { k: 8, l: 7, eta: 2, tau: 60, lambda: 256, gamma1: 2 ** 19, gamma2: (8380417 - 1) / 32, omega: 75 },
 } as const;
-export type Set = (typeof SETS)[keyof typeof SETS];
+export type Params = (typeof SETS)[keyof typeof SETS];
 const bits = (n: number) => n.toString(2).length;
 
 /** Bytes, from the encodings of the standard. */
-export const sizes = (p: Set) => ({
+export const sizes = (p: Params) => ({
   privateKey: 128 + 32 * ((p.k + p.l) * bits(2 * p.eta) + 13 * p.k),
   publicKey: 32 + 320 * p.k,
   signature: p.lambda / 4 + p.l * 32 * (1 + bits(p.gamma1 - 1)) + p.omega + p.k,
 });
 /** Chance that z passes its range check, with y uniform: every one of 256 l coefficients must pass. */
-export const zPass = (p: Set): number => ((2 * (p.gamma1 - p.tau * p.eta) - 1) / (2 * p.gamma1)) ** (256 * p.l);
+export const zPass = (p: Params): number => ((2 * (p.gamma1 - p.tau * p.eta) - 1) / (2 * p.gamma1)) ** (256 * p.l);
 /** The design team's approximation of the expected number of signing loops. */
-export const loops = (p: Set): number => Math.exp(256 * p.tau * p.eta * (p.l / p.gamma1 + p.k / p.gamma2));
+export const loops = (p: Params): number => Math.exp(256 * p.tau * p.eta * (p.l / p.gamma1 + p.k / p.gamma2));
 
 // ---- The toy: y from -9 to 10, z = y + 3 s, secret s from -2 to 2, so the shift is at most 6.
 const GAMMA = 10, C = 3, BETA = 6;

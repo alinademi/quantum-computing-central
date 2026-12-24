@@ -267,6 +267,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dassarma-2015-majorana | Das Sarma, Freedman and Nayak | 2015 | Majorana Zero Modes and Topological Quantum Computation | arXiv | Review | Graduate | - | arXiv:1501.02813 | - | - |
 | dawson-2005-solovay | Dawson and Nielsen | 2006 | The Solovay-Kitaev algorithm | Quantum Information and Computation | Paper | Graduate | 10.26421/QIC6.1-6 | arXiv:quant-ph/0505030 | - | - |
 | degen-2017-sensing | Degen, Reinhard and Cappellaro | 2017 | Quantum sensing | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.89.035002 | arXiv:1611.02427 | - | - |
+| huelga-1997-frequency | Huelga et al. | 1997 | Improvement of Frequency Standards with Quantum Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.79.3865 | arXiv:quant-ph/9707014 | - | arXiv title: "On the Improvement of Frequency Stardards with Quantum Entanglement" |
 | delfosse-2021-unionfind | Delfosse and Nickerson | 2021 | Almost-linear time decoding algorithm for topological codes | Quantum | Paper | Research | 10.22331/q-2021-12-02-595 | - | - | - |
 | demkowicz-2012-elusive | Demkowicz-Dobrzański, Kołodyński and Guţă | 2012 | The elusive Heisenberg limit in quantum-enhanced metrology | Nature Communications | Paper | Research | 10.1038/ncomms2067 | arXiv:1201.3940 | - | - |
 | dennis-2002-memory | Dennis et al. | 2002 | Topological quantum memory | Journal of Mathematical Physics | Paper | Research | 10.1063/1.1499754 | arXiv:quant-ph/0110143 | - | - |

@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 **Not checked:** the Castryck and Decru, Maino and others, Robert and Beullens papers; the UOV, MAYO and SNOVA attack papers; the HAWK attack; journal errata; screen readers (#587).
 
 **Independent review:** Pending.
+
+## Independent review, 2026-12-24, revision 2dc291f6d277f6850d5edb7536c5f505645c70cd
+
+PASS. The review is the `Review:` line for this revision on [#210](https://github.com/alinademi/quantum-algos/issues/210).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

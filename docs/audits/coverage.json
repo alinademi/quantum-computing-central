@@ -434,9 +434,10 @@
     },
     {
       "id": "bell-measurement",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/213",
-      "fingerprint": "63ad4ff004d2ade30883ba9219646bc44998dfe3c46ae45dc2808ba259e2db2c",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bell-measurement.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "3f028d1ff42893983c4956b44b4d187aa4e365428ade33f1575b70e78beb791d",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -689,9 +690,10 @@
     },
     {
       "id": "code-crypto",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/211",
-      "fingerprint": "a095934a4de199235a0cc6ced4910a75b7667fd78482073131a87507a1a39f16",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/code-crypto.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "6de6753fb7224668a3679f57a7891bbb7fcfae51e51792276c222d7d82baf665",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1030,9 +1032,10 @@
     },
     {
       "id": "dynamical-decoupling",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/215",
-      "fingerprint": "7aec968d199f81a36e5f4ed49f016eb71c548a33a2209cf8aa65eaf10fd9101c",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/dynamical-decoupling.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "164f6b03c978a36e76bb485e99addb0af48ff6d3ff6e0208d97ccaf5f4b7e165",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1096,9 +1099,10 @@
     },
     {
       "id": "entanglement-distribution",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/212",
-      "fingerprint": "6ba7fb8471f3076a37f7d5f62fc5ab749e84cab24d9a11b7b00eee277e431dda",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-distribution.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "abfe168a389bb8a55987106a38fa8432794f2e3fbce5abdd073b31f0abac14f7",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1438,9 +1442,10 @@
     },
     {
       "id": "hash-signatures",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/208",
-      "fingerprint": "d5db29d235319731336bcc5365c4fc214a0bf444998c7df1697dc6dd6ae81b31",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hash-signatures.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "04b58f550064ba6d4198eec52828748f77fc69e554b099a8f25299e9beb8a473",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2025,9 +2030,10 @@
     },
     {
       "id": "other-pqc",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/210",
-      "fingerprint": "a9bf8937132e8eeb0d39fc05c8fda0424f79982c2e98e20431a9baa3107eea84",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/other-pqc.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "b451da226c8294b96b17d08d42fc57c96f52fe321033d7c4b4613c6730835019",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2236,9 +2242,10 @@
     },
     {
       "id": "pqc-migration",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/209",
-      "fingerprint": "2111c40460526f9dfa3a9fa6bf9914885655e23490e6c3b9f1a97e80e46fd6bd",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/pqc-migration.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "d6e02676655c19aa4bf605e4b7f8447800c415f661d1b459fedffab2c74c8867",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2700,9 +2707,10 @@
     },
     {
       "id": "repeaterless-bound",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/214",
-      "fingerprint": "b132efca6bd831f19af589407d206e045be18bab3d742291a67a684cd750a624",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/repeaterless-bound.md",
+      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
+      "fingerprint": "a2d7e81efda8c6ad5059babac9f6b1aa5fefd5f01b21e04aa56be1b847c144c9",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

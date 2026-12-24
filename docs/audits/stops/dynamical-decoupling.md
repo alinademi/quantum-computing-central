@@ -53,3 +53,9 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | degen-2017-sensing | https://arxiv.org/pdf/1611.02427v2 | v2 | 1993882 | `fa84b788e0657d5db0add13062987ed2c8240676a122569f21b48fcf4f925df3` | 20-22, and the section headings |
 | kotler-2011-lockin | https://arxiv.org/pdf/1101.4885v1 | v1 | 439937 | `75876272208c3612272c93e3b078cdd311be6021752646f9323d062cca3719ec` | 1-8 |
 | barry-2020-nv | https://arxiv.org/pdf/1903.08176v2 | v2 | 6727699 | `b2e593dad7433c9a115be66017f0916f05fa8c344a7ef1331f40be3c9e234814` | 22 (section heading of the pick) |
+
+## Independent review, 2026-12-24, revision 2dc291f6d277f6850d5edb7536c5f505645c70cd
+
+PASS. The review is the `Review:` line for this revision on [#215](https://github.com/alinademi/quantum-computing-central/issues/215).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

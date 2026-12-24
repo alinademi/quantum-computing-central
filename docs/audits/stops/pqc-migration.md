@@ -51,3 +51,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 **Not checked:** the NSA's dates; other countries and sector regulators; whether the EU proposal has moved; newer versions after 24 December 2026; screen readers (#587).
 
 **Independent review:** Pending.
+
+## Independent review, 2026-12-24, revision 2dc291f6d277f6850d5edb7536c5f505645c70cd
+
+PASS. The review is the `Review:` line for this revision on [#209](https://github.com/alinademi/quantum-algos/issues/209).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

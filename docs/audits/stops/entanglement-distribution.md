@@ -1,6 +1,6 @@
 # entanglement-distribution: lesson build (#212)
 
-[Issue #212](https://github.com/alinademi/quantum-algos/issues/212). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 54e660eb0a11cc883e78a0f2cad58c5ff5a35fe8. Line numbers refer to `src/content/stops/entanglement-distribution.mdx` at that commit. Sim `src/lib/sims/entanglement-distribution.ts`, tests `entanglement-distribution.test.ts`.
+[Issue #212](https://github.com/alinademi/quantum-algos/issues/212). Writer evidence for a new lesson. Audited 2026-12-24 at commit 54e660eb0a11cc883e78a0f2cad58c5ff5a35fe8. Line numbers refer to `src/content/stops/entanglement-distribution.mdx` at that commit. Sim `src/lib/sims/entanglement-distribution.ts`, tests `entanglement-distribution.test.ts`.
 
 **Scope:** sending halves of Bell pairs through fibre, open air and space. **Needs:** bell-states, fiber-loss (built).
 
@@ -66,3 +66,9 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 2dc291f6d277f6850d5edb7536c5f505645c70cd
+
+PASS. The review is the `Review:` line for this revision on [#212](https://github.com/alinademi/quantum-algos/issues/212).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

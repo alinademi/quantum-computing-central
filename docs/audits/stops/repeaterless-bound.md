@@ -1,6 +1,6 @@
 # repeaterless-bound: lesson build (#214)
 
-[Issue #214](https://github.com/alinademi/quantum-algos/issues/214). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c75197769dc3a7b073643407f13114d4c047b357. Line numbers refer to `src/content/stops/repeaterless-bound.mdx` at that commit. Sim `src/lib/sims/repeaterless-bound.ts`, tests `repeaterless-bound.test.ts`.
+[Issue #214](https://github.com/alinademi/quantum-algos/issues/214). Writer evidence for a new lesson. Audited 2026-12-24 at commit c75197769dc3a7b073643407f13114d4c047b357. Line numbers refer to `src/content/stops/repeaterless-bound.mdx` at that commit. Sim `src/lib/sims/repeaterless-bound.ts`, tests `repeaterless-bound.test.ts`.
 
 **Scope:** without repeaters, secret key rate falls with fiber transmission (about 1.44 bits times transmissivity at high loss). **Needs:** fiber-loss (built).
 
@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 2dc291f6d277f6850d5edb7536c5f505645c70cd
+
+PASS. The review is the `Review:` line for this revision on [#214](https://github.com/alinademi/quantum-algos/issues/214).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

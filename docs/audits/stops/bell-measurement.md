@@ -1,6 +1,6 @@
 # bell-measurement: lesson build (#213)
 
-[Issue #213](https://github.com/alinademi/quantum-algos/issues/213). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6186e8495a91f128f9946c3de8c17541a16d964e. Line numbers refer to `src/content/stops/bell-measurement.mdx` at that commit. One link was added after that commit (75% to Hauser p. 1), in the commit that carries this sentence; line numbers did not move. Sim `src/lib/sims/bell-measurement.ts`, tests `bell-measurement.test.ts`.
+[Issue #213](https://github.com/alinademi/quantum-algos/issues/213). Writer evidence for a new lesson. Audited 2026-12-24 at commit 6186e8495a91f128f9946c3de8c17541a16d964e. Line numbers refer to `src/content/stops/bell-measurement.mdx` at that commit. One link was added after that commit (75% to Hauser p. 1), in the commit that carries this sentence; line numbers did not move. Sim `src/lib/sims/bell-measurement.ts`, tests `bell-measurement.test.ts`.
 
 **Scope:** linear optics can only tell apart 2 of the 4 Bell states, so success is at most 50%. **Needs:** hom, bell-states (built).
 
@@ -52,3 +52,9 @@ Fetched on 2026-12-24 with `curl -sL`, generic client name, no cookies, logged o
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 2dc291f6d277f6850d5edb7536c5f505645c70cd
+
+PASS. The review is the `Review:` line for this revision on [#213](https://github.com/alinademi/quantum-algos/issues/213).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

@@ -198,9 +198,11 @@ class RoundLessonReadAgain(unittest.TestCase):
                           got["full_read"], got["follow_up"]),
                          ("2027-01-06", self.pin, "second_read", "2027-01-06", None))
 
-    def test_given_the_heading_and_a_queued_record_then_it_stops_and_says_why(self):
-        with self.assertRaisesRegex(log.Problem, "r13-0.*queued, not reviewed"):
-            self.row("queued", self.review())
+    def test_given_the_heading_and_a_queued_record_then_the_earlier_check_and_no_full_read(self):
+        got = self.row("queued", "## Changed claims, 2026-12-08\n" + self.review())
+        self.assertEqual((got["latest_check"], got["latest_kind"], got["checked_commit"]),
+                         ("2026-12-08", "changed_parts", None))
+        self.assertNotIn("full_read", got)
 
     def test_given_a_heading_without_a_full_revision_then_it_stops(self):
         with self.assertRaisesRegex(log.Problem, "unknown dated heading"):
@@ -238,7 +240,7 @@ class FirstRoundsLessonReadAgain(unittest.TestCase):
         LessonsAddedAfterTheRounds.git(self, "add", ".")
         LessonsAddedAfterTheRounds.git(self, "-c", "user.name=t", "-c", "user.email=t@t",
                                        "-c", "commit.gpgsign=false", "commit", "-qm", "one")
-        pin = LessonsAddedAfterTheRounds.git(self, "rev-parse", "HEAD")
+        self.pin = pin = LessonsAddedAfterTheRounds.git(self, "rev-parse", "HEAD")
         reviews = "".join(
             "## Independent review, part %d of 2 (#44%d), 2026-12-05\n\nStops: %s.\n\n"
             "- Read every level, myth and answer.\n\n" % (k + 1, k, ", ".join(self.ids[10 * k:10 * k + 10]))
@@ -255,18 +257,23 @@ class FirstRoundsLessonReadAgain(unittest.TestCase):
 
     def read(self, kind):
         self.write("docs/audits/stops/s00.md",
-                   "# s00\n\n## Independent review, 2027-01-06, revision %s\n" % ("b" * 40))
+                   "# s00\n\n## Independent review, 2027-01-06, revision %s\n" % self.pin)
         assignments = {i: "docs/audits/batch-01.md" for i in self.ids}
         records = {i: {"kind": "historical"} for i in self.ids}
         records["s00"] = {"kind": kind}
-        return log.historical_rounds(self.root, assignments, records)[0]["s00"]
+        row = log.historical_rounds(self.root, assignments, records)[0]["s00"]
+        return log.log_row(self.root, "s00", row, records["s00"], {"1": {"passed": "2026-12-05"}}, {})
 
-    def test_given_reviewed_and_the_heading_then_the_full_read_is_held(self):
-        self.assertEqual(self.read("reviewed")["full"], [("2027-01-06", "b" * 40)])
+    def test_given_a_historical_record_and_the_heading_then_a_full_read_and_it_stays_historical(self):
+        got = self.read("historical")
+        self.assertEqual((got["record"], got["latest_check"], got["latest_kind"],
+                          got["checked_commit"], got["full_read"]),
+                         ("historical", "2027-01-06", "second_read", self.pin, "2027-01-06"))
 
-    def test_given_the_heading_and_a_record_not_reviewed_then_it_stops(self):
-        with self.assertRaisesRegex(log.Problem, "s00.*historical, not reviewed"):
-            self.read("historical")
+    def test_given_a_queued_record_and_the_heading_then_no_full_read(self):
+        got = self.read("queued")
+        self.assertEqual((got["latest_check"], got["checked_commit"] == self.pin), ("2026-12-05", True))
+        self.assertNotIn("full_read", got)
 
 
 class ChangedPartsCheck(unittest.TestCase):

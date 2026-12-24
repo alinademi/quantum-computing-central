@@ -400,10 +400,13 @@ provenance; leave them intact as records evolve.
    its own Unlock and PASS.
 
 8. A lesson from the audit rounds that is read again in full (every level,
-   myth and answer, and each worked value checked) gets the same heading,
-   `## Independent review, <date of the PASS>, revision <commit that passed>`,
-   once its record is `reviewed`. `/audits/` then shows a second read. Do not
-   use it for a check of changed parts.
+   myth and answer, and each worked value checked) gets the heading
+   `## Independent review, <date of the PASS>, revision <commit that passed>`
+   in `docs/audits/stops/<id>.md`. Add it only after the PASS, in the records
+   commit that the observer also reads. `/audits/` then shows a second read
+   when the record is `reviewed` or `historical` (a `historical` record may
+   stay `historical`). While the record is `queued`, the heading is ignored.
+   Do not use it for a check of changed parts.
 
 Limitations: the guard checks that a reviewed SHA resolves to a Git commit and is named in the report, not that the pinned commit has the same inputs as the present tree. The observer must compare the exact candidate inputs. Fingerprinting is deterministic change detection, not a proof,
 source-body verifier, release or accessibility certification. The simple

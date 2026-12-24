@@ -70,15 +70,13 @@ def later_checks(text, path):
     return checks
 
 
-def round_report(lesson, report, text, record):
+def round_report(report, text, record):
     """(later checks, full reads) from the own report of a lesson from the rounds.
 
-    A full read is an "Independent review" heading; it needs a reviewed record.
+    A full read is an "Independent review" heading, added after the PASS. It counts
+    for a reviewed or historical record; a queued record awaits a new review.
     """
-    full = PASSED.findall(text)
-    require(not full or record == "reviewed",
-            "%s: %s has an 'Independent review' heading, but its record in coverage.json is %s, not reviewed"
-            % (report, lesson, record))
+    full = [] if record == "queued" else PASSED.findall(text)
     return later_checks(PASSED.sub("", text), report), full
 
 
@@ -276,8 +274,7 @@ def historical_rounds(root, assignments, records):
                 lessons[lesson]["checks"].append((cert["date"], None))
             extra = "docs/audits/stops/%s.md" % lesson
             if (root / extra).is_file():
-                checks, lessons[lesson]["full"] = round_report(
-                    lesson, extra, read(root, extra), records[lesson]["kind"])
+                checks, lessons[lesson]["full"] = round_report(extra, read(root, extra), records[lesson]["kind"])
                 lessons[lesson]["checks"] += checks
     return lessons, tickets
 
@@ -309,7 +306,7 @@ def later_rounds(root, ids, records):
         row = {"round": None, "report": report, "first_audit": date, "audit_commit": commit, "dec22": None}
         if found:
             row["round"] = int(found.group(1)) - FIRST_BATCH_TICKET if found.group(1) else int(found.group(2))
-            row["checks"], row["full"] = round_report(lesson, report, text, records[lesson]["kind"])
+            row["checks"], row["full"] = round_report(report, text, records[lesson]["kind"])
             row["pins"] = []
         else:
             held = git(root, "cat-file", "-e", "%s:src/content/stops/%s.mdx" % (commit, lesson))

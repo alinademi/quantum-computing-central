@@ -1,6 +1,6 @@
 # modularity: lesson build (#294)
 
-[Issue #294](https://github.com/alinademi/quantum-computing-central/issues/294). Writer evidence for a new lesson. Audited 2026-12-24 at commit 4831637148e2559cf2a41a068fc66d62d8cd7e39. Line numbers refer to `src/content/stops/modularity.mdx` at that commit.
+[Issue #294](https://github.com/alinademi/quantum-computing-central/issues/294). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2507808b439a0ac23bef2a30b4cb72d0cc439274. Line numbers refer to `src/content/stops/modularity.mdx` at that commit.
 
 **Scope:** Linking chips or traps with couplers or photons; Oxford ran a two-module distributed algorithm in 2025.
 

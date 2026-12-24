@@ -1,6 +1,6 @@
 # trusted-nodes: lesson build (#303)
 
-[Issue #303](https://github.com/alinademi/quantum-computing-central/issues/303). Writer evidence for a new lesson. Audited 2026-12-24 at commit b805a0016b861ab91066d5b3c9b50b500460ff68. Line numbers refer to `src/content/stops/trusted-nodes.mdx` at that commit.
+[Issue #303](https://github.com/alinademi/quantum-computing-central/issues/303). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2507808b439a0ac23bef2a30b4cb72d0cc439274. Line numbers refer to `src/content/stops/trusted-nodes.mdx` at that commit.
 
 **Scope:** Long QKD networks built so far chain shorter links through relay stations that must be trusted.
 

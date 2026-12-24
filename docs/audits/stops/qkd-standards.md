@@ -1,6 +1,6 @@
 # qkd-standards: lesson build (#298)
 
-[Issue #298](https://github.com/alinademi/quantum-computing-central/issues/298). Writer evidence for a new lesson. Written 2026-12-24 for commit d0b986aaec5b0f4b7339f5370f37d3a8749ac2c0. Line numbers refer to `src/content/stops/qkd-standards.mdx` at that commit.
+[Issue #298](https://github.com/alinademi/quantum-computing-central/issues/298). Writer evidence for a new lesson. Written 2026-12-24 for commit 2507808b439a0ac23bef2a30b4cb72d0cc439274. Line numbers refer to `src/content/stops/qkd-standards.mdx` at that commit.
 
 **Scope:** who writes the rules for QKD: ETSI specifications, ITU-T Y.3800 and ISO/IEC 23837, with ETSI GS QKD 016 and the BSI certification report added for the certification part (approved in the plan). **Needs:** qkd. Choosing between QKD and post-quantum cryptography stays with its own lesson.
 

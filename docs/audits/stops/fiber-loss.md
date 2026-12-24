@@ -1,6 +1,6 @@
 # fiber-loss: lesson build (#182)
 
-[Issue #182](https://github.com/alinademi/quantum-algos/issues/182). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 285d57b3b6156d8f6f7f4f5d731484e3878c5dfc. Line numbers refer to `src/content/stops/fiber-loss.mdx` at that commit. Sim `src/lib/sims/fiber-loss.ts`, tests `fiber-loss.test.ts`.
+[Issue #182](https://github.com/alinademi/quantum-algos/issues/182). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 59e99b354472b90a855e464aaf8a6dc9ead71eb3. Line numbers refer to `src/content/stops/fiber-loss.mdx` at that commit. Sim `src/lib/sims/fiber-loss.ts`, tests `fiber-loss.test.ts`.
 
 **Scope:** fiber loses photons with every kilometer, and an unknown quantum signal cannot be amplified without adding noise or sometimes failing. **Needs:** flying-qubits, no-cloning (built).
 

@@ -41,6 +41,8 @@ Where the picture breaks: the real thing uses long lists of numbers, and anyone 
 
 <Depth level="engineer">
 
+**The standard.** ML-DSA is NIST's main post-quantum signature, derived from CRYSTALS-Dilithium and published as FIPS 204 on 13 August 2024.
+
 **Keys.** Work with polynomials modulo $X^{256}+1$ and $q = 8380417$. From a seed comes a public $k \times \ell$ matrix $A$. The secrets $s_1, s_2$ have coefficients from $-\eta$ to $\eta$, and $t = A s_1 + s_2$. The public key holds the seed and the high bits of $t$.
 
 **Signing** ([Algorithm 7](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=35)). Sample $y$ with coefficients in $(-\gamma_1, \gamma_1]$. Set $w = Ay$, hash the high bits of $w$ with the message, and turn the hash into a challenge $c$ with $\tau$ coefficients $\pm 1$ and the rest 0. Set $z = y + c s_1$. Start over unless every coefficient of $z$ is below $\gamma_1 - \beta$ in size, and every low part of $w - c s_2$ is below $\gamma_2 - \beta$, where $\beta = \tau\eta$. A hint $h$ is then built, with two more checks. The signature is the hash, $z$ and $h$. The verifier [rebuilds the high bits of $w$](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=36) from $z$, the public key and $h$, and checks the hash and the ranges.

@@ -1,6 +1,6 @@
 # crypto-agility: lesson build (#132)
 
-[Issue #132](https://github.com/alinademi/quantum-computing-central/issues/132). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 367178c942e386ace6f9a440be1d1d0ccb3f8c6e. Line numbers refer to `src/content/stops/crypto-agility.mdx` at that commit. Sim `src/lib/sims/crypto-agility.ts`, tests `crypto-agility.test.ts`.
+[Issue #132](https://github.com/alinademi/quantum-computing-central/issues/132). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 359e9424304f92aec533b2f05db8a0def852ccda. Line numbers refer to `src/content/stops/crypto-agility.mdx` at that commit. Sim `src/lib/sims/crypto-agility.ts`, tests `crypto-agility.test.ts`.
 
 **Scope:** know where cryptography is used and build systems whose algorithms can be replaced without large changes. **Needs:** crypto-basics (built).
 

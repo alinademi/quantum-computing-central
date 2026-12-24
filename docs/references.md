@@ -984,6 +984,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | zukowski-1993-swapping | Żukowski et al. | 1993 | ''Event-ready-detectors'' Bell experiment via entanglement swapping | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.71.4287 | - | - | Free to Read at the publisher (full PDF without login, 2026-12-24); no reader link, as the link rules allow no APS Letters pages; p. 4287 names entanglement swapping |
 | pan-1998-swapping | Pan et al. | 1998 | Experimental Entanglement Swapping: Entangling Photons That Never Interacted | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.80.3891 | - | - | Free to Read at the publisher (full PDF without login, 2026-12-24); no reader link, as the link rules allow no APS Letters pages; pp. 3892–3893 |
 | jennewein-2002-swapping | Jennewein et al. | 2002 | Experimental Nonlocality Proof of Quantum Teleportation and Entanglement Swapping | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017903 | arXiv:quant-ph/0201134 | https://arxiv.org/abs/quant-ph/0201134v1 | PDF pp. 4–5 |
+| pati-2000-rsp | Pati | 2000 | Minimum classical bit for remote preparation and measurement of a qubit | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.014302 | arXiv:quant-ph/9907022 | https://arxiv.org/abs/quant-ph/9907022v3 | arXiv title: "Minimum cbits for remote preperation and measurement of a qubit" |
+| bennett-2005-rsp | Bennett et al. | 2005 | Remote preparation of quantum states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2004.839476 | arXiv:quant-ph/0307100 | https://arxiv.org/abs/quant-ph/0307100v3 | Theorems 5 and 7, Corollary 6 (PDF p. 4) |
 
 
 ## Learn more

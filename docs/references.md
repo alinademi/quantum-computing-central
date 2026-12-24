@@ -989,6 +989,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mueller-2025-reconciliation | Mueller et al. | 2025 | Performance of Cascade and LDPC Codes for Information Reconciliation on Industrial Quantum Key Distribution Systems | IET Quantum Communication | Paper | Research | 10.1049/qtc2.70003 | arXiv:2408.15758 | https://arxiv.org/abs/2408.15758v1 | arXiv v1 read, not the journal version |
 | tomamichel-2017-reconciliation | Tomamichel et al. | 2017 | Fundamental finite key limits for one-way information reconciliation in quantum key distribution | Quantum Information Processing | Paper | Research | 10.1007/s11128-017-1709-5 | arXiv:1401.5194 | https://arxiv.org/abs/1401.5194v2 | arXiv v2 read |
 | ma-2007-entangled | Ma, Fung and Lo | 2007 | Quantum key distribution with entangled photon sources | Physical Review A | Paper | Research | 10.1103/physreva.76.012307 | arXiv:quant-ph/0703122 | https://arxiv.org/abs/quant-ph/0703122v1 | arXiv v1 read |
+| machnes-2011-control | Machnes et al. | 2011 | Comparing, optimizing, and benchmarking quantum-control algorithms in a unifying programming framework | Physical Review A | Paper | Research | 10.1103/PhysRevA.84.022305 | arXiv:1011.4874 | - | v2 pp. 1-2, 8 |
 | scarani-2009-qkd | Scarani et al. | 2009 | The security of practical quantum key distribution | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.1301 | arXiv:0802.4155 | - | - |
 | schlosshauer-2019-decoherence | Schlosshauer | 2019 | Quantum decoherence | Physics Reports | Review | University | 10.1016/j.physrep.2019.10.001 | arXiv:1911.06282 | - | - |
 | schmidt-2025-resqt | Schmidt et al. | 2025 | Current and Future Directions for Responsible Quantum Technologies: A ResQT Community Perspective | arXiv | Paper | Research | - | arXiv:2509.19815 | - | - |
@@ -1541,8 +1542,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aqt-2026-volume | Alpine Quantum Technologies | 2026 | AQT Sets New European Industry Standard: Introducing the LYNX Series with Record-Breaking Quantum Volume | AQT | Vendor release | Undergraduate | - | - | https://www.aqt.eu/lynx-quantum-volume-record/ | Vendor claim |
 | babbush-2026-ecc | Babbush et al. | 2026 | Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations | arXiv | Paper | Research | - | arXiv:2603.28846 | https://arxiv.org/abs/2603.28846v2 | Preprint |
 | cain-2026-atoms | Cain et al. | 2026 | Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits | arXiv | Paper | Research | - | arXiv:2603.28627 | https://arxiv.org/abs/2603.28627v1 | Preprint |
+| caneva-2011-crab | Caneva, Calarco and Montangero | 2011 | Chopped random-basis quantum optimization | Physical Review A | Paper | Research | 10.1103/PhysRevA.84.022326 | arXiv:1103.0855 | - | v2 pp. 1-3 |
 | webster-2026-pinnacle | Webster et al. | 2026 | The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes | arXiv | Paper | Research | - | arXiv:2602.11457 | https://arxiv.org/abs/2602.11457v2 | Preprint |
 | webster-2026-fixed | Webster, Peham and Cohen | 2026 | The Pinnacle Architecture with fixed connectivity of degree eight | arXiv | Paper | Research | - | arXiv:2609.21249 | https://arxiv.org/abs/2609.21249v1 | Preprint |
+| werninghaus-2021-control | Werninghaus et al. | 2021 | Leakage reduction in fast superconducting qubit gates via optimal control | npj Quantum Information | Paper | Research | 10.1038/s41534-020-00346-2 | arXiv:2003.05952 | - | v1 pp. 1-4 |
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
@@ -2942,7 +2945,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pulse-control | alexander-2020-pulse | Section II, the pulse programming model | https://arxiv.org/pdf/2004.06755v1#page=2 |
 | pulse-control | motzoi-2009-drag | The three-level model, the gate error and DRAG | https://arxiv.org/pdf/0901.0534v3#page=2 |
 | pulse-control | ibm-pulse-migration | What replaced pulse access, and what did not | https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration |
-| optimal-control | glaser-2015-control | Full paper: quantum optimal control roadmap | https://arxiv.org/abs/1508.00442 |
+| optimal-control | machnes-2011-control | GRAPE and other search methods in one framework | https://arxiv.org/pdf/1011.4874v2#page=2 |
+| optimal-control | glaser-2015-control | Roadmap: what optimal control is for | https://arxiv.org/pdf/1508.00442v1#page=4 |
+| optimal-control | werninghaus-2021-control | A search run on a real qubit, and what it gained | https://arxiv.org/pdf/2003.05952v1#page=3 |
 | circuit-cutting | ibm-course-toolsadvantage | Modern workflows: Circuit cutting | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/modern-workflows#circuit-cutting |
 | circuit-cutting | peng-2020-cutting | Full paper: cutting large circuits | https://arxiv.org/abs/1904.00102 |
 | circuit-cutting | mitarai-2021-cutting | Full paper: virtual two-qubit gates | https://arxiv.org/abs/1909.07534 |

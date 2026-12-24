@@ -17,7 +17,7 @@ You want lottery numbers that nobody could have chosen in advance. You ask a qua
 
 Send it a brand new puzzle every time: a random set of quantum operations. Each puzzle has its own favorite answers, a bit like a lopsided die that nobody has seen before. An honest quantum computer just rolls that die and answers fast. Later you spend a long time with a big ordinary computer working out the die's odds, and check that the answers tended to be likely ones.
 
-A cheater who wants to pick a favorite answer would first have to work out the odds too. If that takes much longer than the time you allow, it cannot.
+Now picture a cheater who works out the odds first and then always picks the top answer. If working them out takes much longer than the time you allow, its answer arrives too late.
 
 Where the picture breaks: nobody has proved that no cheater can be fast enough. The promise rests on how much computing a cheater has. Your own secrets, your clock and your checking computer must also be safe.
 
@@ -34,7 +34,7 @@ Where the picture breaks: nobody has proved that no cheater can be fast enough. 
 
 **Worked example**, with made-up odds. A circuit has 4 outputs with odds 0.5, 0.25, 0.15 and 0.1. The score of one answer is 4 times its odds, minus 1. An honest server draws from these odds and expects 0.38, and each answer has 1 bit of min-entropy. A cheater who always sends the first string expects 1.0, with 0 bits.
 
-So the score alone proves nothing. For this cheater the time limit does the work: to find the likeliest string it has to compute the odds, and doing that by direct simulation grows as 2ⁿ for n qubits.
+So the score alone proves nothing. For this cheater the time limit does the work. It finds the likeliest string by computing all 2ⁿ odds for n qubits, so its time grows fast with n, and a short enough limit shuts it out.
 
 **Certified**, in the paper that ran it, means this. For a small number ε, the result is within ε of an ideal that either stops, or outputs bits that are uniform and unrelated to what an outsider holds ([Liu and others, p. 4](https://arxiv.org/pdf/2503.20498v1#page=4)).
 

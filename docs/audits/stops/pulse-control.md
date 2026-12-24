@@ -1,6 +1,6 @@
 # pulse-control: lesson build (#159)
 
-[Issue #159](https://github.com/alinademi/quantum-computing-central/issues/159). Writer evidence for a new lesson. Audited 2026-12-24 at commit ea9f0c6256ce19ee3595835e2c8a32848bcecbd5. Line numbers refer to `src/content/stops/pulse-control.mdx`.
+[Issue #159](https://github.com/alinademi/quantum-computing-central/issues/159). Writer evidence for a new lesson. Audited 2026-12-24 at commit 18986673a1fdecfc67a94337a2d364e9753e05fb. Line numbers refer to `src/content/stops/pulse-control.mdx`.
 
 **Scope:** program the analog pulses under gates (OpenPulse); IBM removed pulse access from its processors in February 2025; its fractional gates cover only some of what pulses were used for. **Needs:** qubit-control, transpilation (built).
 

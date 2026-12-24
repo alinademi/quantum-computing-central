@@ -1,6 +1,6 @@
 # unclonable-crypto: lesson build (#207)
 
-[Issue #207](https://github.com/alinademi/quantum-algos/issues/207). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d5eff5400a90b64ad585cdceebda83e34d0c2c41. Line numbers refer to `src/content/stops/unclonable-crypto.mdx` at that commit. Sim `src/lib/sims/unclonable-crypto.ts`, tests `unclonable-crypto.test.ts`.
+[Issue #207](https://github.com/alinademi/quantum-algos/issues/207). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit dccf85cc1604e03669568924235b073919001e61. Line numbers refer to `src/content/stops/unclonable-crypto.mdx` at that commit. Sim `src/lib/sims/unclonable-crypto.ts`, tests `unclonable-crypto.test.ts`.
 
 **Scope:** copy protection, unclonable encryption and quantum lightning: crypto that only no-cloning makes possible. **Needs:** quantum-money (built). Copying limits belong to no-cloning; bank notes and public-key money to quantum-money, which names lightning once; that page is not changed. Its statement on the group-action scheme (secure in a black-box model if D2X/min holds, Theorem 4.13) and this lesson agree.
 
@@ -8,21 +8,21 @@
 
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
-| uc-01 | Description and answer: what the field does; message results without assumptions; copy protection and lightning under assumptions or idealized models in what was read (2, 3) | Summary | covered by uc-05 to uc-14 | those rows | dated |
+| uc-01 | Description and answer: what the field does; message results without assumptions; copy protection and lightning under assumptions or idealized models in the papers used (2, 3) | Summary | covered by uc-05 to uc-14 | those rows | dated |
 | uc-02 | Myth: one split qubit is read by both with chance at most 0.854, reached (5, 6) | Theorem | PROVEN | proofs 1, 2 | myth wording is a judgment about what readers believe |
 | uc-03 | Kid picture; no experiment found (16-24) | Picture; search result | covered; UNRESOLVED as a fact about the world | searches below | breaks stated |
-| uc-04 | Student: three definitions; game and timing; 3/4 and 0.854 and 0.73; what is proved and the limit (30-46) | Definition; derived | PROVEN | proofs 1, 2; Tomamichel and others p. 3 | none |
-| uc-05 | One-qubit upper bound and attack (52-66) | Theorem | PROVEN | proofs 1, 2; tests | ideal qubit, uniform bit and basis |
-| uc-06 | n qubits: exactly (1/2 + 1/(2 sqrt 2))^n, no computing assumption (68) | Theorem, reported | SOURCE-VERIFIED | Tomamichel and others, Theorem 3, p. 8 | not proved here |
-| uc-07 | One bit, one use, two-message security at 1/2 + O(2^(-n/2)), no assumptions; preprints July 2026 (72) | Theorem, reported | SOURCE-VERIFIED | Ragavan p. 1; Ananth and others p. 1 | preprints |
-| uc-08 | Any length, one use, exponentially small advantage, no assumptions; preprint July 2026 (73) | Theorem, reported | SOURCE-VERIFIED | Bhattacharyya, Broadbent and Culf pp. 1-3, Theorem 2 | preprint |
-| uc-09 | One-bit BB84 scheme meets two-message security; preprint August 2026 (74) | Theorem, reported | SOURCE-VERIFIED | Coladangelo, Liu and Xie pp. 4-6, Corollary 1.2 | preprint; its authors say the result was found with an AI system |
-| uc-10 | Reused keys can only be computationally secure (76) | Claim, reported | SOURCE-VERIFIED | Bhattacharyya and others p. 2 | stated there without proof |
-| uc-11 | Unlimited computing breaks copy protection; possible relative to a quantum oracle (78) | Theorem, reported | SOURCE-VERIFIED | Aaronson p. 2 | none |
-| uc-12 | Under LWE and QFHE some unlearnable programs cannot be copy protected (80) | Theorem, reported | SOURCE-VERIFIED | Ananth and La Placa p. 5, Corollary 3 | informal statement read |
-| uc-13 | Random-oracle protection of compare programs, non-trivial only; PRFs under iO, one-way functions and compute-and-compare obfuscation; point programs under iO and LWE, preprint (81-83) | Theorem, reported | SOURCE-VERIFIED | Coladangelo, Majenz and Poremba p. 1; Coladangelo and others p. 1; Behera and others p. 10 | first and second also need the constructions' other conditions; informal statements read |
-| uc-14 | Lightning: named 2017; degree-2 notes copied (2022); group actions, black-box model and D2X/min; none from standard assumptions found (85) | Theorem, reported; search result | SOURCE-VERIFIED; last part UNRESOLVED as a fact about the world | Zhandry 2017 p. 1; Bilyk and others p. 3; Zhandry p. 35, Theorem 4.13 | dated |
-| uc-15 | Lab rows, Guess, badge, not-shown list (91-93) | Model output | PROVEN (numerical) | proofs 1, 2; tests | none |
+| uc-04 | Student: three definitions; game and timing; 3/4 and 0.854 and 0.73; what is proved and the limit (30-48) | Definition; derived | PROVEN | proofs 1, 2; Tomamichel and others p. 3 | none |
+| uc-05 | One-qubit upper bound and attack (54-68) | Theorem | PROVEN | proofs 1, 2; tests | ideal qubit, uniform bit and basis |
+| uc-06 | n qubits: exactly (1/2 + 1/(2 sqrt 2))^n, no computing assumption (70) | Theorem, reported | SOURCE-VERIFIED | Tomamichel and others, Theorem 3, p. 8 | not proved here |
+| uc-07 | One bit, one use, two-message security at 1/2 + O(2^(-n/2)), no assumptions; preprints July 2026 (74) | Theorem, reported | SOURCE-VERIFIED | Ragavan p. 1; Ananth and others p. 1 | preprints |
+| uc-08 | Any length, one use, exponentially small advantage, no assumptions; preprint July 2026 (75) | Theorem, reported | SOURCE-VERIFIED | Bhattacharyya, Broadbent and Culf pp. 1-3, Theorem 2 | preprint |
+| uc-09 | One-bit BB84 scheme meets two-message security; preprint August 2026 (76) | Theorem, reported | SOURCE-VERIFIED | Coladangelo, Liu and Xie pp. 4-6, Corollary 1.2 | preprint; its authors say the result was found with an AI system |
+| uc-10 | Reused keys can only be computationally secure (78) | Claim, reported | SOURCE-VERIFIED | Bhattacharyya and others p. 2 | stated there without proof |
+| uc-11 | Unlimited computing breaks copy protection; possible relative to a quantum oracle (80) | Theorem, reported | SOURCE-VERIFIED | Aaronson p. 2 | none |
+| uc-12 | Under LWE and QFHE some unlearnable programs cannot be copy protected (82) | Theorem, reported | SOURCE-VERIFIED | Ananth and La Placa p. 5, Corollary 3 | informal statement read |
+| uc-13 | Random-oracle protection of compare programs, non-trivial only; PRFs under iO, one-way functions and compute-and-compare obfuscation; point programs under iO and LWE, preprint (83-85) | Theorem, reported | SOURCE-VERIFIED | Coladangelo, Majenz and Poremba p. 1; Coladangelo and others p. 1; Behera and others p. 10 | first and second also need the constructions' other conditions; informal statements read |
+| uc-14 | Lightning: named and formalized 2017, an idea of Lutomirski and others (2010); degree-2 notes copied (2022); group actions, black-box model and D2X/min; none from standard assumptions found (87) | Theorem, reported; search result | SOURCE-VERIFIED; last part UNRESOLVED as a fact about the world | Zhandry 2017 p. 1; Bilyk and others p. 3; Zhandry p. 35, Theorem 4.13 | dated |
+| uc-15 | Lab rows, Guess, badge, not-shown list (93-96) | Model output | PROVEN (numerical) | proofs 1, 2; tests | none |
 
 ## Proofs
 

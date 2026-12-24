@@ -1,0 +1,82 @@
+---
+description: "IBM's 127-qubit experiment of 2023 with error mitigation, which cases had an exact answer, and what classical methods did with the same circuits."
+answer: "In work published in June 2023, IBM researchers and partners ran circuits on a 127-qubit Eagle processor, reduced the effect of noise by error mitigation, and called the result evidence for utility before fault tolerance. They reported values beyond the reach of current brute-force classical computation. Within weeks other classical methods, based on tensor networks and Pauli terms, computed the same quantities."
+myth:
+  claim: "Classical computers then showed that IBM's measured numbers were wrong."
+  truth: "Mostly they agree. For the deepest circuit, the classical paper of 9 August 2023 says most measured points agree with its values: of the 11 points in its figure, one is clearly outside its error bar and one is at the limit (PDF pp. 8 and 9)."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/utility-2023.ts';
+
+<Depth level="kid">
+
+In 2023 IBM used a quantum chip with 127 qubits, the small parts that hold quantum information, to copy how a grid of tiny magnets changes step by step. The chip is called Eagle.
+
+The chip is noisy: its answers blur. The team made the blur stronger on purpose, watched how the answer moved, and then guessed what it would be with no blur. This is **error mitigation**: making the noise matter less after the run, without fixing each mistake as it happens.
+
+Think of photographs of a sign: a blurry one, a blurrier one, and one blurrier still. From how the letters fade you guess the sharp sign. Where the picture breaks: the guess can be wrong, and more photographs do not make a bad guessing rule right.
+
+IBM said the job was too big for an ordinary computer to do by trying everything. Within weeks, other scientists found cleverer ways to do the sums on ordinary computers. Their answers mostly agreed with IBM's.
+
+</Depth>
+
+<Depth level="student">
+
+**The run.** [Kim and others](https://www.nature.com/articles/s41586-023-06096-3.pdf) (IBM and partners, Nature, June 2023) simulated a kicked Ising model: in each *step*, every qubit is rotated, then every pair of linked qubits interacts. The links are those of the chip, 144 of them. The largest circuit had 20 steps and 2,880 two-qubit gates.
+
+**Error mitigation.** The team learned a model of the noise, amplified the noise on purpose, and extrapolated back to zero noise. See [zero-noise extrapolation](/learn/zne/) and [probabilistic error cancellation](/learn/pec/) for the tools. The paper says this kind of estimate is biased.
+
+**Three kinds of circuit.**
+
+- **A, 5 steps.** Read the average of all qubits, or a product over 10 or 17 of them. Exact classical answers were available, so the chip could be checked.
+- **B, 5 steps and one more round of rotations.** A product over 17 qubits. At the time, an exact answer was available only at special angles.
+- **C, 20 steps.** Qubit 62 alone. Exact answers were available only at special angles.
+
+"Utility" is the authors' word: their [abstract](https://www.nature.com/articles/s41586-023-06096-3.pdf) reports accurate values "beyond the reach of current brute-force classical computation". It is not a proved speedup.
+
+**Worked example: why 30 and 68 matter.** Only some qubits can affect a given readout. For the 10-qubit product after 5 steps, 30 qubits can, once gates that commute with the readout are left out. A full state of 30 qubits takes 16 × 2³⁰ bytes, about 17 GB: a computer can hold it. For a 17-qubit product the paper says the reach grows to 68 qubits, and 16 × 2⁶⁸ bytes is far beyond any computer. That rules out brute force, not every method.
+
+**The replies.** Four of them, all from 2023:
+
+- [Tindall and others](https://arxiv.org/pdf/2306.14887v3#page=3) (26 June): a tensor network shaped like the chip, run on a laptop. For circuits A it matched the exact answers better than the chip did.
+- [Begušić and Chan](https://arxiv.org/pdf/2306.16372v1#page=1) (28 June): a method that follows a short list of Pauli terms, run on one laptop core, in good agreement with the mitigated values.
+- [Anand and others](https://arxiv.org/pdf/2306.17839v1#page=1) (30 June, two authors from IBM): another tensor network. On circuits up to the largest, the classical methods of that week still differed by up to 20%.
+- [Begušić, Gray and Chan](https://arxiv.org/pdf/2308.05077v3#page=8) (9 August): several methods pushed until their results stopped changing, with an estimated error below 0.01 for circuit C.
+
+**Limit.** This is one model on one chip. "Beyond brute force" does not mean beyond every classical method, and agreement between methods is not the same as an exact answer. More in [quantum advantage](/learn/advantage/) and [error mitigation](/learn/error-mitigation/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Circuit.** First-order Trotter steps of $H=-J\sum_{\langle i,j\rangle}Z_iZ_j+h\sum_i X_i$ on the heavy-hex graph of ibm_kyiv: each step is $R_X(\theta_h)$ on every qubit, then $R_{ZZ}(-\pi/2)$ on every link ([Begušić and Chan, eq. 1](https://arxiv.org/pdf/2306.16372v1#page=1)). At $\theta_h$ a multiple of $\pi/2$ the circuit is Clifford, so those points have known answers.
+
+**Mitigation.** Twirled two-qubit layers, a learned sparse Pauli-Lindblad noise model, noise amplified to gains 1, 1.2 and 1.6 (1, 1.3 and 1.6 for circuit B), extrapolation to zero noise, and readout correction. No tool is explained here: see [zero-noise extrapolation](/learn/zne/).
+
+**What could be checked.** Circuit A: brute force on the reduced circuit for the average and the 10-qubit product; for the 17-qubit product, a matrix product state of bond dimension 2,048 on the reduced circuit, which the paper says is exact. Circuit B: only the Clifford points at first; the 9 August paper later computed exact values. Circuit C: none of the papers listed here gives an exact value away from the Clifford points. The experiment's own matrix product state runs for B and C took 8 and 30 hours a point; its paper gives quantum wall-clock times of about 4 and 9.5 hours for the two figures.
+
+**Counting the reach.** Going backwards from the readout, the first gates met are the last $R_{ZZ}$ layer. It commutes with a $Z$ in the readout, so a $Z$ passes nothing to its neighbours there; $X$ and $Y$ do. Further back come $X$ rotations, which turn every reached qubit, so from then on every link passes the reach on. Circuit B ends with a rotation, so nothing is skipped there. Counting every gate gives 68 qubits for the 17-qubit product of Fig. 3c, the number the paper states in its section on classically verifiable values. Leaving the commuting gates out gives 59. For circuit B both counts give 68, the size of the reduced circuit in its section on values beyond exact verification. A count of qubits says nothing about how hard the best method finds the circuit.
+
+**The classical replies, by first posting (all 2023).**
+
+- 26 June, [Tindall, Fishman, Stoudenmire and Sels](https://arxiv.org/pdf/2306.14887v3#page=3) (PRX Quantum 5, 010308). Run: tensor network with belief propagation on all 127 qubits, on a laptop. Compared with: exact values for A, and for B within $10^{-4}$ of exact; for C, no exact value, so an extrapolation checked against its own matrix product state runs.
+- 28 June, [Kechedzhi and others](https://arxiv.org/pdf/2306.15970v2#page=5), Google. Run: circuit C replaced by circuits on 25 to 31 qubits, under a second a point on one GPU. Compared with: the experiment, not an exact value.
+- 28 June, [Begušić and Chan](https://arxiv.org/pdf/2306.16372v1#page=1). Run: sparse Pauli dynamics on one laptop core, all circuits. Compared with: exact values for A, and the experiment.
+- 30 June, [Anand, Temme, Kandala and Zaletel](https://arxiv.org/pdf/2306.17839v1#page=1) (two at IBM). Run: matrix product operators following the readout backwards. Compared with: exact values for A; the experiment; and other classical methods, which differed among themselves by up to 20% on the largest circuits.
+- 2 August, [Dalla Torre and Roses](https://arxiv.org/pdf/2308.01339v2#page=1). Run: a mean-field model that ignores entanglement. Compared with: the overall shape of the experiment only.
+- 6 August, [Liao and others](https://arxiv.org/pdf/2308.03082v1#page=1). Run: projected entangled pair operators. Compared with: exact values for B, reached in 3 seconds on one CPU; for C, an extrapolation, set against the experiment and other methods.
+- 9 August, [Begušić, Gray and Chan](https://arxiv.org/pdf/2308.05077v3#page=8) (Science Advances 10, eadk4321). Run: several methods on all circuits. Compared with: exact values for A and B; for C each other, giving an estimated error below 0.01, not an exact value, with the largest runs taking about a day on one GPU. Then with the experiment.
+- 17 August, [Rudolph and others](https://arxiv.org/pdf/2308.09109v1#page=7). Run: a surrogate built from Pauli paths, up to 20 steps, on a laptop. Compared with: the experiment and another classical result.
+- 27 September, [Patra and others](https://arxiv.org/pdf/2309.15642v3#page=2) (Physical Review Research 6, 013326). Run: a graph-based tensor network at 5 steps, seconds a point on a desktop PC. Compared with: the exact value for the average; the experiment and another tensor network for the 10 and 17 qubit products.
+
+The list is of replies found, not a complete survey.
+
+</Depth>
+
+<Lab title="How far does one answer reach?" intro="Pick a readout from the paper and a number of steps. Count the qubits that can affect it, and the memory a full state of them would take." model="Math calculation" notShown="Measured values, noise, mitigation and every classical method named on this page. A reach count is for a general angle: at special angles fewer qubits may matter.">
+  <Guess {...guess} />
+  <CalcLab id="utility-2023" lab={mathLab} />
+</Lab>

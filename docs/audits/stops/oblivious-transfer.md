@@ -1,6 +1,6 @@
 # oblivious-transfer: lesson build (#180)
 
-[Issue #180](https://github.com/alinademi/quantum-algos/issues/180). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c29b4f54fb8ce7239c6bd7d2078b37395b0b79bb. Line numbers refer to `src/content/stops/oblivious-transfer.mdx` at that commit. Sim `src/lib/sims/oblivious-transfer.ts`, tests `oblivious-transfer.test.ts`.
+[Issue #180](https://github.com/alinademi/quantum-algos/issues/180). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1742ea535b1a73de4c0c673f1024dbe23ed282f9. Line numbers refer to `src/content/stops/oblivious-transfer.mdx` at that commit. Sim `src/lib/sims/oblivious-transfer.ts`, tests `oblivious-transfer.test.ts`.
 
 **Scope:** two-party secure computation fails in general, but works if the cheater's quantum memory is small or noisy. **Needs:** bit-commitment (built).
 
@@ -11,23 +11,23 @@
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | ot-01 | 1-out-of-2 oblivious transfer (2, 3, 30) | Definition | SOURCE-VERIFIED | DFRSS, p. 9; Wehner and others, p. 1 | none |
-| ot-02 | Lo: under the stated setting, a protocol that is ideal for Alice lets Bob get f(i,j) for all j; so no oblivious transfer without limits (3, 6, 18, 32, 52-56) | Theorem | PROVEN | P1; Lo, pp. 6-7 | Ideal case on the page |
-| ot-03 | Two-sided, with errors: secure against Bob means Alice gets 1 - 28 eps (58) | Theorem, reported | SOURCE-VERIFIED | Buhrman and others, Theorem 2 | none |
-| ot-04 | Secure computation fails in general, not for every function; one-sided i XOR j works (3, 60) | Statement | PROVEN | P2 | none |
+| ot-02 | Lo: under the stated setting, a protocol that is ideal for Alice lets Bob get f(i,j) for all j; so no oblivious transfer without limits (3, 6, 18, 32, 54-58) | Theorem | PROVEN | P1; Lo, pp. 6-7 | Ideal case on the page |
+| ot-03 | Two-sided, with errors: secure against Bob means Alice gets 1 - 28 eps (60) | Theorem, reported | SOURCE-VERIFIED | Buhrman and others, Theorem 2 | none |
+| ot-04 | Secure computation fails in general, not for every function; one-sided i XOR j works (3, 32, 62) | Statement | PROVEN | P2 | none |
 | ot-05 | The simple protocol (20, 36-40) | Protocol | SOURCE-VERIFIED | DFRSS, Figure 1; Wehner and others, Protocol 1 | none |
-| ot-06 | An honest Bob gets his string; a cheating Alice never learns c (40, 42, 62) | Statement | PROVEN | P3 | none |
-| ot-07 | A cheating Alice cannot make the two strings depend on c; ideal devices (42, 62) | Theorem, reported | SOURCE-VERIFIED | DFRSS, Proposition 4.5 | Separate proof, as the page says |
-| ot-08 | Random strings turn into chosen ones with one-time pads (62) | Construction | PROVEN | P3 | none |
-| ot-09 | Small memory: the statement of Theorem 4.6 with its protocol, security notion and error (64) | Theorem, reported | SOURCE-VERIFIED | DFRSS, Definition 4.4 and Theorem 4.6 | none |
-| ot-10 | 2005: commitment and Rabin transfer; 2015: weak string erasure up to n - O(log^2 n) (64) | Theorem, reported | SOURCE-VERIFIED | Damgård and others, abstract; Dupuis and others, p. 4 | The second is not oblivious transfer |
-| ot-11 | Noisy memory: the attack model; product bound; the protocol's error bound; general memories (66) | Theorem, reported | SOURCE-VERIFIED | Wehner and others, pp. 3-4; König and others, Theorem I.1 | Each qubit on its own |
-| ot-12 | Storing is right with chance (1+r)/2; measuring at once cos^2(pi/8); crossover at r = 1/sqrt 2 (24, 44, 74-76) | Calculation | PROVEN | P4; tests | These are two plans, not all plans |
-| ot-13 | With no memory, no measurement beats cos^2(pi/8) on average (68) | Theorem | PROVEN | P5; random-measurement test | none |
-| ot-14 | All 20 bits with each qubit on its own: about 4% (44) | Calculation | PROVEN | P6; tests | Not a bound for joint attacks |
-| ot-15 | The memory limit is only needed during the wait (70) | Statement | PROVEN | P7 | none |
-| ot-16 | Classical memory limits only reach about the square (70) | Reported | SOURCE-VERIFIED | Damgård and others, p. 1 | none |
+| ot-06 | An honest Bob gets his string; a cheating Alice never learns c (40, 42, 64) | Statement | PROVEN | P3 | none |
+| ot-07 | A cheating Alice cannot make the two strings depend on c; ideal devices (42, 64) | Theorem, reported | SOURCE-VERIFIED | DFRSS, Proposition 4.5 | Separate proof, as the page says |
+| ot-08 | Random strings turn into chosen ones with one-time pads (64) | Construction | PROVEN | P3 | none |
+| ot-09 | Small memory: the statement of Theorem 4.6 with its protocol, security notion and error (44, 66) | Theorem, reported | SOURCE-VERIFIED | DFRSS, Definition 4.4 and Theorem 4.6 | none |
+| ot-10 | 2005: commitment and Rabin transfer; 2015: weak string erasure up to n - O(log^2 n) (66) | Theorem, reported | SOURCE-VERIFIED | Damgård and others, abstract; Dupuis and others, p. 4 | The second is not oblivious transfer |
+| ot-11 | Noisy memory: the attack model; product bound; the protocol's error bound; general memories (44, 68) | Theorem, reported | SOURCE-VERIFIED | Wehner and others, pp. 3-4; König and others, Theorem I.1 | Each qubit on its own |
+| ot-12 | Storing is right with chance (1+r)/2; measuring at once cos^2(pi/8); crossover at r = 1/sqrt 2 (24, 46, 76-78) | Calculation | PROVEN | P4; tests | These are two plans, not all plans |
+| ot-13 | With no memory, no measurement beats cos^2(pi/8) on average (70) | Theorem | PROVEN | P5; random-measurement test | none |
+| ot-14 | All 20 bits with each qubit on its own: about 4% (46) | Calculation | PROVEN | P6; tests | Not a bound for joint attacks |
+| ot-15 | The memory limit is only needed during the wait (72) | Statement | PROVEN | P7 | none |
+| ot-16 | Classical memory limits only reach about the square (72) | Reported | SOURCE-VERIFIED | Damgård and others, p. 1 | none |
 | ot-17 | Kid picture and its break (16-24) | Picture | PROVEN | P1, P3, P4 in plain words; the scrambling is the protocol's hash step | none |
-| ot-18 | Lab rows, Guess, badge, not-shown list (74-76) | Model output | PROVEN | P4, P6; tests | none |
+| ot-18 | Lab rows, Guess, badge, not-shown list (76-78) | Model output | PROVEN | P4, P6; tests | none |
 
 ## Proofs
 

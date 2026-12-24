@@ -1,6 +1,6 @@
 # linear-optics: lesson build (#143)
 
-[Issue #143](https://github.com/alinademi/quantum-computing-central/issues/143). Writer evidence for a new lesson. Audited 2026-12-24 at commit c08abaa570ee5b7ffc91c9d4fad1783ec0167a68. Line numbers refer to `src/content/stops/linear-optics.mdx`.
+[Issue #143](https://github.com/alinademi/quantum-computing-central/issues/143). Writer evidence for a new lesson. Audited 2026-12-24 at commit 9f5932d0c4c15a1403992dbfb27baa233ffc631a. Line numbers refer to `src/content/stops/linear-optics.mdx`.
 
 **Scope:** beam splitters, Hong-Ou-Mandel bunching, and the proof by Knill, Laflamme and Milburn (KLM) that extra photons, detectors and feed-forward can stand in for photon-photon contact, in principle. **Needs:** photonic, interference (built).
 

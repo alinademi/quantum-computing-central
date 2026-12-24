@@ -1,6 +1,6 @@
 # divincenzo: lesson build (#137)
 
-[Issue #137](https://github.com/alinademi/quantum-algos/issues/137). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/divincenzo.mdx` at that commit. Sim `src/lib/sims/divincenzo.ts`, tests `divincenzo.test.ts`.
+[Issue #137](https://github.com/alinademi/quantum-algos/issues/137). Writer evidence for a new lesson. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/divincenzo.mdx` at that commit. Sim `src/lib/sims/divincenzo.ts`, tests `divincenzo.test.ts`.
 
 **Scope:** the DiVincenzo checklist every qubit type must pass: make, start, keep, compute, read. **Needs:** qubit, measurement (built).
 
@@ -49,3 +49,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | divincenzo-2000-physical | https://arxiv.org/pdf/quant-ph/0002077v3 | arXiv v3 | 200, 157653 | `986fd195d8d4b9605375c3c05eccdc6e970f267df188dd1b226261abe8f76119` | Title and author | PDF pp. 1-7 |
 | fowler-2012-surface | https://arxiv.org/pdf/1208.0928v2 | arXiv v2 | 200, 2552441 | `eaeb6b9d1283fc0fe1040aebb8248a6ea2e7f514ed3981cd8bbfa9e1fb4d4000` | Title and authors | PDF pp. 10-11 |
 | perez-delgado-2011-computers | https://arxiv.org/pdf/0906.4344v2 | arXiv v2 | 200, 291622 | `fab6d96d8abd68dfeb9921eaa3a75c0e927a8463e9b0bf14be208590524a9638` | Title and authors | PDF pp. 1-2 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#137](https://github.com/alinademi/quantum-algos/issues/137).

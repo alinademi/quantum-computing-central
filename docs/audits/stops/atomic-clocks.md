@@ -1,6 +1,6 @@
 # atomic-clocks: lesson build (#133)
 
-[Issue #133](https://github.com/alinademi/quantum-computing-central/issues/133). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 5bc378cd6d4484fa4268486f7f5201a0456b67e4. Line numbers refer to `src/content/stops/atomic-clocks.mdx` at that commit. Sim `src/lib/sims/atomic-clocks.ts`, tests `atomic-clocks.test.ts`.
+[Issue #133](https://github.com/alinademi/quantum-computing-central/issues/133). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5bc378cd6d4484fa4268486f7f5201a0456b67e4. Line numbers refer to `src/content/stops/atomic-clocks.mdx` at that commit. Sim `src/lib/sims/atomic-clocks.ts`, tests `atomic-clocks.test.ts`.
 
 **Scope:** cesium sets the second; optical clocks are now better, can sense height, and may redefine the second. **Needs:** none. `ramsey` is recommended and not built, so the lesson says in plain words how the atom is probed.
 
@@ -53,3 +53,7 @@ Fetched on 2026-12-24 with `curl -sSL`, no cookies, logged out, all HTTP 200. Bo
 | grotti-2023-levelling | https://arxiv.org/abs/2309.14953v3 (PDF) | v3 | 435125 | `acb4a20342662c6993f761fec1aae05730e26b692d0dcf099471748b0b6b8196` | Title and authors | PDF pp. 1, 4 |
 | arnold-2026-lutetium | https://arxiv.org/abs/2512.07346v2 (PDF) | v2 | 5952912 | `5923a93c341b547a523e193b06fd6f0b6064e72aadbb7e97093dfcfd9013d586` | Title and authors | PDF p. 5 |
 | iaea-livechart | https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=133cs | data row | 784 | `c7b12c21d9768892bddea010a370c7b48cbb577af67043d071b002e5424f1643` | Nuclide columns | Half-life column: STABLE |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#133](https://github.com/alinademi/quantum-computing-central/issues/133).

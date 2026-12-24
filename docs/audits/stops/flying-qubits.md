@@ -1,6 +1,6 @@
 # flying-qubits: lesson build (#131)
 
-[Issue #131](https://github.com/alinademi/quantum-algos/issues/131). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ca31c2ff66a24e3f0798be313b64b5231b906980. Line numbers refer to `src/content/stops/flying-qubits.mdx` at that commit. Sim `src/lib/sims/flying-qubits.ts`, tests `flying-qubits.test.ts`.
+[Issue #131](https://github.com/alinademi/quantum-algos/issues/131). Writer evidence for a new lesson. Audited 2026-12-24 at commit ca31c2ff66a24e3f0798be313b64b5231b906980. Line numbers refer to `src/content/stops/flying-qubits.mdx` at that commit. Sim `src/lib/sims/flying-qubits.ts`, tests `flying-qubits.test.ts`.
 
 **Scope:** why photons carry qubits between places, and the codes used: polarization, time-bin, frequency. **Needs:** qubit, photonic (built).
 
@@ -52,3 +52,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | gisin-2007-communication | https://arxiv.org/pdf/quant-ph/0703255v1 | arXiv v1 | 200, 1222904 | `63e595f6e43dd0fcb7a1d0dd812241148551ea76ee0afa23047812c650908e69` | Title and authors | PDF pp. 1-2 |
 | azuma-2023-repeaters | https://arxiv.org/pdf/2212.10820v2 | arXiv v2 | 200, 14420039 | `c2cb2bd70519786b3eba25502e54e0874a3fba2ed969285fa5370d302ca09fcf` | Title and authors | PDF pp. 11, 13 |
 | lukens-2017-frequency | https://arxiv.org/pdf/1612.03131v1 | arXiv v1 | 200, 846177 | `53b9c7354ae495fc3cf0220ae5a1805a36f0b58a17ba602b2f8a86fc43de6679` | Title and authors | PDF pp. 2-3 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#131](https://github.com/alinademi/quantum-algos/issues/131).

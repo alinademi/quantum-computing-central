@@ -1,6 +1,6 @@
 # quantum-illumination: lesson build (#136)
 
-[Issue #136](https://github.com/alinademi/quantum-algos/issues/136). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 37af89bcf4b441ae42d8d6a07bb761d3b9547ba0. Line numbers refer to `src/content/stops/quantum-illumination.mdx` at that commit. Sim `src/lib/sims/quantum-illumination.ts`, tests `quantum-illumination.test.ts`.
+[Issue #136](https://github.com/alinademi/quantum-algos/issues/136). Writer evidence for a new lesson. Audited 2026-12-24 at commit 37af89bcf4b441ae42d8d6a07bb761d3b9547ba0. Line numbers refer to `src/content/stops/quantum-illumination.mdx` at that commit. Sim `src/lib/sims/quantum-illumination.ts`, tests `quantum-illumination.test.ts`.
 
 **Scope:** entanglement helps spot a faint target in loud noise, but gains are small and radar claims are mostly hype. The page does not state "hype" as a finding; it states what was shown and against what. **Needs:** entanglement, noise-channels (built).
 
@@ -87,3 +87,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | barzanjeh-2020-microwave | https://arxiv.org/pdf/1908.03058 | arXiv v3 | 200, 2670283 | `9610744b96d113b376a2e3fe890f53f0589a254bb7be33685f0ed93f5a7d45a2` | Title and authors | pp. 1-6 |
 | assouly-2023-radar | https://arxiv.org/pdf/2211.05684 | arXiv v2 | 200, 2946643 | `eaf16bcdfcdd176a35af4ffbb9f463417478819e1cc617968ec2ca4852648a59` | Title and authors | pp. 1-5 |
 | karsa-2024-radar | https://arxiv.org/pdf/2310.06049 | arXiv v3 | 200, 464865 | `eb4af4c13e815c0bef2b623cc3997ec415cdb02b64223ce5608dcad266253dff` | Title and authors | pp. 4, 7-11 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#136](https://github.com/alinademi/quantum-algos/issues/136).

@@ -1,6 +1,6 @@
 # crypto-agility: lesson build (#132)
 
-[Issue #132](https://github.com/alinademi/quantum-computing-central/issues/132). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 359e9424304f92aec533b2f05db8a0def852ccda. Line numbers refer to `src/content/stops/crypto-agility.mdx` at that commit. Sim `src/lib/sims/crypto-agility.ts`, tests `crypto-agility.test.ts`.
+[Issue #132](https://github.com/alinademi/quantum-computing-central/issues/132). Writer evidence for a new lesson. Audited 2026-12-24 at commit 359e9424304f92aec533b2f05db8a0def852ccda. Line numbers refer to `src/content/stops/crypto-agility.mdx` at that commit. Sim `src/lib/sims/crypto-agility.ts`, tests `crypto-agility.test.ts`.
 
 **Scope:** know where cryptography is used and build systems whose algorithms can be replaced without large changes. **Needs:** crypto-basics (built).
 
@@ -45,3 +45,7 @@ Fetched on 2026-12-24 with `curl -sSL`, no cookies, logged out, all HTTP 200. Bo
 | barker-2025-cswp39 | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf | upd1, updates as of 29 June 2026 | 1083017 | `e6b147d23eba193653f2abb3abe03fc25e63a9a91df918440b5445f9f58e9ac6` | Title page and publication history | PDF pp. 7-9, 12-13, 16, 21-22, 27-28, 47 |
 | ncsc-2025-pqc | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | published 20 March 2025 | 264421 | `fd7f17ab714297cd4df0190768300b58a287f4d253dfbd76d1af03c8bb928157` | Page title | "By 2028" |
 | newhouse-2023-sp1800-38 | https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1) | preliminary draft, 19 December 2023 | 45774 | `6228dcd1ab99edd4f10f7a9ea74f7954c15eb38578a667f72a63055cb86619ec` | Page title | Announcement text |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#132](https://github.com/alinademi/quantum-computing-central/issues/132).

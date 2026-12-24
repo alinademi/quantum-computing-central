@@ -1,6 +1,6 @@
 # quantum-internet: lesson build (#130)
 
-[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 187be4914d15a268569a40c09e0ea3c0f328749e. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
+[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson. Audited 2026-12-24 at commit 187be4914d15a268569a40c09e0ea3c0f328749e. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
 
 **Scope:** six stages from trusted-repeater networks to quantum computing networks, and what each unlocks. **Needs:** teleportation (built).
 
@@ -74,3 +74,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | joshi-2020-network | https://arxiv.org/pdf/1907.08229v4 | arXiv v4 | 200, 5943574 | `027a95c31e6e12595122742d9af3c3b0f05ff85032d88f0049bc5242a91b3ffa` | Title and authors | PDF pp. 1-4 |
 | borges-2026-network | https://arxiv.org/pdf/2611.17265v1 | arXiv v1 | 200, 11207996 | `7f017b7ffb2da701255ff7a5dfcacafc588a1369fb8da428dd45c2c61ce89077` | Title and authors | PDF pp. 1, 8, 10 |
 | liu-2024-metro | https://arxiv.org/pdf/2309.00221v1 | arXiv v1 | 200, 9704773 | `9340020cf8a8e1581814c01de1108df7743ea705ccd9278055b8360797ef7981` | Title and authors | PDF pp. 1 and 20 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#130](https://github.com/alinademi/quantum-algos/issues/130).

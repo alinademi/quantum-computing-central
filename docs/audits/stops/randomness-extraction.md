@@ -1,6 +1,6 @@
 # randomness-extraction: lesson build (#138)
 
-[Issue #138](https://github.com/alinademi/quantum-algos/issues/138). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 7547396cca8a12b2e7c128277e2d213f1679b50f. Line numbers refer to `src/content/stops/randomness-extraction.mdx` at that commit. Sim `src/lib/sims/randomness-extraction.ts`, tests `randomness-extraction.test.ts`.
+[Issue #138](https://github.com/alinademi/quantum-algos/issues/138). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7547396cca8a12b2e7c128277e2d213f1679b50f. Line numbers refer to `src/content/stops/randomness-extraction.mdx` at that commit. Sim `src/lib/sims/randomness-extraction.ts`, tests `randomness-extraction.test.ts`.
 
 **Scope:** raw bits can be biased and linked; extractors squeeze them into fewer good bits, and entropy estimates and health tests (NIST SP 800-90B) check the source, without proving it. **Needs:** quantum-random, shannon-entropy (built).
 
@@ -57,3 +57,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | barker-2025-sp80090c | https://csrc.nist.gov/pubs/sp/800/90/c/final | September 2025 | 200 (page) | page only | Title and authors | Date and abstract |
 | ma-2016-qrng | https://arxiv.org/pdf/1510.08957v2 | arXiv v2 | 200, 601826 | `9a30e9621d463512b139302928cdd163ae6759ebac181046eb571b2a4dee6963` | Title and authors | PDF pp. 2, 20, 22 |
 | herrero-2017-qrng | https://arxiv.org/pdf/1604.03304v2 | arXiv v2 | 200, 761992 | `003837ec1ea7c5f4981df75d0ee5736213aa05259bd4932a151fef1abdb9778a` | Title and authors | PDF pp. 34-37 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#138](https://github.com/alinademi/quantum-algos/issues/138).

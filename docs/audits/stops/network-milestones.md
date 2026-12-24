@@ -1,6 +1,6 @@
 # network-milestones: lesson build (#135)
 
-[Issue #135](https://github.com/alinademi/quantum-algos/issues/135). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/network-milestones.mdx` at that commit. Sim `src/lib/sims/network-milestones.ts`, tests `network-milestones.test.ts`.
+[Issue #135](https://github.com/alinademi/quantum-algos/issues/135). Writer evidence for a new lesson. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/network-milestones.mdx` at that commit. Sim `src/lib/sims/network-milestones.ts`, tests `network-milestones.test.ts`.
 
 **Scope:** three milestones: the DARPA key network (in the lab 2003, over city fiber from June 2004), the Delft three-node entanglement network (2021), and the Boston memory link through 35 km of city fiber (2024). **Needs:** none. Entanglement, swapping and BB84 are linked on the page.
 
@@ -46,3 +46,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | pompili-2021-multinode | https://arxiv.org/pdf/2102.04471 | arXiv v1 | 200, 4375137 | `e32c7a0dec5b226d4125d69d9e5f5e081e13039ae3be20f919badb558e2ee8ad` | Title and authors | Main text and supplement setup |
 | knaut-2024-memory | https://arxiv.org/pdf/2310.01316 | arXiv v2 | 200, 11859772 | `46e126618c87fa8e1bbd93fb9410bfb2ba0c2ca44424e057a90df51a647178e3` | Title and authors | PDF pp. 1-6, Figs. 1-4 |
 | gisin-2002-qkd | https://arxiv.org/pdf/quant-ph/0101098 | arXiv v2 | 200, 1378404 | `70ebf98a072055b58e900d4e8c3ef562edb1c7f7fbca3a55b886d32bd7d75890` | Title and authors | PDF p. 30 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#135](https://github.com/alinademi/quantum-algos/issues/135).

@@ -1,6 +1,6 @@
 # quantum-sensing: lesson build (#134)
 
-[Issue #134](https://github.com/alinademi/quantum-algos/issues/134). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/quantum-sensing.mdx` at that commit. Sim `src/lib/sims/quantum-sensing.ts`, tests `quantum-sensing.test.ts`.
+[Issue #134](https://github.com/alinademi/quantum-algos/issues/134). Writer evidence for a new lesson. Audited 2026-12-24 at commit 83c4a0d6354439c701a59b2d524971b2bc76dd96. Line numbers refer to `src/content/stops/quantum-sensing.mdx` at that commit. Sim `src/lib/sims/quantum-sensing.ts`, tests `quantum-sensing.test.ts`.
 
 **Scope:** using fragile quantum states as sensitive probes, up to the limits that chance and noise set; the three types of quantum sensor. **Needs:** superposition, measurement (built). Phase and entanglement are explained or linked on the page.
 
@@ -52,3 +52,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 |---|---|---|---|---|---|---|
 | degen-2017-sensing | https://arxiv.org/pdf/1611.02427v2 | arXiv v2 | 200, 1993882 | `fa84b788e0657d5db0add13062987ed2c8240676a122569f21b48fcf4f925df3` | Title and authors | PDF pp. 1-4, 13-17, 32-33 |
 | huelga-1997-frequency | https://arxiv.org/pdf/quant-ph/9707014 | arXiv v1 | 200, 232982 | `7dafa5e8a69f2703c7d0306c309f0538a83107bfb80100e21bc3d7048cdfe4bd` | Title and authors | PDF pp. 1-4 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#134](https://github.com/alinademi/quantum-algos/issues/134).

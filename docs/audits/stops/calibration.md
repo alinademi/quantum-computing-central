@@ -1,6 +1,6 @@
 # calibration: lesson build (#139)
 
-[Issue #139](https://github.com/alinademi/quantum-algos/issues/139). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b1c29c888bf68faddd949471e4f3da44e3fe5105. Line numbers refer to `src/content/stops/calibration.mdx` at that commit. Sim `src/lib/sims/calibration.ts`, tests `calibration.test.ts`.
+[Issue #139](https://github.com/alinademi/quantum-algos/issues/139). Writer evidence for a new lesson. Audited 2026-12-24 at commit b1c29c888bf68faddd949471e4f3da44e3fe5105. Line numbers refer to `src/content/stops/calibration.mdx` at that commit. Sim `src/lib/sims/calibration.ts`, tests `calibration.test.ts`.
 
 **Scope:** tuning frequencies and pulse shapes (for example DRAG), then tuning again as qubits drift; often automated. **Needs:** qubit-control, t1-t2 (built).
 
@@ -43,3 +43,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | kelly-2018-optimus | https://arxiv.org/pdf/1803.03226 | arXiv v1 (preprint) | 200, 458541 | `fb3c51d563c8a99398a0aa8283424e829c1599d953a96d2bf30f363bb028f899` | Title and authors | PDF pp. 1-5 |
 | motzoi-2009-drag | https://arxiv.org/pdf/0901.0534 | arXiv v3 | 200, 232513 | `9a88f90c4e000e1a7a878ade24c98d47fd7096ecd5c6b6d57d3e444419e9988e` | Title and authors | PDF pp. 1-4 |
 | krantz-2019-guide | https://arxiv.org/pdf/1904.06560 | arXiv v5 | 200, 5205132 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | Title and authors | Section IV.D.3, PDF pp. 30-31 |
+
+## Independent review, 2026-12-24, revision 3e55d3e3b109cff7a5b495e3d1a4b73175f8593f
+
+PASS. The review is the `Review:` line for this revision on [#139](https://github.com/alinademi/quantum-algos/issues/139).

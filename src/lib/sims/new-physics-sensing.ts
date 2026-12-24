@@ -19,7 +19,7 @@ export const WINDOWS = [
 
 export function search(mass: number, coupling: number) {
   const window = WINDOWS.find((w) => mass >= w.lo && mass <= w.hi);
-  const state = !window ? 'untested' : coupling >= window.from ? 'excluded' : 'allowed';
+  const state: 'untested' | 'excluded' | 'allowed' = !window ? 'untested' : coupling >= window.from ? 'excluded' : 'allowed';
   return { window, state };
 }
 

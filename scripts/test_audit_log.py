@@ -117,6 +117,63 @@ class ChangedSince(unittest.TestCase):
             log.changed(self.root, "0" * 40, "qft")
 
 
+class LessonsAddedAfterTheRounds(unittest.TestCase):
+    """100 lessons of rounds 13 to 22, and one that names no round."""
+    REVIEW = "\n## Independent review, 2027-01-06, revision %s\n" % ("b" * 40)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.ids = ["r%d-%d" % (n, i) for n in range(13, 23) for i in range(10)]
+        for lesson in self.ids:
+            self.report(lesson, "Batch %s. 2026-12-04. %s" % (lesson[1:3], SHA))
+        self.git("init", "-q")
+        (self.root / "src/content/stops").mkdir(parents=True)
+        (self.root / "src/content/stops/new.mdx").write_text("one\n")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                 "commit", "-qm", "one")
+        self.pin = self.git("rev-parse", "HEAD")
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", str(self.root), *args], check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def report(self, lesson, head, rest=""):
+        path = self.root / ("docs/audits/stops/%s.md" % lesson)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# %s\n\n%s\n%s" % (lesson, head, rest))
+
+    def new(self, record, rest="", commit=None):
+        self.report("new", "2027-01-05. Audited revision: %s" % (commit or self.pin), rest)
+        records = {lesson: {"kind": "queued"} for lesson in self.ids}
+        records["new"] = {"kind": record}
+        return log.later_rounds(self.root, self.ids + ["new"], records)["new"]
+
+    def test_given_it_is_queued_then_it_has_no_review(self):
+        got = self.new("queued", self.REVIEW + "## Follow-up, 2027-01-07\n")
+        self.assertEqual((got["round"], got["first_audit"], got["passed"], got["checks"], got["pins"]),
+                         (None, "2027-01-05", None, [], []))
+
+    def test_given_it_is_reviewed_then_the_review_heading_gives_date_and_commit(self):
+        got = self.new("reviewed", self.REVIEW + "## Follow-up, 2027-01-07\n")
+        self.assertEqual((got["passed"], got["checks"], got["pins"]),
+                         ("2027-01-06", [("2027-01-07", None)], ["b" * 40]))
+
+    def test_given_reviewed_without_a_review_heading_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "Independent review"):
+            self.new("reviewed")
+
+    def test_given_a_commit_that_does_not_hold_the_lesson_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "does not hold"):
+            self.new("queued", commit=SHA)
+
+    def test_given_no_audit_file_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "no audit file docs/audits/stops/gone.md"):
+            log.later_rounds(self.root, ["gone"], {"gone": {"kind": "queued"}})
+
+
 class ChangedPartsCheck(unittest.TestCase):
     TEXT = ("## Certification, 2026-12-22 (#330)\n\n"
             f"Certified revision: `{SHA}`. Later commits change only audits.\n\n"

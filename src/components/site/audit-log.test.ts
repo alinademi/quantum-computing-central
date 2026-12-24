@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import log from '../../../docs/audits/log.json' with { type: 'json' };
-import { examples, facts, kindOf, openTickets, rows, shortDate, timeline, when } from '../../lib/audit-log.ts';
+import { examples, facts, factsOf, kindOf, openTickets, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
 import { matches } from '../../lib/evidence-filter.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central/';
@@ -12,13 +12,13 @@ const repo = 'https://github.com/alinademi/quantum-computing-central/';
 test('Given log.json, when the page counts, then each count is the one in the data', () => {
   assert.equal(facts.lessons, readdirSync('src/content/stops').filter((f) => f.endsWith('.mdx')).length);
   assert.equal(facts.reports, log.lessons.filter((l) => existsSync(l.report)).length);
-  assert.equal(facts.secondRead, log.lessons.filter((l) => l.round <= 12).length);
+  assert.equal(facts.secondRead, log.lessons.filter((l) => l.round !== null && l.round <= 12).length);
   assert.equal(facts.changedAfterAudit, log.lessons.filter((l) => l.changed_after_audit === true).length);
   assert.equal(facts.changedSinceCheck, log.lessons.filter((l) => l.changed_since_check === true).length);
   assert.equal(facts.noVersion, log.lessons.filter((l) => l.changed_since_check === null).length);
   assert.equal(facts.rounds, Object.keys(log.rounds).length);
   assert.equal(facts.sentBack, Object.values(log.rounds).filter((r) => r.ticket_sent_back).length);
-  assert.equal(facts.queued, log.lessons.filter((l) => l.record === 'queued').length);
+  assert.equal(facts.queued, log.lessons.filter((l) => l.round !== null && l.record === 'queued').length);
   assert.equal(log.reading_links.uses, readFileSync('docs/audits/reader-links-9.jsonl', 'utf8').trim().split('\n').length);
 });
 
@@ -30,6 +30,20 @@ test('Given a latest check, then its kind says how far the review went', () => {
   // A round whose review nobody has read for this page must stop the build, not borrow a description.
   assert.throws(() => kindOf({ latest_kind: 'round_review', round: 14 }), /round 14/);
   assert.equal(rows.length, log.lessons.length);
+});
+
+test('Given a lesson added after the rounds, then no count says it was reviewed before it was', () => {
+  const added: Lesson = { ...log.lessons[0], round: null, record: 'queued', latest_check: null, latest_kind: null,
+    checked_commit: null, changed_since_check: null, first_audit: '2027-01-05', dec22: null };
+  const got = factsOf([...log.lessons, added]);
+  assert.deepEqual(
+    [got.lessons, got.added, got.notReviewed, got.secondRead, got.narrower, got.queued],
+    [facts.lessons + 1, facts.added + 1, facts.notReviewed + 1, facts.secondRead, facts.narrower, facts.queued]);
+  assert.equal(got.checks.to, '2027-01-05');
+  assert.equal(kindOf(added), 'none');
+  const passed = factsOf([...log.lessons, { ...added, record: 'reviewed', latest_check: '2027-01-06', latest_kind: 'lesson_review' }]);
+  assert.deepEqual([passed.notReviewed, passed.narrower], [facts.notReviewed, facts.narrower + 1]);
+  assert.equal(kindOf({ latest_kind: 'lesson_review', round: null }), 'lesson');
 });
 
 test('Given the changed-since filter, then only the changed lessons match', () => {

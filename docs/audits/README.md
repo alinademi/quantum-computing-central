@@ -390,6 +390,10 @@ provenance; leave them intact as records evolve.
 6. `/audits/` is built from these records, the reports and the lesson files.
    Run `python3 -B scripts/audit_log.py`; if it lists differences, run it
    with `--write` and commit `log.json`. CI fails on a difference.
+7. A lesson built after the audit rounds shows no review on `/audits/` until
+   its record is `reviewed` and its report has the heading
+   `## Independent review, <date of the PASS>, revision <commit that passed>`.
+   Add both on the lesson's branch, then get a PASS on that commit and merge.
 
 Limitations: the guard checks that a reviewed SHA resolves to a Git commit and is named in the report, not that the pinned commit has the same inputs as the present tree. The observer must compare the exact candidate inputs. Fingerprinting is deterministic change detection, not a proof,
 source-body verifier, release or accessibility certification. The simple

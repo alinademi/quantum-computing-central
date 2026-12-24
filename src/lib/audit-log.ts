@@ -21,23 +21,27 @@ export function when(from: string, to = from) {
   return `${start} to ${b.startsWith(month) ? b.slice(month.length) : b}`;
 }
 
-export const kindWords = { second: 'Second read', lesson: 'Lesson review', group: 'Group review', changed: 'Changed parts' };
+export const kindWords = { second: 'Second read', lesson: 'Lesson review', group: 'Group review', changed: 'Changed parts', none: 'Not recorded' };
 export type Kind = keyof typeof kindWords;
 // What the passing review of each round says it did. Rounds 1 to 12: every review section says each level was read.
 // Round 13: each lesson's note lists the calculations worked again. Rounds 16 to 22: one note shared by many lessons.
 const groupRounds = [16, 17, 18, 19, 20, 21, 22];
-export function kindOf(l: { latest_kind: string; round: number }): Kind {
+// A lesson added after the rounds has round null, and no kind of check until its review is on record.
+export function kindOf(l: { latest_kind: string | null; round: number | null }): Kind {
+  if (l.latest_kind === null) return 'none';
   if (l.latest_kind === 'changed_parts') return 'changed';
   if (l.latest_kind === 'second_read') return 'second';
-  if (l.round === 13) return 'lesson';
-  if (groupRounds.includes(l.round)) return 'group';
+  if (l.latest_kind === 'lesson_review' || l.round === 13) return 'lesson';
+  if (l.round !== null && groupRounds.includes(l.round)) return 'group';
   throw new Error(`audit log: no words for the review of round ${l.round}`);
 }
 
-const lessons = log.lessons;
-type Lesson = (typeof lessons)[number];
-const inRounds = (...rounds: number[]) => lessons.filter((l) => rounds.includes(l.round));
-const upTo12 = lessons.filter((l) => l.round <= 12), after12 = lessons.filter((l) => l.round > 12);
+export type Lesson = Omit<(typeof log.lessons)[number], 'round' | 'latest_check' | 'latest_kind'>
+  & { round: number | null; latest_check: string | null; latest_kind: string | null };
+const lessons: Lesson[] = log.lessons;
+const inRounds = (...rounds: number[]) => lessons.filter((l) => l.round !== null && rounds.includes(l.round));
+const firstRead = (l: Lesson) => l.round !== null && l.round <= 12;
+const upTo12 = lessons.filter(firstRead), after12 = lessons.filter((l) => l.round !== null && l.round > 12);
 const span = (dates: string[]) => { const s = [...dates].sort(); return { from: s[0], to: s[s.length - 1] }; };
 
 export const rows = lessons.map((l) => {
@@ -50,20 +54,29 @@ export const rows = lessons.map((l) => {
   };
 }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
-export const facts = {
-  lessons: lessons.length,
-  reports: lessons.filter((l) => l.report).length,
-  checks: span(lessons.flatMap((l) => [l.first_audit, l.latest_check])),
-  secondRead: upTo12.length,
-  changedAfterAudit: lessons.filter((l) => l.changed_after_audit).length,
-  changedSinceCheck: lessons.filter((l) => l.changed_since_check === true).length,
-  noVersion: lessons.filter((l) => l.changed_since_check === null).length,
-  rounds: Object.keys(log.rounds).length,
-  sentBack: Object.values(log.rounds).filter((r) => r.ticket_sent_back).length,
-  queued: lessons.filter((l) => l.record === 'queued').length,
-  accessLimits: log.access_limits,
-  ticketsAsOf: log.tickets_as_of,
-};
+export function factsOf(all: Lesson[]) {
+  const secondRead = all.filter(firstRead).length;
+  const added = all.filter((l) => l.round === null);
+  const notReviewed = added.filter((l) => l.latest_kind === null).length;
+  return {
+    lessons: all.length,
+    reports: all.filter((l) => l.report).length,
+    checks: span(all.flatMap((l) => (l.latest_check ? [l.first_audit, l.latest_check] : [l.first_audit]))),
+    secondRead,
+    narrower: all.length - secondRead - notReviewed,
+    added: added.length,
+    notReviewed,
+    changedAfterAudit: all.filter((l) => l.changed_after_audit).length,
+    changedSinceCheck: all.filter((l) => l.changed_since_check === true).length,
+    noVersion: all.filter((l) => l.changed_since_check === null).length,
+    rounds: Object.keys(log.rounds).length,
+    sentBack: Object.values(log.rounds).filter((r) => r.ticket_sent_back).length,
+    queued: all.filter((l) => l.round !== null && l.record === 'queued').length,
+    accessLimits: log.access_limits,
+    ticketsAsOf: log.tickets_as_of,
+  };
+}
+export const facts = factsOf(lessons);
 
 type Link = { label: string; url: string };
 export type Row = { from: string; to: string; text: string; links: Link[] };
@@ -92,9 +105,9 @@ export const timeline: Row[] = [
     issue(519), issue(526)),
   reviewed((c) => `${c} lessons (rounds 1 to 12) had a second read by another agent.`, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
   reviewed((c) => `${c} lessons (rounds 13 to 15) passed review. Each lesson had its own review.`, 13, 14, 15),
-  row(span(later.map((l) => l.latest_check)), `Fixes and follow-ups were checked on ${later.length} lessons of rounds 13 to 22.`, reports),
+  row(span(later.map((l) => l.latest_check!)), `Fixes and follow-ups were checked on ${later.length} lessons of rounds 13 to 22.`, reports),
   reviewed((c) => `${c} lessons (rounds 16, 17, 18 and 20) passed a group review.`, 16, 17, 18, 20),
-  row(on(span(dec22('changed').map((l) => l.latest_check)).from),
+  row(on(span(dec22('changed').map((l) => l.latest_check!)).from),
     `Only the changed parts of rounds 1 to 12 were checked again. ${dec22('changed').length} lessons had changed. ${dec22('unchanged').length} had not changed in their text, their own lab code, their curriculum line or their reading list. Shared lab code had changed.`,
     issue(330)),
   row({ from: links.first, to: links.last },

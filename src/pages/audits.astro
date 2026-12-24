@@ -6,6 +6,7 @@ import ScrollTable from '../components/stop/ScrollTable.astro';
 import { day, examples, facts, rows, shortDate, stillOpen, timeline, when } from '../lib/audit-log.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central';
+const newer = `${facts.notReviewed} newer ${facts.notReviewed === 1 ? 'lesson' : 'lessons'}`;
 const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Every lesson'], ['limits', 'Limits and method']];
 ---
 <Layout title="Audit log" description={`When and how each of the ${facts.lessons} lessons was checked for scientific errors by AI agents, what changed since, and what is still open.`}>
@@ -14,7 +15,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
       <p class="label">Audit log</p>
       <h1>How the lessons were checked</h1>
       <p class="answer">Every one of the {facts.lessons} lessons has a written audit for scientific errors. This page shows when, how, and what is still open.</p>
-      <p class="notice">AI agents did these checks. One agent audited a lesson and another reviewed the work. The records show no review by a human expert. This is not peer review. If you find an error, <a href={`${repo}/issues/new`}>please tell us</a>.</p>
+      <p class="notice">AI agents did these checks. One agent audited a lesson and another reviewed the work.{facts.notReviewed > 0 && ` For ${newer}, no passed review is on record yet.`} The records show no review by a human expert. This is not peer review. If you find an error, <a href={`${repo}/issues/new`}>please tell us</a>.</p>
       <nav class="jump" aria-label="Parts">{jumps.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
     </header>
 
@@ -23,10 +24,10 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
       <dl class="facts">
         <div><dt>Lessons with an audit report</dt><dd data-fact="reports">{facts.reports} of {facts.lessons}</dd></div>
         <div><dt>When the checks ran</dt><dd data-fact="checks">{when(facts.checks.from, facts.checks.to)}</dd></div>
-        <div><dt>Read again in full by a second agent</dt><dd data-fact="second">{facts.secondRead} lessons. The other {facts.lessons - facts.secondRead} had a narrower review.</dd></div>
+        <div><dt>Read again in full by a second agent</dt><dd data-fact="second">{facts.secondRead} lessons. The other {facts.narrower} had a narrower review.{facts.notReviewed > 0 && ` No review is on record for ${newer}.`}</dd></div>
         <div><dt>Changed since their first audit</dt><dd data-fact="changed">{facts.changedAfterAudit} lessons. Not every change fixed an error: some added a condition, a source or a question.</dd></div>
         <div><dt>Changed since their latest check</dt><dd data-fact="since">{facts.changedSinceCheck} lessons. For {facts.noVersion} more, no checked version was recorded, so we cannot tell.</dd></div>
-        <div><dt>Work sent back by a reviewer</dt><dd data-fact="sent">At least {facts.sentBack} of the {facts.rounds} rounds. Lessons were audited in rounds of 10 or 20.</dd></div>
+        <div><dt>Work sent back by a reviewer</dt><dd data-fact="sent">At least {facts.sentBack} of the {facts.rounds} rounds. {facts.added > 0 ? `The first ${facts.lessons - facts.added} lessons` : 'Lessons'} were audited in rounds of 10 or 20.</dd></div>
       </dl>
     </section>
 
@@ -37,6 +38,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
           <li>{o.text} <a href={o.ticket.url}>{o.ticket.label}</a>{o.lesson && <> · <a href={o.lesson.url}>{o.lesson.name}</a></>}</li>
         ))}
         <li>For {facts.queued} lessons the review passed, but the lesson’s record file, <a href={`${repo}/blob/main/docs/audits/coverage.json`}><code>docs/audits/coverage.json</code></a>, still says “queued”.</li>
+        {facts.notReviewed > 0 && <li>For {newer}, no passed review is on record yet.</li>}
         <li>An automatic check cannot open {facts.accessLimits} links in the site’s reference list. They are not missing pages: each is <a href={`${repo}/blob/main/docs/references.md#known-access-limits`}>listed with the reason</a>.</li>
       </ul>
     </section>
@@ -77,6 +79,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
         <div><dt>Lesson review</dt><dd>Another agent worked the main calculations of the lesson again.</dd></div>
         <div><dt>Group review</dt><dd>Many lessons were reviewed under one note. For rounds 19, 21 and 22, the note says that not every report was read line by line. For rounds 16, 17, 18 and 20, it does not say that each lesson was read in full.</dd></div>
         <div><dt>Changed parts</dt><dd>Only what had changed or been added was checked. The rest keeps its earlier check.</dd></div>
+        {facts.notReviewed > 0 && <div><dt>Not recorded</dt><dd>The lesson has an audit report, but its record does not show a passed review.</dd></div>}
       </dl>
       <form class="search" role="search" hidden>
         <label class="label" for="aq">Search the lessons</label>
@@ -95,7 +98,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
               <tr data-q={r.q} data-status={r.status} data-kind={r.kind}>
                 <th scope="row"><a href={r.url}>{r.name}</a></th>
                 <td><time datetime={r.first}>{shortDate(r.first)}</time></td>
-                <td><time datetime={r.latest}>{shortDate(r.latest)}</time></td>
+                <td>{r.latest ? <time datetime={r.latest}>{shortDate(r.latest)}</time> : 'None'}</td>
                 <td>{r.kindWord}</td>
                 <td>{r.since}</td>
                 <td><a href={r.report}>Report<span class="visually-hidden"> on {r.name}</span></a></td>

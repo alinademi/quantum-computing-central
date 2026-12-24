@@ -1,6 +1,6 @@
 # ustc-advantage: lesson build (#166)
 
-[Issue #166](https://github.com/alinademi/quantum-computing-central/issues/166). Writer evidence for a new lesson. Audited 2026-12-24 at commit c2e242082edb701808f6fb7722b6e3d20e6926f9. Line numbers refer to `src/content/stops/ustc-advantage.mdx`.
+[Issue #166](https://github.com/alinademi/quantum-computing-central/issues/166). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7f98a5482a36179fd96dbf87813d8ee2be1c43b4. Line numbers refer to `src/content/stops/ustc-advantage.mdx`.
 
 **Scope:** USTC claims with photons (Jiuzhang, 2020) and superconducting chips (Zuchongzhi, a 105-qubit chip, 83 used for sampling, published 2025). **Needs:** boson-sampling, rcs (built). The qubit wording and the added sources in the curriculum line were approved for this ticket round. A dated line on Jiuzhang 4.0 (2026) was added for currency.
 
@@ -38,7 +38,7 @@
 
 ## Test checks
 
-The tests were seen to fail for the intended reason on two planted faults: a cap twice too large, and a squeezing half of the right value.
+The tests were seen to fail for the intended reason on two planted faults: a cap twice too large, and a squeezing half of the right value. A later review found that small values lost figures on screen; a test now covers it.
 
 ## Source errors and errata
 
@@ -66,6 +66,8 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 | deng-2023-graphs | https://arxiv.org/pdf/2302.00936 | v2 | 5921138 | `5827cfe1620addce41d90178b4906ca715367413688f24d55d9c2e9e71334389` | p. 1 |
 | oh-2024-graphs | https://arxiv.org/pdf/2302.00536 | v2 | 1852339 | `1a11dd95a2259152ab831b7fd0b74329a0a1bc5253b8818c12928341acd10829` | p. 1 |
 | larose-2024-history | https://arxiv.org/pdf/2412.14703 | v3 | 841209 | `a5076f216ba4ac31fbd9ec2740ecc85ef7711c65b2c7e1df42f9f9dc8014cc06` | Sections 2.3, 2.4 (reading pick) |
+| publisher record for the 2026 article | https://api.crossref.org/works/10.1038/s41586-026-10523-6 | record | 22983 | `8688b15090d9e990a6d04a8ee7eb2ff4ce79306fc7fe010b65bad86f73309b58` | title, authors, volume, date |
+| Chinese Academy of Sciences news | https://english.cas.cn/newsroom/headlines/202605/t20260514_1159331.shtml | 2026-05-14 | 43703 | `5dcae881c3ac9483cba8f492e5e7d3420b1bbb1b8d8a84f07d1f0f3ba077adb3` | headline, date |
 
 ## Not checked
 

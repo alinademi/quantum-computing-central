@@ -5,7 +5,7 @@ import { InputError, parseDecimal, type MathLab } from './math-lab.ts';
 const SOURCE = 1e7, WINDOW = 1e-9;
 const passed = (km: number, dB: number): number => 10 ** (-(km * dB) / 10);
 
-/** a and b are fibre lengths in km, dB the loss per km, dark the dark counts per second at each end. */
+/** a and b are fiber lengths in km, dB the loss per km, dark the dark counts per second at each end. */
 export function link(a: number, b: number, dB: number, dark: number) {
   const pairs = SOURCE * passed(a, dB) * passed(b, dB);
   const chance = (SOURCE * passed(a, dB) + dark) * (SOURCE * passed(b, dB) + dark) * WINDOW;
@@ -19,13 +19,13 @@ const options = (values: string[]) => values.map((value) => ({ value, label: val
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'a', label: 'Fibre from the source to Alice, km', initial: '50', hint: 'From 0 to 500.' },
-    { key: 'b', label: 'Fibre from the source to Bob, km', initial: '50', hint: 'From 0 to 500.' },
-    { key: 'loss', label: 'Fibre loss, dB per km', initial: '0.2', options: options(LOSSES) },
+    { key: 'a', label: 'Fiber from the source to Alice, km', initial: '50', hint: 'From 0 to 500.' },
+    { key: 'b', label: 'Fiber from the source to Bob, km', initial: '50', hint: 'From 0 to 500.' },
+    { key: 'loss', label: 'Fiber loss, dB per km', initial: '0.2', options: options(LOSSES) },
     { key: 'dark', label: 'Dark counts per second at each end', initial: '100', options: options(DARKS) },
   ],
   run: ({ a, b, loss, dark }) => {
-    const toA = parseDecimal(a, 'Fibre to Alice', 0, 500), toB = parseDecimal(b, 'Fibre to Bob', 0, 500);
+    const toA = parseDecimal(a, 'Fiber to Alice', 0, 500), toB = parseDecimal(b, 'Fiber to Bob', 0, 500);
     if (!LOSSES.includes(loss) || !DARKS.includes(dark)) throw new InputError('Choose a listed loss and dark count rate.');
     const run = link(toA, toB, Number(loss), Number(dark));
     return [
@@ -42,7 +42,7 @@ export const mathLab: MathLab = {
 
 const far = link(100, 0, 0.2, 0).pairs, middle = link(50, 50, 0.2, 0).pairs;
 export const guess = makeGuess({
-  question: 'A source sits at one end of 100 km of fibre, next to Alice. It moves to the middle. What happens to the number of pairs that arrive?',
+  question: 'A source sits at one end of 100 km of fiber, next to Alice. It moves to the middle. What happens to the number of pairs that arrive?',
   choices: ['It grows', 'It stays the same', 'It falls'],
   answer: Math.abs(far - middle) < 1e-9 * middle ? 1 : far < middle ? 0 : 2,
   why: 'Both photons must survive, and the two chances multiply, so only the total length counts. Try arms of 100 and 0, then 50 and 50.',

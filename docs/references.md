@@ -2312,7 +2312,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | heralded-entanglement | bernien-2013-heralded | Full paper: heralded entanglement between qubits 3 m apart | https://arxiv.org/abs/1212.6136v1 |
 | heralded-entanglement | hensen-2015-loophole | Full paper: heralded entanglement over 1.3 km (loophole-free Bell test) | https://arxiv.org/abs/1508.05949v1 |
 | entanglement-distribution | lu-2022-micius | Section II.B.2, Entanglement distribution | https://arxiv.org/abs/2208.10236v1 |
-| entanglement-distribution | neumann-2022-248km | Full paper: entanglement over 248 km of installed fibre | https://arxiv.org/abs/2203.12417v1 |
+| entanglement-distribution | neumann-2022-248km | Full paper: entanglement over 248 km of installed fiber | https://arxiv.org/abs/2203.12417v1 |
 | entanglement-distribution | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339v1 |
 | satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius | https://arxiv.org/abs/2208.10236v1 |
 | satellites | pirandola-2020-advances | Section VI, Satellite quantum communications | https://arxiv.org/abs/1906.01645v1 |

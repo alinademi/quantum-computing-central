@@ -129,13 +129,26 @@ def git(root, *args):
 def changed(root, commit, lesson, until=None):
     """Is the lesson's text or its own sim different from what `commit` holds?
 
-    Compared with the files on disk, or with the commit `until`.
+    Compared with the files on disk, or with the commit `until`. Line breaks and
+    spacing in the lesson text do not count: a tiny edit (AGENTS.md) may move them.
     """
-    result = git(root, "diff", "--quiet", commit, *([until] if until else []), "--",
-                 "src/content/stops/%s.mdx" % lesson, "src/lib/sims/%s.ts" % lesson)
-    if result.returncode not in (0, 1):
-        raise Problem("cannot compare %s with %s: %s" % (lesson, commit, result.stderr.strip()))
-    return result.returncode == 1
+    text = "src/content/stops/%s.mdx" % lesson
+
+    def differs(path):
+        result = git(root, "diff", "--quiet", commit, *([until] if until else []), "--", path)
+        if result.returncode not in (0, 1):
+            raise Problem("cannot compare %s with %s: %s" % (lesson, commit, result.stderr.strip()))
+        return result.returncode == 1
+
+    sim = "src/lib/sims/%s.ts" % lesson
+    before = git(root, "cat-file", "blob", "%s:%s" % (commit, text))
+    if before.returncode != 0:  # no text there, or no such commit: differs() says which
+        return differs(text) or differs(sim)
+    if until:
+        after = git(root, "cat-file", "blob", "%s:%s" % (until, text)).stdout
+    else:
+        after = read(root, text) if (root / text).is_file() else ""
+    return before.stdout.split() != after.split() or differs(sim)
 
 
 def changed_parts(text):
@@ -163,8 +176,14 @@ def differences(old, new):
     """What --check reports. The date of the ticket copy alone is not a difference."""
     found = []
     for key in sorted((set(old) | set(new)) - {"lessons", "tickets_as_of"}):
-        if old.get(key) != new.get(key):
-            found.append("%s: stored and rebuilt differ" % key)
+        a, b = old.get(key), new.get(key)
+        if a == b:
+            continue
+        if isinstance(a, dict) and isinstance(b, dict):  # name the round, not only "rounds"
+            found += ["%s %s: %s -> %s" % (key, name, a.get(name), b.get(name))
+                      for name in sorted(set(a) | set(b)) if a.get(name) != b.get(name)]
+        else:
+            found.append("%s: %s -> %s" % (key, a, b))
     before = {row["id"]: row for row in old.get("lessons", [])}
     after = {row["id"]: row for row in new.get("lessons", [])}
     for lesson in sorted(set(before) | set(after)):
@@ -407,6 +426,9 @@ def main(argv=None):
         for line in found:
             print(line)
         print("%s: %d differences" % (LOG, len(found)))
+        if found:
+            print("Each line reads: in %s -> in its sources. To refresh, run "
+                  "`python3 -B scripts/audit_log.py --write`, read the diff and commit it." % LOG)
         return 1 if found else 0
     except Problem as error:
         print("audit log: %s" % error, file=sys.stderr)

@@ -33,7 +33,7 @@ Where the picture breaks: a team learns from practice, and the machine does not.
 
 **The number.** The test asks for many different circuits and a safety margin below the average. The largest size m that passes gives the quantum volume $V_Q = 2^m$.
 
-**The margin.** Take an average of 0.68. In the rule of the 2019 paper, on 100 circuits the value you may rely on is 0.587: fail. On 5,000 circuits it is 0.6668: pass, barely.
+**The margin.** Take an average of 0.68. In the rule of the 2019 paper, on 100 circuits it takes a margin off and compares 0.587 with two thirds: fail. On 5,000 circuits the margin is smaller, so it compares 0.6668: pass, barely.
 
 **Limit.** A machine with many qubits but noisy gates gets a small number, and its other qubits do not show up in it. Single gates are better studied with [randomized benchmarking](/learn/randomized-benchmarking/). The number also says nothing about speed, about error-corrected qubits, or about one program you want to run.
 
@@ -51,7 +51,7 @@ $$
 
 The number of runs per circuit drops out: only the number of circuits narrows the margin. The paper calls two standard errors a 97.5% one-sided level. That figure rests on treating the average as normally distributed.
 
-**A newer rule.** [Baldwin and others (2022)](https://arxiv.org/pdf/2110.14808v3#page=18) build the lower bound by resampling the data (a bootstrap). It is tighter at usual run counts. [In their own example](https://arxiv.org/pdf/2110.14808v3#page=21) at size 10, the test passes after 213 circuits instead of 707. So always ask which rule was used.
+**A newer rule.** [Baldwin and others (2022)](https://arxiv.org/pdf/2110.14808v3#page=18) build the lower bound by resampling the data (a bootstrap). It is tighter at the usual number of runs per circuit. [In their own example](https://arxiv.org/pdf/2110.14808v3#page=21) at size 10, the test passes after 213 circuits instead of 707. So always ask which rule was used.
 
 **What a perfect machine scores.** For wide circuits the ideal heavy probability tends to $(1+\ln 2)/2 \approx 0.847$. For a uniformly random state on $D = 2^m$ outputs the average is exactly $\tfrac12 + \tfrac12(H_D - H_{D/2})$, with $H_n = 1 + \tfrac12 + \dots + \tfrac1n$; that is 0.792 at two qubits. Small model circuits need not follow either value. The lab's own averages, for its 100 fixed circuits, are 0.774, 0.831 and 0.843 at 2, 3 and 4 qubits.
 
@@ -59,12 +59,12 @@ The number of runs per circuit drops out: only the number of circuits narrows th
 
 **Dated values.** A list by date, not a ranking. The largest we found, as of 2026-12-24, in three searches, is $2^{25}$.
 
-- 2019 (paper): Cross and others, IBM devices, [16](https://arxiv.org/pdf/1811.12926v2#page=5).
-- August 2020 (paper): Jurcevic and others, IBM, [64](https://arxiv.org/pdf/2008.08571v2#page=1).
-- May 2023 (paper): Moses and others, Quantinuum H2, [$2^{16}$ = 65,536](https://arxiv.org/pdf/2305.03828v2#page=1).
-- May 2025 (vendor blog): Quantinuum H2, [$2^{23}$ = 8,388,608](https://www.quantinuum.com/blog/quantum-volume-milestone).
-- November 2025 (vendor release): Quantinuum H2-2, [$2^{25}$ = 33,554,432](https://docs.quantinuum.com/product-updates/posts/systems_11_2025/).
-- May 2026 (vendor release): AQT LYNX, [$2^{15}$ = 32,768](https://www.aqt.eu/lynx-quantum-volume-record/).
+- 2019 (paper): Cross and others, IBM devices, [volume 16](https://arxiv.org/pdf/1811.12926v2#page=5).
+- August 2020 (paper): Jurcevic and others, IBM, [volume 64](https://arxiv.org/pdf/2008.08571v2#page=1).
+- May 2023 (paper): Moses and others, Quantinuum H2, [volume $2^{16}$ = 65,536](https://arxiv.org/pdf/2305.03828v2#page=1).
+- May 2025 (vendor blog): Quantinuum H2, [volume $2^{23}$ = 8,388,608](https://www.quantinuum.com/blog/quantum-volume-milestone).
+- November 2025 (vendor release): Quantinuum H2-2, [volume $2^{25}$ = 33,554,432](https://docs.quantinuum.com/product-updates/posts/systems_11_2025/).
+- May 2026 (vendor release): AQT LYNX, [volume $2^{15}$ = 32,768](https://www.aqt.eu/lynx-quantum-volume-record/).
 
 </Depth>
 

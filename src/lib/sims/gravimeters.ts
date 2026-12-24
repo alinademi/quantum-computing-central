@@ -9,7 +9,7 @@ export const LOWER = 0.5, UPPER = 1.5; // cloud heights above the ground, m
 /** Earth's own gradient 2g/r in E. */
 export const EARTH_E = (2 * 9.81) / 6.371e6 / 1e-9;
 
-/** Size of the tunnel's part of (g_lower - g_upper)/d in E, at x metres to the side. Positive right above. */
+/** What the empty tunnel takes away from (g_lower - g_upper)/d, in E, x metres to the side. Negative beyond sqrt(h1 h2). */
 export function tunnelE(depth: number, side: number, x: number): number {
   const area = side * side;
   if (!(depth > Math.sqrt(area / Math.PI)) || !(side > 0)) throw new InputError('This tunnel would break the ground surface. Choose a deeper or a narrower one.');
@@ -31,8 +31,8 @@ export const mathLab: MathLab = {
     if (!(noise > 0)) throw new InputError('Choose a noise level above zero.');
     const at = (x: number) => tunnelE(depth, side, x);
     return [
-      ...[0, 2, 4].map((x) => ({ label: x ? `Signal ${x} m to the side` : 'Signal right above', value: `${at(x).toFixed(1)} E` })),
-      { label: 'Signal right above, over noise', value: (at(0) / noise).toFixed(1) },
+      ...[0, 2, 4].map((x) => ({ label: x ? `Taken away ${x} m to the side` : 'Taken away right above', value: `${at(x).toFixed(1)} E` })),
+      { label: 'Size right above, over noise', value: (at(0) / noise).toFixed(1) },
       { label: 'Earth’s own gradient, for scale', value: `${EARTH_E.toFixed(0)} E` },
     ];
   },

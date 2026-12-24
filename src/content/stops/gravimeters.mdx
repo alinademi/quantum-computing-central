@@ -27,7 +27,7 @@ Where the picture breaks: the change is far too small to feel, and the sensor do
 
 **Why two clouds.** Shaking of the instrument looks like a change in gravity to one cloud. Two clouds that share the same laser pulses get the same shake, so their difference leaves it out.
 
-**Worked example.** The Earth's pull alone gets weaker as you go up. From g = 9.81 m/s² and the Earth's [mean radius of 6,371 km](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), two clouds 1 m apart differ by about 3.08 × 10⁻⁶ m/s². Gravity gradients are counted in [eötvös, 1 E = 10⁻⁹ s⁻²](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=2), so this is about 3,080 E. A buried tunnel adds something near a hundred. So the tunnel is a few percent on top of a much larger, smooth background.
+**Worked example.** The Earth's pull alone gets weaker as you go up. From g = 9.81 m/s² and the Earth's [mean radius of 6,371 km](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), two clouds 1 m apart differ by about 3.08 × 10⁻⁶ m/s². Gravity gradients are counted in [eötvös, 1 E = 10⁻⁹ s⁻²](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=2), so this is about 3,080 E. An empty tunnel right below takes away something near a hundred: mass is missing there, and the lower cloud loses more pull than the upper one. So the tunnel is a few percent of a much larger, smooth background.
 
 **Three words.** *Sensitivity* says how noisy one second of measuring is. *Stability* says how much averaged readings still scatter after a stated time. *Accuracy* says how far the value may be from the true one. A good figure for one says little about the others.
 
@@ -41,13 +41,19 @@ Where the picture breaks: the change is far too small to feel, and the sensor do
 
 $$\Delta\Phi = k\,T^2\,(g_1-g_2) = k\,T^2\,\Gamma\,d,$$
 
-with $\Gamma=(g_1-g_2)/d$ the mean gradient between the two heights and k the size of the laser kick. It assumes ideal pulses and that both clouds get exactly the same mirror motion.
+with g the downward pull, cloud 1 the lower one, $\Gamma=(g_1-g_2)/d$ the mean gradient between the two heights and k the size of the laser kick. It assumes ideal pulses and that both clouds get exactly the same mirror motion.
 
-**The Earth's own gradient.** For a round, still Earth of mass M, [Newton's law gives $g=GM/r^2$](https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface). Its rate of change with r is $-2GM/r^3=-2g/r$. The real Earth is flattened, turns and is uneven.
+**The Earth's own gradient.** For a round, still Earth of mass M, [Newton's law gives $g=GM/r^2$](https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface). Its rate of change with r is $-2GM/r^3=-2g/r$, so the Earth's Γ is $+2g/r$. The real Earth is flattened, turns and is uneven.
 
-**A long round tunnel.** Take an infinitely long, straight, empty round tunnel in soil of even density ρ, with nothing else around. Its missing mass per metre is $\lambda=\rho A$, with A the cross-section. Outside it, Gauss's law gives the same pull as a line of that mass: $2G\lambda/s$ at distance s from the axis, with [G = 6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻²](https://physics.nist.gov/cuu/pdf/all.pdf#page=1). Directly above, with the two clouds at heights $h_1$ and $h_2=h_1+d$ above the axis, the two pulls differ by
+**A long round tunnel.** Take an infinitely long, straight, empty round tunnel in soil of even density ρ, with nothing else around. Its missing mass per metre is $\lambda=\rho A$, with A the cross-section. By Gauss's law a round filling of soil would pull, outside itself, like a line of that mass: $2G\lambda/s$ at distance s from the axis. The empty tunnel is short of exactly that pull, with [G = 6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻²](https://physics.nist.gov/cuu/pdf/all.pdf#page=1). Directly above, with the clouds at heights $h_1$ and $h_2=h_1+d$ above the axis, the tunnel changes g at cloud i by $\Delta g_i=-2G\lambda/h_i$, so
 
-$$\delta g = 2G\lambda\left(\frac1{h_1}-\frac1{h_2}\right)=\frac{2G\lambda\,d}{h_1h_2},\qquad \Gamma=\frac{\delta g}{d}=\frac{2G\lambda}{h_1h_2}.$$
+$$\Delta g_1-\Delta g_2=-\frac{2G\lambda\,d}{h_1h_2},\qquad \Gamma_{\text{tunnel}}=-\frac{2G\lambda}{h_1h_2}.$$
+
+The minus sign says the tunnel takes away from the Earth's gradient. At a distance x to the side,
+
+$$\Gamma_{\text{tunnel}}=-2G\lambda\,\frac{h_1h_2-x^2}{(x^2+h_1^2)(x^2+h_2^2)},$$
+
+so beyond $x=\sqrt{h_1h_2}$ the sign flips and the tunnel adds a little.
 
 Density and area appear only as their product.
 
@@ -74,9 +80,9 @@ Density and area appear only as their product.
 
 </Depth>
 
-<Lab title="How big is a tunnel to a gravity sensor?" intro="A long round tunnel, two clouds 0.5 m and 1.5 m above the ground. Choose its depth, its width and the noise left after averaging." model="Math calculation" notShown="Walls, buildings, hills, a square cross-section, any other object, tilt and the Earth's rotation. A long round tunnel is a simplification.">
+<Lab title="How big is a tunnel to a gravity sensor?" intro="A long round tunnel, two clouds 0.5 m and 1.5 m above the ground. Choose its depth, its width and the noise left after averaging. A positive number is what the tunnel takes away from the Earth's gradient; a negative one is what it adds." model="Math calculation" notShown="Walls, buildings, hills, a square cross-section, any other object, tilt and the Earth's rotation. A long round tunnel is a simplification.">
 <Guess {...guess} />
 <CalcLab id="gravimeters" lab={mathLab} />
 
-For a 2 m by 2 m tunnel with its centre 1.89 m down, this round-tunnel model gives about 119 E above it. The authors' model of the same site gives [about 150 E](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=4). Theirs has a square tunnel and includes nearby buildings and terrain; the one here is round, with the same empty area, and nothing else.
+Compare sizes only. For a 2 m by 2 m tunnel with its centre 1.89 m down, this round-tunnel model takes away about 119 E right above it. The authors' model of the same site has a peak signal of [about 150 E](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=4). Theirs has a square tunnel and includes nearby buildings and terrain; the one here is round, with the same empty area, and nothing else.
 </Lab>

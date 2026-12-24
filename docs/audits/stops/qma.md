@@ -87,9 +87,9 @@ Local working copies are kept outside Git; none of these licenses allows redistr
 - `docs/audits/batch-13-browser.mjs` (Chromium 1243 headless, axe-core 4.14.1), all 10 batch 13 stops at 320/390/768/1280 px in light and dark: 0 problems, 0 axe violations, no console errors, no overflow; correct and wrong Guess verdicts and every control exercised. axe leaves `color-contrast` for manual review on qma, which is #432.
 - `python3 scripts/check-ref.py docs/references.md --links`: 911 sources, 1693 lesson links, 101 problems, none on a qma reference (an observer rerun got 109: the same items plus 8 transient read timeouts, also not qma; the count varies with timeouts). 97 are links this environment's network blocks (60 hosts), and 4 are page mismatches on other stops (fredkin, bernstein-vazirani, superdense, grover-symmetric). All are tracked in [#523](https://github.com/alinademi/quantum-algos/issues/523).
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `53f720ab`. Curriculum Scope: quantum NP: problems where a quantum proof can be checked by a quantum computer. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `53f720ab`. Curriculum Scope: quantum NP: problems where a quantum proof can be checked by a quantum computer. This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -132,3 +132,7 @@ Recent work separates QMA from QCMA relative to classical oracles. The lesson sa
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

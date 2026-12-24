@@ -60,9 +60,9 @@ Core Forrelation promise, lower/upper bound and all numerical settings independe
 
 Raz–Tal's original STOC 2019 body and the Tal 2017 Fourier bound it imports are now SOURCE-VERIFIED at the precise theorem locations in the [source manifest and scoped claim ledger](../batch-13-sources-543-2026-12-06.md). **FIX P2:** `src/content/stops/forrelation.mdx:28` names Theorem 1.1 and Corollary 1.5 and distinguishes its distribution of signs from this lesson's fixed-gap problem. The Learn more link now opens the NSF-hosted conference PDF at p. 2. Existing P1–P4, lab and Guess are unchanged. The prior #430 primary-body gap is resolved for these two papers only; no completed lesson verdict.
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `c504574e`. Curriculum Scope: is one function correlated with the Fourier transform of another? 1 quantum query versus about sqrt(N) classical. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `c504574e`. Curriculum Scope: is one function correlated with the Fourier transform of another? 1 quantum query versus about sqrt(N) classical. This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -110,3 +110,7 @@ The arXiv API shows no newer version of the two arXiv papers. A web search found
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay; arXiv abstract pages were not opened (the PDFs and the arXiv API record were).
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

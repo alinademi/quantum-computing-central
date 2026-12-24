@@ -141,9 +141,9 @@ Disposition: original theorem body and supplemental degree-reduction proof recov
 
 **Canonical metadata discrepancy (2026-12-09).** The first full CI run ([48220261466](https://github.com/alinademi/quantum-algos/actions/runs/48220261466)) rejected the Shen registry title because Crossref reports `IP = SPACE`. The author-hosted published scan p. 1 visibly reads `IP = PSPACE: Simplified Proof` and [DBLP Shen92](https://dblp.org/rec/journals/jacm/Shen92.html) confirms the printed title, DOI and pagination. The [source recovery job](https://github.com/alinademi/quantum-algos/actions/runs/48220355140) checked both original hashes successfully. Preserve the correct published title and DOI; accept only the exact DOI/title discrepancy in the checker, with negative cases for another DOI or unrelated titles. The initial global replay also lacked the installed MDX dependency, so it is not a complete replay. New applicable CI and independent review remain required.
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `692139c1`. Curriculum Scope: oracle worlds where BQP beats BPP, NP and even the polynomial hierarchy (recursive Fourier sampling, Simon, Raz-Tal). This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `692139c1`. Curriculum Scope: oracle worlds where BQP beats BPP, NP and even the polynomial hierarchy (recursive Fourier sampling, Simon, Raz-Tal). This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -189,3 +189,7 @@ A web search found no result that separates these classes without an oracle. The
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

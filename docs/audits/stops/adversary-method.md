@@ -64,9 +64,9 @@ Proofs and all finite values checked. FIX for constant case and explicit span-pr
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#431](https://github.com/alinademi/quantum-algos/issues/431).
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `8dea7f11`. Curriculum Scope: lower bounds from how hard inputs are to tell apart; the negative-weight version is tight and matches span programs. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `8dea7f11`. Curriculum Scope: lower bounds from how hard inputs are to tell apart; the negative-weight version is tight and matches span programs. This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -115,3 +115,7 @@ The arXiv API shows no newer version of the five arXiv papers. A web search show
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay; arXiv abstract pages were not opened (the PDFs and the arXiv API record were).
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

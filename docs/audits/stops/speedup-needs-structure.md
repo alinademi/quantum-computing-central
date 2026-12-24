@@ -98,9 +98,9 @@ Fix a surjection {0,1}^⌈log|Σ|⌉ → Σ and let f̃(x) = f(decode(x)). Any b
 
 [Aaronson–Ambainis v3](https://arxiv.org/abs/0911.0996v3) Theorem 5 states R(f) = O(Q(f)⁷ polylog Q(f)) for every partial function f : [M]^N → {0, 1, ∗} that is symmetric under permuting inputs and outputs. It concerns randomized against quantum complexity for symmetric promise problems, not deterministic complexity of total functions, so it neither uses nor implies the pointer-function result. The lesson's sentence "also study polynomial limits for symmetric promise problems" matches it.
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `917d1e71`. Curriculum Scope: for total functions quantum is at most polynomially faster; exponential gaps need a promise or structure. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `917d1e71`. Curriculum Scope: for total functions quantum is at most polynomially faster; exponential gaps need a promise or structure. This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -150,3 +150,7 @@ Searched `src/content`, `src/pages` and `docs/curriculum.md` for sentences this 
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

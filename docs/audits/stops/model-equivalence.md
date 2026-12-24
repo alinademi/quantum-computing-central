@@ -63,9 +63,9 @@ Reviewer: Claude. Observer: Fable sub-agent. Full record: [model-equivalence-434
 | Topological: braids at k = 5 simulate circuits (AA 4-step encoding, B8 density on the 13-dimensional H_{8,5,1}, Solovay–Kitaev), and circuits simulate braiding (local path-model gates) | PROVEN for exact braiding with pair creation and a final pair-fusion test |
 | FLW fault-tolerant CS5 (Theorem 2.2), FKW general surfaces (Theorem 2.2), FLW B6 density (Theorem 4.1) | SOURCE-VERIFIED; FLW 4.1 inputs checked exactly and two proof gaps patched |
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `a767606a`, `9536d4b2`, `e2727b35`. Curriculum Scope: circuit, adiabatic, measurement-based, topological and walk models all have the same power (BQP). This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `a767606a`, `9536d4b2`, `e2727b35`. Curriculum Scope: circuit, adiabatic, measurement-based, topological and walk models all have the same power (BQP). This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -120,3 +120,7 @@ No journal version of either was found on 2026-12-24: the arXiv records have no 
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

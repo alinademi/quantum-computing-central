@@ -120,9 +120,9 @@ Take the odd phases in [5π/12,7π/12] or [17π/12,19π/12]; at least N/6−2 �
 
 Independent observer GPT, 2026-12-06: the scoped scientific correction is supported, not an overall lesson approval. Independently matched three production blobs to the pushed candidate, read Wocjan–Zhang v1 §§2.1 and 4.1–4.3 in the PDF, recomputed 15 body hashes and sizes and matched HTTP headers. Challenged phase unwrapping, Trotter/TV proof, rare-weight counterexample and the explicit hardness event and margins; no new finding. Replayed the two focused tests, all 108 independent settings, 82 invalid inputs and 10 keys, and the Jones k=5 checks (ALL PASS). Inspected actual full test/build/typecheck and four-width Chromium logs. Reference timeout and both deferred checks still block the overall audit. No lesson PASS or merge.
 
-## Full read for #631 (Claude Sonnet writer), waiting for review
+## Full read for #631 (Claude Sonnet writer)
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `d777cbe7`. Curriculum Scope: the hardest problems for quantum computers: simulating local Hamiltonians, approximating the Jones polynomial. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `d777cbe7`. Curriculum Scope: the hardest problems for quantum computers: simulating local Hamiltonians, approximating the Jones polynomial. This section is the writer's work, not a review.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -169,3 +169,7 @@ A web search for Jones and BQP-complete results was not run beyond the DQC1 sear
 `npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
 
 Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

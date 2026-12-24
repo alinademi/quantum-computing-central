@@ -3087,9 +3087,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | verifiable-advantage | liu-2025-certified | Full paper: certified randomness on H2 | https://arxiv.org/abs/2503.20498 |
 | verifiable-advantage | abanin-2025-echoes | Full paper: Quantum Echoes (OTOC) | https://arxiv.org/abs/2506.10191 |
 | verifiable-advantage | wuttig-2026-otoc | Full preprint: classical replies to three echo experiments | https://arxiv.org/abs/2612.25068v1 |
-| classical-pushback | larose-2024-history | Section 2, Quantum advantage experiments | https://arxiv.org/abs/2412.14703 |
-| classical-pushback | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
-| classical-pushback | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
+| classical-pushback | larose-2024-history | Table 1, claims and their strongest challenge (PDF p. 3) | https://arxiv.org/pdf/2412.14703v3#page=3 |
+| classical-pushback | pan-2022-sycamore | Abstract and method, the 2019 task sampled classically (PDF p. 1) | https://arxiv.org/pdf/2111.03011v2#page=1 |
+| classical-pushback | tindall-2024-kicked | Accuracy and cost on a laptop (PDF p. 3) | https://arxiv.org/pdf/2306.14887v3#page=3 |
 | use-cases | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | use-cases | dalzell-2023-survey | Full survey: applications and end-to-end costs | https://arxiv.org/abs/2310.03011 |
 | use-cases | babbush-2021-focus | Full paper: beyond quadratic speedups | https://arxiv.org/abs/2011.04149 |

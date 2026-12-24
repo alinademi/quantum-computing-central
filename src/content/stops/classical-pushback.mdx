@@ -1,0 +1,78 @@
+---
+description: "Claims of quantum advantage and the classical replies that followed: what was claimed, what a normal computer then did, when, and what is still open."
+answer: "A team reports that its quantum machine does a task that normal computers cannot do in reasonable time. Others then look for better classical methods, and several times they found one. So the line between quantum and classical keeps moving, and some claims are still open."
+myth:
+  claim: "Once classical computers answer a claim, the question is closed."
+  truth: "A reply can cover only part of a claim and can be disputed, as with the 2024 spin glass result. Newer experiments also make new claims."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/classical-pushback.ts';
+
+<Depth level="kid">
+
+Sometimes a team says: our quantum computer did something that a normal computer would need ages to do.
+
+That is a claim about two things: the new machine, and the best way anyone knows to do the same job on normal computers. The second can get better. Other people read the claim and search for a cleverer way. Several times they found one, and the job stopped looking so hard for normal computers. It took days in one case and years in another.
+
+So the line between "only a quantum computer can do this" and "a normal computer can too" keeps moving. It has not always moved, and it can move again.
+
+Where the picture breaks: it is not one race with one winner. The two sides often do slightly different jobs, at different quality, and checking who did what takes care.
+
+</Depth>
+
+<Depth level="student">
+
+An **advantage claim** says that a quantum machine did a task that known classical methods cannot do in reasonable time. It is a claim about the methods known on that day. A later, better method can change it, so the line between quantum and classical keeps moving.
+
+Ask four things of any reply: was it the **same task**, at the **same quality**, was it **run** or only **estimated**, and is it **disputed**?
+
+Five stories:
+
+- **Random circuits.** Google reported its chip in [October 2019](/learn/sycamore-2019/). In November 2021 a classical run [sampled the same circuit](https://arxiv.org/pdf/2111.03011v2#page=1). Same task, finished run.
+- **127 qubits.** IBM and partners reported results in [June 2023](/learn/utility-2023/). The same month, others posted a classical computation of [the same averages](https://arxiv.org/pdf/2306.14887v3#page=3). For the deepest circuit nobody had an exact answer to compare with.
+- **Light.** Photon sampling experiments of 2021 and 2022 got [a classical sampler](https://arxiv.org/pdf/2306.03709v2#page=1) in 2023 that did better on the tests compared.
+- **Spin glasses.** A 2024 claim by D-Wave got replies in 2025 that [both sides still argue about](/learn/annealing-claims/).
+- **Recommendations.** Here there was no machine at all. A [quantum algorithm](https://arxiv.org/pdf/1603.08675v3#page=1) looked exponentially faster than classical ones until [a new classical algorithm](https://arxiv.org/pdf/1807.04271v3#page=1) came close to it. This is called [dequantization](/learn/dequantization/).
+
+</Depth>
+
+<Depth level="engineer">
+
+A claim of this kind compares an experiment with the best classical method **found so far**. It is not a proof about all methods, so the quantum-classical line keeps moving as methods improve.
+
+**How dates are taken here.** A claim is dated by the first day its paper was public: the first arXiv version, or journal publication if no preprint came first. A reply is dated by its first arXiv version. Numbers come from the version linked.
+
+**1. Random circuit sampling.** The 2019 paper [estimated 10,000 years](https://arxiv.org/pdf/1910.11333v2#page=57) for a classical supercomputer, at its chip's score of about 0.2% on the cross-entropy test (XEB). The chip took [200 seconds for one million samples and 600 for three million](https://arxiv.org/pdf/2406.18889v1#page=1).
+
+- IBM [estimated two and a half days](https://arxiv.org/pdf/1910.09534v2#page=1) using disk storage, and said it had not run the calculation. Its first version is dated 21 October 2019, two days before the journal publication.
+- Pan, Chen and Zhang, November 2021: [about a million independent samples at estimated fidelity 0.37%, in 15 hours on 512 GPUs](https://arxiv.org/pdf/2111.03011v2#page=1). Slower than the chip.
+- Zhao and others, June 2024: [three million independent samples in 86.4 seconds on 1,432 GPUs](https://arxiv.org/pdf/2406.18889v1#page=5), with an XEB score of 0.2% and a computed state fidelity of only 0.018%. The score was raised [by computing many more strings and keeping those computed as most likely](https://arxiv.org/pdf/2406.18889v1#page=2). The time for this task was shorter than the chip's 600 seconds.
+
+**2. 127 qubits.** A [kicked Ising experiment](https://www.nature.com/articles/s41586-023-06096-3.pdf), published 14 June 2023, gave evidence of useful values beyond exact brute force simulation. On 26 June Tindall and others posted a tensor network computation of the same averages, run [on a laptop](https://arxiv.org/pdf/2306.14887v3#page=3). On 9 August Begušić, Gray and Chan reported several methods agreeing, with [an estimated error below 0.01](https://arxiv.org/pdf/2308.05077v3#page=8). For the deepest circuit there is no exact value, so this is agreement between methods, and most but not all experimental points agree with it.
+
+**3. Gaussian boson sampling.** Oh and others posted a tensor network sampler on 6 June 2023 that uses the loss of photons in the machines. It covers several experiments, among them [Jiuzhang 2.0](https://arxiv.org/pdf/2106.15534v1#page=1) (June 2021) and [Borealis](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933674#page=1) (June 2022). For the largest runs it was compared on [correlations between outputs](https://arxiv.org/pdf/2306.03709v2#page=8), since the XEB test was too costly, and on these [it did as well as the experiments or better](https://arxiv.org/pdf/2306.03709v2#page=9). The sampling was run: about [10 minutes to build the state and 62 minutes for ten million samples](https://arxiv.org/pdf/2306.03709v2#page=2) for the most costly experiment. This does not cover every later machine. The authors of Jiuzhang 4.0 estimate in a preprint that building the tensor network for this method would take [more than $10^{42}$ years on the El Capitan supercomputer](https://arxiv.org/pdf/2508.09092v3#page=1). That is their own estimate, not a run.
+
+**4. Spin glasses.** Two statements, side by side.
+
+- D-Wave and coauthors reported that [no known classical method matched its accuracy in reasonable time](https://arxiv.org/pdf/2403.00910v1#page=1).
+- Tindall and others reported that [tensor networks reached such accuracy on a range of lattices](https://arxiv.org/pdf/2503.05693v1#page=1).
+
+The D-Wave authors answered that the reply [did not try the most complex shape](https://arxiv.org/pdf/2504.06283v1#page=1), a densely linked one called biclique, or reproduce the largest 3D cases. More preprints followed. One of September 2026 [simulated a biclique instance of 72 spins and found close agreement with the annealer](https://arxiv.org/pdf/2609.01719v1#page=6) in correlations between pairs of spins, and its author writes that [the largest cases are still too expensive for this method, and that the runs took hundreds of GPU hours against seconds on the annealer](https://arxiv.org/pdf/2609.01719v1#page=7). On 24 December 2026 it is still argued. [The annealing lesson](/learn/annealing-claims/) goes through each round.
+
+**5. Recommendation systems, theory only.** Nobody claimed an advantage on a machine. In March 2016 Kerenidis and Prakash gave a [quantum algorithm](https://arxiv.org/pdf/1603.08675v3#page=1) that looked exponentially faster than known classical methods. In July 2018 Tang gave a classical algorithm with similar access to the data that is [only polynomially slower](https://arxiv.org/pdf/1807.04271v3#page=1). Polynomially slower can still be much slower in practice. What went away is the exponential gap for this task.
+
+**Still open.** A review marks each claim it lists with its strongest challenge. The table in its version of August 2026 marks [Google's 2023 sampling runs on 67 and 70 qubits, and D-Wave's claim of March 2024, as unrefuted](https://arxiv.org/pdf/2412.14703v3#page=3). The replies in story 4 exist all the same: the review's [section on D-Wave says there was none at the time of writing](https://arxiv.org/pdf/2412.14703v3#page=16), so its word and "still argued" describe different moments. The table ends at March 2024, so newer claims are not in it. An unrefuted mark is not a proof that no classical method exists.
+
+**Worked example.** The 127-qubit paper appeared on 14 June 2023 and the first classical computation in this list on 26 June: 12 days, from a journal publication to a preprint. For Borealis, 1 June 2022 to 6 June 2023 is 370 days. The gap says nothing about how hard the reply was, and a preprint appears before review.
+
+**Limits.** One or a few replies are given per story. This is not a list of all replies, and we did not rerun any of them.
+
+</Depth>
+
+<Lab title="Claim and reply" intro="Pick a story. See the claim, one classical reply, what was matched and the days between." model="Math calculation" notShown="Which side is right. The lab holds dates and short statements from the papers linked above and only counts days. One reply per claim; there are often more.">
+  <Guess {...guess} />
+  <CalcLab id="classical-pushback" lab={mathLab} />
+</Lab>

@@ -49,7 +49,7 @@ export const mathLab: MathLab = {
     if (!Object.hasOwn(LIGHT, light)) throw new InputError('Light: choose one of the listed kinds.');
     const found = qualify(Number(wait), Number(least), light);
     return [
-      { label: 'Results measured at your wait or longer', value: found.length ? found.map((r) => r.text).join('\n') : 'none of the results listed here' },
+      { label: 'Results measured at your wait or longer', value: found.length ? found.map((r) => '• ' + r.text).join('\n') : 'none of the results listed here' },
       { label: 'Share of 1.5 µm light left in a fibre after your wait', value: share(fibre(Number(wait))) },
       { label: 'Not in this filter', value: 'The 92.0% cesium result (no storage time in its text) and the praseodymium crystal (no efficiency taken).' },
     ];

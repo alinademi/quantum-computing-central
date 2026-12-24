@@ -52,7 +52,7 @@ export const mathLab: MathLab = {
     return [
       { label: 'Result', value: line ? `Matches the numbers of line ${line.id}` : 'Matches the numbers of none of lines a.1 to a.8' },
       { label: 'What that line says', value: line ? describe(line) : 'No line to show' },
-      { label: 'Words in the rule that are not tested here', value: '“Fully controlled”, “connected” and “working” qubits, and how the gate error is measured' },
+      { label: 'Words in the rule that are not tested here', value: '“Fully controlled”, “connected” and “working” qubits, and which gate error counts (the average C-NOT error between neighboring qubits)' },
       { label: 'Also not tested', value: 'Other entries, rules about the buyer or place, and license exceptions' },
     ];
   },

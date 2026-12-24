@@ -1,6 +1,6 @@
 # satellites: lesson build (#301)
 
-[Issue #301](https://github.com/alinademi/quantum-computing-central/issues/301). Writer evidence for a new lesson. Audited 2026-12-24 at commit 183a4f501801bb7e1c9122de7d047ca617e4f9b6. Line numbers refer to `src/content/stops/satellites.mdx` at that commit.
+[Issue #301](https://github.com/alinademi/quantum-computing-central/issues/301). Writer evidence for a new lesson. Audited 2026-12-24 at commit dc886cd092000b25d971aa21e9346ed7a3b1c82a. Line numbers refer to `src/content/stops/satellites.mdx` at that commit.
 
 **Scope:** Micius (launched 2016) sent entangled photon pairs to stations 1200 km apart. Jinan-1 relayed a key between Beijing and South Africa, 12,900 km apart (published 2025), with the satellite trusted.
 

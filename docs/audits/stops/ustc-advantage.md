@@ -1,6 +1,6 @@
 # ustc-advantage: lesson build (#166)
 
-[Issue #166](https://github.com/alinademi/quantum-computing-central/issues/166). Writer evidence for a new lesson. Audited 2026-12-24 at commit 08a042a728bff38e2e246cab98d892bc37bab109. Line numbers refer to `src/content/stops/ustc-advantage.mdx`.
+[Issue #166](https://github.com/alinademi/quantum-computing-central/issues/166). Writer evidence for a new lesson. Audited 2026-12-24 at commit c2e242082edb701808f6fb7722b6e3d20e6926f9. Line numbers refer to `src/content/stops/ustc-advantage.mdx`.
 
 **Scope:** USTC claims with photons (Jiuzhang, 2020) and superconducting chips (Zuchongzhi, a 105-qubit chip, 83 used for sampling, published 2025). **Needs:** boson-sampling, rcs (built). The qubit wording and the added sources in the curriculum line were approved for this ticket round. A dated line on Jiuzhang 4.0 (2026) was added for currency.
 

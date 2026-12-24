@@ -1,6 +1,6 @@
 # qccd: lesson build (#198)
 
-[Issue #198](https://github.com/alinademi/quantum-algos/issues/198). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7fae1522591bf096c251f7887b9fa9ddeb5550ca. Line numbers refer to `src/content/stops/qccd.mdx` at that commit. Model `src/lib/sims/qccd.ts`, tests `qccd.test.ts`, lab entry `src/lib/labs/qccd.ts`.
+[Issue #198](https://github.com/alinademi/quantum-algos/issues/198). Writer evidence for a new lesson. Audited 2026-12-24 at commit 26e6d2e16d880c6f5d6bec33624e505eab7d21de. Line numbers refer to `src/content/stops/qccd.mdx` at that commit. Model `src/lib/sims/qccd.ts`, tests `qccd.test.ts`, lab entry `src/lib/labs/qccd.ts`.
 
 **Scope:** the QCCD design, where ions are shuttled between trap zones to grow past one chain. **Needs:** trapped-ions, native-gates (both built).
 

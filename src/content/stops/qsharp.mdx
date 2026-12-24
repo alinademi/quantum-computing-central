@@ -1,0 +1,132 @@
+---
+description: "Write an operation in Q#, let the compiler reverse it, and count the qubits and gates a program needs."
+answer: "Q# is Microsoft's language for quantum programs, used through the Quantum Development Kit (QDK). The compiler can write the reverse of an operation for you, and the kit can count the qubits and gates a program needs."
+myth:
+  claim: "To undo a program, run the inverse steps in the same order."
+  truth: "Undo the last step first. With H then S, the wrong order brings the qubit back to 0 only half the time."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qsharp.ts';
+
+<Depth level="kid">
+
+Q# is a language made by Microsoft for quantum programs. It comes in a kit that can also guess how big a machine a program would need, and can send work to quantum computers over the internet.
+
+Think of putting on socks and then shoes. To undo it you take off the shoes first, then the socks. Quantum steps are undone the same way: the last one first.
+
+Where the picture breaks: in general, reading a [qubit](/learn/qubit/) cannot be undone.
+
+</Depth>
+
+<Depth level="student">
+
+**Before you install: usage data.** The `qdk` package sends anonymous usage data unless the environment variable `QDK_PYTHON_TELEMETRY` is set to `none` ([its README, under Telemetry](https://github.com/microsoft/qdk/blob/v1.35.0/source/qdk_package/README.md#L732)). Set it first if you do not want that. We ran with it set.
+
+**Install.** In a fresh virtual environment. On macOS and Linux:
+
+```sh
+export QDK_PYTHON_TELEMETRY=none
+python -m pip install qdk==1.35.0
+```
+
+In Windows PowerShell, set the variable with `$Env:QDK_PYTHON_TELEMETRY = "none"` ([how PowerShell sets variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)), then run the same `pip` line.
+
+**Let the compiler reverse it.** `is Adj` says that the operation can be run backwards, and `Adjoint Prepare(q)` does so.
+
+```python
+from collections import Counter
+
+from qdk import qsharp
+
+qsharp.eval('''
+operation Prepare(q : Qubit) : Unit is Adj {
+    H(q);
+    S(q);
+}
+operation ReverseOrder() : Result {
+    use q = Qubit();
+    Prepare(q);
+    Adjoint Prepare(q);
+    MResetZ(q)
+}
+operation SameOrder() : Result {
+    use q = Qubit();
+    Prepare(q);
+    Adjoint H(q);
+    Adjoint S(q);
+    MResetZ(q)
+}
+''')
+
+for name in ['ReverseOrder()', 'SameOrder()']:
+    results = qsharp.run(name, shots=1000, seed=1)
+    print(name, sorted(Counter(str(r) for r in results).items()))
+```
+
+It printed:
+
+```text
+ReverseOrder() [('Zero', 1000)]
+SameOrder() [('One', 499), ('Zero', 501)]
+```
+
+Reversed properly, the qubit reads 0 every time. With the two inverses in the wrong order it reads 0 about half the time. The exact counts change with the seed and the versions.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Where the reverse comes from.** Q# can [generate the adjoint from the body](https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/programstructure/specializationdeclarations), with some limits. The rule behind it: (SH)† = H†S†, so the [inverse](/learn/reversible/) of "H then S" is "S† then H†".
+
+**Counting.** `logical_counts` [reads off what a program uses](https://github.com/microsoft/qdk/blob/v1.35.0/source/qdk_package/qdk/_interpreter.py#L491).
+
+```python
+from qdk import qsharp
+
+qsharp.eval('''
+operation ThreeQubits() : Unit {
+    use qs = Qubit[3];
+    H(qs[0]);
+    T(qs[0]);
+    CCNOT(qs[0], qs[1], qs[2]);
+    let _ = MResetEachZ(qs);
+}
+''')
+
+for name, value in sorted(qsharp.logical_counts('ThreeQubits()').items()):
+    print(name, value)
+```
+
+It printed:
+
+```text
+ccixCount 0
+cczCount 1
+measurementCount 3
+numQubits 3
+rotationCount 0
+rotationDepth 0
+tCount 1
+```
+
+- `numQubits 3`: the three qubits of `Qubit[3]`.
+- `tCount 1`: the `T`.
+- `cczCount 1`: our `CCNOT`. The kit [counts each CCNOT as one CCZ](https://github.com/microsoft/qdk/blob/v1.35.0/source/resource_estimator/src/counts.rs#L527).
+- `measurementCount 3`: `MResetEachZ` measures each of the three qubits.
+- The `H` is in none of these lines.
+
+These are **logical** counts: the qubits and gates of the program itself. They are not physical costs. A machine that corrects errors needs many physical qubits for each logical one. Microsoft's [resource estimator](https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation) works out physical qubits and run time; we did not run it. See [resource estimation](/learn/resource-estimation/).
+
+**Real machines.** With an [optional extra](https://github.com/microsoft/qdk/blob/v1.35.0/source/qdk_package/README.md#L22), the kit can also send jobs to Azure Quantum, which needs an account. See [real hardware in the cloud](/learn/cloud/). We ran nothing there.
+
+**Run on 24 December 2026** with Python 3.12.13, qdk 1.35.0, on our own computer with no network.
+
+</Depth>
+
+<Lab title="Undo a program" intro="Choose two gates. Then compare undoing them in reverse order with undoing them in the same order." model="Exact simulation" notShown="Q# itself, more than one qubit, measurement in the middle and noise.">
+  <Guess {...guess} />
+  <CalcLab id="qsharp" lab={mathLab} />
+</Lab>

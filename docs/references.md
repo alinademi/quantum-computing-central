@@ -1076,6 +1076,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | proctor-2018-networked | Proctor, Knott and Dunningham | 2018 | Multiparameter Estimation in Networked Quantum Sensors | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.080501 | arXiv:1702.04271 | - | arXiv title: "Networked quantum sensing" |
 | proctor-2024-benchmarking | Proctor et al. | 2024 | Benchmarking quantum computers | arXiv | Review | Research | - | arXiv:2407.08828 | - | - |
 | qdk-docs | Microsoft | - | Azure Quantum and Quantum Development Kit documentation | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/azure/quantum/ | - |
+| powershell-environment-variables | Microsoft | - | about_Environment_Variables | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables | Read 24 December 2026 |
+| qdk-source-1-35-0 | Microsoft | - | Microsoft Quantum Development Kit 1.35.0 source code | GitHub | Docs | University | - | - | https://github.com/microsoft/qdk/tree/v1.35.0 | Read 24 December 2026 |
+| svore-2018-qsharp | Svore et al. | 2018 | Q#: Enabling scalable quantum computing and development with a high-level domain-specific language | arXiv | Docs | University | - | - | https://arxiv.org/pdf/1803.00652v1 | Read 24 December 2026 |
 | qiskit-docs | IBM Quantum | - | Qiskit documentation | Official docs | Docs | Intro | - | - | https://quantum.cloud.ibm.com/docs | - |
 | cuquantum-docs | NVIDIA | - | cuQuantum documentation | Official docs | Docs | University | - | - | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html | read 2026-12-24, version 26.12.0 |
 | qiskit-source-2-6-3 | Qiskit developers | - | Qiskit 2.6.3 source code | GitHub | Docs | University | - | - | https://github.com/Qiskit/qiskit/tree/2.6.3 | Public source code; read 24 December 2026 |
@@ -3068,6 +3071,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pennylane | pennylane-docs | Gradients and training | https://docs.pennylane.ai/en/stable/introduction/interfaces.html |
 | pennylane | bergholm-2018-pennylane | The paper: what PennyLane is for | https://arxiv.org/pdf/1811.04968v4#page=1 |
 | qsharp | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
+| qsharp | svore-2018-qsharp | The paper on the design of Q# | https://arxiv.org/pdf/1803.00652v1#page=1 |
 | qsharp | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
 | tket | sivarajah-2020-tket | Full paper: tket compiler | https://arxiv.org/abs/2003.10611 |
 | tket | tket-docs | User guide: Compilation | https://docs.quantinuum.com/tket/user-guide/manual/manual_compiler.html#compilation |

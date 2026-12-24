@@ -1076,6 +1076,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cuquantum-docs | NVIDIA | - | cuQuantum documentation | Official docs | Docs | University | - | - | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html | read 2026-12-24, version 26.12.0 |
 | qiskit-source-2-6-3 | Qiskit developers | - | Qiskit 2.6.3 source code | GitHub | Docs | University | - | - | https://github.com/Qiskit/qiskit/tree/2.6.3 | Public source code; read 24 December 2026 |
 | qsim-docs | Google Quantum AI | - | qsim documentation | Official docs | Docs | University | - | - | https://quantumai.google/qsim | - |
+| pennylane-source-0-45-1 | PennyLane developers | - | PennyLane 0.45.1 source code | GitHub | Docs | University | - | - | https://github.com/PennyLaneAI/pennylane/tree/v0.45.1 | Read 24 December 2026 |
 | qualtran-docs | Google Quantum AI | - | Qualtran documentation | Official docs | Docs | University | - | - | https://quantumai.google/qualtran | - |
 | quek-2024-limits | Quek et al. | 2024 | Exponentially tighter bounds on limitations of quantum error mitigation | Nature Physics | Paper | Research | 10.1038/s41567-024-02536-7 | arXiv:2210.11505 | - | - |
 | quetschlich-2023-mqtbench | Quetschlich, Burgholzer and Wille | 2023 | MQT Bench: Benchmarking Software and Design Automation Tools for Quantum Computing | Quantum | Paper | Research | 10.22331/q-2023-07-20-1062 | arXiv:2204.13719 | - | - |
@@ -3058,9 +3059,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qiskit | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
 | cirq | cirq-docs | Cirq basics | https://quantumai.google/cirq/start/basics |
 | cirq | qsim-docs | qsim overview | https://quantumai.google/qsim/overview |
-| pennylane | pennylane-docs | Quantum circuits | https://docs.pennylane.ai/en/stable/introduction/circuits.html |
+| pennylane | pennylane-source-0-45-1 | The parameter-shift option of a QNode | https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/workflow/qnode.py#L254 |
 | pennylane | pennylane-docs | Gradients and training | https://docs.pennylane.ai/en/stable/introduction/interfaces.html |
-| pennylane | bergholm-2018-pennylane | Full paper: PennyLane | https://arxiv.org/abs/1811.04968 |
+| pennylane | bergholm-2018-pennylane | The paper: what PennyLane is for | https://arxiv.org/pdf/1811.04968v4#page=1 |
 | qsharp | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | qsharp | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
 | tket | sivarajah-2020-tket | Full paper: tket compiler | https://arxiv.org/abs/2003.10611 |

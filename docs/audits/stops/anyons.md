@@ -44,7 +44,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | Registry key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
 |---|---|---|---|---|---|---|
 | nayak-2008-anyons | https://arxiv.org/pdf/0707.1889 | arXiv v2 | 200, 1608725 | `9e912c51f931a98715965333b1cb3b064cbde521dc2d921da2814cbba55e00ff` | Title and authors | Section II.A.1, PDF pp. 3-5 |
-| kitaev-2003-anyons | https://arxiv.org/pdf/quant-ph/9707021 | arXiv v1 | 200, 330438 | `095171071c8735471da47b929da4d2623d847dff9873d40930cdc169b96cb514` | Title and author | Introduction and Sections 1-2 |
+| kitaev-2003-anyons | https://arxiv.org/pdf/quant-ph/9707021 | arXiv v1 | 200, 330438 | `095171071c8735471da47b929da4d2623d847dff9873d40930cdc169b96cb514` | Title and author | Introduction, start of Section 1, Section 2 |
 | nakamura-2020-braiding | https://arxiv.org/pdf/2006.14115 | arXiv v1 | 200, 2779156 | `d75ca19df8741e896d18a6ed82dd21f4b6484ce97420336ac8902c2fcd43e660` | Title and authors | PDF pp. 1-4 |
 | bartolomei-2020-collisions | https://arxiv.org/pdf/2006.13157 | arXiv v1 | 200, 3338915 | `1518cd85d8ae69f812b45a148f571b4a0d6c9a58caf33d3542322f1da7e54fba` | Title and authors | PDF pp. 1-2 |
 | andersen-2023-braiding | https://arxiv.org/pdf/2210.10255 | arXiv v2 | 200, 15188529 | `f64869c5bf9f7e77eaa5022a056943381fc332b5af527d409502433fbce2a017` | Title and authors | PDF pp. 1, 4 |

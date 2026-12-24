@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TASKS, distance, bill, duration, mathLab, guess } from './resource-estimation.ts';
+import { TASKS, distance, bill, duration, formulaTStates, mathLab, guess } from './resource-estimation.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 // Beverland and others, arXiv:2211.07629v1, Table IV (p. 18), the 16 gate-based rows, typed from the paper.
@@ -75,4 +75,24 @@ test('Given the Guess, then about 2 is right: 27 squared over 19 squared', () =>
   // About 10 million times more logical-qubit steps, as the question says.
   const ratio = (25481 * 1.2e10) / (230 * 1.5e5);
   assert.ok(ratio > 8e6 && ratio < 1e7);
+});
+
+test('Given the formula of the paper and its printed counts, then the spin T count is 602,000, not 2.4 million', () => {
+  // p. 33: 30,100 rotations, no Toffolis, no T gates, failure budget 0.001.
+  assert.equal(formulaTStates(30100, 0, 0, 0.001), 602000);
+  assert.equal(Math.round(TASKS.spin.tStates / 602000), 4);
+  // Control: the same formula gives the printed chemistry count, 5.44 x 10^11 on p. 34.
+  assert.ok(Math.abs(formulaTStates(2.06e8, 1.35e11, 5.53e7, 0.01) / 5.44e11 - 1) < 0.003);
+});
+
+test('Given either spin setting, then the lab says where its T count comes from and what the formula gives', () => {
+  for (const task of ['spin', 'fewer']) {
+    const rows = runMathLab(mathLab, { task, error: '0.001', clock: 'fast' });
+    assert.equal(rows.find((r) => r.label.startsWith('T states'))!.value, '2,400,000');
+    assert.equal(rows.find((r) => r.label === 'About this T count')?.value,
+      'Copied from the paper. Its own formula gives 602,000 from the counts it prints. The published totals below fit the printed count. Which is right is not known.');
+  }
+  for (const task of ['factoring', 'chemistry']) {
+    assert.ok(!runMathLab(mathLab, { task, error: '0.001', clock: 'fast' }).some((r) => r.label === 'About this T count'));
+  }
 });

@@ -1,0 +1,58 @@
+---
+description: "How a tensor network stores a quantum state in small linked pieces, what is lost when they are cut down, and where it has met advantage claims."
+answer: "A tensor network simulator stores a quantum state as many small tables linked together, instead of one long list of amplitudes. It works well when the circuit and its wiring let the tables stay small. When they have to be cut down, accuracy is lost."
+myth:
+  claim: "A tensor network matched one quantum experiment, so it can match them all."
+  truth: "No. The cost depends on the circuit: how much entanglement it builds and how its gates are wired. A network small enough for one experiment can be far too big for another."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/tensor-network-sim.ts';
+
+<Depth level="kid">
+
+A quantum state can need a huge list of numbers. Sometimes there is a shorter way. Think of a long train where each wagon is joined only to the next one. A computer can keep one small card for each wagon, with a few notes on how it links to its neighbors. This web of cards is a **tensor network**.
+
+The more strongly the parts are tied together, the bigger the cards must be. When a card gets too big, the computer can throw away the faintest details, a bit like saving a photo as a smaller file. Throw away a little and the copy is still close. Throw away too much and it is badly wrong.
+
+Some quantum experiments were called too hard for normal computers. For some of them, people later used this trick to do the same task on a normal computer.
+
+Where the picture breaks: the parts are not joined by hooks. The tie is **entanglement**, and no card can describe one part alone. And for many circuits the cards grow so fast that the trick stops helping.
+
+</Depth>
+
+<Depth level="student">
+
+**The pieces.** A **tensor** is a table of numbers with one or more indices. A network joins tables along shared indices. Summing over a shared index is called **contraction**. The simplest chain, one small table per qubit, is a **matrix product state**. The size of a shared index is its **bond dimension** χ.
+
+**Compression.** Cut the chain in two. The state can be written as a sum of matched pairs of pieces, each with a weight (the Schmidt decomposition). Keeping only the χ heaviest is the compression. For cos 30° |00⟩ + sin 30° |11⟩ the weights are 0.75 and 0.25. With χ = 1 you keep 0.75 of the weight.
+
+**Order matters.** Take two D by D tables A and B and a list v of D numbers. Working out (AB)v takes D³ + D² multiplications. Working out A(Bv) takes 2D². For D = 1,000 that is about a billion against 2 million, for the same answer.
+
+**Limit.** For Bell pairs across a cut, all the weights are equal. Nothing is faint, so every one you drop loses an equal share. This method was used to [redo IBM's 127-qubit calculation](/learn/utility-2023/) on a laptop. That does not make it cheap for every circuit.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Matrix product state.** Vidal's form stores about [$(2χ^2 + χ)n$ numbers](https://arxiv.org/pdf/quant-ph/0301063v2#page=2) for $n$ qubits. A one-qubit gate costs [order $χ^2$, a two-qubit gate on neighbors order $χ^3$](https://arxiv.org/pdf/quant-ph/0301063v2#page=2). For a circuit with polynomially many gates, if the χ needed grows only polynomially with $n$, the [simulation takes polynomial time](https://arxiv.org/pdf/quant-ph/0301063v2#page=3). Across a cut, a bond of size χ holds at most $\log_2 χ$ bits of entanglement.
+
+**Truncation.** Write the state across one cut as $\sum_i s_i |a_i⟩|b_i⟩$ with $s_1 ≥ s_2 ≥ …$. Keeping the first χ terms gives the closest vector with that few terms, measured by the ordinary length of the difference (the 2-norm). This is the Eckart–Young theorem. After rescaling to length 1, the kept state has $|⟨ψ|φ⟩|^2 = \sum_{i ≤ χ} s_i^2$, and no state with at most χ terms does better.
+
+**Many cuts.** A chain has a bond at every step. The best possible value for the whole state cannot beat the worst single cut, and losses can multiply: with one 45° pair across each of two separate cuts and χ = 1, at most 0.5 × 0.5 = 0.25 is kept.
+
+**Other shapes.** A network can follow the wiring of the circuit or chip. A circuit of $T$ gates whose graph has treewidth $d$ can be simulated in [$T^{O(1)} \exp[O(d)]$ time](https://arxiv.org/pdf/quant-ph/0511069v7#page=1). Shape also matters for approximate methods. One called belief propagation is fully controlled on a network without loops; with loops it [adds an uncontrolled error, in general smaller for larger loops](https://arxiv.org/pdf/2306.14887v3#page=2).
+
+**Two dated records.** The linked lessons tell the whole stories.
+
+- **November 2021, Pan, Chen and Zhang**, on [the 2019 sampling claim](/learn/sycamore-2019/): a tensor network produced $2^{20}$ independent samples with estimated fidelity 0.37% in [15 hours on 512 GPUs](https://arxiv.org/pdf/2111.03011v2#page=1). They left out a few connections of the network to make it cheaper, [which lowers the fidelity](https://arxiv.org/pdf/2111.03011v2#page=2).
+- **26 June 2023, Tindall and others**, on [IBM's 127-qubit claim](/learn/utility-2023/): a tensor network shaped like the chip, with belief propagation, on a laptop. In their method each step of the circuit [doubles the bond dimension](https://arxiv.org/pdf/2306.14887v3#page=2), so they had to cut it down. One average over all qubits, after 5 steps, took [under 10 seconds](https://arxiv.org/pdf/2306.14887v3#page=3).
+
+</Depth>
+
+<Lab title="What does a small bond lose?" intro="Some partly entangled pairs all cross one cut. The bond keeps only the χ largest Schmidt values. Kept weight is the share of the state’s probability weight those values carry. It is the best |⟨exact|small⟩|² that any state with that bond can reach across this one cut." model="Math calculation" notShown="Gates, the cost of building a network, more than one cut, or the fidelity of a whole computation. Cuts repeated along a chain can lose more.">
+  <Guess {...guess} />
+  <CalcLab id="tensor-network-sim" lab={mathLab} />
+</Lab>

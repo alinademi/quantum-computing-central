@@ -1,0 +1,75 @@
+---
+description: "Honeycomb codes: two-qubit checks taken in turns, logical qubits that exist because of the order, and what simulations and chips show."
+answer: "A Floquet code is a quantum error-correcting code whose checks change from step to step in a repeating cycle. In the honeycomb code, every check measures just two qubits, and the logical qubits exist because of the order of the checks."
+myth:
+  claim: "A logical qubit sits in one fixed place."
+  truth: "Not in a Floquet code. Each step of the honeycomb code leaves a different code, and one of the two operators that read a stored qubit has to be updated along with it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/floquet-codes.ts';
+
+<Depth level="kid">
+
+Picture a floor of six-sided tiles with a tiny quantum thing on every corner. Only two neighbors are ever asked anything: "do you two match, in this way?"
+
+The sides of the tiles are painted red, green and blue. First all red sides are asked, then green, then blue, then red again.
+
+- Treated as one fixed list, these questions leave no room to keep a secret.
+- Asked **in turns**, they leave room for a secret, and a bumped corner shows up because some answers change.
+
+Where the picture breaks: asking a quantum thing also changes it. That is why the order of the turns matters.
+
+</Depth>
+
+<Depth level="student">
+
+**Checks that change.** In a [stabilizer code](/learn/stabilizers/), one fixed set of checks is measured [again and again](/learn/repeated-rounds/). In a **Floquet code** the set changes from step to step, then repeats.
+
+**The honeycomb code.** Qubits sit on the corners of hexagons. The hexagons get three colors so that neighbors differ. Each side joins two qubits and is one check, XX, YY or ZZ, according to its color. No check ever touches more than two qubits. Measure one color, then the next, then the third.
+
+**Worked example.** Take a hexagon whose own value is Z on all six of its qubits. Its sides are three XX checks and three YY checks. Measure the XX sides and get +1, −1, +1. Then the YY sides give +1, +1, −1. All six multiply to +1. On each qubit, X followed by Y is Z times $i$, and six factors of $i$ make −1. So the hexagon reads −1, learned from two-qubit checks only.
+
+**What the order buys.** With 18 qubits on a doughnut-shaped surface, the 27 checks read as one fixed set store no logical qubit. Measured in turns, they keep **2**.
+
+**Limit.** Small checks do not make errors harmless. In simulations with ordinary two-qubit gates, the [surface code](/learn/surface-code/) stood more noise than the honeycomb code.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Setup.** A torus of 9 hexagons, 18 qubits and 27 sides. A side of color $c$ joins two hexagons of color $c$ and carries the check $P_cP_c$, where $P_0, P_1, P_2$ are $X, Y, Z$. Each qubit has one side of each color and is a corner of one hexagon of each color. (This choice of letters is [allowed by the definition](https://arxiv.org/pdf/2107.02194v2#page=2): a qubit's three checks use three different letters.)
+
+A hexagon of color $c$ has the value $W=P_c^{\otimes6}$ on its corners. Its boundary alternates between the other two colors, so $W$ is the product of those checks, up to a sign. $W$ commutes with every check: a boundary side overlaps it in two qubits or none, and a side sticking out from a corner has color $c$ and so the same letter.
+
+**As one fixed set: no logical qubit.** The 27 checks multiply to the identity, which leaves 26 independent ones. The products that commute with every check are 8 independent hexagons (all nine multiply to the identity) and 2 loops around the torus, 10 in all. The other 16 pair up into 8 unused "gauge" qubits. So
+
+$$
+18-10-8=0
+$$
+
+**In turns: two.** Measure XX, YY, ZZ, then XX again. Each pair of neighboring steps fixes the hexagons of the third color, so after four steps all nine are known, and no later check disturbs them. The group known is then the 9 checks just measured and the 9 hexagons. Two relations tie them: all nine hexagons multiply to the identity, and the three hexagons of the checks' color equal the product of those nine checks. That leaves at most $18-2=16$ independent generators, and computing the rank gives 16. So $2^{18-16}=4$ dimensions remain, two logical qubits. The general counts are in [Hastings and Haah](https://arxiv.org/pdf/2107.02194v2#page=3), 2021.
+
+**Reading errors.** A Pauli error flips a value $W$ exactly when the two do not commute. So it flips the two hexagons at that qubit whose letter differs from its own, and they stay flipped. The hexagon with the same letter keeps its value. But if the error lands between the two halves of one of its readings, the second half includes one check that the error flips, so that one reading comes out wrong.
+
+**Moving logicals (reported).** [Order matters](https://arxiv.org/pdf/2107.02194v2#page=5): another order can destroy the stored qubits. One kind of logical operator stays the same. The other [has to be updated at every step](https://arxiv.org/pdf/2107.02194v2#page=6), and after three steps it has picked up the first kind, so the pattern [repeats every six steps](https://arxiv.org/pdf/2107.02194v2#page=7).
+
+**Threshold (reported).** Hastings and Haah [argue](https://arxiv.org/pdf/2107.02194v2#page=12) that some nonzero error rate can be corrected, even with faulty checks. Simulations of December 2021 by [Gidney, Newman, Fowler and Broughton](https://arxiv.org/pdf/2108.10457v2#page=1) give numbers, with a [matching decoder](/learn/decoders/):
+
+- With noisy controlled-NOT circuits (their SD6 model), the honeycomb code's threshold was 0.2 to 0.3% and the surface code's 0.5 to 0.7%.
+- With a simulated native two-qubit measurement (their EM3 model), the honeycomb threshold was 1.5 to 2.0%.
+
+**Chips.** We found no honeycomb logical memory, searching on 24 December 2026. The hexagon checks alone [have been run on IBM chips](https://arxiv.org/pdf/2210.13154v1#page=1) (Wootton, preprint, 2022).
+
+Other Floquet codes have run as logical qubits. In 2025, Sun and others [ran a Floquet-Bacon-Shor code](https://arxiv.org/pdf/2503.03867v4#page=2) with 9 data qubits on a superconducting chip, detecting errors rather than correcting them.
+
+In [a preprint of October 2026](https://arxiv.org/pdf/2610.11658v1#page=3), McLauchlan and others ran a dynamic compass code, a Floquet code with two- and four-qubit checks, as a logical memory on a 156-qubit superconducting chip. The best run of its 7 × 7 patch, on 1 May 2026 with 4,096 shots, left out two bad parts of the chip and threw no runs away. It had a logical error per round of 4.4% and 2.9% in its two bases. Data from another day gave 4.11% and 2.56%, after throwing away runs flagged for leakage out of the two qubit levels.
+
+</Depth>
+
+<Lab title="Hit a qubit of the honeycomb" intro="18 qubits sit on the corners of 9 hexagons, on a surface that wraps around like a doughnut. Each hexagon has a number and the letter of its value. Choose a qubit, an error and its moment." model="Exact simulation" notShown="Faulty measurements, decoding, codes with edges, error rates, and the plus or minus signs of the answers.">
+  <Guess {...guess} />
+  <CalcLab id="floquet-codes" lab={mathLab} />
+</Lab>

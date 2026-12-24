@@ -1,0 +1,77 @@
+---
+description: "Can shared entanglement set distant clocks to the same time? The idea, its catch, and what experiments have shown so far."
+answer: "In theory, shared entangled pairs and ordinary messages can show how far apart two distant clocks are, with no timing signal. The catch: an unknown phase on the pairs looks exactly like a clock offset. We searched and found no experiment, as of 24 December 2026, that set two distant clocks this way."
+myth:
+  claim: "Entangled pairs let two clocks sync instantly, with no signal."
+  truth: "Nothing is synced until an ordinary message arrives, and someone had to share the pairs first. Without that message, Bob's results look like coin flips."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/clock-sync.ts';
+
+<Depth level="kid">
+
+Alice and Bob have clocks far apart. Do the two clocks agree? The usual way to find out is to send a signal there and back, and to note what each clock shows when it leaves and arrives. That works well if the signal takes equally long both ways.
+
+There is another idea, which uses **entanglement**: pairs of tiny objects whose measurement results are linked. Alice and Bob each keep one half of many pairs. They agree to measure when their own clock shows noon. Alice tells Bob, in an ordinary message, which of her results were "yes". For those pairs, Bob's halves behave like tiny pendulums that started swinging when she measured. His results show how far the swing had gone at his noon, so how far apart the two noons were. He never needs to know how far away she is.
+
+The swing repeats billions of times a second, so this only finds tiny differences. They must already agree on the time very closely.
+
+The catch: if the pairs picked up a twist on the way, by an amount nobody knows, it looks exactly like a clock difference. Bob cannot tell a wrong clock from a twisted pair.
+
+Entanglement may also help clocks work as a team, so that together they measure more finely.
+
+Where the picture breaks: nothing really swings, and one pair gives only a single yes or no, so it takes very many pairs.
+
+</Depth>
+
+<Depth level="student">
+
+**The two-way check.** Alice sends a signal at time $t_1$ on her clock. Bob gets it at $t_2$ on his, replies at $t_3$, and she gets the reply at $t_4$. If both trips take equally long, Bob's clock is ahead by $\tfrac{1}{2}\big((t_2-t_1)-(t_4-t_3)\big)$. Network time protocols and satellite time transfer [rest on this assumption](https://arxiv.org/pdf/1907.09661v1#page=1).
+
+**Worked example.** Bob is 3 ns ahead and each trip takes 10 ns: $t_1=0$, $t_2=13$, $t_3=20$, $t_4=27$. The formula gives $(13-7)/2 = 3$. Now let the trip back take 14 ns, so $t_4=31$. The formula gives 1: wrong by 2 ns, half the difference between the trips.
+
+**Shared pairs.** In 2000, Jozsa and coauthors proposed a way that [needs no knowledge of the distance or the path](https://arxiv.org/pdf/quant-ph/0004105v3#page=1). Alice and Bob share pairs in a state called a singlet. Alice measures each of her qubits along the x axis and sends the results. Bob measures his along the same x axis a time $t$ later. Take the pairs where Alice got $+$. The chance that Bob also gets $+$ is $(1-\cos\Omega t)/2$, where $\Omega$ is $2\pi$ times the clock's frequency. Counting how often he does tells them about $t$.
+
+**The catch.** If the pairs carry an unknown extra phase $\delta$, the chance is $(1-\cos(\Omega t+\delta))/2$. The counts cannot separate $\delta$ from $t$. The authors themselves say that [cleaning up shared pairs has this problem](https://arxiv.org/pdf/quant-ph/0004105v3#page=4).
+
+**Combining clocks.** A second idea entangles atoms in several clocks, so that the network measures their common frequency with less noise. A 2013 [proposal](https://arxiv.org/pdf/1310.6045v1#page=1) describes a whole network of clocks. In a lab in Oxford, [two ion clocks about 2 m apart were entangled](https://arxiv.org/pdf/2111.10336v1#page=1), and comparing their frequencies got a smaller uncertainty.
+
+**Limit.** We searched and found no experiment, as of 24 December 2026, that set two distant clocks with shared pairs in the way above.
+
+</Depth>
+
+<Depth level="engineer">
+
+**State and odds.** Let each qubit have levels split by $\hbar\Omega$; for cesium the frequency $\Omega/2\pi$ is 9,192,631,770 Hz. Following [the paper's sign convention](https://arxiv.org/pdf/quant-ph/0004105v3#page=1), $\lvert1\rangle$ gains the phase $e^{i\Omega t}$ against $\lvert0\rangle$. The pair $(\lvert01\rangle-\lvert10\rangle)/\sqrt2$ does not change on its own, because both terms have the same energy. When Alice gets $+$ along x, Bob's qubit is left in $(\lvert0\rangle-\lvert1\rangle)/\sqrt2$ and starts to turn. After a time $t$, his chance of $+$ along x is $(1-\cos\Omega t)/2$, and along y it is $(1-\sin\Omega t)/2$.
+
+**Assumptions.**
+
+- The two clocks are [at rest relative to each other](https://arxiv.org/pdf/quant-ph/0004105v3#page=4), and both know $\Omega$.
+- Both sides mean the same x axis. Measuring along it takes a pulse from each side's own electronics, so they need a [phase lock](https://arxiv.org/pdf/quant-ph/0010098v1#page=7). A difference between their axes acts like $\delta$.
+- Perfect pairs, detectors and counting.
+
+**What a reading gives.** Only $t$ modulo one period, 108.8 ps here. The x result alone cannot tell $t$ from $-t$; the y result settles that. One degree of phase equals 0.30 ps of offset.
+
+**The unknown phase.** The pair $(e^{i\delta}\lvert01\rangle-\lvert10\rangle)/\sqrt2$ gives $(1-\cos(\Omega t+\delta))/2$ along x and $(1-\sin(\Omega t+\delta))/2$ along y. Only $\Omega t+\delta$ appears. Preskill showed that purifying the pairs [gains nothing against random phase noise that averages to zero](https://arxiv.org/pdf/quant-ph/0010098v1#page=4). For a fixed unknown phase, the usual purification [leaves a phase set by the very offset they want](https://arxiv.org/pdf/quant-ph/0010098v1#page=5).
+
+**Entangled photons do not remove the two-way assumption.** Lee and coauthors made the trips unequal and [put over 25 ns of error between two rubidium clocks](https://arxiv.org/pdf/1907.09661v1#page=1), unseen by the proposed entanglement check.
+
+**Combining clocks.** The [network proposal](https://arxiv.org/pdf/1310.6045v1#page=1) spreads one entangled state over all nodes to reach the quantum limit for the shared frequency. It is a proposal, and its security [rests on trusting the center](https://arxiv.org/pdf/1310.6045v1#page=4).
+
+**What experiments have done.** All are read as arXiv preprint versions. None of the figures is an accuracy, and none of the time transfers used the shared-pair protocol above.
+
+- **[Oxford, 2021](https://arxiv.org/pdf/2111.10336v1#page=1).** Frequency comparison, lab, two strontium ions about 2 m apart, **entangled**. Statistical uncertainty lower by a factor close to $\sqrt2$.
+- **[Hong and coauthors, 2021](https://arxiv.org/pdf/2111.00380v1#page=1).** Time transfer, two-way, 50 km of fiber in a lab test as we read it, **entangled** photons. Stability (time deviation) 54.6 fs at 57,300 s with one shared reference, and 89.5 fs with separate clocks helped by a frequency transfer link.
+- **[Quan and coauthors, 2021](https://arxiv.org/pdf/2109.00784v2#page=1).** Time transfer, two-way, field test over 7 km of installed fiber, **entangled** photons. Stability between two different clocks 32 ps at 30 s, or 1.9 ps with frequency transfer added.
+- **[Dai and coauthors, 2020](https://arxiv.org/pdf/2006.00666v1#page=7).** Time transfer, two-way, field, satellite to ground, **not entangled**: single photons down and laser pulses up. Precision of 30 to 60 ps after averaging 300 points.
+- **[Caldwell and coauthors, NIST, 2022](https://arxiv.org/pdf/2212.12541v1#page=11).** Time transfer, two-way, field, 300 km between mountaintops, **not entangled**: laser frequency combs. Stability 35 as at 3 s in weak turbulence, and 220 as at about 300 s in strong turbulence.
+
+</Depth>
+
+<Lab title="Is it the clock, or the pairs?" intro="Set the true clock offset and the unknown phase on the pairs. A match means Bob gets + on a pair where Alice got + along x. See the odds Alice and Bob would find, and the offset Bob would work out." model="Ideal probabilities" notShown="Making, sending and storing pairs, how many pairs it takes, noise, loss, motion and gravity.">
+  <Guess {...guess} />
+  <CalcLab id="clock-sync" lab={mathLab} />
+</Lab>

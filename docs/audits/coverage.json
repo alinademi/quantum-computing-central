@@ -698,6 +698,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "clock-sync",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/clock-sync.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "a0053122e4d104dbc5286247421ac1fc9949868a2d2cb0c89449ffe507eb7ed5",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "cloud",
       "kind": "reviewed",
       "report": "docs/audits/stops/cloud.md",
@@ -922,6 +930,14 @@
       "report": "docs/audits/stops/data-processing.md",
       "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
       "fingerprint": "f4c3809df3aab6a67331ec14c2a03553de20269b2c092810dbb7f7abd988400d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "decoders",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/decoders.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "932a536d5f8da02baddc127eba56dd0c859fc882b1ff28b7766152f4823fc03e",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1320,6 +1336,14 @@
       "report": "docs/audits/stops/five-qubit-code.md",
       "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
       "fingerprint": "80aab81fbd1490e251e4e7f6c1e0a8ed67ecbcda0cf44eddb0c430e94e11d7ff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "floquet-codes",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/floquet-codes.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "440db558c61f7347f23eb29c46c54445d79c77801356271779f1659cf6066877",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1746,6 +1770,22 @@
       "report": "docs/audits/batch-09.md",
       "fingerprint": "41a8faffacd859732db9cf6d9e49679ce82438d6ba09fc1bf3af5a40c112b1a8",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "leakage",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/leakage.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "c16eece7421047543c64da1dc6aaea781aba55fde80073c270808835b646ede9",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "ligo",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ligo.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "f36c3796f666c5671e26cb5c56e5429b53fe528ae9c8fd8ec4cd69e60d631f71",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "limits",
@@ -2176,6 +2216,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "optimal-control",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/optimal-control.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "ba3356cacfe60abc9a21121d478a5623ccd6f26cec95b8b6e3ef5d32b4a04de9",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "optimization-logistics",
       "kind": "reviewed",
       "report": "docs/audits/stops/optimization-logistics.md",
@@ -2553,6 +2601,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "qir",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qir.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "e3240e4c8ef80fa0f3e31a7729ac3ca41d488cb8f7836224ec5204a79f76ebe0",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "qldpc",
       "kind": "reviewed",
       "report": "docs/audits/stops/qldpc.md",
@@ -2684,6 +2740,14 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "c887f6d9fc7d8269f1964c7eb4be0695d6709dc8e3f5e1160552e1b2a5756c87",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "quantum-languages",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-languages.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "712871ec58936d704c87f78c3212c070303ded8f69180c4f2bd7679691ec7937",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "quantum-memories",
@@ -2949,8 +3013,8 @@
       "id": "resource-estimation",
       "kind": "reviewed",
       "report": "docs/audits/stops/resource-estimation.md",
-      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
-      "fingerprint": "36b289cce61b6f44277f328400dc445f62687ff707def366d413f5803ae59aaa",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "a4a8498b0407dee380db5ef268c6152a5d91e1bf390f7be2c2125a2bdfa69f72",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -3217,6 +3281,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "stabilizer-sim",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/stabilizer-sim.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "a0c23e3834be32c20315ac4c102a407848efc5347dd6e59460204d8891828415",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "stabilizer-states",
       "kind": "historical",
       "report": "docs/audits/batch-07.md",
@@ -3244,6 +3316,14 @@
       "report": "docs/audits/batch-12.md",
       "fingerprint": "c390ca44f765624edd888d21a2af70d7fb9ab40d1ec3b7be45f753980a208449",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "statevector-sim",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/statevector-sim.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "866c3041f630f36145f7e8dc3e0dedceac68a3dd7195b8ecfd4807e058cea19c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "statistics",
@@ -3428,6 +3508,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "tensor-network-sim",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/tensor-network-sim.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "9e073e808d447230723e31121c646ca05ae5060eacf456aa2bed5d544b828447",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "tensor-product",
       "kind": "historical",
       "report": "docs/audits/batch-02.md",
@@ -3589,6 +3677,14 @@
       "report": "docs/audits/batch-04.md",
       "fingerprint": "9de297ba5a85f1d617a3467c81f69ecb025fc1735e23a4efbf0f4fc72c7bb1e4",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "unclonable-crypto",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/unclonable-crypto.md",
+      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
+      "fingerprint": "27280bc7bf2f195e81789a47beea5d3a944c22eade661ecea46a301970e9f122",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "uncomputation",

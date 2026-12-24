@@ -1,0 +1,73 @@
+---
+description: "How a computer searches for a control pulse, how fast any pulse can flip a qubit, and why you get only what you asked for."
+answer: "Optimal control lets a computer search for a pulse that does a gate with a small error, under limits on its strength and length. It starts from a guess and improves it step by step. The result is the best found, not proved the best, it is only as good as the model, and no pulse can flip a qubit faster than its strength limit allows."
+myth:
+  claim: "The computer finds the best pulse."
+  truth: "It searches from one starting pulse and can stop short: in this lesson's model, another start at the same settings ends with a smaller error. It also improves only what it was asked. A pulse fitted to one qubit can be far worse than a plain pulse on a qubit that is slightly different."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/optimal-control.ts';
+
+<Depth level="kid">
+
+Think of learning to throw a ball into a basket. You throw, see where it lands, change the throw a little and throw again.
+
+Many quantum computers are steered by [pulses](/learn/pulse-control/): short bursts of a wave, written as a list with one strength for each tiny slice of time. Optimal control means letting an ordinary computer find that list. It starts with some list, works out which small change would make the result less wrong, makes the change and repeats.
+
+It gives what you ask for, and only that. Ask for a list that is right for one exact qubit, and it can be poor on a qubit that is slightly different. Ask for a list that works for several, and give it enough time.
+
+One thing no list can do: a push of limited strength cannot turn a qubit faster than a certain speed.
+
+Where the picture breaks: you watch a ball fly. Here the computer often works only on a written description of the qubit. If the description is wrong, so is the list.
+
+</Depth>
+
+<Depth level="student">
+
+**What is asked.** A goal gate, an error that says how far a pulse is from it, and limits on strength and length. In the lab the goal is a half turn (the X gate). The pulse has 16 equal slices, each with two numbers, one for each of two drive directions.
+
+**GRAPE** (gradient ascent pulse engineering) works out, for all slices at once, which way to change them to lower the error, then takes a step ([Machnes and others](https://arxiv.org/pdf/1011.4874v2#page=2)). Machnes and others cite Khaneja and others (2005) for this method.
+
+**CRAB** (chopped random basis) describes the change to a first guess with only a few numbers, using a few chosen functions, such as waves with [randomized frequencies](https://arxiv.org/pdf/1103.0855v2#page=2). It then searches those numbers by trying them, without working out slopes ([Caneva and others](https://arxiv.org/pdf/1103.0855v2#page=3)).
+
+**The speed limit.** If the drive can turn the qubit by at most Ω radians in each unit of time, a full flip takes at least π/Ω, whatever the list. At half that time the error is at least 0.5.
+
+**Worked example.** Give the lab three times the shortest time. Ask for one qubit exactly: the error there is below 0.000001, but on a qubit with an offset of 0.2 it is 0.41, against 0.039 for a plain full-strength flip. The offset is the gap between the qubit's frequency and the drive's, as a share of the largest drive strength. Ask for five offsets instead: the worst error from −0.2 to 0.2 falls to 0.002.
+
+**On a real device.** In a 2020 experiment on one superconducting qubit, [Werninghaus and others](https://arxiv.org/pdf/2003.05952v1#page=3) let a search run on the device itself shape a 4.16 ns pulse. The average fidelity per Clifford gate (one of a standard set of gates built from such pulses) was 99.76 ± 0.08%, against 99.11 ± 0.08% with their tuned DRAG pulse of the same length, and leakage was 0.044 ± 0.025% against 0.29 ± 0.03%. This is one qubit, with no error correction.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** Two levels, in the frame rotating with the drive: $H = \tfrac12(\Omega_x X + \Omega_y Y + \Delta Z)$ with $\Omega_x^2 + \Omega_y^2 \le \Omega_{\max}^2$. The offset Δ is not under control. Each slice of length τ has
+
+$$
+U_j = \cos\frac{w\tau}{2}\, I - i\, \frac{\sin(w\tau/2)}{w}\,(\Omega_x X + \Omega_y Y + \Delta Z), \qquad w = \sqrt{\Omega_x^2 + \Omega_y^2 + \Delta^2},
+$$
+
+with that slice's drives, and $U = U_{16}\cdots U_1$. The error is $E = 1 - |\mathrm{tr}(XU)|^2/4$.
+
+**GRAPE step.** The slope of E for a drive in slice j is that of $U_{16}\cdots U_{j+1}\,(\partial U_j)\,U_{j-1}\cdots U_1$, with $\partial U_j$ taken from the formula above, so it is exact here. The lab moves all 32 numbers against the slope, pulls any slice that became too strong back to the limit, and keeps the step only if the error fell. It stops after 300 kept steps or when no step helps. For larger systems, [Machnes and others](https://arxiv.org/pdf/1011.4874v2#page=8) give both an exact slope and an approximation for short slices.
+
+**Speed limit.** Start in |0⟩. The Bloch vector obeys $\dot r = h \times r$ with $h = (\Omega_x, \Omega_y, \Delta)$. Its height is $r_z = \cos\theta$, and Δ drops out of it: $\dot r_z = \Omega_x r_y - \Omega_y r_x$. So $|\dot r_z| \le \Omega_{\max}\sin\theta$, while $\dot r_z = -\sin\theta\,\dot\theta$. Hence $|\dot\theta| \le \Omega_{\max}$ wherever $\sin\theta \ne 0$. The angle θ changes no faster than r moves, so it has a slope at almost every time, and at a pole, where θ is smallest or largest, that slope is 0. Therefore $\theta(T) \le \Omega_{\max}T$. The chance of a flip is $\sin^2(\theta/2)$ and $1 - E$ is no more than it, so for $\Omega_{\max}T \le \pi$,
+
+$$
+E \ge \cos^2\frac{\Omega_{\max}T}{2},
+$$
+
+for every fixed Δ. A constant full drive reaches it at Δ = 0.
+
+**Robustness** here means asking for a small mean error over Δ/Ω<sub>max</sub> = −0.2, −0.1, 0, 0.1 and 0.2. It costs time: at the shortest flip time the search gains almost nothing over the plain pulse.
+
+**Limit.** This is a local search. At three times the shortest flip and five offsets, the lab's start ends at a mean error of 0.00138, and another fixed start ends at 0.00115. So the lab's pulse is only the best found from its start. Real pulses also have to get through the lines and electronics, and a model can miss something, so one can [search on the device](https://arxiv.org/pdf/1508.00442v1#page=6) instead, which is slow: in the experiment above, [tuning the longest pulse took up to 25 hours](https://arxiv.org/pdf/2003.05952v1#page=4).
+
+</Depth>
+
+<Lab title="Let the computer write the pulse" intro="Choose how long the pulse may be and what to ask for. The computer searches from a fixed start. Then test its pulse beside a plain full-strength flip." model="Exact simulation" notShown="A third level, noise, decay, limits of the electronics, distortion on the way to the qubit, offsets that change in time, and any real device. The pulse is the best found from one start, not proved best.">
+<Guess {...guess} />
+<CalcLab id="optimal-control" lab={mathLab} />
+</Lab>

@@ -1,6 +1,6 @@
 # new-physics-sensing: lesson build (#261)
 
-[Issue #261](https://github.com/alinademi/quantum-algos/issues/261). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5d52e304de79f563d5a1f70a85d19dc12a88f995. Line numbers refer to `src/content/stops/new-physics-sensing.mdx` at that commit.
+[Issue #261](https://github.com/alinademi/quantum-algos/issues/261). Writer evidence for a new lesson. Audited 2026-12-24 at commit da877001910e0ff7f7a4de0bcf693a36fd5d472e. Line numbers refer to `src/content/stops/new-physics-sensing.mdx` at that commit.
 
 **Scope:** how to read a search for new physics with quantum sensors: every result is no signal or a limit, with month or year. **Needs:** squeezing, atomic-clocks. How squeezing, clocks and atom gravity sensors work stays with their lessons.
 

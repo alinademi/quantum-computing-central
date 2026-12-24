@@ -1,0 +1,135 @@
+---
+description: "How Stim, PyMatching and Sinter fit together: a noisy circuit, detectors, a decoder and a count of mistakes, with one example done by hand."
+answer: "Stim simulates a noisy error correction circuit and can list its possible errors and what each one sets off. PyMatching reads what was set off and guesses which logical result flipped. Sinter repeats this many times and counts the mistakes."
+myth:
+  claim: "Stim finds the errors and fixes them."
+  truth: "Stim simulates the circuit and reports which detectors fired. A separate decoder, such as PyMatching, guesses what happened, and it can guess wrong."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qec-tools.ts';
+
+<Depth level="kid">
+
+A quantum computer checks itself for errors over and over. People can try out a way of checking on an ordinary computer first. Three programs can share that job.
+
+The first plays the circuit with random mistakes and notes which alarms ring. An alarm rings when readings do not come out as they would without mistakes. The second knows which mistakes are possible, looks at which alarms rang and guesses what went wrong. The third repeats this very many times and counts how often the guess was wrong.
+
+Where the picture breaks: the only mistakes that happen are the kinds someone wrote into the program. And quiet alarms do not prove that nothing went wrong.
+
+</Depth>
+
+<Depth level="student">
+
+**Three tools.**
+
+- [Stim](https://github.com/quantumlib/Stim/blob/v1.16.0/README.md) simulates [stabilizer circuits](/learn/stabilizer-sim/) and can turn a noisy one into a list of possible errors.
+- [PyMatching](https://github.com/oscarhiggott/PyMatching/blob/v2.3.1/README.md) is a [decoder](/learn/decoders/). It finds a most likely set of errors, for a model where errors are independent and each one fires at most two detectors.
+- [Sinter](https://github.com/quantumlib/Stim/blob/v1.16.0/glue/sample/README.md) samples many times, asks a decoder each time, and records how often it fails.
+
+**Two words.** A [detector](https://github.com/quantumlib/Stim/blob/v1.16.0/doc/gates.md) is a set of readings whose parity should be the same every time without noise. It fires when the parity comes out different. An observable is a set of readings whose combined value is a logical result.
+
+**The example.** Three data bits store one bit as 000, a [repetition code](/learn/repetition-code/). Check a compares bits 1 and 2. Check b compares bits 2 and 3. The checks are read twice.
+
+**The full noise model.** Each data bit may flip before round 1, with chance p. In round 1 only, each reading may be wrong, with chance q. Round 2 and the final reading of the data are read without error.
+
+**Four detectors.** A1 and B1 are the two readings of round 1. A2 and B2 ask whether a reading changed from round 1 to round 2.
+
+<ScrollTable>
+
+| One error | Detectors that fire | Data bit 1 flipped? |
+|---|---|---|
+| bit 1 flips | A1 | yes |
+| bit 2 flips | A1, B1 | no |
+| bit 3 flips | B1 | no |
+| check a read wrong | A1, A2 | no |
+| check b read wrong | B1, B2 | no |
+
+</ScrollTable>
+
+**Wrong readings.** A flipped data bit shows in both rounds, so it never fires A2 or B2. In this model only a wrong reading does. So the decoder knows exactly which readings were wrong.
+
+**When it fails.** With the wrong readings taken out, the decoder knows the true value of each check. Exactly two sets of flipped bits give those values, and each is all the bits the other one leaves out. For p below one half the smaller set is more likely, so that is the guess. The other set differs on all three bits. So data bit 1 is guessed wrong exactly when 2 or 3 bits flipped:
+
+$$3p^2(1-p) + p^3 = 3p^2 - 2p^3.$$
+
+At p = 0.05 that is 0.00725.
+
+**Limit.** With wrong readings in every round this no longer holds. If check a is read wrong in both rounds, A1 fires and A2 does not, exactly as when bit 1 flips.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Versions.** Documentation read on 24 December 2026: Stim and Sinter 1.16.0 (released 22 May 2026), PyMatching 2.3.1 (released 25 September 2025). **No program was run or installed for this page.**
+
+**The circuit**, in [Stim's circuit format](https://github.com/quantumlib/Stim/blob/v1.16.0/doc/file_format_stim_circuit.md). Data bits 1, 2 and 3 are qubits 0, 2 and 4. Checks a and b use qubits 1 and 3. `rec[-1]` is the latest reading. The [gate reference](https://github.com/quantumlib/Stim/blob/v1.16.0/doc/gates.md) defines each line. Not run.
+
+```text
+R 0 1 2 3 4
+X_ERROR(0.05) 0 2 4
+CX 0 1 2 1 2 3 4 3
+MR(0.02) 1 3
+DETECTOR rec[-2]
+DETECTOR rec[-1]
+CX 0 1 2 1 2 3 4 3
+MR 1 3
+DETECTOR rec[-2] rec[-4]
+DETECTOR rec[-1] rec[-3]
+M 0 2 4
+OBSERVABLE_INCLUDE(0) rec[-3]
+```
+
+**The error model, worked out by hand** in the style of Stim's [detector error model format](https://github.com/quantumlib/Stim/blob/v1.16.0/doc/file_format_dem_detector_error_model.md). D0 to D3 are A1, B1, A2, B2, and L0 is the observable. Stim's own output may order or write it differently.
+
+```text
+error(0.05) D0 L0
+error(0.05) D0 D1
+error(0.05) D1
+error(0.02) D0 D2
+error(0.02) D1 D3
+```
+
+Each error fires at most two detectors, which is what PyMatching [assumes](https://github.com/oscarhiggott/PyMatching/blob/v2.3.1/README.md).
+
+**Stim and PyMatching in Python.** Not run; no program was installed. `text` is the circuit above.
+
+```python
+import stim
+import pymatching
+
+circuit = stim.Circuit(text)
+model = circuit.detector_error_model(decompose_errors=True)
+matching = pymatching.Matching.from_detector_error_model(model)
+sampler = circuit.compile_detector_sampler()
+detectors, actual = sampler.sample(shots=1000, separate_observables=True)
+predicted = matching.decode_batch(detectors)
+mistakes = (predicted != actual).any(axis=1).sum()
+```
+
+**The same with Sinter.** Not run either. It starts several processes, so the call sits under the `__main__` guard.
+
+```python
+import sinter
+
+if __name__ == '__main__':
+    stats = sinter.collect(
+        num_workers=4,
+        tasks=[sinter.Task(circuit=circuit)],
+        decoders=['pymatching'],
+        max_shots=100_000,
+    )
+    print(stats[0].errors, stats[0].shots)
+```
+
+**Limits the documentation states.** Stim has [no non-Clifford gates, and its circuits take only Pauli noise](https://github.com/quantumlib/Stim/blob/v1.16.0/README.md). PyMatching needs errors that fire one or two detectors. Sinter [does not support cloud compute](https://github.com/quantumlib/Stim/blob/v1.16.0/glue/sample/README.md); it spreads work over the processor cores of one machine.
+
+</Depth>
+
+<Lab title="Follow one shot" intro="Choose which errors happen. See which detectors fire and what a most likely explanation is. The lab works out the model of this page in your browser." model="Math calculation" notShown="Stim, PyMatching and Sinter are not run here. Also left out: errors in round 2 or in the final reading, gate errors, larger codes and speed.">
+<Guess {...guess} />
+<CalcLab id="qec-tools" lab={mathLab} />
+</Lab>

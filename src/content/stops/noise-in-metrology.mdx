@@ -1,0 +1,112 @@
+---
+description: "Why phase noise or photon loss holds the gain from entanglement to a fixed factor, proved for phase noise, and what leaves room for more."
+answer: "With phase noise along the signal, or photon loss, hitting each probe on its own, entanglement improves precision by at most a fixed factor however many probes are added, not by the 1/N scaling of the noiseless case. Other noise, or error correction, can leave room for more."
+myth:
+  claim: "The most entangled state is always the best probe."
+  truth: "It is not. Give each probe phase noise that leaves it 90% of its phase contrast. In one run, a GHZ state of all the probes then beats separate probes for 2 to 13 probes, and is worse from 14 on."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/noise-in-metrology.ts';
+
+<Depth level="kid">
+
+A long line of dancers holding hands can swing as one, so even a very light push shows up as a big, clear movement. But the big swing counts only if every dancer keeps the beat. Give each one a small chance of losing it. With three dancers, things mostly go well. With a thousand, someone is almost always off, and the big swing is lost.
+
+Cleverer ways of linking them still help. But with this kind of noise the help stops growing. Past some size, linking adds only a fixed bonus, however many you bring in. How big the bonus is depends on how shaky each one is. So the error does not keep shrinking the fast way it would with no noise at all.
+
+Where the picture breaks: you can see a dancer stumble and fix it. Noise on a quantum object often cannot be seen or undone. And not all noise is this harmful. Some kinds can be worked around.
+
+</Depth>
+
+<Depth level="student">
+
+**Without noise.** N separate probes give an error of about 1/√N. [Entangled probes can reach 1/N](/learn/heisenberg-limit/), which is far better when N is large.
+
+**With noise.** Let each probe keep a share η of its phase contrast, each on its own. Then no state, however clever, does better than separate probes by more than the factor $1/\sqrt{1-\eta^2}$. That number does not grow with N. So for large N the error falls like 1/√N again, only smaller by a fixed factor.
+
+**Worked example.** Take η = 0.9, N = 100 and one run.
+
+- Separate probes: error 0.111 rad.
+- One [GHZ state](/learn/ghz-paradox/) of all 100: the formula gives about 376 rad, so the run tells nothing.
+- The best that any state could do: not below 0.048 rad.
+- With no noise at all: 0.01 rad.
+
+So entanglement could help by a factor of 2.3 at most, not by the factor of 10 it would give without noise.
+
+**Limit.** This is for noise that acts on each probe alone and lies along the signal. Photon loss is held to a fixed factor too. With noise at another angle, noise with memory, or error correction, one can do better.
+
+</Depth>
+
+<Depth level="engineer">
+
+### The model
+
+N qubits pick up a phase φ, each through $e^{-i\varphi Z/2}$. Then, on each one separately, the off-diagonal elements are multiplied by η, with 0 < η < 1, which is a [phase flip](/learn/noise-channels/) with chance (1 − η)/2. The input may be any state, also entangled with helper qubits, and any measurement is allowed. For an unbiased estimate from ν runs, $\delta\varphi\ge1/\sqrt{\nu F_Q}$, where $F_Q$ is the [quantum Fisher information](/learn/fisher-information/).
+
+### The ceiling, proved
+
+$$
+F_Q\le\frac{N\eta^2}{1-\eta^2}
+$$
+
+**Replace the noise by coins.** Work near a value $\varphi_0$ and pick ε with cos ε = η. Turn one probe by $\varphi_0+\epsilon$ with chance q, and by $\varphi_0-\epsilon$ with chance 1 − q. On average, one off-diagonal element is multiplied by
+
+$$
+e^{i\varphi_0}\,[\cos\epsilon+i(2q-1)\sin\epsilon],
+$$
+
+and the other by the complex conjugate. The noisy probe multiplies it by $\eta e^{i\varphi}$. With
+
+$$
+q=\frac12+\frac{\eta\,(\varphi-\varphi_0)}{2\sin\epsilon}
+$$
+
+the two agree in value and in first derivative at $\varphi_0$.
+
+**Count what the coins carry.** $F_Q$ at $\varphi_0$ depends only on the state and its derivative there. So it equals the value for a state made by first tossing one such coin per probe and then turning. Whatever is measured on that state comes from the coins plus chance that does not depend on φ, and that cannot add information. One coin carries
+
+$$
+\frac{(dq/d\varphi)^2}{q(1-q)}=\frac{\eta^2}{\sin^2\epsilon}=\frac{\eta^2}{1-\eta^2},
+$$
+
+and N independent coins carry N times as much. This proves the bound.
+
+**What it means.** Separate probes reach $1/(\eta\sqrt{\nu N})$, and no state goes below $\sqrt{1-\eta^2}/(\eta\sqrt{\nu N})$. The gain is at most $1/\sqrt{1-\eta^2}$, which is 2.29 at η = 0.9. It is also never more than √N, its value with no noise: [Escher and others, Eq. 14](https://arxiv.org/pdf/1201.1693v1#page=5) give, in this notation, $F_Q\le N^2\eta^2/(\eta^2+N(1-\eta^2))$, which holds both limits. The same floor is in [Demkowicz-Dobrzański, Kołodyński and Guţă, Table I](https://arxiv.org/pdf/1201.3940v2#page=5) and follows from the method of [Escher, de Matos Filho and Davidovich](https://arxiv.org/pdf/1201.1693v1#page=5).
+
+### A GHZ state at a fixed η
+
+It keeps $\eta^N$ of its contrast, so its error in one run is $1/(N\eta^N)$. It beats separate probes only if $N\eta^{2(N-1)}>1$. At η = 0.9 that holds for N from 2 to 13.
+
+### When you may choose the wait
+
+Let the noise grow with time without memory, $\eta=e^{-\gamma t}$, and measure a frequency ω with φ = ωt. Fix the total time T, filled with T/t rounds that are not entangled with each other, with nothing done during a wait and no time lost between waits. Separate probes, each with its best t, and GHZ states, each with theirs, then [reach exactly the same error](https://arxiv.org/pdf/quant-ph/9707014v1#page=3), $\sqrt{2\gamma e/(NT)}$.
+
+For any state, the bound above gives at most $t^2N/(e^{2\gamma t}-1)$ per round. Since $e^x-1\ge x$, all rounds together carry at most $NT/(2\gamma)$, so
+
+$$
+\delta\omega\ge\sqrt{\frac{2\gamma}{NT}}.
+$$
+
+So the gain over separate probes is at most √e, about 1.65. [Huelga and others](https://arxiv.org/pdf/quant-ph/9707014v1#page=3) (1997) found this limit for one family of readouts, and [Escher and others](https://arxiv.org/pdf/1201.1693v1#page=5) (2011) for every state and measurement.
+
+### Photon loss and other noise, reported
+
+For light in two paths with a fixed number N of photons, each arriving with chance η in both paths, [Demkowicz-Dobrzański and others](https://arxiv.org/pdf/1201.3940v2#page=5) show $\delta\varphi\ge\sqrt{(1-\eta)/(\eta N)}$. Photons used one by one reach $1/\sqrt{\eta N}$, so the gain is at most $1/\sqrt{1-\eta}$. The same table gives floors that fall as 1/√N for two other qubit noises: depolarizing and spontaneous emission.
+
+### Three ways out
+
+Each is theory, with its own assumptions.
+
+- **Noise at right angles to the signal.** When each probe suffers memoryless noise exactly at right angles to the signal and the wait is chosen anew for each N within a fixed total time, numerical work by [Chaves and others](https://arxiv.org/pdf/1212.3286v2#page=3) (2013) finds an error falling as $N^{-5/6}$. The same authors argue that even a little noise along the signal [brings back $1/\sqrt N$](https://arxiv.org/pdf/1212.3286v2#page=4) at large N.
+- **Noise with memory.** When each probe loses phase in its own surroundings that have a memory, so that the loss starts slowly, like t² and not like t, and the wait can be made much shorter than that memory, [Chin, Huelga and Plenio](https://arxiv.org/pdf/1103.1219v1#page=3) (2012) calculate that the error of a GHZ state falls as $N^{-3/4}$.
+- **Error correction.** For a probe with finitely many levels and memoryless noise, given noiseless helper qubits and fast, perfect gates and measurements, [Zhou and others, Theorem 1](https://arxiv.org/pdf/1706.02445v2#page=4) (2018) prove that the error can keep falling as 1 over the probing time exactly when the signal's Hamiltonian is not a combination of the identity, the noise operators, their conjugates and their pairwise products $L_k^\dagger L_j$.
+
+</Depth>
+
+<Lab title="How far can the gain go?" intro="Each probe suffers its own phase noise. Choose the number of probes and the contrast each one keeps. See the most that any entangled state can gain, and what a GHZ state gets." model="Math calculation" notShown="Other kinds of noise, noise shared between probes, choosing the wait, error correction, preparing and reading, and any real device. The gain of any state is an upper limit from a formula, not a search over states.">
+  <Guess {...guess} />
+  <CalcLab id="noise-in-metrology" lab={mathLab} />
+</Lab>

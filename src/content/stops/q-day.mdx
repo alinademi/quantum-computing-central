@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/q-day.ts';
 
 Much of the internet is locked with math puzzles. Nobody knows a way for today's computers to solve them in any useful time. One of these locks is called RSA. A large quantum computer could open it. The day that happens is often called Q-Day.
 
-How large is large? Scientists answer with estimates, the way a builder estimates the bricks for a bridge that nobody has built yet. In 2012 one team estimated about a billion qubits. A qubit is a piece of quantum information. In 2019 a team said 20 million. In 2025 one researcher said under a million. In 2026 a company said under 100,000.
+How large is large? Scientists answer with estimates, the way a builder estimates the bricks for a bridge that nobody has built yet. In 2012 one team estimated about a billion qubits. A qubit is a piece of quantum information. In 2019 a team said 20 million. In 2025 one researcher at Google said under a million. In 2026 a company said under 100,000 for its own design.
 
 The numbers fell because people found smarter ways to build and to run the job. They did not fall because such a machine was built. None exists.
 
@@ -29,7 +29,7 @@ Where the picture breaks: a brick is easy to get. A very large number of good qu
 
 A [resource estimate](/learn/resource-estimation/) says how many physical qubits and how much time the job would need. It is a design on paper. Change the assumptions and the number changes.
 
-**Two estimates on the same machine.** In 2019 Gidney and Ekerå estimated that 20 million noisy qubits could factor a 2048-bit RSA number in 8 hours. In 2025 [Gidney estimated](https://arxiv.org/pdf/2505.15917v1#page=1) under 1 million qubits and under a week, with the same assumed hardware.
+**Two estimates on the same machine.** In 2019 Gidney and Ekerå estimated that 20 million noisy qubits could factor a 2048-bit RSA number in 8 hours. In 2025 Google's own estimate, [by Gidney](https://arxiv.org/pdf/2505.15917v1#page=1), was under 1 million qubits and under a week, with the same assumed hardware.
 
 **Worked example.** 20 million divided by 1 million is 20. So the 2025 design needs over 20 times fewer qubits. It asks for more time: not 8 hours but, on paper, something under a week. That is a bound the paper states, not an exact or measured time.
 
@@ -56,7 +56,7 @@ A [resource estimate](/learn/resource-estimation/) says how many physical qubits
 
 Newer preprints assume other machines, such as movable atoms or cat qubits. The lab sets them side by side and says which assumptions differ.
 
-**Elliptic curves are a separate problem.** The figures above are for RSA. For the 256-bit curve secp256k1, a [2026 preprint by Google and others](https://arxiv.org/pdf/2603.28846v2#page=1) estimates fewer than 500,000 physical qubits and minutes, with 0.1% errors and a flat grid. It does not publish the circuits; it backs them with a zero-knowledge proof.
+**Elliptic curves are a separate problem.** The figures above are for RSA. For the 256-bit curve secp256k1, Google's own estimate with others, a [2026 preprint](https://arxiv.org/pdf/2603.28846v2#page=1), is fewer than 500,000 physical qubits and minutes, with 0.1% errors and a flat grid. It does not publish the circuits; it backs them with a zero-knowledge proof.
 
 **One forecast, and whose it is.** For a [report published in March 2026](https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/#page=24), Mosca and Piani asked 26 experts how likely it is that a quantum computer able to factor a 2048-bit number in under 24 hours will be built within 5, 10, 15, 20 and 30 years. Within 10 years, the report's summary of the answers runs [from about 28% to about 49%](https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/#page=36), depending on how the answer ranges are read. These are opinions, not measurements. The target of 24 hours is stricter than a run of a week or a month. The authors work at evolutionQ, which sells quantum-safe security products and services, as the report declares.
 

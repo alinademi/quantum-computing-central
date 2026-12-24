@@ -1,0 +1,57 @@
+---
+description: "How a qubit's control pulses are tuned, how repeating a pulse shows a tiny error, and why the tuning has to be done again."
+answer: "Calibration sets the frequency, strength and shape of a qubit's control pulses from measurements. A tiny strength error shows up when the same pulse is repeated. Settings can drift, so they are checked again and retuned, often by software."
+myth:
+  claim: "Once a quantum computer is calibrated, it stays calibrated."
+  truth: "The best settings can drift over time. So each one is checked again after a while and retuned when it has moved."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/calibration.ts';
+
+<Depth level="kid">
+
+A guitar has to be tuned before you play, and tuned again later, because the strings slowly slip. A quantum computer is like that. The waves that control each qubit must have just the right pitch, strength and shape. Finding those settings, and finding them again when they slip, is called calibration.
+
+A very small mistake is hard to see in one try. If it is the same mistake every time, do the move many times in a row and it piles up until you can see it. A computer program can run these checks by itself.
+
+Where the picture breaks: you can hear a guitar string. You cannot look at a qubit's settings. You have to run test experiments and count the answers.
+
+</Depth>
+
+<Depth level="student">
+
+[Pulses](/learn/qubit-control/) turn a qubit. Three things are tuned: the **frequency** of the wave, its **strength** (with its length, this sets how far the qubit turns) and its **shape**. Each is set by trying values, measuring, and keeping the best one.
+
+**Repeat to see.** Worked example. A pulse should turn the qubit 180°, from 0 to 1, but it is 1% too strong. It turns 1.8° too far, and one pulse gives the wrong answer only 0.025% of the time. After 25 pulses the extra turn is 45°, and the wrong answer comes 14.6% of the time.
+
+**Limit.** This works for an error that adds the same way every time. Random noise does not add up like that.
+
+**Check again.** The best settings can drift. So they are checked again, often by software, which retunes what has moved.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** A flat resonant pulse of length $T_p$ and Rabi rate $\Omega=\pi/T_p$ is a half turn. With a fractional strength error ε and a frequency offset Δ (in the rotating frame, ħ = 1),
+
+$$H=\tfrac12\big[(1+\epsilon)\,\Omega X+\Delta Z\big].$$
+
+With no gap between pulses, N of them are one long pulse, and for odd N the chance of the wrong answer is
+
+$$1-\frac{(1+\epsilon)^2\Omega^2}{\Omega_R^2}\sin^2\frac{N\,\Omega_R T_p}{2},\qquad \Omega_R=\sqrt{(1+\epsilon)^2\Omega^2+\Delta^2}.$$
+
+At Δ = 0 this is $\sin^2(N\pi\epsilon/2)$, about $(N\pi\epsilon/2)^2$ while small: the angle errors add. A small offset grows much more slowly, so repeating shows it poorly. A wait of length τ between two quarter turns shows it better: it puts a phase Δτ on the qubit, which grows with the wait ([Ramsey sequence](/learn/t1-t2/)).
+
+**Shape.** A transmon has a third level close by, so fast pulses can cause leakage and phase errors. **DRAG** adds a second signal proportional to the time derivative of the first ([Motzoi and others, 2009](https://arxiv.org/abs/0901.0534), who report about ten times lower error than the state of the art of the time, in their calculation). Its scale factor is itself [tuned on the device](https://arxiv.org/pdf/1904.06560v5#page=30), because lines that distort the pulse can move the best value away from theory.
+
+**Automation.** [Kelly and others (2018, a preprint)](https://arxiv.org/abs/1803.03226v1) arrange calibrations as a directed acyclic graph: each step depends on earlier ones, each has a timeout after which it is checked again, and a quick data check comes before a full recalibration.
+
+</Depth>
+
+<Lab title="Find a 1% error" intro="A 20 ns flat pulse should flip an ideal two-level qubit. Set how wrong it is and repeat it with no gap between pulses." model={["Ideal probabilities", "Math calculation"]} notShown="Gaps between pulses, shaped pulses, a third level and DRAG, random noise, readout errors and real drift rates.">
+  <Guess {...guess} />
+  <CalcLab id="calibration" lab={mathLab} />
+</Lab>

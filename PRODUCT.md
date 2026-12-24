@@ -51,7 +51,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Free. No accounts or backend yet. Only the chosen reading level is saved, in localStorage.
 - Stack: Astro + MDX. Labs are plain web components with TypeScript math, no React.
-- CI uses a verified green baseline to select applicable checks. Runtime changes use locked dependencies, type-check, math tests, build, representative Chromium checks on sixteen pages at four widths and local reference rules. Registry/checker or uncertain changes run full CI; audit-only docs use evidence and review checks. Exact-tree main merges may reuse successful branch CI. Weekly CI runs the full suite and live-link replay, not proof of source authenticity. Manual source and accessibility gates remain in AGENTS.md. Cloudflare Workers Builds deploys the `deploy` branch; see [docs/deploy.md](docs/deploy.md).
+- CI uses a verified green baseline to select applicable checks. Runtime changes use locked dependencies, type-check, math tests, build, representative Chromium checks on seventeen pages at four widths and local reference rules. Registry/checker or uncertain changes run full CI; audit-only docs use evidence and review checks. Exact-tree main merges may reuse successful branch CI. Weekly CI runs the full suite and live-link replay, not proof of source authenticity. Manual source and accessibility gates remain in AGENTS.md. Cloudflare Workers Builds deploys the `deploy` branch; see [docs/deploy.md](docs/deploy.md).
 - Mobile first. SEO, AEO and GEO matter: all reading levels stay in the HTML.
 - The home page will later become a company page; courses become secondary. Sections stay self-contained.
 
@@ -63,6 +63,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Evidence on Hand
 
 - Claim records and the Evidence page (#340, #345, #344): 37 records with explicit evidence status, pinned anchors and a structural CI guard, listed at `/evidence/` as 25 proofs and open or false claims, and 12 experimental results, with search, filters, a link from each lesson that has a record and a footer link. A selection, not a new audit certification of any lesson. See [claim records](docs/audits/claims.md).
+- Audit log page (#617) at `/audits/`, built from `docs/audits/log.json` (`scripts/audit_log.py`): when and how each lesson was checked, a timeline, what is still open, the limits, and a table of every lesson with search and a changed-since filter. Linked from `/evidence/`, not from the menu or footer. The data check does not run in CI.
 
 Lesson and post content in `src/content/`. No testimonials, customers, user counts or press exist. Do not invent them.
 

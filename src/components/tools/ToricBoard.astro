@@ -121,7 +121,7 @@ const start = counts(SIZES[0]);
   dt { font-weight: 600 }
   dd { margin: 0 }
 
-  .board { display: grid; grid-template-columns: repeat(var(--n), minmax(24px, 1fr)); width: 100%; max-width: 28rem; overflow-x: auto; justify-self: center; padding: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .board { display: grid; grid-template-columns: repeat(var(--n), minmax(24px, 1fr)); width: calc(100% + .5rem); margin-inline: -.25rem; max-width: 28rem; overflow-x: auto; justify-self: center; padding: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
   .board[hidden] { display: none }
   .cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; min-height: 24px }
   .edge { border: 0; margin: 0; padding: 0; background: transparent; color: var(--ink); cursor: pointer }
@@ -135,7 +135,7 @@ const start = counts(SIZES[0]);
 
   i { display: grid; place-items: center; font: 700 .8125rem/1 var(--mono); font-style: normal; border: 2px solid var(--ink); background: var(--paper) }
   .vertex i { width: 40%; height: 40%; border-radius: 50% }
-  .face i { width: 40%; height: 40%; border-color: var(--rule) }
+  .face i { width: 40%; height: 40%; border-color: var(--ink-2) }
   .lit i { width: 80%; height: 80%; border-color: var(--ink); background: var(--ink); color: var(--paper) }
   .lit i::after { content: '!' }
 </style>

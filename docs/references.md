@@ -1143,7 +1143,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | wocjan-2008-sampling | Wocjan and Abeyesinghe | 2008 | Speedup via quantum sampling | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.042336 | arXiv:0804.4259 | https://arxiv.org/abs/0804.4259 | - |
 | wu-2022-erasure | Wu et al. | 2022 | Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays | Nature Communications | Paper | Research | 10.1038/s41467-022-32094-6 | arXiv:2201.03540 | - | - |
 | xu-2020-realistic | Xu et al. | 2020 | Secure quantum key distribution with realistic devices | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.025002 | arXiv:1903.09051 | - | - |
-| yao-1993-circuit | Yao | 1993 | Quantum circuit complexity | Proceedings of 1993 IEEE 34th Annual Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1993.366852 | - | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=1 | - |
+| yao-1993-circuit | Yao | 1993 | Quantum circuit complexity | Proceedings of 1993 IEEE 34th Annual Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1993.366852 | - | - | No lawful free copy reached; not read from a lawful copy. Result read from molina-2019-qtm, pp. 1–2 |
+| molina-2019-qtm | Molina and Watrous | 2019 | Revisiting the simulation of quantum Turing machines by quantum circuits | Proceedings of the Royal Society A | Paper | Research | 10.1098/rspa.2018.0767 | arXiv:1808.01701 | https://arxiv.org/pdf/1808.01701v1#page=1 | arXiv v1 (2018) read; journal version not read |
 | yin-2017-satellite | Yin et al. | 2017 | Satellite-based entanglement distribution over 1200 kilometers | Science | Paper | Research | 10.1126/science.aan3211 | arXiv:1707.01339 | - | - |
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
@@ -2007,7 +2008,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/abs/2012.13966 |
 | zx-calculus | coecke-2011-zx | Sections 6–7, spider theorem and phases | https://arxiv.org/abs/0906.4725 |
 | qtm | deutsch-1985-universal | Section 2, quantum computer model | https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=5 |
-| qtm | yao-1993-circuit | Theorem 2 (p. 3), Theorem 3 (p. 4) and Section 6 (p. 5), quantum circuits that simulate quantum Turing machines | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=3 |
+| qtm | molina-2019-qtm | Introduction: Yao's result in both directions (pp. 1–2) | https://arxiv.org/pdf/1808.01701v1#page=1 |
 | qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |

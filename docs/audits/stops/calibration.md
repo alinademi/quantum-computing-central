@@ -1,6 +1,6 @@
 # calibration: lesson build (#139)
 
-[Issue #139](https://github.com/alinademi/quantum-algos/issues/139). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 87e104c339043b7a9e35b00530727024c1e7178c. Line numbers refer to `src/content/stops/calibration.mdx` at that commit. Sim `src/lib/sims/calibration.ts`, tests `calibration.test.ts`.
+[Issue #139](https://github.com/alinademi/quantum-algos/issues/139). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b1c29c888bf68faddd949471e4f3da44e3fe5105. Line numbers refer to `src/content/stops/calibration.mdx` at that commit. Sim `src/lib/sims/calibration.ts`, tests `calibration.test.ts`.
 
 **Scope:** tuning frequencies and pulse shapes (for example DRAG), then tuning again as qubits drift; often automated. **Needs:** qubit-control, t1-t2 (built).
 
@@ -16,7 +16,7 @@
 | ca-04 | The wrong-answer formula for odd N with strength error and offset; sin²(Nπε/2) at Δ = 0 (38-46) | Theorem | PROVEN | P1; test against gates for all 64 settings | none |
 | ca-05 | A small offset grows much more slowly; a wait τ between two quarter turns puts a phase Δτ (46) | Theorem | PROVEN | P2; test "the lab" (1 MHz in the grid) | A large offset does grow: 51.2% at 5 MHz and 25 pulses |
 | ca-06 | A transmon's third level lets fast pulses cause leakage and phase errors; DRAG adds a signal proportional to the time derivative; its scale is tuned on the device because line distortions can move the best value (48) | Method | SOURCE-VERIFIED | Krantz and others, Section IV.D.3, PDF pp. 30-31 | none |
-| ca-07 | Motzoi and others report about ten times lower error than earlier smooth pulses in their calculation (48) | Reported result | SOURCE-VERIFIED | Motzoi and others, abstract and conclusions, PDF pp. 1 and 4 | A calculation, not a measurement, and the page says so |
+| ca-07 | Motzoi and others report about ten times lower error than the state of the art of the time, in their calculation (48) | Reported result | SOURCE-VERIFIED | Motzoi and others, abstract and conclusions, PDF pp. 1 and 4 | A calculation, not a measurement, and the page says so |
 | ca-08 | Kelly and others (preprint): a directed acyclic graph, dependencies, a timeout per calibration, a data check before full recalibration (50) | Method | SOURCE-VERIFIED | Kelly and others, PDF pp. 3-4 | Preprint, and the page says so |
 | ca-09 | Settings can drift, are checked again and retuned, often by software (3, 6, 16, 32) | Fact | SOURCE-VERIFIED | Kelly and others, PDF p. 1 | "Can", not a rate |
 | ca-10 | A guitar picture and where it breaks (16, 20) | Picture | PROVEN | A qubit's settings are read only through measurement outcomes | none |

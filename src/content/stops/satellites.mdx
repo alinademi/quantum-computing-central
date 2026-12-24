@@ -1,0 +1,75 @@
+---
+description: "How satellites send entangled photons and keys to the ground, why far-apart stations cannot see one together, and when it must be trusted."
+answer: "A satellite beams light to ground stations, mostly through empty space. It can send entangled pairs to two places while both see it, or make a key with each place in turn and pass on the combination, and then it must be trusted. From 500 km up, places more than about 4,890 km apart never see it at the same moment."
+myth:
+  claim: "A quantum satellite links far cities by entanglement, so nobody on board can know the key."
+  truth: "In the long-distance relays the satellite made a key with each station and knew both, so it had to be trusted. The entanglement run cited here, with the satellite not trusted, covered 1120 km."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/satellites.ts';
+
+<Depth level="kid">
+
+Ann and Ben live far apart. Light in a glass fiber gets lost long before it reaches that far. So they use a satellite, a machine that flies around the Earth and passes over them.
+
+A satellite can help in two ways.
+
+- It makes linked pairs of tiny flashes of light and sends one to Ann and one to Ben **at the same time**. Both must be able to see it.
+- It agrees a secret number with Ann when it is over her. Later it agrees another with Ben when it is over him. Then it tells them how to get from one number to the other. **The satellite knows both**, so Ann and Ben have to trust it.
+
+Each visit is short, only a few minutes. Clouds and daylight get in the way.
+
+Where the picture breaks: the satellite does not carry a paper note. The numbers are made from very faint light, and then combined by a sum of 0s and 1s.
+
+</Depth>
+
+<Depth level="student">
+
+**Why space.** Fiber [loses light](/learn/fiber-loss/) by the same share every kilometer: at 0.2 dB per km, 1200 km would pass 1 photon in 10²⁴. Through empty space a beam mostly spreads out instead, as [entanglement distribution](/learn/entanglement-distribution/) explains.
+
+**The catch.** The Earth is round. A satellite 500 km up is at least 10 degrees above the horizon for two stations only if they are within about 3,126 km of each other. One pass straight overhead stays that high for about 443 seconds at most.
+
+**Worked example of a relay.** The satellite and Ann share the bits 1100. Later the satellite and Ben share 1010. The satellite announces the two added without carry (XOR): 0110. Ben adds 0110 to his bits and gets 1100, Ann's bits. Someone who only hears 0110 learns nothing about them, but the satellite knows them. This is the same trick as a [trusted relay on the ground](/learn/quantum-internet/).
+
+**Limit.** A satellite link is not always there. It needs a clear sky and a pass, and it works [only for a short time each day](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=4).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Geometry.** Take a round Earth of radius R and a satellite in a circular orbit at height h. A station sees it at e degrees above the horizon at distance
+
+$$
+d = \sqrt{(R+h)^2 - R^2\cos^2 e} - R\sin e.
+$$
+
+This is the law of cosines in the triangle of Earth's center, station and satellite, whose angle at the station is 90° + e. In the same triangle, the angle at the center is
+
+$$
+\gamma = \arccos\frac{R\cos e}{R+h} - e.
+$$
+
+A station sees the satellite at e or higher when it is within γ of the point under the satellite. So two stations can see it at once only if they are at most $2R\gamma$ apart along the ground. A circular orbit turns at $\sqrt{GM/(R+h)^3}$ radians a second, so a pass straight overhead, with the Earth held still, lasts $2\gamma$ divided by that. With [R = 6371 km and GM = 398,600 km³/s²](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), h = 500 km and e = 10°: d = 1695 km, 2Rγ = 3126 km, 443 s. At e = 0 the largest separation is 4891 km.
+
+**Runs.** All are measurements. A month and year is the date of the free preprint.
+
+- **Entangled pairs, July 2017.** The satellite Micius, [launched on 16 August 2016](https://arxiv.org/pdf/2208.10236v1#page=21), sent pairs to two stations 1203 km apart: [1.1 pairs a second](https://arxiv.org/pdf/1707.01339v1#page=3), and [fidelity at least 0.87 ± 0.09, estimated from raw counts, background not subtracted](https://arxiv.org/pdf/1707.01339v1#page=6). The paper also reports a [Bell score of 2.37 ± 0.09](https://arxiv.org/pdf/1707.01339v1#page=7); above 2 shows entanglement.
+- **Key down to one station, July 2017.** From 645 to 1200 km. One pass gave a [final key of 300,939 bits](https://arxiv.org/pdf/1707.00542v1#page=9), counting the finite length of the run, with failure chance 10⁻⁹. Leaks through side channels were not counted. The satellite holds this key too.
+- **Relay, January 2018.** China to Austria, [7,600 km apart, with the satellite trusted](https://arxiv.org/pdf/1801.04418v1#page=2): it announced the XOR of the two keys. Its keys were final keys, after error correction and privacy amplification, with [error rates of 1.0 to 2.4% and a pass of about 300 seconds each night](https://arxiv.org/pdf/1801.04418v1#page=4).
+- **Entanglement key, published 2020.** Stations 1120 km apart. Here the source on the satellite [need not be trusted, but the detectors on the ground must be](https://arxiv.org/pdf/2208.10236v1#page=30), and the team added measures against known detector attacks. Errors 4.5%; [0.43 secret bits a second for an endlessly long run, 0.12 for the finite one](https://arxiv.org/pdf/2208.10236v1#page=31). These figures are from a review by the team's members.
+- **Key from a small satellite, August 2024.** Jinan-1, [launched on 27 July 2022 with a payload of about 23 kg](https://arxiv.org/pdf/2408.10994v1#page=4). Its best single pass gave [592,384 bits of final key](https://arxiv.org/pdf/2408.10994v1#page=11), counting the finite run with [failure chance 10⁻¹⁰](https://arxiv.org/pdf/2408.10994v1#page=10). The satellite is a trusted relay.
+- **12,900 km, reported by the university.** On 20 March 2025 the University of Science and Technology of China reported that Jinan-1, [used as a trusted relay, let Beijing and Stellenbosch in South Africa share a secure key](https://en.ustc.edu.cn/info/1007/5032.htm), 12,900 km apart.
+
+**Other teams.** A 2.6 kg CubeSat, SpooQy-1, made and measured entangled pairs on board: [S = 2.60 ± 0.06, worked out from visibilities corrected for chance pairs](https://arxiv.org/pdf/2006.14430v1#page=6) (preprint June 2020). It sent no light to the ground. In 2017, a Japanese 48 kg satellite, SOCRATES, sent [very faint light to a ground station with under 5% bit errors](https://arxiv.org/pdf/1707.08154v1#page=1). That was not a key.
+
+**Planned.** Europe's Eagle-1 satellite is [planned for late 2027](https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Eagle-1), as the ESA page said on 24 December 2026.
+
+</Depth>
+
+<Lab title="Who can see the satellite?" intro="Set the height of the orbit, how high above the horizon it must be, and how far apart two stations are." model="Math calculation" notShown="This is geometry only. No Earth turning, clouds, daylight, beam spread, loss, detectors, passes off to one side or key rates.">
+  <Guess {...guess} />
+  <CalcLab id="satellites" lab={mathLab} />
+</Lab>

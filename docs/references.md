@@ -1144,6 +1144,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xu-2020-realistic | Xu et al. | 2020 | Secure quantum key distribution with realistic devices | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.025002 | arXiv:1903.09051 | - | - |
 | yao-1993-circuit | Yao | 1993 | Quantum circuit complexity | Proceedings of 1993 IEEE 34th Annual Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1993.366852 | - | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=1 | - |
 | yin-2017-satellite | Yin et al. | 2017 | Satellite-based entanglement distribution over 1200 kilometers | Science | Paper | Research | 10.1126/science.aan3211 | arXiv:1707.01339 | - | - |
+| liao-2017-satellite-qkd | Liao et al. | 2017 | Satellite-to-ground quantum key distribution | Nature | Paper | Research | 10.1038/nature23655 | arXiv:1707.00542 | https://arxiv.org/abs/1707.00542v1 | - |
+| liao-2018-relay | Liao et al. | 2018 | Satellite-Relayed Intercontinental Quantum Network | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.030501 | arXiv:1801.04418 | https://arxiv.org/abs/1801.04418v1 | - |
+| li-2025-microsatellite | Li et al. | 2025 | Microsatellite-based real-time quantum key distribution | Nature | Paper | Research | 10.1038/s41586-025-08739-z | arXiv:2408.10994 | https://arxiv.org/abs/2408.10994v1 | Preprint of August 2024 read; the journal version was not opened |
+| villar-2020-cubesat | Villar et al. | 2020 | Entanglement demonstration on board a nano-satellite | Optica | Paper | Research | 10.1364/OPTICA.387306 | arXiv:2006.14430 | https://arxiv.org/abs/2006.14430v1 | - |
+| takenaka-2017-socrates | Takenaka et al. | 2017 | Satellite-to-ground quantum-limited communication using a 50-kg-class microsatellite | Nature Photonics | Paper | Research | 10.1038/nphoton.2017.107 | arXiv:1707.08154 | https://arxiv.org/abs/1707.08154v1 | - |
+| ustc-2025-jinan | University of Science and Technology of China | 2025 | USTC Develops Quantum Microsatellite and Achieves Real-Time Quantum Key Distribution Between Microsatellite and Mobile Ground Stations | USTC news | Report | University | - | - | https://en.ustc.edu.cn/info/1007/5032.htm | University release of 20 March 2025; the journal paper was not opened |
+| esa-2022-eagle1 | European Space Agency | 2022 | Eagle-1 | ESA web page | Report | University | - | - | https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Eagle-1 | Read 24 December 2026 |
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
 | zhang-2023-scaling | Zhang et al. | 2023 | Quantum scaling atomic superheterodyne receiver | EPJ Quantum Technology | Paper | Research | 10.1140/epjqt/s40507-023-00198-7 | arXiv:2307.15492 | - | - |
@@ -2604,9 +2611,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | entanglement-distribution | lu-2022-micius | Section II.B.2, Entanglement distribution | https://arxiv.org/abs/2208.10236v1 |
 | entanglement-distribution | neumann-2022-248km | Full paper: entanglement over 248 km of installed fiber | https://arxiv.org/abs/2203.12417v1 |
 | entanglement-distribution | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339v1 |
-| satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius | https://arxiv.org/abs/2208.10236v1 |
-| satellites | pirandola-2020-advances | Section VI, Satellite quantum communications | https://arxiv.org/abs/1906.01645v1 |
-| satellites | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339 |
+| satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius (PDF p. 26) | https://arxiv.org/pdf/2208.10236v1#page=26 |
+| satellites | liao-2018-relay | A satellite as a trusted relay between China and Austria (PDF p. 2) | https://arxiv.org/pdf/1801.04418v1#page=2 |
+| satellites | li-2025-microsatellite | Keys from a small satellite (PDF p. 4) | https://arxiv.org/pdf/2408.10994v1#page=4 |
 | trusted-nodes | azuma-2023-repeaters | Section V.H.1, Trusted large-scale repeater networks | https://arxiv.org/abs/2212.10820v2 |
 | trusted-nodes | scarani-2009-qkd | Section VIII.A.5, QKD in networks | https://arxiv.org/abs/0802.4155v3 |
 | quantum-memories | lvovsky-2009-memory | What a quantum memory is and how it is judged | https://arxiv.org/pdf/1002.4659v3#page=1 |

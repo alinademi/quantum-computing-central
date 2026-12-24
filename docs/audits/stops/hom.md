@@ -19,9 +19,9 @@
 | hom-07 | Classical waves with random phase: V <= 2TR <= 1/2, with the listed assumptions (6, 39, 61-67) | Theorem | PROVEN | P4; test averages over the phase | none |
 | hom-08 | Weak laser pulses with counted photons obey it and need the random phase; a fixed phase can give a dark output (69) | Theorem | PROVEN to lowest order in brightness | P4; Bouchard p. 8 | Weak pulses only |
 | hom-09 | 1987: pairs from down-conversion measured their time separation; width about 100 fs, set mostly by a filter; under 1 fs in principle (71) | Reported result | SOURCE-VERIFIED from the abstract | APS abstract; Bouchard p. 4 | BODY NOT READ (paywalled), so no visibility is given |
-| hom-10 | A dip alone does not prove single photons, its cause, or that two separate sources match (6, 73) | Logic | PROVEN | P2, P4; a multiphoton input can beat 1/2 by less than a single photon does | none |
+| hom-10 | A dip alone does not prove single photons, its cause, or that two separate sources match (6, 73) | Logic | PROVEN | P4 and P6; P2 for the cause | none |
 | hom-11 | The antisymmetric polarization state always gives one photon at each output of a half splitter (73) | Theorem | PROVEN | P5 | none |
-| hom-12 | Picture, myth, lab labels, badge, not shown, guess (20, 24, 5, 77-79) | Analogy and model output | PROVEN | P1; tests run all 144 settings | none |
+| hom-12 | Picture, myth, lab labels, badge, not shown, guess (20, 24, 5, 77-79) | Analogy and model output | PROVEN | P1; tests run all 96 settings | none |
 
 ## Proofs
 
@@ -34,6 +34,8 @@
 **P4.** Output brightnesses are T I1 + R I2 + k and R I1 + T I2 - k with k = 2 sqrt(TR x I1 I2) cos(u), u uniform. The average product over u is TR (I1^2 + I2^2) + (T^2 + R^2) I1 I2 - 2TR x I1 I2. Averaging over the brightnesses and comparing with x = 0 gives V = 2TRx M / (TR S + (T^2 + R^2) M), M = <I1 I2>, S = <I1^2 + I2^2>. (I1 - I2)^2 >= 0 gives S >= 2M, so V <= 2TR x / (T + R)^2 <= 2TR <= 1/2. For weak light the chance that both click-or-not detectors fire is proportional to the average product of the two brightnesses, to lowest order. With a fixed phase, I1 = I2, x = 1, T = 1/2 and cos(u) = 1, one output is dark, so the rate is zero and V = 1.
 
 **P5.** For the antisymmetric state Psi, SWAP Psi = -Psi, so P = T^2 + R^2 + 2TR = 1.
+
+**P6.** Give each input a small chance e of two photons instead of one. The rates change continuously with e, so for small e the dip stays far deeper than 1/2 although the input did not always hold one photon. Laser light (P4) gives a dip with no single photons at all. A pair from one source can match each other whatever a second source emits.
 
 ## Source errors and errata
 

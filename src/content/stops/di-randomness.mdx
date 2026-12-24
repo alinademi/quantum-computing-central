@@ -57,12 +57,16 @@ Where the picture breaks: a real test needs a very large number of rounds, and c
 
 **Bounds, for S between 2 and the largest value the theory allows, known exactly.**
 
-$$
-P_\text{guess} \le \tfrac12 + \tfrac12\sqrt{2 - S^2/4} \quad\text{(quantum theory, quantum side information)}
-$$
+Under quantum theory, with quantum side information:
 
 $$
-P_\text{guess} \le \tfrac32 - \tfrac S4 \quad\text{(no signalling only, adversary also unable to signal)}
+P_\text{guess} \le \tfrac12 + \tfrac12\sqrt{2 - S^2/4}
+$$
+
+With no signalling only, against an adversary who also cannot signal:
+
+$$
+P_\text{guess} \le \tfrac32 - \tfrac S4
 $$
 
 Both can be reached. At the quantum maximum, $S = 2\sqrt2 \approx 2.828$, the first gives a full bit and the second only 0.33 bit. Side information does not help the adversary: it splits the rounds into cases, and since each curve bends down or is straight, the average guess obeys the same bound.

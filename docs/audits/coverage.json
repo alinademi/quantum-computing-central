@@ -792,6 +792,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "cryogenics",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/193",
+      "fingerprint": "cddd315f2bc02af401970593fb143f205bf1a726c909ae4fb2dd3eb11951d82d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "crypto-agility",
       "kind": "reviewed",
       "report": "docs/audits/stops/crypto-agility.md",
@@ -900,6 +907,13 @@
       "report": "docs/audits/batch-08.md",
       "fingerprint": "b2ce13582a107992a28b16ac9bf13d4637b02a8d44475606f97a163e98827fc6",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "di-randomness",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/194",
+      "fingerprint": "5425d7fd0fc5f192808c284426e0440f03e4c39584c36efa73567057d923ce8e",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "differential-equations",
@@ -1503,6 +1517,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "josephson-junction",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/195",
+      "fingerprint": "32218be91fe26423b999bbb3d8d2dbb78e94b5333f12485dd5d262e8b01c0b60",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "kuperberg",
       "kind": "historical",
       "report": "docs/audits/batch-08.md",
@@ -2031,6 +2052,13 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "photon-hardware",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/196",
+      "fingerprint": "3bd526b134bf0d91eb13dcf21c82a87671a36a82353506e03962304b33ef98d7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "photonic",
       "kind": "reviewed",
       "report": "docs/audits/stops/photonic.md",
@@ -2238,6 +2266,13 @@
       "report": "docs/audits/stops/qma.md",
       "revision": "37e0c7f5e0c7d2f37a3c41775042dd29aa473102",
       "fingerprint": "658c8952376e1a7c2d3c1a42b1ba6816484e482e9771f2d03014d90a4cea6e0b",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "qnd-measurement",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/192",
+      "fingerprint": "02b027e216a28141cbfecc3be3d001ebe39b047e4166946c23f4f66a8ea8beeb",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2628,6 +2663,13 @@
       "report": "docs/audits/stops/rydberg.md",
       "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
       "fingerprint": "b6a3735bd27927f150fb4f58401b9eff3b951deeb1ea656950ec3566c5fa72b3",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "rydberg-sensors",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/191",
+      "fingerprint": "04f3e1872d81ee88eefacd8e19facb77eb22da1b2bb6110a236f08b6789e2932",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

@@ -1,6 +1,6 @@
 # rydberg-sensors: lesson build (#191)
 
-[Issue #191](https://github.com/alinademi/quantum-algos/issues/191). Writer evidence for a new lesson. Audited 2026-12-24 at commit b535a3fe6055de36b8da0a1a5e73e6360e6866be. Line numbers refer to `src/content/stops/rydberg-sensors.mdx` at that commit. Model `src/lib/sims/rydberg-sensors.ts`, tests `rydberg-sensors.test.ts`.
+[Issue #191](https://github.com/alinademi/quantum-algos/issues/191). Writer evidence for a new lesson. Audited 2026-12-24 at commit e4d3e107eef9d88f5d1d8761cfca90d7fb8b21fe. Line numbers refer to `src/content/stops/rydberg-sensors.mdx` at that commit. Model `src/lib/sims/rydberg-sensors.ts`, tests `rydberg-sensors.test.ts`.
 
 **Scope:** atoms in a glass cell as calibrated sensors of electric fields and radio. **Needs:** quantum-sensing, neutral-atoms (both built). Rydberg states and blockade are in neutral-atoms. The 1 over sqrt N rule has its own lesson and is not derived here.
 

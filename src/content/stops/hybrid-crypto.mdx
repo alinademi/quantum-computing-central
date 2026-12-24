@@ -1,0 +1,101 @@
+---
+description: "How a hybrid key exchange mixes an old method and a post-quantum one, what X25519MLKEM768 sends in TLS 1.3, and what the mix does not protect."
+answer: "A hybrid key exchange runs an older method and a post-quantum one and mixes both secrets into one key. Under the stated assumptions about how they are joined, the key stays secret while at least one of the two holds. X25519MLKEM768 does this in TLS 1.3."
+myth:
+  claim: "In a hybrid connection, every part is protected against quantum computers."
+  truth: "A hybrid protects the agreed key. Who you are talking to is a separate check, and it often still rests on an older kind of signature."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hybrid-crypto.ts';
+
+<Depth level="kid">
+
+Alice wants to keep a box shut, even many years from now. She is not fully sure of either of her two kinds of lock. One is old and well tried, but a large quantum computer of the future could open it. The other is new and made to stand up to such computers, but people have had less time to try to pick it. So she uses both. If the two are joined in the right way, a thief needs both keys.
+
+Computers do the same when two of them agree on a secret for protecting a web page. In one week in late October 2025, more than half of the traffic that people sent to one large network, Cloudflare, was protected with a pair like this, by its own count.
+
+Where the picture breaks: there are not two locks, one after the other. Two secrets are mixed into one key, and the safety depends on doing the mixing right. And the locks only hide what is inside. They do not tell Alice who she is talking to.
+
+</Depth>
+
+<Depth level="student">
+
+**Why two.** A key exchange lets two sides agree on a secret over an open line. A large quantum computer [running Shor's algorithm](/learn/shor/) could break the older kind, such as X25519. [ML-KEM](/learn/ml-kem/) is built to resist that, but it is newer. Waiting is risky too, because [traffic recorded today can be opened later](/learn/hndl/).
+
+**The idea.** Run both, and make the key from both secrets. Under the stated assumptions about how they are joined, an attacker has to [break both](https://www.rfc-editor.org/rfc/rfc9954.html#section-1.4).
+
+**In TLS 1.3**, the protocol that protects web connections, one such pair is called X25519MLKEM768. The client, for example a browser, sends two public values together. The server answers with two. Each side puts the two secrets one after the other and feeds them into the usual key steps of TLS.
+
+**Worked example.** The client [sends 1216 bytes](https://www.rfc-editor.org/rfc/rfc10024.html#section-4.1): 1184 for ML-KEM and 32 for X25519. The server [answers with 1120](https://www.rfc-editor.org/rfc/rfc10024.html#section-4.2): 1088 and 32. X25519 alone sends 32 each way, so the pair adds 1184 + 1088 = 2272 bytes to this step.
+
+**In use.** By its own count, in the last week of October 2025 [more than half of the traffic that people sent to Cloudflare](https://blog.cloudflare.com/pq-2025/) used post-quantum key agreement. The kind that Cloudflare says it deploys is this pair.
+
+**Limit.** The pair protects the agreed key, and only when both sides choose it. A connection that settles on an older method alone gets none of this. It also does not show who the server is.
+
+</Depth>
+
+<Depth level="engineer">
+
+### The goal
+
+[RFC 9954, section 1.1](https://www.rfc-editor.org/rfc/rfc9954.html#section-1.1) (July 2026, **informational**, not a standard) calls a key exchange hybrid when it uses two or more methods that rest on different assumptions, so that the session key stays safe while at least one of them is unbroken. That holds only under the stated assumptions about how they are joined.
+
+### In TLS 1.3
+
+In the RFC 9954 design, each pair is one named group. The public values are [sent one after the other](https://www.rfc-editor.org/rfc/rfc9954.html#section-3.2), and the two shared secrets [take the place of the usual one](https://www.rfc-editor.org/rfc/rfc9954.html#section-3.3) in the HKDF key schedule. The RFC says this matches a published way of joining that keeps security if the hash function is a [dual pseudorandom function](https://www.rfc-editor.org/rfc/rfc9954.html#section-6), and it must only be used with secrets of fixed length.
+
+[RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html#section-4) (August 2026, **standards track**) defines three groups. Sizes are in bytes:
+
+- **X25519MLKEM768**: client 1216, server 1120, joined secret 64. Despite the name, the ML-KEM part comes first.
+- **SecP256r1MLKEM768**: client 1249, server 1153, joined secret 64. The elliptic curve part comes first.
+- **SecP384r1MLKEM1024**: client 1665, server 1665, joined secret 80. The elliptic curve part comes first.
+
+The number of X25519MLKEM768 is [0x11EC](https://www.rfc-editor.org/rfc/rfc10024.html#section-7.1), and it is the only one of the three marked as recommended in the TLS registry.
+
+In use: [Cloudflare's own count](https://blog.cloudflare.com/pq-2025/) for the last week of October 2025 has more than half of the traffic that people sent to it using post-quantum key agreement, and Cloudflare says the pair it deploys is X25519 with ML-KEM-768.
+
+### Joining can go wrong
+
+This paragraph is about a general way of building one key-encapsulation method out of two, **not about TLS 1.3**. Suppose the key is made from the two secrets K1 and K2 alone, whatever hash or key derivation is used. NIST says this [does not keep protection against altered messages](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=39). Here is why. The test for that protection lets Eve ask the receiver to open any message except the real one, and see the key that comes out. Now let the second method be weak in one way: from its real ciphertext c2, Eve can make a different ciphertext c2′ that opens to the same secret K2. She sends c1 with c2′. It is not the real message, so the receiver opens it, computes the key from K1 and K2, and hands Eve the real key. The first method was never broken. TLS 1.3 is a different case: every traffic key is derived with [a hash of the handshake messages](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1), which hold both public values as they were sent, so two sides that saw different bytes get different keys (for a sound hash). RFC 10024 says its security [relies on that record](https://www.rfc-editor.org/rfc/rfc10024.html#section-6), and that the same joining cannot be assumed safe in another protocol.
+
+For a general method, NIST's example puts into one hash both secrets, both ciphertexts, both public keys and a label for the scheme. It [cites a published result](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=39): the pair keeps the protection if at least one part has it, when the hash is modeled as an ideal random function.
+
+### A listener, one sound part
+
+A small model shows why one sound part is enough against someone who only listens. Assume that the sound part's secret looks to Eve like a random string of n bits, unrelated to anything she saw, and that the hash is an ideal random function: she learns an output only by asking for that exact input. The key is the hash of the two secrets and public data. Give Eve the other secret for free.
+
+Until she asks with the right n bits, the answers tell her nothing about them, and the key is just a random value to her. Each wrong question rules out one of $2^n$ values. So q questions include the right one with chance at most $q/2^n$. With n = 256 and $2^{64}$ questions, that is $2^{-192}$. This is a model of a listener only. It is not a proof about X25519MLKEM768.
+
+### Other places
+
+- SSH: [RFC 10042](https://www.rfc-editor.org/rfc/rfc10042.html#section-1) (August 2026, informational) pairs ML-KEM with elliptic curve key exchange.
+- iMessage: Apple's [PQ3](https://security.apple.com/blog/imessage-pq3/) (21 February 2024) pairs elliptic curve keys with Kyber, the design that became ML-KEM, both at the start and in later key changes. Apple says an attacker would have to defeat both, and that PQ3 still uses older signatures to check the sender.
+- Signal: [PQXDH](https://signal.org/docs/specifications/pqxdh/#authentication) (revision 3, updated January 2024) adds a post-quantum key to Signal's elliptic curve exchange. Signal says that its authentication is not secure against an active quantum attacker.
+
+### Who you are talking to
+
+RFC 9954 [leaves authentication out](https://www.rfc-editor.org/rfc/rfc9954.html#section-1.3): a recorded session can be decrypted later, but a signature check cannot be fooled after the fact. Hybrid signatures for certificates are now set out in a standards-track document, [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073.html#section-1) (November 2026). Published is not the same as in use: on 28 October 2025 Cloudflare wrote that [not one public post-quantum certificate was in use](https://blog.cloudflare.com/pq-2025/).
+
+Two more limits. If one bad random number generator feeds both parts, [a leak through one can affect the other](https://www.rfc-editor.org/rfc/rfc10024.html#section-6). And a pair only protects connections where both sides offer and accept it.
+
+### Still drafts
+
+Looked on 24 December 2026. Each status page showed an active Internet-Draft in the state "RFC Ed Queue", that is, waiting to be published:
+
+- [ML-KEM on its own in TLS 1.3](https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/).
+- [ML-KEM combined with an older method for certificates](https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/) (X.509).
+- [ML-KEM in IKEv2](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/), the key setup of IPsec.
+
+### One agency's view
+
+The UK National Cyber Security Centre, in its [paper of August 2024](https://www.ncsc.gov.uk/paper/next-steps-in-preparing-for-post-quantum-cryptography), says that a hybrid, if chosen, should be a step on the way to post-quantum methods only, not the end point. This is advice, not a theorem. Dates for moving are in [migration timelines](/learn/pqc-migration/).
+
+</Depth>
+
+<Lab title="Does Eve get the key?" intro="Two toy parts, a classical and a post-quantum one, each give a small secret and a ciphertext, and both sides make one key. Choose what is weak and what goes into the key." model="Classical demo" notShown="Real algorithms, a real hash, whether any real method has twin ciphertexts, the TLS handshake record, who is talking, and any security.">
+  <Guess {...guess} />
+  <CalcLab id="hybrid-crypto" lab={mathLab} />
+</Lab>

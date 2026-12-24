@@ -927,6 +927,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mitarai-2021-cutting | Mitarai and Fujii | 2021 | Constructing a virtual two-qubit gate by sampling single-qubit operations | New Journal of Physics | Paper | Research | 10.1088/1367-2630/abd7bc | arXiv:1909.07534 | - | - |
 | modi-2012-discord | Modi et al. | 2012 | The classical-quantum boundary for correlations: Discord and related measures | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.84.1655 | arXiv:1112.6238 | - | - |
 | monroe-2014-modular | Monroe et al. | 2014 | Large-scale modular quantum-computer architecture with atomic memory and photonic interconnects | Physical Review A | Paper | Research | 10.1103/PhysRevA.89.022317 | arXiv:1208.0391 | - | - |
+| gold-2021-separate-dies | Gold et al. | 2021 | Entanglement across separate silicon dies in a modular superconducting qubit device | npj Quantum Information | Paper | Research | 10.1038/s41534-021-00484-1 | arXiv:2102.13293 | https://arxiv.org/abs/2102.13293v2 | - |
+| magnard-2020-cryo-link | Magnard et al. | 2020 | Microwave quantum link between superconducting circuits housed in spatially separated cryogenic systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.125.260502 | arXiv:2008.01642 | https://arxiv.org/abs/2008.01642v1 | - |
+| niu-2023-interconnects | Niu et al. | 2023 | Low-loss interconnects for modular superconducting quantum processors | Nature Electronics | Paper | Research | 10.1038/s41928-023-00925-z | arXiv:2302.02751 | https://arxiv.org/abs/2302.02751v1 | - |
+| krutyanskiy-2023-230m | Krutyanskiy et al. | 2023 | Entanglement of trapped-ion qubits separated by 230 meters | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.050803 | arXiv:2208.14907 | https://arxiv.org/abs/2208.14907v1 | - |
+| oreilly-2024-cooled | O’Reilly et al. | 2024 | Fast photon-mediated entanglement of continuously cooled trapped ions for quantum networking | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.133.090802 | arXiv:2404.16167 | https://arxiv.org/abs/2404.16167v3 | - |
+| saha-2025-time-bin | Saha et al. | 2025 | High-fidelity remote entanglement of trapped atoms mediated by time-bin photons | Nature Communications | Paper | Research | 10.1038/s41467-025-57557-4 | arXiv:2406.01761 | https://arxiv.org/abs/2406.01761v1 | - |
+| ramette-2024-noisy-links | Ramette et al. | 2024 | Fault-tolerant connection of error-corrected qubits with noisy links | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00855-4 | arXiv:2302.01296 | https://arxiv.org/abs/2302.01296v1 | - |
 | montanaro-2015-montecarlo | Montanaro | 2015 | Quantum speedup of Monte Carlo methods | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2015.0301 | arXiv:1504.06987 | https://arxiv.org/abs/1504.06987 | - |
 | montanaro-2020-branch-bound | Montanaro | 2020 | Quantum speedup of branch-and-bound algorithms | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.2.013056 | arXiv:1906.10375 | https://arxiv.org/abs/1906.10375 | - |
 | moody-2026-ir8547 | Moody et al. | 2026 | Transition to Post-Quantum Cryptography Standards | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.IR.8547 | - | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | - |
@@ -2841,9 +2848,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | scaling | bravyi-2022-future | Section III.D, Modularity (preprint v2) | https://arxiv.org/pdf/2209.06841v2#page=10 |
 | scaling | hertzberg-2021-lasiq | Frequency spread and chip yield (preprint v4) | https://arxiv.org/pdf/2009.00781v4#page=6 |
 | scaling | klimov-2024-snake | Section X, Runtime scalability (preprint v3) | https://arxiv.org/pdf/2308.02321v3#page=7 |
-| modularity | monroe-2014-modular | Full paper: modular ion architecture | https://arxiv.org/abs/1208.0391 |
-| modularity | main-2025-distributed | Full paper: two-module distributed algorithm | https://arxiv.org/abs/2407.00835 |
-| modularity | bravyi-2022-future | Section III.B, Supporting hardware (types of modularity) | https://arxiv.org/abs/2209.06841 |
+| modularity | monroe-2014-modular | A modular ion machine joined by photons (PDF p. 1) | https://arxiv.org/pdf/1208.0391v2#page=1 |
+| modularity | ramette-2024-noisy-links | How noisy a seam between code patches may be (PDF p. 1) | https://arxiv.org/pdf/2302.01296v1#page=1 |
+| modularity | bravyi-2022-future | Types of modularity, a plan (PDF p. 10) | https://arxiv.org/pdf/2209.06841v2#page=10 |
 | nisq | preskill-nisq | Section 4, The NISQ era unfolds | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4 |
 | nisq | hagar-2024-quantcomp | Section 4, Realisations | https://plato.stanford.edu/entries/qt-quantcomp/#Real |
 | nisq | google-2024-threshold | Full paper: below-threshold memory, not a universal protected computer | https://arxiv.org/abs/2408.13687 |

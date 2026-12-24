@@ -1,6 +1,6 @@
 # distributed-sensing: lesson build (#256)
 
-[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit bf59f2f870300a893b270dcf8d1d82945e03f241. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
+[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6cf8533fed222669369e8a05d175ee31a4e9220f. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
 
 **Scope:** sensors at many sites measuring one global number, the average; what entanglement between sites adds beyond averaging; noise; what was tested. Shot noise, the 1/N limit, noise thresholds, GHZ states and squeezing belong to their own lessons and are linked. No clocks.
 

@@ -35,7 +35,7 @@ test('Given the three other stations, then the errors are the ones worked out by
 test('Given the key rule, then it ends where twice the entropy of the error is one', () => {
   let low = 0, high = 0.5;
   for (let i = 0; i < 60; i++) { const mid = (low + high) / 2; if (2 * entropy(mid) < 1) low = mid; else high = mid; }
-  near(Math.round(low * 1000) / 1000, 0.11, 'threshold');
+  near(Math.round(low * 1000) / 1000, 0.11, 'where the key ends');
   assert.ok(key('readAny', 4 * low - 0.001).bits > 0 && key('readAny', 4 * low + 0.001).bits === 0);
   assert.ok(key('guess', 2 * low - 0.001).bits > 0 && key('guess', 2 * low + 0.001).bits === 0);
   assert.ok(key('read01', 0.999).bits > 0);

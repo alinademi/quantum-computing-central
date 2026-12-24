@@ -26,6 +26,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
 | gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| itano-1993-projection-noise | Itano et al. | 1993 | Quantum projection noise: Population fluctuations in two-level systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.47.3554 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953 | NIST copy; scanned pages |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
@@ -34,6 +35,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
+| ramsey-1950-separated | Ramsey | 1950 | A Molecular Beam Resonance Method with Separated Oscillating Fields | Physical Review | Paper | Research | 10.1103/PhysRev.78.695 | - | - | Paid; body not read. Named as the original only |
+| ramsey-1990-lecture | Ramsey | 1990 | Experiments with separated oscillatory fields and hydrogen masers | Reviews of Modern Physics | Review | University | 10.1103/RevModPhys.62.541 | - | https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf | Nobel Lecture of 8 December 1989; the Nobel copy was read |
 | ransford-2025-helios | Ransford et al. | 2025 | Helios: A 98-qubit trapped-ion quantum computer | arXiv | Preprint | Research | - | arXiv:2511.05465 | https://arxiv.org/abs/2511.05465v1 | v1, 7 November 2025 |
 | anwar-2004-parahydrogen | Anwar et al. | 2004 | Preparing high purity initial states for nuclear magnetic resonance quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.93.040501 | arXiv:quant-ph/0312014 | - | - |
 | braunstein-1999-separability | Braunstein et al. | 1999 | Separability of very noisy mixed states and implications for NMR quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.1054 | arXiv:quant-ph/9811018 | - | - |
@@ -2183,8 +2186,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shot-noise-limit | giovannetti-2004-enhanced | Full paper: quantum-enhanced measurements, beating the standard quantum limit | https://arxiv.org/abs/quant-ph/0412078v1 |
 | shot-noise-limit | giovannetti-2011-metrology | Full paper: advances in quantum metrology | https://arxiv.org/abs/1102.2318v1 |
 | shot-noise-limit | degen-2017-sensing | Section V.A.1, Quantum projection noise | https://arxiv.org/abs/1611.02427v2 |
-| ramsey | degen-2017-sensing | Section IV.C, First example: Ramsey measurement | https://arxiv.org/abs/1611.02427v2 |
-| ramsey | ludlow-2015-clocks | Section IV.A, Clock cycles and interrogation schemes | https://arxiv.org/abs/1407.3493v2 |
+| ramsey | ramsey-1990-lecture | Ramsey's Nobel lecture: The method of successive oscillatory fields | https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf |
+| ramsey | degen-2017-sensing | Section IV.C, First example: Ramsey measurement | https://arxiv.org/pdf/1611.02427v2#page=13 |
+| ramsey | itano-1993-projection-noise | Section II, the fringe and its noise for one and many atoms | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=3 |
 | dynamical-decoupling | degen-2017-sensing | Section VI.C, Multipulse sensing sequences | https://arxiv.org/abs/1611.02427v2 |
 | dynamical-decoupling | barry-2020-nv | Section IV.A, Dynamical decoupling for AC magnetometry | https://arxiv.org/abs/1903.08176v2 |
 | dynamical-decoupling | viola-1999-decoupling | Full paper: dynamical decoupling of open quantum systems | https://arxiv.org/abs/quant-ph/9809071v2 |

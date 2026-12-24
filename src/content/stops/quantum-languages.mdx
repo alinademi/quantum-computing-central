@@ -23,7 +23,7 @@ Where the picture breaks: a dirty bowl just sits there. A helper that still hold
 
 <Depth level="student">
 
-A circuit library lists gates. These [languages for the same circuit](/learn/circuit-languages/) look alike for two qubits. They differ when a program borrows helpers, which must usually be [undone](/learn/uncomputation/) before they are let go.
+For a small circuit, [languages and circuit libraries look alike](/learn/circuit-languages/). They differ when a program borrows helpers, which must usually be [undone](/learn/uncomputation/) before they are let go.
 
 - **Q#**, a language of its own. A `within … apply` block [undoes its first part for you](https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/conjugations). A qubit [must be in state 0 when it is released](https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/quantummemorymanagement). The compiler does not check this. A simulator can check it while the program runs; a quantum processor cannot (page last updated March 2025).
 - **Quipper**, inside the language Haskell. Its `with_computed_fun` [reverses the in-between steps](https://arxiv.org/pdf/1304.3390v1#page=8). When a program lets a helper go, [the programmer, not the compiler, states that it is 0](https://arxiv.org/pdf/1304.3390v1#page=5) (2013 paper).

@@ -9,10 +9,10 @@ export type Step = ['H', Qubit] | ['CNOT', Qubit, Qubit] | ['release', 'h'];
 
 const copy: Step = ['CNOT', 'd', 'h'];
 export const PROGRAMS = {
-  clean: { label: 'Helper undone, then released', steps: [['H', 'd'], copy, copy, ['release', 'h'], ['H', 'd']] as Step[] },
-  dirty: { label: 'Helper released still holding a copy', steps: [['H', 'd'], copy, ['release', 'h'], ['H', 'd']] as Step[] },
-  after: { label: 'Helper used after release', steps: [['H', 'd'], ['release', 'h'], copy, ['H', 'd']] as Step[] },
-  twice: { label: 'One qubit given twice to a gate', steps: [['H', 'd'], ['CNOT', 'd', 'd'], ['release', 'h'], ['H', 'd']] as Step[] },
+  clean: { label: 'Helper undone first', steps: [['H', 'd'], copy, copy, ['release', 'h'], ['H', 'd']] as Step[] },
+  dirty: { label: 'Copy left in helper', steps: [['H', 'd'], copy, ['release', 'h'], ['H', 'd']] as Step[] },
+  after: { label: 'Used after release', steps: [['H', 'd'], ['release', 'h'], copy, ['H', 'd']] as Step[] },
+  twice: { label: 'Same qubit twice', steps: [['H', 'd'], ['CNOT', 'd', 'd'], ['release', 'h'], ['H', 'd']] as Step[] },
 };
 
 /** The rule that only reads the steps. It returns why they are rejected, or '' when they pass. */

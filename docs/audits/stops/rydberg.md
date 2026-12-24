@@ -1,6 +1,6 @@
 # rydberg: lesson build (#144)
 
-[Issue #144](https://github.com/alinademi/quantum-algos/issues/144). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 756ef1ff0327fb619709bc711240c8d714c571ee. Line numbers refer to `src/content/stops/rydberg.mdx` at that commit. Sim `src/lib/sims/rydberg.ts`, tests `rydberg.test.ts`.
+[Issue #144](https://github.com/alinademi/quantum-algos/issues/144). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit abb0e0fbbd56a31de28f0823f039dc63bce8c010. Line numbers refer to `src/content/stops/rydberg.mdx` at that commit. Sim `src/lib/sims/rydberg.ts`, tests `rydberg.test.ts`.
 
 **Scope:** one excited atom blocks its neighbor from exciting, which gives a fast two-qubit gate. **Needs:** neutral-atoms, native-gates (built).
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | ry-01 | A Rydberg state is a very high level; a strong interaction between two such atoms stops the second one from being excited (3, 16, 26) | Method | SOURCE-VERIFIED and PROVEN | Jaksch and others, PDF p. 3; Saffman and others, Section III.B, PDF p. 13; P2 | none |
 | ry-02 | Three pulses π, 2π, π; signs for the four inputs; CZ after one sign on each atom (28-34) | Theorem | PROVEN | P1; test "at most one atom is driven"; Jaksch and others, PDF p. 3 | Strong-blockade limit |
-| ry-03 | 0.29 µs full turn gives about 0.57 µs for the three pulses (36) | Calculation | PROVEN | The pulse areas add to 4π, two full turns | An example drive, not a device |
+| ry-03 | A 0.25 µs full turn gives 0.5 µs for the three pulses (36) | Calculation | PROVEN | The pulse areas add to 4π, two full turns | Made-up round numbers, said so on the page |
 | ry-04 | V = C6/r^6 far apart, not at short range; blockade radius at V = ħΩ by a common definition (44) | Model | SOURCE-VERIFIED | Saffman and others, Section II, PDF p. 9 (van der Waals form at large distance, another form closer in); the neutral-atoms lesson uses the same definition | Stated as a far-distance form |
 | ry-05 | Amplitude −a on input 11, leftover sin²(πs)/s² ≤ 1/s², other inputs exact for every v (46-50) | Theorem | PROVEN | P2, P3; tests "input 11" and "strong interaction" | none |
 | ry-06 | The gate angle is about 180° + 90°/v for large v; one-qubit turns cannot change it (50) | Theorem | PROVEN | P4, P5; tests "strong interaction" and "one-qubit phase turns" | A known phase is not removed by one-atom corrections |

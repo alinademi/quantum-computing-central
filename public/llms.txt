@@ -5,9 +5,12 @@
 ## Sections
 
 - [All lessons](https://quantumcomputingcentral.com/map/): every lesson, grouped by topic.
+- [Mindmap](https://quantumcomputingcentral.com/mindmap/): the whole course as a mind map of topics and their lessons, with a link for each lesson that is written. It needs JavaScript; All lessons is the list version.
 - [Glossary, A to Z](https://quantumcomputingcentral.com/words/): quantum computing terms from A to Z, with search. A term that is a lesson title links to that lesson, or to its tile on the All lessons page if the lesson is not written yet. Every other term has a short page of its own.
+- [Timeline](https://quantumcomputingcentral.com/timeline/): turning points in quantum computing from 1980 to now, oldest first, each with its sources and related lessons.
 - [Blog](https://quantumcomputingcentral.com/blog/): notes on quantum computing.
 - [Search](https://quantumcomputingcentral.com/search/): search the lessons, the Glossary, the blog and other pages of this site.
 - [Tools](https://quantumcomputingcentral.com/tools/): see one qubit state as words, ket, density matrix and circuit, and play gate golf, which asks for the fewest gates to reach a target state.
 - [Proofs and experiments](https://quantumcomputingcentral.com/evidence/): selected theorem statements with their proof lines, and experimental results with units, sources and data access. It is a small set, not a certification of the lessons.
+- [FAQ](https://quantumcomputingcentral.com/faq/): answers about this site: whether it is free, who writes and checks the lessons, how they are checked, how to report a mistake, and the licenses.
 - [Sitemap](https://quantumcomputingcentral.com/sitemap.xml): every page.

@@ -565,6 +565,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "careers",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/247",
+      "fingerprint": "114c83952c961ebd2338719a4fdbe77f8956989c40b04a2f109dea506fb00953",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "certification",
       "kind": "reviewed",
       "report": "docs/audits/stops/certification.md",
@@ -1550,11 +1557,25 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "hybrid-hpc",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/238",
+      "fingerprint": "3d9d7a6b39f4a51acf2943298b7a9374e77d889fdbcabe145ae6ba4310954135",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "hybrid-loops",
       "kind": "reviewed",
       "report": "docs/audits/stops/hybrid-loops.md",
       "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
       "fingerprint": "840cdbf60ed7069bf5cdad55872ea8462a84c2636721a3aa10522490b11f08c6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "hype",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/245",
+      "fingerprint": "0e26e6abfdb2896bd308e4beebc8b4f4206b3e3dd49690a85995f64a922c214b",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1917,6 +1938,13 @@
       "report": "docs/audits/batch-09.md",
       "fingerprint": "31045ba7be16aa031f246c822921ba2dca8e225f6e623fb654e35e5d73a474d4",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "national-programs",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/246",
+      "fingerprint": "730a4b8b1067771f09c3f1b1827d59c7e0a2a4cb50bf8d6cae90cab25e4c1021",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "native-gates",
@@ -3565,6 +3593,13 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "8ad8eb93bfbc753fb6157d3470af92694c26cde061e4fa2389e8f12112856074",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "who-builds",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/240",
+      "fingerprint": "462a7767acbce46919e3517d676534cf364141dc817604298f6f93594747c1bb",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "willow-2024",

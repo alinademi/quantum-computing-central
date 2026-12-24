@@ -1,6 +1,6 @@
 # hype: lesson build (#245)
 
-[Issue #245](https://github.com/alinademi/quantum-algos/issues/245). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3bb04a4859875b91a5479c30f97ec15026373863. Line numbers refer to `src/content/stops/hype.mdx` at that commit.
+[Issue #245](https://github.com/alinademi/quantum-algos/issues/245). Writer evidence for a new lesson. Audited 2026-12-24 at commit c2208a82714509c10c65180099028271b27cdbb0. Line numbers refer to `src/content/stops/hype.mdx` at that commit.
 
 **Scope:** how to read a headline: what ran, compared with what, checked by whom, useful for what. **Needs:** advantage, use-cases. Four dated cases, three that did not last as heard and one that held up.
 
@@ -24,7 +24,8 @@
 | hy-14 | Vienna and NIST, later in 2015, photons, main gaps closed, far stronger evidence (62) | Experiment reports | SOURCE-VERIFIED | Giustina p.1 (most significant loopholes), p.5 (p = 3.74 x 10^-31); Shalm p.1 (p as small as 5.9 x 10^-9) | none |
 | hy-15 | Small data and better than quadratic speedups for practical advantage (64) | Published conclusion | SOURCE-VERIFIED | Hoefler p.1 | attributed |
 | hy-16 | Myth, answer (3-6) | Summary | SOURCE-VERIFIED | Khattar p.1 | none |
-| hy-17 | Lab rows and guess: the chip's largest case is 48 bits, 10 qubits, for one relation of many (68-71) | Calculation and reports | PROVEN | P1, P2, tests; Yan p.1, p.3; Khattar p.1 | `notShown` said |
+| hy-17 | Lab rows and guess: the chip's largest case is 48 bits, 10 qubits, for one relation of many (70-73) | Calculation and reports | PROVEN | P1, P2, tests; Yan p.1, p.3; Khattar p.1 | `notShown` said |
+| hy-18 | Pointer to the break-even lesson (66) | Link | PEDAGOGICAL | `speedup-check.mdx` | added at the join |
 
 ## Proofs
 
@@ -57,4 +58,4 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 
 **Not checked:** journal versions; the Sycamore and utility figures beyond what our pages say; the reply's code; anything about Majorana 1 or the news report named in the curriculum line, which the page does not use; screen readers (#587).
 
-**Join:** `speedup-check` is not on main at this base, so the page does not link it.
+**Join:** `speedup-check` is on main; linked at line 66.

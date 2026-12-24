@@ -1,8 +1,8 @@
 # careers: lesson build (#247)
 
-[Issue #247](https://github.com/alinademi/quantum-algos/issues/247). Writer evidence for a new lesson. Audited 2026-12-24 at commit aad7830e266a49483ec35abe64988a1af6aab0c4. Line numbers refer to `src/content/stops/careers.mdx` at that commit.
+[Issue #247](https://github.com/alinademi/quantum-algos/issues/247). Writer evidence for a new lesson. Audited 2026-12-24 at commit c2208a82714509c10c65180099028271b27cdbb0. Line numbers refer to `src/content/stops/careers.mdx` at that commit.
 
-**Scope:** job types and who hires. **Needs:** use-cases. **Neighbours:** skills (not built) owns what to learn and where; who-builds is not on main at this base.
+**Scope:** job types and who hires. **Needs:** use-cases. **Neighbours:** skills (not built) owns what to learn and where; who-builds names the builders, linked at line 63.
 
 ## Claim ledger
 
@@ -21,6 +21,7 @@
 | ca-12 | A PhD was marked (more than half of those answering) for error correction scientist, experimental physicist, theoretical physicist, computational chemist, photonics or optics engineer or scientist, quantum algorithm developer (also master's), data scientist (also master's), control systems engineer (also master's and bachelor's); myth says "many research roles" | Survey table | SOURCE-VERIFIED | Hughes p.5 Table I, page rendered | 8 of 19 named roles; the "other" row is not named |
 | ca-13 | 95% of the 21 companies (20) had at least one employee with a physics PhD | Report | SOURCE-VERIFIED | Fox p.9 Fig. 3, page rendered; text p.8 | said as companies, not jobs |
 | ca-11 | Lab rows and guess | Calculation | PROVEN | P1, tests | `notShown` said |
+| ca-14 | Pointer to the builders lesson (63) | Link | PEDAGOGICAL | `who-builds.mdx` | added at the join |
 
 ## Proofs
 
@@ -49,4 +50,4 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 
 **Not checked:** journal versions; current job numbers and pay; employers outside companies; screen readers (#587).
 
-**Join:** `who-builds` is not on main at this base, so the page does not link it.
+**Join:** `who-builds` is in the same batch; linked at line 63.

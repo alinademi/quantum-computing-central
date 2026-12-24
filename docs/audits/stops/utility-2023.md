@@ -1,6 +1,6 @@
 # utility-2023: lesson build (#167)
 
-[Issue #167](https://github.com/alinademi/quantum-algos/issues/167). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3a470a4270455c2510d1bf6650ad17f789f7acba. Line numbers refer to `src/content/stops/utility-2023.mdx` at that commit. Sim `src/lib/sims/utility-2023.ts`, tests `utility-2023.test.ts`.
+[Issue #167](https://github.com/alinademi/quantum-algos/issues/167). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d8dfe307a0ec46fd00a242ea05ca1f5f6b6d4019. Line numbers refer to `src/content/stops/utility-2023.mdx` at that commit. Sim `src/lib/sims/utility-2023.ts`, tests `utility-2023.test.ts`.
 
 **Scope:** 127-qubit Eagle with error mitigation (2023), then fast classical replies (tensor networks and Pauli-term methods). **Needs:** advantage, error-mitigation (built).
 

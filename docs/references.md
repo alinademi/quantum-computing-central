@@ -740,6 +740,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | safronova-2018-newphysics | Safronova et al. | 2018 | Search for new physics with atoms and molecules | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.025008 | arXiv:1710.01833 | - | - |
 | sarovar-2020-crosstalk | Sarovar et al. | 2020 | Detecting crosstalk errors in quantum information processors | Quantum | Paper | Research | 10.22331/q-2020-09-11-321 | arXiv:1908.09855 | - | - |
 | scarani-2005-cloning | Scarani et al. | 2005 | Quantum cloning | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.77.1225 | arXiv:quant-ph/0511088 | - | - |
+| martinez-mateo-2015-cascade | Martinez-Mateo et al. | 2015 | Demystifying the information reconciliation protocol Cascade | Quantum Information and Computation | Paper | Research | 10.26421/qic15.5-6-6 | arXiv:1407.3257 | https://arxiv.org/abs/1407.3257v2 | arXiv v2 read |
+| mueller-2025-reconciliation | Mueller et al. | 2025 | Performance of Cascade and LDPC Codes for Information Reconciliation on Industrial Quantum Key Distribution Systems | IET Quantum Communication | Paper | Research | 10.1049/qtc2.70003 | arXiv:2408.15758 | https://arxiv.org/abs/2408.15758v1 | arXiv v1 read, not the journal version |
+| tomamichel-2017-reconciliation | Tomamichel et al. | 2017 | Fundamental finite key limits for one-way information reconciliation in quantum key distribution | Quantum Information Processing | Paper | Research | 10.1007/s11128-017-1709-5 | arXiv:1401.5194 | https://arxiv.org/abs/1401.5194v2 | arXiv v2 read |
+| ma-2007-entangled | Ma, Fung and Lo | 2007 | Quantum key distribution with entangled photon sources | Physical Review A | Paper | Research | 10.1103/physreva.76.012307 | arXiv:quant-ph/0703122 | https://arxiv.org/abs/quant-ph/0703122v1 | arXiv v1 read |
 | scarani-2009-qkd | Scarani et al. | 2009 | The security of practical quantum key distribution | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.1301 | arXiv:0802.4155 | - | - |
 | schlosshauer-2019-decoherence | Schlosshauer | 2019 | Quantum decoherence | Physics Reports | Review | University | 10.1016/j.physrep.2019.10.001 | arXiv:1911.06282 | - | - |
 | schmidt-2025-resqt | Schmidt et al. | 2025 | Current and Future Directions for Responsible Quantum Technologies: A ResQT Community Perspective | arXiv | Paper | Research | - | arXiv:2509.19815 | - | - |
@@ -2100,8 +2104,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | e91 | pironio-2009-diqkd | Section 2, the later proof that does not trust the devices | https://arxiv.org/abs/0903.4460v1 |
 | bbm92 | pirandola-2020-advances | Section III.D.2, BBM92 protocol | https://arxiv.org/abs/1906.01645v1 |
 | bbm92 | gisin-2002-qkd | Section II.D.3, EPR protocol (BBM92 variant) | https://arxiv.org/abs/quant-ph/0101098v2 |
-| info-reconciliation | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |
-| info-reconciliation | portmann-2022-security | Section V.C, Information reconciliation | https://arxiv.org/abs/2102.00021v2 |
+| info-reconciliation | martinez-mateo-2015-cascade | Full paper: how Cascade works and how well it does | https://arxiv.org/abs/1407.3257v2 |
+| info-reconciliation | mueller-2025-reconciliation | Full paper: Cascade and LDPC codes tested on an industrial system | https://arxiv.org/abs/2408.15758v1 |
 | info-reconciliation | scarani-2009-qkd | Section III.B.1, Classical information post-processing | https://arxiv.org/abs/0802.4155v3 |
 | privacy-amplification | portmann-2022-security | Section V.D, Privacy amplification | https://arxiv.org/abs/2102.00021v2 |
 | privacy-amplification | tomamichel-2016-finite | Section 7.3, Randomness Extraction (Leftover Hash Lemma) | https://arxiv.org/abs/1504.00233v5 |

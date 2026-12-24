@@ -1,0 +1,78 @@
+---
+description: "Alice wants to lock in a secret bit and open it later. With quantum states alone she can cheat whenever Bob learns nothing."
+answer: "Bit commitment lets Alice lock in a bit that Bob cannot read until she opens it. With quantum states and no other limit, no protocol can do both. If Bob learns nothing before the opening, Alice can still change the bit by acting only on her own part, and Bob cannot tell. If Bob learns only a little, her change passes most of the time."
+myth:
+  claim: "Quantum physics can seal any secret promise, as it protects keys."
+  truth: "Not this one by itself. Key distribution protects two people who trust each other against an outsider. Commitment is between two people who do not trust each other. With no other limit, a scheme that hides the bit cannot also hold the sender to it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/bit-commitment.ts';
+
+<Depth level="kid">
+
+Alice wants to promise a secret answer, yes or no, without telling Bob yet. Picture her locking it in a box and giving Bob the box. Later she gives him the key. Bob should not be able to peek early. Alice should not be able to change the answer.
+
+With qubits, Alice can cheat. She makes a specially linked pair of qubits, gives one to Bob and keeps the other. Suppose Bob's qubit looks the same whether the answer is yes or no. Then Alice can still change the answer later, by working only on the qubit she kept.
+
+The picture breaks here: there is no box. The "lock" is only a pair of qubits, and the cheat needs Alice to keep hers undamaged until the end.
+
+</Depth>
+
+<Depth level="student">
+
+A bit commitment has two steps. To **commit**, Alice sends something that depends on her bit. To **open**, she later sends more, and Bob checks it. A good scheme hides the bit before the opening, and binds Alice to it.
+
+Here is a small quantum scheme. A number s from 0 to 1 sets how different Bob's two views are. Alice's qubit is written first:
+
+$$
+\psi_0 = \sqrt{\tfrac{1+s}{2}}\,|00\rangle + \sqrt{\tfrac{1-s}{2}}\,|11\rangle, \qquad \psi_1 = \sqrt{\tfrac{1-s}{2}}\,|{+}0\rangle + \sqrt{\tfrac{1+s}{2}}\,|{-}1\rangle.
+$$
+
+Alice prepares one of them and sends Bob the second qubit. To open, she sends her qubit and names the bit. Bob checks whether the two qubits are exactly in the state for that bit.
+
+Bob's qubit is 0 with chance (1+s)/2 if the bit is 0, and (1−s)/2 if it is 1. His best guess before the opening is right with chance (1+s)/2 ([telling states apart](/learn/state-discrimination/)). An honest opening always passes.
+
+Now let Alice cheat. She commits 0, later applies H to her own qubit, and says 1. Nothing she does there changes Bob's qubit.
+
+- **s = 0.** Bob learns nothing. H turns $\psi_0$ into exactly $\psi_1$. Alice passes every time.
+- **s = 0.6.** Bob already guesses right 80% of the time. The switched opening still passes 64% of the time, which is 1 − s².
+- **s = 1.** Bob reads the bit. The switch never passes.
+
+This is not special to H. If Bob learns nothing, the two pairs look the same from his side. Quantum rules then say that some change on Alice's half alone turns one pair into the other ([purification](/learn/purification/)). The scheme cannot be both hiding and binding.
+
+If Alice plans to cheat from the start, she does better. She can wait, choose the bit at the end, and open either one with 90% success at s = 0.6.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** At the end of the commit step, Alice and Bob hold a joint state $|\psi_b\rangle$ on her part A and his part B. Honest players may keep everything quantum, with no measurement. A classical message is then a register copied to both sides, so Bob's state $\rho_B(b)$ includes every classical message he has seen. The proof needs that. Dimensions are finite, and neither side is limited in memory or computing.
+
+**Perfect hiding breaks binding.** Let $\rho_B(0) = \rho_B(1) = \sum_k \lambda_k |f_k\rangle\langle f_k|$ with $\lambda_k > 0$. Write $|\psi_b\rangle = \sum_k |v_k(b)\rangle_A |f_k\rangle_B$. The trace over A must give $\rho_B(b)$, so $\langle v_j(b)|v_k(b)\rangle = \lambda_k \delta_{jk}$. Hence $|v_k(b)\rangle = \sqrt{\lambda_k}\,|e_k(b)\rangle$ with orthonormal $e_k(b)$. A unitary U on A sends every $e_k(0)$ to $e_k(1)$, also when some $\lambda_k$ are equal. So $(U \otimes I)\psi_0 = \psi_1$. Alice commits 0, applies U and follows the honest opening of 1. It passes exactly as often as for an honest 1 ([Mayers](https://arxiv.org/pdf/quant-ph/9605044v2#page=1), [Lo and Chau](https://arxiv.org/pdf/quant-ph/9603004v2#page=3)).
+
+**Near hiding.** Let T be the trace distance of $\rho_B(0)$ and $\rho_B(1)$, and F their squared fidelity ([distance measures](/learn/distance-measures/)). If Alice follows the honest opening, the whole opening is one yes or no test M on the state of A and B, with $0 \le M \le I$. Suppose an honest opening of 1 passes every time. Then $M\psi_1 = \psi_1$, so $M \ge |\psi_1\rangle\langle\psi_1|$. Uhlmann's theorem gives a U on A with $|\langle\psi_1|(U \otimes I)\psi_0\rangle|^2 = F$ ([Watrous, Theorem 3.22](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=159)). The Fuchs and van de Graaf inequality gives $F \ge (1-T)^2$ ([Watrous, Theorem 3.33](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=169), written there for the square root of F). So the switched opening passes with chance at least $F \ge (1-T)^2$. If honest openings pass only with chance $1-\eta$, the same U passes with chance at least $1 - \eta - \sqrt{1-(1-T)^2}$, because a test cannot tell two states apart by more than their trace distance.
+
+In the scheme above, T = s and F = 1 − s². H reaches F exactly, above the guaranteed (1 − s)².
+
+**Choosing late.** If Alice prepares a state whose Bob half is halfway between, she can open either bit with chance $(1+\sqrt F)/2$ in this scheme: 90% each at s = 0.6 ([Watrous, Theorem 3.29](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=166)).
+
+**Many rounds.** Published, not proved here: [D'Ariano, Kretschmann, Schlingemann and Werner, Theorem 4](https://arxiv.org/pdf/quant-ph/0605224v2#page=16) cover finite dimensions, finitely many classical message values and a bounded number of messages, with aborts and secret choices by either side. If, whatever Bob does, his two views before the opening are at most ε apart in trace distance, then Alice has two strategies with the same commit step, one for each bit, and Bob's final view under each is within $2\sqrt\varepsilon$ in trace distance of the honest one, whatever he does.
+
+**Ways around it.** Each needs a limit or accepts a weaker goal. These are published results, not proved here.
+
+- **Limited computing.** If pseudorandom states (states that no efficient observer can tell from random ones) exist that stretch an n-bit key to at least cn qubits for some c > 1, there is a one-message commitment that hides from efficient cheaters and is binding against any sender, in the sense that the two cheating chances add to hardly more than 1 ([Morimae and Yamakawa, Theorem 1.1](https://arxiv.org/abs/2112.06369v3)).
+- **Separated agents.** If the sender is two agents who may share a state before they part but cannot talk from the end of the commit step on, a protocol keeps the sum of the two cheating chances at most 1 + ε, with ε shrinking exponentially in the number of qubit pairs ([Kaniewski and others, Theorem V.1](https://arxiv.org/pdf/1206.1740v3#page=10), after an idea of Kent). The theorem above does not cover such agents.
+- **Small memory.** If a cheating sender keeps fewer than half of the n qubits the receiver sends, counted when the opening starts, there is a protocol that hides perfectly and binds in the same weak sense ([Damgård and others, Theorem 4.5](https://arxiv.org/pdf/quant-ph/0508222v2#page=24)).
+- **Noisy memory.** If the cheater must wait a fixed time and can keep quantum data only in a memory so noisy that reading back a random string of nR bits, for some R below 1/2, fails except with exponentially small chance, then bit commitment can be built with O(n) qubits ([König, Wehner and Wullschleger, Theorem I.1](https://arxiv.org/pdf/0906.1030v4#page=3)).
+- **Partial security.** In every quantum bit commitment, either Alice (averaged over both bits) or Bob can cheat with chance at least about 73.9%, and protocols built on weak coin flipping come as close to that as wanted ([Chailloux and Kerenidis, Theorems 1 and 2](https://arxiv.org/pdf/1102.1678v1#page=3)).
+- **Cheat-sensitive.** There is a protocol in which a player who cheats runs some chance above zero of being caught ([Hardy and Kent](https://arxiv.org/abs/quant-ph/9911043v5)).
+
+</Depth>
+
+<Lab title="Try to change a committed bit" intro="Set how different Bob's two views are. See what Bob can guess before the opening and how often Alice's switch passes his check." model="Exact simulation" notShown="Other schemes and other cheats, noise and lost qubits, and the schemes that rely on limited memory, limited computing or separated agents.">
+  <Guess {...guess} />
+  <CalcLab id="bit-commitment" lab={mathLab} />
+</Lab>

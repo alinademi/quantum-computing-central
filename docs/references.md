@@ -201,6 +201,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | noaa-ncei-geomagnetism | National Centers for Environmental Information (NOAA) | 2026 | Geomagnetism Frequently Asked Questions | NOAA | Docs | University | - | - | https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions | Earth field range; read 24 December 2026 |
 | ounsworth-2026-composite-kem | Ounsworth et al. | 2026 | Composite ML-KEM for use in X.509 Public Key Infrastructure | IETF Internet-Draft | Docs | Graduate | - | - | https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/ | Draft 24, state RFC Ed Queue on 24 December 2026 |
 | ounsworth-2026-rfc10073 | Ounsworth et al. | 2026 | Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure | RFC Editor (RFC 10073) | Standard | Graduate | 10.17487/RFC10073 | - | https://www.rfc-editor.org/rfc/rfc10073.html | Standards Track |
+| oecd-2026-quantum | OECD Council | 2026 | Recommendation of the Council on Quantum Technologies (OECD/LEGAL/0508) | OECD Legal Instruments | Standard | Intro | - | - | https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508 | adopted 28 May 2026; read 24 December 2026 |
 | pauka-2019-cryocmos | Pauka et al. | 2019 | A Cryogenic Interface for Controlling Many Qubits | arXiv | Preprint | Research | - | arXiv:1912.01299 | https://arxiv.org/abs/1912.01299v1 | v1 |
 | norcia-2024-assembly | Norcia et al. | 2024 | Iterative assembly of 171Yb atom arrays with cavity-enhanced optical lattices | arXiv | Preprint | Research | - | arXiv:2401.16177 | https://arxiv.org/abs/2401.16177v3 | read 24 December 2026 |
 | pichard-2024-rearrangement | Pichard et al. | 2024 | Rearrangement of single atoms in a 2000-site optical tweezers array at cryogenic temperatures | Phys. Rev. Applied | Paper | Research | 10.1103/PhysRevApplied.22.024073 | arXiv:2405.19503 | https://arxiv.org/abs/2405.19503v1 | journal text not read; read 24 December 2026 |
@@ -380,6 +381,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | wang-2019-qubit-memory | Wang et al. | 2019 | Efficient quantum memory for single-photon polarization qubits | Nature Photonics | Paper | Research | 10.1038/s41566-019-0368-8 | arXiv:2004.03123 | https://arxiv.org/abs/2004.03123v1 | arXiv v1 read |
 | wang-2024-heston | Wang and Kan | 2024 | Option pricing under stochastic volatility on a quantum computer | arXiv | Preprint | Graduate | - | arXiv:2312.15871 | https://arxiv.org/abs/2312.15871v3 | - |
 | wang-2025-fluxonium | Wang et al. | 2025 | High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process | Physical Review Applied | Paper | Research | 10.1103/PhysRevApplied.23.044064 | arXiv:2405.05481 | - | - |
+| wef-2022-governance | World Economic Forum | 2022 | Quantum Computing Governance Principles | World Economic Forum | Report | Intro | - | - | https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf | January 2022; read 24 December 2026 |
 | wei-2024-multimode-memory | Wei et al. | 2024 | Quantum storage of 1650 modes of single photons at telecom wavelength | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00812-1 | arXiv:2209.00802 | https://arxiv.org/abs/2209.00802v2 | arXiv v2 read |
 | wang-2025-cavity | Wang et al. | 2025 | High-precision measurement of microwave electric field by cavity-enhanced critical behavior in a many-body Rydberg atomic system | Science China Physics, Mechanics & Astronomy | Paper | Research | 10.1007/s11433-024-2622-x | arXiv:2502.19761 | - | - |
 | wan-2026-aluminum | Wan et al. | 2026 | Near-single-domain superconducting aluminum films on GaAs(111)A with exceptional crystalline quality for scalable quantum circuits | arXiv | Preprint | Research | - | arXiv:2602.17249 | https://arxiv.org/abs/2602.17249v1 | v1 |
@@ -3134,8 +3136,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | geopolitics | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact on crypto) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
 | geopolitics | bis-2024-quantum-rule | The US lines for quantum computers, ECCN 4A906 | https://www.govinfo.gov/content/pkg/FR-2024-09-06/pdf/2024-19633.pdf#page=29 |
 | geopolitics | bis-2026-quantum-rule | What the December 2026 rule adds | https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=1 |
+| responsible-quantum | wef-2022-governance | Full text: the 2022 principles | https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf |
+| responsible-quantum | oecd-2026-quantum | Full text: the OECD Recommendation | https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508 |
 | responsible-quantum | kop-2023-responsible | Full paper: responsible quantum technology | https://arxiv.org/abs/2303.16671 |
-| responsible-quantum | schmidt-2025-resqt | Full paper: ResQT community perspective | https://arxiv.org/abs/2509.19815 |
 | careers | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | careers | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
 | careers | greinert-2024-industry | Full paper: European industry interviews, 2023 | https://arxiv.org/abs/2407.21598v1 |
@@ -3305,4 +3308,3 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | national-programs | https://www.gov.uk/government/publications/national-quantum-strategy | gov.uk blocked |
 | national-programs | https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf | govinfo.gov blocked |
 | geopolitics | https://www.federalregister.gov/documents/2024/09/06/2024-19633 | federalregister.gov blocked |
-| responsible-quantum | https://www.weforum.org/ (Quantum Computing Governance Principles, 2022) | weforum.org blocked |

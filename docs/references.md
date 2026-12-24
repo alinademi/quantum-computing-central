@@ -40,6 +40,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | grangier-1998-qnd | Grangier, Levenson and Poizat | 1998 | Quantum non-demolition measurements in optics | Nature | Review | Research | 10.1038/25059 | - | - | No reachable free copy used; not read; not linked |
 | guerlin-2007-collapse | Guerlin et al. | 2007 | Progressive field-state collapse and quantum non-demolition photon counting | Nature | Paper | Research | 10.1038/nature06057 | arXiv:0707.3880 | - | - |
 | hazra-2025-readout | Hazra et al. | 2025 | Benchmarking the readout of a superconducting qubit for repeated measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.100601 | arXiv:2407.10934 | - | - |
+| huang-2023-kelvin | Huang et al. | 2023 | High-fidelity operation and algorithmic initialisation of spin qubits above one kelvin | arXiv | Preprint | Research | - | arXiv:2308.02111 | https://arxiv.org/abs/2308.02111v2 | v2, 18 August 2023 |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
 | ibm-2023-layer-fidelity | Wack and McKay | 2023 | Updating how we measure quantum quality and speed | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/quantum-metric-layer-fidelity | Vendor announcement; 20 November 2023; read 24 December 2026 |
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
@@ -76,6 +77,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
 | mitiq-docs | Mitiq developers | 2026 | Mitiq documentation | Mitiq (Read the Docs) | Docs | University | - | - | https://mitiq.readthedocs.io/en/stable/ | Read 24 December 2026 |
+| psiquantum-2024-manufacturable | PsiQuantum Team | 2024 | A manufacturable platform for photonic quantum computing | arXiv | Preprint | Research | - | arXiv:2404.17570 | https://arxiv.org/abs/2404.17570v1 | v1 |
 | qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
 | pasqal-roadmap | Pasqal | - | Our quantum roadmap | Pasqal | Vendor release | Intro | - | - | https://www.pasqal.com/wp-content/uploads/2026/04/Pasqal-Roadmap-2026.pdf | Vendor claim; undated, read 24 December 2026 |
 | psiquantum-2024-australia | PsiQuantum | 2024 | PsiQuantum to build world's first utility-scale, fault-tolerant quantum computer in Australia | PsiQuantum | Vendor release | Intro | - | - | https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia | Vendor claim; 29 April 2024; read 24 December 2026 |
@@ -2497,8 +2499,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nmr | vandersypen-2001-shor | Full paper: factoring 15 with NMR | https://arxiv.org/abs/quant-ph/0112176 |
 | nmr | jones-2011-nmr | Section 4.2, Pseudo-pure states and entanglement | https://arxiv.org/abs/1011.1382 |
 | nmr | braunstein-1999-separability | Full paper: which very noisy states are separable | https://arxiv.org/abs/quant-ph/9811018 |
-| modality-compare | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
-| modality-compare | linke-2017-architectures | Full paper: ions vs superconducting links | https://arxiv.org/abs/1702.01852 |
+| modality-compare | kjaergaard-2020-superconducting | Superconducting circuits and their cold stage | https://arxiv.org/pdf/1905.13641v3#page=4 |
+| modality-compare | bruzewicz-2019-ions | What trapped ions do well and badly | https://arxiv.org/pdf/1904.04178v1#page=3 |
+| modality-compare | henriet-2020-neutral | Building a register of neutral atoms | https://arxiv.org/pdf/2006.12326v2#page=5 |
 | quantum-volume | cross-2019-volume | Full paper: quantum volume | https://arxiv.org/abs/1811.12926 |
 | quantum-volume | wack-2021-clops | Section III.B, Quantum volume | https://arxiv.org/abs/2110.14108 |
 | quantum-volume | baldwin-2022-volume | Section 6, the newer pass rule | https://arxiv.org/pdf/2110.14808v3#page=18 |

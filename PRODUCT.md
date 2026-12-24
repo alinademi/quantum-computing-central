@@ -23,9 +23,9 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Current product
 
 - [Curriculum](docs/curriculum.md): 12 regions, 62 lines, 530 planned stops.
-- Built: 510 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (27), Quantum information (33), Protocols and crypto (47), Networks and sensing (43), Hardware and machines (36), Error correction and fault tolerance (40), Software and tools (24), Industry and business (27). The other 20 are planned on the map.
-- All 510 built stops have their immediate Needs built. First stop: probabilistic-bits.
-- All 510 built stops include a Guess activity and a model-labelled lab. A blog sits beside the courses. A Mindmap page shows the whole course as a mind map, folded by topic, with each built lesson linked. A timeline page and home section list 30 sourced events, each linked to its lesson. A FAQ page answers five questions about the site, and each lesson ends with two questions built from its answer and its myth.
+- Built: 511 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (27), Quantum information (33), Protocols and crypto (48), Networks and sensing (43), Hardware and machines (36), Error correction and fault tolerance (40), Software and tools (24), Industry and business (27). The other 19 are planned on the map.
+- All 511 built stops have their immediate Needs built. First stop: probabilistic-bits.
+- All 511 built stops include a Guess activity and a model-labelled lab. A blog sits beside the courses. A Mindmap page shows the whole course as a mind map, folded by topic, with each built lesson linked. A timeline page and home section list 30 sourced events, each linked to its lesson. A FAQ page answers five questions about the site, and each lesson ends with two questions built from its answer and its myth.
 - A Glossary page (`/words/`) lists every term. A lesson title links to its lesson. Each of the 19 other words has its own page (`/words/born-rule/`) with a definition, notation, an example, a common mistake, its lessons and its sources, written as Markdown in `src/content/words/` ([record](docs/audits/words-352.md)).
 - A search page (`/search/`, linked in the header) finds built lessons at all three levels, glossary words, blog posts, FAQ and timeline text, and planned lessons by title, in an index made at build time. No server.
 - The curriculum and reference registry drive the All lessons page, prerequisites and Learn more picks. Lesson and post files live in `src/content/`.
@@ -44,7 +44,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | All lessons page: topics and paths | Built |
 | Next step at the end of the lesson text: one Next button with the step count, smaller links for other paths, an end-of-path note with an All lessons link | Built |
 | Four ways to see one state (words, ket, matrix, circuit) | Built on the Tools page (`/tools/`): one qubit, up to 4 gates |
-| Guess then run (predict before the lab answers) | Built: all 510 built lessons |
+| Guess then run (predict before the lab answers) | Built: all 511 built lessons |
 | Gate golf (reach a target with the fewest gates) | Built on the Tools page: 6 challenges, fewest gates proved by full search ([record](docs/audits/tools-376-381.md)) |
 | Practice tools: put steps in order, find the first wrong line, finish a worked example, name the reason for a proof line, sort cases, break a claim. Nothing is saved | Built in one lesson each: `uncomputation`, `phase-kickback`, `shor`, `bell-test`, `gottesman-knill`, `hermitian-matrices`. No other lesson before the owner has judged these six |
 

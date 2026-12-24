@@ -1,6 +1,6 @@
 # qkd-vs-pqc: lesson build (#300)
 
-[Issue #300](https://github.com/alinademi/quantum-computing-central/issues/300). Writer evidence for a new lesson. Written 2026-12-24 for commit 55141ec25c85515f0fb1370ec11cb23a80185017. Line numbers refer to `src/content/stops/qkd-vs-pqc.mdx` at that commit.
+[Issue #300](https://github.com/alinademi/quantum-computing-central/issues/300). Writer evidence for a new lesson. Written 2026-12-24 for commit 0613504601d735d90796d027623ca60763e51abf. Line numbers refer to `src/content/stops/qkd-vs-pqc.mdx` at that commit.
 
 **Scope:** what agencies say about QKD and post-quantum cryptography, why, and the counter-arguments. **Needs:** qkd, post-quantum. The lesson reports positions with their dates and gives no verdict or advice. The NSA position is **not read at the source**: it appears only as Renner and Wolf report it.
 
@@ -18,7 +18,7 @@ Sources: A = anssi-2024-qkd-position, N = ncsc-2025-quantum-networking, R = renn
 | C6 | QKD cannot check who is on the other end (34) | source | SOURCE-VERIFIED | N; A p. 4; R p. 3 | - |
 | C7 | the NSA does not recommend QKD until five challenges are overcome; read by the authors on 26 July 2023 (36, 50) | second-hand report | SOURCE-VERIFIED for the report only | R pp. 1 and 12 | nsa.gov and media.defense.gov returned 403; the statement itself was not read |
 | C8 | replies: authentication is needed by all cryptography; a later break of a computational signature does not reveal the key; PQC rests on unproven problems; SIKE was broken in 2022 (22, 36, 52) | source | SOURCE-VERIFIED | R pp. 3 to 5; the key claim also follows from P2 | - |
-| C9 | accepted: costly hardware, trusted relays today, weak implementation security today; repeaters expected and not yet realized; limits due to early hardware; both combined is the most secure choice today, in their view (22, 36, 52) | source | SOURCE-VERIFIED | R pp. 2, 5, 6, 9 | attributed; the lesson does not endorse it |
+| C9 | accepted: costly hardware, trusted relays today, weak implementation security today; repeaters expected and not yet realized; limits due to early hardware; both combined is the most secure choice today, in their view (22, 36, 52) | source | SOURCE-VERIFIED | R pp. 2, 5, 6, 7, 9 | attributed; the lesson does not endorse it |
 | C9a | the four ratings in their table: QKD protocol good, implementation bad today; PQC protocol bad now and later, implementation reasonably good (52) | source | SOURCE-VERIFIED | R p. 5, Table 2 | the table rates how well each kind of security is understood, and the lesson says so |
 | C9b | the cases are about the key; a message is only as safe as the encryption using it; safety against unlimited computing power also needs one-time pad encryption (40) | source | SOURCE-VERIFIED | A p. 2 | - |
 | C10 | PQC is software on problems believed hard for quantum computers; QKD sends quantum states over a special link (18, 30) | definition | SOURCE-VERIFIED | A pp. 2 and 3; the post-quantum and qkd lessons | - |

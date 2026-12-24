@@ -65,7 +65,7 @@ $$
 
 which for small δ is near $\delta/m$. With m = 1,000 and δ = 0.1, e must be at most about 0.0105%. That is too strict for a machine that corrects errors, because there one failure need not be fatal. In a simulation with their noise model, Ramette and others (February 2023) found that two [surface code](/learn/surface-code/) patches joined along a seam still reach threshold with [about 10% error on the seam and about 1% elsewhere](https://arxiv.org/pdf/2302.01296v1#page=1). Each qubit on the seam [uses one Bell pair in each round of checks](https://arxiv.org/pdf/2302.01296v1#page=4).
 
-**Pair rate.** If each round lasts τ and needs s link pairs, the link must make at least $s/\tau$ pairs a second on average: 25 pairs each microsecond is 25 million a second (both numbers are only an example). The average is not enough when pairs come at random, since a gate that waits for a late pair leaves qubits idle, losing coherence.
+**Pair rate.** If each round lasts τ and needs s link pairs, the link must make at least $s/\tau$ pairs a second on average: 25 pairs each microsecond is 25 million a second (both numbers are only an example). The average is not enough when pairs come at random, since [a gate that waits for a late pair](/learn/distributed-qc/) leaves qubits idle, losing coherence.
 
 **Link results.** Each date is that of the first preprint. State transfer, Bell pair and gate fidelities measure different things, and they are corrected in different ways, so do not rank them.
 

@@ -1,6 +1,6 @@
 # remote-state-prep: lesson build (#121)
 
-[Issue #121](https://github.com/alinademi/quantum-algos/issues/121). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/remote-state-prep.mdx` at that commit. Sim `src/lib/sims/remote-state-prep.ts`, tests `remote-state-prep.test.ts`.
+[Issue #121](https://github.com/alinademi/quantum-algos/issues/121). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/remote-state-prep.mdx` at that commit. Sim `src/lib/sims/remote-state-prep.ts`, tests `remote-state-prep.test.ts`.
 
 **Scope:** prepare a known state far away with fewer classical bits than teleportation needs. **Needs:** teleportation (built).
 
@@ -69,3 +69,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | bennett-2005-rsp | https://arxiv.org/pdf/quant-ph/0307100v3 | arXiv v3 | 200, 394859 | `32d09b533fa74618827fdf3ad713002d2c5cc85ddcf3309cd9e5aad7785729c2` | arXiv distribution license | Title and authors, PDF p. 1 | PDF p. 4: Theorems 5 and 7, Corollary 6 |
 | lo-2000-rsp | https://arxiv.org/pdf/quant-ph/9912009v2 | arXiv v2 | 200, 161784 | `bb6a66d3255200b2012dcbac41ee936330b81c398f3bab660e5595dc7e41b7dc` | arXiv distribution license | Title and author, PDF p. 1 | Reader pick; no lesson claim rests on it |
 | none (erratum) | https://link.aps.org/pdf/10.1103/PhysRevLett.88.099902 | PRL 88, 099902 (2002) | 200, 21191 | `a2a77623c337c630ffe2780852861c47ee846ad272bb65d344c36ff9beb541bb` | © APS | Erratum title and authors | Whole, 1 page |
+
+## Independent review, 2026-12-24, revision 841060763b5740dffc2a935d344359bbbd7feb42
+
+PASS. The review is the `Review:` line for this revision on [#121](https://github.com/alinademi/quantum-algos/issues/121).

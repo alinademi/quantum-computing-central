@@ -1,0 +1,67 @@
+---
+description: "The 2012, 2022 and 2025 physics Nobel Prizes: what each was for, in the academy's own words, and what quantum computing takes from each."
+answer: "The 2012 prize went to Haroche and Wineland for methods to measure and control single quantum systems. The 2022 prize went to Aspect, Clauser and Zeilinger for experiments with entangled photons. The 2025 prize went to Clarke, Devoret and Martinis for tunnelling and energy steps in an electric circuit. None of the three citations is for building a quantum computer."
+myth:
+  claim: "These prizes were given for building quantum computers."
+  truth: "None of the three citations says so. They honour methods for single quantum systems, experiments with entangled photons, and tunnelling and energy steps in an electric circuit."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/nobel-prizes.ts';
+
+<Depth level="kid">
+
+The Nobel Prize is one of the most famous prizes there is. Three of the prizes in physics honoured work that matters for quantum computers.
+
+- **2012.** Two scientists and their teams found ways to hold one tiny thing and measure it without losing it. One held single charged atoms and used light on them. The other held single bits of light between two mirrors and sent atoms past them.
+- **2022.** Three scientists did experiments with pairs of light bits that act as one pair, even when far apart. What was measured on the two matched in a way that no instructions carried along by each bit of light could explain.
+- **2025.** Three scientists built an electric circuit big enough to hold in your hand. It could get through a barrier that it should not be able to cross, and it took in energy only in fixed amounts, as atoms do.
+
+Where the picture breaks: none of these prizes was for a quantum computer. They were for learning to control and test how nature behaves at its smallest, and, in 2025, in a circuit that is not small.
+
+</Depth>
+
+<Depth level="student">
+
+The Royal Swedish Academy of Sciences awards the physics prize. The words in quotes below are its own, and each prize also has a longer background document by the academy.
+
+**2012: Serge Haroche** (Collège de France and Ecole Normale Supérieure, Paris) **and David J. Wineland** (National Institute of Standards and Technology, NIST, and University of Colorado Boulder). The prize was [“for ground-breaking experimental methods that enable measuring and manipulation of individual quantum systems”](https://www.kva.se/en/news/nobelpriset-i-fysik-2012-2/).
+
+*What the prize was for.* Wineland trapped ions, which are atoms with an electric charge, and controlled and measured them with light. Haroche did the reverse: he trapped photons, the particles of light, and sent atoms through the trap.
+
+*What quantum computing owes to it.* The [background document](https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-scibackfy12.pdf#page=9) says that in 1995 Cirac and Zoller suggested a way to build a quantum computer with [trapped ions](/learn/trapped-ions/), and that Wineland's group was the first to run a two-qubit gate, the controlled NOT, in an experiment. The two qubits were the inner state and the motion of one beryllium ion.
+
+**2022: Alain Aspect** (Institut d'Optique Graduate School, Université Paris-Saclay and École Polytechnique, Palaiseau), **John F. Clauser** (J.F. Clauser & Assoc., Walnut Creek) **and Anton Zeilinger** (University of Vienna). The prize was [“for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science”](https://www.kva.se/en/news/the-nobel-prize-in-physics-2022/).
+
+*What the prize was for.* Clauser turned John Bell's idea into an experiment, and the result broke a [Bell inequality](/learn/bell-test/). Aspect closed an important gap: he switched the settings of the measurement after the pair had left its source. Zeilinger's group went on to use entangled states, for example to show [quantum teleportation](/learn/teleportation/).
+
+*What quantum computing owes to it.* The [background document](https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf#page=12) says that entangled photons became a resource that can be used, central to the fast growing field of quantum information science. It does not say that any of these experiments led to a quantum computer.
+
+**2025: John Clarke** (University of California, Berkeley), **Michel H. Devoret** (Yale University, University of California, Santa Barbara, and Google Quantum AI) **and John M. Martinis** (University of California, Santa Barbara, and Qolab). The prize was [“for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit”](https://www.kva.se/en/news/the-nobel-prize-in-physics-2025/).
+
+*What the prize was for.* In 1984 and 1985 they experimented with a superconducting circuit that has a [Josephson junction](/learn/josephson-junction/) in it. The circuit as a whole tunnelled out of a state with no voltage, and it took energy only in set amounts.
+
+*What quantum computing owes to it.* The [background document](https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-scientific-background_ed8rhfgb03.pdf#page=12) says that when Shor's algorithm set off a search for qubits, this group's work had made it clear that superconducting circuits were one possible way to build them. It also says they are only one of several promising technologies.
+
+**Counting the wait.** The 2025 experiments were done by 1985 and the prize came in 2025: 2025 minus 1985 is 40 years.
+
+**The limit of this page.** It covers three prizes, and only what the academy's documents say about them. It does not compare the prizes.
+
+</Depth>
+
+<Depth level="engineer">
+
+**2012.** The background names two steps toward computing with ions: the [proposal of Cirac and Zoller (1995) and a controlled NOT between the motion and the spin of a Be⁺ ion](https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-scibackfy12.pdf#page=9) by Monroe and others in the same year. On Haroche's side it describes “cat” states, superpositions of two microwave fields in a cavity made with Rydberg atoms, and the measurement of how fast they lose their coherence (1996). Its introduction says the two lines of work [advanced quantum computing and new optical clocks](https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-scibackfy12.pdf#page=3).
+
+**2022.** Freedman and Clauser, published in 1972, broke a CHSH form of Bell's inequality [by six standard deviations; Aspect and others, in 1981 and 1982, by tens](https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf#page=10). Zeilinger's group later ran the test with the two observers [400 m apart](https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf#page=11). The first teleportation experiments, in 1997, came from the [groups of Zeilinger and of De Martini](https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf#page=12). Both the locality and the detection loopholes were closed at once [only in 2015 to 2017](https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf#page=17), by four groups, one of them led by Zeilinger. The background also notes that much work has gone into [other two-level systems for quantum computing](https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf#page=16), such as ions and superconducting circuits.
+
+**2025.** The later path, as the [background tells it](https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-scientific-background_ed8rhfgb03.pdf#page=12): in 1999 Nakamura, Pashkin and Tsai saw a superconducting qubit swing coherently between two levels, for 3 ns; a later “phase qubit” was read out by tunnelling, much as in the 1985 experiment; circuit quantum electrodynamics greatly improved coherence; and the [transmon](/learn/transmon/) is used in a number of efforts that aim at a large quantum computer.
+
+</Depth>
+
+<Lab title="From experiment to prize" intro="Pick an experiment that the academy's documents name. See when it was done and how long it was to the prize." model="Math calculation" notShown="Only a few experiments, picked by us. A prize honours a body of work, so one year is not the whole story. Where the documents give only the year of publication, that year is used.">
+<Guess {...guess} />
+<CalcLab id="nobel-prizes" lab={mathLab} />
+</Lab>

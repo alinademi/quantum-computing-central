@@ -20,7 +20,7 @@ A headline says a quantum computer did something amazing. Is it true? Is it as b
 3. Who else checked it?
 4. What is it useful for?
 
-Where the picture breaks: the questions do not give a score. They show what you still do not know. A good answer to all four is rare, and it does happen.
+Where the picture breaks: the questions do not give a score. They show what you still do not know. Some claims do get a good answer to all four.
 
 </Depth>
 
@@ -36,12 +36,12 @@ Where the picture breaks: the questions do not give a score. They show what you 
 
 **Worked example: factoring, December 2022.** A [preprint](https://arxiv.org/pdf/2212.12372v1#page=1) by researchers at universities and institutes in China reported factoring a 48-bit number with 10 qubits. It estimated that "372 physical qubits and a depth of thousands is necessary to challenge RSA-2048". RSA-2048 is a key size used to protect data.
 
-- Ran: the 48-bit case, by a hybrid method. Classical steps did part of the work and a quantum step tried to improve them. A number that small can also be factored by trying divisors one by one.
+- Ran: the 48-bit case, by a hybrid method. Classical steps did part of the work and a quantum step tried to improve them. A number that small is easy work for a laptop: trying divisors one by one, at most about 17 million of them, finds the factors.
 - Compared with: earlier numbers factored on quantum devices.
 - Checked: in July 2023, a [preprint](https://arxiv.org/pdf/2307.09651v2#page=1) by two authors at Google, in the United States and Ireland, built the method. It found that, with the small problem size the first paper said was enough, it works up to 70 bits and fails from 80.
 - Useful: it would matter a great deal for [RSA](/learn/rsa/), if it worked at that size. That is the part that was not shown.
 
-**What the reply did, and did not, do.** Its authors did not use a quantum chip. They ran the whole method on an ordinary computer with a graphics card. In place of the quantum step they [checked every candidate that step could pick](https://arxiv.org/pdf/2307.09651v2#page=3), so the step was as good as it could be. Their finding is about this method. [Shor's algorithm](/learn/shor/) is a different method, and the reply does not say that no quantum computer can break RSA.
+**What the reply did, and did not, do.** Its authors did not use a quantum chip. They ran the whole method on an ordinary computer with a graphics card. They simulated the quantum step, and they also replaced it by [checking every candidate it could pick](https://arxiv.org/pdf/2307.09651v2#page=3), so that step was as good as it could be. Their finding is about this method. [Shor's algorithm](/learn/shor/) is a different method, and the reply does not say that no quantum computer can break RSA.
 
 **Limit.** Four questions do not prove a claim right or wrong. Only the checking does.
 

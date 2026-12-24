@@ -1000,6 +1000,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dierks-2008-tls12 | Dierks and Rescorla | 2008 | The Transport Layer Security (TLS) Protocol Version 1.2 | RFC Editor (RFC 5246) | Standard | Graduate | 10.17487/RFC5246 | - | https://www.rfc-editor.org/rfc/rfc5246.html | Obsoleted by RFC 8446 and then 9846; cited for TLS 1.2 |
 | litinski-2023-ecc | Litinski | 2023 | How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates | arXiv | Preprint | Research | - | arXiv:2306.08585 | https://arxiv.org/abs/2306.08585 | - |
 | ncsc-2025-pqc | National Cyber Security Centre | 2025 | Timelines for migration to post-quantum cryptography | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | Published 20 March 2025 |
+| rescorla-2026-ech | Rescorla, Oku, Sullivan and Wood | 2026 | TLS Encrypted Client Hello | RFC Editor (RFC 9849) | Standard | Graduate | 10.17487/RFC9849 | - | https://www.rfc-editor.org/rfc/rfc9849.html | - |
+| barnes-2022-hpke | Barnes, Bhargavan, Lipp and Wood | 2022 | Hybrid Public Key Encryption | RFC Editor (RFC 9180) | Standard | Graduate | 10.17487/RFC9180 | - | https://www.rfc-editor.org/rfc/rfc9180.html | - |
 
 ## Learn more
 

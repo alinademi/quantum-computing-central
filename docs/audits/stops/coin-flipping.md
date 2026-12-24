@@ -1,6 +1,6 @@
 # coin-flipping: lesson build (#179)
 
-[Issue #179](https://github.com/alinademi/quantum-algos/issues/179). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b7b4c151a318839faf85449dec7db49b2c2bcaa7. Line numbers refer to `src/content/stops/coin-flipping.mdx` at that commit. Sim `src/lib/sims/coin-flipping.ts`, tests `coin-flipping.test.ts`.
+[Issue #179](https://github.com/alinademi/quantum-algos/issues/179). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2c482b1dcc10871193938a60188fdfdd7ae8ba5c. Line numbers refer to `src/content/stops/coin-flipping.mdx` at that commit. Sim `src/lib/sims/coin-flipping.ts`, tests `coin-flipping.test.ts`.
 
 **Scope:** weak coin flipping can have bias as small as you like; strong coin flipping has Kitaev's 1/sqrt(2) cheating limit. **Needs:** bit-commitment (built). The limit 1/sqrt(2) is a cheating chance; as a bias it is 1/sqrt(2) - 1/2.
 

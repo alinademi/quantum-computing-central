@@ -1,6 +1,6 @@
 # q-day: lesson build (#181)
 
-[Issue #181](https://github.com/alinademi/quantum-algos/issues/181). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 4bb72d227fc0fc79e4e1774b9bd9c79906f359a0. Line numbers refer to `src/content/stops/q-day.mdx` at that commit. Sim `src/lib/sims/q-day.ts`, tests `q-day.test.ts`.
+[Issue #181](https://github.com/alinademi/quantum-algos/issues/181). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2c482b1dcc10871193938a60188fdfdd7ae8ba5c. Line numbers refer to `src/content/stops/q-day.mdx` at that commit. Sim `src/lib/sims/q-day.ts`, tests `q-day.test.ts`.
 
 **Scope:** resource estimates for factoring RSA-2048 over time (20 million qubits in 2019, under 1 million in 2025, a 2026 preprint under 100,000), elliptic curves kept apart, and what follows for a reader. **Needs:** rsa, logical-qubits, shor (built).
 

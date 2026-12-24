@@ -50,6 +50,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
 | bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
 | caldwell-2025-nvqlink | Caldwell et al. | 2025 | Platform Architecture for Tight Coupling of High-Performance Computing with Quantum Processors | arXiv | Preprint | Research | - | arXiv:2510.25213 | https://arxiv.org/abs/2510.25213v1 | v1; authors at NVIDIA and other sites |
+| nvidia-2025-nvqlink-release | NVIDIA | 2025 | NVIDIA Introduces NVQLink | Press release | Docs | Intro | - | - | https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing | Read 24 December 2026 |
+| cuda-q-docs-0-17 | NVIDIA | - | CUDA-Q 0.17.0 documentation | Official docs | Docs | Intro | - | - | https://nvidia.github.io/cuda-quantum/0.17.0/ | Read 24 December 2026 |
 | canada-2021-budget-innovation | Department of Finance Canada | 2021 | Budget 2021: Building an Innovation Economy of the Future | Canada.ca | Report | University | - | - | https://www.canada.ca/en/department-finance/news/2021/04/budget-2021-building-an-innovation-economy-of-the-future.html | - |
 | canada-2023-quantum-strategy | Innovation, Science and Economic Development Canada | 2023 | Government of Canada launches National Quantum Strategy | Canada.ca | Report | University | - | - | https://www.canada.ca/en/innovation-science-economic-development/news/2023/01/government-of-canada-launches-national-quantum-strategy-to-create-jobs-and-advance-quantum-technologies.html | - |
 | caune-2024-realtime | Caune et al. | 2024 | Demonstrating real-time and low-latency quantum error correction with superconducting qubits | arXiv | Preprint | Research | - | arXiv:2410.05202 | https://arxiv.org/pdf/2410.05202v1 | Preprint of 8 October 2024; read 24 December 2026 |
@@ -3034,6 +3036,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-languages | green-2013-quipper | Full paper: Quipper | https://arxiv.org/abs/1304.3390 |
 | quantum-languages | bichsel-2020-silq | Sections 1 and 2: why automatic uncomputation | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=1 |
 | quantum-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
+| cuda-q | cuda-q-docs-0-17 | What is a CUDA-Q kernel? | https://nvidia.github.io/cuda-quantum/0.17.0/using/basics/kernel_intro.html |
+| cuda-q | cuda-q-docs-0-17 | Backends | https://nvidia.github.io/cuda-quantum/0.17.0/using/backends/backends.html |
 | openqasm | cross-2022-openqasm | Section 3, comparison to OpenQASM 2 (PDF p. 8) | https://arxiv.org/pdf/2104.14722v2#page=8 |
 | openqasm | openqasm-31-spec | Gates: applying, defining and the built-in gates | https://openqasm.com/versions/3.1/language/gates.html |
 | openqasm | cross-2017-openqasm | Section 3, example programs in OpenQASM 2 (PDF p. 10) | https://arxiv.org/pdf/1707.03429v2#page=10 |

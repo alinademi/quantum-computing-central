@@ -1,0 +1,52 @@
+---
+description: "Other quantum kits, and how to choose by the kind of program you want to write."
+answer: "There is no one best quantum kit. Choose by what you want to write and where it must run: a circuit gate by gate, a higher-level description, an optimization problem, or a circuit for light."
+myth:
+  claim: "Every quantum kit takes the same kind of program."
+  truth: "No. D-Wave's Ocean takes optimization problems as well as gate circuits, and Strawberry Fields describes circuits for light."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/sdk-zoo.ts';
+
+<Depth level="kid">
+
+Quantum kits are boxes of tools, and different boxes are made for different jobs, like a saw and a hammer. First ask what you want to make, and which machine you can use. Then pick the box.
+
+Where the picture breaks: many of these boxes overlap, and they change every few months.
+
+</Depth>
+
+<Depth level="student">
+
+Six kits have their own lessons: [Qiskit](/learn/qiskit/), [Cirq](/learn/cirq/), [PennyLane](/learn/pennylane/), [Q#](/learn/qsharp/), [Braket](/learn/braket/) and [CUDA-Q](/learn/cuda-q/). Here are five more, with the newest version we found on 24 December 2026.
+
+- **pyQuil (Rigetti).** You write: programs in the [Quil language](https://arxiv.org/pdf/1608.03355v2#page=1), for a simulator or Rigetti computers. Version 4.24.0, 23 December 2026 ([documentation](https://pyquil-docs.rigetti.com/en/stable/)).
+- **Qrisp.** You write: high-level algorithms. Version 0.9.10, 17 October 2026 ([README](https://github.com/eclipse-qrisp/Qrisp)).
+- **Classiq.** You write: high-level models. Version 1.41.0, 22 December 2026 ([Qmod language](https://docs.classiq.io/qmod-reference)).
+- **Ocean (D-Wave).** You write: optimization problems for D-Wave annealers. Its dwave-gate package also [builds gate circuits](https://docs.dwavequantum.com/en/latest/quantum_research/gate_model_intro.html). Version 9.7.0, 18 December 2026 ([QUBO and Ising models](https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html)).
+- **Strawberry Fields (Xanadu).** You write: circuits for light. Version 0.23.0, 1 June 2022 ([paper, p. 1](https://quantum-journal.org/papers/q-2019-03-11-129/pdf/#page=1)).
+
+Xanadu's [Strawberry Fields repository](https://github.com/XanaduAI/strawberryfields) says it was archived on 16 January 2026 and is read-only.
+
+</Depth>
+
+<Depth level="engineer">
+
+**How to choose.**
+
+1. **What do you want to write?** Gates, a higher-level model, an optimization problem (see [QUBO](/learn/qubo/)) or light (see [continuous variables](/learn/cv-model/)).
+2. **Where must it run?** Check the kit's own list of devices and simulators.
+3. **Is it still looked after?** Look at the newest release and at the repository.
+4. **What do you need around it?** An account, a license, other libraries.
+
+Versions and features change, so follow the links. We installed and ran none of these five.
+
+</Depth>
+
+<Lab title="Narrow the list" intro="Choose what you want to write and see which of the five kits offer it, going by the job their own pages put first. Ocean is listed twice." model="Classical demo" notShown="Quality, speed, price, device access and any ranking.">
+  <Guess {...guess} />
+  <CalcLab id="sdk-zoo" lab={mathLab} />
+</Lab>

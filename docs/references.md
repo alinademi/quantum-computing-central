@@ -1170,6 +1170,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
 | smith-2008-superactivation | Smith and Yard | 2008 | Quantum Communication with Zero-Capacity Channels | Science | Paper | Research | 10.1126/science.1162242 | arXiv:0807.4935 | - | - |
 | smith-2016-quil | Smith, Curtis and Zeng | 2016 | A Practical Quantum Instruction Set Architecture | arXiv | Paper | University | - | arXiv:1608.03355 | - | - |
+| qrisp-readme | Eclipse Qrisp developers | - | Qrisp README | GitHub | Docs | Intro | - | - | https://github.com/eclipse-qrisp/Qrisp | Read 24 December 2026 |
+| pyquil-docs | Rigetti | - | pyQuil documentation | Official docs | Docs | Intro | - | - | https://pyquil-docs.rigetti.com/en/stable/ | Read 24 December 2026 |
 | somma-2008-annealing | Somma et al. | 2008 | Quantum Simulations of Classical Annealing Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.101.130504 | arXiv:0712.1008 | https://arxiv.org/abs/0712.1008 | arXiv title: "Quantum Simulated Annealing" |
 | somoroff-2023-coherence | Somoroff et al. | 2023 | Millisecond Coherence in a Superconducting Qubit | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.267001 | arXiv:2103.08578 | - | - |
 | sorensen-1999-ions | Sørensen and Mølmer | 1999 | Quantum computation with ions in thermal motion | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.1971 | arXiv:quant-ph/9810039 | - | - |
@@ -1192,6 +1194,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | king-2025-comment | King et al. | 2025 | Comment on: "Dynamics of disordered quantum systems with two- and three-dimensional tensor networks" | arXiv | Preprint | Research | - | arXiv:2504.06283 | https://arxiv.org/abs/2504.06283v1 | v1, 25 March 2025; D-Wave coauthors |
 | nocera-2025-evaluating | Nocera et al. | 2025 | Evaluating classical simulations with a quantum processor | arXiv | Preprint | Research | - | arXiv:2508.15759 | https://arxiv.org/abs/2508.15759v1 | v1, 21 August 2025; D-Wave coauthors |
 | dwave-2026-statement | D-Wave | 2026 | D-Wave's quantum supremacy result stands | D-Wave press release | Vendor claim | Research | - | - | https://www.dwavequantum.com/company/newsroom/press-release/d-wave-s-quantum-supremacy-result-stands/ | 26 May 2026; read 24 December 2026 |
+| dwave-qubo-docs | D-Wave | - | QUBOs and Ising models | Official docs | Docs | Intro | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html | Read 24 December 2026 |
+| pypi-release-data | Python Package Index | - | Release data of the five kits | Official docs | Docs | Intro | - | - | https://pypi.org/pypi/pyquil/json | Read 24 December 2026 |
+| strawberryfields-repository | Xanadu | - | Strawberry Fields repository | GitHub | Docs | Intro | - | - | https://github.com/XanaduAI/strawberryfields | Read 24 December 2026 |
+| dwave-ocean-docs | D-Wave | - | Ocean SDK | Official docs | Docs | Intro | - | - | https://docs.dwavequantum.com/en/latest/ocean/index.html | Read 24 December 2026 |
+| classiq-qmod-docs | Classiq | - | Qmod - the Quantum Modeling Language | Official docs | Docs | Intro | - | - | https://docs.classiq.io/qmod-reference | Read 24 December 2026 |
 | sels-2026-wigner | Sels | 2026 | Truncated Wigner dynamics of biclique quantum spin glasses | arXiv | Preprint | Research | - | arXiv:2606.20187 | https://arxiv.org/abs/2606.20187v1 | v1, 18 June 2026 |
 | wiersema-2026-tvmc | Wiersema | 2026 | Numerical simulation of D-Wave's quantum advantage experiment with time-dependent variational Monte Carlo | arXiv | Preprint | Research | - | arXiv:2609.01719 | https://arxiv.org/abs/2609.01719v1 | v1, 1 September 2026 |
 | tomamichel-2016-finite | Tomamichel | 2016 | Quantum Information Processing with Finite Resources | SpringerBriefs in Mathematical Physics | Textbook (free) | Graduate | 10.1007/978-3-319-21891-5 | arXiv:1504.00233 | - | - |
@@ -3077,8 +3084,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qsharp | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
 | tket | sivarajah-2020-tket | Full paper: tket compiler | https://arxiv.org/abs/2003.10611 |
 | tket | tket-docs | User guide: Compilation | https://docs.quantinuum.com/tket/user-guide/manual/manual_compiler.html#compilation |
-| sdk-zoo | killoran-2019-strawberry | Full paper: Strawberry Fields | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/ |
-| sdk-zoo | smith-2016-quil | Full paper: Quil and pyQuil | https://arxiv.org/abs/1608.03355 |
+| sdk-zoo | killoran-2019-strawberry | Section 1, what Strawberry Fields is | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/#page=1 |
+| sdk-zoo | dwave-qubo-docs | QUBOs and Ising models | https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html |
+| sdk-zoo | smith-2016-quil | The paper that introduces Quil | https://arxiv.org/pdf/1608.03355v2#page=1 |
 | quantum-languages | green-2013-quipper | Full paper: Quipper | https://arxiv.org/abs/1304.3390 |
 | quantum-languages | bichsel-2020-silq | Sections 1 and 2: why automatic uncomputation | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=1 |
 | quantum-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |

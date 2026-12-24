@@ -51,11 +51,11 @@ $$
 
 To check it: the fixed point is $L_1/(L_1+L_2)$, and the distance from it shrinks by the factor $1-L_1-L_2$ each round. Leakage benchmarking [fits this same decay](https://arxiv.org/pdf/1704.03081v1#page=3). The stay in the leaked state ends with chance $L_2$ each round, so it lasts $1/L_2$ rounds on average.
 
-**Wrong twice running** means a check is wrong in one round and again in the very next one. Say a leaked qubit's check is a [coin flip](https://arxiv.org/pdf/2102.06131v1#page=4) and an unleaked one is always right. With long-run share $p$, one round is wrong with chance $p/2$, and two in a row with chance $p(1-L_2)/4$. Independent errors at the same rate would give $p^2/4$.
+**Wrong twice running** means a check is wrong in one round and again in the very next one. This model assumes that a leaked qubit's check is a fresh coin flip each round, and that an unleaked one is always right. With long-run share $p$, one round is wrong with chance $p/2$, and two in a row with chance $p(1-L_2)/4$. Independent errors at the same rate would give $p^2/4$.
 
 With $L_1 = 0.1$ and $L_2 = 0.4$: $p = 0.2$, one round is wrong 10% of the time, and two in a row 3%. Independent errors would give 1%.
 
-The model assumes the same chances every round and no spreading. Real devices [break both](https://arxiv.org/pdf/2211.04728v1#page=2). For how rounds of checks work, see [repeated rounds](/learn/repeated-rounds/).
+The model also assumes the same chances every round and no spreading. Both are simplifications: on a real device leakage [spreads to neighbors](https://arxiv.org/pdf/2211.04728v1#page=2). For how rounds of checks work, see [repeated rounds](/learn/repeated-rounds/).
 
 </Depth>
 

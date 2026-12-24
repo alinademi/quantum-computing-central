@@ -1,6 +1,6 @@
 # qkd-security-proofs: lesson build (#283)
 
-[Issue #283](https://github.com/alinademi/quantum-algos/issues/283). Writer evidence for a new lesson. Audited 2026-12-24 at commit 4dff60020ae8741d5fc5b37dddac1411f2435c6d. Line numbers refer to `src/content/stops/qkd-security-proofs.mdx` at that commit.
+[Issue #283](https://github.com/alinademi/quantum-algos/issues/283). Writer evidence for a new lesson. Audited 2026-12-24 at commit fa8624d8383c6fa17ef9d51379622d30d5eadf18. Line numbers refer to `src/content/stops/qkd-security-proofs.mdx` at that commit.
 
 **Scope:** How "secure" is proven: Shor-Preskill, GLLP for real sources, composable and finite-key security. **Needs:** privacy-amplification, one-shot-entropies, entropic-uncertainty.
 

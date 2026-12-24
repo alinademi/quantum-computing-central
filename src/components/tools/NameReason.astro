@@ -9,7 +9,7 @@ const { title, task, reasons, without, lines, messages } = Astro.props;
   <qce-name-reason class="tool" data-messages={JSON.stringify(messages)}>
     <p class="task">{task}</p>
     <form>
-      {lines.map((line, i) => (
+      {lines.map((_, i) => (
         <section data-line hidden={i > 0}>
           <h3 tabindex="-1">Line {i + 1} of {lines.length}</h3>
           <ol>{lines.slice(0, i + 1).map(earlier => <li>{earlier.text}</li>)}</ol>

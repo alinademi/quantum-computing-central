@@ -13,7 +13,7 @@
 | ry-01 | A Rydberg state is a very high level; a strong interaction between two such atoms stops the second one from being excited (3, 16, 26) | Method | SOURCE-VERIFIED and PROVEN | Jaksch and others, PDF p. 3; Saffman and others, Section III.B, PDF p. 13; P2 | none |
 | ry-02 | Three pulses π, 2π, π; signs for the four inputs; CZ after one sign on each atom (28-34) | Theorem | PROVEN | P1; test "at most one atom is driven"; Jaksch and others, PDF p. 3 | Strong-blockade limit |
 | ry-03 | 0.29 µs full turn gives about 0.57 µs for the three pulses (36) | Calculation | PROVEN | The pulse areas add to 4π, two full turns | An example drive, not a device |
-| ry-04 | V = C6/r^6 far apart, not at short range; blockade radius at V = ħΩ by a common definition (44) | Model | SOURCE-VERIFIED | Saffman and others, Sections II and III; the neutral-atoms lesson uses the same definition | Stated as a far-distance form |
+| ry-04 | V = C6/r^6 far apart, not at short range; blockade radius at V = ħΩ by a common definition (44) | Model | SOURCE-VERIFIED | Saffman and others, Section II, PDF p. 9 (van der Waals form at large distance, another form closer in); the neutral-atoms lesson uses the same definition | Stated as a far-distance form |
 | ry-05 | Amplitude −a on input 11, leftover sin²(πs)/s² ≤ 1/s², other inputs exact for every v (46-50) | Theorem | PROVEN | P2, P3; tests "input 11" and "strong interaction" | none |
 | ry-06 | The gate angle is about 180° + 90°/v for large v; one-qubit turns cannot change it (50) | Theorem | PROVEN | P4, P5; tests "strong interaction" and "one-qubit phase turns" | A known phase is not removed by one-atom corrections |
 | ry-07 | Rydberg decay adds error (38, 50) | Mechanism | SOURCE-VERIFIED | Saffman and others, Section III.B, PDF p. 13 | No size claimed |
@@ -50,7 +50,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | Registry key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
 |---|---|---|---|---|---|---|
 | jaksch-2000-fast | https://arxiv.org/pdf/quant-ph/0004038 | arXiv v2 | 200, 280682 | `5e7e52d03f5c5a4780514dee19ab32214bafb0c026c70f3933068902d43b1165` | Title and authors | PDF p. 3 |
-| saffman-2010-rydberg | https://arxiv.org/pdf/0909.4777 | arXiv v3 | 200, 2839979 | `fc506bf193e9d1fcf433c4a5524fbc8a92568db3ce174f56f2c4d57d61fa0500` | Title and authors | PDF pp. 1-2, 12-14 |
+| saffman-2010-rydberg | https://arxiv.org/pdf/0909.4777 | arXiv v3 | 200, 2839979 | `fc506bf193e9d1fcf433c4a5524fbc8a92568db3ce174f56f2c4d57d61fa0500` | Title and authors | PDF pp. 1-2, 9, 12-14 |
 | levine-2019-parallel | https://arxiv.org/pdf/1908.06101 | arXiv v2 | 200, 7247536 | `78b3a106fd5dfe10270252598924ff9e9fdaccd56758723ba88498efd957f726` | Title and authors | PDF pp. 1-3 |
 | evered-2023-parallel | https://arxiv.org/pdf/2304.05420 | arXiv v1 | 200, 3141016 | `7768023e52ce4627d61cb055d9ea16e55db49d760a95f1cba5d9536e81b41c57` | Title and authors | PDF pp. 1-3, 14 |
 | evered-2026-entangling | https://arxiv.org/pdf/2604.25987 | arXiv v1 | 200, 8598619 | `2097247fbf18ed9d9a5b8d30cee0c7c0f42301debc6308aad50187bd8f8ed7dc` | Title and authors | PDF pp. 1-4 |

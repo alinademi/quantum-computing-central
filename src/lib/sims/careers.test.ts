@@ -29,6 +29,6 @@ test('Given the page, then the age of the data is said first and no salary is pr
   const page = readFileSync(new URL('../../content/stops/careers.mdx', import.meta.url), 'utf8');
   const answer = page.match(/^answer: "(.*)"$/m)![1];
   for (const year of ['2019', '2020', '2023']) assert.ok(answer.includes(year), year);
-  for (const text of ['not a share of jobs', '353%', '20 of 21', 'companies only', 'Germany']) assert.ok(page.includes(text), text);
+  for (const text of ['not a share of jobs', '353%', '20 of 21', 'companies only', 'Germany', 'Physics and algorithms', 'at least one employee with a PhD in physics', 'many research roles']) assert.ok(page.includes(text), text);
   assert.doesNotMatch(page, /salar|dream job|high[- ]paying|booming|exciting|in demand/i);
 });

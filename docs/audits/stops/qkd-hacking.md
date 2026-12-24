@@ -1,6 +1,6 @@
 # qkd-hacking: lesson build (#295)
 
-[Issue #295](https://github.com/alinademi/quantum-computing-central/issues/295). Writer evidence for a new lesson. Audited 2026-12-24 at commit 172184c1b0b8a5f2573064bcea00927ea348486d. Line numbers refer to `src/content/stops/qkd-hacking.mdx` at that commit.
+[Issue #295](https://github.com/alinademi/quantum-computing-central/issues/295). Writer evidence for a new lesson. Audited 2026-12-24 at commit 0e56a5a092e512415215fe117aa81619da62bc1f. Line numbers refer to `src/content/stops/qkd-hacking.mdx` at that commit.
 
 **Scope:** Real devices leak: photon-number splitting, detector blinding, Trojan horse and timing attacks.
 
@@ -14,7 +14,7 @@
 | qh-04 | August 2010: bright light controlled the detectors of two commercial systems in the lab; no full spy station built for them; makers told first, one added countermeasures; March 2011: the other said the unit was discontinued (lines 38, 52) | Experiment and vendor reply | SOURCE-VERIFIED, reported | Lydersen v2 pp. 1, 3, 4; v1 (26 August 2010) already holds the first reply, the discontinued sentence is not in v1 | no vendor named on the page |
 | qh-05 | October 2010: full spy station in a running research link, 290 m of fiber; whole key; watched values showed nothing; a watchdog detector could detect the light; no fix in the security proofs yet (line 52) | Experiment | SOURCE-VERIFIED | Gerhardt v2 pp. 1, 2, 4 | none |
 | qh-06 | Trojan horse: July 2005 analysis with countermeasures; August 2014 component measurements and proposed isolator, monitor, filters; not attacks on a running link (lines 39, 54) | Analysis and component tests | SOURCE-VERIFIED | Gisin v2 p. 1; Jain v2 pp. 1, 8; August 2014 from the preprint number and the v1 file date | no "succeeded" claimed |
-| qh-07 | April 2007 time shift on a modified commercial setup; shifts mixed to balance 0 and 1; 106 of 2,844 calibrations (about 4%); 1,297 bits by the usual analysis against at most 1,131 secret, computed, ideal decoys assumed; part of the key only (lines 40, 56) | Experiment | SOURCE-VERIFIED | Zhao v3 pp. 2, 3, 4 | 4% is the share of calibrations, not of signals |
+| qh-07 | April 2007 time shift on a modified commercial setup; shifts mixed to balance 0 and 1; 106 of 2,844 calibrations (about 4%); 1,297 bits by the usual analysis against at most 1,131 secret, computed in the March 2008 version (not in v1 of April 2007), ideal decoys assumed; part of the key only (lines 40, 56) | Experiment | SOURCE-VERIFIED | Zhao v3 pp. 2, 3, 4; v1 has the 106 of 2,844 and about 4%, v2 (17 March 2008) first has the two key lengths | 4% is the share of calibrations, not of signals |
 | qh-08 | September 2011 measurement-device-independent QKD removes all detector side channels; sources must still match their model (line 58) | Theorem, reported | SOURCE-VERIFIED | Lo, Curty and Qi v2 p. 1 | the source condition is the usual limit of that design |
 | qh-09 | BSI study, December 2023: mostly proofs of concept in university labs; does not judge how well fixes work; detector control and Trojan horse with fixes likely best understood (line 60) | Official review | SOURCE-VERIFIED, reported | BSI study pp. 9, 149 | none |
 | qh-10 | Steered detector, noiseless toy model: no kept bit wrong, all known, half the clicks; click count can be restored if the line passes at most half (lines 42, 62) | Theorem in a model | PROVEN (P1); tests | P1; test counts all cases | said to be the model, not every system |
@@ -52,10 +52,12 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 | gisin-2006-trojan | https://arxiv.org/pdf/quant-ph/0507063v2 | 484436 | `c921f908fbcdd2584bfc7eb9bb38ba3e0662de4ce3c6052dcf2fe827b6182f78` | 1 |
 | jain-2015-trojan | https://arxiv.org/pdf/1408.0492v2 | 1371249 | `08cbe5646e8e3065a845e5a771454bcf51b4db4f18dcd873833b838f895e495d` | 1, 8 |
 | zhao-2008-time-shift | https://arxiv.org/pdf/0704.3253v3 | 230835 | `06db97eb984b2903966ea15ad6778b2a2ecbbb2b3d01f253792e8c82a4675b36` | 1-4 |
+| zhao-2008-time-shift | https://arxiv.org/pdf/0704.3253v1 | 253311 | `a8382bd4afa502d4e3b0d9e6da5b8d0448fed9ee3a26f62c20ca97440bf45983` | whole, searched |
+| zhao-2008-time-shift | https://arxiv.org/pdf/0704.3253v2 | 230985 | `17d2670c8d04caed371790a216a2b221f1b85cbaa48897b80dab49d564f540e5` | whole, searched |
 | lo-2012-mdi | https://arxiv.org/pdf/1109.1473v2 | 271146 | `352aba1e2019fea5bdf80c37842f05876c8d68f4be32eaa6b17e8a6e8b5eddbf` | 1 |
 | xu-2020-realistic | https://arxiv.org/pdf/1903.09051v3 | 9558609 | `acff52e806a3203c52c109ab06d06c4a863daa35fd7ce55175c2b0dde11f1175` | 25 |
 | bsi-2023-implementation | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/QKD-Systems/QKD-Systems.pdf?__blob=publicationFile&v=3 | 2930696 | `4e6b0be16143059520a72acdf535f53aae2c43fc03281ddd204518ff36c046e4` | 1-9, 148-149 |
 
-**Not checked:** journal versions; no experiment was repeated; no device was tested; attacks and fixes after 2014 beyond the BSI summary; the version 1 files of Gerhardt, Gisin and Zhao were not compared with the later versions linked, only their dates; screen readers (#587).
+**Not checked:** journal versions; no experiment was repeated; no device was tested; attacks and fixes after 2014 beyond the BSI summary; the version 1 files of Gerhardt and Gisin were compared with the linked versions only for the fiber length and the monitor detector; screen readers (#587).
 
 **Join:** qkd and qkd-security-proofs could link `/learn/qkd-hacking/` where they mention the 2010 detector work.

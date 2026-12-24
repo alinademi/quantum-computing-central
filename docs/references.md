@@ -307,6 +307,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | us-2026-hr8462-markup | House Committee on Science, Space, and Technology | 2026 | Full Committee Markup of the National Quantum Initiative Reauthorization Act | House Science Committee | Report | University | - | - | https://republicans-science.house.gov/2026/4/full-committee-markup-of-the-national-quantum-intiative-reauthorization-act | A bill, not a law |
 | us-2026-s3597 | United States Senate | 2026 | National Quantum Initiative Reauthorization Act of 2026, S. 3597, as reported | US Government Publishing Office | Standard | University | - | - | https://www.govinfo.gov/content/pkg/BILLS-119s3597rs/pdf/BILLS-119s3597rs.pdf | A bill, not a law |
 | vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
+| wallraff-2004-cqed | Wallraff et al. | 2004 | Strong coupling of a single photon to a superconducting qubit using circuit quantum electrodynamics | Nature | Paper | Research | 10.1038/nature02851 | arXiv:cond-mat/0407325 | - | - |
 | wang-2019-qubit-memory | Wang et al. | 2019 | Efficient quantum memory for single-photon polarization qubits | Nature Photonics | Paper | Research | 10.1038/s41566-019-0368-8 | arXiv:2004.03123 | https://arxiv.org/abs/2004.03123v1 | arXiv v1 read |
 | wang-2024-heston | Wang and Kan | 2024 | Option pricing under stochastic volatility on a quantum computer | arXiv | Preprint | Graduate | - | arXiv:2312.15871 | https://arxiv.org/abs/2312.15871v3 | - |
 | wei-2024-multimode-memory | Wei et al. | 2024 | Quantum storage of 1650 modes of single photons at telecom wavelength | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00812-1 | arXiv:2209.00802 | https://arxiv.org/abs/2209.00802v2 | arXiv v2 read |
@@ -2660,8 +2661,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | fluxonium | krantz-2019-guide | Section II.B.2, Flux qubit and fluxonium | https://arxiv.org/abs/1904.06560 |
 | fluxonium | manucharyan-2009-fluxonium | Full paper: fluxonium | https://arxiv.org/abs/0906.0831 |
 | fluxonium | somoroff-2023-coherence | Full paper: millisecond fluxonium | https://arxiv.org/abs/2103.08578 |
-| circuit-qed | blais-2021-cqed | Section III, Light-matter interaction in circuit QED | https://arxiv.org/abs/2005.12667 |
-| circuit-qed | krantz-2019-guide | Section V.A, Dispersive readout | https://arxiv.org/abs/1904.06560 |
+| circuit-qed | blais-2021-cqed | Section VI, Qubit-resonator coupling regimes (preprint v1) | https://arxiv.org/pdf/2005.12667v1#page=36 |
+| circuit-qed | koch-2007-transmon | The transmon in a resonator: dispersive shift (preprint v2) | https://arxiv.org/pdf/cond-mat/0703002v2#page=9 |
+| circuit-qed | wallraff-2004-cqed | The two peaks seen at resonance (preprint v1) | https://arxiv.org/pdf/cond-mat/0407325v1#page=6 |
 | cryogenics | krinner-2019-cryogenic | Sources of heat and the cooling power of each floor | https://arxiv.org/pdf/1806.07862v1#page=4 |
 | cryogenics | dandrea-2019-cryoac | Section 5.2, how dilution cooling works (a PhD thesis) | https://arxiv.org/pdf/1904.03307v1#page=95 |
 | cryogenics | kjaergaard-2020-superconducting | Why the chip is kept cold | https://arxiv.org/pdf/1905.13641v3#page=4 |

@@ -1,0 +1,77 @@
+---
+description: "How real quantum key devices have leaked: photon number splitting, detector blinding, Trojan horse and time shift attacks, and what was learned."
+answer: "A security proof for quantum key distribution is about a model of the devices. Where a real device differs from the model, a spy may learn key bits without causing the errors the two users look for. Researchers have shown such gaps and proposed fixes."
+myth:
+  claim: "A spy on a quantum key link always leaves errors behind."
+  truth: "That needs the detectors to behave as the proof assumes: the spy must not be able to set whether they click. In 2010 researchers showed that bright light could break this assumption, with no errors to warn the users."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qkd-hacking.ts';
+
+<Depth level="kid">
+
+[Quantum key distribution](/learn/qkd/) lets two people make a secret key. In the idea on paper, a spy who listens leaves mistakes behind, and the two can see them.
+
+The idea on paper assumes the machines work exactly as described. Real machines can differ. A spy does not have to break the physics if she can use the difference.
+
+Four kinds of trick have been studied:
+
+- A pulse of light that was meant to hold one photon holds more, and the spy **keeps the extra one**.
+- A strong light **blinds the detectors**, so they click only when the spy wants.
+- The spy **shines light into a box** and reads what comes back. This is called a Trojan horse.
+- She uses **timing**: two detectors are not equally good at every moment.
+
+People who find such gaps publish them so that they can be fixed.
+
+Where the picture breaks: a spy cannot do this with any machine at any time. Each trick needs a certain weakness, and these studies were on particular units in particular years.
+
+</Depth>
+
+<Depth level="student">
+
+A [security proof](/learn/qkd-security-proofs/) is about a **model**: a description of the source, the detectors and the boxes. An **implementation attack** uses a [difference between that description and the real equipment](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/QKD-Systems/QKD-Systems.pdf?__blob=publicationFile&v=3#page=8).
+
+- **Photon number splitting.** Assumption broken: one photon per signal. A [weak laser](/learn/qkd/) sometimes sends two or more. A spy could keep one and measure it after the bases are announced. The main fix is decoy states, extra pulses of another strength.
+- **Detector blinding.** Assumption broken: detectors click as the model says. Bright light can take control of some detectors.
+- **Trojan horse.** Assumption broken: nothing leaves Alice's and Bob's boxes except the intended signals. Light sent in from outside can bounce back carrying a setting.
+- **Time shift.** Assumption broken: the two detectors are equally good. If one is better at one moment and the other at another, a spy who changes when the light arrives learns something about which clicked.
+
+**Worked example.** In the toy model of the lab below, a spy who just measures and sends on the photons makes [25% of the kept bits wrong](/learn/bb84/). A spy who steers the detectors makes none wrong. Bob gets half as many clicks, but that alone does not prove a spy: a long line loses photons too.
+
+**Limit.** These studies and units are from 1999 to 2014. This page does not test today's products.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Photon number splitting.** In November 1999 [Brassard and others](https://arxiv.org/pdf/quant-ph/9911054v1#page=2) analyzed it, and [found the weak pulse schemes of the time usually insecure](https://arxiv.org/pdf/quant-ph/9911054v1#page=1). This is analysis, not an attack that was run.
+
+**Detector blinding.** In August 2010 [Lydersen and others](https://arxiv.org/pdf/1008.4593v2#page=1) showed in the laboratory that bright light could control the detectors of two commercial systems. They [did not build a full spy station for those units](https://arxiv.org/pdf/1008.4593v2#page=3), and wrote that both makers had been [told first and that one had added countermeasures](https://arxiv.org/pdf/1008.4593v2#page=4). The version of March 2011 adds that the other maker said the unit was discontinued. In October 2010 [Gerhardt and others](https://arxiv.org/pdf/1011.0105v2#page=1) ran a full spy station in a running research link with 290 m of fiber: the spy got the whole key, and none of the values the users watched showed a breach. They say the bright light [could be detected, for example by a watchdog detector, and that no fix built into the security proofs had yet been made](https://arxiv.org/pdf/1011.0105v2#page=4).
+
+**Trojan horse.** In July 2005 [Gisin and others](https://arxiv.org/pdf/quant-ph/0507063v2#page=1) analyzed it and asked for active countermeasures: a detector that watches incoming light, plus extra shortening of the key. In August 2014 [Jain and others](https://arxiv.org/pdf/1408.0492v2#page=1) measured how typical components reflect and pass light, and [proposed an isolator, a monitor and filters](https://arxiv.org/pdf/1408.0492v2#page=8). These are analysis and component tests, not attacks on a running link.
+
+**Time shift.** In April 2007 [Zhao and others](https://arxiv.org/pdf/0704.3253v3#page=2) tried it on a modified commercial setup. The spy shifts each signal's arrival by one of two amounts, mixed so that Bob can still see as many 0s as 1s. In [106 of 2,844 calibration runs, about 4%](https://arxiv.org/pdf/0704.3253v3#page=2), the two detectors' timing differed enough. For that mismatch, the revised paper of March 2008 works out that the usual analysis would promise 1,297 bits of secret key, while [at most 1,131 bits could be secret](https://arxiv.org/pdf/0704.3253v3#page=4) given what the spy could know. These are computed key lengths that assume ideal decoy states. The spy learns part of the key, not all of it.
+
+**A design that removes trust in detectors.** In September 2011 [Lo, Curty and Qi](https://arxiv.org/pdf/1109.1473v2#page=1) proposed measurement-device-independent key distribution, which removes all side channels of the detectors. The sources must still match their model.
+
+**What an official review said.** A study for the German security office BSI, December 2023, notes that most attacks and fixes were [proofs of concept in university laboratories, and that it does not judge how well the fixes work](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/QKD-Systems/QKD-Systems.pdf?__blob=publicationFile&v=3#page=9). Its authors consider attacks by detector control and by Trojan horse, with their fixes, [likely the best understood](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/QKD-Systems/QKD-Systems.pdf?__blob=publicationFile&v=3#page=149).
+
+**Steered detector, proved in a toy model.** Take BB84 with no noise. The spy measures each photon in a random basis, then arranges that Bob's detector clicks only if Bob picks her basis, and then shows her result. A bit is kept only when Alice's and Bob's bases match. A kept bit had a click, so Alice's basis = Bob's basis = the spy's basis. The spy therefore measured in the right basis and got Alice's bit, and Bob shows the same. **No kept bit is wrong, and she knows all of them.** Bob clicks only half as often. That is no sure alarm. Say the line passes a share t of the photons, so without a spy Bob would click on a share t. A spy who catches every photon near Alice's end can send on a share 2t of signals, and Bob again clicks on a share t, if $t \le 1/2$. This is the model, not a rule for every system.
+
+**Unequal detectors, proved in the same style.** At one time shift, detector 0 works with efficiency 1 and detector 1 with efficiency r; at the other, the reverse. The spy picks each with chance one half and remembers which. Alice's bits are random. Per signal, Bob then sees a 0 with chance $(1+r)/4$ and a 1 with the same chance: **balanced**. But given the spy's choice and a click, the bit is the favored one with chance $q = 1/(1+r)$. So in both cases she learns $1-h(q)$ bits per click, where
+
+$$
+\begin{aligned} h(q) = {} & -q\log_2 q \\ & - (1-q)\log_2(1-q). \end{aligned}
+$$
+
+No errors are added. For r = 0.1 that is about 0.56 bits. With one fixed shift she would learn as much per click, but Bob would see more of one bit value.
+
+</Depth>
+
+<Lab title="What the users see, and what the spy learns" intro="Pick what the spy does. Compare the wrong bits and the clicks with what she learns." model="Math calculation" notShown="Any real device, noise, loss on the line, weak laser pulses, the Trojan horse, and the steps that shorten the key afterwards.">
+  <Guess {...guess} />
+  <CalcLab id="qkd-hacking" lab={mathLab} />
+</Lab>

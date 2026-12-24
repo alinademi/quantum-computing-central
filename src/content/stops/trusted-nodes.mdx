@@ -1,0 +1,83 @@
+---
+description: "How long quantum key networks pass a key through stations in between, what each hop protects, and what each station sees."
+answer: "A quantum key link reaches only so far. Long networks built so far join shorter links through relay stations. Each pair of neighbors makes its own key, and the stations pass one key along. Every station on a single chain learns that key, so every one of them must be trusted."
+myth:
+  claim: "Quantum physics protects the key from one end of a network to the other."
+  truth: "In a chain of relay stations, quantum key distribution protects each hop between neighbors. Inside every station the key is ordinary data, so a station that is dishonest or taken over can read it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/trusted-nodes.ts';
+
+<Depth level="kid">
+
+Ann and Ben live far apart and want the same secret number. Quantum keys can only be made between places that are not too far from each other.
+
+So people stand in a line between Ann and Ben. Each two neighbors make a secret of their own. Ann's secret number is then passed down the line, hidden on every step with the next neighbors' secret.
+
+If their equipment works as it should, a stranger on the road between two neighbors learns nothing useful. But **every helper in the line learns Ann's number**. So Ann and Ben must trust each one of them.
+
+There is one trick. Use two lines that share no helper, send a different secret number down each, and mix the two at the end. A helper who sees only one of them learns nothing about the mix.
+
+Where the picture breaks: real stations are machines, and they do not whisper numbers. They add strings of 0s and 1s and announce the sums.
+
+</Depth>
+
+<Depth level="student">
+
+**Why stations.** Light [fades in fiber](/learn/fiber-loss/), and with no station in between the [secret key falls with it](/learn/repeaterless-bound/). A station cuts a long line into short hops.
+
+**How the key moves.** Each hop makes its own key with [quantum key distribution](/learn/qkd/). The [quantum internet lesson](/learn/quantum-internet/) shows one station. Here are two. The hop keys are 1011 (Ann to station 1), 0110 (station 1 to station 2) and 0011 (station 2 to Ben). Add bit by bit without carry (XOR).
+
+- Ann wants Ben to get the first key, 1011.
+- Station 1 announces 1011 XOR 0110 = **1101**.
+- Station 2 announces 0110 XOR 0011 = **0101**.
+- Ben computes 0011 XOR 0101 XOR 1101 = **1011**.
+
+Someone who only hears 1101 and 0101 learns nothing about 1011. Station 1 holds 1011 already, and station 2 can compute it: 0110 XOR 1101 = 1011.
+
+**Two paths.** If the final key is the XOR of one key sent along each of two paths with no shared station, the stations of one path alone learn nothing about it.
+
+**Limit.** A station that reads the key is not the only risk: it can also stop passing it on, or spoil it.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** A chain has n stations and n + 1 hops. The hop keys $k_1, \dots, k_{n+1}$ are uniform, independent, equally long, and each is known only to the two ends of its hop. Station i announces $c_i = k_i \oplus k_{i+1}$. The end key is $k_1$, and Bob gets it as $k_{n+1} \oplus c_n \oplus \dots \oplus c_1$. This design is called a [trusted repeater network](https://arxiv.org/pdf/0904.4072v1#page=2).
+
+**Outsiders learn nothing.** Fix the announcements. For each value of $k_1$ exactly one list of hop keys fits them: $k_2 = k_1 \oplus c_1$, $k_3 = k_2 \oplus c_2$, and so on. All lists were equally likely, so every $k_1$ still is.
+
+**Every station learns the key.** Station i holds $k_i$ and hears the rest: $k_1 = k_i \oplus c_{i-1} \oplus \dots \oplus c_1$. This is why the stations must be trusted.
+
+**The rate.** Each bit of end key uses up one bit of the key of every hop. So a chain delivers no faster than its slowest hop.
+
+**Separate paths.** Take m paths that share no station, send an independent uniform key $K_j$ along each, and use $K = K_1 \oplus \dots \oplus K_m$. Suppose the messages are authenticated and at least one path has only honest stations. Then the stations of all the other paths together learn nothing about K: they lack that path's $K_j$, which is uniform and independent of what they hold. The [same idea is given for QKD networks](https://arxiv.org/pdf/0904.4072v1#page=13). A dishonest station can still stop, or change what it announces and spoil the key.
+
+**A toy risk model.** Say each station is taken over with chance q, each on its own. **q is a made-up number, not a measured risk.** A path of n stations is left alone with chance $(1-q)^n$, so takeovers give away the key with chance
+
+$$
+\left(1-(1-q)^n\right)^m
+$$
+
+With q = 5%: one path of 4 stations, 18.5%; of 8 stations, 33.7%; two paths of 4, 3.4%. Stations that share one flaw do not fail on their own, and then this formula can be far too low.
+
+**Networks that were run.**
+
+- **Vienna, October 2008.** A demonstration on [six nodes joined by eight links](https://iogs.hal.science/hal-00559693v1/document#page=10), with an [average link of 20 to 30 km and the longest 83 km](https://iogs.hal.science/hal-00559693v1/document#page=4). Each node on a path [locked the key again with its next hop's key](https://iogs.hal.science/hal-00559693v1/document#page=8).
+- **Geneva, March 2009 to January 2011.** Three nodes [run for more than a year and a half](https://arxiv.org/pdf/1203.4940v1#page=1) to test how reliable the quantum links were, with [trusted nodes in between](https://arxiv.org/pdf/1203.4940v1#page=2).
+- **Tokyo, October 2010.** Six nodes, with [links of 1 to 90 km](https://arxiv.org/pdf/1103.3566v1#page=4). A public demonstration protected a video conference over [two relayed routes, each with one trusted station](https://arxiv.org/pdf/1103.3566v1#page=20), and switched route when eavesdropping was detected.
+- **China, reported by the institute.** On 7 January 2021 the Chinese Academy of Sciences reported [more than 700 optical fibers on the ground and two ground-to-satellite links, joined by trusted relays](https://english.cas.cn/newsroom/research_news/phys/202101/t20210107_261465.shtml), 4,600 km in all, with more than 150 industrial users.
+
+An earlier network, DARPA's, is in the [network milestones](/learn/network-milestones/) lesson.
+
+**What four agencies wrote.** In January 2024 the cyber security agencies of France, Germany, the Netherlands and Sweden [wrote](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=4) that long distances need trusted nodes, and that for now fiber-based QKD cannot give end-to-end security over long distances.
+
+</Depth>
+
+<Lab title="Stations on the way" intro="Choose the length, the stations and the paths. The chance of a takeover is a number you invent, not a measured risk." model="Math calculation" notShown="Real attacks, flaws that many stations share, stations that change or stop messages, authentication, key rates and any real network.">
+  <Guess {...guess} />
+  <CalcLab id="trusted-nodes" lab={mathLab} />
+</Lab>

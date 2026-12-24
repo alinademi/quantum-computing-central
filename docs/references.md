@@ -45,6 +45,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | boeing-2025-flight | Boeing | 2025 | Beyond GPS | Boeing Innovation Quarterly | Vendor release | Intro | - | - | https://www.boeing.com/innovation/innovation-quarterly/2025/03/beyond-gps-quantum-navigation-flight-test | Company claim, 11 March 2025; read 24 December 2026 |
 | brida-2010-subshot | Brida et al. | 2010 | Experimental realization of sub-shot-noise quantum imaging | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.29 | arXiv:1004.1274 | https://arxiv.org/abs/1004.1274v1 | - |
 | bros-2026-falcon-keygen | Bros et al. | 2026 | Black-box validation of Falcon key generation under numerical instability | NIST publication record | Report | Research | - | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961306 | Read 24 December 2026 |
+| bsi-2024-pp0120 | German Federal Office for Information Security (BSI) | 2024 | Certification Report BSI-CC-PP-0120-2024 | Common Criteria portal | Report | Graduate | - | - | https://www.commoncriteriaportal.org/files/ppfiles/pp0120a_pdf.pdf | certified 18 January 2024; read 24 December 2026 |
 | caldwell-2022-ott | Caldwell et al. | 2022 | Quantum-limited optical time transfer for future geosynchronous links | arXiv | Preprint | Research | - | arXiv:2212.12541 | https://arxiv.org/abs/2212.12541v1 | v1 read |
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
 | bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
@@ -84,6 +85,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | epo-oecd-2025-ecosystem | EPO and OECD | 2025 | Mapping the Global Quantum Ecosystem | European Patent Office | Report | University | - | - | https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf | December 2025; read 24 December 2026 |
 | eo-2026-14413 | President of the United States | 2026 | Executive Order 14413, Ushering in the Next Frontier of Quantum Innovation | Federal Register | Standard | University | - | - | https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12910.pdf | Signed 22 June 2026, published 25 June 2026; read 24 December 2026 |
 | ethereum-org-2026-quantum | ethereum.org | 2026 | Preparing Ethereum for quantum computers | ethereum.org | Docs | University | - | - | https://ethereum.org/roadmap/security/quantum-resistance/ | - |
+| etsi-2024-qkd016 | ETSI | 2024 | GS QKD 016 V2.1.1: Common Criteria protection profile, pair of prepare and measure quantum key distribution modules | ETSI Group Specification | Standard | Graduate | - | - | https://www.etsi.org/deliver/etsi_gs/QKD/001_099/016/02.01.01_60/gs_qkd016v020101p.pdf | read 24 December 2026 |
 | filzinger-2023-clocks | Filzinger et al. | 2023 | Improved Limits on the Coupling of Ultralight Bosonic Dark Matter to Photons from Optical Atomic Clock Comparisons | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.253001 | arXiv:2301.03433 | - | v1 pp. 1, 2, 5 |
 | freier-2015-gain | Freier et al. | 2015 | Mobile quantum gravity sensor with unprecedented stability | arXiv | Paper | Research | - | arXiv:1512.05660 | - | - |
 | gatti-2004-correlated | Gatti et al. | 2004 | Correlated imaging, quantum and classical | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.013802 | arXiv:quant-ph/0307187 | https://arxiv.org/abs/quant-ph/0307187v1 | journal text not read |
@@ -136,9 +138,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ionq-2025-accelerated | IonQ | 2025 | IonQ's accelerated roadmap | IonQ blog | Vendor blog | Intro | - | - | https://ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality | Vendor claim; 13 June 2025; read 24 December 2026 |
 | ionq-roadmap | IonQ | - | Roadmap | IonQ | Vendor release | Intro | - | - | https://ionq.com/roadmap | Vendor claim; undated, read 24 December 2026 |
 | isakov-2021-qsim | Isakov et al. | 2021 | Simulations of Quantum Circuits with Approximate Noise using qsim and Cirq | arXiv | Preprint | Research | - | arXiv:2111.02396 | https://arxiv.org/pdf/2111.02396v1 | Preprint of November 2021; read 24 December 2026 |
+| iso-2023-23837-1 | ISO/IEC | 2023 | ISO/IEC 23837-1:2023, Security requirements, test and evaluation methods for quantum key distribution, Part 1: Requirements (free preview) | VDE Verlag preview | Standard | Graduate | - | - | https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec23837-1%7Bed1.0%7Den.pdf | preview only; read 24 December 2026 |
+| iso-2023-23837-2 | ISO/IEC | 2023 | ISO/IEC 23837-2:2023, Security requirements, test and evaluation methods for quantum key distribution, Part 2: Evaluation and testing methods (free preview) | VDE Verlag preview | Standard | Graduate | - | - | https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec23837-2%7Bed1.0%7Den.pdf | preview only; read 24 December 2026 |
 | itano-1993-projection-noise | Itano et al. | 1993 | Quantum projection noise: Population fluctuations in two-level systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.47.3554 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953 | NIST copy; scanned pages |
 | huie-2023-readout | Huie et al. | 2023 | Repetitive readout and real-time control of nuclear spin qubits in 171Yb atoms | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.030337 | arXiv:2305.02926 | - | - |
 | hume-2007-repetitive | Hume, Rosenband and Wineland | 2007 | High-Fidelity Adaptive Qubit Detection through Repetitive Quantum Nondemolition Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.99.120502 | arXiv:0705.1870 | - | arXiv title: "High-Fidelity, Adaptive Qubit Measurements through Repetitive Information Transfer" |
+| itu-2020-y3800 | ITU-T | 2020 | Recommendation Y.3800 (2019) Corrigendum 1: Overview on networks supporting quantum key distribution | ITU-T Recommendation | Standard | Graduate | - | - | https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items | April 2020; read 24 December 2026 |
 | jackson-2024-dilithium | Jackson, Miller and Wang | 2024 | Evaluating the security of CRYSTALS-Dilithium in the quantum random oracle model | arXiv | Preprint | Research | - | arXiv:2312.16619 | https://arxiv.org/abs/2312.16619v2 | v2, 7 March 2024 |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | jewell-2023-haystac | Jewell et al. | 2023 | New results from HAYSTAC's phase II operation with a squeezed state receiver | Physical Review D | Paper | Research | 10.1103/PhysRevD.107.072007 | arXiv:2301.09721 | - | v2 pp. 1, 3, 12, 13; corrects the 2020 limit |
@@ -151,6 +156,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kawabata-2026-cryoelectronics | Kawabata | 2026 | Integration and Resource Estimation of Cryoelectronics for Superconducting Fault-Tolerant Quantum Computers | arXiv | Preprint | Research | - | arXiv:2601.03922 | https://arxiv.org/abs/2601.03922v2 | v2, 3 May 2026 |
 | lee-2019-asymmetric | Lee et al. | 2019 | Asymmetric delay attack on an entanglement-based bidirectional clock synchronization protocol | arXiv | Preprint | Research | - | arXiv:1907.09661 | https://arxiv.org/abs/1907.09661v1 | v1 read |
 | levine-2023-dualrail | Levine et al. | 2023 | Demonstrating a long-coherence dual-rail erasure qubit using tunable transmons | arXiv | Preprint | Research | - | arXiv:2307.08737 | https://arxiv.org/pdf/2307.08737v1 | Preprint of July 2023; read 24 December 2026 |
+| lescanne-2019-cat | Lescanne et al. | 2019 | Exponential suppression of bit-flips in a qubit encoded in an oscillator | arXiv | Preprint | Research | - | arXiv:1907.11729 | https://arxiv.org/abs/1907.11729v1 | v1, 26 July 2019; journal version not read |
+| leverrier-2010-finite | Leverrier, Grosshans and Grangier | 2010 | Finite-size analysis of a continuous-variable quantum key distribution | Physical Review A | Paper | Research | 10.1103/PhysRevA.81.062343 | arXiv:1005.0339 | https://arxiv.org/abs/1005.0339v2 | Collective attacks only (v2 p. 5) |
 | ling-2016-up1 | Ling, Sanny and Moebs | 2016 | University Physics Volume 1 | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/university-physics-volume-1 | - |
 | kva-2012-background | Royal Swedish Academy of Sciences | 2012 | Measuring and manipulating individual quantum systems | Royal Swedish Academy of Sciences | Docs | Research | - | - | https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-scibackfy12.pdf | - |
 | kva-2012-popular | Royal Swedish Academy of Sciences | 2012 | Particle control in a quantum world | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-popfyen12.pdf | - |
@@ -192,6 +199,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | narang-2025-chokepoints | Narang, Levine | 2025 | The Supply Chain Chokepoints in Quantum | War on the Rocks | Docs | University | - | - | https://warontherocks.com/the-supply-chain-chokepoints-in-quantum/ | opinion article, 20 October 2025 |
 | nasa-earth-factsheet | National Aeronautics and Space Administration (US) | 2026 | Earth Fact Sheet | NASA Goddard Space Flight Center | Docs | University | - | - | https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html | Volumetric mean radius; read 24 December 2026 |
 | nation-2025-benchpress | Nation et al. | 2025 | Benchmarking the performance of quantum computing software for quantum circuit creation, manipulation and compilation | Nature Computational Science | Paper | Research | 10.1038/s43588-025-00792-y | arXiv:2409.08844 | - | - |
+| neyens-2024-wafer | Neyens et al. | 2024 | Probing single electrons across 300 mm spin qubit wafers | arXiv | Preprint | Research | - | arXiv:2307.04812 | https://arxiv.org/abs/2307.04812v2 | journal text not read; read 24 December 2026 |
 | nguyen-2019-fluxonium | Nguyen et al. | 2019 | High-Coherence Fluxonium Qubit | Physical Review X | Paper | Research | 10.1103/PhysRevX.9.041041 | arXiv:1810.11006 | - | - |
 | ncsc-2024-pqc-next-steps | National Cyber Security Centre | 2024 | Next steps in preparing for post-quantum cryptography | National Cyber Security Centre | Docs | University | - | - | https://www.ncsc.gov.uk/paper/next-steps-in-preparing-for-post-quantum-cryptography | First published November 2023, updated August 2024 |
 | nist-2026-fips204-updates | National Institute of Standards and Technology (US) | 2026 | FIPS 204: Potential Updates (Errata) | NIST Computer Security Resource Center | Docs | University | - | - | https://csrc.nist.gov/files/pubs/fips/204/final/docs/fips-204-potential-updates.xlsx | Spreadsheet, last updated 31 July 2026; potential corrections, not official changes; read 24 December 2026 |
@@ -199,6 +207,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | noaa-ncei-geomagnetism | National Centers for Environmental Information (NOAA) | 2026 | Geomagnetism Frequently Asked Questions | NOAA | Docs | University | - | - | https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions | Earth field range; read 24 December 2026 |
 | ounsworth-2026-composite-kem | Ounsworth et al. | 2026 | Composite ML-KEM for use in X.509 Public Key Infrastructure | IETF Internet-Draft | Docs | Graduate | - | - | https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/ | Draft 24, state RFC Ed Queue on 24 December 2026 |
 | ounsworth-2026-rfc10073 | Ounsworth et al. | 2026 | Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure | RFC Editor (RFC 10073) | Standard | Graduate | 10.17487/RFC10073 | - | https://www.rfc-editor.org/rfc/rfc10073.html | Standards Track |
+| oecd-2026-quantum | OECD Council | 2026 | Recommendation of the Council on Quantum Technologies (OECD/LEGAL/0508) | OECD Legal Instruments | Standard | Intro | - | - | https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508 | adopted 28 May 2026; read 24 December 2026 |
 | pauka-2019-cryocmos | Pauka et al. | 2019 | A Cryogenic Interface for Controlling Many Qubits | arXiv | Preprint | Research | - | arXiv:1912.01299 | https://arxiv.org/abs/1912.01299v1 | v1 |
 | norcia-2024-assembly | Norcia et al. | 2024 | Iterative assembly of 171Yb atom arrays with cavity-enhanced optical lattices | arXiv | Preprint | Research | - | arXiv:2401.16177 | https://arxiv.org/abs/2401.16177v3 | read 24 December 2026 |
 | pichard-2024-rearrangement | Pichard et al. | 2024 | Rearrangement of single atoms in a 2000-site optical tweezers array at cryogenic temperatures | Phys. Rev. Applied | Paper | Research | 10.1103/PhysRevApplied.22.024073 | arXiv:2405.19503 | https://arxiv.org/abs/2405.19503v1 | journal text not read; read 24 December 2026 |
@@ -217,6 +226,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | preskill-2000-clock | Preskill | 2000 | Quantum clock synchronization and quantum error correction | arXiv | Preprint | Research | - | arXiv:quant-ph/0010098 | https://arxiv.org/abs/quant-ph/0010098v1 | v1 read |
 | proietti-2021-cka | Proietti et al. | 2021 | Experimental quantum conference key agreement | Science Advances | Paper | Research | 10.1126/sciadv.abe0395 | arXiv:2002.01491 | - | - |
 | pymatching-readme-v2-3 | PyMatching developers | - | PyMatching README, version 2.3.1 | GitHub | Docs | University | - | - | https://github.com/oscarhiggott/PyMatching/blob/v2.3.1/README.md | Read 24 December 2026 |
+| putterman-2024-phase | Putterman et al. | 2024 | Preserving phase coherence and linearity in cat qubits with exponential bit-flip suppression | arXiv | Preprint | Research | - | arXiv:2409.17556 | https://arxiv.org/abs/2409.17556v2 | read 24 December 2026 |
 | qir-spec | QIR Alliance | - | Quantum Intermediate Representation specification | Official docs | Docs | Research | - | - | https://github.com/qir-alliance/qir-spec | Read at commit b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c |
 | qiskit-aer-simulator | Qiskit Aer developers | - | AerSimulator (Qiskit Aer 0.18.4 API documentation) | Official docs | Docs | University | - | - | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html | Read 24 December 2026 |
 | qiskit-mitigation-source | Qiskit | 2026 | qiskit-mitigation 0.1.1, pec.py | GitHub | Docs | Graduate | - | - | https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py | Public source code; read 24 December 2026 |
@@ -372,11 +382,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | us-2018-nqi-act | United States Congress | 2018 | National Quantum Initiative Act, Public Law 115-368 | US Government Publishing Office | Standard | University | - | - | https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf | - |
 | us-2026-hr8462-markup | House Committee on Science, Space, and Technology | 2026 | Full Committee Markup of the National Quantum Initiative Reauthorization Act | House Science Committee | Report | University | - | - | https://republicans-science.house.gov/2026/4/full-committee-markup-of-the-national-quantum-intiative-reauthorization-act | A bill, not a law |
 | us-2026-s3597 | United States Senate | 2026 | National Quantum Initiative Reauthorization Act of 2026, S. 3597, as reported | US Government Publishing Office | Standard | University | - | - | https://www.govinfo.gov/content/pkg/BILLS-119s3597rs/pdf/BILLS-119s3597rs.pdf | A bill, not a law |
+| vandamme-2024-transmon | Van Damme et al. | 2024 | High-coherence superconducting qubits made using industry-standard, advanced semiconductor manufacturing | arXiv | Preprint | Research | - | arXiv:2403.01312 | https://arxiv.org/abs/2403.01312v2 | journal text not read; read 24 December 2026 |
 | vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
 | wallraff-2004-cqed | Wallraff et al. | 2004 | Strong coupling of a single photon to a superconducting qubit using circuit quantum electrodynamics | Nature | Paper | Research | 10.1038/nature02851 | arXiv:cond-mat/0407325 | - | arXiv title: "Circuit Quantum Electrodynamics: Coherent Coupling of a Single Photon to a Cooper Pair Box" |
 | wang-2019-qubit-memory | Wang et al. | 2019 | Efficient quantum memory for single-photon polarization qubits | Nature Photonics | Paper | Research | 10.1038/s41566-019-0368-8 | arXiv:2004.03123 | https://arxiv.org/abs/2004.03123v1 | arXiv v1 read |
 | wang-2024-heston | Wang and Kan | 2024 | Option pricing under stochastic volatility on a quantum computer | arXiv | Preprint | Graduate | - | arXiv:2312.15871 | https://arxiv.org/abs/2312.15871v3 | - |
 | wang-2025-fluxonium | Wang et al. | 2025 | High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process | Physical Review Applied | Paper | Research | 10.1103/PhysRevApplied.23.044064 | arXiv:2405.05481 | - | - |
+| wef-2022-governance | World Economic Forum | 2022 | Quantum Computing Governance Principles | World Economic Forum | Report | Intro | - | - | https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf | January 2022; read 24 December 2026 |
 | wei-2024-multimode-memory | Wei et al. | 2024 | Quantum storage of 1650 modes of single photons at telecom wavelength | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00812-1 | arXiv:2209.00802 | https://arxiv.org/abs/2209.00802v2 | arXiv v2 read |
 | wang-2025-cavity | Wang et al. | 2025 | High-precision measurement of microwave electric field by cavity-enhanced critical behavior in a many-body Rydberg atomic system | Science China Physics, Mechanics & Astronomy | Paper | Research | 10.1007/s11433-024-2622-x | arXiv:2502.19761 | - | - |
 | wan-2026-aluminum | Wan et al. | 2026 | Near-single-domain superconducting aluminum films on GaAs(111)A with exceptional crystalline quality for scalable quantum circuits | arXiv | Preprint | Research | - | arXiv:2602.17249 | https://arxiv.org/abs/2602.17249v1 | v1 |
@@ -592,6 +604,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chitambar-2019-resource | Chitambar and Gour | 2019 | Quantum resource theories | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.91.025001 | arXiv:1806.06107 | - | - |
 | cirac-1999-distributed | Cirac et al. | 1999 | Distributed quantum computation over noisy channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.59.4249 | arXiv:quant-ph/9803017 | - | - |
 | cirq-docs | Google Quantum AI | - | Cirq documentation | Official docs | Docs | Intro | - | - | https://quantumai.google/cirq | - |
+| cirq-source-1-8-0 | Cirq developers | - | Cirq 1.8.0 source code | GitHub | Docs | University | - | - | https://github.com/quantumlib/Cirq/tree/v1.8.0 | Public source code; read 24 December 2026 |
 | clerk-2010-noise | Clerk et al. | 2010 | Introduction to quantum noise, measurement, and amplification | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.1155 | arXiv:0810.4729 | - | - |
 | cleve-1999-order | Cleve | 1999 | The query complexity of order-finding | arXiv | Paper | Research | - | arXiv:quant-ph/9911124 | https://arxiv.org/abs/quant-ph/9911124 | - |
 | cleve-1999-sharing | Cleve, Gottesman and Lo | 1999 | How to Share a Quantum Secret | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.648 | arXiv:quant-ph/9901025 | - | - |
@@ -709,6 +722,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | green-2013-quipper | Green et al. | 2013 | Quipper | Proceedings of the 34th ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/2491956.2462177 | arXiv:1304.3390 | - | - |
 | greenbaum-2015-gst | Greenbaum | 2015 | Introduction to Quantum Gate Set Tomography | arXiv | Review | Graduate | - | arXiv:1509.02921 | - | - |
 | grosshans-2002-cvqkd | Grosshans and Grangier | 2002 | Continuous Variable Quantum Cryptography Using Coherent States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.057902 | arXiv:quant-ph/0109084 | - | - |
+| grosshans-2003-gaussian | Grosshans et al. | 2003 | Quantum key distribution using gaussian-modulated coherent states | Nature | Paper | Research | 10.1038/nature01289 | arXiv:quant-ph/0312016 | https://arxiv.org/abs/quant-ph/0312016v1 | Reverse reconciliation, individual Gaussian attacks |
 | grover-2002-superpositions | Grover and Rudolph | 2002 | Creating superpositions that correspond to efficiently integrable probability distributions | arXiv | Paper | Research | - | arXiv:quant-ph/0208112 | https://arxiv.org/abs/quant-ph/0208112 | - |
 | guillaud-2019-cat | Guillaud and Mirrahimi | 2019 | Repetition Cat Qubits for Fault-Tolerant Quantum Computation | arXiv | Paper | Research | - | arXiv:1904.09474 | - | - |
 | guo-2019-distributed | Guo et al. | 2019 | Distributed quantum sensing in a continuous-variable entangled network | Nature Physics | Paper | Research | 10.1038/s41567-019-0743-x | arXiv:1905.09408 | - | - |
@@ -926,6 +940,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mitarai-2021-cutting | Mitarai and Fujii | 2021 | Constructing a virtual two-qubit gate by sampling single-qubit operations | New Journal of Physics | Paper | Research | 10.1088/1367-2630/abd7bc | arXiv:1909.07534 | - | - |
 | modi-2012-discord | Modi et al. | 2012 | The classical-quantum boundary for correlations: Discord and related measures | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.84.1655 | arXiv:1112.6238 | - | - |
 | monroe-2014-modular | Monroe et al. | 2014 | Large-scale modular quantum-computer architecture with atomic memory and photonic interconnects | Physical Review A | Paper | Research | 10.1103/PhysRevA.89.022317 | arXiv:1208.0391 | - | - |
+| gold-2021-separate-dies | Gold et al. | 2021 | Entanglement across separate silicon dies in a modular superconducting qubit device | npj Quantum Information | Paper | Research | 10.1038/s41534-021-00484-1 | arXiv:2102.13293 | https://arxiv.org/abs/2102.13293v2 | - |
+| magnard-2020-cryo-link | Magnard et al. | 2020 | Microwave quantum link between superconducting circuits housed in spatially separated cryogenic systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.125.260502 | arXiv:2008.01642 | https://arxiv.org/abs/2008.01642v1 | - |
+| niu-2023-interconnects | Niu et al. | 2023 | Low-loss interconnects for modular superconducting quantum processors | Nature Electronics | Paper | Research | 10.1038/s41928-023-00925-z | arXiv:2302.02751 | https://arxiv.org/abs/2302.02751v1 | - |
+| krutyanskiy-2023-230m | Krutyanskiy et al. | 2023 | Entanglement of trapped-ion qubits separated by 230 meters | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.050803 | arXiv:2208.14907 | https://arxiv.org/abs/2208.14907v1 | - |
+| oreilly-2024-cooled | O’Reilly et al. | 2024 | Fast photon-mediated entanglement of continuously cooled trapped ions for quantum networking | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.133.090802 | arXiv:2404.16167 | https://arxiv.org/abs/2404.16167v3 | - |
+| saha-2025-time-bin | Saha et al. | 2025 | High-fidelity remote entanglement of trapped atoms mediated by time-bin photons | Nature Communications | Paper | Research | 10.1038/s41467-025-57557-4 | arXiv:2406.01761 | https://arxiv.org/abs/2406.01761v1 | - |
+| ramette-2024-noisy-links | Ramette et al. | 2024 | Fault-tolerant connection of error-corrected qubits with noisy links | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00855-4 | arXiv:2302.01296 | https://arxiv.org/abs/2302.01296v1 | - |
 | montanaro-2015-montecarlo | Montanaro | 2015 | Quantum speedup of Monte Carlo methods | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2015.0301 | arXiv:1504.06987 | https://arxiv.org/abs/1504.06987 | - |
 | montanaro-2020-branch-bound | Montanaro | 2020 | Quantum speedup of branch-and-bound algorithms | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.2.013056 | arXiv:1906.10375 | https://arxiv.org/abs/1906.10375 | - |
 | moody-2026-ir8547 | Moody et al. | 2026 | Transition to Post-Quantum Cryptography Standards | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.IR.8547 | - | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | - |
@@ -953,6 +974,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | legg-2026-gap | Legg | 2026 | On the robustness of topological gap detection via transport | Nature | Paper | Research | 10.1038/s41586-026-10567-8 | - | - | Record read; text not read |
 | mq-2026-gap-reply | Microsoft Azure Quantum | 2026 | Reply to: On the robustness of topological gap detection via transport | Nature | Paper | Research | 10.1038/s41586-026-10568-7 | - | - | Record read; text not read |
 | mq-2023-tgp | Aghaee et al. | 2023 | InAs-Al hybrid devices passing the topological gap protocol | Physical Review B | Paper | Research | 10.1103/PhysRevB.107.245423 | - | - | Record read, correction dated 29 March 2024; text not read |
+| zhang-2020-cvqkd | Zhang et al. | 2020 | Long-Distance Continuous-Variable Quantum Key Distribution over 202.81 km of Fiber | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.125.010502 | arXiv:2001.02555 | https://arxiv.org/abs/2001.02555v2 | Laboratory experiment; finite-size rate 6.214 bit/s |
 | zhang-2021-retraction | Zhang et al. | 2021 | Retraction Note: Quantized Majorana conductance | Nature | Paper | Research | 10.1038/s41586-021-03373-x | - | - | Record read; text not read |
 | mq-2025-announcement | Nayak | 2025 | Microsoft unveils Majorana 1, the world's first quantum processor powered by topological qubits | Microsoft Azure Quantum Blog | Vendor blog | Intro | - | - | https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/ | Vendor claim; 19 February 2025; read 24 December 2026 |
 | ms-2025-majorana1 | Microsoft | 2025 | Microsoft's Majorana 1 chip carves new path for quantum computing | Microsoft Source | Vendor release | Intro | - | - | https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/ | Vendor claim; 19 February 2025; read 24 December 2026 |
@@ -1031,6 +1053,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qdk-docs | Microsoft | - | Azure Quantum and Quantum Development Kit documentation | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/azure/quantum/ | - |
 | qiskit-docs | IBM Quantum | - | Qiskit documentation | Official docs | Docs | Intro | - | - | https://quantum.cloud.ibm.com/docs | - |
 | cuquantum-docs | NVIDIA | - | cuQuantum documentation | Official docs | Docs | University | - | - | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html | read 2026-12-24, version 26.12.0 |
+| qiskit-source-2-6-3 | Qiskit developers | - | Qiskit 2.6.3 source code | GitHub | Docs | University | - | - | https://github.com/Qiskit/qiskit/tree/2.6.3 | Public source code; read 24 December 2026 |
 | qsim-docs | Google Quantum AI | - | qsim documentation | Official docs | Docs | University | - | - | https://quantumai.google/qsim | - |
 | qualtran-docs | Google Quantum AI | - | Qualtran documentation | Official docs | Docs | University | - | - | https://quantumai.google/qualtran | - |
 | quek-2024-limits | Quek et al. | 2024 | Exponentially tighter bounds on limitations of quantum error mitigation | Nature Physics | Paper | Research | 10.1038/s41567-024-02536-7 | arXiv:2210.11505 | - | - |
@@ -1064,6 +1087,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ma-2007-entangled | Ma, Fung and Lo | 2007 | Quantum key distribution with entangled photon sources | Physical Review A | Paper | Research | 10.1103/physreva.76.012307 | arXiv:quant-ph/0703122 | https://arxiv.org/abs/quant-ph/0703122v1 | arXiv v1 read |
 | machnes-2011-control | Machnes et al. | 2011 | Comparing, optimizing, and benchmarking quantum-control algorithms in a unifying programming framework | Physical Review A | Paper | Research | 10.1103/PhysRevA.84.022305 | arXiv:1011.4874 | - | v2 pp. 1-2, 8 |
 | scarani-2009-qkd | Scarani et al. | 2009 | The security of practical quantum key distribution | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.1301 | arXiv:0802.4155 | - | - |
+| salvail-2010-trusted | Salvail et al. | 2010 | Security of trusted repeater quantum key distribution networks | Journal of Computer Security | Paper | Research | 10.3233/JCS-2010-0373 | arXiv:0904.4072 | https://arxiv.org/abs/0904.4072v1 | - |
+| peev-2009-secoqc | Peev et al. | 2009 | The SECOQC quantum key distribution network in Vienna | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/7/075001 | - | https://iogs.hal.science/hal-00559693v1/document | Repository copy of the open access article |
+| sasaki-2011-tokyo | Sasaki et al. | 2011 | Field test of quantum key distribution in the Tokyo QKD Network | Optics Express | Paper | Research | 10.1364/OE.19.010387 | arXiv:1103.3566 | https://arxiv.org/abs/1103.3566v1 | - |
+| stucki-2011-swissquantum | Stucki et al. | 2011 | Long-term performance of the SwissQuantum quantum key distribution network in a field environment | New Journal of Physics | Paper | Research | 10.1088/1367-2630/13/12/123001 | arXiv:1203.4940 | https://arxiv.org/abs/1203.4940v1 | - |
+| cas-2021-network | Chinese Academy of Sciences | 2021 | World's First Integrated Quantum Communication Network | Chinese Academy of Sciences news | Report | University | - | - | https://english.cas.cn/newsroom/research_news/phys/202101/t20210107_261465.shtml | Institute release of 7 January 2021; the journal paper was not opened |
 | schlosshauer-2019-decoherence | Schlosshauer | 2019 | Quantum decoherence | Physics Reports | Review | University | 10.1016/j.physrep.2019.10.001 | arXiv:1911.06282 | - | - |
 | schmidt-2025-resqt | Schmidt et al. | 2025 | Current and Future Directions for Responsible Quantum Technologies: A ResQT Community Perspective | arXiv | Paper | Research | - | arXiv:2509.19815 | - | - |
 | schuld-2019-feature | Schuld and Killoran | 2019 | Quantum Machine Learning in Feature Hilbert Spaces | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.122.040504 | arXiv:1803.07128 | https://arxiv.org/abs/1803.07128 | - |
@@ -1092,6 +1120,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | tamaki-2003-b92 | Tamaki, Koashi and Imoto | 2003 | Unconditionally secure key distribution based on two nonorthogonal states | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.90.167904 | arXiv:quant-ph/0212162 | https://arxiv.org/abs/quant-ph/0212162v2 | - |
 | tamaki-2004-b92-loss | Tamaki and Lütkenhaus | 2004 | Unconditional security of the Bennett 1992 quantum key-distribution over lossy and noisy channel | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032316 | arXiv:quant-ph/0308048 | https://arxiv.org/abs/quant-ph/0308048v2 | - |
 | lydersen-2010-blinding | Lydersen et al. | 2010 | Hacking commercial quantum cryptography systems by tailored bright illumination | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.214 | arXiv:1008.4593 | https://arxiv.org/abs/1008.4593v2 | - |
+| brassard-2000-limitations | Brassard et al. | 2000 | Limitations on practical quantum cryptography | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.1330 | arXiv:quant-ph/9911054 | https://arxiv.org/abs/quant-ph/9911054v1 | arXiv title: "Security Aspects of Practical Quantum Cryptography" |
+| gisin-2006-trojan | Gisin et al. | 2006 | Trojan-horse attacks on quantum-key-distribution systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.022320 | arXiv:quant-ph/0507063 | https://arxiv.org/abs/quant-ph/0507063v2 | - |
+| gerhardt-2011-eavesdropper | Gerhardt et al. | 2011 | Full-field implementation of a perfect eavesdropper on a quantum cryptography system | Nature Communications | Paper | Research | 10.1038/ncomms1348 | arXiv:1011.0105 | https://arxiv.org/abs/1011.0105v2 | - |
+| zhao-2008-time-shift | Zhao et al. | 2008 | Quantum hacking: experimental demonstration of time-shift attack against practical quantum-key-distribution systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.042333 | arXiv:0704.3253 | https://arxiv.org/abs/0704.3253v3 | - |
+| jain-2015-trojan | Jain et al. | 2015 | Risk analysis of Trojan-horse attacks on practical quantum key distribution systems | IEEE Journal of Selected Topics in Quantum Electronics | Paper | Research | 10.1109/JSTQE.2014.2365585 | arXiv:1408.0492 | https://arxiv.org/abs/1408.0492v2 | - |
+| bsi-2023-implementation | Marquardt et al. | 2023 | Implementation attacks against QKD systems | German Federal Office for Information Security (BSI) | Report | Graduate | - | - | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/QKD-Systems/QKD-Systems.pdf?__blob=publicationFile&v=3 | Study dated 21 December 2023; read 24 December 2026 |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
 | sivarajah-2020-tket | Sivarajah et al. | 2020 | t\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
 | ding-2025-source | Ding et al. | 2025 | High-efficiency single-photon source above the loss-tolerant threshold for efficient linear optical quantum computing | Nature Photonics | Paper | Research | 10.1038/s41566-025-01639-8 | arXiv:2311.08347 | https://arxiv.org/abs/2311.08347v2 | arXiv v2 read 2026-12-24 |
@@ -1182,6 +1216,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | yao-1993-circuit | Yao | 1993 | Quantum circuit complexity | Proceedings of 1993 IEEE 34th Annual Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1993.366852 | - | - | No lawful free copy reached; not read from a lawful copy. Result read from molina-2019-qtm, pp. 1–2 |
 | molina-2019-qtm | Molina and Watrous | 2019 | Revisiting the simulation of quantum Turing machines by quantum circuits | Proceedings of the Royal Society A | Paper | Research | 10.1098/rspa.2018.0767 | arXiv:1808.01701 | https://arxiv.org/pdf/1808.01701v1#page=1 | arXiv v1 (2018) read; journal version not read |
 | yin-2017-satellite | Yin et al. | 2017 | Satellite-based entanglement distribution over 1200 kilometers | Science | Paper | Research | 10.1126/science.aan3211 | arXiv:1707.01339 | - | - |
+| liao-2017-satellite-qkd | Liao et al. | 2017 | Satellite-to-ground quantum key distribution | Nature | Paper | Research | 10.1038/nature23655 | arXiv:1707.00542 | https://arxiv.org/abs/1707.00542v1 | - |
+| liao-2018-relay | Liao et al. | 2018 | Satellite-Relayed Intercontinental Quantum Network | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.030501 | arXiv:1801.04418 | https://arxiv.org/abs/1801.04418v1 | - |
+| li-2025-microsatellite | Li et al. | 2025 | Microsatellite-based real-time quantum key distribution | Nature | Paper | Research | 10.1038/s41586-025-08739-z | arXiv:2408.10994 | https://arxiv.org/abs/2408.10994v1 | Preprint of August 2024 read; the journal version was not opened |
+| villar-2020-cubesat | Villar et al. | 2020 | Entanglement demonstration on board a nano-satellite | Optica | Paper | Research | 10.1364/OPTICA.387306 | arXiv:2006.14430 | https://arxiv.org/abs/2006.14430v1 | - |
+| takenaka-2017-socrates | Takenaka et al. | 2017 | Satellite-to-ground quantum-limited communication using a 50-kg-class microsatellite | Nature Photonics | Paper | Research | 10.1038/nphoton.2017.107 | arXiv:1707.08154 | https://arxiv.org/abs/1707.08154v1 | - |
+| ustc-2025-jinan | University of Science and Technology of China | 2025 | USTC Develops Quantum Microsatellite and Achieves Real-Time Quantum Key Distribution Between Microsatellite and Mobile Ground Stations | USTC news | Report | University | - | - | https://en.ustc.edu.cn/info/1007/5032.htm | University release of 20 March 2025; the journal paper was not opened |
+| esa-2022-eagle1 | European Space Agency | 2022 | Eagle-1 | ESA web page | Report | University | - | - | https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Eagle-1 | Read 24 December 2026 |
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
 | zhang-2023-scaling | Zhang et al. | 2023 | Quantum scaling atomic superheterodyne receiver | EPJ Quantum Technology | Paper | Research | 10.1140/epjqt/s40507-023-00198-7 | arXiv:2307.15492 | - | - |
@@ -1273,6 +1314,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | marton-2026-ibb | Márton et al. | 2026 | Exact classical bounds of bipartite correlation Bell inequalities using improved branch-and-bound | arXiv | Preprint | Research | - | arXiv:2611.22893 | https://arxiv.org/abs/2611.22893v1 | Preprint, Table 4: exact classical bound, numerical vector value; #491 rational witness |
 | zhang-2024-werner-steering | Zhang and Chitambar | 2024 | Exact Steering Bound for Two-Qubit Werner States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250201 | arXiv:2309.09960 | https://arxiv.org/abs/2309.09960 | Exact single-round POVM steering threshold |
 | renner-2024-qubit-compatibility | Renner | 2024 | Compatibility of Generalized Noisy Qubit Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250202 | arXiv:2309.12290 | https://arxiv.org/abs/2309.12290 | Local models for Werner states with arbitrary POVMs |
+| renner-wolf-2023-rebuttal | Renner and Wolf | 2023 | The debate over QKD: A rebuttal to the NSA's objections | arXiv | Preprint | Graduate | - | arXiv:2307.15116 | https://arxiv.org/abs/2307.15116v1 | v1, 27 July 2023; quotes the NSA page as read 26 July 2023 |
 | hausel-2000-cube | Hausel, Makai and Szűcs | 2000 | Inscribing cubes and covering by rhombic dodecahedra via equivariant topology | Mathematika | Paper | Research | 10.1112/S0025579300015965 | arXiv:math/9906066 | https://arxiv.org/abs/math/9906066v2 | Theorem 1 and Proposition 4, §2; cube lemma for #492 proof supplement |
 | quintino-2015-general | Quintino et al. | 2015 | Inequivalence of entanglement, steering, and Bell nonlocality for general measurements | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.032107 | arXiv:1501.03332 | - | - |
 | barrett-2002-povm | Barrett | 2002 | Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality | Physical Review A | Paper | Research | 10.1103/PhysRevA.65.042302 | arXiv:quant-ph/0107045 | - | - |
@@ -1605,6 +1647,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clements-2016-interferometers | Clements et al. | 2016 | Optimal design for universal multiport interferometers | Optica | Paper | Research | 10.1364/OPTICA.3.001460 | arXiv:1603.08788 | https://arxiv.org/abs/1603.08788v2 || arXiv title: "An Optimal Design for Universal Multiport Interferometers" |
 | branczyk-2017-hom | Brańczyk | 2017 | Hong-Ou-Mandel Interference | arXiv | Lecture notes | Research | - | arXiv:1711.00080 | https://arxiv.org/abs/1711.00080v1 | Section 3, PDF p. 3 |
 | garcia-escartin-2013-swaphom | Garcia-Escartin and Chamorro-Posada | 2013 | The SWAP test and the Hong-Ou-Mandel effect are equivalent | arXiv | Preprint | Research | - | arXiv:1303.6814 | https://arxiv.org/abs/1303.6814v1 | - |
+| garcia-patron-2006-gaussian | García-Patrón and Cerf | 2006 | Unconditional Optimality of Gaussian Attacks against Continuous-Variable Quantum Key Distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.97.190503 | arXiv:quant-ph/0608032 | https://arxiv.org/abs/quant-ph/0608032v1 | v1 pp. 1-2; arXiv title: "Unconditional optimality of Gaussian attacks against continuous-variable QKD" |
 | mosley-2007-heralded | Mosley et al. | 2007 | Heralded generation of ultrafast single photons in pure quantum states | arXiv | Preprint | Research | - | arXiv:0711.1054 | https://arxiv.org/abs/0711.1054v1 | Purity and indistinguishability |
 | hong-1987-hom | Hong, Ou and Mandel | 1987 | Measurement of subpicosecond time intervals between two photons by interference | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.59.2044 | - | https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.2044 | Abstract read; body not read |
 | eisert-2005-optimizing | Eisert | 2005 | Optimizing Linear Optics Quantum Gates | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.040502 | arXiv:quant-ph/0409156 | https://arxiv.org/abs/quant-ph/0409156v4 | - |
@@ -2509,8 +2552,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qkd | lydersen-2010-blinding | Detectors steered with bright light, 2010 | https://arxiv.org/pdf/1008.4593v2#page=1 |
 | qkd | anssi-2024-qkd-position | Four European agencies on what limits it, January 2024 | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1 |
 | qkd-hacking | etsi-2018-wp27 | Specific examples (side channels and attacks) | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=14 |
-| qkd-hacking | xu-2020-realistic | Section IV, Quantum hacking | https://arxiv.org/abs/1903.09051v3 |
-| qkd-hacking | pirandola-2020-advances | Section X, Quantum hacking | https://arxiv.org/abs/1906.01645v1 |
+| qkd-hacking | xu-2020-realistic | Section IV, Quantum hacking (PDF p. 25) | https://arxiv.org/pdf/1903.09051v3#page=25 |
+| qkd-hacking | lydersen-2010-blinding | Detectors of two commercial systems, controlled by light (PDF p. 1) | https://arxiv.org/pdf/1008.4593v2#page=1 |
 | decoy-states | xu-2020-realistic | Section V.A, Decoy-state method | https://arxiv.org/abs/1903.09051v3 |
 | decoy-states | pirandola-2020-advances | Section III.C.2, Decoy states | https://arxiv.org/abs/1906.01645v1 |
 | decoy-states | lo-2005-decoy | Full paper: decoy state QKD | https://arxiv.org/abs/quant-ph/0411004v4 |
@@ -2523,16 +2566,18 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | di-qkd | primaatmaja-2023-diqkd | Full paper: security of DI-QKD, a review | https://quantum-journal.org/papers/q-2023-03-02-932/pdf/ |
 | di-qkd | pirandola-2020-advances | Section IV, Device-independent QKD | https://arxiv.org/abs/1906.01645v1 |
 | di-qkd | nadlinger-2022-diqkd | Full paper: experimental DI-QKD (2022) | https://arxiv.org/abs/2109.14600v2 |
-| cv-qkd | pirandola-2020-advances | Section VII, Continuous-variable QKD | https://arxiv.org/abs/1906.01645v1 |
-| cv-qkd | scarani-2009-qkd | Section V, Continuous-variable protocols | https://arxiv.org/abs/0802.4155v3 |
+| cv-qkd | pirandola-2020-advances | Section VII, Continuous-variable QKD | https://arxiv.org/pdf/1906.01645v1#page=37 |
+| cv-qkd | scarani-2009-qkd | Section V, Continuous-variable protocols | https://arxiv.org/pdf/0802.4155v3#page=32 |
 | cv-qkd | grosshans-2002-cvqkd | Full paper: CV-QKD with coherent states | https://arxiv.org/abs/quant-ph/0109084v2 |
 | qkd-security-proofs | portmann-2022-security | How security proofs for key distribution are built | https://arxiv.org/pdf/2102.00021v2#page=23 |
 | qkd-security-proofs | shor-2000-simple | The short proof for BB84, and what it assumes | https://arxiv.org/pdf/quant-ph/0003004v2#page=4 |
 | qkd-security-proofs | tomamichel-2012-finitekey | The key length formula for a block of limited size | https://arxiv.org/pdf/1103.4130v2#page=5 |
 | qkd-standards | etsi-2019-qkd014 | Section 1, Scope (key delivery API) | https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=6 |
 | qkd-standards | etsi-2018-wp27 | Role of ETSI and National Agencies | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=20 |
-| qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/abs/1906.01645v1 |
-| qkd-vs-pqc | scarani-2009-qkd | Section VIII.B, QKD versus other solutions | https://arxiv.org/abs/0802.4155v3 |
+| qkd-standards | itu-2020-y3800 | The network overview, with its 2020 correction | https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3800-202004-I!Cor1!PDF-E&type=items#page=7 |
+| qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/pdf/1906.01645v1#page=3 |
+| qkd-vs-pqc | scarani-2009-qkd | Section VIII.B, QKD versus other solutions | https://arxiv.org/pdf/0802.4155v3#page=43 |
+| qkd-vs-pqc | renner-wolf-2023-rebuttal | Two researchers answer the NSA point by point | https://arxiv.org/pdf/2307.15116v1#page=1 |
 | conference-key | murta-2020-conference | Section III, the key rate formula | https://arxiv.org/pdf/2003.10186v2#page=5 |
 | conference-key | grasselli-2018-finitekey | Section 3, two noise models compared | https://arxiv.org/pdf/1807.04472v4#page=8 |
 | conference-key | pickston-2023-network | A test on a small photon network | https://arxiv.org/pdf/2207.01643v2#page=1 |
@@ -2635,11 +2680,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | entanglement-distribution | lu-2022-micius | Section II.B.2, Entanglement distribution | https://arxiv.org/abs/2208.10236v1 |
 | entanglement-distribution | neumann-2022-248km | Full paper: entanglement over 248 km of installed fiber | https://arxiv.org/abs/2203.12417v1 |
 | entanglement-distribution | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339v1 |
-| satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius | https://arxiv.org/abs/2208.10236v1 |
-| satellites | pirandola-2020-advances | Section VI, Satellite quantum communications | https://arxiv.org/abs/1906.01645v1 |
-| satellites | yin-2017-satellite | Full paper: satellite entanglement distribution over 1200 km | https://arxiv.org/abs/1707.01339 |
-| trusted-nodes | azuma-2023-repeaters | Section V.H.1, Trusted large-scale repeater networks | https://arxiv.org/abs/2212.10820v2 |
-| trusted-nodes | scarani-2009-qkd | Section VIII.A.5, QKD in networks | https://arxiv.org/abs/0802.4155v3 |
+| satellites | lu-2022-micius | Section IX, Satellite-based quantum experiments with Micius (PDF p. 26) | https://arxiv.org/pdf/2208.10236v1#page=26 |
+| satellites | liao-2018-relay | A satellite as a trusted relay between China and Austria (PDF p. 2) | https://arxiv.org/pdf/1801.04418v1#page=2 |
+| satellites | li-2025-microsatellite | Keys from a small satellite (PDF p. 4) | https://arxiv.org/pdf/2408.10994v1#page=4 |
+| trusted-nodes | azuma-2023-repeaters | Section V.H.1, Trusted large-scale repeater networks (PDF p. 45) | https://arxiv.org/pdf/2212.10820v2#page=45 |
+| trusted-nodes | salvail-2010-trusted | What a chain of relay stations does and whom it trusts (PDF p. 2) | https://arxiv.org/pdf/0904.4072v1#page=2 |
+| trusted-nodes | peev-2009-secoqc | The Vienna network of 2008 (PDF p. 4) | https://iogs.hal.science/hal-00559693v1/document#page=4 |
 | quantum-memories | lvovsky-2009-memory | What a quantum memory is and how it is judged | https://arxiv.org/pdf/1002.4659v3#page=1 |
 | quantum-memories | heshami-2016-memories | Full paper: quantum memories, applications and advances | https://arxiv.org/abs/1511.04018v2 |
 | quantum-memories | wang-2019-qubit-memory | Storing and releasing single-photon qubits | https://arxiv.org/pdf/2004.03123v1#page=1 |
@@ -2834,9 +2880,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | scaling | bravyi-2022-future | Section III.D, Modularity (preprint v2) | https://arxiv.org/pdf/2209.06841v2#page=10 |
 | scaling | hertzberg-2021-lasiq | Frequency spread and chip yield (preprint v4) | https://arxiv.org/pdf/2009.00781v4#page=6 |
 | scaling | klimov-2024-snake | Section X, Runtime scalability (preprint v3) | https://arxiv.org/pdf/2308.02321v3#page=7 |
-| modularity | monroe-2014-modular | Full paper: modular ion architecture | https://arxiv.org/abs/1208.0391 |
-| modularity | main-2025-distributed | Full paper: two-module distributed algorithm | https://arxiv.org/abs/2407.00835 |
-| modularity | bravyi-2022-future | Section III.B, Supporting hardware (types of modularity) | https://arxiv.org/abs/2209.06841 |
+| modularity | monroe-2014-modular | A modular ion machine joined by photons (PDF p. 1) | https://arxiv.org/pdf/1208.0391v2#page=1 |
+| modularity | ramette-2024-noisy-links | How noisy a seam between code patches may be (PDF p. 1) | https://arxiv.org/pdf/2302.01296v1#page=1 |
+| modularity | bravyi-2022-future | Types of modularity, a plan (PDF p. 10) | https://arxiv.org/pdf/2209.06841v2#page=10 |
 | nisq | preskill-nisq | Section 4, The NISQ era unfolds | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4 |
 | nisq | hagar-2024-quantcomp | Section 4, Realisations | https://plato.stanford.edu/entries/qt-quantcomp/#Real |
 | nisq | google-2024-threshold | Full paper: below-threshold memory, not a universal protected computer | https://arxiv.org/abs/2408.13687 |
@@ -3114,8 +3160,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | geopolitics | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact on crypto) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
 | geopolitics | bis-2024-quantum-rule | The US lines for quantum computers, ECCN 4A906 | https://www.govinfo.gov/content/pkg/FR-2024-09-06/pdf/2024-19633.pdf#page=29 |
 | geopolitics | bis-2026-quantum-rule | What the December 2026 rule adds | https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=1 |
+| responsible-quantum | wef-2022-governance | Full text: the 2022 principles | https://www3.weforum.org/docs/WEF_Quantum_Computing_2022.pdf |
+| responsible-quantum | oecd-2026-quantum | Full text: the OECD Recommendation | https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0508 |
 | responsible-quantum | kop-2023-responsible | Full paper: responsible quantum technology | https://arxiv.org/abs/2303.16671 |
-| responsible-quantum | schmidt-2025-resqt | Full paper: ResQT community perspective | https://arxiv.org/abs/2509.19815 |
 | careers | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | careers | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
 | careers | greinert-2024-industry | Full paper: European industry interviews, 2023 | https://arxiv.org/abs/2407.21598v1 |
@@ -3173,6 +3220,7 @@ No stop is left empty. Weak spots:
 - `quantum-standards`: `-`. BIPM is blocked; von Klitzing 1980 and Josephson 1962 are not free.
 - One pick only: `conference-key`, `quantum-imaging`.
 - Scope facts the picks do not back: Jinan-1 12,900 km key (2025) in `satellites`; the 2019 and 2023 dates in `ligo`; flight trials 2024 to 2025 in `inertial-navigation`; NCSC and EU dates in `pqc-migration`; agency positions in `qkd-vs-pqc` (the picks give the QKD side); ITU-T Y.3800 and ISO/IEC 23837 in `qkd-standards`; HAWK withdrawal (July 2026) in `other-pqc`; draft FIPS 206 in `fn-dsa` (no draft found on csrc.nist.gov); the 2026 Pinnacle preprint in `q-day`; the Cloudflare traffic share in `hybrid-crypto`; NIST's CURBy beacon in `di-randomness`.
+- Closed on 24 December 2026, after the line above was written: agency positions in `qkd-vs-pqc` now have picks for both sides.
 
 ### Hardware, error correction, software, industry
 
@@ -3253,7 +3301,6 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | certification, randomized-benchmarking | kliesch-2021-certification, helsen-2022-rb (PRX Quantum, open access) | https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.010201 | journals.aps.org: 403 |
 | ligo | ganapathy-2023-squeezing (PRX, open access) | https://journals.aps.org/prx/abstract/10.1103/PhysRevX.13.041021 | journals.aps.org: 403 |
 | magic | veitch-2014-magic (New J. Phys., open access) | https://iopscience.iop.org/article/10.1088/1367-2630/16/1/013009 | iopscience.iop.org: 403 |
-| trusted-nodes | peev-2009-secoqc (New J. Phys., open access) | https://iopscience.iop.org/article/10.1088/1367-2630/11/7/075001 | iopscience.iop.org: 403 |
 | qkd-standards | langer-2009-standardization (New J. Phys., open access) | https://iopscience.iop.org/article/10.1088/1367-2630/11/5/055051 | iopscience.iop.org: 403 |
 | blind-qc, repeaterless-bound, noise-in-metrology, entanglement-routing, network-stack, randomness-extraction, gravimeters | fitzsimons-2017-private, pirandola-2017-limits, takeoka-2014-tradeoff, demkowicz-2012-elusive, pant-2019-routing, pompili-2022-stack, ma-2016-qrng, stray-2022-gravity (npj QI, Nat. Commun., Nature) | https://www.nature.com/articles/ncomms15043 (and the same pattern for the others) | www.nature.com: proxy refused |
 | open-systems | manzano-2020-lindblad (AIP Advances, open access) | DOI 10.1063/1.5115323 on pubs.aip.org | pubs.aip.org: proxy refused |
@@ -3263,7 +3310,7 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | shannon-entropy | mackay-2003-itila | http://www.inference.org.uk/mackay/itila/book.html | host does not resolve |
 | hndl, lattice-crypto | Mosca 2015 and Peikert 2015 on IACR ePrint | https://eprint.iacr.org/ (paper numbers not checked) | eprint.iacr.org: proxy refused |
 | qkd-vs-pqc, pqc-migration | NCSC, NSA, BSI and ANSSI position papers; EU PQC roadmap | not checked | ncsc.gov.uk, nsa.gov, bsi.bund.de, cyber.gouv.fr, digital-strategy.ec.europa.eu: proxy refused |
-| qkd-standards | ITU-T Y.3800 | not checked | www.itu.int: proxy refused |
+| qkd-vs-pqc | NSA, statement on QKD (for this lesson, this row replaces the row for two lessons above) | read only as renner-wolf-2023-rebuttal reports it; the NSA page was not read | nsa.gov and media.defense.gov: HTTP 403 (24 December 2026) |
 
 ### Hardware, error correction, software, industry
 
@@ -3285,4 +3332,3 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | national-programs | https://www.gov.uk/government/publications/national-quantum-strategy | gov.uk blocked |
 | national-programs | https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf | govinfo.gov blocked |
 | geopolitics | https://www.federalregister.gov/documents/2024/09/06/2024-19633 | federalregister.gov blocked |
-| responsible-quantum | https://www.weforum.org/ (Quantum Computing Governance Principles, 2022) | weforum.org blocked |

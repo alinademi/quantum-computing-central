@@ -1,0 +1,98 @@
+---
+description: "A cat qubit stores 0 and 1 in two opposite states of an oscillator. One kind of flip gets rarer with more photons, and the other more common."
+answer: "A cat qubit stores 0 and 1 as two states of an oscillator that swing in opposite ways, in the experiments here microwaves on a chip. With more photons, bit flips get rarer, up to a limit in experiments, while phase flips become more common. A further code can then work on the phase flips."
+myth:
+  claim: "A cat qubit is protected from errors."
+  truth: "It is shielded mainly against one kind, the bit flip, and not perfectly. Phase flips get more common as photons are added."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/cat-qubits.ts';
+
+<Depth level="kid">
+
+Picture a child on a swing that a motor keeps going. The child can swing in step with a clock, or exactly the other way round. Those look very different, and a small bump will not turn one into the other.
+
+A cat qubit uses two such ways of swinging as its 0 and 1. The swing is a microwave in a small circuit, and a special part keeps it going. A bigger swing holds more particles of light, called photons. With more of them, a slip from 0 to 1 gets rarer, up to a point.
+
+The catch: a qubit can also be in a mix of 0 and 1. Such mixes are named after Schrödinger's cat. Each photon that leaks out flips one kind of mix into the other, and a bigger swing leaks photons more often. So one kind of mistake gets rarer while the other gets more common.
+
+Where the picture breaks: a child swings one way or the other. A microwave in a cat qubit can be in both ways at once.
+
+</Depth>
+
+<Depth level="student">
+
+**Two states for 0 and 1.** A resonator holds microwaves. In the experiments below it is a small piece of superconducting [circuit](/learn/circuit-qed/). A [coherent state](/learn/fiber-loss/) $|\alpha\rangle$ is the quantum state closest to a steady wave. $|\alpha|^2$ is its average number of photons. This page calls $|\alpha\rangle$ **0** and $|-\alpha\rangle$ **1**. The two overlap a little: $\langle -\alpha|\alpha\rangle = e^{-2|\alpha|^2}$.
+
+**Two cats for plus and minus.** **Plus** is the even cat, $|\alpha\rangle + |-\alpha\rangle$, and **minus** is the odd cat, $|\alpha\rangle - |-\alpha\rangle$, each scaled to length 1. The even cat holds only 0, 2, 4 and so on photons. The odd cat holds only 1, 3, 5 and so on. So the two cats do not overlap at all.
+
+**Two kinds of flip.** A **bit flip** swaps 0 and 1. A **phase flip** swaps plus and minus. Papers differ: [Mirrahimi and others](https://arxiv.org/pdf/1312.2017v1#page=5) used the even and odd cats as 0 and 1, so their "bit flip" is the phase flip here.
+
+**Worked example, $|\alpha|^2 = 2$.** The chance of each photon count, up to 5:
+
+<ScrollTable>
+
+| Photons | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Even cat | 26.6% | 0% | 53.2% | 0% | 17.7% | 0% |
+| Odd cat | 0% | 55.1% | 0% | 36.8% | 0% | 7.4% |
+
+</ScrollTable>
+
+Take one photon from the even cat. Every even count becomes odd, so what is left is the odd cat: a phase flip. The overlap of 0 and 1 here is $e^{-4}$, about 0.018.
+
+**Phase flips add up.** A bigger cat holds more photons, so it loses one sooner. That is why a cat qubit needs help, for example from a [repetition code](/learn/repetition-code/) built against phase flips.
+
+**Limit.** Bit flips do not keep getting rarer for ever. In one 2019 experiment the time between them [stopped growing at 1 ms](https://arxiv.org/pdf/1907.11729v1#page=4).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Holding the states.** Left alone, a resonator loses photons until it is close to empty. A process that trades photons two at a time, with loss operator $L = \sqrt{\kappa_2}\,(a^2 - \alpha^2)$, [works against that](https://arxiv.org/pdf/1907.11729v1#page=2). Since $a^2|\pm\alpha\rangle = \alpha^2|\pm\alpha\rangle$, $L$ gives zero on both coherent states, so they and every superposition of them stay put.
+
+**States.** $|\pm\rangle = N_\pm(|\alpha\rangle \pm |-\alpha\rangle)$ with $N_\pm = 1/\sqrt{2(1 \pm e^{-2|\alpha|^2})}$. The states $(|+\rangle \pm |-\rangle)/\sqrt2$ are exactly orthogonal. Their squared overlap with $|\pm\alpha\rangle$ is $\tfrac12\big(1 + \sqrt{1 - e^{-4|\alpha|^2}}\big)$, which is 0.99992 at $|\alpha|^2 = 2$.
+
+**Photons in each cat.** The average is $|\alpha|^2\tanh|\alpha|^2$ for the even cat and $|\alpha|^2\coth|\alpha|^2$ for the odd cat: 1.93 and 2.07 at $|\alpha|^2 = 2$.
+
+**Phase flips.** Assume single photons are lost at rate $\kappa$ each, nothing is heated, and the stabilizer puts the state back in the cat space at once. A lost photon turns even into odd at rate $\kappa \bar n_{\text{even}}$, and odd into even at rate $\kappa \bar n_{\text{odd}}$. The average of "even counts +1, odd counts −1" then settles to $1/\cosh(2|\alpha|^2)$ with time constant $1/\big(\kappa(\bar n_{\text{even}} + \bar n_{\text{odd}})\big)$. When $|\alpha|^2$ is well above 1, both averages are close to $|\alpha|^2$, flips come at rate $\kappa|\alpha|^2$, and this average falls as $e^{-2\kappa|\alpha|^2 t}$.
+
+**Bit flips.** For any whole numbers $m$ and $n$,
+
+$$\langle -\alpha|\,a^{\dagger m} a^n\,|\alpha\rangle = (-\alpha^*)^m \alpha^n\, e^{-2|\alpha|^2}.$$
+
+So an error made of a few photon operators barely links the two states. This is one step, not a rate. The rate over time depends on the stabilizer and the noise, and is not derived here. It is [expected to fall exponentially](https://arxiv.org/pdf/1907.11729v1#page=2) when errors are local and weak beside the stabilizer.
+
+**"Flip time" has two meanings.** The 2019 and 2024 lab reports below give the time constant of a measured average. The AWS work of 2025 [counts with a factor of 2](https://arxiv.org/pdf/2409.13025v2#page=17): its flip times are [twice the time constant](https://arxiv.org/pdf/2409.17556v2#page=14).
+
+**Three reports.** These are different devices and should not be ranked.
+
+- Lescanne and others, preprint of 26 July 2019. A resonator [at 10 mK](https://arxiv.org/pdf/1907.11729v1#page=3) that on its own keeps a photon for 3.0 µs. Stabilizer only, no code. The bit-flip time [grew about 4.2 times per added photon up to $|\alpha|^2 \approx 3.5$, to about 0.8 ms, and stayed at 1 ms from $|\alpha|^2 = 5$](https://arxiv.org/pdf/1907.11729v1#page=4). The authors put the ceiling down to the extra circuit used to look at the state. The phase-flip rate [rose in a straight line](https://arxiv.org/pdf/1907.11729v1#page=5).
+- Réglade and others, preprint version of 31 May 2024. A resonator [at 10 mK that keeps a photon for 17 µs](https://arxiv.org/pdf/2307.06617v2#page=3). Stabilizer only, no code. Bit-flip and phase-flip times were measured at the same three photon numbers:
+
+<ScrollTable>
+
+| Average photons | Bit-flip time | Phase-flip time |
+|---|---|---|
+| 2.5 | 313 µs | 2.7 µs |
+| 5.6 | 56 ms | 1.1 µs |
+| 11.3 | 15 s | 490 ns |
+
+</ScrollTable>
+
+  Sources: [phase flips](https://arxiv.org/pdf/2307.06617v2#page=5), [bit flips](https://arxiv.org/pdf/2307.06617v2#page=6). The bit-flip time [rose about 4.2 times per photon up to about 7 photons](https://arxiv.org/pdf/2307.06617v2#page=5). At 11.3 photons the ideal formula above gives about 0.75 µs for the phase-flip time; 490 ns was measured. Some authors [hold shares in Alice & Bob](https://arxiv.org/pdf/2307.06617v2#page=6), a company that builds cat qubits.
+- Putterman and others at AWS, preprint version of 23 March 2025. Five cat qubits in a row, checked by four ordinary superconducting qubits.
+  - Stabilizer on, no gates, at $|\alpha|^2 = 2$: bit-flip times [over 1 ms and phase-flip times of 27 to 33 µs](https://arxiv.org/pdf/2409.13025v2#page=4), counted with the factor of 2.
+  - With checks every 2.8 µs, a repetition code corrected the phase flips, using flags from the checking qubits. The code did not correct bit flips.
+  - Errors per 2.8 µs round, as the average of the bit-flip and phase-flip chances: [1.65% for five cats](https://arxiv.org/pdf/2409.13025v2#page=8) at $|\alpha|^2 = 1.5$, and [1.75% for three cats](https://arxiv.org/pdf/2409.13025v2#page=1). The second number is the average of the two three-cat parts of the row, each at its best photon number, $|\alpha|^2 = 1$. The authors [call the two sizes comparable](https://arxiv.org/pdf/2409.13025v2#page=8). From $|\alpha|^2 = 1.5$ up, five cats [did better than three at the same photon number](https://arxiv.org/pdf/2409.13025v2#page=9).
+
+</Depth>
+
+<Lab title="What does one lost photon do?" intro="Pick a photon number and a cat. See its photon counts, what is left after one loss, and how long that loss takes to come. The starting lifetime, 17 µs, is that of the 2024 resonator above." model="Math calculation" notShown="Bit-flip rates, heating, gates, readout, errors of checking qubits and any real device. A real device has more losses than this one, so its phase flips can come sooner.">
+<Guess {...guess} />
+<CalcLab id="cat-qubits" lab={mathLab} />
+</Lab>

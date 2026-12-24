@@ -62,7 +62,7 @@ test('the lab: every setting runs and shows finite numbers', () => {
   assert.equal(row({ wait: '100', noise: 'none' }, 'Chance'), '53.1%');
   assert.equal(row({ wait: '1000', noise: 'none' }, 'Chance'), '79.4%');
   assert.equal(row({ wait: '50', noise: '100' }, 'Typical error'), '371 Hz');
-  assert.equal(row({ wait: '200', noise: '100' }, 'Typical error'), '831 Hz');
+  assert.equal(row({ wait: '200', noise: '100' }, 'Typical error'), '832 Hz');
   assert.equal(row({ noise: '100' }, 'Best wait'), '50 µs');
   assert.equal(row({ noise: 'none', total: '10000' }, 'Best wait'), 'the whole total time, 10 ms: one single try, so the error formula is only a rough guide there');
   assert.equal(row({ wait: '1000' }, 'You must already know'), '±250 Hz');

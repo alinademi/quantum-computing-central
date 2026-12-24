@@ -58,5 +58,5 @@ export const guess = makeGuess({
   question: 'Your probe keeps its phase for about 100 µs (T2). You have 10 ms in total. You wait 200 µs in each try instead of 50 µs. Do you get a better measurement?',
   choices,
   answer: ratio < 0.95 ? 0 : ratio > 1.05 ? 2 : 1,
-  why: 'Set noise to 100 µs and compare the waits: the error goes from 371 Hz to 831 Hz. Without noise the long wait would be 2 times better, but noise has washed much of the swing out.',
+  why: 'Set noise to 100 µs and compare the waits: the error goes from 371 Hz to 832 Hz. Without noise the long wait would be 2 times better, but noise has washed much of the swing out.',
 });

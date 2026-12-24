@@ -1,6 +1,6 @@
 # chemistry-materials: lesson build (#242)
 
-[Issue #242](https://github.com/alinademi/quantum-algos/issues/242). Writer evidence for a new lesson. Audited 2026-12-24 at commit 1cc30a4b4fbf2bf23a82bd67ae746f29fde8cb2f. Line numbers refer to `src/content/stops/chemistry-materials.mdx` at that commit. Model `src/lib/sims/chemistry-materials.ts`, tests beside it.
+[Issue #242](https://github.com/alinademi/quantum-algos/issues/242). Writer evidence for a new lesson. Audited 2026-12-24 at commit 60efc092997ac58e9178cb25178821e2f3b98b21. Line numbers refer to `src/content/stops/chemistry-materials.mdx` at that commit. Model `src/lib/sims/chemistry-materials.ts`, tests beside it.
 
 **Scope:** why chemistry is named as a use, what accuracy is for, classical rivals, dated estimates. **Needs:** use-cases, phase-estimation, vqe. It links to them, ground-state-prep, condensed-matter and femoco, which owns the history of FeMoco estimates. The curriculum line is changed in this commit series: it now says what the 2026 classical work estimated, with its error bar.
 
@@ -18,7 +18,7 @@
 | cm-08 | The example changes one energy only (34) | Limit | PROVEN | P2 | none |
 | cm-09 | Catalysts and batteries; repeatedly named as most promising; phase estimation from a starting state; noise too high for near-term methods to beat classical (40) | Survey statements | SOURCE-VERIFIED | Dalzell p.36, p.45, p.47, p.48 | attributed |
 | cm-10 | FeMoco turns nitrogen into ammonia; the 113-electron, 76-orbital model is the common one in estimates (44) | Background | SOURCE-VERIFIED | Zhai p.1, p.2 | none |
-| cm-11 | Classical run: about 2.8 million CPU core hours for UDMRG, about 40,000 for the largest coupled-cluster run; about ±1.3 kcal/mol; no formal theory of the extrapolations; model, not protein (46) | Report of computation | SOURCE-VERIFIED | Zhai p.11 | the conservative bars (±1.25 and ±1.29) are used, not the tighter ±0.31 |
+| cm-11 | Journal named, arXiv figures; classical run: about 2.8 million CPU core hours for UDMRG, about 40,000 for the largest coupled-cluster run; about ±1.3 kcal/mol; no formal theory of the extrapolations; model, not protein (46) | Report of computation | SOURCE-VERIFIED | Zhai p.11 | the conservative bars (±1.25 and ±1.29) are used, not the tighter ±0.31 |
 | cm-12 | Projected, not run: a direct variational calculation within 1 kcal/mol of the extrapolated value, about 23 hours at Frontier's ideal speed (47) | Projection | SOURCE-VERIFIED | Zhai p.12 | said not to be run |
 | cm-13 | Quantum projection: 1,459 logical qubits, 9.99 x 10^8 Toffolis, 4.5 million physical qubits, 8.6 hours, error 0.1%, starting state assumed right; preparing it costs about as much again (48) | Resource estimate | SOURCE-VERIFIED | Low p.3 Table I, p.14, p.15 | none |
 | cm-14 | The two sets of numbers do not settle other molecules or quantities (50) | Scope | PROVEN | both concern one energy of one model | none |

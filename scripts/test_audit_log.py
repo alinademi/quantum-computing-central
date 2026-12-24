@@ -97,6 +97,14 @@ class ChangedSince(unittest.TestCase):
         self.lesson.write_text("two\n")
         self.assertTrue(log.changed(self.root, self.pin, "qft"))
 
+    def test_given_only_line_breaks_and_spaces_moved_then_not_changed(self):
+        self.lesson.write_text("\n\n one  \n")
+        self.assertFalse(log.changed(self.root, self.pin, "qft"))
+
+    def test_given_the_lesson_file_removed_then_changed(self):
+        self.lesson.unlink()
+        self.assertTrue(log.changed(self.root, self.pin, "qft"))
+
     def test_given_its_sim_added_after_the_commit_then_changed(self):
         sim = self.root / "src/lib/sims/qft.ts"
         sim.parent.mkdir(parents=True)
@@ -107,6 +115,63 @@ class ChangedSince(unittest.TestCase):
     def test_given_an_unknown_commit_then_problem(self):
         with self.assertRaises(log.Problem):
             log.changed(self.root, "0" * 40, "qft")
+
+
+class LessonsAddedAfterTheRounds(unittest.TestCase):
+    """100 lessons of rounds 13 to 22, and one that names no round."""
+    REVIEW = "\n## Independent review, 2027-01-06, revision %s\n" % ("b" * 40)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.ids = ["r%d-%d" % (n, i) for n in range(13, 23) for i in range(10)]
+        for lesson in self.ids:
+            self.report(lesson, "Batch %s. 2026-12-04. %s" % (lesson[1:3], SHA))
+        self.git("init", "-q")
+        (self.root / "src/content/stops").mkdir(parents=True)
+        (self.root / "src/content/stops/new.mdx").write_text("one\n")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                 "commit", "-qm", "one")
+        self.pin = self.git("rev-parse", "HEAD")
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", str(self.root), *args], check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def report(self, lesson, head, rest=""):
+        path = self.root / ("docs/audits/stops/%s.md" % lesson)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# %s\n\n%s\n%s" % (lesson, head, rest))
+
+    def new(self, record, rest="", commit=None):
+        self.report("new", "2027-01-05. Audited revision: %s" % (commit or self.pin), rest)
+        records = {lesson: {"kind": "queued"} for lesson in self.ids}
+        records["new"] = {"kind": record}
+        return log.later_rounds(self.root, self.ids + ["new"], records)["new"]
+
+    def test_given_it_is_queued_then_it_has_no_review(self):
+        got = self.new("queued", self.REVIEW + "## Follow-up, 2027-01-07\n")
+        self.assertEqual((got["round"], got["first_audit"], got["passed"], got["checks"], got["pins"]),
+                         (None, "2027-01-05", None, [], []))
+
+    def test_given_it_is_reviewed_then_the_review_heading_gives_date_and_commit(self):
+        got = self.new("reviewed", self.REVIEW + "## Follow-up, 2027-01-07\n")
+        self.assertEqual((got["passed"], got["checks"], got["pins"]),
+                         ("2027-01-06", [("2027-01-07", None)], ["b" * 40]))
+
+    def test_given_reviewed_without_a_review_heading_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "Independent review"):
+            self.new("reviewed")
+
+    def test_given_a_commit_that_does_not_hold_the_lesson_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "does not hold"):
+            self.new("queued", commit=SHA)
+
+    def test_given_no_audit_file_then_problem(self):
+        with self.assertRaisesRegex(log.Problem, "no audit file docs/audits/stops/gone.md"):
+            log.later_rounds(self.root, ["gone"], {"gone": {"kind": "queued"}})
 
 
 class ChangedPartsCheck(unittest.TestCase):
@@ -159,6 +224,12 @@ class Drift(unittest.TestCase):
         new = {"tickets_as_of": "2026-12-23", "lessons": [{"id": "qft", "changed_since_check": True},
                                                           {"id": "grover", "changed_since_check": False}]}
         self.assertEqual(log.differences(self.OLD, new), ["lesson qft: changed_since_check False -> True"])
+
+    def test_given_one_round_differs_when_compared_then_the_round_is_named(self):
+        old = {"rounds": {"1": {"passed": "a"}, "2": {"passed": "b"}}, "access_limits": 7}
+        new = {"rounds": {"1": {"passed": "a"}, "2": {"passed": "c"}}, "access_limits": 8}
+        self.assertEqual(log.differences(old, new),
+                         ["access_limits: 7 -> 8", "rounds 2: {'passed': 'b'} -> {'passed': 'c'}"])
 
     def test_given_only_the_ticket_copy_date_differs_then_no_difference(self):
         self.assertEqual(log.differences(self.OLD, dict(self.OLD, tickets_as_of="2026-12-30")), [])

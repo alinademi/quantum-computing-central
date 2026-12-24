@@ -154,6 +154,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kirchmair-2009-ion-entanglement | Kirchmair et al. | 2009 | Deterministic entanglement of ions in thermal states of motion | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/2/023002 | arXiv:0810.0670 | https://arxiv.org/abs/0810.0670 | Sections 2–4 |
 | sheldon-2016-cr | Sheldon et al. | 2016 | Procedure for systematically tuning up cross-talk in the cross-resonance gate | Physical Review A | Paper | Research | 10.1103/PhysRevA.93.060302 | arXiv:1603.04821 | https://arxiv.org/abs/1603.04821 | Fig. 1 |
 | ibm-ecr-convention | IBM | - | ECRGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | Matrix convention only |
+| ibm-2024-fractional-gates | Garcia Almeida et al. | 2024 | New fractional gates reduce circuit depth for utility-scale workloads | IBM Quantum blog | Blog | Intro | - | - | https://www.ibm.com/quantum/blog/fractional-gates | 7 November 2024; read 24 December 2026 |
+| ibm-2025-qiskit2 | Qiskit Team | 2025 | Qiskit SDK 2.0 release summary | IBM Quantum blog | Blog | Intro | - | - | https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary | 3 April 2025; read 24 December 2026 |
+| ibm-pulse-migration | IBM | - | Migrate from Qiskit Pulse to fractional gates | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration | Read 24 December 2026 |
+| aws-braket-pulse | Amazon Web Services | - | Pulse control on Amazon Braket | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-pulse-control.html | Read 24 December 2026 |
 | bipm-si-constants | BIPM | - | SI defining constants | BIPM | Standard | University | - | - | https://www.bipm.org/en/measurement-units/si-defining-constants | Exact Boltzmann constant |
 | deutsch-1985-universal | Deutsch | 1985 | Quantum theory, the Church-Turing principle and the universal quantum computer | Proceedings of the Royal Society of London A | Paper | Research | 10.1098/rspa.1985.0070 | - | https://s2.smu.edu/~mitch/class/5383/papers/Deutsch-85-quantum_theory.pdf#page=3 | 1999 typeset copy of 1985 original |
 | shende-2006-synthesis | Shende, Bullock and Markov | 2006 | Synthesis of quantum-logic circuits | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | Paper | Research | 10.1109/TCAD.2005.855930 | arXiv:quant-ph/0406176 | https://arxiv.org/abs/quant-ph/0406176 | - |
@@ -2366,8 +2370,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | circuit-optimization | ibm-course-utilityscale | Quantum circuit optimization: 2. Circuit optimization matters | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/quantum-circuit-optimization#2-circuit-optimization-matters |
 | circuit-optimization | nam-2018-optimization | Full paper: automated circuit optimization | https://arxiv.org/abs/1710.07345 |
 | circuit-optimization | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages |
-| pulse-control | alexander-2020-pulse | Full paper: Qiskit Pulse | https://arxiv.org/abs/2004.06755 |
-| pulse-control | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
+| pulse-control | alexander-2020-pulse | Section II, the pulse programming model | https://arxiv.org/pdf/2004.06755v1#page=2 |
+| pulse-control | motzoi-2009-drag | The three-level model, the gate error and DRAG | https://arxiv.org/pdf/0901.0534v3#page=2 |
+| pulse-control | ibm-pulse-migration | What replaced pulse access, and what did not | https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration |
 | optimal-control | glaser-2015-control | Full paper: quantum optimal control roadmap | https://arxiv.org/abs/1508.00442 |
 | circuit-cutting | ibm-course-toolsadvantage | Modern workflows: Circuit cutting | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/modern-workflows#circuit-cutting |
 | circuit-cutting | peng-2020-cutting | Full paper: cutting large circuits | https://arxiv.org/abs/1904.00102 |

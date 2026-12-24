@@ -1,6 +1,6 @@
 # clock-sync: lesson build (#253)
 
-[Issue #253](https://github.com/alinademi/quantum-computing-central/issues/253). Writer evidence for a new lesson. Audited 2026-12-24 at commit 88cccf7a6e9d9b01ae9755f70d8353f867157257. Line numbers refer to `src/content/stops/clock-sync.mdx` at that commit. Model `src/lib/sims/clock-sync.ts`, tests `src/lib/sims/clock-sync.test.ts`.
+[Issue #253](https://github.com/alinademi/quantum-computing-central/issues/253). Writer evidence for a new lesson. Audited 2026-12-24 at commit 022e21a88640686c7a394f946ce74ef5892e174b. Line numbers refer to `src/content/stops/clock-sync.mdx` at that commit. Model `src/lib/sims/clock-sync.ts`, tests `src/lib/sims/clock-sync.test.ts`.
 
 **Scope:** use shared entanglement to sync and combine distant clocks. **Needs:** entanglement-distribution and atomic-clocks, built.
 
@@ -26,7 +26,7 @@
 | cs-14 | Oxford: frequency comparison, lab, entangled, uncertainty down by close to root 2 (40, 66) | Experiment | SOURCE-VERIFIED | Nichol pp.1-2 | Statistical uncertainty, not accuracy |
 | cs-15 | 50 km: time transfer, lab as read, entangled, time deviation 54.6 and 89.5 fs at 57300 s (67) | Experiment | SOURCE-VERIFIED | Hong pp.1, 3 | The paper does not say the fiber was installed |
 | cs-16 | 7 km: time transfer, field, entangled, 32 ps at 30 s and 1.9 ps (68) | Experiment | SOURCE-VERIFIED | Quan v2 pp.1-2 | v1 prints 1.95 ps |
-| cs-17 | Satellite: time transfer, field, not entangled, about 30 ps (69) | Experiment | SOURCE-VERIFIED | Dai pp.1, 7 | "Precision", not stability or accuracy |
+| cs-17 | Satellite: time transfer, field, not entangled, precision 30 to 60 ps after averaging 300 points (69) | Experiment | SOURCE-VERIFIED | Dai p.7 | "Precision", not stability or accuracy |
 | cs-18 | 300 km: time transfer, field, frequency combs, 35 as at 3 s and 220 as near 300 s (70) | Experiment | SOURCE-VERIFIED | Caldwell pp.1, 11 | Stability |
 | cs-19 | Lab rows, guess, badge "Ideal probabilities" (74-77) | Model output | PROVEN | P2, P3; tests; browser pass | none |
 
@@ -60,7 +60,7 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | nichol-2021-clocks | https://arxiv.org/pdf/2111.10336v1 | 741241 | `ffd9edc912991a9a18d9b112069027ed3211633c5e8476352a24473f7ec49bf0` | 1-2 |
 | hong-2021-qttime | https://arxiv.org/pdf/2111.00380v1 | 5102167 | `1ed55cd716e6b4b0068e9b668f09e40190728b001309ee1bef6f8e946aecd184` | 1, 3 |
 | quan-2021-field | https://arxiv.org/pdf/2109.00784v2 | 819086 | `9a6c3cbddfcf62bfd4449b6f636825acffb097d27d339079e460183a99d07e18` | 1-2 |
-| dai-2020-satellite | https://arxiv.org/pdf/2006.00666v1 | 3234045 | `6c6b74f80515095400325cbf523e3680ffd1b0b39e9b8b8bcb24c0f48289adcf` | 1, 7, 14 |
+| dai-2020-satellite | https://arxiv.org/pdf/2006.00666v1 | 3234045 | `6c6b74f80515095400325cbf523e3680ffd1b0b39e9b8b8bcb24c0f48289adcf` | 1-2, 7, 14 |
 | caldwell-2022-ott | https://arxiv.org/pdf/2212.12541v1 | 3090003 | `7ecea0b243b71f38c5335cf42df82287afaf334c7c7cb944aec2aa882111067f` | 1, 11 |
 | lee-2019-asymmetric | https://arxiv.org/pdf/1907.09661v1 | 874309 | `959da51e251362a8745cc1409ca51731778806a26e225966e5ca0ffa95136be7` | 1 |
 

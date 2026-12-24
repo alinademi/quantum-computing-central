@@ -1,6 +1,6 @@
 # quantum-sensing: lesson build (#134)
 
-[Issue #134](https://github.com/alinademi/quantum-algos/issues/134). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 41974c4de6edb2cca7ef73151a33ce74bd17dabe. Line numbers refer to `src/content/stops/quantum-sensing.mdx` at that commit. Sim `src/lib/sims/quantum-sensing.ts`, tests `quantum-sensing.test.ts`.
+[Issue #134](https://github.com/alinademi/quantum-algos/issues/134). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ac641bcb735815d0650b1b54b221e3ee23fcd702. Line numbers refer to `src/content/stops/quantum-sensing.mdx` at that commit. Sim `src/lib/sims/quantum-sensing.ts`, tests `quantum-sensing.test.ts`.
 
 **Scope:** using fragile quantum states as sensitive probes, up to the limits that chance and noise set; the three types of quantum sensor. **Needs:** superposition, measurement (built). Phase and entanglement are explained or linked on the page.
 
@@ -20,11 +20,11 @@ The old curriculum line said "super-sensitive probes" with no limit, so the line
 | qs-06 | Kid picture and its break: one readout gives yes or no (16, 22) | Picture | PROVEN | A two-outcome measurement | none |
 | qs-07 | P(1) = (1 + e^(−t/T2) sin 2πδf t)/2; 53.1% and 79.4% for 100 Hz after 100 and 1,000 µs (36-38, 48-50) | Calculation | PROVEN | P1; test "chance" against gates | none |
 | qs-08 | Standard error of the share of 1s sqrt(p(1−p)/N); 0.05 at 100 tries, 0.005 at 10,000 (38, 52) | Statistics | PROVEN and SOURCE-VERIFIED | P2; Degen and others, Eqs. 23-25, PDF p. 15 | none |
-| qs-09 | σ_f = e^(t/T2)/(2π sqrt(tT)), smallest at t = T2/2; with no noise it falls with t (40, 52-56) | Calculation | PROVEN | P2, P3; tests "steepest point", "grid search", "no noise"; Degen and others, Eq. 43, PDF p. 17 | Large N assumed; with one try it is only a rough guide, as the lab says |
+| qs-09 | σ_f = e^(t/T2)/(2π sqrt(tT)), smallest at t = T2/2; with no noise it falls with t (40, 52-56) | Calculation | PROVEN | P2, P3; tests "steepest point", "grid search", "no noise"; Degen and others, Eq. 43, PDF p. 17 | Large N assumed; with one try it is only a rough guide, as the lab says. Past ±1/(4t) it does not hold, and the lab shows no number there |
 | qs-10 | The frequency must be known well inside ±1/(4t); preparation and readout time are left out (56) | Condition | PROVEN | P4 | none |
 | qs-11 | M separate probes gain sqrt(M); entangled probes can reach 1/M without noise (58) | Limit | SOURCE-VERIFIED | Degen and others, Sections IX.A-B, PDF p. 32 | none |
 | qs-12 | With independent dephasing, maximally entangled probes tie with separate ones, and certain partly entangled states do better than both (58) | Reported theorem | PROVEN (tie) and SOURCE-VERIFIED (partly entangled) | P5; Huelga and others, abstract and PDF pp. 3-4 | The better states were found numerically there for small numbers of ions |
-| qs-13 | Lab rows for all 80 settings; Guess answer "No: about 28 times worse"; badges; not shown list (62-64) | Model output | PROVEN | Tests "the lab" and "Guess" | none |
+| qs-13 | Lab rows for all 80 settings; error above 1/(4t) in exactly 11 settings, shown as no result; Guess answer "No: about 2 times worse" (371 and 832 Hz, both inside the range); badges; not shown list (62-64) | Model output | PROVEN | Tests "the lab", "error larger than the range" and "Guess" | none |
 
 ## Proofs
 

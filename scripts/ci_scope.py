@@ -21,6 +21,8 @@ DOCS_PREFIXES = ('.github/ISSUE_TEMPLATE/',)
 SITE_TESTS = {'scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs'}
 # Audit data the site is built from (/evidence/): a change to it is a site change, not docs.
 SITE_DATA = {'docs/audits/claims.json', 'docs/audits/claims-extra.json'}
+# Dependency files: every local check still runs; only the online reference lookup is skipped.
+PACKAGES = {'package.json', 'package-lock.json'}
 # Only these change how CI itself runs.
 POLICY = ('scripts/ci_scope.py', 'scripts/test_ci_scope.py')
 
@@ -108,10 +110,10 @@ def mode_for_changes(files):
             return 'full'
         if is_docs(path):
             continue
-        if path == 'docs/curriculum.md' or path in SITE_DATA or path in SITE_TESTS or path.startswith(('src/', 'public/')):
+        if path == 'docs/curriculum.md' or path in SITE_DATA or path in SITE_TESTS or path in PACKAGES or path.startswith(('src/', 'public/')):
             mode = 'app'
         else:
-            # Registry, dependencies, configuration, tool changes, and unknown paths.
+            # Registry, configuration, tool changes, and unknown paths.
             return 'full'
     return mode
 

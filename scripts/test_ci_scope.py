@@ -57,7 +57,8 @@ class ScopeTests(unittest.TestCase):
     def test_runtime_inputs(self):
         for path, expected in [('docs/curriculum.md', 'app'), ('src/content/stops/a.mdx', 'app'),
                                ('docs/references.md', 'full'), ('scripts/check-ref.py', 'full'),
-                               ('package-lock.json', 'full'), ('.github/workflows/check.yml', 'full'),
+                               ('package-lock.json', 'app'), ('package.json', 'app'),
+                               ('.github/workflows/check.yml', 'full'), ('sub/package.json', 'full'),
                                ('unknown.conf', 'full'), ('docs/unknown.md', 'full'),
                                ('docs/deploy.md', 'docs'), ('docs/repo-settings.md', 'docs'),
                                ('docs/blog-strategy.md', 'docs'), ('docs/science-rules.md', 'docs'),
@@ -72,6 +73,15 @@ class ScopeTests(unittest.TestCase):
                 self.git('reset', '--hard', self.base)
                 self.commit(path, 'change')
                 self.assertEqual(self.plan().mode, expected)
+
+    def test_package_files_with_references_or_a_checker_are_full(self):
+        for other in ('docs/references.md', 'scripts/check-ref.py'):
+            with self.subTest(other=other):
+                self.git('reset', '--hard', self.base)
+                self.commit('package.json', 'change')
+                self.commit('package-lock.json', 'change')
+                self.commit(other, 'change')
+                self.assertEqual(self.plan().mode, 'full')
 
     def test_claim_records_are_site_changes(self):
         # /evidence/ is built from them, so an edit must build and browse the site.

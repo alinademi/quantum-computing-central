@@ -1,0 +1,79 @@
+---
+description: "How small quantum processors are joined into one machine with teleported gates, and what the link costs in pairs, waiting and errors."
+answer: "Distributed quantum computing joins small processors with shared entangled pairs and ordinary messages. A CNOT gate between two of them uses up one pair and one classical bit in each direction. A key difficulty is making good pairs fast enough, before the waiting qubits lose their coherence."
+myth:
+  claim: "Join two quantum processors with a cable and you have one bigger processor."
+  truth: "A gate across the join needs an entangled pair and messages both ways. Pairs are made slowly and with errors, and a qubit that waits for one loses coherence. A link helps only if it makes good pairs fast compared with how long the waiting qubits last."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/distributed-qc.ts';
+
+<Depth level="kid">
+
+It is hard to build one very big quantum computer. Another plan is to build small ones and join them.
+
+The joining thread is not a wire that carries the qubits across. The two machines first share a special linked pair of particles, one end in each. A gate between the machines uses that pair up, and each side also sends the other one ordinary message, a single zero or one. For the next such gate they need a fresh pair. This is called a teleported gate: the gate works across the gap, while the two qubits it acts on stay where they are.
+
+So the machines are like two cooks in two kitchens who need a new token every time they do a step together. The tokens arrive at random moments, and some are faulty. While a cook waits, the food on the table slowly spoils.
+
+Where the picture breaks: a linked pair sends no message by itself, so the ordinary messages are really needed. And what spoils is a delicate quantum property of the waiting qubit, which nobody can check by looking.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** Each processor keeps its own qubits. A gate between qubits in two processors is **teleported**: it is carried out by local gates, measurements, one shared [Bell pair](/learn/heralded-entanglement/) and classical messages. It is a relative of [gate teleportation](/learn/gate-teleportation/).
+
+**The cost of one gate.** A CNOT across the link needs one shared pair and one classical bit in each direction, and [for an exact gate that always works, no less will do](https://arxiv.org/pdf/quant-ph/0005101v2#page=2).
+
+**The cost of waiting.** A qubit that waits for its pair loses coherence. Say the memory time is T and pairs come at random, r per second on average. What matters is the number of pairs per memory time, η = rT. The average coherence left is η/(1+η).
+
+**Worked example.** With 10 pairs a second and a memory time of 0.1 s, η = 1, and half the coherence is left on average. If each pair has fidelity 0.90, one round of [distillation](/learn/entanglement-distillation/) on two pairs raises a kept pair to about 0.93. But the round passes only about 88 times in 100, the wait more than doubles, and only about 23% of the coherence is left. With 100 pairs a second the two numbers are 91% without the round and 81% with it.
+
+**One limit.** A better pair costs more pairs and more waiting. Which wins depends on the numbers.
+
+</Depth>
+
+<Depth level="engineer">
+
+**A teleported CNOT.** Alice holds the control $\alpha|0\rangle+\beta|1\rangle$, Bob the target $|t\rangle$, and they share $(|00\rangle+|11\rangle)/\sqrt2$ on qubits a and b.
+
+1. Alice does a CNOT from the control to a, measures a, and sends the result m. After Bob applies $X^m$ to b, the control and b are in $\alpha|00\rangle+\beta|11\rangle$.
+2. Bob does a CNOT from b to the target: $\alpha|00\rangle|t\rangle+\beta|11\rangle X|t\rangle$.
+3. Bob applies H to b, measures it, and sends the result n. What is left is $\alpha|0\rangle|t\rangle+(-1)^n\beta|1\rangle X|t\rangle$. Alice applies $Z^n$.
+
+The result is the CNOT of the control and the target, for every outcome, so it also holds for any input by linearity. [Eisert and others](https://arxiv.org/pdf/quant-ph/0005101v2#page=2) show that one pair and one bit each way are necessary as well.
+
+**Waiting, under two assumptions.** The wait W for a pair is exponential with rate r, and the waiting qubit's coherence falls as $e^{-t/T}$. Then
+
+$$
+\mathbb E\,e^{-W/T} = \int_0^\infty r e^{-rt} e^{-t/T}\,dt = \frac{\eta}{1+\eta}, \qquad \eta = rT.
+$$
+
+With one round of recurrence first, each try needs two pairs, one after the other, so it gives a factor $s^2$ with $s=\eta/(1+\eta)$. A try passes with chance p. Adding over the number of tries N, with chance $p(1-p)^{N-1}$, gives
+
+$$
+\frac{p\,s^2}{1-(1-p)\,s^2}.
+$$
+
+For two pairs of fidelity F with equal noise, $p = (F+\tfrac{1-F}{3})^2 + 4(\tfrac{1-F}{3})^2$ and the kept pair has fidelity $[F^2+(\tfrac{1-F}{3})^2]/p$, as in [distillation](/learn/entanglement-distillation/). Left out here: the first pair also decays while the second is made, and gates, readout and messages take time and make errors. The effect of an imperfect pair on the gate is not computed.
+
+**What the theory says.** [Cirac and others](https://arxiv.org/pdf/quant-ph/9803017v2#page=1) studied a phase estimation task spread over processors with noisy links. They find that shared entanglement gives a smaller total cost only for a range of processor numbers, set by the purification method and by decay in memory. In a simulation with random errors on gates, readout and pairs, [Nickerson and others](https://arxiv.org/pdf/1211.2217v1#page=1) keep a memory protected by a topological code working with links that give noisy pairs with 10% error, if the gates and readout inside each cell have errors below about 0.75%.
+
+</Depth>
+
+**Experiments.** These fidelities are defined and corrected in different ways, so do not rank them.
+
+- December 2017, [Humphreys and others](https://arxiv.org/pdf/1712.07567v2#page=4): pairs between diamond nodes 2 m apart, 6 a second at fidelity 0.81 or 39 at 0.60. The main text does not say whether readout errors were taken out. With storage, a pair [at every set time](https://arxiv.org/pdf/1712.07567v2#page=1), about 0.1 s, at fidelity above 0.5, with no runs thrown away.
+- January 2018, [Chou and others](https://arxiv.org/pdf/1801.05283v1#page=5): a teleported CNOT between superconducting modules. Process fidelity 79% after the cost of encoding and decoding is taken out, 68% without taking it out.
+- November 2019, [Stephenson and others](https://arxiv.org/pdf/1911.10841v2#page=4): pairs between ions 2 m apart, fidelity 0.94, 182 a second. [Nothing was taken out](https://arxiv.org/pdf/1911.10841v2#page=9) for qubit control and readout errors.
+- March 2021, [Daiss and others](https://arxiv.org/pdf/2103.13095v1#page=3): a CNOT between atoms in two labs, joined by 60 m of fiber. Truth table 85.1%, entangled states 76.6% on average, counted only when a signal photon was detected, which happened [about 6 times in 1,000 tries](https://arxiv.org/pdf/2103.13095v1#page=3).
+- July 2024, [Main and others](https://arxiv.org/pdf/2407.00835v1#page=4): ions in two modules about 2 m apart. Teleported controlled-Z gate fidelity 86.1%, with preparation and readout errors [taken out of the reconstruction](https://arxiv.org/pdf/2407.00835v1#page=6). Pairs of fidelity 97.15%, made [9.7 a second](https://arxiv.org/pdf/2407.00835v1#page=7). A two-qubit search using two such gates gave the right answer [71% of the time](https://arxiv.org/pdf/2407.00835v1#page=5).
+
+<Lab title="What a link costs" intro="Set how fast pairs come, how long a waiting qubit lasts and how good each pair is. See what one round of purification buys and what it costs." model="Math calculation" notShown="The first pair decaying while the second is made, errors in gates and readout, message time, and the fidelity of the finished gate.">
+<Guess {...guess} />
+<CalcLab id="distributed-qc" lab={mathLab} />
+</Lab>

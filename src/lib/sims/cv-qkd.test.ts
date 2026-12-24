@@ -31,6 +31,9 @@ test('Given 100 km and signal strength 4, then 95% gives a key and 80% does not'
   near(rates(100, 4, 0.95).key, 0.00406, 5e-6);
   near(rates(100, 4, 0.8).key, -0.000182, 5e-6);
   near(rates(50, 4, 0.95).key, 0.04463, 5e-6);
+  near(rates(50, 4, 0.95).iAB, 0.243, 5e-4);
+  near(rates(50, 4, 0.95).chi, 0.186, 5e-4);
+  near(rates(100, 1.2, 0.8).key, 0.00185, 5e-6);
 });
 
 test('Given any setting in the lab range, then the rate stays below the limit for every protocol', () => {

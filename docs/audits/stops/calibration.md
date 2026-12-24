@@ -1,6 +1,6 @@
 # calibration: lesson build (#139)
 
-[Issue #139](https://github.com/alinademi/quantum-algos/issues/139). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a016a933fb7a82206f5159bf28c5214eae5fbf0b. Line numbers refer to `src/content/stops/calibration.mdx` at that commit. Sim `src/lib/sims/calibration.ts`, tests `calibration.test.ts`.
+[Issue #139](https://github.com/alinademi/quantum-algos/issues/139). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 87e104c339043b7a9e35b00530727024c1e7178c. Line numbers refer to `src/content/stops/calibration.mdx` at that commit. Sim `src/lib/sims/calibration.ts`, tests `calibration.test.ts`.
 
 **Scope:** tuning frequencies and pulse shapes (for example DRAG), then tuning again as qubits drift; often automated. **Needs:** qubit-control, t1-t2 (built).
 
@@ -26,7 +26,7 @@
 
 **P1.** With ħ = 1 and H = [(1+ε)Ω X + Δ Z]/2, constant in time, N pulses with no gap are exp(−i H N T_p). H = Ω_R (n·σ)/2 with Ω_R the square root of (1+ε)²Ω² + Δ² and n a unit vector with x part (1+ε)Ω/Ω_R. So exp(−iHt) = cos(Ω_R t/2) − i sin(Ω_R t/2) n·σ, and the chance of going from 0 to 1 is n_x² sin²(Ω_R t/2). The wrong answer for odd N is one minus this at t = N T_p. At Δ = 0, Ω_R T_p = (1+ε)π, and sin²(N(1+ε)π/2) = cos²(Nπε/2) for odd N, so the wrong answer is sin²(Nπε/2). For small Nπε it is about (Nπε/2)², which is N² times one pulse.
 
-**P2.** For Δ much smaller than Ω the extra turning angle per pulse is π(sqrt(1 + Δ²/Ω²) − 1), about πΔ²/(2Ω²), second order in Δ, and the tilt of the axis takes off (Δ/Ω)² at most once. A strength error adds πε per pulse, first order. A free wait τ applies exp(−iΔτZ/2), a relative phase Δτ between 0 and 1; a quarter turn before and after turns that phase into a difference in the chance, first order in Δ.
+**P2.** For Δ much smaller than Ω the extra turning angle per pulse is π(sqrt(1 + Δ²/Ω²) − 1), about πΔ²/(2Ω²), second order in Δ, and the tilt of the axis takes off (Δ/Ω)² at most once. A strength error adds πε per pulse, first order. A free wait τ applies exp(−iΔτZ/2), a relative phase Δτ between 0 and 1, which grows with τ. With the second quarter turn about an axis a quarter circle from the first, the chance moves in first order in Δτ.
 
 **P3.** Independent random angle errors with mean zero add in variance, not in size: after N pulses the typical extra angle grows as sqrt(N), not N.
 

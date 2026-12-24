@@ -546,9 +546,9 @@
       "id": "bqp-complete",
       "kind": "reviewed",
       "report": "docs/audits/stops/bqp-complete.md",
-      "revision": "37e0c7f5e0c7d2f37a3c41775042dd29aa473102",
-      "fingerprint": "a270c34b3fc9d6161fcb6bf4cbd7ca29ccfacbe1b467079843b4ce8ebb1d7a78",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "5ad5aef864ff60a609a0599e7177eabc49bf0d1685c8db918a55dfb30f6ec7cb",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "bqp-vs-np",
@@ -682,9 +682,9 @@
       "id": "classical-codes",
       "kind": "reviewed",
       "report": "docs/audits/stops/classical-codes.md",
-      "revision": "68a25e542b2ee9f94699f630f20fa1272588b980",
-      "fingerprint": "305ef38a47e874daeefd7e8e52a5677408ae75c0490472f2e237c72904461963",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "5bfd4cd84e0e72f497228a5b83b45bfa85bd602b4448f9ea185b5a06cb9a1ac3",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "classical-gates",
@@ -1244,9 +1244,9 @@
       "id": "entropic-uncertainty",
       "kind": "reviewed",
       "report": "docs/audits/stops/entropic-uncertainty.md",
-      "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
-      "fingerprint": "f57fd851e7222125f38fc49c1a7492ee9851099d841b9d96e54d150af9cd8080",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "54cb391d35dd2fa7968fd3688f9dd30fb813702197022831062c6452a4e5c3be",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "entropy-family",
@@ -1299,9 +1299,9 @@
       "id": "error-suppression",
       "kind": "reviewed",
       "report": "docs/audits/stops/error-suppression.md",
-      "revision": "9c540cc6b63d38e152c7361d39e58190f5e5ea63",
-      "fingerprint": "de829c36d650f244c64be982c30e5a2c1ddf5d5cfa19427b35718a646efd27e5",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "4781c0bc39f743664add1558cbc0de25269d2f096c71a3c5209ebf64bdef8a63",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "euler-formula",
@@ -1752,17 +1752,17 @@
       "id": "inertial-navigation",
       "kind": "reviewed",
       "report": "docs/audits/stops/inertial-navigation.md",
-      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
-      "fingerprint": "1e42eddb811ac6222ae190c7986082a63d322115cf2b4596049cf4735c7f235d",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "d69eca4b43bccbd1d45956425442879727389e0f4d28f117192345e5b2199af5",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "info-reconciliation",
       "kind": "reviewed",
       "report": "docs/audits/stops/info-reconciliation.md",
-      "revision": "fe6973b056c1929ca8d51c2f4805041c7c08b04d",
-      "fingerprint": "1d3b368342eebda3094c2a26dfc2394122db64a3ea840d238afcd8e809d6f5ae",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "2f397b6c0258b942f3510c7daf98e8e7affa85092813777828d61928f96395a0",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "inner-product",
@@ -2071,9 +2071,9 @@
       "id": "ml-dsa",
       "kind": "reviewed",
       "report": "docs/audits/stops/ml-dsa.md",
-      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
-      "fingerprint": "26d2647637be1d21449c8eaa8bead2336085e60b4d6163c890ed2a3eda8884b4",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "b0ed2ee0a9566d63e18933cc353dc91f016665974a31c75f189f2bc022391168",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "ml-kem",
@@ -2354,9 +2354,9 @@
       "id": "oracle-separations",
       "kind": "reviewed",
       "report": "docs/audits/stops/oracle-separations.md",
-      "revision": "37e0c7f5e0c7d2f37a3c41775042dd29aa473102",
-      "fingerprint": "36e0a7c4d2613bb6e2829b7b271cf2476b54c37fb08dbe5009cc0d870d467395",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "4ffb1223086c6435db046a32fd481d882b0e9f733cb0b6c59f26e031af365e9a",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "oracles",
@@ -2596,9 +2596,9 @@
       "id": "privacy-amplification",
       "kind": "reviewed",
       "report": "docs/audits/stops/privacy-amplification.md",
-      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
-      "fingerprint": "b10a71b40ed9fd5d319f394650b8492c3eccb6a0e1170299cf938aeecc17bbc3",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "84fde322d7e9fa09480cb0b188ae01ec7e36f7dda3b51cb76452d3c4928d3787",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "private-capacity",
@@ -2764,9 +2764,9 @@
       "id": "qnd-measurement",
       "kind": "reviewed",
       "report": "docs/audits/stops/qnd-measurement.md",
-      "revision": "0fde38eddd7a29f574c842ece8c954dd8893c6cf",
-      "fingerprint": "8bac62227bff9e8d4b73404852422b2cfbe6b7687efee2b283e9b21610d6bfa3",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "e6beb83cd8a8800b19c31cdefb9358f15ea3fa9092661bd01b51e2da249dbf67",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "qnn",
@@ -2858,9 +2858,9 @@
       "id": "quantum-imaging",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-imaging.md",
-      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
-      "fingerprint": "153ae52b1e300cf02f3d54fb26700e2aa96e28be198cf728e78d8a62456a6dd7",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "bbeda66020ff903dad223fefcfdc021fc7c4cbdff7a40c958ed882acc634a3b9",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "quantum-internet",
@@ -3133,9 +3133,9 @@
       "id": "repeaterless-bound",
       "kind": "reviewed",
       "report": "docs/audits/stops/repeaterless-bound.md",
-      "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
-      "fingerprint": "a2d7e81efda8c6ad5059babac9f6b1aa5fefd5f01b21e04aa56be1b847c144c9",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "29745cca2bf5505a9c255c55b72d9ac9f6cce1bf63b2922b009ad7819028643d",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "repeaters",
@@ -3287,9 +3287,9 @@
       "id": "shannon-entropy",
       "kind": "reviewed",
       "report": "docs/audits/stops/shannon-entropy.md",
-      "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
-      "fingerprint": "41805793b9d263591f18087b861aae6479594fcdeae571885cda307a220d4720",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "67d77c42bec71813e748f0ca17b4c518dc18841b20bce67c20f518bf6f86a780",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "shor",
@@ -3436,9 +3436,9 @@
       "id": "spin-qubits",
       "kind": "reviewed",
       "report": "docs/audits/stops/spin-qubits.md",
-      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
-      "fingerprint": "0c63f83419a28cbf6066f495c76690a8c6f86ce3d4b34dff9d0e8b03594a9d55",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "84260760a06ec6f9792a000676f6f8673490749b7ef5c1306cdcd5efec498e24",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "squeezing",
@@ -3687,9 +3687,9 @@
       "id": "tensor-network-sim",
       "kind": "reviewed",
       "report": "docs/audits/stops/tensor-network-sim.md",
-      "revision": "bc784b087ddd1df0045c55417fc1949f8e5cf328",
-      "fingerprint": "9e073e808d447230723e31121c646ca05ae5060eacf456aa2bed5d544b828447",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6",
+      "fingerprint": "4bd61bc089c1037e28c0c7450f76533e61347d94ee1cfdbf33742c88d4511855",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "tensor-product",

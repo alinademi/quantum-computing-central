@@ -66,3 +66,13 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 ## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
 
 PASS. The review is the `Review:` line for this revision on [#147](https://github.com/alinademi/quantum-algos/issues/147).
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+| ID | Claim or change (line) | Status | Proof or source |
+|---|---|---|---|
+| spin-qubits-r01 | Lab label "Math calculation" (79), and the first readout names its start state: up-up, or up-down turned into down-up | PROVEN | Same numbers as before; `spin-qubits.test.ts` checks both labels. Not every row the lab prints is a probability. |
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

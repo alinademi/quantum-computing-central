@@ -70,3 +70,13 @@ PASS. The review is the `Review:` line for this revision on [#223](https://githu
 Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
 
 P3, not fixed here: the microscope's sigma fell below 0.5 at 15 µm, p. 10.
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+| ID | Claim or change (line) | Status | Proof or source |
+|---|---|---|---|
+| quantum-imaging-r01 | "At 15 µm resolution σ fell below 0.5, enough to beat one beam on the same detector too." (56) | SOURCE-VERIFIED (preprint) | [Samantaray and others v1](https://arxiv.org/pdf/1612.06169v1#page=10), PDF p. 10. |
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

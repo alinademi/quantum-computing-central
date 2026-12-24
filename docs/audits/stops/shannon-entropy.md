@@ -45,3 +45,11 @@ Reviewed revision of `shannon-entropy` for [coverage.json](../coverage.json): `9
 - **Claims:** no lesson text, simulator, Guess or lab input of this stop changed, so every claim in the review above is unchanged.
 - **Tests on the candidate:** `npm test` 3333/3333; focused (`guess`, `lab-model`, `math-lab`, `math-lab-loader` and the 20 reviewed stop tests) 74/74.
 - **Review:** the independent observer reviews this evidence and the candidate before this record counts as reviewed.
+
+## Changed claims, 2026-12-24, revision f27bfa5aaf11f5bdb269e373ee222b7eae90a3f6
+
+PASS. The review is the `Review:` line for this revision on [#640](https://github.com/alinademi/quantum-computing-central/issues/640).
+
+Link only: the Shannon 1948 pick moved from a personal page to the Internet Archive `bstj-archives` scan of the journal, [sections 9–10 from p. 23](https://archive.org/download/bstj27-3-379/bstj27-3-379_text.pdf#page=23). No lesson text changed.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. The browser suite passed on e19a3a91548905689b08f4c3c053c24c7bf82edd, which differs only in review records. Not run: screen reader (#587).

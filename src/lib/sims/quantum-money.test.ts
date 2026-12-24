@@ -6,7 +6,7 @@ import { defaults, runMathLab, InputError } from './math-lab.ts';
 const near = (a: number, b: number, what = '') => assert.ok(Math.abs(a - b) < 1e-9, `${what} ${a} ${b}`);
 const rows = (values: Record<string, string> = {}) => Object.fromEntries(
   runMathLab(mathLab, { ...defaults(mathLab), ...values }).map((r) => [r.label, r.value]));
-const BOTH = 'Chance the forger ends with two notes that both pass', ONE = 'Chance that one chosen note of the two passes', CHECKS = 'Times the forger hands a note to the bank';
+const BOTH = 'Chance the forger ends with two notes that both pass', ONE = 'Chance that one chosen note of the two passes', CHECKS = 'Times a note goes to the bank, if the forger is never caught';
 
 test('Given any measuring angle, then both copies pass with 5/8 and one of them with 3/4 per qubit', () => {
   for (const angle of [0, 10, 22.5, 45, 67.5, 90, 123]) {

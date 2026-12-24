@@ -113,7 +113,7 @@ export const mathLab: MathLab = {
     return [
       { label: 'Chance the forger ends with two notes that both pass', value: chance(r.both) },
       { label: 'Chance that one chosen note of the two passes', value: chance(r.one) },
-      { label: 'Times the forger hands a note to the bank', value: r.checks.toLocaleString('en-US') },
+      { label: 'Times a note goes to the bank, if the forger is never caught', value: r.checks.toLocaleString('en-US') },
     ];
   },
 };

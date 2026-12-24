@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/calibration.ts';
 
 A guitar has to be tuned before you play, and tuned again later, because the strings slowly slip. A quantum computer is like that. The waves that control each qubit must have just the right pitch, strength and shape. Finding those settings, and finding them again when they slip, is called calibration.
 
-A very small mistake is hard to see in one try. Do the same move many times in a row and the mistakes pile up until you can see them. A computer program can run these checks by itself.
+A very small mistake is hard to see in one try. If it is the same mistake every time, do the move many times in a row and it piles up until you can see it. A computer program can run these checks by itself.
 
 Where the picture breaks: you can hear a guitar string. You cannot look at a qubit's settings. You have to run test experiments and count the answers.
 
@@ -29,7 +29,7 @@ Where the picture breaks: you can hear a guitar string. You cannot look at a qub
 
 **Limit.** This works for an error that adds the same way every time. Random noise does not add up like that.
 
-**Check again.** The best settings can drift. So a computer checks them again, and retunes only what has moved.
+**Check again.** The best settings can drift. So they are checked again, often by software, which retunes what has moved.
 
 </Depth>
 
@@ -43,9 +43,9 @@ With no gap between pulses, N of them are one long pulse, and for odd N the chan
 
 $$1-\frac{(1+\epsilon)^2\Omega^2}{\Omega_R^2}\sin^2\frac{N\,\Omega_R T_p}{2},\qquad \Omega_R=\sqrt{(1+\epsilon)^2\Omega^2+\Delta^2}.$$
 
-At Δ = 0 this is $\sin^2(N\pi\epsilon/2)$, about $(N\pi\epsilon/2)^2$ while small: the angle errors add. A small offset grows much more slowly, so it is measured differently: a wait of length τ between two half turns puts a phase Δτ on the qubit ([Ramsey sequence](/learn/t1-t2/)).
+At Δ = 0 this is $\sin^2(N\pi\epsilon/2)$, about $(N\pi\epsilon/2)^2$ while small: the angle errors add. A small offset grows much more slowly, so repeating shows it poorly. A wait of length τ between two quarter turns shows it better: it puts a phase Δτ on the qubit ([Ramsey sequence](/learn/t1-t2/)).
 
-**Shape.** A transmon has a third level close by, so fast pulses cause leakage and phase errors. **DRAG** adds a second signal proportional to the time derivative of the first ([Motzoi and others, 2009](https://arxiv.org/abs/0901.0534), who report about ten times lower error in their calculation). Its scale factor is itself [tuned on the device](https://arxiv.org/pdf/1904.06560v5#page=30), because lines that distort the pulse can move the best value away from theory.
+**Shape.** A transmon has a third level close by, so fast pulses can cause leakage and phase errors. **DRAG** adds a second signal proportional to the time derivative of the first ([Motzoi and others, 2009](https://arxiv.org/abs/0901.0534), who report about ten times lower error than earlier smooth pulses in their calculation). Its scale factor is itself [tuned on the device](https://arxiv.org/pdf/1904.06560v5#page=30), because lines that distort the pulse can move the best value away from theory.
 
 **Automation.** [Kelly and others (2018, a preprint)](https://arxiv.org/abs/1803.03226v1) arrange calibrations as a directed acyclic graph: each step depends on earlier ones, each has a timeout after which it is checked again, and a quick data check comes before a full recalibration.
 

@@ -1,0 +1,61 @@
+---
+description: "How superconducting loops and clouds of atoms read very weak magnetic fields, and what each needs to work."
+answer: "Quantum magnetometers read very weak magnetic fields. A SQUID is a superconducting loop whose current limit repeats as the field through it grows. An atom magnetometer watches spins turn at a rate set by the field. Both can sense fields from the brain, each under its own conditions."
+myth:
+  claim: "These sensors work anywhere."
+  truth: "Not in a 2018 brain study by Boto and others. Its wearable atom sensors had a range of ±1.5 nT, worked in a shielded room with extra coils, and saturated during head movements when the coils were off. That is a result about those sensors in that setup."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/magnetometers.ts';
+
+<Depth level="kid">
+
+A compass needle turns to follow the Earth's magnet. Your brain makes magnetic fields too, but they are billions of times too weak to move a needle.
+
+Some sensors can feel them. One kind is a ring of metal so cold that current flows round it without loss. Another kind is a small glass box of atoms, lit by a laser, which spin like tiny tops in a magnetic field.
+
+Where the picture breaks: these are not stronger compasses. They need care: deep cold for one, a very quiet, shielded place for the other.
+
+</Depth>
+
+<Depth level="student">
+
+**The size of the job.** The Earth's field is [about 25,000 to 65,000 nT](https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions). A nanotesla (nT) is a billionth of a tesla. Fields from currents in the brain are [around 100 fT](https://arxiv.org/pdf/1611.02427v2#page=8), and a femtotesla (fT) is a millionth of a nanotesla. So 50,000 nT is 500 million times more than 100 fT.
+
+**SQUID.** A superconducting loop with two [Josephson junctions](/learn/josephson-junction/). The largest current it can carry without resistance goes up and down as the field through the loop grows, and repeats each time the loop gains one flux quantum.
+
+**Atom sensor.** The atoms' spins turn in the field, faster in a stronger field. A laser reads how far they turned. The [Ramsey](/learn/ramsey/) lesson explains reading a turn like this.
+
+**Limit.** Reading a weak field next to a strong one is the hard part. Screens and coils that cancel outside fields are often part of the instrument.
+
+</Depth>
+
+<Depth level="engineer">
+
+**SQUID.** With two identical junctions and a loop of negligible inductance, the critical current is
+
+$$I_c = 2I_0\,\bigl|\cos(\pi\Phi/\Phi_0)\bigr|,\qquad \Phi_0=\frac{h}{2e},$$
+
+with Φ the flux through the loop and $I_0$ one junction's critical current ([Martínez-Pérez and Koelle, Eq. 7](https://arxiv.org/pdf/1609.06182v4#page=3)). Real devices use a feedback loop to [follow changes over many quanta](https://arxiv.org/pdf/1609.06182v4#page=4).
+
+**Atoms.** A spin precesses at a frequency proportional to the field, $f=\gamma B/2\pi$. For rubidium-87 it is [about 7 Hz per nT](https://discovery.ucl.ac.uk/id/eprint/10075433/7/Barnes_Optically%20pumped%20magnetometers%20-%20From%20quantum%20origins%20to.pdf#page=3) in a weak field. Counting only the atoms' own yes or no noise, the smallest field is of order [$\delta B\simeq \hbar/(g\mu_B\sqrt{N\tau T})$](https://arxiv.org/pdf/physics/0611246v1#page=2), with N atoms, coherence time τ, measuring time T, g the Landé factor and μ_B the Bohr magneton.
+
+**By type, conditions first.** This is not a ranking.
+
+- **Superconducting (SQUID).** Needs cooling; brain systems [use liquid helium](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf#page=4). Noise of a SQUID magnetometer can be [down to about 1 fT per √Hz](https://arxiv.org/pdf/1609.06182v4#page=1).
+- **Vapour cell, zero-field.** The most sensitive kind needs a field [near zero, under 10 nT](https://discovery.ucl.ac.uk/id/eprint/10075433/7/Barnes_Optically%20pumped%20magnetometers%20-%20From%20quantum%20origins%20to.pdf#page=5), and, with rubidium, a cell heated to about 150 °C.
+- **A reported laboratory figure.** Potassium atoms, two channels subtracted, a measuring volume of 0.45 cm³: [160 aT per √Hz at 40 Hz](https://arxiv.org/pdf/0910.2206v1#page=1) (an attotesla, aT, is a thousandth of a fT). It was inside [a ferrite shield and two mu-metal layers](https://arxiv.org/pdf/0910.2206v1#page=2), and the sensor's [natural bandwidth is about 3 Hz](https://arxiv.org/pdf/0910.2206v1#page=2).
+- **A brain study, 2018 (Boto and others).** 13 wearable rubidium sensors, [about 15 fT per √Hz each, range ±1.5 nT](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf#page=5), in a [shielded room with field-cancelling coils](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf#page=8). Results were compared with a 275-channel helium-cooled system.
+- **Diamond.** Defects in diamond work at room temperature; groups of them reach [about pT per √Hz](https://arxiv.org/pdf/1903.08176v2#page=3) (a picotesla, pT, is 1,000 fT), and can sit very close to what they measure.
+
+Noise per √Hz is a sensitivity. It does not say how stable a reading is over hours, or how accurate it is.
+
+</Depth>
+
+<Lab title="One field, two ways to read it" intro="Choose a field and a loop size. See the flux through a SQUID loop, its current limit and how fast rubidium atoms would precess." model="Math calculation" notShown="Noise, feedback electronics, unequal junctions, loop inductance, and the failure of the 7 Hz per nT rule and of zero-field sensors in strong fields.">
+<Guess {...guess} />
+<CalcLab id="magnetometers" lab={mathLab} />
+</Lab>

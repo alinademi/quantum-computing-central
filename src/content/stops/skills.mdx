@@ -1,0 +1,68 @@
+---
+description: "Math, physics, coding and lab skills by job role from a 2020 survey, what 2023-24 job ads named, and free courses for the basics."
+answer: "It depends on the role. A 2020 survey of US companies lists software, algorithm, physics, circuit and lab skills for different roles. For most listed roles, no quantum skill was marked by more than half."
+myth:
+  claim: "Quantum job ads ask only for physics."
+  truth: "In a study of 2023-24 job ads in Canada, the UK and the US that named a quantum skill, 56% named physics and 45% named communication."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/skills.ts';
+
+<Depth level="kid">
+
+A school play needs more than actors. Someone builds the set, someone runs the lights and someone writes the program sheet. They all have to talk to each other.
+
+A company that builds quantum computers also needs many skills. Some people use a lot of math. Some use physics, the study of how things behave. Some write computer programs. Some build and test machines. In the list we read, no job asked for all of these.
+
+One university, MIT in the United States, shares much of its [course material online for free](https://ocw.mit.edu/about/).
+
+Where the picture breaks: the jobs in a school play are well known. Quantum work is new, and what we can say comes from a few studies, each made at one time.
+
+</Depth>
+
+<Depth level="student">
+
+**Skills by role.** In 2020 a [survey asked 131 companies](https://arxiv.org/pdf/2109.03601v1#page=3) in a US industry group, and 57 answered. For each job role it lists the [skills that more than half marked as primary](https://arxiv.org/pdf/2109.03601v1#page=5). The four headings below are this page's sorting, not the survey's.
+
+- **Math.** Theoretical mathematics or statistics: error correction scientist, theoretical physicist.
+- **Physics.** Quantum science (chemistry, physics and so on): computational chemist, error correction scientist, experimental and theoretical physicist. Laser and light physics: experimental physicist, photonics engineer. Sensor physics: experimental physicist.
+- **Coding and algorithms.** Software development: computational chemist, DevOps or database engineer, software programmer. Quantum algorithm development: solutions architect, computational chemist, error correction scientist, theoretical physicist, algorithm developer. Machine learning and AI algorithms: solutions architect, data scientist, algorithm developer.
+- **Lab and hardware.** Testing circuits and measuring noise: control systems engineer. Testing devices: test engineer. Mechanical assembly: technician. Cooling systems: cryogenics engineer. Electronics and circuit design: circuit designer. Photonics circuit design: photonics engineer.
+
+In [interviews with 21 US companies](https://arxiv.org/pdf/2006.16444v2#page=6) in 2019, coding and statistics for data each came up at 90% (19 of 21), and 81% (17 of 21) expected laboratory experience.
+
+**Job ads.** A 2025 study read online job ads in Canada, the UK and the US that named at least one quantum skill. In 2023-24, [56% of them named physics](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=93) and [45% named communication](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=94). Python was named in [roughly one third](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=94) over 2021 to 2024.
+
+**Worked example.** Take exactly 100 ads, of which 56 name physics and 45 name communication. That is 101 mentions from 100 ads, so at least one ad names both, and at most 45 do. Shares like these cannot be added into one total.
+
+**Free course material.** MIT calls its OpenCourseWare a [free and open collection](https://ocw.mit.edu/about/). It includes [linear algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), [quantum physics](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/) and [programming in Python](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/). These courses give no practice with lab equipment.
+
+For quantum computing itself, the IBM course [Basics of quantum information](https://quantum.cloud.ibm.com/learning/courses/basics-of-quantum-information) recommends knowing some linear algebra, complex numbers, sets and functions.
+
+**Limit.** The survey is from 2020, and its authors do not know whether those who answered are typical. An ad shows what was asked for, not what a person does at work. Neither says how much of a skill is enough.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The survey's rule.** A skill is listed for a role when more than half of those answering that part marked it as primary. The survey calls a skill [quantum](https://arxiv.org/pdf/2109.03601v1#page=4) when it is specific to the quantum industry and includes quantum knowledge. Of the 19 named roles in [its table](https://arxiv.org/pdf/2109.03601v1#page=5), 7 list at least one such skill and 12 list none. For device or component engineer, no skill passed one half. A skill that is not listed may still be needed. The authors name an [unknown bias in who answered](https://arxiv.org/pdf/2109.03601v1#page=3).
+
+**The job ads.** The data is from Lightcast, a job ad database, for ads posted online from [January 2021 to July 2025](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=91). The group above is ads from any employer that named a skill on the study's [list of quantum skills](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=149). Physics and communication are not on that list. From 2021-22 to 2023-24, [physics went from 48% to 56%](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=93), and [communication from 35% to 45% and computer science from 32% to 39%](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=94).
+
+A second group holds ads that name an enabling skill, such as photonics or cryogenics, and no quantum skill. There, in 2023-24, [photonics was in 73%, physics in 55% and optics in 52%](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=94).
+
+**A European framework.** The [European Competence Framework for Quantum Technologies, version 3.0](https://zenodo.org/records/15209861/files/CFQT_europeanCompetenceFrameworkForQuantumTechnologies.pdf#page=3) (April 2025) sorts the field into 8 domains, with [six proficiency levels from A1 to C2](https://zenodo.org/records/15209861/files/CFQT_europeanCompetenceFrameworkForQuantumTechnologies.pdf#page=5). It is made for [planning and comparing courses, qualifications and job requirements](https://zenodo.org/records/15209861/files/CFQT_europeanCompetenceFrameworkForQuantumTechnologies.pdf#page=1).
+
+**Free course material.** [Linear algebra, 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) (spring 2010), [quantum physics, 8.04](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/) (spring 2016) and [Python, 6.0001](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/) (fall 2016), all in MIT's free and open collection.
+
+The kinds of jobs and the degrees are in [careers](/learn/careers/).
+
+</Depth>
+
+<Lab title="What did the survey list for a role?" intro="Pick a role to see the skills that more than half marked as primary. The survey was made in 2020: 131 companies were asked and 57 answered." model="Real data" source="https://arxiv.org/pdf/2109.03601v1#page=5" notShown="What employers ask for today, how hard a skill is to learn, or what any one company wants.">
+<Guess {...guess} />
+<CalcLab id="skills" lab={mathLab} />
+</Lab>

@@ -1,0 +1,78 @@
+---
+description: "The Hong-Ou-Mandel effect: why two photons that are alike leave a half-and-half beam splitter together, and what the dip in coincidences tells you."
+answer: "Send one photon into each side of a half-and-half beam splitter. With ideal equipment, two photons that are alike in every way always leave together, by one side or the other, so detectors at the two outputs never click at once. This is the Hong-Ou-Mandel effect. For two independent photons, the less alike they are, the more often both detectors click."
+myth:
+  claim: "A dip in coincidences proves that the light is made of identical single photons."
+  truth: "Two laser pulses with a random phase between them give a dip too, down to half of the level for separated pulses on a half-and-half splitter. A deeper dip cannot come from classical waves with a random phase. Even a deep dip does not prove that each input held exactly one photon."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hom.ts';
+
+<Depth level="kid">
+
+Light comes in tiny packets called **photons**. A half-and-half mirror lets through half of the light and bounces the other half.
+
+Now send one photon at it from the left and one from the right, at the same moment. If the two photons are alike in every way, and the equipment is perfect, they always leave on the same side. Both go left or both go right. You never find one on each side.
+
+Why? There are two ways to get one on each side: both go straight through, or both bounce. The two ways cannot be told apart, and in quantum physics they cancel, like a bump on water meeting a dip.
+
+If the photons differ a little, for example one comes a bit later, the cancelling is not complete, and sometimes one comes out on each side. So the mirror can test how alike two photons are.
+
+The picture of two balls breaks here: two balls at a mirror would never cancel each other's ways.
+
+</Depth>
+
+<Depth level="student">
+
+**Two ways to one result.** Call the share of light that a [beam splitter](/learn/linear-optics/) passes T, and R = 1 − T. One photon at each output happens if both pass, or both reflect. For photons alike in every way, these two [amplitudes add with opposite signs](/learn/interference/): T − R. The chance is (T − R)².
+
+- Half-and-half: (1/2 − 1/2)² = **0**.
+- Passing 2/3: (2/3 − 1/3)² = **1/9**. So "they always leave together" needs a half-and-half splitter.
+
+**If they can be told apart,** for example by [polarization](/learn/flying-qubits/) at 90 degrees or by arriving far apart, the chances add instead: T² + R². Half-and-half gives 1/2.
+
+**The dip.** Delay one photon and count how often both detectors click. Far apart, the half-and-half splitter gives one half. Near equal arrival, the count falls, to zero in the ideal case. The **visibility** is how deep the dip is, as a share of the far level.
+
+**Lasers make a dip too.** Two weak laser pulses with a random phase between them reach a visibility of at most 50%. So a dip alone does not show that the light is made of single photons.
+
+**Limit.** These formulas assume no loss and ideal detectors. The [boson sampling lab](/learn/boson-sampling/) shows the same effect with many splitter angles.
+
+</Depth>
+
+<Depth level="engineer">
+
+**One photon in each input.** Lossless splitter, internal states φ and χ (everything but the path: polarization, colour, arrival time). The chance of one photon at each output is the squared length of $T\,\varphi\otimes\chi-R\,\chi\otimes\varphi$:
+
+$$
+P=T^2+R^2-2TR\,x,\qquad x=|\langle\varphi|\chi\rangle|^2 .
+$$
+
+The visibility against widely separated photons is $2TRx/(T^2+R^2)$: it is x on a half-and-half splitter, and 4x/5 at T = 2/3.
+
+**Mixed photons.** If the two photons are independent, with states ρ₁ and ρ₂, average over both: $x=\mathrm{Tr}(\rho_1\rho_2)$. On a half-and-half splitter this is the [SWAP test](/learn/swap-test/) done with light ([Garcia-Escartin and Chamorro-Posada](https://arxiv.org/pdf/1303.6814v1#page=1)). For two identical states, x is their [purity](https://arxiv.org/pdf/1711.00080v1#page=13).
+
+**Different and not pure look the same.** Pure photons with polarizations 45 degrees apart give x = 1/2. So do two photons whose polarization is fully random, each on its own. The dip alone cannot tell which it is. A source needs both [pure and indistinguishable](https://arxiv.org/pdf/0711.1054v1#page=1) photons for a full dip.
+
+**Delay.** Take two equal Gaussian pulses of the same colour, and call one **pulse width** the standard deviation of the photon's arrival time. A delay of τ widths multiplies x by $e^{-\tau^2/4}$, so the dip is a Gaussian too.
+
+**Classical waves.** Let the two inputs be classical waves with brightnesses I₁ and I₂, alike to the share x. Assume: their relative phase is random, uniform and independent of the brightness; the coincidence rate is proportional to the product of the two output brightnesses; the splitter has no loss. Then
+
+$$
+V=\frac{2TR\,x\,\langle I_1I_2\rangle}{TR\langle I_1^2+I_2^2\rangle+(T^2+R^2)\langle I_1I_2\rangle}\le 2TR\le\tfrac12 .
+$$
+
+Weak laser pulses with counted photons obey the same bound, and [need the random phase too](https://arxiv.org/pdf/2006.09335v1#page=8). With a fixed phase the bound fails: one output can be dark.
+
+**The 1987 experiment.** Hong, Ou and Mandel used photon pairs from parametric down-conversion to measure the time between them. A [later review](https://arxiv.org/pdf/2006.09335v1#page=4) describes that work. The abstract of the 1987 paper (Physical Review Letters 59, 2044) gives a width of about 100 fs, set mostly by an interference filter, with an accuracy that could in principle be under 1 fs.
+
+**What a dip does not prove by itself.** That each input held one photon. That purity, rather than a difference between the photons, sets the depth. That two separate sources match, when both photons came from one pair source. And a peak does not prove the opposite of likeness: the entangled polarization state $(|HV\rangle-|VH\rangle)/\sqrt2$ gives one photon at each output of a half-and-half splitter every time.
+
+</Depth>
+
+<Lab title="How alike are two photons?" intro="Choose what goes in, the splitter, the delay and the polarizations. See how often both detectors click. The delay is in pulse widths: one width is the standard deviation of the arrival time of equal Gaussian pulses of the same colour." model="Math calculation" notShown="Loss, real detectors, extra photons from real sources, other pulse shapes or colours, and pulses with different brightness.">
+  <Guess {...guess} />
+  <CalcLab id="hom" lab={mathLab} />
+</Lab>

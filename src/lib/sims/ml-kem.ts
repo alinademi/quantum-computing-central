@@ -2,11 +2,12 @@
 // randomness from it, and on decapsulation encrypt again and compare. It has no security at all.
 // The equations are the lattice lesson's toy (two secret numbers mod 23); the hash is FNV-1a.
 import { makeGuess } from '../guess.ts';
-import { roundTrip } from './lattice-crypto.ts';
+import { publicRows, roundTrip } from './lattice-crypto.ts';
 import { InputError, type MathLab } from './math-lab.ts';
 
 const P = 23, SECRET = [5, 8], REJECT_SECRET = 17;
 export const BITS = 4;
+export { publicRows };
 
 export function fnv1a(text: string): number {
   let h = 0x811c9dc5;

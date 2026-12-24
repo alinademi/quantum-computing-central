@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fnv1a, encrypt, decrypt, encapsulate, decapsulate, change, mathLab, guess, BITS } from './ml-kem.ts';
-import { publicRows } from './lattice-crypto.ts';
+import { fnv1a, encrypt, decrypt, encapsulate, decapsulate, change, publicRows, mathLab, guess, BITS } from './ml-kem.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 const messages = Array.from({ length: 16 }, (_, m) => m);

@@ -56,7 +56,7 @@ Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `d581945b`. Curriculum 
 |---|---|---|---|
 | T bit queries give acceptance degree at most 2T | 2, 3, 22, 28 | PROVEN | Induction on amplitudes; de Wolf §11.2; Beals Lemmas 4.1-4.2 |
 | Parity has approximate degree n and needs at least ⌈n/2⌉ queries | 3, 22, 28 | PROVEN | Correlation with the parity character; Beals; childs-notes 21.5 |
-| Myth: one query gives two-bit parity, not a long row | 5, 6 | PROVEN | ⌈3/2⌉ = 2 |
+| Myth: one query gives two-bit parity, not three or more | 5, 6 | PROVEN | ⌈3/2⌉ = 2 |
 | Kid: weighted sum of products; a check adds at most two switches; one product must hold all; half n checks; two at once, not three | 16 | PROVEN | Same facts in plain words |
 | Two-bit parity x₁+x₂−2x₁x₂; four bits need degree 4 even with error below half | 22 | PROVEN | Expansion; same correlation argument |
 | Pairing with Deutsch achieves ⌈n/2⌉; calls, not time | 22 | PROVEN | XOR of a pair in one query |
@@ -68,7 +68,8 @@ Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `d581945b`. Curriculum 
 ### Findings
 
 - **P2, fixed.** The kid level said a check raises "the degree of its answer odds" and never said what that is.
-- P3, not fixed: `truth` says "not a long row" where "not three or more" is exact; the engineer level says "a final unpaired bit costs one query" without first saying that pairs are queried together; the lab intro says it computes all coefficients but shows the top one and a count.
+- P3, fixed in `329dcc5d`: `truth` said "not a long row" where "not for three or more" is exact.
+- P3, not fixed: the engineer level says "a final unpaired bit costs one query" without first saying that pairs are queried together; the lab intro says it computes all coefficients but shows the top one and a count.
 
 ### Sources read
 

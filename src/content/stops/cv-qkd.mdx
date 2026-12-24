@@ -1,6 +1,6 @@
 ---
 description: "Put a secret key into the amplitude and phase of laser light, read it with coherent detectors, and see what fiber loss and error correction do to it."
-answer: "Continuous-variable quantum key distribution puts random numbers into the amplitude and phase of weak laser light. The receiver reads them with a coherent detector, which mixes the light with a strong reference beam, instead of counting single photons. Both ends then distill a secret key from their noisy numbers."
+answer: "Continuous-variable quantum key distribution puts random numbers into the amplitude and phase of weak laser light. The receiver reads them with a coherent detector, which mixes the light with a strong reference beam, instead of counting single photons. When the noise is low enough, both ends distill a secret key from their noisy numbers."
 myth:
   claim: "It can use telecom parts, so it works like any fiber link."
   truth: "A data link only has to get the message through. Here the two ends must also end up knowing more than a spy who took the lost light. A key is left only if the extra noise on the link is measured and small and the error correction is good enough."
@@ -48,13 +48,21 @@ Where the picture breaks: a light wave is not a clock hand with an exact length 
 **Key rate per pulse**, in the [form used for reverse correction](https://arxiv.org/pdf/1906.01645v1#page=39):
 
 $$
-K=\beta I_{AB}-\chi_{BE},\qquad I_{AB}=\tfrac12\log_2(1+\eta V_A)
+K=\beta I_{AB}-\chi_{BE}
+$$
+
+$$
+I_{AB}=\tfrac12\log_2(1+\eta V_A)
 $$
 
 where β is the error correction efficiency and $\chi_{BE}$ is the most (the Holevo quantity) the spy's stored light can tell about Bob's values. With loss only, the spy holds the share 1 − η, as after a beam splitter with nothing on its other input:
 
 $$
-\chi_{BE}=g\!\left(\frac{(1-\eta)V_A}{2}\right)-g\!\left(\frac{\nu-1}{2}\right),\qquad \nu=\sqrt{\frac{(1+V_A)\,(1+(1-\eta)V_A)}{1+\eta V_A}}
+\chi_{BE}=g\!\left(\frac{(1-\eta)V_A}{2}\right)-g\!\left(\frac{\nu-1}{2}\right)
+$$
+
+$$
+\nu=\sqrt{\frac{(1+V_A)\,(1+(1-\eta)V_A)}{1+\eta V_A}}
 $$
 
 with $g(n)=(n+1)\log_2(n+1)-n\log_2 n$.

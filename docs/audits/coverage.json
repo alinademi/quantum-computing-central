@@ -402,10 +402,11 @@
     },
     {
       "id": "blind-qc",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/78",
-      "fingerprint": "e90807d5904546f1d8454e9f2212852121e0cc343b4c04795968a7cb6eb6058d",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/blind-qc.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "1035750782a7c6ddc63fe1ffac9114c7d59572acc3cd7f6dc6b673803bdfd046",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "bloch",
@@ -437,10 +438,11 @@
     },
     {
       "id": "bound-entanglement",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/59",
-      "fingerprint": "9f1fe4ae0b35ecc6de93cfaa19920448322335ecebe12b52afcccdf9ec10dd00",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bound-entanglement.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "9082d8d9355fb0617a9416ce29ab05700b257d4ab6035f6430aa74c4d0a01115",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "bqp",
@@ -472,10 +474,11 @@
     },
     {
       "id": "certification",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/71",
-      "fingerprint": "2610ab3eceb0b293ee26b06d9a802ab93f9e8a084ec1c9c4ba82bd79f2a148e2",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/certification.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "8bac2ad20133dd5a4e40253fae7d630e930b6f41ee4e364f99de8b5548f2b47e",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "channel-representations",
@@ -521,10 +524,11 @@
     },
     {
       "id": "classical-capacity",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/52",
-      "fingerprint": "71199b3c5785f68e7954fe3c35c347e984674c966ccd9b1b96c50f718c5315ae",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/classical-capacity.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "fd1c5731d62ac9ddd1a5dfd160a5d77be20470b749c788103a52aeaa9e73ded1",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "classical-codes",
@@ -578,17 +582,19 @@
     },
     {
       "id": "code-distance",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/96",
-      "fingerprint": "310b46051321d15925d77cdca1c45cc1c850bb7b88196094de8e0fff5fb9678c",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/code-distance.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "de0b46578d6c208118d02bbed3fd2167a018a1dc37f24a1017c454d92b0b2b97",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "coherence-resource",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/65",
-      "fingerprint": "9618d965033362ed4365638eca277bcc8b1b4796dd1e26ee30adb427293c7ffc",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/coherence-resource.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "8e1dfb50cb547ef5b547ad817e83dada18be7004cc5d9d36214354b5245391b6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "collision-finding",
@@ -679,10 +685,11 @@
     },
     {
       "id": "crypto-basics",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/74",
-      "fingerprint": "925bce1ed9d8b15fcdc65f8f0e96edda143e761c3d66928ed1f04ce3ef428755",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/crypto-basics.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "a4d6c6a289dba21d298c6e889ffccbfdb9548536fab37a9c28f2a41c5fbad1f2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "css-codes",
@@ -794,10 +801,11 @@
     },
     {
       "id": "discord",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/64",
-      "fingerprint": "856468a60f20c4d61d9e0b0aa762eb0e61eaa4555a117ba27b6a8e3ad1e3181c",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/discord.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "23a4f9874ee91127e6fb5e272c7122800c0cf82b8667cf83075793ae6811dcad",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "discrete-fourier",
@@ -843,10 +851,11 @@
     },
     {
       "id": "ea-capacity",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/55",
-      "fingerprint": "3e98e590083adaf69ff3f04ef3b1190bc336b10b1ccab2f317143fab9a57c9c0",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ea-capacity.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "18c1b07aa478ef98feb2cf7e1d9c7f0701f1e81a62654b6996383180794f605d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "early-ft-qpe",
@@ -885,10 +894,11 @@
     },
     {
       "id": "entanglement-distillation",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/60",
-      "fingerprint": "ff78e0e2e7712d210118728a28d6ba63918a8404a74c2af5490e15757a7398bd",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-distillation.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "90cd3b645956ebcf0b94309220e09c91a0f719c48233da154cb5330347de6548",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "entanglement-entropy",
@@ -899,10 +909,11 @@
     },
     {
       "id": "entanglement-measures",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/58",
-      "fingerprint": "2a58bb7c29101c2fd95009549e80c3e020d1cd5b5a9989910e8df4b7d8bb7683",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-measures.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "03597e2cba9eef100f06350710c106324b61661789d9f85e13b6b1e1b713696b",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "entanglement-swapping",
@@ -936,17 +947,19 @@
     },
     {
       "id": "error-correction",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/89",
-      "fingerprint": "b5651e60e8086e96b19abe78aa05cd15132093d01ca26016b7e5fcdea7e9d2a9",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/error-correction.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "cad1923eeb96ec83371164cbe22c42318cecce722bf349325413668a50da42e8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "error-discretization",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/95",
-      "fingerprint": "9f90a67391f1314a97aed8c24e7e919c0c33d6c12423653e3f83873fedb52c02",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/error-discretization.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "ab128dbf76287d1350ffa638d42dfb268c7eaf0f0a1e104d990e526945aaa754",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "error-mitigation",
@@ -1017,10 +1030,11 @@
     },
     {
       "id": "five-qubit-code",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/99",
-      "fingerprint": "fcb5bccb50c437cac3411c80f3fac3352be8bbcb2527dc353174c74cd760bbac",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/five-qubit-code.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "80aab81fbd1490e251e4e7f6c1e0a8ed67ecbcda0cf44eddb0c430e94e11d7ff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "forrelation",
@@ -1046,10 +1060,11 @@
     },
     {
       "id": "gate-set-tomography",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/70",
-      "fingerprint": "ab08a732346dba8b579718063c9b336de9c38c7018ab5efeeb2d85bc1465324f",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/gate-set-tomography.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "2cc765144e0c93af58e7759f5569ee78308d0616d6d6f660de3e38d6df4f5b77",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "gate-teleportation",
@@ -1151,10 +1166,11 @@
     },
     {
       "id": "grover-symmetric",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/77",
-      "fingerprint": "5a0eac88432a4bedd08b6526a84de9dcd4ed92489fdcb2f2dbebab958f7c948a",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/grover-symmetric.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "7382b8cc4be424fb0a3fca60f7e8e6afaa69657de51945bd6b1910a0c116ec60",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "hadamard",
@@ -1200,10 +1216,11 @@
     },
     {
       "id": "holevo-bound",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/50",
-      "fingerprint": "c593031dc236ed61b4c1bae72ddd8cf84ee5a6f2fe02857f32596fac1e70f593",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/holevo-bound.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "f33001ea0e7eaa95f96ec748d1cbfab9eb7345b032c275e34d3998575b78c82d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "hypothesis-testing",
@@ -1344,10 +1361,11 @@
     },
     {
       "id": "magic",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/68",
-      "fingerprint": "649f4f387e5d6f96c5c96de94ee57d0d6d3bcd928fab0cbb993d87f1e6366890",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/magic.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "eb9a674e7a35ced52094c1298bc61cfc3683b8c405592bdf5f685fc35c4ec768",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "magic-states",
@@ -1749,10 +1767,11 @@
     },
     {
       "id": "physical-vs-logical",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/92",
-      "fingerprint": "7cdbf7a986fc379c988115277f6438560266e6c43dc31bad3a2db7b0ee3408bb",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/physical-vs-logical.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "55fc2f3f06ec3295cef84aa4a3ce6c1edfccb2e5c7bdfc32a8db95e54bb9c920",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "pictures",
@@ -1813,10 +1832,11 @@
     },
     {
       "id": "private-capacity",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/57",
-      "fingerprint": "bf655d2c1c0642427e11d4aebf24cdc2808c271ca28b09ba817b580970b604ab",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/private-capacity.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "c17d421904fa48dd2c617c9ca88174508f575973f81a82294ab1c2535bee0c05",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "probabilistic-bits",
@@ -1834,10 +1854,11 @@
     },
     {
       "id": "process-tomography",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/69",
-      "fingerprint": "0a66932d2ed8dbf038a07919705c9f15128fc952480747d0c0b54376c6a0f826",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/process-tomography.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "7d7c378a7937ccb507b7747c80a96afe0daf680c350674c6c60631d75025551e",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "projectors",
@@ -1963,10 +1984,11 @@
     },
     {
       "id": "quantum-capacity",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/53",
-      "fingerprint": "d4bed807a7e6904e31c79834c5d4ba67fa7272b791449618b9dda7e9546eb8a9",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-capacity.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "bb0b5bf6690bf90ce8c7524fad268026814184eda4702c0dda401e7c3d676043",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "quantum-counting",
@@ -1998,10 +2020,11 @@
     },
     {
       "id": "quantum-one-time-pad",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/76",
-      "fingerprint": "b69a6fef8564b4170dd436ad7fe55c4b71d13d5f26a8e4bccc84466f15eb8542",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-one-time-pad.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "6cec40dde8f7fec1b9d9f5befe35efb6e2150630416ef3ac29bb41ad6c843439",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "quantum-parallelism",
@@ -2019,10 +2042,11 @@
     },
     {
       "id": "quantum-thermo",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/67",
-      "fingerprint": "3e5fca8ce06a74fef5e873816e8846d5b066ec2af87b2956d5f573662ca988c0",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-thermo.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "0dc9ebf3e5ed74697e3fd7ccf369895b508e82ceda2241c103d436d9983b0a34",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "quantum-walks",
@@ -2083,17 +2107,19 @@
     },
     {
       "id": "random-access-codes",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/51",
-      "fingerprint": "e3e893d353a5108f6bbba67d925c231fc59a77efd8bb51cd7628463da413f675",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/random-access-codes.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "5d9266205e903bb799de62c82764fd393f16ddd24b84114c0a65ab1aceb9f89b",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "randomized-benchmarking",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/72",
-      "fingerprint": "c63c6b6517e6932645644889d7766966a7df6e13b83f1ba9502fc1f0d1b6093d",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/randomized-benchmarking.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "772826344ca48833f6d15500f7da2166a54ab6b0a059b77a4ccdd70bcb497fcc",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "rcs",
@@ -2133,17 +2159,19 @@
     },
     {
       "id": "repetition-code",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/93",
-      "fingerprint": "6b71a02038dc772b602aec8c0b735a1a08613adb3ac9a1ea87417aac72ebc9be",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/repetition-code.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "bc69b8c441fc821d00b3efc5c83b0423529997d3892c553afdb4bf8745c69594",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "resource-theories",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/66",
-      "fingerprint": "118d1cb2a20142d37e55dd6ead9a038d4b765f512b2f00f7d00314911312d0fc",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/resource-theories.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "93132c6ec4d96d8c87dea15315f41861c29e84eb591b993f6721818970c3e1a7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "reversible",
@@ -2175,10 +2203,11 @@
     },
     {
       "id": "schumacher",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/54",
-      "fingerprint": "405850186d510d1429e43928bf456f2c28ddd227c8a6ed4d9ed88cb77e521e62",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/schumacher.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "a93d36acf99aa5016f8cedeb52164245e059ba285c884c6666486c62aafb7366",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "sdp-solvers",
@@ -2196,10 +2225,11 @@
     },
     {
       "id": "self-testing",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/61",
-      "fingerprint": "cbbff6aa643477dd8167f1dc22142139be791222fd92690402fa1759fe87d3b6",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/self-testing.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "a4347698c7dd6a6b2448989f0f6d3df8af4aff68c308fadf03ca095b474efb90",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "separability",
@@ -2225,10 +2255,11 @@
     },
     {
       "id": "shor-code",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/94",
-      "fingerprint": "16bc1305d43da35c12ae3bc4681c8ba67faa0f26d803da67057a0d0543611261",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/shor-code.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "7e786efa9c68baf1987a022a5d1c74b1e97c3948a67dc4191f7b978d9e6b9fe2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "shots",
@@ -2316,10 +2347,11 @@
     },
     {
       "id": "stabilizers",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/97",
-      "fingerprint": "2502b7955c52ddc90b81f1aa4ec750ca6632269e972d2fdfd4ffa5b0c831a2fc",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/stabilizers.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "782b0fef0cd1e95eed67eb2e856949c5ecc3f6e396119a7fb310bdd068cc52c9",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "state-discrimination",
@@ -2344,17 +2376,19 @@
     },
     {
       "id": "steane-code",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/98",
-      "fingerprint": "c287766f30e87414d47b983e11cdcf2091511e6367030d0083cd5602e29150c5",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/steane-code.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "81dd8522f8d42e59bc6ac47bf0b09024e87420745028e3a3f80a2a743cab375c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "steering",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/63",
-      "fingerprint": "29741eea9376c7e767df41dd30114e54ca2822c48fe4f193be9dec13d37b6518",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/steering.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "d23a5f2c723c8ee6f23cd1aa344d4bfaa02283c71d38040392c51e0565a54acb",
+      "layout_fingerprint": "0389374857301fb801ba590e7b70729c77479d2e76b881affb78c5517c8b1bb1"
     },
     {
       "id": "stern-gerlach",
@@ -2402,17 +2436,19 @@
     },
     {
       "id": "superactivation",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/56",
-      "fingerprint": "edfcc2697bd04aa646d9552d9c47cf5b240ebb1bd1a40d5437e638d68c8e023c",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/superactivation.md",
+      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
+      "fingerprint": "9f1babea36e1fe7e6fa2c25c2a06f42bb1ab9b6bb239fd97efd9dca1ed6da6dc",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "superdense",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/73",
-      "fingerprint": "c9dc116fa72602060019d5f1f1eac7877d129e518e169193332ac55219784ff2",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/superdense.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "fc0138945a8c73830c820cb61c6bc64acf09c0b05d86b908697ad07cd53e6756",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "superposition",
@@ -2453,10 +2489,11 @@
     },
     {
       "id": "syndrome",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/91",
-      "fingerprint": "b8236bc08af9fe7764e7b9fb9b97e98d8cd62cb793c60ea0a2a0d4899c77ec2c",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/syndrome.md",
+      "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
+      "fingerprint": "0642bb217d9a069fc14f2f35a2445ff0dadc71ad2cf522787b9b2f6ec2ca1154",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "szegedy-walk",
@@ -2481,10 +2518,11 @@
     },
     {
       "id": "teleportation",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/75",
-      "fingerprint": "bd2ed08c34119cf69d8ecdc73fee94c5f40329ddfa80e7b3030cd8751bde735c",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/teleportation.md",
+      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
+      "fingerprint": "325594c4cf18bbba7ce1b69cfbd58d1c6ad862ed1f58298adce113ee9acc0881",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "tensor-product",
@@ -2574,10 +2612,11 @@
     },
     {
       "id": "tsirelson",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/62",
-      "fingerprint": "cd587c2a529177ed897a8ecdf672cc15bb606a5e8070a127eb29c8c986de1ad0",
-      "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/tsirelson.md",
+      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
+      "fingerprint": "0a2e3b7d41786de7568b3e34d58ede55311a0f735304689755efec3e2f95749a",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "twirling",

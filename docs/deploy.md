@@ -36,7 +36,11 @@ Done 2026-12-12.
 
 ## Node version
 
-The first Cloudflare build on 2026-12-12 used Node 24.22.1 (npm 10.9.2). No version is pinned, so the build image default applies.
+Node 24.22.1, pinned in `.nvmrc`. CI (`actions/setup-node`), Cloudflare Workers Builds and `nvm use` read that file. To change the version, edit `.nvmrc` and this section.
+
+Cloudflare's [build image page](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) (read 2026-12-24) says a `.nvmrc` file sets the version, and lists 24.22.1 as preinstalled. Keep `NODE_VERSION` unset in the dashboard. No Cloudflare build has run with `.nvmrc` yet: check the log of the next one.
+
+The first Cloudflare build on 2026-12-12 used Node 24.22.1 (npm 10.9.2) without the file.
 
 ## Which commit is live
 

@@ -1,6 +1,6 @@
 # who-builds: lesson build (#240)
 
-[Issue #240](https://github.com/alinademi/quantum-algos/issues/240). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 90e978123913a936d9f432d8fb47098f46d694d2. Line numbers refer to `src/content/stops/who-builds.mdx` at that commit. Data and lab `src/lib/sims/who-builds.ts`, tests `who-builds.test.ts`.
+[Issue #240](https://github.com/alinademi/quantum-algos/issues/240). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 31ac8e8cb312eace99f46e643a7ceb47d4727239. Line numbers refer to `src/content/stops/who-builds.mdx` at that commit. Data and lab `src/lib/sims/who-builds.ts`, tests `who-builds.test.ts`.
 
 **Scope:** main builders by qubit type, from big tech to startups and national labs. **Needs:** modality-compare (built).
 

@@ -1,0 +1,65 @@
+---
+description: "What a resource estimator takes in, how it counts logical qubits, steps and T states, and why its answer depends on what you put in."
+answer: "A resource estimator is a program that turns a description of a quantum program, and of a machine, into counts: logical qubits, steps, costly gates and, with a model of the hardware, physical qubits and run time. Each answer follows from the counts, error rate, error-correcting code, error budget and design choices that were put in."
+myth:
+  claim: "An estimator tells you how big the machine must be."
+  truth: "It tells you what follows from what was put in: the counts, the error rate, the code, the error budget and the design choices. Studies differ even in which gates they count. No machine of that size exists to test an estimate against."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/resource-estimators.ts';
+
+<Depth level="kid">
+
+Before building a house, someone can type its plan into a program that answers: this many bricks, this many days. Type a different plan, or choose a different kind of brick, and the answer changes.
+
+A resource estimator does this for a quantum program. You give it the program and a description of an imagined quantum computer. It answers how many qubits and how much time the job would need.
+
+The program does not know whether that computer can be built. It follows rules: how many mistakes the machine makes, how mistakes are caught and how much risk of failure you accept. Change a rule and the answer moves.
+
+Where the picture breaks: builders can check a house estimate against houses that stand. No quantum computer of the size these programs describe exists, so their answers cannot be checked that way yet.
+
+</Depth>
+
+<Depth level="student">
+
+**Two tools.** Microsoft's documentation, on a page dated 17 June 2026, describes the [Microsoft Quantum resource estimator](https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation), an open-source tool in its Quantum Development Kit. It asks for four things: the program, the hardware, the error correction with its T state factories, and an error budget. It tries many designs and returns those that no other design beats on both qubits and time, within the budget.
+
+[Qualtran](https://arxiv.org/pdf/2409.04643v1#page=31), a library from Google Quantum AI and others, is used to write algorithms from building blocks, count their gates by type and pass the counts to cost models for the surface code.
+
+**The counting step.** A program uses some qubits, rotations, Toffoli gates and measurements. An estimator turns these into logical qubits, time steps and [T states](/learn/magic-states/), the special states that feed T gates. The lab follows one published method, from a [2022 preprint](https://arxiv.org/pdf/2211.07629v1#page=29). Neither tool is run.
+
+**Worked example.** The preprint's chemistry program uses 1,318 qubits. With room to move information, that is 2 × 1,318 + 103 + 1 = 2,740 logical qubits. Its 206 million rotations take 25 T gates each, and each Toffoli takes 4 T states, about 545 billion T states in all. The preprint prints 2,740 and 544 billion. We show only this example, because the preprint's other two do not follow from the counts it prints (the spin case is noted in [resource estimation](/learn/resource-estimation/)).
+
+**Then the distance.** The more logical qubits and steps there are, the larger the [code distance](/learn/surface-code/) must be. Here it is 33 at a 0.1% error rate and 17 at 0.01%.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Counting** ([Beverland and others, eqs. D1, D3 and D4](https://arxiv.org/pdf/2211.07629v1#page=29)). With $Q_a$ algorithm qubits, $M_R$ rotations in $D_R$ layers, $M_T$ T gates, $M_F$ Toffolis and $M_M$ measurements:
+
+$$
+Q = 2Q_a + \lceil\sqrt{8Q_a}\rceil + 1, \qquad k = \lceil 0.53\log_2(M_R/\epsilon_s) + 5.3\rceil,
+$$
+
+$$
+C = M_M + M_R + M_T + k\,D_R + 3M_F, \qquad M = k\,M_R + 4M_F + M_T,
+$$
+
+where $\epsilon_s$ is the share of the failure budget for making rotations from T gates, C is the fewest logical time steps and M the number of T states. These are the method's estimates, not laws.
+
+**The budget.** The method gives [a third each](https://arxiv.org/pdf/2211.07629v1#page=31) to logical errors, T state errors and rotation errors. If each of the three fails with chance at most ε/3, the chance that any fails is at most ε.
+
+**Distance.** The smallest odd d with $A\,(p/0.01)^{(d+1)/2}\,Q\,C \le \epsilon/3$. The preprint uses A = 0.03. Qualtran offers that preset and [one with A = 0.1](https://arxiv.org/pdf/2409.04643v1#page=32).
+
+**Other choices move the answer too.** Qualtran's paper describes [several layouts for the logical qubits](https://arxiv.org/pdf/2409.04643v1#page=31): one adds 50% for routing, others trade space for time. The lab stops before factories, layouts and run time. For a whole bill, see [resource estimation](/learn/resource-estimation/), and for the price of one logical qubit, [physical and logical qubits](/learn/physical-vs-logical/).
+
+</Depth>
+
+<Lab title="Count it like an estimator" intro="The boxes start with the counts of a chemistry program from a 2022 preprint. Change a count, the budget, the error rate or the constant and see what moves." model="Resource model" notShown="T state factories, run time, the total number of physical qubits, layouts and routing, and the two tools themselves: neither is run.">
+<Guess {...guess} />
+<CalcLab id="resource-estimators" lab={mathLab} />
+</Lab>

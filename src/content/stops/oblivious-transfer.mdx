@@ -29,7 +29,7 @@ Where the picture breaks: the other note is not simply blank. Reading in a way h
 
 In **1-out-of-2 oblivious transfer**, Alice has two bit strings, $s_0$ and $s_1$, and Bob has a choice c. At the end Bob has $s_c$ and knows nothing about the other string, and Alice knows nothing about c.
 
-**Why it fails with no limits.** To hide c from Alice, what she holds at the end must look the same for both choices. Then Bob, who keeps his whole side quantum, can turn the run for c = 0 into the run for c = 1 by acting on his own side only. It is the same trick as in [bit commitment](/learn/bit-commitment/). So he can read both strings. This is Lo's result.
+**Why it fails with no limits.** To hide c from Alice, what she holds at the end must look the same for both choices. Then Bob, who keeps his whole side quantum, can turn the run for c = 0 into the run for c = 1 by acting on his own side only. It is the same trick as in [bit commitment](/learn/bit-commitment/). So he can read both strings. This is Lo's result: secure computation between two distrustful players fails in general.
 
 **A simple protocol.** It uses the four states of [BB84](/learn/bb84/).
 
@@ -40,6 +40,8 @@ In **1-out-of-2 oblivious transfer**, Alice has two bit strings, $s_0$ and $s_1$
 5. Bob has the right bits for one basis, so he can compute $s_c$.
 
 **What stops Bob** is the wait. To get both strings he would have to keep the qubits until he hears the bases. **What stops Alice** is that Bob never sends her anything, so she cannot learn c. That a cheating Alice gains nothing else either is a separate proof.
+
+**When it does work.** Proofs cover two kinds of poor memory. His memory holds too few qubits: fewer than n/4, less an allowance for the string length. Or whatever he stores gets noise, qubit by qubit, and he treats each qubit on its own.
 
 **Worked numbers.** A cheating Bob whose memory keeps each qubit with chance r = 0.6, and otherwise leaves a random one, is right about a stored bit with chance (1 + 0.6)/2 = 80%. Measuring at once, halfway between the bases, is better: about 85%. With each qubit attacked on its own, all 20 bits of a 20-qubit run come out right about 4% of the time.
 

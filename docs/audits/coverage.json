@@ -455,6 +455,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "benchmark-tools",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/benchmark-tools.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "4bb965cb80da744fd38224627845df45e66939d6833829eb7aa418274d1547f8",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "bernstein-vazirani",
       "kind": "historical",
       "report": "docs/audits/batch-08.md",
@@ -618,6 +626,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "circuit-cutting",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/circuit-cutting.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "a7aa307af06ab50ad81565209dd8fb072d65de52ad362ffe979c2da3cdb08ea1",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "circuit-identities",
       "kind": "historical",
       "report": "docs/audits/batch-06.md",
@@ -638,6 +654,14 @@
       "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
       "fingerprint": "945fc26f007d8d3d065ac9a01ab9ec9c0de2883b518a0af32cb355ae196f0383",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "circuit-qed",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/circuit-qed.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "337a5a2637d2a8ae17f8e3afe2a0fc54fb798e0ea01b57177816640b974c2546",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "circuits",
@@ -1347,6 +1371,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "fluxonium",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fluxonium.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "52267a8219392af3e542d48001e356ccbf94d9f9f3e63507a95e67563a03d318",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "flying-qubits",
       "kind": "reviewed",
       "report": "docs/audits/stops/flying-qubits.md",
@@ -1429,6 +1461,14 @@
       "report": "docs/audits/batch-12.md",
       "fingerprint": "a66fceae3ffb0710de365fbc2a586c227bda26b2f85e23c4a8299ac2a2782c18",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "geopolitics",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/geopolitics.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "1022ccb716545dc69f315729dcf8ea2e51751baac5ca32afefdfdf0823106a61",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "gf2",
@@ -1704,6 +1744,14 @@
       "report": "docs/audits/batch-04.md",
       "fingerprint": "da727efadb587765b12ee6492bc26a0dcbc91fc96609e74b207e24680201bce3",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "investment",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/investment.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "c86beae2b93bec2a6654061cdf5fe7b1b752ca0e9fe4483fc8241eaa1b546350",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "iqp",
@@ -2609,6 +2657,22 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "qkd",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qkd.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "1d0862e14adbab510c6fc3284f3b99c1504af553990d25d113329883202ab1a8",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
+      "id": "qkd-security-proofs",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qkd-security-proofs.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "c182c744706016d0e4b1a1013bc893d5a5d300bd95c7c7013066a6093272489f",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "qldpc",
       "kind": "reviewed",
       "report": "docs/audits/stops/qldpc.md",
@@ -3018,6 +3082,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "resource-estimators",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/resource-estimators.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "e3f4c06b5769fd4a13b6b4fb647f31de10af2b594eef7023cf8b0a3d6d233c31",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "resource-theories",
       "kind": "reviewed",
       "report": "docs/audits/stops/resource-theories.md",
@@ -3077,6 +3149,14 @@
       "revision": "0fde38eddd7a29f574c842ece8c954dd8893c6cf",
       "fingerprint": "3392a0da7ed53696d09081564d2302603a37401ce87264e6ae55c139a9361f6a",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "scaling",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/scaling.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "048a7ba9eb9d982e0cbd2652e38c14c9eee0880e280fc3cbc75740d182bac8bb",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "schmidt",
@@ -3204,6 +3284,14 @@
       "revision": "b72aaa56c8871ee5db0aa61daab27b643a3d36ed",
       "fingerprint": "75cdbe6c1bd2258574fb226e6eb441e3fdeac96c45206dc9e59bb1abe9a26e37",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "skills",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/skills.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "b8cfd83aee7df6ac0f35e8ae56f64bb06143781c394703fbaa14e620993cb844",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "software-stack",
@@ -3422,6 +3510,14 @@
       "report": "docs/audits/batch-03.md",
       "fingerprint": "72a4fd6982144c42c9626ad7d2a8272d287ea324c69583f9a56339a31d63aa1b",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "supply-chain",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/supply-chain.md",
+      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
+      "fingerprint": "c41260863c3599ec1063ebb874c1681fe740e2ffa9482550a3657603ff5c3479",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "supremacy-arguments",

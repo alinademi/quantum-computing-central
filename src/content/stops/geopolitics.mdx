@@ -1,0 +1,85 @@
+---
+description: "Why governments treat quantum technology as strategic, and what US, UK and EU export control texts say about quantum computers."
+answer: "Governments give security reasons for controlling exports of some quantum computers and parts. One worry is that a large enough quantum computer could break widely used public-key encryption. US, UK and EU texts name quantum items."
+myth:
+  claim: "Every quantum computer is export controlled."
+  truth: "The US entry for quantum computers has thresholds and leaves out annealing machines. Other rules can still apply to an export."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/geopolitics.ts';
+
+This page is not legal advice, and rules change. Only US, UK and EU texts were read, on 24 December 2026.
+
+<Depth level="kid">
+
+Some tools can do good and harm. A strong drill helps to build a house, and it can also open a safe. Governments keep lists of such things. A seller may need permission before sending one of them to another country.
+
+Some quantum computers are on these lists, and so are some parts, such as special very cold fridges. Governments give security as the reason.
+
+One worry is about secret messages. One day a very large quantum computer could open the kind of lock that protects many messages on the internet.
+
+Where the picture breaks: a drill can open a safe today. A quantum computer [big enough to open that lock](/learn/rsa/) is not built yet.
+
+</Depth>
+
+<Depth level="student">
+
+**Why states treat quantum technology as strategic.**
+
+- **Codes.** A US presidential order of 22 June 2026 says large quantum computers [will pose a significant threat](https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf#page=1) to widely used encryption, and that data collected now could be decrypted later. A US standards institute report of 2016 [names the systems](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6) that a powerful enough quantum computer would break. The dates for moving to new systems are in [post-quantum migration](/learn/pqc-migration/).
+- **Parts.** A second order of the same day asks for [a plan that analyzes quantum supply chains](https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12910.pdf#page=3).
+
+**Export controls.** Some goods have both civil and military uses. Before one is sent abroad, the seller may need a license, which is a permission from a government.
+
+**Reasons, each in its own text's words.**
+
+- The US rule that added quantum computers names [national security, regional stability and antiterrorism](https://www.govinfo.gov/content/pkg/FR-2024-09-06/pdf/2024-19633.pdf#page=10).
+- The UK note on its 2024 amendment speaks of technologies that [could present a threat to national security](https://www.legislation.gov.uk/uksi/2024/346/pdfs/uksiem_20240346_en_001.pdf#page=3).
+- The European Commission says its controls on such goods in general serve [international peace and security and the protection of human rights](https://policy.trade.ec.europa.eu/news/2025-update-eu-control-list-dual-use-items-2025-09-08_en).
+
+**Dates.**
+
+- **US.** Quantum computers were added with effect from [6 September 2024](https://www.govinfo.gov/content/pkg/FR-2024-09-06/pdf/2024-19633.pdf#page=1). A rule in force from [15 December 2026](https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=1) adds other items, such as very large helium refrigeration systems. It does not change the lines for quantum computers.
+- **UK.** An amendment with quantum entries came into force on [1 April 2024](https://www.legislation.gov.uk/uksi/2024/346/pdfs/uksi_20240346_en.pdf#page=1). Later changes were not read.
+- **EU.** The Commission [adopted an update on 8 September 2025](https://policy.trade.ec.europa.eu/news/2025-update-eu-control-list-dual-use-items-2025-09-08_en) that adds quantum computers and related items. The date it came into force was not read. A further update of the list was [adopted on 14 September 2026](https://policy.trade.ec.europa.eu/news/2026-update-eu-control-list-dual-use-items-2026-09-14_en).
+
+**Worked example.** A made-up machine has 150 physical qubits, and its two-qubit gates err 0.1% of the time. The US line for 100 to 199 qubits asks for an error of at most 0.1%, so the numbers match it. At 0.2% they match no line.
+
+**Limit.** Matching two numbers is not a legal answer. The rule defines its words, and other rules can apply.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The US entry, ECCN 4A906.a**, in the [code as up to date on 22 December 2026](https://www.ecfr.gov/current/title-15/part-774/appendix-Supplement%20No.%201%20to%20Part%20774). Each line is for quantum computers supporting that many physical qubits, with a C-NOT error of at most the value:
+
+| Line | Physical qubits | C-NOT error |
+|---|---|---|
+| a.1 | 34 to 99 | 0.01% |
+| a.2 | 100 to 199 | 0.1% |
+| a.3 | 200 to 349 | 0.2% |
+| a.4 | 350 to 499 | 0.3% |
+| a.5 | 500 to 699 | 0.4% |
+| a.6 | 700 to 1,099 | 0.5% |
+| a.7 | 1,100 to 1,999 | 0.6% |
+| a.8 | 2,000 or more | no limit |
+
+The qubits must be "fully controlled" (they can be calibrated, initialized, gated and read out as needed), "connected" (a two-qubit gate can be done between any pair, not necessarily directly) and "working" (within the system's stated fidelity). The C-NOT error is the average over gates between neighboring qubits. The entry covers gate-based and measurement-based machines, not annealing ones. Its parts b and c add qubit chips, control parts and measurement devices specially designed for such computers, and separate entries cover related software and technology.
+
+The same text lists national security, regional stability and antiterrorism as reasons for control, with a worldwide license requirement for the first two, and says which license exceptions can apply.
+
+**UK.** Entry PL9014 of the 2024 amendment has [the same eight lines of qubit counts and errors](https://www.legislation.gov.uk/uksi/2024/346/pdfs/uksi_20240346_en.pdf#page=10), and [also leaves out annealing machines](https://www.legislation.gov.uk/uksi/2024/346/pdfs/uksi_20240346_en.pdf#page=12).
+
+**The newer US rule.** It adds, among other items, [closed-loop helium refrigeration with 1,500 W of cooling or more at 4.5 K](https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=5). That is a plant far larger than the cold stage of a [dilution refrigerator](/learn/cryogenics/).
+
+Money and programs are in [national programs](/learn/national-programs/). The risk to coins is in [cryptocurrencies](/learn/crypto-coins/).
+
+</Depth>
+
+<Lab title="Which line do the numbers match?" intro="Enter a made-up machine's qubits and gate error. The lab compares two numbers with the US lines. It does not say what a seller may do." model="Math calculation" notShown="The rule's defined words, other entries, rules about buyers and places, license exceptions and the EU list.">
+<Guess {...guess} />
+<CalcLab id="geopolitics" lab={mathLab} />
+</Lab>

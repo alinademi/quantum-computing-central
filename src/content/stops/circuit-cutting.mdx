@@ -1,0 +1,73 @@
+---
+description: "How a circuit is split into smaller ones, how their results are put back together, and what that costs in repeated runs."
+answer: "Circuit cutting replaces a gate or a wire that joins two parts of a circuit by several smaller circuits that can run apart. Their results are added with plus and minus weights to give the same average as the large circuit. The price is more repeated runs, and with this method it grows exponentially with the number of cuts."
+myth:
+  claim: "Cutting lets a small computer run any big circuit."
+  truth: "Each cut costs more runs. With the method here, cutting one controlled-Z gate multiplies the guaranteed shot count by 9, and ten such gates cut one by one multiply it by about 3.5 billion. Cutting them jointly, with classical messages between the parts, lowers this, but it still grows exponentially."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/circuit-cutting.ts';
+
+<Depth level="kid">
+
+Two friends must play a duet, but they are in separate rooms and cannot hear each other. So they play many short versions, each with its own simple instruction, and someone outside adds the recordings together, some with a plus and some with a minus.
+
+Circuit cutting does this with a quantum program that is too large for one machine. Where two parts of the program are joined, the join is swapped for a handful of simple steps on each side. Now each part can run on its own. An ordinary computer combines the results into the average that the large program would have given.
+
+The catch is patience. Every join you cut means many more repeats to get an answer you can trust, and each further join multiplies the work again.
+
+Where the picture breaks: the parts give no recording you can stitch together. Each run gives only zeros and ones, and only the averages combine. And the minus signs belong to the bookkeeping, not to anything a room does.
+
+</Depth>
+
+<Depth level="student">
+
+**What is cut.** Either a two-qubit gate that joins the two parts, or a wire that carries a qubit from one part to the other. Here it is a gate, $e^{i\theta Z\otimes Z}$. At θ = π/4 it is a controlled-Z up to single-qubit gates.
+
+**The recipe** ([Mitarai and Fujii, Lemma 1](https://arxiv.org/pdf/1909.07534v2#page=3)). The gate is replaced by one of six choices, each acting on the two sides separately:
+
+- nothing, with weight cos²θ;
+- a Z on both sides, with weight sin²θ;
+- four choices with weight ±cos θ sin θ: one side measures its qubit in the middle of the circuit and keeps the sign of the result, and the other side turns by a quarter turn about Z, one way or the other.
+
+Run all the choices and add the averages with these weights. You get the average of the uncut circuit.
+
+**The price.** To estimate the sum, draw one choice at random for each shot, more often where the weight is larger. Each shot then counts as plus or minus the sum κ of the weight sizes. At θ = π/4 the weights are ½, ½ and four of size ½, so κ = 3.
+
+**Worked example.** For an error under 0.05 with 95% chance, one bound asks for 2,952 shots without a cut and 26,560 with one cut: 9 times more, for the same guaranteed error bound. With three cut gates it asks for about 2.2 million.
+
+**An experiment** ([Carrera Vazquez and others, 2025 version](https://arxiv.org/pdf/2402.17833v2#page=3)). On an IBM processor with 127 qubits, they prepared a 103-qubit state that needs four long links, four CZ gates that the chip cannot do directly. The summed error of the measured checks on the qubits was 44.3 when SWAP gates carried out the links, 13.1 when the links were left out, 8.9 with cut gates that use classical messages and 7.0 with cut gates that do not. The cost factors of the two cut versions, the κ² of the recipe above, were 49 and 81, with the gates cut two at a time. These numbers reflect both that machine and the error mitigation used: all runs corrected readout errors, and the runs with messages used more for their delay.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The identity, and why it holds.** Write $\mathcal S(U)\rho = U\rho U^\dagger$, $\mathcal M\rho = P_0\rho P_0 - P_1\rho P_1$ for a Z measurement that carries its sign, and $R_b = e^{ib\pi Z/4}$. Then
+
+$$
+\mathcal S(e^{i\theta Z\otimes Z}) = \cos^2\theta\,\mathcal I + \sin^2\theta\,\mathcal S(Z\otimes Z) + \cos\theta\sin\theta \sum_{b=\pm1} b\,\big[\mathcal M\otimes\mathcal S(R_b) + \mathcal S(R_b)\otimes\mathcal M\big].
+$$
+
+Check it on $|s_1 s_2\rangle\langle t_1 t_2|$, where each letter is the Z value ±1 of a basis state. Every operation here only multiplies this by a number: $\mathcal M$ by $(s+t)/2$, and $\sum_b b\,\mathcal S(R_b)$ by $\sum_b b\,e^{ib\pi(s-t)/4} = i(s-t)$. So the bracket gives $\tfrac i2[(s_1+t_1)(s_2-t_2) + (s_1-t_1)(s_2+t_2)] = i(p-q)$ with $p = s_1 s_2$, $q = t_1 t_2$. The right side is then $\cos^2\theta + pq\sin^2\theta + i(p-q)\cos\theta\sin\theta = (\cos\theta + ip\sin\theta)(\cos\theta - iq\sin\theta)$, which is the left side.
+
+**The cost.** Let the target be $\sum_i a_i E_i$, where circuit i gives outcomes in [−1, 1] with average $E_i$, and let $\kappa = \sum_i |a_i|$. Draw i with chance $|a_i|/\kappa$ and record κ times the sign of $a_i$ times the outcome. The record averages to the target and never exceeds κ in size. By Hoeffding's inequality,
+
+$$
+N \ge \frac{2\kappa^2\ln(2/\delta)}{\varepsilon^2}
+$$
+
+shots give an error below ε with chance at least 1 − δ. This is enough, not necessary. For k gates cut one by one the weights multiply, so κ becomes $\kappa^k$ and N grows as $\kappa^{2k}$. For this gate κ = 1 + 2|sin 2θ|.
+
+**Cutting a wire.** Any qubit state is $\rho = \tfrac12\sum_{P\in\{I,X,Y,Z\}} \mathrm{tr}(P\rho)\,P$. Each P is a sum of two states with signs, so measuring on one side and preparing on the other gives eight terms of size ½, and κ = 4 ([Peng and others](https://arxiv.org/pdf/1904.00102v2#page=3) simulate clustered circuits this way, with a time that grows as $2^{4K}$ for K cut qubit links).
+
+**How low can κ go?** These are the lowest values within this weighted-sampling method; other ways of simulating are not covered. For one gate, κ is 3 for a CNOT and 1 + 2|sin φ| for $e^{-i\varphi Z\otimes Z/2}$, and classical messages between the parts [do not help](https://arxiv.org/pdf/2205.00016v2#page=10). For n CNOT gates together they do: with messages and extra helper qubits, κ is $2^{n+1}-1$ for the whole group, [not $3^n$](https://arxiv.org/pdf/2205.00016v2#page=3). For n wires side by side cut together, the lowest κ is [$4^n$ without messages](https://arxiv.org/pdf/2302.03366v1#page=11) and [$2^{n+1}-1$ with them](https://arxiv.org/pdf/2302.03366v1#page=12).
+
+</Depth>
+
+<Lab title="Cut the gate" intro="Two qubits are joined by one to three gates, with a single-qubit turn before each. Cut every gate and compare: the exact rebuilt value, and an estimate from a limited number of shots." model="Sampled from ideal model" notShown="Device noise, cutting wires, cuts that use classical messages, choosing where to cut, and circuits of more than two qubits.">
+<Guess {...guess} />
+<CalcLab id="circuit-cutting" lab={mathLab} />
+</Lab>

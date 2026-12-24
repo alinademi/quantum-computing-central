@@ -1,0 +1,70 @@
+---
+description: "What a quantum computer builder has to buy: fridges, helium-3, lasers, electronics and chip factories, and how market concentration is measured."
+answer: "Builders need specialist parts: very cold fridges and helium-3 for one kind of chip, sets of lasers for ions and atoms, control electronics and chip factories. The public trade figures read here count broad product groups, so they cannot show how much quantum work depends on any one supplier."
+myth:
+  claim: "Helium-3 mostly comes out of gas wells, like balloon helium."
+  truth: "The US government's supply is a by-product of the decay of tritium, a radioactive form of hydrogen, says an Energy Department page (read 24 December 2026)."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/supply-chain.ts';
+
+<Depth level="kid">
+
+Think of a bakery. It needs flour, an oven and a special yeast. If the yeast comes from only one place, the bakery has to wait when that place has none.
+
+People who build quantum computers are in a similar spot. One common kind of quantum computer needs a fridge far colder than outer space, and a rare gas to make that fridge work. Some other kinds need many lasers, which give very steady beams of light. Builders also need electronics that send signals, and some need a factory that makes chips.
+
+Where the picture breaks: a baker knows who sells the yeast. For many of these parts, the public figures read for this lesson do not say how much is used for quantum computers, or who would run out first.
+
+</Depth>
+
+<Depth level="student">
+
+**What has to be bought** depends on the kind of qubit.
+
+- **Superconducting qubits**, on chips that work near absolute zero. They need a [dilution refrigerator](/learn/cryogenics/), which [mixes helium-3 and helium-4](https://arxiv.org/pdf/1806.07862v1#page=1), and [electronics in a warm room](/learn/control-electronics/) that send the signals. One research group says it used [a customized version of a maker's fridge](https://arxiv.org/pdf/1806.07862v1#page=11).
+- **[Trapped ions](/learn/trapped-ions/) and [neutral atoms](/learn/neutral-atoms/).** They need lasers. TOPTICA, a company that sells lasers, says an ion machine [typically needs 6 to 10 types of laser, and an atom machine up to a dozen](https://www.toptica.com/applications/quantum-computing-and-simulation) (its own page, undated, read 24 December 2026).
+- **A chip factory.** IBM [sells access to its quantum computers](https://quantum.cloud.ibm.com/docs/en/guides/plans-overview). In its own account of 12 November 2025 it says [its new quantum chips are made on 300 mm silicon wafers](https://www.ibm.com/quantum/blog/300mm-fab) at the Albany NanoTech Complex in New York.
+
+**Helium-3.** The US Energy Department says [its only source of the gas](https://www.isotopes.gov/Supply-and-Demand-of-Helium-3) is work of the country's nuclear security agency, where helium-3 appears as tritium decays. The page is undated and was read on 24 December 2026. It gives these figures, in litres of gas a year:
+
+- Demand as high as 70,000 was outpacing government supply in 2008, because neutron detectors began to use much more of it. Exports from Russia also fell unexpectedly.
+- US federal demand is now projected to be under 6,000. The department projects that it can meet important federal needs for several decades.
+
+These figures are about the US government. The page says nothing about how much quantum computers need. Small amounts of helium-3 can also come from some natural gas deposits, [says an article in War on the Rocks](https://warontherocks.com/the-supply-chain-chokepoints-in-quantum/) (20 October 2025).
+
+**One view, marked as one.** Two authors argue in [War on the Rocks](https://warontherocks.com/the-supply-chain-chokepoints-in-quantum/) (20 October 2025) that dilution refrigerators are the most critical bottleneck for superconducting and some spin-qubit systems.
+
+**Worked example: how concentrated is a market?** Write each seller's share as a fraction, square it, and add. One seller with 70% and three with 10% give 0.49 + 0.01 + 0.01 + 0.01 = 0.52. Four sellers with 25% each give 4 × 0.0625 = 0.25. A [study by the European Patent Office and the OECD](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=109) (December 2025) repeats bands from earlier work: 0.15 to 0.25 is moderately concentrated, above 0.25 is highly concentrated.
+
+**Limit.** The number says how concentrated a market is. It does not say that anything is short, how much is in stock, or how fast another seller could step in.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The index.** Let $s_i$ be supplier $i$'s share of the market for one good, with $\sum_i s_i = 1$. The Herfindahl-Hirschman index is $\mathrm{HHI} = \sum_i s_i^2$. With one supplier it is 1. With $n$ equal suppliers it is $1/n$, and with $n$ suppliers of any sizes it is never below $1/n$. The study computes it [over exporting economies](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=109), not over companies.
+
+**What the trade figures count.** The study uses UN trade data by customs code, and [each code includes every good filed under it](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=104):
+
+- cryostats are counted in the code for heat exchange units;
+- laser systems, in the general code for lasers;
+- "other" quantum electronics, in the code for other integrated circuits;
+- chip-making tools for cleaning, deposition, etching and lithography, in one code for such equipment;
+- helium-3, together with silicon-28, in a code for other isotopes.
+
+**One figure and its warning.** Averaged over 2022 and 2023, the isotope code was among the raw materials with an [index above 0.25](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=109). The study itself warns that these flows [likely serve mostly larger industries, such as semiconductors](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=103). So this is not a measurement of the helium-3 market for quantum computers.
+
+**The study's reading.** Concentration and trade dependencies are [rising for several critical inputs](https://link.epo.org/web/publications/studies/en-mapping-the-global-quantum-ecosystem.pdf#page=112), and the authors say the analysis should be read with caution.
+
+**Parts inside one setup.** The cryogenic paper above (arXiv version 1, June 2018) wires its fridge with [coaxial cables, attenuators and other microwave parts](https://arxiv.org/pdf/1806.07862v1#page=1), each adding heat. That is one laboratory's list, not a market count. The fridge itself is explained in [dilution refrigerators](/learn/cryogenics/), and the machines' builders in [who builds quantum computers](/learn/who-builds/).
+
+</Depth>
+
+<Lab title="How concentrated is this market?" intro="The sellers are made up. Set the first seller's share and how many others split the rest. The index says how concentrated a market is, not whether something is short." model="Math calculation" notShown="Real market shares, stock, prices or delivery times.">
+<Guess {...guess} />
+<CalcLab id="supply-chain" lab={mathLab} />
+</Lab>

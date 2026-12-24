@@ -1,0 +1,87 @@
+---
+description: "Circuit QED: qubits coupled to microwave resonators, the coupling regimes, a transmon's dispersive shift, and use as readout, bus and memory."
+answer: "Circuit QED couples superconducting qubits to microwave resonators. Tuned to the same frequency, qubit and resonator trade energy. Far apart, each only shifts the other's frequency. Chips use this to read qubits, link them and store quantum states."
+myth:
+  claim: "Strong coupling means the coupling is large compared with the qubit's frequency."
+  truth: "It means large compared with the losses: the resonator's loss rate and the qubit's linewidth. A coupling that rivals the frequencies themselves has another name, ultrastrong."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/circuit-qed.ts';
+
+<Depth level="kid">
+
+Put two swings on one bar, so that each can feel the other a little.
+
+If both swing at the same pace, the motion passes back and forth: one stops while the other goes. If their paces are very different, nothing is passed on. Each only changes the other's pace a tiny bit.
+
+On a chip, one swing is a qubit and the other is a tiny box that holds microwaves. Listening to the box's pace tells you about the qubit.
+
+Where the picture breaks: a qubit is not a swing. It moves in fixed steps, and how much the box shifts depends on more than its lowest two.
+
+</Depth>
+
+<Depth level="student">
+
+**The parts.** A [superconducting qubit](/learn/superconducting/) and a **resonator**: a short piece of superconducting line, or a metal cavity, that holds microwave light at its own frequency. The two are joined with a coupling strength g. **Circuit QED** (quantum electrodynamics) is the study of this pair.
+
+**Detuning.** $\Delta$ is the qubit frequency minus the resonator frequency.
+
+- **Resonance,** $\Delta=0$: the two swap one quantum back and forth, and the single resonance line [splits into two, 2g apart](https://arxiv.org/pdf/2005.12667v1#page=36).
+- **Dispersive,** $|\Delta|$ much larger than g: they do not swap. The resonator sits at $\omega_r+\chi$ when the qubit is 1 and at $\omega_r-\chi$ when it is 0. The two differ by $2\chi$. Here $\omega_r$ means the middle of the two, a little moved from the bare resonator. This is the convention of the [readout lesson](/learn/readout/), with the plus sign given to 1.
+
+**Three uses.**
+
+- **Readout:** a tone on the resonator shows which frequency it has ([readout](/learn/readout/)).
+- **Link:** one resonator [shared by two qubits lets them interact](https://arxiv.org/pdf/2005.12667v1#page=46), even when they are far apart on the chip.
+- **Memory:** quantum information can be [stored in the resonator's own states](https://arxiv.org/pdf/2005.12667v1#page=51), which often live longer than the qubit.
+
+**Worked example.** Take a [transmon](/learn/transmon/) with g = 100 MHz, $\Delta$ = −1.5 GHz and anharmonicity (second step minus first) $\alpha$ = −300 MHz. All three are frequencies over $2\pi$. The shift is χ = −1.11 MHz. The simpler formula for a two-level qubit, g²/Δ, gives −6.67 MHz, six times too much.
+
+**Limit.** The shift formulas hold only while the resonator carries few photons.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** A resonator $a$ and a transmon treated as an oscillator $b$ with anharmonicity $\alpha$, in units of $\hbar$:
+
+$$
+\begin{aligned}
+H&=\omega_r a^\dagger a+\omega_q b^\dagger b+\tfrac{\alpha}{2}b^{\dagger2}b^2\\
+&\quad+g\,(a b^\dagger+a^\dagger b).
+\end{aligned}
+$$
+
+**On resonance, two levels.** With n quanta shared, the two states are coupled by $g\sqrt n$, so their energies split by $\pm g\sqrt n$. For n = 1 the peaks are 2g apart.
+
+**Off resonance, the shift.** To second order, each coupling moves a level by (coupling)²/(energy gap). From qubit 0 with n photons the only partner gives $-g^2n/\Delta$. From qubit 1 there are two: qubit 2 gives $-2g^2n/(\Delta+\alpha)$ and qubit 0 gives $+g^2(n+1)/\Delta$. The resonator frequency is the change per added photon. Half the difference between qubit 1 and qubit 0 is
+
+$$
+\chi=\frac{g^2}{\Delta}-\frac{g^2}{\Delta+\alpha}
+=\frac{g^2\,\alpha}{\Delta(\Delta+\alpha)} .
+$$
+
+The middle of the two frequencies is $\omega_r-g^2/(\Delta+\alpha)$, not quite the bare $\omega_r$. If $|\alpha|$ is huge this becomes the two-level $g^2/\Delta$. If $\alpha=0$ it is zero: two plain oscillators shift each other in the same way whatever their state.
+
+**When it holds.** $|g|$ much smaller than both $|\Delta|$ and $|\Delta+\alpha|$, and [few photons](https://arxiv.org/pdf/2005.12667v1#page=16). When $\Delta$ lies between 0 and $-\alpha$ (the straddling regime) the picture [changes and needs exact numerics](https://arxiv.org/pdf/2005.12667v1#page=17).
+
+**Regimes, against the losses.** Let κ be the resonator's loss rate, γ the qubit's decay rate and $\gamma_2$ its linewidth from decay and dephasing.
+
+- **Strong coupling:** $g>\kappa,\gamma_2$ ([Blais and others](https://arxiv.org/pdf/2005.12667v1#page=36)). Each of the two peaks is then about $\kappa/2+\gamma_2$ wide, narrower than their 2g spacing.
+- **Strong dispersive:** $\chi>\kappa,\gamma$ ([definition](https://arxiv.org/pdf/2005.12667v1#page=17)). To see separate qubit lines for each photon number takes $2\chi>\gamma_2+(\bar n+n)\kappa/2$ ([photon-number peaks](https://arxiv.org/pdf/2005.12667v1#page=40)), with $\bar n$ the mean photon number.
+
+**Purcell decay.** The qubit state holds a share $(g/\Delta)^2$ of resonator photon, so it can decay through the resonator at a [rate of about](https://arxiv.org/pdf/2005.12667v1#page=23) $(g/\Delta)^2\kappa$. This needs $|\Delta|$ much larger than g and κ, and a resonator with a single mode.
+
+**Link between two qubits.** Both far detuned and the resonator empty, they exchange a quantum [at the rate](https://arxiv.org/pdf/2005.12667v1#page=46) $J=\tfrac12 g_1g_2(1/\Delta_1+1/\Delta_2)$.
+
+**A first experiment** (Wallraff and others, July 2004, a charge qubit): two peaks [about 11.6 MHz apart](https://arxiv.org/pdf/cond-mat/0407325v1#page=6), with κ/2π = 0.8 MHz and γ/2π = 0.7 MHz. The paper sets each peak's width by the average of κ and γ, far less than the spacing.
+
+</Depth>
+
+<Lab title="How far the resonator moves" intro="Set the coupling, the detuning and the anharmonicity. Compare two formulas with an exact solution of the same model." model="Math calculation" notShown="Drive, losses, the fast terms dropped from the coupling, and a real transmon's levels beyond this model.">
+  <Guess {...guess} />
+  <CalcLab id="circuit-qed" lab={mathLab} />
+</Lab>

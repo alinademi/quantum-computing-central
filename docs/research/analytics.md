@@ -54,6 +54,7 @@ My pick: **yes, but later**. Wait until the newest site is live. On 2026-12-23 t
 1. You create a site at goatcounter.com. You get a code, used as `CODE.goatcounter.com`.
 2. A build ticket then: hosts [a copy of the script][gc-host] on our site; adds `https://CODE.goatcounter.com` to `connect-src` in `astro.config.mjs`; sends the three events with [`goatcounter.count`][gc-events]; adds a short privacy note (I found none on the site).
 3. You decide: send the words of a failed search, or only count it? Today the typed words never leave the browser. People can type private things. I would send the words only if the privacy note says so.
+4. You also decide this: does GoatCounter load for visitors from the EEA, the UK and Switzerland? My pick: **no**, the same as in choice 1, because the consent question has no answer yet. Our site is static, so leaving these visitors out needs its own solution in the build ticket.
 
 Why GoatCounter: [free for "reasonable public usage"][gc], no cookies, events, JSON and CSV export, no server for us. The script is 3,340 bytes gzip and fits our size limits.
 

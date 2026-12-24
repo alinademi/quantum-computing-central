@@ -1,0 +1,80 @@
+---
+description: "Government quantum programs: each sum with its currency, years and kind, such as allowed, announced, enacted or spent."
+answer: "Several governments run named quantum programs. Their money figures differ in currency, years, coverage and kind: a sum allowed by law, announced, proposed or spent. So most of them cannot be added or ranked."
+myth:
+  claim: "An announced sum is money spent."
+  truth: "A law may allow up to a sum, a government may announce or approve one, and accounts later show what was spent. The US report lists spent, enacted and requested sums apart."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/national-programs.ts';
+
+<Depth level="kid">
+
+Many governments pay for research on quantum technology: computers, sensors and new ways to send messages. They often announce a big number.
+
+Think of pocket money. "You may have up to 10 this month" is not the same as "I will give you 10", and neither is the same as "you spent 7". Governments have all these kinds of numbers too.
+
+Where the picture breaks: government money often covers many years and many different things, and it comes in different currencies. So two big numbers from two countries usually cannot be compared.
+
+</Depth>
+
+<Depth level="student">
+
+Read four things next to any sum: the **currency**, the **years**, what it **covers**, and its **kind**.
+
+- **Authorized:** a law allows up to this much. A budget must still give it.
+- **Committed, approved, announced:** a government says it will pay.
+- **Expected:** a figure a program is planned around.
+- **Proposed:** a budget document puts it forward.
+- **Enacted:** a budget law sets it aside. **Requested** means asked for only.
+- **Released:** sent to those who will use it.
+- **Spent:** paid out, as the accounts report.
+- **Ceiling:** at most this much for one team.
+
+**Worked example.** A US report gives actual spending on quantum research for five years: \$456, \$690, \$851, \$1,041 and \$1,036 million for fiscal 2019 to 2023. Same currency, same kind, same coverage, different years: they may be added. The total spent is \$4,074 million.
+
+**Limit.** Adding one country's spending to another's announcement gives a number that means nothing.
+
+</Depth>
+
+<Depth level="engineer">
+
+This is not a list of the largest programs. It holds a few named programs for which we read an official source. All pages below were read on 24 December 2026.
+
+**United States**
+- The [National Quantum Initiative Act of 21 December 2018](https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf#page=9) authorized, for fiscal 2019 to 2023, up to \$80 million a year at NIST, up to [\$10 million a year for each NSF center](https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf#page=11) and up to [\$25 million a year for each Department of Energy center](https://www.govinfo.gov/content/pkg/PLAW-115publ368/pdf/PLAW-115publ368.pdf#page=12).
+- A [report of December 2024](https://www.quantum.gov/wp-content/uploads/2024/12/NQI-Annual-Report-FY2025.pdf#page=6) says agencies spent \$1,041 million in fiscal 2022 and \$1,036 million in fiscal 2023, that \$1,006 million was enacted for fiscal 2024, and that \$998 million was requested for fiscal 2025. We found no later report.
+- Reauthorizing the law: a [Senate committee reported a bill](https://www.govinfo.gov/content/pkg/BILLS-119s3597rs/pdf/BILLS-119s3597rs.pdf) in November 2026 and a [House committee approved one](https://republicans-science.house.gov/2026/4/full-committee-markup-of-the-national-quantum-intiative-reauthorization-act) in April 2026. We found no enacted reauthorization.
+
+**European Union**
+- The [Quantum Flagship](https://digital-strategy.ec.europa.eu/en/policies/quantum-technologies-flagship) began in 2018 with an expected EU budget of €1 billion over ten years. The page, which carries no date, gives budgets of €152 million for 2018 to 2022 and over €400 million for the next phase.
+- On 25 November 2026 the Commission [proposed a Quantum Act](https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act). It is a proposal, not a law, and we read no money figure from it.
+
+**United Kingdom**
+- The [National Quantum Strategy of March 2023](https://www.gov.uk/government/publications/national-quantum-strategy/national-quantum-strategy-accessible-webpage) committed £2.5 billion over the ten years from 2024.
+- On 17 March 2026 the government [announced a program of up to £2 billion](https://www.gov.uk/government/news/uks-quantum-leap-tohelp-beat-diseasedeliver-high-paid-jobs-and-strengthen-national-security-as-first-country-in-the-world-to-roll-out-quantum), a ceiling that includes £1 billion for buying large quantum computers. How much of it overlaps the 2023 sum we do not know, so do not add them.
+
+**Canada**
+- [Budget 2021](https://www.canada.ca/en/department-finance/news/2021/04/budget-2021-building-an-innovation-economy-of-the-future.html) proposed C\$360 million over seven years, starting in 2021–22, for a National Quantum Strategy, [launched on 13 January 2023](https://www.canada.ca/en/innovation-science-economic-development/news/2023/01/government-of-canada-launches-national-quantum-strategy-to-create-jobs-and-advance-quantum-technologies.html).
+
+**India**
+- On 19 April 2023 the Cabinet [approved a National Quantum Mission](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1917888&reg=48&lang=2) of Rs 6,003.65 crore for 2023–24 to 2030–31. One crore is 10 million.
+- A [government annexure](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025123716301.pdf) shows the institutes in the mission's hubs. They were released Rs 17.02 crore in 2024–25 and used Rs 12.86 crore that year. In 2025–26 they were released Rs 450.99 crore and had used Rs 55.44 crore by November 2025.
+
+**China.** In our search of 24 December 2026 we found no official total. That is a fact about our search only.
+
+**Two things that are not national budgets**
+- [DARPA's Quantum Benchmarking Initiative](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative), a US program, asks whether a useful large quantum computer is possible by 2033. Its ceiling is up to \$300 million for each team in its last stage. See [company roadmaps](/learn/roadmaps/).
+- The UN General Assembly [proclaimed 2025](https://documents.un.org/doc/undoc/gen/n24/175/79/pdf/n2417579.pdf) the International Year of Quantum Science and Technology. That is a year of activities, not a sum.
+
+How the field got here is told in [a short history](/learn/history/).
+
+</Depth>
+
+<Lab title="May these two sums be added?" intro="Pick two government figures. See their kinds and years, and whether adding them means anything." model="Math calculation" notShown="No currency is converted and no country is ranked. The figures are only those listed, as read on 24 December 2026.">
+<Guess {...guess} />
+<CalcLab id="national-programs" lab={mathLab} />
+</Lab>

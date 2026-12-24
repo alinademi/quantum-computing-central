@@ -565,6 +565,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "careers",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/careers.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "1447c720b380e2b6440664d60b60ed8436a322360192430b727d6f2b299c48b7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "certification",
       "kind": "reviewed",
       "report": "docs/audits/stops/certification.md",
@@ -1550,11 +1558,27 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "hybrid-hpc",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hybrid-hpc.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "0f3ffaa985a02ced23018466e17758f20cc882fa0eeafe0443768dafe566d4f6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "hybrid-loops",
       "kind": "reviewed",
       "report": "docs/audits/stops/hybrid-loops.md",
       "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
       "fingerprint": "840cdbf60ed7069bf5cdad55872ea8462a84c2636721a3aa10522490b11f08c6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "hype",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hype.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "fd08de73f8b69fdae875f93cb51830d0df0e7610ce84815b60ab10e9ab0bc6f9",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1917,6 +1941,14 @@
       "report": "docs/audits/batch-09.md",
       "fingerprint": "31045ba7be16aa031f246c822921ba2dca8e225f6e623fb654e35e5d73a474d4",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "national-programs",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/national-programs.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "fe32779309178e96f8cee9717ef90a818436cd89d539c316d08233848731d869",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "native-gates",
@@ -3565,6 +3597,14 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "8ad8eb93bfbc753fb6157d3470af92694c26cde061e4fa2389e8f12112856074",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "who-builds",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/who-builds.md",
+      "revision": "74c2cf41cbab289cf3eed77573adc11e8b1e127d",
+      "fingerprint": "cd5b52c9ca56c8ed4c6b3f0dc09c70e500ab6cc052ab89bf0d0acc0883245e73",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "willow-2024",

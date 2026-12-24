@@ -1,0 +1,70 @@
+---
+description: "What kinds of jobs quantum companies reported, what each needs in plain words, and how old the data is."
+answer: "Studies of quantum companies name engineers, scientists, theorists, technicians, software, application and business roles. The US data is from 2019 and 2020 and the European data from 2023. A share of companies is not a share of jobs."
+myth:
+  claim: "You need a physics PhD to work in quantum."
+  truth: "In a 2020 survey of companies, many research roles, such as error correction scientist or experimental physicist, pointed to a PhD. Other roles pointed to a master's, a bachelor's or a technical certificate, or to no degree in particular."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/careers.ts';
+
+<Depth level="kid">
+
+A company that works on quantum computers or sensors is like any workshop with a hard product. It needs people who build it, people who test ideas, people who write programs, people who help customers and people who sell.
+
+Not everyone there is a quantum expert. A person who builds circuits or writes software can matter just as much.
+
+Where the picture breaks: we do not know how many jobs there are today. What we have are studies of some companies, some years ago.
+
+</Depth>
+
+<Depth level="student">
+
+**Three studies, three groups.**
+
+- [Fox and others](https://arxiv.org/pdf/2006.16444v2#page=1): interviews with 21 US companies, fall 2019.
+- [Hughes and others](https://arxiv.org/pdf/2109.03601v1#page=2): a survey in 2020. Of 131 member companies of a US industry group asked, 57 answered.
+- [Greinert and others](https://arxiv.org/pdf/2407.21598v1#page=31): 34 interviews with people in industry in Europe, summer 2023.
+
+**Worked example.** Fox and others say 95% of their companies [had engineers](https://arxiv.org/pdf/2006.16444v2#page=6). That is 20 of 21 companies. It is not a share of jobs: one engineer is enough for a company to count. The shares for all the job types add up to 353%, because one company has several types.
+
+**Training.** In the same study, [20 of 21 companies](https://arxiv.org/pdf/2006.16444v2#page=10) (95%) expected new employees to learn on the job.
+
+**Degrees.** In the same study, [20 of 21 companies](https://arxiv.org/pdf/2006.16444v2#page=9) (95%) had at least one employee with a PhD in physics. That counts companies, not jobs.
+
+**Limit.** These are small groups of companies that chose to take part. They do not show how many jobs exist, what they pay, or what has changed since.
+
+</Depth>
+
+<Depth level="engineer">
+
+These studies cover companies only, not universities or government laboratories.
+
+**Kinds of work.** The degree and skills below are those that more than half of those answering marked as [important for the role](https://arxiv.org/pdf/2109.03601v1#page=5) in the 2020 survey.
+
+- **Hardware.** A test or measurement engineer: a bachelor's in electrical engineering; testing and describing devices. An assembly and maintenance technician: a bachelor's in mechanical engineering, a two-year degree or a technical certificate; putting mechanical parts together.
+- **Software.** A programmer: a master's or bachelor's in computer science or engineering; software development.
+- **Error correction.** A PhD in physics, mathematics or statistics; error correction, quantum algorithms and theory.
+- **Physics and algorithms.** A PhD was marked for an experimental or theoretical physicist (physics), a computational chemist (chemistry), a photonics or optics engineer or scientist (physics or electrical engineering), and a quantum algorithm developer (physics or computer science, with a master's in computer science or engineering marked too). It was also marked for a data scientist (with a master's too) and a control systems engineer (with a master's and a bachelor's too).
+- **Applications.** A solutions architect: a master's in computer science or engineering; designing applications and algorithms.
+- **Business.** Sales and marketing: no degree stood out; business development, sales and product development.
+
+The survey also says that [quantum skills are not needed for all jobs](https://arxiv.org/pdf/2109.03601v1#page=4). Who chose to answer is a [bias it cannot measure](https://arxiv.org/pdf/2109.03601v1#page=3).
+
+**Europe, 2023, kept apart.** These are interviews, the most in Germany (13) and then France (6), with [companies already working on quantum technology](https://arxiv.org/pdf/2407.21598v1#page=7).
+
+- People from [12 of 34 companies](https://arxiv.org/pdf/2407.21598v1#page=8) spoke of a shortage or of trouble attracting people.
+- The authors say the [greatest shortage seems to be of engineers](https://arxiv.org/pdf/2407.21598v1#page=31) with quantum experience, or with an interest in getting it.
+- They report a [shift, above all in start-ups](https://arxiv.org/pdf/2407.21598v1#page=9), from asking for a PhD towards taking people with a master's.
+
+Where the work might go is the subject of [where quantum computers may help](/learn/use-cases/). Who is building the machines is told in [who builds quantum computers](/learn/who-builds/).
+
+</Depth>
+
+<Lab title="Companies are not jobs" intro="Pick a job type. See what the 2019 US study's percentage counts, and what it does not." model="Math calculation" notShown="The number of jobs, openings or pay. The data is 21 US companies in fall 2019.">
+<Guess {...guess} />
+<CalcLab id="careers" lab={mathLab} />
+</Lab>

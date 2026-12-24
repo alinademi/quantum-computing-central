@@ -1,0 +1,71 @@
+---
+description: "How a quantum processor can work next to CPUs and GPUs: three loops with different deadlines, job schedulers, and what a fast link can and cannot speed up."
+answer: "A quantum processor can be one more accelerator in a computing center, next to CPUs and GPUs. The two sides work together in three loops: inside one run while the qubits wait, between runs while an ordinary program picks new settings, and after sampling, when a large computer works on what the chip measured. A fast link matters most in the first. It can do little for a job whose time goes elsewhere."
+myth:
+  claim: "A much faster link between the quantum chip and the computer makes the whole job much faster."
+  truth: "Only the link's own time can shrink. In a made-up step with 1 s of shots, 1 s of classical work and 0.1 s on the link, a link 25,000 times faster saves about 5%. The link does matter when an answer is needed while qubits wait."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hybrid-hpc.ts';
+
+<Depth level="kid">
+
+Think of a big kitchen. Most of the cooking is done on ordinary stoves. In the corner there is one very unusual oven that can do only certain things. The cook decides what goes into it, and what to do with what comes out.
+
+A quantum computer can stand next to large ordinary computers like that oven. The two pass notes back and forth in three ways:
+
+- **While the oven is running**, when an answer must come back at once, before what is inside spoils.
+- **Between one try and the next**, when the cook tastes and changes the recipe.
+- **After the oven is done**, when the ordinary computers do a long job with what came out.
+
+Many people want to use the kitchen, so a list says whose turn it is. And a very fast hatch between the oven and the stoves helps most when a note must get through at once.
+
+Where the picture breaks: a quantum chip does not cook anything. It is run again and again, and each run gives a string of 0s and 1s. Whether that helps at all depends on the problem.
+
+</Depth>
+
+<Depth level="student">
+
+**One more accelerator.** A CPU is the general processor of a computer. A GPU is a processor built to do many similar sums at once. An accelerator is a part that does one special job for the main computer. A quantum processing unit, or QPU, [can be added to a supercomputer](https://arxiv.org/pdf/2312.09733v3#page=19) in that role.
+
+**Schedulers.** Many people share a supercomputer, so a program called a job scheduler decides who runs when. You send it a script that says what you need, and your job waits in a queue. [SLURM and TORQUE](https://arxiv.org/pdf/2312.09733v3#page=21) are two such programs. Alexeev and others suggest two kinds of quantum resource for them to hand out: *real-time*, where ordinary computing must finish while the qubits still hold their state, and *near-time*, where a slower connection is enough.
+
+**Three loops.**
+
+1. **Inside one run.** Quantum: the qubits hold a state and wait. Classical: a fast chip reads a measurement and decides what to do next. The deadline is [coherence](/learn/t1-t2/), the short time the state lasts. [Error correction](/learn/error-correction/) and circuits that change course after a measurement [need this](https://arxiv.org/pdf/2312.09733v3#page=23).
+2. **Between runs.** Quantum: the chip runs circuits. Classical: an [ordinary program picks the next settings](/learn/hybrid-loops/). No qubit is waiting, so a delay costs time but does not spoil a state.
+3. **After sampling.** Quantum: the chip gives many bit strings. Classical: a supercomputer builds a smaller version of the problem from them and solves it.
+
+**A fast link.** NVIDIA's [NVQLink](https://arxiv.org/pdf/2510.25213v1#page=1) is a design for joining large computers to the control electronics of a quantum processor over Ethernet. In a [first test](https://arxiv.org/pdf/2510.25213v1#page=10) (2025), an FPGA sent small packets to a GPU, and the GPU sent them straight back. The round trip took [3.84 µs on average and 3.96 µs at most](https://arxiv.org/pdf/2510.25213v1#page=12), over about 1,000 packets. No quantum processor was part of the test, and the GPU did no calculation on the data.
+
+**Worked example, with made-up numbers.** One step of a job runs 10,000 shots of 100 µs each, which is 1 s. The classical work takes 1 s and the link 0.1 s: 2.1 s in all. With a 4 µs link the step takes 2.000004 s, about 5% faster.
+
+**The limit of this sum.** It adds the parts one after another. A real system can do some of them at the same time.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Time per step.** If the parts do not overlap,
+
+$$t=N_s\,\tau+t_c+t_\ell+t_q,$$
+
+with $N_s$ shots of length $\tau$, classical time $t_c$, link time $t_\ell$ and queue wait $t_q$. Removing the link altogether can speed the step up by at most $t/(t-t_\ell)$. Inside one run the test is different: link and computing together must fit in the time the qubits can wait, or the run is lost.
+
+**Schedulers and links.** What a scheduler gives a job stays [reserved for the whole job, busy or idle](https://arxiv.org/pdf/2312.09733v3#page=21), and classical and quantum tasks that are tightly coupled have to be given out together and close to each other. NVQLink is aimed at classical tasks that [can wait tens of microseconds](https://arxiv.org/pdf/2510.25213v1#page=1), and its authors add real-time calls to the CUDA-Q programming model for them.
+
+**Loop 3 on hardware.** In work first posted in 2024, Robledo-Moreno and others used [up to 77 qubits of a 133-qubit Heron processor](https://arxiv.org/pdf/2405.05068v3#page=6) and [up to 6400 nodes of the Fugaku supercomputer](https://arxiv.org/pdf/2405.05068v3#page=7) on molecules. The result is an upper bound: the true lowest energy is at or below it. On the largest runs, with 64 nodes for each diagonalization, the classical runtime was about 1.5 hours. For a nitrogen molecule their energies stayed [within tens of millihartree](https://arxiv.org/pdf/2405.05068v3#page=7) of HCI, a classical method. For scale, the [usual target in chemistry](https://arxiv.org/pdf/2601.04621v2#page=2) is [about 1.6 millihartree](https://arxiv.org/pdf/2601.04621v2#page=5). For the largest iron and sulfur cluster they were [worse than other classical methods, and much better than using random strings](https://arxiv.org/pdf/2405.05068v3#page=9). The same paper reports simulations on a smaller cluster that [suggest some circuits could pick better than HCI](https://arxiv.org/pdf/2405.05068v3#page=12), and says that [much more study is needed](https://arxiv.org/pdf/2405.05068v3#page=10) to establish or rule out an advantage.
+
+**Loop 3 in an ideal simulation.** In 2025, Reinholdt and others studied the sampling step [with no device noise, drawing from the weights of the exact answer](https://arxiv.org/pdf/2501.07231v5#page=9), for nitrogen and a two-iron cluster. They report that the same strings keep coming back, or that the set of strings found is larger than HCI needs for the same energy, and they [conclude that this limits the method's practical use](https://arxiv.org/pdf/2501.07231v5#page=26). They also find that these problems [grow significantly with an approximate circuit](https://arxiv.org/pdf/2501.07231v5#page=26) such as LUCJ, the family the experiment above used. They also see a sign that its cost may grow more slowly with size than that of HCI, though a gain in practice would need [far faster sampling](https://arxiv.org/pdf/2501.07231v5#page=26).
+
+The two papers ran different things and both are given here as their authors report them. Neither reports a speedup over the best classical methods.
+
+</Depth>
+
+<Lab title="Where does the time go?" intro="All the numbers here are made up. Change them and see which part of one step takes the time." model="Resource model" notShown="Parts that run at the same time, moving large data, compiling circuits, errors, and the speed of any real machine.">
+<Guess {...guess} />
+<CalcLab id="hybrid-hpc" lab={mathLab} />
+</Lab>

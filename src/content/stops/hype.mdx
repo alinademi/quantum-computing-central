@@ -1,0 +1,73 @@
+---
+description: "Read a quantum headline with four questions, on dated claims: some did not hold as told, and one held up."
+answer: "Ask what actually ran, what it was compared with, who checked it, and what it is useful for. A claim can be exact and still be heard as more than it says. Some claims do not last, and some hold up."
+myth:
+  claim: "A small qubit estimate shows that the attack works."
+  truth: "An estimate of size is not a test of the method. A 2023 reply to a 2022 factoring estimate ran the method on an ordinary computer and saw it fail from 80-bit numbers."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hype.ts';
+
+<Depth level="kid">
+
+A headline says a quantum computer did something amazing. Is it true? Is it as big as it sounds? Ask four simple questions.
+
+1. What actually ran on a machine?
+2. What was it compared with?
+3. Who else checked it?
+4. What is it useful for?
+
+Where the picture breaks: the questions do not give a score. They show what you still do not know. Some claims do get a good answer to all four.
+
+</Depth>
+
+<Depth level="student">
+
+**Ran.** Was it done on a machine, or only calculated? An estimate for a bigger machine is not a run.
+
+**Compared with.** With which classical method, at which date? Classical methods improve.
+
+**Checked.** Did people outside the team repeat or test it?
+
+**Useful.** Is the task one somebody needs, or a test of the machine?
+
+**Worked example: factoring, December 2022.** A [preprint](https://arxiv.org/pdf/2212.12372v1#page=1) by researchers at universities and institutes in China reported factoring a 48-bit number with 10 qubits. It estimated that "372 physical qubits and a depth of thousands is necessary to challenge RSA-2048". RSA-2048 is a key size used to protect data.
+
+- Ran: less than the headline suggests. The method is hybrid: it collects many number relations, then solves them on an ordinary computer. The chip was used to get [one relation in each of three cases](https://arxiv.org/pdf/2212.12372v1#page=3). The others, the paper says, are similar and are obtained by numerical calculation. For the 48-bit number it [lists 221 relations](https://arxiv.org/pdf/2212.12372v1#page=25). So the chip took part in one step for one relation, and the rest was computed. A number that small is easy work for a laptop: trying divisors one by one, at most about 17 million of them, finds the factors.
+- Compared with: earlier numbers factored on quantum devices.
+- Checked: in July 2023, a [preprint](https://arxiv.org/pdf/2307.09651v2#page=1) by two authors at Google, in the United States and Ireland, built the method. It found that, with the small problem size the first paper said was enough, it works up to 70 bits and fails from 80.
+- Useful: it would matter a great deal for [RSA](/learn/rsa/), if it worked at that size. That is the part that was not shown.
+
+**What the reply did, and did not, do.** Its authors did not use a quantum chip. They ran the whole method on an ordinary computer with a graphics card. They simulated the quantum step, and they also replaced it by [checking every candidate it could pick](https://arxiv.org/pdf/2307.09651v2#page=3), so that step was as good as it could be. Their finding is about this method. [Shor's algorithm](/learn/shor/) is a different method, and the reply does not say that no quantum computer can break RSA.
+
+**Limit.** Four questions do not prove a claim right or wrong. Only the checking does.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Words first.** "Quantum advantage" has [no standard definition](https://arxiv.org/pdf/2412.14703v3#page=1), so read what a claim compares. See [what advantage means](/learn/advantage/) and [how to design a fair comparison](/learn/proving-advantage/).
+
+**Four dated cases, two kinds of ending.**
+
+**1. Factoring, 2022: did not hold as told.** The 372 in the estimate is the paper's formula $2n/\log_2 n$ at $n = 2048$, [rounded](https://arxiv.org/pdf/2212.12372v1#page=5). The formula counts qubits. It does not say that the method finds the factors.
+
+**2. Sampling, 2019: the comparison did not last.** Google's 53-qubit Sycamore chip drew a million samples in about 200 seconds, and Google estimated 10,000 years for a classical supercomputer. By 2024, runs on clusters of graphics processors had reached the chip's score for the same number of samples in less time than the chip took. The chip's run stands; the time gap does not. See [the Sycamore experiment](/learn/sycamore-2019/).
+
+**3. A 127-qubit experiment, 2023: read the wording.** IBM researchers and partners reported values beyond the reach of brute-force classical computation. Within weeks, other classical methods computed the same quantities, and mostly they agree with the measured values. "Beyond brute force" is narrower than "beyond any classical method". See [the utility experiment](/learn/utility-2023/).
+
+**4. A Bell test, 2015: held up.** A team in Delft reported a test of whether nature can be explained by local plans fixed in advance, with the known gaps in earlier tests closed. Ran: [245 trials, giving $S = 2.42 \pm 0.20$](https://arxiv.org/pdf/1508.05949v1#page=1) where such plans allow at most 2. Compared with: that limit. Its own evidence was modest, with a p-value of 0.039. Checked: later that year two other teams ran tests with photons that also closed the main known gaps, and found the same, with far stronger evidence, in [Vienna](https://arxiv.org/pdf/1511.03190v2#page=5) and at [NIST](https://arxiv.org/pdf/1511.03189v2#page=1). Useful for: knowing how nature behaves, not for computing faster. See [the Bell test](/learn/bell-test/), including what no such test can rule out.
+
+**A habit for speed claims.** Fewer steps need not mean less time. One study concludes that practical advantage needs [small-data problems and speedups better than quadratic](https://arxiv.org/pdf/2307.00523v1#page=1).
+
+See [Is the speedup big enough?](/learn/speedup-check/).
+
+</Depth>
+
+<Lab title="From a headline number to what ran" intro="Pick the size a claim is about. See the qubits one 2022 formula gives, beside what was run and what a reply found." model="Math calculation" notShown="Whether the method finds any factors, how long it would take, or the errors of a real machine. The formula is one paper's estimate.">
+<Guess {...guess} />
+<CalcLab id="hype" lab={mathLab} />
+</Lab>

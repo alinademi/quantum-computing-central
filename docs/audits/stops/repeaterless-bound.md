@@ -35,7 +35,7 @@ The cited run (rb-10, rb-11).
 
 ## Source errors and errata
 
-None found in what was read. Errata search: not run. The copies read are the arXiv versions above; journal bodies were not compared. The chain paper is registered as a preprint because no journal version was matched.
+None found in what was read. Errata search: not run. The copies read are the arXiv versions above; journal bodies were not compared. The chain paper has a journal version under another title, "End-to-end capacities of a quantum communication network", Communications Physics 2, 51 (2019), DOI 10.1038/s42005-019-0147-3: record only, text not read. Matched by the Crossref record (same single author; its abstract covers the same ground, from one repeater chain to any network, single or multiple paths, bosonic loss included) against the arXiv v4 abstract. Equations were not compared, so the registry row stays the preprint that was read.
 
 ## Source manifest
 

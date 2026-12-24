@@ -3177,7 +3177,8 @@ No stop is left empty. Weak spots:
 - `atomic-clocks` (Beginner): `-`. The BIPM SI Brochure is blocked (see below). Only graduate picks exist: Ludlow et al. 2015, Section VII.A (arXiv:1407.3493v2, page 59) and Degen et al. 2017, Section III.D (page 6).
 - `quantum-standards`: `-`. BIPM is blocked; von Klitzing 1980 and Josephson 1962 are not free.
 - One pick only: `conference-key`, `quantum-imaging`.
-- Scope facts the picks do not back: Jinan-1 12,900 km key (2025) in `satellites`; the 2019 and 2023 dates in `ligo`; flight trials 2024 to 2025 in `inertial-navigation`; NCSC and EU dates in `pqc-migration`; ITU-T Y.3800 and ISO/IEC 23837 in `qkd-standards`; HAWK withdrawal (July 2026) in `other-pqc`; draft FIPS 206 in `fn-dsa` (no draft found on csrc.nist.gov); the 2026 Pinnacle preprint in `q-day`; the Cloudflare traffic share in `hybrid-crypto`; NIST's CURBy beacon in `di-randomness`.
+- Scope facts the picks do not back: Jinan-1 12,900 km key (2025) in `satellites`; the 2019 and 2023 dates in `ligo`; flight trials 2024 to 2025 in `inertial-navigation`; NCSC and EU dates in `pqc-migration`; agency positions in `qkd-vs-pqc` (the picks give the QKD side); ITU-T Y.3800 and ISO/IEC 23837 in `qkd-standards`; HAWK withdrawal (July 2026) in `other-pqc`; draft FIPS 206 in `fn-dsa` (no draft found on csrc.nist.gov); the 2026 Pinnacle preprint in `q-day`; the Cloudflare traffic share in `hybrid-crypto`; NIST's CURBy beacon in `di-randomness`.
+- Closed on 24 December 2026, after the line above was written: agency positions in `qkd-vs-pqc` now have picks for both sides.
 
 ### Hardware, error correction, software, industry
 
@@ -3267,8 +3268,8 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | atomic-clocks, quantum-standards | bipm-2019-si (SI Brochure) | https://www.bipm.org/en/publications/si-brochure | www.bipm.org: proxy refused |
 | shannon-entropy | mackay-2003-itila | http://www.inference.org.uk/mackay/itila/book.html | host does not resolve |
 | hndl, lattice-crypto | Mosca 2015 and Peikert 2015 on IACR ePrint | https://eprint.iacr.org/ (paper numbers not checked) | eprint.iacr.org: proxy refused |
-| pqc-migration | NCSC, NSA, BSI and ANSSI position papers; EU PQC roadmap | not checked | ncsc.gov.uk, nsa.gov, bsi.bund.de, cyber.gouv.fr, digital-strategy.ec.europa.eu: proxy refused |
-| qkd-vs-pqc | NSA, statement on QKD | read only as renner-wolf-2023-rebuttal reports it; the NSA page was not read | nsa.gov and media.defense.gov: HTTP 403 (24 December 2026) |
+| qkd-vs-pqc, pqc-migration | NCSC, NSA, BSI and ANSSI position papers; EU PQC roadmap | not checked | ncsc.gov.uk, nsa.gov, bsi.bund.de, cyber.gouv.fr, digital-strategy.ec.europa.eu: proxy refused |
+| qkd-vs-pqc | NSA, statement on QKD (for this lesson, this row replaces the row for two lessons above) | read only as renner-wolf-2023-rebuttal reports it; the NSA page was not read | nsa.gov and media.defense.gov: HTTP 403 (24 December 2026) |
 | qkd-standards | ITU-T Y.3800 | not checked | www.itu.int: proxy refused |
 
 ### Hardware, error correction, software, industry

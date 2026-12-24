@@ -54,7 +54,7 @@ None found that the lesson depends on.
 
 ## Registry changes
 
-Added source `renner-wolf-2023-rebuttal` and one Learn more link to it. The two existing qkd-vs-pqc links now open at their sections (review p. 3, scarani-2009 p. 43; both sections read). The "Could not verify" row shared with pqc-migration is split: the qkd-vs-pqc part now names only the NSA statement; the pqc-migration part is unchanged and was not rechecked. The note that the picks give only the QKD side for agency positions is removed. Curriculum sources: the 2025 UK page replaces the 2020 white paper, and Renner and Wolf are added.
+Added source `renner-wolf-2023-rebuttal` and one Learn more link to it. The two existing qkd-vs-pqc links now open at their sections (review p. 3, scarani-2009 p. 43; both sections read). The lines in docs/references.md that this lesson shares with other lessons are left as they are. A new "Could not verify" row names only the NSA statement for qkd-vs-pqc, and a new "Gaps" line says the agency positions now have picks for both sides. Curriculum sources: the 2025 UK page replaces the 2020 white paper, and Renner and Wolf are added.
 
 The lesson links `/learn/hybrid-crypto/`, built under #288.
 

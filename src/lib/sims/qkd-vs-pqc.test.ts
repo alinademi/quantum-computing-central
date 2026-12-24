@@ -33,7 +33,7 @@ test('Given the lab defaults, then the spy does not get the key', () => {
 });
 
 test('Given an unknown choice, then the lab says so', () => {
-  for (const bad of [{ method: 'rsa' }, { failure: 'fire' }] as Record<string, string>[])
+  for (const bad of [{ method: 'other' }, { failure: 'fire' }] as Record<string, string>[])
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), InputError);
 });
 

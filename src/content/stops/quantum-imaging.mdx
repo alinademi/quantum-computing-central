@@ -1,0 +1,69 @@
+---
+description: "Three uses of correlated light: ghost images, readings with less than shot noise, and pictures of what the camera's photons never touched."
+answer: "Quantum imaging uses pairs of correlated photons to build pictures. Twin beams can cancel counting noise if the detectors catch enough of the light. Pairs can also image an object using photons that never met it. Ghost images work with entangled pairs, but classical light can make them too."
+myth:
+  claim: "Ghost imaging needs entanglement."
+  truth: "Experiments have made ghost images with classical light, for example a laser beam split in two after being steered to changing spots. Entangled pairs help mainly in very dim light, with stronger contrast and a better signal to noise than classical light gives."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-imaging.ts';
+
+<Depth level="kid">
+
+In very dim light a camera counts single grains of light, called photons. They arrive unevenly, so a faint shape drowns in speckle. Some crystals make photons in pairs, and the two partners give three tricks.
+
+**A quieter picture.** One partner goes through the object, the other goes straight to the camera. The speckle is nearly the same on both sides. Take one from the other, and the faint shape stands out. Where the trick breaks: a camera that misses many photons misses different ones on each side, so the speckle no longer cancels.
+
+**A ghost picture.** One partner goes through the object to a detector that only says "something arrived". The other partner, which never met the object, lands on a camera. Keep only the camera spots that arrive together with a click, and the shape appears. Ordinary light split in two can do a version of this.
+
+**Photons that never reach the camera.** The pair is born in one of two crystals, arranged so that nobody can tell which. One partner from the first crystal crosses the object on its way to the second, and is never recorded. The other partner is filmed. Where the object blocks the way, one could tell the crystals apart, and a ripple pattern fades. That fading is the picture.
+
+Where the picture of partners breaks: nothing is sent back from the object to the camera. The image comes from how the two sets of light are matched.
+
+</Depth>
+
+<Depth level="student">
+
+**Less than shot noise.** A laser's photon count jumps around. For an average of 10,000 counts the jump, called [shot noise](/learn/shot-noise-limit/), is about 100. An object that absorbs 1% removes 100 photons: as large as the noise. With twin beams and perfect detectors, the reference count shows how many photons were really sent. Then only the object's own random losses remain, a jump of about 10. The reading is about 10 times cleaner than with one laser beam and a perfect detector.
+
+**Limit.** Now let each detector catch 40% of the photons, and still count 10,000 on average. The reading becomes 0.91 times as clean as with one laser beam on the same detector. Partners get lost separately, and subtracting adds noise.
+
+**Ghost imaging.** Light with a random spot pattern is split. One copy goes through the object to a single detector that records only the total. The other copy is photographed. Over many patterns, a pixel matters if its brightness rises and falls with the total. Those pixels draw the object. It needs many shots. It was first shown with photon pairs in 1995 ([Moreau and others, p. 11](https://arxiv.org/pdf/1908.03034v1#page=11)), and later with [classical light](https://arxiv.org/pdf/1908.03034v1#page=11).
+
+**Undetected photons.** In a 2014 experiment, photons of wavelength 1550 nm [went through the object](https://arxiv.org/pdf/1401.4318v2#page=6) and were never detected. Their partners at 810 nm were filmed. One object was a silicon plate with a cat etched into it, [opaque at 810 nm](https://arxiv.org/pdf/1401.4318v2#page=9).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Noise model for twin beams.** Let α be the absorption and η the chance that a photon is counted, the same in both arms, with all loss after the object. The quantum noise reduction factor, the variance of the count difference over the total count, is σ = 1 − η. Classical light cannot go below σ = 1 ([Brida and others, p. 2](https://arxiv.org/pdf/1004.1274v1#page=2)). With no extra source noise, the variance of the absorption reading per detected reference photon is
+
+$$
+\alpha + 2\sigma(1-\alpha).
+$$
+
+**"Better" than what?** All three put the same light on the object. The ratios are of signal to noise ([equation 1](https://arxiv.org/pdf/1004.1274v1#page=2) and [equation 2](https://arxiv.org/pdf/1004.1274v1#page=3) give the first two):
+
+- Against a laser beam split in two, same detectors: $\sqrt{(2-\alpha)/v}$, where $v$ is the variance above. For a faint object it wins for any η above 0.
+- Against one laser beam, same detector: $\sqrt{(1-\alpha)/v}$. For a faint object it wins above η = 50%.
+- Against one laser beam, **perfect** detector: $\sqrt{\eta(1-\alpha)/v}$. For a faint object it wins only above η = 2/3.
+
+**Subtract less.** Subtracting the fraction $(1-\alpha)\eta$ of the reference gives the least variance, $v = (1-\alpha) - (1-\alpha)^2\eta^2$. It beats one laser beam on the same detector for any η above 0. For faint objects it also beats one laser beam with a perfect detector, above η of about 62%. You need a rough value of α and η to set it.
+
+**Measured.** In 2010 a pair of twin beams reached σ = 0.452 ± 0.005 on average ([Brida and others, p. 4](https://arxiv.org/pdf/1004.1274v1#page=4)), through optics that [passed 70% of the light](https://arxiv.org/pdf/1004.1274v1#page=6). With a titanium film absorbing 5% in one beam, the best frames gave a signal to noise more than 30% above one classical beam and more than 70% above a split one. Both classical cases were [worked out from the same camera data](https://arxiv.org/pdf/1004.1274v1#page=5), so with the same detector. A 2017 microscope made 8000-pixel images with [noise at 80% of the shot noise level](https://arxiv.org/pdf/1612.06169v1#page=1) for the light it detected. A 2017 absorption measurement, not an image, reached up to 1.46 times the precision of an ideal laser with a [perfect detector](https://arxiv.org/pdf/1611.07871v1#page=1), for the same number of photons through the sample and absorption up to 50%.
+
+**Ghost images.** For a pattern whose pixels vary independently with variance $\sigma_I^2$, and a single-detector total $B = \sum_x T(x) I(x)$, the covariance of $B$ with pixel $x$ is $\sigma_I^2\,T(x)$. No entanglement enters. In theory, [thermal light](https://arxiv.org/pdf/quant-ph/0307187v1#page=1) split in two works too, and the reference pattern can even be [computed instead of photographed](https://arxiv.org/pdf/0807.2614v1#page=1).
+
+**Undetected photons.** With very low pair production, so that two pairs at once can be ignored, and the two idler paths overlapping perfectly, the fringe visibility in the detected light equals the amplitude transmission of the object ([Lemos and others, p. 3](https://arxiv.org/pdf/1401.4318v2#page=3)). The real setup reached [77 ± 1% with no object](https://arxiv.org/pdf/1401.4318v2#page=10). A version that seeds the crystal with a second laser does it with [classical light](https://arxiv.org/pdf/1801.09101v1#page=1).
+
+Using correlated light to detect a distant target in noise is a different task: [quantum illumination](/learn/quantum-illumination/). See also [quantum sensing](/learn/quantum-sensing/) and [two-photon interference](/learn/hom/).
+
+</Depth>
+
+<Lab title="When do twin beams help?" intro="Choose the detectors and the object, then compare twin beams with three kinds of laser reading." model="Math calculation" notShown="Camera noise, extra noise of the source, imperfect pixel pairing, drawn counts and any picture. These are count variances for one patch, rounded to two decimals.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-imaging" lab={mathLab} />
+</Lab>

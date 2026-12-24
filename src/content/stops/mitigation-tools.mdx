@@ -30,7 +30,7 @@ Where the picture breaks: these tools never repair one run. They mix many runs t
 An [error mitigation](/learn/error-mitigation/) tool takes your circuit, makes changed copies of it, runs them and combines the results into a better estimate of an average. Two such tools:
 
 - **Mitiq** is an open-source Python package. You give it a circuit and your own function that runs circuits. It [accepts circuits from several libraries](https://mitiq.readthedocs.io/en/stable/guide/frontends-backends.html#frontends), such as Qiskit and Cirq.
-- **IBM's Estimator** comes in the Python package `qiskit-ibm-runtime` and works with Qiskit circuits. You set options and IBM's service runs the job. IBM's [migration guide](https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives#background) says the service formerly called Qiskit Runtime is now the IBM Quantum Compute Service (as of 24 December 2026).
+- **IBM's Estimator** comes in the Python package `qiskit-ibm-runtime` and works with Qiskit circuits. You set options and [IBM's service runs the job](/learn/cloud/). IBM's [migration guide](https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives#background) says the service formerly called Qiskit Runtime is now the IBM Quantum Compute Service (as of 24 December 2026).
 
 Both offer these three fixes:
 

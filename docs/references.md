@@ -71,6 +71,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | graham-2022-neutral | Graham et al. | 2022 | Demonstration of multi-qubit entanglement and algorithms on a programmable neutral atom quantum computer | Nature | Paper | Research | 10.1038/s41586-022-04603-6 | arXiv:2112.14589 | https://arxiv.org/abs/2112.14589v3 | journal text not read; read 24 December 2026 |
 | gupta-2024-magic | Gupta et al. | 2024 | Encoding a magic state with beyond break-even fidelity | Nature | Paper | Research | 10.1038/s41586-023-06846-3 | arXiv:2305.13581 | https://arxiv.org/abs/2305.13581v2 | journal text not read; read 24 December 2026 |
 | hashim-2021-swap | Hashim et al. | 2021 | Optimized fermionic SWAP networks with equivalent circuit averaging for QAOA | arXiv | Preprint | Research | - | arXiv:2111.04572 | https://arxiv.org/abs/2111.04572v2 | read 24 December 2026 |
+| greinert-2024-industry | Greinert et al. | 2024 | Advancing quantum technology workforce: industry insights into qualification and training needs | arXiv | Preprint | Research | - | arXiv:2407.21598 | https://arxiv.org/abs/2407.21598v1 | - |
 | hawk-2026-withdrawal | HAWK team | 2026 | Hawk: withdrawal notice | HAWK website | Docs | University | - | - | https://hawk-sign.info/ | Notice dated 29 July 2026; read 24 December 2026 |
 | hqc-2026-spec | Gaborit et al. | 2026 | Hamming Quasi-Cyclic (HQC) specification | HQC team website | Docs | Graduate | - | - | https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf | Version 5.1 of 9 November 2026; read 24 December 2026 |
 | hsiao-2018-eit-memory | Hsiao et al. | 2018 | Highly Efficient Coherent Optical Memory Based on Electromagnetically Induced Transparency | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.183602 | arXiv:1605.08519 | https://arxiv.org/abs/1605.08519v2 | arXiv v2 read |
@@ -2954,6 +2955,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | responsible-quantum | schmidt-2025-resqt | Full paper: ResQT community perspective | https://arxiv.org/abs/2509.19815 |
 | careers | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | careers | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
+| careers | greinert-2024-industry | Full paper: European industry interviews, 2023 | https://arxiv.org/abs/2407.21598v1 |
 | roadmaps | ibm-2025-ftqc | Full post: IBM's plan to 2029 | https://www.ibm.com/quantum/blog/large-scale-ftqc |
 | roadmaps | google-roadmap | Six milestones | https://quantumai.google/roadmap |
 | roadmaps | darpa-qbi | Stages and current performers | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative |

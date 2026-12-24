@@ -43,8 +43,8 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 | dang-2010-serf | arXiv v1 | 226256 | `4ddcdcf7c3aa61c25b5f09eceb22b3b98c6cd1528d62416a4711859a8cfefe9c` | arXiv stamp | 1-3 |
 | martinez-perez-2016-nanosquids | arXiv v4 | 4329986 | `26193eb4f712e00b435d852d4a22df690da176f0951844f0bf52ea6ba9166443` | arXiv stamp | 1, 3, 4 |
 | budker-2007-magnetometry | arXiv v1 | 478286 | `1933a35ea08d04090b486119e1b1d626de17da0ca10628f9e5ad18025997604f` | arXiv stamp | 1, 2 |
-| barry-2020-nv-magnetometry | arXiv v2 | 6727699 | `b2e593dad7433c9a115be66017f0916f05fa8c344a7ef1331f40be3c9e234814` | arXiv stamp | 3 |
-| degen-2017-quantum-sensing | arXiv v2 | 1993882 | `fa84b788e0657d5db0add13062987ed2c8240676a122569f21b48fcf4f925df3` | arXiv stamp | 8 |
+| barry-2020-nv | arXiv v2 | 6727699 | `b2e593dad7433c9a115be66017f0916f05fa8c344a7ef1331f40be3c9e234814` | arXiv stamp | 3 |
+| degen-2017-sensing | arXiv v2 | 1993882 | `fa84b788e0657d5db0add13062987ed2c8240676a122569f21b48fcf4f925df3` | arXiv stamp | 8 |
 | noaa-ncei-geomagnetism | read 2026-12-24 | 75064 | `47b1cb5569ed32f048ebcd792a1ec3e41824988c570bceb69a020f6830125024` | page title | HTML |
 | nist-2022-codata | CODATA 2022 | 193554 | `5c4a2c8127a80698d05f4d682bd4cac200dabcd9c2e9dd783661a0aa60f4bb1c` | table title | 1 |
 

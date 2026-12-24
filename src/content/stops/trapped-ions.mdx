@@ -1,0 +1,66 @@
+---
+description: "Charged atoms held in a row by electric fields work as qubits. See how a shared motion links them and why a longer row is harder."
+answer: "A trapped-ion quantum computer stores each qubit in a charged atom held by electric fields, changes it with laser or microwave pulses, and links two ions through a motion they share."
+myth:
+  claim: "Any two ions in a chain can be linked, so one chain can grow at no cost."
+  truth: "A 2019 review says two-qubit gates in a chain generally get slower as ions are added, and its many shared motions get harder to keep apart. A large machine of 2025 moves ions between zones instead."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/trapped-ions.ts';
+
+<Depth level="kid">
+
+Take one electron away from an atom and the atom has an electric charge. It is now called an ion. Electric fields can hold ions in empty space, away from every wall.
+
+Put several in one trap and they line up, because they push each other away. Each ion can hold one [qubit](/learn/qubit/).
+
+Now picture marbles in a long bowl, with invisible springs between them. Nudge one and the others move too. An ion computer uses such a shared wobble to let two qubits work together, even two at opposite ends of the row.
+
+The picture breaks here: there are no springs and no bowl, only electric forces. And the wobble used in a computer follows quantum rules, not the rules of marbles.
+
+</Depth>
+
+<Depth level="student">
+
+**The qubit** is two energy states inside one ion. Laser or microwave pulses change it ([Bruzewicz and others, p. 3](https://arxiv.org/pdf/1904.04178v1#page=3)). Light scattered by the ion [reads it out](/learn/readout/).
+
+**The trap.** In a Paul trap an electric field that flips back and forth holds the ions. In some cases they can stay for hours, days or even months ([p. 7](https://arxiv.org/pdf/1904.04178v1#page=7)).
+
+**Linking two ions.** The ions push each other, so they move together in set patterns, called shared motions. A line of $N$ ions has $3N$ of them ([p. 13](https://arxiv.org/pdf/1904.04178v1#page=13)). In 1995 Cirac and Zoller described how to use a shared motion as a go-between for two ions' qubits; the motion acts like a "bus" ([Steane, p. 10](https://arxiv.org/pdf/quant-ph/9608011v2#page=10)). In the slowest motion every ion takes part, so any two ions of one chain can be linked. This is called all-to-all [connectivity](/learn/connectivity/) ([Bruzewicz and others, p. 26](https://arxiv.org/pdf/1904.04178v1#page=26)). The [two-qubit gates](/learn/two-qubit-gates/) lesson shows one gate of this kind, Mølmer-Sørensen.
+
+**Long memory.** An ion can keep a qubit state for a long time: one experiment followed it for up to 16 minutes ([Wang and others, p. 3](https://arxiv.org/pdf/2008.00251v1#page=3)). Such a record needs extra care, and a working computer need not reach it.
+
+**Worked example.** Two ytterbium-171 ions, in a trap whose lengthwise motion has a frequency of 1 MHz. They can swing together, at 1 MHz, or against each other, at $\sqrt{3} \approx 1.73$ MHz. They rest about 3.45 micrometres apart. This is our arithmetic from the formulas of James ([p. 4](https://arxiv.org/pdf/quant-ph/9702053v1#page=4) and [the tables, p. 22](https://arxiv.org/pdf/quant-ph/9702053v1#page=22)).
+
+**The catch.** Longer chains are harder. Gates generally get slower, and the shared motions get harder to tell apart ([Bruzewicz and others, p. 27](https://arxiv.org/pdf/1904.04178v1#page=27)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Motions along the line.** Measure every frequency in lengthwise trap frequencies. The line's squared frequencies are the eigenvalues $\mu$ of one matrix; the first two are 1 and 3 for every number of ions in the tables up to 10 ([James, pp. 24-25](https://arxiv.org/pdf/quant-ph/9702053v1#page=24)), and the lab finds the same up to 20.
+
+**Sideways motions.** From the matrix of Zhu, Monroe and Duan, who proposed gates that use these motions ([p. 1](https://arxiv.org/pdf/quant-ph/0601159v1#page=1)), the squared sideways frequencies are $\beta^2 + \tfrac12 - \mu/2$. Here $\beta$ is the sideways trap frequency over the lengthwise one. The line stays straight only while all of these are positive: $\beta^2 > (\mu_{max} - 1)/2$. That is $\beta > 1$ for 2 ions and $\beta > 4.60$ for 10.
+
+**Crowding, with a number.** A longer line needs a larger $\beta$ to stay straight. Choose $\beta$ 1.5 times that limit (our choice). The closest two sideways motions then differ by about 25% of the sideways trap frequency for 2 ions, and by 0.32% for 20. With $\beta$ held fixed, the top two do not move closer; they close up because $\beta$ has to grow.
+
+**Moving ions.** One way past one long chain is to move ions between zones of a chip. Quantinuum's 98-qubit Helios does this to link any pair; it runs two-qubit gates in four of its eight operation zones at a time ([Ransford and others, preprint of 7 November 2025, p. 5](https://arxiv.org/pdf/2511.05465v1#page=5)). That is one machine's design, not a rule for all.
+
+**Numbers from experiments**, the best we found as of 24 December 2026. Each comes from its own setup, so they do not rank machines.
+
+- Memory: Wang and others (2021) give $5487 \pm 668$ seconds for superposition states of one ytterbium ion, a value fitted to data that was measured only up to 16 minutes ([p. 3](https://arxiv.org/pdf/2008.00251v1#page=3)).
+- One-qubit gate: Smith and others (2025), one calcium ion driven by microwaves: error $1.5 \times 10^{-7}$ per gate of the benchmark ([p. 1](https://arxiv.org/pdf/2412.04421v3#page=1)).
+- Two-qubit gate: Hughes and others (preprint of 20 October 2025), two ions: an estimated error of $8.4 \times 10^{-5}$, taking preparation and readout errors as negligible in the fit ([p. 1](https://arxiv.org/pdf/2510.17286v1#page=1) and [p. 7](https://arxiv.org/pdf/2510.17286v1#page=7)).
+- A whole machine: Helios, 98 qubits, average error $2.5 \times 10^{-5}$ for one-qubit and $7.9 \times 10^{-4}$ for two-qubit gates, over its operation zones ([p. 1](https://arxiv.org/pdf/2511.05465v1#page=1)).
+
+**Limits of this picture.** It treats ions as points in a perfect trap with small motions. A real trap also has a fast jitter from the flipping field, and electric noise that heats the motion ([noise sources](/learn/noise-sources/)).
+
+</Depth>
+
+<Lab title="Ions in a line" intro="Choose how many ions are in the trap and how hard they are squeezed from the sides. See where they rest, how fast their shared motions are, and when the line bends." model="Math calculation" notShown="Lasers, gates and gate times, the fast jitter from the flipping field, heating, noise and any real device. Ions are points, motions are small, and the trap pulls like a spring in each direction.">
+  <Guess {...guess} />
+  <CalcLab id="trapped-ions" lab={mathLab} />
+</Lab>

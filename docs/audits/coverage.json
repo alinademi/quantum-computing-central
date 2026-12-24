@@ -802,6 +802,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "digital-signatures",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/digital-signatures.md",
+      "revision": "3e588ae4d8659bf3e0bd1bce468501f581be809d",
+      "fingerprint": "4aacf0bde903553cae7118f58ef4bcedf75333b35f471de64395462a76b7e79a",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "dirac-notation",
       "kind": "historical",
       "report": "docs/audits/batch-01.md",
@@ -1036,6 +1044,14 @@
       "report": "docs/audits/stops/fine-print.md",
       "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
       "fingerprint": "a968140232ceed89a28a23b00b6b89eed70f0acf48a3297d09d0032c7abde030",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "fingerprinting",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fingerprinting.md",
+      "revision": "3e588ae4d8659bf3e0bd1bce468501f581be809d",
+      "fingerprint": "7f3453cf2174e35d6dbadcff7cde16e664c0c4cdcfcce48a6b31d7467f0fceb6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

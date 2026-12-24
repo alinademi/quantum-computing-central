@@ -1125,6 +1125,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantinuum-2025-volume-blog | Quantinuum | 2025 | Quantinuum Dominates the Quantum Landscape: New World-Record in Quantum Volume | Quantinuum blog | Vendor blog | Undergraduate | - | - | https://www.quantinuum.com/blog/quantum-volume-milestone | Vendor claim |
 | quantinuum-2025-release | Quantinuum | 2025 | Quantinuum Systems Releases November 3rd, 2025 | Quantinuum documentation | Vendor release | Undergraduate | - | - | https://docs.quantinuum.com/product-updates/posts/systems_11_2025/ | Vendor claim |
 | aqt-2026-volume | Alpine Quantum Technologies | 2026 | AQT Sets New European Industry Standard: Introducing the LYNX Series with Record-Breaking Quantum Volume | AQT | Vendor release | Undergraduate | - | - | https://www.aqt.eu/lynx-quantum-volume-record/ | Vendor claim |
+| babbush-2026-ecc | Babbush et al. | 2026 | Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations | arXiv | Paper | Research | - | arXiv:2603.28846 | https://arxiv.org/abs/2603.28846v2 | Preprint |
+| cain-2026-atoms | Cain et al. | 2026 | Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits | arXiv | Paper | Research | - | arXiv:2603.28627 | https://arxiv.org/abs/2603.28627v1 | Preprint |
+| webster-2026-pinnacle | Webster et al. | 2026 | The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes | arXiv | Paper | Research | - | arXiv:2602.11457 | https://arxiv.org/abs/2602.11457v2 | Preprint |
 
 ## Learn more
 
@@ -2359,7 +2362,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | logical-qubits | lavasani-2026-color | Abstract: below-threshold color code results, October 2026 preprint | https://arxiv.org/abs/2610.24077 |
 | resource-estimation | gidney-2021-rsa | Full paper: RSA-2048 with 20 million qubits | https://quantum-journal.org/papers/q-2021-04-15-433/pdf/ |
 | resource-estimation | gidney-2025-million | Full paper: under a million qubits | https://arxiv.org/abs/2505.15917 |
-| resource-estimation | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |
+| resource-estimation | beverland-2022-estimation | Table IV, what each task needs | https://arxiv.org/pdf/2211.07629v1#page=18 |
 | ftqc-architecture | litinski-2019-game | Full paper: A game of surface codes | https://quantum-journal.org/papers/q-2019-03-05-128/pdf/ |
 | ftqc-architecture | ibm-course-toolsadvantage | Error correction II: 5.3 Modular architecture | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#53-modular-architecture-connectivity-couplers-and-chip-lineage |
 | ftqc-architecture | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |

@@ -3095,8 +3095,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | benchmark-tools | lubinski-2023-benchmarks | Sec. II: how the QED-C suite works (preprint v3) | https://arxiv.org/pdf/2110.03137v3#page=2 |
 | benchmark-tools | tomesh-2022-supermarq | SupermarQ's six circuit features (preprint v3) | https://arxiv.org/pdf/2202.11045v3#page=4 |
 | benchmark-tools | nation-2025-benchpress | Introduction: testing quantum software (preprint v2) | https://arxiv.org/pdf/2409.08844v2#page=1 |
-| debugging | huang-2019-assertions | Full paper: statistical assertions | https://arxiv.org/abs/1905.09721 |
-| debugging | zhao-2020-software | Section 7, Quantum software testing | https://arxiv.org/abs/2007.07047 |
+| debugging | huang-2019-assertions | Statistical checks on quantum programs | https://arxiv.org/pdf/1905.09721v1#page=3 |
+| debugging | zhao-2020-software | A survey of quantum software testing | https://arxiv.org/pdf/2007.07047v2#page=12 |
 | hybrid-hpc | alexeev-2024-hpc | Job scheduling, real-time and near-time quantum nodes | https://arxiv.org/pdf/2312.09733v3#page=21 |
 | hybrid-hpc | caldwell-2025-nvqlink | Section 1, Introduction | https://arxiv.org/pdf/2510.25213v1#page=2 |
 | hybrid-hpc | robledo-moreno-2024-chemistry | Introduction | https://arxiv.org/pdf/2405.05068v3#page=1 |

@@ -1,0 +1,85 @@
+---
+description: "Put a secret key into the amplitude and phase of laser light, read it with coherent detectors, and see what fiber loss and error correction do to it."
+answer: "Continuous-variable quantum key distribution puts random numbers into the amplitude and phase of weak laser light. The receiver reads them with a coherent detector, which mixes the light with a strong reference beam, instead of counting single photons. When the noise is low enough, both ends distill a secret key from their noisy numbers."
+myth:
+  claim: "It can use telecom parts, so it works like any fiber link."
+  truth: "A data link only has to get the message through. Here the two ends must also end up knowing more than a spy who took the lost light. A key is left only if the extra noise on the link is measured and small and the error correction is good enough."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/cv-qkd.ts';
+
+<Depth level="kid">
+
+Ann sends Ben short flashes of laser light down a thin glass thread. For each flash she picks two random numbers. Together they set how strong the light wave is and where it is in its up and down swing.
+
+Ben reads a flash by mixing it with a bright helper beam. Each time he reads only one of the two numbers, picked at random, and later says which. His reading is never exact: it always has a little random jitter. That jitter is not a flaw in his tool. Nature sets it, and it also stops a spy from reading the light exactly.
+
+The thread loses light. Think of a spy who takes all the lost light and keeps it. Ann and Ben build their secret from what Ben read. It works only if Ann, who knows what she sent, can learn more about Ben's readings than the spy can.
+
+Where the picture breaks: a light wave is not a clock hand with an exact length and angle. Its two numbers cannot both be sharp at once.
+
+</Depth>
+
+<Depth level="student">
+
+**Sending.** Alice draws two numbers, x and p, from a bell curve with spread V_A. She sends a weak laser pulse whose two [quadratures](/learn/cv-model/) are centered on them. The quadratures are the two parts of the light wave that together give its amplitude and phase. No [squeezed light](/learn/squeezing/) is needed.
+
+**Reading.** Bob mixes the pulse with a strong reference laser on a half mirror and subtracts the signals of two light meters. This is homodyne detection, a [coherent detection like that in optical communication](https://arxiv.org/pdf/quant-ph/0109084v2#page=4). It reads one quadrature. Even with no light sent, the reading jitters. That vacuum jitter is the unit of noise here.
+
+**Worked example.** V_A = 4 and 50 km of fiber at 0.2 dB per km, so a share η = 0.1 of the light arrives. Bob's signal is 0.4 times his noise, so Alice and Bob share ½ log₂(1.4) = 0.243 bit per pulse. A spy who holds the lost light can know at most 0.186 bit about Bob's values. With error correction that is 95% efficient, the key is 0.95 × 0.243 − 0.186 = 0.045 bit per pulse.
+
+**Who corrects whom.** If Bob corrects his numbers to match Alice's, there is no key once half the light or more is lost: 3 dB, about 15 km of this fiber. If Alice corrects hers to match Bob's (reverse reconciliation), that barrier goes away.
+
+**Limit.** This is a model where the fiber only loses light. Real links add noise, and it has to be estimated from finite data. Both lower the key, and enough noise removes it.
+
+**One experiment.** Zhang and coauthors report [6.214 secret bits per second over 202.81 km](https://arxiv.org/pdf/2001.02555v2#page=4) of very low loss fiber in one laboratory experiment, published in 2020. The loss was [32.45 dB](https://arxiv.org/pdf/2001.02555v2#page=2), what about 162 km of fiber at 0.2 dB per km would give. The rate [counts the finite amount of data](https://arxiv.org/pdf/2001.02555v2#page=3), with a method that covers [collective attacks only](https://arxiv.org/pdf/1005.0339v2#page=5): the spy treats every pulse the same way and may measure what she stored later. The extra noise was estimated from the measured data, and a worst value 6.5 standard deviations away was used. Bob's detector was assumed to be out of the spy's reach.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Protocol.** Gaussian-modulated coherent states, homodyne detection, reverse reconciliation (GG02, [first given with direct correction](https://arxiv.org/pdf/quant-ph/0109084v2#page=2), then [run with reverse correction](https://arxiv.org/pdf/quant-ph/0312016v1#page=1)). Here: collective attacks, very long key, and a channel with loss only. Alice and Bob also need an [authenticated public channel](/learn/qkd/). A related protocol measures both quadratures at once (heterodyne); it is not treated here.
+
+**Units.** Vacuum variance 1, so x and p are twice as large in variance as in the [continuous-variable computing](/learn/cv-model/) lesson. Alice picks x and p from a normal distribution with mean 0 and variance $V_A$. Bob reads $x_B=\sqrt{\eta}\,x+n$ (or the same for p) with $\mathrm{Var}(n)=1$.
+
+**Key rate per pulse**, in the [form used for reverse correction](https://arxiv.org/pdf/1906.01645v1#page=39):
+
+$$
+K=\beta I_{AB}-\chi_{BE}
+$$
+
+$$
+I_{AB}=\tfrac12\log_2(1+\eta V_A)
+$$
+
+where β is the error correction efficiency and $\chi_{BE}$ is the most (the Holevo quantity) the spy's stored light can tell about Bob's values. With loss only, the spy holds the share 1 − η, as after a beam splitter with nothing on its other input:
+
+$$
+\chi_{BE}=g\!\left(\frac{(1-\eta)V_A}{2}\right)-g\!\left(\frac{\nu-1}{2}\right)
+$$
+
+$$
+\nu=\sqrt{\frac{(1+V_A)\,(1+(1-\eta)V_A)}{1+\eta V_A}}
+$$
+
+with $g(n)=(n+1)\log_2(n+1)-n\log_2 n$.
+
+**Why this spy is enough.** A real user knows only what was measured. That an attack of this Gaussian kind is [the best collective attack for the measured statistics](https://arxiv.org/pdf/quant-ph/0608032v1#page=1) is a theorem by García-Patrón and Cerf, cited here and not proved.
+
+**Strong signals.** With β = 1 and large $V_A$, K tends to $-\tfrac12\log_2(1-\eta)$, above zero at every loss. That is [half of the limit](https://arxiv.org/pdf/1906.01645v1#page=40) $-\log_2(1-\eta)$ for [any protocol on the same link](/learn/repeaterless-bound/).
+
+**Direct correction.** For η ≤ ½ the spy can dim her share to exactly what Bob receives, so she knows at least as much about Alice's numbers as Bob does: no key.
+
+**Efficiency matters.** At 100 km and $V_A=4$, β = 0.95 gives K = 0.0041 and β = 0.8 gives no key. With $V_A=1.2$, β = 0.8 gives about 0.0019.
+
+**Real systems** also have excess noise, finite-size corrections, detector noise and possible side channels, for example on a reference beam [sent through the fiber](https://arxiv.org/pdf/2001.02555v2#page=2). See [security proofs](/learn/qkd-security-proofs/). On a single photon, loss acts as [amplitude damping noise](/learn/noise-channels/); here it acts on a whole light mode.
+
+</Depth>
+
+<Lab title="When does the key disappear?" intro="Set the fiber length, the signal strength and how good the error correction is. The fiber only loses light." model="Math calculation" notShown="Extra noise on the fiber, finite amounts of data, imperfect or noisy detectors, side channels and the number of pulses per second.">
+  <Guess {...guess} />
+  <CalcLab id="cv-qkd" lab={mathLab} />
+</Lab>

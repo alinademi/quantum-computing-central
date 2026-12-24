@@ -1,6 +1,6 @@
 # quantum-internet: lesson build (#130)
 
-[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ca31c2ff66a24e3f0798be313b64b5231b906980. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
+[Issue #130](https://github.com/alinademi/quantum-algos/issues/130). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 187be4914d15a268569a40c09e0ea3c0f328749e. Line numbers refer to `src/content/stops/quantum-internet.mdx` at that commit. Sim `src/lib/sims/quantum-internet.ts`, tests `quantum-internet.test.ts`.
 
 **Scope:** six stages from trusted-repeater networks to quantum computing networks, and what each unlocks. **Needs:** teleportation (built).
 
@@ -21,12 +21,13 @@
 | qi-09 | XOR relay: Bob gets Alice's hop key, the station knows it, an outsider learns nothing when hop keys are random and secret (35) | Exact | PROVEN | P1; tests run all 256 key pairs | Condition stated |
 | qi-10 | In 2018, only first-stage networks in cities outside the lab; a satellite had joined two end points (47) | Dated state | SOURCE-VERIFIED | Wehner et al. p. 4 | Attributed and dated |
 | qi-11 | Satellite pairs to two ground stations 1203 km apart (47) | Experiment | SOURCE-VERIFIED | Yin et al. p. 1 | none |
-| qi-12 | 2024: two diamond qubits 10 km apart entangled through 25 km of installed fiber with heralding (47) | Experiment | SOURCE-VERIFIED | Stolk et al. p. 1 | none |
-| qi-13 | 2024: two atomic memories 12.5 km apart entangled in a three-node testbed in Hefei, over city fiber (47) | Experiment | SOURCE-VERIFIED | Liu et al. p. 1; deployed fiber in Methods, PDF p. 20 | none |
-| qi-14 | Those two papers report experiments, not a network end users can sign up for (47) | Reading of the sources | SOURCE-VERIFIED | Stolk et al. (a link between two nodes); Liu et al. (a testbed) | Said of these two papers only |
-| qi-17 | November 2026 preprint: keys from entangled photons between sites in three Slovak cities over installed fiber, no trusted station; post-selected, so stage 2; key processing may exceed the strict bound (47) | Preprint claim | SOURCE-VERIFIED (that they report it) | Borges et al. abstract and Section 2; Wehner et al. p. 4 for the stage | Not peer reviewed; security not checked here |
+| qi-12 | 2024: two diamond qubits 10 km apart entangled through 25 km of installed fiber with heralding (49) | Experiment | SOURCE-VERIFIED | Stolk et al. p. 1 | none |
+| qi-13 | 2024: two atomic memories 12.5 km apart entangled in a three-node testbed in Hefei, over city fiber (49) | Experiment | SOURCE-VERIFIED | Liu et al. p. 1; deployed fiber in Methods, PDF p. 20 | none |
+| qi-14 | Those two papers report experiments, not a network end users can sign up for (49) | Reading of the sources | SOURCE-VERIFIED | Stolk et al. (a link between two nodes); Liu et al. (a testbed) | Said of these two papers only |
+| qi-17 | A November 2026 preprint reports keys from entangled photons with no trusted station and receivers in three different Slovak cities (47) | Preprint claim | SOURCE-VERIFIED (that they report it) | Borges et al. abstract, Section 2 and acknowledgments (institutions hosting the nodes) | Not peer reviewed. The authors say their key processing can exceed the finite-key bound; the page makes no security claim for it |
+| qi-18 | 2020: keys for all 28 pairs of eight users from one entangled source, no trusted station; receivers in one laboratory, four links looped through installed city fiber, the others spools or short fibers; post-selected, so stage 2 (47) | Experiment | SOURCE-VERIFIED | Joshi et al. PDF pp. 1-4; Wehner et al. p. 4 for the stage | "It was a trial" |
 | qi-15 | Picture limit (20) | Model | PROVEN | P1 uses XOR, not boxes | none |
-| qi-16 | Lab: five switches, stage, trust and examples, "Classical demo" (51-53) | Model output | PROVEN | Tests run all 32 settings | none |
+| qi-16 | Lab: five switches, stage, trust and examples, "Classical demo" (53-55) | Model output | PROVEN | Tests run all 32 settings | none |
 
 ## Proofs
 
@@ -41,7 +42,7 @@ Done on 2026-12-24, for work from January 2025 to December 2026.
 - Crossref, journal articles from 2025: "quantum internet stage network demonstration" and "entanglement distribution deployed metropolitan network users".
 - Web search for announced networks and entanglement services.
 
-**Found, and used.** A preprint of November 2026 on a Slovak national network segment (Borges et al., arXiv:2611.17265v1): in the lesson, qi-17.
+**Found, and used.** A preprint of November 2026 on a Slovak national network segment (Borges et al., arXiv:2611.17265v1): in the lesson, qi-17. Its introduction names earlier networks without trusted nodes, among them an eight-user city network (Joshi et al., Science Advances 6, eaba0959, 2020). That 2020 work is before the search window and is the change since 2018 that the lesson tells first, qi-18.
 
 **Found, not used, because they do not change what the lesson says.**
 - Heralded entanglement between two memories 14.5 km apart over city fiber in Hefei, with a Bell violation (arXiv:2508.17940v2; Nature Photonics 2026). Same kind of result as the two 2024 experiments.
@@ -57,7 +58,7 @@ No theorem is used. The stages are a classification.
 
 ## Source errors and errata
 
-Crossref showed no correction on 2026-12-24 for Wehner et al., Yin et al., Stolk et al. or Liu et al. Liu et al. was read in arXiv v1, whose title differs from the Nature title. Not checked: whether the published texts of Yin, Stolk and Liu differ from the arXiv versions cited.
+Crossref showed no correction on 2026-12-24 for Wehner et al., Yin et al., Stolk et al. or Liu et al. Liu et al. was read in arXiv v1, whose title differs from the Nature title. Joshi et al. was read in arXiv v4; Crossref shows no correction for the Science Advances article. Not checked: whether the published texts of Yin, Stolk and Liu differ from the arXiv versions cited.
 
 ## Source manifest
 
@@ -70,5 +71,6 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | azuma-2023-repeaters | https://arxiv.org/pdf/2212.10820v2 | arXiv v2 | 200, 14420039 | `c2cb2bd70519786b3eba25502e54e0874a3fba2ed969285fa5370d302ca09fcf` | Title and authors | PDF pp. 49-50 |
 | yin-2017-satellite | https://arxiv.org/pdf/1707.01339v1 | arXiv v1 | 200, 1410199 | `9aec57ed86d6e900d6c5568ad3a9c1a36406235e37415bc241aef7a0032e9d18` | Title and authors | PDF p. 1 |
 | stolk-2024-metro | https://arxiv.org/pdf/2404.03723v1 | arXiv v1 | 200, 6357228 | `70dc79cfc6027ceed8c2690ee8ee91fd277fd39d554be1272774d2cab35385f6` | Title and authors | PDF p. 1 |
+| joshi-2020-network | https://arxiv.org/pdf/1907.08229v4 | arXiv v4 | 200, 5943574 | `027a95c31e6e12595122742d9af3c3b0f05ff85032d88f0049bc5242a91b3ffa` | Title and authors | PDF pp. 1-4 |
 | borges-2026-network | https://arxiv.org/pdf/2611.17265v1 | arXiv v1 | 200, 11207996 | `7f017b7ffb2da701255ff7a5dfcacafc588a1369fb8da428dd45c2c61ce89077` | Title and authors | PDF pp. 1, 8, 10 |
 | liu-2024-metro | https://arxiv.org/pdf/2309.00221v1 | arXiv v1 | 200, 9704773 | `9340020cf8a8e1581814c01de1108df7743ea705ccd9278055b8360797ef7981` | Title and authors | PDF pp. 1 and 20 |

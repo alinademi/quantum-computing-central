@@ -1,0 +1,70 @@
+---
+description: "How pairs of entangled photons are sent to two places, why loss and noise limit how far, and the longest reports we found."
+answer: "To share entanglement, a source makes linked pairs of photons and sends one to each end, through fiber, open air or down from a satellite. Loss makes pairs that reach both ends rarer. Noise, such as chance counts, decides whether the ones that arrive still show entanglement."
+myth:
+  claim: "Entanglement wears out with distance."
+  truth: "Loss alone does not weaken a pair that arrives; it only makes such pairs rarer. Quality falls through noise: chance counts, and changes the fiber or air makes to the light, which often grow with length."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/entanglement-distribution.ts';
+
+<Depth level="kid">
+
+A machine makes tickets in linked pairs. It sends one ticket to Ann and the other to Ben. A pair is only useful if both tickets arrive.
+
+The tickets are really tiny flashes of light. They can go three ways: along a glass fiber, through the open air, or down from a satellite. Glass and air swallow many of them, and from space much of the light misses the telescope. So most pairs are broken before both ends get their half. Longer roads leave fewer whole pairs.
+
+There is a second problem. Light detectors sometimes click when nothing came. When real pairs get very rare, these false clicks can drown them.
+
+Where the picture breaks: what printed tickets say is fixed at the printer. These flashes of light are linked in a way that no printed tickets can copy, and scientists test for exactly that.
+
+</Depth>
+
+<Depth level="student">
+
+**The job.** A source makes photon pairs in a [Bell state](/learn/bell-states/) and sends one half to Alice and one to Bob, by fiber, open air or space.
+
+**Worked example.** Telecom fiber loses about 0.2 dB per km, as [fiber loss](/learn/fiber-loss/) explains. Over 50 km to Alice, 1 photon in 10 survives, and the same to Bob. Both survive 1 time in 100. Of a million pairs a second, about 10,000 arrive whole, with ideal detectors. Put the source next to Alice and send Bob's photon 100 km instead: still 10,000.
+
+**Limit.** Arriving is not enough. Noise can spoil the pairs, so an experiment has to say what it measured: a [Bell test](/learn/bell-test/) score S above 2, an error rate, or the fidelity, which says how close the pairs are to the intended state.
+
+**How far.** The longest we found of each kind, read on 24 December 2026: 248 km of installed fiber; 404 km of fiber on spools; 144 km of open air; and two ground stations 1203 km apart, served by a satellite. The 404 km run gave only 31 bits of secret key and was not a Bell test.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Rate.** Let the source make R pairs a second, and let each arm, detector included, pass a share $\eta_A$ or $\eta_B$. For fiber alone $\eta = 10^{-\alpha L/10}$, with α in dB per km. Pairs detected at both ends come at
+
+$$
+T = R\,\eta_A\,\eta_B
+$$
+
+In one kind of fiber only the total length $L_A + L_B$ matters.
+
+**Chance pairs.** Two unrelated clicks inside the time window τ come at about $A = S_A S_B \tau$, with $S_A$ and $S_B$ the click rates at the two ends, dark counts included, and $S\tau$ much less than 1. If true pairs are perfect and chance pairs give random results, the visibility is $V = T/(T+A)$.
+
+**What shows entanglement.** For the Bell pair with weight V plus white noise with weight 1 − V, and ideal measurement settings, the largest CHSH score is $S = 2\sqrt2\,V$. It passes 2 only when $V > 1/\sqrt2$. This holds for that model. Its fidelity is (1+3V)/4. An estimate of (1+V)/2 from visibility holds if the only fault is lost phase, and gives a higher number.
+
+**Open air and satellite.** A beam spreading at a small angle θ is about θL wide after a long distance L. If that is much wider than the receiver, of width D, the receiver collects about $(D/\theta L)^2$ of it. Then loss grows about as distance squared, not exponentially. While the beam is not much wider than the receiver, this rule does not hold. Air, clouds and pointing add more loss.
+
+**Reported.** Fiber lengths are lengths of glass, not distances on a map. Years are of publication; the links open the free copies that were read.
+
+- **2007, open air**, ends 144 km apart, one photon kept at the source. [7058 pairs in 221 s; S = 2.508 ± 0.037](https://arxiv.org/pdf/quant-ph/0607182v2#page=4).
+- **2013, spool**, 150 + 150 km in a laboratory. [About 100 pairs an hour at the brightest setting](https://arxiv.org/pdf/1310.5473v1#page=5); visibility 84%, Bell inequality violated by 2.9 standard deviations.
+- **2017, satellite**, ground stations 1203 km apart. 1.1 pairs a second; [S = 2.37 ± 0.09, and fidelity at least 0.87 ± 0.09, estimated](https://arxiv.org/pdf/1707.01339v1#page=7).
+- **2020, installed undersea fiber**, 96 km there and back, so 192 km for one photon. [About 4.3 pairs a second in each matching setting](https://arxiv.org/pdf/1907.04864v1#page=3); [fidelity 85 ± 2%, estimated from visibility](https://arxiv.org/pdf/1907.04864v1#page=4).
+- **2020, satellite**, ground stations 1120 km apart, as given in the review: [2 pairs a second](https://arxiv.org/pdf/2208.10236v1#page=30), [S = 2.56 ± 0.07 and an error rate of 4.5%](https://arxiv.org/pdf/2208.10236v1#page=31).
+- **2022, installed fiber**, 129 + 119 km between Austria and Slovakia. [9 pairs a second, visibility 86%](https://arxiv.org/pdf/2203.12417v1#page=1), [error rate 7.0%](https://arxiv.org/pdf/2203.12417v1#page=7).
+- **2025, spool**, 404 km in all. [552 pairs detected in 333 minutes](https://arxiv.org/pdf/2408.04361v3#page=10) in nine wavelength channels together, about one every 36 s. Error rate 8.69%. A calculation for very long runs gives 31 bits of secret key. That is very few bits, and it is not a Bell test.
+- **2025, installed fiber loops**, over 155 km in all, both ends in one place. [0.7 pairs a second; fidelity 87.6 ± 0.5%, estimated from visibility](https://arxiv.org/pdf/2409.17558v2#page=6).
+
+</Depth>
+
+<Lab title="Pairs at two ends" intro="Set the fiber to each end, its loss and the dark counts. See how many pairs arrive, how many are chance, and whether the Bell score can still pass 2." model="Math calculation" notShown="Detector efficiency, timing jitter, changes the fiber makes to the light, open air and satellite paths, and finite counting time. The score assumes white noise and ideal settings.">
+  <Guess {...guess} />
+  <CalcLab id="entanglement-distribution" lab={mathLab} />
+</Lab>

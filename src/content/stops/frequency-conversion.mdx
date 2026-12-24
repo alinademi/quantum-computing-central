@@ -1,0 +1,74 @@
+---
+description: "How frequency conversion moves a photon to a telecom color, why a qubit can survive it, and how far microwave chips are from talking by light."
+answer: "A frequency converter changes a photon's color while a strong pump laser supplies or takes the energy difference. If it treats both states of a qubit alike, a photon that comes through carries the same qubit. Telecom colors lose far less in fiber. Turning a superconducting chip's microwave state into light is still being worked toward."
+myth:
+  claim: "A converter's efficiency figure is the share of qubits that arrive."
+  truth: "An efficiency is measured from one named point to another, for example from fiber to fiber. Couplings, filters, the long fiber and the detector lose more. Noise photons from the converter also make clicks that carry no qubit."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/frequency-conversion.ts';
+
+<Depth level="kid">
+
+Light has colors, including colors our eyes cannot see. A very long glass fiber lets some colors through much better than others. The best ones are the colors telephone companies use.
+
+Many quantum machines make light of the wrong color for a long trip. So we change the color on the way. It is like moving a letter into the envelope that the long-distance post carries. The message inside stays the same.
+
+Some chips do not make light at all. They speak in microwaves, like a kitchen oven but far weaker. To send their message through glass, it has to become light first. Scientists are still working toward that.
+
+Where the picture breaks: some letters vanish while changing envelopes, some false letters appear, and you cannot copy a quantum letter first as a backup.
+
+</Depth>
+
+<Depth level="student">
+
+**Why change color.** One ion used in quantum networks sends out light of wavelength 854 nm. A good fiber loses about [3 dB per km at that color and 0.18 dB per km at 1550 nm](https://arxiv.org/pdf/1901.06317v1#page=1). Each 10 dB keeps one tenth.
+
+**Worked example.** Over 50 km at 854 nm the loss is 150 dB, so about 1 photon in 10¹⁵ arrives. Convert first, with a converter that passes 25%: the fiber loses 9 dB, and 0.25 × 10^(−0.9) ≈ 3% arrive.
+
+**How.** A strong pump laser shares a crystal with the single photon. The photon gives some energy to the pump light and leaves with a longer wavelength. For the ion, [854 nm with a 1902 nm pump gives 1550 nm](https://arxiv.org/pdf/1901.06317v1#page=1). The qubit can stay: if both of its two states are converted equally well, a photon that comes through carries the same [qubit in light](/learn/flying-qubits/).
+
+**From a chip.** [Superconducting qubits](/learn/superconducting/) work with microwaves. A microwave photon carries tens of thousands of times less energy than a telecom photon, so the step is far bigger and harder. As of 24 December 2026, no experiment found in a search of recent work moves a chosen chip state into light and reports how faithful it is.
+
+**Limit.** If half of the photons or more are lost, nothing is shared beforehand and nothing is sent back, no method can get an unknown qubit across as well as you like. The lost share would be enough to build a second copy, which [no-cloning](/learn/no-cloning/) forbids.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** Take the input mode a, the output mode b, with $\omega_b = \omega_a - \omega_p$, and a pump of frequency $\omega_p$ strong enough to be treated as a fixed classical wave. With one mode each, matched phases, no loss and no noise, $H = i\hbar g\,(b^\dagger a - a^\dagger b)$, where g grows with the pump field. The Heisenberg equations are $\dot a = -g\,b$ and $\dot b = g\,a$, so
+
+$$b(t) = b\cos gt + a\sin gt,\qquad \eta = \sin^2 gt$$
+
+is the share of input photons that leave in b. One real converter follows this shape as the pump power is raised, but with a [maximum below 1](https://arxiv.org/pdf/1909.01006v1#page=3).
+
+**The qubit.** Code a photon as $\alpha a_1^\dagger + \beta a_2^\dagger$ on the vacuum, in two polarizations or two time slots. If both convert with the same angle θ = gt and the same stable phase, the part in the new color is $\sin\theta\,(\alpha b_1^\dagger + \beta b_2^\dagger)$: the same qubit, with probability sin²θ. Unequal efficiencies tilt the state.
+
+**Measured converters.** Each efficiency counts only between the points named.
+
+- Ion light, [854 to 1550 nm](https://arxiv.org/pdf/1901.06317v1#page=1) (Krutyanskiy and others, 2019): 25% from the fiber going into the converter to the filtered light coming out, with 40 noise counts per second in a 250 MHz window.
+- Atom light, [780 to 1517 nm](https://arxiv.org/pdf/2111.15526v1#page=2) (van Leent and others, 2022): 57% "external device efficiency". The group's earlier paper on the converter, then at 1522 nm, defines it [from the input fiber of the converter to the first waveplate of the polarization analyzer, 50 m of fiber included](https://arxiv.org/pdf/1909.01006v1#page=2). About 160 to 170 background counts per second at the receiving station.
+- Microwave to optical, [no qubit](https://arxiv.org/pdf/2112.13429v1#page=2) (Brubaker and others, 2022): up to 47% from the device's microwave port to its optical port, with noise, counted back at the input, as low as 3.2 photons. Do not assume both bests at once.
+- Qubit to detected optical photon (Mirhosseini and others, 2020): [(0.88 ± 0.16) × 10⁻⁵ from the qubit's excitation to the detector's click](https://arxiv.org/pdf/2004.04838v1#page=5), with 0.57 ± 0.2 noise photons referred to the qubit.
+
+**Superconducting chips, as of 24 December 2026.**
+
+- Microwave and optical fields have been [entangled](https://arxiv.org/abs/2301.03315v1) (Sahu and others, 2023). These are fields, not qubits.
+- A microwave photon and an optical photon have been [entangled as two qubits](https://arxiv.org/pdf/2312.13559v2#page=5) (Meesala and others, 2024): a lower bound of 0.794 (+0.048, −0.071) on the fidelity, judged on runs with an optical click.
+- A chip qubit's measurement result has been read by light: single-shot fidelity [81%](https://arxiv.org/abs/2310.06026v4) with a microwave drive (van Thiel and others, 2025) and [82%](https://arxiv.org/pdf/2310.16817v1#page=4) with drive and readout both by light (Arnold and others, 2025). Reading a result is not moving a state.
+- Photons made by a qubit have been converted and counted (the 2020 result above, and a [2026 preprint](https://arxiv.org/pdf/2602.00928v1#page=6), not peer reviewed).
+- The search found no experiment that moves a chosen qubit state into light and reports its fidelity. A 2026 review says the region for sending states straight across, efficiency above one half and noise far below one photon, [is yet to be reached](https://arxiv.org/pdf/2509.26349v3#page=15).
+
+**Why one half matters.** Pure loss with transmission η is a beam splitter with an empty second input: the receiver gets the share η, the surroundings 1 − η. If η ≤ 1/2, whoever holds the surroundings' share can throw part of it away, keeping the fraction η/(1 − η), and then has exactly what the receiver has. This holds for any number of uses and any encoding. Assume also that sender and receiver share no entanglement beforehand and that nothing is sent back; messages from the sender can be copied to both. Then the surroundings can run the receiver's recovery too. If recovery could be made as good as you like, the limit would be a physical process that copies every qubit state exactly (processes from one qubit to two form a closed set). No-cloning forbids that.
+
+**What heralding changes.** A heralded scheme sends "a photon arrived" back, which breaks the assumption. A photon that does arrive can carry its qubit intact, as shown above. So at any efficiency above zero one can try until a click, share entanglement and then [teleport](/learn/teleportation/). The price is time, and memory to wait.
+
+</Depth>
+
+<Lab title="Convert, or send as it is?" intro="Choose a fiber length and a converter efficiency. Compare how many photons arrive at 854 nm and after conversion to 1550 nm." model="Math calculation" notShown="Noise, couplings, filters, detectors and more than one converter. It counts fiber loss and one efficiency only.">
+  <Guess {...guess} />
+  <CalcLab id="frequency-conversion" lab={mathLab} />
+</Lab>

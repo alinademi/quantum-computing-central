@@ -47,7 +47,7 @@ Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are k
 | Key | URL | Version | Bytes | SHA-256 | Pages read |
 |---|---|---|---|---|---|
 | fouque-2020-falcon | https://falcon-sign.info/falcon.pdf | 1.2, 1 October 2020 | 382156 | `f887f3f9f367c664fb36639a830bf24390f19b3505abeac2e2c076fd1ad6c6f3` | 1, 9-12, 14, 19-20, 45, 51, 53 |
-| perlner-2025-fips206 | https://csrc.nist.gov/csrc/media/presentations/2025/fips-206-fn-dsa-(falcon)/images-media/fips_206-perlner_2.1.pdf | September 2025 | 546943 | `ee10fa43f377ed82f438657c7e33d96f21e90075ca608f488e3c1ce611fb9f36` | slides 1-12 |
+| perlner-2025-fips206 | https://csrc.nist.gov/csrc/media/presentations/2025/fips-206-fn-dsa-(falcon)/images-media/fips_206-perlner_2.1.pdf | September 2025 | 546943 | `ee10fa43f377ed82f438657c7e33d96f21e90075ca608f488e3c1ce611fb9f36` | slides 1-3, 6, 8 |
 | bros-2026-falcon-keygen | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961306 | file of 24 April 2026 | 707055 | `d84d772fdb343103f1cf6b7038ef9c3e784d53b6fa258b23d1a71223624c2812` | 1, 3-4, 11-14 |
 | perlner-2026-fndsa-plan | https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y | thread as read | 2359267 | `a364fdf3a6516a62413ddcf73f1348133d8cf6b49bd802f4a0bd5ed4f9f41039` | the first post and the replies by NIST's team |
 | moody-2026-ir8547 | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | October 2026 | 739649 | `3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280` | 1-2, 10-11 |

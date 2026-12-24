@@ -163,8 +163,14 @@ def differences(old, new):
     """What --check reports. The date of the ticket copy alone is not a difference."""
     found = []
     for key in sorted((set(old) | set(new)) - {"lessons", "tickets_as_of"}):
-        if old.get(key) != new.get(key):
-            found.append("%s: stored and rebuilt differ" % key)
+        a, b = old.get(key), new.get(key)
+        if a == b:
+            continue
+        if isinstance(a, dict) and isinstance(b, dict):  # name the round, not only "rounds"
+            found += ["%s %s: %s -> %s" % (key, name, a.get(name), b.get(name))
+                      for name in sorted(set(a) | set(b)) if a.get(name) != b.get(name)]
+        else:
+            found.append("%s: %s -> %s" % (key, a, b))
     before = {row["id"]: row for row in old.get("lessons", [])}
     after = {row["id"]: row for row in new.get("lessons", [])}
     for lesson in sorted(set(before) | set(after)):
@@ -407,6 +413,9 @@ def main(argv=None):
         for line in found:
             print(line)
         print("%s: %d differences" % (LOG, len(found)))
+        if found:
+            print("Each line reads: in %s -> in its sources. To refresh, run "
+                  "`python3 -B scripts/audit_log.py --write`, read the diff and commit it." % LOG)
         return 1 if found else 0
     except Problem as error:
         print("audit log: %s" % error, file=sys.stderr)

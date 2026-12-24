@@ -60,8 +60,8 @@ where $h(p) = -p\log_2 p - (1-p)\log_2(1-p)$. We cite this formula and do not de
 
 **Two noise models.** Every Bob has the same $Q$.
 
-- **White noise on the whole state:** with chance $\nu$ all $N$ qubits are replaced by random ones. Then $Q = \nu/2$ and $Q_X = Q$, so [$r = 1 - 2h(Q)$](https://arxiv.org/pdf/1807.04472v4#page=9). By our calculation it reaches zero near 11.0% for every $N$.
-- **Depolarizing noise on each sent qubit:** each Bob's qubit is, with chance $\nu$, replaced by a random one, which gives bit and phase errors alike. Alice's qubit stays clean, and $Q = \nu/2$. Each sent qubit also spoils the X parity with chance $Q$, and the check fails when an odd number of them do: [$Q_X = \big(1-(1-2Q)^{N-1}\big)/2$](https://arxiv.org/pdf/1807.04472v4#page=10).
+- **White noise on the whole state:** with chance $\nu$ all $N$ qubits are replaced by random ones. Then $Q = \nu/2$ and $Q_X = Q$, so $r = 1 - 2h(Q)$ ([Grasselli and others, p. 9](https://arxiv.org/pdf/1807.04472v4#page=9)). By our calculation it reaches zero near 11.0% for every $N$.
+- **Depolarizing noise on each sent qubit:** each Bob's qubit is, with chance $\nu$, replaced by a random one, which gives bit and phase errors alike. Alice's qubit stays clean, and $Q = \nu/2$. Each sent qubit also spoils the X parity with chance $Q$, and the check fails when an odd number of them do: $Q_X = \big(1-(1-2Q)^{N-1}\big)/2$ ([p. 10](https://arxiv.org/pdf/1807.04472v4#page=10)).
 
 With noise on each sent qubit, the key reaches zero at these values of $Q$ (our calculation from the formulas above):
 

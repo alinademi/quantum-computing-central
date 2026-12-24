@@ -20,6 +20,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 |---|---|---|---|---|---|---|---|---|---|---|
 | acin-2007-device-independent | Acín et al. | 2007 | Device-independent security of quantum cryptography against collective attacks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.230501 | arXiv:quant-ph/0702152 | - | - |
 | bahrami-2026-transmon | Bahrami et al. | 2026 | High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime | arXiv | Preprint | Research | - | arXiv:2612.10217 | https://arxiv.org/abs/2612.10217v1 | v1, 7 December 2026 |
+| bao-2015-scattering | Bao et al. | 2015 | Universal Quantum Computation by Scattering in the Fermi-Hubbard Model | New Journal of Physics | Paper | Research | 10.1088/1367-2630/17/9/093028 | arXiv:1409.3585 | https://arxiv.org/abs/1409.3585 | - |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
 | ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
@@ -306,6 +307,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bravyi-2005-magic | Bravyi and Kitaev | 2005 | Universal quantum computation with ideal Clifford gates and noisy ancillas | Physical Review A | Paper | Research | 10.1103/PhysRevA.71.022316 | arXiv:quant-ph/0403025 | - | - |
 | bravyi-2016-clifford | Bravyi and Gosset | 2016 | Improved classical simulation of quantum circuits dominated by Clifford gates | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.116.250501 | arXiv:1601.07601 | https://arxiv.org/abs/1601.07601 | - |
 | bravyi-2016-trading | Bravyi, Smith and Smolin | 2016 | Trading classical and quantum computational resources | Physical Review X | Paper | Research | 10.1103/PhysRevX.6.021043 | arXiv:1506.01396 | https://arxiv.org/abs/1506.01396 | Eq. (11), Fig. 3: six-copy stabilizer decomposition |
+| bravyi-2018-shallow | Bravyi, Gosset and König | 2018 | Quantum advantage with shallow circuits | Science | Paper | Research | 10.1126/science.aar3106 | arXiv:1704.00690 | https://arxiv.org/abs/1704.00690 | - |
 | bravyi-2022-future | Bravyi et al. | 2022 | The future of quantum computing with superconducting qubits | Journal of Applied Physics | Review | University | 10.1063/5.0082975 | arXiv:2209.06841 | - | - |
 | bravyi-2024-gross | Bravyi et al. | 2024 | High-threshold and low-overhead fault-tolerant quantum memory | Nature | Paper | Research | 10.1038/s41586-024-07107-7 | arXiv:2308.07915 | - | - |
 | bremner-2011-iqp | Bremner, Jozsa and Shepherd | 2010 | Classical simulation of commuting quantum computations implies collapse of the polynomial hierarchy | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2010.0301 | arXiv:1005.1407 | https://arxiv.org/abs/1005.1407 | - |
@@ -360,6 +362,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cirac-1999-distributed | Cirac et al. | 1999 | Distributed quantum computation over noisy channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.59.4249 | arXiv:quant-ph/9803017 | - | - |
 | cirq-docs | Google Quantum AI | - | Cirq documentation | Official docs | Docs | Intro | - | - | https://quantumai.google/cirq | - |
 | clerk-2010-noise | Clerk et al. | 2010 | Introduction to quantum noise, measurement, and amplification | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.1155 | arXiv:0810.4729 | - | - |
+| cleve-1999-order | Cleve | 1999 | The query complexity of order-finding | arXiv | Paper | Research | - | arXiv:quant-ph/9911124 | https://arxiv.org/abs/quant-ph/9911124 | - |
 | cleve-1999-sharing | Cleve, Gottesman and Lo | 1999 | How to Share a Quantum Secret | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.648 | arXiv:quant-ph/9901025 | - | - |
 | coffman-2000-distributed | Coffman, Kundu and Wootters | 2000 | Distributed entanglement | Physical Review A | Paper | Research | 10.1103/PhysRevA.61.052306 | arXiv:quant-ph/9907047 | https://arxiv.org/abs/quant-ph/9907047v2 | Three-tangle residual, p8 |
 | coles-2017-entropic | Coles et al. | 2017 | Entropic uncertainty relations and their applications | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.89.015002 | arXiv:1511.04857 | - | - |
@@ -2663,9 +2666,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | classical-pushback | larose-2024-history | Section 2, Quantum advantage experiments | https://arxiv.org/abs/2412.14703 |
 | classical-pushback | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
 | classical-pushback | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |
-| use-cases | ibm-course-useqc | Quantum computing context: Likely application areas | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-computing-context#likely-application-areas-of-quantum-computing |
 | use-cases | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | use-cases | dalzell-2023-survey | Full survey: applications and end-to-end costs | https://arxiv.org/abs/2310.03011 |
+| use-cases | babbush-2021-focus | Full paper: beyond quadratic speedups | https://arxiv.org/abs/2011.04149 |
 | speedup-check | babbush-2021-focus | Full paper: beyond quadratic speedups | https://arxiv.org/abs/2011.04149 |
 | speedup-check | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | chemistry-materials | reiher-2017-femoco | Full paper: FeMoco on a quantum computer | https://arxiv.org/abs/1605.03590 |

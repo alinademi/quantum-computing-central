@@ -1,0 +1,74 @@
+---
+description: "Kitaev's toric code: errors light checks in pairs, loops round a donut change the stored qubits, and why a bigger donut alone does not beat heat."
+answer: "The toric code stores two qubits on a square grid whose opposite sides are joined. Errors light checks in pairs, and a pattern can change the stored qubits with no check lit only if it goes right round the grid."
+myth:
+  claim: "A toric code protects itself, so a big enough one needs no error correction."
+  truth: "Small steady disturbances at zero temperature barely separate its stored states. Heat is different: in a model of a warm surrounding, the memory time has a ceiling that does not grow with size."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import ToricBoard from '../../components/tools/ToricBoard.astro';
+import { guess } from '../../lib/sims/toric-code.ts';
+
+<Depth level="kid">
+
+Draw a square grid. Now join the right side to the left side, and the bottom to the top. The paper has become the skin of a donut, and nothing has a rim.
+
+A tiny coin sits on every piece of line. Guards sit at every crossing and in every square. Each guard looks only at the four coins next to it, and can tell only whether an odd number of them were damaged.
+
+Damage a short trail of coins, and just the two guards at the ends of the trail raise a flag. For each kind of guard, the number of raised flags is always even.
+
+Let the trail meet its own start and no guard raises a flag. If it is a small circle, nothing stored has changed. If it goes right round the donut, it has acted on the stored secret and no guard noticed. There are two ways round, so the donut holds two secrets.
+
+The picture breaks here. There is no real donut, only wiring whose edges are joined. The coins are quantum bits, which you cannot simply look at. And there are two kinds of damage, each with its own guards.
+
+</Depth>
+
+<Depth level="student">
+
+**The grid.** Take an L by L square grid and join opposite sides. That surface is a torus. Put one data qubit on each edge, 2L² in all. A **vertex check** asks about the product of X on the four edges at a crossing. A **face check** asks about the product of Z on the four edges of a square. All the checks commute, so they can be read together ([stabilizers](/learn/stabilizers/); [Kitaev, p. 3](https://arxiv.org/pdf/quant-ph/9707021v1#page=3)).
+
+**Errors come in pairs.** A Z error on an edge flips the two vertex checks at its ends. An X error flips the two face checks beside it. So the number of lit vertex checks is always even, and so is the number of lit face checks. A lit check behaves like a particle, an [anyon](/learn/anyons/), and extending a line of errors moves it.
+
+**Counting, with L = 3.** There are 18 qubits, 9 vertex checks and 9 face checks. But multiplying all the vertex checks gives 1, so one of them says nothing new. The same holds for the faces. That leaves 16 independent checks and 18 − 16 = **2 stored qubits** ([Dennis and others, p. 5](https://arxiv.org/pdf/quant-ph/0110143v1#page=5)).
+
+**Loops.** A closed loop of errors lights nothing. A small loop is a product of checks, so it changes nothing stored. A loop that goes right round the torus is different:
+
+| Errors, all in one straight line | What happens |
+|---|---|
+| Z on the across edges of a row | phase flip (Z) on stored qubit 1 |
+| Z on the down edges of a column | phase flip (Z) on stored qubit 2 |
+| X on the across edges of a column | bit flip (X) on stored qubit 1 |
+| X on the down edges of a row | bit flip (X) on stored qubit 2 |
+
+The shortest such loop takes L errors.
+
+**The surface code.** Give the grid a rim instead of joining its sides and you get a flat [surface code](/learn/surface-code/). It stores one qubit, and at a rim a single error can light just one check ([Dennis and others, p. 7](https://arxiv.org/pdf/quant-ph/0110143v1#page=7)).
+
+**One limit.** Heat keeps making pairs of lit checks. If one of a pair wanders round the torus before the two meet again, the stored information is damaged ([p. 10](https://arxiv.org/pdf/quant-ph/0110143v1#page=10)). The errors have to be found and undone while this is still easy.
+
+**Built so far.** In 2023 a team prepared a toric code state on 16 qubits with joined edges on Quantinuum's trapped-ion computer, using mid-circuit measurements and corrections chosen from their results ([Iqbal and others, p. 2](https://arxiv.org/pdf/2302.01917v3#page=2)). That work makes the state; it does not keep it over repeated rounds. In a preprint of June 2026, Atom Computing ran toric codes with twisted joins on neutral atoms, on 16 and 32 data qubits, with one of the two logical qubits used; over up to 8 rounds the fitted Z error per round was 0.74% and 0.56%, though the larger code does not follow a steady rate ([p. 5](https://arxiv.org/pdf/2606.04079v1#page=5)). In longer runs that loaded fresh atoms, up to 90 rounds for the smaller code and 70 for the larger, the fits were 0.63% and 0.64%, so there the larger code did no better ([p. 5](https://arxiv.org/pdf/2606.04079v1#page=5)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definition.** On an L × L square lattice on a torus, with a qubit on each edge, let $A_s = \prod_{j \in s} X_j$ for each vertex s and $B_p = \prod_{j \in p} Z_j$ for each face p. A vertex and a face share 0 or 2 edges, so all of them commute. The code space is where every $A_s = B_p = +1$. It is the ground space of $H = -J\sum_s A_s - J\sum_p B_p$ with J > 0 ([Kitaev](https://arxiv.org/pdf/quant-ph/9707021v1#page=3)).
+
+**Dimension.** Each edge lies in two vertex checks, so $\prod_s A_s = 1$; likewise $\prod_p B_p = 1$. There is no other relation: if the product over a set of vertices is 1, every edge has both ends in the set or neither, and the grid is connected, so the set is empty or everything. The same argument on faces gives $2L^2 - 2$ independent checks, and the code space has dimension $2^{2L^2 - (2L^2 - 2)} = 4$.
+
+**Logical operators and distance.** Z patterns that light no vertex check form a space of dimension $2L^2 - (L^2 - 1) = L^2 + 1$ over the two-element field. Products of face checks span $L^2 - 1$ of it. The two straight Z loops in the table are not such products, because each meets one straight X loop in exactly one edge, while every face check meets it in an even number. So the parities of overlap with the two X loops decide what a closed Z pattern does. Moving an X loop sideways changes it by vertex checks, so a closed Z pattern that acts on a qubit meets all L parallel copies and has at least L errors. The X case is the same with faces and vertices swapped. The code is $[[2L^2, 2, L]]$.
+
+**The anyon rule.** Let R be a set of faces. Then $\prod_{p \in R} B_p$ is the product of Z around the boundary of R. Carrying a vertex excitation once round that boundary applies exactly this operator, so the state picks up $(-1)^{n}$, where n is the number of face excitations inside R. The total number of face excitations is even, so "inside" and "outside" give the same sign.
+
+**What a finite torus protects, at zero temperature.** A small local perturbation can split the four ground states. Kitaev estimated the splitting as $e^{-aL}$ ([p. 2](https://arxiv.org/pdf/quant-ph/9707021v1#page=2)). That is an estimate. Bravyi, Hastings and Michalakis proved a bound for perturbations that are time-independent and made of local terms whose strength falls off exponentially with their size and stays below a threshold that does not depend on L: the four states then lie in a band of width at most $2\delta$, with $\delta = \mathrm{poly}(L)\, e^{-cL^{3/8}}$ for a constant c > 0 ([Theorem 1](https://arxiv.org/pdf/1001.0344v1#page=5); the toric code meets its conditions, [p. 11](https://arxiv.org/pdf/1001.0344v1#page=11)).
+
+**What it does not protect: heat.** Alicki, Fannes and Horodecki studied this H weakly coupled to a heat bath, in the Markovian approximation. In that model the largest relaxation time is "bounded from above by a constant independent of the system size" and proportional to $\exp(2\Delta/kT)$, where Δ is the energy gap above the four-fold ground space ([abstract](https://arxiv.org/pdf/0810.4584v1#page=1)). Here Δ = 4J, the cost of one pair of lit checks. Their Theorem 2 bounds the gap of the relaxation generator from below by $\tfrac13 e^{-8J/kT}$, for every L ([p. 24](https://arxiv.org/pdf/0810.4584v1#page=24)). So in that model a bigger torus does not give a longer memory. Keeping the information needs active [error correction](/learn/error-correction/): repeated checks and a decoder.
+
+</Depth>
+
+<Lab title="Put errors on the donut" intro="Pick Z or X, then tap edges. For a loop round the torus, put Z on every across edge of one row, or X on every across edge of one column." model="Math calculation" notShown="Quantum states and phases, heat, faulty checks, or a decoder that repairs errors. The lab only tracks which edges carry an X or a Z, which checks that flips, and, when no check of a type is lit, which stored qubit the pattern acts on.">
+  <Guess {...guess} />
+  <ToricBoard />
+</Lab>

@@ -47,8 +47,8 @@ export const mathLab: MathLab = {
 
 const before = multiplications(SETS.three.ops), after = multiplications([fuse(SETS.three.ops)]);
 export const guess = makeGuess({
-  question: 'Three H gates on three different qubits are multiplied into one 8 by 8 block. What happens to the number of complex multiplications?',
+  question: 'Three H gates on three different qubits are multiplied into one 8 by 8 block, and every block is treated as dense. What happens to the number of complex multiplications?',
   choices: ['It goes down', 'It stays the same', 'It goes up'],
   answer: after < before ? 0 : after === before ? 1 : 2,
-  why: `One gate at a time takes ${before} multiplications in 3 trips. The 8 by 8 block takes ${after} in 1 trip. Fewer trips is not the same as less arithmetic.`,
+  why: `One gate at a time takes ${before} complex multiplications in 3 trips. The 8 by 8 block takes ${after} in 1 trip. Fewer trips is not the same as less arithmetic.`,
 });

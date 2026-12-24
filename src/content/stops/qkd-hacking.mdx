@@ -64,7 +64,7 @@ A [security proof](/learn/qkd-security-proofs/) is about a **model**: a descript
 **Unequal detectors, proved in the same style.** At one time shift, detector 0 works with efficiency 1 and detector 1 with efficiency r; at the other, the reverse. The spy picks each with chance one half and remembers which. Alice's bits are random. Per signal, Bob then sees a 0 with chance $(1+r)/4$ and a 1 with the same chance: **balanced**. But given the spy's choice and a click, the bit is the favored one with chance $q = 1/(1+r)$. So in both cases she learns $1-h(q)$ bits per click, where
 
 $$
-h(q) = -q\log_2 q - (1-q)\log_2(1-q).
+\begin{aligned} h(q) = {} & -q\log_2 q \\ & - (1-q)\log_2(1-q). \end{aligned}
 $$
 
 No errors are added. For r = 0.1 that is about 0.56 bits. With one fixed shift she would learn as much per click, but Bob would see more of one bit value.

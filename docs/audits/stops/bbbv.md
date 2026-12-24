@@ -44,3 +44,61 @@ Core science proven under the stated oracle hypotheses; no substantive numerical
 - npm test: 3268 passed, 0 failed; npm run build: 345 pages; npm run typecheck: 801 files, 0 errors, 0 warnings, 181 hints. Browser: Chromium 158.0.8127.0 with axe 4.14.1; eight visits per stop (320/390/768/1280 widths in light and dark), 24 depth renders, correct/incorrect Guess and live DOM verdict, Calculate/Reset, every control changed, no overflow/console/axe automated violations; color-contrast flagged for manual check. Reduced-motion media preference set, not full native screen-reader certification. Native AT unavailable; #432.
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
+
+## Full read for #631 (Claude Sonnet writer)
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `7a796f71`. Curriculum Scope: a proof that no quantum algorithm searches N items in fewer than about sqrt(N) queries, so Grover is optimal. This section is the writer's work, not a review.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Generic quantum search cannot beat square-root scaling | 2, 3 | PROVEN | Engineer proof, rechecked below |
+| The hybrid argument bounds the state change from a few queries; the bound is matched by Grover | 3 | PROVEN, SOURCE-VERIFIED | BBBV Theorem 3.3; qclec 23.1 |
+| Myth: one query finds any mark. It works for four places, not for a long list | 5, 6 | PROVEN | N=4, T=1 gives distance 1 and success 1; a list of N needs order √N |
+| A tile with little weight changes the wave little; about √N asks against about N; Grover reaches it and is best possible up to a constant | 16 | PROVEN | Same proof; classical bound (T+1)/N |
+| Bit oracle; phase flip with the helper in the minus state; change at most 2√p, equal for the phase flip | 22 | PROVEN | ‖(O−I)ψ‖ = 2‖Pψ‖ |
+| Uniform 4 items: length 1. Uniform 16: 1/2 | 22 | PROVEN | 2√(1/4), 2√(1/16) |
+| A fresh 0 helper verifies a candidate with one call; a sign flip alone need not | 22 | PROVEN | N=2 phase oracles differ by a global sign |
+| Telescoping bound, Σ d² ≤ 4T², probability gap 1/3, distance ≥ 1/6, T ≥ √N/12 | 28-36 | PROVEN | Re-derived: unitaries keep norm, Cauchy-Schwarz, Σ_i p = 1 |
+| Finding the mark decides existence with T+1 calls, so Ω(√N) | 36 | PROVEN | Reject out-of-range or unmarked candidate |
+| Uncontrolled phase-only access gives no verification bit for N=2 | 38 | PROVEN | diag(−1,1) = −diag(1,−1) |
+| Query bounds, not time; classical success ≤ (T+1)/N; linear search attains order N | 40 | PROVEN | Null transcript argument |
+| Zalka: Grover optimal at fixed query count up to the first peak, unique mark; near certain about (π/4)√N | 40 | SOURCE-VERIFIED | Zalka §§2-3 |
+| Uniform start: overlap cos 2Tθ, distance 2\|sin Tθ\|, bound not tight | 40 | PROVEN | 2-dim rotation |
+| Lab rows, rounding note, notShown, Guess 0.5 | 43-50 | PROVEN | All 20 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** `truth` said "many queries are needed to distinguish all cases" for every size. For four places one query is enough. It now says so and speaks of long lists.
+- **P2, fixed.** The kid level never said that Grover's method is optimal, which the Scope asks for. It also used "black-box" and "order N".
+- P3, not fixed: the Guess `why` does not name the lab setting.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | Version | SHA-256 | Read at |
+|---|---|---|---|---|
+| bennett-1997-strengths | https://arxiv.org/pdf/quant-ph/9701001 | v1 | `7ade70e376984bcf3ee1770cd3b7670633d02d24afa680039b9058c2e1f8c76e` | Definition 3.2, Theorem 3.3 |
+| zalka-1999-optimal | https://arxiv.org/pdf/quant-ph/9711070 | v2 | `5a65281cdca1eba79185adf9d5833243cba899270fb9a3b8b497dff171e1d169` | §§2-3 |
+| lin-2022-notes | https://arxiv.org/pdf/2201.08309 | v1 | `34e28d251c2e1104d4c733deac4beeb1a6aeac656c3520484eaeff6b49162564` | §2.4 |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=189 | copy of this date | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | Lecture 23.1, PDF pages 189-193 |
+
+### Own computation
+
+My own state-vector Grover (not the sim's closed form) for N = 4, 16, 64, 256 and T = 0, 1, 2, 4, 8, three marks each: distance, sum of squares and one-query distance match the lab rows within 1e-8, and the sum stays at or below 4T².
+
+### Newer work
+
+The arXiv API shows no newer version of the three papers. A web search found no correction. The theorem is settled.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay; arXiv abstract pages were not opened (the PDFs and the arXiv API record were).
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

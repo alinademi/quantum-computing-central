@@ -1,6 +1,6 @@
 ---
 description: "Compare a sign function with the Fourier transform of another."
-answer: "Forrelation distinguishes high Fourier correlation from near zero with constant quantum queries versus Ω(√N/log N) randomized classical queries."
+answer: "Forrelation distinguishes high Fourier correlation from near zero with constant quantum queries versus Ω(√N/log N) randomized classical queries, where N is the length of each table."
 myth:
   claim: "One quantum query can replace exponentially many classical queries in the table size N."
   truth: "For fixed additive accuracy and failure probability, the acceptance probability of any one-query quantum algorithm with an N-bit oracle can be estimated using O(√N) randomized classical queries. This does not simulate the full state or bound total classical time. Forrelation nearly attains this gap (up to logs), not an exponential gap in N."
@@ -13,13 +13,13 @@ import { mathLab, guess } from '../../lib/sims/forrelation.ts';
 
 <Depth level="kid">
 
-Two patterns may look unrelated until a special lens changes one into waves. Ask how well the other pattern matches those waves. Quantum interference can test the match with one call per try, repeated a fixed small number of times; an ordinary computer needs about the square root of the number of entries, up to log factors. The lens picture breaks because the transformation is a precise change of basis on signs.
+Two patterns may look unrelated until a special lens changes one into waves. Ask how well the other pattern matches those waves. You are told that the match is either strong or almost none. Quantum interference can tell which with one call per try, repeated a fixed small number of times; an ordinary computer needs about as many calls as the square root of the number of entries, or a little fewer. The lens picture breaks because the change is exact arithmetic on plus and minus signs, not bending light.
 
 </Depth>
 
 <Depth level="student">
 
-Two tables f,g each contain ±1 at N addresses. Compare g with the Fourier transform of f. For four values f=(1,1,1,−1) has the same normalized Hadamard transform. With g=f the normalized match is 1; flip two of g and it is 0. One call to the combined sign oracle (an extra bit selects f or g) gives an interference test with a constant acceptance gap; a constant number of independent repeats suffices for bounded error. The simple two-query circuit measures the squared match. Classical randomized calls need roughly √N up to logarithms. This does not count building the oracles.
+Two tables f,g each contain ±1 at N addresses. Compare g with the Fourier transform of f. For four values, f=(1,1,1,−1) equals its own normalized Hadamard transform. With g=f the normalized match is 1; flip two of g and it is 0. The promise is that the match is either at least 0.6 or between −0.01 and 0.01, and the task is to say which. One call to the combined sign oracle (an extra bit selects f or g) gives an interference test with a constant acceptance gap; a constant number of independent repeats suffices for bounded error. The simple two-query circuit measures the squared match. Classical randomized calls need roughly √N up to logarithms. This does not count building the oracles.
 
 </Depth>
 

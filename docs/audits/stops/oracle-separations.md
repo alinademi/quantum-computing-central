@@ -140,3 +140,56 @@ Disposition: original theorem body and supplemental degree-reduction proof recov
 
 
 **Canonical metadata discrepancy (2026-12-09).** The first full CI run ([48220261466](https://github.com/alinademi/quantum-algos/actions/runs/48220261466)) rejected the Shen registry title because Crossref reports `IP = SPACE`. The author-hosted published scan p. 1 visibly reads `IP = PSPACE: Simplified Proof` and [DBLP Shen92](https://dblp.org/rec/journals/jacm/Shen92.html) confirms the printed title, DOI and pagination. The [source recovery job](https://github.com/alinademi/quantum-algos/actions/runs/48220355140) checked both original hashes successfully. Preserve the correct published title and DOI; accept only the exact DOI/title discrepancy in the checker, with negative cases for another DOI or unrelated titles. The initial global replay also lacked the installed MDX dependency, so it is not a complete replay. New applicable CI and independent review remain required.
+
+## Full read for #631 (Claude Sonnet writer)
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `692139c1`. Curriculum Scope: oracle worlds where BQP beats BPP, NP and even the polynomial hierarchy (recursive Fourier sampling, Simon, Raz-Tal). This section is the writer's work, not a review.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Oracle worlds separate BQP from BPP and PH; the unrelativized questions stay open | 2, 3, 28 | SOURCE-VERIFIED | Raz-Tal Corollary 1.5; earlier F1-F3 |
+| Myth: oracle separations do not settle class relations (BGS both ways; Fortnow-Sipser against Shamir) | 5, 6 | SOURCE-VERIFIED | BGS Theorems 1 and 3; Fortnow-Sipser Theorem 1; Shamir, IP contains PSPACE |
+| Kid: far fewer calls than a coin flipper (Simon, recursive Fourier sampling); Raz-Tal stays hard with a fixed number of rounds of guessing | 16 | PROVEN, SOURCE-VERIFIED | Plain form of the rows below |
+| Simon: order n against order 2^(n/2); n=8, seven samples, full rank about 0.29; another separation from Fourier sampling; Raz-Tal outside PH | 22 | PROVEN, SOURCE-VERIFIED | Product formula 0.291056; BV Theorem 8.4.6 |
+| Full-rank and no-collision formulas; one random strategy, not the lower bound | 28 | PROVEN | Own computation below |
+| Raz-Tal gives O with BQP^O outside PH^O, hence outside NP^O and BPP^O | 28 | SOURCE-VERIFIED | Appendix A |
+| BGS oracles A and B; Fortnow-Sipser oracle; IP = PSPACE without it | 28 | SOURCE-VERIFIED | As above |
+| Lab rows, notShown, Guess 7 | 38-41 | PROVEN | All 20 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The kid level used "NP", "PH" and "coherent operations" without saying what they are, and said the box itself "beats" the players.
+- P3, not fixed: the student level says "proved an oracle" and names PH without the words "polynomial hierarchy".
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | SHA-256 | Read at |
+|---|---|---|---|
+| bernstein-1997-complexity | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=45 | `8a0521426e01f0ab064729afeb36336fafc862f97c6243866fc462028cbed57b` | §8.4, Theorems 8.4.3 and 8.4.6, Corollary 8.4.7 |
+| raz-2018-oracle | https://par.nsf.gov/servlets/purl/10121211#page=10 | `d3398aa8e65adaf909b4848072baafd2111fb286422e8e9d87dad03ee450fa69` | Corollary 1.5, Appendix A |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=37 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | §3.3.2 |
+| BGS 1975 | https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf | `ea8f83f049c70d22cd2bf8217abe1d9e6623865844e4d06b451b7ec12f3cb5a6` | Theorems 1 and 3 |
+| Fortnow-Sipser 1988 | https://lance.fortnow.com/papers/files/conpipl.pdf | `433f63a934462d5d8162d1266d16914c5be585f09f596154e1c212e9c2ba8f38` | Theorem 1. The host answers `curl` with 406; read with a web fetch tool |
+| shamir-1992-ip | https://crypto.cs.mcgill.ca/~crepeau/COMP647/2007/TOPIC01/Shamir-IP%3DPSPACE.pdf | `64e55264e8386142cd8821ddccb435579ecd13a50658047d488011145d5a405f` | same bytes as the #544 record |
+
+### Own computation
+
+Full-rank probability by inclusion-exclusion over subspaces and the no-collision probability from the coefficient of (1+2x)^(N/2), for all 20 settings: they match the lab within 5e-10.
+
+### Newer work
+
+A web search found no result that separates these classes without an oracle. The November 2026 proof of the Aaronson-Ambainis conjecture (see the speedup-needs-structure audit) changes what a random oracle can show for decision problems; this lesson claims nothing about random oracles for BQP against BPP.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

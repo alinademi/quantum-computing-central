@@ -1,0 +1,59 @@
+---
+description: "tket is a quantum compiler that rewrites circuits for a chosen device. See what it does and how rearranging the same CNOT gates can make a circuit shorter."
+answer: "tket is a software kit and optimising compiler from Quantinuum, used from Python as pytket. It takes a quantum circuit and rewrites it so that a chosen device or simulator can run it, while trying to lower its cost."
+myth:
+  claim: "tket only works with Quantinuum's own machines."
+  truth: "Its documentation lists extension packages that connect it to devices from other makers too, such as IBM and IQM, and to Amazon Braket."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/tket.ts';
+
+<Depth level="kid">
+
+A compiler is like an editor for instructions. You write what you want done. The editor rewrites it in words the machine knows, and tries to make it shorter. tket is such an editor for quantum computers.
+
+One trick: eight players must pool their points. Passing a running total from player to player takes seven rounds, one after another. If they pair up, then pair the pairs, three rounds are enough.
+
+The picture breaks here: qubits do not hand over points. Gates link them for a moment, and then other gates undo the links.
+
+</Depth>
+
+<Depth level="student">
+
+**The tool.** Quantinuum's documentation presents TKET as a quantum software kit and optimising compiler for many devices and simulators ([TKET documentation](https://docs.quantinuum.com/tket/), read on 24 December 2026). You use it from Python as `pytket`. Version 2.18.6 came out on 16 December 2026 ([release page](https://pypi.org/project/pytket/2.18.6/)). Extension packages connect it to devices from several makers ([extension list](https://docs.quantinuum.com/tket/api-docs/extensions.html)). The compiler paper was written at Cambridge Quantum Computing ([Sivarajah and others, p. 1](https://arxiv.org/pdf/2003.10611v3#page=1)).
+
+**What compiling does.** It has two jobs: make the circuit fit what the device can run, and simplify it ([user guide](https://docs.quantinuum.com/tket/user-guide/manual/manual_compiler.html#compilation)). The general steps are in [transpilation](/learn/transpilation/).
+
+**One pattern tket looks for.** Some circuits turn a phase by the parity of several qubits: is the number of 1s even or odd? The paper calls this a **phase gadget** ([Cowtan and others, p. 3](https://arxiv.org/pdf/1906.01734v1#page=3)). [CNOT](/learn/cnot/) gates collect the parity on one qubit, one Rz gate turns it, and the same CNOTs undo the collecting.
+
+**Worked example, 4 qubits.** A chain uses CNOT 3→2, 2→1, 1→0, then Rz on qubit 0, then the three CNOTs backwards: 6 CNOTs in 6 layers. A balanced tree does 1→0 and 3→2 together, then 2→0, then Rz, then backwards: still 6 CNOTs, but in 4 layers. These counts are for CNOT layers. The Rz adds one layer to each.
+
+**The catch.** Fewer layers is not fewer gates. The tree also needs qubit pairs that a real chip may not connect directly.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The identity.** For $n$ qubits,
+
+$$\exp\!\left(-\tfrac{i\theta}{2}\,Z^{\otimes n}\right) = C^\dagger\,\big(R_z(\theta)\text{ on qubit }0\big)\,C,$$
+
+where $C$ is any circuit of CNOT gates that leaves $x_1 \oplus \dots \oplus x_n$ on qubit 0.
+
+**Proof.** On a basis input, $C$ writes the parity $p$ on qubit 0. $R_z(\theta)$ multiplies by $e^{-i\theta/2}$ if $p = 0$ and by $e^{+i\theta/2}$ if $p = 1$. $C^\dagger$, the same CNOTs backwards, restores the input. So each basis state gets the phase $e^{-i(-1)^p\theta/2}$, which is what the left side does. No global phase is left over.
+
+**Counts.** Each CNOT in $C$ passes one qubit's share on to another, so both shapes use $n-1$ of them, and $2(n-1)$ with the undo. In the chain each CNOT waits for the one before: depth $2(n-1)$. In the tree each layer leaves $\lceil m/2 \rceil$ of $m$ qubits holding a share, so there are $\lceil \log_2 n \rceil$ layers each way. Qubit 0 is used in every one of them, so this circuit's CNOT depth is exactly $2\lceil \log_2 n \rceil$. The comparison of the two shapes is in [Cowtan and others, p. 4](https://arxiv.org/pdf/1906.01734v1#page=4). Both assume any pair of qubits can interact. On a line, the tree may need [routing](/learn/transpilation/); the user guide notes that the chain form is easier to route there ([user guide](https://docs.quantinuum.com/tket/user-guide/manual/manual_compiler.html#optimisations)).
+
+**Defaults differ**, as the API reference showed on 24 December 2026. [`PauliExpBox`](https://docs.quantinuum.com/tket/api-docs/circuit.html#pytket.circuit.PauliExpBox) takes the balanced tree by default. The [`OptimisePhaseGadgets`](https://docs.quantinuum.com/tket/api-docs/passes.html#pytket.passes.OptimisePhaseGadgets) pass takes the chain (called "snake") by default. Choose the one you need. pytket also counts angles in half-turns, so 1 means $\pi$.
+
+**Other passes** include removing gates that cancel, merging rotations and dropping diagonal rotations just before a measurement ([Sivarajah and others, p. 20](https://arxiv.org/pdf/2003.10611v3#page=20)). Compare [circuit identities](/learn/circuit-identities/) and [depth and gate count](/learn/circuit-cost/).
+
+</Depth>
+
+<Lab title="Same gate, fewer layers" intro="Arrange the CNOTs as a chain or as a balanced tree. See the layers, the counts and whether the result is still exactly the same rotation." model="Exact simulation" notShown="tket itself: these are our own circuits, not tket's output. Routing, noise and gate times are not shown.">
+  <Guess {...guess} />
+  <CalcLab id="tket" lab={mathLab} />
+</Lab>

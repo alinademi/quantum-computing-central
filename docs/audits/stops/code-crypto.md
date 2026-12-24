@@ -20,7 +20,7 @@
 | cc-10 | HQC selected 11 March 2025 as backup, final expected 2027; not out on 2026-12-24 (54) | Status | SOURCE-VERIFIED | NIST news 11 March 2025; IR 8547 p.11 | dated on the page |
 | cc-11 | HQC sizes from specification 5.1 of 9 November 2026 (58) | Specification | SOURCE-VERIFIED | HQC spec p.44, Table 9 | IR 8545 gives older sizes |
 | cc-12 | Classic McEliece public keys 261,120 to 1,357,824 bytes, ciphertexts 96 to 208 (59) | Standard report | SOURCE-VERIFIED | IR 8545 p.14 | round four sizes, dated |
-| cc-13 | NIST did not select Classic McEliece and said it remained confident in March 2025; ISO standard June 2026 (61) | Status | SOURCE-VERIFIED | IR 8545 p.23; BSI note p.1 | ISO's own page not read |
+| cc-13 | NIST did not select Classic McEliece and said it remained confident, but that recent cryptanalysis somewhat undermines the case for an especially conservative choice (March 2025); ISO standard June 2026 (61) | Status | SOURCE-VERIFIED | IR 8545 p.23; BSI note p.1 | ISO's own page not read |
 | cc-14 | BSI, 29 September 2026: no longer in new developments or new plans (63) | Official advice, reported | SOURCE-VERIFIED | BSI note p.1 | quoted and dated; no advice of the lesson's |
 | cc-15 | BSI's limits: no practical attack yet on its recommended sets; newest papers not fully peer reviewed; one claimed cost 2^99 to 2^102; HQC not affected; revision early 2027 (65) | Official summary of unreviewed work | SOURCE-VERIFIED | BSI note p.1-3 | BSI's report only; the 2026 attack papers were not read |
 | cc-16 | Lab and guess values (71-73) | Calculation | PROVEN | tests run every setting | toy, said |

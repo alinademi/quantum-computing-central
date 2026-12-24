@@ -1,6 +1,6 @@
 # qkd: lesson build (#285)
 
-[Issue #285](https://github.com/alinademi/quantum-computing-central/issues/285). Writer evidence for a new lesson. Audited 2026-12-24 at commit 91f1716e48c83d2eadc7c077e0f0c39f578db277. Line numbers refer to `src/content/stops/qkd.mdx` at that commit.
+[Issue #285](https://github.com/alinademi/quantum-computing-central/issues/285). Writer evidence for a new lesson. Audited 2026-12-24 at commit c58690d79172497cae5c77fb03e59d78b691fe49. Line numbers refer to `src/content/stops/qkd.mdx` at that commit.
 
 **Scope:** Real systems: weak laser pulses, detectors, key rate versus distance, and the full key pipeline. **Needs:** bb84, privacy-amplification. The comparison with post-quantum cryptography stays for qkd-vs-pqc.
 

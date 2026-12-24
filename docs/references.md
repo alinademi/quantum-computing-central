@@ -209,6 +209,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aaronson-2023-certified | Aaronson and Hung | 2023 | Certified Randomness from Quantum Supremacy | Proceedings of the 55th Annual ACM Symposium on Theory of Computing | Paper | Research | 10.1145/3564246.3585145 | arXiv:2303.01625 | - | - |
 | aasi-2013-squeezed | Aasi et al. | 2013 | Enhanced sensitivity of the LIGO gravitational wave detector by using squeezed states of light | Nature Photonics | Paper | Research | 10.1038/nphoton.2013.177 | arXiv:1310.0383 | - | - |
 | abanin-2025-echoes | Google Quantum AI and Collaborators | 2025 | Observation of constructive interference at the edge of quantum ergodicity | Nature | Paper | Research | 10.1038/s41586-025-09526-6 | arXiv:2506.10191 | https://arxiv.org/abs/2506.10191 | arXiv title: "Constructive interference at the edge of quantum ergodic dynamics" |
+| google-2025-echoes-blog | Mi and Kechedzhi | 2025 | A verifiable quantum advantage | Google Research blog | Vendor blog | Research | - | - | https://research.google/blog/a-verifiable-quantum-advantage/ | 22 October 2025; read 24 December 2026 |
 | abbas-2024-optimization | Abbas et al. | 2024 | Challenges and opportunities in quantum optimization | Nature Reviews Physics | Review | Graduate | 10.1038/s42254-024-00770-9 | arXiv:2312.02279 | - | - |
 | abramson-2021-precalc | Abramson | 2021 | Precalculus 2e | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/precalculus-2e | - |
 | acin-2016-certified | Acín and Masanes | 2016 | Certified randomness in quantum physics | Nature | Review | Graduate | 10.1038/nature20119 | arXiv:1708.00265 | - | - |
@@ -2643,6 +2644,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | annealing-claims | larose-2024-history | Section 2.9, A quantum simulation experiment by D-Wave | https://arxiv.org/abs/2412.14703 |
 | verifiable-advantage | liu-2025-certified | Full paper: certified randomness on H2 | https://arxiv.org/abs/2503.20498 |
 | verifiable-advantage | abanin-2025-echoes | Full paper: Quantum Echoes (OTOC) | https://arxiv.org/abs/2506.10191 |
+| verifiable-advantage | wuttig-2026-otoc | Full preprint: classical replies to three echo experiments | https://arxiv.org/abs/2612.25068v1 |
 | classical-pushback | larose-2024-history | Section 2, Quantum advantage experiments | https://arxiv.org/abs/2412.14703 |
 | classical-pushback | pan-2022-sycamore | Full paper: tensor methods close the gap | https://arxiv.org/abs/2111.03011 |
 | classical-pushback | tindall-2024-kicked | Full paper: tensor networks vs IBM Eagle | https://arxiv.org/abs/2306.14887 |

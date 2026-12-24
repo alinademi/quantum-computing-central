@@ -1,0 +1,59 @@
+---
+description: "Two ways to check a quantum result: a supercomputer scoring some outputs, or another quantum computer repeating the number."
+answer: "\"Checkable\" can mean that a classical computer scores some of the outputs. A 2025 run used this to certify random bits against a cheater with limited computing and known methods, and the authors checked it themselves on supercomputers. It can also mean that another quantum computer of similar quality gets the same number, which Google calls verifiable."
+myth:
+  claim: "Certified random means nobody could have cheated."
+  truth: "The 2025 certificate covers a cheater who either runs each circuit honestly or simulates it with a limited amount of computing by one method. Other attacks are not covered. The authors checked it themselves on supercomputers."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/verifiable-advantage.ts';
+
+<Depth level="kid">
+
+How do you know a machine far away really did something hard? Here are two ways.
+
+**Surprise puzzles.** You send a friend puzzles chosen so that, as far as anyone knows, a limited ordinary computer cannot answer them as well and as fast as a quantum computer can. The answers must come back within seconds. Later you use a very big computer to give some of the answers a score. A team reported this in March 2025 and certified that the answers held fresh chance, but only against a cheater who could do no more than run a puzzle honestly or copy it with a limited amount of ordinary computing. The authors checked it themselves on supercomputers.
+
+**Ask a second machine.** If another good enough quantum computer works on the same question, it should get about the same number. In October 2025 Google called that verifiable. Others dispute how hard Google’s task really is for ordinary computers.
+
+The puzzle picture breaks in one place. The score is about many answers together. It does not show that any single answer is random.
+
+</Depth>
+
+<Depth level="student">
+
+**A classical score.** Give a quantum computer [random circuits](/learn/rcs/) and compare the strings it returns with their ideal odds, worked out on a classical computer. This is [cross-entropy benchmarking](/learn/xeb/) (XEB). A tiny example with two qubits and ideal odds 0.4, 0.3, 0.2, 0.1: one string scores 4 × its odds − 1. Blind guesses average 0. A perfect machine averages 4 × (0.16 + 0.09 + 0.04 + 0.01) − 1 = 0.2.
+
+**The March 2025 report.** Quantinuum’s 56-qubit H2-1 computer returned 30,010 strings, one about every 2.154 seconds. The check scored 1,522 of them and got 0.32, above the bar of 0.3. With 32 random bits used to make the circuits, the team reports 71,273 bits out at an error allowance of 1 in a million; a second, private random key is also needed and is not counted. These bits are certified only against a cheater who either runs a circuit honestly or simulates it, by the team's own method, with at most 4 times the computing of the Frontier supercomputer, and only if no practical classical method can fake the score. The authors checked it themselves on supercomputers.
+
+**A quantum repeat.** Google calls expectation values "verifiable computational outcomes that remain the same when run on different quantum computers". Its October 2025 [Quantum Echoes](/learn/otoc-echoes/) measurements are of this kind. As of 24 December 2026 the claimed advantage is disputed: two preprints report classical simulations that track the 65-qubit measurements.
+
+**Limit.** Neither check proves that no classical method can ever do the task. A claim of [quantum advantage](/learn/advantage/) can still fall to a better classical method.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Certified randomness** ([preprint](https://arxiv.org/pdf/2503.20498v1#page=1), March 2025). A protocol is [$\varepsilon$-sound](https://arxiv.org/pdf/2503.20498v1#page=4) when, for any starting state, its result is within trace distance $\varepsilon$ of a mix of "abort" and uniform bits unrelated to any side information. The client sends pseudorandom $n$-qubit circuits $C_i$, gets one string $x_i$ for each, and [accepts only if](https://arxiv.org/pdf/2503.20498v1#page=3) both hold:
+
+$$
+\frac{T_{\text{tot}}}{M} \le t_{\text{threshold}}, \qquad \text{XEB} = \frac{2^n}{m}\sum_{i \in V} p_{C_i}(x_i) - 1 \ge \chi .
+$$
+
+Here $M$ is the number of strings, $T_{\text{tot}}$ the total response time, $V$ a random set of $m$ of them, and $p_C(x) = |\langle x|C|0\rangle|^2$.
+
+The [run on Quantinuum H2-1](https://arxiv.org/pdf/2503.20498v1#page=5) had $n = 56$, $M = 30{,}010$, $m = 1{,}522$, 2.154 s against a limit of 2.2 s, and XEB 0.32 against $\chi = 0.3$. At $\varepsilon = 10^{-6}$ the paper [certifies 71,313 bits](https://arxiv.org/pdf/2503.20498v1#page=6) of smooth min-entropy, which measures how many nearly uniform bits can be drawn out, and [extracts](/learn/randomness-extraction/) 71,273. That certificate assumes this attacker: each circuit is answered by a perfect quantum computer or by classical simulation with at most 4 times Frontier's computing, using the client's tensor-network method and [one sampling routine](https://arxiv.org/pdf/2503.20498v1#page=28), with [no post-selection](https://arxiv.org/pdf/2503.20498v1#page=29) and [no quantum memory at the start](https://arxiv.org/pdf/2503.20498v1#page=23), and with no practical classical way to fake the score. A stronger or different attacker is not covered. The authors checked it themselves on supercomputers, [1.1 × 10¹⁸ operations per second](https://arxiv.org/pdf/2503.20498v1#page=5) combined.
+
+The input counted is 32 bits for the circuits. The extractor's own private seed is not counted, and [can be reused only if the output stays private](https://arxiv.org/pdf/2503.20498v1#page=35).
+
+**Verifiable expectation values.** Google's [blog](https://research.google/blog/a-verifiable-quantum-advantage/) (22 October 2025) says such values "remain the same when run on different quantum computers", and its [preprint](https://arxiv.org/pdf/2506.10191v1#page=5) estimates 3.2 years on Frontier to simulate one 65-qubit quantity that took 2.1 hours per circuit to measure. As of 24 December 2026 that advantage is disputed by two preprints, which report signal-to-noise ratios against the measured data near the 2 to 3 projected for the processor itself: [2.24 from Bermejo and Cerezo](https://arxiv.org/pdf/2612.17283v1#page=7), with a 24-qubit core and two refinements, and [about 2.6 from Cárdenes Wuttig and coauthors](https://arxiv.org/pdf/2612.25068v1#page=3), with a reduced register of 34 qubits. The method and the classical replies are in [Quantum echoes](/learn/otoc-echoes/).
+
+</Depth>
+
+<Lab title="How strong a cheater?" intro="The 2025 certificate depends on how much computing a cheater may have. Choose it, and the allowed chance of error, and see what is left." model="Resource model" notShown="No security proof, no extractor, no simulation and no random bits. The table covers only a cheater who runs circuits honestly or simulates them. The simple ratio is our reading and is not the certificate.">
+  <Guess {...guess} />
+  <CalcLab id="verifiable-advantage" lab={mathLab} />
+</Lab>

@@ -1,0 +1,78 @@
+---
+description: "Nuclei in liquid molecules ran early quantum algorithms at room temperature. See what they showed, and why the signal fades as spins are added."
+answer: "An NMR quantum computer uses the spins of atomic nuclei in the molecules of a liquid as qubits. Radio pulses control them, and a great many molecules give one signal together. With the usual method that signal fades fast as spins are added."
+myth:
+  claim: "NMR computers cool their molecules until every spin points the same way."
+  truth: "The liquid stays at about room temperature and the spins point almost at random. At 500 MHz and 300 K, in every 100,000 spins there are only about 4 more along the field than against it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/nmr.ts';
+
+<Depth level="kid">
+
+The centre of some atoms acts like a tiny magnet. Put a molecule with such atoms in a strong magnet, and each of these little magnets can point along the field or against it. That makes each one a [qubit](/learn/qubit/).
+
+Radio pulses turn the little magnets. Neighbours in the same molecule feel each other, so they can work together.
+
+A tube of liquid holds a huge number of copies of the molecule. All of them get the same pulses, and together they give a signal strong enough to read.
+
+The picture breaks here: a nucleus can be in a [superposition](/learn/superposition/) of the two directions, and no single molecule is ever read.
+
+</Depth>
+
+<Depth level="student">
+
+**The computer is a molecule.** Each chosen nucleus is one qubit. Different nuclei answer to different radio frequencies, so a pulse can pick one, and couplings between them make two-qubit gates ([Vandersypen and others, p. 4](https://arxiv.org/pdf/quant-ph/0112176v1#page=4)). See [qubit control](/learn/qubit-control/) for pulses and [time evolution](/learn/time-evolution/) for a spin turning in a field.
+
+**The start.** A computation wants every qubit at 0, but at room temperature the spins are almost random, a [mixed state](/learn/mixed-states/). The trick is a **pseudo-pure state**: a completely random mix plus a very small share of the state you want ([Jones, p. 36](https://arxiv.org/pdf/1011.1382v1#page=36)). The random part adds up to no signal. Only the small share is seen.
+
+**What ran.** In 1998 two groups ran small algorithms on two spins ([Jones and Mosca, p. 1](https://arxiv.org/pdf/quant-ph/9801027v2#page=1); [Chuang and others, p. 1](https://arxiv.org/pdf/quant-ph/9801037v2#page=1)). In 2001 seven spins factored 15 ([Vandersypen and others, p. 2](https://arxiv.org/pdf/quant-ph/0112176v1#page=2)):
+
+- The result was added up from 36 runs that together make the start state ([p. 7](https://arxiv.org/pdf/quant-ph/0112176v1#page=7)).
+- The circuit was shortened first. For example, a gate whose control was always 0 was left out, and so were gates that did not change the result ([p. 8](https://arxiv.org/pdf/quant-ph/0112176v1#page=8)).
+- The pulses lasted up to about 720 ms ([p. 8](https://arxiv.org/pdf/quant-ph/0112176v1#page=8)), and decoherence was the main source of errors ([p. 6](https://arxiv.org/pdf/quant-ph/0112176v1#page=6)).
+- The authors say their work does not imply that the method scales ([p. 2](https://arxiv.org/pdf/quant-ph/0112176v1#page=2)).
+
+The idea behind it is in [Shor's algorithm](/learn/shor/). The size of the number is not a fair measure of such a demonstration: the length of the repeating cycle it has to find is ([Smolin and others, p. 1](https://arxiv.org/pdf/1301.7007v1#page=1)).
+
+Later work reached 12 qubits. In 2006 decoherence was the main loss there ([Negrevergne and others, p. 6](https://arxiv.org/pdf/quant-ph/0603248v1#page=6)), and in 2017 a group showed control of a 12-qubit molecule ([Lu and others, p. 1](https://arxiv.org/pdf/1701.01198v2#page=1)).
+
+**Worked example.** At 500 MHz and 300 K, one spin has a share of about 4 in 100,000. Seven spins, made pseudo-pure by mixing alone, give at most about 0.055 of the signal from one ordinary spin. Twelve spins give about 0.003.
+
+**The catch.** Each added spin cuts the share by roughly half. A method from 1998 gets around this on paper, by moving disorder from some spins into others. With the small bias of a warm liquid, 100 useful qubits would still need a molecule of about 100 billion spins ([Schulman and Vazirani, p. 3](https://arxiv.org/pdf/quant-ph/9804060v1#page=3)). So the method used in the experiments does not scale.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The state.** $\rho = (1-s)\,I/2^n + s\,|\psi\rangle\langle\psi|$ ([Jones, eq. 44, p. 36](https://arxiv.org/pdf/1011.1382v1#page=36)). Gates leave the first term alone.
+
+**How large can $s$ be?** Take $n$ identical spins at thermal equilibrium, each along the field with chance $(1+t)/2$, where $t = \tanh(hf/2kT)$. Allow only unitary steps and averaging over them: no fresh cold spins, and no spin thrown away. Then the largest eigenvalue cannot rise above $((1+t)/2)^n$. The state's largest eigenvalue is $(1-s)/2^n + s$, so
+
+$$s \le \frac{(1+t)^n - 1}{2^n - 1} \approx \frac{nt}{2^n - 1}.$$
+
+Averaging over permutations of all other eigenvalues reaches it. This is our short proof, not a quoted theorem.
+
+**The published signal limit**, due to Warren, is the largest minus the smallest population, about $n t\,2^{1-n}$ ([Jones, eq. 45, p. 37](https://arxiv.org/pdf/1011.1382v1#page=37)). It is a true limit, at most about twice ours. Jones reads this loss as a practical limit of around 10 to 20 qubits.
+
+**No entanglement, by proof.** Every state $(1-s)\,I/2^n + s\,\rho_1$ is separable when $s \le 1/(1+2^{2n-1})$ ([Braunstein and others, 1999, p. 3](https://arxiv.org/pdf/quant-ph/9811018v3#page=3)). With our limit on $s$, at 500 MHz and 300 K that covers up to 12 spins, only just at 12. Past that the proof is silent: it does not show entanglement. For a noisy cat state the exact test is $s > 1/(1+2^{n-1})$ ([Dür and others, p. 4](https://arxiv.org/pdf/quant-ph/9903018v2#page=4)), and the thermal share stays far below it for every $n$ in the lab.
+
+**Can the experiments be copied classically?** Three answers, with what each one models:
+
+- 1999: Schack and Caves wrote states and gates as classical spinning tops. This covers the experiments with three qubits done by then. After a few entangling gates their model loses signal where quantum theory does not ([p. 1](https://arxiv.org/pdf/quant-ph/9903101v2#page=1)).
+- 2002: Menicucci and Caves gave a local hidden-variable model of both the states and the changes made to them, up to about 12 spins ([p. 2](https://arxiv.org/pdf/quant-ph/0111152v1#page=2)). The number of hidden variables grows exponentially, and they call the model contrived ([p. 6](https://arxiv.org/pdf/quant-ph/0111152v1#page=6)).
+- 2011: Jones's review still says that complete experiments had not been modelled this way, and cites the 1999 paper ([p. 37](https://arxiv.org/pdf/1011.1382v1#page=37)). It does not discuss the 2002 one.
+
+**The other view.** The factoring paper itself says its state stays separable, yet the changes under many gates apparently remain hard to simulate classically ([p. 4](https://arxiv.org/pdf/quant-ph/0112176v1#page=4)). Laflamme and others agree there is no entanglement and argue that the experiments are still quantum information processing ([2002, p. 1](https://arxiv.org/pdf/quant-ph/0110029v1#page=1)). Against that, an exponential speed-up with pseudo-pure states needs entanglement, for a class of methods that includes Shor's ([Linden and Popescu, p. 1](https://arxiv.org/pdf/quant-ph/9906008v2#page=1)).
+
+**Entanglement was made another way.** Anwar and others (2004) took hydrogen prepared at 20 K ([p. 2](https://arxiv.org/pdf/quant-ph/0312014v4#page=2)) into a liquid and measured at 295 K ([p. 3](https://arxiv.org/pdf/quant-ph/0312014v4#page=3)): two spins, share 0.916 ± 0.019, entanglement of formation 0.822 ± 0.039 ([p. 4](https://arxiv.org/pdf/quant-ph/0312014v4#page=4)).
+
+</Depth>
+
+<Lab title="Add spins, watch the signal fade" intro="Pick the number of spins and the magnet. See how much of the wanted state mixing can give, how the signal fades, and what a proof says about entanglement." model="Math calculation" notShown="Real molecules have unlike nuclei. No couplings, pulses, decoherence, detector noise, spin cooling or cold hydrogen.">
+  <Guess {...guess} />
+  <CalcLab id="nmr" lab={mathLab} />
+</Lab>

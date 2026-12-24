@@ -58,6 +58,15 @@ test('Given a true chance of 0 with rates 2% and 5% and 100 shots, then about 40
   assert.equal(run(0, 2, 5, 100).outside.toFixed(3), '0.403');
 });
 
+test('Given a true chance of one half, rates of 2% and 5% and 100 shots, then the corrected value is typically a little farther off than the raw one', () => {
+  const r = run(0.5, 2, 5, 100);
+  const off = (mean: number, spread: number) => Math.hypot(mean - 0.5, spread);
+  assert.ok(off(r.corrected, r.correctedSpread) > off(r.raw, r.rawSpread));
+  // By hand: the raw value leans by 0.015 with spread 0.0500, the corrected one has no lean and spread 0.0537.
+  near(off(r.raw, r.rawSpread), Math.hypot(0.015, Math.sqrt((0.485 * 0.515) / 100)));
+  near(off(r.corrected, r.correctedSpread), Math.sqrt((0.485 * 0.515) / 100) / 0.93);
+});
+
 test('Given values are clipped into 0 to 1, then the average is off at the ends', () => {
   for (const [e, h] of PAIRS) for (const N of [100, 1000]) {
     assert.ok(run(0, e, h, N).clipped > 0.001);

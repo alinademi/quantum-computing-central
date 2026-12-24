@@ -1,0 +1,124 @@
+---
+description: "See how two tools, Mitiq and IBM's Estimator, switch on error mitigation, what their defaults do and what each method costs."
+answer: "Mitiq and the Estimator in IBM's Qiskit apply zero-noise extrapolation, probabilistic error cancellation and readout correction from a few lines of code. Each method changes or repeats circuits to estimate an average, and repairs no single run. As of 24 December 2026, IBM's Estimator by default limits the extra work of probabilistic error cancellation to 100 times, so it only partly corrects a circuit that would need more."
+myth:
+  claim: "Switching probabilistic error cancellation on in a tool gives an unbiased answer."
+  truth: "Only if the learned noise model is exact and all of the noise is removed. As of 24 December 2026, IBM's Estimator allows up to 100 times the work by default. When removing all the noise would need more, it leaves part in, and the answer stays off on average."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/mitigation-tools.ts';
+
+<Depth level="kid">
+
+Think of a photo-repair app for blurry pictures, with three buttons.
+
+- One button makes the blur worse on purpose, a little and then more, and follows the trend backwards to guess the sharp picture.
+- One button first studies exactly how the camera blurs, then takes many extra photos and adds and subtracts them so that the blur cancels.
+- One button fixes a known habit of the screen, which sometimes shows dark as light.
+
+For quantum computers, two such apps are Mitiq, which works with several kinds of quantum software, and IBM's Estimator, which has these buttons built in. In IBM's app, the second button comes with a spending limit already set. If a job needs more than the limit, it removes only part of the blur, and still hands you a number.
+
+Where the picture breaks: these tools never repair one run. They mix many runs to guess one average.
+
+</Depth>
+
+<Depth level="student">
+
+An [error mitigation](/learn/error-mitigation/) tool takes your circuit, makes changed copies of it, runs them and combines the results into a better estimate of an average. Two such tools:
+
+- **Mitiq** is an open-source Python package. You give it a circuit and your own function that runs circuits. It [accepts circuits from several libraries](https://mitiq.readthedocs.io/en/stable/guide/frontends-backends.html#frontends), such as Qiskit and Cirq.
+- **IBM's Estimator** is part of Qiskit. You set options and IBM's service runs the job. IBM's [migration guide](https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives#background) says the service formerly called Qiskit Runtime is now the IBM Quantum Compute Service (as of 24 December 2026).
+
+Both offer these three fixes:
+
+- **Zero-noise extrapolation ([ZNE](/learn/zne/))** runs the circuit with its noise made stronger, then follows the trend back to zero noise. It costs a few times more runs and can still be off.
+- **Probabilistic error cancellation ([PEC](/learn/pec/))** learns the noise first, then cancels it on average with random signed changes. Its cost grows very fast with the size of the circuit.
+- **[Readout correction](/learn/readout-mitigation/)** undoes known misreads of the results. One version IBM uses is called TREX.
+
+**Worked example, in the lab's toy.** One qubit, 100 noisy layers, 2% noise in each. The ideal value is 1, and without mitigation it is 0.13. Removing all the noise with PEC needs about 429 times more work. IBM's default limit is 100 times (as of 24 December 2026). Under its rule, 24% of the noise then stays in, and PEC returns 0.62 on average, not 1.
+
+**Limits.** Each fix needs something to be true. ZNE needs the trend it fits to match the real one. PEC needs an exact model of the noise, and all of that noise removed. Readout correction needs misread rates that do not change between measuring them and using them.
+
+</Depth>
+
+<Depth level="engineer">
+
+**IBM Estimator, documented defaults, as of 24 December 2026.**
+
+- `resilience_level` sets a bundle. Level 0 is no mitigation. Level 1, the default, is readout correction (TREX). Level 2 adds ZNE and gate [twirling](/learn/twirling/). The [table of levels](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management#resilience-level) lists no PEC, and IBM marks the levels as beta (as of 24 December 2026).
+- ZNE, from the [ZNE options](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-zne-options#qiskit_ibm_runtime.options_models.ZneOptions): noise is made stronger by repeating two-qubit gates ("gate folding"), and an exponential fit is tried before a linear one (as of 24 December 2026). The default [noise factors for gate folding](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options#available-options) are 1, 3 and 5 (as of 24 December 2026). IBM's [overview](https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques#zero-noise-extrapolation-zne) puts the cost at about 3 times and says an unbiased result is not guaranteed.
+- PEC, from the [PEC options](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-pec-options#qiskit_ibm_runtime.options_models.PecOptions.max_overhead): `max_overhead` is "The maximum circuit sampling overhead allowed", 100 by default (as of 24 December 2026). With `noise_gain` on `auto`, the share of noise kept is $g = 1 - \ln(\text{max overhead})/\ln(\gamma^2)$ for each circuit, where $\gamma^2$ is the factor of extra work for full removal. The [public source](https://github.com/Qiskit/qiskit-mitigation/blob/0.1.1/qiskit_mitigation/pec.py#L261) cuts $g$ to the range 0 to 1, so nothing is kept below the limit.
+- PEC cannot be [combined in one job](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options#feature-compatibility) with gate-folding ZNE, or with PEA, a form of ZNE that uses a learned noise model.
+- Since [version 0.52.0](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/release-notes#0520-2026-11-09) (9 November 2026), the Estimator you import by default does its processing on your computer. It needs a [separate noise-learning job](https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives#perform-explicit-noise-learning-for-pea-and-pec) for PEC. The older server-side one is deprecated (as of 24 December 2026).
+
+**A few lines of each.** The names come from the documentation linked under each block. This code was not run.
+
+IBM, readout correction, ZNE and twirling:
+
+```python
+from qiskit_ibm_runtime import Estimator
+
+estimator = Estimator(
+    backend,
+    options={"resilience_level": 2},
+)
+```
+
+[IBM: resilience levels](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management#configure-estimator-with-resilience-levels).
+
+IBM, PEC without ZNE:
+
+```python
+options = estimator.options
+r = options.resilience
+r.zne_mitigation = False
+r.pec_mitigation = True
+r.pec.max_overhead = 100
+r.layer_noise_model = zip(
+    layers, maps)
+```
+
+Here `layers` and `maps` come from the noise-learning job. [IBM: noise learning for PEC](https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives#perform-explicit-noise-learning-for-pea-and-pec).
+
+Mitiq, one call for each fix:
+
+```python
+from mitiq import pec, rem, zne
+
+zne.execute_with_zne(
+    circuit, execute)
+pec.execute_with_pec(
+    circuit, execute,
+    representations=reps)
+rem.execute_with_rem(
+    circuit, execute_bits,
+    observable,
+    inverse_confusion_matrix=
+        m_inv)
+```
+
+`execute` is your function that runs a circuit and returns a value. `execute_bits` returns the measured bits. `observable` is the quantity to average. `reps` describes the inverse of the noise, and `m_inv` undoes the misreads. Mitiq documentation for [ZNE](https://mitiq.readthedocs.io/en/stable/apidoc.html#mitiq.zne.zne.execute_with_zne), [PEC](https://mitiq.readthedocs.io/en/stable/apidoc.html#mitiq.pec.pec.execute_with_pec) and [readout](https://mitiq.readthedocs.io/en/stable/apidoc.html#mitiq.rem.rem.execute_with_rem).
+
+**Mitiq's sample rule.** By default, [`execute_with_pec` draws $(\gamma/0.03)^2$ sampled circuits](https://mitiq.readthedocs.io/en/stable/apidoc.html#mitiq.pec.pec.execute_with_pec) (as of 24 December 2026), where 0.03 is its default `precision` and $\gamma$ comes from the representations you give it. The lab applies this rule to the toy's $\gamma$ below. Another representation gives another $\gamma$. Representations of real gates usually need detailed measurement of each noisy gate ([LaRose et al., p. 24](https://arxiv.org/pdf/2009.04417v4#page=24)).
+
+**The toy.** Each of $L$ layers is an X gate followed by three Pauli channels, for X, Y and Z, each with rate $\beta$. This is the form of the learned model in [van den Berg et al., Eq. 1, p. 2](https://arxiv.org/pdf/2201.09866v2#page=2), whose [overhead formula on p. 4](https://arxiv.org/pdf/2201.09866v2#page=4) gives the same cost as below. One channel keeps $\rho$ with weight $(1+e^{-2\beta})/2$ and applies its Pauli with weight $(1-e^{-2\beta})/2$. The Z average is unchanged by the Z channel and shrinks by $e^{-2\beta}$ under each of the other two, so one layer multiplies it by $f = e^{-4\beta}$, where $1-f$ is the lab's noise per layer.
+
+The inverse of one channel has signed weights $(e^{2\beta}+1)/2$ and $-(e^{2\beta}-1)/2$, of total size $e^{2\beta}$. Three channels give $\gamma_{\rm layer} = e^{6\beta} = f^{-3/2}$, so $\gamma^2 = f^{-3L}$. Keeping a share $g$ of every rate leaves the value $f^{gL}$. The removed share costs $\gamma^{2(1-g)}$. With a cap $M < \gamma^2$, setting that cost to $M$ gives the formula for $g$ above, and then
+
+$$
+f^{gL} = f^{L}\, M^{1/3}.
+$$
+
+This $\gamma$ is a little larger than the one in [error mitigation](/learn/error-mitigation/), which undoes the whole channel in one step.
+
+**When PEC is unbiased.** The average over all random draws equals the noiseless average when all of these hold. Each noisy layer really is the channel that was learned, and stays so until the job runs. All of it is removed: $g = 0$, which `auto` gives only if $\gamma^2$ is not above `max_overhead`, or if `max_overhead` is `None`. The inserted single-qubit gates add no noise beyond the model. Readout error is absent or exactly corrected. One finite job still scatters around that average.
+
+</Depth>
+
+<Lab title="What the default cap does" intro="Choose the noise, the number of layers and the cap on extra work. Compare what comes back with the ideal value of 1." model="Math calculation" notShown="No tool is run and no shots are drawn. One qubit with exactly known noise and no readout error. The cap rule is IBM's documented formula, cut to 0 to 1 as in the public source. A real job also has learning errors and drift.">
+  <Guess {...guess} />
+  <CalcLab id="mitigation-tools" lab={mathLab} />
+</Lab>

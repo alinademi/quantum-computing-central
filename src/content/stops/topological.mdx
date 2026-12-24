@@ -55,7 +55,13 @@ The picture breaks here. In real wires the two ends are not perfectly apart, a s
 
 **What the times mean.** Each device's read value jumps between two levels. The times quoted are mean times between jumps, found either from the lengths of the stays or from how fast the signal forgets itself, $\propto e^{-2|\Delta t|/\tau}$, with $\tau = 2/(\tau_\uparrow^{-1} + \tau_\downarrow^{-1})$ ([p. 4](https://arxiv.org/pdf/2507.08795v2#page=4)). If flips come at random and both directions have the same mean time $\tau$:
 
-$$P(\text{no flip in } t) = e^{-t/\tau}, \qquad P(\text{reads as at the start}) = \tfrac{1}{2}\left(1 + e^{-2t/\tau}\right).$$
+$$
+P(\text{no flip in } t) = e^{-t/\tau}
+$$
+
+$$
+P(\text{same as start}) = \tfrac{1}{2}\left(1 + e^{-2t/\tau}\right)
+$$
 
 The second is larger, because a second flip undoes the first.
 

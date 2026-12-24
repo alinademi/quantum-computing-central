@@ -355,7 +355,7 @@
       "id": "bb84",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/123",
-      "fingerprint": "c7017bb6ac3bc113d935aeb9fb213886dfe6c69804654fd42da78bc51c1fc18a",
+      "fingerprint": "ac09c153470894959121f27364015a2367d02d1a027cd792da5bb545af4849eb",
       "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
     },
     {
@@ -919,7 +919,7 @@
       "id": "entanglement-swapping",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/118",
-      "fingerprint": "20c80621448b2dfff482e8b9271dc58e75e6a2cf218961fe0609dc0c0b8e248b",
+      "fingerprint": "105aa1aac96c5c507edaf9b9d6cf14ea7f0727d5794a3bac0b2a7b0bb36fc858",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2154,7 +2154,7 @@
       "id": "remote-state-prep",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/121",
-      "fingerprint": "ddb03d3e7246a200a9e5fc8876b1566a39f51ffb51a2d38ae27919bb6ccd58a9",
+      "fingerprint": "99cb8805c34efefeadd993e5dd22eeea517f128b02a528dbc141ff6088aa254d",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2220,7 +2220,7 @@
       "id": "secret-sharing",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/122",
-      "fingerprint": "d6bb8557eb298bd7903fdb658cb2cefb7d7986436733cc5e6925359aee65b801",
+      "fingerprint": "792702006f3e09133f1871f69498909973da43a655821bd270f6c57a1705217b",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

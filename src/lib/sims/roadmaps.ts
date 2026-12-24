@@ -38,7 +38,7 @@ export const LINES: Line[] = [
   line('Pasqal', 'undated', PASQAL, 2027, '2027 (estimate)', 'The 2027 column of the roadmap chart', '20', 'fidelity 99.9%'),
   line('Pasqal', 'undated', PASQAL, 2029, '2029 (estimate)', 'The 2029 column of the roadmap chart', '200', 'fidelity 99.999%'),
   line('PsiQuantum', '29 April 2024', 'https://www.psiquantum.com/news-import/psiquantum-to-build-worlds-first-utility-scale-fault-tolerant-quantum-computer-in-australia',
-    2027, 'by the end of 2027', 'A site in Brisbane operational. The first system there is to be about 1,000,000 physical qubits'),
+    2027, 'by the end of 2027', 'A site in Brisbane operational. The post gives no year for its first utility-scale system, in the regime of 1,000,000 physical qubits'),
   line('Quantinuum', '10 September 2024', 'https://www.quantinuum.com/blog/quantinuum-accelerates-the-path-to-universal-fault-tolerant-quantum-computing-supports-microsofts-ai-and-quantum-powered-compute-platform-and-the-path-to-a-quantum-supercomputer',
     2027, '2027', 'Sol, with 192 physical qubits', 'about 100', 'error rate about 10⁻⁵'),
   line('QuEra', 'November 2026', 'https://www.quera.com/our-quantum-roadmap', 2028, '2028',

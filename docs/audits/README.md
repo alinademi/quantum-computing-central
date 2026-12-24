@@ -304,6 +304,22 @@ Consult the latest explicit follow-up in each file; do not treat old FIX,
 HOLD or PASS headings as current without identifying the affected snapshot.
 Use issue links for live status rather than rewriting this history.
 
+## Reviews behind ledgers that still say review is pending
+
+Some ledgers in `stops/` keep a line, written before their review, that says the review is pending. The ledgers are pinned records, so the line stays. Each one passed review. The PASS is the `Review:` line on the ticket. Dates are UTC.
+
+| Ledgers in `stops/` | Ticket | Reviewed commit | Date of PASS |
+|---|---|---|---|
+| `blind-qc`, `certification`, `crypto-basics`, `gate-set-tomography`, `grover-symmetric`, `quantum-one-time-pad`, `randomized-benchmarking`, `superdense`, `teleportation` | [#414](https://github.com/alinademi/quantum-computing-central/issues/414) | `35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79` | 2026-12-12 |
+| `annealing`, `classical-codes`, `connectivity`, `error-mitigation`, `neutral-atoms`, `nisq`, `noise-sources`, `photonic`, `qubit-control`, `readout` | [#415](https://github.com/alinademi/quantum-computing-central/issues/415) | `59adfff9cc1792d88c606c12a7e0b6df24e9635b` | 2026-12-23 |
+| `error-mitigation`, `noise-sources` (later link and section-number changes) | [#9](https://github.com/alinademi/quantum-computing-central/issues/9) | `8a8dfb3066f13b2266b1a2775c4fa9d3b692ebc5` | 2026-12-23 |
+| `color-codes`, `concatenated-codes`, `css-codes`, `fault-tolerance`, `lattice-surgery`, `magic-states`, `subsystem-codes`, `surface-code`, `threshold`, `transversal-gates` | [#417](https://github.com/alinademi/quantum-computing-central/issues/417) | `59adfff9cc1792d88c606c12a7e0b6df24e9635b` | 2026-12-23 |
+| `advantage`, `error-suppression`, `ft-algorithm-demos`, `logical-qubits`, `mitigation-limits`, `mitigation-zoo`, `pec`, `qldpc`, `twirling`, `zne` | [#418](https://github.com/alinademi/quantum-computing-central/issues/418) | `59adfff9cc1792d88c606c12a7e0b6df24e9635b` | 2026-12-23 |
+| `entropic-uncertainty`, `one-shot-entropies` | [#411](https://github.com/alinademi/quantum-computing-central/issues/411) | the PASS line has no SHA | 2026-12-06 |
+| `entropic-uncertainty`, `one-shot-entropies` (later shared-code refresh) | [#389](https://github.com/alinademi/quantum-computing-central/issues/389) | `664549b5a7e9715cf4d43ad1715d7c6a90147cd1` | 2026-12-11 |
+| `otoc-echoes` | [#611](https://github.com/alinademi/quantum-computing-central/issues/611) | `59adfff9cc1792d88c606c12a7e0b6df24e9635b` | 2026-12-23 |
+| `t1-t2` | [#631](https://github.com/alinademi/quantum-computing-central/issues/631) | `37e0c7f5e0c7d2f37a3c41775042dd29aa473102` | 2026-12-24 |
+
 ## Machine-readable coverage and freshness guard (#328)
 
 [coverage.json](coverage.json) records one entry per **built** stop (actual MDX

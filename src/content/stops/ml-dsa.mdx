@@ -57,7 +57,7 @@ Where the picture breaks: the real thing uses long lists of numbers, and anyone 
 
 The loop counts are the standard's. NIST's [errata sheet](https://csrc.nist.gov/files/pubs/fips/204/final/docs/fips-204-potential-updates.xlsx), last updated on 31 July 2026, proposes 4.36, 5.14 and 3.91, and a minimum loop limit of 821 instead of 814. These are potential corrections, not an official change. The standard's figures agree with the design team's [approximation](https://pq-crystals.org/dilithium/data/dilithium-specification-round3-20210208.pdf#page=15) $e^{256\beta(\ell/\gamma_1 + k/\gamma_2)}$.
 
-**Other rules.** By default signing mixes in [fresh randomness](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=21); a fixed, deterministic form is allowed but should not be used where side channels matter. Implementations [must not use floating-point arithmetic](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=23).
+**Other rules.** By default signing mixes in [fresh randomness](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=21); a fixed, deterministic form is allowed but should not be used on platforms where side channels are a concern and cannot be otherwise mitigated. Implementations [must not use floating-point arithmetic](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=23).
 
 **What security rests on.** The aim is [strong unforgeability](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=19): no new valid signature, even for a message already signed. It rests on Module Learning With Errors and on SelfTargetMSIS, a nonstandard version of a short-solution problem that involves the hash. Both are assumptions.
 

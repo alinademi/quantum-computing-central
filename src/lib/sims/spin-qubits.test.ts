@@ -58,14 +58,14 @@ test('Given unequal spins, then the largest swap chance is J² / (J² + D²)', (
 
 test('lab: start values, Noiri-like values, both spins up, and refused values', () => {
   const start = defaults(mathLab);
-  assert.equal(row(start, 'Chance the two spins have swapped now'), '100%');
+  assert.equal(row(start, 'Chance up-down has turned into down-up'), '100%');
   assert.equal(row(start, 'Largest swap chance'), '100%');
   assert.equal(row(start, 'Time of the first largest'), '50 ns');
   assert.equal(row({ ...start, exchange: '19', difference: '300' }, 'Largest swap chance'), '0.40%');
   assert.equal(row({ ...start, difference: '100' }, 'Largest swap chance'), '0.99%');
   assert.equal(row({ ...start, exchange: '1', difference: '300' }, 'Largest swap chance'), '0.0011%'); // small, never shown as zero
   const upUp = { ...start, start: 'up-up' };
-  assert.equal(row(upUp, 'Chance the two spins have swapped now'), 'Nothing to swap: both stay up');
+  assert.equal(row(upUp, 'Chance the two spins have swapped, starting up-up'), 'Nothing to swap: both stay up');
   assert.equal(row(upUp, 'Largest swap chance'), 'Nothing to swap: both stay up');
   for (const exchange of ['1', '3', '10', '19']) for (const difference of ['0', '10', '100', '300']) for (const time of ['0', '12.5', '1000']) for (const s of ['up-down', 'up-up']) {
     runMathLab(mathLab, { exchange, difference, time, start: s });

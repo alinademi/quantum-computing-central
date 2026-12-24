@@ -51,6 +51,13 @@ test('Given a chain strength above the threshold, then every lowest chip state k
   near(threshold(toIsing(pick([1, 2, 3], 2, 4))), 1.25);
 });
 
+test("Given the lesson's worked example, then its fields, couplings, constant and total for all three items are as written", () => {
+  const model = pick([1, 2, 3], 2, 4), ising = toIsing(model);
+  assert.deepEqual(ising.h, [-1.5, -1, -0.5]);
+  assert.deepEqual([ising.J[0][1], ising.J[0][2], ising.J[1][2], ising.constant], [2, 2, 2, 7]);
+  assert.deepEqual([quboEnergy(model, [1, 1, 1]), isingEnergy(ising, [1, 1, 1])], [10, 10]);
+});
+
 test("Given five variables joined in pairs with coupling 1, then D-Wave's default formula gives its page's 2.828", () => {
   const J = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => (j > i ? 1 : 0)));
   assert.equal(defaultStrength(J).toFixed(3), '2.828');

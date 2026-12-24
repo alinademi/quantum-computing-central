@@ -18,10 +18,11 @@ test('Given an even or odd count in any order, then the median is the middle of 
 });
 
 test('Given bad input, then it is refused', () => {
-  for (const deals of ['', 'five', '-5', '2.5', '100001', Array(21).fill('1').join(' ')]) {
+  // A comma is refused, so that 1,000 is never read as two deals.
+  for (const deals of ['', 'five', '-5', '2.5', '100001', '1,000', '1, 2', Array(21).fill('1').join(' ')]) {
     assert.throws(() => runMathLab(mathLab, { deals }), InputError, deals);
   }
-  assert.deepEqual(parseDeals('1, 2;3\n4'), [1, 2, 3, 4]);
+  assert.deepEqual(parseDeals(' 1  2\t3\n4 '), [1, 2, 3, 4]);
 });
 
 test('the lab: the start list, and no claim about a machine', () => {

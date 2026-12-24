@@ -14,7 +14,7 @@ export function median(sizes: number[]): number {
 }
 
 export function parseDeals(text: string): number[] {
-  const parts = numericInput(text).split(/[\s,;]+/).filter(Boolean);
+  const parts = numericInput(text).split(/\s+/).filter(Boolean);
   if (parts.length < 1 || parts.length > MAX_DEALS) throw new InputError(`Deal sizes: enter from 1 to ${MAX_DEALS} numbers.`);
   return parts.map((p) => {
     if (!/^\d{1,6}$/.test(p) || Number(p) > MAX_SIZE) throw new InputError(`Deal sizes: use whole numbers from 0 to ${MAX_SIZE}, with spaces between them.`);

@@ -9,6 +9,8 @@ import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
+import SortCases from '../../components/tools/SortCases.astro';
+import { sortCases } from '../../lib/learn/gottesman-knill.ts';
 import { lab, guess } from '../../lib/sims/gottesman-knill.ts';
 
 <Depth level="kid">
@@ -39,3 +41,5 @@ The lab uses binary elimination with sign tracking to test group membership befo
   <Guess {...guess} />
   <GateLab id="gottesman-knill" lab={lab} />
 </Lab>
+
+<SortCases {...sortCases} />

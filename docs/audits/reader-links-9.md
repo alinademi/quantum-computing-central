@@ -22,7 +22,7 @@ This shows that a link opens and where the named place is. It does not show that
 | `whole-work` | 776 | The link names no place. The title is on PDF page 1 or 2. |
 | `cited-page` | 45 | A lesson link names only the work, with a page. Read by hand: on topic. |
 
-2,031 lines say `by: script`, 127 say `by: hand`. In 23 lines `also` names a second place of the Part that is not on the recorded page (most are a later section or theorem). In four of them the script had said "not found". The places exist, and a hand search gave their pages: Cleve et al. Section 5 on p10 (two lines, the second has Appendix C on p17 as the second place), Broadbent et al. Appendix B on p19, Clerk et al. Appendix B.1 on p56.
+2,030 lines say `by: script`, 128 say `by: hand`. In 24 lines `also` names a second place of the Part that is not on the recorded page (most are a later section or theorem). In four of them the script had said "not found". The places exist, and a hand search gave their pages: Cleve et al. Section 5 on p10 (two lines, the second has Appendix C on p17 as the second place), Broadbent et al. Appendix B on p19, Clerk et al. Appendix B.1 on p56.
 
 ## Method
 

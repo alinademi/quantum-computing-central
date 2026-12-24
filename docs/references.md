@@ -750,6 +750,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | peres-1996-separability | Peres | 1996 | Separability Criterion for Density Matrices | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.77.1413 | arXiv:quant-ph/9604005 | - | - |
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
+| takeoka-2014-tradeoff | Takeoka, Guha and Wilde | 2014 | Fundamental rate-loss tradeoff for optical quantum key distribution | Nature Communications | Paper | Research | 10.1038/ncomms6235 | arXiv:1504.06390 | https://arxiv.org/abs/1504.06390v1 | arXiv v1 read |
+| wilde-2017-private-converse | Wilde, Tomamichel and Berta | 2017 | Converse bounds for private communication over quantum channels | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2017.2648825 | arXiv:1602.08898 | https://arxiv.org/abs/1602.08898v3 | arXiv v3 read |
+| pirandola-2017-repeater-chains | Pirandola | 2017 | Capacities of repeater-assisted quantum communications | arXiv | Preprint | Research | - | arXiv:1601.00966 | https://arxiv.org/abs/1601.00966v4 | arXiv v4 read; first posted 2016 |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
 | petrovich-2025-hollow | Petrovich et al. | 2025 | Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre | Nature Photonics | Paper | Research | 10.1038/s41566-025-01747-5 | arXiv:2503.21467 | - | arXiv title: "First broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre" |
 | ralph-2008-noiseless | Ralph and Lund | 2008 | Nondeterministic noiseless linear amplification of quantum systems | arXiv | Paper | Research | - | arXiv:0809.0326 | - | - |
@@ -2297,6 +2300,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | fiber-loss | xiang-2010-noiseless | Introduction, why no amplifier is noise-free | https://arxiv.org/pdf/0907.3638v1#page=1 |
 | repeaterless-bound | pirandola-2020-advances | Section XI, Limits of point-to-point QKD | https://arxiv.org/abs/1906.01645v1 |
 | repeaterless-bound | pirandola-2017-limits | Full paper: fundamental limits of repeaterless quantum communications | https://arxiv.org/abs/1510.08863v9 |
+| repeaterless-bound | pirandola-2017-repeater-chains | Preprint: capacities with repeater stations in a chain | https://arxiv.org/abs/1601.00966v4 |
 | hom | bouchard-2020-hom | Full paper: two-photon interference, the Hong-Ou-Mandel effect | https://arxiv.org/abs/2006.09335v1 |
 | hom | branczyk-2017-hom | Section 4.3.2, Purity and Visibility | https://arxiv.org/pdf/1711.00080v1#page=13 |
 | hom | garcia-escartin-2013-swaphom | Full paper: the SWAP test and the Hong-Ou-Mandel effect | https://arxiv.org/abs/1303.6814v1 |

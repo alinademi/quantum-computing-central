@@ -1,0 +1,67 @@
+---
+description: "Why the secret key from a lossy fiber falls as fast as the light does, the exact limit, and how a station in the middle changes it."
+answer: "With no station in between, a link that only loses light gives at most −log2(1 − η) secret bits each time it is used, where η is the share of light that arrives, even with unlimited ordinary two-way messages. At high loss that is about 1.44 η: 100 times less light means about 100 times less key."
+myth:
+  claim: "Twin-field key distribution shows that the limit was wrong."
+  truth: "The limit is for a link with nothing in the middle. Twin-field puts a station there. That setup has its own, higher limit, and the 1002 km run cited here stays far under it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/repeaterless-bound.ts';
+
+<Depth level="kid">
+
+Ann sends Ben faint flashes of light through a long glass thread, to make a secret code that only they know. Most flashes are lost on the way. A lost flash cannot be copied or boosted to get it back.
+
+So there is a most that any method can do. If 100 times fewer flashes arrive, the best you can get is about 100 times less secret code. A cleverer method does not get past this, as long as there is only glass between them.
+
+Put a helper station halfway and the rule changes. Each flash now has half as far to go, and the helper compares what comes from both sides. Ann and Ben do not even have to trust it.
+
+Where the picture breaks: the helper does not copy the flashes or make them stronger. It only works because of how light behaves as a wave and as single grains at once.
+
+</Depth>
+
+<Depth level="student">
+
+**The question.** In [quantum key distribution](/learn/bb84/), how much secret key can one use of a lossy link give, at most? [Fiber loss](/learn/fiber-loss/) says how little light arrives. Call that share η.
+
+**Worked example.** At 0.2 dB per km, 100 km of fiber passes η = 0.01. The limit is about 1.44 × 0.01 = 0.0144 secret bits per use. At 200 km, η = 0.0001, so about 0.000144: 100 times less.
+
+**With a station in the middle** the limit is about 1.44 × √η at high loss. At 200 km that is about 0.0144, what the bare link allows at 100 km.
+
+**Limit.** This is a ceiling, not what devices reach. It counts per use: sending more pulses each second gives more bits each second without passing it.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** The link is a pure-loss channel: a share η of the light arrives and no noise is added. Alice and Bob have unlimited two-way classical communication and may do any local operations. Rates are per use of the channel, in the limit of many uses.
+
+**Theorem, cited, not proved here.** Pirandola, Laurenza, Ottaviani and Banchi show that the [entanglement, quantum and secret key capacities are all equal](https://arxiv.org/pdf/1510.08863v9#page=7) to
+
+$$
+K(\eta) = -\log_2(1-\eta)
+$$
+
+A rate reaching this was known before; their part is the matching upper bound. Wilde, Tomamichel and Berta prove a [strong converse](https://arxiv.org/pdf/1602.08898v3#page=34): for protocols that aim above this rate, the error goes to 1 as the number of uses grows.
+
+**Where 1.44 comes from.** Expanding the logarithm,
+
+$$
+-\log_2(1-\eta) = \frac{\eta + \eta^2/2 + \cdots}{\ln 2}
+$$
+
+so at small η it is about η / ln 2 = 1.4427 η. The exact value is larger by about 5% at η = 0.1 and 0.5% at η = 0.01. An earlier upper bound, by Takeoka, Guha and Wilde, was [log2((1+η)/(1−η))](https://arxiv.org/pdf/1504.06390v1#page=2), about twice as large at high loss.
+
+**Stations.** In a preprint, Pirandola gives the capacity of a chain with N equally spaced, ideal repeater stations, with the same free messages among all: [−log2(1 − η^(1/(N+1)))](https://arxiv.org/pdf/1601.00966v4#page=14). One station gives −log2(1 − √η). It caps any protocol that uses that station.
+
+**Twin-field.** A middle station that nobody has to trust can give a [key rate that falls like √η](https://arxiv.org/pdf/1811.06826v1#page=1), so at long distance it beats the bound for a direct link. Liu and others report [9.53 × 10⁻¹² bits per pulse over 1002 km](https://arxiv.org/pdf/2303.15795v1#page=9), 156.5 dB, in the limit of very long runs. Counting finite run length, their longest distance was [952 km](https://arxiv.org/pdf/2303.15795v1#page=10). The 1002 km rate is about 30,000 times the direct bound at that loss and about 2000 times under the one-station bound.
+
+</Depth>
+
+<Lab title="The ceiling on secret key" intro="Set the length and loss of the fiber. Compare the limit for a bare link with the limit when one station sits in the middle." model="Math calculation" notShown="Any real protocol, noise, detectors, finite run length and the pulse rate. The two limits are cited theorems evaluated as formulas.">
+  <Guess {...guess} />
+  <CalcLab id="repeaterless-bound" lab={mathLab} />
+</Lab>

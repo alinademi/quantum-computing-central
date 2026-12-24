@@ -788,6 +788,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | liu-2018-born | Liu and Wang | 2018 | Differentiable learning of quantum circuit Born machines | Physical Review A | Paper | Research | 10.1103/PhysRevA.98.062324 | arXiv:1804.04168 | https://arxiv.org/abs/1804.04168 | - |
 | liu-2021-nonlinear | Liu et al. | 2021 | Efficient quantum algorithm for dissipative nonlinear differential equations | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.2026805118 | arXiv:2011.03185 | https://arxiv.org/abs/2011.03185 | - |
 | liu-2023-twinfield | Liu et al. | 2023 | Experimental Twin-Field Quantum Key Distribution over 1000 km Fiber Distance | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.210801 | arXiv:2303.15795 | - | - |
+| gottesman-2004-gllp | Gottesman, Lo, Lütkenhaus and Preskill | 2004 | Security of quantum key distribution with imperfect devices | Quantum Information and Computation | Paper | Research | 10.26421/QIC4.5-1 | arXiv:quant-ph/0212066 | - | v3 p. 17 (eq. 50) |
+| tomamichel-2012-finitekey | Tomamichel et al. | 2012 | Tight finite-key analysis for quantum cryptography | Nature Communications | Paper | Research | 10.1038/ncomms1631 | arXiv:1103.4130 | - | v2 pp. 3-7 |
+| devetak-2005-distillation | Devetak and Winter | 2005 | Distillation of secret key and entanglement from quantum states | Proceedings of the Royal Society A | Paper | Research | 10.1098/rspa.2004.1372 | arXiv:quant-ph/0306078 | - | v1 p. 2 |
+| christandl-2009-postselection | Christandl, König and Renner | 2009 | Postselection technique for quantum channels with applications to quantum cryptography | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.102.020504 | arXiv:0809.3019 | - | v1 pp. 1-3 |
 | liu-2025-certified | Liu et al. | 2025 | Certified randomness using a trapped-ion quantum processor | Nature | Paper | Research | 10.1038/s41586-025-08737-1 | arXiv:2503.20498 | - | - |
 | liu-2026-jiuzhang | Liu et al. | 2026 | Gaussian boson sampling with 1,024 squeezed states in 8,176 modes | Nature | Paper | Research | 10.1038/s41586-026-10523-6 | arXiv:2508.09092 | https://arxiv.org/abs/2508.09092 | arXiv title: "Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling" |
 | liu-2026-otoc-classical | Liu et al. | 2026 | An efficient classical algorithm for OTOCs in chaotic quantum dynamics | arXiv | Paper | Research | - | arXiv:2611.12773 | https://arxiv.org/abs/2611.12773 | Preprint, 9 November 2026, not peer-reviewed |
@@ -2418,9 +2422,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cv-qkd | pirandola-2020-advances | Section VII, Continuous-variable QKD | https://arxiv.org/abs/1906.01645v1 |
 | cv-qkd | scarani-2009-qkd | Section V, Continuous-variable protocols | https://arxiv.org/abs/0802.4155v3 |
 | cv-qkd | grosshans-2002-cvqkd | Full paper: CV-QKD with coherent states | https://arxiv.org/abs/quant-ph/0109084v2 |
-| qkd-security-proofs | portmann-2022-security | Section V, Security proofs for QKD | https://arxiv.org/abs/2102.00021v2 |
-| qkd-security-proofs | shor-2000-simple | Full paper: Shor-Preskill simple proof of BB84 | https://arxiv.org/abs/quant-ph/0003004v2 |
-| qkd-security-proofs | xu-2020-realistic | Section II.D.1, GLLP | https://arxiv.org/abs/1903.09051v3 |
+| qkd-security-proofs | portmann-2022-security | How security proofs for key distribution are built | https://arxiv.org/pdf/2102.00021v2#page=23 |
+| qkd-security-proofs | shor-2000-simple | The short proof for BB84, and what it assumes | https://arxiv.org/pdf/quant-ph/0003004v2#page=4 |
+| qkd-security-proofs | tomamichel-2012-finitekey | The key length formula for a block of limited size | https://arxiv.org/pdf/1103.4130v2#page=5 |
 | qkd-standards | etsi-2019-qkd014 | Section 1, Scope (key delivery API) | https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=6 |
 | qkd-standards | etsi-2018-wp27 | Role of ETSI and National Agencies | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=20 |
 | qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/abs/1906.01645v1 |

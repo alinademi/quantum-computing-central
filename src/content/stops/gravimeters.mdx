@@ -1,0 +1,88 @@
+---
+description: "How cold atoms measure gravity, why two clouds read its change with height, and what that can tell about a buried hole."
+answer: "A quantum gravimeter measures how falling atoms accelerate. A gradiometer compares two clouds, one above the other, which cancels shaking they share. A buried hole changes the result very slightly, so such an instrument can find one, but it cannot by itself draw its shape."
+myth:
+  claim: "A gravity sensor takes a picture of what is underground."
+  truth: "It gives one number at each spot it stands on. In a simple model of a long tunnel, twice the empty area in soil of half the density gives exactly the same readings, so something else has to be known or assumed."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/gravimeters.ts';
+
+<Depth level="kid">
+
+Everything is pulled down. The pull is a tiny bit different from place to place, because what lies under your feet is different. A big empty tunnel means a little less stuff below, so a little less pull.
+
+A quantum gravity sensor lets very cold atoms drop and watches how fast their speed grows. Two groups of atoms, one above the other, are better than one: if the box shakes, both feel it, and comparing them removes it.
+
+Where the picture breaks: the change is far too small to feel, and the sensor does not see the tunnel. It gets numbers, and people work out what could cause them.
+
+</Depth>
+
+<Depth level="student">
+
+**Two instruments.** A **gravimeter** measures how strong gravity is at one spot. A **gradiometer** measures how fast it changes from one height to another. [Atom interferometry](/learn/atom-interferometry/) explains how one cloud of falling atoms measures an acceleration.
+
+**Why two clouds.** Shaking of the instrument looks like a change in gravity to one cloud. Two clouds that share the same laser pulses get the same shake, so their difference leaves it out.
+
+**Worked example.** The Earth's pull alone gets weaker as you go up. From g = 9.81 m/s² and the Earth's [mean radius of 6,371 km](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), two clouds 1 m apart differ by about 3.08 × 10⁻⁶ m/s². Gravity gradients are counted in [eötvös, 1 E = 10⁻⁹ s⁻²](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=2), so this is about 3,080 E. An empty tunnel right below takes away something near a hundred: mass is missing there, and the lower cloud loses more pull than the upper one. So the tunnel is a few percent of a much larger, smooth background.
+
+**Three words.** *Sensitivity* says how noisy one second of measuring is. *Stability* says how much averaged readings still scatter after a stated time. *Accuracy* says how far the value may be from the true one. A good figure for one says little about the others.
+
+**Limit.** One number at one spot has many possible causes. A larger hole deeper down can read the same as a small shallow one.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Gradiometer signal.** Two clouds a height d apart are driven by the same pulses, a wait T apart. Each has the phase $k\,g_i\,T^2$, so the difference is
+
+$$\Delta\Phi = k\,T^2\,(g_1-g_2) = k\,T^2\,\Gamma\,d,$$
+
+with g the downward pull, cloud 1 the lower one, $\Gamma=(g_1-g_2)/d$ the mean gradient between the two heights and k the size of the laser kick. It assumes ideal pulses and that both clouds get exactly the same mirror motion.
+
+**The Earth's own gradient.** For a round, still Earth of mass M, [Newton's law gives $g=GM/r^2$](https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface). Its rate of change with r is $-2GM/r^3=-2g/r$, so the Earth's Γ is $+2g/r$. The real Earth is flattened, turns and is uneven.
+
+**A long round tunnel.** Take an infinitely long, straight, empty round tunnel in soil of even density ρ, with nothing else around. Its missing mass per metre is $\lambda=\rho A$, with A the cross-section. By Gauss's law a round filling of soil would pull, outside itself, like a line of that mass: $2G\lambda/s$ at distance s from the axis. The empty tunnel is short of exactly that pull, with [G = 6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻²](https://physics.nist.gov/cuu/pdf/all.pdf#page=1). Directly above, with the clouds at heights $h_1$ and $h_2=h_1+d$ above the axis, the tunnel changes g at cloud i by $\Delta g_i=-2G\lambda/h_i$, so
+
+$$\Delta g_1-\Delta g_2=-\frac{2G\lambda\,d}{h_1h_2},\qquad \Gamma_{\text{tunnel}}=-\frac{2G\lambda}{h_1h_2}.$$
+
+The minus sign says the tunnel takes away from the Earth's gradient. At a distance x to the side,
+
+$$\Gamma_{\text{tunnel}}=-2G\lambda\,\frac{h_1h_2-x^2}{(x^2+h_1^2)(x^2+h_2^2)},$$
+
+so beyond $x=\sqrt{h_1h_2}$ the sign flips and the tunnel adds a little.
+
+Density and area appear only as their product.
+
+**Reported results.** They come from different instruments and conditions, so they are not a ranking. 1 mGal is 10⁻⁵ m/s².
+
+*Vertical gradiometer, outdoors, 1 m between clouds (Stray and others, 2022).*
+
+- Sensitivity: [(466 ± 8) E per √Hz](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=3), from about 8.6 hours of data.
+- Stability: a [statistical uncertainty of 20 E within 10 minutes](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=3).
+- Accuracy check in the laboratory: moving known test masses gave [(205 ± 13.1) E against 202 E modelled](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=3).
+- Survey: it [found a tunnel known from building plans](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=4), 2 m by 2 m inside, along an 8.5 m line with 0.5 m between spots, with a signal-to-noise ratio of 8. Assuming a box-shaped hole and an expected soil density, the depth of its centre came out as 1.89 m, with an uncertainty of +2.3 and −0.59 m.
+
+*Transportable gravimeter at two observatories, 2013 and 2015 ([Freier and others](https://arxiv.org/pdf/1512.05660v1#page=1)).*
+
+- Sensitivity: 96 nm/s² per √Hz.
+- Stability: [0.5 nm/s² after 100,000 s](https://arxiv.org/pdf/1512.05660v1#page=3).
+- Accuracy: 39 nm/s².
+- Compared with superconducting and falling-mirror gravimeters.
+
+*Gravimeter in an aircraft over Iceland, April 2017 ([Bidel and others](https://arxiv.org/pdf/1910.06666v1#page=1)).*
+
+- Repeatability, from a line flown again and from crossing points: estimated errors of 1.7 to 3.9 mGal. This is not an accuracy.
+- Accuracy check against gravity data taken on the ground: the differences spread by 3.3 to 6.2 mGal, with a mean of −0.7 to −1.9 mGal.
+
+</Depth>
+
+<Lab title="How big is a tunnel to a gravity sensor?" intro="A long round tunnel, two clouds 0.5 m and 1.5 m above the ground. Choose its depth, its width and the noise left after averaging. A positive number is what the tunnel takes away from the Earth's gradient; a negative one is what it adds." model="Math calculation" notShown="Walls, buildings, hills, a square cross-section, any other object, tilt and the Earth's rotation. A long round tunnel is a simplification.">
+<Guess {...guess} />
+<CalcLab id="gravimeters" lab={mathLab} />
+
+Compare sizes only. For a 2 m by 2 m tunnel with its centre 1.89 m down, this round-tunnel model takes away about 119 E right above it. The authors' model of the same site has a peak signal of [about 150 E](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/164719780/s41586_021_04315_3.pdf#page=4). Theirs has a square tunnel and includes nearby buildings and terrain; the one here is round, with the same empty area, and nothing else.
+</Lab>

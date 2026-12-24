@@ -1,0 +1,73 @@
+---
+description: "How to move quantum noise out of the quantity you read, for light in an interferometer and for a group of atoms."
+answer: "A squeezed state has less quantum noise than usual in one quantity and more in its partner. If the measurement reads the quiet quantity, its error can fall below the value that independent particles of light or atoms give. The noise is moved, not removed."
+myth:
+  claim: "Squeezing removes noise."
+  truth: "It moves noise. In a perfect (pure) squeezed state of light at 10 decibels, one quantity has 0.1 times the noise variance of empty space and its partner has 10 times. The product stays 1, and the two add up to 10.1, more than the 2 they added up to before."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/squeezing.ts';
+
+<Depth level="kid">
+
+Press a balloon flat between your hands. It gets thin one way and bulges out the other way.
+
+Some measurements with light and atoms have a little jitter, even with perfect tools. Scientists can squeeze that jitter the way you squeeze the balloon: thin in the direction they are looking, fat in a direction they are not looking. Then the thing they look for stands out better.
+
+The picture breaks here. A balloon keeps the same air, but squeezing light makes its total jitter bigger. The fat direction can come back to cause trouble. And squeezed states are easy to spoil: lost light brings ordinary jitter back.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** Some pairs of quantities cannot both be free of noise; see the [uncertainty principle](/learn/uncertainty/). A **squeezed state** makes one of the pair quieter and the other noisier. Read the quiet one.
+
+**Light.** An interferometer compares two paths. Laser light goes in one side and nothing goes in the other. Much of the counting noise comes in through that empty side. Put **squeezed vacuum** there instead with the squeezing turned the right way, and the counts jitter less ([Schnabel, p. 61](https://arxiv.org/pdf/1611.03986v3#page=61), who credits the idea to Caves, 1981).
+
+**A sum.** In a perfect (pure) state with 10 decibels of squeezing, one quantity has a tenth of the noise variance of empty space, and its partner has ten times. 0.1 × 10 = 1, so the product is what it was. But 0.1 + 10 = 10.1, against 1 + 1 = 2 before. The noise went somewhere else, and there is more of it in total.
+
+**Atoms.** N separate atoms measure a small turn with an error of about 1/√N, the [standard quantum limit](/learn/shot-noise-limit/). If the atoms are entangled in the right way, their noise is squeezed and the error gets smaller. This is **spin squeezing**.
+
+**Limit.** Squeezing is fragile. In 2011 the GEO600 gravitational-wave detector in Germany put in light squeezed by 10 decibels and got up to 3.5 decibels less noise above 700 Hz. The overall optical efficiency was only 62% ([LIGO Scientific Collaboration, p. 7](https://arxiv.org/pdf/1109.2295v1#page=7)). The sum is 0.62 × 0.1 + 0.38 = 0.442, which is 3.5 decibels. See [photon hardware](/learn/photon-hardware/) for why loss does this.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Squeezed light in an interferometer.** A coherent state $|\alpha\rangle$ with real $\alpha$ enters one port and squeezed vacuum of strength $r$ the other. Assume two 50:50 beam splitters, no loss, ideal photon counting, the difference of the two counts as the readout, a phase $\theta$ near the middle of a fringe, the squeezing angle set for the best result, and one run. Error propagation gives
+
+$$
+\Delta\theta^2=\frac{\alpha^2e^{-2r}+\sinh^2 r}{(\alpha^2-\sinh^2 r)^2}.
+$$
+
+With $r=0$ this is $1/\alpha^2$, one over the mean photon number: shot noise. When $\alpha^2$ is much larger than $\sinh^2 r$ it becomes about $e^{-2r}/\alpha^2$ ([Schnabel, Eq. 39, p. 61](https://arxiv.org/pdf/1611.03986v3#page=61)). The squeezed vacuum variances $e^{\mp2r}/2$ are in [continuous-variable computing](/learn/cv-model/).
+
+**Spin squeezing.** Treat $N$ two-level atoms as one spin $J=\sum\sigma/2$ with mean along $s$. Let $\perp$ be the direction across it that the measurement reads, to find a small turn $\theta$ of the spin. The Wineland squeezing number is
+
+$$
+\xi^2=\frac{N\,(\Delta J_\perp)^2}{\langle J_s\rangle^2},\qquad \Delta\theta=\frac{\xi}{\sqrt N}\ \text{per run}
+$$
+
+([Pezzè and others, Eq. 36, p. 13](https://arxiv.org/pdf/1609.01609v3#page=13)). Atoms with no entanglement between them never give $\xi^2$ below 1 ([Pezzè and others, p. 14](https://arxiv.org/pdf/1609.01609v3#page=14)). If they are all in the same pure state, pointing the same way, as in the lab with no twist, they give exactly 1. The number compares the noise with the length of the arrow, so a small spread on a short arrow does not count.
+
+**A floor.** The other direction $J_n$ across the arrow obeys $\langle J_s\rangle^2\le4(\Delta J_\perp)^2\langle J_n^2\rangle$ (from $[J_\perp,J_n]=\pm iJ_s$ and the Cauchy-Schwarz inequality), and $\langle J_n^2\rangle\le N^2/4$. So $\xi^2\ge1/N$ and $\Delta\theta\ge1/N$. A review gives a tighter floor, $\xi^2\ge2/(N+2)$, found among the states with the smallest product of the two spreads ([Pezzè and others, Eq. 38, p. 14](https://arxiv.org/pdf/1609.01609v3#page=14)); this page does not prove it.
+
+**One-axis twisting.** Start with all atoms along $x$ and apply $H=\chi J_z^2$ for a time $t$; let $\mu=2\chi t$ ([Kitagawa and Ueda, pp. 5139-5140](https://ir.library.osaka-u.ac.jp/repo/ouka/all/77656/PhysRevA_47_06_005138.pdf#page=3)). The arrow has length $\tfrac N2\cos^{N-1}(\mu/2)$. With $A=1-\cos^{N-2}\mu$ and $B=4\sin\tfrac\mu2\cos^{N-2}\tfrac\mu2$, the smallest variance across it is
+
+$$
+V_-=\frac N4\Big[1+\frac{N-1}{4}\big(A-\sqrt{A^2+B^2}\big)\Big].
+$$
+
+A little twist helps. Too much curls the spread round the sphere and shortens the arrow. The lab evolves the state and finds these numbers for itself.
+
+**In the field.** In a 2023 paper, squeezed light in the two LIGO gravitational-wave detectors in the United States cut the noise amplitude near 1 kHz by 4.0 decibels at Hanford and 5.8 decibels at Livingston ([Ganapathy and others, p. 2](https://par.nsf.gov/servlets/purl/10557007#page=2)). With the same squeezing at all frequencies, the noise from light pushing on the mirrors grew below a few hundred hertz. That push comes from the noisy partner quantity. So they turn the squeezing angle with frequency ([p. 6](https://par.nsf.gov/servlets/purl/10557007#page=6)). For atoms, a 2020 preprint reports an optical clock with a few hundred ytterbium-171 atoms that gained 4.4 decibels over the standard quantum limit ([Pedrozo-Peñafiel and others, p. 1](https://arxiv.org/pdf/2006.07501v2#page=1)).
+
+</Depth>
+
+<Lab title="Twist the atoms" intro="Choose how many atoms and how strong a twist. See the two spreads across the arrow, its length and the squeezing number." model="Exact simulation" notShown="Light, loss, noise of the detector, turning the quiet direction onto the readout, and other ways to squeeze. The atoms are treated as one symmetric spin, computed to ordinary computer precision.">
+  <Guess {...guess} />
+  <CalcLab id="squeezing" lab={mathLab} />
+</Lab>

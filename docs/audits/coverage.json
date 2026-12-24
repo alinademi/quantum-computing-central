@@ -1391,6 +1391,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "gravimeters",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/gravimeters.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "19084b55a9afd63c21d86e58f991f2c3688a2fcfc9d9a158b7cf21fc5675dc76",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ground-state-prep",
       "kind": "historical",
       "report": "docs/audits/batch-10.md",
@@ -1446,6 +1454,14 @@
       "report": "docs/audits/stops/hash-signatures.md",
       "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
       "fingerprint": "04b58f550064ba6d4198eec52828748f77fc69e554b099a8f25299e9beb8a473",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "heisenberg-limit",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/heisenberg-limit.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "6851e7d3d8516559f89acb72f879ed76854a0e5f4b18e52215df21a0b6305227",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1523,6 +1539,14 @@
       "report": "docs/audits/batch-11.md",
       "fingerprint": "a6a195e01af1cb98902dddd05a1cd150e516b19dccbce1ffc7240e3b809c0072",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "inertial-navigation",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/inertial-navigation.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "1e42eddb811ac6222ae190c7986082a63d322115cf2b4596049cf4735c7f235d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "info-reconciliation",
@@ -1700,6 +1724,14 @@
       "report": "docs/audits/stops/magic-states.md",
       "revision": "9c540cc6b63d38e152c7361d39e58190f5e5ea63",
       "fingerprint": "dfda63f6edd23e3e81529f1c25846de3d140d32a5b7a6cf20388eb513bc64a11",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "magnetometers",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/magnetometers.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "36296c59c987708fabc333e322d9e91d8062c79179fee7d3d3b76de0b82f8bc0",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2977,6 +3009,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "squeezing",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/squeezing.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "04a3909f7e490cfd7d2ea4ef077bce46fb2ea2fa9bad30cf4fbed12accb677bf",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "stabilizer-states",
       "kind": "historical",
       "report": "docs/audits/batch-07.md",
@@ -3260,6 +3300,14 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "4dc9c6451a87c93f17b9a19a56351c682702d3fe6c1898a2ec4df210998c5a07",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "transmon",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/transmon.md",
+      "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
+      "fingerprint": "4b1571513f08f7876727c1918e1a5288ed62890a9020a05bfa626489a83f7b01",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "transpilation",

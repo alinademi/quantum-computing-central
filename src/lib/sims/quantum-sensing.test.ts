@@ -62,16 +62,32 @@ test('the lab: every setting runs and shows finite numbers', () => {
   assert.equal(row({ wait: '100', noise: 'none' }, 'Chance'), '53.1%');
   assert.equal(row({ wait: '1000', noise: 'none' }, 'Chance'), '79.4%');
   assert.equal(row({ wait: '50', noise: '100' }, 'Typical error'), '371 Hz');
-  assert.equal(row({ wait: '500', noise: '100' }, 'Typical error'), '10,600 Hz');
+  assert.equal(row({ wait: '200', noise: '100' }, 'Typical error'), '831 Hz');
   assert.equal(row({ noise: '100' }, 'Best wait'), '50 µs');
   assert.equal(row({ noise: 'none', total: '10000' }, 'Best wait'), 'the whole total time, 10 ms: one single try, so the error formula is only a rough guide there');
   assert.equal(row({ wait: '1000' }, 'You must already know'), '±250 Hz');
 });
 
+test('Given an error larger than the range you must already know, then the lab says the result adds nothing', () => {
+  const [wait, noise, total] = mathLab.controls, washed: string[] = [];
+  for (const n of noise.options!) for (const s of total.options!) for (const w of wait.options!) {
+    const t = Number(w.value), T2 = n.value === 'none' ? Infinity : Number(n.value), range = 1 / (4 * t * US);
+    const text = row({ wait: w.value, noise: n.value, total: s.value }, 'Typical error');
+    const beyond = fromCircuit(t, T2, Number(s.value)) > range * (1 + 1e-6);
+    if (beyond) { washed.push(`T2 ${n.value}, wait ${w.value}, total ${s.value}`); assert.equal(text, 'none: noise has washed the swing out, so the result adds nothing to what you had to know already'); }
+    else assert.match(text, /^[\d,.]+ Hz$/);
+  }
+  assert.deepEqual(washed, ['T2 100, wait 500, total 10000', 'T2 100, wait 1000, total 10000', 'T2 100, wait 500, total 1000000', 'T2 100, wait 1000, total 1000000',
+    'T2 20, wait 100, total 10000', 'T2 20, wait 200, total 10000', 'T2 20, wait 500, total 10000', 'T2 20, wait 1000, total 10000',
+    'T2 20, wait 200, total 1000000', 'T2 20, wait 500, total 1000000', 'T2 20, wait 1000, total 1000000']);
+  assert.equal(row({ wait: '1000', noise: '20' }, 'Swing left'), 'under 0.1%');
+});
+
 test('Guess and input errors', () => {
   assert.equal(guess.answer, 2);
-  assert.equal(guess.choices[guess.answer], 'No: about 28 times worse');
-  near(fromCircuit(500, 100, 1e4) / fromCircuit(50, 100, 1e4), Math.exp(4.5) / Math.sqrt(10), 1e-5);
+  assert.equal(guess.choices[guess.answer], 'No: about 2 times worse');
+  near(fromCircuit(200, 100, 1e4) / fromCircuit(50, 100, 1e4), Math.exp(1.5) / 2, 1e-5);
+  for (const t of [50, 200]) assert.ok(fromCircuit(t, 100, 1e4) < 1 / (4 * t * US));
   const wrong: Record<string, string>[] = [{ wait: '3' }, { noise: '7' }, { total: '1' }];
   for (const bad of wrong) assert.throws(() => row(bad, 'Tries'), InputError);
 });

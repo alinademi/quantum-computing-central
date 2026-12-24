@@ -41,8 +41,9 @@ export const mathLab: MathLab = {
     return [
       { label: 'Tries that fit in the total time', value: (all / t).toLocaleString('en-US') },
       { label: 'Chance of reading 1 if the frequency is ' + SIGNAL + ' Hz above your guess (50% if your guess is right)', value: Number((100 * chance(t, T2, SIGNAL)).toFixed(1)) + '%' },
-      { label: 'Swing left after noise', value: Number((100 * keep(t, T2)).toPrecision(3)) + '%' },
-      { label: 'Typical error of the frequency, at the steepest point', value: three(error(t, T2, all)) + ' Hz' },
+      { label: 'Swing left after noise', value: keep(t, T2) < 0.001 ? 'under 0.1%' : Number((100 * keep(t, T2)).toPrecision(3)) + '%' },
+      // Past ±1/(4t) the straight-line error rule no longer holds, so no number is shown.
+      { label: 'Typical error of the frequency, at the steepest point', value: error(t, T2, all) > 1 / (4 * t * US) ? 'none: noise has washed the swing out, so the result adds nothing to what you had to know already' : three(error(t, T2, all)) + ' Hz' },
       { label: 'You must already know the frequency to within', value: '±' + three(1 / (4 * t * US)) + ' Hz' },
       { label: 'Best wait for this noise and total time', value: T2 === Infinity ? 'the whole total time, ' + TOTALS[total] + ': one single try, so the error formula is only a rough guide there' : best.toLocaleString('en-US') + ' µs' },
       { label: 'Error at the best wait', value: three(error(best, T2, all)) + ' Hz' },
@@ -51,11 +52,11 @@ export const mathLab: MathLab = {
   },
 };
 
-const choices = ['Yes: about 3 times better', 'It makes no difference', 'No: about 28 times worse'] as const;
-const ratio = error(500, 100, 10000) / error(50, 100, 10000);
+const choices = ['Yes: about 2 times better', 'It makes no difference', 'No: about 2 times worse'] as const;
+const ratio = error(200, 100, 10000) / error(50, 100, 10000);
 export const guess = makeGuess({
-  question: 'Your probe keeps its phase for about 100 µs (T2). You have 10 ms in total. You wait 500 µs in each try instead of 50 µs. Do you get a better measurement?',
+  question: 'Your probe keeps its phase for about 100 µs (T2). You have 10 ms in total. You wait 200 µs in each try instead of 50 µs. Do you get a better measurement?',
   choices,
   answer: ratio < 0.95 ? 0 : ratio > 1.05 ? 2 : 1,
-  why: 'Set noise to 100 µs and compare the waits: the error goes from 371 Hz to 10,600 Hz. Without noise the long wait would be about 3 times better, but noise has washed the swing out.',
+  why: 'Set noise to 100 µs and compare the waits: the error goes from 371 Hz to 831 Hz. Without noise the long wait would be 2 times better, but noise has washed much of the swing out.',
 });

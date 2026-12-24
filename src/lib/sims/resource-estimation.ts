@@ -79,7 +79,8 @@ export const mathLab: MathLab = {
       { label: 'Logical time steps', value: task.steps.toLocaleString('en-US') },
       { label: 'T states, one for each T gate', value: task.tStates.toLocaleString('en-US') },
       ...(name === 'spin' || name === 'fewer' ? [{ label: 'About this T count', value: 'Copied from the paper. Its own formula gives '
-        + SPIN_T.toLocaleString('en-US') + ' from the counts it prints. Which is right is not known.' }] : []),
+        + SPIN_T.toLocaleString('en-US') + ' from the counts it prints. The published totals below fit the printed count. '
+        + 'Which is right is not known.' }] : []),
       { label: 'Failure chance allowed for the whole run', value: task.budgetText },
       { label: 'Code distance d', value: String(b.d) },
       { label: 'Physical qubits for each logical qubit (2d²)', value: b.patch.toLocaleString('en-US') },

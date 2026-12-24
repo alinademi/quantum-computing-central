@@ -90,7 +90,7 @@ test('Given either spin setting, then the lab says where its T count comes from 
     const rows = runMathLab(mathLab, { task, error: '0.001', clock: 'fast' });
     assert.equal(rows.find((r) => r.label.startsWith('T states'))!.value, '2,400,000');
     assert.equal(rows.find((r) => r.label === 'About this T count')?.value,
-      'Copied from the paper. Its own formula gives 602,000 from the counts it prints. Which is right is not known.');
+      'Copied from the paper. Its own formula gives 602,000 from the counts it prints. The published totals below fit the printed count. Which is right is not known.');
   }
   for (const task of ['factoring', 'chemistry']) {
     assert.ok(!runMathLab(mathLab, { task, error: '0.001', clock: 'fast' }).some((r) => r.label === 'About this T count'));

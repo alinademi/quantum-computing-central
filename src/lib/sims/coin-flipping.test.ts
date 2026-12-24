@@ -9,14 +9,14 @@ const dot = (a: number[], b: number[]) => a.reduce((s, v, i) => s + v * b[i], 0)
 const BITS = [0, 1];
 const GRID = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1];
 
-/** A random unit vector, built without the sim. */
+/** A random unit list, built without the sim. */
 function unit(rand: () => number, n: number): number[] {
   for (;;) {
     const v = Array.from({ length: n }, () => 2 * rand() - 1), norm = Math.sqrt(dot(v, v));
     if (norm > 0.1) return v.map((x) => x / norm);
   }
 }
-/** A random orthonormal basis (Gram and Schmidt). */
+/** A random orthonormal basis (one direction at a time, the earlier ones removed). */
 function basis(rand: () => number, n: number): number[][] {
   const out: number[][] = [];
   while (out.length < n) {
@@ -28,7 +28,7 @@ function basis(rand: () => number, n: number): number[][] {
   return out;
 }
 
-test('Given the protocol states, then they are unit vectors and an honest opening always passes', () => {
+test('Given the protocol states, then they are of length 1 and an honest opening always passes', () => {
   for (const t of GRID) for (const a of BITS) for (const x of BITS) {
     const phi = state(a, x, t);
     assert.equal(phi.length, 3);
@@ -37,7 +37,7 @@ test('Given the protocol states, then they are unit vectors and an honest openin
   }
 });
 
-test('Given a cheating Bob, then reading the three levels guesses a with chance 1 − t/2 and no random measurement beats it', () => {
+test('Given a cheating Bob, then reading the three levels guesses a with chance 1 − t/2 and no random reading beats it', () => {
   const rand = rng(179);
   for (const t of GRID) {
     // Level 1 means a = 0, level 2 means a = 1, level 0 is a coin flip.
@@ -76,7 +76,7 @@ test('Given a cheating Alice, then the fixed state passes with chance (1 + t)/2 
       let win = 0;
       for (const b of BITS) {
         const a = b; // she wants coin 0, so she must name a = b
-        // Her measurement of E after hearing b: each result picks the x she names.
+        // Her reading of E after hearing b: each result picks the x she names.
         for (const e of basis(rand, 3)) {
           const left = joint.map((row) => dot(row, e));
           win += Math.max(...BITS.map((x) => dot(state(a, x, t), left) ** 2)) / 2;

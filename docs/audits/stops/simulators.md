@@ -1,6 +1,6 @@
 # simulators: lesson build (#155)
 
-[Issue #155](https://github.com/alinademi/quantum-algos/issues/155). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2b9d85e2c6f71c0b481c0b3f55919afa94f6c36d. Line numbers refer to `src/content/stops/simulators.mdx` at that commit. Sim `src/lib/sims/simulators.ts`, tests `simulators.test.ts`.
+[Issue #155](https://github.com/alinademi/quantum-algos/issues/155). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit fd6c408f9f6f681bed6c5c1109aa9f2fb098751d. Line numbers refer to `src/content/stops/simulators.mdx` at that commit. Sim `src/lib/sims/simulators.ts`, tests `simulators.test.ts`.
 
 **Scope:** why memory doubles with each qubit, so storing every amplitude stops near 30 qubits on a laptop and near 50 on the largest supercomputers. The curriculum row said "normal computers stop near 50 qubits", which was wrong for a normal computer, and is changed here. **Needs:** multi-qubit (built). The memory lab and the structured descriptions stay in classical-simulation.
 

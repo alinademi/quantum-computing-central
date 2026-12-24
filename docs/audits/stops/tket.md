@@ -1,6 +1,6 @@
 # tket: lesson build (#154)
 
-[Issue #154](https://github.com/alinademi/quantum-algos/issues/154). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2843178d5c6a0f3e98527a7ede763e60263bfcb8. Line numbers refer to `src/content/stops/tket.mdx` at that commit. Sim `src/lib/sims/tket.ts`, tests `tket.test.ts`.
+[Issue #154](https://github.com/alinademi/quantum-algos/issues/154). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit fd6c408f9f6f681bed6c5c1109aa9f2fb098751d. Line numbers refer to `src/content/stops/tket.mdx` at that commit. Sim `src/lib/sims/tket.ts`, tests `tket.test.ts`.
 
 **Scope:** Quantinuum's platform-neutral compiler and SDK (pytket). **Needs:** transpilation (built).
 
@@ -19,7 +19,7 @@
 | tk-07 | 4 qubits: 6 CNOTs both ways, 6 layers against 4; the Rz adds one (32) | Exact numbers | PROVEN | P2; tests | none |
 | tk-08 | Fewer layers is not fewer gates; the tree needs other pairs (34) | Limit | PROVEN | P2 | none |
 | tk-09 | The identity and its proof (40-46) | Theorem | PROVEN | P1; tests build the whole matrix for 2 to 8 qubits | none |
-| tk-10 | 2(n-1) CNOTs; depth 2(n-1) or 2⌈log₂ n⌉, CNOT layers only (48) | Theorem | PROVEN | P2; tests for every n from 2 to 8; Cowtan et al. p. 4 | Not claimed to be the best of all circuits |
+| tk-10 | 2(n-1) CNOTs; depth 2(n-1) or 2⌈log₂ n⌉, CNOT layers only (48) | Theorem | PROVEN | P2; tests for every n from 2 to 8; Cowtan et al. p. 4 | The two tie at 2 and 3 qubits, said on the page. Not claimed to be the best of all circuits |
 | tk-11 | The chain form is easier to route on a line (48) | Documentation | SOURCE-VERIFIED | User guide, Optimisations | none |
 | tk-12 | PauliExpBox defaults to the tree, OptimisePhaseGadgets to the chain; angles in half-turns (50) | Documentation | SOURCE-VERIFIED | API reference, circuit and passes pages | Dated 2026-12-24 |
 | tk-13 | Other passes remove cancelling gates, merge rotations, drop diagonal rotations before measurement (52) | Source statement | SOURCE-VERIFIED | Sivarajah et al. p. 20 | none |

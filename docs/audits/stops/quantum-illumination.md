@@ -25,7 +25,7 @@
 | qil-13 | Sunlit sky at 1.55 micrometres: about 10^-6 photons per mode; microwaves are bright (55) | Figure | SOURCE-VERIFIED | Shapiro p. 7, equation 19 | none |
 | qil-14 | Range would grow about 1.41 times if every condition held (57) | Arithmetic | PROVEN, conditional | P3; Karsa et al. p. 4 equation 7; Shapiro p. 7 | Labeled as arithmetic, not a paper result |
 | qil-15 | Lloyd's large gain was over unentangled single photons; a coherent signal does at least as well (59) | Theorem | SOURCE-VERIFIED | Lloyd abstract; Shapiro and Lloyd p. 1 | none |
-| qil-16 | 2013: photon pairs beat correlated thermal light, not compared with a coherent signal (63) | Experiment | SOURCE-VERIFIED | Lopaeva et al. pp. 1-4 | none |
+| qil-16 | 2013: photon pairs beat correlated thermal light, not compared with a coherent signal (63) | Experiment | SOURCE-VERIFIED | Lopaeva et al. pp. 1-4; Karsa et al. p. 11 | none |
 | qil-17 | 2015: 20% better signal-to-noise ratio than the best classical scheme, optical fiber, noise added; 0.8 dB (64) | Experiment | SOURCE-VERIFIED | Zhang et al. pp. 1-4 | 10 log10 1.2 = 0.79 |
 | qil-18 | 2019 and 2020 prototypes beat a classical noise source or noise radar (65) | Experiment | SOURCE-VERIFIED | Chang et al. p. 1; Luong et al. p. 1; Karsa et al. p. 11 | none |
 | qil-19 | 2020: object 1 m away; beat a classical noise radar; raw data lost to a coherent signal; about 1 dB ahead only when adjusted to a perfect idler detector (66) | Experiment | SOURCE-VERIFIED | Barzanjeh et al. pp. 1, 4-5 | none |

@@ -97,7 +97,7 @@ function apply(state: Float64Array, letter: number, sites: number[]): Float64Arr
   return out;
 }
 function simulate(qubit: number, error: number, when: number): number[][] {
-  let state = new Float64Array(SIZE);
+  let state: Float64Array = new Float64Array(SIZE);
   state[0] = 1;
   let seed = 7;
   const outcomes: number[][] = [];

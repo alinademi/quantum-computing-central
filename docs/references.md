@@ -737,6 +737,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | lydersen-2010-blinding | Lydersen et al. | 2010 | Hacking commercial quantum cryptography systems by tailored bright illumination | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.214 | arXiv:1008.4593 | https://arxiv.org/abs/1008.4593v2 | - |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
 | sivarajah-2020-tket | Sivarajah et al. | 2020 | t\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
+| ding-2025-source | Ding et al. | 2025 | High-efficiency single-photon source above the loss-tolerant threshold for efficient linear optical quantum computing | Nature Photonics | Paper | Research | 10.1038/s41566-025-01639-8 | arXiv:2311.08347 | https://arxiv.org/abs/2311.08347v2 | arXiv v2 read 2026-12-24 |
+| psiquantum-2025-platform | PsiQuantum team | 2025 | A manufacturable platform for photonic quantum computing | Nature | Paper | Research | 10.1038/s41586-025-08820-7 | arXiv:2404.17570 | https://arxiv.org/abs/2404.17570v1 | arXiv v1 read, not the journal version |
+| shen-2025-squeezing | Shen et al. | 2025 | Strong nanophotonic quantum squeezing exceeding 3.5 dB in a foundry-compatible Kerr microresonator | Optica | Paper | Research | 10.1364/optica.542968 | arXiv:2411.11679 | https://arxiv.org/abs/2411.11679v1 | arXiv v1 read |
+| chang-2021-detectors | Chang et al. | 2021 | Detecting telecom single photons with 99.5−2.07+0.5% system detection efficiency and high time resolution | APL Photonics | Paper | Research | 10.1063/5.0039772 | arXiv:2011.08941 | https://arxiv.org/abs/2011.08941v1 | arXiv title: "Detecting Infrared Single Photons with Near-Unity System Detection Efficiency"; v1 read |
+| marsili-2013-detectors | Marsili et al. | 2013 | Detecting single infrared photons with 93% system efficiency | Nature Photonics | Paper | Research | 10.1038/nphoton.2013.13 | arXiv:1209.5774 | https://arxiv.org/abs/1209.5774v1 | arXiv v1 read 2026-12-24 |
+| rini-2016-squeezing | Rini | 2016 | A Tight Squeeze | Physics (American Physical Society) | Web page | University | 10.1103/Physics.9.s96 | - | https://physics.aps.org/articles/v9/s96 | Synopsis read 2026-12-24 |
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
 | smith-2008-superactivation | Smith and Yard | 2008 | Quantum Communication with Zero-Capacity Channels | Science | Paper | Research | 10.1126/science.1162242 | arXiv:0807.4935 | - | - |
 | smith-2016-quil | Smith, Curtis and Zeng | 2016 | A Practical Quantum Instruction Set Architecture | arXiv | Paper | University | - | arXiv:1608.03355 | - | - |
@@ -2328,7 +2334,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | photonic | slussarenko-2019-photonic | Section I.A, Optical quantum computing | https://arxiv.org/abs/1907.06331 |
 | photonic | knill-2001-linear | Full paper: optical computing with auxiliary photons, measurement and feedback | https://arxiv.org/abs/quant-ph/0006088 |
 | photon-hardware | slussarenko-2019-photonic | Section II, Photon technology | https://arxiv.org/abs/1907.06331 |
-| photon-hardware | kok-2007-loqc | Section IV, Realistic optical components | https://arxiv.org/abs/quant-ph/0512071 |
+| photon-hardware | ding-2025-source | Full paper: a single-photon source and how its efficiency is counted | https://arxiv.org/abs/2311.08347v2 |
+| photon-hardware | psiquantum-2025-platform | Full paper: sources, detectors and loss measured on chips | https://arxiv.org/abs/2404.17570v1 |
 | linear-optics | kok-2007-loqc | Section II, A new paradigm for optical quantum computing (KLM) | https://arxiv.org/abs/quant-ph/0512071 |
 | linear-optics | knill-2001-linear | Full paper: KLM scheme | https://arxiv.org/abs/quant-ph/0006088 |
 | linear-optics | obrien-2007-optical | Full paper: optical quantum computing | https://arxiv.org/abs/0803.1554 |

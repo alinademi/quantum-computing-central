@@ -1,6 +1,6 @@
 # history: lesson build (#165)
 
-[Issue #165](https://github.com/alinademi/quantum-algos/issues/165). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit aa4c0cb9d9132ee2e15c82ef589d63f09306fd34. Line numbers refer to `src/content/stops/history.mdx` at that commit. Sim `src/lib/sims/history.ts`, tests `history.test.ts`.
+[Issue #165](https://github.com/alinademi/quantum-algos/issues/165). Writer evidence for a new lesson. Audited 2026-12-24 at commit aa4c0cb9d9132ee2e15c82ef589d63f09306fd34. Line numbers refer to `src/content/stops/history.mdx` at that commit. Sim `src/lib/sims/history.ts`, tests `history.test.ts`.
 
 **Scope:** from Feynman's 1981 idea and Shor's 1994 algorithm to first chips, cloud access and error correction. **Needs:** qubit (built).
 
@@ -71,3 +71,7 @@ Fetched on 2026-12-24 with `curl -sL`, default client, no cookies, logged out. A
 | pednault-2019-sycamore | https://arxiv.org/pdf/1910.09534v2 | arXiv v2 | 872025 | `1e173f6301fab652424a5b10c733aa336e0fbe41b91ef99a26dd35a86e2de1dc` | Title, authors and affiliation in the body | Abstract, PDF p. 1 |
 | bristol-2013-qcloud | https://www.bristol.ac.uk/news/2013/9720.html | release of 6 September 2013 | 77535 | `8fbf233dd6a28c89e7239a51c12019011258c906e15314a4cfdbb6404d5d4bc5` | University news page | Whole release |
 | ibm-2016-cloud | https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation | release of 4 May 2016 | 52439 | `d389f70075c6d41758057fafaa37a477ac747631cea6430f1688d6cfa08d0ecb` | IBM's newsroom | Opening; five-qubit paragraph |
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#165](https://github.com/alinademi/quantum-algos/issues/165).

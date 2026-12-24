@@ -1,6 +1,6 @@
 # q-day: lesson build (#181)
 
-[Issue #181](https://github.com/alinademi/quantum-algos/issues/181). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2c482b1dcc10871193938a60188fdfdd7ae8ba5c. Line numbers refer to `src/content/stops/q-day.mdx` at that commit. Sim `src/lib/sims/q-day.ts`, tests `q-day.test.ts`.
+[Issue #181](https://github.com/alinademi/quantum-algos/issues/181). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2c482b1dcc10871193938a60188fdfdd7ae8ba5c. Line numbers refer to `src/content/stops/q-day.mdx` at that commit. Sim `src/lib/sims/q-day.ts`, tests `q-day.test.ts`.
 
 **Scope:** resource estimates for factoring RSA-2048 over time (20 million qubits in 2019, under 1 million in 2025, a 2026 preprint under 100,000), elliptic curves kept apart, and what follows for a reader. **Needs:** rsa, logical-qubits, shor (built).
 
@@ -60,3 +60,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | mosca-2026-timeline | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | March 2026 | 9075183 | `b4df230e5a0049ed916a895f2c4553bf3d125f4122588e421fb585c40994915e` | PDF pp. 1-6, 17-19, 24, 32, 36 |
 | moody-2026-ir8547 | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | final, October 2026 | 739649 | `3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280` | PDF pp. 2, 8, 15, 22-24 |
 | ncsc-2025-pqc | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | page dated 20 March 2025 | 264421 | `fd7f17ab714297cd4df0190768300b58a287f4d253dfbd76d1af03c8bb928157` | milestones |
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#181](https://github.com/alinademi/quantum-algos/issues/181).

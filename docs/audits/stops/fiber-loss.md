@@ -1,6 +1,6 @@
 # fiber-loss: lesson build (#182)
 
-[Issue #182](https://github.com/alinademi/quantum-algos/issues/182). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 59e99b354472b90a855e464aaf8a6dc9ead71eb3. Line numbers refer to `src/content/stops/fiber-loss.mdx` at that commit. Sim `src/lib/sims/fiber-loss.ts`, tests `fiber-loss.test.ts`.
+[Issue #182](https://github.com/alinademi/quantum-algos/issues/182). Writer evidence for a new lesson. Audited 2026-12-24 at commit 59e99b354472b90a855e464aaf8a6dc9ead71eb3. Line numbers refer to `src/content/stops/fiber-loss.mdx` at that commit. Sim `src/lib/sims/fiber-loss.ts`, tests `fiber-loss.test.ts`.
 
 **Scope:** fiber loses photons with every kilometer, and an unknown quantum signal cannot be amplified without adding noise or sometimes failing. **Needs:** flying-qubits, no-cloning (built).
 
@@ -57,3 +57,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | liu-2023-twinfield | https://arxiv.org/pdf/2303.15795v1 | arXiv v1 | 3168952 | `6399945e5132982925d18e5f604dc764e04ccdd0f3cbb6147a2b066e33e710f7` | PDF pp. 2, 5, 9, 10, 45 |
 | ralph-2008-noiseless | https://arxiv.org/pdf/0809.0326 | arXiv | 187932 | `e78622d4a98f78148a879d461735ae977c0084568ba9a319778cdb9bfb84ca33` | PDF p. 1 |
 | xiang-2010-noiseless | https://arxiv.org/pdf/0907.3638 | arXiv v1 | 808527 | `2fc5edf5b82a8b7e8c59d00b4110ecd7cc082ae5b9c45c8d0a30755e0d7a6842` | PDF pp. 1-2 |
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#182](https://github.com/alinademi/quantum-algos/issues/182).

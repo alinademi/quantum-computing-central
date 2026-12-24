@@ -1,6 +1,6 @@
 # oblivious-transfer: lesson build (#180)
 
-[Issue #180](https://github.com/alinademi/quantum-algos/issues/180). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1742ea535b1a73de4c0c673f1024dbe23ed282f9. Line numbers refer to `src/content/stops/oblivious-transfer.mdx` at that commit. Sim `src/lib/sims/oblivious-transfer.ts`, tests `oblivious-transfer.test.ts`.
+[Issue #180](https://github.com/alinademi/quantum-algos/issues/180). Writer evidence for a new lesson. Audited 2026-12-24 at commit 1742ea535b1a73de4c0c673f1024dbe23ed282f9. Line numbers refer to `src/content/stops/oblivious-transfer.mdx` at that commit. Sim `src/lib/sims/oblivious-transfer.ts`, tests `oblivious-transfer.test.ts`.
 
 **Scope:** two-party secure computation fails in general, but works if the cheater's quantum memory is small or noisy. **Needs:** bit-commitment (built).
 
@@ -78,3 +78,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | wehner-2008-noisy | https://arxiv.org/pdf/0711.2895 | arXiv v3 | 470747 | `a34ef6f96dcc16819d7adb9ca88418232d6d13019771c3a592eb66f739319987` | Title and journal reference, arXiv API | Protocol 1 and Theorem 2, PDF pp. 3-4; Lemma 4, p. 9 |
 | konig-2012-noisy | https://arxiv.org/pdf/0906.1030 | arXiv v4 | 526735 | `5755782cfd9daab6344e0341ed181fafc0a260bd850b552947d93077d7c16a22` | Title and journal reference, arXiv API | Theorem I.1, PDF p. 3 |
 | broadbent-2015-beyond | https://arxiv.org/pdf/1510.06120v2 | arXiv v2 | 525495 | `b1f38c435e3414eb0dfef963fea7adbd0d614b400af0d9ec77448d942ea1a1f8` | Title, arXiv | Section 3.4, PDF p. 14 (heading) |
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#180](https://github.com/alinademi/quantum-algos/issues/180).

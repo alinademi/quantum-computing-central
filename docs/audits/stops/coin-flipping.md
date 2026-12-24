@@ -1,6 +1,6 @@
 # coin-flipping: lesson build (#179)
 
-[Issue #179](https://github.com/alinademi/quantum-algos/issues/179). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 2c482b1dcc10871193938a60188fdfdd7ae8ba5c. Line numbers refer to `src/content/stops/coin-flipping.mdx` at that commit. Sim `src/lib/sims/coin-flipping.ts`, tests `coin-flipping.test.ts`.
+[Issue #179](https://github.com/alinademi/quantum-algos/issues/179). Writer evidence for a new lesson. Audited 2026-12-24 at commit 2c482b1dcc10871193938a60188fdfdd7ae8ba5c. Line numbers refer to `src/content/stops/coin-flipping.mdx` at that commit. Sim `src/lib/sims/coin-flipping.ts`, tests `coin-flipping.test.ts`.
 
 **Scope:** weak coin flipping can have bias as small as you like; strong coin flipping has Kitaev's 1/sqrt(2) cheating limit. **Needs:** bit-commitment (built). The limit 1/sqrt(2) is a cheating chance; as a bias it is 1/sqrt(2) - 1/2.
 
@@ -81,3 +81,7 @@ Fetched on 2026-12-24 (the Watrous copy earlier) with `curl -sSL`, default clien
 | hanggi-2011-coin | https://arxiv.org/pdf/1009.4741 | arXiv v2 | 219232 | `f709ee59f7f51ec0e88f76d540c6b291e436e74b289844a9c1e2eabc4320d949` | Title, arXiv API; DOI record, Crossref | Theorem 1, PDF p. 3 |
 | broadbent-2015-beyond | https://arxiv.org/pdf/1510.06120v2 | arXiv v2 | 525495 | `b1f38c435e3414eb0dfef963fea7adbd0d614b400af0d9ec77448d942ea1a1f8` | Title, arXiv | Section 3.6, PDF p. 17 (heading) |
 | watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | as served | 2459123 | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | Author's own site | Theorem 1.18, PDF p. 63 |
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#179](https://github.com/alinademi/quantum-algos/issues/179).

@@ -67,3 +67,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 ## Not checked
 
 The Rainbow attack paper (the eprint site refused the request) and the Castryck and Decru paper; Bernstein and Lange (Nature, paywalled); the proof of the search lower bound; the standards beyond the pages listed; native screen-reader checks (#587).
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#183](https://github.com/alinademi/quantum-computing-central/issues/183).

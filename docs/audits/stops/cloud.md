@@ -1,6 +1,6 @@
 # cloud: lesson build (#164)
 
-[Issue #164](https://github.com/alinademi/quantum-algos/issues/164). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 84985436f4e76f1c53039e54264bc89b07e18d62. Line numbers refer to `src/content/stops/cloud.mdx` at that commit. Sim `src/lib/sims/cloud.ts`, tests `cloud.test.ts`.
+[Issue #164](https://github.com/alinademi/quantum-algos/issues/164). Writer evidence for a new lesson. Audited 2026-12-24 at commit 84985436f4e76f1c53039e54264bc89b07e18d62. Line numbers refer to `src/content/stops/cloud.mdx` at that commit. Sim `src/lib/sims/cloud.ts`, tests `cloud.test.ts`.
 
 **Scope** (curriculum line changed on this branch, coordinator-approved): Bristol 2013 and IBM 4 May 2016; AWS and Microsoft offer several makers' machines; what you get back and what you cannot see. **Needs:** circuits (built).
 
@@ -66,3 +66,7 @@ Fetched on 2026-12-24 with `curl -sL`, default client, no cookies, logged out. A
 | ibm-fair-share | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler | as served | 312367 | `644725dc8ee7fdcefba57776633ef23431039bda348c3aaac7efeb006e978dcd` | IBM Quantum documentation | Opening paragraphs |
 | ibm-qpu-information | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | as served | 733274 | `193f7af952b1ccdd10f091356ab13f575aa2be658b626da7457c8956f084a3cc` | IBM Quantum documentation | Dynamic backend information |
 | transpiler stages page (already registered) | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages | as served | 520975 | `aac97001bf106baf8a6dde82b4dbe643f1058ce165321e7967914bafb999cf94` | IBM Quantum documentation | Layout and routing stages |
+
+## Independent review, 2026-12-24, revision 15f673f6e864ad74a498df4f5ad09ea82e8c9ec7
+
+PASS. The review is the `Review:` line for this revision on [#164](https://github.com/alinademi/quantum-algos/issues/164).

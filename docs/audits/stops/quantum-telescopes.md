@@ -22,6 +22,7 @@
 | qt-12 | 2023 tabletop, simulated thermal source, no memory (56) | Experiment, reported | SOURCE-VERIFIED | Brown and others pp. 1, 2 | journal text not read |
 | qt-13 | 2026: stations about 6 m apart, spooled fiber up to 1.55 km, visibility 0.11 +/- 0.04, improvements needed (57) | Experiment, reported | SOURCE-VERIFIED | Stas and others pp. 2, 6 | fiber length, said so |
 | qt-14 | 2025: memories 2 m apart, 10.1 km deployed fiber each, simulated thermal light, visibility 0.51 +/- 0.04 in a short window, called a 20 km fiber-link baseline (58) | Experiment, reported | SOURCE-VERIFIED | Wang and others pp. 1, 2, 4 | preprint; fiber length, said so; the longer window gives 0.39 +/- 0.01 |
+| qt-16 | Fiber loses about 0.2 dB per km, stated in the text and beside the lab result (30) | Figure | SOURCE-VERIFIED | Gisin and others p. 15 (source manifest) | assumption of the share row |
 | qt-15 | Lab rows, Guess, badge, not-shown list (62-64) | Model output | PROVEN (numerical) | proofs 1, 3; tests | counts, not a simulated observation |
 
 ## Proofs
@@ -58,6 +59,7 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 | stas-2026-interferometry | https://arxiv.org/pdf/2509.09464v2 | 30438431 | `aeeeddca916eb076c7cf3e56ddd6bf2d34f4c24dcb8687202b0e52b85869bcb8` | title and authors on p. 1 | PDF pp. 1-6 |
 | wang-2025-interferometer | https://arxiv.org/pdf/2511.10988v1 | 2376914 | `cbf62e1137f7c20027b27a5cb005907eae8c9f0ab575e969ba57f0066ed5ad91` | title and authors on p. 1 | PDF pp. 1-4 |
 | tenbrummelaar-2005-chara | https://arxiv.org/pdf/astro-ph/0504082v1 | 581268 | `752799a3780bdef187614424e30432be7aedd3f932ad367a47c0adf90393223f` | title and authors on p. 1 | PDF pp. 1, 2, 4, 6 |
+| gisin-2002-qkd | https://arxiv.org/pdf/quant-ph/0101098v2 | 1378404 | `70ebf98a072055b58e900d4e8c3ef562edb1c7f7fbca3a55b886d32bd7d75890` | title and authors on p. 1 | PDF p. 15 |
 
 Bodies fetched at unversioned addresses: the version is the stamp printed on p. 1.
 

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sure, syndrome, on, guessUnknown, fitFlagged, repairs, spell, mathLab, guess } from './erasure.ts';
-import { groupOf, weight } from './five-qubit-code.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 const pairs = [0, 1, 2, 3, 4].flatMap((a) => [0, 1, 2, 3, 4].filter((b) => b > a).map((b) => [a, b]));
@@ -47,11 +46,13 @@ test('Given X on qubit 2 and Z on qubit 4 without flags, then it looks like X on
 
 test('Given the Shor code, then qubits 1, 2 and 4 can be repaired but 1, 4 and 7 cannot', () => {
   const shor = ['ZZIIIIIII', 'IZZIIIIII', 'IIIZZIIII', 'IIIIZZIII', 'IIIIIIZZI', 'IIIIIIIZZ', 'XXXXXXIII', 'IIIXXXXXX'];
-  const harmless = groupOf(shor);
+  // Every product of the checks, built here letter by letter.
+  const times = (a: string, b: string) => [...a].map((x, i) => (x === 'I' ? b[i] : b[i] === 'I' ? x : x === b[i] ? 'I' : 'XYZ'.replace(x, '').replace(b[i], ''))).join('');
+  const harmless = shor.reduce((group, g) => [...group, ...group.map((h) => times(h, g))], ['IIIIIIIII']);
   const hidden = (qubits: number[]) => on(qubits, 9).filter((e) => !syndrome(e, shor).includes('1') && !harmless.includes(e));
   assert.equal(hidden([0, 1, 3]).length, 0);
   assert.ok(hidden([0, 3, 6]).length > 0);
-  assert.ok(harmless.every((p) => weight(p) !== 1));
+  assert.equal(new Set(harmless).size, 256);
 });
 
 test('Given one qubit, then the four Paulis average any state to one half of the identity', () => {

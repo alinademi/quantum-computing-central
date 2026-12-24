@@ -1,6 +1,6 @@
 # transmon: lesson build (#221)
 
-[Issue #221](https://github.com/alinademi/quantum-algos/issues/221). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6eff4c81b8662e557312e9f852bcd6e62b2e12ac. Line numbers refer to `src/content/stops/transmon.mdx` at that commit. Sim `src/lib/sims/transmon.ts`, tests `transmon.test.ts`.
+[Issue #221](https://github.com/alinademi/quantum-algos/issues/221). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0eadac9fca2c30781f7011175b6280334c557c61. Line numbers refer to `src/content/stops/transmon.mdx` at that commit. Sim `src/lib/sims/transmon.ts`, tests `transmon.test.ts`.
 
 **Scope:** the workhorse superconducting qubit, made less sensitive to charge noise. **Needs:** josephson-junction (built). The charge-basis model and recent lifetimes are on `superconducting`; this page owns the added capacitor, the spread of each level and the price in level spacing.
 
@@ -19,7 +19,7 @@
 | tm-09 | No loss, time noise or parity jumps in the model (40, 73) | Limit | PROVEN | the Hamiltonian has none | none |
 | tm-10 | Leading-order spread formula; Mathieu band width; next correction exists (48-58) | Asymptotic formula | derived (semiclassical), not rigorous; SOURCE-VERIFIED | proof 2; DLMF 28.8.2 mapped term by term below; Koch p. 4, eq. 2.5 | page calls it leading order |
 | tm-11 | Formula over exact at ratios 10, 20, 50, 100 (60-67) | Calculation | PROVEN (numerical) | proof 5; tests | none |
-| tm-12 | alpha about -E_C, relative -(8E_J/E_C)^(-1/2); -1.149 E_C at 50; changes sign near 9 at n_g = 1/2 (69) | Asymptotic and calculation | derived (first-order perturbation); SOURCE-VERIFIED | proof 3; Koch pp. 5, 6, eq. 2.12 | none |
+| tm-12 | alpha about -E_C, relative -(8E_J/E_C)^(-1/2); -1.149 E_C at 50 at n_g = 0; changes sign near 9 at n_g = 1/2 (69) | Asymptotic and calculation | derived (first-order perturbation); SOURCE-VERIFIED | proof 3; Koch pp. 5, 6, eq. 2.12 | none |
 | tm-13 | 20 to 5x10^4 workable range for 10 ns pulses (69) | Estimate | SOURCE-VERIFIED | Koch p. 6 | page calls it rough |
 | tm-14 | Charge matrix element grows as sqrt((j+1)/2) (E_J/8E_C)^(1/4) (71) | Asymptotic | derived (leading order); SOURCE-VERIFIED | proof 4; Koch p. 8 | none |
 | tm-15 | A quasiparticle shifts n_g by 1/2; both curves seen (73) | Experiment | SOURCE-VERIFIED | Schreier p. 3 | none |
@@ -56,7 +56,7 @@ B^2 = 2^(4m+1/2) lambda^(m+3/2) e^(-4 lambda) / (sqrt(pi) m!).
 
 **Mapping to DLMF 28.8.2.** Put phi = 2z + pi. Then H psi = E psi becomes w'' + (a - 2q cos 2z) w = 0 with a = E/E_C and q = E_J/2E_C, so h^2 = q and h = lambda. n_g = 0 gives the solutions of period pi (a_0, b_2, a_2, ...), n_g = 1/2 those that change sign after pi (b_1, a_1, b_3, a_3, ...). So level m runs between a_m and b_(m+1), and eps_m = (-1)^m E_C (b_(m+1) - a_m). DLMF: b_(m+1) - a_m = (2^(4m+5)/m!) (2/pi)^(1/2) h^(m+3/2) e^(-4h) (1 - (6m^2+14m+7)/(32h) + O(h^-2)). Term by term: 2^(4m+5) sqrt(2/pi) = 2^(4m+11/2)/sqrt(pi); h^(m+3/2) = (E_J/2E_C)^(m/2+3/4), as in Koch eq. 2.5; e^(-4h) = e^(-sqrt(8E_J/E_C)). The leading term equals step E.
 
-**3. Anharmonicity.** phi = l (a + a*)/sqrt 2. -E_J cos phi = -E_J + E_J phi^2/2 - E_J phi^4/24 + ... The first-order shift from the quartic term is -(E_J/24)(l^4/4)<m|(a+a*)^4|m> = -(E_C/12)(6m^2 + 6m + 3), with l^4 = 8E_C/E_J. So E_(m+1) - E_m = omega - E_C(m+1), alpha = (E_2 - E_1) - (E_1 - E_0) = -E_C, and alpha/E_01 is about -(8E_J/E_C)^(-1/2). Asymptotic perturbation theory, checked numerically (-1.149 E_C at 50, -1.095 at 100).
+**3. Anharmonicity.** phi = l (a + a*)/sqrt 2. -E_J cos phi = -E_J + E_J phi^2/2 - E_J phi^4/24 + ... The first-order shift from the quartic term is -(E_J/24)(l^4/4)<m|(a+a*)^4|m> = -(E_C/12)(6m^2 + 6m + 3), with l^4 = 8E_C/E_J. So E_(m+1) - E_m = omega - E_C(m+1), alpha = (E_2 - E_1) - (E_1 - E_0) = -E_C, and alpha/E_01 is about -(8E_J/E_C)^(-1/2). Asymptotic perturbation theory, checked numerically (-1.149 E_C at 50 and -1.095 at 100, both at n_g = 0).
 
 **4. Matrix element.** n = -i d/dphi = i(a* - a)/(sqrt 2 l), so |<j+1|n|j>| = sqrt((j+1)/2)/l = sqrt((j+1)/2) (E_J/8E_C)^(1/4).
 

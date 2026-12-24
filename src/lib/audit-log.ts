@@ -36,9 +36,11 @@ export function kindOf(l: { latest_kind: string | null; round: number | null }):
   throw new Error(`audit log: no words for the review of round ${l.round}`);
 }
 
-export type Lesson = Omit<(typeof log.lessons)[number], 'round' | 'latest_check' | 'latest_kind'>
+export type Lesson = Omit<(typeof log.lessons)[number], 'round' | 'latest_check' | 'latest_kind' | 'checked_commit' | 'changed_since_check'>
   // full_read and follow_up: only on a lesson of the rounds that was read again in full.
-  & { round: number | null; latest_check: string | null; latest_kind: string | null; full_read?: string; follow_up?: string | null };
+  // checked_commit and changed_since_check are null for a queued lesson, even while log.json holds none.
+  & { round: number | null; latest_check: string | null; latest_kind: string | null; checked_commit: string | null; changed_since_check: boolean | null;
+    full_read?: string; follow_up?: string | null };
 const lessons: Lesson[] = log.lessons;
 const inRounds = (...rounds: number[]) => lessons.filter((l) => l.round !== null && rounds.includes(l.round));
 const firstRead = (l: Lesson) => l.round !== null && l.round <= 12;

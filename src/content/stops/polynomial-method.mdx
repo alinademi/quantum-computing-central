@@ -3,7 +3,7 @@ description: "Bound quantum queries using polynomial degree."
 answer: "T quantum bit queries yield an acceptance polynomial of degree at most 2T; parity has approximate degree n and requires at least ⌈n/2⌉ queries."
 myth:
   claim: "One quantum query can find the parity of any number of bits."
-  truth: "One query suffices for two bits, not a long row."
+  truth: "One query suffices for two bits, not for three or more."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/polynomial-method.ts';
 
 <Depth level="kid">
 
-A lamp lights when an odd number of switches is on. Every switch matters. Even a formula allowed to get the oddness wrong by a little needs a product that includes every switch. A quantum check can raise the degree of its answer odds by at most two. So n switches take at least half n checks, rounded up. A check can learn the oddness of two switches at once, but not of a whole row. The picture breaks because a quantum visit combines choices of switches rather than touching them.
+A lamp lights when an odd number of switches is on. Every switch matters: flip any one and the lamp changes. The proof writes the chance that a quantum method says “odd” as a weighted sum of products of switches, with each switch counted as 1 when on and 0 when off. One quantum check lets the longest product grow by at most two switches. To be right more often than a coin toss for every setting, one product must hold every switch. So n switches take at least half n checks, rounded up. One check can learn the oddness of two switches at once, but not of three or more. The picture breaks because a quantum check asks about several switches at once, as a blend, instead of touching one.
 
 </Depth>
 

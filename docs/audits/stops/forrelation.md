@@ -59,3 +59,58 @@ Core Forrelation promise, lower/upper bound and all numerical settings independe
 ## Dated source follow-up, 2026-12-06 (#543)
 
 Raz–Tal's original STOC 2019 body and the Tal 2017 Fourier bound it imports are now SOURCE-VERIFIED at the precise theorem locations in the [source manifest and scoped claim ledger](../batch-13-sources-543-2026-12-06.md). **FIX P2:** `src/content/stops/forrelation.mdx:28` names Theorem 1.1 and Corollary 1.5 and distinguishes its distribution of signs from this lesson's fixed-gap problem. The Learn more link now opens the NSF-hosted conference PDF at p. 2. Existing P1–P4, lab and Guess are unchanged. The prior #430 primary-body gap is resolved for these two papers only; no completed lesson verdict.
+
+## Full read for #631 (Claude Sonnet writer)
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `c504574e`. Curriculum Scope: is one function correlated with the Fourier transform of another? 1 quantum query versus about sqrt(N) classical. This section is the writer's work, not a review.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Compares a sign function with the Fourier transform of another | 2 | PROVEN | Definition of Φ |
+| Constant quantum queries against Ω(√N/log N) randomized classical | 3, 28 | PROVEN, SOURCE-VERIFIED | Circuit below; Aaronson-Ambainis Theorem 1 |
+| Myth and truth: any one-query acceptance probability is estimated with O(√N) classical queries; not the state, not time; Forrelation nearly attains the gap | 5, 6 | SOURCE-VERIFIED | Bravyi et al. Theorem 3, t = 1 |
+| Kid: told strong or almost none; one call per try, repeated; about √N calls or a little fewer | 16 | PROVEN, SOURCE-VERIFIED | Same facts in plain words |
+| (1,1,1,−1) is its own transform; g=f gives 1; flipping any two entries of g gives 0; promise 0.6 or ±0.01; combined oracle test; two-query circuit measures the square | 22 | PROVEN | Direct sum; Φ = (agree − differ)/4 |
+| Definition of Φ, range, promise | 28 | PROVEN | Cauchy-Schwarz; AA §1 |
+| One-query test accepts with (1+Φ)/2; two-query amplitude Φ | 28 | PROVEN | Also run on 200 random tables |
+| Bravyi et al. repaired an error in the old general simulation proof; O(M^(1−1/2t)) queries; M = 2N | 28 | SOURCE-VERIFIED | Abstract, §1.2, Theorem 3 |
+| Raz-Tal use another distribution of signs for an oracle separation from PH | 28 | SOURCE-VERIFIED | Theorem 1.1, Corollary 1.5 |
+| Lab rows with bent signs, flipping half gives 0, rounding note, notShown, Guess 1 | 28-41 | PROVEN | All 6 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The student level gave a test with "a constant acceptance gap" and never stated the promise, so the task was not defined.
+- **P2, fixed.** The kid level used "up to log factors" and "change of basis".
+- Fixed in the same sentence: the student example was not a sentence ("For four values f=... has the same...").
+- P3, fixed in `f5ee71cc`: the `answer` used N without saying it is the table length.
+- P3, not fixed: the engineer level says the lab flips half of g, which is only the second setting; the Guess `why` does not name the setting.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | Version | SHA-256 | Read at |
+|---|---|---|---|---|
+| aaronson-2018-forrelation | https://arxiv.org/pdf/1411.5729 | v1 | `a2d0846f19168f4936559d3d1f55876a83015fcf414672ccbb71ecfefc4b08a3` | abstract, §1, Theorem 1 |
+| bravyi-2021-forrelation | https://arxiv.org/pdf/2102.06963 | v2 | `3fb9842cb50add8499e23a503d69a90f248b457144917d51799d095e23af961f` | abstract, §1.2, Theorems 3-4 |
+| raz-2018-oracle | https://par.nsf.gov/servlets/purl/10121211#page=2 | STOC 2019 | `d3398aa8e65adaf909b4848072baafd2111fb286422e8e9d87dad03ee450fa69` | Theorem 1.1, Corollary 1.5 on PDF page 2 |
+
+### Own computation
+
+Full state-vector run of the two-query circuit (not the sim's double sum) for all 6 settings matches the lab rows. The one-query test gave (1+Φ)/2 on 200 random table pairs, n = 1 to 4.
+
+### Newer work
+
+The arXiv API shows no newer version of the two arXiv papers. A web search found no 2025 or 2026 paper that removes the log factor from the lower bound.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay; arXiv abstract pages were not opened (the PDFs and the arXiv API record were).
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

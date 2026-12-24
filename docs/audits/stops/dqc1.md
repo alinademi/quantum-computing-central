@@ -50,3 +50,52 @@ Theory proven within specified DQC1 model; FIX for mislabeled normalized trace (
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#428](https://github.com/alinademi/quantum-algos/issues/428).
+
+## Full read for #631 (Claude Sonnet writer)
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `1460a599`. Curriculum Scope: the power of one pure qubit plus fully mixed ones; it estimates normalized traces, which looks hard classically. This section is the writer's work, not a review.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| One clean qubit and a mixed register estimate the normalized trace, DQC1-complete at suitable precision | 2, 3, 28 | SOURCE-VERIFIED, earlier proof P1-P2 | Knill-Laflamme; Shor-Jordan |
+| Myth: mixed qubits can help; no known general efficient classical method | 5, 6 | SOURCE-VERIFIED | Knill-Laflamme introduction; absence of a method is not a theorem |
+| Kid: random ball, clock hand, many runs, average end position, one clean quantum bit | 16 | PROVEN | Plain form of the circuit |
+| I/d uniform; control in plus state; X and Y give real and imaginary parts; diag(1,1,1,-1) gives 3/4; no class separation claimed | 22 | PROVEN | Density matrix |
+| Model with polynomially many runs; O(log n) clean qubits same class; reduced control state; sample count; completeness; not BQP universality | 28 | PROVEN, SOURCE-VERIFIED | Shor-Jordan §1; Hoeffding |
+| Lab rows, notShown, Guess 0.75 | 38-41 | PROVEN | All 16 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The kid level said each ball turns the pointer by a different amount, which is false (three of four turn it alike in the lab), and "average turn" reads as an average angle.
+- P3, not fixed: the Guess `why` stops at the trace 1/2 and does not say (1+1/2)/2 = 3/4.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | SHA-256 | Read at |
+|---|---|---|---|
+| knill-1998-dqc1 | https://arxiv.org/pdf/quant-ph/9802037 | `13c3262920c74d0e94463e2bb8fe56a0ac013600686870b355f926f374097075` | v1, introduction and the trace expression |
+| shor-2008-dqc1 | https://arxiv.org/pdf/0707.2831 | `2c50fbe6ff4ff27818e0f41332b6edf419c7873dba7affa7540a84901aa5ca95` | v3, §1 |
+| complexity-zoo | https://complexityzoo.net/Complexity_Zoo:D#dqc1 | `e9dc7a0ebeb7eb30a020ada9673b6984f4aca842859afdbee0796ec005890b5c` | DQC1 entry present |
+| Mansell 2026 | https://arxiv.org/pdf/2611.05046 | `ea61dcc5b4d4a8a92403360dae9bc64eb4b3e2cb97c6d746196db0766ec7f4fe` | v1, abstract and §1 (newer work, not a lesson link) |
+
+### Own computation
+
+Full density-matrix run of the controlled circuit with the register traced out, for all 16 settings: matches the lab within 2e-16.
+
+### Newer work
+
+A web search found no general classical algorithm for normalized trace estimation. Mansell (November 2026) reopens whether one-clean-qubit circuits that stay in separable states can be simulated classically. The lesson claims nothing about that.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay.
+
+## Independent review, 2026-12-24, revision 37e0c7f5e0c7d2f37a3c41775042dd29aa473102
+
+PASS. The review is the `Review:` line for this revision on [#631](https://github.com/alinademi/quantum-algos/issues/631).

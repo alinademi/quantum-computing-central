@@ -258,6 +258,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | underwood-2024-cryocmos | Underwood et al. | 2024 | Using Cryogenic CMOS Control Electronics to Enable a Two-Qubit Cross-Resonance Gate | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.010326 | arXiv:2302.11538 | https://arxiv.org/abs/2302.11538v1 | v1 read (2023) |
 | vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
 | wang-2019-qubit-memory | Wang et al. | 2019 | Efficient quantum memory for single-photon polarization qubits | Nature Photonics | Paper | Research | 10.1038/s41566-019-0368-8 | arXiv:2004.03123 | https://arxiv.org/abs/2004.03123v1 | arXiv v1 read |
+| wang-2024-heston | Wang and Kan | 2024 | Option pricing under stochastic volatility on a quantum computer | arXiv | Preprint | Graduate | - | arXiv:2312.15871 | https://arxiv.org/abs/2312.15871v3 | - |
 | wei-2024-multimode-memory | Wei et al. | 2024 | Quantum storage of 1650 modes of single photons at telecom wavelength | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00812-1 | arXiv:2209.00802 | https://arxiv.org/abs/2209.00802v2 | arXiv v2 read |
 | wang-2025-cavity | Wang et al. | 2025 | High-precision measurement of microwave electric field by cavity-enhanced critical behavior in a many-body Rydberg atomic system | Science China Physics, Mechanics & Astronomy | Paper | Research | 10.1007/s11433-024-2622-x | arXiv:2502.19761 | - | - |
 | wan-2026-aluminum | Wan et al. | 2026 | Near-single-domain superconducting aluminum films on GaAs(111)A with exceptional crystalline quality for scalable quantum circuits | arXiv | Preprint | Research | - | arXiv:2602.17249 | https://arxiv.org/abs/2602.17249v1 | v1 |
@@ -2896,9 +2897,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chemistry-materials | lee-2023-evidence | Is there an exponential advantage? | https://arxiv.org/pdf/2208.02199v3#page=2 |
 | chemistry-materials | dalzell-2023-survey | Quantum chemistry: what stands in the way | https://arxiv.org/pdf/2310.03011v2#page=48 |
 | chemistry-materials | zhai-2026-femoco | A classical estimate for FeMoco (error bars) | https://arxiv.org/pdf/2601.04621v2#page=11 |
+| finance | dalzell-2023-survey | Finance: option pricing, caveats and cost | https://arxiv.org/pdf/2310.03011v2#page=153 |
 | finance | chakrabarti-2021-threshold | Full paper: threshold for derivative pricing | https://quantum-journal.org/papers/q-2021-06-01-463/pdf/ |
-| finance | herman-2022-survey | Full paper: finance survey | https://arxiv.org/abs/2201.02773 |
-| finance | dalzell-2023-survey | Chapter 8, Finance | https://arxiv.org/abs/2310.03011 |
+| finance | herman-2022-survey | Full paper: finance survey | https://arxiv.org/abs/2201.02773v4 |
 | quantum-ml | dewolf-notes | Chapter 19, Quantum machine learning | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=175 |
 | quantum-ml | tang-2019-recommendation | Full paper: dequantized recommendation | https://arxiv.org/abs/1807.04271 |
 | quantum-ml | cerezo-2022-qml | Full paper: QML challenges | https://arxiv.org/abs/2303.09491 |

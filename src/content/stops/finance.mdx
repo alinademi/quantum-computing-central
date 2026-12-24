@@ -1,0 +1,78 @@
+---
+description: "Faster Monte Carlo pricing and risk in principle: what one quantum estimate would cost, and why fewer samples does not yet mean a faster answer."
+answer: "Finance averages simulated futures to price contracts and measure risk. Amplitude estimation can reach the same accuracy with about the square root as many steps, in principle. The steps are slower and no machine can run them yet. One 2021 estimate for a complex contract needs about 8,000 logical qubits and 54 million layers of T gates, not counting the training of the loading circuit."
+myth:
+  claim: "Far fewer samples means a bank can get its price sooner today."
+  truth: "No machine today can run these circuits, and error-corrected quantum steps are expected to be much slower than classical ones. One 2021 estimate needs 54 million T layers one after another. Even at a million layers a second, that is 54 seconds, against the authors' target of about 1 second."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/finance.ts';
+
+<Depth level="kid">
+
+A bank sells a promise: "in a year I will pay you an amount that depends on how some prices move." What is the promise worth today? Nobody knows how prices will move. So a computer makes up thousands of possible futures from a model, works out the payment in each, and takes the average. The same trick answers a risk question: in how many of those futures does the bank lose a lot? This is called Monte Carlo.
+
+It is like guessing the average height in a town by asking people. To be 10 times closer, you usually need to ask 100 times more people.
+
+A quantum computer has a shortcut. For 10 times closer it needs only about 10 times more work. Where the picture breaks: it does not ask people one by one and read each reply. The whole model of the futures is built into the circuit, and only the average comes out.
+
+**The catch.** Each quantum step is slow, and the steps must run one after another. A big enough machine does not exist yet. One 2021 estimate for a complicated contract needs about 8,000 very reliable qubits, not counting the work of training one part of the circuit.
+
+</Depth>
+
+<Depth level="student">
+
+**Sampling.** Draw $M$ futures and average the payments. The usual error of that average is $\sigma/\sqrt M$, where $\sigma$ is how much the payments spread. One more correct digit needs 100 times more samples.
+
+**Amplitude estimation.** Put the model into a circuit that makes every future in superposition, with the chance of one marked outcome equal to the scaled average. [Amplitude estimation](/learn/amplitude-estimation/) reads that chance using about $1/\varepsilon$ calls to the circuit to reach error $\varepsilon$. Sampling needs about $1/\varepsilon^2$. One more correct digit then costs about 10 times more. The [Monte Carlo speedup](/learn/mc-speedup/) page shows the count, and [option pricing](/learn/option-pricing/) shows how a payment goes into a circuit.
+
+**Risk.** Value at risk asks for the loss that is passed only with a small chance, such as 1%. Amplitude estimation can estimate the chance that the loss stays below a chosen level. Then [halve the search range until the level is found](https://arxiv.org/pdf/1806.06893v1#page=2).
+
+**Worked example, with made-up times.** A classical sample takes 1 µs and a quantum call takes 1 ms. Take $\sigma = 1$ and drop the constant factors.
+
+- Error 0.01: sampling needs 10,000 samples, 10 ms. The quantum method needs 100 calls, 100 ms. Sampling wins.
+- Error 0.0001: sampling needs 100 million samples, 100 s. The quantum method needs 10,000 calls, 10 s. Quantum wins.
+
+The two tie at error 0.001, after 1 second each. Fewer steps is not the same as sooner.
+
+**Limit.** The gain needs a circuit that loads the model quickly. If loading is slow, or a smarter classical method exists, the gain can vanish.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The statement.** Let a circuit $A$ produce samples of a payment with variance at most $\sigma^2$. Using reflections built from $A$ and its inverse, the mean can be estimated to additive error $\varepsilon$ with probability at least 2/3 with
+
+$$
+O\!\left(\frac{\sigma}{\varepsilon}\log^{3/2}\frac{\sigma}{\varepsilon}\,\log\log\frac{\sigma}{\varepsilon}\right)
+$$
+
+uses ([Montanaro, Theorem 5](https://arxiv.org/pdf/1504.06987v3#page=12)). Sampling needs order $\sigma^2/\varepsilon^2$ in the worst case. The input model is the circuit $A$ itself, run coherently and backwards. Its cost, loading the model included, is part of every use.
+
+**When is it sooner?** Let a quantum run take $q/\varepsilon$ seconds and a classical run $c/\varepsilon^2$. Quantum is faster only when $\varepsilon < c/q$. The run that breaks even lasts $q^2/c$. This assumes one classical core, the same success chance for both, no loader training and single times with no error bars. With $S$ classical cores, replace $c$ by $c/S$, so the break-even run is $S$ times longer. Slow error-corrected gates make $q$ large ([Babbush and others](https://arxiv.org/pdf/2011.04149v2#page=1)).
+
+**Published estimates.** Time is layers divided by layers per second. T layers run one after another; their number is the T-depth.
+
+- 2021, [Chakrabarti and others](https://arxiv.org/pdf/2012.03819v3#page=3): an autocallable (a contract that can end early) on 3 assets needs about 8,000 logical qubits and T-depth 54 million. **The cost of training the loading circuit is [left out](https://arxiv.org/pdf/2012.03819v3#page=13).** Total price error 0.002 in scaled units, [68% confidence](https://arxiv.org/pdf/2012.03819v3#page=14), and a simple model of prices ([geometric Brownian motion](https://arxiv.org/pdf/2012.03819v3#page=20)). A second contract on 1 asset needs 11,500 qubits and T-depth 82 million.
+- The authors set the target: a price in [about 1 second](https://arxiv.org/pdf/2012.03819v3#page=1). That needs 54 million T layers a second.
+- 2024, [Stamatopoulos and Zeng](https://arxiv.org/pdf/2307.14310v2#page=11): the [same benchmark](https://arxiv.org/pdf/2307.14310v2#page=10) and total error, with the payment computed another way, need 4,700 qubits and T-depth 45 million at an amplitude estimation error of 0.001, one part of that total. So [45 million layers a second](https://arxiv.org/pdf/2307.14310v2#page=1) for 1 second.
+- Do not set 45 million beside 54 million: the two were counted differently. The 2024 paper uses a [full circuit re-count of the older method](https://arxiv.org/pdf/2307.14310v2#page=12), which needs 19,200 qubits and 207 million layers a second. The 2021 count had [assumed a piecewise polynomial](https://arxiv.org/pdf/2307.14310v2#page=11) for the exponentials, and the re-count uses a lookup table.
+- 2024 preprint, [Wang and Kan](https://arxiv.org/pdf/2312.15871v3#page=30): for contracts under a model with changing volatility, about 10 million T layers a second for a run of about 1,000 seconds.
+
+These are estimates for machines that do not exist. They are not measured speeds.
+
+**Classical rivals.** A survey notes that pricing [often takes a few seconds](https://arxiv.org/pdf/2310.03011v2#page=155) with tens of thousands of samples, that samples can run side by side while the quantum steps cannot, and that quasi and multilevel Monte Carlo can cut the classical cost, each with its own limits (a quantum multilevel method exists too).
+
+**Risk.** For value at risk, [Woerner and Egger](https://arxiv.org/pdf/1806.06893v1#page=1) report that their shortest circuits converge as $M^{-2/3}$ in the number of samples $M$, and that the rate approaches $M^{-1}$ only as the circuits get deeper. Their runs on hardware used toy models.
+
+Choosing which assets to hold is an optimization problem, a different task from these averages.
+
+</Depth>
+
+<Lab title="How long would one price take?" intro="Pick a published estimate and how many T layers a machine finishes each second. The 2021 authors quoted targets for a logical clock of about 10,000 ticks a second." model="Resource model" notShown="Physical qubits, error correction, training of the loading circuit and any real machine. The two autocallable entries come from two ways of counting, so the gap between them does not measure the gain of the newer method. The classical side is only the authors' 1 second target. The estimate for the 1 asset contract states no separate target.">
+  <Guess {...guess} />
+  <CalcLab id="finance" lab={mathLab} />
+</Lab>

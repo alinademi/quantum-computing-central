@@ -42,7 +42,11 @@ A **cheating chance** is the largest chance that a cheater can make the honest p
 
 **A cheating Alice** sends a state in between, $\sqrt{2/3}\,|0\rangle + \sqrt{1/6}\,(|1\rangle + |2\rangle)$. After she hears b, she names the a that gives her value, with x = 0. Bob's check passes with chance 3/4. Her cheating chance is also 75%.
 
-No other cheat does better (shown in the engineer level). With ordinary messages, honest runs that always end in a shared result, and no extra assumption, it is much worse: one player can force some value for sure. With assumptions such as "this math problem is too hard to solve", ordinary messages can work, but only against cheaters with limited computers.
+No other cheat against this protocol does better (shown in the engineer level).
+
+**The two main results.** In quantum strong coin flipping, no protocol gets both sides low: for each value, someone's cheating chance is at least about 70.7% (Kitaev), and there are protocols as close to that as you like. In weak coin flipping the bias can be as small as you like. That takes very many messages, a line with no noise and perfect devices.
+
+With ordinary messages, honest runs that always end in a shared result, and no extra assumption, it is much worse: one player can force some value for sure. With assumptions such as "this math problem is too hard to solve", ordinary messages can work, but only against cheaters with limited computers.
 
 One limit: all of this is for a perfect line and perfect devices. A lost or disturbed system would make an honest Alice look like a cheater.
 

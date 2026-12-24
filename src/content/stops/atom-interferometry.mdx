@@ -1,0 +1,81 @@
+---
+description: "How light pulses split an atom's wave and rejoin it, and how the phase between the two paths reads gravity, rotation and acceleration."
+answer: "An atom interferometer uses light pulses to split an atom's wave into two paths and join them again. Gravity, acceleration and rotation shift the phase between the paths, and the shift is read from how many atoms end in each of two states. With a wait T between pulses, a steady acceleration a gives a phase of size k a T², where k measures the kick of the light."
+myth:
+  claim: "A cold-atom gravimeter follows gravity without a break, like a spring balance."
+  truth: "It measures in separate shots. Atoms must be cooled and counted each time, and what happens in between is missed. One 2022 instrument had a cycle of 1.08 s, with 0.24 s between its first and last pulse. A classical accelerometer can fill the gaps."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/atom-interferometry.ts';
+
+<Depth level="kid">
+
+An atom can behave like a wave. A flash of laser light can split that wave so that it goes two ways. Another flash turns the two ways back toward each other, and a last one joins them.
+
+Think of two ripples that start together and meet again. If something changed one way more than the other, they meet out of step. Here the things that do that are gravity, a push that speeds the device up, and turning the device. So by looking at how out of step the waves are, you can measure all three.
+
+Where the picture breaks: there are not two atoms taking two roads. It is one atom in [superposition](/learn/superposition/). And one atom only gives one answer, "this state" or "that state", so many atoms are counted.
+
+</Depth>
+
+<Depth level="student">
+
+**Three pulses.** Cold atoms fall freely. Laser pulses at times 0, T and 2T act on each of them ([Geiger and others, p. 2](https://arxiv.org/pdf/2003.12516v1#page=2)):
+
+1. The first pulse splits the atom's wave: one part gets a small kick, the other does not.
+2. The second pulse swaps them, so the two parts head back together.
+3. The third pulse joins them. Then the atoms in each of two states are counted.
+
+The share in one state swings with the cosine of a phase Φ. This is [interference](/learn/interference/) with matter.
+
+**Gravity and acceleration.** The pulses act like marks on a ruler. The atom's position at the three pulses is compared, and for a steady acceleration a the phase has size
+
+$$\Phi = k\,a\,T^2 .$$
+
+Here k is the size of the kick: momentum ħk, where ħ is Planck's constant divided by 2π.
+
+**Worked example.** With rubidium atoms, [light of 780 nm](https://arxiv.org/pdf/2003.12516v1#page=3) and two beams from opposite sides, k = 4π / 780 nm, about 1.61 × 10⁷ per meter. With T = 0.1 s and g = 9.81 m/s², Φ is about 1,580,000 radians. That is about 252,000 full turns. The cosine only shows where inside a turn you are, so the number of turns must be known another way.
+
+**Rotation.** If the device turns while an atom moves across it at speed v, the atom seems to drift sideways. That also adds a phase, of size 2 k v Ω T² when v, the turning rate Ω and the laser line are at right angles to each other. A device that does this is a gyroscope.
+
+**Limit.** Shaking of the device looks like acceleration. Even with good isolation, [vibration leaves about 10 to 100 thousandths of a radian per shot](https://arxiv.org/pdf/2003.12516v1#page=7). And a longer T needs more room: in 2T = 1 s an atom dropped from rest falls about 4.9 m.
+
+The idea of a fragile quantum probe, and the [limit set by counting yes or no answers](/learn/shot-noise-limit/), are in [quantum sensing](/learn/quantum-sensing/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The interferometer.** A π/2 pulse, a π pulse and a π/2 pulse, separated by T, drive a two-photon transition that changes the internal state and gives momentum ħk. [Geiger and others (Eq. 1)](https://arxiv.org/pdf/2003.12516v1#page=2) give the phase as $\Phi = \varphi_1 - 2\varphi_2 + \varphi_3$, the laser phases at the three pulses. With ideal pulses and no other phases, the share of atoms found in the other state is $(1 - \cos\Phi)/2$; a real instrument has less contrast.
+
+**Why the acceleration term.** Take pulses much shorter than T, a steady acceleration and no rotation, without relativity. In a frame that falls with the atom nothing pushes it. The two paths spend the same time at each speed, so their motion phases cancel, and so do the parts of the laser phase that come from one path being ahead of the other. What is left is the laser phase along the middle path, $\varphi_i = k\,z(t_i)$, where z is measured from the device along the kick. With $z = z_0 + v t + a t^2/2$,
+
+$$k\,[z(0) - 2z(T) + z(2T)] = k\,a\,T^2 .$$
+
+The start point and speed drop out.
+
+**Signs.** Here a is the atom's acceleration seen from the device. If a means the acceleration of the device instead, as in Geiger and others, the term is $-k a T^2$. The overall sign depends on which way the axis and the kick point, and the lab below gives only the size.
+
+**Rotation, to first order in ΩT.** A free atom moving at speed v, seen from a device turning at Ω, drifts sideways by about $v\,\Omega\,t^2$ (v, Ω and the laser line at right angles). The same sum over 0, T and 2T gives the size $2 k v \Omega T^2$. In vector form, for a device with acceleration a and rotation Ω, the two add as $\Phi = -\vec k \cdot (\vec a + 2\vec\Omega \times \vec v)\,T^2$, with $\vec v$ the atom's velocity seen from the device. [Cronin and others (Eq. 52)](https://arxiv.org/pdf/0712.3703v1#page=52) also write the two terms with the same sign, for a version with three gratings; [Geiger and others (Eq. 2)](https://arxiv.org/pdf/2003.12516v1#page=2) print them with opposite signs. With the Earth's rotation, 7.2 × 10⁻⁵ rad/s ([Cronin and others, p. 53](https://arxiv.org/pdf/0712.3703v1#page=53)), v = 1 m/s and T = 0.1 s, the rotation phase is about 23 radians.
+
+**How g is read.** Falling atoms see a changing laser frequency, so it is swept at a steady rate α. The sweep adds its own term, and the total has size $(k g - \alpha)\,T^2$. It is zero for every T when α = k g, so [finding that point gives g](https://arxiv.org/pdf/2003.12516v1#page=6).
+
+**Measured, as reported.** The first three-pulse interferometer of this kind used sodium atoms (Kasevich and Chu, 1991, [as told by Geiger and others](https://arxiv.org/pdf/2003.12516v1#page=5)). These figures come from different instruments and conditions, so they are not a ranking.
+
+- Gravity, work of 1999 to 2001, a cesium fountain gravimeter (Peters, Chung and Chu): stability 20 × 10⁻⁸ m/s² at 1.3 s and total uncertainty 3.2 × 10⁻⁸ m/s², as [reported by Geiger and others](https://arxiv.org/pdf/2003.12516v1#page=5).
+- Gravity, 2022, a compact rubidium instrument that also reads how g changes with height (Janvier and others): 750 nm/s² divided by the square root of the time in seconds, averaging down to 5 nm/s² at 10,000 s in a city laboratory, as [reported by its authors](https://arxiv.org/pdf/2201.03345v1#page=4).
+- Rotation, 2000, a gyroscope using a beam of atoms (Gustavson and others): 6 × 10⁻¹⁰ rad/s per √Hz, as [reported by Cronin and others (Table II)](https://arxiv.org/pdf/0712.3703v1#page=52).
+- Rotation, developed 2000 to 2008, a cold cesium gyroscope with 2T = 80 ms in Paris: 2.4 × 10⁻⁷ rad/s divided by the square root of the time in seconds, and 1 × 10⁻⁸ rad/s after 4,000 s, as [reported by Geiger and others](https://arxiv.org/pdf/2003.12516v1#page=10).
+- Rotation, 2026 preprint, a large rubidium gyroscope with two interferometers (Gu and others): 1.3 × 10⁻⁸ rad/s per √Hz and stability 1.9 × 10⁻¹⁰ rad/s at 4,500 s, as [reported by its authors](https://arxiv.org/pdf/2605.29929v2#page=1).
+
+**Limits.** Cold-atom sensors have [dead time between shots](https://arxiv.org/pdf/2003.12516v1#page=13), and can be [paired with a classical accelerometer](https://arxiv.org/pdf/2003.12516v1#page=14) that covers the gaps. The 2022 instrument above had a [cycle of 1.08 s and 2T = 240 ms](https://arxiv.org/pdf/2201.03345v1#page=2).
+
+</Depth>
+
+<Lab title="What does a longer wait buy?" intro="Choose the wait between pulses and the noise of one shot. See the size of the phase from gravity, the change in g that the noise hides, and how far an atom falls." model="Math calculation" notShown="Lost contrast, laser errors, rotation, real vibration, dead time and pulses that take time. Only the size of the phase is shown, not its sign.">
+  <Guess {...guess} />
+  <CalcLab id="atom-interferometry" lab={mathLab} />
+</Lab>

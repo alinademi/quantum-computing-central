@@ -1,0 +1,77 @@
+---
+description: "Two short pulses with a wait between them turn a small frequency difference into a chance you can read."
+answer: "Ramsey interferometry gives an atom or a qubit two short pulses with a wait between them. During the wait its phase drifts against the drive. The second pulse turns the drift into a chance of a flip, so a small frequency difference shows up."
+myth:
+  claim: "Nothing happens during the dark wait."
+  truth: "The two parts of the atom's state keep drifting in phase against the drive. That drift is the signal: the second pulse turns it into a chance of a flip."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/ramsey.ts';
+
+<Depth level="kid">
+
+You have two clocks that look the same, and one runs a tiny bit fast. One quick look will not show which. So you set them together, look away for a long time, and look again. The longer you wait, the further apart their hands are.
+
+Ramsey's method does this with an atom. A first short push sets the atom's own "hand" turning. Then you wait, while your signal generator keeps its own time. A second short push asks how far apart the two have drifted.
+
+Where the picture breaks: nobody can see the atom's hand. One try answers only yes or no, so you try many times and count. And a hand that is one full turn ahead looks just like one that is not ahead at all.
+
+</Depth>
+
+<Depth level="student">
+
+**The steps.** An atom has a low state and a high state. A drive is a wave whose frequency is close to the atom's own frequency.
+
+1. Start in the low state.
+2. Give a short pulse that does a quarter turn. The atom is now half and half.
+3. Switch the drive off and wait a time T.
+4. Give a second pulse, the same as the first.
+5. Check whether the atom ended high. This is a "flip".
+
+If the drive matches the atom, the two quarter turns add up to a half turn and the atom always flips. If the drive is off by a little, the atom's [phase](/learn/phase/) drifts against the drive during the wait. After half a turn of drift, the second pulse undoes the first and there is no flip.
+
+**Two ways that add like waves.** The atom can end up flipped by flipping at the first pulse, or at the second. These two ways [interfere](/learn/interference/), and the drift during the wait decides whether they help or cancel ([Ramsey's Nobel lecture](https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf#page=5)).
+
+Worked example. Wait T = 0.1 s. With the drive exactly right, the chance of a flip is 100%. Off by 2.5 Hz it is 50%. Off by 5 Hz it is 0%. Off by 10 Hz it is 100% again. A longer wait makes these bumps, called fringes, narrower, so a smaller error in frequency shows.
+
+**The catch.** All fringes of one atom look alike. You must already know the frequency well enough to know which fringe you are on. In a beam of atoms with different speeds the side fringes come out lower than the middle one, which helps, but [Ramsey notes](https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf#page=7) they can still cause confusion.
+
+**Why two short pulses and not one long one?** Ramsey lists several reasons. The peak is narrower. An uneven steady field along the way does not blur it, because only the average energy counts. And for moving atoms the first-order Doppler shift goes away, as long as the two pulses have no unwanted phase difference ([same lecture](https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf#page=7)).
+
+The [quantum sensing](/learn/quantum-sensing/) lesson uses one such probe as a sensor. [T1 and T2](/learn/t1-t2/) uses the fading of the fringes to measure how long a qubit keeps its phase. [Atomic clocks](/learn/atomic-clocks/) hold a frequency steady with a peak like this ([Itano and others, Fig. 2](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=3)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The fringe.** Take two pulses with the same phase, each a quarter turn on resonance, a wait T apart. Then ([Itano and others, Eq. 2.9](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=4))
+
+$$P\approx\tfrac12\big[1+\cos((\omega-\omega_0)T)\big].$$
+
+It holds when each pulse is short against the wait ($\tau\ll T$) and the offset is small against one over the pulse length ($|\omega-\omega_0|\,\tau\ll1$). Here $\omega_0$ is the atom's angular frequency, $\omega$ the drive's and $\tau$ the length of one pulse.
+
+Some texts choose the second pulse to undo the first. Then the fringe is $\sin^2$, with zero flips on resonance ([Degen and others, Eq. 14](https://arxiv.org/pdf/1611.02427v2#page=13), where $\omega_0$ is the energy splitting being measured).
+
+**Width.** In hertz, the middle peak has a full width at half height of $1/(2T)=0.50/T$. One pulse of length T that does a half turn follows the Rabi formula,
+
+$$P=\frac{\pi^2}{\pi^2+x^2}\,\sin^2\!\frac{\sqrt{\pi^2+x^2}}{2},\qquad x=2\pi\,\delta f\,T,$$
+
+with $\delta f$ the offset in hertz. Its full width at half height is about $0.80/T$. So the two-pulse peak is 0.63 times as wide. This is our own calculation, for one atom speed.
+
+[Ramsey's lecture](https://www.nobelprize.org/uploads/2018/06/ramsey-lecture.pdf#page=5) says about 0.6. That is a different setting: a beam of molecules with a spread of speeds. Do not read the two numbers as the same result.
+
+**Many atoms.** With N independent atoms, the error of the **angular** frequency (in radians per second) is ([Itano and others, Eq. 2.44](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=6))
+
+$$\Delta\omega=\frac{1}{T\sqrt N}.$$
+
+Divide by $2\pi$ for hertz. This counts only projection noise: the spread that comes from each atom answering yes or no. Under that noise alone, the error is the same at any point on the fringe where it has a slope. It leaves out every other noise, such as a drifting drive, an atom losing its phase in the wait, or wrong readings. With such noise, the point you measure at matters, and near the steepest slope is best ([same paper](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=7)).
+
+</Depth>
+
+<Lab title="Two short pulses or one long one" intro="Pick the time T and how far the drive is from the atom's frequency. Compare the two ways." model="Ideal probabilities" notShown="Noise, the atom losing its phase, pulses that are not short, atoms with different speeds and reading errors.">
+<Guess {...guess} />
+<CalcLab id="ramsey" lab={mathLab} />
+</Lab>

@@ -1,0 +1,65 @@
+---
+description: "How the Josephson and quantum Hall effects give the volt and the ohm, and what the 2019 SI made exact and what it left to be measured."
+answer: "Since 20 May 2019 the SI fixes the numbers of the Planck constant h and the elementary charge e. A Josephson junction driven by microwaves gives voltage steps of size f h / 2e, and the quantum Hall effect gives resistance plateaus of h / (i e²) for whole numbers i. Laboratories can realize the volt and the ohm with these two effects."
+myth:
+  claim: "Since 2019 every constant used in electricity is exact."
+  truth: "h and e are exact by definition, and so are the numbers 2e/h and h/e². The magnetic constant μ0 used to be exactly 4π × 10⁻⁷ N/A². It now has to be measured."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-standards.ts';
+
+<Depth level="kid">
+
+People everywhere need to mean the same thing by "one volt" and "one ohm". These are the units for how hard electricity is pushed and how much a wire holds it back.
+
+Nature helps. In two special experiments, very cold, the push and the holding back go up in steps, like a staircase, and the steps are the same whatever the staircase is made of. So a laboratory can count steps instead of copying somebody's special object.
+
+The size of a step comes from two tiny numbers of nature. Since 2019 the world has agreed to write those two numbers down exactly.
+
+Where the picture breaks: nobody built these stairs, and "exact" is about the numbers we agreed on. A real machine that measures with them is still a little bit uncertain.
+
+</Depth>
+
+<Depth level="student">
+
+**The 2019 change.** The SI, the international system of units, now [fixes the numbers](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=13) of seven constants. Two of them are the Planck constant h and the elementary charge e, the size of the charge of one electron. The change [took effect on 20 May 2019](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=84).
+
+**Volt: the Josephson effect.** A Josephson junction is two superconductors with a very thin break between them. Shine microwaves of frequency f on it, and its voltage can sit on [steps](https://arxiv.org/pdf/1606.03964v2#page=2) of
+
+$$U = \frac{n f}{K_J},\qquad n = 1, 2, 3, \ldots$$
+
+**Ohm: the quantum Hall effect.** Take a very thin sheet of electrons, very cold, in a strong magnetic field. The sideways voltage divided by the current, the Hall resistance, sits on [plateaus](https://arxiv.org/pdf/1606.03964v2#page=2) of $R_K / i$, with i a whole number.
+
+**Worked example.** At f = 70 GHz one Josephson step is about 145 µV. To reach 10 V you need about 69,000 single steps added together, which is why many junctions are put in a row. On the i = 2 plateau the Hall resistance is about 12,906.4037 Ω.
+
+**Limit.** The numbers $K_J$ and $R_K$ have no uncertainty. A real voltage or resistance measured with them still does: the apparatus, the wires and the comparison all add some.
+
+Very sensitive quantum measurements are the subject of [quantum sensing](/learn/quantum-sensing/). The second, on which frequency f rests, is set by [atomic clocks](/learn/atomic-clocks/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Constants.** By definition, h = 6.626 070 15 × 10⁻³⁴ J s and e = 1.602 176 634 × 10⁻¹⁹ C, with [no uncertainty](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=13). The Josephson constant and the von Klitzing constant are
+
+$$K_J = \frac{2e}{h} = 483\,597.848\,416\,984\ \text{GHz/V},\qquad R_K = \frac{h}{e^2} = 25\,812.807\,459\,3045\ \Omega,$$
+
+written here to 15 digits, as in the BIPM mise en pratique ([volt](https://www.bipm.org/documents/20126/41489676/SI-App2-ampere-2026.pdf/0987a90e-051b-dd7f-827d-3f7b32751a61?version=2.1&t=1793624332807#page=2), [ohm](https://www.bipm.org/documents/20126/41489676/SI-App2-ampere-2026.pdf/0987a90e-051b-dd7f-827d-3f7b32751a61?version=2.1&t=1793624332807#page=3)). BIPM says these values follow from the **assumption** that the equations $K_J = 2e/h$ and $R_K = h/e^2$ are accurate, and that the assumption is strongly supported by experiment and theory.
+
+**Why the steps have that size.** For the Josephson junction, take the junction relation $d\delta/dt = 2eV/\hbar$, where δ is the phase difference across it and ħ = h / 2π. If the microwaves lock the junction so that δ gains n whole turns in each period 1/f, the average voltage is $(\hbar / 2e)\,2\pi n f = n f h / 2e$. For the Hall effect, take i ideal one-way channels along the edge with no scattering back. Each carries a current $e^2 V / h$ when its two ends differ by a voltage V, so $R = V / I = h / (i e^2)$. Why real, disordered samples stay so precisely on the plateau is a deeper result that is not proved here.
+
+**What a test shows.** Graphene and gallium arsenide Hall devices [agree within 8.7 × 10⁻¹¹](https://arxiv.org/pdf/1202.2985v1#page=1). This tests that the material does not change the value. It does not by itself measure h/e².
+
+**Exact or measured.** μ0 [was exactly 4π × 10⁻⁷ H/m and is now determined by experiment](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=18): the 2022 CODATA value is [1.256 637 061 27(20) × 10⁻⁶ N/A²](https://physics.nist.gov/cuu/pdf/all.pdf#page=1). The digits in brackets are the uncertainty in the last two places.
+
+**The 1990 values.** From 1990, laboratories used agreed values, [$K_{J\text{-}90}$ = 483 597.9 GHz/V](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=64) and [$R_{K\text{-}90}$ = 25 812.807 Ω](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583#page=65). The General Conference on Weights and Measures dropped them in 2018, and the new SI took effect in 2019. The 1990 volt was larger than the SI volt by 106.665 parts in 10⁹, and the 1990 ohm by 17.793 parts in 10⁹. So the same voltage or resistance now has a slightly larger number.
+
+</Depth>
+
+<Lab title="The same volt, a new number" intro="Choose voltage or resistance and enter a number stated on the 1990 value. See the number the same thing has in today's SI, and which way it moved." model="Math calculation" notShown="No experiment, uncertainty or real instrument. It converts a number between two agreed scales.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-standards" lab={mathLab} />
+</Lab>

@@ -1,0 +1,71 @@
+---
+description: "Why N separate probes shrink the error like 1 over the square root of N, what that assumes, and where it stops."
+answer: "With N independent probes, the error of an estimate shrinks like 1 over the square root of N: 100 times more probes give 10 times less error. This is the standard quantum limit for separate probes. Noise that all probes share does not shrink this way, and entangled probes can do better."
+myth:
+  claim: "More probes always shrink the error like 1 over the square root of N."
+  truth: "Only if the probes err on their own. Noise that all of them share does not average out."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/shot-noise-limit.ts';
+
+<Depth level="kid">
+
+Ask a hundred people to each count the same jar of beans on their own. Some count too high and some too low. In the average, much of that cancels, so the average is better than one count.
+
+Now let all hundred read the same wall clock, and let that clock be five minutes fast. They all say the same wrong time. Asking more people does not help at all.
+
+Quantum probes are like this. Mistakes that each probe makes on its own cancel out more and more. A mistake they all share stays.
+
+Where the picture breaks: a probe does not report a number like a person does. It answers only yes or no, and the number comes from counting many answers.
+
+</Depth>
+
+<Depth level="student">
+
+**The rule.** Send N separate probes to feel the same signal, read each once, and count the yes answers. The error of the result shrinks like $1/\sqrt N$. So 4 times more probes give half the error, and 100 times more give a tenth.
+
+This is the **standard quantum limit**. In optics it is also called [shot noise](https://arxiv.org/pdf/1102.2318v1#page=1). It comes from each answer being random, the same [spread you get from a finite number of shots](/learn/shots/).
+
+**It needs independence.** The errors cancel only if one probe's error says nothing about another's. If all probes feel the same extra push, such as a drifting field, that part stays however many probes you add.
+
+Worked example, from the lab. All probes in a run share a phase wobble of 0.1 radians. With 100 probes the error is 0.141 radians. With 10,000 probes it is 0.100. The floor is the wobble. If the wobble is new in each run, averaging 100 runs of 100 probes gives 0.0141.
+
+**It is not a law of nature.** It belongs to separate probes. [Giovannetti, Lloyd and Maccone](https://arxiv.org/pdf/quant-ph/0412078v1#page=3) show that probes that are entangled can do better, up to 1/N without noise. [Quantum sensing](/learn/quantum-sensing/) says what noise does to that.
+
+In real devices, even reaching $1/\sqrt N$ is sometimes hard, because a large group of probes needs [a steadier instrument](https://arxiv.org/pdf/1611.02427v2#page=32).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The derivation.** Each of N probes senses the phase φ once and ends in $(|0\rangle+e^{i\varphi}|1\rangle)/\sqrt2$, *not entangled* with the others. Each is read *on its own*, giving $x_i=1$ with chance $p=(1+\sin\varphi)/2$. One answer has variance $p(1-p)=\cos^2\varphi/4$.
+
+For the share of 1s, $\hat p=\sum x_i/N$,
+
+$$\mathrm{Var}\,\hat p=\frac1{N^2}\Big[\sum_i\mathrm{Var}\,x_i+\sum_{i\ne j}\mathrm{Cov}(x_i,x_j)\Big].$$
+
+*Independence* sets every covariance to zero: no correlation between probes and no noise they share. So $\mathrm{Var}\,\hat p=\cos^2\varphi/4N$.
+
+To turn a share into a phase you need a *known working point*, a place on the curve whose slope you know and which is *not zero*. The slope is $\cos\varphi/2$. With many probes the curve is nearly straight over the spread of $\hat p$, and dividing by the slope gives
+
+$$\Delta\varphi=\frac{1}{\sqrt N}.$$
+
+**Any measurement.** [Degen and others, Eq. 53](https://arxiv.org/pdf/1611.02427v2#page=19) state the quantum Cramér-Rao bound: for N copies of one state, any measurement on them, and an asymptotically locally unbiased estimator, the error is at least $1/(\gamma\sqrt{N\mathcal F})$. Here γ is the coupling, 1 for a phase, and $\mathcal F$ is the quantum Fisher information of one copy, which is 1 for this probe. So the reading above is as good as any. The $N^{-1/2}$ comes from $\mathcal F$ adding up over separate copies. To go beyond it the probes must be entangled; a joint measurement alone does not help ([same page](https://arxiv.org/pdf/1611.02427v2#page=19)).
+
+**Shared noise: our own model.** Add the same extra phase θ to every probe in a run, drawn from a Gaussian with spread s, new in each run. At φ = 0 the same straight-line rule gives
+
+$$\Delta\varphi^2=\sinh s^2+\frac{\cosh s^2}{N}.$$
+
+As N grows, $\Delta\varphi^2$ stops falling at $\sinh s^2$, which is about $s^2$ for small s. Averaging R runs divides the error by $\sqrt R$, because θ is drawn afresh each time. A wobble that stays the same from run to run would not average out.
+
+Correlation between probes is not always harmful. It can make this noise [larger or smaller](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=6).
+
+</Depth>
+
+<Lab title="More probes, until the shared noise" intro="Pick how many probes you use in one run and how much phase wobble they share." model="Math calculation" notShown="Noise each probe has on its own, fading of the phase, reading errors, entangled probes and the time it all takes.">
+<Guess {...guess} />
+<CalcLab id="shot-noise-limit" lab={mathLab} />
+</Lab>

@@ -325,6 +325,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "annealing-claims",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/annealing-claims.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "18a253dd2165ffc63739e3718228234e0420fa8292d7ec5c981c6363e9fb1dfb",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ansatz",
       "kind": "historical",
       "report": "docs/audits/batch-11.md",
@@ -345,6 +353,14 @@
       "report": "docs/audits/stops/atom-arrays.md",
       "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
       "fingerprint": "a822f91225a6e87d7b89ef772a65068be4099d1cfe1c6f532148df77aa24d1b2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "atom-interferometry",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/atom-interferometry.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "2fb979cf6f8088f98ab3846df43d0daf4e72ba95116047bbe160f8ee0e333112",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1200,6 +1216,14 @@
       "report": "docs/audits/batch-06.md",
       "fingerprint": "cf702132f6432e56c6737fe6b83099a855ad642803efe0947fdf1f56f6831c63",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "frequency-conversion",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/frequency-conversion.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "e62d7247d4faeb151234f73d46208aff1f6edd4bb18590774891acc5036ed170",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "ft-algorithm-demos",
@@ -2318,6 +2342,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "quantum-memories",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-memories.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "be1345813abd1276dd68a3693ab1ac443c44c9e1f964849f75844f35e5619bff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-money",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-money.md",
@@ -2353,6 +2385,14 @@
       "report": "docs/audits/stops/quantum-sensing.md",
       "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
       "fingerprint": "ad4f019a7347c6e150dbccaabf5c6a8da34041cedfdd31f081db3d0f381d17a8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "quantum-standards",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-standards.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "f2c0f4204cb88ef18cbcc32fc9e4b39ec996dc660e9788eafe0621502e94859c",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2435,6 +2475,14 @@
       "report": "docs/audits/batch-12.md",
       "fingerprint": "682054ac249737372486d6ab118fa4bd88c21c6e10a7b5b03207eb3948f3e2bb",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "ramsey",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ramsey.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "4f010d285772897d2ecccdee24c127c9bd697de8a466e4c573d3876e046d9aac",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "random-access-codes",
@@ -2648,6 +2696,14 @@
       "report": "docs/audits/stops/shor-code.md",
       "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
       "fingerprint": "7e786efa9c68baf1987a022a5d1c74b1e97c3948a67dc4191f7b978d9e6b9fe2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "shot-noise-limit",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/shot-noise-limit.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "b3d0cfc1cd3f0371a2109fe117b3cb697e60635311dd0e6f7c59bd5dfc7f01f3",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -3124,11 +3180,27 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "use-cases",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/use-cases.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "731148bd2295d4157a896d203492bc828db9ae99f9480838a79029acbae5dec2",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "ustc-advantage",
       "kind": "reviewed",
       "report": "docs/audits/stops/ustc-advantage.md",
       "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
       "fingerprint": "11d65f1a31e3c6247948819ae88bfc18531d2286c14b2378fd74c16239d19f99",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "utility-2023",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/utility-2023.md",
+      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
+      "fingerprint": "69dc8f6940351cc488becdd73bc955954e41f911c876d139f92cd4066a37791f",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

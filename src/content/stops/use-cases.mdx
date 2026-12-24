@@ -1,0 +1,70 @@
+---
+description: "Where quantum computers may help: which speedups are proven, which are only plausible and which are unclear, claim by claim."
+answer: "Some quantum speedups are proven, each inside a stated model; examples are searching a sealed list, estimating an average and one shallow-circuit puzzle. Factoring and simulating how quantum systems change are plausible: strong reasons, no proof. Chemistry energies, optimisation, machine learning on ordinary data and differential equations are unclear, which does not mean no."
+myth:
+  claim: "It is proven that quantum computers factor numbers exponentially faster than any classical computer."
+  truth: "It is not proven. No one has shown that a classical computer must be slow at factoring. On a large enough error-corrected machine Shor's method would be fast, and the best classical method found so far is much slower for large numbers."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/use-cases.ts';
+
+<Depth level="kid">
+
+Think of a map of jobs for quantum computers, with three colours.
+
+**Green:** someone has proved there is a shortcut, inside the rules of a game. Finding one marked card in a huge sealed pile is green.
+
+**Yellow:** there are good reasons to think there is a shortcut, but no proof. Breaking one common kind of secret code is yellow. So is copying how tiny particles move.
+
+**Grey:** nobody knows yet. Working out the energy of a molecule at rest is grey. So is finding the best plan for many delivery routes. Grey does not mean no.
+
+The map picture breaks in two places. A green shortcut can still be too slow to help in real life. And a colour can change when someone learns something new.
+
+</Depth>
+
+<Depth level="student">
+
+**The rule.** Each claim gets its own status, not each industry. **Proven**: a theorem beats every classical method, in a model that is named. **Plausible**: no such theorem, but a named reason to expect a gap larger than a squaring. **Unclear**: neither, as far as the sources read here show.
+
+**The map of this page's claims.** Proven, as examples and not the full list: searching an unsorted list, estimating an average, and one puzzle for very shallow circuits. Plausible: [factoring](/learn/q-day/), and simulating how quantum systems change. Unclear: energies in chemistry, optimisation, machine learning on ordinary data, differential equations.
+
+**Proven, but small.** [Grover's search](/learn/grover/) finds one marked item among a million with about 785 checks. An ordinary computer needs about 500,000 on average. But suppose, only for this example, that one quantum check takes 10 microseconds and one ordinary check 1 nanosecond. Then the quantum search takes 785 × 10 µs = 7.85 ms and the ordinary one 500,000 × 1 ns = 0.5 ms. The ordinary computer wins. For a much longer list the order flips.
+
+**Plausible.** On a large enough error-corrected machine, [Shor's algorithm](/learn/shor/) would factor large numbers quickly, and no classical method found so far does. **Unclear.** For chemistry, two papers say different things, as the deeper level shows.
+
+**Limit.** A proof in a model is not a useful program. Loading the data, correcting errors and reading the answer all cost time, and estimates of those costs [keep changing](/learn/resource-estimation/).
+
+</Depth>
+
+<Depth level="engineer">
+
+A claim is **proven** when a published theorem separates the quantum method from every classical method in a stated model, such as queries or circuit depth; **plausible** when there is no such theorem but a named reason to expect more than a quadratic gap; **unclear** otherwise. Sources were read on 24 December 2026. "None found" means none found in those sources, not that none exists.
+
+**Proven: examples.**
+
+- **Unstructured search.** Queries to a sealed function on $N$ items: a classical method needs order $N$ queries, [Grover's](https://arxiv.org/abs/quant-ph/9605043) order $\sqrt N$. End-to-end gain: none found. Under its hardware assumptions, [a crossover study](https://arxiv.org/pdf/2307.00523v1#page=4) concludes that quadratic speedups are too small to pay off.
+- **Averaging.** For an average of values between 0 and 1, wanted within $\varepsilon$ with probability at least 2/3, a method that can only draw samples needs order $1/\varepsilon^2$ of them in the worst case. [Amplitude estimation](/learn/amplitude-estimation/) uses order $1/\varepsilon$ calls to the sampler and its inverse ([Brassard et al., Theorem 12](https://arxiv.org/pdf/quant-ph/0005055v1#page=19)). In finance, Chakrabarti and coauthors (2021) studied a benchmark option on [3 assets with 5 payment dates](https://arxiv.org/pdf/2012.03819v3#page=3). To price it in about 1 second, [they estimate](https://arxiv.org/pdf/2012.03819v3#page=20), the machine must run T gates at about 10 million steps a second. [A survey](https://arxiv.org/pdf/2310.03011v2#page=156) reads this as a logical clock of about 50 MHz, far faster than it calls foreseeable.
+- **A shallow-circuit puzzle.** Quantum circuits of constant depth solve the [2D Hidden Linear Function](https://arxiv.org/pdf/1704.00690v1#page=1) problem; classical circuits whose gates have a fixed number of inputs, even with random bits, need depth that grows with the problem size to solve it with high probability (Bravyi, Gosset and König, 2017). No unproven assumption, and no end-to-end use found.
+- **Others, too.** Larger gaps are proven when the input is a sealed box. For [Simon's problem](/learn/simon/) the query separation is [exponential and unconditional](https://arxiv.org/pdf/2310.03011v2#page=361), and the survey says such separations alone do not make an end-to-end advantage.
+
+**Plausible.**
+
+- **Factoring and elliptic-curve logarithms.** [No tight classical lower bounds](https://arxiv.org/pdf/2310.03011v2#page=115) are known; the best classical factoring method, the number field sieve, takes superpolynomial time. For order finding, the step at the heart of Shor's method, the gap is a theorem [when the permutation is a sealed box you can only query](https://arxiv.org/pdf/quant-ph/9911124v1#page=2) (Cleve, 1999), not for factoring itself. The whole task is counted end to end; no machine can yet run it at key sizes.
+- **Simulating quantum dynamics.** Simulating the Fermi-Hubbard model on a planar graph is [BQP-complete](https://arxiv.org/pdf/2310.03011v2#page=18), as hard as simulating a quantum computer (Bao and coauthors, 2015), and known classical methods appear to scale exponentially. That is no proof of a gap, and the survey calls industrial impact unclear.
+
+**Unclear.**
+
+- **Ground-state energies in chemistry.** Two readings, side by side. A [crossover study](https://arxiv.org/pdf/2307.00523v1#page=4) (2023) compared hardware speeds and data rates, and names simulating chemistry and materials the most promising use, taking the speedup there to be exponential. A [study of ground-state energies](https://arxiv.org/pdf/2208.02199v3#page=2) (2023) ran numerical tests on this task and found that evidence for an exponential advantage across chemistry "has yet to be found". Neither says quantum computers will be useless here.
+- **Optimisation.** The broad gains known are about quadratic; [whether useful problems allow more](https://arxiv.org/pdf/2310.03011v2#page=81) is open.
+- **Machine learning on ordinary data.** Classical "[dequantized](/learn/dequantization/)" methods [seem to prohibit an exponential speedup for many proposals](https://arxiv.org/pdf/2310.03011v2#page=167), not all. The survey knows of no full end-to-end estimate for a specific task.
+- **Differential equations.** For real problems the benefit [appears limited to modest polynomial gains](https://arxiv.org/pdf/2310.03011v2#page=136).
+
+</Depth>
+
+<Lab title="Which status does a claim get?" intro="Pick a claim. See the two questions of the rule, the status that follows, and what is still open." model="Classical demo" notShown="No algorithm is run and no runtime is estimated. The facts were entered from the sources; only the status is worked out. The list of claims is not complete, and a status is as of 24 December 2026.">
+  <Guess {...guess} />
+  <CalcLab id="use-cases" lab={mathLab} />
+</Lab>

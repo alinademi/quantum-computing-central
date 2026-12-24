@@ -1,6 +1,6 @@
 # hndl: lesson build (#129)
 
-[Issue #129](https://github.com/alinademi/quantum-computing-central/issues/129). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 95e24cf130c34d9cbeb198e6d5d2a485453672bd. Line numbers refer to `src/content/stops/hndl.mdx` at that commit. Sim `src/lib/sims/hndl.ts`, tests `hndl.test.ts`.
+[Issue #129](https://github.com/alinademi/quantum-computing-central/issues/129). Writer evidence for a new lesson. Audited 2026-12-24 at commit 95e24cf130c34d9cbeb198e6d5d2a485453672bd. Line numbers refer to `src/content/stops/hndl.mdx` at that commit. Sim `src/lib/sims/hndl.ts`, tests `hndl.test.ts`.
 
 **Scope:** harvest now, decrypt later, and Mosca's rule x + y > z. **Needs:** none.
 
@@ -52,3 +52,7 @@ Fetched on 2026-12-24 with `curl -sSL`, no cookies, logged out, all HTTP 200. Bo
 | ncsc-2025-pqc | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | published 20 March 2025 | 264421 | `fd7f17ab714297cd4df0190768300b58a287f4d253dfbd76d1af03c8bb928157` | Page title | "By 2035" |
 | rescorla-2026-ech | https://www.rfc-editor.org/rfc/rfc9849.html | RFC 9849, March 2026 | 240027 | `a597be69034f85883b7c56dec35a805a2bd5b603d8275da89d0bdb99052e052c` | Title and number | sections 3.2, 5, 5.1, 6.1.1, 10.10.5 |
 | barnes-2022-hpke | https://www.rfc-editor.org/rfc/rfc9180.html | RFC 9180 | 351470 | `2eb1e3854c68dd6f7a8a1b0684eb5f0cce355a618d21d5eb108a4679dd792297` | Title and number | section 4.1 |
+
+## Independent review, 2026-12-24, revision 1f13c7ce81fc050a02075af9ccc865362651db43
+
+PASS. The review is the `Review:` line for this revision on [#129](https://github.com/alinademi/quantum-computing-central/issues/129).

@@ -1,6 +1,6 @@
 # rsa: lesson build (#128)
 
-[Issue #128](https://github.com/alinademi/quantum-computing-central/issues/128). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 4b4513a48341668b48f0f2b9333eb31c26d45710. Line numbers refer to `src/content/stops/rsa.mdx` at that commit. Sim `src/lib/sims/rsa.ts`, tests `rsa.test.ts`.
+[Issue #128](https://github.com/alinademi/quantum-computing-central/issues/128). Writer evidence for a new lesson. Audited 2026-12-24 at commit 4b4513a48341668b48f0f2b9333eb31c26d45710. Line numbers refer to `src/content/stops/rsa.mdx` at that commit. Sim `src/lib/sims/rsa.ts`, tests `rsa.test.ts`.
 
 **Scope:** Shor's algorithm factors and takes discrete logs, which breaks RSA, Diffie-Hellman and elliptic curves. **Needs:** shor, crypto-basics (built).
 
@@ -60,3 +60,7 @@ Fetched on 2026-12-24 with `curl -sSL`, no cookies, logged out, all HTTP 200. Bo
 | aaronson-2018-qclec (pick) | https://www.scottaaronson.com/qclec.pdf | current | 7190602 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | Title page | PDF p. 151, section 19.1 |
 | dewolf-notes (pick) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | current | 1432933 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | Title page | PDF p. 167, section 18.1 |
 | chen-2016-ir8105 (pick) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf | 2016 | 199673 | `da3c1c6915e4043131a901d487c7a06de3b88d2e05ffe8a083e800f4e752559a` | Title page | PDF p. 6, section 1 |
+
+## Independent review, 2026-12-24, revision 1f13c7ce81fc050a02075af9ccc865362651db43
+
+PASS. The review is the `Review:` line for this revision on [#128](https://github.com/alinademi/quantum-computing-central/issues/128).

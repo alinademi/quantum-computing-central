@@ -66,17 +66,17 @@ A worked case. Every qubit flips with 10%, but qubit 7 only with 1.5%, and only 
 
 Matching flips qubit 7. The best decoder picks the other class. With equal chances of 1, 5 or 10% on this patch, matching does as well as the best.
 
-**Union-find** ([Delfosse and Nickerson](https://arxiv.org/pdf/1709.06218v3#page=3), 2017). All clusters with an odd number of lit checks grow by half a link at once and merge when they meet. A cluster that is even, or reaches the edge, stops. Then a correction is peeled off inside the clusters. It gives up some accuracy: when A, B and D light, the version here flips qubits 1, 4 and 5, although two flips (5 and 7) fit, and the two answers are in different classes.
+**Union-find** ([Delfosse and Nickerson](https://arxiv.org/pdf/1709.06218v3#page=3), 2017). All clusters with an odd number of lit checks grow by half a link at once and merge when they meet. A cluster that is even, or reaches the edge, stops. Then a correction is peeled off inside the clusters. On this patch it gives up some accuracy: when A, B and D light, the version here flips qubits 1, 4 and 5, although two flips (5 and 7) fit, and the two answers are in different classes.
 
-**Belief propagation.** Qubits 1 and 2 sit in check A and nowhere else, so their odds are always equal. It flips both, which leaves A dark, or neither. So this simple version (all messages updated together, 30 rounds) cannot explain **4** of the 9 single flips: 1, 2, 8 and 9.
+**Belief propagation.** Qubits 1 and 2 sit in check A and nowhere else. With all messages updated together, their odds are always equal, so it flips both, which leaves A dark, or neither. So this simple version (all messages updated together, 30 rounds) cannot explain **4** of the 9 single flips: 1, 2, 8 and 9.
 
-**OSD, order 0** ([Roffe and others](https://arxiv.org/pdf/2005.07016v2#page=7), 2020). Order the qubits from most to least suspect. Keep the first ones whose check patterns are independent, and solve for those alone. On this patch it repairs belief propagation completely.
+**OSD, order 0** ([Roffe and others](https://arxiv.org/pdf/2005.07016v2#page=7), 2020). Order the qubits from most to least suspect. Keep the first ones whose check patterns are independent, and solve for those alone. With it, on this patch and at all three settings of the lab, the result is as good as matching.
 
-**Neural.** [AlphaQubit](https://arxiv.org/pdf/2310.05900v1#page=7) (2023) is a transformer network. On data from Google's Sycamore chip, its logical error per round was 2.901% at distance 3 and 2.748% at distance 5. A standard matching decoder on the same data had 4.015% and 4.356%.
+**Neural.** [AlphaQubit](https://arxiv.org/pdf/2310.05900v1#page=7) (2023) is a transformer network. On data from Google's Sycamore chip, twenty such networks voting together had a logical error per round of 2.901% at distance 3 and 2.748% at distance 5. A standard matching decoder on the same data had 4.015% and 4.356%.
 
 **Reported figures.** Each belongs to its own set-up; do not rank them against each other.
 
-- **Matching, speed:** [sparse blossom](https://arxiv.org/pdf/2303.15933v2#page=1) (2023) took under 1 µs per round at distance 17, simulated circuit noise of 0.1%, on one core of an Apple M1 Max.
+- **Matching, speed:** [sparse blossom](https://arxiv.org/pdf/2303.15933v2#page=1) (preprint of 2023, revised 2025) took under 1 µs per round at distance 17, simulated circuit noise of 0.1%, on one core of an Apple M1 Max.
 - **Union-find:** its time grows [almost in step with the number of qubits](https://arxiv.org/pdf/1709.06218v3#page=1). Simulated threshold on the toric code: 9.9% with perfect checks, 2.6% with faulty ones (2017).
 - **Belief propagation with OSD:** in simulations of the toric code with perfect checks (2020), [belief propagation alone showed no threshold](https://arxiv.org/pdf/2005.07016v2#page=8). With OSD the threshold was [9.2% at order 0 and 9.9% with a wider search](https://arxiv.org/pdf/2005.07016v2#page=9).
 

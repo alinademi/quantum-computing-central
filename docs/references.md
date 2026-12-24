@@ -157,7 +157,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | benioff-1980-computer | Benioff | 1980 | The computer as a physical system: A microscopic quantum mechanical Hamiltonian model of computers as represented by Turing machines | Journal of Statistical Physics | Paper | Research | 10.1007/BF01011339 | - | https://www.researchgate.net/profile/Paul-Benioff/publication/226754042_The_computer_as_a_physical_system_A_microscopic_quantum_mechanical_Hamiltonian_model_of_computers_as_represented_by_Turing_machines/links/55c2360708aeb975673e3dce/The-computer-as-a-physical-system-A-microscopic-quantum-mechanical-Hamiltonian-model-of-computers-as-represented-by-Turing-machines.pdf#page=1 | Sections 5–6, finite classical computations modeled quantum mechanically |
 | mckay-2017-virtual-z | McKay et al. | 2017 | Efficient Z gates for quantum computing | Physical Review A | Paper | Research | 10.1103/PhysRevA.96.022330 | arXiv:1612.00858 | https://arxiv.org/abs/1612.00858 | Section I, Eqs. 10–19 |
 | barenco-1995-elementary | Barenco et al. | 1995 | Elementary gates for quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.52.3457 | arXiv:quant-ph/9503016 | - | - |
-| barker-2025-cswp39 | Barker et al. | 2025 | Considerations for Achieving Crypto Agility: Strategies and Practices | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.CSWP.39 | - | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39.pdf | - |
+| barker-2025-cswp39 | Barker et al. | 2026 | Considerations for Achieving Crypto Agility: Strategies and Practices | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.CSWP.39-upd1 | - | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf | December 2025, updated 29 June 2026; replaces the withdrawn CSWP 39 |
 | barry-2020-nv | Barry et al. | 2020 | Sensitivity optimization for NV-diamond magnetometry | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.015004 | arXiv:1903.08176 | - | - |
 | baumgratz-2014-coherence | Baumgratz, Cramer and Plenio | 2014 | Quantifying Coherence | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140401 | arXiv:1311.0275 | - | - |
 | beals-2001-polynomials | Beals et al. | 2001 | Quantum lower bounds by polynomials | Journal of the ACM | Paper | Research | 10.1145/502090.502097 | arXiv:quant-ph/9802049 | https://arxiv.org/abs/quant-ph/9802049 | - |
@@ -1029,7 +1029,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | may-2026-nlqc | May | 2026 | Entanglement cost in non-local quantum computation | arXiv | Lecture notes | Research | - | arXiv:2605.02840 | https://arxiv.org/abs/2605.02840v4 | Lower bounds so far are linear (PDF p. 134) |
 | may-2026-cds | May | 2026 | Conditional disclosure of secrets with polynomial randomness and quantum communication | arXiv | Preprint | Research | - | arXiv:2612.12420 | https://arxiv.org/abs/2612.12420v1 | Not peer reviewed; proofs not checked here |
 | bogner-2026-routing | Bogner | 2026 | Linear entanglement suffices for f-routing | arXiv | Preprint | Research | - | arXiv:2611.30947 | https://arxiv.org/abs/2611.30947v1 | Not peer reviewed; proofs not checked here |
-
+| newhouse-2023-sp1800-38 | Newhouse et al. | 2023 | Migration to Post-Quantum Cryptography (SP 1800-38, preliminary draft) | National Institute of Standards and Technology | Standard | University | - | - | https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1) | Publication page; preliminary draft of 19 December 2023 |
 
 ## Learn more
 
@@ -1959,10 +1959,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hybrid-crypto | stebila-2026-rfc9954 | Section 1.2, Motivation for Use of Hybrid Key Exchange | https://www.rfc-editor.org/rfc/rfc9954.html#section-1.2 |
 | hybrid-crypto | kwiatkowski-2026-rfc10024 | Section 2, Motivation (X25519MLKEM768) | https://www.rfc-editor.org/rfc/rfc10024.html#section-2 |
 | hybrid-crypto | alagic-2025-sp800227 | Section 4.6, Multi-Algorithm KEMs and PQ/T Hybrids | https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf#page=34 |
-| crypto-agility | barker-2025-cswp39 | Section 1, Introduction | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39.pdf#page=8 |
-| crypto-agility | barker-2025-cswp39 | Section 5, Crypto Agility Strategic Plan for Managing Organizations' Crypto Risks | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39.pdf#page=28 |
+| crypto-agility | barker-2025-cswp39 | Section 1, Introduction | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=7 |
+| crypto-agility | barker-2025-cswp39 | Section 5, Crypto Agility Strategic Plan for Managing Organizations' Crypto Risks | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=27 |
 | pqc-migration | moody-2026-ir8547 | Section 4, PQC Standards Transition Timeline | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=20 |
-| pqc-migration | barker-2025-cswp39 | Section 2, Historic Transitions and Challenges | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39.pdf#page=10 |
+| pqc-migration | barker-2025-cswp39 | Section 2, Historic Transitions and Challenges | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=9 |
 | crypto-coins | aggarwal-2018-bitcoin | Section III.B, Attacks on signatures | https://arxiv.org/abs/1710.10377v1 |
 | crypto-coins | roetteler-2017-ecc | Full paper: quantum resource estimates for elliptic curve discrete logs | https://arxiv.org/abs/1706.06752v3 |
 | pqc-in-tls | kwiatkowski-2026-rfc10024 | Section 1, Introduction | https://www.rfc-editor.org/rfc/rfc10024.html#section-1 |

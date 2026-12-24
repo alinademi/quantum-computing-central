@@ -1,0 +1,63 @@
+---
+description: "Routes, schedules and portfolios on a quantum computer: what is proven, what is only observed, and what the resource estimates say."
+answer: "Quantum algorithms can search and sample for good routes, schedules and portfolios, but no practical advantage is proven. The proven gain for blind search is quadratic. Some heuristics look promising in small simulations only."
+myth:
+  claim: "A quantum computer checks every route at once and picks the best."
+  truth: "A superposition can hold every route, but reading it gives just one. With equal weights, the chance that it is the best is one in the number of routes. An algorithm has to work to raise that chance."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/optimization-logistics.ts';
+
+<Depth level="kid">
+
+A van must visit many houses. Which order is shortest? With a few houses you can try them all. With many, there are more orders than anyone can try, so people use clever shortcuts.
+
+A quantum computer does not try them all and tell you the winner. It is more like a die that an algorithm tries to load, so that good orders come up more often.
+
+Where the picture breaks: a quantum computer works with amplitudes, which can cancel each other. A die has only chances, which cannot.
+
+</Depth>
+
+<Depth level="student">
+
+**A problem is a cost and some rules.** A route has a length. A timetable has clashes. A portfolio, a set of investments, has gain and risk. "Optimize" means: find a low cost without breaking a rule.
+
+**The list grows fast.** A round trip through n towns, with the same distance both ways and n at least 3, has $(n-1)!/2$ possible orders. For 10 towns that is 181,440. For 15 towns it is about 44 billion.
+
+**Writing a rule as a cost.** [QAOA](/learn/qaoa/) and [annealing](/learn/annealing/) look for the low end of a single cost. A common way to handle a rule is to give breaking it a price, called a penalty.
+
+**Worked example.** Choose exactly two of four investments, A to D, with made-up gains 5, 4, 3 and 2. A and B move together, so holding both adds 3 to the cost. Each gain lowers the cost by its size: the best pair is A with C, at −8. Without a penalty, taking all four costs −11 and wins, though it breaks the rule. Add the penalty $P\,(k-2)^2$, where k is the number chosen. With P = 1, three investments still win. With P = 3, A with C wins.
+
+**Limit.** Four investments give only 16 choices, which a laptop checks instantly. The example shows how a rule is written, not a speedup.
+
+</Depth>
+
+<Depth level="engineer">
+
+**A penalty that is large enough.** Let f be the cost and k the number chosen, and let at least one choice keep the rule. If $P>\max f-\min f$, every cheapest choice of $f+P\,(k-2)^2$ keeps the rule: a choice that breaks it costs at least $\min f+P$, which is above $\max f$. This is enough, not necessary. In the example it asks for P above 11, while 3 already works.
+
+**Proven.**
+
+- Searching blindly, [Grover-type search](/learn/minimum-finding/) needs about the square root of the number of choices. That is a quadratic gain, and [a quadratic gain on an exponential time is still exponential](https://arxiv.org/pdf/2312.02279v3#page=2). Classical programs also use the structure of a problem, and can solve [very large route problems close to optimally](https://arxiv.org/pdf/2312.02279v3#page=2).
+- Pirnay and others (2024) prove a [superpolynomial gap for approximate answers](https://arxiv.org/pdf/2212.08678v4#page=1), but only on specially built instances, and only if a cryptographic problem (inverting RSA) is hard for classical computers. The quantum side uses [Shor's](/learn/shor/) method. It is not a delivery or timetable problem.
+- For exact answers to useful problems, [it is open whether gains beyond quadratic exist](https://arxiv.org/pdf/2310.03011v2#page=81).
+
+**Heuristic.** [QAOA and its relatives](/learn/qaoa-variants/) and [annealing](/learn/annealing-claims/) are tried because they may work well, mostly [without a proof that they will](https://arxiv.org/pdf/2310.03011v2#page=81). One study (2024) simulated QAOA without noise on a hard signal-design puzzle (low autocorrelation binary sequences) with up to 40 qubits. In a [fit to those sizes](https://arxiv.org/pdf/2308.02342v2#page=5), its time to find the best answer grew like $1.46^N$, or $1.21^N$ when combined with quantum minimum finding, against $1.34^N$ for the best classical heuristic compared. This is numerical evidence, not a proof. It leaves out the large cost of error correction, and it is not a logistics problem.
+
+**Estimated.**
+
+- Sanders and others (2020), for a test model from physics with 512 variables: an error-corrected [simulated annealing would need about a day and about a million physical qubits](https://arxiv.org/pdf/2007.07391v2#page=1) for work a classical core could do in about four minutes. The assumptions favor the quantum side, for example that the quantum method needs exactly quadratically fewer steps. The physical error rate is 0.1%.
+- A portfolio study (2023) of a different method, a quantum interior point method, estimated for 100 assets about [8 million logical qubits and 7 × 10²⁹ T gates](https://arxiv.org/pdf/2211.12489v2#page=4), with data loading and readout counted. A laptop solves that size in seconds. The authors caution that this is not the final word on the method's cost.
+- A survey of the field says [quadratic or smaller speedups alone are unlikely to be useful](https://arxiv.org/pdf/2310.03011v2#page=76) for the foreseeable future, unless the overheads of error correction shrink greatly.
+
+These are dated estimates under stated assumptions, not limits of nature.
+
+</Depth>
+
+<Lab title="Write a rule as a penalty" intro="Choose the price of breaking the rule, and see which choice is cheapest." model="Classical demo" notShown="No quantum algorithm runs here. It checks all 16 choices one by one, which is impossible for large problems. The numbers are made up.">
+<Guess {...guess} />
+<CalcLab id="optimization-logistics" lab={mathLab} />
+</Lab>

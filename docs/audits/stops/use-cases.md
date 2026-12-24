@@ -16,7 +16,7 @@
 | uc-02 | Classical search needs order N queries; Grover order √N; "within a small constant factor" of the best quantum method (48; lab) | Theorem | PROVEN (classical), SOURCE-VERIFIED (quantum) | P1; Grover 1996 p. 1 | Query model |
 | uc-03 | No end-to-end gain found for search; quadratic too small under stated hardware assumptions (48; lab) | Reported | SOURCE-VERIFIED | Hoefler p. 4; Dalzell p. 81 | A forecast under assumptions, not a theorem |
 | uc-04 | Averaging: order 1/ε² samples against order 1/ε calls with the inverse (49; lab) | Theorem | PROVEN | P3, P4; Brassard et al. Theorem 12, p. 19 | Both at success 2/3, worst case |
-| uc-05 | Autocallable on 3 assets, 5 payment dates; about 10 MHz T gates for 1 s; about 50 MHz logical clock (49; lab) | Estimate, reported | SOURCE-VERIFIED | Chakrabarti pp. 3, 20; Dalzell p. 156 | One benchmark, 2021 methods |
+| uc-05 | Autocallable on 3 assets, 5 payment dates; 54 million sequential T layers, so about 54 million layers a second for a 1 s target; the paper prints 10 MHz, which does not follow; a clock of about 50 MHz is already orders of magnitude beyond what the survey foresees (49; lab) | Estimate, reported; rate is arithmetic | SOURCE-VERIFIED; rate PROVEN (P6) | Chakrabarti pp. 1, 3, 20; Dalzell p. 156 | One benchmark, 2021 methods |
 | uc-06 | Constant-depth quantum circuits solve 2D Hidden Linear Function; bounded fan-in classical circuits need depth growing with n (50; lab) | Theorem, reported | SOURCE-VERIFIED | Bravyi, Gosset, König p. 1 | Depth, not time |
 | uc-07 | Factoring: no tight classical lower bound; number field sieve superpolynomial; not ruled out that better exists (6, 55; lab; guess) | Reported | SOURCE-VERIFIED | Dalzell pp. 115, 116 | Status plausible, not proven |
 | uc-08 | Order finding with a sealed permutation: exponential query gap (55) | Theorem, reported | SOURCE-VERIFIED | Cleve p. 2, Theorem 2 | Not a bound for factoring |
@@ -43,6 +43,8 @@
 
 **P5. Worked example.** 785 × 10 µs = 7.85 ms. 500,000 × 1 ns = 0.5 ms. With these step times the quantum search wins only when (N/2) × 10⁻⁹ > (π/4)√N × 10⁻⁵, that is √N > 5000π, N above about 2.5 × 10⁸. The step times are made up for the example.
 
+**P6. The rate.** A T-depth of D means D layers of T gates that run one after another. Finishing them in s seconds needs D/s layers a second. D = 5.4 × 10⁷ and s = 1 give 5.4 × 10⁷, that is 54 million. A printed rate of 10 MHz would take 5.4 s. Running more T gates side by side inside a layer does not shorten the chain of layers.
+
 Reported, not proved here (published theorems): constant-depth separation (Bravyi, Gosset and König 2017, abstract); BQP-completeness of Fermi-Hubbard dynamics on planar graphs (Bao, Hayden, Salton and Thomas 2015); classical query lower bound for order finding (Cleve 1999, Theorem 2: Ω(2^(n/3)/√m) queries for m ≥ n).
 
 ## Test checks
@@ -52,7 +54,9 @@ Reported, not proved here (published theorems): constant-depth separation (Bravy
 ## Source errors and errata
 
 - Dalzell et al. v2, page 26, says spin-model dynamics is BQP-complete and cites Lloyd (1996), which shows how to simulate, not that it is hard. The lesson uses the page 18 statement on the Fermi-Hubbard model, whose cited paper proves the hardness.
-- Chakrabarti et al. give a T-gate rate of about 10 MHz (page 20); Dalzell et al. turn it into a logical clock of about 50 MHz (page 156). The lesson says which is whose.
+- Chakrabarti et al. v3, page 20 (published version, Quantum 5, 463, same text): "execute T-gates at a rate of 10MHz" for a 1 second target. Their own T-depth is 5.4 × 10⁷ (p. 1; Table 1, p. 3), which needs 54 million layers a second (P6). The first arXiv versions printed a T-depth of 4.6 × 10⁷ beside the same 10 MHz. Stamatopoulos and Zeng (arXiv 2307.14310v2, p. 1) give 45 MHz for a T-depth of 4.5 × 10⁷ in their own circuit, which agrees with P6. The lesson now gives 54 million and says that the paper prints 10 MHz.
+- Dalzell et al. v2, page 156, repeats about 10⁷ layers of T gates a second and speaks of a logical clock of about 50 MHz. The lesson uses only the survey's judgment that such a clock is far beyond what is foreseeable.
+- Erratum search, 2026-12-24, one look each: the Crossref record for 10.22331/q-2021-06-01-463 lists no update, the journal page shows no correction, and the arXiv history ends at v3. None found.
 
 ## Source manifest
 
@@ -78,3 +82,13 @@ Journal versions (the arXiv versions above were read), the Hoefler article on th
 ## Independent review, 2026-12-24, revision 714ab0eb3d89129cc996d93655fc44419c21e7bf
 
 PASS. The review is the `Review:` line for this revision on [#172](https://github.com/alinademi/quantum-computing-central/issues/172).
+
+## Follow-up, 2026-12-24: the pricing rate (#636)
+
+[Issue #636](https://github.com/alinademi/quantum-computing-central/issues/636). Changed at commit 04c19ae2a3d7de0aea4baf35b84ba5b197466e8b: one sentence group in line 49. Only uc-05 was checked again; the other rows stand as reviewed above. The lab text for this claim says only that the case needs a much faster machine than the survey foresees, which still holds. `option-pricing` quotes the qubit and T-depth figures and no rate. The curriculum line for `finance` (about 7,500 logical qubits, from the first arXiv versions) changes with #243. Stamatopoulos and Zeng: https://arxiv.org/pdf/2307.14310v2, p. 1, SHA-256 `e06bd0e05c184d5d072cbe707a5cae796cafc49cbdba2eb26c6cd3c2f9d74636`, 932126 bytes.
+
+## Independent review, 2026-12-24, revision 1443360e2e95082e6bfe9f1bc31a65fbff215905
+
+PASS. The review is the `Review:` line for this revision on [#636](https://github.com/alinademi/quantum-computing-central/issues/636).
+
+The changed claim (uc-05) read in full, its figures checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. The other rows stand as reviewed above. Not run: full browser suite, screen reader (#587).

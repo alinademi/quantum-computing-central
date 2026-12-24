@@ -573,6 +573,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "certified-randomness",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/certified-randomness.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "ef75c498a2e4faa3feb421f79d1cbaf8c5f7f3a87dfd8d86d55ead25c206b6b8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "channel-representations",
       "kind": "historical",
       "report": "docs/audits/batch-05.md",
@@ -585,6 +593,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "81b62ba13acefe3b6dda01f9e623859cfa9ea6271355cfdab5938de02a7072ee",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "chemistry-materials",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/chemistry-materials.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "4b72163eca0ae7ee17b2b3d1fea69d7c281c489747cf562dc063837e14808b41",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "circuit-cost",
@@ -807,6 +823,14 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "6a10cf80230aef5f9b1220eb2f3e39171c6d2f7df49a2948fdc6d3b1d7033f06",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "control-electronics",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/control-electronics.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "db1f1a10c50ee29fe00e4ffdf5a5992f73c6fecb3291dc1ce773346cad252f93",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "controlled-gates",
@@ -1232,6 +1256,14 @@
       "report": "docs/audits/stops/fiber-loss.md",
       "revision": "15f673f6e864ad74a498df4f5ad09ea82e8c9ec7",
       "fingerprint": "da26f7919f4f5120a8fc59d99de405cf2e7331a4f26d811f2787575ee477356c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "finance",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/finance.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "89eec92bde0c06cc6c61a2a144d2bd854b3b12a204a33ef4718dca32ce04e0f9",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1956,6 +1988,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "nobel-prizes",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/nobel-prizes.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "27144f94ed805393488890efee8aaf7dd8f15d140c609d1f5328018a3d767c49",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "noise-channels",
       "kind": "historical",
       "report": "docs/audits/batch-04.md",
@@ -2029,6 +2069,14 @@
       "report": "docs/audits/stops/openqasm.md",
       "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
       "fingerprint": "3d0bc881e47063badbb7bae200469abe4cfc295990585d17278020c11b17e7eb",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "optimization-logistics",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/optimization-logistics.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "977cddf3bfa6ef5f3ad48000408b4306f77720a96a7c4bdfa84849b9565c2046",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2503,6 +2551,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "quantum-imaging",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-imaging.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "153ae52b1e300cf02f3d54fb26700e2aa96e28be198cf728e78d8a62456a6dd7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-internet",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-internet.md",
@@ -2523,6 +2579,14 @@
       "report": "docs/audits/stops/quantum-memories.md",
       "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
       "fingerprint": "be1345813abd1276dd68a3693ab1ac443c44c9e1f964849f75844f35e5619bff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "quantum-ml",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-ml.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "18f430381decd7eb0bf71c5a670aa17bdd072c6c6dfd7e93bd3a3080d094d41e",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2979,6 +3043,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "speedup-check",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/speedup-check.md",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "7b7111e026f8f658d2978fb6785f10468b2450f094771b70728367d0a8c07baa",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "speedup-needs-structure",
       "kind": "reviewed",
       "report": "docs/audits/stops/speedup-needs-structure.md",
@@ -3415,8 +3487,8 @@
       "id": "use-cases",
       "kind": "reviewed",
       "report": "docs/audits/stops/use-cases.md",
-      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
-      "fingerprint": "731148bd2295d4157a896d203492bc828db9ae99f9480838a79029acbae5dec2",
+      "revision": "1443360e2e95082e6bfe9f1bc31a65fbff215905",
+      "fingerprint": "4c0b954b4598841be674786d106efa9c967964fb98d323dee40e1a515128ec3a",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

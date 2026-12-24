@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/adversary-method.ts';
 
 <Depth level="kid">
 
-A detective compares an empty row of boxes with rows each hiding one coin. A peek can settle only one difference. Weighting all the possible pairs shows how difficult telling them apart is, and so the fewest quantum checks any method can use. With the right signed weights, this bound gives the right order of quantum checks. Another way to find that order is to use arrows: each input allows certain arrows, and a yes answer means they can be combined to reach a target. The cost of showing that the target can or cannot be reached guides the algorithm. The detective picture breaks because in the real math even negative weights help.
+A detective compares an empty row of boxes with rows each hiding one coin. A peek can settle only one difference. Weighting all the possible pairs gives a score for how hard they are to tell apart. That score sets a floor: no quantum method that is usually right can use far fewer checks than it. With the right signed weights, this bound gives the right order of quantum checks. Another way to find that order is to use arrows: each input allows certain arrows, and a yes answer means they can be combined to reach a target. The cost of showing that the target can or cannot be reached guides the algorithm. The detective picture breaks because in the real math even negative weights help.
 
 </Depth>
 

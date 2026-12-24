@@ -88,6 +88,15 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kurilovich-2025-readout | Kurilovich et al. | 2025 | High-frequency dispersive readout of a superconducting qubit | arXiv | Preprint | Research | - | arXiv:2501.09161 | https://arxiv.org/abs/2501.09161v2 | v2, 12 November 2026 |
 | kawabata-2026-cryoelectronics | Kawabata | 2026 | Integration and Resource Estimation of Cryoelectronics for Superconducting Fault-Tolerant Quantum Computers | arXiv | Preprint | Research | - | arXiv:2601.03922 | https://arxiv.org/abs/2601.03922v2 | v2, 3 May 2026 |
 | ling-2016-up1 | Ling, Sanny and Moebs | 2016 | University Physics Volume 1 | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/university-physics-volume-1 | - |
+| kva-2012-background | Royal Swedish Academy of Sciences | 2012 | Measuring and manipulating individual quantum systems | Royal Swedish Academy of Sciences | Docs | Research | - | - | https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-scibackfy12.pdf | - |
+| kva-2012-popular | Royal Swedish Academy of Sciences | 2012 | Particle control in a quantum world | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-popfyen12.pdf | - |
+| kva-2012-release | Royal Swedish Academy of Sciences | 2012 | The Nobel Prize in Physics 2012: press release | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/en/news/nobelpriset-i-fysik-2012-2/ | - |
+| kva-2022-background | Royal Swedish Academy of Sciences | 2022 | Scientific background on the Nobel Prize in Physics 2022 | Royal Swedish Academy of Sciences | Docs | Research | - | - | https://www.kva.se/app/uploads/2022/10/scibackfyen22.pdf | - |
+| kva-2022-popular | Royal Swedish Academy of Sciences | 2022 | How entanglement has become a powerful tool | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/app/uploads/2022/11/popfyen22.pdf | - |
+| kva-2022-release | Royal Swedish Academy of Sciences | 2022 | The Nobel Prize in Physics 2022: press release | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/en/news/the-nobel-prize-in-physics-2022/ | - |
+| kva-2025-background | Royal Swedish Academy of Sciences | 2025 | Scientific background to the Nobel Prize in Physics 2025 | Royal Swedish Academy of Sciences | Docs | Research | - | - | https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-scientific-background_ed8rhfgb03.pdf | - |
+| kva-2025-popular | Royal Swedish Academy of Sciences | 2025 | Quantum properties on a human scale | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-popular-science-5.pdf | - |
+| kva-2025-release | Royal Swedish Academy of Sciences | 2025 | The Nobel Prize in Physics 2025: press release | Royal Swedish Academy of Sciences | Docs | Intro | - | - | https://www.kva.se/en/news/the-nobel-prize-in-physics-2025/ | - |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | liu-2025-amplification | Liu et al. | 2025 | Certified randomness amplification by dynamically probing remote random quantum states | arXiv | Preprint | Research | - | arXiv:2511.03686 | https://arxiv.org/abs/2511.03686v1 | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
@@ -2838,7 +2847,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | history | preskill-2021-forty | Section 1, Feynman and quantum computation (PDF p. 3) | https://arxiv.org/pdf/2106.10522v3#page=3 |
 | history | manin-1999-computing | Appendix: the 1980 passage on quantum automata (PDF p. 25) | https://arxiv.org/pdf/quant-ph/9903008v1#page=25 |
 | history | larose-2024-history | Section 2.2, the 2019 sampling experiment and its replies (PDF p. 3) | https://arxiv.org/pdf/2412.14703v3#page=3 |
-| nobel-prizes | myrvold-2024-bell | Section 4, Early experimental tests of Bell inequalities | https://plato.stanford.edu/entries/bell-theorem/#EarlExpeTestBellIneq |
+| nobel-prizes | kva-2012-popular | Popular science background, the 2012 prize | https://www.kva.se/app/uploads/2012/10/globalassets-priser-nobel-2012-fysik-popfyen12.pdf#page=1 |
+| nobel-prizes | kva-2022-popular | Popular science background, the 2022 prize | https://www.kva.se/app/uploads/2022/11/popfyen22.pdf#page=1 |
+| nobel-prizes | kva-2025-popular | Popular science background, the 2025 prize | https://www.kva.se/app/uploads/2025/10/nobel-physics-2025-popular-science-5.pdf#page=1 |
 | cloud | devitt-2016-cloud | Section I, Introduction: the first cloud chips (PDF p. 1) | https://arxiv.org/pdf/1605.05709v4#page=1 |
 | cloud | aws-braket-queue | When will my quantum task run? | https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html |
 | cloud | ibm-fair-share | Fair-share scheduler | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler |
@@ -2951,12 +2962,12 @@ No free, exact, reachable source (Picks row is `-`):
 
 Partial or weak cover:
 
-- `nobel-prizes`: only the 2022 Bell-test work (SEP). The 2012 and 2025 prizes need nobelprize.org, which is blocked.
 - `geopolitics`: NIST IR 8105 covers the crypto risk only. The export rule (Federal Register 2024-19633) and OECD pages are blocked.
 - `topological`: picks explain the Majorana route; no free source found for Majorana 1 (2025) or the 2026 critique.
 - `ft-algorithm-demos`: built from Bluvstein 2023, He et al. 2025 and Perlin et al. 2026 (Phys. Rev. X 16, 041048; arXiv 2603.04584).
 - `cryogenics`, `spin-qubits`, `sdk-zoo`: no pick at Beginner level. Picks are a research paper (Krinner), a graduate review (Burkard) and software papers (Killoran, Smith).
 - One pick only: `silicon-fab`, `tket`, `open-systems-sim`, `optimal-control`, `nobel-prizes`, `geopolitics`. (The current ft-algorithm-demos row has three picks.)
+- `nobel-prizes` now has three picks, from the academy's own texts; the line above is out of date for it.
 - Many papers have an open journal copy on nature.com, journals.aps.org, iopscience, pnas.org or springeropen, all blocked here. Those picks link the arXiv PDF instead (for example Linke, Bonilla Ataides, Wu, Kubica, Breuckmann, Babbush, Nation, Takagi, Lee, Fox, Tindall, Krinner).
 
 ## Could not verify

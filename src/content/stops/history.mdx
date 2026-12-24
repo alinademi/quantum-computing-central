@@ -1,0 +1,71 @@
+---
+description: "From ideas around 1980 to chips used over the internet: what was proposed, what was proved, what was run, and what is still a claim."
+answer: "Quantum computing grew in steps of different kinds: ideas around 1980 and 1981, a universal quantum computer on paper in 1985, Shor's factoring algorithm in 1994, small experiments from 1995, early chips from 1999, use over the internet in 2013 and 2016, and error correction reported below threshold in 2024. An idea, a proof, an experiment and a claim are different things, and they can be years apart."
+myth:
+  claim: "Richard Feynman invented the quantum computer in 1981."
+  truth: "His talk was one early step among several. Yuri Manin and Paul Benioff wrote about quantum models of computing in 1980, and David Deutsch defined a universal quantum computer in 1985."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/history.ts';
+
+<Depth level="kid">
+
+Think of how people learned to fly. Someone dreams of it. Someone shows on paper that a wing could work. Someone builds a small one. Someone says theirs beats the birds. Those are four different things.
+
+Quantum computers have the same four.
+
+- **The dream.** Around 1980 a few people wondered about computers that use quantum physics. In 1981 the scientist Richard Feynman said such a computer could copy how nature behaves.
+- **On paper.** In 1994 Peter Shor wrote down a method that would let a big enough quantum computer split a large number into the smaller numbers that multiply to make it.
+- **Small builds.** From 1995 scientists ran tiny ones in labs, and from 1999 they made early chips.
+- **From far away.** In 2013 and 2016 small chips were put on the internet for people to try.
+- **Fixing mistakes.** Quantum bits slip easily. Ways to catch the slips were worked out in the 1990s. In 2024 a team reported that using more bits to guard one bit made it safer.
+
+Where the picture breaks: the steps did not come in one neat line. Ideas, proofs and experiments kept going back and forth.
+
+</Depth>
+
+<Depth level="student">
+
+**Four kinds of step.** An *idea* is a proposal or a question. A *proof* is a result shown on paper, such as a theorem, an algorithm or an exact model. An *experiment* was run on real hardware. A *claim* is a result whose reach others dispute.
+
+**Ideas, around 1980.** In 1980 Yuri Manin wrote that perhaps a theory of quantum automata was needed; a [1999 talk of his](https://arxiv.org/pdf/quant-ph/9903008v1#page=25) gives the passage in English. In May 1981 Feynman proposed using quantum computers to simulate quantum systems, in a talk printed in 1982, [as reported by Preskill (PDF p. 3)](https://arxiv.org/pdf/2106.10522v3#page=3).
+
+**Models on paper.** In 1980 Paul Benioff gave a quantum model of a computer, [as reported by Preskill (PDF p. 4)](https://arxiv.org/pdf/2106.10522v3#page=4). In 1985 Deutsch [described a universal quantum computer](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=1).
+
+**An algorithm, 1994.** Shor gave a quantum algorithm that [factors numbers](https://arxiv.org/pdf/quant-ph/9508027v2#page=1) in a number of steps that grows only polynomially with their length. See [Shor's algorithm](/learn/shor/).
+
+**Early experiments and chips.** In 1995 Monroe and others ran a two-qubit gate on one trapped ion, which they call ["the first demonstration of a fundamental quantum logic gate that operates on prepared quantum states"](https://tf.nist.gov/general/pdf/140.pdf#page=1). In 1998 two groups ran a small algorithm with nuclear spins ([Chuang and others](https://arxiv.org/pdf/quant-ph/9801037v2#page=1); [Jones and Mosca](https://arxiv.org/pdf/quant-ph/9801027v2#page=1), who call theirs "the first successful implementation of a quantum algorithm on any physical system"). In 1999 Nakamura and others [controlled one superconducting qubit](https://arxiv.org/pdf/cond-mat/9904003v1#page=1) in a solid-state electronic device. In 2009 DiCarlo and others [ran two algorithms](https://arxiv.org/pdf/0903.2030v2#page=1) on a two-qubit superconducting processor.
+
+**Worked example: from paper to lab.** Shor's algorithm was published in 1994. In 2001 Vandersypen and others used it to [factor 15](https://arxiv.org/pdf/quant-ph/0112176v1#page=2) with seven nuclear spins. Counted by year of publication, that is 7 years. It was a small case: 15 is the simplest one that makes sense, and they [shortened the circuit](https://arxiv.org/pdf/quant-ph/0112176v1#page=7) (PDF pp. 7 and 8).
+
+**Over the internet.** The University of Bristol [announced](https://www.bristol.ac.uk/news/2013/9720.html) in 2013 that its chip would be open online, as "the world's first open-access system". IBM [put a five-qubit chip online](https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation) on 4 May 2016, and said it was making quantum computing available to the public "for the first time ever".
+
+**Error correction.** Shor's 1995 code protects one qubit by using nine, [as reported by Gottesman (PDF p. 2)](https://arxiv.org/pdf/0904.2557v1#page=2). In 1998 Cory and others ran [error correction with nuclear spins](https://arxiv.org/pdf/quant-ph/9802018v1#page=1). In 2024 Google Quantum AI reported a memory [below threshold](https://arxiv.org/pdf/2408.13687v1#page=1): its errors fell as the code grew. See [error correction](/learn/error-correction/) and [the threshold](/learn/threshold/).
+
+**A claim.** In 2019 Google reported a sampling task under the title ["quantum supremacy"](https://arxiv.org/pdf/1910.11333v2#page=1). Others disputed how hard the task was. See [quantum advantage](/learn/advantage/).
+
+One limit: this is a short thread. It leaves out many people and results, and it does not decide who came before whom.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Ideas and models.** As [Preskill reports](https://arxiv.org/pdf/2106.10522v3#page=3), Feynman argued in 1981 that a classical computer cannot efficiently hold the full quantum state of many particles, and asked for a computer made of quantum parts. Manin's [1980 passage](https://arxiv.org/pdf/quant-ph/9903008v1#page=25) argues that the state space of a quantum system grows far faster than a classical one. Benioff's work, [as reported by Preskill (PDF p. 4)](https://arxiv.org/pdf/2106.10522v3#page=4), was mainly about whether a quantum computer can run without losing energy, not about speed. [Deutsch 1985](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=1) described a quantum generalization of Turing machines and a universal quantum computer.
+
+**Algorithms and protection.** Shor's [factoring and discrete logarithm algorithms](https://arxiv.org/pdf/quant-ph/9508027v2#page=1) run on a hypothetical quantum computer in polynomial time; a short version appeared in November 1994 and the journal version in 1997. His nine-qubit code of 1995, [as reported by Gottesman (PDF p. 2)](https://arxiv.org/pdf/0904.2557v1#page=2), corrects any error on one qubit. A threshold theorem followed, reported here and not proved: in [Aharonov and Ben-Or](https://arxiv.org/pdf/quant-ph/9611025v2#page=4) (preprint 1996), if each qubit or gate fails independently with probability below a constant at each step, a long computation can still be made reliable at a cost that grows only polylogarithmically. They estimate the constant at about $10^{-6}$ for their scheme, and say Knill, Laflamme and Zurek found similar results independently.
+
+**Experiments.** The 1995 gate used two states inside one trapped atom and two states of its motion, so [both qubits sat in one ion](https://tf.nist.gov/general/pdf/140.pdf#page=1). The 2001 factoring used the bases a = 11 and a = 7, and the authors [simplified the circuit](https://arxiv.org/pdf/quant-ph/0112176v1#page=7): a multiplication became a controlled addition, and gates that would not change the result were removed (PDF pp. 7 and 8). The [2024 memory](https://arxiv.org/pdf/2408.13687v1#page=1) was a distance-7 surface code on 101 qubits, with a logical error of 0.143% per cycle, suppressed by a factor of 2.14 for each increase of the distance by two. The same paper says many applications need error rates below $10^{-10}$.
+
+**A claim and a reply.** Google's [2019 supplement](https://arxiv.org/pdf/1910.11333v2#page=1) carries the words "quantum supremacy" in its title. IBM researchers, Pednault and others, [estimated without running it](https://arxiv.org/pdf/1910.09534v2#page=1) that a supercomputer could simulate the 20-cycle circuits in about two and a half days (preprint). More in [quantum advantage](/learn/advantage/).
+
+**Dates.** Years on this page are years of publication unless a talk or preprint is named.
+
+</Depth>
+
+<Lab title="Idea, proof or experiment?" intro="Pick a thread. Each step shows its year, its kind and where it comes from." model="Math calculation" notShown="A complete history, or a ruling on who came before whom. Years are years of publication; a talk or preprint can be earlier.">
+  <Guess {...guess} />
+  <CalcLab id="history" lab={mathLab} />
+</Lab>

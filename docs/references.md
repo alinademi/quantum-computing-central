@@ -370,6 +370,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | azure-quantum-providers | Microsoft | 2026 | List of quantum computing providers on Azure Quantum | Microsoft Learn | Docs | University | - | - | https://learn.microsoft.com/en-us/azure/quantum/qc-target-list | Page dated 23 April 2026; read 24 December 2026 |
 | ibm-fair-share | IBM Quantum | - | Fair-share scheduler | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler | Read 24 December 2026 |
 | ibm-qpu-information | IBM Quantum | - | QPU information | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | Read 24 December 2026 |
+| manin-1999-computing | Manin | 1999 | Classical computing, quantum computing, and Shor's factoring algorithm | arXiv | Review | University | - | arXiv:quant-ph/9903008 | - | Appendix: passage from his 1980 book, in English |
+| monroe-1995-gate | Monroe et al. | 1995 | Demonstration of a Fundamental Quantum Logic Gate | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.75.4714 | - | https://tf.nist.gov/general/pdf/140.pdf | NIST copy |
+| cory-1998-correction | Cory et al. | 1998 | Experimental Quantum Error Correction | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.2152 | arXiv:quant-ph/9802018 | - | - |
+| nakamura-1999-coherent | Nakamura, Pashkin and Tsai | 1999 | Coherent control of macroscopic quantum states in a single-Cooper-pair box | Nature | Paper | Research | 10.1038/19718 | arXiv:cond-mat/9904003 | - | - |
+| dicarlo-2009-processor | DiCarlo et al. | 2009 | Demonstration of two-qubit algorithms with a superconducting quantum processor | Nature | Paper | Research | 10.1038/nature08121 | arXiv:0903.2030 | - | - |
 | dewolf-notes | de Wolf | 2019 | Quantum Computing: Lecture Notes | QuSoft, CWI and University of Amsterdam | Lecture notes | University | - | arXiv:1907.09415 | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | - |
 | ding-2023-multiple | Ding and Lin | 2023 | Simultaneous estimation of multiple eigenvalues with short-depth quantum circuit on early fault-tolerant quantum computers | Quantum | Paper | Research | 10.22331/q-2023-10-11-1136 | arXiv:2303.05714 | https://quantum-journal.org/papers/q-2023-10-11-1136/ | - |
 | divincenzo-2000-physical | DiVincenzo | 2000 | The Physical Implementation of Quantum Computation | Fortschritte der Physik | Paper | University | 10.1002/1521-3978(200009)48:9/11<771::AID-PROP771>3.0.CO;2-E | arXiv:quant-ph/0002077 | - | - |
@@ -2558,9 +2563,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hybrid-hpc | ibm-course-hpc | Compute resources: New type of resource, QPU | https://quantum.cloud.ibm.com/learning/en/courses/integrating-quantum-and-high-performance-computing/compute-resources#new-type-of-resource-qpu-quantum-processing-unit |
 | hybrid-hpc | ibm-course-hpc | Programming models: Programming model for QPUs | https://quantum.cloud.ibm.com/learning/en/courses/integrating-quantum-and-high-performance-computing/programming-models#programming-model-for-qpus |
 | hybrid-hpc | alexeev-2024-hpc | Full paper: quantum-centric supercomputing | https://arxiv.org/abs/2312.09733 |
-| history | hagar-2024-quantcomp | Section 1.3, Milestones | https://plato.stanford.edu/entries/qt-quantcomp/#Mile |
-| history | preskill-2021-forty | Section 1.3, From Feynman to Shor and beyond | https://arxiv.org/abs/2106.10522 |
-| history | dewolf-notes | Section 1.1, Introduction | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=13 |
+| history | preskill-2021-forty | Section 1, Feynman and quantum computation (PDF p. 3) | https://arxiv.org/pdf/2106.10522v3#page=3 |
+| history | manin-1999-computing | Appendix: the 1980 passage on quantum automata (PDF p. 25) | https://arxiv.org/pdf/quant-ph/9903008v1#page=25 |
+| history | larose-2024-history | Section 2.2, the 2019 sampling experiment and its replies (PDF p. 3) | https://arxiv.org/pdf/2412.14703v3#page=3 |
 | nobel-prizes | myrvold-2024-bell | Section 4, Early experimental tests of Bell inequalities | https://plato.stanford.edu/entries/bell-theorem/#EarlExpeTestBellIneq |
 | cloud | devitt-2016-cloud | Section I, Introduction: the first cloud chips (PDF p. 1) | https://arxiv.org/pdf/1605.05709v4#page=1 |
 | cloud | aws-braket-queue | When will my quantum task run? | https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html |

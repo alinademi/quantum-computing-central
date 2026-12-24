@@ -74,7 +74,7 @@ test('Given an error larger than the range you must already know, then the lab s
     const t = Number(w.value), T2 = n.value === 'none' ? Infinity : Number(n.value), range = 1 / (4 * t * US);
     const text = row({ wait: w.value, noise: n.value, total: s.value }, 'Typical error');
     const beyond = fromCircuit(t, T2, Number(s.value)) > range * (1 + 1e-6);
-    if (beyond) { washed.push(`T2 ${n.value}, wait ${w.value}, total ${s.value}`); assert.equal(text, 'none: noise has washed the swing out, so the result adds nothing to what you had to know already'); }
+    if (beyond) { washed.push(`T2 ${n.value}, wait ${w.value}, total ${s.value}`); assert.equal(text, 'too large to use: noise has washed the swing out, so the result adds nothing to what you had to know already'); }
     else assert.match(text, /^[\d,.]+ Hz$/);
   }
   assert.deepEqual(washed, ['T2 100, wait 500, total 10000', 'T2 100, wait 1000, total 10000', 'T2 100, wait 500, total 1000000', 'T2 100, wait 1000, total 1000000',

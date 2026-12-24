@@ -4,11 +4,11 @@ import { abs2, c, inner, ket0, ket1, minus, plus, type State } from '../quantum.
 import { makeGuess } from '../guess.ts';
 import { type MathLab } from './math-lab.ts';
 
-export type Protocol = 'bb84' | 'six';
+export type Protocol = 'two' | 'three';
 const R = Math.SQRT1_2;
 // The three bases are the three axes of the Bloch sphere. BB84 uses the first two.
 const BASES: State[][] = [[ket0(), ket1()], [plus(), minus()], [[c(R), c(0, R)], [c(R), c(0, -R)]]];
-export const basesOf = (protocol: Protocol): State[][] => BASES.slice(0, protocol === 'bb84' ? 2 : 3);
+export const basesOf = (protocol: Protocol): State[][] => BASES.slice(0, protocol === 'two' ? 2 : 3);
 const chance = (seen: State, sent: State) => abs2(inner(seen, sent));
 const tidy = (x: number) => Math.round(x * 1e12) / 1e12;
 
@@ -32,7 +32,7 @@ const h = (values: number[]) => -values.reduce((t, p) => (p > 0 ? t + p * Math.l
 /** Secret bits per kept bit with the plain one-way method, against the worst attack with error rate q in every basis.
  * Negative means that this method gives no key. */
 export const keyRate = (protocol: Protocol, q: number): number =>
-  protocol === 'bb84' ? 1 - 2 * h([q, 1 - q]) : 1 - h([1 - (3 * q) / 2, q / 2, q / 2, q / 2]);
+  protocol === 'two' ? 1 - 2 * h([q, 1 - q]) : 1 - h([1 - (3 * q) / 2, q / 2, q / 2, q / 2]);
 
 /** The error rate at which the plain method stops giving a key. */
 export function limit(protocol: Protocol): number {
@@ -50,7 +50,7 @@ const rate = (x: number) => (x > 0 ? x.toPrecision(3) : '0') + ' bits';
 export const SHARES = ['0', '0.25', '0.4', '1'];
 export const mathLab: MathLab = {
   controls: [
-    { key: 'protocol', label: 'Protocol', initial: 'bb84', options: [{ value: 'bb84', label: 'BB84: two bases' }, { value: 'six', label: 'Six-state: three bases' }] },
+    { key: 'protocol', label: 'Protocol', initial: 'two', options: [{ value: 'two', label: 'BB84: two bases' }, { value: 'three', label: 'Six-state: three bases' }] },
     { key: 'share', label: 'Share of the qubits that the spy reads and sends on', initial: '0', options: SHARES.map((value) => ({ value, label: percent(Number(value)) })) },
   ],
   run: (values) => {
@@ -72,8 +72,8 @@ export const mathLab: MathLab = {
 // The answer compares both protocols when the spy takes 40% of the qubits.
 const can = (protocol: Protocol) => keyRate(protocol, resend(protocol, 0.4).error) > 0;
 export const guess = makeGuess({
-  question: 'A spy reads and sends on 40% of the qubits. With the plain one-way method, which protocol can still make a key?',
+  question: 'A spy reads 40% of the qubits, each in a basis picked at random, and sends on what she read. With the plain one-way method, which protocol can still make a key?',
   choices: ['Only BB84', 'Only six-state', 'Both'],
-  answer: can('bb84') && can('six') ? 2 : can('six') ? 1 : 0,
+  answer: can('two') && can('three') ? 2 : can('three') ? 1 : 0,
   why: 'The same spy causes more errors in six-state. Set the share to 40% and change the protocol.',
 });

@@ -3,7 +3,7 @@ description: "Key distribution with three bases: what it gains in tolerated erro
 answer: "The six-state protocol is BB84 with a third basis. With the same kind of processing it tolerates a higher error rate: for the plain one-way method, with ideal devices and very long keys, a key is proven possible below 12.62% errors, against 11.00% for BB84. When the bases are picked equally often, it keeps about one qubit in three, against one in two."
 myth:
   claim: "Six-state tolerates more errors, so it survives a spy who touches more qubits."
-  truth: "A spy who reads and sends on qubits also causes more errors in six-state: about one in three of the kept bits she touched is wrong, against one in four. If she does this to 40% of the qubits, BB84 with the plain one-way method can still make a key and six-state with that method cannot."
+  truth: "Take a spy who reads qubits, each in a basis picked at random, and sends on what she read. She causes more errors in six-state: about one in three of the kept bits she touched is wrong, against one in four. If she does this to 40% of the qubits, then with ideal devices and very long runs BB84 with the plain one-way method can still make a key and six-state with that method cannot."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -57,7 +57,7 @@ with h the binary entropy and H the entropy of four chances. For six-state, pict
 - **One way: no key** above about 14.6% (BB84) and from 16.23% (six-state). Source: [Kraus, Gisin and Renner, p. 4](https://arxiv.org/pdf/quant-ph/0410215v2#page=4). Status: the paper's result, not checked here. Found on 24 December 2026, short search.
 - **Any method: no key** at 25% (BB84) and 33.3% (six-state). Source: [Gottesman and Lo, p. 4](https://arxiv.org/pdf/quant-ph/0105121v2#page=4). Status: proven; the argument is below. Found on 24 December 2026, short search.
 
-**Why no method works there.** A spy who reads every qubit and sends it on causes exactly these rates and keeps a note of what she sent; given her note and the public talk, Alice's data and Bob's stay independent, so her best guess of Alice's key is right at least as often as Bob's key matches it.
+**Why no method works there.** A spy who reads every qubit, each in a basis picked at random, and sends on what she read causes exactly these rates and keeps a note of what she sent; given her note and the public talk, Alice's data and Bob's stay independent, so her best guess of Alice's key is right at least as often as Bob's key matches it.
 
 A preprint of 9 December 2026 by [Shi and others](https://arxiv.org/pdf/2612.15380v1#page=1) claims that 20% and 27.64% are the exact limits for processing in both directions; it is not peer reviewed and has not been checked here.
 
@@ -67,7 +67,7 @@ A preprint of 9 December 2026 by [Shi and others](https://arxiv.org/pdf/2612.153
 
 </Depth>
 
-<Lab title="Two bases or three" intro="Choose the protocol and how many qubits a spy reads and sends on. See what is kept and whether the plain one-way method can still make a key. The key rate uses the error rate alone and assumes the worst attack that causes it. This spy is one way to cause it." model={["Exact simulation", "Math calculation"]} notShown="Noise, loss, short keys, real light sources and detectors, uneven choice of bases, other processing and other ways to spy.">
+<Lab title="Two bases or three" intro="Choose the protocol and how many qubits a spy reads and sends on. The spy picks a basis at random for each qubit she reads. See what is kept and whether the plain one-way method can still make a key. The key rate uses the error rate alone and assumes the worst attack that causes it. This spy is one way to cause it." model={["Exact simulation", "Math calculation"]} notShown="Noise, loss, short keys, real light sources and detectors, uneven choice of bases, other processing and other ways to spy.">
   <Guess {...guess} />
   <CalcLab id="six-state" lab={mathLab} />
 </Lab>

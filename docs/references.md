@@ -352,6 +352,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gharibian-2022-guided | Gharibian and Le Gall | 2022 | Dequantizing the Quantum singular value transformation: hardness and applications to Quantum chemistry and the Quantum PCP conjecture | Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing | Paper | Research | 10.1145/3519935.3519991 | arXiv:2111.09079 | https://arxiv.org/abs/2111.09079 | - |
 | gidney-2021-rsa | Gidney and Ekerå | 2021 | How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits | Quantum | Paper | Research | 10.22331/q-2021-04-15-433 | arXiv:1905.09749 | https://quantum-journal.org/papers/q-2021-04-15-433/ | - |
 | gidney-2021-stim | Gidney | 2021 | Stim: a fast stabilizer circuit simulator | Quantum | Paper | Research | 10.22331/q-2021-07-06-497 | arXiv:2103.02202 | - | - |
+| google-2021-repetition | Google Quantum AI et al. | 2021 | Exponential suppression of bit or phase errors with cyclic error correction | Nature | Paper | Research | 10.1038/s41586-021-03588-y | arXiv:2102.06132 | - | - |
 | gidney-2025-million | Gidney | 2025 | How to factor 2048 bit RSA integers with less than a million noisy qubits | arXiv | Paper | Research | - | arXiv:2505.15917 | - | - |
 | gilyen-2017-gradient | Gilyén, Arunachalam and Wiebe | 2017 | Optimizing quantum optimization algorithms via faster quantum gradient computation | arXiv | Paper | Research | - | arXiv:1711.00465 | https://arxiv.org/abs/1711.00465 | - |
 | gilyen-2019-qsvt | Gilyén et al. | 2019 | Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics | Proceedings of the 51st Annual ACM SIGACT Symposium on Theory of Computing | Paper | Research | 10.1145/3313276.3316366 | arXiv:1806.01838 | https://arxiv.org/abs/1806.01838 | - |
@@ -2303,7 +2304,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | toric-code | eczoo | Kitaev toric code: Description | https://errorcorrectionzoo.org/c/toric#description |
 | toric-code | dennis-2002-memory | Section III.A, Toric codes | https://arxiv.org/abs/quant-ph/0110143 |
 | repeated-rounds | dennis-2002-memory | Section III.C, Fault-tolerant recovery | https://arxiv.org/abs/quant-ph/0110143 |
-| repeated-rounds | fowler-2012-surface | Section XI, Errors during stabilizer measurement | https://arxiv.org/abs/1208.0928 |
+| repeated-rounds | fowler-2012-surface | Section V, Single qubit errors | https://arxiv.org/pdf/1208.0928v2#page=7 |
 | decoders | ibm-course-toolsadvantage | Error correction II: 5.2 Decoder families | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#52-decoder-families-across-code-families |
 | decoders | higgott-2023-blossom | Full paper: fast matching (MWPM) | https://arxiv.org/abs/2303.15933 |
 | decoders | delfosse-2021-unionfind | Full paper: union-find decoder | https://quantum-journal.org/papers/q-2021-12-02-595/pdf/ |

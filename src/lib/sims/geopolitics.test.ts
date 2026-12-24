@@ -44,6 +44,6 @@ test('the lab: it says which numbers match and never gives a legal answer', () =
 
 test('Given the page, then it gives no legal advice, names the texts read and leaves China out', () => {
   const page = readFileSync(new URL('../../content/stops/geopolitics.mdx', import.meta.url), 'utf8');
-  for (const text of ['not legal advice', 'Only US, UK and EU texts were read', '24 December 2026', 'was not read', '6 September 2024', '15 December 2026', '1 April 2024', '8 September 2025', 'annealing']) assert.ok(page.includes(text), text);
+  for (const text of ['not legal advice', 'Only US, UK and EU texts were read', '24 December 2026', 'was not read', '6 September 2024', '15 December 2026', '1 April 2024', '8 September 2025', 'annealing machines']) assert.ok(page.includes(text), text);
   assert.doesNotMatch(page, /China|Chinese|adversar/i);
 });

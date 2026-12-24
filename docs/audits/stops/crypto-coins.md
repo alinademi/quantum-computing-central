@@ -1,6 +1,6 @@
 # crypto-coins: lesson build (#250)
 
-[Issue #250](https://github.com/alinademi/quantum-algos/issues/250). Writer evidence for a new lesson. Audited 2026-12-24 at commit cfc93d7973e6a8ba4f0636c7f756bf4bb0cd5ff0. Line numbers refer to `src/content/stops/crypto-coins.mdx` at that commit.
+[Issue #250](https://github.com/alinademi/quantum-algos/issues/250). Writer evidence for a new lesson. Audited 2026-12-24 at commit ce3b20f012abb4bb069e0ad5564515e3c0b69778. Line numbers refer to `src/content/stops/crypto-coins.mdx` at that commit.
 
 **Scope:** which public keys on Bitcoin and Ethereum can be read, what a future quantum computer could do with them, and proposed fixes. **Needs:** rsa, hash-signatures. discrete-log owns the algorithm, q-day the machine estimates over time, pqc-migration official dates. No wallet advice, no price.
 

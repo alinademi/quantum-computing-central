@@ -1,6 +1,6 @@
 # repeaters: lesson build (#255)
 
-[Issue #255](https://github.com/alinademi/quantum-algos/issues/255). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit df4f11d55b4d07ee88996a38daee64fe0ed82a1d. Line numbers refer to `src/content/stops/repeaters.mdx` at that commit. Sim `src/lib/sims/repeaters.ts`, tests `repeaters.test.ts`.
+[Issue #255](https://github.com/alinademi/quantum-algos/issues/255). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ce3b20f012abb4bb069e0ad5564515e3c0b69778. Line numbers refer to `src/content/stops/repeaters.mdx` at that commit. Sim `src/lib/sims/repeaters.ts`, tests `repeaters.test.ts`.
 
 **Scope:** beat loss by chaining swaps and distillation; three generations, up to all-photonic designs. **Needs:** entanglement-swapping, entanglement-distillation, quantum-memories, repeaterless-bound (built). Loss, the bound, swapping, distillation and memories are linked, not taught again.
 

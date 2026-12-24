@@ -1,6 +1,6 @@
 # quantum-telescopes: lesson build (#258)
 
-[Issue #258](https://github.com/alinademi/quantum-algos/issues/258). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 88de1283130c2ff0a5faf04777c724a4c85b9447. Line numbers refer to `src/content/stops/quantum-telescopes.mdx` at that commit. Sim `src/lib/sims/quantum-telescopes.ts`, tests `quantum-telescopes.test.ts`.
+[Issue #258](https://github.com/alinademi/quantum-algos/issues/258). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit ce3b20f012abb4bb069e0ad5564515e3c0b69778. Line numbers refer to `src/content/stops/quantum-telescopes.mdx` at that commit. Sim `src/lib/sims/quantum-telescopes.ts`, tests `quantum-telescopes.test.ts`.
 
 **Scope:** join far-apart telescopes with shared entanglement for sharper images. **Needs:** entanglement-distribution, quantum-memories (built). Loss, repeaters and memories are linked, not taught again. distributed-sensing averages local phases; this lesson reads the phase between two arrivals of the same light.
 

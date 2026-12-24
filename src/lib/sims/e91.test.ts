@@ -77,8 +77,9 @@ test('Given the lab, then it shows the four terms, S, the pass mark, the key err
 });
 
 test('Given a value that is not in a menu, then the lab refuses it', () => {
-  for (const bad of [{ noise: '1.1' }, { spied: '2' }, { angle: '10' }, { noise: '' }])
-    assert.throws(() => mathLab.run({ ...defaults(mathLab), ...bad } as Record<string, string>), InputError);
+  const refused: Record<string, string>[] = [{ noise: '1.1' }, { spied: '2' }, { angle: '10' }, { noise: '' }];
+  for (const bad of refused)
+    assert.throws(() => mathLab.run({ ...defaults(mathLab), ...bad }), InputError);
 });
 
 test('Given the guess, then its answer comes from the model', () => {

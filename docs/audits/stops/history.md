@@ -1,6 +1,6 @@
 # history: lesson build (#165)
 
-[Issue #165](https://github.com/alinademi/quantum-algos/issues/165). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit a301c2ef6dc9df2251bbf56a26b66f9f8a34cfd1. Line numbers refer to `src/content/stops/history.mdx` at that commit. Sim `src/lib/sims/history.ts`, tests `history.test.ts`.
+[Issue #165](https://github.com/alinademi/quantum-algos/issues/165). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c0697962b4f9e16f462983accfacc8a364ebbbfd. Line numbers refer to `src/content/stops/history.mdx` at that commit. Sim `src/lib/sims/history.ts`, tests `history.test.ts`.
 
 **Scope:** from Feynman's 1981 idea and Shor's 1994 algorithm to first chips, cloud access and error correction. **Needs:** qubit (built).
 

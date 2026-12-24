@@ -45,7 +45,7 @@ const SCHEMES = ['two', 'one'], LENGTHS = ['1', '10', '25', '50', '110'], DEVICE
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'scheme', label: 'Scheme', initial: 'two', options: [{ value: 'two', label: 'Two photons: each node sends one, two clicks herald' }, { value: 'one', label: 'One photon: each node may send one, one click heralds' }] },
+    { key: 'scheme', label: 'Scheme', initial: 'two', options: [{ value: 'two', label: 'Two photons, two clicks' }, { value: 'one', label: 'One photon, one click' }] },
     { key: 'km', label: 'Fiber between the two nodes, km', initial: '10', options: options(LENGTHS) },
     { key: 'device', label: 'Chance a sent photon is caught and detected, fiber loss aside', initial: '0.1', options: options(DEVICES) },
     { key: 'a', label: 'One-photon scheme only: chance each node sends a photon', initial: '0.1', options: options(BRIGHT) },

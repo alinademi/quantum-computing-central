@@ -1,0 +1,117 @@
+---
+description: "Ask Qiskit to fit a circuit to a chip and see where your qubits end up. Then ask for counts or for averages."
+answer: "Qiskit is IBM's open-source kit for writing and running quantum programs in Python. Its transpiler rewrites a circuit to fit a chip, and can leave your qubits on other wires. Its two main primitives give counts (Sampler) or average values (Estimator)."
+myth:
+  claim: "After transpiling, wire 0 still holds my qubit 0."
+  truth: "Not always. Routing swaps qubits and need not swap them back. The result records where each one ends."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qiskit.ts';
+
+<Depth level="kid">
+
+Qiskit is a box of ready-made steps for quantum programs, made by IBM and open to everyone. You draw the steps as a circuit. Then you can ask for a tally of results or for an average.
+
+On some chips only neighbors can work together. If two [qubits](/learn/qubit/) that need each other sit apart, Qiskit can swap seats until they are side by side. It does not always swap them back. So before you read the answer, you must check who sits where.
+
+Qiskit can also send your steps to IBM's own computers. Newer versions no longer let you shape the light or radio pulses behind the steps.
+
+Where the picture breaks: nobody walks anywhere. A swap is three gates that exchange what two qubits hold, and on a real chip each gate adds errors.
+
+</Depth>
+
+<Depth level="student">
+
+**Install.** In a fresh virtual environment (the [install page](https://quantum.cloud.ibm.com/docs/en/qiskit/install-qiskit) says how):
+
+```sh
+python -m pip install qiskit==2.6.3
+```
+
+If you have not run a first program yet, start with [your first quantum program](/learn/hello-quantum/).
+
+**Fit a circuit to a line.** This circuit has a [CNOT](/learn/cnot/) from qubit 0 to qubit 2. We tell Qiskit that the chip has three wires in a line, 0, 1, 2, so wires 0 and 2 are not neighbors.
+
+```python
+from qiskit import QuantumCircuit, transpile
+from qiskit.quantum_info import Operator
+from qiskit.transpiler import CouplingMap
+
+circuit = QuantumCircuit(3)
+circuit.h(0)
+circuit.cx(0, 2)
+
+line = CouplingMap.from_line(3)
+out = transpile(circuit, coupling_map=line, basis_gates=['rz', 'sx', 'x', 'cx'],
+                initial_layout=[0, 1, 2], optimization_level=1, seed_transpiler=1)
+
+print(circuit.count_ops()['cx'], out.count_ops()['cx'])
+print(out.layout.final_index_layout())
+print(Operator.from_circuit(out).equiv(Operator(circuit)))
+```
+
+It printed:
+
+```text
+1 4
+[1, 0, 2]
+True
+```
+
+- `1 4`: one CNOT became four.
+- `[1, 0, 2]`: qubit 0 ended on wire 1, and qubit 1 on wire 0.
+- `True`: it is still the same operation, once you follow where the qubits went.
+
+[Transpiling](/learn/transpilation/) and [qubit routing](/learn/qubit-routing/) explain why. They show swapping there and back. Here nothing was swapped back.
+
+**Counts or averages.** Qiskit calls its two main ways of asking "primitives". The [Sampler](/learn/hello-quantum/) returns counts. The Estimator returns the [average value](/learn/expectation-values/) of a quantity you name. Here we ask four about a Bell pair.
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorEstimator
+
+circuit = QuantumCircuit(2)
+circuit.h(0)
+circuit.cx(0, 1)
+
+job = StatevectorEstimator().run([(circuit, ['ZZ', 'XX', 'YY', 'ZI'])])
+print([round(float(x), 6) for x in job.result()[0].data.evs])
+```
+
+It printed:
+
+```text
+[1.0, 1.0, -1.0, 0.0]
+```
+
+In order ZZ, XX, YY, ZI: the two qubits always agree in Z and in X, always disagree in Y, and one qubit on its own (ZI) averages 0.
+
+**Real machines and pulses.** The paper gives [Qiskit Runtime on IBM's computers](https://arxiv.org/pdf/2405.08810v3#page=3) as an example of a runtime environment, where ordinary processors sit next to the quantum ones. We ran everything here on our own computer. Since version 2.0 Qiskit [no longer has its pulse module](https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0).
+
+</Depth>
+
+<Depth level="engineer">
+
+The Qiskit paper's [Figure 1](https://arxiv.org/pdf/2405.08810v3#page=2) shows circuits, the transpiler's stages and the Estimator in one software stack.
+
+**The arguments.** `coupling_map` says which wires are [connected](/learn/connectivity/), and `initial_layout` [where each qubit starts](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/compiler/transpiler.py#L116). The [routing method](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/compiler/transpiler.py#L150) and [optimization level](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/compiler/transpiler.py#L177) can be chosen. [`final_index_layout()`](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/transpiler/layout.py#L629) gives the wire where each qubit ends, and [`Operator.from_circuit`](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/quantum_info/operators/operator.py#L389) takes that into account.
+
+**What it costs.** Take the plain method: swap one qubit along the line until the two are neighbors. For wires d apart that is d − 1 swaps of three CNOTs each, then the CNOT itself: 3d − 2 CNOTs. Swapping back makes it 6d − 5 CNOTs. We count CNOTs only, so the H is not counted. Other methods can do better, and Qiskit's router may choose another route.
+
+**The Estimator here is exact.** `StatevectorEstimator` computes the state vector, and its [result is exact for a circuit of gates only](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/statevector_estimator.py#L46).
+
+**Real machines.** IBM's computers are reached through a separate package, [qiskit-ibm-runtime](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime) (the service is now called IBM Quantum Compute, formerly Qiskit Runtime). It needs an account. Nothing here ran there.
+
+**Pulses.** Qiskit 2.0 [removed its pulse module](https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0).
+
+**Run on 24 December 2026** with Python 3.12.13, qiskit 2.6.3, on our own computer with no network. Other versions may give other gate counts, wire orders or names.
+
+</Depth>
+
+<Lab title="Where did my qubit go?" intro="Choose how far apart two qubits sit on a line. Then see where each one is after the CNOT, with and without swapping back." model="Exact simulation" notShown="Qiskit's own router and native gates, noise and real hardware.">
+  <Guess {...guess} />
+  <CalcLab id="qiskit" lab={mathLab} />
+</Lab>

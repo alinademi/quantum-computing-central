@@ -22,6 +22,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bahrami-2026-transmon | Bahrami et al. | 2026 | High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime | arXiv | Preprint | Research | - | arXiv:2612.10217 | https://arxiv.org/abs/2612.10217v1 | v1, 7 December 2026 |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
+| chen-2024-forte | Chen et al. | 2024 | Benchmarking a trapped-ion quantum computer with 30 qubits | Quantum | Paper | Research | 10.22331/q-2024-11-07-1516 | arXiv:2308.05071 | - | - |
 | ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
 | darpa-qbi | DARPA | 2026 | Quantum Benchmarking Initiative | DARPA | Report | Intro | - | - | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative | Performer list current to 8 October 2026; read 24 December 2026 |
 | darpa-qbi-stage-c-2026 | DARPA | 2026 | Four more teams enter Quantum Benchmarking Initiative's final stage | DARPA | Report | Intro | - | - | https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage | 7 October 2026; read 24 December 2026 |
@@ -30,6 +31,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | google-2026-neutral | Google Quantum AI | 2026 | Building superconducting and neutral atom quantum computers | Google blog | Vendor blog | Intro | - | - | https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/ | Vendor claim; 24 March 2026; read 24 December 2026 |
 | google-roadmap | Google Quantum AI | - | Roadmap | Google Quantum AI | Vendor release | Intro | - | - | https://quantumai.google/roadmap | Vendor claim; undated, read 24 December 2026 |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| ibm-2023-layer-fidelity | Wack and McKay | 2023 | Updating how we measure quantum quality and speed | IBM Quantum blog | Vendor blog | Intro | - | - | https://www.ibm.com/quantum/blog/quantum-metric-layer-fidelity | Vendor announcement; 20 November 2023; read 24 December 2026 |
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
 | ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
 | ibm-estimator-options | IBM Quantum | 2026 | Specify Estimator options | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options | Read 24 December 2026 |
@@ -161,6 +163,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | turturean-2026-aa | Turturean | 2026 | A proof of the Aaronson-Ambainis conjecture | arXiv | Preprint | Research | - | arXiv:2611.09773 | https://arxiv.org/abs/2611.09773v1 | v1, 6 November 2026, not peer-reviewed |
 | huffstutler-2026-aa | Huffstutler, Miloschewsky and Podder | 2026 | A short proof of the Aaronson-Ambainis Conjecture via the completion framework | arXiv | Preprint | Research | - | arXiv:2611.12795 | https://arxiv.org/abs/2611.12795v1 | v1, 9 November 2026, not peer-reviewed |
 | vazirani-2014-diqkd | Vazirani and Vidick | 2014 | Fully device-independent quantum key distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140501 | arXiv:1210.1810 | - | - |
+| wack-2026-clops | Wack | 2026 | CLOPS: Benchmarking System Speed at Utility Scale | arXiv | Preprint | Research | - | arXiv:2608.18044 | https://arxiv.org/abs/2608.18044v2 | v2, 21 August 2026 |
 | werner-2026-tfim | Werner | 2026 | Polynomial equivalence of the global transverse-field Ising model and the gate model of quantum computation | arXiv | Preprint | Research | - | arXiv:2607.01227 | https://arxiv.org/abs/2607.01227v1 | v1, 1 July 2026, not peer-reviewed |
 | imoto-2024-tfim | Imoto et al. | 2024 | Universal quantum computation using quantum annealing with the transverse-field Ising Hamiltonian | arXiv | Preprint | Research | - | arXiv:2402.19114 | https://arxiv.org/abs/2402.19114v2 | v2, 12 March 2025, not peer-reviewed |
 | belovs-2012-distinct | Belovs | 2012 | Adversary Lower Bound for Element Distinctness | arXiv | Paper | Research | - | arXiv:1204.5074 | https://arxiv.org/abs/1204.5074 | - |
@@ -2400,9 +2403,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-volume | cross-2019-volume | Full paper: quantum volume | https://arxiv.org/abs/1811.12926 |
 | quantum-volume | wack-2021-clops | Section III.B, Quantum volume | https://arxiv.org/abs/2110.14108 |
 | quantum-volume | baldwin-2022-volume | Section 6, the newer pass rule | https://arxiv.org/pdf/2110.14808v3#page=18 |
-| system-metrics | wack-2021-clops | Section III.C, Circuit layer operations per second | https://arxiv.org/abs/2110.14108 |
-| system-metrics | mckay-2023-layer | Full paper: layer fidelity and EPLG | https://arxiv.org/abs/2311.05933 |
-| system-metrics | proctor-2024-benchmarking | Full paper: benchmarking review | https://arxiv.org/abs/2407.08828 |
+| system-metrics | wack-2021-clops | Section III, how the speed score is run | https://arxiv.org/pdf/2110.14108v2#page=4 |
+| system-metrics | mckay-2023-layer | Layer fidelity and error per layered gate | https://arxiv.org/pdf/2311.05933v1#page=2 |
+| system-metrics | proctor-2024-benchmarking | What benchmarks can and cannot tell | https://arxiv.org/pdf/2407.08828v2#page=3 |
 | scaling | bravyi-2022-future | Section III, The path to large quantum systems | https://arxiv.org/abs/2209.06841 |
 | scaling | preskill-nisq | Section 7, The daunting climb to scalability | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=14 |
 | scaling | krinner-2019-cryogenic | Section 2, Sources of heat loads | https://arxiv.org/abs/1806.07862 |

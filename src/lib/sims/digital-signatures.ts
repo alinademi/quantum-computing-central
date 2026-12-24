@@ -3,7 +3,7 @@
 // and later measures it against the key that the signer declares. A mismatch is a "miss".
 import { makeGuess } from '../guess.ts';
 import { abs2, inner, ket0, ket1, plus, minus, tensor, add, scale, type State } from '../quantum.ts';
-import { InputError, type MathLab } from './math-lab.ts';
+import { type MathLab } from './math-lab.ts';
 
 export const KEY_LENGTHS = [20, 100, 400] as const;
 export type Rule = 'gap' | 'none';

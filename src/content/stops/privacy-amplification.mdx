@@ -1,0 +1,61 @@
+---
+description: "How two people shorten a partly leaked key with a random hash, how short it must be, and why just dropping bits is not enough."
+answer: "Privacy amplification shortens a key that a spy partly knows. Alice and Bob pick a hash function at random, say which in public, and keep its output. If the output is short enough for what the spy may know, she knows almost nothing about it, on average over the picks."
+myth:
+  claim: "To remove what a spy knows, just drop the bits she knows."
+  truth: "Alice and Bob do not know which bits she knows, and what she knows may not be single bits. A hash picked at random works without knowing either, if the result is short enough."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/privacy-amplification.ts';
+
+<Depth level="kid">
+
+Two friends share three secret coin flips. A stranger peeked at one of them, but the friends do not know which.
+
+So they make a new secret from the old one. First answer: are flip 1 and flip 3 different? Second answer: are flip 2 and flip 3 different? Whichever single flip the stranger saw, both answers are still a surprise to her. Three flips became two better ones.
+
+Where the picture breaks: a spy may know something vaguer than one flip. Real keys are very long, and the mixing rule is picked at random.
+
+</Depth>
+
+<Depth level="student">
+
+After a key exchange, Alice and Bob [fix their differences](/learn/info-reconciliation/). Their strings now match, but a spy may know part of them.
+
+**Worked example.** Keep k1 = b1 XOR b3 and k2 = b2 XOR b3. If the spy knows b1 only, then k2 uses two bits she cannot see, and k1 uses b3, which she cannot see. All four keys stay equally likely. The same happens if she knows b2 only or b3 only.
+
+**Where a fixed rule fails.** Suppose the spy knows b1 XOR b2. That is exactly k1 XOR k2, so only two keys are left. A rule known in advance can be targeted. So the rule is picked at random, after the spy has done her listening.
+
+**What is public.** The pick can be announced. It must reach Bob [unchanged](https://arxiv.org/pdf/2102.00021v2#page=28), over an authenticated channel.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Doubt, in bits.** Let X be the shared string and E what the spy holds. Let her best chance of guessing X from E be $2^{-k}$. Then k is the [min-entropy](/learn/randomness-extraction/) of X given E.
+
+**Two-universal hashing.** Pick a seed S uniformly, independent of X and E. The functions $h_S$ give l bits and must obey $\Pr_S[h_S(x)=h_S(x')]\le 2^{-l}$ for $x\ne x'$. Toeplitz matrices over bits, each diagonal one random bit, do: for a nonzero difference d, each output row brings in a diagonal bit that no earlier row used, at the first 1 of d. So every row of $T d$ is a fresh fair bit.
+
+**Lemma, for a spy with ordinary data.** Measure the spy's gain by the trace distance Δ between the pair (key, E) and a fair l-bit key next to the same E. Then
+
+$$
+\mathbb{E}_S\,\Delta \le \tfrac12\, 2^{-(k-l)/2}.
+$$
+
+This is the statement [behind seeded extractors](/learn/randomness-extraction/). **Proof.** Fix E = e, write p for the chances of X, and $q_s(z)$ for the chance of key z under seed s. Cauchy-Schwarz gives $\Delta_s=\tfrac12\sum_z|q_s(z)-2^{-l}| \le \tfrac12\sqrt{2^l\sum_z q_s(z)^2-1}$. Averaged over seeds, $\sum_z q_s(z)^2$ is the chance that two independent copies of X collide after hashing, at most $\sum_x p(x)^2+2^{-l}$. The square root is concave, so $\mathbb{E}_s\Delta_s\le\tfrac12\sqrt{2^l\sum_x p(x)^2}\le\tfrac12\sqrt{2^l\max_x p(x)}$. Concavity again, now over e, puts her guessing chance $2^{-k}$ in place of the maximum.
+
+**How long a key.** To have average distance at most ε, keep $l \le k - 2\log_2(1/\varepsilon) + 2$ bits. Error correction sent r bits in public, and [r bits cost at most r bits of doubt](/learn/info-reconciliation/). Example: 700 bits of doubt, 200 bits sent and ε = 10⁻¹⁰ leave 435 bits of key.
+
+**A quantum spy.** If E is a quantum memory, the same kind of hashing still works. [Tomamichel, Proposition 7.7](https://arxiv.org/pdf/1504.00233v5#page=120), gives $\Delta \le 2^{-(k-l)/2}$, in the same trace distance but without the ½, so $l \le k - 2\log_2(1/\varepsilon)$: two bits less than above. This is reported here, not proved. It is not automatic: [some other extractors](https://arxiv.org/pdf/1504.00233v5#page=119) that work against ordinary data fail against a quantum memory. The bound goes back to [Renner's thesis](https://arxiv.org/pdf/quant-ph/0512258v2#page=89).
+
+**What is still needed.** A number for k. In quantum key distribution it has to come from a [security proof](https://arxiv.org/pdf/2102.00021v2#page=29) and the measured errors. Hashing cannot supply it.
+
+</Depth>
+
+<Lab title="Cut or hash?" intro="The spy knows some of 8 secret bits. Shorten them two ways and compare what she learns. Distance 0 means the key looks fair to her. Numbers are rounded to four places." model="Math calculation" notShown="A spy with vaguer or quantum knowledge, error correction, authentication, long keys and finding how much she knows.">
+<Guess {...guess} />
+<CalcLab id="privacy-amplification" lab={mathLab} />
+</Lab>

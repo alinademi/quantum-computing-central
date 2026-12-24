@@ -1,6 +1,6 @@
 # other-pqc: lesson build (#210)
 
-[Issue #210](https://github.com/alinademi/quantum-algos/issues/210). Writer evidence for a new lesson. Audited 2026-12-24 at commit 71224a086de37bd195b828e68d28ca97d21742a2. Line numbers refer to `src/content/stops/other-pqc.mdx` at that commit. Model `src/lib/sims/other-pqc.ts`, tests `other-pqc.test.ts`.
+[Issue #210](https://github.com/alinademi/quantum-algos/issues/210). Writer evidence for a new lesson. Audited 2026-12-24 at commit 54e660eb0a11cc883e78a0f2cad58c5ff5a35fe8. Line numbers refer to `src/content/stops/other-pqc.mdx` at that commit. Model `src/lib/sims/other-pqc.ts`, tests `other-pqc.test.ts`.
 
 **Scope:** multivariate and isogeny schemes, the SIKE and Rainbow attacks of 2022, NIST's extra signature round. **Needs:** post-quantum (built, linked); it owns the family list and the one-line breaks. Lattices stay with lattice-crypto, codes with code-crypto.
 

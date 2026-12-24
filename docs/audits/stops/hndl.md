@@ -1,6 +1,6 @@
 # hndl: lesson build (#129)
 
-[Issue #129](https://github.com/alinademi/quantum-computing-central/issues/129). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 4b4513a48341668b48f0f2b9333eb31c26d45710. Line numbers refer to `src/content/stops/hndl.mdx` at that commit. Sim `src/lib/sims/hndl.ts`, tests `hndl.test.ts`.
+[Issue #129](https://github.com/alinademi/quantum-computing-central/issues/129). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 95e24cf130c34d9cbeb198e6d5d2a485453672bd. Line numbers refer to `src/content/stops/hndl.mdx` at that commit. Sim `src/lib/sims/hndl.ts`, tests `hndl.test.ts`.
 
 **Scope:** harvest now, decrypt later, and Mosca's rule x + y > z. **Needs:** none.
 

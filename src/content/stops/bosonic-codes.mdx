@@ -47,9 +47,9 @@ Where the picture breaks: a qubit can be in both messages at once, and the check
 
 <Depth level="engineer">
 
-**Binomial code and loss.** With a the lowering operator, a|0_L⟩ = √2 |3⟩ and a|1_L⟩ = √2 |1⟩. The norms are equal and the images orthogonal, so one loss is correctable exactly. After two losses, c₀|0_L⟩ + c₁|1_L⟩ is proportional to √3 c₀|2⟩ + c₁|0⟩. [Michael and others](https://arxiv.org/pdf/1602.00008v3#page=1) build binomial codes that correct more losses at the price of more photons.
+**Binomial code and loss.** With $a$ the lowering operator, $a|0_L\rangle=\sqrt2\,|3\rangle$ and $a|1_L\rangle=\sqrt2\,|1\rangle$. The norms are equal and the images orthogonal, so one loss is correctable exactly. After two losses, $c_0|0_L\rangle+c_1|1_L\rangle$ is proportional to $\sqrt3\,c_0|2\rangle+c_1|0\rangle$. [Michael and others](https://arxiv.org/pdf/1602.00008v3#page=1) build binomial codes that correct more losses at the price of more photons.
 
-**Losing no photon also changes the state.** In the time t with no loss, at loss rate κ, the amplitude of |n⟩ is multiplied by e^(−κtn/2). Logical 0 becomes (|0⟩ + e^(−2κt)|4⟩)/√2 and logical 1 becomes e^(−κt)|2⟩. Their lengths agree only to first order in κt. So with real, continuous loss the correction is approximate. The lab counts only whole lost photons.
+**Losing no photon also changes the state.** In the time t with no loss, at loss rate $\kappa$, the amplitude of $|n\rangle$ is multiplied by $e^{-\kappa tn/2}$. Logical 0 becomes $(|0\rangle+e^{-2\kappa t}|4\rangle)/\sqrt2$ and logical 1 becomes $e^{-\kappa t}|2\rangle$. Their lengths agree only to first order in $\kappa t$. So with real, continuous loss the correction is approximate. The lab counts only whole lost photons.
 
 **GKP code.** The [Gottesman, Kitaev and Preskill](https://arxiv.org/pdf/quant-ph/0008040v3#page=5) code puts the qubit on a grid in position x and momentum p, with [x, p] = i. In the square code, logical 0 and 1 differ by a shift of √π. The ideal code corrects shifts of x and of p that are each smaller than √π/2. A shift of x by u is measured only up to whole multiples of √π, and the fix picks the nearest one: right below √π/2, a logical flip between √π/2 and √π, and a tie at exactly √π/2. Ideal grid states need unlimited energy; real ones are approximations.
 

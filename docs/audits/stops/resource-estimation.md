@@ -1,6 +1,6 @@
 # resource-estimation: lesson build (#151)
 
-[Issue #151](https://github.com/alinademi/quantum-computing-central/issues/151). Writer evidence for a new lesson. Audited 2026-12-24 at commit c38b4f72b64a496ea3242946eb33b3e13fe94b38. Line numbers refer to `src/content/stops/resource-estimation.mdx`.
+[Issue #151](https://github.com/alinademi/quantum-computing-central/issues/151). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3c0b0d3d7b813128da9ebd36b4b91f2b7c220911. Line numbers refer to `src/content/stops/resource-estimation.mdx`.
 
 **Scope:** counting logical qubits, T gates and run time for a real task; RSA-2048 estimates fell from 20 million to under 1 million noisy qubits; a 2026 preprint claims under 100,000 qubits with qLDPC codes (not yet reviewed). **Needs:** magic-states, lattice-surgery, shor (built).
 

@@ -9,22 +9,24 @@
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | np-01 | Sums differ in currency, years, coverage and kind, so most cannot be added or ranked; myth (2-6) | Method | PROVEN | P1 | none |
-| np-02 | Meaning of authorized, committed, expected, enacted, requested, released, spent, ceiling (student level) | Definitions | BACKGROUND | the sources below use these words | plain glosses |
+| np-02 | Meaning of authorized, committed, expected, proposed, enacted, requested, released, spent, ceiling (student level) | Definitions | BACKGROUND | the sources below use these words | plain glosses |
 | np-03 | US Act of 21 Dec 2018: up to $80 million a year at NIST, $10 million per NSF center, $25 million per DOE center, fiscal 2019-2023 | Law | SOURCE-VERIFIED | Pub. L. 115-368 pp.1, 9, 11, 12 | none |
 | np-04 | US spent $456, $690, $851, $1,041, $1,036 million in fiscal 2019-2023; $1,006 million enacted 2024; $998 million requested 2025 | Official report | SOURCE-VERIFIED | NQI supplement pp.6, 9 | none |
 | np-05 | No later US report found; a Senate committee reported S. 3597 (16 Nov 2026), a House committee approved H.R. 8462 (29 Apr 2026); no enacted reauthorization found | Status by search | SOURCE-VERIFIED for the bills; search for the rest | S. 3597 as reported; House committee page | said as what we found |
 | np-06 | EU: Flagship from 2018, expected EU budget 1 billion euro over ten years; 152 million 2018-2022; over 400 million next phase; page undated | Official page | SOURCE-VERIFIED | Flagship page | undated said |
 | np-07 | Quantum Act proposed 25 Nov 2026; a proposal; no money figure read | Official page | SOURCE-VERIFIED | proposal page | none |
 | np-08 | UK: 2.5 billion pounds committed over ten years from 2024 (March 2023) | Official strategy | SOURCE-VERIFIED | strategy web version | none |
-| np-09 | UK: programme of up to 2 billion pounds announced 17 March 2026, including 1 billion for procurement; overlap with 2023 unknown | Press release | SOURCE-VERIFIED | release | "do not add" |
-| np-10 | Canada: Budget 2021 proposed C$360 million over seven years; strategy launched 13 Jan 2023 | Official pages | SOURCE-VERIFIED | both pages | none |
+| np-09 | UK: program of up to 2 billion pounds announced 17 March 2026, including 1 billion for procurement; overlap with 2023 unknown | Press release | SOURCE-VERIFIED | release | "do not add" |
+| np-10 | Canada: Budget 2021 proposed C$360 million over seven years, starting 2021-22; strategy launched 13 Jan 2023 | Official pages | SOURCE-VERIFIED | both pages | none |
 | np-11 | India: Rs 6,003.65 crore approved 19 April 2023 for 2023-24 to 2030-31 | Official release | SOURCE-VERIFIED | PIB release | none |
-| np-12 | India: released Rs 17.02 crore (2024-25) and 450.99 crore (to Nov 2025) to hub institutes; used 12.86 and 55.44 | Official annexure | SOURCE-VERIFIED | annexure, Grand Total | hub institutes only, said |
+| np-12 | India: released Rs 17.02 crore (2024-25) and 450.99 crore (2025-26) to hub institutes; used 12.86 (2024-25) and 55.44 (2025-26, till Nov 2025) | Official annexure | SOURCE-VERIFIED | annexure, Grand Total | hub institutes only, said |
 | np-13 | China: our search found no official total | Search result | SEARCH | P2 | said as a fact about the search |
 | np-14 | DARPA QBI asks about a useful machine by 2033; ceiling up to $300 million per team in the last stage | Official page | SOURCE-VERIFIED | DARPA page | not a national budget, said |
 | np-15 | UN General Assembly proclaimed 2025 the International Year (7 June 2024) | Resolution | SOURCE-VERIFIED | A/RES/78/287 | none |
 | np-16 | Worked example: the five US years total $4,074 million | Calculation | PROVEN | P1, test | none |
 | np-17 | Lab rows and guess | Calculation | PROVEN | P1, tests | `notShown` said |
+
+After review, three wording fixes in the commit that adds this line: India's use figures are dated as the annexure heads them, Canada's sum is called proposed, and the spelling is "program". The annexure's header was rendered and checked again.
 
 ## Proofs
 

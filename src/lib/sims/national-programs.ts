@@ -3,7 +3,7 @@
 import { makeGuess } from '../guess.ts';
 import { InputError, type MathLab } from './math-lab.ts';
 
-export type Kind = 'spent' | 'enacted' | 'committed' | 'expected' | 'approved' | 'released' | 'budgeted' | 'ceiling';
+export type Kind = 'spent' | 'enacted' | 'committed' | 'expected' | 'approved' | 'released' | 'proposed' | 'ceiling';
 export type Figure = { id: string; name: string; currency: string; millions: number; years: string; kind: Kind; covers: string };
 
 const usResearch = 'US federal agencies, quantum information research';
@@ -13,10 +13,10 @@ export const FIGURES: readonly Figure[] = [
   { id: 'us24', name: 'US, $1,006 million (FY2024)', currency: 'US dollars', millions: 1006, years: 'FY2024', kind: 'enacted', covers: usResearch },
   { id: 'uk', name: 'UK, £2.5 billion', currency: 'pounds', millions: 2500, years: 'ten years from 2024', kind: 'committed', covers: 'UK government, quantum technologies' },
   { id: 'eu', name: 'EU, €1 billion', currency: 'euros', millions: 1000, years: 'ten years from 2018', kind: 'expected', covers: 'the EU budget share of the Quantum Flagship' },
-  { id: 'ca', name: 'Canada, C$360 million', currency: 'Canadian dollars', millions: 360, years: 'seven years from 2021–22', kind: 'budgeted', covers: 'National Quantum Strategy' },
+  { id: 'ca', name: 'Canada, C$360 million', currency: 'Canadian dollars', millions: 360, years: 'seven years from 2021–22', kind: 'proposed', covers: 'National Quantum Strategy' },
   { id: 'in', name: 'India, Rs 6,003.65 crore', currency: 'rupees', millions: 60036.5, years: '2023–24 to 2030–31', kind: 'approved', covers: 'National Quantum Mission' },
-  { id: 'inr', name: 'India, Rs 450.99 crore released', currency: 'rupees', millions: 4509.9, years: 'April to November 2025', kind: 'released', covers: 'institutes in the mission’s hubs' },
-  { id: 'qbi', name: 'DARPA, up to $300 million', currency: 'US dollars', millions: 300, years: 'not stated', kind: 'ceiling', covers: 'one team in the last stage of one programme' },
+  { id: 'inr', name: 'India, Rs 450.99 crore released', currency: 'rupees', millions: 4509.9, years: '2025–26, as listed in December 2025', kind: 'released', covers: 'institutes in the mission’s hubs' },
+  { id: 'qbi', name: 'DARPA, up to $300 million', currency: 'US dollars', millions: 300, years: 'not stated', kind: 'ceiling', covers: 'one team in the last stage of one program' },
 ];
 
 export function figure(id: string): Figure {

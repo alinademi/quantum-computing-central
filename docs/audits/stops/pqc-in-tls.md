@@ -1,6 +1,6 @@
 # pqc-in-tls: lesson build (#302)
 
-[Issue #302](https://github.com/alinademi/quantum-computing-central/issues/302). Writer evidence for a new lesson. Written 2026-12-24 for commit 9082ee524693d603356b65077b2ef321e9dc15c6. Line numbers refer to `src/content/stops/pqc-in-tls.mdx` at that commit.
+[Issue #302](https://github.com/alinademi/quantum-computing-central/issues/302). Writer evidence for a new lesson. Written 2026-12-24 for commit ed2e8fcbc6c4552e2da9ad4379e9d7659c180b6e. Line numbers refer to `src/content/stops/pqc-in-tls.mdx` at that commit.
 
 **Scope:** real deployment of post-quantum methods: TLS, certificates, hybrid key exchange, bigger keys and signatures, side channels, compatibility and migration testing. **Needs:** hybrid-crypto, ml-kem, ml-dsa. How the methods work and how a hybrid joins keys are linked, not repeated.
 
@@ -11,21 +11,21 @@ Sources: K = kwiatkowski-2026-rfc10024, E = turner-2009-rfc5480, J = jones-2015-
 | ID | Claim (lines) | Type | Status | Evidence | Finding |
 |---|---|---|---|---|---|
 | C1 | X25519MLKEM768: client share 1216 bytes, server share 1120; X25519 32 each way (30) | source | SOURCE-VERIFIED | K sections 4.1 and 4.2 | - |
-| C2 | ECDSA P-256 public key 65 bytes, signature 64; TLS and certificates use DER, usually a few bytes longer (36, 39) | source | SOURCE-VERIFIED | E section 2.2 (uncompressed point, 1 + 32 + 32); J section 3.4 (64 octets); T section 4.3.3 (DER) | 64 is the raw form, used in every count here |
-| C3 | ML-DSA-44 public key 1312, signature 2420; 65 and 87 sizes in the lab (37) | source | SOURCE-VERIFIED | F p. 26, Table 2 | - |
-| C4 | certificates in between, one handshake signature, log signatures (41, 59) | source | SOURCE-VERIFIED | T section 4.5; L section 3; M introduction: policies often require two or more | - |
-| C5 | worked example 11,004 and 1442 (43) | math | PROVEN | P1, tests 1 and 2 | a lower bound |
-| C6 | before the address check a server sends at most three times what it received; a client pads to at least 1200 bytes (45, 55) | source and math | SOURCE-VERIFIED, PROVEN | Q sections 8.1 and 14.1; P2 | - |
-| C7 | preliminary NIST tests, about 60 ms round trip, bloated RSA chains: 10 KB and 18 KB added one round trip, 22 KB two (45) | source | SOURCE-VERIFIED | N pp. 40 and 41 | preliminary draft; chains are PEM text; the tests used X25519 with Kyber-512 |
-| C8 | a larger first message no longer fits one packet; some faulty servers reject it; test by sending half, waiting, sending the rest (5, 6, 47, 63) | source | SOURCE-VERIFIED | B, "What is the bug?" and the question on classical cryptography | - |
-| C9 | TCP: 10 segments, at most 14,600 bytes, experimental, April 2013 (57) | source | SOURCE-VERIFIED | W section 1 | a proposal widely used as a starting value; "common" is not measured here |
-| C10 | ML-DSA certificates in RFC 9881; TLS use in draft revision 06 of 11 September 2026, RFC Editor queue on 24 December 2026; Merkle tree certificates a draft of 2 December 2026 (59) | source | SOURCE-VERIFIED | C section 1; D and its datatracker page; M and its datatracker page | dated |
-| C11 | KyberSlash: divisions whose timing leaked secrets in various Kyber libraries (61) | source | SOURCE-VERIFIED | S introduction, version 2024.06.24 | says nothing about today's versions |
-| C12 | ML-DSA: great care against side channels; key recovery shown from one leaking step over many signatures; masking costs speed (61) | source | SOURCE-VERIFIED | C section 9 | - |
-| C13 | the hybrid groups text encourages resistant implementations, especially against remote attackers (61) | source | SOURCE-VERIFIED | K section 6 | - |
-| C14 | NIST's draft describes interoperability testing outside production (63) | source | SOURCE-VERIFIED | N p. 2 | - |
-| C15 | recorded traffic can be opened later, a signature only needs to hold at connection time; key exchange has moved first (65) | source | SOURCE-VERIFIED | B, "What about authentication?" | "that is one reason", not the only one |
-| C16 | the advice to measure, keep a way back and widen the rollout (63) | advice | ENGINEERING ADVICE | none claimed | ordinary release practice |
+| C2 | ECDSA P-256 public key 65 bytes, signature 64; TLS and certificates use DER, usually a few bytes longer (34, 37) | source | SOURCE-VERIFIED | E section 2.2 (uncompressed point, 1 + 32 + 32); J section 3.4 (64 octets); T section 4.3.3 (DER) | 64 is the raw form, used in every count here |
+| C3 | ML-DSA-44 public key 1312, signature 2420; 65 and 87 sizes in the lab (35) | source | SOURCE-VERIFIED | F p. 26, Table 2 | - |
+| C4 | certificates in between, one handshake signature, log signatures (39, 57) | source | SOURCE-VERIFIED | T section 4.5; L section 3; M introduction: policies often require two or more | - |
+| C5 | worked example 11,004 and 1442 (41) | math | PROVEN | P1, tests 1 and 2 | a lower bound |
+| C6 | before the address check a server sends at most three times what it received; a client pads to at least 1200 bytes (43, 53) | source and math | SOURCE-VERIFIED, PROVEN | Q sections 8.1 and 14.1; P2 | - |
+| C7 | preliminary NIST tests, about 60 ms round trip, bloated RSA chains: 10 KB and 18 KB added one round trip, 22 KB two (43) | source | SOURCE-VERIFIED | N pp. 40 and 41 | preliminary draft; chains are PEM text; the tests used X25519 with Kyber-512 |
+| C8 | a larger first message no longer fits one packet; some faulty servers reject it; test by sending half, waiting, sending the rest (5, 6, 45, 61) | source | SOURCE-VERIFIED | B, "What is the bug?" and the question on classical cryptography | - |
+| C9 | TCP: 10 segments, at most 14,600 bytes, experimental, April 2013 (55) | source | SOURCE-VERIFIED | W section 1 | a proposal widely used as a starting value; "common" is not measured here |
+| C10 | ML-DSA certificates in RFC 9881; TLS use in draft revision 06 of 11 September 2026, RFC Editor queue on 24 December 2026; Merkle tree certificates a draft of 2 December 2026 (57) | source | SOURCE-VERIFIED | C section 1; D and its datatracker page; M and its datatracker page | dated |
+| C11 | KyberSlash: divisions whose timing leaked secrets in various Kyber libraries (59) | source | SOURCE-VERIFIED | S introduction, version 2024.06.24 | says nothing about today's versions |
+| C12 | ML-DSA: great care against side channels; key recovery shown from one leaking step over many signatures; masking costs speed (59) | source | SOURCE-VERIFIED | C section 9 | - |
+| C13 | the hybrid groups text encourages resistant implementations, especially against remote attackers (59) | source | SOURCE-VERIFIED | K section 6 | - |
+| C14 | NIST's draft describes interoperability testing outside production (61) | source | SOURCE-VERIFIED | N p. 2 | - |
+| C15 | recorded traffic can be opened later, a signature only needs to hold at connection time; key exchange has moved first (63) | source | SOURCE-VERIFIED | B, "What about authentication?" | "that is one reason", not the only one |
+| C16 | the advice to measure, keep a way back and widen the rollout (61) | advice | ENGINEERING ADVICE | none claimed | ordinary release practice |
 
 ## Proofs
 

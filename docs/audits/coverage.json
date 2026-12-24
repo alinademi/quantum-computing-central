@@ -803,9 +803,10 @@
     },
     {
       "id": "digital-signatures",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/126",
-      "fingerprint": "05e7794e8e2fc12b147179b3a37550f398dc776d6c6091a3d9b518c81f46e379",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/digital-signatures.md",
+      "revision": "3e588ae4d8659bf3e0bd1bce468501f581be809d",
+      "fingerprint": "4aacf0bde903553cae7118f58ef4bcedf75333b35f471de64395462a76b7e79a",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1047,9 +1048,10 @@
     },
     {
       "id": "fingerprinting",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/127",
-      "fingerprint": "24072fe918be68eb8009533f83d5426b1a437dcd11261cc3291a31df3d66e873",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fingerprinting.md",
+      "revision": "3e588ae4d8659bf3e0bd1bce468501f581be809d",
+      "fingerprint": "7f3453cf2174e35d6dbadcff7cde16e664c0c4cdcfcce48a6b31d7467f0fceb6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

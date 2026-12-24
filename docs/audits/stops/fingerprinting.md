@@ -1,6 +1,6 @@
 # fingerprinting: lesson build (#127)
 
-[Issue #127](https://github.com/alinademi/quantum-algos/issues/127). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 5b2c1ebcd452dadba42d4f214e709db7d1bebd4c. Line numbers refer to `src/content/stops/fingerprinting.mdx` at that commit. Sim `src/lib/sims/fingerprinting.ts`, tests `fingerprinting.test.ts`.
+[Issue #127](https://github.com/alinademi/quantum-algos/issues/127). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5b2c1ebcd452dadba42d4f214e709db7d1bebd4c. Line numbers refer to `src/content/stops/fingerprinting.mdx` at that commit. Sim `src/lib/sims/fingerprinting.ts`, tests `fingerprinting.test.ts`.
 
 **Scope:** with no shared random numbers and a small fixed chance of error, a referee compares two big files from two quantum fingerprints exponentially shorter than classical ones; a taste of communication complexity. **Needs:** multi-qubit, interference (built).
 
@@ -53,3 +53,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | buhrman-2001-fingerprinting | https://arxiv.org/pdf/quant-ph/0102001v1 | arXiv v1 | 200, 134530 | `bbafa38f3b1600ba9b4e9b8b4a08c25dd296c25c7998edb93c1604c07b40015e` | Title and authors | PDF pp. 1-4 |
 | gavinsky-2008-smp | https://arxiv.org/pdf/0807.2758v2 | arXiv v2 | 200, 178847 | `d69b3e213acef17e31cf1ae35f503126c00498134387a745140bdceb8c9a9196` | Title and authors | PDF pp. 1-3 |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | arXiv 1907.09415v6, printed on page 1 | 200, 1432933 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | Title and author | PDF pp. 151-152 (Section 16.6) |
+
+## Independent review, 2026-12-24, revision 3e588ae4d8659bf3e0bd1bce468501f581be809d
+
+PASS. The review is the `Review:` line for this revision on [#127](https://github.com/alinademi/quantum-algos/issues/127).

@@ -1,6 +1,6 @@
 # digital-signatures: lesson build (#126)
 
-[Issue #126](https://github.com/alinademi/quantum-algos/issues/126). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 5b2c1ebcd452dadba42d4f214e709db7d1bebd4c. Line numbers refer to `src/content/stops/digital-signatures.mdx` at that commit. Sim `src/lib/sims/digital-signatures.ts`, tests `digital-signatures.test.ts`.
+[Issue #126](https://github.com/alinademi/quantum-algos/issues/126). Writer evidence for a new lesson. Audited 2026-12-24 at commit 5b2c1ebcd452dadba42d4f214e709db7d1bebd4c. Line numbers refer to `src/content/stops/digital-signatures.mdx` at that commit. Sim `src/lib/sims/digital-signatures.ts`, tests `digital-signatures.test.ts`.
 
 **Scope:** sign one bit with quantum public keys: no maths assumption, but trusted key delivery and one-time use. **Needs:** no-cloning, state-discrimination (built).
 
@@ -57,3 +57,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | amiri-2016-signatures | https://arxiv.org/pdf/1507.02975v2 | arXiv v2 | 200, 232983 | `a571dac644821ceef7e1c1665d89041519b7f971bef9b7a3a80da3eb3b1fc341` | Title and authors | PDF pp. 1-3 |
 | amiri-2015-signatures-review | https://arxiv.org/pdf/1508.01893v1 | arXiv v1 | 200, 520070 | `1bccfbeb21d71b5d00a6a044ef7148f97575aa1822e402e2835656f05c094dd3` | Title and authors | PDF pp. 2, 5, 6 |
 | pirandola-2020-advances | https://arxiv.org/pdf/1906.01645v1 | arXiv v1 | 200, 3523508 | `ef1cd2003e1a3a49d912a305a4ae3d04bf7a07e8cb84bdc497a921665ec96014` | Title and authors | PDF pp. 82-90 (Section XV) |
+
+## Independent review, 2026-12-24, revision 3e588ae4d8659bf3e0bd1bce468501f581be809d
+
+PASS. The review is the `Review:` line for this revision on [#126](https://github.com/alinademi/quantum-algos/issues/126).

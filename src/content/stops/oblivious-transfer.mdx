@@ -1,0 +1,79 @@
+---
+description: "Alice has two secrets and Bob may read one, without her learning which. See why quantum states alone cannot do this, and why a poor quantum memory can."
+answer: "In oblivious transfer Alice sends two strings, Bob gets the one he picks and learns nothing of the other, and Alice does not learn his pick. With no limit on the players, quantum protocols cannot do this, and secure computation between two distrustful players fails in general (Lo). It can be done if a cheating Bob can keep only a limited number of qubits, or if his quantum memory is noisy, for the kinds of attack each proof covers."
+myth:
+  claim: "Quantum physics lets two people who do not trust each other compute anything while keeping their inputs private."
+  truth: "Not without a limit. Lo showed that if Bob alone gets the result of a function of both inputs, and Alice learns nothing of his input, then a Bob with unlimited quantum memory can get the result for every input he could have used."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/oblivious-transfer.ts';
+
+<Depth level="kid">
+
+Alice has two secret notes. Bob may read one of them. He must not read the other, and Alice must not find out which one he picked. Working something out from two people's secrets, without giving the secrets away, is called secure computation.
+
+If Alice and Bob may use any machines they like, quantum messages cannot do this. A Bob who can keep every quantum bit safe can get both notes.
+
+Here is a trick that works when his memory is poor. Alice sends quantum bits, each written straight or slanted, picked at random. The straight ones hold the first note and the slanted ones the second. Bob has to read each one before Alice says how it was written. So he picks one way, reads everything that way, and gets one note right.
+
+A cheater wants to wait, and read each bit after Alice tells. For that he must keep the quantum bits unharmed in the meantime. That is very hard to do. If his memory is bad, or too small, he will almost surely fail to get both notes.
+
+Where the picture breaks: the other note is not simply blank. Reading in a way halfway between straight and slanted gets each bit right about 85 times in 100. The real trick squeezes each long note into a short secret, so that knowing it only partly is not enough.
+
+</Depth>
+
+<Depth level="student">
+
+In **1-out-of-2 oblivious transfer**, Alice has two bit strings, $s_0$ and $s_1$, and Bob has a choice c. At the end Bob has $s_c$ and knows nothing about the other string, and Alice knows nothing about c.
+
+**Why it fails with no limits.** To hide c from Alice, what she holds at the end must look the same for both choices. Then Bob, who keeps his whole side quantum, can turn the run for c = 0 into the run for c = 1 by acting on his own side only. It is the same trick as in [bit commitment](/learn/bit-commitment/). So he can read both strings. This is Lo's result: secure computation between two distrustful players fails in general.
+
+**A simple protocol.** It uses the four states of [BB84](/learn/bb84/).
+
+1. Alice sends n qubits, each a random bit in a random basis, 0/1 or +/−.
+2. Bob measures every qubit at once, in the basis given by his choice c.
+3. Both wait.
+4. Alice says the bases, and two random scrambling rules (hash functions). $s_0$ is the scrambled string of the bits she sent in 0/1, and $s_1$ of those in +/−.
+5. Bob has the right bits for one basis, so he can compute $s_c$.
+
+**What stops Bob** is the wait. To get both strings he would have to keep the qubits until he hears the bases. **What stops Alice** is that Bob never sends her anything, so she cannot learn c. That a cheating Alice gains nothing else either is a separate proof.
+
+**When it does work.** Proofs cover two kinds of poor memory. His memory holds too few qubits: fewer than n/4, less an allowance for the string length. Or whatever he stores gets noise, qubit by qubit, and he treats each qubit on its own.
+
+**Worked numbers.** A cheating Bob whose memory keeps each qubit with chance r = 0.6, and otherwise leaves a random one, is right about a stored bit with chance (1 + 0.6)/2 = 80%. Measuring at once, halfway between the bases, is better: about 85%. With each qubit attacked on its own, all 20 bits of a 20-qubit run come out right about 4% of the time.
+
+One limit: these numbers are for attacks on one qubit at a time, with a perfect source and perfect devices for honest players.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Lo's setting.** Alice has input i and Bob input j, only Bob is to get f(i, j), both may do any quantum operation on their own side, with unlimited memory and no trusted helper, and the protocol is ideal in that (a) Bob learns f(i, j) with certainty and (b) Alice learns nothing about j.
+
+**The result.** Then Bob can get f(i, j) for every j, not only his own ([Lo 1997](https://arxiv.org/pdf/quant-ph/9611031v2#page=7)). For oblivious transfer, j = c and $f = s_c$: he gets both.
+
+*Proof.* Keep every step of the protocol quantum. Let Alice hold her input in superposition, $\sum_i |i\rangle_D |i\rangle_A/\sqrt n$, keeping D, and let $\psi_j$ be the final state on DA and Bob's side B. Such an Alice can still try to learn j, so (b) says her state on DA is the same for every j. Two pure states with the same state on DA differ by a unitary on B: $(I \otimes U)\psi_{j} = \psi_{j'}$. Since U does not touch D, it works on each branch i separately, so one U serves every i. Now let Alice simply have the input i. By (a), Bob's measurement for $f(i,j)$ has a certain result, so it leaves the state unchanged. He therefore measures for j, applies U, measures for j′, and so on.
+
+**Both get the result.** For a function that both learn, [Buhrman, Christandl and Schaffner, Theorem 2](https://arxiv.org/pdf/1201.0849v2#page=4) (reported, not proved here): if a quantum protocol is correct and secure against a cheating Bob up to errors ε, in their real-versus-ideal sense, then Alice has a strategy that gives her a value ṽ such that, for every one of her inputs u, f(u, ṽ) equals f(u, v) on Bob's true input v with chance at least 1 − 28ε.
+
+**What still works.** Functions where one answer already gives away all the others: for one-sided f = i XOR j, Alice can simply send i. So secure two-party computation fails in general, not for every function. Quantum key distribution also still works, because there Alice and Bob trust each other.
+
+**The protocol's two sides.** *Alice:* Bob sends nothing, so she cannot learn c. Stronger: whatever a cheating Alice does, two strings are fixed that do not depend on c, and an honest Bob outputs the one he chose. Reported: [Damgård, Fehr, Renner, Salvail and Schaffner, Proposition 4.5](https://arxiv.org/pdf/quant-ph/0612014v2#page=10), with ideal devices. To send strings of her own choice, Alice then uses $s_0$ and $s_1$ as one-time pads for them.
+
+**Small memory.** Reported: [the same paper, Theorem 4.6](https://arxiv.org/pdf/quant-ph/0612014v2#page=11). For this protocol with strings of ℓ bits, let a cheating Bob hold at most q qubits of quantum memory when the bases are announced, with no other limit. If n/4 − 2ℓ − q grows at least in proportion to n, then there is a bit C′ such that the string $s_{1-C'}$ is within ε of uniform, given all Bob holds and $s_{C'}$, with ε shrinking faster than any power of 1/n. Honest players need no quantum memory. The first results of this kind ([2005](https://arxiv.org/pdf/quant-ph/0508222v2#page=1)) were for commitment and a different, simpler kind of transfer. A later building block, not oblivious transfer itself, stays secure while the cheater holds fewer than n − O(log² n) qubits ([Dupuis, Fawzi and Wehner](https://arxiv.org/pdf/1305.1316v3#page=4)).
+
+**Noisy memory.** The setting of [Wehner, Schaffner and Terhal](https://arxiv.org/pdf/0711.2895v3#page=4): a cheating Bob acts on **each qubit on its own** when it arrives, and whatever he stores of it then passes through noise $N(\rho) = r\rho + (1-r)I/2$, again each on its own. After the announcement he may measure everything together. Reported (their Theorem 2): for a single qubit, whatever first step he takes that leaves one qubit to store, the chance to guess a 0/1 bit times the chance to guess a +/− bit is at most $\Delta^2$, where Δ = (1 + r)/2 if r ≥ 1/√2 and Δ = cos²(π/8) if r < 1/√2. Their bound for the protocol: one of the strings is within $2^{\ell/2-1}\,\Delta^{n\log_2(4/3)/2}$ of uniform. For r < 1 that goes to zero when ℓ is a small enough share of n. It says nothing about storage or first measurements that act on several qubits together. [König, Wehner and Wullschleger](https://arxiv.org/pdf/0906.1030v4#page=3) later treated general memory channels, under a condition on how much can be read back from them.
+
+**Where 85% comes from**, with no memory at all. Bob measures at once; each result names a guess $g_0$ to use if the basis was 0/1 and $g_1$ if it was +/−. With effects $E_{g_0g_1}$ summing to I, his chance is $\tfrac14 \sum \mathrm{tr}\big[E_{g_0g_1}\big(|g_0\rangle\langle g_0| + |g_1\rangle_\times\langle g_1|\big)\big]$, where $|g\rangle_\times$ is $|{+}\rangle$ or $|{-}\rangle$ for g = 0 or 1. Each bracket has largest eigenvalue 1 + 1/√2, and the traces of the effects add to 2. So the chance is at most $\tfrac12(1 + 1/\sqrt2) = \cos^2(\pi/8) \approx 85.4\%$, reached by the basis halfway between.
+
+**What the users need:** a source of single BB84 qubits, measurement on arrival, a wait, and in this simple version no errors in the honest run. The limit on the cheater's memory only has to hold during that wait: a better memory built later cannot bring back qubits from an old run. A limit on classical memory gives much less: it can only stop cheaters whose memory is at most [about the square](https://arxiv.org/pdf/quant-ph/0508222v2#page=1) of what honest players need.
+
+</Depth>
+
+<Lab title="Store it or read it now?" intro="Set how good a cheating Bob's memory is. Compare storing each qubit with measuring it at once, one qubit at a time." model="Ideal probabilities" notShown="Attacks that act on several qubits together, the scrambling step that removes partial knowledge, noise and loss for honest players, a cheating Alice and limits on the number of stored qubits.">
+  <Guess {...guess} />
+  <CalcLab id="oblivious-transfer" lab={mathLab} />
+</Lab>

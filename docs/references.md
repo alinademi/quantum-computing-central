@@ -1050,6 +1050,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dierks-2008-tls12 | Dierks and Rescorla | 2008 | The Transport Layer Security (TLS) Protocol Version 1.2 | RFC Editor (RFC 5246) | Standard | Graduate | 10.17487/RFC5246 | - | https://www.rfc-editor.org/rfc/rfc5246.html | Obsoleted by RFC 8446 and then 9846; cited for TLS 1.2 |
 | litinski-2023-ecc | Litinski | 2023 | How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates | arXiv | Preprint | Research | - | arXiv:2306.08585 | https://arxiv.org/abs/2306.08585 | - |
 | ncsc-2025-pqc | National Cyber Security Centre | 2025 | Timelines for migration to post-quantum cryptography | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | Published 20 March 2025 |
+| ncsc-2025-quantum-networking | National Cyber Security Centre | 2025 | Quantum networking technologies | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/paper/quantum-networking-technologies | Version 1.0, 5 August 2025; read 24 December 2026 |
+| mosca-2012-qkd-ake | Mosca, Stebila and Ustaoglu | 2012 | Quantum key distribution in the classical authenticated key exchange framework | arXiv | Preprint | Research | - | arXiv:1206.6150 | https://arxiv.org/abs/1206.6150v1 | QKD with computationally secure signatures; long-term secrecy |
 | rescorla-2026-ech | Rescorla, Oku, Sullivan and Wood | 2026 | TLS Encrypted Client Hello | RFC Editor (RFC 9849) | Standard | Graduate | 10.17487/RFC9849 | - | https://www.rfc-editor.org/rfc/rfc9849.html | - |
 | barnes-2022-hpke | Barnes, Bhargavan, Lipp and Wood | 2022 | Hybrid Public Key Encryption | RFC Editor (RFC 9180) | Standard | Graduate | 10.17487/RFC9180 | - | https://www.rfc-editor.org/rfc/rfc9180.html | - |
 | lo-chau-1997-commitment | Lo and Chau | 1997 | Is Quantum Bit Commitment Really Possible? | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.3410 | arXiv:quant-ph/9603004 | https://arxiv.org/abs/quant-ph/9603004v2 | The same attack, exact and approximate cases (PDF p. 3) |
@@ -1924,9 +1926,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | privacy-amplification | portmann-2022-security | Section V.D, Privacy amplification | https://arxiv.org/abs/2102.00021v2 |
 | privacy-amplification | tomamichel-2016-finite | Section 7.3, Randomness Extraction (Leftover Hash Lemma) | https://arxiv.org/abs/1504.00233v5 |
 | privacy-amplification | pirandola-2020-advances | Section IX.B.1, Privacy amplification | https://arxiv.org/abs/1906.01645v1 |
-| authentication | dewolf-notes | Chapter 18, footnote 1 (the authenticated classical channel) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=168 |
-| authentication | portmann-2022-security | Section VII.A, Authentication | https://arxiv.org/abs/2102.00021v2 |
-| authentication | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |
+| authentication | portmann-2022-security | Section VII.A, Authentication | https://arxiv.org/pdf/2102.00021v2#page=35 |
+| authentication | mosca-2012-qkd-ake | Theorem 2, signatures and long-term secrecy | https://arxiv.org/pdf/1206.6150v1#page=10 |
+| authentication | ncsc-2025-quantum-networking | What the UK agency says about authentication | https://www.ncsc.gov.uk/paper/quantum-networking-technologies |
 | qkd | scarani-2009-qkd | Section II, The elements of practical QKD | https://arxiv.org/abs/0802.4155v3 |
 | qkd | pirandola-2020-advances | Section V, Experimental DV-QKD protocols | https://arxiv.org/abs/1906.01645v1 |
 | qkd | xu-2020-realistic | Section III, QKD implementation | https://arxiv.org/abs/1903.09051v3 |

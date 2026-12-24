@@ -1,6 +1,6 @@
 # cloud: lesson build (#164)
 
-[Issue #164](https://github.com/alinademi/quantum-algos/issues/164). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit cb8ea181ac613a3978479917990e8681c0c13d74. Line numbers refer to `src/content/stops/cloud.mdx` at that commit. Sim `src/lib/sims/cloud.ts`, tests `cloud.test.ts`.
+[Issue #164](https://github.com/alinademi/quantum-algos/issues/164). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 84985436f4e76f1c53039e54264bc89b07e18d62. Line numbers refer to `src/content/stops/cloud.mdx` at that commit. Sim `src/lib/sims/cloud.ts`, tests `cloud.test.ts`.
 
 **Scope** (curriculum line changed on this branch, coordinator-approved): Bristol 2013 and IBM 4 May 2016; AWS and Microsoft offer several makers' machines; what you get back and what you cannot see. **Needs:** circuits (built).
 

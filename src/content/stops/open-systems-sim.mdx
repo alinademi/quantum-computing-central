@@ -1,0 +1,79 @@
+---
+description: "How a computer plays out a qubit's pulses and decay in small steps, what it costs, where the steps go wrong, and why a longer pulse is not always better."
+answer: "A pulse simulator steps a changing Hamiltonian, plus decay, through time. Its numbers are only as good as the model and the steps, and with decay a longer pulse can do worse."
+myth:
+  claim: "A simulator solves the equations, so its numbers are exact."
+  truth: "It takes steps. With steps that are too coarse, the simplest step rule gives chances below zero while the total still reads 100%. And the equations are only a model of the chip."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/open-systems-sim.ts';
+
+<Depth level="kid">
+
+Think of a child on a swing. You give one long push to send it exactly to the other side. A computer can guess what happens: it cuts the push into tiny moments and works out the swing after each one.
+
+A qubit is run in a similar way. A gate is a short burst of a radio wave, called a pulse. The computer follows the qubit through the pulse, moment by moment.
+
+Two things spoil the result:
+
+- **The qubit slowly forgets.** This is decay. A longer pulse gives it more time to forget.
+- **The computer takes moments that are too big.** Then its answer is wrong, and it may even be nonsense.
+
+So a slow, gentle pulse is not always best.
+
+Where the picture breaks: a swing is in one place. A qubit's result is a set of chances, and the computer has to keep track of all of them.
+
+</Depth>
+
+<Depth level="student">
+
+**What goes in.** Three things:
+
+- the **Hamiltonian**: the energies of the qubit's levels, and how a drive connects them;
+- the **pulse**: how strong the drive is at each moment;
+- the **decay**: how fast the qubit loses energy ($T_1$) and phase ($T_2$), as on the [T₁ and T₂](/learn/t1-t2/) page.
+
+**What the solver does.** It starts from the [density matrix](/learn/density-matrix-sim/), a table of numbers that holds the chances. It computes how fast each number is changing, moves forward by one small time step, and repeats. The rule it follows is the [Lindblad equation](/learn/open-systems/).
+
+**A library.** [QuTiP](https://arxiv.org/pdf/2412.04705v2#page=15) is a Python library that does this. Its [paper on version 5](https://arxiv.org/pdf/2412.04705v2#page=1) appeared in Physics Reports in 2026; the free copy used here is dated 1 October 2025. Qiskit Dynamics, another tool for it, is archived, [as its page said on 24 December 2026](https://github.com/qiskit-community/qiskit-dynamics): no longer maintained.
+
+**Worked example.** A three-level model of a superconducting qubit, one half turn, with $T_1 = T_2 = 20$ µs chosen for the example.
+
+- A 40 ns pulse: error 0.132%. Without decay it would be 0.032%, and 40 ns of just waiting costs 0.100%.
+- An 80 ns pulse: error 0.208%. Without decay it would be only 0.008%, but waiting 80 ns costs 0.200%.
+
+The longer pulse is a better pulse and still a worse gate. A [second, shaped signal](/learn/pulse-control/) lets a short pulse be good too: 20 ns with it gives 0.050%.
+
+**Limit.** This is one qubit, a simple kind of decay and a made-up chip. Real pulses are also distorted on the way, and some noise remembers its past. Neither is in this model.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** Three levels in the frame rotating at the drive frequency, with the [Hamiltonian of Motzoi and others, eq. (3)](https://arxiv.org/pdf/0901.0534v3#page=2): the same model as [pulse control](/learn/pulse-control/), here with a smooth pulse and decay. The equation is
+
+$$\dot\rho = -i[H(t), \rho] + \sum_n \left( C_n \rho C_n^\dagger - \tfrac12 \{ C_n^\dagger C_n, \rho \} \right),$$
+
+[as QuTiP's mesolve uses it](https://arxiv.org/pdf/2412.04705v2#page=15). Here $C_1 = a/\sqrt{T_1}$ with $a = |0\rangle\langle1| + \sqrt2\,|1\rangle\langle2|$, so level 1 falls to 0 at rate $1/T_1$, level 2 falls to 1 at rate $2/T_1$, and there is no direct fall from 2 to 0. $C_2 = \sqrt{2\gamma_\phi}\,\mathrm{diag}(0,1,2)$ with $\gamma_\phi = 1/T_2 - 1/(2T_1)$ is pure dephasing by level number. The lab sets $T_1 = T_2$ to have one decay control; $T_2$ could be as large as $2T_1$.
+
+**Gate error.** One minus the average, over the six states on the axes of the Bloch sphere, of the chance of ending in the ideal state ([eq. (6)](https://arxiv.org/pdf/0901.0534v3#page=2)). Whatever ends in level 2 counts as wrong. Ending there is called leakage.
+
+**A qubit left alone.** With no drive and no level 2, the same average gives the fidelity
+
+$$F = \tfrac12 + \tfrac16 e^{-t/T_1} + \tfrac13 e^{-t/T_2}.$$
+
+**Steps.** The simplest rule, $\rho_{k+1} = \rho_k + h\,\dot\rho_k$ with step $h$, keeps the total chance 1 but can make a chance negative. It also stretches anything that should only turn: a part turning at $\omega$ radians per ns grows by $\sqrt{1 + (\omega h)^2}$ at every step. Level 2 turns at about $2.5$ here, so errors can pile up fast. The lab's fine rule is the classic fourth-order Runge-Kutta rule, which looks at four slopes in each step. Steps half as long change no gate error in the lab by as much as 1%.
+
+**A step over the pulse.** A solver that picks its own steps can jump past a short pulse in a long idle stretch. [QuTiP's authors advise setting max_step](https://arxiv.org/pdf/2412.04705v2#page=15), the largest step allowed, for such problems.
+
+**Cost.** A [density matrix](/learn/density-matrix-sim/) of $n$ qubits has $4^n$ entries. The map that one solver step applies to it, written out as one full matrix, has $16^n$. The other way is [random jump runs](https://arxiv.org/pdf/2412.04705v2#page=24): follow a state of $2^n$ amplitudes, let it jump at random times, and average many runs. [QuTiP's mcsolve uses 500 runs by default](https://arxiv.org/pdf/2412.04705v2#page=25). The average tends to the master equation's answer, with a statistical error that shrinks as one over the square root of the number of runs. Graphics chips [can speed up such work](/learn/gpu-sim/), and a program can also [search for better pulses](/learn/optimal-control/).
+
+</Depth>
+
+<Lab title="Longer, or shorter?" intro="One half turn on a three-level model of a qubit, solved step by step in your browser. Choose the pulse length, the decay, the second signal and the step rule. The decay times are chosen for the example, not measured on a chip." model="Math calculation" notShown="Two-qubit gates, noise with memory, distortion in the lines, rates fitted to a chip, and any device. The simplest step rule is here to show a failure; it is not what QuTiP does.">
+<Guess {...guess} />
+<CalcLab id="open-systems-sim" lab={mathLab} />
+</Lab>

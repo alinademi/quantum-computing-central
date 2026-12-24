@@ -1,0 +1,79 @@
+---
+description: "What it means to prove quantum key distribution secure: the model, the attacks covered, real sources, runs of limited length and failure chances."
+answer: "A security proof for quantum key distribution states a model of the devices and then shows that, whatever a spy does to the signals, the errors she causes limit what she knows, up to a small stated failure chance. Runs of limited length allow shorter keys, and very short runs allow none."
+myth:
+  claim: "Quantum key distribution is proven secure, so a quantum key box is secure."
+  truth: "A proof is about a model, and a real device can differ from it. In 2010, researchers used bright light to take control of the detectors in two commercial systems of that time. The detectors no longer behaved as the proofs assume, and no errors warned the users."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qkd-security-proofs.ts';
+
+<Depth level="kid">
+
+A spy may try endlessly many tricks. Nobody can test them all. So people prove it instead. They write down exactly what the boxes of Ann and Ben do. Then they show that whatever the spy does to the signals, the mistakes she causes put a limit on what she learns.
+
+Ann and Ben count the mistakes. With few mistakes the spy knows little, and they cut that little out. With too many mistakes they throw everything away. An early proof showed that, with ideal boxes and very long runs, a key can be made while fewer than about 11 bits in 100 come out wrong.
+
+Real boxes make this harder. A dimmed laser sometimes sends two specks of light at once, so a proof for real sources counts those flashes against Ann and Ben. A short run gives only a rough count of the mistakes, so they must keep less, and a very short run gives nothing. And the proof promises that the key stays safe when it is used for something else later, except for a tiny chance of failure.
+
+Where the picture breaks: the proof covers only what was written down about the boxes. If a real box does something else, the proof says nothing about it.
+
+</Depth>
+
+<Depth level="student">
+
+**What "secure" means.** Two promises, each with a small number:
+
+- **Correct:** the chance that Ann and Ben end with different keys is at most $\varepsilon_{cor}$.
+- **Secret:** what the spy holds looks almost the same as if the key were random and had nothing to do with her, up to $\varepsilon_{sec}$.
+
+Together they make the key **composable**: in any later use it can be told apart from a perfect key with a chance of at most $\varepsilon_{cor}+\varepsilon_{sec}$ ([Portmann and Renner, Theorem 2](https://arxiv.org/pdf/2102.00021v2#page=17)).
+
+**Ask four things of any proof:** which attacks, how many rounds, which devices, and what failure chance. Three landmarks:
+
+- For runs of unlimited length, any attack, and perfect single-photon sources and devices, BB84 gives a key while the error rates are below about 11% ([Shor and Preskill, 2000](https://arxiv.org/pdf/quant-ph/0003004v2#page=4)). They show this by turning BB84 into the job of purifying entangled pairs.
+- For runs of unlimited length and sources that sometimes give the spy the basis, a key still remains, if those signals are counted as hers ([Gottesman, Lo, Lütkenhaus and Preskill, 2004](https://arxiv.org/pdf/quant-ph/0212066v3#page=17)).
+- For a block of limited length, any attack, and a stated model of the two devices, a formula gives a key length that is secure and composable ([Tomamichel, Lim, Gisin and Renner, 2012](https://arxiv.org/pdf/1103.4130v2#page=5)).
+
+**Worked example.** At 2% errors the ideal long-run rate is $1-2h(0.02) \approx 0.72$ bits for each kept bit, where h is the binary entropy. With 10,000 raw key bits, 10,000 test bits, $\varepsilon_{sec}=10^{-10}$, $\varepsilon_{cor}=10^{-15}$ and real error correction, the finite formula allows 3,966 bits, about 0.40 per raw bit. With 1,000 and 1,000 it allows none.
+
+**One limit.** A proof does not test a device. In 2010 the detectors of two commercial systems of that time [were steered with bright light](https://arxiv.org/pdf/1008.4593v2#page=1), outside what the proofs assume.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The definition.** Take the runs that do not abort, which happen with chance $1-p_\perp$. Let E be all the spy holds, D the trace distance and $\tau$ the uniform key. The protocol is $\varepsilon_{sec}$-secret if $(1-p_\perp)\,D(\rho_{K_AE},\,\tau\otimes\rho_E)\le\varepsilon_{sec}$, and $\varepsilon_{cor}$-correct if $\Pr[K_A\ne K_B \text{ and no abort}]\le\varepsilon_{cor}$ ([Portmann and Renner](https://arxiv.org/pdf/2102.00021v2#page=17)).
+
+**Why the two add up.** Compare the real state with the same state in which Bob's key is replaced by a copy of Alice's: they differ only when the keys differ. That copied state is as far from the ideal one as $\rho_{K_AE}$ is from $\tau\otimes\rho_E$, since copying a key adds and loses nothing. The triangle inequality and the factor $1-p_\perp$ give $\varepsilon_{cor}+\varepsilon_{sec}$. Aborted runs are the same in both.
+
+**The long-run rate, in five steps.** Model: the spy does the same independent thing in every round (collective attack), the number of rounds has no limit, Alice and Bob have perfect qubits and measurements in two conjugate bases, and they post-process in one direction over an authenticated public line.
+
+1. Sending a random BB84 state is the same as measuring half of $|\Phi^+\rangle$ and sending the other half: $(\langle v|\otimes I)|\Phi^+\rangle = |v\rangle/\sqrt2$ for each of the four real states v. So each round is a state $\rho_{ABE}$.
+2. Let Z be Alice's bit, Z′ Bob's, and Q their chance of differing. Given Z′, knowing Z is the same as knowing whether they differ, so $H(Z|Z') = H(Z\oplus Z'|Z') \le h(Q)$. A measurement cannot add information, so $S(Z|B)\le H(Z|Z')$. The same holds in the other basis X.
+3. The [uncertainty relation](/learn/entropic-uncertainty/) gives $S(Z|E)+S(X|B)\ge 1$. Hence $S(Z|E)\ge 1-h(Q_X)$.
+4. [Devetak and Winter, Theorem 1](https://arxiv.org/pdf/quant-ph/0306078v1#page=2): the key per round can be at least $I(Z;Z')-I(Z;E) = S(Z|E)-H(Z|Z')$.
+5. So the rate is at least $1-h(Q_X)-h(Q_Z)$. With equal errors it is $1-2h(Q)$, which reaches zero at Q ≈ 11.0%.
+
+**From this attack to any attack.** For a protocol that treats all rounds alike, [Christandl, König and Renner](https://arxiv.org/pdf/0809.3019v1#page=3) show that security against collective attacks carries over to all attacks, at a price: for qubit pairs the key is shortened by $30\log_2(n+1)$ bits and the failure number grows by a factor $(n+1)^{15}$. Other routes use a de Finetti theorem or [entropy accumulation](https://arxiv.org/pdf/2102.00021v2#page=26).
+
+**Real sources.** For runs of unlimited length, any joint attack, and devices that are otherwise ideal, where a fraction Δ of the signals may give the spy the basis, [Gottesman and others, eq. 50](https://arxiv.org/pdf/quant-ph/0212066v3#page=17), give the rate $(1-\Delta) - h(Q) - (1-\Delta)\,h(Q/(1-\Delta))$. With a weak laser, pulses of two or more photons are such signals.
+
+**Finite blocks.** For any attack, a source of quality q (1 if ideal), a measuring device whose chance to click does not depend on the basis and that keeps no memory, the protocol of [Tomamichel and others, eq. 2](https://arxiv.org/pdf/1103.4130v2#page=5) is $\varepsilon_{sec}$-secret if its key length obeys
+
+$$
+\ell \le n\,\big(q - h(Q_{tol}+\mu)\big) - \mathrm{leak}_{EC} - \log_2\frac{2}{\varepsilon_{sec}^2\,\varepsilon_{cor}},
+\qquad \mu = \sqrt{\frac{n+k}{nk}\,\frac{k+1}{k}\,\ln\frac{4}{\varepsilon_{sec}}},
+$$
+
+where n is the number of raw key bits, k of test bits, and $Q_{tol}$ the tolerated error. If the measured error is above it, the protocol stops. Their proof applies an uncertainty relation for [smooth entropies](/learn/one-shot-entropies/) and then [privacy amplification](/learn/privacy-amplification/).
+
+</Depth>
+
+<Lab title="Key from a finite block" intro="Pick a block size and error rates and see a key length this proof allows. The run stops if the measured error is above the tolerated one." model="Math calculation" notShown="Losses, real light sources (the formula here takes a perfect qubit source), side channels, the bits spent on authentication, and how rounds are split between the two bases.">
+<Guess {...guess} />
+<CalcLab id="qkd-security-proofs" lab={mathLab} />
+</Lab>

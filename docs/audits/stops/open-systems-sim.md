@@ -21,6 +21,7 @@
 | os-11 | Density matrix 4^n entries; the full map of one step 16^n; jump runs follow 2^n amplitudes (line 72) | Counting | PROVEN (P5) | P5 | dense form; libraries may store it sparsely |
 | os-12 | Jump runs average to the master equation; error shrinks as one over the square root of the runs; mcsolve uses 500 by default (line 72) | Theorem and report | PROVEN (P1); SOURCE-VERIFIED | P1; Lambert v2 pp. 24-25 | P1 is for one small step; the statistical rate is that of any average of independent runs |
 | os-13 | Myth, kid picture, limit and lab text (lines 5-6, 16-27, 50, 76-79) | Framing and model output | PROVEN under the model; tests | tests run every lab setting | not shown: two-qubit gates, noise with memory, line distortion, a real device |
+| os-14 | Graphics chips can speed up such work; a program can search for better pulses (line 72) | Pointer to other lessons | SOURCE-VERIFIED | Lambert v2 p. 21 (section 3.2.5, GPU acceleration); the pulse search is the optimal control lesson's own audited subject | no speed figure given |
 
 ## Proofs
 
@@ -48,7 +49,7 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 
 | Key | Version | Bytes | SHA-256 | Pages read |
 |---|---|---|---|---|
-| lambert-2026-qutip5 | https://arxiv.org/pdf/2412.04705v2 | 4322959 | `0c906cbfd73ce0bf588d6dce9049bf824eaf950e0e985afdf932e3716b8ba2af` | 1, 14-16, 24-25 |
+| lambert-2026-qutip5 | https://arxiv.org/pdf/2412.04705v2 | 4322959 | `0c906cbfd73ce0bf588d6dce9049bf824eaf950e0e985afdf932e3716b8ba2af` | 1, 14-16, 21, 24-25 |
 | motzoi-2009-drag | https://arxiv.org/pdf/0901.0534v3 | 232513 | `9a88f90c4e000e1a7a878ade24c98d47fd7096ecd5c6b6d57d3e444419e9988e` | 1-4 |
 | qiskit-dynamics-repo | https://github.com/qiskit-community/qiskit-dynamics | 272131 | `87416872ca1cd6617ab9d79a90610ed9c28b3bb222325cfa00daacc84c8d335d` | the front page (a web page) |
 

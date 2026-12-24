@@ -1,6 +1,6 @@
 # secret-sharing: lesson build (#122)
 
-[Issue #122](https://github.com/alinademi/quantum-algos/issues/122). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 831f04fd882503dbf92ecb4a7f75215aaf6441e9. Line numbers refer to `src/content/stops/secret-sharing.mdx` at that commit. Sim `src/lib/sims/secret-sharing.ts`, tests `secret-sharing.test.ts`.
+[Issue #122](https://github.com/alinademi/quantum-algos/issues/122). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/secret-sharing.mdx` at that commit. Sim `src/lib/sims/secret-sharing.ts`, tests `secret-sharing.test.ts`.
 
 **Scope:** split a secret, classical or quantum, so only enough parties together can rebuild it. **Needs:** ghz-paradox, crypto-basics (built).
 

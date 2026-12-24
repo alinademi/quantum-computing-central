@@ -1,6 +1,6 @@
 # entanglement-swapping: lesson build (#118)
 
-[Issue #118](https://github.com/alinademi/quantum-algos/issues/118). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/entanglement-swapping.mdx` at that commit. Sim `src/lib/sims/entanglement-swapping.ts`, tests `entanglement-swapping.test.ts`.
+[Issue #118](https://github.com/alinademi/quantum-algos/issues/118). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/entanglement-swapping.mdx` at that commit. Sim `src/lib/sims/entanglement-swapping.ts`, tests `entanglement-swapping.test.ts`.
 
 **Scope:** entangle two qubits that never met by doing a Bell measurement on their partners. **Needs:** teleportation (built).
 
@@ -59,3 +59,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | none (errata search) | https://arxiv.org/pdf/quant-ph/9907016v1 | arXiv v1 | 200, 57957 | `69cc8dee8f060d49823d19cbc8bc9e64c9815da393fbba028d3d1dd97e1d36f7` | arXiv distribution license | Title of the comment, authors | Whole, 1 page |
 
 APS Letters pages are not reader links: `scripts/check-ref.py` rejects them, so the lesson cites the two papers by journal and page. No free arXiv copy of either was found.
+
+## Independent review, 2026-12-24, revision 841060763b5740dffc2a935d344359bbbd7feb42
+
+PASS. The review is the `Review:` line for this revision on [#118](https://github.com/alinademi/quantum-algos/issues/118).

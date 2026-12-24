@@ -1,6 +1,6 @@
 # squeezing: lesson build (#216)
 
-[Issue #216](https://github.com/alinademi/quantum-computing-central/issues/216). Writer evidence for a new lesson. Audited 2026-12-24 at commit 28688366710a2fb0cabd3d51bb5c93afc35f5aac. Line numbers refer to `src/content/stops/squeezing.mdx` at that commit. Model `src/lib/sims/squeezing.ts`, tests `squeezing.test.ts`, lab entry `src/lib/labs/squeezing.ts`.
+[Issue #216](https://github.com/alinademi/quantum-computing-central/issues/216). Writer evidence for a new lesson. Audited 2026-12-24 at commit f726dded720c05af0d915a7115a59f65d45f5c09. Line numbers refer to `src/content/stops/squeezing.mdx` at that commit. Model `src/lib/sims/squeezing.ts`, tests `squeezing.test.ts`, lab entry `src/lib/labs/squeezing.ts`.
 
 **Scope:** where interferometer noise comes from, squeezed light as the fix, and spin squeezing of atoms. Squeezed vacuum variances stay in cv-model, loss on squeezed light in photon-hardware, 1/√N in shot-noise-limit.
 
@@ -18,6 +18,7 @@
 | sq-06 | GEO600, 2011: 10 dB in, up to 3.5 dB less noise above 700 Hz, efficiency 62%; 0.62 × 0.1 + 0.38 = 0.442 (34) | Experiment and derivation | SOURCE-VERIFIED; PROVEN | 1109.2295v1 pp. 6-7; −10 log₁₀ 0.442 = 3.55; test | none |
 | sq-07 | Δθ² for coherent light and squeezed vacuum, its limits r = 0 and large α (40-46) | Theorem | PROVEN | P1; test against sums over photon numbers; matches 1611.03986v3 Eq. 39, p. 61 | Assumptions beside it |
 | sq-08 | ξ² and Δθ = ξ/√N per run (48-54) | Definition and error propagation | SOURCE-VERIFIED; PROVEN | 1609.01609v3 Eq. 36, p. 13; P2 | none |
+| sq-08a | Atoms with no entanglement between them never give ξ² below 1; all in the same pure state along s they give exactly 1 (54) | Theorem | PROVEN; SOURCE-VERIFIED | P5; 1609.01609v3 p. 14 (ξ² < 1 is a sufficient condition for entanglement, Sørensen et al. 2001) | The lab label "below 1 beats separate atoms" follows. The value 1 is not reached only by identical atoms (P5), so the page does not say "only" |
 | sq-09 | ξ² ≥ 1/N (56) | Theorem | PROVEN | P3 | A tighter 1/(N + 2) follows in P3; the page keeps the shorter one |
 | sq-10 | ξ² ≥ 2/(N + 2), found among minimum uncertainty states (56) | Reported | SOURCE-VERIFIED | 1609.01609v3 p. 14, Eqs. 37-38 | Said "a review gives" and "this page does not prove it". The review derives it for the states of Eq. 37; a random search over symmetric states for N = 2, 3, 4, 6 found nothing below it, which is not a proof |
 | sq-11 | One-axis twisting, arrow length and smallest variance (58-62) | Theorem | SOURCE-VERIFIED; PROVEN numerically | Kitagawa and Ueda Eqs. 1 and 4, journal pp. 5139-5140; P4 | Their large-S minimum is approximate and is not quoted |
@@ -35,6 +36,8 @@
 **P3.** [J_⊥, J_n] = ±iJ_s. With A = J_⊥ − ⟨J_⊥⟩ the Cauchy-Schwarz inequality gives ⟨J_s⟩² = |⟨[A, J_n]⟩|² ≤ 4 (ΔJ_⊥)² ⟨J_n²⟩. ⟨J_n²⟩ ≤ N²/4, so ξ² ≥ 1/N. Sharper: ⟨J_n²⟩ ≤ J(J + 1) − ⟨J_s⟩², J = N/2, since ⟨J²⟩ ≤ J(J + 1) and ⟨J_s²⟩ ≥ ⟨J_s⟩². With v = (ΔJ_⊥)² and m = ⟨J_s⟩²: m ≤ 4v(J(J + 1) − m), so m ≤ 4vJ(J + 1)/(1 + 4v) and ξ² = Nv/m ≥ N(1 + 4v)/(4J(J + 1)) ≥ 1/(N + 2).
 
 **P4.** The twist is diagonal in J_z, so from the all-x state the amplitude on J_z = m is 2^(−N/2) √C(N, N/2 − m) e^(−iμm²/2), exactly. The code builds these and computes ⟨J_x⟩ and the 2 × 2 covariance of J_y and J_z, whose eigenvalues are the two variances. Checked in the tests against a state vector of N separate spins (N = 3, 4, 6) and against Kitagawa and Ueda Eqs. 1 and 4 (N = 2, 3, 4, 10, 20, 100), to 1e-9. Numbers are ordinary floating point.
+
+**P5.** Take a product state of N atoms, each with Bloch components a_i along ⊥ and c_i along s, a_i² + c_i² ≤ 1. Then (ΔJ_⊥)² = Σ(1 − a_i²)/4 ≥ Σc_i²/4 and ⟨J_s⟩ = Σc_i/2. The Cauchy-Schwarz inequality gives (Σc_i)² ≤ N Σc_i², so ⟨J_s⟩² ≤ N (ΔJ_⊥)², that is ξ² ≥ 1. For a mixture of product states with weights p_k, the variance is at least Σp_k v_k, where v_k is the variance in part k, and (Σp_k m_k)² ≤ Σp_k m_k² ≤ N Σp_k v_k with m_k = ⟨J_s⟩ in part k. So ξ² ≥ 1 for every state without entanglement. All atoms pure along s (a_i = 0, c_i = 1) give v = N/4, m = N/2 and ξ² = 1. Equality does not require identical atoms: two atoms with c = ½ and a = ±√¾ also give ξ² = 1.
 
 ## Reported results
 

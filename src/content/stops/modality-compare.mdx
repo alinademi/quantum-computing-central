@@ -1,0 +1,113 @@
+---
+description: "Superconducting, trapped-ion, neutral-atom, photon and spin qubits side by side: gate time, memory, accuracy, links, temperature and size."
+answer: "Superconducting circuits, trapped ions, neutral atoms, photons and spins make different trades between gate speed, memory, errors, links, temperature and size. In the experiments here, no type leads on all of them."
+myth:
+  claim: "One type of qubit has already won."
+  truth: "Each leads on something. In the experiments here, superconducting gates are the fastest, ion gates make the fewest errors, and neutral atoms were trapped in the largest number."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/modality-compare.ts';
+
+<Depth level="kid">
+
+You can build a qubit in several ways: a tiny electric circuit, a charged atom held in empty space, a plain atom held by light, a particle of light, or a tiny magnet, called a spin, inside a chip.
+
+Think of a bike, a boat and a plane. One is fast, one carries a lot, one goes where the others cannot. Qubits are like that: some are fast, some remember for a long time, some are easy to connect.
+
+Where the picture breaks: bikes and boats are finished inventions. Qubits are still changing, so today's numbers will move.
+
+</Depth>
+
+<Depth level="student">
+
+- **[Superconducting circuits](/learn/superconducting/):** fast gates, short memory, very cold.
+- **[Trapped ions](/learn/trapped-ions/):** few errors, long memory, any two can meet; slow gates.
+- **[Neutral atoms](/learn/neutral-atoms/):** many atoms that can be moved around; atoms can get lost.
+- **[Photons](/learn/photonic/):** travel well; it is hard to make two act on each other, and some get lost.
+- **[Spins in silicon](/learn/spin-qubits/):** very small, in a chip; usually only neighbours can talk.
+
+**Worked example.** One superconducting experiment did a two-qubit gate in 33 ns. One ion machine takes about 70 µs, which is 70,000 ns. So about 2,100 of the first fit in one of the second.
+
+**One limit.** These are two different machines, and speed says nothing about how often a gate goes wrong.
+
+</Depth>
+
+<Depth level="engineer">
+
+Each line below is one experiment or one machine. "One pair" or "one qubit" means a chosen best case. "Whole chip" or "whole machine" means an average. Lines from different experiments do not add up to one computer, and tests differ, so close numbers do not rank anything.
+
+**Time for one two-qubit gate**
+
+- Superconducting: 33 ns, one pair on a two-qubit device, the best setting found ([Marxer and others, preprint 2025](https://arxiv.org/pdf/2508.16437v1#page=6)).
+- Trapped ions: about 70 µs, the normal gate of the 98-qubit [Helios machine, 2025](https://arxiv.org/pdf/2511.05465v1#page=5). A 2019 review puts [typical ion gates at 10 to 100 µs](https://arxiv.org/pdf/1904.04178v1#page=3). The most accurate ion pair below [took 225.8 µs](https://arxiv.org/pdf/2510.17286v1#page=6).
+- Neutral atoms: about 260 ns. This is our calculation, from [Evered and others, 2023](https://arxiv.org/pdf/2304.05420v1#page=10): their gate has $\Omega T / 2\pi = 1.215$, and their laser drive has [$\Omega / 2\pi = 4.6$ MHz](https://arxiv.org/pdf/2304.05420v1#page=3), so $T = 1.215 / 4.6\,\text{MHz} \approx 264$ ns.
+- Spins: 103 ns for a CNOT, one pair in silicon ([Noiri and others, 2022](https://arxiv.org/pdf/2108.02626v2#page=2)).
+- Photons: no matching number. Photons [hardly act on each other](https://arxiv.org/pdf/1907.06331v2#page=1), so photon designs join them by measuring two together, called [fusion](https://arxiv.org/pdf/2404.17570v1#page=4). That is not a timed gate between two stored qubits.
+
+A gate time is not a clock speed. Helios averages [55 ms for one layer](https://arxiv.org/pdf/2511.05465v1#page=6) of random pairs across the whole machine. Google's 72-qubit superconducting chip runs [one round of error checking in 1.1 µs](https://arxiv.org/pdf/2408.13687v1#page=1).
+
+**Memory: how long a superposition lasts**
+
+All of these use extra pulses that undo slow drift: one pulse for a "Hahn echo", many for the others. See [T1 and T2](/learn/t1-t2/).
+
+- Superconducting, whole chip: 89 µs on average on [Google's 105-qubit chip, 2024](https://arxiv.org/pdf/2408.13687v1#page=2).
+- Superconducting, one qubit: up to 4.60 ms with a Hahn echo ([Bahrami and others, preprint, December 2026](https://arxiv.org/pdf/2612.10217v1#page=1)).
+- Trapped ions, one ion: 5,487 ± 668 s, an estimate [fitted to data up to 16 minutes](https://arxiv.org/pdf/2008.00251v1#page=3) ([Wang and others, 2021](https://arxiv.org/pdf/2008.00251v1#page=1)).
+- Neutral atoms, an array of 6,100 cesium atoms: [12.6 s](https://arxiv.org/pdf/2403.12021v4#page=5) ([Manetsch and others, 2024](https://arxiv.org/pdf/2403.12021v4#page=1)).
+- Spins, one phosphorus nucleus in silicon: [35.6 s](https://arxiv.org/pdf/1402.7140v1#page=2) (Muhonen and others, 2014). This is not the kind of qubit in the spin gate above.
+- Photons: no matching number. In optical circuits the main source of noise is [losing the photon](https://arxiv.org/pdf/1907.06331v2#page=8).
+
+**Two-qubit gate accuracy**
+
+- Superconducting, one pair: 99.93% on average over 40 hours, by [interleaved randomized benchmarking](https://arxiv.org/pdf/2508.16437v1#page=6) (Marxer, 2025).
+- Trapped ions, one pair: an estimated error of 8.4 in 100,000 ([Hughes and others, 2025](https://arxiv.org/pdf/2510.17286v1#page=1)), by a [benchmark that watches for leakage out of a two-state set](https://arxiv.org/pdf/2510.17286v1#page=6).
+- Trapped ions, whole machine: an average error of [7.9 in 10,000 on Helios](https://arxiv.org/pdf/2511.05465v1#page=1) (2025), by randomized benchmarking.
+- Neutral atoms, pairs, up to 60 atoms at once: [99.52%](https://arxiv.org/pdf/2304.05420v1#page=1) (Evered, 2023). Lost atoms are [counted against the gate](https://arxiv.org/pdf/2304.05420v1#page=14); without that correction the number was 99.57%.
+- Spins, one pair: [99.51 ± 0.02%](https://arxiv.org/pdf/2108.02626v2#page=4), by interleaved randomized benchmarking (Noiri, 2022).
+- Photons, fusion: the two-qubit state it made matched the target at [99.22%, counting only runs where the photons were detected](https://arxiv.org/pdf/2404.17570v1#page=4) (PsiQuantum, preprint 2024). This is not a gate fidelity.
+
+**Which qubits can work together**
+
+- Superconducting: neighbours on a [fixed square grid](https://arxiv.org/pdf/2408.13687v1#page=1).
+- Trapped ions: [any pair, by moving ions](https://arxiv.org/pdf/2511.05465v1#page=1) round a ring.
+- Neutral atoms: [any pair, by moving atoms](https://arxiv.org/pdf/2304.05420v1#page=1).
+- Spins: the basic exchange coupling [reaches only neighbours](https://arxiv.org/pdf/2112.08863v1#page=24).
+- Photons: they travel. One [chip-to-chip link kept 99.72% fidelity, not counting loss](https://arxiv.org/pdf/2404.17570v1#page=1).
+
+**How cold**
+
+- Superconducting: chips sit at [about 10 mK](https://arxiv.org/pdf/1905.13641v3#page=4).
+- Trapped ions: lasers cool the ions, and the [trap itself can stay at room temperature](https://arxiv.org/pdf/1904.04178v1#page=44), though many labs cool it to keep the vacuum good.
+- Neutral atoms: lasers cool the atoms inside a [vacuum system at room temperature](https://arxiv.org/pdf/2006.12326v2#page=5).
+- Spins: very cold, but one silicon pair has run a two-qubit gate [above 1 kelvin, at 98.92%](https://arxiv.org/pdf/2308.02111v2#page=1) (preprint 2023).
+- Photons: one platform keeps its chips and detectors [at about 2 K](https://arxiv.org/pdf/2404.17570v1#page=3).
+
+**How big so far**
+
+- Superconducting: a [105-qubit chip](https://arxiv.org/pdf/2408.13687v1#page=1) (Google, 2024).
+- Trapped ions: a [98-qubit machine](https://arxiv.org/pdf/2511.05465v1#page=1) (Helios, 2025).
+- Neutral atoms: [6,100 atoms trapped](https://arxiv.org/pdf/2403.12021v4#page=1), with no two-qubit gates in that paper (2024); gates on up to 60 atoms at once in another (2023).
+- Spins: a chip with [54 dots, which can host up to 18 qubits](https://arxiv.org/pdf/2604.16216v2#page=1) (HRL, preprint 2026).
+- Photons: no matching number. Photons are made and then measured while the program runs.
+
+**What stands in the way of growth**
+
+Each line is one source's view at its date.
+
+- Superconducting: about [1,000 qubits looked possible with the methods of the time](https://arxiv.org/pdf/1905.13641v3#page=23); beyond that, new ones are needed (review, 2019 preprint).
+- Trapped ions: adding ions to a trap is easy in principle, but [scaling has been slow](https://arxiv.org/pdf/1904.04178v1#page=4) (review, 2019).
+- Neutral atoms: the register is limited by [trapping laser power and optics](https://arxiv.org/pdf/2006.12326v2#page=5) (review, 2020).
+- Spins: the qubits must sit [very close, which makes large chips hard](https://arxiv.org/pdf/2112.08863v1#page=24) to design, make and run (review).
+- Photons: [losing photons is the main source of noise](https://arxiv.org/pdf/1907.06331v2#page=8), so designs have to put up with it (review, 2019).
+
+Company plans for the years ahead are claims, not results. See [roadmaps](/learn/roadmaps/), and [NISQ](/learn/nisq/) for what today's noisy machines can do.
+
+</Depth>
+
+<Lab title="Same job, different parts" intro="Run a number of two-qubit gates one after another, using the gate time and error of five published experiments." model="Math calculation" notShown="Gates run side by side, moving ions or atoms, readout, memory running out, lost particles and which qubits can reach each other. It uses gate errors only, takes every error as independent and equal, and compares different experiments of different sizes, so it does not rank the types.">
+<Guess {...guess} />
+<CalcLab id="modality-compare" lab={mathLab} />
+</Lab>

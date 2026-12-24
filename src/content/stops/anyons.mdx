@@ -1,0 +1,54 @@
+---
+description: "In flat systems a particle can be neither boson nor fermion. See what a loop around others does, and why some swaps can act as gates."
+answer: "Anyons are particle-like patterns in flat systems. Swapping two of them can multiply the wave function by a phase other than +1 or -1. With non-abelian anyons a swap can change a stored state, so the order of swaps can matter."
+myth:
+  claim: "Anyons are a new kind of elementary particle."
+  truth: "The ones seen so far are collective patterns of many electrons, or states made inside a quantum processor."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/anyons.ts';
+
+<Depth level="kid">
+
+Move one token all the way around another on a table and bring it back. For ordinary particles, such a trip leaves no trace. In some very flat materials there are special patterns, and there the whole system remembers that one went around the other.
+
+Picture a string tied to the token. It wraps around the other one. In a room you could lift the string over and slip it off. On a flat surface you cannot.
+
+Where the picture breaks: there is no string. The memory is a change in the quantum wave, which shows up only when two paths are compared.
+
+</Depth>
+
+<Depth level="student">
+
+Swap two identical particles. The wave function of **bosons** stays the same. That of **fermions** changes sign. Swapping twice amounts to taking one all the way around the other.
+
+In three dimensions that loop can be lifted over the other particle and shrunk to nothing. On a flat surface it cannot. So in two dimensions a swap may multiply the wave function by any [phase](/learn/phase/) $e^{i\theta}$. Such particles are **anyons** ([Nayak and others, Section II.A.1](https://arxiv.org/pdf/0707.1889v2#page=3)).
+
+**Abelian** anyons only collect phases, so the order of swaps does not matter. **Non-abelian** anyons are different. With several of them held apart, there are several states of equal energy, and a swap can turn one into a mix of them. In the ideal case no single anyon holds which state it is, which is why braiding was proposed as a way to compute. [Topological quantum computing](/learn/topological-model/) shows such gates.
+
+Worked example. An anyon with θ = π/3 goes around one of its kind: phase 2π/3, or 120°. Around three: 360°, the same as none.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Why flat.** If identical particles are described by one wave function, and a swap only multiplies it by one number c, then in three dimensions two swaps make a loop that shrinks to nothing, so c² = 1 and c = ±1. In two dimensions the paths of N particles form the braid group, which is infinite. Its one-number representations give abelian anyons; representations by matrices can give non-abelian ones.
+
+**A lattice model.** In Kitaev's toric code, taking one kind of excitation around the other multiplies the state by −1, while a loop around its own kind does nothing ([Kitaev, Section 2](https://arxiv.org/abs/quant-ph/9707021)). He also proposed braiding non-abelian anyons, in a more general model, as a fault-tolerant way to compute.
+
+**Experiments, and what each leaves open.**
+
+- [Nakamura and others (2020)](https://arxiv.org/abs/2006.14115v1): in the ν = 1/3 quantum Hall state, quasiparticles travelling along the edge of an interferometer go around those inside it. The interference pattern jumps when the number inside changes, consistent with a loop phase of 2π/3. Not shown: chosen particles braided one by one, or anything non-abelian.
+- [Bartolomei and others (2020)](https://arxiv.org/abs/2006.13157v1): two streams of the same quasiparticles meet at a splitter. The noise of the output currents, read through a theory model, gives a swap phase of π/3. Not shown: one particle taken around a chosen other.
+- [Google Quantum AI (2023)](https://arxiv.org/abs/2210.10255v2): gates make and move defects in a [superconducting processor](/learn/superconducting/) that braid like non-abelian anyons, up to an overall phase, as measurements of the qubits show. Not shown: topological protection, which the authors say needs error correction added.
+- [Iqbal and others (2024)](https://arxiv.org/abs/2305.03766v2): gates, measurements and fixes that depend on the results prepare a state of 27 [trapped ions](/learn/trapped-ions/) with non-abelian order. Anyons are moved along three paths that are linked only as a trio (Borromean rings) and read by interference. Runs with a detected preparation error are thrown out, 15% on average. Not shown: protection over time; nothing stabilized the state during the run.
+
+</Depth>
+
+<Lab title="Walk around the anyons" intro="Pick a kind of particle and how many sit inside the loop. One of the same kind goes around them once." model={["Ideal probabilities", "Math calculation"]} notShown="Any phase that grows with the area of the loop, particle size and distance, non-abelian matrices, and how anyons are made or moved.">
+  <Guess {...guess} />
+  <CalcLab id="anyons" lab={mathLab} />
+</Lab>

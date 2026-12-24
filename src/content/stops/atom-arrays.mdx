@@ -1,0 +1,67 @@
+---
+description: "How randomly filled optical tweezers become a full pattern, and how atoms move during a circuit, get lost and get replaced."
+answer: "Optical tweezers catch atoms at random, so a camera finds them and moving tweezers sort them into a full pattern. Moving tweezers can also carry atoms to new partners during a circuit. Atoms get lost, so long runs need fresh ones."
+myth:
+  claim: "Switch on the lasers and every optical tweezer holds an atom."
+  truth: "In ordinary loading each tweezer gets an atom only about half the time. A camera finds the full ones, and moving tweezers sort them into the wanted pattern."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/atom-arrays.ts';
+
+<Depth level="kid">
+
+Picture a car park where a coin flip fills each space. About half the spaces get a car, and nobody knows which ones before looking.
+
+Some quantum computers hold single atoms in small spots of laser light, called optical tweezers. Filling them works like that car park. A camera looks to see which spots have an atom. Then other moving beams carry atoms across, until one block of spots is full with no gaps.
+
+The moving beams have a second job. While the computer is working, they can carry an atom across to meet a new partner. They must move gently. A jerk that is too hard shakes the atom out.
+
+Atoms also go missing by themselves. So for a long job, spare atoms are brought in to fill the holes.
+
+Where the picture breaks: a car is easy to see. An atom is far too small, and it shows up only when light makes it glow. And an atom here carries a fragile quantum state that a careless move or a stray light can spoil.
+
+</Depth>
+
+<Depth level="student">
+
+**Loading is random.** A tweezer is a tightly focused laser beam. While it loads from a cold cloud, light makes pairs of atoms in it collide and leave together, so it ends with one atom or none. Ordinary loading fills it about half the time ([Shaw and others, 2023, introduction](https://arxiv.org/pdf/2302.10855v1#page=1)).
+
+**Sorting.** A camera records which tweezers are full. A computer plans the moves, and movable tweezers carry atoms into the wanted places ([Henriet and others, section 2.1.1](https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=5)).
+
+**A small example.** You have 40 traps, each full with chance 1/2, and you want a full row of 20. If you insist on one chosen set of 20 traps, all of them are full with chance $(1/2)^{20}$, which is 1 in 1,048,576. With sorting you only need 20 atoms anywhere among the 40. That happens with chance 0.563. The average is 20 atoms, so you still often fall short. With 60 traps the chance is 0.997.
+
+**Moving during a circuit.** A [two-qubit gate](/learn/rydberg/) here needs the two atoms close together. Moving tweezers can bring a new pair together between gates. In [one 2022 experiment](https://arxiv.org/pdf/2112.03923v1#page=2), Bluvstein and others moved the two atoms of an entangled pair 110 µm apart. Their entanglement showed no harm when the move took more than 200 µs. Faster moves lost atoms.
+
+**Loss and reloading.** Atoms are lost, for example when a stray gas molecule hits one, or when a move heats one too much. A long run therefore needs new atoms from a fresh supply.
+
+**Limit.** Every extra move and every extra atom adds a chance that something is lost. A bigger array needs each step to be more reliable.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Loading.** If each of M traps is filled independently with probability p, the number of atoms is binomial, and the chance of at least N atoms is $\sum_{k=N}^{M} \binom{M}{k} p^k (1-p)^{M-k}$. Ordinary loading has p near 1/2. It is not a law: with one method of repeated reloading, [Shaw and others](https://arxiv.org/pdf/2302.10855v1#page=1) reached 84% on 95 strontium traps in 2023. In 2016, [Endres and others](https://arxiv.org/pdf/1607.03044v1#page=3) had p near 0.6 and built gap-free rows of 50 atoms in under 400 ms on average. Waiting for luck would have taken several hundred years.
+
+**Hardware.** A typical design uses fixed tweezers shaped by a spatial light modulator and movable ones steered by crossed acousto-optic deflectors. The deflectors make rows and columns of spots. In [Bluvstein and others' protocol](https://arxiv.org/pdf/2112.03923v1#page=9), rows and columns never cross, so one move only shifts, stretches or squeezes the pattern. Their atoms keep the qubit state in two long-lived hyperfine levels, and echo pulses during the move protect its phase. In their final image a lost atom cannot be told apart from the state $|1\rangle$, and they kept only the runs where the starting arrangement was perfect.
+
+**Heating.** A moving trap pushes on its atom. For a move of distance D in time T with acceleration changing at a constant rate, the average number of added vibration quanta is about
+
+$$
+\Delta N \approx \frac12\left(\frac{6D}{x_{\rm zpf}\,\omega^2 T^2}\right)^2,\qquad x_{\rm zpf}=\sqrt{\frac{\hbar}{2m\omega}},
+$$
+
+where m is the atom's mass and ω the trap's angular frequency. This assumes a harmonic trap and ωT much larger than 1. It is also an average over a range of trap frequencies: at one exact frequency the value swings between near zero and about twice this. The formula is the reason slower moves heat much less: doubling T divides it by 16.
+
+**Loss.** Suppose every atom is lost independently, with the same exponential lifetime τ. Then N atoms all survive a time t with probability $e^{-Nt/\tau}$. [Manetsch and others](https://arxiv.org/pdf/2403.12021v4#page=4) measured τ = 22.9 minutes in an array of more than 6,100 caesium atoms, published in 2025. With these assumptions, the chance that none of 6,100 is lost in 0.1 s is only 0.64. Their atoms stayed where they happened to load: each of 11,998 sites caught one with chance 51.2%. That work only estimated how long sorting such an array would take.
+
+**Reloading.** In 2025, [Chiu and others](https://arxiv.org/pdf/2506.20660v2#page=2) kept more than 3,000 rubidium atoms in an array for over 2 hours, although a trapped atom typically lasted only about 60 s. Fresh atoms arrived continually, were sorted and prepared away from the stored qubits, and were moved in. With sorting they prepared 15,000 qubits per second. They stored qubits while refilling. The paper runs no computing circuit.
+
+</Depth>
+
+<Lab title="Fill the row" intro="Choose how many traps there are, how often one catches an atom, and how often an atom survives the sorting. The row needs 20 atoms. All 20 get the same survival chance, whether they have to move or not." model="Ideal probabilities" notShown="Where the atoms sit, the paths and timing of the moves, heating, moving atoms during a circuit, reloading, qubit states and any hardware measurements. Traps are treated as independent.">
+  <Guess {...guess} />
+  <CalcLab id="atom-arrays" lab={mathLab} />
+</Lab>

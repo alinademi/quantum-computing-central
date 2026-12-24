@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import log from '../../../docs/audits/log.json' with { type: 'json' };
-import { examples, facts, factsOf, followUp, kindOf, openTickets, queuedWords, readAgainRows, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
+import { examples, facts, factsOf, followUp, kindOf, openTickets, queuedWords, noVersionWords, readAgainRows, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
 import { matches } from '../../lib/evidence-filter.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central/';
@@ -82,6 +82,11 @@ test('Given 0, 1 or 11 lessons still queued, then the line is hidden, singular o
   assert.equal(queuedWords(0), null);
   assert.equal(queuedWords(1), 'For 1 lesson');
   assert.equal(queuedWords(11), 'For 11 lessons');
+});
+
+test('Given 0 or some lessons with no checked version, then the sentence is hidden or shown', () => {
+  assert.equal(noVersionWords(0), null);
+  assert.equal(noVersionWords(10), ' For 10 more, no checked version was recorded, so we cannot tell.');
 });
 
 test('Given the changed-since filter, then only the changed lessons match', () => {

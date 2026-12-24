@@ -1,6 +1,6 @@
 # scaling: lesson build (#267)
 
-[Issue #267](https://github.com/alinademi/quantum-algos/issues/267). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c40b73fdcfdc0025a9a0c375fe18817f96fb96c5. Line numbers refer to `src/content/stops/scaling.mdx` at that commit. Sim `src/lib/sims/scaling.ts`, tests `scaling.test.ts`.
+[Issue #267](https://github.com/alinademi/quantum-computing-central/issues/267). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c40b73fdcfdc0025a9a0c375fe18817f96fb96c5. Line numbers refer to `src/content/stops/scaling.mdx` at that commit. Sim `src/lib/sims/scaling.ts`, tests `scaling.test.ts`.
 
 **Scope:** what breaks going from 100 to a million qubits: wiring, heat, yield, size, calibration time. **Needs:** control-electronics, connectivity (built). Line counts belong to control-electronics, cooling to cryogenics, tuning steps to calibration, company dates to roadmaps (none repeated), qubit counts for tasks to resource-estimation. Figures are for superconducting chips. No forecast is made.
 

@@ -1,6 +1,6 @@
 # benchmark-tools: lesson build (#237)
 
-[Issue #237](https://github.com/alinademi/quantum-algos/issues/237). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c78c136a9a03b7d42476babc17676039ddb1770c. Line numbers refer to `src/content/stops/benchmark-tools.mdx` at that commit. Sim `src/lib/sims/benchmark-tools.ts`, tests `benchmark-tools.test.ts`.
+[Issue #237](https://github.com/alinademi/quantum-computing-central/issues/237). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c78c136a9a03b7d42476babc17676039ddb1770c. Line numbers refer to `src/content/stops/benchmark-tools.mdx` at that commit. Sim `src/lib/sims/benchmark-tools.ts`, tests `benchmark-tools.test.ts`.
 
 **Scope:** shared test sets for devices and compilers: QED-C suite, SupermarQ, MQT Bench, Benchpress. **Needs:** quantum-volume, transpilation (built). The one-number volume test belongs to quantum-volume, chip-wide speed and layer scores to system-metrics. No suite or machine is ranked and no vendor score is quoted.
 

@@ -1,6 +1,6 @@
 # circuit-qed: lesson build (#264)
 
-[Issue #264](https://github.com/alinademi/quantum-algos/issues/264). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b9eeea5fa42ac0b66d7c0f92ea610dddbeb309f5. Line numbers refer to `src/content/stops/circuit-qed.mdx` at that commit. Sim `src/lib/sims/circuit-qed.ts`, tests `circuit-qed.test.ts`.
+[Issue #264](https://github.com/alinademi/quantum-computing-central/issues/264). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit b9eeea5fa42ac0b66d7c0f92ea610dddbeb309f5. Line numbers refer to `src/content/stops/circuit-qed.mdx` at that commit. Sim `src/lib/sims/circuit-qed.ts`, tests `circuit-qed.test.ts`.
 
 **Scope:** qubits coupled to microwave resonators: readout, couplers and bosonic qubits. **Needs:** transmon, readout (built). Signal, errors, device numbers and the photon limit belong to readout, transmon levels to transmon. Cat and bosonic qubits are only named.
 

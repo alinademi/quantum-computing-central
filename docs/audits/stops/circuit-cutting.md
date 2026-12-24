@@ -1,6 +1,6 @@
 # circuit-cutting: lesson build (#235)
 
-[Issue #235](https://github.com/alinademi/quantum-algos/issues/235). Writer evidence for a new lesson. Audited 2026-12-24 at commit bb4869c7994ed0d767582ed668d5ebd7490edd63. Line numbers refer to `src/content/stops/circuit-cutting.mdx` at that commit.
+[Issue #235](https://github.com/alinademi/quantum-computing-central/issues/235). Writer evidence for a new lesson. Audited 2026-12-24 at commit bb4869c7994ed0d767582ed668d5ebd7490edd63. Line numbers refer to `src/content/stops/circuit-cutting.mdx` at that commit.
 
 **Scope:** split a big circuit into small pieces, run them apart, then stitch results at a sampling cost. **Needs:** transpilation, simulators. The same weighted sampling used against noise stays with pec and error-mitigation.
 

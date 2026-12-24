@@ -1,6 +1,6 @@
 # resource-estimators: lesson build (#233)
 
-[Issue #233](https://github.com/alinademi/quantum-algos/issues/233). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7a35937ed95eba8c1f14dffbc64cefc7635de092. Line numbers refer to `src/content/stops/resource-estimators.mdx` at that commit.
+[Issue #233](https://github.com/alinademi/quantum-computing-central/issues/233). Writer evidence for a new lesson. Audited 2026-12-24 at commit 7a35937ed95eba8c1f14dffbc64cefc7635de092. Line numbers refer to `src/content/stops/resource-estimators.mdx` at that commit.
 
 **Scope:** tools that turn an algorithm into qubit and time counts. **Needs:** resource-estimation. The whole bill for a task stays with resource-estimation, physical qubits per logical qubit with physical-vs-logical, factories with magic-states.
 

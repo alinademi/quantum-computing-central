@@ -111,6 +111,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kitaev-2002-computation | Kitaev, Shen and Vyalyi | 2002 | Classical and Quantum Computation | American Mathematical Society | Book | Graduate | 10.1090/gsm/047 | - | - | Paid; body not read here. kempe-2006-local §1 p. 2: the class, also called BQNP, was first studied in Knill 1996 and this book; marriott-2005-amplify §3 cite its Section 14.2 for Kitaev's amplification theorem |
 | ambainis-2017-pointer | Ambainis et al. | 2015 | Separations in Query Complexity Based on Pointer Functions | arXiv | Paper | Research | - | arXiv:1506.04719 | https://arxiv.org/abs/1506.04719 | Journal version 2017 |
 | chia-2018-linear | Chia, Lin and Wang | 2018 | Quantum-inspired sublinear classical algorithms for solving low-rank linear systems | arXiv | Paper | Research | - | arXiv:1811.04852 | https://arxiv.org/abs/1811.04852 | Rank, condition number, Frobenius norm and precision dependence |
+| ambainis-2004-coin | Ambainis | 2004 | A new protocol and lower bounds for quantum coin flipping | Journal of Computer and System Sciences | Paper | Research | 10.1016/j.jcss.2003.07.010 | arXiv:quant-ph/0204022 | https://arxiv.org/abs/quant-ph/0204022v1 | - |
+| ambainis-2004-multiparty | Ambainis, Buhrman, Dodis and Röhrig | 2004 | Multiparty quantum coin flipping | IEEE Conference on Computational Complexity | Paper | Research | 10.1109/CCC.2004.1313848 | arXiv:quant-ph/0304112 | https://arxiv.org/abs/quant-ph/0304112v2 | - |
+| mochon-2007-coin | Mochon | 2007 | Quantum weak coin flipping with arbitrarily small bias | arXiv | Preprint | Research | - | arXiv:0711.4114 | https://arxiv.org/abs/0711.4114v1 | Not peer reviewed; aharonov-2016-coin is the peer-reviewed proof |
+| miller-2020-coin | Miller | 2020 | The impossibility of efficient quantum weak coin flipping | Symposium on Theory of Computing | Paper | Research | 10.1145/3357713.3384276 | arXiv:1909.10103 | https://arxiv.org/abs/1909.10103v2 | - |
+| hanggi-2011-coin | Hänggi and Wullschleger | 2011 | Tight bounds for classical and quantum coin flipping | Theory of Cryptography Conference | Paper | Research | 10.1007/978-3-642-19571-6_28 | arXiv:1009.4741 | https://arxiv.org/abs/1009.4741v2 | - |
 | ambainis-2000-private | Ambainis, Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels | FOCS | Paper | Research | 10.1109/SFCS.2000.892142 | - | https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1 | 2n bits necessary and sufficient |
 | barak-2021-spoof | Barak, Chou and Gao | 2020 | Spoofing Linear Cross-Entropy Benchmarking in Shallow Quantum Circuits | arXiv | Paper | Research | - | arXiv:2005.02421 | https://arxiv.org/abs/2005.02421 | ITCS 2021 |
 | marriott-2005-amplify | Marriott and Watrous | 2005 | Quantum Arthur-Merlin Games | arXiv | Paper | Research | - | arXiv:cs/0506068 | https://arxiv.org/abs/cs/0506068 | QMA amplification |
@@ -355,6 +360,21 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | deraedt-2019-simulator | De Raedt et al. | 2019 | Massively parallel quantum computer simulator, eleven years later | Computer Physics Communications | Paper | Research | 10.1016/j.cpc.2018.11.005 | arXiv:1805.04708 | - | - |
 | devetak-2005-private | Devetak | 2005 | The Private Classical Capacity and Quantum Capacity of a Quantum Channel | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2004.839515 | arXiv:quant-ph/0304127 | - | - |
 | devitt-2016-cloud | Devitt | 2016 | Performing quantum computing experiments in the cloud | Physical Review A | Paper | University | 10.1103/PhysRevA.94.032329 | arXiv:1605.05709 | - | - |
+| bristol-2013-qcloud | University of Bristol | 2013 | Quantum in the Cloud | University of Bristol news | News release | Intro | - | - | https://www.bristol.ac.uk/news/2013/9720.html | Press release of 6 September 2013 |
+| ibm-2016-cloud | IBM | 2016 | IBM Makes Quantum Computing Available on IBM Cloud to Accelerate Innovation | IBM newsroom | News release | Intro | - | - | https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation | Press release of 4 May 2016; the maker's own claims |
+| aws-braket-how | Amazon Web Services | - | How Amazon Braket works | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html | Read 24 December 2026 |
+| aws-braket-queue | Amazon Web Services | - | When will my quantum task run? | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html | Read 24 December 2026 |
+| aws-braket-devices | Amazon Web Services | - | Amazon Braket supported devices and simulators | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html | Read 24 December 2026 |
+| aws-braket-quotas | Amazon Web Services | - | Amazon Braket quotas | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html | Read 24 December 2026 |
+| aws-braket-results | Amazon Web Services | - | Result types | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-result-types.html | Read 24 December 2026 |
+| azure-quantum-providers | Microsoft | 2026 | List of quantum computing providers on Azure Quantum | Microsoft Learn | Docs | University | - | - | https://learn.microsoft.com/en-us/azure/quantum/qc-target-list | Page dated 23 April 2026; read 24 December 2026 |
+| ibm-fair-share | IBM Quantum | - | Fair-share scheduler | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler | Read 24 December 2026 |
+| ibm-qpu-information | IBM Quantum | - | QPU information | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | Read 24 December 2026 |
+| manin-1999-computing | Manin | 1999 | Classical computing, quantum computing, and Shor's factoring algorithm | arXiv | Review | University | - | arXiv:quant-ph/9903008 | - | Appendix: passage from his 1980 book, in English |
+| monroe-1995-gate | Monroe et al. | 1995 | Demonstration of a Fundamental Quantum Logic Gate | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.75.4714 | - | https://tf.nist.gov/general/pdf/140.pdf | NIST copy |
+| cory-1998-correction | Cory et al. | 1998 | Experimental Quantum Error Correction | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.2152 | arXiv:quant-ph/9802018 | - | - |
+| nakamura-1999-coherent | Nakamura, Pashkin and Tsai | 1999 | Coherent control of macroscopic quantum states in a single-Cooper-pair box | Nature | Paper | Research | 10.1038/19718 | arXiv:cond-mat/9904003 | - | - |
+| dicarlo-2009-processor | DiCarlo et al. | 2009 | Demonstration of two-qubit algorithms with a superconducting quantum processor | Nature | Paper | Research | 10.1038/nature08121 | arXiv:0903.2030 | - | - |
 | dewolf-notes | de Wolf | 2019 | Quantum Computing: Lecture Notes | QuSoft, CWI and University of Amsterdam | Lecture notes | University | - | arXiv:1907.09415 | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | - |
 | ding-2023-multiple | Ding and Lin | 2023 | Simultaneous estimation of multiple eigenvalues with short-depth quantum circuit on early fault-tolerant quantum computers | Quantum | Paper | Research | 10.22331/q-2023-10-11-1136 | arXiv:2303.05714 | https://quantum-journal.org/papers/q-2023-10-11-1136/ | - |
 | divincenzo-2000-physical | DiVincenzo | 2000 | The Physical Implementation of Quantum Computation | Fortschritte der Physik | Paper | University | 10.1002/1521-3978(200009)48:9/11<771::AID-PROP771>3.0.CO;2-E | arXiv:quant-ph/0002077 | - | - |
@@ -640,6 +660,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
+| petrovich-2025-hollow | Petrovich et al. | 2025 | Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre | Nature Photonics | Paper | Research | 10.1038/s41566-025-01747-5 | arXiv:2503.21467 | - | arXiv title: "First broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre" |
+| ralph-2008-noiseless | Ralph and Lund | 2008 | Nondeterministic noiseless linear amplification of quantum systems | arXiv | Paper | Research | - | arXiv:0809.0326 | - | - |
+| xiang-2010-noiseless | Xiang et al. | 2010 | Heralded noiseless linear amplification and distillation of entanglement | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.35 | arXiv:0907.3638 | - | arXiv title: "Noiseless Linear Amplification and Distillation of Entanglement" |
 | pirandola-2018-teleportation-simulation | Pirandola, Laurenza and Braunstein | 2018 | Teleportation simulation of bosonic Gaussian channels: strong and uniform convergence | The European Physical Journal D | Paper | Research | 10.1140/epjd/e2018-90253-1 | arXiv:1712.01615v5 | https://arxiv.org/abs/1712.01615v5 | Sections III–IV and VI.B: strong/bounded-uniform simulation and adaptive peeling; proof follow-up #486, no learner pick. |
 | pirandola-2020-advances | Pirandola et al. | 2020 | Advances in quantum cryptography | Advances in Optics and Photonics | Review | Graduate | 10.1364/AOP.361502 | arXiv:1906.01645 | - | - |
 | pironio-2010-random | Pironio et al. | 2010 | Random numbers certified by Bell’s theorem | Nature | Paper | Research | 10.1038/nature09008 | arXiv:0911.3427 | - | - |
@@ -1139,12 +1162,19 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ncsc-2025-pqc | National Cyber Security Centre | 2025 | Timelines for migration to post-quantum cryptography | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | Published 20 March 2025 |
 | ncsc-2025-quantum-networking | National Cyber Security Centre | 2025 | Quantum networking technologies | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/paper/quantum-networking-technologies | Version 1.0, 5 August 2025; read 24 December 2026 |
 | mosca-2012-qkd-ake | Mosca, Stebila and Ustaoglu | 2012 | Quantum key distribution in the classical authenticated key exchange framework | arXiv | Preprint | Research | - | arXiv:1206.6150 | https://arxiv.org/abs/1206.6150v1 | QKD with computationally secure signatures; long-term secrecy |
+| nist-pqc-project | National Institute of Standards and Technology (US) | 2026 | Post-Quantum Cryptography (project page) | National Institute of Standards and Technology | Standard | University | - | - | https://csrc.nist.gov/projects/post-quantum-cryptography | Read 24 December 2026 |
+| nist-2026-sp800230ipd | National Institute of Standards and Technology (US) | 2026 | Additional SLH-DSA parameter sets for limited signature use cases (SP 800-230, initial public draft) | National Institute of Standards and Technology | Standard | Graduate | - | - | https://csrc.nist.gov/pubs/sp/800/230/ipd | Draft of 13 April 2026 |
+| sutherland-2022-sidh | Sutherland | 2022 | Castryck-Decru attack on SIKE SIDH (a very rough overview) | Slides, MIT | Lecture notes | Research | - | - | https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf | 1 August 2022; a summary of the attack paper |
+| clay-p-vs-np | Clay Mathematics Institute | 2026 | P vs NP (Millennium Problem page) | Clay Mathematics Institute | Web page | University | - | - | https://www.claymath.org/millennium/p-vs-np/ | Listed as unsolved, read 24 December 2026 |
 | rescorla-2026-ech | Rescorla, Oku, Sullivan and Wood | 2026 | TLS Encrypted Client Hello | RFC Editor (RFC 9849) | Standard | Graduate | 10.17487/RFC9849 | - | https://www.rfc-editor.org/rfc/rfc9849.html | - |
 | barnes-2022-hpke | Barnes, Bhargavan, Lipp and Wood | 2022 | Hybrid Public Key Encryption | RFC Editor (RFC 9180) | Standard | Graduate | 10.17487/RFC9180 | - | https://www.rfc-editor.org/rfc/rfc9180.html | - |
 | lo-chau-1997-commitment | Lo and Chau | 1997 | Is Quantum Bit Commitment Really Possible? | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.3410 | arXiv:quant-ph/9603004 | https://arxiv.org/abs/quant-ph/9603004v2 | The same attack, exact and approximate cases (PDF p. 3) |
 | dariano-2007-commitment | D'Ariano et al. | 2007 | Reexamination of quantum bit commitment: The possible and the impossible | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.032328 | arXiv:quant-ph/0605224 | https://arxiv.org/abs/quant-ph/0605224v2 | Definitions 1 and 2, Theorem 4 (PDF pp. 8 and 16) |
 | morimae-2022-commitments | Morimae and Yamakawa | 2022 | Quantum Commitments and Signatures Without One-Way Functions | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-031-15802-5_10 | arXiv:2112.06369 | https://arxiv.org/abs/2112.06369v3 | Theorem 1.1 |
 | kaniewski-2013-relativistic | Kaniewski et al. | 2013 | Secure Bit Commitment From Relativistic Constraints | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2013.2247463 | arXiv:1206.1740 | https://arxiv.org/abs/1206.1740v3 | Theorem V.1 (PDF p. 10) |
+| dfrss-2007-uncertainty | Damgård, Fehr, Renner, Salvail and Schaffner | 2007 | A tight high-order entropic quantum uncertainty relation with applications | CRYPTO | Paper | Research | 10.1007/978-3-540-74143-5_20 | arXiv:quant-ph/0612014 | https://arxiv.org/abs/quant-ph/0612014v2 | - |
+| buhrman-2012-insecurity | Buhrman, Christandl and Schaffner | 2012 | Complete insecurity of quantum protocols for classical two-party computation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.160501 | arXiv:1201.0849 | https://arxiv.org/abs/1201.0849v2 | - |
+| dupuis-2015-sampling | Dupuis, Fawzi and Wehner | 2015 | Entanglement sampling and applications | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2014.2371464 | arXiv:1305.1316 | https://arxiv.org/abs/1305.1316v3 | - |
 | damgard-2008-bounded | Damgård et al. | 2008 | Cryptography in the Bounded-Quantum-Storage Model | SIAM Journal on Computing | Paper | Research | 10.1137/060651343 | arXiv:quant-ph/0508222 | https://arxiv.org/abs/quant-ph/0508222v2 | Definitions 4.3 and 4.4, Theorem 4.5 (PDF pp. 23-24) |
 | konig-2012-noisy | Konig, Wehner and Wullschleger | 2012 | Unconditional Security From Noisy Quantum Storage | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2011.2177772 | arXiv:0906.1030 | https://arxiv.org/abs/0906.1030v4 | Theorem I.1, informal (PDF p. 3) |
 | chailloux-2011-commitment | Chailloux and Kerenidis | 2011 | Optimal Bounds for Quantum Bit Commitment | 2011 IEEE 52nd Annual Symposium on Foundations of Computer Science | Paper | Research | 10.1109/FOCS.2011.42 | arXiv:1102.1678 | https://arxiv.org/abs/1102.1678v1 | Theorems 1 and 2 (PDF p. 3) |
@@ -1172,6 +1202,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | chiu-2025-continuous | Chiu et al. | 2025 | Continuous operation of a coherent 3,000-qubit system | Nature | Paper | Research | 10.1038/s41586-025-09596-6 | arXiv:2506.20660 | https://arxiv.org/abs/2506.20660v2 | v2 is dated May 2026, after publication |
 | clements-2016-interferometers | Clements et al. | 2016 | Optimal design for universal multiport interferometers | Optica | Paper | Research | 10.1364/OPTICA.3.001460 | arXiv:1603.08788 | https://arxiv.org/abs/1603.08788v2 || arXiv title: "An Optimal Design for Universal Multiport Interferometers" |
 | branczyk-2017-hom | Brańczyk | 2017 | Hong-Ou-Mandel Interference | arXiv | Lecture notes | Research | - | arXiv:1711.00080 | https://arxiv.org/abs/1711.00080v1 | Section 3, PDF p. 3 |
+| garcia-escartin-2013-swaphom | Garcia-Escartin and Chamorro-Posada | 2013 | The SWAP test and the Hong-Ou-Mandel effect are equivalent | arXiv | Preprint | Research | - | arXiv:1303.6814 | https://arxiv.org/abs/1303.6814v1 | - |
+| mosley-2007-heralded | Mosley et al. | 2007 | Heralded generation of ultrafast single photons in pure quantum states | arXiv | Preprint | Research | - | arXiv:0711.1054 | https://arxiv.org/abs/0711.1054v1 | Purity and indistinguishability |
+| hong-1987-hom | Hong, Ou and Mandel | 1987 | Measurement of subpicosecond time intervals between two photons by interference | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.59.2044 | - | https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.2044 | Abstract read; body not read |
 | eisert-2005-optimizing | Eisert | 2005 | Optimizing Linear Optics Quantum Gates | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.040502 | arXiv:quant-ph/0409156 | https://arxiv.org/abs/quant-ph/0409156v4 | - |
 | knill-2002-postselection | Knill | 2002 | Quantum gates using linear optics and postselection | Physical Review A | Paper | Research | 10.1103/PhysRevA.66.052306 | arXiv:quant-ph/0110144 | https://arxiv.org/abs/quant-ph/0110144v2 | arXiv title: "A Note on Linear Optics Gates by Post-Selection" |
 | knill-2003-bounds | Knill | 2003 | Bounds on the probability of success of postselected nonlinear sign shifts implemented with linear optics | Physical Review A | Paper | Research | 10.1103/PhysRevA.68.064303 | arXiv:quant-ph/0307015 | https://arxiv.org/abs/quant-ph/0307015v1 | arXiv title: "Bounds on the Probability of Success of Postselected Non-linear Sign Shifts Implemented with Linear Optics" |
@@ -1186,6 +1219,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | babbush-2026-ecc | Babbush et al. | 2026 | Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations | arXiv | Paper | Research | - | arXiv:2603.28846 | https://arxiv.org/abs/2603.28846v2 | Preprint |
 | cain-2026-atoms | Cain et al. | 2026 | Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits | arXiv | Paper | Research | - | arXiv:2603.28627 | https://arxiv.org/abs/2603.28627v1 | Preprint |
 | webster-2026-pinnacle | Webster et al. | 2026 | The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes | arXiv | Paper | Research | - | arXiv:2602.11457 | https://arxiv.org/abs/2602.11457v2 | Preprint |
+| webster-2026-fixed | Webster, Peham and Cohen | 2026 | The Pinnacle Architecture with fixed connectivity of degree eight | arXiv | Paper | Research | - | arXiv:2609.21249 | https://arxiv.org/abs/2609.21249v1 | Preprint |
+| xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
+| pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
+| mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
 
 ## Learn more
 
@@ -2067,12 +2104,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bit-commitment | dewolf-notes | Section 18.4, The impossibility of perfect bit commitment | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=171 |
 | bit-commitment | broadbent-2015-beyond | Section 4.1, Impossibility of Quantum Bit Commitment | https://arxiv.org/abs/1510.06120v2 |
 | bit-commitment | mayers-1997-commitment | Full paper: unconditionally secure bit commitment is impossible | https://arxiv.org/abs/quant-ph/9605044v2 |
-| coin-flipping | broadbent-2015-beyond | Section 3.6, Quantum Protocols for Coin Flipping and Cheat-Sensitive Primitives | https://arxiv.org/abs/1510.06120v2 |
-| coin-flipping | chailloux-2009-coin | Full paper: optimal strong coin flipping | https://arxiv.org/abs/0904.1511v1 |
-| coin-flipping | aharonov-2016-coin | Full paper: weak coin flipping with arbitrarily small bias | https://arxiv.org/abs/1402.7166v1 |
-| oblivious-transfer | broadbent-2015-beyond | Section 3.4, Limited-Quantum-Storage Models | https://arxiv.org/abs/1510.06120v2 |
-| oblivious-transfer | wehner-2008-noisy | Full paper: noisy-storage model | https://arxiv.org/abs/0711.2895v3 |
-| oblivious-transfer | lo-1997-insecurity | Full paper: insecurity of quantum secure computations | https://arxiv.org/abs/quant-ph/9611031v2 |
+| coin-flipping | broadbent-2015-beyond | Section 3.6, Quantum Protocols for Coin Flipping and Cheat-Sensitive Primitives (PDF p. 17) | https://arxiv.org/pdf/1510.06120v2#page=17 |
+| coin-flipping | chailloux-2009-coin | Optimal strong coin flipping, from the start (PDF p. 1) | https://arxiv.org/pdf/0904.1511v1#page=1 |
+| coin-flipping | aharonov-2016-coin | Weak coin flipping with arbitrarily small bias, from the start (PDF p. 1) | https://arxiv.org/pdf/1402.7166v1#page=1 |
+| oblivious-transfer | broadbent-2015-beyond | Section 3.4, Limited-Quantum-Storage Models (PDF p. 14) | https://arxiv.org/pdf/1510.06120v2#page=14 |
+| oblivious-transfer | wehner-2008-noisy | The noisy-storage protocol, from the start (PDF p. 1) | https://arxiv.org/pdf/0711.2895v3#page=1 |
+| oblivious-transfer | lo-1997-insecurity | Section II, one-sided secure computation and the attack (PDF p. 6) | https://arxiv.org/pdf/quant-ph/9611031v2#page=6 |
 | position-verification | broadbent-2015-beyond | Section 4.5, Position-Based Quantum Cryptography | https://arxiv.org/abs/1510.06120v2 |
 | position-verification | buhrman-2014-position | Full paper: position-based quantum cryptography | https://arxiv.org/abs/1009.2490v4 |
 | digital-signatures | pirandola-2020-advances | Section XV, Quantum Digital Signatures | https://arxiv.org/abs/1906.01645v1 |
@@ -2087,12 +2124,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rsa | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact of quantum computing) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
 | q-day | gidney-2021-rsa | Full paper: RSA-2048 with 20 million noisy qubits | https://quantum-journal.org/papers/q-2021-04-15-433/pdf/ |
 | q-day | gidney-2025-million | Full paper: RSA-2048 with less than a million noisy qubits | https://arxiv.org/abs/2505.15917v1 |
+| q-day | webster-2026-pinnacle | Table VI, qubits needed for each run time | https://arxiv.org/pdf/2602.11457v2#page=18 |
 | hndl | moody-2026-ir8547 | Section 3, Migration Considerations (Mosca's theorem, harvest now decrypt later) | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15 |
 | hndl | pirandola-2020-advances | Section I, Introduction (Mosca's x + y > z) | https://arxiv.org/abs/1906.01645v1 |
 | grover-symmetric | dewolf-notes | Sections 7.1 and 7.2, the search problem and Grover's algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=65 |
 | grover-symmetric | moody-2026-ir8547 | Section 4.1.3, Symmetric Cryptography | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25 |
 | grover-symmetric | jaques-2020-grover | Full paper: Grover on AES | https://arxiv.org/abs/1910.01700v1 |
-| post-quantum | chen-2016-ir8105 | Section 2, An Overview of Quantum-Resistant Cryptography | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=8 |
+| post-quantum | moody-2026-ir8547 | Section 2, Existing Cryptographic Standards and Quantum Vulnerabilities | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10 |
 | post-quantum | alagic-2022-ir8413 | Section 3.2, Underlying Security Problems | https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=29 |
 | post-quantum | dewolf-notes | Section 18.1, Saving cryptography from Shor | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
 | lattice-crypto | alagic-2022-ir8413 | Section 3.2.3, Lattice-based | https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=31 |
@@ -2134,10 +2172,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | flying-qubits | azuma-2023-repeaters | Section II.E, Photonic encodings | https://arxiv.org/abs/2212.10820v2 |
 | fiber-loss | gisin-2002-qkd | Section III.B.1, Singlemode fibers | https://arxiv.org/abs/quant-ph/0101098v2 |
 | fiber-loss | gisin-2002-qkd | Section II.F, Optical amplification, quantum nondemolition measurements and optimal quantum cloning | https://arxiv.org/abs/quant-ph/0101098v2 |
+| fiber-loss | xiang-2010-noiseless | Introduction, why no amplifier is noise-free | https://arxiv.org/pdf/0907.3638v1#page=1 |
 | repeaterless-bound | pirandola-2020-advances | Section XI, Limits of point-to-point QKD | https://arxiv.org/abs/1906.01645v1 |
 | repeaterless-bound | pirandola-2017-limits | Full paper: fundamental limits of repeaterless quantum communications | https://arxiv.org/abs/1510.08863v9 |
 | hom | bouchard-2020-hom | Full paper: two-photon interference, the Hong-Ou-Mandel effect | https://arxiv.org/abs/2006.09335v1 |
-| hom | kok-2007-loqc | Section II.A, Elementary gates (Hong-Ou-Mandel effect) | https://arxiv.org/abs/quant-ph/0512071v2 |
+| hom | branczyk-2017-hom | Section 4.3.2, Purity and Visibility | https://arxiv.org/pdf/1711.00080v1#page=13 |
+| hom | garcia-escartin-2013-swaphom | Full paper: the SWAP test and the Hong-Ou-Mandel effect | https://arxiv.org/abs/1303.6814v1 |
 | bell-measurement | gisin-2007-communication | Section V, Quantum teleportation (partial Bell-state measurement) | https://arxiv.org/abs/quant-ph/0703255v1 |
 | bell-measurement | lutkenhaus-1999-bell | Full paper: Bell measurements for teleportation | https://arxiv.org/abs/quant-ph/9809063v2 |
 | bell-measurement | calsamiglia-2001-bell | Full paper: maximum efficiency of a linear-optical Bell-state analyzer | https://arxiv.org/abs/quant-ph/0007058v1 |
@@ -2532,12 +2572,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hybrid-hpc | ibm-course-hpc | Compute resources: New type of resource, QPU | https://quantum.cloud.ibm.com/learning/en/courses/integrating-quantum-and-high-performance-computing/compute-resources#new-type-of-resource-qpu-quantum-processing-unit |
 | hybrid-hpc | ibm-course-hpc | Programming models: Programming model for QPUs | https://quantum.cloud.ibm.com/learning/en/courses/integrating-quantum-and-high-performance-computing/programming-models#programming-model-for-qpus |
 | hybrid-hpc | alexeev-2024-hpc | Full paper: quantum-centric supercomputing | https://arxiv.org/abs/2312.09733 |
-| history | hagar-2024-quantcomp | Section 1.3, Milestones | https://plato.stanford.edu/entries/qt-quantcomp/#Mile |
-| history | preskill-2021-forty | Section 1.3, From Feynman to Shor and beyond | https://arxiv.org/abs/2106.10522 |
-| history | dewolf-notes | Section 1.1, Introduction | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=13 |
+| history | preskill-2021-forty | Section 1, Feynman and quantum computation (PDF p. 3) | https://arxiv.org/pdf/2106.10522v3#page=3 |
+| history | manin-1999-computing | Appendix: the 1980 passage on quantum automata (PDF p. 25) | https://arxiv.org/pdf/quant-ph/9903008v1#page=25 |
+| history | larose-2024-history | Section 2.2, the 2019 sampling experiment and its replies (PDF p. 3) | https://arxiv.org/pdf/2412.14703v3#page=3 |
 | nobel-prizes | myrvold-2024-bell | Section 4, Early experimental tests of Bell inequalities | https://plato.stanford.edu/entries/bell-theorem/#EarlExpeTestBellIneq |
-| cloud | ibm-course-useqc | Build and run: Run on a QPU and visualize results | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/build-and-run-your-first-quantum-program#run-on-a-qpu-and-visualize-results |
-| cloud | devitt-2016-cloud | Full paper: experiments in the cloud (2016) | https://arxiv.org/abs/1605.05709 |
+| cloud | devitt-2016-cloud | Section I, Introduction: the first cloud chips (PDF p. 1) | https://arxiv.org/pdf/1605.05709v4#page=1 |
+| cloud | aws-braket-queue | When will my quantum task run? | https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html |
+| cloud | ibm-fair-share | Fair-share scheduler | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler |
 | advantage | harrow-2017-supremacy | Full paper: quantum supremacy review | https://arxiv.org/abs/1809.07442 |
 | advantage | larose-2024-history | Section 2.1, General remarks on quantum advantage | https://arxiv.org/abs/2412.14703 |
 | advantage | preskill-2012-crossroads | Full paper: where "supremacy" was coined | https://arxiv.org/abs/1203.5813 |

@@ -1,0 +1,95 @@
+---
+description: "Two people who do not trust each other want a fair coin over a line. See how far one of them can cheat when they send quantum states."
+answer: "Coin flipping gives two distrustful people a shared random bit. With quantum messages, perfect devices and no noise, weak coin flipping, where each side's wish is known, can have bias as small as you like, using very many messages. Strong coin flipping cannot: for each value, someone's cheating chance is at least about 70.7% (Kitaev)."
+myth:
+  claim: "Quantum physics lets two people who do not trust each other flip a coin that neither can push."
+  truth: "Not in strong coin flipping: for either value, one side can push the coin to it with chance at least about 70.7%. Only when each side's wish is known can the bias be made very small, and then the number of messages grows very fast and the line must have no noise."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/coin-flipping.ts';
+
+<Depth level="kid">
+
+Alice and Bob are on the phone and want a coin toss to settle who gets the last cake. Neither can see the other's coin, and either one might lie.
+
+So each picks heads or tails. If the two picks match, the coin says heads. If not, tails. The trouble is who goes first. Alice sends Bob her pick in a sort of cloudy envelope, then Bob says his, then she opens it.
+
+A cheating Bob tries to peek through the envelope before he speaks. A cheating Alice sends an envelope she can open either way. Clearer envelopes let Bob see more. Cloudier ones let Alice swap more. In the game on this page, each cheater gets their way about 3 times in 4.
+
+With quantum messages one kind of game does much better. If everyone knows that Alice wants heads and Bob wants tails, cheating can be made to gain almost nothing. It takes a huge number of messages and a line that never makes a mistake. If nobody knows what the other wants, no quantum game can do that: for heads, and also for tails, someone can get it at least about 7 times in 10.
+
+Where the picture breaks: there is no envelope. Alice sends one small quantum object with three possible states.
+
+</Depth>
+
+<Depth level="student">
+
+**Two kinds.** In **strong** coin flipping, a cheater may want either value. In **weak** coin flipping it is known in advance what each wants: say Alice wins on 0 and Bob wins on 1.
+
+A **cheating chance** is the largest chance that a cheater can make the honest player end with the value the cheater wants. The **bias** is that chance minus 50%.
+
+**A strong protocol** (by Ambainis). Alice's messages are states of a three-level system, with levels 0, 1 and 2.
+
+1. Alice picks two random bits a and x. She sends $(|0\rangle + |a{+}1\rangle)/\sqrt2$ if x = 0, and $(|0\rangle - |a{+}1\rangle)/\sqrt2$ if x = 1.
+2. Bob sends a random bit b.
+3. Alice says a and x. Bob measures to check that he holds exactly that state. If he does not, he stops: this is an **abort**, and it is not a win for Alice.
+4. The coin is a XOR b: 0 if a and b match, 1 if not.
+
+**A cheating Bob** wants to know a before he picks b. He measures which level the system is in. Level 1 means a = 0, level 2 means a = 1. Level 0 comes half the time and tells him nothing, so he guesses. He is right with chance 1/2 + 1/4 = 3/4. His cheating chance is 75%.
+
+**A cheating Alice** sends a state in between, $\sqrt{2/3}\,|0\rangle + \sqrt{1/6}\,(|1\rangle + |2\rangle)$. After she hears b, she names the a that gives her value, with x = 0. Bob's check passes with chance 3/4. Her cheating chance is also 75%.
+
+No other cheat against this protocol does better (shown in the engineer level).
+
+**The two main results.** In quantum strong coin flipping, no protocol gets both sides low: for each value, someone's cheating chance is at least about 70.7% (Kitaev), and there are protocols as close to that as you like. In weak coin flipping the bias can be as small as you like. That takes very many messages, a line with no noise and perfect devices.
+
+With ordinary messages, honest runs that always end in a shared result, and no extra assumption, it is much worse: one player can force some value for sure. With assumptions such as "this math problem is too hard to solve", ordinary messages can work, but only against cheaters with limited computers.
+
+One limit: all of this is for a perfect line and perfect devices. A lost or disturbed system would make an honest Alice look like a cheater.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definitions.** $P_A(c)$ is the largest chance, over all of Alice's strategies, that an honest Bob ends with c. $P_B(c)$ is the same for a cheating Bob. An abort is a third outcome. The **strong bias** is the largest of $P_A(0), P_A(1), P_B(0), P_B(1)$ minus 1/2. In **weak** coin flipping Alice wants 0 and Bob wants 1, only $P_A(0)$ and $P_B(1)$ count, and the bias is the larger of the two minus 1/2. There an honest player who catches the other need not abort: she can [declare herself the winner](https://arxiv.org/pdf/0711.4114v1#page=7), so an abort counts for the honest one.
+
+**Both cheating chances, with a tilt.** Let Alice's states be $\phi_{a,x} = \sqrt t\,|0\rangle + (-1)^x \sqrt{1-t}\,|a{+}1\rangle$. At t = 1/2 this is [Ambainis's protocol](https://arxiv.org/pdf/quant-ph/0204022v1#page=6).
+
+*Bob.* Not knowing x, he holds $\rho_a = t\,|0\rangle\langle0| + (1-t)\,|a{+}1\rangle\langle a{+}1|$. Their trace distance is 1 − t, so his [best guess](/learn/state-discrimination/) of a is right with chance $1 - t/2$. He sends only the bit b, so this is all he can do.
+
+*Alice.* She may keep a system entangled with the one she sends. After hearing b she measures it to choose x, and a is then forced. Let $\sigma_x$ be the (unnormalized) state of the sent system when she names x. Then $\sigma_0 + \sigma_1 = \sigma$, the same for both values of b. Put $k = a{+}1$ and $p_i = \sigma_{ii}$. Since $|(\sigma_x)_{0k}|^2 \le (\sigma_x)_{00}(\sigma_x)_{kk}$, Bob accepts with
+
+$$
+\sum_x \langle\phi_{a,x}|\sigma_x|\phi_{a,x}\rangle \le \sum_x \Big(\sqrt{t(\sigma_x)_{00}} + \sqrt{(1-t)(\sigma_x)_{kk}}\Big)^2 \le \Big(\sqrt{tp_0} + \sqrt{(1-t)p_k}\Big)^2 .
+$$
+
+The last step is the triangle inequality. Now average over a, which is random because b is, and use $\sqrt{p_1} + \sqrt{p_2} \le \sqrt{2(1-p_0)}$. The result is at most $\big(\sqrt{tp_0} + \sqrt{(1-t)(1-p_0)/2}\big)^2$, and by Cauchy and Schwarz at most $(1+t)/2$. The pure state with $p_0 = 2t/(1+t)$ and $p_1 = p_2$ reaches it. So $P_A = (1+t)/2$ and $P_B = 1 - t/2$, for both values of c. At t = 1/2 both are 3/4, a bias of 1/4.
+
+**Kitaev's bound.** Take any protocol with two parties, quantum messages, finite dimensions and finitely many messages, in which honest players never abort, always agree, and end with c with chance 1/2. Then for each c, $P_A(c)\,P_B(c) \ge 1/2$. So one of the two is at least $1/\sqrt2 \approx 70.7\%$, a bias of at least $1/\sqrt2 - 1/2 \approx 0.207$. The proof follows Kitaev's, as written out by [Ambainis, Buhrman, Dodis and Röhrig, section 5](https://arxiv.org/pdf/quant-ph/0304112v2#page=9).
+
+*Proof.* Alice has a private space A, Bob a private space B, and M carries the messages, all starting in $|0\rangle$. In turn, a player applies a unitary $U_j$ to M and her or his own space; measurements wait until the end, where Alice applies the projector $\Pi_A$ for c on A and Bob $\Pi_B$ on B. Against a cheating Alice, call operators $Z_{B,j} \ge 0$ on B a certificate if $Z_{B,N} \ge \Pi_B$; on Bob's turns $Z_{B,j-1} \otimes I_M \ge U_j^\dagger (Z_{B,j} \otimes I_M) U_j$; and on Alice's turns $Z_{B,j-1} \ge Z_{B,j}$. These certificates are the dual of the semidefinite program for Alice's best cheat. Large multiples of the identity satisfy every inequality strictly, so [strong duality](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=63) gives $P_A(c) = \inf \langle0|Z_{B,0}|0\rangle$. Certificates $Z_{A,j}$ on A do the same for a cheating Bob.
+
+Let $\psi_j$ be the honest state after j messages and $F_j = \langle\psi_j|\,Z_{A,j} \otimes I_M \otimes Z_{B,j}\,|\psi_j\rangle$. The inequalities give $F_j \le F_{j-1}$. At the start $F_0 = \langle0|Z_{A,0}|0\rangle\,\langle0|Z_{B,0}|0\rangle$. At the end $F_N \ge \|\Pi_A \Pi_B\,\psi_N\|^2$, the chance that both say c, which is 1/2. So the product of the two certificate values is at least 1/2 for every pair of certificates, and therefore for the two infima.
+
+**How close can one get?** Reported, not proved here. All for unlimited cheaters, a noiseless channel and perfect honest devices.
+
+- Weak: for every ε > 0 there is a protocol with bias ε. Mochon showed this in 2007, in [a preprint](https://arxiv.org/pdf/0711.4114v1#page=1); the peer-reviewed proof is by [Aharonov, Chailloux, Ganz, Kerenidis and Magnin](https://arxiv.org/pdf/1402.7166v1#page=1) (2016). Their protocols use $(1/\varepsilon)^{O(1/\varepsilon)}$ rounds. Any such protocol needs at least $\exp(\Omega(1/\sqrt\varepsilon))$ rounds ([Miller, 2020](https://arxiv.org/pdf/1909.10103v2#page=1)).
+- Strong: for every ε > 0 there is a protocol with both cheating chances at most $1/\sqrt2 + \varepsilon$, built from a weak one, so it carries the same cost ([Chailloux and Kerenidis, Corollary 1](https://arxiv.org/pdf/0904.1511v1#page=10), 2009).
+
+**Ordinary messages.** Take two players with private random coins, finitely many classical messages, no shared randomness and no helper, no limit on the cheater, and honest runs that never abort and always agree. Then either Alice can force 0 or Bob can force 1, for sure. The same holds with 0 and 1 swapped. So even weak coin flipping is impossible.
+
+*Proof.* The honest runs form a tree of possible conversations. The coins are private, so the chance of a conversation is an Alice factor times a Bob factor. Given the conversation, the two final bits therefore depend on independent coins and yet always match: the result is read off the conversation alone. Work back from the ends. Where Alice speaks, if some next message lets her force 0, she sends it; if none does, every next message lets Bob force 1. Where Bob speaks, swap the roles. So at the start one of the two holds.
+
+With honest runs that may abort, the classical limits are different ([Hänggi and Wullschleger, Theorem 1](https://arxiv.org/pdf/1009.4741v2#page=3)). With computational assumptions, classical protocols [exist](https://arxiv.org/pdf/0904.1511v1#page=1), safe only against cheaters with limited computing.
+
+**Link to commitment.** Alice's first message is a weak form of [bit commitment](/learn/bit-commitment/): Bob learns something about a, and Alice can still partly change it.
+
+</Depth>
+
+<Lab title="Push the coin" intro="Tilt the states Alice may send. See the largest cheating chance for each side, and the two multiplied." model="Math calculation" notShown="Noise, loss, other protocols, weak coin flipping with small bias and ordinary messages. That no cheat does better is proved in the engineer level, not searched for here.">
+  <Guess {...guess} />
+  <CalcLab id="coin-flipping" lab={mathLab} />
+</Lab>

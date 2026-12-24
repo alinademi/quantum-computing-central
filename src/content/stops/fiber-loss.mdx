@@ -1,0 +1,67 @@
+---
+description: "Why light fades in optical fiber, why the loss grows so fast with length, and why an amplifier cannot fix it for quantum signals."
+answer: "Each kilometer of fiber passes only a share of the photons, so the share that arrives shrinks exponentially with length. An unknown quantum signal cannot be amplified without adding noise or sometimes failing, so the internet's usual fix does not carry over."
+myth:
+  claim: "A better amplifier will fix fiber loss for quantum signals, as it does for the internet."
+  truth: "No amplifier that always works can make an unknown quantum signal stronger without adding noise. That follows from quantum theory, not from weak engineering."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/fiber-loss.ts';
+
+<Depth level="kid">
+
+Light carries messages through glass threads called optical fibers. A photon is the smallest packet of light. On the way, some photons are lost.
+
+Picture a long path with a gate every 50 kilometers. Each gate lets through 1 traveler in 10. After one gate, 1 in 10 is left. After two gates, 1 in 100. After ten gates, 1 in 10,000,000,000. The loss piles up very fast.
+
+The ordinary internet boosts the light on the way. A quantum message is different. A booster that always works adds mistakes to it.
+
+Where the picture breaks: fiber has no gates. It loses a little light in every short piece, all the way along.
+
+</Depth>
+
+<Depth level="student">
+
+[Flying qubits](/learn/flying-qubits/) are often photons. Loss in fiber is measured in decibels (dB). Every 10 dB leaves one tenth of the photons. Usual telecom fiber loses [about 0.2 dB per kilometer](https://arxiv.org/pdf/quant-ph/0101098v2#page=15) for light of wavelength 1550 nm, so 50 km cost 10 dB.
+
+**Why exponential.** Equal lengths pass equal shares. If 50 km pass 1 in 10, the next 50 km pass 1 in 10 of what is left.
+
+**Worked example.** At 0.2 dB per kilometer:
+
+- 15 km: about half of the photons arrive.
+- 50 km: 1 in 10.
+- 100 km: 1 in 100.
+- 500 km: 1 in 10 billion. A source sending a billion photons a second gets one through every 10 seconds, on average.
+- 1000 km: 1 in 100 billion billion. The same source gets one through about every 3,200 years.
+
+**Why not amplify.** To copy an unknown quantum state is [impossible](/learn/no-cloning/). An amplifier that turns one photon into two must get the copies wrong some of the time: their fidelity is [at most 5/6](https://arxiv.org/pdf/quant-ph/0101098v2#page=11).
+
+**One limit.** These numbers count loss only. Real links also have noisy detectors and imperfect parts, and do worse.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The formula.** With loss $\alpha$ in dB per km, the share that arrives over $L$ km is $\eta = 10^{-\alpha L/10}$. A photon sent gets through with chance $\eta$, so on average $1/\eta$ are sent for each arrival.
+
+**What the loss is.** Common figures for glass fiber are about [2, 0.35 and 0.2 dB/km](https://arxiv.org/pdf/quant-ph/0101098v2#page=15) at 800, 1310 and 1550 nm. The best solid glass fiber is about 0.14 dB/km, [as cited by Petrovich and others](https://arxiv.org/pdf/2503.21467v1#page=3). The same authors report a hollow-core fiber, which guides light through air, with [0.091 dB/km at 1550 nm](https://arxiv.org/pdf/2503.21467v1#page=6), measured over [15 km](https://arxiv.org/pdf/2503.21467v1#page=12).
+
+**No noise-free amplifier.** A laser pulse is described by a coherent state $|a\rangle$, with $a$ a complex number. Two of them overlap by $|\langle a|b\rangle| = e^{-|a-b|^2/2}$. Suppose a device always turned $|a\rangle$ into $|ga\rangle$ with $g > 1$, for every $a$. The overlap would fall to $e^{-g^2|a-b|^2/2}$, so the two inputs would become easier to tell apart. No quantum process that always gives an output can do that ([Xiang and others, p. 1](https://arxiv.org/pdf/0907.3638v1#page=1)). So such a device does not exist.
+
+Two ways remain. An amplifier can add noise. Or it can [work only sometimes and say when it did](https://arxiv.org/pdf/0809.0326v1#page=1); this has been [built in the lab](https://arxiv.org/pdf/0907.3638v1#page=1).
+
+**The limit without a station in between.** For two ends joined by a link that only loses light, with unlimited classical talk both ways, [Pirandola and others](https://arxiv.org/pdf/1510.08863v9#page=7) proved that no protocol gets more than $-\log_2(1-\eta)$ secret bits per use of the link, about $1.44\,\eta$ when $\eta$ is small. This is their theorem, not derived here. The [private capacity](/learn/private-capacity/) lesson says more.
+
+**A station in the middle changes the rule, not the theorem.** In twin-field key distribution, Alice and Bob both send light to a middle station that they need not trust, and the key rate falls about like $\sqrt\eta$ instead of $\eta$ ([Lucamarini and others](https://arxiv.org/pdf/1811.06826v1#page=1)). This does not break the limit above, which is for a link with no station.
+
+**A record.** In 2023, [Liu and others](https://arxiv.org/pdf/2303.15795v1#page=9) used a twin-field method over 1002 km of low-loss fiber, 156.5 dB in all. Their rate there, $9.53\times10^{-12}$ secret bits per pulse (0.0034 bits per second), holds in the limit of very long runs. Counting the finite length of a real run, their longest distance was [952 km, at 0.0031 bits per second](https://arxiv.org/pdf/2303.15795v1#page=10). The 1002 km rate is about 30,000 times the limit for a link with no station.
+
+</Depth>
+
+<Lab title="How far does a photon get?" intro="Set the length and the loss of a fiber. See the share of photons that arrives, how long you wait for one, and the most secret bits per use with no station in between." model="Math calculation" notShown="Real key rates, security, detectors, noise, splices, stations in the middle, quantum repeaters and satellites.">
+  <Guess {...guess} />
+  <CalcLab id="fiber-loss" lab={mathLab} />
+</Lab>

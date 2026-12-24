@@ -1,0 +1,191 @@
+---
+// The audit log (#617): when and how each lesson was checked. All numbers come from docs/audits/log.json.
+// The search and filter need JavaScript; without it every lesson shows.
+import Layout from '../layouts/Layout.astro';
+import ScrollTable from '../components/stop/ScrollTable.astro';
+import { day, examples, facts, rows, stillOpen, timeline, when } from '../lib/audit-log.ts';
+
+const repo = 'https://github.com/alinademi/quantum-computing-central';
+const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Every lesson'], ['limits', 'Limits and method']];
+---
+<Layout title="Audit log" description={`When and how each of the ${facts.lessons} lessons was checked for scientific errors by AI agents, what changed since, and what is still open.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Audit log</p>
+      <h1>How the lessons were checked</h1>
+      <p class="answer">Every one of the {facts.lessons} lessons has a written audit for scientific errors. This page shows when, how, and what is still open.</p>
+      <p class="notice">AI agents did these checks. One agent audited a lesson and another reviewed the work. The records show no review by a human expert. This is not peer review. If you find an error, <a href={`${repo}/issues/new`}>please tell us</a>.</p>
+      <nav class="jump" aria-label="Parts">{jumps.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
+    </header>
+
+    <section id="short" class="part" aria-labelledby="h-short">
+      <h2 id="h-short" class="doto">In short</h2>
+      <dl class="facts">
+        <div><dt>Lessons with an audit report</dt><dd data-fact="reports">{facts.reports} of {facts.lessons}</dd></div>
+        <div><dt>When the checks ran</dt><dd data-fact="checks">{when(facts.checks.from, facts.checks.to)}</dd></div>
+        <div><dt>Read again in full by a second agent</dt><dd data-fact="second">{facts.secondRead} lessons. The other {facts.lessons - facts.secondRead} had a narrower review.</dd></div>
+        <div><dt>Changed since their first audit</dt><dd data-fact="changed">{facts.changedAfterAudit} lessons. Not every change fixed an error: some added a condition, a source or a question.</dd></div>
+        <div><dt>Changed since their latest check</dt><dd data-fact="since">{facts.changedSinceCheck} lessons. For {facts.noVersion} more, no checked version was recorded, so we cannot tell.</dd></div>
+        <div><dt>Work sent back by a reviewer</dt><dd data-fact="sent">At least {facts.sentBack} of the {facts.rounds} rounds. Lessons were audited in rounds of 10 or 20.</dd></div>
+      </dl>
+    </section>
+
+    <section id="open" class="part" aria-labelledby="h-open">
+      <h2 id="h-open" class="doto">Still open</h2>
+      <ul class="list">
+        {stillOpen.map((o) => (
+          <li>{o.text} <a href={o.ticket.url}>{o.ticket.label}</a>{o.lesson && <> · <a href={o.lesson.url}>{o.lesson.name}</a></>}</li>
+        ))}
+        <li>For {facts.queued} lessons the review passed, but the lesson’s record file, <a href={`${repo}/blob/main/docs/audits/coverage.json`}><code>docs/audits/coverage.json</code></a>, still says “queued”.</li>
+        <li>{facts.accessLimits} reading links refuse or fail an automatic check. They are <a href={`${repo}/blob/main/docs/references.md#known-access-limits`}>listed with the reason</a>.</li>
+      </ul>
+    </section>
+
+    <section id="timeline" class="part" aria-labelledby="h-timeline">
+      <h2 id="h-timeline" class="doto">Timeline</h2>
+      <ol class="list">
+        {timeline.map((t) => (
+          <li>
+            <p class="label">{when(t.from, t.to)}</p>
+            <p>{t.text}</p>
+            <div class="links">{t.links.length > 3
+              ? <details><summary>{t.links.length} tickets</summary>{t.links.map((l) => <a href={l.url}>{l.label}</a>)}</details>
+              : t.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="found-errors" class="part" aria-labelledby="h-found">
+      <h2 id="h-found" class="doto">Three things the checks found</h2>
+      <ul class="list">
+        {examples.map((e) => (
+          <li>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <p class="links"><a href={e.lesson.url}>{e.lesson.name}</a><a href={e.report.url}>{e.report.label}<span class="visually-hidden">: {e.title}</span></a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="lessons" class="part" aria-labelledby="h-lessons">
+      <h2 id="h-lessons" class="doto">Every lesson</h2>
+      <p>The column “Kind of check” says how far the latest check went.</p>
+      <dl class="key">
+        <div><dt>Second read</dt><dd>Another agent read every level, myth and answer of the lesson again and checked each worked value.</dd></div>
+        <div><dt>Lesson review</dt><dd>Another agent worked the main calculations of the lesson again.</dd></div>
+        <div><dt>Group review</dt><dd>Many lessons were reviewed under one note. For rounds 19, 21 and 22, the note says that not every report was read line by line. For rounds 16, 17, 18 and 20, it does not say that each lesson was read in full.</dd></div>
+        <div><dt>Changed parts</dt><dd>Only what had changed or been added was checked. The rest keeps its earlier check.</dd></div>
+      </dl>
+      <form class="search" role="search" hidden>
+        <label class="label" for="aq">Search the lessons</label>
+        <input id="aq" type="search" placeholder="Try: Grover, qubit, error" autocomplete="off" />
+        <div class="picks">
+          <label class="check"><input id="ac" type="checkbox" /> Only changed since the latest check</label>
+          <button type="reset">Clear</button>
+        </div>
+      </form>
+      <p class="hint" id="found" aria-live="polite"></p>
+      <ScrollTable>
+        <table>
+          <thead><tr><th scope="col">Lesson</th><th scope="col">First audit</th><th scope="col">Latest check</th><th scope="col">Kind of check</th><th scope="col">Changed since</th><th scope="col">Report</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr data-q={r.q} data-status={r.status} data-kind={r.kind}>
+                <th scope="row"><a href={r.url}>{r.name}</a></th>
+                <td><time datetime={r.first}>{day(r.first, 'short')}</time></td>
+                <td><time datetime={r.latest}>{day(r.latest, 'short')}</time></td>
+                <td>{r.kindWord}</td>
+                <td>{r.since}</td>
+                <td><a href={r.report}>Report<span class="visually-hidden"> on {r.name}</span></a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
+    </section>
+
+    <section id="limits" class="part" aria-labelledby="h-limits">
+      <h2 id="h-limits" class="doto">Limits and method</h2>
+      <h3>What this log cannot show</h3>
+      <ul class="list">
+        <li>AI agents can make the same mistake twice. A second agent lowers that risk. It does not remove it.</li>
+        <li>The proofs in the audit reports were written by AI agents. The records show no check of them by a mathematician.</li>
+        <li>No experiment was repeated. Where a lesson reports one, the check is about what the source says.</li>
+        <li>Not every first audit proved or sourced each claim. Some claims ended marked false or unresolved.</li>
+        <li>Some early reports do not say which copy of a source was read, and some early review notes do not name the exact version they looked at.</li>
+        <li>A lesson can change after its check. The table shows where that had happened when the data file was written, not after.</li>
+      </ul>
+      <h3>What an audit asks for</h3>
+      <p>The <a href={`${repo}/blob/main/docs/audits/README.md`}>audit standard</a> and the <a href={`${repo}/blob/main/docs/science-rules.md`}>science rules</a> ask an agent to list the claims of a lesson, and to prove each one or read it at its exact place in a source. A different agent then reviews the work and passes it or sends it back. These are today’s rules. Parts of them are newer than the first audits.</p>
+      <h3>How this page is made</h3>
+      <p>A script, <a href={`${repo}/blob/main/scripts/audit_log.py`}><code>scripts/audit_log.py</code></a>, reads the audit reports, the lesson records, the ticket history and the change history, and writes one data file, <a href={`${repo}/blob/main/docs/audits/log.json`}><code>docs/audits/log.json</code></a>. It can compare that file with its sources again. Ticket data is a copy from {day(facts.ticketsAsOf)} (UTC). Dates are the ones written in the reports, or the date of a report’s first commit where it has none. “Changed” means that the lesson text or its own lab code is different.</p>
+      <p>Single theorems and experiment results have their own page: <a href="/evidence/">Proofs and experiments</a>.</p>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import { matches } from '../lib/evidence-filter.ts';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('.search'), q = $<HTMLInputElement>('#aq'), changed = $<HTMLInputElement>('#ac'), found = $('#found');
+  const items = [...document.querySelectorAll<HTMLElement>('tbody tr')];
+  form.hidden = false;
+  function run() {
+    const f = { q: q.value, status: changed.checked ? 'changed' : '', kind: '' };
+    let shown = 0;
+    for (const el of items) {
+      el.hidden = !matches(el.dataset as { q: string; status: string; kind: string }, f);
+      shown += Number(!el.hidden);
+    }
+    found.textContent = shown === 0 ? 'No lesson matches.' : f.q || f.status ? `${shown} of ${items.length} lessons` : '';
+  }
+  form.addEventListener('input', run);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', (e) => { e.preventDefault(); q.value = ''; changed.checked = false; run(); q.focus(); });
+  run(); // a browser may restore typed values on Back
+</script>
+
+<style>
+  [hidden] { display: none !important }
+  .page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-top: var(--s5) }
+  h1 { font-size: clamp(2.2rem, 1.2rem + 4.4vw, 4.6rem); overflow-wrap: anywhere }
+  h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); color: var(--signal); overflow-wrap: anywhere }
+  h3 { font-size: 1.25rem; letter-spacing: -.02em }
+  p, .list, .key { max-width: var(--read) }
+  .answer { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  .notice { padding: var(--s3); border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--plate) }
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: var(--r); font-weight: 600; text-decoration: none }
+  .jump a:hover { border-color: var(--ink) }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s6); scroll-margin-top: var(--s4) }
+  .part:last-child { padding-bottom: var(--s6) }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--s4) }
+  .facts div { border-top: 1px solid var(--rule); padding-top: var(--s2) }
+  .facts dt, .key dt { font-weight: 600 }
+  .facts dd, .key dd { margin: 0; color: var(--ink-2) }
+  .key { display: grid; gap: var(--s2) }
+  .list { display: grid; gap: var(--s3) }
+  .list > li { border-top: 1px solid var(--rule); padding-top: var(--s3) }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3) }
+  .links a, summary { display: inline-block; padding-block: .25rem; min-width: 1.5rem }
+  summary { cursor: pointer }
+  details a { margin-right: var(--s3) }
+  .search { display: grid; gap: var(--s2); max-width: 40rem; min-width: 0 }
+  input[type="search"], button { min-width: 0; max-width: 100%; min-height: 3rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans) }
+  input[type="search"] { width: 100%; padding: 0 1rem }
+  input:focus { border-color: var(--ink); outline: 3px solid var(--signal); outline-offset: 2px }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) }
+  .check { display: flex; align-items: center; gap: var(--s2); min-height: 3rem; font-weight: 600 }
+  .check input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal) }
+  button { padding: 0 1.25rem; font-weight: 600; cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  .hint { color: var(--ink-2); font-size: .875rem }
+  .hint:empty { display: none }
+  table { width: 100%; border-collapse: collapse; font-size: .9375rem; text-align: left }
+  th, td { padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: normal }
+  th[scope="row"] { font-weight: 600; min-width: 11rem }
+  td { white-space: nowrap }
+  th a, td a { display: inline-block; padding-block: .25rem; min-width: 1.5rem }
+</style>

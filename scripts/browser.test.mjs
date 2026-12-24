@@ -21,7 +21,7 @@ import { guess as interferenceGuess } from '../src/lib/sims/interference.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/evidence/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/evidence/', '/audits/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
@@ -2792,3 +2792,80 @@ for (const width of widths) test(`evidence: a lesson links to its records, ${wid
   await page.waitForURL(url => new URL(url).pathname === '/evidence/', { timeout: 5000 });
   assert(await page.locator('.record:target').isVisible());
 }));
+
+// /audits/ (#617): the printed numbers are worked out here from the data file on its own, and the filter works by keyboard.
+const auditLog = JSON.parse(readFileSync(resolve('docs/audits/log.json'), 'utf8'));
+test('audit log: every number in In short, Still open and the timeline is the one in log.json (#617)', { timeout: 180_000 }, () => visit(1280, '/audits/', async page => {
+  const all = auditLog.lessons, count = pick => all.filter(pick).length;
+  const rounds = Object.values(auditLog.rounds), upTo12 = count(l => l.round <= 12);
+  const day = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fact = key => page.locator(`[data-fact="${key}"]`).innerText();
+  assert.equal(await fact('reports'), `${count(l => l.report)} of ${all.length}`);
+  const latest = all.map(l => l.latest_check).sort().at(-1), first = all.map(l => l.first_audit).sort()[0];
+  assert((await fact('checks')).endsWith(day(latest)) && (await fact('checks')).startsWith(String(Number(first.slice(8)))), await fact('checks'));
+  assert.equal(await fact('second'), `${upTo12} lessons. The other ${all.length - upTo12} had a narrower review.`);
+  assert.match(await fact('changed'), new RegExp(`^${count(l => l.changed_after_audit)} lessons\\.`));
+  assert.equal(await fact('since'), `${count(l => l.changed_since_check === true)} lessons. For ${count(l => l.changed_since_check === null)} more, no checked version was recorded, so we cannot tell.`);
+  assert.match(await fact('sent'), new RegExp(`^At least ${rounds.filter(r => r.ticket_sent_back).length} of the ${rounds.length} rounds\\.`));
+  const open = await page.locator('#open').innerText();
+  assert.match(open, new RegExp(`For ${count(l => l.record === 'queued')} lessons`));
+  assert.match(open, new RegExp(`${auditLog.access_limits} reading links`));
+  const timeline = await page.locator('#timeline').innerText(), n = x => x.toLocaleString('en-GB');
+  for (const want of [
+    `First audit of ${upTo12} lessons`, `First audit of ${all.length - upTo12} more lessons`,
+    `${upTo12} lessons (rounds 1 to 12) had a second read`,
+    `${count(l => [13, 14, 15].includes(l.round))} lessons (rounds 13 to 15) passed review`,
+    `checked on ${count(l => l.round > 12 && l.latest_kind === 'changed_parts')} lessons of rounds 13 to 22`,
+    `${count(l => [16, 17, 18, 20].includes(l.round))} lessons (rounds 16, 17, 18 and 20)`,
+    `${count(l => l.round <= 12 && l.dec22 === 'changed')} lessons had changed. ${count(l => l.round <= 12 && l.dec22 === 'unchanged')} had not`,
+    `${n(auditLog.reading_links.uses)} uses of ${n(auditLog.reading_links.pages)} files or pages`,
+    `${count(l => [19, 21, 22].includes(l.round))} lessons (rounds 19, 21 and 22)`,
+  ]) assert(timeline.includes(want), `Timeline says ${want}`);
+  assert.equal(await page.locator('#lessons tbody tr').count(), all.length);
+  // The table is left out: its cells are lesson names, and one is "Certifying quantum devices".
+  const prose = await page.locator('main').evaluate(main => { const copy = main.cloneNode(true); copy.querySelector('table').remove(); return copy.textContent; });
+  assert.doesNotMatch(prose, /certif|guarantee|verified by experts|\u2014|Claude|Anthropic|GPT|OpenAI|Sonnet|Opus|Fable/i);
+}));
+
+async function useAuditLog(page) {
+  const rows = page.locator('#lessons tbody tr'), shown = page.locator('#lessons tbody tr:visible'), found = page.locator('#found');
+  const all = await rows.count(), changed = auditLog.lessons.filter(l => l.changed_since_check === true).length;
+  const q = page.getByRole('searchbox', { name: 'Search the lessons' });
+  const only = page.getByRole('checkbox', { name: 'Only changed since the latest check' });
+  await q.focus();
+  await page.keyboard.type('qqqq');
+  assert.equal(await shown.count(), 0);
+  assert.equal(await found.innerText(), 'No lesson matches.');
+  await q.fill('grover');
+  const hits = await shown.count();
+  assert(hits > 0 && hits < all);
+  assert.equal(await found.innerText(), `${hits} of ${all} lessons`);
+  await q.fill('');
+  await page.keyboard.press('Tab');
+  assert(await only.evaluate(el => el === document.activeElement), 'Tab goes from search to the filter');
+  await page.keyboard.press('Space');
+  assert.equal(await shown.count(), changed);
+  assert.deepEqual(await shown.locator('td:nth-of-type(4)').allInnerTexts(), Array(changed).fill('Yes'));
+  await page.getByRole('button', { name: 'Clear' }).press('Enter');
+  assert.equal(await shown.count(), all);
+  assert.equal(await found.innerText(), '');
+  await page.locator('#timeline summary').first().press('Enter');
+  assert(await page.locator('#timeline details[open] a').first().isVisible());
+  const small = await page.locator('main input:visible, main button:visible, main summary:visible, main .jump a:visible, main .links a:visible, main tbody a:visible').evaluateAll(els => els.map(el => el.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length);
+  assert.equal(small, 0, 'Every control is 24px or more');
+}
+for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`${width}px audit log by keyboard ${colorScheme} (#617)`, { timeout: 180_000 }, () => visit(width, '/audits/', async page => {
+  await useAuditLog(page);
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${colorScheme} audit log after filter`);
+}, { colorScheme }));
+
+test('audit log: without JavaScript every lesson shows and there are no dead controls (#617)', { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 900 }, javaScriptEnabled: false });
+  try {
+    await page.goto(origin + '/audits/');
+    assert.equal(await page.locator('#lessons tbody tr:visible').count(), auditLog.lessons.length);
+    assert.equal(await page.locator('main input:visible, main button:visible').count(), 0);
+    await checkLayout(page);
+  } finally { await page.close(); }
+});

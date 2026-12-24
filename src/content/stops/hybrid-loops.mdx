@@ -45,7 +45,9 @@ This lesson claims no speed-up. A 2021 review of these methods says that quantum
 
 **The estimate.** With $N$ shots at each shifted angle, let $k_+$ and $k_-$ count the 1s. The probabilities are $(1 \pm \sin\theta)/2$, and the slope estimate is
 
-$$g = \frac{k_- - k_+}{N}, \qquad \mathbb{E}[g] = -\sin\theta, \qquad \operatorname{Var}(g) = \frac{\cos^2\theta}{2N}.$$
+$$g = \frac{k_- - k_+}{N},$$
+
+$$\mathbb{E}[g] = -\sin\theta, \qquad \operatorname{Var}(g) = \frac{\cos^2\theta}{2N}.$$
 
 **Proof.** Each average is $1 - 2k/N$, and $g$ is half their difference. The two counts are independent and binomial, with means $N(1 \pm \sin\theta)/2$ and variance $N\cos^2\theta/4$ each.
 

@@ -188,5 +188,6 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
   th, td { padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; overflow-wrap: normal }
   th[scope="row"] { font-weight: 600; min-width: 11rem }
   td { white-space: nowrap }
-  th a, td a { display: inline-block; padding-block: .25rem; min-width: 1.5rem }
+  /* Inline, not inline-block: a wrapped name must keep its first line level with the dates. The padding still counts for touch. */
+  th a, td a { padding-block: .25rem }
 </style>

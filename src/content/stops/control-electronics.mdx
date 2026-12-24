@@ -1,0 +1,76 @@
+---
+description: "How signal generators, FPGAs, cables and cold chips control qubits, and why today's wiring does not stretch to a million of them."
+answer: "Electronics in a warm room make timed electric pulses, and cables carry them down the fridge to the qubits. In one published plan for 50 superconducting qubits, each qubit costs about 2.5 lines. Wired that way, a million qubits need about 2.4 million lines, far more than one fridge of the kind used today can cool. Sharing lines and putting chips in the cold are two ways people try to cut this."
+myth:
+  claim: "Move the control electronics into the fridge and the wiring problem is gone."
+  truth: "A cold chip can replace some long cables, but it still needs wires, and it makes heat where cooling is scarce. One measured chip used 23 mW per qubit while driving a two-qubit gate. A million times that is 23 kW. The 4 K floor of one fridge used for a 50 qubit plan removes 1.5 W."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/control-electronics.ts';
+
+<Depth level="kid">
+
+Think of a puppet show. Every puppet hangs on strings, and people behind the stage pull them. Many quantum chips are run in a similar way. Machines in a warm room make very short electric signals. Cables carry them down into a [very cold fridge](/learn/cryogenics/), to the qubits. Other cables carry the answers back up.
+
+With a few puppets this is fine. With a million puppets you run out of room for strings. Each cable also brings a little warmth down with it, and the bottom of the fridge can remove only a tiny amount of warmth. So people try two things. They let several qubits share one cable. Or they put a small helper chip inside the fridge, closer to the qubits.
+
+Where the picture breaks: the signals are not pulls. They are fast electric waves. Sharing a cable works only when the signals can be told apart, for example by giving each one its own pitch.
+
+</Depth>
+
+<Depth level="student">
+
+**The signals.** A superconducting qubit is turned by [short microwave pulses](/learn/qubit-control/). Some chips also use slower pulses, called flux pulses, to change a qubit's frequency. [Readout](/learn/readout/) sends a tone to the chip and listens to what comes back.
+
+**Who makes them.** A converter turns stored numbers into voltages. An FPGA, a chip whose circuit can be set up again by loading a new program, can feed the converter its numbers. In [Google's 2019 setup](https://arxiv.org/pdf/1910.11333v2#page=3), each converter module had an FPGA that held pieces of waveforms, and the modules together gave more than 250 channels, held in 4 boxes of electronics called chassis. A controller called [QICK](https://arxiv.org/pdf/2110.00557v1#page=1), described in 2021, is built around one board with an FPGA and converters on it, and makes pulses with frequencies up to 6 GHz.
+
+**A worked count.** In 2018, Krinner and others planned the wiring for 50 superconducting qubits, [as follows](https://arxiv.org/pdf/1806.07862v1#page=25):
+
+- a drive line for each qubit: 50
+- a flux line for each qubit: 50
+- qubits read in groups of 6 or 7, which makes 8 groups. Each group has a line in, a line out and a line that powers its amplifier: 24
+
+That is 124 lines. It is not a limit of 50: they write that [at least 150 qubits](https://arxiv.org/pdf/1806.07862v1#page=2) could be run if space in the fridge were no issue.
+
+**Grown to a million.** Count the same layout with 7 qubits in a group: 2,000,000 drive and flux lines, plus 142,858 groups of 3 lines. That is 2,428,574 lines, about 2.4 million. This is one layout, not a forecast. It has no lines for couplers, the parts some chips use to switch the link between two qubits. Google's chip has them, and [its list of signals](https://arxiv.org/pdf/1910.11333v2#page=3) is 54 for drive, 54 for qubit flux, 88 for couplers and 9 for readout. Sharing lines and putting chips in the cold are what people build to avoid numbers like 2.4 million.
+
+In 2019 one researcher, Reilly, argued that a chip needs [at least as many separate signals as it has qubits](https://arxiv.org/pdf/1912.05114v1#page=2), but that they need not each have their own cable. He also wrote that plain wiring [gets harder past a few hundred lines](https://arxiv.org/pdf/1912.05114v1#page=3), because the chance that some cable or connector is damaged comes close to certain.
+
+**Chips in the cold.** CMOS is the usual technology of computer chips. Some are now built to work inside the fridge. From the warmer to the colder:
+
+- At 4 K, [Underwood and others](https://arxiv.org/pdf/2302.11538v1#page=1) (2023 preprint) drove a two-qubit gate on superconducting qubits with a chip that used 23 mW per qubit while working.
+- At 3 K, [Bardin and others](https://arxiv.org/pdf/1902.10864v1#page=6) (2019) drove one superconducting qubit with a chip that used under 2 mW. It made drive pulses only.
+- At 3 K, [Xue and others](https://arxiv.org/pdf/2009.14185v1#page=4) (2020 preprint) ran two silicon qubits held at 20 mK. The chip used 384 mW with all its signal makers on. It has 4 outputs, each built to serve up to 32 qubits by giving each its own frequency.
+- Near 0.1 K, [Pauka and others](https://arxiv.org/pdf/1912.01299v1#page=1) (2019 preprint) ran a chip that takes its digital commands from the warm room over [four slow wires](https://arxiv.org/pdf/1912.01299v1#page=2) and makes [32 outputs](https://arxiv.org/pdf/1912.01299v1#page=3). It was tested on a test chip with quantum dots, not on working qubits.
+
+The chips do different jobs, so these numbers do not rank them.
+
+**Ions too.** Trapped-ion computers have the problem with other wires. In 2023, Malinowski and others described two demonstrations that used [about 10 electrodes per qubit, each wired to its own converter](https://arxiv.org/pdf/2305.12773v1#page=1) outside the vacuum chamber. They proposed switches built into the trap chip, and estimated that about 200 signal sources could then run 1000 qubits. That is a design in their paper, not a built machine.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Signal chain.** In Google's setup each converter module has [8 converters of 14 bits at 1 GS/s](https://arxiv.org/pdf/1910.11333v2#page=3). For microwave drive and readout, two converter channels and a mixer shift a pulse up to the frequency of a shared local oscillator, giving signals within 350 MHz of it. Flux pulses come straight from the converters.
+
+**Line count.** For N qubits read in groups of M, in the layout above:
+
+$$L(N,M)=2N+3\left\lceil N/M\right\rceil.$$
+
+Assumptions: one drive line and one flux line for each qubit, three lines for each readout group, no coupler lines. Since $\lceil N/M\rceil\ge N/M$, $L\ge(2+3/M)N$: the lines grow at least as fast as the qubits. Krinner and others give [up to 10 qubits on one readout line](https://arxiv.org/pdf/1806.07862v1#page=17), and even then L is at least 2.3 N.
+
+**Cable heat.** For the 124 lines, they predict from measured loads that the two coldest floors of the fridge run at [about 30% of their cooling power](https://arxiv.org/pdf/1806.07862v1#page=25), with the coldest plate at 14 mK. This is their fridge and their cables. [Cryogenics](/learn/cryogenics/) gives its cooling floor by floor.
+
+**Electronics heat.** The 4 K floor of that fridge model, a Bluefors XLD400, removes [1.5 W at 4.2 K](https://arxiv.org/pdf/1806.07862v1#page=5). Underwood's 23 mW per qubit was measured on one chip, driving one two-qubit gate. It leaves out the heat that wires bring in from the 50 K floor: with that it is [27.27 mW per control channel](https://arxiv.org/pdf/2302.11538v1#page=33). As a plain sum, 1.5 W pays for 65 times 23 mW and nothing else, and a million times 23 mW is 23 kW. The sum assumes no better chip and the same work at all times. The two numbers come from different setups, so read it only as the size of the gap.
+
+**What stays warm.** The cold chips above are not whole control systems. In Underwood's test, the [clocks, the local oscillator, the readout electronics and an FPGA](https://arxiv.org/pdf/2302.11538v1#page=33) were all at room temperature, and lines still ran from the 4 K chip down to the qubits.
+
+</Depth>
+
+<Lab title="Wires for N qubits" intro="Pick the number of qubits and how many are read together. Count the lines into the fridge." model="Resource model" notShown="Lines for couplers, the room that cables and connectors need, better cables, sharing lines, cold chips, and how often pulses are sent. The cooling row is a straight-line scaling of one paper's prediction, for its own wiring only.">
+<Guess {...guess} />
+<CalcLab id="control-electronics" lab={mathLab} />
+</Lab>

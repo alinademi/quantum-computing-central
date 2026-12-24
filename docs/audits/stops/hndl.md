@@ -1,6 +1,6 @@
 # hndl: lesson build (#129)
 
-[Issue #129](https://github.com/alinademi/quantum-computing-central/issues/129). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 9a40af9b7c983965d9e2e98a5c8704ce1b46d229. Line numbers refer to `src/content/stops/hndl.mdx` at that commit. Sim `src/lib/sims/hndl.ts`, tests `hndl.test.ts`.
+[Issue #129](https://github.com/alinademi/quantum-computing-central/issues/129). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 01f56db6306b279a8b9405d97d24df6af8a79d79. Line numbers refer to `src/content/stops/hndl.mdx` at that commit. Sim `src/lib/sims/hndl.ts`, tests `hndl.test.ts`.
 
 **Scope:** harvest now, decrypt later, and Mosca's rule x + y > z. **Needs:** none.
 
@@ -18,7 +18,7 @@
 | hndl-06 | TLS 1.2 RSA key transport: one private key would open every recorded session that used it (46) | Protocol | SOURCE-VERIFIED | RFC 5246 section 7.4.7.1 | none |
 | hndl-07 | A TLS 1.3 resumption without a new key exchange gets its keys from the earlier session and falls with it (46) | Protocol | SOURCE-VERIFIED | RFC 9846 sections 2.2 and 7.1 | none |
 | hndl-08 | For many keys on one curve part of the quantum work can be shared (46) | Estimate, preprint | SOURCE-VERIFIED | Litinski v1, PDF p. 9 and Figure 9 | The page says it is an estimate |
-| hndl-09 | No efficient quantum algorithm against ML-KEM is known; that is an assumption (48) | Open question | SOURCE-VERIFIED | NIST IR 8547, PDF p. 17 (hybrid protocols); `rsa` record for the wording of an open problem | NIST states the standards are believed secure; no proof is claimed |
+| hndl-09 | Post-quantum algorithms such as ML-KEM are believed, not proved, secure against a quantum computer (48) | Assumption | SOURCE-VERIFIED | NIST IR 8547, glossary "post-quantum algorithm", PDF p. 33; ML-KEM listed on PDF p. 24 | none |
 | hndl-10 | Grover saves only a square root on generic key search (48) | Theorem | SOURCE-VERIFIED | Audited `grover-symmetric` lesson | none |
 | hndl-11 | NCSC: complete migration to post-quantum cryptography by 2035, guidance of 20 March 2025 (36) | Dated fact | SOURCE-VERIFIED | NCSC page, "By 2035" | none |
 | hndl-12 | A login checked today is not put at risk by a later machine; a long-trusted signature could be forged (34) | Consequence | PROVEN | A check that already happened cannot be changed by a later computation; a signature checked later rests on the key staying unbroken at that time | NIST IR 8547, PDF p. 16, says the same for authentication |
@@ -39,7 +39,7 @@ Fetched on 2026-12-24 with `curl -sSL`, no cookies, logged out, all HTTP 200. Bo
 
 | Registry key | URL opened | Version | Bytes | SHA-256 | Identity | Locations checked |
 |---|---|---|---|---|---|---|
-| moody-2026-ir8547 | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | final, October 2026 | 739649 | `3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280` | Title page | PDF pp. 8, 15, 16, 17 |
+| moody-2026-ir8547 | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | final, October 2026 | 739649 | `3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280` | Title page | PDF pp. 8, 15, 16, 24, 33 |
 | pirandola-2020-advances | https://arxiv.org/pdf/1906.01645v1 | arXiv v1 | 3523508 | `ef1cd2003e1a3a49d912a305a4ae3d04bf7a07e8cb84bdc497a921665ec96014` | Title and authors | PDF p. 3 |
 | rescorla-2026-tls13 | https://www.rfc-editor.org/rfc/rfc9846.html | RFC 9846 | 610709 | `e2500fd8c735e614128efd3817da426382bc26b97d7056f031c6453d13a67fe3` | Title and number | sections 2.2, 4.3.8, 4.3.9, 7.1, F.1 |
 | dierks-2008-tls12 | https://www.rfc-editor.org/rfc/rfc5246.html | RFC 5246 | 268261 | `a6102891f08ad01933fdce6891c0045432b699c917db12903cfa694372b5e86a` | Title and number | section 7.4.7.1 |

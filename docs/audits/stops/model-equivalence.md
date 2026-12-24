@@ -65,7 +65,7 @@ Reviewer: Claude. Observer: Fable sub-agent. Full record: [model-equivalence-434
 
 ## Full read for #631 (Claude Sonnet writer), waiting for review
 
-Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `a767606a`, `9536d4b2`. Curriculum Scope: circuit, adiabatic, measurement-based, topological and walk models all have the same power (BQP). This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `a767606a`, `9536d4b2`, `e2727b35`. Curriculum Scope: circuit, adiabatic, measurement-based, topological and walk models all have the same power (BQP). This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
 
 ### Claims, with the lines of the fixed lesson
 
@@ -77,12 +77,14 @@ Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `a767606a`, `9536d4b2`
 | Five models described; input plus state gives 0 or 1 by outcome; X correction; not every walk or path is efficient | 22 | PROVEN | Own computation below |
 | Adiabatic, cluster, braid and walk constructions; 2^n wires | 28 | SOURCE-VERIFIED, earlier proofs | As above |
 | A 2026 preprint reports universality of a driven transverse-field Ising model | 28 | Reported in a preprint, proof not checked | Werner v1, abstract, introduction, related work |
+| A preprint claims universal computation on a transverse-field annealer with time-dependent longitudinal fields added; X and controlled-X anneal into degenerate ground states and back; no running-time bound | 28 | Reported in a preprint, proof not checked | Imoto et al. v2, §§III to V; the whole text searched for a running-time bound |
 | Measurement step: each outcome 1/2, state X^m H psi, the two amplitudes | 28 | PROVEN | Own computation |
 | Lab rows, notShown, Guess 1 | 38-41 | PROVEN | All 8 settings recomputed |
 
 ### Findings
 
 - **P2, fixed.** The kid level listed the five ways without saying they have the same power, which is the Scope.
+- **P2, fixed (found in review).** The page reported Werner and not Imoto et al., which claims universality inside the annealing setup and so touches the myth sentence most. The engineer level now reports both, each as unchecked.
 - **P2, reworded.** "Not known to be universal" did not fit a July 2026 preprint that claims universality for a driven transverse-field Ising model. It now says "not established", and the engineer level reports the preprint as unchecked. This is its own commit, for the reviewer to keep or drop.
 
 ### Sources read
@@ -98,7 +100,7 @@ All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay 
 | Freedman-Kitaev-Wang 2002 | https://arxiv.org/pdf/quant-ph/0001071 | `9502743101d9b1f171a3213e754a507812c3dfe102d7fa294f0c482988f1f7c3` | v3, Theorem 2.2 |
 | Freedman-Larsen-Wang 2002 | https://arxiv.org/pdf/quant-ph/0001108 | `81da2bc2c9c7a99f9449493854ab1a6114ad2d4d8594e0ab1fcd95b54d94311e` | v2, Theorems 2.1-2.2 |
 | werner-2026-tfim | https://arxiv.org/pdf/2607.01227 | `161cd71daffece77aeb81b6f5254ae469ec5547bd429c394fa7390ace8c3560e` | v1, abstract, §§I, III |
-| Imoto et al. 2025 | https://arxiv.org/pdf/2402.19114 | `4ebcca6ee82c866b9d132b2c0385703c33debae4c56cfb1d92b2759102b3dfe2` | v2, abstract (not a lesson link) |
+| imoto-2024-tfim | https://arxiv.org/pdf/2402.19114 | `4ebcca6ee82c866b9d132b2c0385703c33debae4c56cfb1d92b2759102b3dfe2` | v2, abstract, introduction, §§III to VII; appendices not checked |
 
 ### Own computation
 
@@ -106,7 +108,12 @@ The measurement step as a two-qubit state vector (CZ, then projection): all 8 la
 
 ### Newer work
 
-Besides Werner, Imoto et al. (v2, March 2025) claim universal computation inside the annealing setup, using degenerate ground states. Neither has journal peer review as far as found, and neither was checked here. The arXiv record showed no newer version of any paper above on 2026-12-24.
+Two preprints claim universality for a transverse-field Ising model. The lesson reports both.
+
+- Werner v1 (July 2026): a timed global field and static local control, polynomial overhead claimed.
+- Imoto et al. v2 (March 2025): the idle state is the transverse field. X and controlled-X rotations anneal into a problem Hamiltonian with degenerate ground states and back, with a time-dependent longitudinal field. Z rotations use phase accumulation. Gate phases are estimated by simulation or experiment and then corrected. The paper states no bound on the running time. Its numerics are for one and two qubits. Its D-Wave runs cover only the forward half and only populations, and the authors say the device cannot control the longitudinal schedule qubit by qubit.
+
+No journal version of either was found on 2026-12-24: the arXiv records have no journal reference and no DOI, and a Crossref search by title found none. Neither proof was checked here. So the myth sentence says "not established". The arXiv record showed no newer version of any paper above on 2026-12-24.
 
 ### Checks
 

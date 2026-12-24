@@ -36,6 +36,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - Several writers: status moves ready → in-progress → review → closed, one writer at a time on an issue. Before editing, set in-progress, post `Lock:` (for example `Lock: GPT`), then recheck the comments; the earliest lock not yet unlocked wins. A lock covers that agent's sub-agents. Others may read and review a locked issue, never edit it.
 - A reviewer who takes over a repair becomes a writer: wait for the old writer's Unlock, take over the same issue branch (with a Lock when there are several writers), then use a new independent observer.
 - Blocked means a real missing dependency, evidence, access, or owner decision prevents completion. Set blocked status, record the reason and the specific next action; continue other owner-approved ready work.
+- A ticket closes only when its question is answered or its fix is on `main`. If part of it cannot be solved now, finish the part that can be, and keep the unsolved part open in one blocked, low-priority ticket that names what is missing. Use the original ticket if only the unsolved part is left; otherwise split it. Writing down that something is unsolved never closes it.
 - Update the issue at blockers, pause or handoff, review and completion. Include progress, remaining work, relevant commit/PR links, actual check results and independent review findings. Keep updates concise; no duplicate tracking or routine polling.
 
 ## Review and merge

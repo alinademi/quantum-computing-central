@@ -12,7 +12,7 @@
 | ge-02 | A 2016 report names systems a powerful quantum computer would break (3, 22, 32) | Official report | SOURCE-VERIFIED | NIST IR 8105 p.6 | none |
 | ge-03 | A second order asks for a plan that analyzes quantum supply chains (33) | Presidential order | SOURCE-VERIFIED | EO 14413 pp.3-4, Sec. 6 | none |
 | ge-04 | Some quantum computers and parts such as very cold fridges are on control lists (20) | Law | SOURCE-VERIFIED | 89 FR 72926 p.29; UK note p.2 | none |
-| ge-05 | No machine that can break the encryption is built yet (24) | Status | SOURCE-VERIFIED | EO 14412 p.1 ("once ... operational"); 91 FR 82664 p.1 | none |
+| ge-05 | No machine that can break the encryption is built yet (24) | Status | SOURCE-VERIFIED | EO 14412 p.1 ("once ... operational"); 91 FR 82664 p.2 | none |
 | ge-06 | Reasons in the US rule, the UK note and the Commission page (39 to 41) | Law; official statements | SOURCE-VERIFIED | 89 FR 72926 p.10; UK note p.3; Commission news of 8 September 2025 | the EU sentence is about such goods in general, said so |
 | ge-07 | US lines added with effect from 6 September 2024; rule of 15 December 2026 adds other items and leaves them unchanged (45) | Law | SOURCE-VERIFIED | both rules p.1; P2 | none |
 | ge-08 | UK amendment in force 1 April 2024; later changes not read (46) | Law | SOURCE-VERIFIED | SI 2024/346 p.1 | limit said |

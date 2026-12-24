@@ -2012,7 +2012,7 @@ test('headers: dist/_headers exists and has every security header', () => {
   for (const feature of ['camera', 'microphone', 'geolocation', 'payment']) assert(h['permissions-policy'].includes(`${feature}=()`), `Permissions-Policy denies ${feature}`);
   assert(h['content-security-policy'].includes("frame-ancestors 'none'"), 'CSP frame-ancestors');
   assert(!/script-src|style-src|default-src/.test(h['content-security-policy']), 'header CSP must not narrow the hashed meta policy');
-  assert(!('strict-transport-security' in h), 'HSTS is a separate owner decision');
+  assert.equal(h['strict-transport-security'], 'max-age=31536000', 'HSTS: one year, this host only, no preload (#575)');
 });
 
 test('headers: every page carries an Astro CSP meta with hashes and no unsafe-inline for scripts', () => {

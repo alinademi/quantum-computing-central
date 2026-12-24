@@ -1,0 +1,73 @@
+---
+description: "What measuring changes, what a quantum non-demolition measurement keeps, and how the two trade off for one qubit."
+answer: "A quantum non-demolition (QND) measurement leaves the measured quantity as it is, so a second sharp look finds the same value. It can still change the state: a quantity that does not fit with the measured one is disturbed. For one qubit and an ideal meter whose result is not read, the more a look at Z tells, the less is left of the X signal."
+myth:
+  claim: "A non-demolition measurement does not disturb the system."
+  truth: "It keeps one quantity safe. A quantity that does not fit with that one, here X, is disturbed."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qnd-measurement.ts';
+
+<Depth level="kid">
+
+Think of a very tiny thing with two questions you may ask it: "up or down?" and "left or right?". It cannot hold a sure answer to both at once.
+
+Say it has a sure answer to "up or down?". A very careful look reads that answer and leaves it in place. Look again and you get the same.
+
+Now say it had a sure answer to "left or right?" instead, and you ask "up or down?". You get up or down by chance. Later looks agree with it. But the sure left or right answer is gone.
+
+Where the picture breaks: a ball can be both high up and on the left, and looking at it changes neither. The tiny thing is not like a ball.
+
+</Depth>
+
+<Depth level="student">
+
+**Back-action** is what a measurement does to the thing measured. An ideal look does not change a state that already has a sure answer for what is looked at. A state without a sure answer [ends up with one of the answers](https://arxiv.org/pdf/0810.4729v2#page=9), and loses what it had about quantities that do not fit with that one.
+
+**Quantum non-demolition** (QND) means the measured quantity itself is left alone, so [a later sharp look finds the same value](https://arxiv.org/pdf/0810.4729v2#page=10). A photon detector that swallows the photon is not like that.
+
+**Weak looks.** A qubit has a Z answer (0 or 1) and an X answer (plus or minus). Say one look at Z is right with chance $(1+g)/2$. With g = 0 it says nothing. With g = 1 it is always right. If the result is not read, the X signal is multiplied by $\sqrt{1-g^2}$.
+
+So at g = 0.8 a look is right 90 times in 100, and 60% of the X signal is left.
+
+**Looking many times.** From the lab, with g = 0.6 and a qubit that does not flip: one look is right 80% of the time, the majority of 9 looks 98%. The X signal falls to 13%. If the qubit flips with chance 10% between looks, the majority of 9 looks names the starting value only 74% of the time, less than one look.
+
+**Real examples.**
+
+- [Guerlin and others](https://arxiv.org/pdf/0707.3880v1#page=1) counted microwave photons in a cavity with atoms that pass through without absorbing them.
+- [Hume and others](https://arxiv.org/pdf/0705.1870v2#page=1) read an ion again and again through a helper ion, and reached 99.94% measurement fidelity for one qubit.
+- [Readout](/learn/readout/) of superconducting qubits is designed to be close to QND.
+
+</Depth>
+
+<Depth level="engineer">
+
+**A sufficient condition.** Let the quantity A commute with the system's own Hamiltonian $H_S$ and with the coupling $H_{int}$ to the meter, and not depend on time by itself. The meter's Hamiltonian acts on other variables, so A commutes with it too. Then in the Heisenberg picture $dA/dt = \tfrac{i}{\hbar}[H_S+H_{meter}+H_{int},A]=0$: A stays as it is. This is enough for QND. It is not the only wording: [Clerk and others](https://arxiv.org/pdf/0810.4729v2#page=10) define it through the measured system's Hamiltonian, ignoring losses that act more slowly than the measurement.
+
+**One weak look at Z.** Take the two result operators
+
+$$K_+=\mathrm{diag}\Big(\sqrt{\tfrac{1+g}{2}},\ \sqrt{\tfrac{1-g}{2}}\Big)$$
+
+$$K_-=\mathrm{diag}\Big(\sqrt{\tfrac{1-g}{2}},\ \sqrt{\tfrac{1+g}{2}}\Big)$$
+
+They satisfy $K_+^\dagger K_++K_-^\dagger K_-=I$. In state 0 the result "+" comes with chance $(1+g)/2$. With the result not read, $\rho\to K_+\rho K_+^\dagger+K_-\rho K_-^\dagger$. The diagonal of ρ does not change. The off-diagonal terms are multiplied by $2\sqrt{\tfrac{1+g}{2}\tfrac{1-g}{2}}=\sqrt{1-g^2}$. So $g^2+(\text{X factor})^2=1$, and after n independent looks the factor is $(1-g^2)^{n/2}$.
+
+This is an ideal meter. A real one can destroy more than it tells. For the weak continuous meters treated by Clerk and others, the quantum limit says [the measurement rate is at most the back-action dephasing rate](https://arxiv.org/pdf/0810.4729v2#page=24).
+
+**Flips, our own model.** The looks are independent. A bit flip can happen only between two looks, never during one. It changes Z and leaves X alone. Then the looks no longer report one fixed value, and more of them can make the majority worse.
+
+**Fidelity is not QND.** Three results, each in its own measure. Do not line them up.
+
+- [Hazra and others (2025)](https://arxiv.org/pdf/2407.10934v2#page=1) tested four readout settings of one superconducting qubit. All had readout fidelity above 99.5%, but the chance of pushing the qubit out of its two levels ran from 0.12% to 7.76%.
+- [Kurilovich and others (preprint, 2025)](https://arxiv.org/pdf/2501.09161v2#page=4) report 99.931 ± 0.003% "QND fidelity" for a superconducting qubit, defined as 1 minus the chance of a wrong reading or a change of state.
+- [Huie and others (2023)](https://arxiv.org/pdf/2305.02926v4#page=1) read ytterbium atoms with a chance of 0.004(4) that the readout flips the state in one trap, and 0.012(3) averaged over the array.
+
+</Depth>
+
+<Lab title="Look without destroying" intro="Pick how strong each look at Z is, how often you look, and how often the qubit flips in between." model="Exact simulation" notShown="The meter hardware, reading noise beyond g, slow drift, loss of the qubit and fading of X from anything but the looks.">
+<Guess {...guess} />
+<CalcLab id="qnd-measurement" lab={mathLab} />
+</Lab>

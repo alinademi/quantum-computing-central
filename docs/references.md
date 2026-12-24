@@ -22,11 +22,18 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bahrami-2026-transmon | Bahrami et al. | 2026 | High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime | arXiv | Preprint | Research | - | arXiv:2612.10217 | https://arxiv.org/abs/2612.10217v1 | v1, 7 December 2026 |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
+| braginsky-1996-qnd | Braginsky and Khalili | 1996 | Quantum nondemolition measurements: the route from toys to tools | Reviews of Modern Physics | Review | Research | 10.1103/RevModPhys.68.1 | - | - | Not free; not read; not linked |
 | ekert-1991 | Ekert | 1991 | Quantum cryptography based on Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.67.661 | - | - | Paid; body not read from a lawful copy (a course-site copy is not used as evidence, as on #504, 2026-12-24). The protocol is cited from pirandola-2020-advances §III.D.1 and gisin-2002-qkd §II.D.3. |
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
 | gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
+| grangier-1998-qnd | Grangier, Levenson and Poizat | 1998 | Quantum non-demolition measurements in optics | Nature | Review | Research | 10.1038/25059 | - | - | No reachable free copy used; not read; not linked |
+| guerlin-2007-collapse | Guerlin et al. | 2007 | Progressive field-state collapse and quantum non-demolition photon counting | Nature | Paper | Research | 10.1038/nature06057 | arXiv:0707.3880 | - | - |
+| hazra-2025-readout | Hazra et al. | 2025 | Benchmarking the readout of a superconducting qubit for repeated measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.100601 | arXiv:2407.10934 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| huie-2023-readout | Huie et al. | 2023 | Repetitive readout and real-time control of nuclear spin qubits in 171Yb atoms | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.030337 | arXiv:2305.02926 | - | - |
+| hume-2007-repetitive | Hume, Rosenband and Wineland | 2007 | High-Fidelity Adaptive Qubit Detection through Repetitive Quantum Nondemolition Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.99.120502 | arXiv:0705.1870 | - | arXiv title: "High-Fidelity, Adaptive Qubit Measurements through Repetitive Information Transfer" |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
+| kurilovich-2025-readout | Kurilovich et al. | 2025 | High-frequency dispersive readout of a superconducting qubit | arXiv | Preprint | Research | - | arXiv:2501.09161 | https://arxiv.org/abs/2501.09161v2 | v2, 12 November 2026 |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
 | lutomirski-2010-online | Lutomirski | 2010 | An online attack against Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1010.0256 | - | - |
@@ -2259,8 +2266,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-illumination | shapiro-2020-illumination | Full paper: the quantum illumination story | https://arxiv.org/abs/1910.12277v4 |
 | quantum-illumination | lloyd-2008-illumination | Full paper: enhanced sensitivity via quantum illumination | https://arxiv.org/abs/0803.2022v2 |
 | quantum-illumination | tan-2008-illumination | Full paper: quantum illumination with Gaussian states | https://arxiv.org/abs/0810.0534v1 |
-| qnd-measurement | clerk-2010-noise | Section III, Quantum Measurements (back-action) | https://arxiv.org/abs/0810.4729v2 |
-| qnd-measurement | clerk-2010-noise | Section IV.B, Quantum limit on QND detection of a qubit | https://arxiv.org/abs/0810.4729v2 |
+| qnd-measurement | clerk-2010-noise | Section III, what a measurement disturbs and what QND means | https://arxiv.org/pdf/0810.4729v2#page=9 |
+| qnd-measurement | guerlin-2007-collapse | Counting photons without absorbing them | https://arxiv.org/pdf/0707.3880v1#page=1 |
+| qnd-measurement | hazra-2025-readout | Why readout fidelity can hide lost qubits | https://arxiv.org/pdf/2407.10934v2#page=1 |
 | new-physics-sensing | safronova-2018-newphysics | Section I.C, Search for new physics with precision measurements | https://arxiv.org/abs/1710.01833v3 |
 | new-physics-sensing | backes-2021-axions | Full paper: quantum-enhanced search for dark matter axions | https://arxiv.org/abs/2008.01853v1 |
 | randomness-extraction | herrero-2017-qrng | Section X.A, Randomness extractors | https://arxiv.org/abs/1604.03304v2 |

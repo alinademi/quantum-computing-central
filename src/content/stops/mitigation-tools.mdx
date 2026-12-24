@@ -19,7 +19,7 @@ Think of a photo-repair app for blurry pictures, with three buttons.
 - One button first studies exactly how the camera blurs, then takes many extra photos and adds and subtracts them so that the blur cancels.
 - One button fixes a known habit of the screen, which sometimes shows dark as light.
 
-For quantum computers, two such apps are Mitiq, which works with several kinds of quantum software, and IBM's Estimator, which has these buttons built in. In IBM's app, the second button comes with a spending limit already set. If a job needs more than the limit, it removes only part of the blur, and still hands you a number.
+For quantum computers, two such apps are Mitiq, which works with several kinds of quantum software, and IBM's Estimator, which has these buttons built in. In IBM's app, the second button comes with a spending limit already set (as of 24 December 2026). If a job needs more than the limit, it removes only part of the blur, and still hands you a number.
 
 Where the picture breaks: these tools never repair one run. They mix many runs to guess one average.
 
@@ -118,7 +118,7 @@ This $\gamma$ is a little larger than the one in [error mitigation](/learn/error
 
 </Depth>
 
-<Lab title="What the default cap does" intro="Choose the noise, the number of layers and the cap on extra work. Compare what comes back with the ideal value of 1." model="Math calculation" notShown="No tool is run and no shots are drawn. One qubit with exactly known noise and no readout error. The cap rule is IBM's documented formula, cut to 0 to 1 as in the public source. A real job also has learning errors and drift.">
+<Lab title="What the default cap does" intro="Choose the noise, the number of layers and the cap on extra work. Compare what comes back with the ideal value of 1." model="Math calculation" notShown="No tool is run and no shots are drawn. One qubit with exactly known noise and no readout error. The cap rule is IBM's documented formula, cut to 0 to 1 as in the public source. A real job also has learning errors and drift. The cap of 100 and Mitiq's 0.03 are defaults as of 24 December 2026.">
   <Guess {...guess} />
   <CalcLab id="mitigation-tools" lab={mathLab} />
 </Lab>

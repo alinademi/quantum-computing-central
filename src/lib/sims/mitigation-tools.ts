@@ -65,5 +65,5 @@ export const guess = makeGuess({
   question: 'In the lab’s toy, PEC is on with the default cap. Without mitigation the value is 0.13, and the ideal value is 1. What comes back on average?',
   choices,
   answer: choices.map(Number).indexOf(choices.map(Number).reduce((best, x) => (Math.abs(x - shown) < Math.abs(best - shown) ? x : best))),
-  why: 'Removing all the noise needs about 429 times more work. The default cap allows 100, so 24% of the noise stays in and the value is 0.62. Pick “No limit” to see 1.',
+  why: 'Removing all the noise needs about 429 times more work. IBM’s default cap, as of 24 December 2026, allows 100, so 24% of the noise stays in and the value is 0.62. Pick “No limit” to see 1.',
 });

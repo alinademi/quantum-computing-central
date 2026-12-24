@@ -3057,7 +3057,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qiskit | qiskit-docs | Introduction to primitives | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives |
 | qiskit | javadiabhari-2024-qiskit | Figure 1, the software stack | https://arxiv.org/pdf/2405.08810v3#page=2 |
 | qiskit | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
-| cirq | cirq-docs | Cirq basics | https://quantumai.google/cirq/start/basics |
+| cirq | cirq-docs | Circuits and moments | https://quantumai.google/cirq/build/circuits |
+| cirq | cirq-docs | Hardware devices | https://quantumai.google/cirq/hardware/devices |
 | cirq | qsim-docs | qsim overview | https://quantumai.google/qsim/overview |
 | pennylane | pennylane-source-0-45-1 | The parameter-shift option of a QNode | https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/workflow/qnode.py#L254 |
 | pennylane | pennylane-docs | Gradients and training | https://docs.pennylane.ai/en/stable/introduction/interfaces.html |

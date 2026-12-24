@@ -1,0 +1,77 @@
+---
+description: "Post-quantum cryptography: public-key algorithms for ordinary computers that quantum computers are not known to break, and what NIST has published."
+answer: "Post-quantum cryptography means public-key algorithms that run on ordinary computers and are designed to resist attackers who have quantum computers. In August 2024 the US standards institute NIST published three: ML-KEM for agreeing a key, and ML-DSA and SLH-DSA for signatures. They are believed to be secure. No one has proved it."
+myth:
+  claim: "Post-quantum cryptography is proven safe against quantum computers."
+  truth: "It is believed to be safe, not proven. Rainbow was a finalist in NIST's third round and SIKE reached the fourth. Both were then broken with ordinary computers."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/post-quantum.ts';
+
+<Depth level="kid">
+
+Some locks that protect messages on the internet rest on math puzzles. A large enough quantum computer could solve some of those puzzles quickly. So people made new locks that rest on other puzzles.
+
+The new locks come in families. One is about finding a hidden point in a huge grid of points. One is about repairing a garbled message written in a special code. One is about running a scrambler backwards: a **hash function** turns any text into a short jumble, and it should be very hard to go from the jumble back to a text.
+
+These locks work on the computers we have now. They need no quantum computer. As far as is publicly known, no one has found a quick way to open the ones NIST has published, with either kind of computer. That is not the same as a proof that no one ever will.
+
+The picture of a lock breaks here: a real lock is picked one at a time. If someone finds a shortcut for a math puzzle, it can open every lock built on that puzzle.
+
+</Depth>
+
+<Depth level="student">
+
+**The problem.** A large quantum computer running [Shor's algorithm](/learn/shor/) would break [RSA, Diffie-Hellman and elliptic curves](/learn/rsa/). **Post-quantum** algorithms are replacements that run on ordinary computers. Three families: **lattices** (hidden points in grids), **codes** (decoding a noisy code word) and **hashes** (going backwards through a hash function).
+
+**A toy of the lattice idea.** Work mod 13: keep only the remainder after dividing by 13. Two secret numbers s and t satisfy
+
+$$
+3s+4t=8,\qquad 2s+5t=11 \pmod{13}.
+$$
+
+School algebra finds the only answer: s = 5, t = 8. Now add small errors, so that the public right sides read 9 and 10. Solving as if they were exact gives s = 10, t = 11, which is wrong. If all you know is that each error is −1, 0 or +1, then 9 different pairs (s, t) fit. More equations narrow this down. In the lab, three leave 3 and six leave 1.
+
+**Why the toy is not secure.** There are only 169 pairs, so a computer tries them all at once. [ML-KEM](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=48) uses the same idea of noisy equations in a much larger form. Its unknowns are polynomials, which together hold [512, 768 or 1024 numbers](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=48). Trying everything is then far out of reach. The belief in its safety rests on no one having a fast shortcut.
+
+**What quantum computers change.** Shor's algorithm solves factoring and discrete logarithms, the problems under RSA and elliptic curves. No way is publicly known to use it against the problems above. [Grover's algorithm](/learn/grover-symmetric/) finds one marked item among N in about √N steps, and when the search has no other structure, [no quantum method does better](https://arxiv.org/pdf/quant-ph/9701001v1#page=1), up to a constant factor.
+
+**This is not quantum cryptography.** [Quantum key distribution](/learn/bb84/) sends quantum states and needs special hardware. Post-quantum algorithms are ordinary math that aims to work with [the protocols and networks we have](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=4).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Published by NIST.** Status read on 24 December 2026.
+
+- **FIPS 203, ML-KEM**, key agreement, lattices. Final, published 13 August 2024. Rests on the [Module Learning With Errors problem](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=22).
+- **FIPS 204, ML-DSA**, signatures, lattices. Final, published 13 August 2024. [Believed secure](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=11) against attackers with a large quantum computer.
+- **FIPS 205, SLH-DSA**, signatures, hashes. Final, published 13 August 2024. Relies on the [presumed difficulty](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=11) of finding preimages for hash functions, and related properties.
+- **SP 800-208, LMS and XMSS**, signatures from hashes in which the signer must [keep track of used keys](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=4). Final, October 2020.
+
+**Not final.** [SP 800-230](https://csrc.nist.gov/pubs/sp/800/230/ipd), more SLH-DSA parameter sets, is an initial public draft of 13 April 2026. NIST [selected FN-DSA (Falcon) and HQC](https://csrc.nist.gov/projects/post-quantum-cryptography) for standardization; a search of NIST's site on 24 December 2026 found no public draft of either. NIST wrote in October 2026 that a standard for HQC, a code-based key agreement, [is under development](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11). HQC rests on a [decoding problem for quasi-cyclic codes](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=17).
+
+**Sizes in bytes,** from the standards' own tables.
+
+- ML-KEM-512, 768, 1024: public key 800, 1184, 1568; ciphertext 768, 1088, 1568 ([FIPS 203, Table 3](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=48)).
+- ML-DSA-44, 65, 87: public key 1312, 1952, 2592; signature 2420, 3309, 4627 ([FIPS 204, Table 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26)).
+- SLH-DSA, twelve parameter sets: public key 32 to 64; signature 7856 to 49,856 ([FIPS 205, Table 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=53)).
+
+**What "believed" means.** These schemes come with no unconditional proof. Take a family of signature schemes with growing key sizes, where checking a signature is quick. If P equalled NP, a forger could also find a passing signature quickly. So a proof that no efficient forger exists would prove that P differs from NP, which is [an open problem](https://www.claymath.org/millennium/p-vs-np/). This argument is about the whole family. It says nothing about one fixed size.
+
+**Breaks.** Both were found by ordinary, classical computing.
+
+- **Rainbow**, a signature finalist. NIST reports [private key recovery for its category 1 parameters](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=26) in a little over two days on a single laptop (report of July 2022).
+- **SIKE**, a key agreement built on isogenies, maps between elliptic curves. As reported in [Andrew Sutherland's overview of 1 August 2022](https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf#page=2), the attack by Castryck and Decru runs on a classical computer and breaks SIKEp434, a set aimed at NIST's first security level, in less than an hour. NIST later called SIKE [an insecure KEM](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=24).
+
+**The toy as a lattice.** Collect every list of right sides that some (s, t) gives without errors, and add any multiples of 13. These points of $\mathbb Z^m$ form a lattice. Finding the secret means finding a lattice point that is within 1 of the public list in every entry. With two independent equations the lattice is all of $\mathbb Z^2$, so every choice of errors fits some secret: that is where the 9 comes from.
+
+</Depth>
+
+<Lab title="Noisy equations" intro="Choose how many equations are public and whether they have errors. Every one of the 169 secrets is tried. This is a toy that shows why errors matter, not a secure scheme." model="Math calculation" notShown="Any real scheme, encryption or signing, real sizes, and the best known attacks on real schemes.">
+  <Guess {...guess} />
+  <CalcLab id="post-quantum" lab={mathLab} />
+</Lab>

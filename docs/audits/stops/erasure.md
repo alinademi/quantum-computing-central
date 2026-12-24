@@ -1,6 +1,6 @@
 # erasure: lesson build (#293)
 
-[Issue #293](https://github.com/alinademi/quantum-computing-central/issues/293). Writer evidence for a new lesson. Written 2026-12-24 for commit 2df5121cb22c57b7e3e6a3f37b233ddf48341984. Line numbers refer to `src/content/stops/erasure.mdx` at that commit.
+[Issue #293](https://github.com/alinademi/quantum-computing-central/issues/293). Writer evidence for a new lesson. Written 2026-12-24 for commit 58483172fd9ad1181c173029a3227ec1c8fbb144. Line numbers refer to `src/content/stops/erasure.mdx` at that commit.
 
 **Scope:** turn errors into erasures, errors at known places: for distance d of 3 or more, a code is sure to fix d-1 of them, at least twice as many as errors at unknown places. **Needs:** code-distance, leakage. **Neighbours:** code-distance owns the meaning of distance, leakage owns leaving the qubit levels, five-qubit-code and shor-code own those codes; this lesson owns known places.
 

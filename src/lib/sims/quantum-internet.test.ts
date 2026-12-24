@@ -16,7 +16,7 @@ test('Given the six stages, then they are in the order of Wehner, Elkouss and Ha
 
 test('Given no ability beyond hop keys, then the network is stage 1 and not nothing', () => {
   assert.equal(stageOf([false, false, false, false, false]), 1);
-  assert.equal(defaults(mathLab) && runMathLab(mathLab, defaults(mathLab))[0].value, '1 of 6: Trusted repeater');
+  assert.equal(runMathLab(mathLab, defaults(mathLab))[0].value, '1 of 6: Trusted repeater');
 });
 
 test('Given abilities added in order, then each one adds one stage', () => {

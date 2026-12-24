@@ -2929,7 +2929,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | statevector-sim | qiskit-aer-simulator | Methods, precision and fusion settings | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html |
 | density-matrix-sim | qiskit-docs | Build noise models | https://quantum.cloud.ibm.com/docs/en/qiskit/build-noise-models |
 | density-matrix-sim | cirq-docs | Noisy simulation | https://quantumai.google/cirq/simulate/noisy_simulation |
-| density-matrix-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/pdf/1211.6518v1 |
+| density-matrix-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |
 | stabilizer-sim | gidney-2021-stim | How Stim tracks errors as frames | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=8 |
 | stabilizer-sim | aaronson-2004-stabilizer | The tableau method | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | stabilizer-sim | aaronson-2018-notes | Section 28.1, The Gottesman-Knill theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |

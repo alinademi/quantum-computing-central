@@ -52,7 +52,7 @@ $$
 
 uses ([Montanaro, Theorem 5](https://arxiv.org/pdf/1504.06987v3#page=12)). Sampling needs order $\sigma^2/\varepsilon^2$ in the worst case. The input model is the circuit $A$ itself, run coherently and backwards. Its cost, loading the model included, is part of every use.
 
-**When is it sooner?** Let a quantum run take $q/\varepsilon$ seconds and a classical run $c/\varepsilon^2$. Quantum is faster only when $\varepsilon < c/q$. The run that breaks even lasts $q^2/c$. This assumes one classical core, the same success chance for both, no loader training and single times with no error bars. With $S$ classical cores, replace $c$ by $c/S$, so the break-even run is $S$ times longer. Slow error-corrected gates make $q$ large ([Babbush and others](https://arxiv.org/pdf/2011.04149v2#page=1)).
+**When is it sooner?** Let a quantum run take $q/\varepsilon$ seconds and a classical run $c/\varepsilon^2$. Quantum is faster only when $\varepsilon < c/q$. The run that breaks even lasts $q^2/c$. This assumes one classical core, the same success chance for both, no loader training and single times with no error bars. With $S$ classical cores, replace $c$ by $c/S$, so the break-even run is $S$ times longer. Slow error-corrected gates make $q$ large ([Babbush and others](https://arxiv.org/pdf/2011.04149v2#page=1)). More on this rule: [is the speedup big enough?](/learn/speedup-check/)
 
 **Published estimates.** Time is layers divided by layers per second. T layers run one after another; their number is the T-depth.
 
@@ -68,7 +68,7 @@ These are estimates for machines that do not exist. They are not measured speeds
 
 **Risk.** For value at risk, [Woerner and Egger](https://arxiv.org/pdf/1806.06893v1#page=1) report that their shortest circuits converge as $M^{-2/3}$ in the number of samples $M$, and that the rate approaches $M^{-1}$ only as the circuits get deeper. Their runs on hardware used toy models.
 
-Choosing which assets to hold is an optimization problem, a different task from these averages.
+Choosing which assets to hold is an [optimization problem](/learn/optimization-logistics/), a different task from these averages.
 
 </Depth>
 

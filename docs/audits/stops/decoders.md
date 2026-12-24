@@ -1,6 +1,6 @@
 # decoders: lesson build (#226)
 
-[Issue #226](https://github.com/alinademi/quantum-algos/issues/226). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 8a4388b7bb4e8255f5efe23773dcb4c4c54b61ec. Line numbers refer to `src/content/stops/decoders.mdx` at that commit. Sim `src/lib/sims/decoders.ts`, tests `decoders.test.ts`.
+[Issue #226](https://github.com/alinademi/quantum-computing-central/issues/226). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 8a4388b7bb4e8255f5efe23773dcb4c4c54b61ec. Line numbers refer to `src/content/stops/decoders.mdx` at that commit. Sim `src/lib/sims/decoders.ts`, tests `decoders.test.ts`.
 
 **Scope:** turning syndromes into fixes: matching (MWPM), union-find, belief propagation plus OSD, and neural decoders like AlphaQubit. **Needs:** repeated-rounds (built). Rounds and detectors belong to repeated-rounds, the code to surface-code; real-time decoding (not built) gets one sentence.
 

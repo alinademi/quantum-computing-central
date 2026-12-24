@@ -1,6 +1,6 @@
 # floquet-codes: lesson build (#225)
 
-[Issue #225](https://github.com/alinademi/quantum-algos/issues/225). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1bd95bf167fbcbf7d011059020742e89ba4e8788. Line numbers refer to `src/content/stops/floquet-codes.mdx` at that commit. Sim `src/lib/sims/floquet-codes.ts`, tests `floquet-codes.test.ts`.
+[Issue #225](https://github.com/alinademi/quantum-computing-central/issues/225). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 1bd95bf167fbcbf7d011059020742e89ba4e8788. Line numbers refer to `src/content/stops/floquet-codes.mdx` at that commit. Sim `src/lib/sims/floquet-codes.ts`, tests `floquet-codes.test.ts`.
 
 **Scope:** codes whose checks change each round (honeycomb code), built only from two-qubit measurements. **Needs:** stabilizers, repeated-rounds (both built). Fixed-check codes, rounds and detectors, the toric code and decoding belong to their own lessons.
 

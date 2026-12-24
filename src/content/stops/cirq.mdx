@@ -74,13 +74,11 @@ It printed:
 
 The four numbers are the chances of 00, 01, 10 and 11. Without noise the middle two are 0. Now the two bits differ with chance 0.019734.
 
-**Chips and speed.** For a particular chip, Cirq has device objects that [reject circuits which do not fit](https://quantumai.google/cirq/hardware/devices). For faster simulation it works with [qsim](https://quantumai.google/qsim/overview).
-
 </Depth>
 
 <Depth level="engineer">
 
-**Which errors matter.** With chance p, depolarizing applies X, Y or Z, [each with chance p/3](https://github.com/quantumlib/Cirq/blob/v1.8.0/cirq-core/cirq/ops/common_channels.py#L347). X or Y flips a bit: chance 2p/3. An error on qubit 0 after the first slice comes before the CNOT, which copies a flip to both bits, so they still agree. A flip on the waiting qubit 1 there does break the pair. So do flips on either qubit after the CNOT. That makes three places, and the bits differ when an odd number of them flip: (1 − (1 − 4p/3)³)/2, which is 0.019734 at p = 0.01.
+**Which errors matter.** With chance p, depolarizing applies X, Y or Z, [each with chance p/3](https://github.com/quantumlib/Cirq/blob/v1.8.0/cirq-core/cirq/ops/common_channels.py#L347). X or Y flips a bit: chance 2p/3. An error on qubit 0 after the first slice comes before the CNOT, which copies a flip to both bits, so they still agree. A flip on the waiting qubit 1 there does break the pair. So do flips on either qubit after the CNOT. That makes three places, and the bits differ when an odd number of them flip: (1 − (1 − 4p/3)³)/2. At p = 0.01 this gives the number above.
 
 **Waiting qubits.** On real hardware an excited qubit [relaxes while it waits](https://arxiv.org/pdf/1904.06560v5#page=15), with the time scale [T1](/learn/t1-t2/). The depolarizing model here is simpler than that.
 

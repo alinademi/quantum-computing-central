@@ -12,15 +12,15 @@
 |---|---|---|---|---|---|
 | cq-01 | Cirq is Google's open-source Python library for quantum circuits, made for today's noisy intermediate-scale computers (3, 16) | Description | SOURCE-VERIFIED | Cirq home page; repository | none |
 | cq-02 | A circuit is a list of moments; a moment holds operations of the same time slice (3, 16, 34) | Definition | SOURCE-VERIFIED | Circuits guide; `moment.py` line 53 | none |
-| cq-03 | A real excited qubit can relax while it waits, with time scale T1 (5, 6, 18, 85) | Experiment and definition | SOURCE-VERIFIED | Krantz et al., arXiv:1904.06560v5, Fig. 5(a), p. 15 | none |
+| cq-03 | A real excited qubit can relax while it waits, with time scale T1 (5, 6, 18, 83) | Experiment and definition | SOURCE-VERIFIED | Krantz et al., arXiv:1904.06560v5, Fig. 5(a), p. 15 | none |
 | cq-04 | In our run with_noise added noise after each moment, on every qubit, waiting or not (6, 41, 55, 64) | Recorded run | SOURCE-VERIFIED | The printed diagram | none |
-| cq-05 | Device objects reject circuits that do not fit; qsim is a C++ simulator that works with Cirq (20, 77, 87) | Description | SOURCE-VERIFIED | Devices guide; qsim overview | none |
+| cq-05 | Device objects reject circuits that do not fit; qsim is a C++ simulator that works with Cirq (20, 85) | Description | SOURCE-VERIFIED | Devices guide; qsim overview | none |
 | cq-06 | Depolarizing noise at set points is a simple model of real noise (22) | Description | SOURCE-VERIFIED | Krantz et al., §III.B.2 (relaxation and dephasing act in continuous time) | none |
 | cq-07 | First listing: 2 moments become 4, with the printed diagram (49, 55) | Recorded run | SOURCE-VERIFIED | "The run"; test | none |
 | cq-08 | Second listing: 00 0.490133, 01 and 10 0.009867, 11 0.490133; the bits differ with chance 0.019734 (72, 75) | Theorem and recorded run | PROVEN | P1; test sums all error patterns | none |
-| cq-09 | depolarize applies X, Y or Z with p/3 each; only a flip on the waiting qubit matters after slice 1; differ chance (1-(1-4p/3)^3)/2 (83) | Theorem | PROVEN | P1; `common_channels.py` lines 347-360; test | none |
-| cq-10 | Install line and versions (31, 89) | Recorded run | SOURCE-VERIFIED | Install page; "The run" | none |
-| cq-11 | Lab rows, Guess, badge and not-shown list (93, 94) | Model output | PROVEN | P1; test | none |
+| cq-09 | depolarize applies X, Y or Z with p/3 each; only a flip on the waiting qubit matters after slice 1; differ chance (1-(1-4p/3)^3)/2 (81) | Theorem | PROVEN | P1; `common_channels.py` lines 347-360; test | none |
+| cq-10 | Install line and versions (31, 87) | Recorded run | SOURCE-VERIFIED | Install page; "The run" | none |
+| cq-11 | Lab rows, Guess, badge and not-shown list (91, 92) | Model output | PROVEN | P1; test | none |
 
 ## Proofs
 

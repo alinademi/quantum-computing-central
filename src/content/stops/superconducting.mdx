@@ -1,0 +1,69 @@
+---
+description: "Tiny chip circuits near absolute zero work as qubits. See why their energy steps must be uneven and what stray charge does to them."
+answer: "A superconducting qubit is a small chip circuit, cooled close to absolute zero, whose two lowest energy levels serve as 0 and 1. A Josephson junction makes its energy steps uneven, so a pulse can pick out one step."
+myth:
+  claim: "A superconducting qubit has only two energy levels."
+  truth: "The circuit has many levels. The qubit is the lowest two. In the common transmon design the next step differs from the first by only a few percent."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/superconducting.ts';
+
+<Depth level="kid">
+
+Some materials, made very cold, let electric current flow with no resistance. They are called superconductors. Engineers print tiny circuits of them on a chip.
+
+Such a circuit can only hold certain amounts of energy, like a ladder where you can stand on a rung but not between rungs. The bottom rung means 0 and the next one means 1. That makes the circuit a [qubit](/learn/qubit/).
+
+The rungs are spaced unevenly on purpose. If they were even, the same push that takes you from rung 0 to rung 1 would also take you on to rung 2.
+
+The picture breaks here: the circuit can be in a [superposition](/learn/superposition/) of rungs, which no person on a ladder can do.
+
+</Depth>
+
+<Depth level="student">
+
+**The circuit** works like an artificial atom. A capacitor holds charge, and a Josephson junction, two superconductors separated by a thin insulating layer ([Kjaergaard and others, p. 4](https://arxiv.org/pdf/1905.13641v3#page=4)), gives it uneven energy steps ([Krantz and others, p. 5](https://arxiv.org/pdf/1904.06560v5#page=5)).
+
+**The transmon** is the common design: a circuit whose states are counted in electron pairs on a small island, with a large capacitor added. Its second step is about 200 MHz smaller than its first, a few percent ([Kjaergaard and others, p. 5](https://arxiv.org/pdf/1905.13641v3#page=5)).
+
+**Using it.** Microwave pulses change the state, and a resonator [reads it out](/learn/readout/). The [qubit control](/learn/qubit-control/) lesson works with two levels only and neglects the others. That shortcut needs steps that differ enough, which also limits how short a pulse can be ([Krantz and others, p. 5](https://arxiv.org/pdf/1904.06560v5#page=5)).
+
+**Cold.** The chip sits near 10 thousandths of a degree above absolute zero, in a dilution refrigerator ([Kjaergaard and others, p. 4](https://arxiv.org/pdf/1905.13641v3#page=4)). There, heat very rarely lifts the qubit from 0 to 1 ([Krantz and others, p. 14](https://arxiv.org/pdf/1904.06560v5#page=14)).
+
+**Worked example.** A made-up circuit with a charging energy of 200 MHz and a Josephson energy 50 times that. Its qubit step is 3.79 GHz, a microwave frequency. The next step is 230 MHz smaller, about 6%. Stray charge near the circuit moves the qubit step by at most 7.9 kHz. Make the Josephson energy only 5 times larger, and the qubit step is 1129 MHz with no stray charge and 914 MHz with half an electron pair of it.
+
+**The catch.** The state does not last forever: see [T1 and T2](/learn/t1-t2/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** $H = 4E_C(n - n_g)^2 - E_J \cos\varphi$, where $n_g$ is the stray charge in electron pairs ([Koch and others, p. 3](https://arxiv.org/pdf/cond-mat/0703002v2#page=3)). The lab solves it exactly in the basis of charges.
+
+**Formulas are limits.** For $E_J \gg E_C$ the qubit step is about $\sqrt{8 E_J E_C} - E_C$ and the second step is $E_C$ smaller ([p. 6](https://arxiv.org/pdf/cond-mat/0703002v2#page=6)). At $E_J/E_C = 50$ the exact difference is $1.15 E_C$ at any charge, not $E_C$. At 20 it depends on the charge: $1.46 E_C$ at $n_g = 0$ and $1.15 E_C$ at $n_g = 0.5$. With $E_C$ of 200 MHz that is 291 and 230 MHz.
+
+**Why a large ratio.** The effect of stray charge falls exponentially with $E_J/E_C$, while the difference between the steps shrinks only slowly ([p. 4](https://arxiv.org/pdf/cond-mat/0703002v2#page=4)). Designs with a ratio of 50 or more are usual ([Krantz and others, p. 6](https://arxiv.org/pdf/1904.06560v5#page=6)). A higher ratio is not the only route: a preprint of 7 December 2026 reports long lifetimes with more charge-sensitive transmons ([Bahrami and others, p. 1](https://arxiv.org/pdf/2612.10217v1#page=1)).
+
+**A check of the model on two measured qubits** from that preprint, not a proof. We put in their ratio and charging energy ([p. 2](https://arxiv.org/pdf/2612.10217v1#page=2), [p. 3](https://arxiv.org/pdf/2612.10217v1#page=3) and [p. 12](https://arxiv.org/pdf/2612.10217v1#page=12)) and compare the move with charge:
+
+- Ratio 36, 92 MHz: the model gives 48 kHz, they measured 52 kHz. The ratio is rounded, and 35.5 to 36.5 gives 53 to 44 kHz.
+- Ratio 49, 90 MHz: the model gives 4.2 kHz, they measured 6.8 kHz. The rounding of the ratio gives only 3.9 to 4.6 kHz, so it does not explain the gap. We do not know the reason.
+
+**Numbers from experiments**, the best we found as of 24 December 2026. Each comes from its own setup, so they do not rank machines or companies.
+
+- Lifetime: on one planar transmon, Bahrami and others (preprint of 7 December 2026) measured $T_1$ up to 4.58 ms and echo $T_2$ up to 4.60 ms. Its average $T_1$ was 2.72 ms ([p. 12](https://arxiv.org/pdf/2612.10217v1#page=12)).
+- Best is not typical: Bland and others (2025) report $T_1$ up to 1.68 ms, and a mean of 0.45 ms over 45 qubits ([p. 1](https://arxiv.org/pdf/2503.14798v1#page=1)). Google's 105-qubit chip of 2024 had a mean $T_1$ of 68 µs ([p. 2](https://arxiv.org/pdf/2408.13687v1#page=2)).
+- One-qubit gate: error $1.24 \times 10^{-5}$ on one qubit of the December 2026 preprint ([p. 1](https://arxiv.org/pdf/2612.10217v1#page=1)).
+- Two-qubit gate: Marxer and others (August 2025, since published in PRX Quantum) report 99.93% fidelity on two transmons, averaged over 40 hours ([p. 1](https://arxiv.org/pdf/2508.16437v1#page=1)).
+- On a larger chip: Zhang and others (preprint of July 2026) report a median of 99.25% over 72 two-qubit gates on 84 qubits ([p. 1](https://arxiv.org/pdf/2607.01422v1#page=1)).
+- Size, as examples: 105 qubits (Google, 2024), and a 120-qubit IBM chip used in a preprint of December 2026 ([p. 1](https://arxiv.org/pdf/2612.37127v1#page=1) and [p. 2](https://arxiv.org/pdf/2612.37127v1#page=2)).
+
+</Depth>
+
+<Lab title="Why a chip circuit can be a qubit" intro="Set the ratio of the two circuit energies and the stray charge. See the two lowest steps, how far charge can move the qubit, and how good the textbook formulas are." model="Math calculation" notShown="Energy loss, noise over time, the readout resonator, pulses, other circuit designs and any real chip. The charging energy is a made-up 200 MHz.">
+  <Guess {...guess} />
+  <CalcLab id="superconducting" lab={mathLab} />
+</Lab>

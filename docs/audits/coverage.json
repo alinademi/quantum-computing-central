@@ -332,6 +332,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "atomic-clocks",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/atomic-clocks.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "783197a15b2d16d9df4087c86ac8ef67db40e335912a9cbe4680df492d2292f8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "backtracking",
       "kind": "historical",
       "report": "docs/audits/batch-09.md",
@@ -483,6 +491,14 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "93d58272eda1aeb94cc039c290f28e57d70f5bb588c027ce318764007c5b5b0a",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "calibration",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/calibration.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "2db012e941cb87e18754dc7ebfc887e3a86629a90f1743b93116bf6e489c09ea",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "certification",
@@ -696,6 +712,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "crypto-agility",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/crypto-agility.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "53c6a73d791c66b36d53560c077dec2a7ad67e258023017fc9103ede2d3dc5cd",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "crypto-basics",
       "kind": "reviewed",
       "report": "docs/audits/stops/crypto-basics.md",
@@ -847,6 +871,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "92e8b111b3287b2dcd9cb6f0a05723fccd96c6cbf8247b0dce343178c81b179f",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "divincenzo",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/divincenzo.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "b81274e6a3612afbac7e585710168194b862a26d5f8a0a8562a29a9bac94b3e8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "double-slit",
@@ -1064,6 +1096,14 @@
       "report": "docs/audits/stops/five-qubit-code.md",
       "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
       "fingerprint": "80aab81fbd1490e251e4e7f6c1e0a8ed67ecbcda0cf44eddb0c430e94e11d7ff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "flying-qubits",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/flying-qubits.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "41f21a15fc8f3421032bfc001dd5cf342dfedc492bcf31ced89862d08cd8a526",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1556,6 +1596,14 @@
       "report": "docs/audits/batch-07.md",
       "fingerprint": "52b781a559bfb48758ad790a481ec7f9c5bf3bf11ddb1e4d58ddf32b2794558d",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "network-milestones",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/network-milestones.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "6ea51414f79f3af71328b73096ed6011b0e640a74aa68ab530d205fa4622d6c7",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "neutral-atoms",
@@ -2063,6 +2111,22 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "quantum-illumination",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-illumination.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "31bf0b7106381919120a5b625fcd61381ae20f67315c41380da7326f55d78130",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "quantum-internet",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-internet.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "53fe94ee1c3fcd8de62c90fbb176a077b9bbda5d0fa55fb058ebac3f2fd4327d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-kernels",
       "kind": "historical",
       "report": "docs/audits/batch-11.md",
@@ -2090,6 +2154,14 @@
       "report": "docs/audits/batch-03.md",
       "fingerprint": "d8a031c442b6f16aaf8eeb014047b3fa100a4a519f33a6a70916dfda333482a3",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "quantum-sensing",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-sensing.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "ad4f019a7347c6e150dbccaabf5c6a8da34041cedfdd31f081db3d0f381d17a8",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "quantum-thermo",
@@ -2170,6 +2242,14 @@
       "report": "docs/audits/stops/randomized-benchmarking.md",
       "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
       "fingerprint": "772826344ca48833f6d15500f7da2166a54ab6b0a059b77a4ccdd70bcb497fcc",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "randomness-extraction",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/randomness-extraction.md",
+      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
+      "fingerprint": "cf8c6385f0f2d70c99df6d16d247b4ed413200ed07da795abb0578df59b960ee",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

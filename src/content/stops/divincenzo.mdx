@@ -1,0 +1,73 @@
+---
+description: "DiVincenzo's checklist for a quantum computer: make, start, keep, compute and read, plus two requirements for sending qubits."
+answer: "In 2000 David DiVincenzo listed what hardware needs for quantum computing: well understood qubits that can be added to, a known start state, states that last much longer than a gate takes, gates that can build any computation, and readout of chosen qubits. Two more requirements cover sending qubits between places."
+myth:
+  claim: "The qubit that keeps its state longest is the best one."
+  truth: "What counts is how many gates fit into that time, and the other requirements must be met too."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/divincenzo.ts';
+
+<Depth level="kid">
+
+You want to build a calculator out of tiny things that follow quantum rules. Each tiny thing is a [qubit](/learn/qubit/). Before you trust the machine, ask five questions.
+
+- **Make:** can you build more and more of them, and do you know how each one behaves?
+- **Start:** can you set them all to zero?
+- **Keep:** do they hold their state long enough to finish the work?
+- **Compute:** can you change them, alone and in pairs, in enough ways to do any calculation?
+- **Read:** can you pick one and [get its answer](/learn/measurement/)?
+
+One No, and something a quantum computer needs is missing.
+
+The picture breaks here: reading a qubit gives only 0 or 1 and can change it. It is not like reading a number off a calculator screen.
+
+</Depth>
+
+<Depth level="student">
+
+In 2000, David DiVincenzo of IBM wrote down five requirements for quantum computation, plus two for sending quantum information ([DiVincenzo](https://arxiv.org/pdf/quant-ph/0002077v3#page=2)). He says that he and his coworkers had discussed them for some years. His headings, word for word, each with what it asks:
+
+1. "A scalable physical system with well characterized qubits". More qubits can be added, and you know how each behaves.
+2. "The ability to initialize the state of the qubits to a simple fiducial state, such as |000...⟩". All can start in one known state.
+3. "Long relevant decoherence times, much longer than the gate operation time". The state [lasts](/learn/decoherence/) far longer than one step takes.
+4. "A “universal” set of quantum gates". A few kinds of gate that together can [build any computation](/learn/universal/).
+5. "A qubit-specific measurement capability". You can read the qubit you choose.
+
+The two for sending:
+
+6. "The ability to interconvert stationary and [flying qubits](/learn/flying-qubits/)". Turn a stored qubit into a traveling one, and back.
+7. "The ability faithfully to transmit flying qubits between specified locations". Get the traveling qubit to the right place without spoiling it.
+
+For computing alone, he writes, the first five are enough. Sharing a secret key with light, he writes, involves only the seventh, though the light qubits still have to be made and detected ([pp. 6-7](https://arxiv.org/pdf/quant-ph/0002077v3#page=6)).
+
+**Worked example** with two made-up qubits.
+
+- Qubit A keeps its state for 1 second, and one gate takes 100 microseconds: 10,000 gate times fit.
+- Qubit B keeps its state for 100 microseconds, and one gate takes 20 nanoseconds: 5,000 gate times fit.
+
+A keeps its state 10,000 times longer, but fits only twice as many gates. This division is a rough count, not a promise that a computation of that length works.
+
+</Depth>
+
+<Depth level="engineer">
+
+**His numbers from 2000.** His rule of thumb from 2000: error correction can succeed if the decoherence time is $10^4$ to $10^5$ times the time of one gate ([p. 4](https://arxiv.org/pdf/quant-ph/0002077v3#page=4)), and random errors should be about $10^{-4}$ to $10^{-5}$ per gate ([p. 5](https://arxiv.org/pdf/quant-ph/0002077v3#page=5)). These are not the limits of today. A 2012 analysis of the [surface code](/learn/surface-code/) found a [threshold](/learn/threshold/) of 0.57% error per step, in a model where preparing, waiting, measuring and gates each fail at random, with the same chance and independently ([Fowler and others, p. 11](https://arxiv.org/pdf/1208.0928v2#page=11)). Other codes and other error models give other numbers.
+
+**Finer points.**
+
+- Knowing a qubit well includes knowing the other levels it can leak into ([pp. 2-3](https://arxiv.org/pdf/quant-ph/0002077v3#page=2)).
+- Error correction needs a steady supply of fresh qubits set to 0, so the speed of resetting matters ([p. 3](https://arxiv.org/pdf/quant-ph/0002077v3#page=3)).
+- Readout need not be perfect. A 90% efficient readout can be made more reliable by repeating the computation, or by copying the output's value in the read basis onto more qubits ([p. 6](https://arxiv.org/pdf/quant-ph/0002077v3#page=6)).
+
+**Limits of the list.** It is a checklist, not a score, and it does not say which hardware will win. He wrote in 2000 that nobody could answer that ([p. 7](https://arxiv.org/pdf/quant-ph/0002077v3#page=7)). It was made for computers that apply gates one after another, the circuit model. Pérez-Delgado and Kok (2011) restate it for other designs, such as computing by measurements alone ([Pérez-Delgado and Kok, p. 1](https://arxiv.org/pdf/0906.4344v2#page=1)).
+
+</Depth>
+
+<Lab title="Does this qubit pass?" intro="Pick a job, then describe a made-up qubit. The job decides which of the seven requirements count." model="Classical demo" notShown="Real devices, error rates, how many qubits a task needs, and how good the gates and the readout are. A Yes simply takes the requirement as met.">
+  <Guess {...guess} />
+  <CalcLab id="divincenzo" lab={mathLab} />
+</Lab>

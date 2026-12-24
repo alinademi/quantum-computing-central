@@ -1,0 +1,76 @@
+---
+description: "Entangled signals can help spot a faint target in loud noise. How big the gain is, when it holds, what experiments showed and why it is not a working radar."
+answer: "Quantum illumination sends out one half of an entangled pair and keeps the other. In theory, with the best receiver, its error exponent approaches 4 times that of a coherent signal of the same mean photon number as the signal gets very faint and the noise bright, with little coming back. This holds although the entanglement is lost on the way. The experiments so far are laboratory tests, not working radars."
+myth:
+  claim: "Quantum radar is far stronger than ordinary radar."
+  truth: "The theory's gain is in one number, the error exponent, in a very weak and very noisy setting, with a receiver that is very hard to build. A 2024 review found that none of the experiments is a realistic radar."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-illumination.ts';
+
+<Depth level="kid">
+
+You want to know whether a small, dim object is out there, and the whole sky is full of noise. You can send a pulse and listen for an echo. Quantum illumination does one thing more. It makes signals in [entangled](/learn/entanglement/) pairs, sends one of each pair out and keeps its partner at home. Whatever comes back is compared with the partners.
+
+The strange part: [noise](/learn/noise-channels/) on the way destroys the entanglement, and the pairs can still help.
+
+The help is limited, it needs very special conditions, and it has been tested in laboratories. It is not a magic radar.
+
+The picture breaks here: the partner at home learns nothing by itself, and nothing passes between the two. The help comes only from comparing them.
+
+</Depth>
+
+<Depth level="student">
+
+**Two ways to search.** Both send the same mean number of photons in each mode. A mode is one short slice of the signal.
+
+1. A coherent signal, the ideal form of a laser or radio pulse, with the best receiver for it.
+2. An entangled signal, whose partner, the idler, is kept for a joint measurement with what returns.
+
+With many modes, the chance of a wrong answer (target or no target) falls about like $e^{-aM}$ for $M$ modes. The number $a$ is the **error exponent**. Tan and others (2008) found that when very little comes back, and as the signal gets very faint in each mode and the noise bright, the best receiver's error exponent for the entangled signal approaches 4 times that of a coherent signal of the same mean photon number ([Tan and others](https://arxiv.org/pdf/0810.0534v1#page=1)). In decibels that is 6 dB. It is not 4 times the range, and not 4 times fewer errors.
+
+**Worked example,** with settings from that paper: 0.01 signal photons per mode, noise of 20 photons per mode, 1% of the signal comes back, $10^6$ modes, target or no target equally likely. Computed from the paper's description of the two states, the upper bounds on the error probability are:
+
+- coherent signal: at most about 0.15
+- entangled signal, best receiver: at most about 0.0096
+
+At these settings the entangled signal's exponent is about 3.2 times that of the coherent signal of the same mean photon number (5.1 dB), not yet 4. These are bounds from theory, not measured error rates.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The conditions.** The 4 times figure, compared with a coherent signal of the same mean photon number, is a limit. It needs all of these: far less than one signal photon per mode, far more than one noise photon per mode, a very weak reflection, many modes, the best joint measurement of the return and the stored idler, and an echo of known strength and phase ([Tan and others](https://arxiv.org/pdf/0810.0534v1#page=1); [Shapiro's review, p. 7](https://arxiv.org/pdf/1910.12277v4#page=7)). In that limit Tan and others also prove that every unentangled source of the same energy stays at least 3 dB behind ([p. 4](https://arxiv.org/pdf/0810.0534v1#page=4)).
+
+**The receiver.** A 2024 review says that the known designs for the full gain are out of reach today or very hard to build ([Karsa and others, p. 10](https://arxiv.org/pdf/2310.06049v3#page=10)). Simpler designs give up to 2 times the exponent of a coherent signal of the same mean photon number, in the same limit, which is 3 dB ([Guha and Erkmen](https://arxiv.org/pdf/0911.0950v1#page=1)).
+
+**What eats the gain,** in the same limit ([Shapiro's review, pp. 7-8](https://arxiv.org/pdf/1910.12277v4#page=7)).
+
+- The idler must wait until the echo returns. Losing three quarters of it removes the whole advantage of the best receiver. Losing half removes it for the simpler designs.
+- One pulse gets the full gain for one place only (one distance, direction and speed). Reading 4 places at once removes the best receiver's advantage, and 2 places removes the simpler one's.
+- For a rough target, whose echo varies at random, the advantage is no longer a larger exponent and is easier to lose ([p. 7](https://arxiv.org/pdf/1910.12277v4#page=7)).
+- At light wavelengths, a sunlit sky has about a millionth of a background photon per mode, so the bright noise is missing. Microwaves have it.
+
+**Range.** This is our arithmetic from the radar equation, not a result of these papers. There, the range grows with the fourth root of the signal power ([Karsa and others, equation 7](https://arxiv.org/pdf/2310.06049v3#page=4)). If every condition holds and the gain counts like 4 times more signal ([Shapiro, p. 7](https://arxiv.org/pdf/1910.12277v4#page=7)), compared with a coherent signal of the same mean photon number, range would grow about 1.41 times.
+
+**Where the idea came from.** Lloyd (2008) used single entangled photons and found a large gain over unentangled single photons ([Lloyd](https://arxiv.org/abs/0803.2022v2)). A coherent signal does at least as well as that scheme ([Shapiro and Lloyd, 2009](https://arxiv.org/pdf/0902.0986v1#page=1)).
+
+**What experiments showed, and against what.**
+
+- **2013, Lopaeva and others, light.** Photon pairs clearly beat correlated thermal light. They were not compared with a coherent signal ([paper](https://arxiv.org/pdf/1303.4304v1#page=1)).
+- **2015, Zhang and others, light in optical fiber.** A 20% better signal-to-noise ratio than the best classical scheme, with noise added on purpose. That is about 0.8 dB, not 6 ([paper](https://arxiv.org/pdf/1411.5969v1#page=1)).
+- **2019, Chang and others; 2020, Luong and others; microwaves.** Prototype "quantum radars" that beat a classical noise source or noise radar, not a coherent signal ([Chang](https://arxiv.org/pdf/1812.03778v1#page=1), [Luong](https://arxiv.org/pdf/1903.00101v1#page=1)).
+- **2020, Barzanjeh and others, microwaves, an object 1 m away at room temperature.** The setup beat a classical noise radar. Against a coherent signal, the raw data lost. Only a result adjusted to a perfect idler detector, which they did not have, came out about 1 dB ahead ([paper](https://arxiv.org/pdf/1908.03058v3#page=4)).
+- **2023, Assouly and others, microwaves.** An error exponent 1.2 times the best that any classical signal could give with the same settings (a computed bound), about 0.8 dB. It ran inside a refrigerator at 15 millikelvin, with noise added and the target played by a filter on a line ([paper](https://arxiv.org/pdf/2211.05684v2#page=3)).
+
+The 2024 review says that none of these experiments can be regarded as a realistic quantum radar ([Karsa and others, p. 11](https://arxiv.org/pdf/2310.06049v3#page=11)).
+
+</Depth>
+
+<Lab title="Does the gain survive?" intro="The idealized rule for one number, the error exponent, not a radar, in the limit of a very faint signal and bright noise. Splitting the kept partner over several places leaves each place only its share, which counts as more loss, so the two losses multiply. A figure below 1 means that the plain coherent signal is better." model="Classical demo" notShown="Range, hardware, rough targets and finite settings. The rule is the limit for a very faint signal, bright noise, a weak reflection and an echo of known strength and phase.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-illumination" lab={mathLab} />
+</Lab>

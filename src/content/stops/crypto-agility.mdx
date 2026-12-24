@@ -1,0 +1,68 @@
+---
+description: "Keeping a list of where cryptography is used, and building systems whose algorithms can be replaced."
+answer: "Crypto agility means being able to replace cryptographic algorithms while keeping systems secure and running. It takes two things: knowing where your cryptography is used, and building protocols and software so that an algorithm can be changed without large changes around it."
+myth:
+  claim: "After the move to post-quantum cryptography, we are done."
+  truth: "NIST wrote that the move to post-quantum cryptography will certainly not be the last transition required. An algorithm can weaken, and a new one has to be able to take its place again."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/crypto-agility.ts';
+
+<Depth level="kid">
+
+A big building has many locks. One day someone finds that one kind of lock is weak. Now two different things matter.
+
+The first is a list: which door has which kind of lock. Without the list, some weak lock stays forgotten.
+
+The second is doors built so that a lock can be taken out and a new one put in, without building a new door.
+
+The list does not change any lock. A door that takes new locks does not tell you where the weak ones are. You need both.
+
+Computers lock things with step-by-step methods called algorithms. Sometimes an algorithm has to be replaced, because computers get faster, or someone finds a weakness, or because a large [quantum computer](/learn/rsa/) would break it. Being ready to do that is called crypto agility.
+
+Where the picture breaks: a computer lock is often hidden inside an app, a chip or a shared piece of software. And two computers that talk must both know the new kind.
+
+</Depth>
+
+<Depth level="student">
+
+The US standards institute NIST defines [crypto agility](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=7) as what is needed to replace and adapt cryptographic algorithms in protocols, software, hardware and infrastructure while keeping security and operations going. In June 2026 NIST replaced its December 2025 paper on this with an updated version, CSWP 39-upd1.
+
+**Know where it is.** An [inventory](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=28) is a list of each use: what it protects, which algorithm and key size, where that is set (a setting, program code or hardware), and how long the data must stay secret or the signature be trusted (see [harvest now, decrypt later](/learn/hndl/)). Start with what matters most, and repeat.
+
+**Worked example.** A made-up school has four uses of public-key cryptography that must move to new algorithms.
+
+- Its web page agrees on keys with elliptic curves. The algorithm is a server setting. If visitors' browsers already know the new one, changing the setting is enough.
+- Its update program checks signatures. The method is written into the program, so the program has to be replaced.
+- Its door cards sign with a method built into their chip. The cards, and maybe the readers, have to be replaced.
+- An old backup job encrypts its key with RSA. Nobody wrote it on the list, so nobody changes it.
+
+**Build it to swap.** A protocol can name the algorithm it uses, so that a new name can be added. A program can ask a library for "sign this" through one interface, and not build one algorithm into itself. A swap still takes time: moving from the Triple DES cipher to AES [took 23 years](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=9).
+
+**Limits.** A list goes out of date and can miss hidden uses. Ways to swap add complexity, and every extra choice is something to get wrong.
+
+The UK's National Cyber Security Centre asks organisations to [carry out a full discovery exercise by 2028](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines), finding what depends on cryptography and needs upgrading (guidance of 20 March 2025). NIST has a [preliminary draft, SP 1800-38 (19 December 2023)](https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1)), with a part about finding where cryptography is used.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Name the algorithm.** A protocol can carry an identifier for each algorithm or one for a whole cipher suite, or only imply the algorithms by its version number. NIST says agility is [easier with identifiers](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=12), because a new version number usually takes much work to standardize.
+
+**Keep one set in common.** A [mandatory-to-implement](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=13) set lets any two implementations talk. That set has to change over time, so the specification has to allow it.
+
+**Protect the negotiation.** If the choice of algorithm is not protected against changes, an attacker can push it to a weak one, a [downgrade attack](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=16). Protection that itself rests on one fixed algorithm becomes a problem when that algorithm breaks.
+
+**Separate the application from the algorithm.** A [crypto API](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=21) lets applications call for a service while libraries or hardware supply the algorithm, under a policy that says which ones are allowed. New algorithms can also have larger keys and signatures, so formats and limits need room.
+
+**Run it as a cycle.** NIST's [strategic plan](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf#page=27) puts crypto agility into governance, inventories the use of cryptography, finds gaps in the tools, ranks what to fix, carries that out, and repeats.
+
+</Depth>
+
+<Lab title="Retire an old algorithm" intro="Two sides agree on an algorithm. Choose what each supports, switch the old one off, let someone change the offer, and see what is used." model="Classical demo" notShown="Making the list of where cryptography is used, real protocols and algorithms, how the protection works, and any cost.">
+  <Guess {...guess} />
+  <CalcLab id="crypto-agility" lab={mathLab} />
+</Lab>

@@ -998,7 +998,7 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
 // a note for each line the stop ends. Expectations below are counted by hand from the Lines table in docs/curriculum.md, not taken from the site code.
 const nextCases = {
   qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'Step 2 of 11 done.', also: [], finished: null },
-  'no-cloning': { button: 'Next on Secret keys: BB84 (Planned) →', href: '/map/#bb84', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action path.' },
+  'no-cloning': { button: 'Next on Secret keys: BB84 →', href: '/learn/bb84/', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action path.' },
   oracles: { button: 'Next on Classical inside quantum: Quantum arithmetic →', href: '/learn/quantum-arithmetic/', label: 'You are on step 7 of 8 on Classical inside quantum.',
     also: ['Also on Oracle problems (step 1 of 7): next Phase kickback', 'Also on Search (step 1 of 10): next Phase kickback'], finished: null },
   universal: { button: null, also: [], finished: 'You finished the Circuit builder path.' },
@@ -2556,7 +2556,7 @@ for (const colorScheme of ['light', 'dark']) for (const width of widths) test(`$
   await checkAxeFromTop(page, `${width}px ${colorScheme} search results`);
 
   await box.fill('BB84');
-  assert.deepEqual((await titles(page))[0], ['BB84', '/map/#bb84', 'Planned']);
+  assert.deepEqual((await titles(page))[0], ['BB84', '/learn/bb84/', 'Lesson']);
   await box.fill('T1');
   assert.equal((await titles(page))[0][1], '/learn/t1-t2/');
   await box.fill('SCHRODINGER');

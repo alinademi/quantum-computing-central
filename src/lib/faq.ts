@@ -5,7 +5,8 @@ const need = (s: string, what: string) => { if (!s.trim()) throw new Error(`faq:
 
 export function lessonFaq(name: string, answer: string, myth: { claim: string; truth: string }): Qa[] {
   return [
-    { q: `What does the ${need(name, 'lesson title')} lesson teach?`, a: need(answer, 'answer') },
+    // A title may bring its own article: "The measurement problem", "A short history".
+    { q: `What does the ${need(name, 'lesson title').replace(/^(the|an?) /i, '')} lesson teach?`, a: need(answer, 'answer') },
     { q: `Is this true? ${need(myth.claim, 'myth claim').trim()}`, a: need(myth.truth, 'myth truth') },
   ];
 }

@@ -728,6 +728,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "correlated-errors",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/correlated-errors.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "87727b5c02f1ce439576ebc4d4634487234bece88c1c3c6bf3ca4b19dfac4f7f",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "crypto-agility",
       "kind": "reviewed",
       "report": "docs/audits/stops/crypto-agility.md",
@@ -1646,6 +1654,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "nmr",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/nmr.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "ac909311d39af2c41fe350efb1ae918ee6e78d5ac933b58c91fca5017cb61e8b",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "no-cloning",
       "kind": "historical",
       "report": "docs/audits/batch-04.md",
@@ -2196,6 +2212,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "quantum-volume",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-volume.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "c7fb0fef716ba9c5dfad854949ad62e6a7b26c002bb0cf6200bf91858306bd9d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-walks",
       "kind": "historical",
       "report": "docs/audits/batch-09.md",
@@ -2292,6 +2316,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "readout-mitigation",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/readout-mitigation.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "b5f37b376b39833ca6b91723b688d5eddb99bb9d1f16d21aad3c12d5e677ab14",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "recommendation",
       "kind": "historical",
       "report": "docs/audits/batch-11.md",
@@ -2314,11 +2346,27 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "repeated-rounds",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/repeated-rounds.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "0b9979aeb5ccaa4491d91abbb63a18f876ee86bc75de96cdbd3d0442c8564b75",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "repetition-code",
       "kind": "reviewed",
       "report": "docs/audits/stops/repetition-code.md",
       "revision": "bd6731e8c379863b40683e65f56a4dc39ed6488a",
       "fingerprint": "bc69b8c441fc821d00b3efc5c83b0423529997d3892c553afdb4bf8745c69594",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "resource-estimation",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/resource-estimation.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "36b289cce61b6f44277f328400dc445f62687ff707def366d413f5803ae59aaa",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2470,6 +2518,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "software-stack",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/software-stack.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "a81ade7b5b0d4de195589d64b8da68feeeda5358dfcff7d3828d42ad3b7faf82",
+      "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
+    },
+    {
       "id": "solovay-kitaev",
       "kind": "historical",
       "report": "docs/audits/batch-07.md",
@@ -2511,6 +2567,14 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "a7580f817abec9bcd6db4adfb1f17a70b228ae6275b33221670457c030ffb512",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "spin-qubits",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/spin-qubits.md",
+      "revision": "fb7c54287d34c6d8b457946779f5e52fc08f2e7b",
+      "fingerprint": "0c63f83419a28cbf6066f495c76690a8c6f86ce3d4b34dff9d0e8b03594a9d55",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "stabilizer-states",

@@ -28,7 +28,7 @@
 | resource-estimation-16 | Lab rows, the published column, its note that three rows do not add up, badge "Resource model" (68-70) | Model output | PROVEN for computed rows; SOURCE-VERIFIED for published ones | Tests run all 16 settings against Table IV | See errata |
 | resource-estimation-17 | Guess: about 2 times more physical qubits per logical qubit, for about 10 million times more logical work (lab) | Model output | PROVEN | P3; test | The two runs have different budgets, said in the answer |
 | resource-estimation-18 | A large building as the everyday picture, and where it breaks (16, 22) | Analogy | SOURCE-VERIFIED (as an analogy) | No science claim beyond rows 01 and 02 | none |
-| resource-estimation-19 | Lab, both spin settings: 2,400,000 T states is copied from the paper; its formula gives 602,000 from the counts it prints; which is right is not known (lab) | Published count and arithmetic | SOURCE-VERIFIED for the printed number; 602,000 PROVEN from eq. (D4) | Beverland Table IV p. 18 and p. 33; eq. (D4) p. 30; P5; tests | The paper does not agree with itself; see errata. The printed count stays, with this note (#638) |
+| resource-estimation-19 | Lab, both spin settings: 2,400,000 T states is copied from the paper; its formula gives 602,000 from the counts it prints; the published totals fit the printed count; which is right is not known (lab) | Published count and arithmetic | SOURCE-VERIFIED for the printed number; 602,000 PROVEN from eq. (D4) | Beverland Table IV p. 18 and p. 33; eq. (D4) p. 30; P5; tests. Totals: the factory numbers of p. 33 for the 50 ns, 0.01% runs, 199 factories of 46.8 µs in 0.55 s (about 2.3 x 10^6 states) and, slowed, 17 in 6.78 s (about 2.5 x 10^6), one state per factory run | The paper does not agree with itself; see errata. The printed count stays, with this note (#638) |
 
 ## Proofs
 
@@ -72,7 +72,7 @@ Journal versions, including the Quantum version of Gidney and Ekerå (the arXiv 
 
 ## Changed claims, 2026-12-24 (#638)
 
-Added row 19, proof P5 and two errata. The lab gained one result row for the two spin settings; no other number and no lesson text changed. Code and tests at revision 7ceb870b8a7945e41b0ed403f5f066ae3159eb9f; the source file is the one in the manifest (same SHA-256). The review below is of the earlier revision and does not cover this change.
+Added row 19, proof P5 and two errata. The lab gained one result row for the two spin settings; no other number and no lesson text changed. Code and tests at revision 3ff88daadf66f3a4f5cf413ccad2e3c12d62a80a; the source file is the one in the manifest (same SHA-256). The review below is of the earlier revision and does not cover this change.
 
 ## Independent review, 2026-12-24, revision fb7c54287d34c6d8b457946779f5e52fc08f2e7b
 

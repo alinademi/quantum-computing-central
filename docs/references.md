@@ -1517,6 +1517,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2026-modular | Xue and Covey | 2026 | Factoring 2048 bit RSA integers with a half-million-qubit modular atomic processor | arXiv | Paper | Research | - | arXiv:2605.03951 | https://arxiv.org/abs/2605.03951v2 | Preprint |
 | pappalardo-2026-cat | Pappalardo et al. | 2026 | Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days | arXiv | Paper | Research | - | arXiv:2610.37839 | https://arxiv.org/abs/2610.37839v2 | Preprint |
 | mosca-2026-timeline | Mosca and Piani | 2026 | Quantum Threat Timeline Report 2025 | Global Risk Institute | Paper | University | - | - | https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/ | Survey report, March 2026 |
+| ananth-2020-leasing | Ananth and La Placa | 2020 | Secure Software Leasing | arXiv | Paper | Research | - | arXiv:2005.05289 | https://arxiv.org/abs/2005.05289v2 | journal or conference text not read |
+| ananth-2026-unclonable | Ananth, Ragavan and Sahai | 2026 | Unconditional Unclonable Encryption | arXiv | Paper | Research | - | arXiv:2607.21551 | https://arxiv.org/abs/2607.21551v4 | preprint |
+| behera-2026-monogamy | Behera, Cakan and Goyal | 2026 | Decisional Monogamy-of-Entanglement for Coset States and Applications to Unclonable Cryptography with Correlated Challenges | arXiv | Paper | Research | - | arXiv:2608.18841 | https://arxiv.org/abs/2608.18841v2 | preprint |
+| bhattacharyya-2026-arbitrary | Bhattacharyya, Broadbent and Culf | 2026 | Unconditional uncloneable encryption of arbitrary messages | arXiv | Paper | Research | - | arXiv:2607.28561 | https://arxiv.org/abs/2607.28561v2 | preprint |
+| coladangelo-2020-compare | Coladangelo, Majenz and Poremba | 2020 | Quantum copy-protection of compute-and-compare programs in the quantum random oracle model | arXiv | Paper | Research | - | arXiv:2009.13865 | https://arxiv.org/abs/2009.13865v5 | journal text not read |
+| coladangelo-2021-cosets | Coladangelo et al. | 2021 | Hidden Cosets and Applications to Unclonable Cryptography | arXiv | Paper | Research | - | arXiv:2107.05692 | https://arxiv.org/abs/2107.05692v3 | conference text not read |
+| coladangelo-2026-bb84 | Coladangelo, Liu and Xie | 2026 | Unclonable encryption from BB84 states: a simultaneous Goldreich-Levin reduction | arXiv | Paper | Research | - | arXiv:2608.17629 | https://arxiv.org/abs/2608.17629v2 | preprint |
+| ragavan-2026-pauli | Ragavan | 2026 | Efficient Unclonable Encryption from Pauli Eigenstates | arXiv | Paper | Research | - | arXiv:2607.21811 | https://arxiv.org/abs/2607.21811v2 | preprint |
 
 ## Learn more
 
@@ -2397,9 +2405,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-money | aaronson-2018-qclec | Sections 7.3 and 8.1, Wiesner's scheme and the attacks on it | https://www.scottaaronson.com/qclec.pdf#page=57 |
 | quantum-money | broadbent-2015-beyond | Section 3.1, Conjugate Coding (Wiesner money, public-key money) | https://arxiv.org/abs/1510.06120v2 |
 | quantum-money | aaronson-2012-money | Full paper: quantum money from hidden subspaces | https://arxiv.org/abs/1203.4740v3 |
-| unclonable-crypto | aaronson-2009-copyprotection | Full paper: quantum copy-protection and quantum money | https://arxiv.org/abs/1110.5353v1 |
-| unclonable-crypto | broadbent-2019-uncloneable | Full paper: uncloneable quantum encryption | https://arxiv.org/abs/1903.00130v2 |
-| unclonable-crypto | zhandry-2019-lightning | Full paper: quantum lightning | https://arxiv.org/abs/1711.02276v3 |
+| unclonable-crypto | tomamichel-2013-monogamy | The split-qubit game and its bound | https://arxiv.org/pdf/1210.4359v3#page=8 |
+| unclonable-crypto | aaronson-2009-copyprotection | Why copy protection needs limits on the attacker | https://arxiv.org/pdf/1110.5353v1#page=2 |
+| unclonable-crypto | zhandry-2019-lightning | Quantum lightning, defined | https://arxiv.org/pdf/1711.02276v3#page=1 |
 | bit-commitment | dewolf-notes | Section 18.4, The impossibility of perfect bit commitment | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=171 |
 | bit-commitment | broadbent-2015-beyond | Section 4.1, Impossibility of Quantum Bit Commitment | https://arxiv.org/abs/1510.06120v2 |
 | bit-commitment | mayers-1997-commitment | Full paper: unconditionally secure bit commitment is impossible | https://arxiv.org/abs/quant-ph/9605044v2 |

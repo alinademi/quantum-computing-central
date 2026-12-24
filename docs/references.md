@@ -47,6 +47,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | noiri-2022-silicon | Noiri et al. | 2022 | Fast universal quantum gate above the fault-tolerance threshold in silicon | Nature | Paper | Research | 10.1038/s41586-021-04182-y | arXiv:2108.02626 | - | arXiv title: "Fast universal quantum control above the fault-tolerance threshold in silicon" |
 | schack-1999-nmr | Schack and Caves | 1999 | Classical model for bulk-ensemble NMR quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.4354 | arXiv:quant-ph/9903101 | - | - |
 | schulman-1998-nmr | Schulman and Vazirani | 1998 | Scalable NMR quantum computation | arXiv | Preprint | Research | - | arXiv:quant-ph/9804060 | https://arxiv.org/abs/quant-ph/9804060v1 | Short version at STOC 1999, under the title Molecular scale heat engines and scalable quantum computation |
+| cowtan-2019-gadgets | Cowtan et al. | 2019 | Phase Gadget Synthesis for Shallow Circuits | arXiv | Paper | Research | - | arXiv:1906.01734 | https://arxiv.org/abs/1906.01734v1 | v1 |
+| deraedt-2025-juqcs50 | De Raedt et al. | 2025 | Universal quantum computer simulation of 50 qubits on Europe's first exascale supercomputer harnessing its heterogeneous CPU-GPU architecture | arXiv | Preprint | Research | - | arXiv:2511.03359 | https://arxiv.org/abs/2511.03359v3 | v3, 20 May 2026 |
+| haner-2017-45qubit | Häner and Steiger | 2017 | 0.5 Petabyte simulation of a 45-qubit quantum circuit | arXiv | Paper | Research | - | arXiv:1704.01127 | https://arxiv.org/abs/1704.01127v2 | v2 |
+| pednault-2017-deferral | Pednault et al. | 2017 | Pareto-efficient quantum circuit simulation using tensor contraction deferral | arXiv | Preprint | Research | - | arXiv:1710.05867 | https://arxiv.org/abs/1710.05867v4 | v4, August 2020 |
+| pytket-pypi | Quantinuum | 2026 | pytket 2.18.6 release page | PyPI | Docs | Intro | - | - | https://pypi.org/project/pytket/2.18.6/ | released 16 December 2026 |
+| dimod-qubo-to-ising | D-Wave | 2026 | dimod 0.12.24: utilities.py (qubo_to_ising) | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dimod/blob/0.12.24/dimod/utilities.py | release 0.12.24 |
+| dwave-chain-breaks | D-Wave | 2026 | dwave-system 1.37.0: chain_breaks.py | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_breaks.py | release 1.37.0 |
+| dwave-chain-strength | D-Wave | 2026 | dwave-system 1.37.0: chain_strength.py | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_strength.py | release 1.37.0 |
+| dwave-embedding-intro | D-Wave | - | Minor Embedding | Official docs | Docs | University | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html | Read 2026-12-24 |
+| dwave-models | D-Wave | - | Models | Official docs | Docs | Intro | - | - | https://docs.dwavequantum.com/en/latest/concepts/models.html | Read 2026-12-24 |
+| dwave-solver-parameters | D-Wave | - | QPU Solver Parameters | Official docs | Docs | University | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/solver_parameters.html | Read 2026-12-24 |
+| dwave-topologies | D-Wave | - | Annealing QPU Topologies | Official docs | Docs | University | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/topologies.html | Read 2026-12-24 |
+| dwave-transforms | D-Wave | 2026 | dwave-system 1.37.0: transforms.py | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/transforms.py | release 1.37.0 |
+| ibm-estimator-io | IBM Quantum | - | Estimator inputs and outputs | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-input-output | Read 2026-12-24 |
+| ibm-execution-modes | IBM Quantum | - | Introduction to execution modes | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/execution-modes | Read 2026-12-24 |
+| ibm-sampler-io | IBM Quantum | - | Sampler inputs and outputs | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/sampler-input-output | Read 2026-12-24 |
 | schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Theorem and proof read in Watrous TQI §5.3.2 and Wilde §18.2 |
 | brandao-2013-thermal | Brandão et al. | 2013 | Resource Theory of Quantum States Out of Thermal Equilibrium | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.250404 | arXiv:1111.3882 | https://arxiv.org/abs/1111.3882 | arXiv title: "The Resource Theory of Quantum States Out of Thermal Equilibrium" |
 | landauer-1961-heat | Landauer | 1961 | Irreversibility and Heat Generation in the Computing Process | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.53.0183 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Landauer's principle is read in Goold et al. 2016 Example 3 (arXiv:1505.07835) |
@@ -70,6 +86,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | smolin-2013-factoring | Smolin, Smith and Vargo | 2013 | Pretending to factor large numbers on a quantum computer | arXiv | Preprint | Research | - | arXiv:1301.7007 | https://arxiv.org/abs/1301.7007v1 | Published as Oversimplifying quantum factoring, Nature 499, 163 (2013) |
 | steinacker-2025-foundry | Steinacker et al. | 2025 | Industry-compatible silicon spin-qubit unit cells exceeding 99% fidelity | Nature | Paper | Research | 10.1038/s41586-025-09531-9 | arXiv:2410.15590 | - | arXiv title: "A 300 mm foundry silicon spin qubit unit cell exceeding 99% fidelity in all operations" |
 | takeda-2026-fidelity | Takeda et al. | 2026 | Assessing fidelity-limiting factors and achieving single-qubit gate fidelity beyond 99.999% in driven silicon spin qubits | arXiv | Preprint | Research | - | arXiv:2608.11072 | https://arxiv.org/abs/2608.11072v1 | v1, August 2026 |
+| tket-docs | Quantinuum | - | TKET documentation | Official docs | Docs | Intro | - | - | https://docs.quantinuum.com/tket/ | - |
 | uhlmann-1977-entropy | Uhlmann | 1977 | Relative entropy and the Wigner-Yanase-Dyson-Lieb concavity in an interpolation theory | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609834 | - | - | Body not read here: the author PDF returned HTTP 503 on 2026-12-04 and reset connections from the audit environment on 2026-12-05. hayden-2004-ssa-equality p. 3 credits Uhlmann; proof in Watrous §5.2.3, Theorem 5.35. See docs/audits/batch-15-historical.md |
 | holevo-1973-bound | Holevo | 1973 | Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel | Problems of Information Transmission | Paper | Research | - | - | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=903&what=fullt#page=7 | Russian original, section 3 theorem; English proof in Watrous §5.3.3 |
 | berta-2010-memory | Berta et al. | 2010 | The uncertainty principle in the presence of quantum memory | Nature Physics | Paper | Research | 10.1038/nphys1734 | arXiv:0909.0950 | https://arxiv.org/abs/0909.0950 | - |
@@ -192,6 +209,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kirchmair-2009-ion-entanglement | Kirchmair et al. | 2009 | Deterministic entanglement of ions in thermal states of motion | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/2/023002 | arXiv:0810.0670 | https://arxiv.org/abs/0810.0670 | Sections 2–4 |
 | sheldon-2016-cr | Sheldon et al. | 2016 | Procedure for systematically tuning up cross-talk in the cross-resonance gate | Physical Review A | Paper | Research | 10.1103/PhysRevA.93.060302 | arXiv:1603.04821 | https://arxiv.org/abs/1603.04821 | Fig. 1 |
 | ibm-ecr-convention | IBM | - | ECRGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | Matrix convention only |
+| ibm-2024-fractional-gates | Garcia Almeida et al. | 2024 | New fractional gates reduce circuit depth for utility-scale workloads | IBM Quantum blog | Blog | Intro | - | - | https://www.ibm.com/quantum/blog/fractional-gates | 7 November 2024; read 24 December 2026 |
+| ibm-2025-qiskit2 | Qiskit Team | 2025 | Qiskit SDK 2.0 release summary | IBM Quantum blog | Blog | Intro | - | - | https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary | 3 April 2025; read 24 December 2026 |
+| ibm-pulse-migration | IBM | - | Migrate from Qiskit Pulse to fractional gates | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration | Read 24 December 2026 |
+| aws-braket-pulse | Amazon Web Services | - | Pulse control on Amazon Braket | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-pulse-control.html | Read 24 December 2026 |
 | bipm-si-constants | BIPM | - | SI defining constants | BIPM | Standard | University | - | - | https://www.bipm.org/en/measurement-units/si-defining-constants | Exact Boltzmann constant |
 | deutsch-1985-universal | Deutsch | 1985 | Quantum theory, the Church-Turing principle and the universal quantum computer | Proceedings of the Royal Society of London A | Paper | Research | 10.1098/rspa.1985.0070 | - | https://s2.smu.edu/~mitch/class/5383/papers/Deutsch-85-quantum_theory.pdf#page=3 | 1999 typeset copy of 1985 original |
 | shende-2006-synthesis | Shende, Bullock and Markov | 2006 | Synthesis of quantum-logic circuits | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | Paper | Research | 10.1109/TCAD.2005.855930 | arXiv:quant-ph/0406176 | https://arxiv.org/abs/quant-ph/0406176 | - |
@@ -590,6 +611,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | oh-2024-gbs | Oh et al. | 2024 | Classical algorithm for simulating experimental Gaussian boson sampling | Nature Physics | Paper | Research | 10.1038/s41567-024-02535-8 | arXiv:2306.03709 | https://arxiv.org/abs/2306.03709 | - |
 | ollivier-2001-discord | Ollivier and Zurek | 2001 | Quantum Discord: A Measure of the Quantumness of Correlations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017901 | arXiv:quant-ph/0105072 | - | arXiv title: "Introducing Quantum Discord" |
 | openqasm-3-spec | OpenQASM contributors | 2022 | OpenQASM 3.0 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.0/language/gates.html | - |
+| openqasm-31-spec | OpenQASM contributors | 2024 | OpenQASM 3.1 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.1/language/gates.html | - |
 | pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | https://arxiv.org/abs/2111.03011 | - |
 | pant-2019-routing | Pant et al. | 2019 | Routing entanglement in the quantum internet | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0139-x | arXiv:1708.07142 | - | - |
 | pati-2000-deleting | Kumar Pati and Braunstein | 2000 | Impossibility of deleting an unknown quantum state | Nature | Paper | Research | 10.1038/35004532 | arXiv:quant-ph/9911090 | - | - |
@@ -626,6 +648,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | reiher-2017-femoco | Reiher et al. | 2017 | Elucidating reaction mechanisms on quantum computers | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.1619152114 | arXiv:1605.03590 | https://arxiv.org/abs/1605.03590 | - |
 | roetteler-2017-ecc | Roetteler et al. | 2017 | Quantum Resource Estimates for Computing Elliptic Curve Discrete Logarithms | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-319-70697-9_9 | arXiv:1706.06752 | - | - |
 | ross-2014-synthesis | Ross and Selinger | 2014 | Optimal ancilla-free Clifford+T approximation of z-rotations | arXiv | Paper | Research | - | arXiv:1403.2975 | - | - |
+| kliuchnikov-2012-exact | Kliuchnikov, Maslov and Mosca | 2012 | Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and T gates | arXiv | Paper | Research | - | arXiv:1206.5236 | - | - |
+| giles-2012-exact | Giles and Selinger | 2012 | Exact synthesis of multiqubit Clifford+T circuits | arXiv | Paper | Research | - | arXiv:1212.0506 | - | - |
+| giles-2013-normal-form | Giles and Selinger | 2013 | Remarks on Matsumoto and Amano's normal form for single-qubit Clifford+T operators | arXiv | Paper | Research | - | arXiv:1312.6584 | - | - |
+| gosset-2013-tcount | Gosset et al. | 2013 | An algorithm for the T-count | arXiv | Paper | Research | - | arXiv:1308.4134 | - | - |
+| jones-2012-toffoli | Jones | 2012 | Novel constructions for the fault-tolerant Toffoli gate | arXiv | Paper | Research | - | arXiv:1212.5069 | - | - |
+| howard-2017-robustness | Howard and Campbell | 2017 | Application of a resource theory for magic states to fault-tolerant quantum computing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.118.090501 | arXiv:1609.07488 | - | - |
+| kliuchnikov-2022-shorter | Kliuchnikov et al. | 2022 | Shorter quantum circuits via single-qubit gate approximation | arXiv | Paper | Research | - | arXiv:2203.10064 | - | - |
+| bocharov-2014-rus | Bocharov, Roetteler and Svore | 2014 | Efficient synthesis of universal Repeat-Until-Success circuits | arXiv | Paper | Research | - | arXiv:1404.5320 | - | - |
 | roszak-2021-spin-echo | Roszak and Cywiński | 2021 | Qubit-environment-entanglement generation and the spin echo | Physical Review A | Paper | Research | 10.1103/PhysRevA.103.032208 | arXiv:2007.02656 | https://arxiv.org/abs/2007.02656 | - |
 | saffman-2010-rydberg | Saffman, Walker and Mølmer | 2010 | Quantum information with Rydberg atoms | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.2313 | arXiv:0909.4777 | - | - |
 | jaksch-2000-fast | Jaksch et al. | 2000 | Fast quantum gates for neutral atoms | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.2208 | arXiv:quant-ph/0004038 | - | - |
@@ -660,7 +690,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shor-1995-memory | Shor | 1995 | Scheme for reducing decoherence in quantum computer memory | Physical Review A | Paper | Research | 10.1103/PhysRevA.52.R2493 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11; a course-site scan is not used). gottesman-2009-intro §2.1 p. 2 (ref. [43]) and aaronson-2018-notes §27.2.1 p. 242 credit the nine-qubit code to Shor 1995. |
 | shor-2000-simple | Shor and Preskill | 2000 | Simple Proof of Security of the BB84 Quantum Key Distribution Protocol | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.441 | arXiv:quant-ph/0003004 | - | - |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
-| sivarajah-2020-tket | Sivarajah et al. | 2020 | t\\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
+| sivarajah-2020-tket | Sivarajah et al. | 2020 | t\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
 | smith-2008-superactivation | Smith and Yard | 2008 | Quantum Communication with Zero-Capacity Channels | Science | Paper | Research | 10.1126/science.1162242 | arXiv:0807.4935 | - | - |
 | smith-2016-quil | Smith, Curtis and Zeng | 2016 | A Practical Quantum Instruction Set Architecture | arXiv | Paper | University | - | arXiv:1608.03355 | - | - |
@@ -696,6 +726,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
 | vandersypen-2005-nmr | Vandersypen and Chuang | 2005 | NMR techniques for quantum control and computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.76.1037 | arXiv:quant-ph/0404064 | - | - |
 | vandewetering-2020-zx | van de Wetering | 2020 | ZX-calculus for the working quantum computer scientist | arXiv | Review | Graduate | - | arXiv:2012.13966 | - | - |
+| vandewetering-amy-2023-hard | van de Wetering and Amy | 2023 | Optimising quantum circuits is generally hard | arXiv | Preprint | Research | - | arXiv:2310.05958 | https://arxiv.org/abs/2310.05958v3 | Preprint; v3 of 12 August 2024 |
 | vatan-2004-optimal | Vatan and Williams | 2004 | Optimal quantum circuits for general two-qubit gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032315 | arXiv:quant-ph/0308006 | - | - |
 | vazirani-2004-cs294 | Vazirani | 2004 | CS 294-2 Quantum Computation, Fall 2004: Lecture Notes | UC Berkeley | Lecture notes | University | - | - | https://people.eecs.berkeley.edu/~vazirani/f04quantum/quantum.html | - |
 | vazirani-2009-cs294 | Vazirani | 2009 | CS 294 Quantum Computation, Spring 2009: Lecture Notes | UC Berkeley | Lecture notes | University | - | - | https://people.eecs.berkeley.edu/~vazirani/s09quantum.html | - |
@@ -735,6 +766,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://arxiv.org/abs/2406.18889 | Published online 12 September 2024; 2025 issue. |
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
 | zhu-2006-transverse | Zhu, Monroe and Duan | 2006 | Trapped ion quantum computation with transverse phonon modes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.97.050505 | arXiv:quant-ph/0601159 | https://arxiv.org/abs/quant-ph/0601159v1 | - |
+| zulehner-2017-dd | Zulehner and Wille | 2017 | Advanced simulation of quantum computations | arXiv | Paper | Research | - | arXiv:1707.00865 | https://arxiv.org/abs/1707.00865v3 | v3 |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
 | zwiebach-2016-804 | Zwiebach | 2016 | 8.04 Quantum Physics I, Spring 2016: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/ | - |
 | dasu-2026-logical | Dasu et al. | 2026 | Computing with many encoded logical qubits beyond break-even | arXiv | Preprint | Research | - | arXiv:2602.22211 | https://arxiv.org/abs/2602.22211 | - |
@@ -2408,13 +2440,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qsharp | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | qsharp | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
 | tket | sivarajah-2020-tket | Full paper: tket compiler | https://arxiv.org/abs/2003.10611 |
+| tket | tket-docs | User guide: Compilation | https://docs.quantinuum.com/tket/user-guide/manual/manual_compiler.html#compilation |
 | sdk-zoo | killoran-2019-strawberry | Full paper: Strawberry Fields | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/ |
 | sdk-zoo | smith-2016-quil | Full paper: Quil and pyQuil | https://arxiv.org/abs/1608.03355 |
 | quantum-languages | green-2013-quipper | Full paper: Quipper | https://arxiv.org/abs/1304.3390 |
 | quantum-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
-| openqasm | cross-2022-openqasm | Full paper: OpenQASM 3 | https://arxiv.org/abs/2104.14722 |
-| openqasm | qiskit-docs | Introduction to OpenQASM | https://quantum.cloud.ibm.com/docs/en/qiskit/introduction-to-qasm |
-| openqasm | cross-2017-openqasm | Full paper: OpenQASM 2 | https://arxiv.org/abs/1707.03429 |
+| openqasm | cross-2022-openqasm | Section 3, comparison to OpenQASM 2 (PDF p. 8) | https://arxiv.org/pdf/2104.14722v2#page=8 |
+| openqasm | openqasm-31-spec | Gates: applying, defining and the built-in gates | https://openqasm.com/versions/3.1/language/gates.html |
+| openqasm | cross-2017-openqasm | Section 3, example programs in OpenQASM 2 (PDF p. 10) | https://arxiv.org/pdf/1707.03429v2#page=10 |
 | qir | qdk-docs | Quantum Intermediate Representation | https://learn.microsoft.com/en-us/azure/quantum/concepts-qir |
 | qir | mccaskey-2021-mlir | Full paper: MLIR dialect for quantum | https://arxiv.org/abs/2101.11365 |
 | simulators | ibm-course-business | How to become quantum ready: Simulators | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/how-to-become-quantum-ready#simulators |
@@ -2435,14 +2468,15 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gpu-sim | qsim-docs | Choosing hardware for your qsim simulation | https://quantumai.google/qsim/choose_hw |
 | gpu-sim | pennylane-docs | Lightning GPU device | https://docs.pennylane.ai/projects/lightning/en/stable/lightning_gpu/device.html |
 | open-systems-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |
-| gate-synthesis | dawson-2005-solovay | Full paper: Solovay-Kitaev algorithm | https://arxiv.org/abs/quant-ph/0505030 |
-| gate-synthesis | ross-2014-synthesis | Full paper: exact Clifford+T rotations | https://arxiv.org/abs/1403.2975 |
-| gate-synthesis | vatan-2004-optimal | Full paper: two-qubit gates (KAK) | https://arxiv.org/abs/quant-ph/0308006 |
+| gate-synthesis | giles-2012-exact | Theorem 1, which matrices Clifford+T builds exactly (PDF p. 1) | https://arxiv.org/pdf/1212.0506v3#page=1 |
+| gate-synthesis | ross-2014-synthesis | Section 1, approximating a turn about Z with Clifford+T (PDF p. 1) | https://arxiv.org/pdf/1403.2975v3#page=1 |
+| gate-synthesis | dawson-2005-solovay | Sections 1 to 3, the Solovay-Kitaev algorithm (PDF p. 1) | https://arxiv.org/pdf/quant-ph/0505030v2#page=1 |
 | circuit-optimization | ibm-course-utilityscale | Quantum circuit optimization: 2. Circuit optimization matters | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/quantum-circuit-optimization#2-circuit-optimization-matters |
-| circuit-optimization | nam-2018-optimization | Full paper: automated circuit optimization | https://arxiv.org/abs/1710.07345 |
-| circuit-optimization | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages |
-| pulse-control | alexander-2020-pulse | Full paper: Qiskit Pulse | https://arxiv.org/abs/2004.06755 |
-| pulse-control | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
+| circuit-optimization | nam-2018-optimization | Section 4.4, cancelling gates with commutation rules | https://arxiv.org/pdf/1710.07345v2#page=13 |
+| circuit-optimization | vandewetering-amy-2023-hard | Theorem 5, counting CNOTs is NP-hard (preprint) | https://arxiv.org/pdf/2310.05958v3#page=3 |
+| pulse-control | alexander-2020-pulse | Section II, the pulse programming model | https://arxiv.org/pdf/2004.06755v1#page=2 |
+| pulse-control | motzoi-2009-drag | The three-level model, the gate error and DRAG | https://arxiv.org/pdf/0901.0534v3#page=2 |
+| pulse-control | ibm-pulse-migration | What replaced pulse access, and what did not | https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration |
 | optimal-control | glaser-2015-control | Full paper: quantum optimal control roadmap | https://arxiv.org/abs/1508.00442 |
 | circuit-cutting | ibm-course-toolsadvantage | Modern workflows: Circuit cutting | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/modern-workflows#circuit-cutting |
 | circuit-cutting | peng-2020-cutting | Full paper: cutting large circuits | https://arxiv.org/abs/1904.00102 |
@@ -2451,7 +2485,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hybrid-loops | ibm-course-useqc | Your first quantum experiment: Experiment 2, Estimator | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/your-first-quantum-experiment#experiment-2-use-estimator-to-measure-the-energy |
 | hybrid-loops | cerezo-2021-vqa | Full paper: variational algorithms review | https://arxiv.org/abs/2012.09265 |
 | qubo | lucas-2014-ising | Full paper: Ising formulations | https://arxiv.org/abs/1302.5843 |
-| qubo | ibm-course-practice | Mapping: Max-cut | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/mapping#max-cut |
+| qubo | dwave-embedding-intro | Minor embedding: chains and chain strength | https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html |
+| qubo | dwave-models | Models: Ising and QUBO | https://docs.dwavequantum.com/en/latest/concepts/models.html |
 | run-on-hardware | ibm-course-useqc | Build and run: Run on a QPU and visualize results | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/build-and-run-your-first-quantum-program#run-on-a-qpu-and-visualize-results |
 | run-on-hardware | qiskit-docs | View backend details | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information |
 | run-on-hardware | ibm-course-utilityscale | Hardware: 3. Qubit properties | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties |
@@ -2670,8 +2705,7 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | trapped-ions, superconducting, neutral-atoms, spin-qubits, photonic, cryogenics | https://nap.nationalacademies.org/read/25196/chapter/7 | National Academies host blocked; would be the Beginner pick |
 | cuda-q | https://nvidia.github.io/cuda-quantum/latest/ | host blocked |
 | braket | https://docs.aws.amazon.com/braket/latest/developerguide/what-is-braket.html | host blocked |
-| tket | https://docs.quantinuum.com/tket/ | host blocked |
-| qubo, sdk-zoo | https://docs.dwavequantum.com/ | host blocked |
+| sdk-zoo | https://docs.dwavequantum.com/ | host blocked |
 | openqasm | https://openqasm.com/ | host blocked |
 | qir | https://github.com/qir-alliance/qir-spec | github.com blocked |
 | open-systems-sim | https://qutip.org/ | host blocked |

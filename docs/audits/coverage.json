@@ -560,6 +560,14 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "circuit-optimization",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/circuit-optimization.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "945fc26f007d8d3d065ac9a01ab9ec9c0de2883b518a0af32cb355ae196f0383",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "circuits",
       "kind": "historical",
       "report": "docs/audits/batch-06.md",
@@ -1162,6 +1170,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "gate-synthesis",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/gate-synthesis.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "0c5f35f4ee0240867658c7df276bc5bbaab61a41b71859bb85e9804d97e1fee0",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "gate-teleportation",
       "kind": "historical",
       "report": "docs/audits/batch-07.md",
@@ -1323,6 +1339,14 @@
       "report": "docs/audits/stops/holevo-bound.md",
       "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
       "fingerprint": "f33001ea0e7eaa95f96ec748d1cbfab9eb7345b032c275e34d3998575b78c82d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "hybrid-loops",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hybrid-loops.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "840cdbf60ed7069bf5cdad55872ea8462a84c2636721a3aa10522490b11f08c6",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1752,6 +1776,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "openqasm",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/openqasm.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "3d0bc881e47063badbb7bae200469abe4cfc295990585d17278020c11b17e7eb",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "option-pricing",
       "kind": "historical",
       "report": "docs/audits/batch-12.md",
@@ -2022,6 +2054,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "pulse-control",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/pulse-control.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "75caa4850d255bbf7552be4bd9ca0b2bbcb9fee1c286a01d23b7b97cef997f1d",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "purification",
       "kind": "historical",
       "report": "docs/audits/batch-05.md",
@@ -2261,6 +2301,14 @@
       "report": "docs/audits/batch-10.md",
       "fingerprint": "d84d88605ad68b967bf47d56a42ea86a377e00759c0b65d79e11ebf07ff7b0ea",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "qubo",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/qubo.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "011ce1fd1b07c541cc67f2f27cbea2ce4a048407671300b3d0a4bb9c24ad5891",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "qudits",
@@ -2509,6 +2557,14 @@
       "report": "docs/audits/batch-09.md",
       "fingerprint": "3aa6a88d6b62a7c3b7f5a21bf8feb7b8fa508470bec25191850ccadea6975a37",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "simulators",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/simulators.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "23f2a454a3bbddbcd10283dc9df9b6ec2523fc818feef358a888665405a39a19",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "single-qubit-unitary",
@@ -2792,6 +2848,14 @@
       "report": "docs/audits/batch-04.md",
       "fingerprint": "58e2aeddb59964395c11fb77334d42ce2b249dd4a3b11c4735c06093045f4cc0",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "tket",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/tket.md",
+      "revision": "81c07d27c49864a7eaaaf9c41efc0ff7a65beb85",
+      "fingerprint": "a244f7937dbba7f83a14419f505e9843eeeb8adee3f97158ecdcf0d4e7c8dcf6",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "toffoli",

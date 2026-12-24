@@ -1,0 +1,63 @@
+---
+description: "In a hybrid loop a classical computer tunes a quantum circuit. See what goes back and forth, and what shot noise does to each step."
+answer: "A hybrid loop splits the work. A classical computer picks the circuit's settings, a quantum computer runs the circuit and returns noisy samples or averages, and the classical computer picks the next settings."
+myth:
+  claim: "The quantum computer runs the optimization."
+  truth: "The optimizer is ordinary code on a classical computer. The quantum computer runs the circuits it is sent and returns samples or estimates."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hybrid-loops.ts';
+
+<Depth level="kid">
+
+Think of tuning an old radio. You turn the knob a little, listen, then decide which way to turn next. You do the deciding. The radio only plays what the knob is set to.
+
+In a hybrid loop, an ordinary computer turns the knobs. The quantum computer plays the sound, and the ordinary computer listens and turns again.
+
+The picture breaks here: the quantum computer does not play a steady sound. It gives back 0s and 1s, and you must repeat the same setting many times to guess what it means.
+
+</Depth>
+
+<Depth level="student">
+
+**What goes back and forth.** Your computer holds the angles of a [variational circuit](/learn/variational/). It sends the circuit and the angle values. The quantum computer runs them and sends numbers back. Your computer picks new angles and sends again.
+
+In IBM's software there are two kinds of request ([primitives](https://quantum.cloud.ibm.com/docs/en/qiskit/primitives), read on 24 December 2026). A **Sampler** returns the measured bit strings ([Sampler inputs and outputs](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/sampler-input-output)). An **Estimator** returns averages of the quantities you ask for, each with a standard deviation ([Estimator inputs and outputs](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-input-output)).
+
+On 24 December 2026, IBM's [execution modes page](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/execution-modes) offered single jobs, batches for jobs that do not depend on each other, and sessions that reserve the chip for a run of jobs, which Open Plan users could not submit.
+
+**Every number is an estimate.** Each circuit run, a [shot](/learn/shots/), gives one 0 or 1. An average over N shots is near the true value, not equal to it.
+
+**Worked example.** One qubit, turned by RY(θ). The energy is cos θ, lowest at θ = π. Each step runs two circuits, at θ + π/2 and θ − π/2 ([parameter shift](/learn/parameter-shift/)), then moves θ downhill with step size 0.5. From θ = 1 with 10 shots, the average next angle is 1.421, the same as with exact numbers. The typical spread around it is 0.060 radians.
+
+**When the start is flat.** At θ = 0 the energy is at its top and the exact slope is zero, so a loop with exact numbers never moves. With shots, the two averages usually differ a little, and that noise alone pushes θ off the top. After 20 steps with 10 shots, the average energy over all possible outcomes is −0.982.
+
+Here 1 shot gets away sooner than 100 shots: after 10 steps the average energy is −0.812 with 1 shot and 0.290 with 100. Do not read this as "fewer shots are better". It happens because the start sits exactly on the top, where only noise can move it. By 20 steps, 100 shots have passed 1 shot (−0.967 against −0.925). Start at θ = 1, where there is a slope: after 20 steps the average energy is −0.927 with 1 shot and −0.992 with 10. More shots settle closer to the lowest value.
+
+This lesson claims no speed-up. A 2021 review of these methods says that quantum advantage for practical use had yet to be realized ([Cerezo and others, p. 1](https://arxiv.org/pdf/2012.09265v2#page=1)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**The estimate.** With $N$ shots at each shifted angle, let $k_+$ and $k_-$ count the 1s. The probabilities are $(1 \pm \sin\theta)/2$, and the slope estimate is
+
+$$g = \frac{k_- - k_+}{N},$$
+
+$$\mathbb{E}[g] = -\sin\theta, \qquad \operatorname{Var}(g) = \frac{\cos^2\theta}{2N}.$$
+
+**Proof.** Each average is $1 - 2k/N$, and $g$ is half their difference. The two counts are independent and binomial, with means $N(1 \pm \sin\theta)/2$ and variance $N\cos^2\theta/4$ each.
+
+**Exact spread.** The update is $\theta \leftarrow \theta - 0.5\,g$, so after any number of steps $\theta = \theta_0 + 0.5\,m/N$ with $m$ a whole number. The chance of each $m$ can be carried from step to step. The lab does this, with no random sampling.
+
+**Cost.** Here one step takes $2N$ shots, so $K$ steps take $2NK$. With $p$ angles that each enter one Pauli rotation, the shift rule needs $2p$ circuits each step. Optimizers that spend fewer shots are reviewed in [Cerezo and others, §II.D, p. 6](https://arxiv.org/pdf/2012.09265v2#page=6). Energy minimization of this kind is [VQE](/learn/vqe/); [QAOA](/learn/qaoa/) uses the same split between the two computers.
+
+</Depth>
+
+<Lab title="The same loop, with shots" intro="Choose a start, the shots for each circuit and the number of steps. The step size is fixed at 0.5. Compare the loop that sees exact numbers with the loop that sees shot counts." model="Math calculation" notShown="Device noise, queue time, circuits with several angles, other optimizers or any speed-up. One ideal qubit only.">
+  <Guess {...guess} />
+  <CalcLab id="hybrid-loops" lab={mathLab} />
+</Lab>

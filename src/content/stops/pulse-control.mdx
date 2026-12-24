@@ -1,0 +1,73 @@
+---
+description: "What lies under a quantum gate: a list of pulse samples, how the shape of the pulse changes the error, and where users can still program pulses."
+answer: "On many quantum computers a gate is carried out by a pulse: a wave whose strength over time is given as a list of samples. Pulse-level control means writing that list yourself. The shape matters: a fast pulse can push a superconducting qubit into a third level and can spoil its phase, and corrections known as DRAG, worked out for smooth signals, reduce both."
+myth:
+  claim: "Less leakage means a better gate."
+  truth: "Leakage is only one part of the error. In the lab's 6 ns pulse with 0.25 ns samples, a second signal at scale 1, with the drive frequency left alone, cuts leakage more than a thousand times, yet the gate error only falls from 1.7% to 1.5%. At scale 0.5 the pulse leaks more than at scale 1 and still has a far smaller error."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/pulse-control.ts';
+
+<Depth level="kid">
+
+Think of pushing a swing by following a written list: each line says how hard to push in one tiny moment.
+
+A quantum computer is usually told what to do with gates, such as "flip this qubit". On many machines, a gate like that is carried out by a short burst of a wave sent to the qubit, called a pulse. A gate is like the name at the top of the list. The pulse is the list itself: one number for how strong the wave is in each tiny slice of time.
+
+Pulse-level control means writing that list yourself instead of picking a gate from a menu. It gives more freedom, and more ways to go wrong. A fast, strong pulse can knock some qubits into a third level that is neither 0 nor 1. This is called leakage. A second, carefully shaped signal can reduce it.
+
+In December 2026, Amazon's cloud service let users write pulses on some machines. In 2025 IBM stopped offering this on its machines. It added a few adjustable gates, which do only part of what pulses could.
+
+Where the picture breaks: you can watch a swing. A qubit you can only measure, and each measurement gives just 0 or 1. To learn what a list did, you run it many times.
+
+</Depth>
+
+<Depth level="student">
+
+**Under a gate.** On a superconducting chip, a [rotation](/learn/rotations/) such as a flip is carried out by a [pulse](/learn/qubit-control/): a wave at a chosen frequency whose strength changes over time. A pulse program lists samples. Each sample is held for one short time step, dt, and a channel plays the list on one line to the chip, with a set frequency and phase ([Alexander and others, 2020](https://arxiv.org/pdf/2004.06755v1#page=2)). OpenPulse is the name of an interface for writing such programs. Not every gate needs a pulse: a turn about the Z axis can be done by shifting the phase of the pulses that follow, which takes no time.
+
+**Worked example.** A half turn in 6 ns, written as 24 samples of 0.25 ns. For a qubit with only two levels and 24 equal samples, each turns it by 7.5°, a 24th of 180°. That is a Rabi rate of π/6 radians per ns, about 83 MHz.
+
+**The third level.** A transmon, a common superconducting qubit, has a third level. The step up to it from level 1 is close in frequency to the step from 0 to 1. A fast pulse can leave the qubit there. In the lab's model, a smooth 6 ns pulse, in 0.25 ns samples, leaks 0.3% of the time and has a gate error of 1.7%. DRAG adds a second signal that follows the slope of the first. In its full recipe the drive frequency is also shifted and the first signal is trimmed a little, and the error falls to about 0.001%.
+
+**Limit.** These are calculations without noise or distorted signals. On a real chip the numbers are tuned by experiment ([calibration](/learn/calibration/)).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model** ([Motzoi and others, eq. 3](https://arxiv.org/pdf/0901.0534v3#page=2)). Three levels, in the frame rotating at the drive frequency, after the rotating wave approximation, with only neighbouring levels driven. With ħ = 1 and $\Omega = \Omega_x + i\Omega_y$,
+
+$$
+H = \begin{pmatrix} 0 & \Omega^*/2 & 0 \\ \Omega/2 & \delta & \lambda\Omega^*/2 \\ 0 & \lambda\Omega/2 & \alpha + 2\delta \end{pmatrix}.
+$$
+
+Here $\lambda = \sqrt2$, α is the anharmonicity (the frequency from level 1 to 2 minus the one from 0 to 1; the paper's example is −2π × 400 MHz), and δ is the qubit frequency minus the drive frequency.
+
+**From list to gate.** With each sample held constant, $U = e^{-iH_N dt}\cdots e^{-iH_1 dt}$, exact for that list. The lab computes each factor numerically; a second method agrees with it to within $10^{-9}$.
+
+**Gate error.** 1 − F, where F averages $|\langle X\psi|U\psi\rangle|^2$ over the six states ψ on the axes of the Bloch sphere (the paper's eq. 6). Ending in level 2 counts as wrong.
+
+**DRAG** (the paper's eqs. 9 and 10, from an expansion in Ω_x/α, with Ω_x zero at both ends):
+
+$$
+\Omega_y = -\frac{\dot\Omega_x}{\alpha}, \qquad \delta = \frac{(\lambda^2-4)\,\Omega_x^2}{4\alpha}, \qquad \Omega_x \to \Omega_x + \frac{(\lambda^2-4)\,\Omega_x^3}{8\alpha^2}.
+$$
+
+The lab's main signal is a Gaussian of width half the pulse length, lowered to zero at both ends, with samples that add up to a half turn.
+
+**Less leakage is not enough.** At 6 ns with 0.25 ns steps, scale 1 without the frequency shift cuts leakage from 0.30% to 0.0002%, but the gate error only from 1.7% to 1.5%. The error left is mostly inside levels 0 and 1: adding just the shift brings it to 0.05%. The step matters too, since the recipe is worked out for smooth signals. With 1 ns steps its error at 6 ns is 0.08%. At 10 ns with 1 ns steps it leaks more than the plain pulse, and still has the smaller error.
+
+**Programming it.** [OpenQASM 3](/learn/openqasm/) can attach pulses to a gate with a `defcal` block, written in a pulse grammar such as OpenPulse. Compilers and devices need not support it ([Cross and others, 2022](https://arxiv.org/pdf/2104.14722v2#page=32)).
+
+**Access, with dates.** On 7 November 2024 IBM [announced](https://www.ibm.com/quantum/blog/fractional-gates) that pulse-level control would be removed from its processors on 3 February 2025. On 3 April 2025 it [wrote](https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary) that the control had been removed, and that Qiskit 2.0 had removed the `qiskit.pulse` module. IBM's [migration guide](https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration), read on 24 December 2026, offers fractional gates, RX(θ) and RZZ(θ) on Heron processors, for some uses, and says the old module did much more. Amazon Braket's [documentation](https://docs.aws.amazon.com/braket/latest/developerguide/braket-pulse-control.html), read the same day, offered pulse control on certain devices.
+
+</Depth>
+
+<Lab title="Write the pulse" intro="Choose how long a half-turn pulse lasts, which second signal it has and how long each sample lasts. The lab plays the list on a three-level model with the example values of Motzoi and others." model="Exact simulation" notShown="Noise, decay, distortion of the signal, calibration, readout, two-qubit gates, levels above the third and any real device. The gate error is an average over six starting states, the two ends of each axis of the Bloch sphere (eq. 6 of Motzoi and others). In the scale 0.5 and scale 1 settings the drive frequency is not shifted, so they test the second signal alone; only the full recipe shifts it. That is why scale 1 can leak very little and still have a large error.">
+  <Guess {...guess} />
+  <CalcLab id="pulse-control" lab={mathLab} />
+</Lab>

@@ -1,0 +1,69 @@
+---
+description: "Read a short OpenQASM 3 program line by line, change two lines and see what the measurements then read."
+answer: "OpenQASM is a text language for quantum circuits. Version 3 adds, among other things, blocks and loops that act on measurement results, instructions for timing and a way to attach pulse definitions."
+myth:
+  claim: "OpenQASM 2 could not act on a measurement result."
+  truth: "It had an if on a whole register. For example, if(c==1) x q[2]; ran that one instruction when register c held the number 1."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess, program } from '../../lib/sims/openqasm.ts';
+
+<Depth level="kid">
+
+Music can be written on a sheet, so that another person can play it. OpenQASM writes a quantum circuit down in the same spirit: instructions in order, for a machine or another program to follow.
+
+The newer version, 3, can say more. "If you just read a 1, do this." "Wait this long." It can also carry notes on how one particular machine should make an instruction happen.
+
+Where the picture breaks: looking at a sheet of music changes nothing, but reading a qubit changes it.
+
+</Depth>
+
+<Depth level="student">
+
+The program in the lab below, line by line:
+
+1. `OPENQASM 3.1;` says which version this is.
+2. `include "stdgates.inc";` brings in named gates such as h, x and cx.
+3. `qubit[2] q;` and `bit[2] c;` make two qubits and two ordinary bits.
+4. `reset q;` puts both qubits in 0. Version 3 does not promise where they start.
+5. `h q[0];` and `cx q[0], q[1];` make a [Bell pair](/learn/bell-states/).
+6. `c[0] = measure q[0];` reads the first qubit into a bit.
+7. `if (c[0] == 1) x q[1];` flips the second qubit, only when that bit is 1.
+8. `c[1] = measure q[1];` reads the second qubit.
+
+Worked example. After step 5 the two qubits agree. So c[0] is 0 half the time and 1 half the time, and the second qubit matches it. When it is 1, the flip turns the second qubit back to 0. So c[1] reads 0 every time. [Teleportation](/learn/teleportation/) uses the same move: read, send the bit, then act on it.
+
+That is classical control, one of the things version 3 extends, with blocks and loops. It also adds instructions for timing, such as waiting a set time, and hooks for [pulses](/learn/qubit-control/). The [circuits as code](/learn/circuit-languages/) lesson writes gates like these in other languages.
+
+One limit: a program can be correct OpenQASM and still ask for something that a given tool or device does not support.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Version.** This page follows OpenQASM 3.1, [released on 15 May 2024](https://github.com/openqasm/openqasm/releases/tag/spec/v3.1.0) and read on 24 December 2026; the live specification, which carries no version number, is already ahead of it.
+
+In the language the version line may be left out ([3.1, Comments](https://openqasm.com/versions/3.1/language/comments.html)); our small reader asks for it.
+
+**Gates.** Only two are built in: the one-qubit `U(θ, ϕ, λ)` and the global phase `gphase(γ)`. The standard library file `stdgates.inc` defines others, h, x, z and cx among them, and you can define your own. A gate must be declared before use and cannot call itself ([3.1, Gates](https://openqasm.com/versions/3.1/language/gates.html)). The phase convention of `U` has changed between texts; see [one-qubit gates](/learn/single-qubit-unitary/).
+
+**Starting values.** Qubits start in an undefined state, and a classical value that is not set is undefined ([3.1, Types](https://openqasm.com/versions/3.1/language/types.html)). OpenQASM 2 started qubits in 0 and bits at 0 ([Cross and others 2017, Section 2](https://arxiv.org/pdf/1707.03429v2#page=4)).
+
+**Measure and act.** `measure` reads in the 0/1 basis, and the qubit can be used again ([3.1, built-in instructions](https://openqasm.com/versions/3.1/language/insts.html)). Version 3 has `if` and `else`, `for` and `while` loops and `switch` ([3.1, classical instructions](https://openqasm.com/versions/3.1/language/classical.html)). Version 2 had one form, `if(creg==int) qop;`: one quantum instruction, run when a whole register equals a number ([Cross and others 2017, language table](https://arxiv.org/pdf/1707.03429v2#page=9)).
+
+**Time and pulses.** `delay`, a `duration` type, `stretch` and `box` describe timing ([3.1, circuit timing](https://openqasm.com/versions/3.1/language/delays.html)). `defcal` ties a gate or a measurement to a pulse definition, for named hardware qubits or for any qubit, written in a chosen grammar such as OpenPulse ([3.1, pulse-level descriptions](https://openqasm.com/versions/3.1/language/pulses.html)). Compilers and devices need not support it ([Cross and others 2022, Section 5.2](https://arxiv.org/pdf/2104.14722v2#page=32)).
+
+**From 2 to 3.** Much version 2 code still means the same, `qreg` and `creg` included, but not all of it: for example, a name may now be a keyword ([Cross and others 2022, Section 3](https://arxiv.org/pdf/2104.14722v2#page=8)).
+
+</Depth>
+
+<Lab title="Change the program" intro="Lines 6 and 9 are yours to change. Our small reader knows h, x, z and cx, measuring into a bit, and one gate after if. A line it rejects may still be valid OpenQASM." model={["Exact simulation", "Classical demo"]} notShown="Not an OpenQASM parser or compiler, and no noise. It does not read two instructions on a line, gate definitions, modifiers, U, gphase or rotations, whole registers, qreg, creg or measure with an arrow, braces, else, loops, subroutines, other classical types, timing, pulses, physical qubits, pragmas or comments.">
+  <Guess {...guess} />
+
+<ol>{program().split('\n').map((line, i) => <li>{i + 1}. <code>{line}</code></li>)}</ol>
+
+  <CalcLab id="openqasm" lab={mathLab} />
+</Lab>

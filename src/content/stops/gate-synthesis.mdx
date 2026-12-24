@@ -1,0 +1,66 @@
+---
+description: "Search every one-qubit Clifford+T circuit up to a T budget, and see why a gate count depends on its rules."
+answer: "Gate synthesis turns a target operation into gates from a chosen set: exactly when the set can build it, otherwise approximately, within a chosen error. A gate count means something only with its gate set, its error measure and its rules on ancillas and measurement."
+myth:
+  claim: "A Toffoli gate always costs 7 T gates."
+  truth: "7 is the fewest with no ancillas and no measurement. With a stabilizer ancilla, a measurement and a Clifford correction, 4 are enough, and under those rules no circuit with only 3 T gates always works."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/gate-synthesis.ts';
+
+<Depth level="kid">
+
+Imagine paying a price with a few kinds of coin. Some prices you can pay exactly. Others you can only get close to, and using more coins can get you closer.
+
+A quantum computer has a few basic instructions, its coins. Gate synthesis means finding a list of them that does the job you want. Some jobs have an exact list. Others only have lists that come close. If you may change each piece alone in any way, then changing two pieces together never needs more than three uses of one linking instruction. And what you allow, such as a spare helper piece or a peek halfway, can change how many coins you need.
+
+Where the picture breaks: the order of coins does not matter, but the order of instructions does.
+
+</Depth>
+
+<Depth level="student">
+
+A [universal gate set](/learn/universal/) can build a target operation in two ways.
+
+**Exactly.** With one-qubit turns of any angle plus [CNOT](/learn/cnot/), every operation on qubits can be built exactly. Two qubits never need more than [three CNOTs](/learn/two-qubit-synthesis/).
+
+**Approximately.** Error-corrected computers often use a short list, [Clifford gates and T](/learn/clifford-t/). Then only some targets are exact. The rest are approximated, and [Solovay-Kitaev](/learn/solovay-kitaev/) says the list grows only as a power of the number of digits of precision.
+
+Worked example: one qubit, turns about the Z axis, no ancillas and no measurement. A 90 degree turn is the Clifford gate S, so it needs no T. A 45 degree turn is T itself. A 22.5 degree turn has no exact list of Clifford and T gates, however long. With no T the best you can do is nothing, with error 0.196. With up to 4 T gates the best error is 0.158, and with up to 7 it is 0.056. The error here is how far the output state can be from the wanted one, for the worst input, after choosing the best overall phase.
+
+One limit: the lab tries every circuit, which works only for one qubit and a few T gates. For turns about Z, the Ross-Selinger method uses number theory instead.
+
+</Depth>
+
+<Depth level="engineer">
+
+**What is exact.** Every Clifford+T matrix has entries in the ring $\mathbb{Z}[1/\sqrt2, i]$. For one qubit the converse holds too: a unitary with entries there has an exact circuit ([Kliuchnikov, Maslov and Mosca 2012, Theorem 1](https://arxiv.org/pdf/1206.5236v4#page=2)). For n qubits it holds with at most one extra ancilla, prepared in 0 and returned to 0 ([Giles and Selinger 2012, Theorem 1](https://arxiv.org/pdf/1212.0506v3#page=1)).
+
+**What is never exact without measurement.** Let a circuit, with any ancillas returned to 0 and no measurement, apply $\mathrm{diag}(1,e^{i\theta})$ up to a phase λ. Then λ and $\lambda e^{i\theta}$ are entries of its matrix, so both are in the ring. The ring is closed under complex conjugation and $|\lambda|=1$, so $e^{i\theta}=(\lambda e^{i\theta})\bar\lambda$ is in the ring, and therefore in $\mathbb{Q}(e^{i\pi/4})$. That fails for the lab's other four turns. $e^{i\pi/8}$ has degree 8 over the rationals, and this field has degree 4. $e^{i\pi/3}=(1+i\sqrt3)/2$ would put $\sqrt3$ in $\mathbb{Q}(\sqrt2)$. And $e^{0.1i}$ and $e^{i}$ are transcendental ([Lindemann's theorem](https://encyclopediaofmath.org/wiki/Lindemann_theorem)).
+
+**Measurement changes the rules.** Put two ancillas in $|+\rangle$. Apply a Toffoli from them onto the data, then S on the data, then the same Toffoli, then H on both ancillas, and read them. On 00 the data got $(3S+XSX)/4$: with chance 5/8, the turn $\mathrm{diag}(1,(3+4i)/5)$. On any other reading it got Z, up to a phase: undo it and try again. Toffoli is exact in Clifford+T, and $(3+4i)/5$ is not in the ring, so measuring and repeating does exactly what no Clifford+T circuit without measurement can.
+
+**The lab's search.** Every one-qubit Clifford+T operator can be written in just one way, up to phase, as a product of (T or nothing), any number of HT or SHT, and a Clifford gate, with the fewest T gates possible ([Matsumoto and Amano 2008, as proved by Giles and Selinger 2013](https://arxiv.org/pdf/1312.6584v2#page=1)). There are $24\,(3\cdot2^k-2)$ of them with at most k T gates, so trying all of them gives the best one.
+
+**Counts and their rules.**
+
+- Two qubits, exact up to a global phase: at most 3 CNOTs and 15 turns about y and z, no ancillas. A theorem ([Vatan and Williams 2004, Theorem 5](https://arxiv.org/pdf/quant-ph/0308006v3#page=4)).
+- Toffoli, Clifford+T, no ancillas, no measurement, exact: 7 T gates are needed and enough. Found by an exhaustive computer search ([Gosset and others 2013, Section 5.3](https://arxiv.org/pdf/1308.4134v1#page=10)).
+- Toffoli with a stabilizer ancilla, measurement and a Clifford correction, exact: 4 T gates are enough ([Jones 2012, Section II](https://arxiv.org/pdf/1212.5069v1#page=2)). And 3 are not enough for any circuit that uses Clifford gates, Pauli measurements and stabilizer ancillas, chooses later gates by the results, and always succeeds ([Howard and Campbell 2017](https://arxiv.org/pdf/1609.07488v2#page=3)). A catalyst, an extra non-stabilizer state that is borrowed and given back, is outside these rules.
+- Any finite gate set with inverses that is dense in SU(d), operator-norm error ε: $O(\log^{3.97}(1/\varepsilon))$ gates, no ancillas. A theorem ([Dawson and Nielsen 2005](https://arxiv.org/pdf/quant-ph/0505030v2#page=1)).
+- Same setting: $O(\log^{\alpha}(1/\varepsilon))$ for any α > 1.44042… A preprint ([Kuperberg 2023, revised 2025, Theorem 1.1](https://arxiv.org/pdf/2306.13158v2#page=2)).
+- A turn about Z, Clifford+T, no ancillas, operator norm: in the typical case about $3\log_2(1/\varepsilon)$ T gates, plus a slowly growing term. The method finds the fewest possible if it can factor integers, and is near the fewest without, assuming a number theory hypothesis ([Ross and Selinger 2014](https://arxiv.org/pdf/1403.2975v3#page=1)).
+- A turn about Z at a random angle, one ancilla and measurement: a fit to computed cases, for ε below $10^{-4}$, gives a mean expected T count of $1.03\log_2(1/\varepsilon)+5.75$, and $0.53\log_2(1/\varepsilon)+4.86$ if circuits are also picked at random. Without either it is $3.02\log_2(1/\varepsilon)+1.77$. Here ε is the diamond norm, the distance between channels, which is at most twice the operator-norm distance ([Kliuchnikov and others 2022, Table 1](https://arxiv.org/pdf/2203.10064v2#page=8)).
+- A turn about Z, one ancilla, measure and repeat: expected T count about $1.15\log_2(1/\varepsilon)$. Numerical evidence, not a theorem, with error $\sqrt{1-|\mathrm{tr}(U^\dagger V)|/2}$ ([Bocharov, Roetteler and Svore 2014](https://arxiv.org/pdf/1404.5320v2#page=2)).
+
+The lab's error is the operator norm after the best global phase, $\min_\varphi\lVert U-e^{i\varphi}V\rVert$.
+
+</Depth>
+
+<Lab title="Find the best circuit" intro="Pick a turn about the Z axis and the most T gates allowed. The lab tries every one-qubit Clifford+T operator within that budget and shows the closest." model="Math calculation" notShown="One qubit only, with no ancillas and no measurement. Not the Solovay-Kitaev or Ross-Selinger method: trying everything works only for small budgets.">
+  <Guess {...guess} />
+  <CalcLab id="gate-synthesis" lab={mathLab} />
+</Lab>

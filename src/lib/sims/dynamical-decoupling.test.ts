@@ -97,7 +97,8 @@ test('every setting gives numbers in range, and bad input is refused', () => {
         const p = Number(rows[5].value);
         assert.ok(p >= 0 && p <= 1);
       }
-  for (const bad of [{ cycles: '65' }, { cycles: '-1' }, { strength: 'x' }, { offset: '21' }, { pulses: '3' }, { start: '10' }])
+  const cases: Record<string, string>[] = [{ cycles: '65' }, { cycles: '-1' }, { strength: 'x' }, { offset: '21' }, { pulses: '3' }, { start: '10' }];
+  for (const bad of cases)
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), ...bad }), Error);
 });
 

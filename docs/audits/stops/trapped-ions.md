@@ -26,7 +26,7 @@
 | ion-14 | One-qubit error 1.5 × 10⁻⁷ per gate of the benchmark, one calcium ion, microwaves (55) | Experiment | SOURCE-VERIFIED | Smith et al. p. 1 | none |
 | ion-15 | Two-qubit error estimated 8.4 × 10⁻⁵, two ions, preparation and readout errors taken as negligible in the fit (56) | Preprint | SOURCE-VERIFIED (not peer checked) | Hughes et al. pp. 1 and 7 | "preprint", dated, "estimated" |
 | ion-16 | Helios: 98 qubits, 2.5 × 10⁻⁵ and 7.9 × 10⁻⁴ over operation zones; all-to-all by moving ions; two-qubit gates in 4 of 8 zones (50, 57) | Preprint | SOURCE-VERIFIED (not peer checked) | Ransford et al. pp. 1, 5 | Said of this one machine only |
-| ion-17 | Real traps have micromotion and electric noise that heats the motion (59) | Source statement | SOURCE-VERIFIED | Bruzewicz p. 7 and section on heating | none |
+| ion-17 | Real traps have micromotion and electric noise that heats the motion (59) | Source statement | SOURCE-VERIFIED | Bruzewicz p. 7 (micromotion) and p. 14 (heating by electric-field noise) | none |
 | ion-18 | Lab: 2 to 20 ions, ratio 1 to 50, one motion; "Math calculation" (63-65) | Model output | PROVEN | Tests; browser pass | none |
 
 ## Proofs
@@ -53,7 +53,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 
 | Key | URL | Version | HTTP, bytes | SHA-256 | Identity check | Read |
 |---|---|---|---|---|---|---|
-| bruzewicz-2019-ions | https://arxiv.org/pdf/1904.04178v1 | arXiv v1 | 200, 7884880 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` | Title and authors | PDF pp. 3, 7, 13, 26-27 |
+| bruzewicz-2019-ions | https://arxiv.org/pdf/1904.04178v1 | arXiv v1 | 200, 7884880 | `120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607` | Title and authors | PDF pp. 3, 7, 13-14, 26-27 |
 | james-1998-ions | https://arxiv.org/pdf/quant-ph/9702053v1 | arXiv v1 | 200, 208268 | `cd438d67e90aa6ef92b036e7c9342258fc700de1847b9c5d64076e4a3480a0df` | Title and author | PDF pp. 4, 22, 24-25 |
 | zhu-2006-transverse | https://arxiv.org/pdf/quant-ph/0601159v1 | arXiv v1 | 200, 199077 | `ea265f733656ae6218a00eb90eb3ac079d11bf21c4f4b868181bdb2095bc85b8` | Title and authors | PDF pp. 1-2 |
 | steane-1997-ion | https://arxiv.org/pdf/quant-ph/9608011v2 | arXiv v2 | 200, 417337 | `022c4b1ec849b728fb85a95306f9429df18fa9bf8b410e1f915a33828765fb56` | Title and author | PDF pp. 9-10 |

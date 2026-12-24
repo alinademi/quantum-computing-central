@@ -519,7 +519,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | broadbent-2009-blind | Broadbent, Fitzsimons and Kashefi | 2009 | Universal Blind Quantum Computation | 2009 50th Annual IEEE Symposium on Foundations of Computer Science | Paper | Research | 10.1109/FOCS.2009.36 | arXiv:0807.4154 | - | - |
 | broadbent-2015-beyond | Broadbent and Schaffner | 2015 | Quantum cryptography beyond quantum key distribution | Designs, Codes and Cryptography | Review | Graduate | 10.1007/s10623-015-0157-4 | arXiv:1510.06120 | - | - |
 | broadbent-2019-uncloneable | Broadbent and Lord | 2019 | Uncloneable Quantum Encryption via Oracles | arXiv | Paper | Research | - | arXiv:1903.00130 | - | - |
-| brown-2001-binomial | Brown, Cai and DasGupta | 2001 | Interval Estimation for a Binomial Proportion | Statistical Science | Paper | Graduate | 10.1214/ss/1009213286 | - | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf | - |
+| brown-2001-binomial | Brown, Cai and DasGupta | 2001 | Interval Estimation for a Binomial Proportion | Statistical Science | Paper | Graduate | 10.1214/ss/1009213286 | - | https://repository.upenn.edu/server/api/core/bitstreams/c3690c8b-efaf-485b-a984-39cfc22aae13/content | University of Pennsylvania repository copy |
 | brunner-2014-bell | Brunner et al. | 2014 | Bell nonlocality | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.86.419 | arXiv:1303.2849 | - | - |
 | bruss-1998-sixstate | Bruß | 1998 | Optimal Eavesdropping in Quantum Cryptography with Six States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.3018 | arXiv:quant-ph/9805019 | - | - |
 | gottesman-lo-2003-two-way | Gottesman and Lo | 2003 | Proof of security of quantum key distribution with two-way classical communications | arXiv | Preprint | Research | - | arXiv:quant-ph/0105121 | https://arxiv.org/abs/quant-ph/0105121v2 | Error rates for BB84 and six-state; why the resend spy rules out a key |
@@ -1037,7 +1037,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | seeley-2012-bk | Seeley, Richard and Love | 2012 | The Bravyi-Kitaev transformation for quantum computation of electronic structure | The Journal of Chemical Physics | Paper | Graduate | 10.1063/1.4768229 | arXiv:1208.5986 | https://arxiv.org/abs/1208.5986 | - |
 | sep-church-turing | Copeland | 2023 | The Church-Turing Thesis | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/church-turing/ | - |
 | sep-quantum-computing | Hagar and Cuffaro | 2024 | Quantum Computing | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qt-quantcomp/ | - |
-| shannon-1948-communication | Shannon | 1948 | A Mathematical Theory of Communication | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1948.tb01338.x | - | https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17 | - |
+| shannon-1948-communication | Shannon | 1948 | A Mathematical Theory of Communication | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1948.tb01338.x | - | https://archive.org/download/bstj27-3-379/bstj27-3-379_text.pdf#page=23 | Internet Archive `bstj-archives` collection, as hamming-1950-codes |
 | shapiro-2020-illumination | Shapiro | 2020 | The Quantum Illumination Story | IEEE Aerospace and Electronic Systems Magazine | Review | University | 10.1109/MAES.2019.2957870 | arXiv:1910.12277 | - | - |
 | shapiro-2009-coherent | Shapiro and Lloyd | 2009 | Quantum illumination versus coherent-state target detection | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/6/063045 | arXiv:0902.0986 | https://arxiv.org/abs/0902.0986v1 | - |
 | guha-2009-receivers | Guha and Erkmen | 2009 | Gaussian-state quantum-illumination receivers for target detection | Physical Review A | Paper | Research | 10.1103/PhysRevA.80.052310 | arXiv:0911.0950 | https://arxiv.org/abs/0911.0950v1 | - |
@@ -1337,7 +1337,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | nakanishi-2018-subspace | Nakanishi, Mitarai and Fujii | 2019 | Subspace-search variational quantum eigensolver for excited states | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.1.033062 | arXiv:1810.09434 | https://arxiv.org/abs/1810.09434 | First arXiv version 2018 |
 | leditzky-2017-low-noise | Leditzky, Leung and Smith | 2017 | Quantum and private capacities of low-noise channels | arXiv | Paper | Research | - | arXiv:1705.04335 | https://arxiv.org/abs/1705.04335 | First arXiv version 2017 |
 | tonomura-1989-single | Tonomura et al. | 1989 | Demonstration of single-electron buildup of an interference pattern | American Journal of Physics | Paper | Research | 10.1119/1.16104 | - | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=2 | Electron biprism; sections II–III, Fig. 5 |
-| bach-2013-double | Bach et al. | 2013 | Controlled double-slit electron diffraction | New Journal of Physics | Paper | Research | 10.1088/1367-2630/15/3/033018 | arXiv:1210.6243 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 | Published dimensions differ from preprint |
+| bach-2013-double | Bach et al. | 2013 | Controlled double-slit electron diffraction | New Journal of Physics | Paper | Research | 10.1088/1367-2630/15/3/033018 | arXiv:1210.6243 | https://iopscience.iop.org/1367-2630/15/3/033018/pdf/1367-2630_15_3_033018.pdf#page=3 | Publisher open access PDF. Published dimensions differ from preprint |
 | gerlach-1922-quantization | Gerlach and Stern | 1922 | Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld | Zeitschrift für Physik | Paper | Research | 10.1007/BF01326983 | - | https://arxiv.org/abs/2301.11343 | English translation by Bauer (2023); Results |
 | jennewein-2000-random | Jennewein et al. | 2000 | A fast and compact quantum random number generator | Review of Scientific Instruments | Paper | Research | 10.1063/1.1150518 | arXiv:quant-ph/9912118 | https://arxiv.org/abs/quant-ph/9912118 | Sections II–IV |
 | kavuri-2025-curby | Kavuri et al. | 2025 | Traceable random numbers from a non-local quantum advantage | Nature | Paper | Research | 10.1038/s41586-025-09054-3 | arXiv:2411.05247 | https://arxiv.org/abs/2411.05247v1 | arXiv v1 read, not the journal version |
@@ -1407,7 +1407,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | simon-1997-power | Simon | 1997 | On the Power of Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796298637 | - | https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6 | Theorem 3.2 and §3.2 |
 | shor-1997-algorithms | Shor | 1997 | Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293172 | arXiv:quant-ph/9508027 | https://arxiv.org/abs/quant-ph/9508027 | Sections 4–6; first arXiv version 1995 |
 | ettinger-1999-hsp | Ettinger, Høyer and Knill | 1999 | Hidden Subgroup States are Almost Orthogonal | arXiv | Preprint | Research | - | arXiv:quant-ph/9901034 | https://arxiv.org/abs/quant-ph/9901034 | Theorem 1, bounded-error query complexity |
-| hallgren-2007-pell | Hallgren | 2007 | Polynomial-Time Quantum Algorithms for Pell’s Equation and the Principal Ideal Problem | Journal of the ACM | Paper | Research | 10.1145/1206035.1206039 | - | https://public.csusm.edu/ssharif/crypto/Hallgren-Pell.pdf#page=12 | Theorems 1–3 and Corollary 5.1 |
+| hallgren-2007-pell | Hallgren | 2007 | Polynomial-Time Quantum Algorithms for Pell’s Equation and the Principal Ideal Problem | Journal of the ACM | Paper | Research | 10.1145/1206035.1206039 | - | https://www.cse.psu.edu/~sjh26/pell.pdf#page=12 | Theorems 1–3 and Corollary 5.1; author's copy |
 | eisentrager-2014-units | Eisenträger, Hallgren, Kitaev and Song | 2014 | A quantum algorithm for computing the unit group of an arbitrary degree number field | Proceedings of the forty-sixth annual ACM symposium on Theory of computing | Paper | Research | 10.1145/2591796.2591860 | - | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 | Theorems 1.2, 5.7, 6.1 |
 | grover-1996-search | Grover | 1996 | A fast quantum mechanical algorithm for database search | Proceedings of the twenty-eighth annual ACM symposium on Theory of computing | Paper | Research | 10.1145/237814.237866 | arXiv:quant-ph/9605043 | https://arxiv.org/abs/quant-ph/9605043 | Original search algorithm |
 
@@ -1738,12 +1738,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | numerical-optimization | dewolf-notes | Section 19.4.1, Variational quantum algorithms | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=181 |
 | statistics | illowsky-2023-stats | Section 7.1, The Central Limit Theorem for Sample Means | https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages |
 | statistics | illowsky-2023-stats | Section 8.3, A Population Proportion | https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion |
-| statistics | brown-2001-binomial | Section 4.2.1, The Clopper-Pearson interval | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf#page=13 |
+| statistics | brown-2001-binomial | Section 4.2.1, The Clopper-Pearson interval | https://repository.upenn.edu/server/api/core/bitstreams/c3690c8b-efaf-485b-a984-39cfc22aae13/content#page=13 |
 | probabilistic-bits | watrous-2025-understanding | Classical states and probability vectors | https://arxiv.org/pdf/2507.11536v1#page=10 |
 | probabilistic-bits | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
 | double-slit | ling-2016-up3 | Section 4.3, Double-Slit Diffraction, Example 4.4 | https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction |
 | double-slit | tonomura-1989-single | Figure 5, Buildup of the electron interference pattern | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=5 |
-| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=4 |
+| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://iopscience.iop.org/1367-2630/15/3/033018/pdf/1367-2630_15_3_033018.pdf#page=4 |
 | qubit | watrous-2025-understanding | Quantum state vectors | https://arxiv.org/pdf/2507.11536v1#page=18 |
 | qubit | dewolf-notes | Section 1.3, Qubits and quantum memory | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=19 |
 | qubit | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
@@ -2060,7 +2060,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | kuperberg | childs-notes | Chapter 13, Kuperberg's algorithm for the dihedral HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=63 |
 | kuperberg | childs-2010-algebraic | Section VII.F, The Kuperberg sieve | https://arxiv.org/abs/0812.0380 |
 | kuperberg | kuperberg-2005-dihedral | Full paper: dihedral hidden subgroup algorithm | https://arxiv.org/abs/quant-ph/0302112 |
-| pell-number-fields | hallgren-2007-pell | Theorem 2, regulator; Theorem 3 and Section 5, ideal and class group | https://public.csusm.edu/ssharif/crypto/Hallgren-Pell.pdf#page=12 |
+| pell-number-fields | hallgren-2007-pell | Theorem 2, regulator; Theorem 3 and Section 5, ideal and class group | https://www.cse.psu.edu/~sjh26/pell.pdf#page=12 |
 | pell-number-fields | biasse-2016-classgroups | Theorems 1.1–1.3 and Sections 4–5 | https://fangsong.info/files/pubs/BS_SODA16.pdf#page=2 |
 | pell-number-fields | eisentrager-2014-units | Theorems 5.7–6.1, continuous hidden subgroup | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 |
 | regev-factoring | regev-2025-factoring | Full paper: Regev's algorithm | https://arxiv.org/abs/2308.06572 |
@@ -2342,7 +2342,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hypothesis-testing | audenaert-2007-chernoff | Full paper: quantum Chernoff bound | https://arxiv.org/abs/quant-ph/0610027v1 |
 | shannon-entropy | ocw-2008-entropy | Chapter 5, Section 5.6, Information | https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/9921b96adbff86032bdf478cabe5d187_MIT6_050JS08_chapter5.pdf#page=7 |
 | shannon-entropy | duchi-2023-information | Section 2.4.2, Theorems 2.4.2 and 2.4.3 (Kraft-McMillan and entropy bound) | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 |
-| shannon-entropy | shannon-1948-communication | Sections 9–10, the binary code from cumulative probabilities and the discussion of examples | https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17 |
+| shannon-entropy | shannon-1948-communication | Sections 9–10, the binary code from cumulative probabilities and the discussion of examples | https://archive.org/download/bstj27-3-379/bstj27-3-379_text.pdf#page=23 |
 | von-neumann-entropy | aaronson-2018-qclec | Section 11.2, Von Neumann Entropy | https://www.scottaaronson.com/qclec.pdf#page=77 |
 | von-neumann-entropy | preskill-2016-shannon | Section 10.2, Von Neumann Entropy | https://arxiv.org/abs/1604.07450v5 |
 | von-neumann-entropy | wilde-qit | Section 11.1, Quantum Entropy | https://arxiv.org/abs/1106.1445v8 |

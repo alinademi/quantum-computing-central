@@ -1,0 +1,58 @@
+---
+description: "How quantum sensors hunt for dark matter and other new physics, and how to read a search that sees nothing."
+answer: "Very precise sensors look for tiny effects that new physics would cause. The searches on this page have seen none so far. Each one then says how big the effect could be at most, under stated assumptions."
+myth:
+  claim: "A search that sees nothing shows the particle does not exist."
+  truth: "It rules out only the masses and strengths it was able to see, under its assumptions, at a stated confidence. The rest stays open."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/new-physics-sensing.ts';
+
+<Depth level="kid">
+
+You lose your keys and look under the lamp. They are not there. What did you learn? Only that they are not in the lit spot.
+
+Scientists hunt for particles and forces that no one has seen. Their lamp is a very sharp instrument. When it sees nothing, they write down how big the lit spot was.
+
+Where the picture breaks: even inside the lit spot the answer is a matter of odds, not a sure "not here".
+
+</Depth>
+
+<Depth level="student">
+
+**Why look.** Our best theory of particles [does not explain](https://arxiv.org/pdf/1710.01833v3#page=3) dark matter, or why there is more matter than antimatter. New particles might leave tiny traces that a good enough sensor could notice.
+
+**Four searches.** These are results we found by 2026-12-24, each with its date. None of the four saw an effect.
+
+- **Axions**, a proposed dark matter particle. A very cold metal box in a magnet waits for a faint microwave hum. Squeezed microwaves speed up the search. [No signal](https://arxiv.org/pdf/2409.08998v4#page=1) (2025).
+- **Changing constants.** Two clock transitions in one ytterbium ion were compared for years. The strength of electricity and magnetism [showed no drift](https://arxiv.org/pdf/2301.03433v1#page=5) (January 2023).
+- **Falling atoms.** Two kinds of rubidium atom [fell alike](https://arxiv.org/pdf/2005.11624v2#page=1) to within a few parts in a trillion (June 2020). A satellite test without quantum sensors [is about a thousand times finer](https://arxiv.org/pdf/2209.15487v1#page=1) (September 2022).
+- **The electron's shape.** Molecules were used to look for charge sitting off-center along the electron's spin. [None was seen](https://arxiv.org/pdf/2212.11841v3#page=1) (December 2022).
+
+**Worked example.** A 2025 search says: from 17.28 to 17.89 µeV, axions coupled [2.75 times KSVZ or more](https://arxiv.org/pdf/2409.08998v4#page=5) are excluded at 90%. KSVZ is one standard model of how strongly an axion turns into light. A µeV is a tiny unit of energy used here for mass. So an axion of 17.5 µeV with coupling 3 is excluded. One with coupling 1 is not. One of 17.13 µeV was not tested in these runs.
+
+How [squeezing](/learn/squeezing/), [atomic clocks](/learn/atomic-clocks/) and [atom gravity sensors](/learn/gravimeters/) work has lessons of its own.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The axion box.** In a magnetic field an axion could turn into a microwave photon of frequency $f = mc^2/h$. So 4.1 GHz tests a mass near 17 µeV. The box is tuned step by step. With squeezing, one run [searched about 1.7 times faster](https://arxiv.org/pdf/2409.08998v4#page=4) on average than without it.
+
+**What the limit assumes.** That axions make up the dark matter around us, [at 0.45 GeV per cm³](https://arxiv.org/pdf/2409.08998v4#page=1). The signal power [grows as $g^2\rho$](https://arxiv.org/pdf/2301.09721v2#page=3), with $g$ the coupling and $\rho$ the axion density. So the smallest $g$ you can rule out goes as $1/\sqrt{\rho}$: at a quarter of that density, the excluded couplings would start twice as high.
+
+**What 90% means here.** After the measurement, the odds of an axion with that coupling or more [somewhere in the window fell by at least 90%](https://arxiv.org/pdf/2008.01853v1#page=7). It is an average over the window, not a promise for each frequency.
+
+**A limit can be corrected.** In August 2020 the team reported [1.38 times KSVZ](https://arxiv.org/pdf/2008.01853v1#page=1) for 16.96 to 17.28 µeV. In January 2023 it reported that noise had been underestimated by a factor of 2, and that the limit [is 1.95](https://arxiv.org/pdf/2301.09721v2#page=12).
+
+**The other numbers.** The drift of the fine-structure constant $\alpha$, which sets that strength, is $1.8 \pm 2.5$ parts in $10^{19}$ per year, [consistent with zero](https://arxiv.org/pdf/2301.03433v1#page=5). The same data [limit very light dark matter](https://arxiv.org/pdf/2301.03433v1#page=1), of mass $10^{-24}$ to $10^{-17}$ eV, that would make $\alpha$ wobble. The falling-atom result is $\eta = [1.6 \pm 1.8 \pm 3.4] \times 10^{-12}$, the relative difference in fall. The electron's electric dipole moment is [below $4.1 \times 10^{-30}$ e cm](https://arxiv.org/pdf/2212.11841v3#page=5) at 90%.
+
+</Depth>
+
+<Lab title="What did the search rule out?" intro="Pick an axion mass and coupling. See whether these HAYSTAC runs ruled it out, left it open, or never looked." model="Real data" notShown="Other experiments, narrow frequency slices removed for radio noise, the raw data and the statistics behind each limit. No search on this page has seen an axion.">
+<Guess {...guess} />
+<CalcLab id="new-physics-sensing" lab={mathLab} />
+</Lab>

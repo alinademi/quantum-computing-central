@@ -1,0 +1,87 @@
+---
+description: "What entangled probes add to the precision of a measurement, and what noise takes away."
+answer: "With no noise and a fixed number N of probes that do not interact, the smallest possible error of a phase falls as 1 over N, instead of 1 over the square root of N for separate probes. Entangled GHZ or NOON states reach it. With independent phase noise or photon loss on each probe, no state brings the error below a fixed multiple of 1 over the square root of N."
+myth:
+  claim: "Fringes that swing N times faster prove N times better precision."
+  truth: "Precision also depends on how deep the fringes are and on what is lost, and faster fringes can appear without entangled states. When each photon arrives 70% of the time, 10 photons in a NOON state give an error of 0.595 rad in one run, worse than the 0.378 rad of 10 separate photons."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/heisenberg-limit.ts';
+
+<Depth level="kid">
+
+Ten equally good friends each guess the length of a table, and their mistakes have nothing to do with each other. Take the average of the ten guesses. The typical error gets smaller, but not ten times smaller. It gets about three times smaller, the square root of ten.
+
+Quantum things can be linked so tightly that ten of them answer like one very sensitive thing. With no noise at all, the error can then get ten times smaller than with one. This link is called **entanglement**.
+
+The picture breaks here. Friends cannot be linked like this. And the link is fragile: when noise can reach each of the ten, one disturbed member can spoil the answer for all, and ten separate ones can then do better.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** A **probe** is a thing that picks up what you measure, here a phase φ: an atom, a qubit or a photon. N separate probes give an error of about 1/√N, the [standard quantum limit](/learn/shot-noise-limit/).
+
+**Entangled probes.** A [GHZ state](/learn/ghz-paradox/) is "all 0" plus "all 1". Each qubit adds the same phase, so the "all 1" part picks up Nφ, and the reading swings like cos(Nφ): N times faster. A **NOON state** does this with light: all N photons take one path, plus all N take the other. With no noise the error can reach 1/N, the best scaling for probes that do not interact. This is called the **Heisenberg limit**.
+
+**Worked example.** N = 100, one run: separate probes give an error of 0.1 rad, a GHZ state 0.01 rad.
+
+**Catch.** cos(Nφ) repeats. To read φ from it, you must already know φ to within a window π/N wide, about 0.031 rad here.
+
+**With noise.** Say each of 10 qubits keeps 85% of its phase contrast. The GHZ state needs all ten: 0.85 to the power 10 is about 0.20. Its error is 0.508 rad, while 10 separate qubits give 0.372 rad. Photon loss hurts NOON states the same way: lose one photon of the ten and that run tells nothing.
+
+**Limit.** These errors are at the best point of a fringe, with perfect preparation and readout.
+
+</Depth>
+
+<Depth level="engineer">
+
+### Fixed number of probes, no noise
+
+**Model.** A phase $\varphi$ is written by $H=\sum_{j=1}^N h_j$: one term per probe, each with largest minus smallest eigenvalue $\Delta\lambda$. No term couples two probes, $N$ is fixed, there is no noise, and the experiment is repeated $\nu$ times.
+
+**Bound for one observable.** Read any observable $M$ and estimate $\varphi$ from its mean. Error propagation gives $\delta\varphi=\Delta M/(\sqrt\nu\,|\partial\langle M\rangle/\partial\varphi|)$. The state is $e^{-iH\varphi}\rho\,e^{iH\varphi}$, so $\partial\langle M\rangle/\partial\varphi=i\langle[H,M]\rangle$. The Robertson inequality gives $|\langle[H,M]\rangle|\le 2\,\Delta H\,\Delta M$, and a standard deviation is at most half the spread of the eigenvalues, so $\Delta H\le N\Delta\lambda/2$. Therefore
+
+$$
+\delta\varphi\ge\frac{1}{\sqrt\nu\,N\,\Delta\lambda}.
+$$
+
+For qubits with $H=\sum Z_j/2$, $\Delta\lambda=1$.
+
+**Other estimators.** The same number bounds every unbiased estimator from any measurement, joint measurements and helper qubits included, by the quantum Cramér-Rao bound ([Giovannetti, Lloyd and Maccone, Eqs. 2 and 4, pp. 2-3](https://arxiv.org/pdf/quant-ph/0509179v1#page=2)). One probe sent through the phase $N$ times in a row reaches it too ([Eq. 7, p. 3](https://arxiv.org/pdf/quant-ph/0509179v1#page=3)). So entanglement is one route to $1/N$, not the only one.
+
+**Reaching it.** Prepare a GHZ state, measure $X$ on every qubit and multiply the results. The mean is $\cos N\varphi$ and the error is $1/(\sqrt\nu N)$, if $\varphi$ is already known within a window $\pi/N$ wide. [Bollinger and others (1996)](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104859#page=1) showed how a parity reading of this kind reaches $1/N$. Fast fringes alone prove nothing: they have been made with no entangled state at all ([Resch and others, p. 1](https://arxiv.org/pdf/quant-ph/0511214v1#page=1)).
+
+**Outside this model.** If $H$ couples $k$ probes at a time, the limit scales as $1/N^k$ ([Boixo and others, p. 1](https://arxiv.org/pdf/quant-ph/0609179v2#page=1)). States without a fixed number of photons are not covered.
+
+### Fixed number of probes, with noise
+
+The noise here acts on each probe on its own, equally on all. Errors are for one run at the best phase.
+
+**Phase noise** (each probe's off-diagonal element is multiplied by $\eta$). A GHZ state keeps $\eta^N$, so $\delta\varphi=1/(N\eta^N)$. Separate probes give $1/(\sqrt N\,\eta)$. The GHZ state is better only if $\eta>N^{-1/(2(N-1))}$: above 0.707, 0.880 and 0.977 for $N=2$, 10 and 100.
+
+**Photon loss** (two paths, and in both each photon arrives with chance $\eta$). A NOON run carries the phase only if no photon is lost, so $\delta\varphi=1/(N\eta^{N/2})$. Separate photons give $1/\sqrt{N\eta}$. The NOON state is better only if $\eta>N^{-1/(N-1)}$: above 0.500, 0.774 and 0.955 for $N=2$, 10 and 100.
+
+**Floors, reported.** For any state of $N$ probes and any measurement, [Demkowicz-Dobrzański, Kołodyński and Guţă (Table I, p. 5)](https://arxiv.org/pdf/1201.3940v2#page=5) give $\delta\varphi\ge\sqrt{1-\eta^2}/(\eta\sqrt N)$ for this phase noise and $\sqrt{(1-\eta)/(\eta N)}$ for this photon loss. For $\eta<1$ both fall only as $1/\sqrt N$. So the gain over separate probes is at most a fixed factor, $1/\sqrt{1-\eta^2}$ or $1/\sqrt{1-\eta}$.
+
+**Wait time.** Now let the phase noise grow with time: a probe keeps $\eta=e^{-\gamma t}$, where $\gamma$ is the decay rate of its off-diagonal element. Measure a frequency $\omega$, with $\varphi=\omega t$, for a total time $T$ in $T/t$ rounds, with no time spent to prepare or read and $T$ much longer than $t$. With the best $t$, separate probes ($t=1/(2\gamma)$) and GHZ states ($t=1/(2N\gamma)$) both give $\delta\omega=\sqrt{2\gamma e/(NT)}$ ([Huelga and others, Eq. 14, p. 2](https://arxiv.org/pdf/quant-ph/9707014v1#page=2)).
+
+**Derived limit.** From the reported phase floor, for rounds that are not entangled with each other,
+
+$$
+\delta\omega\ge\sqrt{\frac{e^{2\gamma t}-1}{NTt}}\ge\sqrt{\frac{2\gamma}{NT}}.
+$$
+
+So with this noise, entangling the probes of a round gains at most a factor $\sqrt e$, about 1.65, over separate probes.
+
+**Shared noise** behaves differently. In a 2011 experiment with noise that the probes shared, the decay of a GHZ state's phase grew as $N^2$, measured up to 8 ions ([Monz and others, p. 1](https://arxiv.org/pdf/1009.6126v2#page=1)).
+
+</Depth>
+
+<Lab title="Entangled or separate?" intro="Choose the number of probes and the noise. See the error with separate probes, with one entangled state of all of them, and the limit." model="Math calculation" notShown="Noise in preparing or reading, noise shared between probes, the waiting time, how many runs are needed, and states other than GHZ and NOON. The limit rows are formulas, proved or reported as the lesson says, not a search over states.">
+  <Guess {...guess} />
+  <CalcLab id="heisenberg-limit" lab={mathLab} />
+</Lab>

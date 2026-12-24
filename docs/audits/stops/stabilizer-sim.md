@@ -2,7 +2,7 @@
 
 [Issue #230](https://github.com/alinademi/quantum-computing-central/issues/230). Writer evidence for a new lesson. Audited 2026-12-24 at commit f2e33e59e72757c4bcf3ec6e4c8b51abc1e787f4. Line numbers refer to `src/content/stops/stabilizer-sim.mdx` at that commit.
 
-**Scope:** simulate Clifford circuits on thousands of qubits; Stim was built for error-correction circuits. The curriculum row was changed to these words: the old line called Stim the engine of most error-correction studies, and no source for "most" was found. This lesson covers the tableau simulator's cost, Stim's three changes and Pauli frames. The theorem is in [gottesman-knill](gottesman-knill.md) and the rule updates in [stabilizer-states](stabilizer-states.md).
+**Scope:** simulate Clifford circuits on thousands of qubits; Stim was built for error-correction circuits. The curriculum row was changed to these words: the old line called Stim the engine of most error-correction studies, and no source for "most" was found. This lesson covers the tableau simulator's cost, Stim's three changes and Pauli frames. The theorem is in [gottesman-knill](gottesman-knill.md) and the rule updates in the stabilizer-states lesson (batch record [batch-05](../batch-05.md)).
 
 **Model:** one Pauli error in the 3-qubit circuit H(0), CNOT(0,1), CNOT(1,2), followed as a Pauli frame to the end, all qubits then measured. No measurement in the middle, reset, random noise, tableau or timing.
 

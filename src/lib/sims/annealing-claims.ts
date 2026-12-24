@@ -7,8 +7,8 @@ import { type MathLab } from './math-lab.ts';
 export const lattices = [
   ['square', 'Square grid (2D)'],
   ['diamond', 'Diamond (3D)'],
-  ['cubic', 'Cubic with paired spins (3D)'],
-  ['biclique', 'Biclique (two linked groups)'],
+  ['cubic', 'Cubic, paired spins (3D)'],
+  ['biclique', 'Biclique (two groups)'],
 ] as const;
 export type Lattice = (typeof lattices)[number][0];
 

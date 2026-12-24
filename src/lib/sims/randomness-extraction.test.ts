@@ -97,3 +97,25 @@ test('Guess: after von Neumann a 90% memory source is still guessable 64% of the
   assert.equal(guess.choices[guess.answer], '64%');
   assert.equal(guess.choices.length, 3);
 });
+
+test('Given a two-universal hash with a uniform seed, then the output is within the leftover hash bound', () => {
+  // All m-by-n binary matrices, on every uniform source of 2^k strings out of 2^3: the average distance from uniform.
+  const n = 3;
+  for (const m of [1, 2]) for (const k of [1, 2, 3]) {
+    const seeds = 2 ** (n * m), hash = (h: number, x: number) => Array.from({ length: m }, (_, r) => {
+      let v = (h >> (n * r)) & x, parity = 0; while (v) { parity ^= v & 1; v >>= 1; } return parity << r; }).reduce((a, b) => a | b, 0);
+    let worst = 0;
+    for (let set = 0; set < 2 ** 8; set++) {
+      const xs = Array.from({ length: 8 }, (_, x) => x).filter((x) => (set >> x) & 1);
+      if (xs.length !== 2 ** k) continue;
+      let distance = 0;
+      for (let h = 0; h < seeds; h++) {
+        const count = new Array(2 ** m).fill(0);
+        for (const x of xs) count[hash(h, x)]++;
+        distance += count.reduce((s, c) => s + Math.abs(c / xs.length - 2 ** -m), 0) / 2;
+      }
+      worst = Math.max(worst, distance / seeds);
+    }
+    assert.ok(worst <= 0.5 * 2 ** (-(k - m) / 2) + 1e-12, `${m} ${k} ${worst}`);
+  }
+});

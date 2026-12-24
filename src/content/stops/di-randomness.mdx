@@ -1,0 +1,86 @@
+---
+description: "How a Bell violation certifies new random bits from boxes you do not trust, what must be assumed, and where it has been done in public."
+answer: "If two separated boxes violate a Bell inequality, their outputs cannot all have been fixed or guessable in advance, so they hold new randomness even when nobody trusts how the boxes were built. The claim needs stated assumptions and some random input bits to start with."
+myth:
+  claim: "A Bell violation means you need to trust nothing."
+  truth: "You need not trust how the boxes are built. You still need them not to signal, inputs chosen independently of them, no leak of the outputs, and honest recording and computing."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/di-randomness.ts';
+
+<Depth level="kid">
+
+Someone gives you two sealed boxes and says they make random numbers. How could you know? A box might just play back a list made last week.
+
+Here is a test. Put the boxes far apart, so they cannot talk. In each round, pick one of two buttons on each box by chance. Each box shows a light. A scoring rule says which pairs of lights win.
+
+Boxes that only follow plans made in advance can win at most so often. Special linked boxes, using quantum physics, can win more often. If yours do, their lights were not all planned in advance. Some of that is fresh chance.
+
+You still have to make sure of some things. The boxes must not talk. They must not know which buttons you will pick. Nobody may peek at the lights. And you need a little chance of your own to pick the buttons.
+
+A service run in Colorado has done this and published the numbers for anyone to check.
+
+Where the picture breaks: a real test needs a very large number of rounds, and careful counting, before anyone can promise anything.
+
+</Depth>
+
+<Depth level="student">
+
+**The score.** The [Bell test](/learn/bell-test/) gives a number S. Boxes with answers fixed in advance reach at most 2. Quantum theory allows up to about 2.828.
+
+**Why a violation means new bits.** If an adversary could know every output beforehand, the boxes would in effect be following a fixed list, and S could not exceed 2. So S above 2 puts a limit on how well anyone can guess.
+
+**Worked example.** Take one round with S = 2.5 known exactly. Under quantum theory, the best guess of one output is right at most about 83% of the time. That certifies about 0.27 bits, where one fair coin flip is 1 bit, even if the adversary holds quantum information about the boxes.
+
+**What you must assume.**
+
+- The two boxes cannot signal to each other during a round.
+- The button choices are random and independent of the boxes and the adversary.
+- The boxes and lab do not leak the outputs.
+- The recording, the timing, the computer and the [extractor](/learn/randomness-extraction/) are honest and correct.
+- Nature obeys quantum theory, or at least forbids signalling.
+
+**Not from nothing.** The button choices need random bits. The method [grows randomness from a seed](https://arxiv.org/pdf/0911.3427v3#page=3).
+
+**Done in public.** The CURBy beacon of CU Boulder and NIST has published pulses of 512 bits. Its team [reported](https://arxiv.org/pdf/2411.05247v1#page=2) (preprint 2024, published in Nature 2025) that 7434 of 7454 attempts succeeded in the first 40 days. Its guarantee is against an adversary with classical side information, meaning ordinary records and not stored quantum states.
+
+**Limit.** A real run does not know S exactly. It estimates S from many rounds and pays for the uncertainty. Testing a [self-testing](/learn/self-testing/) device or making a [key](/learn/e91/) are related but different tasks.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Quantity.** Take one round, first input fixed, output a. An adversary holds side information E. $P_\text{guess}$ is her best chance of naming a, and the certified min-entropy is $H = -\log_2 P_\text{guess}$. The score is $S = E_{00} + E_{01} + E_{10} - E_{11}$ with outputs ±1, between boxes that cannot signal.
+
+**Bounds, for S between 2 and the largest value the theory allows, known exactly.**
+
+$$
+P_\text{guess} \le \tfrac12 + \tfrac12\sqrt{2 - S^2/4} \quad\text{(quantum theory, quantum side information)}
+$$
+
+$$
+P_\text{guess} \le \tfrac32 - \tfrac S4 \quad\text{(no signalling only, adversary also unable to signal)}
+$$
+
+Both can be reached. At the quantum maximum, $S = 2\sqrt2 \approx 2.828$, the first gives a full bit and the second only 0.33 bit. Side information does not help the adversary: it splits the rounds into cases, and since each curve bends down or is straight, the average guess obeys the same bound.
+
+**The short proof of the second.** Let $m_x$ and $n_y$ be the mean outputs, which no signalling makes independent of the other box's input. For outputs ±1, $E_{xy} \le 1 - |m_x - n_y|$ and $-E_{xy} \le 1 - |m_x + n_y|$. Adding the four terms of S and using the triangle inequality gives $S \le 4 - 2|m_0|$. So the guess is right with probability $(1 + |m_0|)/2 \le \tfrac32 - S/4$.
+
+**From one round to a run.** The devices may remember earlier rounds, so rounds cannot be assumed independent. Each published result states its own assumptions and side information:
+
+- Two trapped atoms: [42 bits with 99% confidence](https://arxiv.org/pdf/0911.3427v3#page=1) (Pironio and others, 2010). Its formal bound was [later found wrongly stated and was restated](https://arxiv.org/pdf/1111.6056v5#page=1) for classical side information (Pironio and Massar, 2013; [Fehr, Gelles and Schaffner](https://arxiv.org/pdf/1111.6052v3#page=1) found the same).
+- Photons: [1024 bits uniform to within 10⁻¹²](https://arxiv.org/pdf/1803.06219v1#page=1), against any theory without faster-than-light signals (Bierhorst and others, 2018), with side information [taken as effectively classical](https://arxiv.org/pdf/1803.06219v1#page=3).
+- Photons: [a net gain of 2.57 × 10⁸ bits](https://arxiv.org/pdf/1912.11159v2#page=1) in 19.2 hours, soundness error 3.09 × 10⁻¹², against quantum side information (Liu and others, 2021).
+- CURBy: 512 bits per pulse with [error 2⁻⁶⁴](https://arxiv.org/pdf/2411.05247v1#page=2) (the error times the chance of success), under [no faster-than-light signals, independent settings, accurate timing and distance, and faithful, secure recording](https://arxiv.org/pdf/2411.05247v1#page=4), against classical side information (Kavuri and others, 2025).
+
+A trusted-device [quantum random number generator](/learn/quantum-random/) is simpler, but you must believe its model.
+
+</Depth>
+
+<Lab title="How much is one round worth?" intro="Set the Bell score two boxes reach and what you assume. See how well an adversary can guess, and how many bits are certified." model="Math calculation" notShown="Estimating S from many rounds, finite statistics, the extractor and any real experiment.">
+  <Guess {...guess} />
+  <CalcLab id="di-randomness" lab={mathLab} />
+</Lab>

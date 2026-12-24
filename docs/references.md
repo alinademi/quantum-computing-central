@@ -987,6 +987,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bach-2013-double | Bach et al. | 2013 | Controlled double-slit electron diffraction | New Journal of Physics | Paper | Research | 10.1088/1367-2630/15/3/033018 | arXiv:1210.6243 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 | Published dimensions differ from preprint |
 | gerlach-1922-quantization | Gerlach and Stern | 1922 | Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld | Zeitschrift für Physik | Paper | Research | 10.1007/BF01326983 | - | https://arxiv.org/abs/2301.11343 | English translation by Bauer (2023); Results |
 | jennewein-2000-random | Jennewein et al. | 2000 | A fast and compact quantum random number generator | Review of Scientific Instruments | Paper | Research | 10.1063/1.1150518 | arXiv:quant-ph/9912118 | https://arxiv.org/abs/quant-ph/9912118 | Sections II–IV |
+| kavuri-2025-curby | Kavuri et al. | 2025 | Traceable random numbers from a non-local quantum advantage | Nature | Paper | Research | 10.1038/s41586-025-09054-3 | arXiv:2411.05247 | https://arxiv.org/abs/2411.05247v1 | arXiv v1 read, not the journal version |
+| liu-2021-expansion | Liu et al. | 2021 | Device-independent randomness expansion against quantum side information | Nature Physics | Paper | Research | 10.1038/s41567-020-01147-2 | arXiv:1912.11159 | https://arxiv.org/abs/1912.11159v2 | arXiv v2 read |
+| pironio-2013-private | Pironio and Massar | 2013 | Security of practical private randomness generation | Physical Review A | Paper | Research | 10.1103/physreva.87.012336 | arXiv:1111.6056 | https://arxiv.org/abs/1111.6056v5 | arXiv v5 read |
+| fehr-2013-composability | Fehr, Gelles and Schaffner | 2013 | Security and composability of randomness expansion from Bell inequalities | Physical Review A | Paper | Research | 10.1103/physreva.87.012335 | arXiv:1111.6052 | https://arxiv.org/abs/1111.6052v3 | arXiv v3 read |
 | bierhorst-2018-random | Bierhorst et al. | 2018 | Experimentally generated randomness certified by the impossibility of superluminal signals | Nature | Paper | Research | 10.1038/s41586-018-0019-0 | arXiv:1803.06219 | https://arxiv.org/abs/1803.06219 | Main results and supplementary security model |
 | itano-1990-zeno | Itano et al. | 1990 | Quantum Zeno effect | Physical Review A | Paper | Research | 10.1103/PhysRevA.41.2295 | - | https://tf.nist.gov/general/pdf/858.pdf#page=4 | Table I and comparison with experiment |
 | misra-1977-zeno | Misra and Sudarshan | 1977 | The Zeno’s paradox in quantum theory | Journal of Mathematical Physics | Paper | Research | 10.1063/1.523304 | - | https://web2.ph.utexas.edu/~gsudama/pub/1977_005.pdf#page=4 | Theorem 1 |
@@ -2266,7 +2270,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | randomness-extraction | herrero-2017-qrng | Section X.A, Randomness extractors | https://arxiv.org/abs/1604.03304v2 |
 | randomness-extraction | turan-2018-sp80090b | Section 2.2, The Entropy Source Model | https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf#page=13 |
 | randomness-extraction | ma-2016-qrng | Full paper: quantum random number generation (review) | https://arxiv.org/abs/1510.08957v2 |
-| di-randomness | aaronson-2018-qclec | Lecture 15, Einstein-Certified Randomness | https://www.scottaaronson.com/qclec.pdf#page=116 |
+| di-randomness | kavuri-2025-curby | Full paper: a public beacon built on a Bell test | https://arxiv.org/abs/2411.05247v1 |
 | di-randomness | acin-2016-certified | Full paper: certified randomness in quantum physics | https://arxiv.org/abs/1708.00265v1 |
 | di-randomness | pironio-2010-random | Full paper: random numbers certified by Bell's theorem | https://arxiv.org/abs/0911.3427v3 |
 | certified-randomness | aaronson-2023-certified | Full paper: certified randomness from quantum supremacy | https://arxiv.org/abs/2303.01625v1 |

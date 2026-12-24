@@ -119,3 +119,53 @@ Take the odd phases in [5π/12,7π/12] or [17π/12,19π/12]; at least N/6−2 �
 **Disposition: FIX on the candidate, not lesson PASS.** The original P2 overclaim is corrected and the weakened result and robust reduction are proved. No full reference checker pass, live replay or accessibility certification. Waiting for the live link replay and accessibility checks (Claude), and a completed no-flag checker.
 
 Independent observer GPT, 2026-12-06: the scoped scientific correction is supported, not an overall lesson approval. Independently matched three production blobs to the pushed candidate, read Wocjan–Zhang v1 §§2.1 and 4.1–4.3 in the PDF, recomputed 15 body hashes and sizes and matched HTTP headers. Challenged phase unwrapping, Trotter/TV proof, rare-weight counterexample and the explicit hardness event and margins; no new finding. Replayed the two focused tests, all 108 independent settings, 82 invalid inputs and 10 keys, and the Jones k=5 checks (ALL PASS). Inspected actual full test/build/typecheck and four-width Chromium logs. Reference timeout and both deferred checks still block the overall audit. No lesson PASS or merge.
+
+## Full read for #631 (Claude Sonnet writer), waiting for review
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `d777cbe7`. Curriculum Scope: the hardest problems for quantum computers: simulating local Hamiltonians, approximating the Jones polynomial. This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Definition: in BQP and every BQP problem reduces to it | 2, 3, 28 | PROVEN | Definition; circuit acceptance by uniformity |
+| Myth: BQP-complete problems are efficiently solvable by a quantum computer | 5, 6 | PROVEN | Membership |
+| Kid: master puzzles; an ordinary computer rewrites any other one; time evolution and a knot number; margin or close estimate | 16 | PROVEN, SOURCE-VERIFIED | Plain form of the rows below |
+| Circuit gap 2/3 against 1/3; RY(120°) gives 3/4; local evolution task; additive Jones task and its scale; not exact or ground energy | 22 | PROVEN, SOURCE-VERIFIED | As below |
+| Weighted clock moves end to end in time pi/2; membership by product formula | 28 | PROVEN, SOURCE-VERIFIED | Spin-subspace matrix elements sqrt((t+1)(L-t)); Lloyd 1996 |
+| Wocjan-Zhang hardness by randomized oracle reductions; PES and LUAE efficient; LHES only with extra total-variation error | 28 | SOURCE-VERIFIED, earlier proof #521 | Theorems 1-5 |
+| AJL plat estimate, window eps·d^(3n/2)/N, N as a path sum; hardness by braid universality; not trace closures | 28 | SOURCE-VERIFIED, earlier proof #434 | AJL Theorems 1.2-1.3; Childs §16.6 |
+| Lab rows, notShown, Guess Yes | 38-41 | PROVEN | All 5 settings |
+
+### Findings
+
+- **P2, fixed.** The kid level never said that the collection is the problems a quantum computer solves quickly, so the meaning of "hardest problems for quantum computers" was missing.
+- P3, not fixed: the student level says "bounded terms" where the engineer level says "polynomial norm".
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | SHA-256 | Read at |
+|---|---|---|---|
+| aharonov-2009-jones | https://arxiv.org/pdf/quant-ph/0511096 | `3ada12b37c1ff689f05918f7b8f72468eb09b6315969c430656ad0bed7dd60d4` | v2, Theorems 1.1-1.3 |
+| wocjan-2006-bqpcomplete | https://arxiv.org/pdf/quant-ph/0606179v1 | `f44c504a58ee47048b34e69464319c8b95f1c38142df93a4b28ec4db94fa793e` | §2.1, Theorems 1-5 |
+| nagaj-2010-railroad-switch | https://arxiv.org/pdf/0908.4219 | `5e08e3a52a63876d24d3f5f9942fed497dc949939a09daceb8c751f7d1701643` | v3, §§I-II |
+| lloyd-1996-simulation | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf | `73ed92cef3a6b07dea21c654ef3fee82fba36e531a03697ef082eb4566c881fa` | local-interaction argument |
+| Freedman et al. 2002 | https://arxiv.org/pdf/quant-ph/0001108 | `81da2bc2c9c7a99f9449493854ab1a6114ad2d4d8594e0ab1fcd95b54d94311e` | v2, universality |
+| Freedman et al. 2003 | https://arxiv.org/pdf/quant-ph/0101025 | `3eb19c54f03f147ef1b2dd352e1aeba28bd200b36e64b99cce911f7039383a08` | v2, abstract and introduction |
+| childs-notes | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=77 | `6e3a32f0aede35e954d665c909fec41f716b955f041957e723e2724ae3efabd1` | §16.6 |
+
+### Own computation
+
+The weighted clock, integrated numerically for L up to 14, reaches (-i)^L at the far end (error 2e-14). The path sum equals d^n·sin(pi/k) for k = 5, 7, 8 and n up to 12. The five lab rows match exact fractions.
+
+### Newer work
+
+A web search for Jones and BQP-complete results was not run beyond the DQC1 search. The lesson's claims are completeness theorems, which later work cannot reverse.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay.

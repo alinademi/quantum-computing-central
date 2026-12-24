@@ -17,7 +17,7 @@ Think of a bakery far away. You mail in a recipe. It waits in line with other pe
 
 Using a quantum computer over the internet is like that. You send your steps. You wait your turn. The machine runs them many times. You get back a count of each result.
 
-In 2013 a university in Bristol, England, said that anyone could soon try its small chip, which works with light, over the internet. In 2016 the company IBM put a chip with five quantum bits online. Today companies such as Amazon and Microsoft let people send jobs to machines built by several makers.
+In 2013 a university in Bristol, England, said that anyone could soon try its small chip, which works with light, over the internet. In 2016 the company IBM put a chip with five quantum bits online. On 24 December 2026, companies such as Amazon and Microsoft let people send jobs to machines built by several makers.
 
 You never see the machine work. You see only the tally. For a small job, an ordinary computer could write the same kind of tally without any quantum machine.
 
@@ -37,7 +37,7 @@ A cloud job goes like this.
 
 **Two early dates.** On 6 September 2013 the University of Bristol [announced](https://www.bristol.ac.uk/news/2013/9720.html) that from 20 September its light-based chip would be open over the internet, and called it "the world's first open-access system". A 2016 paper by Devitt says "[The first case](https://arxiv.org/pdf/1605.05709v4#page=1)" was that Bristol group, with a two-qubit optical chip. IBM's [release of 4 May 2016](https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation) says it was making quantum computing available to the public "for the first time ever". Its processor had five superconducting qubits.
 
-**Today.** Amazon's service (AWS, Amazon Braket) and Microsoft's (Azure Quantum) each offer machines from several makers. IBM offers its own.
+**Services** (read 24 December 2026). AWS (Amazon Braket) and Microsoft (Azure Quantum) each offer machines from several makers. IBM offers its own.
 
 **What you get is noisy.** Real gates and readouts make errors, so wrong results show up among the right ones. See [the NISQ era](/learn/nisq/).
 
@@ -49,7 +49,7 @@ One limit: counts alone do not prove that a quantum chip ran a circuit that an o
 
 <Depth level="engineer">
 
-**A job.** You submit a circuit and a number of shots N. On Amazon Braket such a [quantum task](https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html) holds the circuit with its measurement instructions, the number of shots and other settings (read 24 December 2026). One result type returns [measurement counts](https://docs.aws.amazon.com/braket/latest/developerguide/braket-result-types.html).
+**A job.** You submit a circuit and a number of shots N. On Amazon Braket such a [quantum task](https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html) holds the circuit with its measurement instructions, the number of shots and other settings (read 24 December 2026). One result type returns [measurement counts](https://docs.aws.amazon.com/braket/latest/developerguide/braket-result-types.html) (read 24 December 2026).
 
 **What N shots can tell you.** For an ideal machine, each shot gives outcome x with probability $p(x) = |\langle x|U|0\cdots0\rangle|^2$. The fraction of shots that give x estimates p(x), with standard deviation $\sqrt{p(1-p)/N}$. For p = 1/2 and N = 100 that is 0.05.
 

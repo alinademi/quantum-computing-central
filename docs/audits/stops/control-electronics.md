@@ -53,7 +53,7 @@ None found on the parts used. No erratum was searched for. Only preprints were r
 
 ## Source manifest
 
-Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are kept outside Git; re-fetch from the URL.
+Fetched on 2026-12-24, generic client name, no cookies, logged out. Bodies are kept outside Git; re-fetch from the URL. "Pages read" lists the pages whose passages were used; only the Pauka paper was read from start to end.
 
 | Key | URL | Version | Bytes | SHA-256 | Pages read |
 |---|---|---|---|---|---|

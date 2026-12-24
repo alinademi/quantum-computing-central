@@ -61,3 +61,7 @@ Fetched on 2026-12-24 with `curl -sSL`, no cookies, logged out, all HTTP 200. Bo
 | bluvstein-2022-transport | https://arxiv.org/pdf/2112.03923v1 | arXiv v1 | 18847004 | `3919736de8a1705bb4948959568642fca461ad90260b795ac2aa6a9e97434111` | Title and authors | PDF pp. 1-2, 9-10 |
 | manetsch-2024-tweezer | https://arxiv.org/pdf/2403.12021v4 | arXiv v4 | 14686003 | `abd0eef3e6be178d68037230a4e8ec8b43e88c93881d5771377cc825ea78bb70` | Title and authors | PDF pp. 1-4, 8 |
 | chiu-2025-continuous | https://arxiv.org/pdf/2506.20660v2 | arXiv v2 | 22398365 | `bca8e06d14ee6f00305e689e2de8fa765d257e2d7511bbd3f8cb969fb4670542` | Title and authors | PDF pp. 1-6 |
+
+## Independent review, 2026-12-24, revision 5a39c285ca80c620d58f56494a21d08b2eb98d2e
+
+PASS. The review is the `Review:` line for this revision on [#142](https://github.com/alinademi/quantum-computing-central/issues/142).

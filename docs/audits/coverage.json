@@ -333,16 +333,18 @@
     },
     {
       "id": "anyons",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/145",
-      "fingerprint": "354363880319556a5959d53b5b743349a77093a470ac0f039e6e7d7b7e811639",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/anyons.md",
+      "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
+      "fingerprint": "a292530296bf4a414efedf49b31c4bad3ef1e952b92c749f4626a8389fb385ee",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "atom-arrays",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/142",
-      "fingerprint": "7eab44e5fb41a0a9edec77330f5a768ad1e2685d66630a795ff1180395951417",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/atom-arrays.md",
+      "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
+      "fingerprint": "a822f91225a6e87d7b89ef772a65068be4099d1cfe1c6f532148df77aa24d1b2",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1417,9 +1419,10 @@
     },
     {
       "id": "linear-optics",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/143",
-      "fingerprint": "458ebf26f93939994cc4de162a4af195142b2740a230edd4ce0a381869f9337a",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/linear-optics.md",
+      "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
+      "fingerprint": "04435757037293cfc78d0d8b8d96e5b43021057ccae7a62a2404a6a842f207c0",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2357,9 +2360,10 @@
     },
     {
       "id": "rydberg",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/144",
-      "fingerprint": "f01669e9f7f291ef52d151fff13ed6671feeb785e0a916641540a6319305838a",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/rydberg.md",
+      "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
+      "fingerprint": "b6a3735bd27927f150fb4f58401b9eff3b951deeb1ea656950ec3566c5fa72b3",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2614,9 +2618,10 @@
     },
     {
       "id": "superconducting",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/141",
-      "fingerprint": "fcbe9c8d693b2ca9ed5a2210ef03c8b18893e8b108eb840985da446cd53f3b57",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/superconducting.md",
+      "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
+      "fingerprint": "54b69c42fee0a7a82a893bc5a3349fba477582a8557a3d25e4365df07066589c",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2769,9 +2774,10 @@
     },
     {
       "id": "trapped-ions",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/140",
-      "fingerprint": "4491b4b602f4ad1b59859ea9dcf4167cc3ad0b931d6c801c70e88da75429e801",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/trapped-ions.md",
+      "revision": "5a39c285ca80c620d58f56494a21d08b2eb98d2e",
+      "fingerprint": "d5aac42367d028afaf210eda6162c1ed0bbdcfdc73702cf075f93cbbde7817dc",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

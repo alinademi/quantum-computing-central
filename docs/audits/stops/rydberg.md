@@ -1,6 +1,6 @@
 # rydberg: lesson build (#144)
 
-[Issue #144](https://github.com/alinademi/quantum-algos/issues/144). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit abb0e0fbbd56a31de28f0823f039dc63bce8c010. Line numbers refer to `src/content/stops/rydberg.mdx` at that commit. Sim `src/lib/sims/rydberg.ts`, tests `rydberg.test.ts`.
+[Issue #144](https://github.com/alinademi/quantum-algos/issues/144). Writer evidence for a new lesson. Audited 2026-12-24 at commit abb0e0fbbd56a31de28f0823f039dc63bce8c010. Line numbers refer to `src/content/stops/rydberg.mdx` at that commit. Sim `src/lib/sims/rydberg.ts`, tests `rydberg.test.ts`.
 
 **Scope:** one excited atom blocks its neighbor from exciting, which gives a fast two-qubit gate. **Needs:** neutral-atoms, native-gates (built).
 
@@ -55,3 +55,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | evered-2023-parallel | https://arxiv.org/pdf/2304.05420 | arXiv v1 | 200, 3141016 | `7768023e52ce4627d61cb055d9ea16e55db49d760a95f1cba5d9536e81b41c57` | Title and authors | PDF pp. 1-3, 14 |
 | evered-2026-entangling | https://arxiv.org/pdf/2604.25987 | arXiv v1 | 200, 8598619 | `2097247fbf18ed9d9a5b8d30cee0c7c0f42301debc6308aad50187bd8f8ed7dc` | Title and authors | PDF pp. 1-4 |
 | henriet-2020-neutral | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/ | Published | 200, 8037218 | `05a6a117dd838acd2d52610770b0dd8beec3125a318fec82b7bd1798b40820ef` | Title and authors | Section 2.2, PDF p. 7 |
+
+## Independent review, 2026-12-24, revision 5a39c285ca80c620d58f56494a21d08b2eb98d2e
+
+PASS. The review is the `Review:` line for this revision on [#144](https://github.com/alinademi/quantum-algos/issues/144).

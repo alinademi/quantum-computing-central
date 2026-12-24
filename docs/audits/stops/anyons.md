@@ -1,6 +1,6 @@
 # anyons: lesson build (#145)
 
-[Issue #145](https://github.com/alinademi/quantum-algos/issues/145). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 184fd090ab91e6ef4f57bafb9e7cfcc6c0625334. Line numbers refer to `src/content/stops/anyons.mdx` at that commit. Sim `src/lib/sims/anyons.ts`, tests `anyons.test.ts`.
+[Issue #145](https://github.com/alinademi/quantum-algos/issues/145). Writer evidence for a new lesson. Audited 2026-12-24 at commit 184fd090ab91e6ef4f57bafb9e7cfcc6c0625334. Line numbers refer to `src/content/stops/anyons.mdx` at that commit. Sim `src/lib/sims/anyons.ts`, tests `anyons.test.ts`.
 
 **Scope:** particle-like patterns in flat systems that are neither bosons nor fermions; swapping the non-abelian kind can act as a gate on information that no single one holds. **Needs:** entanglement, phase (built).
 
@@ -49,3 +49,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | bartolomei-2020-collisions | https://arxiv.org/pdf/2006.13157 | arXiv v1 | 200, 3338915 | `1518cd85d8ae69f812b45a148f571b4a0d6c9a58caf33d3542322f1da7e54fba` | Title and authors | PDF pp. 1-2 |
 | andersen-2023-braiding | https://arxiv.org/pdf/2210.10255 | arXiv v2 | 200, 15188529 | `f64869c5bf9f7e77eaa5022a056943381fc332b5af527d409502433fbce2a017` | Title and authors | PDF pp. 1, 4 |
 | iqbal-2024-nonabelian | https://arxiv.org/pdf/2305.03766 | arXiv v2 | 200, 5703272 | `87348ee1e7659c140a2f1005a7037a19ddbf65bba146717f8a4778e7830f946b` | Title and authors | PDF pp. 1-6 |
+
+## Independent review, 2026-12-24, revision 5a39c285ca80c620d58f56494a21d08b2eb98d2e
+
+PASS. The review is the `Review:` line for this revision on [#145](https://github.com/alinademi/quantum-algos/issues/145).

@@ -1,6 +1,6 @@
 # superconducting: lesson build (#141)
 
-[Issue #141](https://github.com/alinademi/quantum-algos/issues/141). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3657c79ec8367993c31dece1b82def339183fcea. Line numbers refer to `src/content/stops/superconducting.mdx` at that commit. Sim `src/lib/sims/superconducting.ts`, tests `superconducting.test.ts`.
+[Issue #141](https://github.com/alinademi/quantum-algos/issues/141). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3657c79ec8367993c31dece1b82def339183fcea. Line numbers refer to `src/content/stops/superconducting.mdx` at that commit. Sim `src/lib/sims/superconducting.ts`, tests `superconducting.test.ts`.
 
 **Scope:** qubits made from small chip circuits that act like artificial atoms near absolute zero. **Needs:** qubit (built).
 
@@ -64,3 +64,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | marxer-2025-gates | https://arxiv.org/pdf/2508.16437v1 | arXiv v1 | 200, 3678633 | `091d92aad4d4f24525c767bc0a0e6894f8ebebe28b6d81b5bc68ce75054149c6` | Title and authors | PDF p. 1 |
 | zhang-2026-calibration | https://arxiv.org/pdf/2607.01422v1 | arXiv v1 | 200, 17520727 | `ab72804b68951e2637f21b14dce26f823604b505774a79de604557de07060698` | Title and authors | PDF p. 1 |
 | gauthier-2026-ghz | https://arxiv.org/pdf/2612.37127v1 | arXiv v1 | 200, 459635 | `448652d6781c4d2614503d7e9755c616d1ed363a2f5075b98ca6ad66f4f06196` | Title and author | PDF pp. 1-2 |
+
+## Independent review, 2026-12-24, revision 5a39c285ca80c620d58f56494a21d08b2eb98d2e
+
+PASS. The review is the `Review:` line for this revision on [#141](https://github.com/alinademi/quantum-algos/issues/141).

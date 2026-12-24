@@ -68,3 +68,7 @@ Fetched on 2026-12-24 with `curl`, no cookies, logged out. Bodies kept outside G
 ## Not checked
 
 The Nature, PNAS and other journal bodies (preprints were read); the bounds of Eisert and Knill were not re-proved; no full literature search for a better controlled-Z than 2/27.
+
+## Independent review, 2026-12-24, revision 5a39c285ca80c620d58f56494a21d08b2eb98d2e
+
+PASS. The review is the `Review:` line for this revision on [#143](https://github.com/alinademi/quantum-computing-central/issues/143).

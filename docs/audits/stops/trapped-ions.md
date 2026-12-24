@@ -1,6 +1,6 @@
 # trapped-ions: lesson build (#140)
 
-[Issue #140](https://github.com/alinademi/quantum-algos/issues/140). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 86f3fa18403418da17d7098ceebf487e74bf2ea8. Line numbers refer to `src/content/stops/trapped-ions.mdx` at that commit. Sim `src/lib/sims/trapped-ions.ts`, tests `trapped-ions.test.ts`.
+[Issue #140](https://github.com/alinademi/quantum-algos/issues/140). Writer evidence for a new lesson. Audited 2026-12-24 at commit 86f3fa18403418da17d7098ceebf487e74bf2ea8. Line numbers refer to `src/content/stops/trapped-ions.mdx` at that commit. Sim `src/lib/sims/trapped-ions.ts`, tests `trapped-ions.test.ts`.
 
 **Scope:** charged atoms held by electric fields and driven by lasers; long coherence and all-to-all links. **Needs:** qubit (built).
 
@@ -61,3 +61,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | smith-2025-gates | https://arxiv.org/pdf/2412.04421v3 | arXiv v3 | 200, 1188770 | `a88ec5f0a0b16aa90acfbada73dd9e0c50cc43f57a762840b7518751d961c554` | Title and authors | PDF p. 1 |
 | hughes-2025-smooth | https://arxiv.org/pdf/2510.17286v1 | arXiv v1 | 200, 1142187 | `ad655c3efcd3866090069b254561aa81ed1c9b2e99620bf0c724d2159577a07c` | Title and authors | PDF pp. 1, 6-7 |
 | ransford-2025-helios | https://arxiv.org/pdf/2511.05465v1 | arXiv v1 | 200, 4014095 | `7c28ed055a1ef74a5799779d2863dc0a9f2f08255df7b4695663e8e62dcc4117` | Title and authors | PDF pp. 1, 5, 7 |
+
+## Independent review, 2026-12-24, revision 5a39c285ca80c620d58f56494a21d08b2eb98d2e
+
+PASS. The review is the `Review:` line for this revision on [#140](https://github.com/alinademi/quantum-algos/issues/140).

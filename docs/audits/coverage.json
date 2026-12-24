@@ -470,6 +470,14 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "biased-noise",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/biased-noise.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "b7867018a4d6371fcc895a4d6d9e5c01d9c53e4fc3e46bebcdcc030ad8257d25",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "big-o",
       "kind": "historical",
       "report": "docs/audits/batch-02.md",
@@ -526,6 +534,14 @@
       "report": "docs/audits/batch-12.md",
       "fingerprint": "1be3070940129b900b007107184a912366df53850b9b65f8bcb45123d6789d9b",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "bosonic-codes",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bosonic-codes.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "fba5a4b8316c9b13e7faa0329e5ffde297db1e45f2abb1b117cc9ffd95f9fa8a",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "bound-entanglement",
@@ -981,6 +997,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "debugging",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/debugging.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "c91eddbda506857eb38edeadf7f9805d8268a5d9c5d9792ba0b11b221850bea7",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "decoders",
       "kind": "reviewed",
       "report": "docs/audits/stops/decoders.md",
@@ -1001,6 +1025,14 @@
       "report": "docs/audits/batch-07.md",
       "fingerprint": "70e5975c50da0741defa749ba289156b7dbe897a3a30baf38bea21b11a1ae25e",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "decoy-states",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/decoy-states.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "79b8b9e3c69874e9f32820c4ca316c5027776a3e2eadfa9de4d38e4227708e19",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "deferred-measurement",
@@ -1052,6 +1084,14 @@
       "report": "docs/audits/batch-08.md",
       "fingerprint": "b2ce13582a107992a28b16ac9bf13d4637b02a8d44475606f97a163e98827fc6",
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
+    },
+    {
+      "id": "di-qkd",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/di-qkd.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "a778daacad210c79bd04aeaf34cd5e0f6d40c3ec390145b027831b89984243ae",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "di-randomness",
@@ -1247,6 +1287,14 @@
       "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
       "fingerprint": "03597e2cba9eef100f06350710c106324b61661789d9f85e13b6b1e1b713696b",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "entanglement-routing",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-routing.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "d7e6a3fd0e27bfcbaf15ab3614e73399d60f07154a52472c772fb9fe8c1ca587",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "entanglement-swapping",
@@ -1472,6 +1520,14 @@
       "revision": "9c540cc6b63d38e152c7361d39e58190f5e5ea63",
       "fingerprint": "318286ea55b68217fdc275fba88cde5bbc65583dba5be49684e4de951e8b5e26",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "ftqc-architecture",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ftqc-architecture.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "63e76976604db2efd0e0710e97674e6857824635a7b00bb1b9c63e80703225aa",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "gate-set-tomography",
@@ -2352,6 +2408,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "open-systems-sim",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/open-systems-sim.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "5051880036c8ff40f24389385323202576aa36066591b000ff9657561f0d9fe7",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "openqasm",
       "kind": "reviewed",
       "report": "docs/audits/stops/openqasm.md",
@@ -2615,6 +2679,14 @@
       "report": "docs/audits/batch-01.md",
       "fingerprint": "ed3d419a31bef116f2a2bc0cff507b4f0a0c6cb337ddba35215b7e89c720dc4c",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "pqc-in-tls",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/pqc-in-tls.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "8719dec76ea3a29b28b0d1a833f5bf1d6d59bec9168935bffad20da2b67d98e7",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "pqc-migration",
@@ -3277,6 +3349,14 @@
       "revision": "1f13c7ce81fc050a02075af9ccc865362651db43",
       "fingerprint": "267e2cdf7e1480e1a6f651b7b284398e5b4f98cff52610643f2f825820a186e7",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "run-on-hardware",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/run-on-hardware.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "658f2675c1afee645627fe755d0753a2c8d265f57f58fac5051a03af5bd7f6e3",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "rydberg",

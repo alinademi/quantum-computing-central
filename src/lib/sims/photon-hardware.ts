@@ -34,5 +34,5 @@ export const guess = makeGuess({
   question: 'Light squeezed by 15 dB loses half its photons. About how much squeezing is left?',
   choices: ['about 12 dB', 'about 7.5 dB', 'about 3 dB'],
   answer: guesses.map((g) => Math.abs(left - g)).reduce((best, d, i, all) => (d < all[best] ? i : best), 0),
-  why: 'Half of the output noise is now ordinary vacuum noise, 1/2, so the noise cannot drop below half. Set the lab to 15 dB and 50%.',
+  why: 'Losing half the light mixes in half a unit of vacuum noise, so the noise cannot drop below half that of vacuum. Set the lab to 15 dB and 50%.',
 });

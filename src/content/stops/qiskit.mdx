@@ -17,7 +17,7 @@ Qiskit is a box of ready-made steps for quantum programs, made by IBM and open t
 
 On some chips only neighbors can work together. If two [qubits](/learn/qubit/) that need each other sit apart, Qiskit can swap seats until they are side by side. It does not always swap them back. So before you read the answer, you must check who sits where.
 
-Qiskit can also send your steps to IBM's own computers. Newer versions no longer let you shape the light or radio pulses behind the steps.
+Qiskit can also send your steps to IBM's own computers. Newer versions no longer let you shape the microwave pulses behind the steps.
 
 Where the picture breaks: nobody walks anywhere. A swap is three gates that exchange what two qubits hold, and on a real chip each gate adds errors.
 
@@ -88,8 +88,6 @@ It printed:
 ```
 
 In order ZZ, XX, YY, ZI: the two qubits always agree in Z and in X, always disagree in Y, and one qubit on its own (ZI) averages 0.
-
-**Real machines and pulses.** The paper gives [Qiskit Runtime on IBM's computers](https://arxiv.org/pdf/2405.08810v3#page=3) as an example of a runtime environment, where ordinary processors sit next to the quantum ones. We ran everything here on our own computer. Since version 2.0 Qiskit [no longer has its pulse module](https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0).
 
 </Depth>
 

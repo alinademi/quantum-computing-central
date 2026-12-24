@@ -12,18 +12,17 @@
 |---|---|---|---|---|---|
 | qk-01 | Qiskit is IBM's open-source Python kit: circuits, a transpiler and the primitives Sampler (counts) and Estimator (averages) (3, 16) | Description | SOURCE-VERIFIED | Paper pp. 1-2; primitives guide | none |
 | qk-02 | Routing swaps qubits and need not swap them back; the result records where each one ends (6, 18) | Theorem and mechanism | PROVEN | P1; the first listing; `final_index_layout` docstring | none |
-| qk-03 | IBM's computers are reached through qiskit-ibm-runtime, now called IBM Quantum Compute, with an account (20, 106) | Description | SOURCE-VERIFIED | The package README (Account setup); the API page title | none |
-| qk-04 | Qiskit 2.0 removed the pulse module (20, 108) | Description | SOURCE-VERIFIED | 2.0 release notes: "Qiskit Pulse has been completely removed in this release" | none |
+| qk-03 | IBM's computers are reached through qiskit-ibm-runtime, now called IBM Quantum Compute, with an account (20, 104) | Description | SOURCE-VERIFIED | The package README (Account setup); the API page title | none |
+| qk-04 | Qiskit 2.0 removed the pulse module (20, 106) | Description | SOURCE-VERIFIED | 2.0 release notes: "Qiskit Pulse has been completely removed in this release" | none |
 | qk-05 | A swap is three gates that exchange two qubits' states; on real chips each gate adds errors (22) | Theorem and physics | PROVEN | P1; noise is the standard gate error, taught in /learn/noise-channels/ | none |
 | qk-06 | First listing and output: CNOT count 1 to 4, final wires [1, 0, 2], equivalent True (59, 64, 65, 66) | Recorded run | SOURCE-VERIFIED | "The run"; a test hashes the listing and checks the count and wires against our simulator | none |
 | qk-07 | Second listing: ZZ, XX, YY, ZI averages on the Bell pair are 1, 1, -1, 0 (87, 90) | Theorem and recorded run | PROVEN | P2; test | none |
-| qk-08 | The paper gives Qiskit Runtime on IBM computers as an example of a runtime environment with classical processors next to quantum ones (92) | Description | SOURCE-VERIFIED | arXiv:2405.08810v3, p. 3 | none |
-| qk-09 | Figure 1 shows circuits, the transpiler stages and the Estimator in one software stack (98) | Description | SOURCE-VERIFIED | arXiv:2405.08810v3, Fig. 1, p. 2 | none |
-| qk-10 | coupling_map, initial_layout, routing method, optimization level, final_index_layout, and Operator.from_circuit using the layout (100) | Description | SOURCE-VERIFIED | `transpiler.py` lines 116, 150, 177; `layout.py` line 629; `operator.py` line 389 | none |
-| qk-11 | Plain method, wires d apart: 3d-2 CNOTs without swapping back, 6d-5 with; the H is not counted (102) | Theorem | PROVEN | P1; test runs every basis input for d = 1 to 4 | none |
-| qk-12 | StatevectorEstimator gives an exact result for a circuit of gates only (104) | Description | SOURCE-VERIFIED | `statevector_estimator.py` line 46 | none |
-| qk-13 | Install line and versions (31, 110) | Recorded run | SOURCE-VERIFIED | Install guide; "The run" | none |
-| qk-14 | Lab rows, Guess, badge and not-shown list (114, 115) | Model output | PROVEN | P1; test | none |
+| qk-08 | Figure 1 shows circuits, the transpiler stages and the Estimator in one software stack (96) | Description | SOURCE-VERIFIED | arXiv:2405.08810v3, Fig. 1, p. 2 | none |
+| qk-09 | coupling_map, initial_layout, routing method, optimization level, final_index_layout, and Operator.from_circuit using the layout (98) | Description | SOURCE-VERIFIED | `transpiler.py` lines 116, 150, 177; `layout.py` line 629; `operator.py` line 389 | none |
+| qk-10 | Plain method, wires d apart: 3d-2 CNOTs without swapping back, 6d-5 with; the H is not counted (100) | Theorem | PROVEN | P1; test runs every basis input for d = 1 to 4 | none |
+| qk-11 | StatevectorEstimator gives an exact result for a circuit of gates only (102) | Description | SOURCE-VERIFIED | `statevector_estimator.py` line 46 | none |
+| qk-12 | Install line and versions (31, 108) | Recorded run | SOURCE-VERIFIED | Install guide; "The run" | none |
+| qk-13 | Lab rows, Guess, badge and not-shown list (112, 113) | Model output | PROVEN | P1; test | none |
 
 ## Proofs
 
@@ -64,4 +63,4 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | qiskit-docs | https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/main/README.md | 9671 | `da0da44f5819ffe296784f7b6ac7974430fa98453b6fc45e77683c6becb5e9fa` | service and account setup |
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/install-qiskit | 398421 | `874ca00b1235557c446baf95bff4c32b822e395daf93769f2749c05437a7a5c1` | install command, virtual environment |
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives | 365716 | `2188540afd9e5d2961a83a8e4e18d7056a7ed86e4c5038c9e0f8a0be6d1c66a0` | Sampler and Estimator |
-| javadiabhari-2024-qiskit | https://arxiv.org/pdf/2405.08810v3 | 16947706 | `bf5f0f6c168ed97cd2af4dac19e0418571b9356b646a8c8001be942e0d89862d` | pp. 1-3, Fig. 1 |
+| javadiabhari-2024-qiskit | https://arxiv.org/pdf/2405.08810v3 | 16947706 | `bf5f0f6c168ed97cd2af4dac19e0418571b9356b646a8c8001be942e0d89862d` | pp. 1-2, Fig. 1 |

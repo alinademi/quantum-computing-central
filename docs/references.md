@@ -3053,8 +3053,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hello-quantum | ibm-course-useqc | Build and run your first quantum program | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/build-and-run-your-first-quantum-program#create-and-run-a-quantum-program-using-qiskit |
 | hello-quantum | qiskit-docs | Run your first circuit on hardware | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/hello-world |
 | hello-quantum | cirq-docs | Hello Qubit | https://quantumai.google/cirq/start/start |
-| qiskit | javadiabhari-2024-qiskit | Full paper: Qiskit design and layers | https://arxiv.org/abs/2405.08810 |
 | qiskit | qiskit-docs | Introduction to primitives | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives |
+| qiskit | javadiabhari-2024-qiskit | Figure 1, the software stack | https://arxiv.org/pdf/2405.08810v3#page=2 |
 | qiskit | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
 | cirq | cirq-docs | Cirq basics | https://quantumai.google/cirq/start/basics |
 | cirq | qsim-docs | qsim overview | https://quantumai.google/qsim/overview |

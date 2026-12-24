@@ -1,0 +1,68 @@
+---
+description: "Signatures based on Falcon: small, but hard to implement safely. NIST had published no draft of FIPS 206 by 24 December 2026."
+answer: "FN-DSA is NIST's planned signature standard based on Falcon. It is not a standard yet: on 24 December 2026 there was no public draft of FIPS 206. Falcon's signatures are small, but making them safely takes careful arithmetic."
+myth:
+  claim: "FN-DSA is a NIST standard you can use today."
+  truth: "Not yet. NIST chose Falcon in 2022 and is writing FIPS 206. On 24 December 2026 there was no public draft. What you can read is the Falcon team's own specification."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/fn-dsa.ts';
+
+<Depth level="kid">
+
+**First:** FN-DSA is not a finished standard. On 24 December 2026 the US standards institute NIST had not published even a draft of it.
+
+It is a way to sign messages, based on a design called Falcon. Picture a huge field of dots in a slanted, stretched pattern. To sign, you turn your message into a spot somewhere in the field. Then you find a dot very close to that spot, and write down the small gap between them.
+
+The signer secretly knows two short steps that lead from dot to dot, so finding a near dot is easy. Everyone else is given only long, awkward steps, and using those the same way lands far away. Anyone can still check that a gap is small and fits the pattern.
+
+Falcon's signatures are small. The hard part is making them safely: the signer must pick the dot partly by chance, or the gaps slowly show the secret steps. That picking needs very careful arithmetic.
+
+Where the picture breaks: the real field has over a thousand directions, not two. In a flat picture like this, anyone can work out the short steps.
+
+</Depth>
+
+<Depth level="student">
+
+**Status, read on 24 December 2026.** NIST chose [Falcon](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=11) in 2022. In October 2026 it wrote that it [is developing a FIPS](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11) for it. It had published no draft. FN-DSA is the planned name, FIPS 206 the planned number.
+
+**Hash, then sign.** The signer hashes the message into a target (in Falcon, a long list of numbers). With a secret short basis, a set of short steps through a [lattice](/learn/lattice-crypto/), it finds a short signature for that target. Anyone checks it with the public key: the equation must hold and the signature must be short ([Falcon specification](https://falcon-sign.info/falcon.pdf#page=10)).
+
+**Worked example.** All sums are remainders after dividing by 101, and the public number is $h = 15$. A signature is a pair with $s_1 + 15 s_2 = c$. For the target $c = 50$, the secret basis gives $(5, 3)$: indeed $5 + 45 = 50$, and $5^2 + 3^2 = 34$ is within this toy's limit of 60. With only the public number, the same rounding gives $(50, 0)$: the equation holds, but $2500$ is far too long.
+
+**Why people want it.** Falcon was designed to keep [public key plus signature small](https://falcon-sign.info/falcon.pdf#page=9). Falcon-512 has an [897-byte public key and a 666-byte signature](https://falcon-sign.info/falcon.pdf#page=51), against 1312 and 2420 bytes for [ML-DSA-44](/learn/ml-dsa/). The levels are not quite the same: Falcon-512 claims security category 1, ML-DSA-44 category 2. These are Falcon's numbers; FIPS 206 may differ.
+
+**Limit.** Falcon's authors name its main weakness: it is [delicate to implement](https://falcon-sign.info/falcon.pdf#page=20). The toy here has no security.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Status.** On 24 December 2026 there was no public draft of FIPS 206. What follows is the Falcon submission (version 1.2) and NIST's statements about its plans.
+
+**Keys.** Take polynomials modulo $x^n+1$, with $n$ 512 or 1024, and $q = 12289$. Small secret polynomials $f, g, F, G$ solve $fG - gF = q$. The public key is $h = g f^{-1} \bmod q$. Finding small polynomials with this ratio is the [NTRU assumption](https://falcon-sign.info/falcon.pdf#page=12).
+
+**Signing and checking.** The signer draws a salt $r$, hashes $r$ and the message to $c$, and finds short $s_1, s_2$ with $s_1 + s_2 h = c \bmod q$. The verifier recomputes $s_1 = c - s_2 h \bmod q$ and accepts if $\lVert(s_1,s_2)\rVert^2 \le \lfloor\beta^2\rfloor$, [using only integers](https://falcon-sign.info/falcon.pdf#page=45).
+
+**Why random sampling.** Plain rounding with the secret basis leaves a gap inside the small box spanned by that basis, so many signatures show the box. This [broke the earlier schemes GGH and NTRUSign](https://falcon-sign.info/falcon.pdf#page=10). Falcon instead picks the signature at random, from a bell-shaped (Gaussian) spread, with a [fast Fourier sampler](https://falcon-sign.info/falcon.pdf#page=14) that computes with fractions.
+
+**The arithmetic problem.**
+
+- The specification signs with [53-bit floating point](https://falcon-sign.info/falcon.pdf#page=20); [constant-time implementations](https://falcon-sign.info/falcon.pdf#page=20) exist.
+- A NIST talk in September 2025 said that floating point [can make validation and side-channel protection harder](https://csrc.nist.gov/csrc/media/presentations/2025/fips-206-fn-dsa-(falcon)/images-media/fips_206-perlner_2.1.pdf#page=3).
+- The design [adds a random salt](https://falcon-sign.info/falcon.pdf#page=11) so that two different signatures of one hash are not published, which would break the proof. NIST's talk warned that [a floating-point mistake could produce just that](https://csrc.nist.gov/csrc/media/presentations/2025/fips-206-fn-dsa-(falcon)/images-media/fips_206-perlner_2.1.pdf#page=8) if signing were deterministic.
+- In a study by authors at NIST, a floating-point and a fixed-point version made [different keys from the same seed](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961306#page=11) for about 6.5% of seeds at $n = 512$ and 21.8% at $n = 1024$. The keys from both versions are valid. It still matters to a standard, because implementations are usually validated by [matching fixed test answers exactly](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961306#page=1), and a correct one could fail that test.
+
+**The plan.** On 28 September 2026 NIST's team wrote on its public forum that it [plans to use fixed-point arithmetic](https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y) in key generation and signing, with one signing procedure that must match test answers exactly. It did not expect key generation to have to match them. In follow-ups it said its current plan is to disallow floating point. This is a plan, put up for comment, not a published rule.
+
+**What security rests on.** The NTRU assumption for the keys, and the hardness of finding short solutions (SIS) on this lattice for forgery. The Falcon team states that the framework it uses has been [proven secure in the classical and quantum random oracle models](https://falcon-sign.info/falcon.pdf#page=11) if SIS is hard, and that adapting this to NTRU lattices is straightforward. Both are assumptions, not facts.
+
+</Depth>
+
+<Lab title="A secret short basis signs; the public numbers mostly cannot" intro="A two-number toy with no security. Sign a target with the secret basis, then try with only the public numbers." model="Math calculation" notShown="Falcon's random sampler, polynomials, the hash and salt, real sizes and any attack. In two dimensions anyone can find a short basis.">
+  <Guess {...guess} />
+  <CalcLab id="fn-dsa" lab={mathLab} />
+</Lab>

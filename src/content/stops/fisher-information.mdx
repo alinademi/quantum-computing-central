@@ -1,0 +1,73 @@
+---
+description: "What Fisher information counts, how its quantum version sets the best precision any measurement could reach, and why a real readout can fall short."
+answer: "Fisher information measures how strongly the chances of your results change when the unknown changes. It limits how small the error of a fair estimate can be. The quantum Fisher information is the largest value any measurement could get from a given state, so it sets the best precision that state allows."
+myth:
+  claim: "The quantum Fisher information is the precision your measurement gets."
+  truth: "It is a ceiling set by the state. A poor measurement gets less, and reaching the ceiling takes a suitable measurement and, in general, many repeats."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/fisher-information.ts';
+
+<Depth level="kid">
+
+You want to know how warm it is, and you have two thermometers. On one, a small change in warmth moves the line a lot. On the other, the line hardly moves. The first one tells you more with each look.
+
+**Fisher information** is a number for this: how much what you see changes when the thing you want to know changes, compared with how shaky your readings are. More of it means you can pin the answer down better.
+
+With tiny quantum objects, there are many ways to look. The **quantum** Fisher information is what the best way of looking could get. No other way does better.
+
+Where the picture breaks: looking once at a quantum object gives only a yes or a no, not a line on a scale. You need many tries to learn anything fine.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** A measurement gives results with certain chances, and the chances depend on an unknown number, here a phase. Fisher information says how fast the chances move when the phase moves, compared with the noise in the results.
+
+**Worked example.** One [qubit](/learn/qubit/) carries the phase, and you read it where the chance of "+" is one half. The chance then changes by one half for each radian, and the information is 1 per try. With 100 tries, the error of a fair estimate can be no smaller than 1 divided by the square root of 100, so **0.1 radians**. A noisier qubit with contrast 0.8 gives 0.64 per try, and the floor is 0.125 radians.
+
+**The quantum part.** You may choose how to read the qubit. The largest information any choice can give is the **quantum Fisher information**. It belongs to the state, not to your readout. The floor it gives is the **quantum Cramér-Rao bound**.
+
+**Limit.** The bound is about estimates that are right on average (unbiased), and it is in general reached only with many repeats.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definition.** Results $x$ have chances $p_x(\theta)$. The Fisher information is
+
+$$
+F(\theta)=\sum_x\frac{(\partial_\theta p_x)^2}{p_x}
+$$
+
+**Cramér-Rao bound.** For any unbiased estimator from $\nu$ independent repeats, $\mathrm{Var}\,\hat\theta\ge 1/(\nu F)$. For one repeat: $\sum_x p_x(\hat\theta_x-\theta)=0$. Differentiate to get $\sum_x(\partial p_x)(\hat\theta_x-\theta)=1$, then apply the Cauchy-Schwarz inequality. Independent repeats add their information.
+
+**Quantum value.** $F_Q$ is the largest $F$ over all measurements, so $\mathrm{Var}\,\hat\theta\ge1/(\nu F_Q)$, the [quantum Cramér-Rao bound](https://arxiv.org/pdf/1609.01609v3#page=7). Take a phase written as $e^{-iH\theta}$ on a pure state. For every measurement,
+
+$$
+F\le 4\,(\Delta H)^2
+$$
+
+since $\partial_\theta p_x$ is twice the imaginary part of $\langle\psi|E_x(H-\langle H\rangle)|\psi\rangle$, up to sign, and Cauchy-Schwarz bounds its square by $4p_x$ times a term that sums to the variance. A measurement [reaches it near a phase known roughly](https://arxiv.org/pdf/1609.01609v3#page=8), so $F_Q=4(\Delta H)^2$. Equivalently, the [fidelity](/learn/distance-measures/) between the states at $\theta$ and $\theta+\delta$ is $1-F_Q\delta^2/4$ to leading order. For mixed states there is a [longer formula](https://arxiv.org/pdf/1609.01609v3#page=8).
+
+**A noisy qubit.** With an equatorial Bloch vector of length $r$, read at angle $d$ from it,
+
+$$
+F=\frac{r^2\sin^2 d}{1-r^2\cos^2 d},\qquad F_Q=r^2
+$$
+
+At $d=90°$, $F=F_Q$. For $r=1$ every angle where both results can happen gives $F=1$.
+
+**Entanglement.** Take $N$ qubits and $H=\tfrac12(Z_1+\dots+Z_N)$, half the sum of the Pauli operators. Separable states have $F_Q\le N$: variances of separate qubits add, each at most $1/4$, and mixing states cannot raise $F_Q$. So $F_Q>N$ with this $H$ [proves entanglement](https://arxiv.org/pdf/1609.01609v3#page=11). A GHZ state reaches $N^2$, the [Heisenberg limit](/learn/heisenberg-limit/). Higher values need larger entangled groups: with groups of at most $k$ qubits, $F_Q\le sk^2+r^2$, where $s$ is the number of full groups and $r$ the qubits left over ([bound](https://arxiv.org/pdf/1609.01609v3#page=13)).
+
+**Measured.** In a 2014 experiment with about 380 atoms, the information of their measurement was [2.2 ± 0.2 times the atom number](https://arxiv.org/pdf/1507.03782v1#page=3), a floor for the quantum one. A value above 1 times the atom number shows entanglement. Before the atoms interacted it was 0.91 ± 0.04.
+
+</Depth>
+
+<Lab title="How much does your readout get?" intro="One qubit carries a phase. Choose its contrast, the readout axis and the number of repeats. Compare what this readout gets with the most any readout can get." model="Math calculation" notShown="Making an estimate from few results, finding a good axis without knowing the phase roughly, several unknowns at once, and states of many qubits.">
+  <Guess {...guess} />
+  <CalcLab id="fisher-information" lab={mathLab} />
+</Lab>

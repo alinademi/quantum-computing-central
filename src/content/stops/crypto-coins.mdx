@@ -1,0 +1,64 @@
+---
+description: "Which Bitcoin and Ethereum public keys anyone can read, what a future quantum computer could do with them, and which fixes are proposed."
+answer: "A large quantum computer running Shor's algorithm could work out a private key from a public key. Coins whose public key can already be read on the blockchain would be open first. No computer that can do this exists today, and mining is not the weak part."
+myth:
+  claim: "Quantum computers will break Bitcoin by taking over mining."
+  truth: "The studies read here say mining is not the weak part. The quantum speedup for mining is modest and today's mining machines are fast and many. The digital signatures are what Shor's algorithm breaks."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/crypto-coins.ts';
+
+<Depth level="kid">
+
+A blockchain is a public list of who has which coins. Spending needs a secret key. Anyone can check the spend with a matching public key, without learning the secret.
+
+Think of a lock that everyone may look at. Today, looking at it does not tell you how to cut its key. A large quantum computer could one day work out the key from the lock. So it matters which locks are on show, and for how long.
+
+Some coins show their lock all the time. Others keep it in a closed box until the owner first spends.
+
+Where the picture breaks: keys are large numbers, and once a public key is written on the list it stays there for good.
+
+</Depth>
+
+<Depth level="student">
+
+**What is at risk.** Bitcoin and Ethereum sign payments with elliptic curves. [Shor's algorithm for discrete logarithms](/learn/discrete-log/) turns such a public key into its private key.
+
+**Key or hash.** An address is often only a hash of the public key, and Shor's algorithm does not undo a hash.
+
+**Two kinds of attack**, as a [2026 preprint](https://arxiv.org/pdf/2603.28846v2#page=6) names them:
+
+- **At rest.** The key is already on the chain. The attacker has days or longer.
+- **On spend.** The key appears only when a payment is sent. The attacker must finish before the payment is recorded.
+
+**Worked example.** A P2PKH address receives coins. The chain shows a hash. Its owner spends part and gets the change back at the same address. Now the public key is on the chain, and the coins left there are [exposed at rest](https://arxiv.org/pdf/2603.28846v2#page=12).
+
+**Kinds that always show a key** include the early P2PK and also [Taproot, from 2021](https://arxiv.org/pdf/2603.28846v2#page=13). An Ethereum account shows its public key [once it has sent a transaction](https://ethereum.org/roadmap/security/quantum-resistance/).
+
+**Mining.** A known quantum search, Grover's, could in principle speed up mining. A 2017 study found the proof of work [relatively resistant](https://arxiv.org/pdf/1710.10377v1#page=1) for the next ten years. The 2026 preprint finds that even a [wildly generous quantum miner](https://arxiv.org/pdf/2603.28846v2#page=20) would be more than 100 times slower than one popular mining machine.
+
+</Depth>
+
+<Depth level="engineer">
+
+**An estimate, not a machine.** A [2026 preprint](https://arxiv.org/pdf/2603.28846v2#page=1) by authors from Google and elsewhere estimates that fewer than 500,000 physical superconducting qubits could break one key on Bitcoin's curve. Such a machine does not exist. See [Q-Day](/learn/q-day/) for how such estimates change.
+
+**The race.** The same preprint estimates [about 9 minutes](https://arxiv.org/pdf/2603.28846v2#page=8) from a public key appearing to its private key. That takes all of this: half of the work done in advance; physical errors of 1 in 1000; a control reaction time of 10 microseconds; [1 microsecond per round](https://arxiv.org/pdf/2603.28846v2#page=9) of error correction; and its circuit of about 1450 logical qubits and 70 million Toffoli gates. Its circuit of about 1200 qubits and 90 million gates takes about 12 minutes. Bitcoin records a block about every 10 minutes on average, at random times. With no crowding on the network, and otherwise ideal conditions for the attacker, the authors put the chance of [winning that race](https://arxiv.org/pdf/2603.28846v2#page=15) at a little under 41%.
+
+**How much is on show.** By the preprint's count (version of April 2026), about [6.9 million bitcoin](https://arxiv.org/pdf/2603.28846v2#page=14) sat behind public keys that can already be read or are shown by reuse; another of its figures says [6.7 million](https://arxiv.org/pdf/2603.28846v2#page=19). About [2.3 million of it](https://arxiv.org/pdf/2603.28846v2#page=37) had not been spent from in five years or more, by the same count. Exposed is not stolen and not lost.
+
+**Proposed for Bitcoin.** [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) was still a draft on 24 December 2026. It adds a kind of output, P2MR, like Taproot without the key on show. It states that it covers only long exposure, not the race against a waiting payment. That may need [post-quantum signatures](/learn/ml-dsa/).
+
+**Planned for Ethereum.** As [ethereum.org read on 24 December 2026](https://ethereum.org/roadmap/security/quantum-resistance/): accounts would be able to opt in to quantum-resistant signatures and retire the old key; validators would change theirs too; the target for a post-quantum base layer is the first half of 2027. The page says none of these upgrades has a confirmed date. A target is not a promise.
+
+Signatures built only from hash functions are one [post-quantum choice](/learn/hash-signatures/). Official dates for other systems are on [migration timelines](/learn/pqc-migration/).
+
+</Depth>
+
+<Lab title="Is the key on show?" intro="Pick a kind of address and whether it has sent before. See whether anyone can read its public key." model="Classical demo" notShown="Any real wallet, keys shared outside the chain, how coins are stored or what will change. It gives no advice.">
+<Guess {...guess} />
+<CalcLab id="crypto-coins" lab={mathLab} />
+</Lab>

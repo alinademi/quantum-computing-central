@@ -880,6 +880,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "crypto-coins",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/crypto-coins.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "14a9ce444a3c13d0d77e4d8ed792ef92d8ac2b0f502c7f5f7a5761cf0f38d356",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "css-codes",
       "kind": "reviewed",
       "report": "docs/audits/stops/css-codes.md",
@@ -1031,6 +1039,14 @@
       "report": "docs/audits/batch-05.md",
       "fingerprint": "92e8b111b3287b2dcd9cb6f0a05723fccd96c6cbf8247b0dce343178c81b179f",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "distributed-sensing",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/distributed-sensing.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "18faae0a5287643e7dfbefcf421148bbf3ded358235b36740844e865a825c229",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "divincenzo",
@@ -1291,6 +1307,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "fisher-information",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fisher-information.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "9d1d90801380c2cff2ccafcd3503d0ebecc5bbfc396f2802e9f9503d2ffd1dff",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "five-qubit-code",
       "kind": "reviewed",
       "report": "docs/audits/stops/five-qubit-code.md",
@@ -1304,6 +1328,14 @@
       "report": "docs/audits/stops/flying-qubits.md",
       "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
       "fingerprint": "41f21a15fc8f3421032bfc001dd5cf342dfedc492bcf31ced89862d08cd8a526",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "fn-dsa",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fn-dsa.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "565fdbee908ba279ffe4db2b34501331995df273b7e2d53ed85480786acc0efb",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1502,6 +1534,14 @@
       "report": "docs/audits/stops/heisenberg-limit.md",
       "revision": "50a1b03d75834f3c1c807ba7210ce20cecce1743",
       "fingerprint": "6851e7d3d8516559f89acb72f879ed76854a0e5f4b18e52215df21a0b6305227",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "heralded-entanglement",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/heralded-entanglement.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "2e3195a504b7ce2b067814e10bc059aadcf1fc25ae7a5e54b6a051d9390c3cb1",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -1892,6 +1932,22 @@
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
     },
     {
+      "id": "ml-dsa",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ml-dsa.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "26d2647637be1d21449c8eaa8bead2336085e60b4d6163c890ed2a3eda8884b4",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "ml-kem",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ml-kem.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "5b31f9dc40a19ed51e0ad0ec8dcea665c4c03fb2ed05a1e0586d759e8bf26a3c",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "modality-compare",
       "kind": "reviewed",
       "report": "docs/audits/stops/modality-compare.md",
@@ -1971,6 +2027,14 @@
       "report": "docs/audits/stops/neutral-atoms.md",
       "revision": "68a25e542b2ee9f94699f630f20fa1272588b980",
       "fingerprint": "9b5da0477ca65a02bc5a42539fcbf03a48d3a5c09354db2af197d6455e4466be",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "new-physics-sensing",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/new-physics-sensing.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "4d21fd771132ba953dfa30584a9a1fc24a7695190eb1baa1e25a059637d8b93a",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2063,6 +2127,14 @@
       "report": "docs/audits/batch-02.md",
       "fingerprint": "baa56fce5a9d64c38d495b4c31c5499aaf36bb3c99a62fbfab10511037de6919",
       "layout_fingerprint": "df98ccfffa8c78e47f20a333ce3c122991711f575cdd924d91e42fddc7241e4c"
+    },
+    {
+      "id": "nv-centers",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/nv-centers.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "6252b2785f81cca4627569310e473688a5a054864e0a74b896d8d113d6f37d12",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
       "id": "oblivious-transfer",
@@ -2358,6 +2430,14 @@
       "report": "docs/audits/stops/pqc-migration.md",
       "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
       "fingerprint": "d6e02676655c19aa4bf605e4b7f8447800c415f661d1b459fedffab2c74c8867",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "privacy-amplification",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/privacy-amplification.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "b10a71b40ed9fd5d319f394650b8492c3eccb6a0e1170299cf938aeecc17bbc3",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
@@ -2668,6 +2748,14 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "quantum-telescopes",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/quantum-telescopes.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "5faee5e5eb8becfeabebcd1f6153cf8c35720ecd524d1b9cd6f534a8e9248356",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "quantum-thermo",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-thermo.md",
@@ -2839,6 +2927,14 @@
       "report": "docs/audits/stops/repeaterless-bound.md",
       "revision": "2dc291f6d277f6850d5edb7536c5f505645c70cd",
       "fingerprint": "a2d7e81efda8c6ad5059babac9f6b1aa5fefd5f01b21e04aa56be1b847c144c9",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
+      "id": "repeaters",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/repeaters.md",
+      "revision": "8b70f48fbd500506cb9151e08c5f334316e4f7d9",
+      "fingerprint": "73526a4b556a42ea85e2ec6e1660b95177bb99cdefe8677b8fc8f925bae018bf",
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {

@@ -1,0 +1,141 @@
+---
+// A toric code drawn flat: opposite sides are joined. Edges are buttons; the checks light from the lesson's sim.
+// All sizes are rendered here, so the script only shows one and marks it.
+import { stableId } from '../../lib/uid.ts';
+import { SIZES, edgeName, h, v, counts, verdict } from '../../lib/sims/toric-code.ts';
+
+const uid = stableId('tc-', Astro.url.pathname);
+const boards = SIZES.map((L) => ({
+  L,
+  cells: Array.from({ length: 4 * L * L }, (_, i) => {
+    const row = Math.floor(i / (2 * L)), col = i % (2 * L), r = row >> 1, c = col >> 1;
+    if (row % 2 === 0 && col % 2 === 0) return { check: 'vertex', index: r * L + c };
+    if (row % 2 === 1 && col % 2 === 1) return { check: 'face', index: r * L + c };
+    return row % 2 === 0 ? { edge: h(L, r, c), way: 'across' } : { edge: v(L, r, c), way: 'down' };
+  }),
+}));
+const start = counts(SIZES[0]);
+---
+<qce-toric-board class="tool">
+  <div class="tool-controls">
+    <fieldset>
+      <legend>Error a tap puts on an edge</legend>
+      <label><input type="radio" name={`${uid}-type`} value="z" checked disabled /> Z, a phase flip</label>
+      <label><input type="radio" name={`${uid}-type`} value="x" disabled /> X, a bit flip</label>
+    </fieldset>
+    <label class="size">Grid size
+      <select data-size disabled>
+        {SIZES.map((L) => <option value={L}>{L} by {L}, {2 * L * L} qubits</option>)}
+      </select>
+    </label>
+    <button type="button" class="btn btn-sm btn-line" data-clear disabled>Clear</button>
+  </div>
+
+  <p class="hint">Each line piece is one qubit. A circle is a vertex check, lit by Z errors. A square is a face check, lit by X errors. A lit check shows “!”. The right side joins the left, and the bottom joins the top.</p>
+
+  {boards.map(({ L, cells }) => (
+    <div class="board" data-board={L} role="group" aria-label={`Toric code grid, ${L} by ${L}`} style={`--n:${2 * L}`} hidden={L !== SIZES[0]}>
+      {cells.map((cell) => 'check' in cell
+        ? <span class={`cell ${cell.check}`} data-check={cell.check} data-index={cell.index} aria-hidden="true"><i></i></span>
+        : <button type="button" class={`cell edge ${cell.way}`} data-edge={cell.edge} aria-pressed="false" aria-label={`${edgeName(L, cell.edge)}: no error`} disabled><b></b></button>)}
+    </div>
+  ))}
+
+  <dl data-result>
+    <div><dt>Qubits, and checks</dt><dd data-counts>{start.qubits} qubits, {start.checks} checks of which {start.independent} are independent: {start.stored} stored qubits</dd></div>
+    <div><dt>Lit vertex checks</dt><dd data-lit="vertex">none</dd></div>
+    <div><dt>Lit face checks</dt><dd data-lit="face">none</dd></div>
+    <div><dt>Z errors</dt><dd data-verdict="z">{verdict(SIZES[0], 'z', new Set())}</dd></div>
+    <div><dt>X errors</dt><dd data-verdict="x">{verdict(SIZES[0], 'x', new Set())}</dd></div>
+  </dl>
+  <p class="visually-hidden" role="status" aria-live="polite" data-say></p>
+  <noscript><p>Enable JavaScript to place errors on the grid.</p></noscript>
+</qce-toric-board>
+
+<script>
+  import { lit, vertices, faces, verdict, counts, edgeName } from '../../lib/sims/toric-code.ts';
+
+  class ToricBoard extends HTMLElement {
+    connectedCallback() {
+      const all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      const one = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const size = one<HTMLSelectElement>('[data-size]'), radios = all<HTMLInputElement>('input[type="radio"]');
+      const errors = { x: new Set<number>(), z: new Set<number>() };
+      let L = 0;
+      const type = () => (radios.find((r) => r.checked)!.value as 'x' | 'z');
+
+      const show = (spoken: string) => {
+        const board = one<HTMLElement>(`[data-board="${L}"]`);
+        const on = { vertex: lit(vertices(L), errors.z), face: lit(faces(L), errors.x) };
+        for (const cell of board.querySelectorAll<HTMLElement>('[data-check]'))
+          cell.classList.toggle('lit', on[cell.dataset.check as 'vertex' | 'face'].includes(Number(cell.dataset.index)));
+        for (const button of board.querySelectorAll<HTMLButtonElement>('[data-edge]')) {
+          const e = Number(button.dataset.edge), marks = (errors.x.has(e) ? 'X' : '') + (errors.z.has(e) ? 'Z' : '');
+          button.querySelector('b')!.textContent = marks;
+          button.setAttribute('aria-pressed', String(errors[type()].has(e)));
+          const words = marks === 'XZ' ? 'X and Z errors' : marks ? marks + ' error' : 'no error';
+          button.setAttribute('aria-label', `${edgeName(L, e)}: ${words}`);
+        }
+        for (const check of ['vertex', 'face'] as const)
+          one(`[data-lit="${check}"]`).textContent = on[check].length
+            ? `${on[check].length}: ` + on[check].map((i) => `row ${Math.floor(i / L) + 1} column ${(i % L) + 1}`).join(', ')
+            : 'none';
+        const c = counts(L);
+        one('[data-counts]').textContent = `${c.qubits} qubits, ${c.checks} checks of which ${c.independent} are independent: ${c.stored} stored qubits`;
+        for (const t of ['z', 'x'] as const) one(`[data-verdict="${t}"]`).textContent = verdict(L, t, errors[t]);
+        one('[data-say]').textContent = spoken;
+      };
+
+      const clear = () => { errors.x.clear(); errors.z.clear(); };
+      for (const button of all<HTMLButtonElement>('[data-edge]'))
+        button.onclick = () => {
+          const e = Number(button.dataset.edge), set = errors[type()];
+          if (!set.delete(e)) set.add(e);
+          show(verdict(L, type(), set));
+        };
+      for (const radio of radios) radio.onchange = () => show('');
+      const pick = () => {
+        L = Number(size.value);
+        for (const board of all<HTMLElement>('[data-board]')) board.hidden = Number(board.dataset.board) !== L;
+      };
+      size.onchange = () => { clear(); pick(); show('Grid cleared.'); };
+      one<HTMLButtonElement>('[data-clear]').onclick = () => { clear(); show('Grid cleared.'); };
+      for (const control of all<HTMLInputElement>('button, input, select')) control.disabled = false;
+      // A browser can restore the chosen size on going back, so show the board it names.
+      pick();
+      show('');
+    }
+  }
+  customElements.define('qce-toric-board', ToricBoard);
+</script>
+
+<style>
+  fieldset { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: 0; padding: 0; border: 0; min-width: 0 }
+  legend { padding: 0; margin-bottom: var(--s1); font-weight: 600 }
+  fieldset label { display: flex; align-items: center; gap: var(--s1); min-height: 2.75rem; font-weight: 400; cursor: pointer }
+  input { width: 1.5rem; height: 1.5rem; accent-color: var(--signal) }
+  .size { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) }
+  select { min-height: 2.75rem; max-width: 100% }
+  .hint { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
+  dl { display: grid; gap: var(--s2); margin: 0 }
+  dt { font-weight: 600 }
+  dd { margin: 0 }
+
+  .board { display: grid; grid-template-columns: repeat(var(--n), minmax(24px, 1fr)); width: 100%; max-width: 28rem; overflow-x: auto; justify-self: center; padding: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .board[hidden] { display: none }
+  .cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; min-height: 24px }
+  .edge { border: 0; margin: 0; padding: 0; background: transparent; color: var(--ink); cursor: pointer }
+  .edge::before { content: ''; position: absolute; background: var(--ink-2) }
+  .across::before { left: 0; right: 0; top: calc(50% - 1px); height: 2px }
+  .down::before { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px }
+  .edge:hover::before { background: var(--signal) }
+  .edge b { position: relative; font: 700 .8125rem/1.25 var(--mono); border-radius: var(--r) }
+  .edge b:not(:empty) { padding: 0 .1rem; background: var(--ink); color: var(--paper) }
+  .edge:focus-visible { outline-offset: -2px }
+
+  i { display: grid; place-items: center; font: 700 .8125rem/1 var(--mono); font-style: normal; border: 2px solid var(--ink); background: var(--paper) }
+  .vertex i { width: 40%; height: 40%; border-radius: 50% }
+  .face i { width: 40%; height: 40%; border-color: var(--rule) }
+  .lit i { width: 80%; height: 80%; border-color: var(--ink); background: var(--ink); color: var(--paper) }
+  .lit i::after { content: '!' }
+</style>

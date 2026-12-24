@@ -317,6 +317,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | giovannetti-2008-qram | Giovannetti, Lloyd and Maccone | 2008 | Quantum Random Access Memory | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.100.160501 | arXiv:0708.1879 | https://arxiv.org/abs/0708.1879 | - |
 | giovannetti-2011-metrology | Giovannetti, Lloyd and Maccone | 2011 | Advances in quantum metrology | Nature Photonics | Review | University | 10.1038/nphoton.2011.35 | arXiv:1102.2318 | - | - |
 | gisin-2002-qkd | Gisin et al. | 2002 | Quantum cryptography | Reviews of Modern Physics | Review | University | 10.1103/RevModPhys.74.145 | arXiv:quant-ph/0101098 | - | - |
+| elliott-2003-quantum | Elliott, Pearson and Troxel | 2003 | Quantum Cryptography in Practice | ACM SIGCOMM | Paper | Research | 10.1145/863955.863982 | arXiv:quant-ph/0307049 | - | - |
+| elliott-2005-darpa | Elliott et al. | 2005 | Current status of the DARPA quantum network | Proceedings of SPIE | Paper | Research | 10.1117/12.606489 | arXiv:quant-ph/0503058 | - | - |
+| pompili-2021-multinode | Pompili et al. | 2021 | Realization of a multinode quantum network of remote solid-state qubits | Science | Paper | Research | 10.1126/science.abg1919 | arXiv:2102.04471 | - | - |
+| knaut-2024-memory | Knaut et al. | 2024 | Entanglement of nanophotonic quantum memory nodes in a telecom network | Nature | Paper | Research | 10.1038/s41586-024-07252-z | arXiv:2310.01316 | - | - |
 | gisin-2007-communication | Gisin and Thew | 2007 | Quantum communication | Nature Photonics | Review | University | 10.1038/nphoton.2007.22 | arXiv:quant-ph/0703255 | - | - |
 | glaser-2015-control | Glaser et al. | 2015 | Training Schrödinger’s cat: quantum optimal control | The European Physical Journal D | Review | Graduate | 10.1140/epjd/e2015-60464-1 | arXiv:1508.00442 | - | - |
 | google-2024-threshold | Google Quantum AI and Collaborators et al. | 2024 | Quantum error correction below the surface code threshold | Nature | Paper | Research | 10.1038/s41586-024-08449-y | arXiv:2408.13687 | - | - |

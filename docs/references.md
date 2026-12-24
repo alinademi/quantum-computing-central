@@ -26,6 +26,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gauthier-2026-ghz | Gauthier | 2026 | Superconducting GHZ states beyond 100 qubits without post-selection | arXiv | Preprint | Research | - | arXiv:2612.37127 | https://arxiv.org/abs/2612.37127v1 | v1, 22 December 2026 |
 | gerhardt-2011-faked-bell | Gerhardt et al. | 2011 | Experimentally faking the violation of Bell's inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.107.170404 | arXiv:1106.3224 | - | - |
 | hughes-2025-smooth | Hughes et al. | 2025 | Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling | arXiv | Preprint | Research | - | arXiv:2510.17286 | https://arxiv.org/abs/2510.17286v1 | v1, 20 October 2025; estimated gate error |
+| itano-1993-projection-noise | Itano et al. | 1993 | Quantum projection noise: Population fluctuations in two-level systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.47.3554 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953 | NIST copy; scanned pages |
 | james-1998-ions | James | 1998 | Quantum dynamics of cold trapped ions with application to quantum computation | Applied Physics B: Lasers and Optics | Paper | Graduate | 10.1007/s003400050373 | arXiv:quant-ph/9702053 | https://arxiv.org/abs/quant-ph/9702053v1 | - |
 | liu-2022-money-lattices | Liu, Montgomery and Zhandry | 2022 | Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More | arXiv | Paper | Research | - | arXiv:2211.11994 | - | - |
 | lutomirski-2009-breaking | Lutomirski et al. | 2009 | Breaking and making quantum money: toward a new quantum cryptographic protocol | arXiv | Paper | Research | - | arXiv:0912.3825 | - | - |
@@ -2180,9 +2181,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | distributed-sensing | guo-2019-distributed | Full paper: distributed quantum sensing in a CV entangled network | https://arxiv.org/abs/1905.09408v2 |
 | quantum-sensing | giovannetti-2004-enhanced | Full paper: quantum-enhanced measurements, beating the standard quantum limit | https://arxiv.org/abs/quant-ph/0412078v1 |
 | quantum-sensing | degen-2017-sensing | Section II, Definitions (quantum sensing and the three types of quantum sensor) | https://arxiv.org/abs/1611.02427v2 |
-| shot-noise-limit | giovannetti-2004-enhanced | Full paper: quantum-enhanced measurements, beating the standard quantum limit | https://arxiv.org/abs/quant-ph/0412078v1 |
-| shot-noise-limit | giovannetti-2011-metrology | Full paper: advances in quantum metrology | https://arxiv.org/abs/1102.2318v1 |
-| shot-noise-limit | degen-2017-sensing | Section V.A.1, Quantum projection noise | https://arxiv.org/abs/1611.02427v2 |
+| shot-noise-limit | itano-1993-projection-noise | Section II.B, the noise of N atoms | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953#page=4 |
+| shot-noise-limit | giovannetti-2004-enhanced | Independent probes and the shot noise limit | https://arxiv.org/pdf/quant-ph/0412078v1#page=3 |
+| shot-noise-limit | degen-2017-sensing | Section V.A.1, Quantum projection noise | https://arxiv.org/pdf/1611.02427v2#page=15 |
 | ramsey | degen-2017-sensing | Section IV.C, First example: Ramsey measurement | https://arxiv.org/abs/1611.02427v2 |
 | ramsey | ludlow-2015-clocks | Section IV.A, Clock cycles and interrogation schemes | https://arxiv.org/abs/1407.3493v2 |
 | dynamical-decoupling | degen-2017-sensing | Section VI.C, Multipulse sensing sequences | https://arxiv.org/abs/1611.02427v2 |

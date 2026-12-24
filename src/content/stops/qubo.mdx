@@ -1,0 +1,71 @@
+---
+description: "Write a problem as a QUBO or Ising model, turn a rule into a penalty, and tie qubits into a chain when the chip lacks a link."
+answer: "To program a quantum annealer, you give a number for each variable and for each pair of variables, and ask for a small total. Rules are added as penalties, and a variable may need several qubits tied into a chain."
+myth:
+  claim: "Add a penalty for breaking a rule, and the answer will obey the rule."
+  truth: "Only if the penalty is heavy enough. In the lesson's example of picking two items, it must be above 2. At 1.5 the lowest answer breaks the rule."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/qubo.ts';
+
+<Depth level="kid">
+
+You want exactly two toys out of three, and you want to pay as little as you can. The machine you ask cannot understand "exactly two". It only understands a score, and it looks for a low score.
+
+So you add a fine. Every toy too many or too few costs extra points. If the fine is too small, it is cheaper to break your rule than to buy the second toy.
+
+The picture breaks here: an [annealer](/learn/annealing/) does not check the toys one by one, and it may come back with a score that is not the lowest.
+
+</Depth>
+
+<Depth level="student">
+
+**The only question you can ask.** A [quantum annealer](/learn/annealing/) takes variables, a number for each one and a number for each pair, and looks for values that make the total small. In a **QUBO** each variable is 0 or 1. In an **Ising** model each is a spin, −1 or +1 ([D-Wave's model pages](https://docs.dwavequantum.com/en/latest/concepts/models.html)). You switch with x = (1 + s) / 2. Here spin +1 means 1, as in D-Wave's software. The annealing lesson used the opposite: there 0 means spin +1.
+
+**Lowest.** In this lesson "lowest" always means what we find by trying every state. It is not what an annealer returns. An annealer gives samples, and nothing guarantees that the lowest is among them.
+
+**A rule becomes a penalty.** To pick exactly k items at the smallest cost, add P × (number picked − k)² to the cost. P is the penalty weight.
+
+**How heavy?** Take costs of 0 or more and k of 1 or more. Every lowest answer obeys the rule exactly when P is above the k-th smallest cost. At exactly that value there is a tie, and some lowest answers break the rule.
+
+**Worked example.** Costs 1, 2 and 3, pick exactly two. With P = 1.5, item 1 alone totals 1 + 1.5 = 2.5, which beats items 1 and 2 at 3. The rule is broken. With P = 4, the lowest answer is items 1 and 2.
+
+**The chip lacks links.** A chip joins only some pairs of qubits. When a pair you need is missing, one variable takes several qubits tied together, called a **chain**. In D-Wave's example, five variables that are all joined to each other need six qubits on an Advantage system ([minor embedding](https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html)). Our lab uses a toy chip, four qubits in a square, where item 1 takes two of them. It is not a D-Wave graph: D-Wave's Pegasus graph would hold this three-item problem with no chain ([topologies](https://docs.dwavequantum.com/en/latest/quantum_research/topologies.html)).
+
+**Chain strength.** The tie between the qubits of a chain must be strong enough, or they can disagree. That is a broken chain. In the example on D-Wave's page (read on 24 December 2026), the five variables were sampled on an Advantage system with 1000 reads. With the default strength, 2.828, over 90% of the returned samples were lowest answers, which D-Wave found by trying every state. With strength 1, only about 10% were ([the same page](https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html#chain-strength)). That is their run, not ours.
+
+**After sampling.** You get many answers, each with its total and how often it came up. Check the rule and the cost yourself.
+
+</Depth>
+
+<Depth level="engineer">
+
+**QUBO to Ising.** Write the QUBO as $E(x) = c + \sum_i Q_{ii}x_i + \sum_{i<j} Q_{ij}x_ix_j$ and put $x_i = (1+s_i)/2$ ([Lucas, Eq. 12, p. 7](https://arxiv.org/pdf/1302.5843v3#page=7)). Then
+
+$$J_{ij} = \frac{Q_{ij}}{4}, \qquad h_i = \frac{Q_{ii}}{2} + \sum_{j \neq i}\frac{Q_{ij}}{4},$$
+
+and the constant is $c + \sum_i Q_{ii}/2 + \sum_{i<j} Q_{ij}/4$, taking $Q_{ij} = Q_{ji}$ in $h_i$. It is the map in [dimod's `qubo_to_ising`](https://github.com/dwavesystems/dimod/blob/0.12.24/dimod/utilities.py).
+
+**The penalty condition.** Let the costs be $c_i \ge 0$, $1 \le k \le n$, and $E = \sum_i c_i x_i + P\left(\sum_i x_i - k\right)^2$. Squared penalties of this kind are in [Lucas, §4.1, Eq. 28, p. 10](https://arxiv.org/pdf/1302.5843v3#page=10). Let $S_m$ be the sum of the $m$ smallest costs and $c_{(k)}$ the $k$-th smallest.
+
+**Proof.** Among answers with exactly $k$ items the lowest is $S_k$. If $P > c_{(k)}$: with $j$ items too few the total is at least $S_{k-j} + Pj^2$, and $S_k - S_{k-j} \le j\,c_{(k)} < jP \le Pj^2$. With $j$ items too many it is at least $S_{k+j} + Pj^2 > S_k$. So only answers with $k$ items are lowest. If $P \le c_{(k)}$: the $k-1$ cheapest items total $S_{k-1} + P \le S_k$, so an answer that breaks the rule is at least as low.
+
+**The chain.** The field $h$ of a variable is split evenly over its chain, and each chain edge adds $\lambda(1 - s s')$, which is 0 when the two qubits agree ([D-Wave's embedding code](https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/transforms.py) writes the same thing as a coupling and a constant). With one two-qubit chain, a broken state pays $2\lambda$. So every lowest state keeps the chain exactly when
+
+$$\lambda > \frac{E_{\text{whole}} - E_{\text{broken}}}{2},$$
+
+where $E_{\text{whole}}$ is the lowest total with the chain whole and $E_{\text{broken}}$ the lowest with it broken, before the chain term.
+
+**Worked example.** Costs 1, 2 and 3 with $k = 2$ and $P = 4$ give $h = (-1.5, -1, -0.5)$, every $J = 2$ and constant 7. All three items total 10 in both forms. With item 1 on two qubits, the chain stays whole in every lowest state when $\lambda > 1.25$.
+
+**Defaults and scale.** By default D-Wave's software uses [`uniform_torque_compensation`](https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_strength.py), which sets $\lambda = 1.414 \times$ the root-mean-square coupling $\times \sqrt{\text{average degree}}$. The lab takes it from the Ising couplings. When a chain does come back broken, the default is to [let its qubits vote](https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_breaks.py). By default $h$ and $J$ are also divided by one common factor to fit the chip's range ([solver parameters](https://docs.dwavequantum.com/en/latest/quantum_research/solver_parameters.html#auto-scale)). So when a very large chain strength sets that factor, your other values shrink on the chip. Gate-model circuits attack similar cost functions in [QAOA](/learn/qaoa/).
+
+</Depth>
+
+<Lab title="Penalty weight and chain strength" intro="Choose how many items to pick, the penalty weight and the chain strength. See the lowest answers, and whether the rule and the chain survive. Item 1 is the one on two qubits." model="Math calculation" notShown="Annealing, noise, the rescaling of values on a chip, or finding an embedding. Every state is tried one by one on a toy chip, so this says nothing about what an annealer returns.">
+  <Guess {...guess} />
+  <CalcLab id="qubo" lab={mathLab} />
+</Lab>

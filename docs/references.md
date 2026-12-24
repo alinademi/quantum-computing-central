@@ -52,6 +52,17 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | haner-2017-45qubit | Häner and Steiger | 2017 | 0.5 Petabyte simulation of a 45-qubit quantum circuit | arXiv | Paper | Research | - | arXiv:1704.01127 | https://arxiv.org/abs/1704.01127v2 | v2 |
 | pednault-2017-deferral | Pednault et al. | 2017 | Pareto-efficient quantum circuit simulation using tensor contraction deferral | arXiv | Preprint | Research | - | arXiv:1710.05867 | https://arxiv.org/abs/1710.05867v4 | v4, August 2020 |
 | pytket-pypi | Quantinuum | 2026 | pytket 2.18.6 release page | PyPI | Docs | Intro | - | - | https://pypi.org/project/pytket/2.18.6/ | released 16 December 2026 |
+| dimod-qubo-to-ising | D-Wave | 2026 | dimod 0.12.24: utilities.py (qubo_to_ising) | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dimod/blob/0.12.24/dimod/utilities.py | release 0.12.24 |
+| dwave-chain-breaks | D-Wave | 2026 | dwave-system 1.37.0: chain_breaks.py | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_breaks.py | release 1.37.0 |
+| dwave-chain-strength | D-Wave | 2026 | dwave-system 1.37.0: chain_strength.py | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/chain_strength.py | release 1.37.0 |
+| dwave-embedding-intro | D-Wave | - | Minor Embedding | Official docs | Docs | University | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html | Read 2026-12-24 |
+| dwave-models | D-Wave | - | Models | Official docs | Docs | Intro | - | - | https://docs.dwavequantum.com/en/latest/concepts/models.html | Read 2026-12-24 |
+| dwave-solver-parameters | D-Wave | - | QPU Solver Parameters | Official docs | Docs | University | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/solver_parameters.html | Read 2026-12-24 |
+| dwave-topologies | D-Wave | - | Annealing QPU Topologies | Official docs | Docs | University | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/topologies.html | Read 2026-12-24 |
+| dwave-transforms | D-Wave | 2026 | dwave-system 1.37.0: transforms.py | GitHub | Docs | University | - | - | https://github.com/dwavesystems/dwave-system/blob/1.37.0/dwave/embedding/transforms.py | release 1.37.0 |
+| ibm-estimator-io | IBM Quantum | - | Estimator inputs and outputs | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-input-output | Read 2026-12-24 |
+| ibm-execution-modes | IBM Quantum | - | Introduction to execution modes | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/execution-modes | Read 2026-12-24 |
+| ibm-sampler-io | IBM Quantum | - | Sampler inputs and outputs | Official docs | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/sampler-input-output | Read 2026-12-24 |
 | schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Theorem and proof read in Watrous TQI §5.3.2 and Wilde §18.2 |
 | brandao-2013-thermal | Brandão et al. | 2013 | Resource Theory of Quantum States Out of Thermal Equilibrium | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.250404 | arXiv:1111.3882 | https://arxiv.org/abs/1111.3882 | arXiv title: "The Resource Theory of Quantum States Out of Thermal Equilibrium" |
 | landauer-1961-heat | Landauer | 1961 | Irreversibility and Heat Generation in the Computing Process | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.53.0183 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Landauer's principle is read in Goold et al. 2016 Example 3 (arXiv:1505.07835) |
@@ -2474,7 +2485,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hybrid-loops | ibm-course-useqc | Your first quantum experiment: Experiment 2, Estimator | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/your-first-quantum-experiment#experiment-2-use-estimator-to-measure-the-energy |
 | hybrid-loops | cerezo-2021-vqa | Full paper: variational algorithms review | https://arxiv.org/abs/2012.09265 |
 | qubo | lucas-2014-ising | Full paper: Ising formulations | https://arxiv.org/abs/1302.5843 |
-| qubo | ibm-course-practice | Mapping: Max-cut | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/mapping#max-cut |
+| qubo | dwave-embedding-intro | Minor embedding: chains and chain strength | https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html |
+| qubo | dwave-models | Models: Ising and QUBO | https://docs.dwavequantum.com/en/latest/concepts/models.html |
 | run-on-hardware | ibm-course-useqc | Build and run: Run on a QPU and visualize results | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/build-and-run-your-first-quantum-program#run-on-a-qpu-and-visualize-results |
 | run-on-hardware | qiskit-docs | View backend details | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information |
 | run-on-hardware | ibm-course-utilityscale | Hardware: 3. Qubit properties | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties |
@@ -2693,7 +2705,7 @@ Blocked hosts. Where an open journal copy exists but its host is blocked, the Pi
 | trapped-ions, superconducting, neutral-atoms, spin-qubits, photonic, cryogenics | https://nap.nationalacademies.org/read/25196/chapter/7 | National Academies host blocked; would be the Beginner pick |
 | cuda-q | https://nvidia.github.io/cuda-quantum/latest/ | host blocked |
 | braket | https://docs.aws.amazon.com/braket/latest/developerguide/what-is-braket.html | host blocked |
-| qubo, sdk-zoo | https://docs.dwavequantum.com/ | host blocked |
+| sdk-zoo | https://docs.dwavequantum.com/ | host blocked |
 | openqasm | https://openqasm.com/ | host blocked |
 | qir | https://github.com/qir-alliance/qir-spec | github.com blocked |
 | open-systems-sim | https://qutip.org/ | host blocked |

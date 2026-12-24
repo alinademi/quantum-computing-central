@@ -39,6 +39,21 @@ test('the lab: every choice runs; a flip of all three changes no chance; bad inp
     assert.throws(() => runMathLab(mathLab, { pauli: 'X', qubit: '0', place: '0', ...bad }), InputError);
 });
 
-test('the guess: two bits flip', () => {
+test('Given an error that leaves the state unchanged, then the frame is a stabilizer of the final state and no chance changes', () => {
+  const same = (a: State, b: State) => Math.abs(Math.hypot(...a.reduce(([re, im], v, i) => [re + v.re * b[i].re + v.im * b[i].im, im + v.re * b[i].im - v.im * b[i].re], [0, 0])) - 1) < 1e-12;
+  const ideal = runOps(basis(3, 0), ops);
+  const unchanged: string[] = [];
+  for (const pauli of ['X', 'Y', 'Z'] as Pauli[]) for (let q = 0; q < 3; q++) for (let place = 0; place <= 3; place++) {
+    const before = runOps(basis(3, 0), ops.slice(0, place));
+    if (!same(before, runOps(before, [op(pauli, P[pauli], q)]))) continue;
+    unchanged.push(`${pauli}${q}@${place}`);
+    const frame = follow(pauli, q, place);
+    assert.ok(same(ideal, runOps(ideal, frame.x.flatMap((x, i) => [...(frame.z[i] ? [op('Z', Z, i)] : []), ...(x ? [op('X', X, i)] : [])]))));
+    assert.match(runMathLab(mathLab, { pauli, qubit: String(q), place: String(place) }).at(-1)!.value, /^No/);
+  }
+  assert.deepEqual(unchanged, ['X0@1', 'Z0@0', 'Z1@0', 'Z1@1', 'Z2@0', 'Z2@1', 'Z2@2']);
+});
+
+test('the guess: the frame marks two bits', () => {
   assert.equal(guess.choices[guess.answer], '2');
 });

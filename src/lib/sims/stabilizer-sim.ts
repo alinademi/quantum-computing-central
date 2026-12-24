@@ -1,5 +1,6 @@
-// One Pauli error in a 3-qubit GHZ circuit, followed as a Pauli frame: per qubit, is it flipped (X) or
-// phase-flipped (Z) relative to the run without the error. Phases of the whole frame are ignored.
+// One Pauli error in a 3-qubit GHZ circuit, followed as a Pauli frame: per qubit, a mark for a bit flip (X)
+// and one for a phase flip (Z). Flipping the X-marked bits of a run without the error gives an equally
+// likely run with it. Phases of the whole frame are ignored.
 import { makeGuess } from '../guess.ts';
 import { InputError, type MathLab } from './math-lab.ts';
 
@@ -45,9 +46,9 @@ export const mathLab: MathLab = {
     const unseen = frame.x.every((x) => x === frame.x[0]);
     return [
       { label: 'The error at the end of the circuit (the Pauli frame)', value: describe(frame) },
-      { label: 'Result bits flipped against the partner run without the error', value: flipped.length ? `${flipped.length}: qubit ${flipped.join(', ')}` : 'none' },
-      { label: 'If the partner run reads 000, this run reads', value: flip('000', frame.x) },
-      { label: 'If the partner run reads 111, this run reads', value: flip('111', frame.x) },
+      { label: 'Result bits the frame marks as flipped', value: flipped.length ? `${flipped.length}: qubit ${flipped.join(', ')}` : 'none' },
+      { label: 'A paired run without the error that reads 000 becomes', value: flip('000', frame.x) },
+      { label: 'A paired run without the error that reads 111 becomes', value: flip('111', frame.x) },
       { label: 'Do the chances of the results change?', value: unseen ? 'No: still 000 or 111, half each' : `Yes: ${flip('000', frame.x)} or ${flip('111', frame.x)}, half each` },
     ];
   },
@@ -55,8 +56,8 @@ export const mathLab: MathLab = {
 
 const answer = follow('X', 1, 2).x.filter(Boolean).length;
 export const guess = makeGuess({
-  question: 'The circuit is: H on qubit 0, CNOT from 0 to 1, CNOT from 1 to 2, then measure all three. An X error hits qubit 1 just after the first CNOT. How many result bits flip, against the run without the error that makes the same random choices?',
+  question: 'The circuit is: H on qubit 0, CNOT from 0 to 1, CNOT from 1 to 2, then measure all three. An X error hits qubit 1 just after the first CNOT. How many result bits does the Pauli frame mark as flipped at the end?',
   choices: ['None', '1', '2', '3'],
   answer,
-  why: `The second CNOT is controlled by qubit 1, so it copies the X to qubit 2. ${answer} bits flip: qubits 1 and 2.`,
+  why: `The second CNOT is controlled by qubit 1, so it copies the X to qubit 2. The frame marks ${answer} bits: qubits 1 and 2.`,
 });

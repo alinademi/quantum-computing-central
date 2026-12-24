@@ -41,7 +41,7 @@ Where the picture breaks: a team learns from practice, and the machine does not.
 
 <Depth level="engineer">
 
-**Definition** ([Cross and others, section II](https://arxiv.org/pdf/1811.12926v2#page=2)). Each of the m layers applies a random permutation and then a Haar-random SU(4) gate to each of the ⌊m/2⌋ pairs. A compiler may rewrite or approximate the circuit, but must make an honest attempt to run it. With ideal chances $p(x)$, the heavy set is $H = \{x : p(x) > p_\text{med}\}$, and the heavy probability of a run is $h = \sum_{x \in H} q(x)$, where q is what the machine really does. With d(m) the largest depth such that every depth up to it passes, $\log_2 V_Q = \max_m \min(m, d(m))$.
+**Definition** ([Cross and others, section II](https://arxiv.org/pdf/1811.12926v2#page=1)). A model circuit on m qubits has d layers. Each layer applies a random permutation and then a Haar-random SU(4) gate to each of the ⌊m/2⌋ pairs. A compiler may rewrite or approximate the circuit, but must make an honest attempt to run it. With ideal chances $p(x)$, the heavy set is $H = \{x : p(x) > p_\text{med}\}$, and the heavy probability of a run is $h = \sum_{x \in H} q(x)$, where q is what the machine really does. With d(m) the largest depth such that every depth up to it passes, $\log_2 V_Q = \max_m \min(m, d(m))$. The newer rule below and the lab use square circuits, d = m.
 
 **The 2019 pass rule** ([appendix C](https://arxiv.org/pdf/1811.12926v2#page=11)). Use at least $n_c = 100$ circuits, each run $n_s$ times, count the $n_h$ heavy results, and put $\hat h = n_h/(n_c n_s)$. Pass if
 

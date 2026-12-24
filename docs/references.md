@@ -360,6 +360,16 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | deraedt-2019-simulator | De Raedt et al. | 2019 | Massively parallel quantum computer simulator, eleven years later | Computer Physics Communications | Paper | Research | 10.1016/j.cpc.2018.11.005 | arXiv:1805.04708 | - | - |
 | devetak-2005-private | Devetak | 2005 | The Private Classical Capacity and Quantum Capacity of a Quantum Channel | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2004.839515 | arXiv:quant-ph/0304127 | - | - |
 | devitt-2016-cloud | Devitt | 2016 | Performing quantum computing experiments in the cloud | Physical Review A | Paper | University | 10.1103/PhysRevA.94.032329 | arXiv:1605.05709 | - | - |
+| bristol-2013-qcloud | University of Bristol | 2013 | Quantum in the Cloud | University of Bristol news | News release | Intro | - | - | https://www.bristol.ac.uk/news/2013/9720.html | Press release of 6 September 2013 |
+| ibm-2016-cloud | IBM | 2016 | IBM Makes Quantum Computing Available on IBM Cloud to Accelerate Innovation | IBM newsroom | News release | Intro | - | - | https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation | Press release of 4 May 2016; the maker's own claims |
+| aws-braket-how | Amazon Web Services | - | How Amazon Braket works | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html | Read 24 December 2026 |
+| aws-braket-queue | Amazon Web Services | - | When will my quantum task run? | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html | Read 24 December 2026 |
+| aws-braket-devices | Amazon Web Services | - | Amazon Braket supported devices and simulators | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html | Read 24 December 2026 |
+| aws-braket-quotas | Amazon Web Services | - | Amazon Braket quotas | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html | Read 24 December 2026 |
+| aws-braket-results | Amazon Web Services | - | Result types | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-result-types.html | Read 24 December 2026 |
+| azure-quantum-providers | Microsoft | 2026 | List of quantum computing providers on Azure Quantum | Microsoft Learn | Docs | University | - | - | https://learn.microsoft.com/en-us/azure/quantum/qc-target-list | Page dated 23 April 2026; read 24 December 2026 |
+| ibm-fair-share | IBM Quantum | - | Fair-share scheduler | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler | Read 24 December 2026 |
+| ibm-qpu-information | IBM Quantum | - | QPU information | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | Read 24 December 2026 |
 | dewolf-notes | de Wolf | 2019 | Quantum Computing: Lecture Notes | QuSoft, CWI and University of Amsterdam | Lecture notes | University | - | arXiv:1907.09415 | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | - |
 | ding-2023-multiple | Ding and Lin | 2023 | Simultaneous estimation of multiple eigenvalues with short-depth quantum circuit on early fault-tolerant quantum computers | Quantum | Paper | Research | 10.22331/q-2023-10-11-1136 | arXiv:2303.05714 | https://quantum-journal.org/papers/q-2023-10-11-1136/ | - |
 | divincenzo-2000-physical | DiVincenzo | 2000 | The Physical Implementation of Quantum Computation | Fortschritte der Physik | Paper | University | 10.1002/1521-3978(200009)48:9/11<771::AID-PROP771>3.0.CO;2-E | arXiv:quant-ph/0002077 | - | - |
@@ -2552,8 +2562,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | history | preskill-2021-forty | Section 1.3, From Feynman to Shor and beyond | https://arxiv.org/abs/2106.10522 |
 | history | dewolf-notes | Section 1.1, Introduction | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=13 |
 | nobel-prizes | myrvold-2024-bell | Section 4, Early experimental tests of Bell inequalities | https://plato.stanford.edu/entries/bell-theorem/#EarlExpeTestBellIneq |
-| cloud | ibm-course-useqc | Build and run: Run on a QPU and visualize results | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/build-and-run-your-first-quantum-program#run-on-a-qpu-and-visualize-results |
-| cloud | devitt-2016-cloud | Full paper: experiments in the cloud (2016) | https://arxiv.org/abs/1605.05709 |
+| cloud | devitt-2016-cloud | Section I, Introduction: the first cloud chips (PDF p. 1) | https://arxiv.org/pdf/1605.05709v4#page=1 |
+| cloud | aws-braket-queue | When will my quantum task run? | https://docs.aws.amazon.com/braket/latest/developerguide/braket-task-when.html |
+| cloud | ibm-fair-share | Fair-share scheduler | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler |
 | advantage | harrow-2017-supremacy | Full paper: quantum supremacy review | https://arxiv.org/abs/1809.07442 |
 | advantage | larose-2024-history | Section 2.1, General remarks on quantum advantage | https://arxiv.org/abs/2412.14703 |
 | advantage | preskill-2012-crossroads | Full paper: where "supremacy" was coined | https://arxiv.org/abs/1203.5813 |

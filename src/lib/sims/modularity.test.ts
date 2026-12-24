@@ -33,7 +33,8 @@ test('Given 25 pairs each microsecond round, then 25 million a second are needed
 test('Given the lab, then the start values show six rows and bad values are refused', () => {
   const rows = runMathLab(mathLab, defaults(mathLab));
   assert.deepEqual(rows.map((r) => r.value), ['2,720', '1,105', '2.461', 'less than 0.01%', '0.01054%', '2.50e+7']);
-  for (const bad of [{ chips: '3' }, { good: '98' }, { qubits: '10.5' }, { error: '60' }, { uses: '0' }, { round: '0' }, { pairs: '10001' }])
+  const refused: Record<string, string>[] = [{ chips: '3' }, { good: '98' }, { qubits: '10.5' }, { error: '60' }, { uses: '0' }, { round: '0' }, { pairs: '10001' }];
+  for (const bad of refused)
     assert.throws(() => mathLab.run({ ...defaults(mathLab), ...bad }), InputError);
   const edges: Record<string, string>[] = [{ qubits: '9999', good: '99', chips: '1', uses: '1000000000', error: '50' }, { good: '100', error: '0' }];
   for (const good of edges)

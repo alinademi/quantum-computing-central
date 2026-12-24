@@ -1,0 +1,51 @@
+---
+description: "Raw random bits can be biased and linked. How extractors turn them into fewer good bits, and what entropy tests can and cannot show."
+answer: "Raw bits from a physical source can be biased and can depend on each other. An extractor turns them into fewer bits that are close to fair. Entropy estimates and health tests, as in NIST SP 800-90B, check the source, but no test on its output can prove that it is random."
+myth:
+  claim: "A randomness extractor makes more randomness."
+  truth: "It cannot add any. A fixed procedure never makes its output harder to guess than its input. It gives fewer bits that are closer to fair. A seeded extractor also needs its own random seed."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/randomness-extraction.ts';
+
+<Depth level="kid">
+
+A bent coin lands heads more often than tails. You can still get a fair answer. Flip it twice. Heads then tails means "yes". Tails then heads means "no". Two the same: throw them away and try again. "Yes" and "no" now come up equally often, but you get far fewer answers than flips.
+
+Cleaning up uneven randomness like this is called extracting. You also keep checking the coin, in case it gets stuck.
+
+Where the picture breaks: the trick needs every flip to ignore the one before, and the coin to stay bent the same way. If flips tend to copy each other, the answers can still be guessed.
+
+</Depth>
+
+<Depth level="student">
+
+A physical source can give raw bits that are biased or that depend on each other, unlike the [ideal quantum coin flip](/learn/quantum-random/). How good is a raw bit? Ask how often your best single guess is right. That chance, p, gives the min-entropy, $-\log_2 p$ bits. It is never more than the [Shannon entropy](/learn/shannon-entropy/).
+
+**Von Neumann's trick.** It needs flips that are independent, with a bias that stays the same. Cut the bits into pairs. For 10 write 1, for 01 write 0, and drop 00 and 11. Both kept pairs have chance p(1 − p), so the output is fair.
+
+Worked example. A source gives 70% ones. Your best guess wins 70% of the time: about 0.515 bits of min-entropy per raw bit. The trick keeps 0.7 × 0.3 = 0.21 bits per raw bit.
+
+**Limit.** If each bit tends to repeat the one before, the output is still half ones, but it can be guessed. The lab shows this.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Min-entropy.** $H_{\min}(X)=-\log_2\max_x\Pr[X=x]$.
+
+**No fixed extractor fits all sources.** Take any f from n bits to one bit. One output value has at least $2^{n-1}$ inputs. A source uniform on them has min-entropy at least n − 1, and f of it is constant. A fixed function works only for [special families of sources](https://arxiv.org/pdf/1604.03304v2#page=35), such as von Neumann's.
+
+**Seeded extractors.** Pick h from a two-universal family: two different inputs collide with chance at most $2^{-m}$. Pick it with a uniform seed S, independent of the source X, with $H_{\min}(X)\ge k$. Then the pair (S, h(X)) is within statistical distance $\tfrac12\,2^{-(k-m)/2}$ of the seed with m uniform bits. This is the [leftover hash lemma](https://arxiv.org/pdf/1604.03304v2#page=37). So the output must be shorter than k, and the seed is not free: it must be random already and independent of the source. Toeplitz matrices are a [common choice](https://arxiv.org/pdf/1510.08957v2#page=22).
+
+**Checking the source.** [NIST SP 800-90B](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf#page=13) (January 2018) splits an entropy source into a noise source, an optional conditioning step and health tests. It [estimates min-entropy](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf#page=19), on one track for independent, identically distributed samples and on another for the rest, where [the lowest of several estimates](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf#page=48) is taken. [Health tests](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf#page=33) watch for failures while the source runs. These are estimates and alarms: [testing output can never rule out](https://arxiv.org/pdf/1510.08957v2#page=2) a fixed string made to pass. On 24 December 2026, [NIST's page](https://csrc.nist.gov/pubs/sp/800/90/b/final) still listed the 2018 version as final, with two number errata noted in May 2025. NIST SP 800-90C (September 2025) covers [how such a source feeds a bit generator](https://csrc.nist.gov/pubs/sp/800/90/c/final).
+
+</Depth>
+
+<Lab title="Cleaned, but can you still guess it?" intro="Pick a source of raw bits. Von Neumann's trick cleans it. See how well you can guess a bit before and after." model={["Ideal probabilities", "Math calculation"]} notShown="Entropy estimators, health tests, seeded extractors and real sources.">
+  <Guess {...guess} />
+  <CalcLab id="randomness-extraction" lab={mathLab} />
+</Lab>

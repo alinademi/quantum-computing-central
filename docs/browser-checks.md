@@ -1,6 +1,6 @@
 # Browser regression checks
 
-[#329](https://github.com/alinademi/quantum-algos/issues/329), implemented against main `51bb730fb68588d5b4d268667ccbdcfc6d05e6f9`.
+[#329](https://github.com/alinademi/quantum-computing-central/issues/329), implemented against main `51bb730fb68588d5b4d268667ccbdcfc6d05e6f9`.
 
 ## Run
 

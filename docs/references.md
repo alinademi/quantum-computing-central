@@ -114,6 +114,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | india-2025-nqm-releases | Press Information Bureau, India | 2025 | Annexure: released and utilized amounts by institute | PIB | Report | University | - | - | https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025123716301.pdf | - |
 | ionq-2025-accelerated | IonQ | 2025 | IonQ's accelerated roadmap | IonQ blog | Vendor blog | Intro | - | - | https://ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality | Vendor claim; 13 June 2025; read 24 December 2026 |
 | ionq-roadmap | IonQ | - | Roadmap | IonQ | Vendor release | Intro | - | - | https://ionq.com/roadmap | Vendor claim; undated, read 24 December 2026 |
+| isakov-2021-qsim | Isakov et al. | 2021 | Simulations of Quantum Circuits with Approximate Noise using qsim and Cirq | arXiv | Preprint | Research | - | arXiv:2111.02396 | https://arxiv.org/pdf/2111.02396v1 | Preprint of November 2021; read 24 December 2026 |
 | itano-1993-projection-noise | Itano et al. | 1993 | Quantum projection noise: Population fluctuations in two-level systems | Physical Review A | Paper | Research | 10.1103/PhysRevA.47.3554 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104953 | NIST copy; scanned pages |
 | huie-2023-readout | Huie et al. | 2023 | Repetitive readout and real-time control of nuclear spin qubits in 171Yb atoms | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.030337 | arXiv:2305.02926 | - | - |
 | hume-2007-repetitive | Hume, Rosenband and Wineland | 2007 | High-Fidelity Adaptive Qubit Detection through Repetitive Quantum Nondemolition Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.99.120502 | arXiv:0705.1870 | - | arXiv title: "High-Fidelity, Adaptive Qubit Measurements through Repetitive Information Transfer" |
@@ -2928,7 +2929,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | statevector-sim | qiskit-aer-simulator | Methods, precision and fusion settings | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html |
 | density-matrix-sim | qiskit-docs | Build noise models | https://quantum.cloud.ibm.com/docs/en/qiskit/build-noise-models |
 | density-matrix-sim | cirq-docs | Noisy simulation | https://quantumai.google/cirq/simulate/noisy_simulation |
-| density-matrix-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/abs/1211.6518 |
+| density-matrix-sim | johansson-2013-qutip | Full paper: QuTiP | https://arxiv.org/pdf/1211.6518v1 |
 | stabilizer-sim | gidney-2021-stim | How Stim tracks errors as frames | https://quantum-journal.org/papers/q-2021-07-06-497/pdf/#page=8 |
 | stabilizer-sim | aaronson-2004-stabilizer | The tableau method | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | stabilizer-sim | aaronson-2018-notes | Section 28.1, The Gottesman-Knill theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |

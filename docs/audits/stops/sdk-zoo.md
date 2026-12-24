@@ -1,6 +1,6 @@
 # sdk-zoo: lesson build (#272)
 
-[Issue #272](https://github.com/alinademi/quantum-computing-central/issues/272). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/sdk-zoo.mdx` in the commit that adds this file. Sim `src/lib/sims/sdk-zoo.ts`, tests `sdk-zoo.test.ts`.
+[Issue #272](https://github.com/alinademi/quantum-computing-central/issues/272). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/sdk-zoo.mdx` at commit 1af2f6db2f5b63ba1e02235d1d6846359f837ff5. Sim `src/lib/sims/sdk-zoo.ts`, tests `sdk-zoo.test.ts`.
 
 **Scope:** pyQuil, Ocean, Strawberry Fields, Qrisp, Classiq and others, and how to pick by goal and hardware. **Needs:** hello-quantum (built).
 

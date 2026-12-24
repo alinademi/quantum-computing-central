@@ -1,6 +1,6 @@
 # cuda-q: lesson build (#273)
 
-[Issue #273](https://github.com/alinademi/quantum-computing-central/issues/273). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/cuda-q.mdx` in the commit that adds this file. Sim `src/lib/sims/cuda-q.ts`, tests `cuda-q.test.ts`.
+[Issue #273](https://github.com/alinademi/quantum-computing-central/issues/273). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/cuda-q.mdx` at commit 03c7dd775b05725467a09d080168445ddc101b8c. Sim `src/lib/sims/cuda-q.ts`, tests `cuda-q.test.ts`.
 
 **Scope:** NVIDIA's open platform for hybrid programs on GPUs, simulators and QPUs. **Needs:** hello-quantum (built).
 

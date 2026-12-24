@@ -1,6 +1,6 @@
 # braket: lesson build (#271)
 
-[Issue #271](https://github.com/alinademi/quantum-computing-central/issues/271). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/braket.mdx` in the commit that adds this file. Sim `src/lib/sims/braket.ts`, tests `braket.test.ts`.
+[Issue #271](https://github.com/alinademi/quantum-computing-central/issues/271). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/braket.mdx` at commit b8e568eb6ccb8da300f92dd89333037723437fd9. Sim `src/lib/sims/braket.ts`, tests `braket.test.ts`.
 
 **Scope:** One Python SDK to reach several vendors' machines and simulators on AWS. **Needs:** hello-quantum, cloud (built).
 

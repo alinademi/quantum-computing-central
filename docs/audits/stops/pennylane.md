@@ -1,6 +1,6 @@
 # pennylane: lesson build (#270)
 
-[Issue #270](https://github.com/alinademi/quantum-computing-central/issues/270). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/pennylane.mdx` in the commit that adds this file. Sim `src/lib/sims/pennylane.ts`, tests `pennylane.test.ts`.
+[Issue #270](https://github.com/alinademi/quantum-computing-central/issues/270). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/pennylane.mdx` at commit d89f0db5b77fba70f6f9b914526c36a32b42b666. Sim `src/lib/sims/pennylane.ts`, tests `pennylane.test.ts`.
 
 **Scope:** Xanadu's library for differentiable circuits and quantum machine learning across many backends. **Needs:** hello-quantum, variational (built).
 

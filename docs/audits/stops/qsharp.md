@@ -1,6 +1,6 @@
 # qsharp: lesson build (#268)
 
-[Issue #268](https://github.com/alinademi/quantum-computing-central/issues/268). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/qsharp.mdx` in the commit that adds this file. Sim `src/lib/sims/qsharp.ts`, tests `qsharp.test.ts`.
+[Issue #268](https://github.com/alinademi/quantum-computing-central/issues/268). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/qsharp.mdx` at commit 305b3eea4018f3de5bb21b0596a04e380683765c. Sim `src/lib/sims/qsharp.ts`, tests `qsharp.test.ts`.
 
 **Scope:** Microsoft's quantum language and kit, with a resource estimator and Azure Quantum access. **Needs:** hello-quantum (built).
 

@@ -1,6 +1,6 @@
 # qiskit: lesson build (#266)
 
-[Issue #266](https://github.com/alinademi/quantum-computing-central/issues/266). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/qiskit.mdx` in the commit that adds this file. Sim `src/lib/sims/qiskit.ts`, tests `qiskit.test.ts`.
+[Issue #266](https://github.com/alinademi/quantum-computing-central/issues/266). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/qiskit.mdx` at commit 831f7c76db7526c55d41f418a97d26e0e60a2243. Sim `src/lib/sims/qiskit.ts`, tests `qiskit.test.ts`.
 
 **Scope:** IBM's open-source SDK: circuits, transpiler, primitives, runtime; v2.0 removed pulse control. **Needs:** hello-quantum (built).
 

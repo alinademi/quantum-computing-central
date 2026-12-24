@@ -1,6 +1,6 @@
 # cirq: lesson build (#269)
 
-[Issue #269](https://github.com/alinademi/quantum-computing-central/issues/269). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/cirq.mdx` in the commit that adds this file. Sim `src/lib/sims/cirq.ts`, tests `cirq.test.ts`.
+[Issue #269](https://github.com/alinademi/quantum-computing-central/issues/269). Writer evidence for a new lesson, 2026-12-24. Line numbers refer to `src/content/stops/cirq.mdx` at commit 50e9c435114a9926018e846183819453ce42d7bf. Sim `src/lib/sims/cirq.ts`, tests `cirq.test.ts`.
 
 **Scope:** Google's Python SDK for near-term circuits with device-aware layers, paired with the qsim simulator. **Needs:** hello-quantum (built).
 

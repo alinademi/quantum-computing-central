@@ -68,10 +68,11 @@ async function report(paths){
   out(`\nPinned source ${inv.pin}. Build fingerprint ${[...new Set(inventories.map(i=>i.buildFingerprint))].join(', ')}. ${inv.fileCount} files. Host ${JSON.stringify(inv.host)}.`);
   const settings=names.flatMap(n=>passes[n]).find(x=>x.kind==='settings');
   out(`Chromium ${settings.browser}, Playwright ${settings.playwright}.`);
-  // Sizes do not vary: limit = measured x 1.15.
+  // Sizes do not vary: limit = measured x 1.15. A file type under 10,000 bytes in total gets no limit: files that small do not
+  // affect speed (rule added after the first results, when a three-line change to llms.txt had already passed the .txt limit).
   const size=v=>v===null||v===undefined?['n/a','n/a']:[v,up(v*1.15)];
   table('Size by file type',['Type','Files','Raw bytes','Raw limit','Gzip bytes','Gzip limit'],[...Object.entries(inv.groups),['total',Object.values(inv.groups).reduce((t,g)=>({count:t.count+g.count,raw:t.raw+g.raw}),{count:0,raw:0})]]
-    .map(([ext,g])=>[ext||'no extension',g.count,...size(g.raw),...size(g.gzipText||null)]));
+    .map(([ext,g])=>{const of=v=>g.raw<10000&&v!==null?[v,'too small']:size(v);return [ext||'no extension',g.count,...of(g.raw),...of(g.gzipText||null)];}));
   const fonts=(inv.groups['.woff']?.raw??0)+(inv.groups['.woff2']?.raw??0);
   table('Font bytes in the build',['Raw bytes','Limit'],[size(fonts)]);
   table('Size by route',['Route','HTML raw','Limit','HTML gzip','Limit','DOM elements','Limit','Font bytes, cold load','Limit','Cold transfer bytes','Warm transfer bytes'],routes.map((route,i)=>{

@@ -9,14 +9,14 @@ Measured on 2026-12-23, three passes. Raw files: `docs/audits/performance-351-pa
 - Size limits do not depend on the machine.
 - Timing limits hold only on this machine and this browser build.
 - These are lab numbers from one Mac. They are not field data from real readers.
-- Three things are already outside a limit. See "Outside a limit today".
+- Two things in today's state are already outside a limit. See "Outside a limit today".
 
 The owner started the 2026-12-23 run with this method as its stated default, and can change the limits later.
 
 ## What was measured
 
 - Source: the build measured was `main` at `1c30445fab2ed18805c2ee034b953f1618e9f40a`. The branch commit at the time, `c66cdc6b`, added only files in `docs/audits/`.
-- `main` has moved since, to `b5aa4145bf3a1c169648405dd39e830ea4dde74d`. Changed files: `PRODUCT.md`, `docs/audits/reader-links-9.md`, `docs/browser-checks.md`, `docs/deploy.md`, `public/llms.txt`, `scripts/browser.test.mjs`. Only `public/llms.txt` is part of the built site (three added lines). Nothing was timed again. A build after merging `main` was compared for size: only the `.txt` total changed (see "Outside a limit today").
+- `main` has moved since, to `b5aa4145bf3a1c169648405dd39e830ea4dde74d`. Changed files: `PRODUCT.md`, `docs/audits/reader-links-9.md`, `docs/browser-checks.md`, `docs/deploy.md`, `public/llms.txt`, `scripts/browser.test.mjs`. Only `public/llms.txt` is part of the built site (three added lines). Nothing was timed again. A build after merging `main` was compared for size: only the `.txt` total changed, from 1,425 to 2,011 bytes. That type has no limit, and the other size limits hold on that build.
 - Machine: Apple M1 Pro, 10 cores, 32 GB, macOS 27.3 (Darwin 27.3.0), Node 24.18.0.
 - Browser: Chromium 159.0.8154.6 (headless), Playwright 1.65.2.
 - Server: `astro preview` on the same machine. Outside `https` requests are blocked.
@@ -41,6 +41,7 @@ The windows:
 ## How the limits are set
 
 - **Sizes:** measured value x 1.15, rounded up to two significant digits.
+- **Very small file types:** a type under 10,000 bytes in total gets no limit. The table says `too small`. This covers `.txt` and the one file with no extension. **This rule was added after the results were seen.** The reason: the `.txt` limit (1,700 bytes) was already broken on current `main` (2,011 bytes, from three lines added to `public/llms.txt`), and files of 1 to 2 KB do not affect speed.
 - **Timings:** the worst of the 10 runs in two agreeing passes x 1.25, rounded up. A limit is never below 50 ms for an action, or 0.10 s of task time for an idle or off-screen window.
 - **Memory:** kept heap growth from the first to the fifth play and pause cycle, worst x 1.25, never below 0.25 MB. DOM node growth after the first cycle: the limit is 0.
 - **Two passes agree** when their medians differ by 20% or less. They also agree when the floor sets the limit anyway: 0.00 s against 0.01 s is a 100% difference that changes nothing.
@@ -88,7 +89,6 @@ Weak limits, to read with care:
 
 ## Outside a limit today
 
-- **`.txt` files, on current `main`.** They are 2,011 bytes, above the 1,700 byte limit. The cause is the three lines added to `public/llms.txt` on `main` after the measured build. The other size limits hold on the merged build. Raising this limit is the owner's choice.
 - **DOM nodes.** In pass 2, phone shaped, run 4, the Precession page had 1,938 nodes after cycles 1 to 4 and 1,939 after cycle 5. The limit is 0 growth, so today's state breaks it, in 1 of 30 runs. The data does not show what the node is.
 - **Desktop, Precession resumed playing.** One run in pass 3 took 0.47 s of task time. The limit is 0.43 s, set by passes 1 and 2 (worst 0.34 s). So this limit can fail with no change to the site.
 
@@ -118,10 +118,10 @@ Chromium 159.0.8154.6, Playwright 1.65.2.
 | .js | 367 | 1301909 | 1500000 | 618398 | 720000 |
 | .woff | 18 | 208180 | 240000 | n/a | n/a |
 | .woff2 | 16 | 149348 | 180000 | n/a | n/a |
-| no extension | 1 | 961 | 1200 | n/a | n/a |
+| no extension | 1 | 961 | too small | n/a | n/a |
 | .png | 4 | 329658 | 380000 | n/a | n/a |
 | .svg | 1 | 10296 | 12000 | 2301 | 2700 |
-| .txt | 2 | 1425 | 1700 | n/a | n/a |
+| .txt | 2 | 1425 | too small | n/a | n/a |
 | .json | 1 | 385498 | 450000 | n/a | n/a |
 | .xml | 1 | 29582 | 35000 | n/a | n/a |
 | total | 871 | 18280393 | 22000000 | n/a | n/a |

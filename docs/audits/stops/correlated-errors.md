@@ -1,6 +1,6 @@
 # correlated-errors: lesson build (#148)
 
-[Issue #148](https://github.com/alinademi/quantum-algos/issues/148). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 32a9ea755bbc36894758949ad650f1476b4c13f0. Line numbers refer to `src/content/stops/correlated-errors.mdx` at that commit. Sim `src/lib/sims/correlated-errors.ts`, tests `correlated-errors.test.ts`.
+[Issue #148](https://github.com/alinademi/quantum-algos/issues/148). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 0f153f3d63a5277b502d031f86aa954cf05b3423. Line numbers refer to `src/content/stops/correlated-errors.mdx` at that commit. Sim `src/lib/sims/correlated-errors.ts`, tests `correlated-errors.test.ts`.
 
 **Scope:** bursts that hit many qubits at once break the "errors are independent" rule codes rely on. **Needs:** noise-sources, threshold (built).
 

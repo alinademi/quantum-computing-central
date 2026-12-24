@@ -1,0 +1,97 @@
+---
+description: "Shared test sets for quantum computers and their software: QED-C, SupermarQ, MQT Bench and Benchpress, what each measures and what it leaves out."
+answer: "A benchmark suite is a shared set of test circuits with agreed rules. Some suites score what a machine puts out, others test the software that prepares circuits. A result covers only that suite's circuits, sizes and measures."
+myth:
+  claim: "One benchmark score tells you which machine is best."
+  truth: "It tells how that set of circuits did, at that size, with that way of compiling and scoring. Change any of these and the order of two machines may change."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/benchmark-tools.ts';
+
+<Depth level="kid">
+
+A school sports day has many events: running, jumping, throwing. Each shows something different. Winning the sprint does not make you the best thrower, and no single event says who is best at everything.
+
+A benchmark suite is a sports day for quantum computers, or for the programs that prepare their work. Everyone gets the same events and the same rules.
+
+Good judging also takes luck into account. On a true-or-false test, pure guessing gets about half right, so half right should count as nothing.
+
+Where the picture breaks: for a quantum computer, how much luck alone can score changes from one event to the next.
+
+</Depth>
+
+<Depth level="student">
+
+**The idea.** One test, such as [quantum volume](/learn/quantum-volume/), gives one number from one kind of circuit. A **benchmark suite** collects many circuits, with rules for running and scoring them. Four examples do different jobs.
+
+**QED-C suite** (from an industry group, the Quantum Economic Development Consortium).
+
+- Measures: [how good the results are, and how long the run takes](https://arxiv.org/pdf/2110.03137v3#page=7), on circuits taken from known algorithms, as their width (qubits) and depth (layers) grow.
+- Leaves out: any task not on [its list](https://arxiv.org/pdf/2110.03137v3#page=6). The paper says it [looks mainly at result quality](https://arxiv.org/pdf/2110.03137v3#page=5), not at speed.
+
+**SupermarQ.**
+
+- Measures: a score for each of [eight applications](https://arxiv.org/pdf/2202.11045v3#page=2) run on real machines, and describes each application by [six features](https://arxiv.org/pdf/2202.11045v3#page=4) of its circuit.
+- Leaves out: its two error-correction items only [copy the shape of the circuits](https://arxiv.org/pdf/2202.11045v3#page=7). They correct no errors.
+
+**MQT Bench.**
+
+- Offers circuits for testing design software, not machines: [over 70,000 of them, 2 to 130 qubits](https://arxiv.org/pdf/2204.13719v3#page=1) (paper version of July 2023).
+- Leaves out: a circuit file alone says nothing about how well any machine runs it.
+
+**Benchpress.**
+
+- Measures software kits that build and [transpile](/learn/transpilation/) circuits: time taken, number of gates and depth.
+- Leaves out: the circuits are [not run on hardware](https://arxiv.org/pdf/2409.08844v2#page=4). Its authors work at IBM, which makes one of the kits tested.
+
+**Worked example.** A circuit should give one of two results, out of 16, half the time each. Say half of the output is pure noise. The plain score, where 1 is perfect, comes out as 0.5625. Pure noise alone would score 0.125. Taking that floor out leaves 0.5, the share of the ideal answer that was left.
+
+**Limit.** A score speaks for the circuits that were run, at the sizes that were run. It does not say how a different program will do.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Plain score.** For an ideal output distribution $P$ and a measured one $Q$, the classical fidelity (closely tied to the Hellinger distance) is
+
+$$
+F(P,Q)=\Big(\sum_x\sqrt{P(x)\,Q(x)}\Big)^2 .
+$$
+
+**What QED-C uses.** It [subtracts the score of the uniform distribution](https://arxiv.org/pdf/2110.03137v3#page=9) $U$ and rescales:
+
+$$
+F_{\rm norm}=\max\Big\{0,\ \frac{F(P,Q)-F(P,U)}{1-F(P,U)}\Big\}.
+$$
+
+It is 1 for exact output and 0 for pure noise. It has no value when $P$ is itself uniform, and the paper says it behaves badly near that case.
+
+**A case you can prove.** Let $P$ be $1/k$ on $k$ of $N$ results, and $Q=(1-s)P+sU$. Every one of the $k$ terms is the same, so
+
+$$
+F(P,Q)=(1-s)+s\,\frac{k}{N},
+\qquad
+F_{\rm norm}=1-s .
+$$
+
+Real noise is not a plain mix with uniform output, so on hardware the score is not "the share of good runs".
+
+**Cost of scoring.** $P$ must be known. For some QED-C circuits that needs [a classical simulation whose cost grows exponentially](https://arxiv.org/pdf/2110.03137v3#page=6) with the qubit count.
+
+**Depth depends on a choice.** QED-C counts depth after [transpiling to one fixed gate set](https://arxiv.org/pdf/2110.03137v3#page=9) with all qubits connected, and calls that choice unavoidably subjective.
+
+**Features.** SupermarQ's six are program communication, critical depth, entanglement ratio, parallelism, liveness and measurement. For example, [program communication](https://arxiv.org/pdf/2202.11045v3#page=4) is $\sum_i d_i/(N(N-1))$, where $d_i$ counts the other qubits that qubit $i$ shares a two-qubit gate with. It is 0 for no two-qubit gates and 1 when every pair interacts.
+
+**Levels of a circuit.** MQT Bench gives each circuit at [four levels](https://arxiv.org/pdf/2204.13719v3#page=3): algorithm, gates not tied to a device, a device's own gates, and placed on the device's qubits. So a tool can be tested on the input it really takes.
+
+**Software tests.** Benchpress (preprint version of February 2025) ran [1,066 tests on each of seven kits](https://arxiv.org/pdf/2409.08844v2#page=2), in versions current on 30 August 2024. A smaller compiled circuit is not a promise of a better result: it notes that [noise-aware choices pushed too hard can hurt](https://arxiv.org/pdf/2409.08844v2#page=4), and it does not measure output quality.
+
+</Depth>
+
+<Lab title="Score a noisy output" intro="Four qubits, 16 results. Pick how wide the ideal answer is and how much pure noise is mixed into the output." model="Math calculation" notShown="Real noise, shot noise, run time, and the full procedure of any suite.">
+  <Guess {...guess} />
+  <CalcLab id="benchmark-tools" lab={mathLab} />
+</Lab>

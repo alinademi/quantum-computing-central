@@ -113,6 +113,8 @@ Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commit: `917d1e71`. Curriculum 
 | Beals sixth power; fourth power; tight up to logs by pointer functions | 28 | SOURCE-VERIFIED | Beals: D in O(Q2^6); Aaronson et al. Theorem 2; Ambainis et al. abstract |
 | Aaronson-Ambainis study symmetric promise problems | 28 | SOURCE-VERIFIED | Theorem 5: R = O(Q^7 polylog Q) |
 | Deutsch-Jozsa amplitude, N/2+1, miss formula, constant calls; Simon uses another promise | 28 | PROVEN | Direct |
+| The paper states a large-promise conjecture: defined on a share δ, correct on all but a share ε, poly(Q₂, 1/ε, 1/δ) queries | 28 | SOURCE-VERIFIED (that it is stated) | Aaronson-Ambainis v3, Conjecture 4 and its equivalent form Conjecture 33; 7.1 in the numbering the short proof uses |
+| Preprints from November 2026 report a proof | 28 | Reported in preprints, proof not checked | Turturean v1, Theorem 1.1 and Corollary 1.2; Huffstutler et al. v1, Theorem 2 |
 | Lab rows, notShown, Guess 5 | 38-41 | PROVEN | All 12 settings recomputed |
 
 ### Findings
@@ -128,9 +130,10 @@ All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay 
 | beals-2001-polynomials | https://arxiv.org/pdf/quant-ph/9802049 | `afec116657493976b70df7dcb8b174c8c0be55a9337d9e035afd5f1fc4d9cd4c` | §5 |
 | Aaronson et al. 2021 | https://arxiv.org/pdf/2010.12629 | `445a34b0653042ad482bd95bc2c333d476df7ade6ce5d9ec45714f5b249e39ab` | v1, Theorems 1-2 |
 | Ambainis et al. 2017 | https://arxiv.org/pdf/1506.04719 | `1b7803487ac696b1f8d81ee7bc26d55ed7a3c4ff4b78928faa269b71358fe66c` | v3, abstract; the construction was checked in #433 |
-| aaronson-2014-structure | https://arxiv.org/pdf/0911.0996 | `9f8364b904ebda332808a76448578ea3bd8bbd60e7f03893cbcd24e63b46f09d` | v3, Theorem 5 |
+| aaronson-2014-structure | https://arxiv.org/pdf/0911.0996 | `9f8364b904ebda332808a76448578ea3bd8bbd60e7f03893cbcd24e63b46f09d` | v3, Theorem 5; Conjectures 4 and 33 |
 | Blanc et al. 2026 | https://arxiv.org/pdf/2611.11626 | `dfd3d09f76577a97e1dff277ff83611f1b9985960a6c7fd01c9409c3c3ff97ef` | abstract, §1 (newer work, not a lesson link) |
-| Huffstutler et al. 2026 | https://arxiv.org/pdf/2611.12795 | `c5c1d6cebb8f4cc7efed8b081586f42c6a07b638a5ea6d01519d8992f6a2ad70` | abstract, §1 (newer work, not a lesson link) |
+| turturean-2026-aa | https://arxiv.org/pdf/2611.09773 | `e990285f8f0e1c84b36daa8e2bd4d1293f17edb83296ca3eabf3a63d20b4ed9c` | v1, abstract, §1.1-1.2, Theorem 1.1 |
+| huffstutler-2026-aa | https://arxiv.org/pdf/2611.12795 | `c5c1d6cebb8f4cc7efed8b081586f42c6a07b638a5ea6d01519d8992f6a2ad70` | abstract, Conjecture 1, Theorem 2 |
 
 ### Own computation
 
@@ -138,7 +141,9 @@ Miss probability by listing every balanced input and every set of k positions, f
 
 ### Newer work
 
-The Aaronson-Ambainis conjecture was proved in November 2026 (Turturean's preprint; two expositions above, not peer reviewed as far as found). With it, a quantum decision algorithm can be simulated classically on most inputs with polynomially many queries. The lesson never calls the conjecture open and nothing in it becomes false. Adding this result would be a new Scope point: an owner or reviewer decision, not made here.
+Three preprints of November 2026 report a proof of the Aaronson-Ambainis conjecture (Turturean; Blanc et al.; Huffstutler et al.). On 2026-12-24 the arXiv record showed only v1 of each and no withdrawal note. They are not peer reviewed, and neither the proof nor its Lean files were checked here. After the first review of this lesson the coordinator asked for the result on the page; it is added to the engineer level as reported, not as established.
+
+Searched `src/content`, `src/pages` and `docs/curriculum.md` for sentences this result would change (random oracle, open, conjecture, need for structure, near BQP, BPP or query counts): none. The open statements found are about BQP against BPP, NP or QMA, or about mixing speedups.
 
 ### Checks
 

@@ -19,6 +19,10 @@ DOCS_PREFIXES = ('.github/ISSUE_TEMPLATE/',)
 # Suite files run only by the heavy job (seo.test is imported by browser.test),
 # so a change to one is a site change. Every other script stays full.
 SITE_TESTS = {'scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs'}
+# Audit data the site is built from (/evidence/): a change to it is a site change, not docs.
+SITE_DATA = {'docs/audits/claims.json', 'docs/audits/claims-extra.json'}
+# Dependency files: every local check still runs; only the online reference lookup is skipped.
+PACKAGES = {'package.json', 'package-lock.json'}
 # Only these change how CI itself runs.
 POLICY = ('scripts/ci_scope.py', 'scripts/test_ci_scope.py')
 
@@ -35,8 +39,19 @@ def git(*args):
     return subprocess.check_output(['git', *args], text=True, timeout=60).strip()
 
 
-def successful_run(payload, repo, sha, branch, skip_run=None):
-    """Only exact, same-repository Check push runs; do not hide a newer failure."""
+def check_passed(reply):
+    """True when a run's `check` job passed and none of its jobs has failed."""
+    jobs = reply['jobs']
+    check = [job for job in jobs if job['name'] == 'check']
+    return (reply['total_count'] == len(jobs) and len(check) == 1
+            and check[0]['status'] == 'completed' and check[0]['conclusion'] == 'success'
+            and all(job['conclusion'] in (None, 'success', 'skipped') for job in jobs))
+
+
+def successful_run(payload, repo, sha, branch, skip_run=None, jobs=None):
+    """Only exact, same-repository Check push runs; do not hide a newer failure.
+
+    With `jobs`, a named branch may also use a run still in progress whose `check` job passed."""
     if not isinstance(payload, dict) or not isinstance(payload.get('workflow_runs'), list):
         return None
     runs = payload['workflow_runs']
@@ -65,15 +80,19 @@ def successful_run(payload, repo, sha, branch, skip_run=None):
     latest = max(candidates, key=lambda run: run['id'])
     if latest.get('status') == 'completed' and latest.get('conclusion') == 'success':
         return latest['id']
+    if (jobs and branch is not None and latest.get('status') == 'in_progress'
+            and latest.get('conclusion') is None and check_passed(jobs(latest['id']))):
+        return latest['id']
     return None
 
 
-def lookup(sha, branch):
+def lookup(sha, branch, busy=False):
     repo = os.environ['GITHUB_REPOSITORY']
     query = f'repos/{repo}/actions/workflows/check.yml/runs?head_sha={sha}&event=push&per_page=100'
-    payload = json.loads(subprocess.check_output(['gh', 'api', query], text=True, timeout=30))
+    payload = gh_api(query)
     skip = os.environ.get('GITHUB_RUN_ID', '')
-    return successful_run(payload, repo, sha, branch, int(skip) if skip.isdigit() else None)
+    jobs = (lambda run_id: gh_api(f'repos/{repo}/actions/runs/{run_id}/jobs?per_page=100')) if busy else None
+    return successful_run(payload, repo, sha, branch, int(skip) if skip.isdigit() else None, jobs)
 
 
 def changes(git, base, head):
@@ -92,6 +111,8 @@ def changes(git, base, head):
 
 
 def is_docs(path):
+    if path in SITE_DATA:
+        return False
     return path in DOCS or path.startswith(DOCS_PREFIXES) or (
         path.startswith(('docs/audits/', 'docs/research/'))
         and PurePosixPath(path).suffix in ('.md', '.json', '.jsonl', '.txt', '.pdf', '.log'))
@@ -104,10 +125,10 @@ def mode_for_changes(files):
             return 'full'
         if is_docs(path):
             continue
-        if path == 'docs/curriculum.md' or path in SITE_TESTS or path.startswith(('src/', 'public/')):
+        if path == 'docs/curriculum.md' or path in SITE_DATA or path in SITE_TESTS or path in PACKAGES or path.startswith(('src/', 'public/')):
             mode = 'app'
         else:
-            # Registry, dependencies, configuration, tool changes, and unknown paths.
+            # Registry, configuration, tool changes, and unknown paths.
             return 'full'
     return mode
 
@@ -227,9 +248,12 @@ def plan(kind, event, git=git, lookup=lookup):
             files = changes(git, base, head)
         if not SHA.fullmatch(base) or base not in git('rev-list', '--first-parent', ref).splitlines():
             return Plan('full', 'no verified first-parent main baseline')
-        if not (run := lookup(base, main)):
+        # A branch does not wait for main's heavy job; it never runs those suites itself.
+        # A push to main still needs a completed green run.
+        busy = kind != 'push' or event['ref'] != 'refs/heads/' + main
+        if not (run := lookup(base, main, busy=busy)):
             return Plan('full', 'no successful baseline Check')
-        return Plan(mode_for_changes(files), 'whole candidate diff against green main', base, run)
+        return Plan(mode_for_changes(files), 'whole candidate diff against the main baseline', base, run)
     except Exception:
         # Missing refs, malformed API replies, permission errors and timeouts must
         # increase work, not silently suppress gates.

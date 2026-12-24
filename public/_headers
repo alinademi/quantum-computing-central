@@ -4,6 +4,7 @@
 # Do not add script-src, style-src or default-src here: a header policy is enforced together with the meta policy
 # and would block the hashed inline scripts and styles.
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

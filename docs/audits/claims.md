@@ -60,6 +60,18 @@ not a theorem about all physical models.
    changes, create another ID, preserve the historical record and point it to
    its successor; independent review determines both statuses.
 
+## Public page (#345, #344)
+
+`/evidence/` is built from `claims.json` and `claims-extra.json`. The second file
+is keyed by claim ID and holds what the page needs beyond the contract: a short
+`title`, `lessons` (stop IDs), and for experiments `experiment` with `kind`
+(measured, simulation, model or estimate), `device`, `method`, `reported` (date
+of the version read), `values` (value, unit, per what, uncertainty), `data`
+(access, note, link, license) and optional `derived` numbers that a test works
+again. A new record needs an entry there; `src/components/site/evidence.test.ts`
+fails without it. A published ID is a page anchor: never remove or rename it.
+The work record is [evidence-345-344.md](evidence-345-344.md).
+
 ## Initial sample and validation limits
 
 Base: `c93452b387a4e657e5f469da622b9c4bbd4de7fa`.

@@ -158,6 +158,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | moreau-2019-imaging | Moreau et al. | 2019 | Imaging with quantum states of light | Nature Reviews Physics | Review | Research | 10.1038/s42254-019-0056-0 | arXiv:1908.03034 | https://arxiv.org/abs/1908.03034v1 | journal text not read |
 | nagaj-2014-adaptive | Nagaj et al. | 2014 | An adaptive attack on Wiesner's quantum money | arXiv | Paper | Research | - | arXiv:1404.1507 | - | - |
 | nasa-earth-factsheet | National Aeronautics and Space Administration (US) | 2026 | Earth Fact Sheet | NASA Goddard Space Flight Center | Docs | University | - | - | https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html | Volumetric mean radius; read 24 December 2026 |
+| nation-2025-benchpress | Nation et al. | 2025 | Benchmarking the performance of quantum computing software for quantum circuit creation, manipulation and compilation | Nature Computational Science | Paper | Research | 10.1038/s43588-025-00792-y | arXiv:2409.08844 | - | - |
 | nist-2026-fips204-updates | National Institute of Standards and Technology (US) | 2026 | FIPS 204: Potential Updates (Errata) | NIST Computer Security Resource Center | Docs | University | - | - | https://csrc.nist.gov/files/pubs/fips/204/final/docs/fips-204-potential-updates.xlsx | Spreadsheet, last updated 31 July 2026; potential corrections, not official changes; read 24 December 2026 |
 | nichol-2021-clocks | Nichol et al. | 2021 | A quantum network of entangled optical atomic clocks | arXiv | Preprint | Research | - | arXiv:2111.10336 | https://arxiv.org/abs/2111.10336v1 | v1 read |
 | noaa-ncei-geomagnetism | National Centers for Environmental Information (NOAA) | 2026 | Geomagnetism Frequently Asked Questions | NOAA | Docs | University | - | - | https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions | Earth field range; read 24 December 2026 |
@@ -2974,9 +2975,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | resource-estimators | harrigan-2024-qualtran | Qualtran: from building blocks to physical cost models | https://arxiv.org/pdf/2409.04643v1#page=31 |
 | resource-estimators | beverland-2022-estimation | The counting formulas | https://arxiv.org/pdf/2211.07629v1#page=29 |
 | resource-estimators | microsoft-resource-estimator | What the Microsoft tool asks for and returns | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
-| benchmark-tools | quetschlich-2023-mqtbench | Full paper: MQT Bench | https://quantum-journal.org/papers/q-2023-07-20-1062/pdf/ |
-| benchmark-tools | lubinski-2023-benchmarks | Full paper: QED-C benchmarks | https://arxiv.org/abs/2110.03137 |
-| benchmark-tools | tomesh-2022-supermarq | Full paper: SupermarQ | https://arxiv.org/abs/2202.11045 |
+| benchmark-tools | lubinski-2023-benchmarks | Sec. II: how the QED-C suite works (preprint v3) | https://arxiv.org/pdf/2110.03137v3#page=2 |
+| benchmark-tools | tomesh-2022-supermarq | SupermarQ's six circuit features (preprint v3) | https://arxiv.org/pdf/2202.11045v3#page=4 |
+| benchmark-tools | nation-2025-benchpress | Introduction: testing quantum software (preprint v2) | https://arxiv.org/pdf/2409.08844v2#page=1 |
 | debugging | huang-2019-assertions | Full paper: statistical assertions | https://arxiv.org/abs/1905.09721 |
 | debugging | zhao-2020-software | Section 7, Quantum software testing | https://arxiv.org/abs/2007.07047 |
 | hybrid-hpc | alexeev-2024-hpc | Job scheduling, real-time and near-time quantum nodes | https://arxiv.org/pdf/2312.09733v3#page=21 |

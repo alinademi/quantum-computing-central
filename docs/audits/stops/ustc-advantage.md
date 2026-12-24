@@ -72,3 +72,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 ## Not checked
 
 The Nature text on Jiuzhang 4.0; journal versions other than Gao's; proofs inside the attack and simulation papers, Qi's included; a full search for later records and replies; native screen-reader checks (#587).
+
+## Independent review, 2026-12-24, revision 95d9f887b2de1c10e576587ac6ab25415e42977e
+
+PASS. The review is the `Review:` line for this revision on [#166](https://github.com/alinademi/quantum-computing-central/issues/166).

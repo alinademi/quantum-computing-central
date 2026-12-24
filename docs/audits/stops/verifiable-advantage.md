@@ -52,3 +52,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 | wuttig-2026-otoc | https://arxiv.org/pdf/2612.25068 | v1 | 644112 | `32b06a9dc6eae67259a7210eff0c288f6a5477a7a5897ffe9c1f7827a53cd5b1` | pp. 3, 4 |
 
 **Not read:** the Nature version of Liu et al.; the Nature version of Abanin et al.; the security theorem of Aaronson and Hung beyond its abstract (not cited by the lesson).
+
+## Independent review, 2026-12-24, revision 95d9f887b2de1c10e576587ac6ab25415e42977e
+
+PASS. The review is the `Review:` line for this revision on [#169](https://github.com/alinademi/quantum-computing-central/issues/169).

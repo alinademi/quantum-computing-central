@@ -1,6 +1,6 @@
 # willow-2024: lesson build (#170)
 
-[Issue #170](https://github.com/alinademi/quantum-algos/issues/170). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit e74636c987a0deaa014b1e0b16ef07597f1fd4ea. Line numbers refer to `src/content/stops/willow-2024.mdx` at that commit. Sim `src/lib/sims/willow-2024.ts`, tests `willow-2024.test.ts`.
+[Issue #170](https://github.com/alinademi/quantum-algos/issues/170). Writer evidence for a new lesson. Audited 2026-12-24 at commit e74636c987a0deaa014b1e0b16ef07597f1fd4ea. Line numbers refer to `src/content/stops/willow-2024.mdx` at that commit. Sim `src/lib/sims/willow-2024.ts`, tests `willow-2024.test.ts`.
 
 **Scope:** 105 qubits; surface code errors fall as the code grows; on 103 qubits of a second chip, a random circuit run Google puts at 5 minutes vs 10^25 years. **Needs:** threshold, rcs (built).
 
@@ -57,3 +57,7 @@ Fetched on 2026-12-24 with `curl -sL`, default client, no cookies, logged out. A
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 95d9f887b2de1c10e576587ac6ab25415e42977e
+
+PASS. The review is the `Review:` line for this revision on [#170](https://github.com/alinademi/quantum-algos/issues/170).

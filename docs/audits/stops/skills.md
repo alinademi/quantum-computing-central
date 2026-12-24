@@ -39,7 +39,7 @@ None found in the passages used.
 
 ## Registry changes
 
-Added: epo-oecd-2025-ecosystem (same row as the other lessons of this batch), greinert-2025-cfqt, ibm-learning-basics, mit-ocw-18-06, mit-ocw-6-0001, mit-ocw-8-04, mit-ocw-about, and one pick. Already listed: hughes-2021-needs, fox-2020-industry. The curriculum row is unchanged. The offline reference check passes; the live link check was not run.
+Added: epo-oecd-2025-ecosystem (same row as the other lessons of this batch), greinert-2025-cfqt, ibm-learning-basics, mit-ocw-18-06, mit-ocw-6-0001, mit-ocw-8-04, mit-ocw-about, and one pick. Already listed: hughes-2021-needs, fox-2020-industry. The curriculum row's sources column now also names the job ad study. The offline reference check passes; the live link check was not run.
 
 ## Source manifest
 

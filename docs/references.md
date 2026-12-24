@@ -2930,8 +2930,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-ml | aaronson-2015-fineprint | Full article: the four conditions to check | https://www.scottaaronson.com/papers/qml.pdf |
 | quantum-ml | cerezo-2022-qml | Full paper: challenges, training included | https://arxiv.org/abs/2303.09491v1 |
 | quantum-ml | dalzell-2023-survey | Machine learning with classical data: caveats | https://arxiv.org/pdf/2310.03011v2#page=158 |
-| hype | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
+| hype | khattar-2023-factoring | Full comment: a factoring claim tested by running it | https://arxiv.org/abs/2307.09651v2 |
 | hype | larose-2024-history | Section 2.1, General remarks on quantum advantage | https://arxiv.org/abs/2412.14703 |
+| hype | hoefler-2023-disentangling | Full paper: hype vs practicality | https://arxiv.org/abs/2307.00523 |
 | geopolitics | chen-2016-ir8105 | Section 1, Introduction (Table 1, impact on crypto) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
 | responsible-quantum | kop-2023-responsible | Full paper: responsible quantum technology | https://arxiv.org/abs/2303.16671 |
 | responsible-quantum | schmidt-2025-resqt | Full paper: ResQT community perspective | https://arxiv.org/abs/2509.19815 |

@@ -46,8 +46,9 @@ test('Given the lab, then it starts on the chemistry example and refuses counts 
   const rows = runMathLab(mathLab, start);
   assert.deepEqual(rows.map((r) => r.value), ['2,740', '25', '411,756,300,000', '545,205,300,000', '33']);
   assert.equal(runMathLab(mathLab, { ...start, rotations: '0', layers: '0' })[1].value, 'No rotations');
-  for (const bad of [{ qubits: '0' }, { tGates: '-1' }, { toffolis: '1.5' }, { measurements: '' }, { rotations: '1e8' },
-    { layers: '0' }, { layers: '300000000' }, { qubits: '100000000000000' }, { budget: '5' }]) {
+  const impossible: Record<string, string>[] = [{ qubits: '0' }, { tGates: '-1' }, { toffolis: '1.5' }, { measurements: '' },
+    { rotations: '1e8' }, { layers: '0' }, { layers: '300000000' }, { qubits: '100000000000000' }, { budget: '5' }];
+  for (const bad of impossible) {
     assert.throws(() => runMathLab(mathLab, { ...start, ...bad }), InputError, JSON.stringify(bad));
   }
 });

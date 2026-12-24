@@ -1200,6 +1200,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | eisentrager-2014-units | Eisenträger, Hallgren, Kitaev and Song | 2014 | A quantum algorithm for computing the unit group of an arbitrary degree number field | Proceedings of the forty-sixth annual ACM symposium on Theory of computing | Paper | Research | 10.1145/2591796.2591860 | - | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 | Theorems 1.2, 5.7, 6.1 |
 | grover-1996-search | Grover | 1996 | A fast quantum mechanical algorithm for database search | Proceedings of the twenty-eighth annual ACM symposium on Theory of computing | Paper | Research | 10.1145/237814.237866 | arXiv:quant-ph/9605043 | https://arxiv.org/abs/quant-ph/9605043 | Original search algorithm |
 
+| regev-2009-lwe | Regev | 2009 | On lattices, learning with errors, random linear codes, and cryptography | Journal of the ACM | Paper | Research | 10.1145/1568318.1568324 | arXiv:2401.03703 | https://arxiv.org/abs/2401.03703v1 | arXiv v1 (2024) read |
+| fouque-2020-falcon | Fouque et al. | 2020 | Falcon: Fast-Fourier lattice-based compact signatures over NTRU, specification v1.2 | Falcon submission to NIST | Report | Research | - | - | https://falcon-sign.info/falcon.pdf | Submitters' specification, not a standard |
 | regev-2004-lattice | Regev | 2004 | Quantum Computation and Lattice Problems | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539703440678 | arXiv:cs/0304005 | https://arxiv.org/abs/cs/0304005 | 2003 arXiv version |
 | deutsch-jozsa-1992 | Deutsch and Jozsa | 1992 | Rapid solution of problems by quantum computation | Proceedings of the Royal Society of London A | Paper | Research | 10.1098/rspa.1992.0167 | - | https://www.isical.ac.in/~rcbose/internship/lectures2016/rt08deutschjozsa.pdf#page=3 | Original two-query method |
 | castryck-2018-csidh | Castryck et al. | 2018 | CSIDH: An Efficient Post-Quantum Commutative Group Action | IACR ePrint | Paper | Research | - | - | https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=21 | ePrint 2018/383, group action and attack model |
@@ -2285,6 +2287,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | post-quantum | moody-2026-ir8547 | Section 2, Existing Cryptographic Standards and Quantum Vulnerabilities | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10 |
 | post-quantum | alagic-2022-ir8413 | Section 3.2, Underlying Security Problems | https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=29 |
 | post-quantum | dewolf-notes | Section 18.1, Saving cryptography from Shor | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
+| lattice-crypto | regev-2009-lwe | Full paper: from lattice problems to learning with errors | https://arxiv.org/abs/2401.03703v1 |
 | lattice-crypto | alagic-2022-ir8413 | Section 3.2.3, Lattice-based | https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf#page=31 |
 | lattice-crypto | aaronson-2018-qclec | Section 21.2.2, Lattice-Based Cryptography | https://www.scottaaronson.com/qclec.pdf#page=173 |
 | ml-kem | nist-2024-fips203 | Section 1, Introduction (derived from CRYSTALS-KYBER) | https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=10 |

@@ -1,6 +1,6 @@
 # topological: lesson build (#197)
 
-[Issue #197](https://github.com/alinademi/quantum-algos/issues/197). Writer evidence for a new lesson. Audited 2026-12-24 at commit aea743141c626dbcf916660976e51000036477e0. Line numbers refer to `src/content/stops/topological.mdx` at that commit. Model `src/lib/sims/topological.ts`, tests `topological.test.ts`, lab entry `src/lib/labs/topological.ts`.
+[Issue #197](https://github.com/alinademi/quantum-algos/issues/197). Writer evidence for a new lesson. Audited 2026-12-24 at commit b0d96941a4caf5d3536875e499dc53d705379ed6. Line numbers refer to `src/content/stops/topological.mdx` at that commit. Model `src/lib/sims/topological.ts`, tests `topological.test.ts`, lab entry `src/lib/labs/topological.ts`.
 
 **Scope:** the Majorana route: company claims, what the papers measured, and the objections and replies. **Needs:** anyons, superconducting, topological-model (all built).
 
@@ -17,7 +17,7 @@
 | tp-05 | Company, 19 February 2025: first processor with a topological core; "peer-reviewed confirmation" (34) | Company statement | SOURCE-VERIFIED | Azure Quantum blog and Microsoft Source, pages read directly | Exact quotes, labelled |
 | tp-06 | Company, 2 June 2026: mean qubit lifetime 20 s, up to a minute (35) | Company statement | SOURCE-VERIFIED | Microsoft Source, page read directly | Exact quote, labelled |
 | tp-07 | 1% assignment error, dwell over 1 ms in both states; "does not unequivocally distinguish" (39) | Experiment | SOURCE-VERIFIED | 2401.09549v4 p. 1 | Preprint read, not the journal text |
-| tp-08 | τZ about 12.4 ms, τX 14.5 µs; non-topological explanations not ruled out, argued to need fine-tuning; assignment errors 16% and 0.5% (40, 68-70) | Experiment | SOURCE-VERIFIED | 2507.08795v2 pp. 1, 7 | none |
+| tp-08 | τZ about 12.4 ms, τX 14.5 µs; non-topological explanations not ruled out, argued to need fine-tuning; assignment errors 16% and 0.5% (40, 68-70) | Experiment | SOURCE-VERIFIED | 2507.08795v2, the 2025 preprint: p. 1 (times and assignment errors), p. 7 (non-topological explanations) | none |
 | tp-09 | Pb device Z about 22 s; "directly translate into qubit lifetimes"; no X time in version 2; expected benefit to X (6, 41) | Experiment | SOURCE-VERIFIED | 2606.03884v2 pp. 2, 8, 9. No X time: text search of the whole preprint | Scoped "in the preprint read" |
 | tp-10 | Comment on the 2025 parity paper and the reply (45) | Dispute | SOURCE-VERIFIED | 2503.08944v1 p. 1; 2504.13240v1 pp. 1-2 | Both sides, no verdict |
 | tp-11 | Comment on the 2023 protocol paper (version 2) and the reply to version 1 (46) | Dispute | SOURCE-VERIFIED | 2502.19560v2 p. 1; 2504.13240v1 pp. 1-2 | The reply predates version 2, said so |

@@ -698,6 +698,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ralph-2008-noiseless | Ralph and Lund | 2008 | Nondeterministic noiseless linear amplification of quantum systems | arXiv | Paper | Research | - | arXiv:0809.0326 | - | - |
 | xiang-2010-noiseless | Xiang et al. | 2010 | Heralded noiseless linear amplification and distillation of entanglement | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.35 | arXiv:0907.3638 | - | arXiv title: "Noiseless Linear Amplification and Distillation of Entanglement" |
 | pirandola-2018-teleportation-simulation | Pirandola, Laurenza and Braunstein | 2018 | Teleportation simulation of bosonic Gaussian channels: strong and uniform convergence | The European Physical Journal D | Paper | Research | 10.1140/epjd/e2018-90253-1 | arXiv:1712.01615v5 | https://arxiv.org/abs/1712.01615v5 | Sections III–IV and VI.B: strong/bounded-uniform simulation and adaptive peeling; proof follow-up #486, no learner pick. |
+| bennett-1992-bbm | Bennett, Brassard and Mermin | 1992 | Quantum cryptography without Bell's theorem | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.68.557 | - | - | Paid; body not read. The protocol is cited from pirandola-2020-advances |
+| koashi-2003-uncharacterized | Koashi and Preskill | 2003 | Secure quantum key distribution with an uncharacterized source | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.90.057902 | arXiv:quant-ph/0208155 | https://arxiv.org/abs/quant-ph/0208155v2 | arXiv v2 read |
+| lecaron-2026-deployed | Lecaron et al. | 2026 | Deployed quantum key distribution network: further, longer and more users | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/aea928 | arXiv:2511.02578 | https://arxiv.org/abs/2511.02578v2 | arXiv v2 read, not the journal version |
+| vyvlecka-2026-bbm92 | Vyvlecka et al. | 2026 | Deployed entanglement-based BBM92 quantum key distribution using frequency-converted photons emitted by a quantum dot | arXiv | Paper | Research | - | arXiv:2610.37268 | https://arxiv.org/abs/2610.37268v1 | Preprint |
 | pirandola-2020-advances | Pirandola et al. | 2020 | Advances in quantum cryptography | Advances in Optics and Photonics | Review | Graduate | 10.1364/AOP.361502 | arXiv:1906.01645 | - | - |
 | pironio-2010-random | Pironio et al. | 2010 | Random numbers certified by Bell’s theorem | Nature | Paper | Research | 10.1038/nature09008 | arXiv:0911.3427 | - | - |
 | plenio-2005-measures | Plenio and Virmani | 2005 | An introduction to entanglement measures | arXiv | Review | Graduate | - | arXiv:quant-ph/0504163 | - | - |
@@ -2098,6 +2102,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | e91 | gisin-2002-qkd | Section II.D.3, EPR protocol | https://arxiv.org/abs/quant-ph/0101098v2 |
 | e91 | pirandola-2020-advances | Section III.D.1, E91 protocol | https://arxiv.org/abs/1906.01645v1 |
 | e91 | pironio-2009-diqkd | Section 2, the later proof that does not trust the devices | https://arxiv.org/abs/0903.4460v1 |
+| bbm92 | koashi-2003-uncharacterized | Full paper: security with a source you cannot trust | https://arxiv.org/abs/quant-ph/0208155v2 |
 | bbm92 | pirandola-2020-advances | Section III.D.2, BBM92 protocol | https://arxiv.org/abs/1906.01645v1 |
 | bbm92 | gisin-2002-qkd | Section II.D.3, EPR protocol (BBM92 variant) | https://arxiv.org/abs/quant-ph/0101098v2 |
 | info-reconciliation | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |

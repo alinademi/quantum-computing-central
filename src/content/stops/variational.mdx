@@ -21,7 +21,7 @@ Imagine a radio with a dial you can turn. You are trying to find the setting wit
 
 A variational algorithm uses a circuit U(θ) with adjustable gate angles. Prepare the state on a quantum chip, estimate an objective from measured results and let a classical optimizer update the angles. For example, apply RY(θ) to |0⟩ and minimize the [expectation value](/learn/expectation-values/) of Z. The exact energy is cos θ, so its derivative is −sin θ.
 
-The lab uses ordinary gradient descent with a chosen learning rate. Starting at θ = 0 gives zero derivative at the maximum, so the basic method does not move. From θ = 1 radian with learning rate 0.5, one update gives about 1.421 radians, lowering the energy from about 0.540 to 0.150. Other starts can approach the minimum at π, depending on step size. Real quantum evaluations may be noisy estimates instead of exact numbers. [Parameter shift](/learn/parameter-shift/) is one way to estimate derivatives; [VQE](/learn/vqe/) uses this loop for energy minimization.
+The lab uses ordinary gradient descent with a chosen learning rate. Starting at θ = 0 gives zero derivative at the maximum, so the basic method does not move. From θ = 1 radian with learning rate 0.5, one update gives about 1.421 radians, lowering the energy from about 0.540 to 0.149. Other starts can approach the minimum at π, depending on step size. Real quantum evaluations may be noisy estimates instead of exact numbers. [Parameter shift](/learn/parameter-shift/) is one way to estimate derivatives; [VQE](/learn/vqe/) uses this loop for energy minimization.
 
 </Depth>
 

@@ -1,6 +1,6 @@
 # annealing-claims: lesson build (#171)
 
-[Issue #171](https://github.com/alinademi/quantum-computing-central/issues/171). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3c37c42510dbb125d1d26a1ea2c50b2f90567729. Line numbers refer to `src/content/stops/annealing-claims.mdx`.
+[Issue #171](https://github.com/alinademi/quantum-computing-central/issues/171). Writer evidence for a new lesson. Audited 2026-12-24 at commit b516dbf4cfe633d4c732b89ba941af7680d6ba39. Line numbers refer to `src/content/stops/annealing-claims.mdx`.
 
 **Scope:** D-Wave's 2025 Science paper on spin-glass dynamics, the classical replies, and what is still argued. **Needs:** annealing, advantage (built). The curriculum line and sources were reworded in this build, as approved for this ticket round: the replies include variational and truncated Wigner methods besides tensor networks, and the HPCwire article listed before was not found and is replaced by D-Wave's own statement.
 

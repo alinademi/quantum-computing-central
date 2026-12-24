@@ -15,9 +15,9 @@ import { mathLab, guess } from '../../lib/sims/fingerprinting.ts';
 
 Alice and Bob each have a very long book. They want to know if the two books are the same. They cannot talk to each other. Each may send one note to a teacher, and the teacher says "same" or "different". A rare mistake is allowed.
 
-They could send the whole books, but that is a lot of paper. With ordinary notes, and no secret numbers agreed before, there are clever ways to send much less, yet the notes still grow fast as the books get longer.
+They could send the whole books, but that is a lot of paper. With ordinary notes, and no secret numbers agreed before, there are clever ways to send much less, yet the notes still get much longer as the books get longer.
 
-With quantum notes they can be tiny. Each note is a quantum "fingerprint" of the book. The teacher tests the two notes together. If the books are the same, the test always says "same". If they differ, it sometimes says "different". A few pairs of notes make it very likely that a difference is caught.
+With quantum notes they can stay tiny. Each note is a quantum "fingerprint" of the book. The teacher tests the two notes together. If the books are the same, the test always says "same". If they differ, it sometimes says "different". A few pairs of notes make it very likely that a difference is caught.
 
 The fingerprint picture breaks in two places. A real fingerprint can be compared again and again, but the test uses up a quantum one. And nobody can read the book back from it.
 
@@ -62,9 +62,9 @@ on $\lceil\log_2 m\rceil+1$ qubits. If two code words agree in at most a fractio
 
 **The gap, stated in full.** For two senders with private random numbers only, one message each to a referee and a fixed error, equality needs $\Theta(\sqrt n)$ classical bits (Newman and Szegedy; Ambainis, as reported in [the paper](https://arxiv.org/pdf/quant-ph/0102001v1#page=2)) and $O(\log n)$ qubits. In the same model $\Omega(\log n)$ qubits are needed. With shared random numbers a constant number of classical bits is enough.
 
-**Both messages must be quantum.** If only one sender is quantum, the two together still need $\Omega(\sqrt{n/\log n})$ bits and qubits ([Gavinsky, Regev and de Wolf](https://arxiv.org/pdf/0807.2758v2#page=2)).
+**Both messages must be quantum.** If only one sender is quantum, and random numbers stay private, the two together still need $\Omega(\sqrt{n/\log n})$ bits and qubits ([Gavinsky, Regev and de Wolf](https://arxiv.org/pdf/0807.2758v2#page=2)).
 
-**Holevo is not broken.** q qubits carry at most q bits that can be read out ([Holevo bound](/learn/holevo-bound/)). So the referee cannot learn the files from the fingerprints. It only has to learn one thing: equal or not.
+**Holevo is not broken.** q qubits carry at most q bits that can be read out ([Holevo bound](/learn/holevo-bound/)). So a few fingerprints cannot give the referee the whole files. It only has to learn one thing: equal or not.
 
 </Depth>
 

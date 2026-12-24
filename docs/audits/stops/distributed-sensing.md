@@ -1,6 +1,6 @@
 # distributed-sensing: lesson build (#256)
 
-[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 6cf8533fed222669369e8a05d175ee31a4e9220f. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
+[Issue #256](https://github.com/alinademi/quantum-algos/issues/256). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3b81350901840627329c977f9174e6e0b3425cc5. Line numbers refer to `src/content/stops/distributed-sensing.mdx` at that commit. Sim `src/lib/sims/distributed-sensing.ts`, tests `distributed-sensing.test.ts`.
 
 **Scope:** sensors at many sites measuring one global number, the average; what entanglement between sites adds beyond averaging; noise; what was tested. Shot noise, the 1/N limit, noise thresholds, GHZ states and squeezing belong to their own lessons and are linked. No clocks.
 
@@ -18,8 +18,8 @@
 | ds-08 | With noise and M = 1, across sites beats none only above N^(-1/(2(N-1))) (63) | Derived | PROVEN | proof 2; also on the heisenberg-limit lesson | not derived again in the text |
 | ds-09 | A lost probe of a shared GHZ state leaves that run without a phase (67) | Derived | PROVEN | proof 3 | GHZ only |
 | ds-10 | Continuous-variable version: ideal error 1/M against 1/sqrt M; with loss the scaling breaks at many sites (67) | Survey | SOURCE-VERIFIED | Zhang and Zhuang pp. 4, 8 | their resource counting, linked |
-| ds-11 | 2020: four nodes, 0.099 +/- 0.003 against 0.118 +/- 0.002 rad at the same photons per sample; coherent light worse (71) | Experiment, reported | SOURCE-VERIFIED | Guo and others pp. 1, 2, 4 | small changes around a known phase; journal text not read |
-| ds-12 | 2021: three sites, 2.7, 1.56, 1.43 dB below the no-entanglement limit; post-selected (72) | Experiment, reported | SOURCE-VERIFIED | Liu and others pp. 3, 4 | lost photons not counted, said so |
+| ds-11 | 2019: four nodes, 0.099 +/- 0.003 against 0.118 +/- 0.002 rad at the same photons per sample; coherent light worse (71) | Experiment, reported | SOURCE-VERIFIED | Guo and others pp. 1, 2, 4 | small changes around a known phase; journal text not read |
+| ds-12 | 2020: three sites, 2.7, 1.56, 1.43 dB below the no-entanglement limit; post-selected (72) | Experiment, reported | SOURCE-VERIFIED | Liu and others pp. 3, 4 | lost photons not counted, said so |
 | ds-13 | 2021: 240 m of fiber, weighted difference of two phases, 0.916 dB below the limit for the same photons, no post-selection (73) | Experiment, reported | SOURCE-VERIFIED | Zhao and others pp. 1, 2, 4, 6 | journal text not read |
 | ds-14 | Lab rows, Guess, badge, not-shown list (77-79) | Model output | PROVEN (numerical) | proof 1; tests | standard errors at the best point of the fringe |
 
@@ -53,7 +53,7 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 | proctor-2018-networked | https://arxiv.org/pdf/1702.04271v1 | arXiv v1 | 1259555 | `e43f4bfefb629e8af34daf90e24fa5533f87a18fa7eb6a0a817c383253daabd0` | title and authors on p. 1 | PDF pp. 1, 2, 9, 10 |
 | zhang-2021-distributed | https://arxiv.org/pdf/2010.14744v2 | arXiv v2 | 15836576 | `0d60a8bc697ba5aa916acceeb8b614098459e7b22ae89934eed8ecd3ba3eb4d5` | title and authors on p. 1 | PDF pp. 4, 8 |
 | guo-2019-distributed | https://arxiv.org/pdf/1905.09408v2 | arXiv v2 | 8867091 | `f0845ed18fb5cb7e66502ceed88e6f81155d8091b81a14f061470d2afdf62df9` | title and authors on p. 1 | PDF pp. 1, 2, 4 |
-| liu-2021-distributed | https://arxiv.org/pdf/2102.11679v1 | arXiv v1 | 4489645 | `32933778f5c55a4fcf98f7527083f4c503c21dbc705eff76930fb39e4386484c` | title and authors on p. 1 | PDF pp. 1, 3, 4, 11 |
+| liu-2020-distributed | https://arxiv.org/pdf/2102.11679v1 | arXiv v1 | 4489645 | `32933778f5c55a4fcf98f7527083f4c503c21dbc705eff76930fb39e4386484c` | title and authors on p. 1 | PDF pp. 1, 3, 4, 11 |
 | zhao-2021-field | https://arxiv.org/pdf/2011.02807v1 | arXiv v1 | 5801669 | `5a4c7bb9e40ed10f33957090e977fa9963df1eb090e55a53591468c915b1ac05` | title and authors on p. 1 | PDF pp. 1-4, 6 |
 
 ## Verification

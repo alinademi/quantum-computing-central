@@ -445,6 +445,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | huelga-1997-frequency | Huelga et al. | 1997 | Improvement of Frequency Standards with Quantum Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.79.3865 | arXiv:quant-ph/9707014 | - | arXiv title: "On the Improvement of Frequency Stardards with Quantum Entanglement" |
 | delfosse-2021-unionfind | Delfosse and Nickerson | 2021 | Almost-linear time decoding algorithm for topological codes | Quantum | Paper | Research | 10.22331/q-2021-12-02-595 | - | - | - |
 | demkowicz-2012-elusive | Demkowicz-Dobrzański, Kołodyński and Guţă | 2012 | The elusive Heisenberg limit in quantum-enhanced metrology | Nature Communications | Paper | Research | 10.1038/ncomms2067 | arXiv:1201.3940 | - | - |
+| bollinger-1996-optimal | Bollinger et al. | 1996 | Optimal frequency measurements with maximally correlated states | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.R4649 | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=104859 | Public repository copy |
+| boixo-2007-limits | Boixo et al. | 2007 | Generalized limits for single-parameter quantum estimation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.090401 | arXiv:quant-ph/0609179 | - | - |
+| monz-2011-ghz | Monz et al. | 2011 | 14-qubit entanglement: creation and coherence | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.130506 | arXiv:1009.6126 | - | - |
+| resch-2007-phase | Resch et al. | 2007 | Time-reversal and super-resolving phase measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.223601 | arXiv:quant-ph/0511214 | - | - |
 | dennis-2002-memory | Dennis et al. | 2002 | Topological quantum memory | Journal of Mathematical Physics | Paper | Research | 10.1063/1.1499754 | arXiv:quant-ph/0110143 | - | - |
 | deraedt-2019-simulator | De Raedt et al. | 2019 | Massively parallel quantum computer simulator, eleven years later | Computer Physics Communications | Paper | Research | 10.1016/j.cpc.2018.11.005 | arXiv:1805.04708 | - | - |
 | devetak-2005-private | Devetak | 2005 | The Private Classical Capacity and Quantum Capacity of a Quantum Channel | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2004.839515 | arXiv:quant-ph/0304127 | - | - |
@@ -2436,9 +2440,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dynamical-decoupling | degen-2017-sensing | Section VI.C, Multipulse sensing sequences | https://arxiv.org/pdf/1611.02427v2#page=20 |
 | dynamical-decoupling | kotler-2011-lockin | Full paper: a lock-in detector made of one ion | https://arxiv.org/abs/1101.4885v1 |
 | dynamical-decoupling | barry-2020-nv | Section IV.A, Dynamical decoupling for AC magnetometry | https://arxiv.org/pdf/1903.08176v2#page=22 |
-| heisenberg-limit | giovannetti-2011-metrology | Full paper: advances in quantum metrology | https://arxiv.org/abs/1102.2318v1 |
-| heisenberg-limit | degen-2017-sensing | Section IX.B, Heisenberg limit | https://arxiv.org/abs/1611.02427v2 |
 | heisenberg-limit | giovannetti-2006-metrology | Full paper: quantum metrology | https://arxiv.org/abs/quant-ph/0509179v1 |
+| heisenberg-limit | huelga-1997-frequency | Full paper: frequency standards with noisy entangled atoms | https://arxiv.org/abs/quant-ph/9707014v1 |
+| heisenberg-limit | demkowicz-2012-elusive | Full paper: the elusive Heisenberg limit in quantum-enhanced metrology | https://arxiv.org/abs/1201.3940v2 |
 | fisher-information | pezze-2018-metrology | Section II.B.1, Cramer-Rao bound and Fisher information | https://arxiv.org/abs/1609.01609v3 |
 | fisher-information | giovannetti-2011-metrology | Full paper: advances in quantum metrology (quantum estimation basics) | https://arxiv.org/abs/1102.2318v1 |
 | noise-in-metrology | pezze-2018-metrology | Section VII.A, The influence of noise and decoherence | https://arxiv.org/abs/1609.01609v3 |

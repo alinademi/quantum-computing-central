@@ -90,6 +90,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | google-roadmap | Google Quantum AI | - | Roadmap | Google Quantum AI | Vendor release | Intro | - | - | https://quantumai.google/roadmap | Vendor claim; undated, read 24 December 2026 |
 | graham-2022-neutral | Graham et al. | 2022 | Multi-qubit entanglement and algorithms on a neutral-atom quantum computer | Nature | Paper | Research | 10.1038/s41586-022-04603-6 | arXiv:2112.14589 | https://arxiv.org/abs/2112.14589v3 | journal text not read; read 24 December 2026; arXiv title: "Demonstration of multi-qubit entanglement and algorithms on a programmable neutral atom quantum computer" |
 | guppy-docs | Quantinuum | - | Guppy documentation | Official docs | Docs | Intro | - | - | https://docs.quantinuum.com/guppy/ | Version 1.3.0 read, ownership page |
+| greinert-2025-cfqt | Greinert and Müller | 2025 | European Competence Framework for Quantum Technologies, version 3.0 | Zenodo | Report | University | - | - | https://zenodo.org/records/15209861/files/CFQT_europeanCompetenceFrameworkForQuantumTechnologies.pdf | April 2025; read 24 December 2026 |
 | gupta-2024-magic | Gupta et al. | 2024 | Encoding a magic state with beyond break-even fidelity | Nature | Paper | Research | 10.1038/s41586-023-06846-3 | arXiv:2305.13581 | https://arxiv.org/abs/2305.13581v2 | journal text not read; read 24 December 2026 |
 | hashim-2021-swap | Hashim et al. | 2021 | Optimized fermionic SWAP networks with equivalent circuit averaging for QAOA | arXiv | Preprint | Research | - | arXiv:2111.04572 | https://arxiv.org/abs/2111.04572v2 | read 24 December 2026 |
 | greinert-2024-industry | Greinert et al. | 2024 | Advancing quantum technology workforce: industry insights into qualification and training needs | arXiv | Preprint | Research | - | arXiv:2407.21598 | https://arxiv.org/abs/2407.21598v1 | - |
@@ -112,6 +113,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ibm-client-migration | IBM Quantum | 2026 | Migrate from server-side to client-side Sampler and Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives | Read 24 December 2026 |
 | ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
 | ibm-estimator-options | IBM Quantum | 2026 | Specify Estimator options | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options | Read 24 December 2026 |
+| ibm-learning-basics | IBM Quantum | 2026 | Basics of quantum information | IBM Quantum Learning | Course | University | - | - | https://quantum.cloud.ibm.com/learning/courses/basics-of-quantum-information | Read 24 December 2026 |
 | ibm-mitigation-overview | IBM Quantum | 2026 | Overview of noise management techniques | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques | Read 24 December 2026 |
 | ibm-pec-options | IBM Quantum | 2026 | qiskit_ibm_runtime.options_models.PecOptions | IBM Quantum documentation | Docs | Graduate | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-models-pec-options | Read 24 December 2026 |
 | ibm-quantum-plans | IBM | - | Overview of plans | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/plans-overview | read 24 December 2026 |
@@ -166,6 +168,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | meyer-2020-assessment | Meyer et al. | 2020 | Assessment of Rydberg atoms for wideband electric field sensing | Journal of Physics B | Paper | Research | 10.1088/1361-6455/ab6051 | arXiv:1910.00646 | - | - |
 | melhuish-2013-dilution | Melhuish et al. | 2013 | A tiltable single-shot miniature dilution refrigerator for astrophysical applications | Cryogenics | Paper | Research | 10.1016/j.cryogenics.2013.03.002 | arXiv:1212.2085 | - | - |
 | merkle-1979-certified | Merkle | 1979 | A Certified Digital Signature | Author's copy; published at CRYPTO 1989 | Paper | Research | - | - | https://www.ralphmerkle.com/papers/Certified1979.pdf | Author copy; typescript dated 14 December 1979 |
+| mit-ocw-18-06 | Strang | 2010 | 18.06 Linear Algebra | MIT OpenCourseWare | Course | University | - | - | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ | Read 24 December 2026 |
+| mit-ocw-6-0001 | Bell, Grimson and Guttag | 2016 | 6.0001 Introduction to Computer Science and Programming in Python | MIT OpenCourseWare | Course | University | - | - | https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/ | Read 24 December 2026 |
+| mit-ocw-8-04 | Zwiebach | 2016 | 8.04 Quantum Physics I | MIT OpenCourseWare | Course | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/ | Read 24 December 2026 |
+| mit-ocw-about | Massachusetts Institute of Technology | 2026 | About OpenCourseWare | MIT OpenCourseWare | Web page | University | - | - | https://ocw.mit.edu/about/ | Read 24 December 2026 |
 | molina-2013-counterfeiting | Molina, Vidick and Watrous | 2013 | Optimal Counterfeiting Attacks and Generalizations for Wiesner's Quantum Money | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-642-35656-8_4 | arXiv:1202.4010 | - | - |
 | muradoglu-2025-magnav | Muradoglu et al. (Q-CTRL) | 2025 | Quantum-assured magnetic navigation achieves positioning accuracy better than a strategic-grade INS in airborne and ground-based field trials | arXiv | Preprint | Research | - | arXiv:2504.08167 | - | Company preprint |
 | moreau-2017-absorption | Moreau et al. | 2017 | Demonstrating an absolute quantum advantage in direct absorption measurement | Scientific Reports | Paper | Research | 10.1038/s41598-017-06545-w | arXiv:1611.07871 | https://arxiv.org/abs/1611.07871v1 | journal text not read |
@@ -3085,6 +3091,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | investment | quantinuum-2026-q3 | One company's revenue and net loss for a quarter | https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook |
 | skills | fox-2020-industry | Full paper: jobs and skills in industry | https://arxiv.org/abs/2006.16444 |
 | skills | hughes-2021-needs | Full paper: needs of the quantum industry | https://arxiv.org/abs/2109.03601 |
+| skills | mit-ocw-about | Free course material from one university | https://ocw.mit.edu/about/ |
 
 ## Known access limits
 

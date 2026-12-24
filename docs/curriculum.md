@@ -592,7 +592,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | supply-chain | Supply chain | cryogenics, who-builds | - | Intermediate | - | Fridges, helium-3, lasers, control electronics and fabs that builders depend on. | War on the Rocks, "The supply chain chokepoints in quantum" (Oct 2025); Krinner et al. (2019) |
 | responsible-quantum | Responsible quantum | hype, geopolitics | - | Intermediate | - | Principles for fair access, privacy, security and accountability in the field. | WEF Quantum Computing Governance Principles (19 Jan 2022) |
 | careers | Careers in quantum | use-cases | - | Beginner | - | Job types (hardware, software, QEC, applications, business) and who hires. | Fox, Zwickl, Lewandowski, PRPER 16, 020131 (2020); Hughes et al. (2021); Greinert et al. (2024) |
-| skills | Skills to learn | careers | - | Beginner | - | Which math, physics, coding and lab skills each role wants, and free ways to learn them. | Fox et al. (2020); Hughes et al., IEEE Trans. Educ. 65, 592 (2022) |
+| skills | Skills to learn | careers | - | Beginner | - | Which math, physics, coding and lab skills each role wants, and free ways to learn them. | Fox et al. (2020); Hughes et al., IEEE Trans. Educ. 65, 592 (2022); EPO and OECD, Mapping the Global Quantum Ecosystem (Dec 2025) |
 
 ## Lines
 

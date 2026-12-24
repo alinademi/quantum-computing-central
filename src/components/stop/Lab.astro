@@ -15,7 +15,7 @@ const id = 'lab-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|
     <h2 id={id}>{title}</h2>
     <p class="intro">{intro}</p>
     {notShown && <p class="scope"><strong>Not shown:</strong> {notShown}</p>}
-    {source && <p class="scope"><a href={source}>Experimental source</a></p>}
+    {source && <p class="scope"><a href={source}>Data source</a></p>}
   </header>
   <slot />
 </section>

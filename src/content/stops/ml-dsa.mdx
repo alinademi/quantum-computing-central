@@ -49,11 +49,9 @@ Where the picture breaks: the real thing uses long lists of numbers, and anyone 
 
 **Parameter sets** ([Table 1](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=25), [Table 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26)), sizes in bytes:
 
-| Set | $(k,\ell)$ | Security category | Private key | Public key | Signature | Expected loops |
-|---|---|---|---|---|---|---|
-| ML-DSA-44 | (4,4) | 2 | 2560 | 1312 | 2420 | 4.25 |
-| ML-DSA-65 | (6,5) | 3 | 4032 | 1952 | 3309 | 5.1 |
-| ML-DSA-87 | (8,7) | 5 | 4896 | 2592 | 4627 | 3.85 |
+- **ML-DSA-44:** $(k,\ell)=(4,4)$, security category 2. Private key 2560, public key 1312, signature 2420. Expected loops 4.25.
+- **ML-DSA-65:** $(k,\ell)=(6,5)$, category 3. Private key 4032, public key 1952, signature 3309. Expected loops 5.1.
+- **ML-DSA-87:** $(k,\ell)=(8,7)$, category 5. Private key 4896, public key 2592, signature 4627. Expected loops 3.85.
 
 The loop counts are the standard's. NIST's [errata sheet](https://csrc.nist.gov/files/pubs/fips/204/final/docs/fips-204-potential-updates.xlsx), last updated on 31 July 2026, proposes 4.36, 5.14 and 3.91, and a minimum loop limit of 821 instead of 814. These are potential corrections, not an official change. The standard's figures agree with the design team's [approximation](https://pq-crystals.org/dilithium/data/dilithium-specification-round3-20210208.pdf#page=15) $e^{256\beta(\ell/\gamma_1 + k/\gamma_2)}$.
 

@@ -1,6 +1,6 @@
 # unclonable-crypto: lesson build (#207)
 
-[Issue #207](https://github.com/alinademi/quantum-algos/issues/207). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 8ea7208ae122af0acd9e7b9971e8d265072349ce. Line numbers refer to `src/content/stops/unclonable-crypto.mdx` at that commit. Sim `src/lib/sims/unclonable-crypto.ts`, tests `unclonable-crypto.test.ts`.
+[Issue #207](https://github.com/alinademi/quantum-algos/issues/207). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit d5eff5400a90b64ad585cdceebda83e34d0c2c41. Line numbers refer to `src/content/stops/unclonable-crypto.mdx` at that commit. Sim `src/lib/sims/unclonable-crypto.ts`, tests `unclonable-crypto.test.ts`.
 
 **Scope:** copy protection, unclonable encryption and quantum lightning: crypto that only no-cloning makes possible. **Needs:** quantum-money (built). Copying limits belong to no-cloning; bank notes and public-key money to quantum-money, which names lightning once; that page is not changed. Its statement on the group-action scheme (secure in a black-box model if D2X/min holds, Theorem 4.13) and this lesson agree.
 
@@ -38,7 +38,7 @@
 
 ## Experiments
 
-Two web searches on 2026-12-24 (experiment or photonic implementation of uncloneable encryption, copy protection or lightning) returned theory only. The lesson says "we found none", with the date.
+Three web searches on 2026-12-24 (experiment or photonic implementation of uncloneable encryption, copy protection or lightning) returned no experiment of any of the three. The lesson says "we found none", with the date.
 
 ## What goes out of date
 

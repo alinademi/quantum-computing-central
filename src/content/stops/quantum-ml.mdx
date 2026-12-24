@@ -1,0 +1,66 @@
+---
+description: "What quantum computers may add to machine learning, what stands in the way, and which claims are proven, only tested, or matched by classical methods."
+answer: "Quantum machine learning asks whether quantum computers can learn from data better. Some advantages are proven for special problems or for data that is itself quantum. Several hoped-for exponential speedups on ordinary data have classical rivals that are only polynomially slower, given matching access to the data. Loading data, reading answers and training remain obstacles."
+myth:
+  claim: "Quantum computers will make training chatbot-style AI much faster."
+  truth: "That has not been demonstrated for any large model. Loading a huge data set into a quantum computer takes work that grows with its size, unless a large quantum memory exists. A survey knows of no full cost estimate for any specific machine learning task."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-ml.ts';
+
+<Depth level="kid">
+
+A computer learns by looking at many examples, such as photos marked "cat" or "not cat". Some people hope a quantum computer could learn faster, or see patterns that ordinary computers miss.
+
+Think of a very fast reader who is shut in a room. Three things get in the way.
+
+- **Getting the books in.** They pass through the door one page at a time. Reading fast does not help while you wait for pages. This is the data loading problem.
+- **Getting the answer out.** Each look into the room gives only a little. A long answer needs very many looks.
+- **Learning by trial.** The reader adjusts many dials to do better. Sometimes the ground is so flat that no turn of a dial seems to help. This is called a barren plateau.
+
+There is also a rival outside the door. For several hoped-for tricks, people found ordinary methods that keep up far better than expected when they can dip into the data the same way. The tricks are then called dequantized.
+
+Where the picture breaks: a quantum computer is not a faster reader. It helps only with particular questions that have a particular shape.
+
+</Depth>
+
+<Depth level="student">
+
+**The promise.** 20 qubits can hold a state with $2^{20}$, about a million, amplitudes. Put a million numbers into those amplitudes. For some linear algebra problems the running time can then grow with the 20 qubits, not with the million, if the matrix [meets strict conditions](https://www.scottaaronson.com/papers/qml.pdf#page=1).
+
+**The loading bill.** Someone must first put the million numbers in. Done one by one, that is about a million steps, and a classical computer can read all of them in that time. A fast [quantum memory](/learn/qram/) could avoid it, but no large one exists. See [data encoding](/learn/data-encoding/).
+
+**Reading out.** One measurement of 20 qubits gives only 20 bits. If you need all million results, you need very many runs. The [linear equations algorithm](/learn/hhl/) has this problem.
+
+**Dequantization.** In 2018 Ewin Tang found a classical algorithm for a recommendation task that was [only polynomially slower](https://arxiv.org/pdf/1807.04271v3#page=1) than the quantum one, when it can sample the data in a matching way. [Dequantization](/learn/dequantization/) explains the trick.
+
+**Training.** Many [variational](/learn/variational/) methods adjust the angles of a circuit. For some circuits the slope becomes [exponentially flat](https://arxiv.org/pdf/2303.09491v1#page=6) as qubits are added. See [barren plateaus](/learn/barren-plateaus/).
+
+**Limit.** None of this shows that quantum learning cannot help. It shows that each claim needs its data, its rival and its proof or test.
+
+</Depth>
+
+<Depth level="engineer">
+
+Before believing a speedup, ask how the data gets in, what comes out, and which classical method is the rival ([Aaronson, "Read the fine print"](https://www.scottaaronson.com/papers/qml.pdf#page=1); [Biamonte and others](https://arxiv.org/pdf/1611.09347v2#page=9)).
+
+**Six claims, by data, rival and status.**
+
+1. **Linear algebra on ordinary data.** Data: ordinary, assumed to be loadable into quantum states. Rival: classical methods that can query and sample the same data by size. Status: the exponential gap is removed by proof in several cases, under that access. [Recommendations](https://arxiv.org/pdf/1807.04271v3#page=17) and [nearest-centroid](https://arxiv.org/pdf/1811.00414v3#page=9) and [principal component](https://arxiv.org/pdf/1811.00414v3#page=4) tasks are covered, and so is [singular value transformation](https://arxiv.org/pdf/1910.06151v4#page=27) when the cost is set by the total size of the matrix, not its dimension. The classical powers can be large, so a polynomial speedup may remain. Sparse, high-rank, well-conditioned matrices [may still allow an exponential gap](https://arxiv.org/pdf/2310.03011v2#page=168).
+2. **A kernel built on discrete logarithms.** Data: ordinary, constructed for the purpose. Rival: every efficient classical learner. Status: if discrete logarithms are classically hard, [no efficient classical learner does much better than guessing](https://arxiv.org/pdf/2010.02174v2#page=3), while a [quantum kernel learner reaches 99% accuracy](https://arxiv.org/pdf/2010.02174v2#page=6), by proof. It needs a fault-tolerant machine. See [quantum kernels](/learn/quantum-kernels/).
+3. **Learning from quantum states.** Data: quantum states. Rival: measuring one copy at a time. Status: to predict all Pauli observables of a state, joint measurements need [order n copies and single-copy ones exponentially many](https://arxiv.org/pdf/2101.02464v2#page=4), by proof. This counts copies, not time. When only the average error over inputs must be small, the same paper proves [no large gap](https://arxiv.org/pdf/2101.02464v2#page=3). See [learning from quantum data](/learn/quantum-data-advantage/).
+4. **Trained circuits on small ordinary data.** Data: built from six binary classification tasks, 160 sets. Rival: simple classical models (support vector machine, small neural networks). Status: tested, preprint. In [simulation of up to 18 qubits](https://arxiv.org/pdf/2403.07059v2#page=2), with settings tuned by search, the classical models [did better overall](https://arxiv.org/pdf/2403.07059v2#page=1) than 12 quantum models. It does not rule out other models, sizes or data.
+5. **Engineered data.** Data: ordinary, with labels made to favor a quantum model. Rival: common classical models. Status: tested in [simulations up to 30 qubits](https://arxiv.org/pdf/2011.01938v2#page=8), where the quantum kernel did better. The same paper shows that [data can make hard problems easy](https://arxiv.org/pdf/2011.01938v2#page=1) for classical learners.
+6. **Generative models.** Data: built from special circuit families. Rival: any classical computer. Status: a Google preprint (September 2025) claims that, [under standard hardness conjectures](https://arxiv.org/pdf/2509.09033v1#page=3), a quantum computer can learn and sample distributions that classical ones cannot, with experiments on 68 qubits. We give no verdict.
+
+**The cost that remains.** A survey lists loading and read-out as the [main caveats](https://arxiv.org/pdf/2310.03011v2#page=167): the fast quantum memory these methods assume needs about as many qubits as there are numbers, and it knows of no end-to-end estimate for a specific task.
+
+</Depth>
+
+<Lab title="The loading bill" intro="Choose how much data there is, how it gets in and how many numbers you need back." model="Resource model" notShown="How long a step takes, error correction, the cost of building quantum memory and classical methods that sample the data. Each quantum run is assumed to give one number, which flatters the quantum side.">
+  <Guess {...guess} />
+  <CalcLab id="quantum-ml" lab={mathLab} />
+</Lab>

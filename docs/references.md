@@ -750,6 +750,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | peres-1996-separability | Peres | 1996 | Separability Criterion for Density Matrices | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.77.1413 | arXiv:quant-ph/9604005 | - | - |
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
+| kielpinski-2002-qccd | Kielpinski, Monroe and Wineland | 2002 | Architecture for a large-scale ion-trap quantum computer | Nature | Paper | Research | 10.1038/nature00784 | - | https://tf.nist.gov/general/pdf/1566.pdf | NIST copy, read 24 December 2026 |
+| rowe-2002-transport | Rowe et al. | 2002 | Transport of quantum states and separation of ions in a dual rf ion trap | Quantum Information and Computation | Paper | Research | - | arXiv:quant-ph/0205094 | https://arxiv.org/abs/quant-ph/0205094v1 | v1 |
+| sterk-2022-shuttling | Sterk et al. | 2022 | Closed-loop optimization of fast trapped-ion shuttling with sub-quanta excitation | npj Quantum Information | Paper | Research | 10.1038/s41534-022-00579-3 | arXiv:2201.07358 | https://arxiv.org/abs/2201.07358v1 | - |
+| burton-2023-junction | Burton et al. | 2023 | Transport of multispecies ion crystals through a junction in a radio-frequency Paul trap | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.173202 | arXiv:2206.11888 | https://arxiv.org/abs/2206.11888v1 | v1 read |
+| akhtar-2023-link | Akhtar et al. | 2023 | A high-fidelity quantum matter-link between ion-trap microchip modules | Nature Communications | Paper | Research | 10.1038/s41467-022-35285-3 | arXiv:2203.14062 | https://arxiv.org/abs/2203.14062v3 | v3 read |
+| delaney-2024-grid | Delaney et al. | 2024 | Scalable multispecies ion transport in a grid-based surface-electrode trap | Physical Review X | Paper | Research | 10.1103/PhysRevX.14.041028 | arXiv:2403.00756 | https://arxiv.org/abs/2403.00756v2 | v2 read |
+| quantinuum-2026-helios-sheet | Quantinuum | 2026 | Quantinuum Helios product data sheet | Quantinuum | Vendor release | Intro | - | - | https://docs.quantinuum.com/systems/data_sheets/Quantinuum%20Helios%20Product%20Data%20Sheet.pdf | Vendor claim; version 1.2, 9 June 2026; read 24 December 2026 |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
 | petrovich-2025-hollow | Petrovich et al. | 2025 | Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre | Nature Photonics | Paper | Research | 10.1038/s41566-025-01747-5 | arXiv:2503.21467 | - | arXiv title: "First broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre" |
 | ralph-2008-noiseless | Ralph and Lund | 2008 | Nondeterministic noiseless linear amplification of quantum systems | arXiv | Paper | Research | - | arXiv:0809.0326 | - | - |
@@ -2445,8 +2452,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | trapped-ions | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | trapped-ions | bruzewicz-2019-ions | Section I.A, Trapped ions for quantum computing | https://arxiv.org/abs/1904.04178 |
 | trapped-ions | linke-2017-architectures | Full paper: ions vs superconducting links | https://arxiv.org/abs/1702.01852 |
-| qccd | pino-2021-qccd | Full paper: the QCCD demo | https://arxiv.org/abs/2003.01293 |
-| qccd | bruzewicz-2019-ions | Section IV.A, Architectures for scaling | https://arxiv.org/abs/1904.04178 |
+| qccd | kielpinski-2002-qccd | The three-page proposal | https://tf.nist.gov/general/pdf/1566.pdf |
+| qccd | pino-2021-qccd | Page 8: the table of move and cooling times | https://arxiv.org/pdf/2003.01293v4#page=8 |
+| qccd | moses-2023-racetrack | Page 5: where the time goes on a 32-qubit ring | https://arxiv.org/pdf/2305.03828v2#page=5 |
 | neutral-atoms | henriet-2020-neutral | Section 2.1, Operating an atomic qubit register | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=4 |
 | neutral-atoms | saffman-2010-rydberg | Section I, Introduction | https://arxiv.org/abs/0909.4777 |
 | neutral-atoms | manetsch-2024-tweezer | Abstract, large-scale array and scope of demonstrated control | https://arxiv.org/abs/2403.12021 |

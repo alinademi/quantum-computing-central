@@ -2870,6 +2870,10 @@ test('audit log: every number in In short, Still open and the timeline is the on
     `${n(auditLog.reading_links.uses)} uses of ${n(auditLog.reading_links.pages)} files or pages`,
     `${count(l => [19, 21, 22].includes(l.round))} lessons (rounds 19, 21 and 22)`,
   ]) assert(timeline.includes(want), `Timeline says ${want}`);
+  // One row for lessons read again in full, and none when there are none.
+  const again = count(l => l.full_read);
+  assert.equal(timeline.includes('read again in full.'), again > 0);
+  if (again) assert.match(timeline, new RegExp(`${again} ${again === 1 ? 'lesson' : 'lessons'} of rounds? [\\d, and]+ (was|were) read again in full\\.`));
   assert.equal(await page.locator('#lessons tbody tr').count(), all.length);
   // The table is left out: its cells are lesson names, and one is "Certifying quantum devices".
   const prose = await page.locator('main').evaluate(main => { const copy = main.cloneNode(true); copy.querySelector('table').remove(); return copy.textContent; });

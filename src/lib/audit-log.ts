@@ -97,6 +97,16 @@ const dec22 = (what: Lesson['dec22']) => upTo12.filter((l) => l.dec22 === what);
 const links = log.reading_links;
 const n = (x: number) => x.toLocaleString('en-GB');
 
+/** The timeline row for lessons read again in full: none, or one. */
+export function readAgainRows(all: Lesson[]): Row[] {
+  const again = all.filter((l) => l.full_read !== undefined);
+  if (!again.length) return [];
+  const ns = [...new Set(again.map((l) => l.round!))].sort((a, b) => a - b);
+  const which = ns.length === 1 ? `round ${ns[0]}` : `rounds ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`;
+  const what = again.length === 1 ? `1 lesson of ${which} was` : `${again.length} lessons of ${which} were`;
+  return [row(span(again.map((l) => l.full_read!)), `${what} read again in full.`, reports)];
+}
+
 // The rows with a fixed date are written here by hand. The rest are worked out from the data.
 export const timeline: Row[] = [
   row(on('2026-11-30'), 'A first pass over the whole site ended with the verdict: fix, not approved.',
@@ -119,6 +129,7 @@ export const timeline: Row[] = [
     `Every reading link was opened: ${n(links.uses)} uses of ${n(links.pages)} files or pages. This shows where to read, not that a claim is proved.`,
     { label: 'Reading link record', url: file('docs/audits/reader-links-9.md') }),
   reviewed((c) => `${c} lessons (rounds 19, 21 and 22) passed a group review. The review note says that not every report was read line by line.`, 19, 21, 22),
+  ...readAgainRows(lessons),
 ].sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
 
 const open: Record<number, { text: string; lesson?: string }> = {

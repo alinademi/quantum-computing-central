@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import log from '../../../docs/audits/log.json' with { type: 'json' };
-import { examples, facts, factsOf, followUp, kindOf, openTickets, queuedWords, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
+import { examples, facts, factsOf, followUp, kindOf, openTickets, queuedWords, readAgainRows, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
 import { matches } from '../../lib/evidence-filter.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central/';
@@ -64,6 +64,18 @@ test('Given a lesson of rounds 13 to 22 read again in full, then it counts as re
   // An earlier fix check stays in the timeline after the full read.
   assert.equal(followUp({ ...read, follow_up: '2026-12-08' }), '2026-12-08');
   assert.equal(followUp({ ...base, latest_kind: 'changed_parts', latest_check: '2026-12-06' }), '2026-12-06');
+});
+
+test('Given no lesson read again in full, then the timeline has no such row; given some, one row from the data', () => {
+  const plain: Lesson[] = log.lessons.map((l) => { const { full_read: _read, follow_up: _follow, ...rest }: Lesson = l; return rest; });
+  assert.deepEqual(readAgainRows(plain), []);
+  const read = (round: number, date: string): Lesson => ({ ...plain.find((l) => l.round === round)!, full_read: date });
+  const [one] = readAgainRows([read(13, '2027-01-06')]);
+  assert.deepEqual([one.from, one.to, one.text], ['2027-01-06', '2027-01-06', '1 lesson of round 13 was read again in full.']);
+  const many = readAgainRows([read(18, '2027-02-01'), read(1, '2027-01-06'), read(13, '2027-01-07'), read(13, '2027-01-07')]);
+  assert.deepEqual(many.map((r) => [r.from, r.to, r.text]),
+    [['2027-01-06', '2027-02-01', '4 lessons of rounds 1, 13 and 18 were read again in full.']]);
+  assert.equal(timeline.filter((t) => t.text.endsWith('read again in full.')).length, log.lessons.some((l) => 'full_read' in l) ? 1 : 0);
 });
 
 test('Given 0, 1 or 11 lessons still queued, then the line is hidden, singular or plural', () => {

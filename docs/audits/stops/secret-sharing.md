@@ -1,6 +1,6 @@
 # secret-sharing: lesson build (#122)
 
-[Issue #122](https://github.com/alinademi/quantum-algos/issues/122). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/secret-sharing.mdx` at that commit. Sim `src/lib/sims/secret-sharing.ts`, tests `secret-sharing.test.ts`.
+[Issue #122](https://github.com/alinademi/quantum-algos/issues/122). Writer evidence for a new lesson. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/secret-sharing.mdx` at that commit. Sim `src/lib/sims/secret-sharing.ts`, tests `secret-sharing.test.ts`.
 
 **Scope:** split a secret, classical or quantum, so only enough parties together can rebuild it. **Needs:** ghz-paradox, crypto-basics (built).
 
@@ -56,3 +56,7 @@ Fetched on 2026-12-24 with `curl -sSL`, default client, no cookies, logged out. 
 | hillery-1999-sharing | https://arxiv.org/pdf/quant-ph/9806063v2 | arXiv v2 | 200, 117063 | `dfc324e55f5b82f37f7bbec62fa1780ac609dee771ce2b7bbd425802e85fe560` | Title and authors, PDF p. 1 | PDF pp. 1-5, eqs (17)-(19) |
 | cleve-1999-sharing | https://arxiv.org/pdf/quant-ph/9901025v1 | arXiv v1 | 200, 140626 | `de483e5e47c30021167667b0f5b3ad1af6d60699edd82b5d3e540d4435cd8cbf` | Title and authors, PDF p. 1 | PDF pp. 1-3 |
 | qin-2007-qss | https://arxiv.org/pdf/0801.2418v2 | arXiv v2 | 200, 160368 | `e5f1d0cc49828647382ba2f2872c8d771f3912cad5da97a14b81221be9930cab` | Title and authors, PDF p. 1 | PDF pp. 1-4 |
+
+## Independent review, 2026-12-24, revision 841060763b5740dffc2a935d344359bbbd7feb42
+
+PASS. The review is the `Review:` line for this revision on [#122](https://github.com/alinademi/quantum-algos/issues/122).

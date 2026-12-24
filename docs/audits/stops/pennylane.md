@@ -14,13 +14,13 @@
 | pl-02 | With finite shots the slope is an estimate that changes between runs (5, 6, 20) | Theorem | PROVEN | P2; the second listing | none |
 | pl-03 | An angle in a gate changes the chances of reading 0 or 1 (16) | Theorem | PROVEN | P1 | none |
 | pl-04 | The slope comes from two runs, shifted a quarter turn up and down (18) | Theorem | PROVEN | P1 | none |
-| pl-05 | Such loops train quantum machine learning models; plugins run the same circuit code on other backends (67, 105) | Description | SOURCE-VERIFIED | arXiv:1811.04968v4, pp. 1-2, 12 | none |
+| pl-05 | The paper names quantum machine learning models among the uses of PennyLane (67) | Description | SOURCE-VERIFIED | arXiv:1811.04968v4, p. 2 | none |
 | pl-06 | First listing: 0.540, -0.841, 1.421, 0.149 on default.qubit and lightning.qubit (37, 61, 65, 76) | Recorded run | SOURCE-VERIFIED | "The run"; test recomputes from cos and sin | none |
 | pl-07 | Second listing: five estimates, all within 0.02 of -sin 1 (81, 94, 97) | Recorded run | SOURCE-VERIFIED | "The run"; test | none |
 | pl-08 | Standard error |cos theta|/sqrt(2N); 0.012 at theta = 1, N = 1000; four times the shots halves it (99) | Theorem | PROVEN | P2; test compares 400 seeded runs | none |
 | pl-09 | parameter-shift uses the shift rule for supported operations with finite differences as fallback; default.qubit is written in Python (101) | Description | SOURCE-VERIFIED | `qnode.py` lines 254-256; `default_qubit.py` line 369 | none |
 | pl-10 | Install line and versions (31, 103) | Recorded run | SOURCE-VERIFIED | README; "The run" | none |
-| pl-11 | Lab rows, Guess, badge and not-shown list (109, 110) | Model output | PROVEN | P2; test | none |
+| pl-11 | Lab rows, Guess, badge and not-shown list (107, 108) | Model output | PROVEN | P2; test | none |
 
 ## Proofs
 
@@ -55,4 +55,4 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | pennylane-source-0-45-1 | https://raw.githubusercontent.com/PennyLaneAI/pennylane/v0.45.1/pennylane/workflow/qnode.py | 38824 | `6dfe3db16ba82e12678a283a286e0003935783402d6b5545f1938e7739f01af2` | lines 254-256 |
 | pennylane-source-0-45-1 | https://raw.githubusercontent.com/PennyLaneAI/pennylane/v0.45.1/pennylane/devices/default_qubit.py | 47600 | `fe3b5d0bffc81420441e18faaf3f42407036fc7e807ff893ff81b92e90a04054` | lines 368-369 |
 | pennylane-docs | https://docs.pennylane.ai/en/stable/introduction/interfaces.html | 266350 | `7db298d317893795be8a05d8d2f4ed711a734383e9ce32653a3697765bf47bc8` | gradients, `diff_method` |
-| bergholm-2018-pennylane | https://arxiv.org/pdf/1811.04968v4 | 1501955 | `d8d45d8fa978c2aa419f78cc7522da4d78c68a76878d4ec50dc368ecf959588a` | pp. 1-2, 12 |
+| bergholm-2018-pennylane | https://arxiv.org/pdf/1811.04968v4 | 1501955 | `d8d45d8fa978c2aa419f78cc7522da4d78c68a76878d4ec50dc368ecf959588a` | pp. 1-2 |

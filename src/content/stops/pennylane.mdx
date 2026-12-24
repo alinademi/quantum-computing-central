@@ -64,7 +64,7 @@ lightning.qubit: 0.540 -0.841 1.421 0.149
 
 Each line gives the energy at θ = 1, the slope, the new angle and the new energy. The same code ran on two simulators, `default.qubit` and `lightning.qubit`, and only the device name changed.
 
-This loop of score, slope and step is how [quantum machine learning](/learn/quantum-ml/) models are trained. Plugins let the same circuit code run on other backends.
+The paper names [quantum machine learning](https://arxiv.org/pdf/1811.04968v4#page=2) among the uses; our lesson on it is [quantum machine learning](/learn/quantum-ml/).
 
 </Depth>
 
@@ -101,8 +101,6 @@ The exact slope is −sin 1 = −0.841. All five are within 0.02 of it. With ano
 **What the library does.** The [parameter-shift option](https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/workflow/qnode.py#L254) uses the shift rule for the operations it supports and falls back to finite differences otherwise. [`default.qubit`](https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/devices/default_qubit.py#L368) is a simulator written in Python.
 
 **Run on 24 December 2026** with Python 3.12.13, pennylane 0.45.1 and pennylane_lightning 0.45.0, on our own computer with no network.
-
-**Backends and learning.** The paper lists plugins for other simulators and hardware, and names [quantum machine learning](https://arxiv.org/pdf/1811.04968v4#page=2) among the uses. We ran only the two simulators above.
 
 </Depth>
 

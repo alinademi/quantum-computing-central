@@ -57,8 +57,6 @@ export function duration(seconds: number): string {
   return Number((seconds / size).toPrecision(2)).toLocaleString('en-US') + ' ' + unit;
 }
 
-const power = (x: number) => { const e = Math.floor(Math.log10(x)); return Number((x / 10 ** e).toPrecision(2)) + ' × 10^' + e; };
-
 export const mathLab: MathLab = {
   controls: [
     { key: 'task', label: 'Task', initial: 'factoring', options: (Object.keys(TASKS) as Name[]).map((value) => ({ value, label: TASKS[value].name })) },
@@ -70,8 +68,8 @@ export const mathLab: MathLab = {
     const [total, share, time] = PUBLISHED[name as Name][error][clock as Clock];
     return [
       { label: 'Logical qubits', value: task.logical.toLocaleString('en-US') },
-      { label: 'Logical time steps', value: power(task.steps) },
-      { label: 'T states, one for each T gate', value: power(task.tStates) },
+      { label: 'Logical time steps', value: task.steps.toLocaleString('en-US') },
+      { label: 'T states, one for each T gate', value: task.tStates.toLocaleString('en-US') },
       { label: 'Failure chance allowed for the whole run', value: task.budgetText },
       { label: 'Code distance d', value: String(b.d) },
       { label: 'Physical qubits for each logical qubit (2d²)', value: b.patch.toLocaleString('en-US') },

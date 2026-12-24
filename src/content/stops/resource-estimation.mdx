@@ -1,6 +1,6 @@
 ---
 description: "How to count what a quantum computer would need for a real task: logical qubits, T gates, physical qubits and run time, each under stated assumptions."
-answer: "A resource estimate counts what a quantum computer would need for one real task: logical qubits, costly gates, physical qubits and run time. Each number holds only for its assumptions about hardware, error correction and method. For breaking RSA-2048, one design from 2019 needs 20 million noisy qubits for 8 hours, and one from 2025 under 1 million for under a week, both assuming 0.1% gate errors, a 1 µs cycle and a grid of neighbouring qubits."
+answer: "A resource estimate counts what a quantum computer would need for one real task: logical qubits, costly gates, physical qubits and run time. Each number holds only for its assumptions about hardware, error correction and method. For breaking RSA-2048, one design from 2019 would need 20 million noisy qubits for 8 hours, and one from 2025 under 1 million for under a week, both assuming 0.1% gate errors, a 1 µs cycle and a grid of neighbouring qubits."
 myth:
   claim: "Breaking RSA-2048 needs a fixed number of qubits: 20 million."
   truth: "No number is fixed: each belongs to one design and its assumptions. The estimates in this lesson, all with 0.1% gate errors, run from about 11,000 atomic qubits working for more than 100 years (1 ms cycles) to 37 million working for 1.5 days (surface code, 50 ns gates)."
@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/resource-estimation.ts';
 
 Before a big building goes up, someone counts what it needs: how many bricks, how many workers, how many days. A different plan gives a different count.
 
-A resource estimate does this for a large quantum computer that nobody has built yet. It asks: for this one job, how many qubits (pieces of quantum information) are needed, and how long would it run? Real qubits make mistakes, so many of them work together as one careful qubit, called a logical qubit. Some steps, called T gates, cost a lot, because their ingredients are made in special areas, like a workshop that makes one hard part.
+A resource estimate does this for a large quantum computer that nobody has built yet. It asks: for this one job, how many qubits (pieces of quantum information) are needed, and how long would it run? Real qubits make mistakes, so many of them work together as one careful qubit, called a logical qubit. In most designs, some steps, called T gates, cost a lot, because their ingredients are made in special areas, like a workshop that makes one hard part.
 
 One job people count is breaking a common lock on internet data, called RSA-2048. For the same imagined hardware, a plan from 2019 needed 20 million qubits running for 8 hours, and a plan from 2025 under 1 million running for under a week. A 2026 plan, not yet reviewed by other scientists, claims under 100,000 qubits running for about a month, if the hardware can also link qubits that sit farther apart.
 
@@ -33,7 +33,7 @@ Where the picture breaks: builders have put up many buildings, so their counts h
 
 **RSA-2048 designs.** With 0.1% gate errors, a 1 µs cycle and a grid of neighbouring qubits, a [2019 design](https://arxiv.org/pdf/1905.09749v3#page=1) needs 20 million qubits for 8 hours, and a [2025 preprint](https://arxiv.org/pdf/2505.15917v1#page=1) under 1 million for under a week. A [2026 preprint](https://arxiv.org/pdf/2602.11457v2#page=18), not yet reviewed, claims under 100,000 qubits for about a month, with the same error rate and cycle but a different code (qLDPC) that needs longer links.
 
-**Limit.** Change one assumption and the numbers move. The 2022 model with 100 µs gates and measurements, at the same error rate, takes 6.2 years instead of 1.5 days.
+**Limit.** Change one assumption and the numbers move. The 2022 model with 100 µs gates and measurements, at the same error rate, gives 6.2 years instead of 1.5 days.
 
 </Depth>
 
@@ -57,7 +57,7 @@ The number 0.03 and the form of this law are a fit in their model, with p the ph
 - [Gidney and Ekerå, 2019](https://arxiv.org/pdf/1905.09749v3#page=1): 20 million qubits for 8 hours, with a 1 µs cycle, a 10 µs reaction time, the surface code and links between grid neighbours.
 - [Webster and others (Pinnacle), 2026 preprint](https://arxiv.org/pdf/2602.11457v2#page=18): under 100,000 qubits for about a month, with a 1 µs cycle, a 10 µs reaction time, qLDPC codes and links that are longer but of bounded length.
 
-The reaction time is the delay before the machine can act on a measurement. qLDPC means quantum low-density parity-check code. Pinnacle counts one Toffoli gate as four T gates.
+The reaction time is the delay before the machine can act on a measurement. qLDPC means quantum low-density parity-check code. Pinnacle counts one Toffoli gate as four T gates. The 2026 Pinnacle preprint is not yet reviewed.
 
 **A different problem.** Elliptic-curve cryptography is not RSA. For the curve used by Bitcoin, a [2026 preprint](https://arxiv.org/pdf/2603.28846v2#page=1) estimates a run of minutes with under 500,000 physical qubits, assuming a surface code on a planar grid, 0.1% error, a 1 µs cycle and a 10 µs reaction time.
 

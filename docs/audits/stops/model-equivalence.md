@@ -62,3 +62,54 @@ Reviewer: Claude. Observer: Fable sub-agent. Full record: [model-equivalence-434
 | Walk: rigorous finite-wavepacket, momentum-filter and bound-state error | UNRESOLVED; the source argues by stationary phase. Follow-up [#520](https://github.com/alinademi/quantum-algos/issues/520) |
 | Topological: braids at k = 5 simulate circuits (AA 4-step encoding, B8 density on the 13-dimensional H_{8,5,1}, Solovay–Kitaev), and circuits simulate braiding (local path-model gates) | PROVEN for exact braiding with pair creation and a final pair-fusion test |
 | FLW fault-tolerant CS5 (Theorem 2.2), FKW general surfaces (Theorem 2.2), FLW B6 density (Theorem 4.1) | SOURCE-VERIFIED; FLW 4.1 inputs checked exactly and two proof gaps patched |
+
+## Full read for #631 (Claude Sonnet writer), waiting for review
+
+Date: 2026-12-24. Read at `0ad3dd3d` (main). Fix commits: `a767606a`, `9536d4b2`. Curriculum Scope: circuit, adiabatic, measurement-based, topological and walk models all have the same power (BQP). This section is the writer's work, not a review. The heading has no date on purpose: `/audits/` counts a dated heading as a later check.
+
+### Claims, with the lines of the fixed lesson
+
+| Claim | Lines | Status | Evidence |
+|---|---|---|---|
+| Suitably built models and circuits simulate each other with polynomial overhead; all have the power of BQP | 2, 3, 28 | SOURCE-VERIFIED, earlier proofs #434 and #520 | Aharonov et al. Theorem 1.1; Raussendorf-Briegel; Childs; Freedman et al.; CGW Theorem 1 and Lemma 2 |
+| Myth: not every annealer is universal; path needs an inverse-polynomial gap; stoquastic transverse-field annealers not established universal | 5, 6 | SOURCE-VERIFIED; the last part is the absence of an accepted proof, not a theorem | Aharonov et al.; see Newer work |
+| Kid: five ways, each built the right way can do what the others can | 16 | PROVEN, SOURCE-VERIFIED | Plain form of the rows below |
+| Five models described; input plus state gives 0 or 1 by outcome; X correction; not every walk or path is efficient | 22 | PROVEN | Own computation below |
+| Adiabatic, cluster, braid and walk constructions; 2^n wires | 28 | SOURCE-VERIFIED, earlier proofs | As above |
+| A 2026 preprint reports universality of a driven transverse-field Ising model | 28 | Reported in a preprint, proof not checked | Werner v1, abstract, introduction, related work |
+| Measurement step: each outcome 1/2, state X^m H psi, the two amplitudes | 28 | PROVEN | Own computation |
+| Lab rows, notShown, Guess 1 | 38-41 | PROVEN | All 8 settings recomputed |
+
+### Findings
+
+- **P2, fixed.** The kid level listed the five ways without saying they have the same power, which is the Scope.
+- **P2, reworded.** "Not known to be universal" did not fit a July 2026 preprint that claims universality for a driven transverse-field Ising model. It now says "not established", and the engineer level reports the preprint as unchecked. This is its own commit, for the reviewer to keep or drop.
+
+### Sources read
+
+All opened logged out on 2026-12-24, HTTP 200 unless noted. Working copies stay outside Git (licenses not checked); re-fetch from the URL.
+
+| Key | URL | SHA-256 | Read at |
+|---|---|---|---|
+| aharonov-2007-adiabatic | https://arxiv.org/pdf/quant-ph/0405098 | `9591c674b14bdcbcf7722f4cdf0269b05777c041da56289a7d6ae91787e407dd` | v2, Theorem 1.1 |
+| raussendorf-2001-oneway | https://arxiv.org/pdf/quant-ph/0010033 | `1e6915de7930c9471fb812c3eeb0b94fe13bdc8f27ca0447064f55e87fee839c` | v1, the cluster-state construction |
+| childs-2008-universalwalk | https://arxiv.org/pdf/0806.1972 | `a80e285865284baad98a86c39e3829b25226e19c6e222974240bd6b03527d232` | v1, abstract and introduction |
+| Childs-Gosset-Webb 2013 | https://arxiv.org/pdf/1205.3782v2 | `553c299b8d288b7b36ee136e8f831b607b0317550dfcbf0db5499a4a232119a1` | Theorem 1, Lemma 2 |
+| Freedman-Kitaev-Wang 2002 | https://arxiv.org/pdf/quant-ph/0001071 | `9502743101d9b1f171a3213e754a507812c3dfe102d7fa294f0c482988f1f7c3` | v3, Theorem 2.2 |
+| Freedman-Larsen-Wang 2002 | https://arxiv.org/pdf/quant-ph/0001108 | `81da2bc2c9c7a99f9449493854ab1a6114ad2d4d8594e0ab1fcd95b54d94311e` | v2, Theorems 2.1-2.2 |
+| werner-2026-tfim | https://arxiv.org/pdf/2607.01227 | `161cd71daffece77aeb81b6f5254ae469ec5547bd429c394fa7390ace8c3560e` | v1, abstract, §§I, III |
+| Imoto et al. 2025 | https://arxiv.org/pdf/2402.19114 | `4ebcca6ee82c866b9d132b2c0385703c33debae4c56cfb1d92b2759102b3dfe2` | v2, abstract (not a lesson link) |
+
+### Own computation
+
+The measurement step as a two-qubit state vector (CZ, then projection): all 8 lab settings within 2e-10, and X^m H psi on 200 random complex inputs within 5e-16.
+
+### Newer work
+
+Besides Werner, Imoto et al. (v2, March 2025) claim universal computation inside the annealing setup, using degenerate ground states. Neither has journal peer review as far as found, and neither was checked here. The arXiv record showed no newer version of any paper above on 2026-12-24.
+
+### Checks
+
+`npm test` 3482 pass; audit log 0 differences; claim records 0 problems; build 372 pages. Real browser (Chromium, own preview port, fresh build) at 320, 390, 768 and 1280px, light and dark, reduced motion: every lab option, Guess, every level open, no console errors, no overflow, no axe WCAG A or AA violations.
+
+Not checked: screen reader (#587); keyboard order by hand; the full link replay.

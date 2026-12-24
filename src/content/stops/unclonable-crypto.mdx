@@ -1,6 +1,6 @@
 ---
 description: "Programs that cannot be copied, messages two thieves cannot both read, and tokens nobody can make twice: what is proved and what is assumed."
-answer: "Unclonable cryptography uses the fact that unknown quantum states cannot be copied, to stop the copying of programs, messages or tokens. As of December 2026, some results for protecting messages need no assumptions. The constructions for copy protection and quantum lightning read for this lesson rest on assumptions or idealized models."
+answer: "Unclonable cryptography uses the fact that unknown quantum states cannot be copied, to stop the copying of programs, messages or tokens. As of December 2026, some results for protecting messages need no assumptions. In the papers this lesson uses, the constructions for copy protection and quantum lightning rest on assumptions or idealized models."
 myth:
   claim: "No-cloning means two people can never both read a quantum-locked message."
   truth: "They sometimes can. If an attacker splits one qubit before the basis is known, both can name its bit with chance at most 0.854, and an attack reaches that. Only many qubits make it rare."
@@ -43,7 +43,7 @@ $$
 
 Measuring halfway between the two bases does better, about 0.854. With two qubits that is about 0.73.
 
-**What is proved.** Some message results need no assumptions. Copy protection and lightning, in what was read, need assumptions about computers or idealized models.
+**What is proved.** Some message results need no assumptions. Copy protection and lightning, in the papers this lesson uses, need assumptions about computers or idealized models.
 
 **Limit.** This game asks both helpers to name the whole message. A stronger demand is that they cannot even tell which of two messages was sent. It has its own proofs.
 
@@ -84,7 +84,7 @@ As the any-length preprint notes, a key used many times can only be safe against
 - **Pseudorandom functions.** Protected [if indistinguishability obfuscation, one-way functions and an obfuscator for compare programs all exist](https://arxiv.org/pdf/2107.05692v3#page=1).
 - **Password checks, without the black box.** In a preprint of August 2026, Behera, Çakan and Goyal prove it [if indistinguishability obfuscation exists and learning with errors is hard](https://arxiv.org/pdf/2608.18841v2#page=10).
 
-**Quantum lightning.** Zhandry [gave it its name and definition](https://arxiv.org/pdf/1711.02276v3#page=1) in 2017 and proposed a version from degree-2 equations; in 2022 [an attack was published that copies those notes](https://arxiv.org/pdf/2205.10488v2#page=3). His later scheme from group actions is secure in a model where the forger uses the group action only as a black box, [if a new assumption holds, a stronger cousin of the Diffie-Hellman assumptions of everyday cryptography](https://arxiv.org/pdf/2307.12120v5#page=35). We found no lightning scheme proved secure from standard assumptions without such a model, as of December 2026.
+**Quantum lightning.** In 2017 Zhandry [named and formalized](https://arxiv.org/pdf/1711.02276v3#page=1) an idea that Lutomirski and others had defined in 2010, collision-free quantum money. He proposed a version from degree-2 equations; in 2022 [an attack was published that copies those notes](https://arxiv.org/pdf/2205.10488v2#page=3). His later scheme from group actions is secure in a model where the forger uses the group action only as a black box, [if a new assumption holds, a stronger cousin of the Diffie-Hellman assumptions of everyday cryptography](https://arxiv.org/pdf/2307.12120v5#page=35). We found no lightning scheme proved secure from standard assumptions without such a model, as of December 2026.
 
 **Experiments.** We found no experiment of any of the three, searching on 24 December 2026.
 

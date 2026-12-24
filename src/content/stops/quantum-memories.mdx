@@ -1,0 +1,61 @@
+---
+description: "Storing a photon's qubit and releasing it later: what a quantum memory is judged by, and what some have measured."
+answer: "A quantum memory takes in the state carried by light and gives it back later. It is judged by how much comes out, how long it can wait, how well the state survives and how many pieces it holds at once. The results listed here each do well on some of these and not on others."
+myth:
+  claim: "The memory that held light for one hour is the best."
+  truth: "That result is about time. It used bright pulses, and the efficiency we found for it is 0.052% after five minutes."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-memories.ts';
+
+<Depth level="kid">
+
+A parcel locker keeps your parcel and gives it back when you ask. A quantum memory is a locker for light. It takes in the message that a [photon carries](/learn/flying-qubits/), holds it, and lets it out later.
+
+Why not read the message and write it down? Looking changes a quantum message, and nobody can [copy it](/learn/no-cloning/). So the locker must keep it without looking.
+
+Where the picture breaks: a good parcel locker gives your parcel back every time. A light locker often loses it, and the longer it waits, the more the message [fades](/learn/decoherence/).
+
+</Depth>
+
+<Depth level="student">
+
+**Why wait at all?** In a quantum network one side is often ready before the other. The first photon has to wait until the second is there.
+
+**Four things to judge** ([Lvovsky, Sanders and Tittel](https://arxiv.org/pdf/1002.4659v3#page=1)):
+
+- **Efficiency:** the energy that comes out, divided by the energy that went in. It does not show noise added on the way.
+- **Fidelity:** how close the state that comes out is to the state that went in.
+- **Storage time:** how long it can wait.
+- **Modes:** how many separate pulses or colors it can hold at once.
+
+**The simplest memory is a long fibre.** Light goes round and comes out later. At the telecom wavelength of 1.5 µm, half the light is gone after about 70 µs, which is about 15 km of fibre, or 0.2 dB per km. And the delay is fixed once you choose the length ([same review](https://arxiv.org/pdf/1002.4659v3#page=2)). After 300 µs about 5% is left.
+
+**On demand or fixed delay.** A memory that works on demand lets the light out when you say. In one method a second laser beam is [switched off to trap the light and on again to release it](https://arxiv.org/pdf/1605.08519v2#page=2). A fixed delay memory gives the light back after a time set in advance.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Some reported results.** Each line is what one paper reports, in its own terms. Papers count efficiency in different places, so this is not a ranking. Our search was short, and newer or better results may exist. We read the arXiv versions.
+
+- **Cold caesium atoms** ([Physical Review Letters, 2018](https://arxiv.org/pdf/1605.08519v2#page=1)). Light: bright pulses, 895 nm. Efficiency: 92.0%, the energy of the released pulse over the input pulse, without gain. Time: not given for this figure; a coherence time of 325 µs was fitted. Release: on demand.
+- **Cold rubidium atoms** ([Nature Photonics, 2019](https://arxiv.org/pdf/2004.03123v1#page=5)). Light: single photons carrying a polarization qubit, 795 nm. Efficiency of storing the qubit: 85.6% and 86.3% in its two channels after about 0.7 µs, and over 78.1% up to 3 µs. Fidelity above 99% after about 0.7 µs. Release: on demand.
+- **Europium crystal in small cavities** ([Nature Photonics, 2026](https://arxiv.org/pdf/2511.05928v1#page=3)). Light: 580 nm, faint pulses of 0.35 photons on average, and single photons. Efficiency, against a reference input pulse: 80.3% after 1 µs and [75.2% after 2 µs](https://arxiv.org/pdf/2511.05928v1#page=4) for faint pulses, [69.8% after 2 µs](https://arxiv.org/pdf/2511.05928v1#page=5) for single photons. Release: fixed delay for these figures; release on demand is shown separately with an electric field.
+- **Europium crystal** ([preprint, 2025](https://arxiv.org/pdf/2511.12537v2#page=4)). Light: 580 nm, faint pulses of 1.18 photons on average. Efficiency: 9.65% after 28.1 µs and 8.2% after 5.6 s, with a qubit fidelity of 88.0% at 5.6 s. Release: read by control pulses; the paper does not call it on demand.
+- **Europium crystal** ([Nature Communications, 2021](https://arxiv.org/pdf/2012.14605v3#page=5)). Light: bright pulses, 580 nm. Time: stored for one hour; an interference test after that gave a fidelity of 96.4%. Efficiency: 0.052% after 5 minutes; not given here for one hour. Release: read by control pulses; the paper does not call it on demand.
+- **Praseodymium crystal** ([preprint, 2026](https://arxiv.org/pdf/2609.02579v1#page=1)). Light: 606 nm. Time: single photons stay nonclassical up to 180 µs, bright pulses reach about 3 ms. Efficiency: not given here; the paper calls it [comparatively low](https://arxiv.org/pdf/2609.02579v1#page=8) for single photons. Release: on demand.
+- **Erbium crystal** ([Physical Review Letters, 2026](https://arxiv.org/pdf/2512.17181v3#page=3)). Light: 1536 nm, pulses of about 720 photons. Efficiency by the memory's own measure: 10.36% after 300 µs and 1.42% after 1 ms. It does not count the light lost on the way to the output fibre, where only 20% arrived even without storage. Release: on demand.
+- **Erbium-doped fibre** ([npj Quantum Information, 2024](https://arxiv.org/pdf/2209.00802v2#page=6)). Light: single photons, 1532 nm. Efficiency of the whole system: 0.1% to 1%. Time: 5 to 230 ns. Release: fixed delay. It holds [1650 modes](https://arxiv.org/pdf/2209.00802v2#page=7) at 200 ns.
+
+**Reading a number.** Ask four things: what light was stored, how long, what the efficiency counts, and whether you can choose the release time. A review also names the [delay times bandwidth](https://arxiv.org/pdf/1002.4659v3#page=1), about how many pulse lengths a memory can wait.
+
+</Depth>
+
+<Lab title="Which memory fits the job?" intro="Pick the wait you need, the lowest efficiency and the kind of light. The list shows what was reported." model={['Real data', 'Math calculation']} notShown="Noise, fidelity, modes, color matching and memories we did not list. Most efficiencies are each memory's own figure and leave out some losses on the way in and out. A fixed delay cannot be changed when you want the light back.">
+<Guess {...guess} />
+<CalcLab id="quantum-memories" lab={mathLab} />
+</Lab>

@@ -41,7 +41,7 @@ Where the picture breaks: a quantum mistake cannot be found by looking at the qu
 
 <Depth level="engineer">
 
-**How much bias.** Papers often use η = p_Z / (p_X + p_Y), for one Pauli error at a time. The lab's "times rarer" is p_Z / p_X for independent bit and phase flips.
+**How much bias.** Papers often use $\eta=p_Z/(p_X+p_Y)$, for one Pauli error at a time. The lab's "times rarer" is $p_Z/p_X$ for independent bit and phase flips.
 
 **XZZX under phase flips only, on a square patch.** Take d by d qubits, d odd, in the usual rotated layout, with perfect checks. A phase flip is seen only by checks that read X on that qubit, and each check reads X on one diagonal. So the diagonals can be decoded one at a time. Every diagonal but the main one has a check at one end, which fixes its errors exactly. The main diagonal is a d-qubit repetition code. So this square patch gives phase-flip protection like a repetition code of d qubits, not d² qubits. Other boundaries make the chains longer, and the authors [choose their lattices for that](https://arxiv.org/pdf/2009.07851v3#page=2).
 
@@ -49,7 +49,7 @@ Where the picture breaks: a quantum mistake cannot be found by looking at the qu
 
 - **Only the data qubits fail.** A surface code with some checks changed to Y: [43.7% for pure phase flips and 28.2% at η = 10](https://arxiv.org/pdf/1708.08474v3#page=1), with a tensor-network decoder. For XZZX, its authors report, from [numerical evidence](https://arxiv.org/pdf/2009.07851v3#page=3), a threshold that matches the hashing bound, the error rate that random codes are known to tolerate, for every mix of single-qubit errors, and that appears to go above it for some.
 - **Data and check readings fail.** A tailored surface code with a matching decoder: [6.32% for pure phase flips, about 5% near η = 100](https://arxiv.org/pdf/1907.02554v2#page=3). XZZX with a matching decoder: [about 10% at large bias](https://arxiv.org/pdf/2009.07851v3#page=6).
-- **Every gate fails.** In a simple model with bias 100 and gates that keep it, XZZX has a [threshold of 0.98%](https://arxiv.org/pdf/2104.09539v2#page=9), against 0.50% for the standard surface code, with a modified matching decoder. These numbers are the phase-flip chance p_Z; at 0.98% the two-qubit gate error is close to 2%. With ordinary gates that do not keep the bias, XZZX reaches 0.80%, still above the 0.50%.
+- **Every gate fails.** In a simple model with bias 100 and gates that keep it, XZZX has a [threshold of 0.98%](https://arxiv.org/pdf/2104.09539v2#page=9), against 0.50% for the standard surface code, with a modified matching decoder. These numbers are the phase-flip chance $p_Z$; at 0.98% the two-qubit gate error is close to 2%. With ordinary gates that do not keep the bias, XZZX reaches 0.80%, still above the 0.50%.
 
 **Cost.** In the XZZX paper's model, with large bias, [considerably fewer qubits](https://arxiv.org/pdf/2009.07851v3#page=2) reach a given error rate. How many depends on the model, the lattice and the bias. A repetition code on cat qubits is another route: [Guillaud and Mirrahimi](https://arxiv.org/pdf/1904.09474v4#page=1) propose one with bias-keeping gates, and [cat qubits](/learn/cat-qubits/) reports an experiment.
 

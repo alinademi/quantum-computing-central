@@ -47,19 +47,29 @@ Where the picture breaks: nothing swings inside a junction. What plays the part 
 
 **The model.** Give each superconductor one amplitude, $\psi_k = \sqrt{n}\,e^{i\theta_k}$ for k = L, R, where n is the density of electron pairs. Assume that the two are coupled by one constant −K, with K > 0; that the outside circuit holds both densities equal to n; and that no current takes another path. With pair energies $U_L - U_R = 2eV$,
 
-$$i\hbar\,\dot\psi_L = U_L\psi_L - K\psi_R,\qquad i\hbar\,\dot\psi_R = U_R\psi_R - K\psi_L.$$
+$$
+i\hbar\,\dot\psi_L = U_L\psi_L - K\psi_R,
+$$
+
+$$
+i\hbar\,\dot\psi_R = U_R\psi_R - K\psi_L.
+$$
 
 **What follows.** Put $\delta = \theta_R - \theta_L$. The pairs that the first equation moves from left to right per second are proportional to sin δ, so $I = I_0 \sin\delta$, with $I_0$ proportional to K. The real parts give $\hbar\dot\theta_L = -(U_L - K\cos\delta)$ and $\hbar\dot\theta_R = -(U_R - K\cos\delta)$, so $\hbar\dot\delta = 2eV$. These are the relations in [Martinis and Osborne, equation 2.1](https://arxiv.org/pdf/cond-mat/0402415v1#page=4). This is a model, not a microscopic theory of the barrier.
 
 **Energy and inductance.** The power is $VI = \frac{d}{dt}\left(-E_J\cos\delta\right)$ with $E_J = \hbar I_0/2e$, so the stored energy is $-E_J\cos\delta$: nothing is lost in the ideal junction. Differentiating the current gives $V = L_J\,\dot I$ with
 
-$$L_J = \frac{\hbar}{2eI_0\cos\delta} = \frac{L_{J0}}{\sqrt{1 - (I/I_0)^2}}$$
+$$
+L_J = \frac{\hbar}{2eI_0\cos\delta} = \frac{L_{J0}}{\sqrt{1 - (I/I_0)^2}}
+$$
 
 on the branch with cos δ > 0 ([equation 2.3a](https://arxiv.org/pdf/cond-mat/0402415v1#page=5)).
 
 **Why the gaps shrink.** Put a capacitor C across the junction: $H = 4E_C n^2 - E_J\cos\delta$, with $E_C = e^2/2C$, n the number of pairs moved and $[\delta, n] = i$ near δ = 0. Keep $-E_J\cos\delta \approx -E_J + \tfrac12 E_J\delta^2 - \tfrac1{24}E_J\delta^4$. The first two terms give an oscillator with equal gaps $\sqrt{8E_JE_C}$. To first order in the last term, for $E_J \gg E_C$ and low levels,
 
-$$E_{m+1} - E_m \approx \sqrt{8E_JE_C} - (m+1)\,E_C.$$
+$$
+E_{m+1} - E_m \approx \sqrt{8E_JE_C} - (m+1)\,E_C.
+$$
 
 A coil has energy exactly proportional to δ², so it has no such term. The transmon built on this is in [superconducting qubits](/learn/superconducting/).
 

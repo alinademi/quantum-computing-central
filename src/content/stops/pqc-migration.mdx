@@ -1,0 +1,119 @@
+---
+description: "Official dates for moving to post-quantum cryptography in the US, UK, EU and Canada, and who each document applies to."
+answer: "There is no single deadline. Each body sets its own dates, for its own readers, with its own force: orders for government systems, guidance, recommendations and proposals."
+myth:
+  claim: "There is one world deadline for post-quantum cryptography."
+  truth: "There is not. Dates and audiences differ from document to document. A date in one of them binds only those the document covers."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/pqc-migration.ts';
+
+<Depth level="kid">
+
+A town decides to change its old locks. The town hall gets a last day. A leaflet asks shops to change too, but it cannot make them. The next town picks other days.
+
+It is the same with the new locks for computers. Different governments have written down different days, and each paper says who it is for.
+
+Where the picture breaks: nobody knows the day when the old locks can be picked. The dates are plans made before that day, not a forecast of it.
+
+</Depth>
+
+<Depth level="student">
+
+[Post-quantum cryptography](/learn/post-quantum/) replaces public-key methods that a large quantum computer could break. The change is slow, and [recorded data can be attacked later](/learn/hndl/), so public bodies have set dates early. To meet them, an organisation first has to [know where it uses cryptography](/learn/crypto-agility/).
+
+Before you use a date, ask four things:
+
+- **Who wrote it?**
+- **What kind of paper is it?** An order, a policy, a report, guidance, a recommendation or a proposal.
+- **Who does it apply to?** Often only government systems.
+- **What must happen by that day?** A plan, one kind of algorithm, or everything.
+
+NIST uses two words with set meanings. [**Deprecated**](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=21) means a method may still be used, but carries some risk that the data owner must weigh. **Disallowed** means it is no longer allowed for that purpose.
+
+</Depth>
+
+<Depth level="engineer">
+
+Checked on 24 December 2026. This page reports what the documents say. It is not legal advice. Read the document itself before you act on a date.
+
+**US: NIST, the standards institute**
+
+[IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22), October 2026.
+
+- Status: final report. It is not a law. It says what NIST standards and guidelines will allow.
+- After 31 December 2030: ECDSA, EdDSA and RSA signatures are deprecated, and so are [DH, MQV, ECDH and RSA key establishment](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23).
+- After 31 December 2035: all of these are disallowed.
+- For some federal systems, the earlier dates below [limit how long these may still be used](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22).
+
+**US: the President**
+
+[Executive Order 14412](https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf#page=2), 22 June 2026.
+
+- Status: executive order. It tells the budget office (OMB) to require the two system dates below of each federal agency. National security systems are left out.
+- It covers "high value assets" and "high impact systems". A [high value asset](https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf#page=1) is federal information or a federal system designated as one under OMB memo M-19-03 or its successor. A high impact system is one where confidentiality, integrity or availability is rated "high" under the federal standard FIPS 199.
+- By 31 December 2027: NIST completes a pilot migration of some of its own systems.
+- By 31 December 2030: those systems use PQC for key establishment.
+- By 31 December 2031: those systems use PQC for digital signatures.
+- Contractors: the order [asks for a proposed rule](https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf#page=3) that would require covered contractors to comply by 31 December 2030 with NIST's standards, the post-quantum ones included. A proposed rule is not a rule. It was due within 180 days, which ended on 19 December 2026. A search of the Federal Register for "post-quantum" on 24 December 2026 showed no such proposal.
+
+**US: OMB, the budget office**
+
+[Memo M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf#page=2), 24 June 2026.
+
+- Status: policy memo to federal agencies. It does not apply to national security systems.
+- By 31 December 2030: agencies move their systems first where the risk is highest, to [reduce as much quantum risk as feasible](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf#page=2).
+- By 2 January 2030: agencies [must support TLS 1.3](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf#page=8) or a later version.
+- Its [phases](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf#page=4): planning in 2026 to 2027, pilots in 2027 to 2028, key establishment for the highest-priority systems in 2028 to 2030, their signatures in 2031, and the remaining systems by 2035.
+
+**UK: National Cyber Security Centre (NCSC)**
+
+[Timelines for migration](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines), 20 March 2025.
+
+- Status: guidance. The NCSC says the main dates are relevant to all organisations. It is written mainly for large ones, operators of critical infrastructure, and firms with their own specialised IT.
+- By 2028: find what depends on cryptography and make a first plan.
+- By 2031: carry out the most urgent migration and complete the plan.
+- By 2035: complete the migration.
+
+**EU: Member States' cooperation group on network security**
+
+[Coordinated roadmap](https://ec.europa.eu/newsroom/dae/redirection/document/117507#page=7), part 1, version 1.1, 11 June 2025.
+
+- Status: recommendations to Member States. It is not a law.
+- By 31 December 2026: first steps taken and first national roadmaps made.
+- By 31 December 2030: high-risk uses have moved.
+- By 31 December 2035: medium-risk uses have moved, and low-risk uses as far as feasible.
+
+**EU: European Commission**
+
+[Proposal COM(2026) 13](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0013), 20 January 2026.
+
+- Status: a proposal to change the EU's network security law (NIS2). A proposal is not a law. We did not check how far it has got.
+- It would require Member States to have policies for moving to PQC in their national cybersecurity strategies.
+
+**Canada: Treasury Board**
+
+[Policy implementation notice](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html#toc6), in effect from 9 October 2025.
+
+- Status: government policy. It applies to Government of Canada departments and agencies. The departmental plan covers systems up to the "Protected B" level.
+- By 1 April 2026: a first plan, yearly progress reports, and post-quantum clauses in new contracts that have a digital part.
+- By 1 April 2027: an updated plan.
+- By 1 April 2028: system records updated, urgent systems identified and moves begun.
+- By the end of 2031: high-priority systems moved.
+- By the end of 2035: the remaining systems moved.
+
+The Canadian Centre for Cyber Security's [roadmap](https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001#4) of 23 June 2025 recommends a plan by April 2026 and the same 2031 and 2035 milestones.
+
+**US: National Security Agency (NSA)**
+
+We could not open the NSA pages on 24 December 2026, so its dates are not here.
+
+</Depth>
+
+<Lab title="Whose deadline?" intro="Pick a body and a year. See which of its dates fall by the end of that year, what kind of paper it is and who it applies to. Checked on 24 December 2026." model="Classical demo" notShown="Other countries, sector rules, the NSA's dates, and whether a document applies to you. It is not legal advice.">
+<Guess {...guess} />
+<CalcLab id="pqc-migration" lab={mathLab} />
+</Lab>

@@ -1,0 +1,77 @@
+---
+description: "How LIGO sends squeezed light into its detectors, why one fixed squeeze angle is not enough, and what its papers report, with dates."
+answer: "LIGO sends squeezed light into its gravitational-wave detectors to lower their quantum noise. It has done so in observing runs since 2019. Since 2023 it also turns the squeezing with frequency, so that it helps against both the graininess of the light at high frequencies and the light's push on the mirrors at low ones."
+myth:
+  claim: "Squeezed light lowers all of the detector's quantum noise at once."
+  truth: "With one squeeze angle it lowers one kind of noise and raises the other. Lowering both takes an angle that changes with frequency."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/ligo.ts';
+
+<Depth level="kid">
+
+LIGO, in the United States, looks for **gravitational waves**: tiny ripples in space, made by events such as two black holes crashing together. It sends laser light down two long arms and compares the light that comes back.
+
+Light arrives as tiny grains, at random moments. That makes a flicker, like the hiss of rain on a roof. The light also gives the mirrors tiny random pushes.
+
+**Squeezed light** is specially prepared light that is steadier in one way and shakier in another. It can make the flicker smaller, but then the pushes get rougher.
+
+For fast ripples, the flicker is the problem. For slow ripples, the pushes are. LIGO has used squeezed light in its observing runs since 2019. Since 2023 it also turns the squeezing: one way for fast ripples, another for slow ones.
+
+Where the picture breaks: LIGO does not hear sound. "Hiss" here means random flicker in the light it measures.
+
+</Depth>
+
+<Depth level="student">
+
+**Two noises.** A LIGO detector splits laser light into two arms 4 km long and reads the light that comes back. **Shot noise** comes from light arriving as single photons. It matters most at high frequencies. **Radiation pressure noise** comes from the random push of the photons on the mirrors. It matters at low frequencies.
+
+**The squeeze.** [Squeezed light](/learn/squeezing/) is quieter in one property and noisier in its partner. LIGO sends it into the output side of the detector. With one fixed angle, it lowers shot noise and raises the push. Turning the angle with frequency helps at both ends.
+
+**Worked example.** 6 decibels of squeezing cuts noise power to about a quarter, so the noise amplitude to about half. In an ideal detector, at a frequency where only shot noise counts, that is what you get. Real detectors lose some light and get less.
+
+**In the field.** LIGO has used squeezed light in its observing runs [since April 2019](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=2). In a 2023 paper, squeezed light in the two LIGO gravitational-wave detectors in the United States cut the noise amplitude near 1 kHz by [4.0 decibels at Hanford and 5.8 decibels at Livingston](https://par.nsf.gov/servlets/purl/10557007#page=2). Those data, from February to May 2023, used the new frequency-dependent squeezing.
+
+**Limit.** Squeezing is fragile, since every lost photon lets ordinary noise back in. It also does nothing against noise that does not come from the light, such as heat moving the mirrors' coatings.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Model.** In an ideal, lossless interferometer, the outgoing light quadratures are $b_1=a_1$ and $b_2=a_2-K a_1$, plus the signal in $b_2$ ([Kimble and others, Eq. 16](https://arxiv.org/pdf/gr-qc/0008026v2#page=8)). The number $K$ depends on frequency and is large at low frequencies. With ordinary vacuum entering, the noise power in units of the standard quantum limit is [(Eq. 26)](https://arxiv.org/pdf/gr-qc/0008026v2#page=9)
+
+$$
+\frac{S_h}{h_{\mathrm{SQL}}^2}=\frac12\left(\frac1K+K\right)
+$$
+
+The first term is shot noise, the second radiation pressure. The sum is never below 1.
+
+**Squeezed vacuum.** With squeeze factor $r$ and one angle that suits shot noise, then with an angle [turned to suit each frequency](https://arxiv.org/pdf/gr-qc/0008026v2#page=12):
+
+$$
+\frac12\left(\frac{e^{-2r}}{K}+Ke^{2r}\right)
+$$
+
+$$
+\frac{e^{-2r}}{2}\left(\frac1K+K\right)
+$$
+
+The second needs an angle that depends on $K$. LIGO turns it by reflecting the squeezed light off a [300 m filter cavity](https://par.nsf.gov/servlets/purl/10557007#page=6). Decibels here compare noise amplitudes, $20\log_{10}$ of the ratio.
+
+**Reported, with dates.**
+
+- **Late 2011, Hanford** (published 2013). The first LIGO test lowered shot noise by [2.15 dB (28%)](https://arxiv.org/pdf/1310.0383v1#page=5).
+- **2019 run** (published December 2019). Squeezing improved sensitivity to signals [above 50 Hz by up to 3 dB](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=2). Livingston ran with 2.7 dB and Hanford with 2.0 dB, which [raised the range for colliding neutron stars by 14% and 12%](https://authors.library.caltech.edu/records/crg0q-cxa33/files/PhysRevLett.123.231107.pdf#page=3) over no squeezing.
+- **February to May 2023** (published October 2023). Frequency-dependent squeezing raised that range by [15% to 18% over no squeezing](https://par.nsf.gov/servlets/purl/10557007#page=5). The same squeezing at all frequencies would have [cut it by 10% to 15%](https://par.nsf.gov/servlets/purl/10557007#page=5).
+- **Below the limit** (preprint April 2024; the data date is not stated). At Livingston, in a setup typical of the fourth run, the inferred quantum part, other noise subtracted, was [up to 3 dB below the standard quantum limit](https://arxiv.org/pdf/2404.14569v3#page=4) between 35 and 75 Hz. Noise that is not quantum was about twice as large there, in amplitude, so the quantum part had to be inferred.
+- **From April 2024** (preprint November 2024). Squeezing reached up to [5.2 dB at Hanford and 6.1 dB at Livingston](https://arxiv.org/pdf/2411.14607v1#page=18) around 2 kHz.
+
+</Depth>
+
+<Lab title="Turn the squeezing" intro="An ideal detector that loses no light. Choose a frequency, how much squeezing to send in, and whether the angle turns. Noise is an amplitude, rounded to two decimals." model="Math calculation" notShown="Light loss, jitter of the squeeze angle, noise that does not come from the light, the true K at each frequency, the filter cavity itself and how far away sources can be seen.">
+  <Guess {...guess} />
+  <CalcLab id="ligo" lab={mathLab} />
+</Lab>

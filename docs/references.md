@@ -996,8 +996,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | proos-2003-ecc | Proos and Zalka | 2003 | Shor's discrete logarithm quantum algorithm for elliptic curves | arXiv | Paper | Research | - | arXiv:quant-ph/0301141 | https://arxiv.org/abs/quant-ph/0301141 | - |
 | yan-2022-factoring | Yan et al. | 2022 | Factoring integers with sublinear resources on a superconducting quantum processor | arXiv | Preprint | Research | - | arXiv:2212.12372 | https://arxiv.org/abs/2212.12372v1 | Claim tested in khattar-2023-factoring |
 | khattar-2023-factoring | Khattar and Yosri | 2023 | A comment on "Factoring integers with sublinear resources on a superconducting quantum processor" | arXiv | Preprint | Research | - | arXiv:2307.09651 | https://arxiv.org/abs/2307.09651v2 | - |
-
-
+| rescorla-2026-tls13 | Rescorla | 2026 | The Transport Layer Security (TLS) Protocol Version 1.3 | RFC Editor (RFC 9846) | Standard | Graduate | 10.17487/RFC9846 | - | https://www.rfc-editor.org/rfc/rfc9846.html | Obsoletes RFC 8446 |
+| dierks-2008-tls12 | Dierks and Rescorla | 2008 | The Transport Layer Security (TLS) Protocol Version 1.2 | RFC Editor (RFC 5246) | Standard | Graduate | 10.17487/RFC5246 | - | https://www.rfc-editor.org/rfc/rfc5246.html | Obsoleted by RFC 8446 and then 9846; cited for TLS 1.2 |
+| litinski-2023-ecc | Litinski | 2023 | How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates | arXiv | Preprint | Research | - | arXiv:2306.08585 | https://arxiv.org/abs/2306.08585 | - |
+| ncsc-2025-pqc | National Cyber Security Centre | 2025 | Timelines for migration to post-quantum cryptography | National Cyber Security Centre | Standard | University | - | - | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | Published 20 March 2025 |
 
 ## Learn more
 

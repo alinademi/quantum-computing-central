@@ -1,0 +1,57 @@
+---
+description: "Data recorded today could be read later by a large quantum computer. Mosca's rule, x + y > z, says when to worry."
+answer: "Harvest now, decrypt later means recording encrypted data now and opening it once a quantum computer can break the key exchange that protected it. Mosca's rule says to worry if x + y > z: x is how many years the data must stay secret, y how many years the switch to new methods takes, and z how many years until such a machine exists."
+myth:
+  claim: "Forward secrecy keeps recorded traffic safe from a future quantum computer."
+  truth: "Forward secrecy protects old sessions if a long-term key is stolen later. The session's own key exchange is still in the recording. If Shor's algorithm can solve it, as it can for Diffie-Hellman and elliptic curves, a large enough quantum computer could work out that session's key, unless a secret the attacker cannot work out was mixed in."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hndl.ts';
+
+<Depth level="kid">
+
+Alice sends Bob a locked letter. Eve cannot open it. But she can copy it, lock and all, and keep the copy on a shelf. Years later she may get a tool that opens that kind of lock. Then she reads the old letter. This is called "harvest now, decrypt later": collect today, unlock later.
+
+Better locks from tomorrow do not help with a letter that was already copied. So the question is how long a letter must stay secret. A party invitation is old news next week. A health record may matter for most of a life.
+
+The scientist Michele Mosca put this as a rule with three numbers. x is how many years the letters must stay secret. y is how many years it takes to change to better locks. z is how many years until someone has the tool. If x plus y is more than z, some letters can be at risk.
+
+Where the picture breaks: a copy of a real locked box is just a box. With computer messages, the usual way of agreeing on a key sends everything needed along with the message, except the answer to one hard puzzle. The new tool is a large quantum computer that can solve that puzzle. Nobody knows when there will be one, or whether anyone is keeping a copy of a given message.
+
+</Depth>
+
+<Depth level="student">
+
+Two computers that have never shared a secret agree on a key with a public-key exchange such as [Diffie-Hellman or its elliptic-curve form](/learn/rsa/). The messages of that exchange travel in the open. An eavesdropper can record them together with the encrypted data. A large error-corrected quantum computer running [Shor's algorithms](/learn/shor/) could later work out the key from the recording and open the data. [NIST](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=8) calls this the "harvest now, decrypt later" threat. The recording needs no quantum computer.
+
+**Mosca's rule.** For data that must stay secret at all ($x > 0$), worry if $x + y > z$.
+
+**Worked example.** $x = 10$, $y = 5$, $z = 12$. Data sent today must stay secret until year 10. The machine comes in year 12, so that data is safe. But data sent in year 4, before the switch is done, must stay secret until year 14. The machine could open it. In this way, everything sent between year 2 and year 5 could be opened, 3 years of data, if someone records it and the machine opens each recording as soon as it arrives. With $x = 25$ instead, say for a medical record, the same is true of all 5 years before the switch, and of recordings already made in the last 13 years.
+
+**Limits.** Nobody knows $z$. The rule says nothing about whether anyone records a given message, or what it costs to open it. It is about secrets: a login checked today is not put at risk by a later machine, but a signature that must be trusted for many years could be forged. Data locked only with a strong secret shared in advance has no key exchange to break.
+
+The UK's National Cyber Security Centre asks organisations to [finish moving to post-quantum cryptography by 2035](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) (guidance of March 2025).
+
+</Depth>
+
+<Depth level="engineer">
+
+**When a recording is enough.** In TLS 1.3 with a finite-field or elliptic-curve key share, both shares are sent unencrypted, and the traffic keys are derived from the shared secret and the handshake messages ([RFC 9846, section 4.3.8](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.3.8) and [section 7.1](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1)). One discrete logarithm of one share gives the shared secret, and with it the keys of the session, unless a pre-shared key that the attacker cannot work out was mixed in.
+
+**Forward secrecy** ([RFC 9846, appendix F.1](https://www.rfc-editor.org/rfc/rfc9846.html#appendix-F.1)) means that a long-term key stolen later does not open earlier sessions. The recorded shares are not long-term keys. The attack solves them directly.
+
+**How far one solution reaches** depends on the protocol. In TLS 1.2 with RSA key transport, each session's starting secret is sent encrypted under the server's public key ([RFC 5246, section 7.4.7.1](https://www.rfc-editor.org/rfc/rfc5246.html#section-7.4.7.1)), so that one private key would open every recorded session that used it. In TLS 1.3, each full handshake with fresh shares is a separate problem. A resumed session that does no new key exchange gets its keys from the earlier session and falls with it ([RFC 9846, section 2.2](https://www.rfc-editor.org/rfc/rfc9846.html#section-2.2)). For many keys on one curve, part of the quantum work can be shared, by [an estimate of Litinski (2023)](https://arxiv.org/pdf/2306.08585v1#page=9).
+
+**Not covered.** A strong secret shared in advance, never sent over a breakable exchange, and mixed into the keys. A post-quantum or hybrid key exchange, such as one using ML-KEM ([NIST IR 8547, section 3.2](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=17)): no efficient quantum algorithm against it is known, which is an assumption, not a proof. Symmetric ciphers are a different case: for a generic key search, Grover's algorithm saves only a square root ([Grover and symmetric crypto](/learn/grover-symmetric/)).
+
+**The rule, exactly.** ([Pirandola and co-authors, section I](https://arxiv.org/pdf/1906.01645v1#page=3); [NIST IR 8547, section 3](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15), which calls it Mosca's theorem.) Take $x > 0$, data sent $t$ years from now (negative for the past), the old exchange used until $t = y$, and from $t = z$ on a machine that opens a recording as soon as it has both. A recording could be opened exactly when $\max(t, z) < t + x$, that is, when $t > z - x$. So from today on, the stretch at risk is $\max(0, \min(y, x + y - z))$ years long, and earlier recordings add $\max(0, x - z)$ years. Together that is $\max(0, x + y - z)$, if the recordings go back far enough.
+
+</Depth>
+
+<Lab title="When is it too late?" intro="Set how long data must stay secret, how long the switch takes and when such a machine might arrive. Years are counted from today. The arrival year is your assumption, not a forecast." model="Classical demo" notShown="When such a machine will really arrive, its time and cost for each key, whether anyone records the data, and how strong the new methods are.">
+  <Guess {...guess} />
+  <CalcLab id="hndl" lab={mathLab} />
+</Lab>

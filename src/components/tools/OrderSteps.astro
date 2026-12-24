@@ -73,11 +73,11 @@ const { title, task, cards, start, answer, results, why } = Astro.props;
 
 <style>
   .task { max-width: var(--read) }
-  .cards { display: grid; gap: var(--s2); padding: 0; margin: 0; list-style: none; counter-reset: step }
-  .cards li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); counter-increment: step }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); padding: 0; margin: 0; list-style: none; counter-reset: step }
+  .cards li { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); counter-increment: step }
   .cards li > span:first-child { flex: 1 1 12rem; min-width: 0 }
   .cards li > span:first-child::before { content: counter(step) '. '; font-family: var(--mono) }
-  .moves { display: flex; gap: var(--s2) }
+  .moves { display: flex; flex-wrap: wrap; gap: var(--s2) }
   .moves .btn { min-width: 4rem; justify-content: center; scroll-margin-block: 6rem 1rem }
   .btn[aria-disabled="true"] { background: transparent; color: var(--ink); opacity: .4; cursor: default }
   .tool-readout { font-weight: 600 }

@@ -60,9 +60,9 @@ test('Given the lab, then the starting values give the worked numbers', () => {
 });
 
 test('Given edge and bad values, then edges work and bad ones are refused', () => {
-  for (const change of [{ km: '1' }, { km: '10000' }, { stations: '20' }, { paths: '5' }, { q: '0' }, { q: '100' }])
+  for (const change of [{ km: '1' }, { km: '10000' }, { stations: '20' }, { paths: '5' }, { q: '0' }, { q: '100' }] as Record<string, string>[])
     assert.ok(runMathLab(mathLab, { ...defaults(mathLab), ...change }).every((r) => !/NaN|Infinity|undefined/.test(r.value)));
-  for (const change of [{ km: '0' }, { km: '10001' }, { stations: '21' }, { stations: '1.5' }, { paths: '0' }, { paths: '6' }, { q: '-1' }, { q: '101' }, { q: 'x' }])
+  for (const change of [{ km: '0' }, { km: '10001' }, { stations: '21' }, { stations: '1.5' }, { paths: '0' }, { paths: '6' }, { q: '-1' }, { q: '101' }, { q: 'x' }] as Record<string, string>[])
     assert.throws(() => mathLab.run({ ...defaults(mathLab), ...change }), InputError);
 });
 

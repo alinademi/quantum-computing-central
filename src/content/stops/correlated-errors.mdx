@@ -3,7 +3,7 @@ description: "Codes expect errors one at a time. See what radiation bursts that 
 answer: "Error-correcting codes rely on errors hitting qubits mostly one by one. Radiation can hit a chip and upset many qubits at once. If a burst is big enough, a bigger code does not help against it, so bursts can set a floor on how reliable the code gets."
 myth:
   claim: "Error bursts all come from cosmic rays."
-  truth: "Other radiation, such as gamma rays from materials around the chip, can cause them too. At one MIT chip, in one experiment, cosmic rays were 17% of the correlated events. Elsewhere the share can differ."
+  truth: "Other radiation, such as gamma rays from materials around the chip, can cause them too. In one experiment on one chip in one MIT lab, cosmic rays were 17% of the correlated events there. Elsewhere the share can differ."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -29,7 +29,7 @@ A burst breaks that. If it makes every bit random, a majority vote over an odd n
 
 In superconducting chips, radiation shakes the material and breaks its pairs of electrons apart. The loose particles, called quasiparticles, cross the qubits' junctions and make them lose energy. **Gap engineering** builds the two sides of a junction differently, so that quasiparticles find it harder to cross.
 
-Worked example. In one Google experiment before gap engineering, errors after a hit died away over about 25 ms. A round of checks takes about 1 µs, so one hit disturbed about 25,000 rounds.
+Worked example. In one Google experiment before gap engineering, errors after a hit faded with a time constant of about 25 ms. A round of checks takes about 1 µs, so that time alone covers about 25,000 rounds.
 
 </Depth>
 
@@ -39,7 +39,7 @@ Worked example. In one Google experiment before gap engineering, errors after a 
 
 **Some correlation is allowed.** [Aharonov, Kitaev and Preskill (2006)](https://arxiv.org/abs/quant-ph/0510231v1) prove a threshold theorem for noise from interactions between pairs of qubits and a shared environment. Their condition: at every time and for every qubit, the pair strengths times the gate time, summed over all partners, stay below a small constant. Strengths falling as 1/r^z in D dimensions keep that sum finite when z > D. The proof shows that faults at r chosen places then have weight at most ε^r. In the lab's burst, r chosen bits all flip with chance at least b/2^r, which is not of that form for small ε and large r, so the proof does not cover it.
 
-**Measured, by date.** Different chips and methods. All figures are from the arXiv versions.
+**Measured, by date.** Different chips and methods. All figures and dates are those of the arXiv versions.
 
 - [McEwen and others (2021)](https://arxiv.org/abs/2104.05219v1), 26 qubits of Google's Sycamore, **before gap engineering**: an event about every 10 s, fading with a time constant of about 25 ms.
 - [Harrington and others (2024)](https://arxiv.org/abs/2402.03208v1), an MIT chip with 10 qubits, **no gap engineering on purpose described**, though its junction films differ in thickness: correlated events about once per 101 s, those from cosmic rays once per 592 s.

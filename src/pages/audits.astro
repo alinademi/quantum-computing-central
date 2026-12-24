@@ -3,7 +3,7 @@
 // The search and filter need JavaScript; without it every lesson shows.
 import Layout from '../layouts/Layout.astro';
 import ScrollTable from '../components/stop/ScrollTable.astro';
-import { day, examples, facts, queuedWords, rows, shortDate, stillOpen, timeline, when } from '../lib/audit-log.ts';
+import { day, examples, facts, noVersionWords, queuedWords, rows, shortDate, stillOpen, timeline, when } from '../lib/audit-log.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central';
 const newer = `${facts.notReviewed} newer ${facts.notReviewed === 1 ? 'lesson' : 'lessons'}`;
@@ -27,7 +27,7 @@ const jumps = [['open', 'Still open'], ['timeline', 'Timeline'], ['lessons', 'Ev
         <div><dt>When the checks ran</dt><dd data-fact="checks">{when(facts.checks.from, facts.checks.to)}</dd></div>
         <div><dt>Read again in full</dt><dd data-fact="second">{facts.secondRead} lessons. The other {facts.narrower} had a narrower review.{facts.notReviewed > 0 && ` No review is on record for ${newer}.`}</dd></div>
         <div><dt>Changed since their first audit</dt><dd data-fact="changed">{facts.changedAfterAudit} lessons. Not every change fixed an error: some added a condition, a source or a question.</dd></div>
-        <div><dt>Changed since their latest check</dt><dd data-fact="since">{facts.changedSinceCheck} lessons. For {facts.noVersion} more, no checked version was recorded, so we cannot tell.</dd></div>
+        <div><dt>Changed since their latest check</dt><dd data-fact="since">{facts.changedSinceCheck} lessons.{noVersionWords(facts.noVersion)}</dd></div>
         <div><dt>Work sent back after review</dt><dd data-fact="sent">At least {facts.sentBack} of the {facts.rounds} rounds. {facts.added > 0 ? `The first ${facts.lessons - facts.added} lessons` : 'Lessons'} were audited in rounds of 10 or 20.</dd></div>
       </dl>
     </section>

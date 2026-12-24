@@ -2852,7 +2852,8 @@ test('audit log: every number in In short, Still open and the timeline is the on
   assert.equal(await fact('checks'), `${first.split(', ')[1] === latest.split(', ')[1] ? first.split(', ')[0] : first} to ${latest}`);
   assert((await fact('second')).startsWith(`${readAgain} lessons. The other ${all.length - readAgain - waiting} had a narrower review.`));
   assert.match(await fact('changed'), new RegExp(`^${count(l => l.changed_after_audit)} lessons\\.`));
-  assert.equal(await fact('since'), `${count(l => l.changed_since_check === true)} lessons. For ${count(l => l.changed_since_check === null)} more, no checked version was recorded, so we cannot tell.`);
+  const unknown = count(l => l.changed_since_check === null);
+  assert.equal(await fact('since'), `${count(l => l.changed_since_check === true)} lessons.${unknown ? ` For ${unknown} more, no checked version was recorded, so we cannot tell.` : ''}`);
   assert.match(await fact('sent'), new RegExp(`^At least ${rounds.filter(r => r.ticket_sent_back).length} of the ${rounds.length} rounds\\.`));
   const open = await page.locator('#open').innerText();
   const queued = count(l => l.round !== null && l.record === 'queued');

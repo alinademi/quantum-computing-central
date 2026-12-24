@@ -27,7 +27,7 @@ export function onePhoton(a: number, eta: number): { p: number; fidelity: number
   return { p: x * (2 - x), fidelity: (2 * (1 - a)) / (2 - x) };
 }
 
-/** Each try waits for the answer: light to the station and the answer back take km of fiber in all. */
+/** Nodes km apart, each try waiting for the answer: light to the station and the answer back take km of fiber in all. */
 export function triesPerSecond(km: number): number {
   if (!(Number.isFinite(km) && km > 0)) throw new InputError('Fiber length must be above zero.');
   return SPEED / (km * 1000);

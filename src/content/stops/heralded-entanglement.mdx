@@ -57,7 +57,7 @@ $$
 
 Exactly one node up, with its photon detected, happens in $2a(1-a)\eta$ of tries and leaves the wanted pair. Both up gives a click in $a^2\eta(2-\eta)$ of tries and leaves both qubits up, which is not the wanted pair. Adding them gives $p_1$. At high loss $F$ tends to $1-a$, and $p_1$ falls like $10^{-\alpha L/20}$. Small $a$ gives a better pair and fewer of them. [Humphreys and others](https://arxiv.org/pdf/1712.07567v2#page=4) measured this trade.
 
-**Rate.** If each try waits for the answer, light goes to the station and the answer comes back: at most $v/L$ tries a second, with $v$ the speed of light in the fiber.
+**Rate.** Take the nodes really $L$ apart, so the answer travels back as far as the light came. If each try waits for it, there are at most $v/L$ tries a second, with $v$ the speed of light in the fiber.
 
 **What the herald does not say.** Photons that are not identical, two photons from one node, dark counts and an unsteady phase all lower $F$ while the click pattern looks right. The 2018 test above lists a share for [each of these](https://arxiv.org/pdf/1712.07567v2#page=4). The memory also decays while it waits.
 
@@ -68,14 +68,14 @@ Exactly one node up, with its photon detected, happens in $2a(1-a)\eta$ of tries
 - **2015, diamond defects, a university campus.** Nodes 1.3 km apart, 1.7 km of fiber in all. [A few heralds an hour; fidelity 0.92 ± 0.03](https://arxiv.org/pdf/1508.05949v1#page=5), estimated from checks of the parts.
 - **2018, diamond defects, one laboratory.** Nodes 2 m apart. [6 pairs a second at fidelity 0.81, or 39 a second at 0.60](https://arxiv.org/pdf/1712.07567v2#page=4). With storage, the same work also [handed over a pair at every set time](https://arxiv.org/pdf/1712.07567v2#page=1), about every 0.1 s, with average fidelity above 0.5 and no runs thrown away.
 - **2020, ions, one laboratory.** Nodes 2 m apart. [182 pairs a second, fidelity 0.94](https://arxiv.org/pdf/1911.10841v2#page=4).
-- **2022, atoms, long fiber mostly on spools.** Nodes 400 m apart, [33 km of fiber](https://arxiv.org/pdf/2111.15526v1#page=1). [One pair in 208 s, fidelity at least 0.622](https://arxiv.org/pdf/2111.15526v1#page=4).
+- **2022, atoms, long fiber mostly on spools.** Nodes 400 m apart, [33 km of fiber](https://arxiv.org/pdf/2111.15526v1#page=1). [One pair in 208 s, fidelity at least 0.622](https://arxiv.org/pdf/2111.15526v1#page=4). On spools the answer can take a shorter path: its [9,700 tries a second](https://arxiv.org/pdf/2111.15526v1#page=4) are more than the rate rule above allows for 33 km, about 6,000.
 - **2024, diamond defects, laid city fiber.** Nodes 10 km apart, [25 km of installed fiber](https://arxiv.org/pdf/2404.03723v1#page=1). [0.022 pairs a second, fidelity 0.534 ± 0.015](https://arxiv.org/pdf/2404.03723v1#page=6), corrected for readout errors.
 
 **The line of 0.5.** No unentangled pair of qubits has a fidelity above 0.5 with a Bell state. So above 0.5 the pair is surely entangled, and many such pairs can be [distilled](/learn/entanglement-distillation/) into fewer better ones. A value only just above 0.5 is entangled but weak.
 
 </Depth>
 
-<Lab title="Waiting for the herald" intro="Pick a scheme, the fiber between the two nodes (0.2 dB per km, light at 200,000 km a second) and how good the devices are. See how often a try is heralded and how good the pair can be." model="Math calculation" notShown="Dark counts, photons that are not identical, phase drift, memory decay, time to prepare and read the qubits, and real pulse rates.">
+<Lab title="Waiting for the herald" intro="Pick a scheme, the fiber between the two nodes (0.2 dB per km, light at 200,000 km a second) and how good the devices are. The rate takes the nodes to be that far apart, with the answer traveling back as far as the light came. See how often a try is heralded and how good the pair can be." model="Math calculation" notShown="Dark counts, photons that are not identical, phase drift, memory decay, time to prepare and read the qubits, and real pulse rates.">
   <Guess {...guess} />
   <CalcLab id="heralded-entanglement" lab={mathLab} />
 </Lab>

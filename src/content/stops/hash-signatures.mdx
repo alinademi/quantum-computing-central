@@ -1,0 +1,80 @@
+---
+description: "Signatures built only from hash functions: one-time keys, why reusing one lets others forge, Merkle trees, and the NIST standards for them."
+answer: "A hash-based signature reveals secret values whose hashes were published earlier. One such key signs one message safely. A tree of hashes joins many of them under one short public key."
+myth:
+  claim: "A signing key works for any number of signatures."
+  truth: "Each hash-based scheme has a limit. A one-time key may sign one message: with two signatures, others can often sign messages you never signed."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/hash-signatures.ts';
+
+<Depth level="kid">
+
+Picture sealed envelopes. Before you send anything, you publish a photo of each envelope's wax seal. To say "yes", you open the yes envelope. To say "no", you open the no envelope. Anyone can match the seal to your photo, so they know it was you.
+
+Each pair of envelopes works once. If you open both, anyone holding them can say "yes" or "no" in your name.
+
+Where the picture breaks: a real hash is not an envelope. It is a math scrambler that is easy to run and, as far as anyone knows, very hard to run backwards.
+
+</Depth>
+
+<Depth level="student">
+
+A **hash function** turns any input into a short output. These signatures need one that is **one-way**: given an output, nobody can practically find an input that gives it. A signature proves who sent a message. See [post-quantum cryptography](/learn/post-quantum/) for why new kinds are needed.
+
+**A one-time signature (Lamport).** To sign one bit, pick two secret values, one for 0 and one for 1, and publish the hash of each. To sign, reveal the secret for your bit. The receiver hashes it and compares ([Boneh and Shoup, section 14.1](https://toc.cryptobook.us/book.pdf#page=600)). A 3-bit message needs 3 such pairs: 6 secrets and 6 published hashes.
+
+**Why only once.** Say you sign 101, then 011, with the same key. They differ in bit 1 and bit 2. A forger now holds *both* secrets for those bits and one secret for bit 3. So the forger can sign 2 × 2 × 1 = 4 messages: 001, 011, 101 and 111. You never signed 001 or 111.
+
+In general, if the two messages differ in d bits, the forger holds two secrets at each of those d bits and one at every other bit, so can sign $2^d$ messages, of which $2^d - 2$ are new.
+
+**Many signatures: a Merkle tree.** Take 4 one-time keys and hash each public key. Call those hashes the leaves. Hash leaves 1 and 2 together, hash leaves 3 and 4 together, then hash the two results. The last value, the **root**, is the only public key you publish ([Merkle, tree authentication](https://www.ralphmerkle.com/papers/Certified1979.pdf#page=21)).
+
+A worked example with a toy rule, node(a, b) = (7a + 11b + 3), remainder after dividing by 101. It is easy to undo and only shows the shape.
+
+- Leaves: 21, 35, 52, 64.
+- node(21, 35) = 30 and node(52, 64) = 61.
+- Root: node(30, 61) = 76.
+- To sign with key 3, send the signature, leaf 4 (64) and the left node (30). The receiver gets leaf 3 (52) from the signature, rebuilds 61, then 76, and compares.
+
+With a real hash, a forger who wants a different leaf to reach the same root must find two different inputs with the same output somewhere on the path.
+
+**Stateful or stateless.** With a tree, the signer must never use a leaf twice. A **stateful** scheme keeps a counter for that. A **stateless** scheme keeps no record of past signatures.
+
+</Depth>
+
+<Depth level="engineer">
+
+**What is assumed.** The security rests on the hash. For SLH-DSA, NIST names the difficulty of [finding preimages and several related properties](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=11). For LMS and XMSS it names [preimages and second preimages](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=10): finding another input with the same output. Nobody has proved that any hash has these properties.
+
+**Shorter one-time signatures (Winternitz).** Apply the hash many times in a row. Publish $y = F^{16}(x)$, and to sign the number 9 reveal $F^9(x)$; the receiver [applies F 7 more times](https://www.ralphmerkle.com/papers/Certified1979.pdf#page=20). Anyone can also apply F once more and claim the number was 10, so the scheme signs a few extra check values that stop this.
+
+**Stateless: SLH-DSA.** FIPS 205 is a final standard of August 2024. It stacks trees of one-time keys (WOTS+) on top of each other and signs the message with a [few-time scheme called FORS](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=17). The message digest picks which FORS key to use, so no counter is needed. Using a WOTS+ key twice makes [forgery feasible](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=39); a FORS key weakens little by little.
+
+- [FIPS 205, Table 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=53) (final): 12 parameter sets, up to $2^{64}$ signatures per key, public keys of 32 to 64 bytes, signatures of 7,856 to 49,856 bytes.
+- SP 800-230 is a **draft** (initial public draft, 13 April 2026) that proposes six more sets with smaller signatures, from 3,856 bytes, under a [limit of $2^{24}$ signatures per key](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-230.ipd.pdf#page=10).
+
+**Stateful: LMS and XMSS.** SP 800-208 is final, October 2020. NIST says these are [not for general use](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=10), because keeping the counter right is hard; an example of a fit is signing firmware updates.
+
+- One LMS tree has height up to 25, so [at most $2^{25}$ signatures](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=22); XMSS lists [heights 10, 16 and 20](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=25). Both have versions that stack trees.
+- Keys and signatures must be made in hardware modules that [do not export secret keys](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=10).
+- The module must [save the new counter value before releasing a signature](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=37).
+- Copying a key, for example as a backup, [risks using a one-time key again](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=31).
+
+**What a quantum computer changes.** Each statement needs its cost model.
+
+- *Finding a preimage of an n-bit hash.* Counting only calls to the hash, [Grover search](https://arxiv.org/pdf/quant-ph/9605043v3#page=1) needs about $2^{n/2}$ instead of about $2^n$. See [Grover against symmetric keys](/learn/grover-symmetric/).
+- *Finding any two inputs that collide.* Counting only calls, an [algorithm of Brassard, Høyer and Tapp](https://arxiv.org/pdf/quant-ph/9705002v1#page=1) needs about $2^{n/3}$, when every output has equally many inputs, against about $2^{n/2}$ classically. It also needs a large table.
+- *Counting the hardware as well.* Bernstein argues that this algorithm then has a [worse price for its speed than classical parallel collision search](https://cr.yp.to/hash/collisioncost-20090823.pdf#page=1) (2009). See [collision finding](/learn/collision-finding/).
+
+FIPS 205 puts each parameter set in a [security category](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=54): breaking it is claimed to cost at least as much as breaking AES with a set key size, in any realistic model.
+
+</Depth>
+
+<Lab title="Sign twice, get forged" intro="Sign one or two 3-bit messages with the same one-time key, then see what a forger can sign. The hash here is a toy that is easy to undo: h(x) = 7x + 3, remainder after dividing by 101." model="Math calculation" notShown="Real hash sizes, the Winternitz check values, FORS, and trees of many layers. The forger here only reuses revealed secrets. It does not undo the hash, which for this toy would be easy and would break even one signature.">
+<Guess {...guess} />
+<CalcLab id="hash-signatures" lab={mathLab} />
+</Lab>

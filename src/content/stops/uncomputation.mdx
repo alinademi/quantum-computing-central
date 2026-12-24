@@ -10,7 +10,9 @@ import Lab from '../../components/stop/Lab.astro';
 import JunkInterference from '../../components/tools/JunkInterference.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import OrderSteps from '../../components/tools/OrderSteps.astro';
 import { lab, guess, circuitGuess } from '../../lib/sims/uncomputation.ts';
+import { orderSteps } from '../../lib/learn/uncomputation.ts';
 
 <Depth level="kid">
 
@@ -39,3 +41,5 @@ Compute a Boolean AND of two |+⟩ inputs into a clean [ancilla](/learn/ancillas
   <Guess {...circuitGuess} />
   <GateLab id="uncomputation" lab={lab} />
 </Lab>
+
+<OrderSteps {...orderSteps} />

@@ -1,6 +1,6 @@
 # entanglement-swapping: lesson build (#118)
 
-[Issue #118](https://github.com/alinademi/quantum-algos/issues/118). Writer evidence for a new lesson; independent review pending. Line numbers refer to `src/content/stops/entanglement-swapping.mdx` in the commit that adds this file. Sim `src/lib/sims/entanglement-swapping.ts`, tests `entanglement-swapping.test.ts`.
+[Issue #118](https://github.com/alinademi/quantum-algos/issues/118). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 3733f81eed56899673b553849b5c2382c2b5e17f. Line numbers refer to `src/content/stops/entanglement-swapping.mdx` at that commit. Sim `src/lib/sims/entanglement-swapping.ts`, tests `entanglement-swapping.test.ts`.
 
 **Scope:** entangle two qubits that never met by doing a Bell measurement on their partners. **Needs:** teleportation (built).
 

@@ -9,6 +9,8 @@ import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
+import BreakClaim from '../../components/tools/BreakClaim.astro';
+import { breakClaim } from '../../lib/learn/hermitian-matrices.ts';
 import { mathLab, guess } from '../../lib/sims/hermitian-matrices.ts';
 
 <Depth level="kid">
@@ -74,3 +76,5 @@ Hermitian matrices describe [observables](/learn/observables/) and [time evoluti
   <Guess {...guess} />
   <MathLab id="hermitian-matrices" lab={mathLab} />
 </Lab>
+
+<BreakClaim {...breakClaim} />

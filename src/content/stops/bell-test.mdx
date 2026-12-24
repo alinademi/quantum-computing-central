@@ -10,6 +10,8 @@ import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/bell-test.ts';
 import ChshGame from '../../components/tools/ChshGame.astro';
+import NameReason from '../../components/tools/NameReason.astro';
+import { nameReason } from '../../lib/learn/bell-test.ts';
 
 <Depth level="kid">
 
@@ -65,3 +67,5 @@ The local bound assumes recorded binary answers, local factorization conditional
   <Guess {...guess} />
   <ChshGame />
 </Lab>
+
+<NameReason {...nameReason} />

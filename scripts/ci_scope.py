@@ -19,8 +19,8 @@ DOCS_PREFIXES = ('.github/ISSUE_TEMPLATE/',)
 # Suite files run only by the heavy job (seo.test is imported by browser.test),
 # so a change to one is a site change. Every other script stays full.
 SITE_TESTS = {'scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs'}
-# Audit data the site is built from (/evidence/): a change to it is a site change, not docs.
-SITE_DATA = {'docs/audits/claims.json', 'docs/audits/claims-extra.json'}
+# Audit data the site is built from (/evidence/, /audits/): a change to it is a site change, not docs.
+SITE_DATA = {'docs/audits/claims.json', 'docs/audits/claims-extra.json', 'docs/audits/log.json'}
 # Dependency files: every local check still runs; only the online reference lookup is skipped.
 PACKAGES = {'package.json', 'package-lock.json'}
 # Only these change how CI itself runs.

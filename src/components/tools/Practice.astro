@@ -1,0 +1,23 @@
+---
+// The frame of a practice tool under the labs (#629). "On this lesson" lists its heading.
+interface Props { title: string }
+const { title } = Astro.props;
+const id = 'practice-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<section class="practice" aria-labelledby={id}>
+  <header>
+    <p class="label">Practice</p>
+    <h2 id={id}>{title}</h2>
+  </header>
+  <slot />
+</section>
+
+<style>
+  .practice { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-top: var(--s6); padding: var(--s5) var(--s4); background: var(--plate); border: 1px solid var(--rule); border-radius: var(--r); min-width: 0 }
+  header { display: grid; gap: var(--s2) }
+  h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); scroll-margin-top: var(--s4) }
+  /* The answer of each tool. A summary keeps its own marker, which turns when open. */
+  .practice :global(summary) { min-height: 2.75rem; padding-block: .6rem; font-weight: 600; cursor: pointer }
+  .practice :global(details p) { max-width: var(--read); margin-top: var(--s2); color: var(--ink-2) }
+  @media (min-width: 40rem) { .practice { padding: var(--s5) } }
+</style>

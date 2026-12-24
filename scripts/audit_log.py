@@ -1,7 +1,8 @@
 """Build docs/audits/log.json, the data behind the audit log (ticket 617).
 
 Every field comes from the audit reports, coverage.json, the lessons in git and
-the review lines on a fixed set of tickets. --check rebuilds it and fails on any
+the review lines on a fixed set of tickets. A lesson whose report names no round
+has no review here until its record is reviewed. --check rebuilds it and fails on any
 difference. --tickets reads GitHub again; without it the stored ticket part is
 kept. Standard library only.
 """
@@ -51,6 +52,8 @@ CHECK = re.compile(
     r"\d{4}-\d\d-\d\d (proof and source|remaining mathematical proof) follow-up)\b")
 RECORD_ONLY = re.compile(r"(Coverage pin|Link replay record|Primary source body locations)\b")
 REVISION = re.compile(r"\brevision ([0-9a-f]{40})\b")
+ROUND = re.compile(r"#(4(?:09|1[0-8]))\b|[Bb]atch (1[3-9]|2[0-2])\b")  # in a report's first lines
+PASSED = re.compile(r"^## Independent review, (\d{4}-\d\d-\d\d), revision ([0-9a-f]{40})$", re.M)
 
 
 def later_checks(text, path):
@@ -129,13 +132,26 @@ def git(root, *args):
 def changed(root, commit, lesson, until=None):
     """Is the lesson's text or its own sim different from what `commit` holds?
 
-    Compared with the files on disk, or with the commit `until`.
+    Compared with the files on disk, or with the commit `until`. Line breaks and
+    spacing in the lesson text do not count: a tiny edit (AGENTS.md) may move them.
     """
-    result = git(root, "diff", "--quiet", commit, *([until] if until else []), "--",
-                 "src/content/stops/%s.mdx" % lesson, "src/lib/sims/%s.ts" % lesson)
-    if result.returncode not in (0, 1):
-        raise Problem("cannot compare %s with %s: %s" % (lesson, commit, result.stderr.strip()))
-    return result.returncode == 1
+    text = "src/content/stops/%s.mdx" % lesson
+
+    def differs(path):
+        result = git(root, "diff", "--quiet", commit, *([until] if until else []), "--", path)
+        if result.returncode not in (0, 1):
+            raise Problem("cannot compare %s with %s: %s" % (lesson, commit, result.stderr.strip()))
+        return result.returncode == 1
+
+    sim = "src/lib/sims/%s.ts" % lesson
+    before = git(root, "cat-file", "blob", "%s:%s" % (commit, text))
+    if before.returncode != 0:  # no text there, or no such commit: differs() says which
+        return differs(text) or differs(sim)
+    if until:
+        after = git(root, "cat-file", "blob", "%s:%s" % (until, text)).stdout
+    else:
+        after = read(root, text) if (root / text).is_file() else ""
+    return before.stdout.split() != after.split() or differs(sim)
 
 
 def changed_parts(text):
@@ -163,8 +179,14 @@ def differences(old, new):
     """What --check reports. The date of the ticket copy alone is not a difference."""
     found = []
     for key in sorted((set(old) | set(new)) - {"lessons", "tickets_as_of"}):
-        if old.get(key) != new.get(key):
-            found.append("%s: stored and rebuilt differ" % key)
+        a, b = old.get(key), new.get(key)
+        if a == b:
+            continue
+        if isinstance(a, dict) and isinstance(b, dict):  # name the round, not only "rounds"
+            found += ["%s %s: %s -> %s" % (key, name, a.get(name), b.get(name))
+                      for name in sorted(set(a) | set(b)) if a.get(name) != b.get(name)]
+        else:
+            found.append("%s: %s -> %s" % (key, a, b))
     before = {row["id"]: row for row in old.get("lessons", [])}
     after = {row["id"]: row for row in new.get("lessons", [])}
     for lesson in sorted(set(before) | set(after)):
@@ -246,19 +268,41 @@ def historical_rounds(root, assignments):
     return lessons, tickets
 
 
-def later_rounds(root, ids):
-    """Rounds 13 to 22: one report per lesson, one ticket per round."""
+def added_review(root, lesson, report, text, record):
+    """(review date, later checks, review commits) of a lesson outside the rounds.
+
+    All empty until the record is reviewed, so nothing here claims a review early.
+    """
+    checks = later_checks(PASSED.sub("", text), report)
+    if record != "reviewed":
+        return None, [], []
+    reviews = PASSED.findall(text)
+    require(reviews, "%s: %s is reviewed in coverage.json but has no heading "
+            "'## Independent review, <date>, revision <commit>'" % (report, lesson))
+    return max(day for day, _ in reviews), checks, [commit for _, commit in reviews]
+
+
+def later_rounds(root, ids, records):
+    """One report per lesson: rounds 13 to 22, and the lessons added after them."""
     lessons = {}
     for lesson in ids:
         report = "docs/audits/stops/%s.md" % lesson
+        require((root / report).is_file(), "%s: no audit file %s" % (lesson, report))
         text = read(root, report)
         date, commit, head = report_head(root, report)
-        found = re.search(r"#(4(?:09|1[0-8]))\b|[Bb]atch (1[3-9]|2[0-2])\b", head)
-        require(found, "%s: no round in its first lines" % report)
-        number = int(found.group(1)) - FIRST_BATCH_TICKET if found.group(1) else int(found.group(2))
         require(names(text, lesson), "%s does not name %s" % (report, lesson))
-        lessons[lesson] = {"round": number, "report": report, "first_audit": date, "audit_commit": commit,
-                           "checks": later_checks(text, report), "pins": [], "dec22": None}
+        found = ROUND.search(head)
+        row = {"round": None, "report": report, "first_audit": date, "audit_commit": commit, "dec22": None}
+        if found:
+            row["round"] = int(found.group(1)) - FIRST_BATCH_TICKET if found.group(1) else int(found.group(2))
+            row["checks"], row["pins"] = later_checks(text, report), []
+        else:
+            held = git(root, "cat-file", "-e", "%s:src/content/stops/%s.mdx" % (commit, lesson))
+            require(held.returncode == 0,
+                    "%s: commit %s in its first lines does not hold the lesson" % (report, commit))
+            row["passed"], row["checks"], row["pins"] = added_review(
+                root, lesson, report, text, records[lesson]["kind"])
+        lessons[lesson] = row
     for number in range(13, ROUNDS + 1):
         count = sum(row["round"] == number for row in lessons.values())
         require(count == 10, "round %d has %d lessons, expected 10" % (number, count))
@@ -294,7 +338,7 @@ def build(root, source):
     require(set(records) == built, "coverage.json and the lesson files differ: %s" % sorted(set(records) ^ built))
     historical, review_tickets = historical_rounds(root, coverage["historical_assignments"])
     lessons = dict(historical)
-    lessons.update(later_rounds(root, sorted(built - set(historical))))
+    lessons.update(later_rounds(root, sorted(built - set(historical)), records))
 
     facts = source["tickets"]
     rounds = {}
@@ -311,20 +355,23 @@ def build(root, source):
     rows = []
     for lesson in sorted(lessons):
         row, record = lessons[lesson], records[lesson]
-        round_ = rounds[str(row["round"])]
-        latest = max([round_["passed"]] + [date for date, _ in row["checks"]])
+        number = row["round"]
+        passed = rounds[str(number)]["passed"] if number else row["passed"]
+        latest = max([passed] + [date for date, _ in row["checks"]]) if passed else None
         pins = row["pins"] + [commit for _, commit in row["checks"] if commit]
         if record["kind"] == "reviewed":
             pins.append(record["revision"])
-        if row["round"] > 12 and facts[str(round_["tickets"][0])]["version"]:
-            pins.append(facts[str(round_["tickets"][0])]["version"])
+        if number and number > 12 and facts[str(rounds[str(number)]["tickets"][0])]["version"]:
+            pins.append(facts[str(rounds[str(number)]["tickets"][0])]["version"])
         pin = max(pins, key=lambda commit: commit_time(root, commit)) if pins else None
         rows.append({
             "id": lesson, "round": row["round"], "record": record["kind"], "report": row["report"],
             "first_audit": row["first_audit"], "audit_commit": row["audit_commit"],
             "latest_check": latest,
-            "latest_kind": "changed_parts" if latest > round_["passed"] else
-                           "second_read" if row["round"] <= 12 else "round_review",
+            "latest_kind": None if not passed else
+                           "changed_parts" if latest > passed else
+                           "lesson_review" if not number else
+                           "second_read" if number <= 12 else "round_review",
             "dec22": row["dec22"], "checked_commit": pin,
             "changed_after_audit": changed(root, row["audit_commit"], lesson),
             "changed_since_check": changed(root, pin, lesson) if pin else None,
@@ -407,6 +454,9 @@ def main(argv=None):
         for line in found:
             print(line)
         print("%s: %d differences" % (LOG, len(found)))
+        if found:
+            print("Each line reads: in %s -> in its sources. To refresh, run "
+                  "`python3 -B scripts/audit_log.py --write`, read the diff and commit it." % LOG)
         return 1 if found else 0
     except Problem as error:
         print("audit log: %s" % error, file=sys.stderr)

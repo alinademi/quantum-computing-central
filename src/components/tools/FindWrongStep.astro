@@ -1,0 +1,58 @@
+---
+// Find the first wrong line of an argument (#629). All texts and messages come from the lesson's data file.
+import Practice from './Practice.astro';
+import { keepKets } from '../../lib/learn/kets.ts';
+interface Props { title: string; task: string; lines: string[]; answer: number; messages: string[]; why: string }
+const { title, task, lines, answer, messages, why } = Astro.props;
+---
+<Practice title={title}>
+  <qce-find-step class="tool" data-messages={JSON.stringify(messages.map(keepKets))}>
+    <p class="task">{keepKets(task)}</p>
+    <form>
+      <fieldset>
+        <legend>The first line that does not follow is:</legend>
+        {lines.map((line, i) => <label><input type="radio" name="line" value={i} required /> <span><b>Line {i + 1}.</b> {keepKets(line)}</span></label>)}
+      </fieldset>
+      <div class="tool-controls">
+        <button type="submit" class="btn btn-sm" disabled>Check this line</button>
+        <button type="reset" class="btn btn-sm btn-line" disabled>Reset</button>
+      </div>
+    </form>
+    <p class="tool-readout" role="status" aria-live="polite"></p>
+    <noscript><p>Turn on JavaScript to check a line. The answer is below.</p></noscript>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Line {answer + 1}:</strong> {keepKets(lines[answer])}</p>
+      <p>{keepKets(why)}</p>
+    </details>
+  </qce-find-step>
+</Practice>
+
+<script>
+  class FindStep extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!, status = this.querySelector('[role="status"]')!;
+      const messages: string[] = JSON.parse(this.dataset.messages!);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const picked = form.querySelector<HTMLInputElement>('input:checked');
+        if (picked) status.textContent = messages[Number(picked.value)];
+      });
+      // A new pick, or Reset, removes the old verdict.
+      for (const type of ['change', 'reset']) form.addEventListener(type, () => { status.textContent = ''; });
+      form.querySelectorAll('button').forEach(button => { button.disabled = false; });
+    }
+  }
+  if (!customElements.get('qce-find-step')) customElements.define('qce-find-step', FindStep);
+</script>
+
+<style>
+  .task { max-width: var(--read) }
+  form { display: grid; gap: var(--s3) }
+  fieldset { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; min-width: 0 }
+  legend { padding: 0; margin-bottom: var(--s2); font-weight: 600 }
+  .tool label { display: flex; align-items: center; gap: var(--s3); min-height: 2.75rem; padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); font-weight: 400; cursor: pointer }
+  input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal) }
+  label span { min-width: 0; overflow-wrap: anywhere }
+  .tool-readout { font-weight: 600 }
+</style>

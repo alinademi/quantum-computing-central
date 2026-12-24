@@ -1,4 +1,5 @@
 """Given/When/Then tests for fail-closed CI selection."""
+import re
 import subprocess
 import tempfile
 import unittest
@@ -84,13 +85,23 @@ class ScopeTests(unittest.TestCase):
                 self.assertEqual(self.plan().mode, 'full')
 
     def test_claim_records_are_site_changes(self):
-        # /evidence/ is built from them, so an edit must build and browse the site.
-        for path in ('docs/audits/claims.json', 'docs/audits/claims-extra.json'):
+        # /evidence/ and /audits/ are built from them, so an edit must build and browse the site.
+        for path in ('docs/audits/claims.json', 'docs/audits/claims-extra.json', 'docs/audits/log.json'):
             with self.subTest(path=path):
                 self.git('reset', '--hard', self.base)
                 self.commit(path, 'change')
                 self.assertEqual(self.plan().mode, 'app')
                 self.assertFalse(ci.leaves_site_alone(path, True))
+
+    def test_every_docs_file_the_site_reads_is_a_site_change(self):
+        # Given a page that reads a file under docs/, when only that file changes, then the scope is not docs.
+        read = set()
+        for path in (Path(__file__).resolve().parents[1] / 'src').rglob('*'):
+            if path.suffix in ('.ts', '.astro', '.js', '.mjs') and not path.name.endswith('.test.ts'):
+                read |= set(re.findall(r"(?:from |read\w*\(|process\.cwd\(\), )'(?:\.\./)*(docs/[\w./-]+)'",
+                                       path.read_text()))
+        self.assertLessEqual({'docs/audits/log.json', 'docs/curriculum.md'}, read)  # the search still finds them
+        self.assertEqual([path for path in sorted(read) if ci.mode_for_changes([(path, True)]) == 'docs'], [])
 
     def test_browser_seo_and_repro_tests_are_site_changes(self):
         for path in ('scripts/browser.test.mjs', 'scripts/seo.test.mjs', 'scripts/repro.test.mjs'):

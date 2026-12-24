@@ -1,0 +1,79 @@
+---
+// Sort cases into two bins (#629). Cases, bins and reasons come from the lesson's data file.
+// Only the cases that have a pick are checked. Each reason shows under its case. Nothing is saved.
+import Practice from './Practice.astro';
+import { keepKets } from '../../lib/learn/kets.ts';
+interface Props { title: string; task: string; note: string; bins: string[]; cards: { text: string; answer: number; reason: string }[] }
+const { title, task, note, bins, cards } = Astro.props;
+---
+<Practice title={title}>
+  <qce-sort-cases class="tool" data-cards={JSON.stringify(cards.map(card => ({ answer: card.answer, reason: keepKets(card.reason) })))}>
+    <p class="task">{task}</p>
+    <p class="task"><strong>{note}</strong></p>
+    <form>
+      {cards.map((card, i) => (
+        <fieldset>
+          <legend><b>Case {i + 1}.</b> {keepKets(card.text)}</legend>
+          {bins.map((bin, j) => <label><input type="radio" name={`case-${i}`} value={j} /> <span>{bin}</span></label>)}
+          <p class="why"></p>
+        </fieldset>
+      ))}
+      <div class="tool-controls">
+        <button type="submit" class="btn btn-sm" disabled>Check my sorting</button>
+        <button type="reset" class="btn btn-sm btn-line" disabled>Reset</button>
+      </div>
+    </form>
+    <p class="tool-readout" role="status" aria-live="polite"></p>
+    <noscript><p>Turn on JavaScript to check your picks. The answers are below.</p></noscript>
+    <details>
+      <summary>Show the answers</summary>
+      <ol>{cards.map(card => <li><p>{keepKets(card.text)}</p><p>{keepKets(card.reason)}</p></li>)}</ol>
+    </details>
+  </qce-sort-cases>
+</Practice>
+
+<script>
+  class SortCases extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!, status = this.querySelector('[role="status"]')!;
+      const cards: { answer: number; reason: string }[] = JSON.parse(this.dataset.cards!);
+      const reasons = [...this.querySelectorAll('.why')];
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let picked = 0, right = 0;
+        cards.forEach((card, i) => {
+          const pick = form.querySelector<HTMLInputElement>(`input[name="case-${i}"]:checked`);
+          const ok = pick !== null && Number(pick.value) === card.answer;
+          if (pick) picked++;
+          if (ok) right++;
+          reasons[i].textContent = pick ? `${ok ? 'Right' : 'Not so'}. ${card.reason}` : '';
+        });
+        const rest = cards.length - picked;
+        status.textContent = picked
+          ? `${right} of ${picked} right.${rest ? ` ${rest} not picked.` : ''} The reason is under each picked case.`
+          : 'Pick a box for at least one case.';
+      });
+      // A new pick, or Reset, removes the old verdicts.
+      for (const type of ['change', 'reset']) form.addEventListener(type, () => {
+        for (const element of [status, ...reasons]) element.textContent = '';
+      });
+      form.querySelectorAll('button').forEach(button => { button.disabled = false; });
+    }
+  }
+  if (!customElements.get('qce-sort-cases')) customElements.define('qce-sort-cases', SortCases);
+</script>
+
+<style>
+  .task { max-width: var(--read) }
+  form { display: grid; gap: var(--s3) }
+  fieldset { display: grid; gap: var(--s2); min-width: 0; margin: 0; padding: var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s2); overflow-wrap: anywhere }
+  legend + * { clear: left }
+  .tool label { display: flex; align-items: center; gap: var(--s3); min-height: 2.75rem; font-weight: 400; cursor: pointer }
+  input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal) }
+  label span { min-width: 0 }
+  ol { display: grid; gap: var(--s3); padding-left: 1.4rem; margin: var(--s2) 0 0; list-style: decimal }
+  .why { font-weight: 600 }
+  .why:empty { display: none }
+  .tool-readout { font-weight: 600 }
+</style>

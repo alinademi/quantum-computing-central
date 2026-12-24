@@ -46,8 +46,7 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, no cookies, lo
 | wack-2026-clops | https://arxiv.org/pdf/2608.18044v2 | v2, 21 August 2026 | 200, 435137 | `e1d6183ec4d8c4cdb118a6e8a28f7373db977221c845c40f902c943b11dd52f9` | arXiv identifier and title page | PDF pages 1, 3, 6-9 |
 | ibm-2023-layer-fidelity | https://www.ibm.com/quantum/blog/quantum-metric-layer-fidelity | 20 November 2023 | 200, 108187 | `65c02f1918b2c791b39b3af47f15d309c0e87d148b52e36c9d60b24fc6b0ed48` | Page title and authors | Whole post |
 | ibm-qpu-information | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | Read 2026-12-24 | 200, 733237 | `56c36ea18331ed9d40dab8ade0fcd4c3a8af1a606d23130009ae1fdf7e2c34b1` | Official documentation page | 2Q error (layered) and CLOPS entries |
-
-Cross and others (arXiv 1811.12926v2) was audited for the quantum-volume lesson; only its page 1 definition is used here.
+| cross-2019-qv | https://arxiv.org/pdf/1811.12926v2 | v2 | 200, 943512 | `e1afffd53a9df09dd46c146980be4835aa0dc65b2a405595fb5fcaece5f22a0b` | arXiv identifier and title page | PDF page 1 |
 
 **Not checked:** journal versions against the preprints; errata; other companies' versions of these scores; a competitor's critique of #AQ, which the page leaves out.
 

@@ -49,3 +49,9 @@ Added sources vanmeter-2012-path-selection, shchukin-2021-swapping and mai-2025-
 | R, RFC 9340 text | 112593 | bf6bbca87bd56bc31a22b4ba6e1c7e230041b943d05f8a597b28c7a7eefb0257 |
 
 Not checked: the journal versions of P, I, V and M, live link replay, the full browser suite, screen readers (#587).
+
+## Independent review, 2026-12-24, revision 903df3c12d89bd63ee82127ca327087b9f380179
+
+PASS. The review is the `Review:` line for this revision on [#305](https://github.com/alinademi/quantum-computing-central/issues/305).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1914 of 1914. Large-text sweeps run at once: seven of eight passed; the 320px dark one timed out on /learn/adiabatic/ and passed when run alone. Not run: screen reader (#587).

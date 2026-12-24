@@ -47,3 +47,9 @@ Curriculum sources get the exact page names; scope unchanged. Added sources ibm-
 | R | Amazon Braket Pricing | read 24 December 2026 | https://aws.amazon.com/braket/pricing/ | web page | 358381 | 12dd4d6a2f7c0f412a4d02fabb919714457d99a3977afa7d32f78dd2b49c2363 |
 
 Not checked: live link replay, the full browser suite, screen readers (#587). Nothing was run on hardware and no account was made. Listings that read backend properties are to be run and need the owner's yes; the lesson does not use them.
+
+## Independent review, 2026-12-24, revision 903df3c12d89bd63ee82127ca327087b9f380179
+
+PASS. The review is the `Review:` line for this revision on [#275](https://github.com/alinademi/quantum-computing-central/issues/275).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1914 of 1914. Large-text sweeps run at once: seven of eight passed; the 320px dark one timed out on /learn/adiabatic/ and passed when run alone. Not run: screen reader (#587).

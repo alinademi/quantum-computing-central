@@ -54,3 +54,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** the journal versions; the security proofs; the review by Primaatmaja and others beyond its first page; no real device; screen readers (#587).
 
 **Join:** Needs e91, self-testing, bell-test and qkd-hacking (all on main). e91 could link `/learn/di-qkd/` (not edited here). Coverage ID and lesson counts are left to the join.
+
+## Independent review, 2026-12-24, revision 903df3c12d89bd63ee82127ca327087b9f380179
+
+PASS. The review is the `Review:` line for this revision on [#307](https://github.com/alinademi/quantum-computing-central/issues/307).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1914 of 1914. Large-text sweeps run at once: seven of eight passed; the 320px dark one timed out on /learn/adiabatic/ and passed when run alone. Not run: screen reader (#587).

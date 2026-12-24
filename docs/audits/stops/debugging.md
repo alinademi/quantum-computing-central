@@ -48,3 +48,9 @@ Curriculum: "You cannot peek mid-run" becomes "Looking mid-run in general change
 | Z | Zhao: Quantum software engineering: landscapes and horizons | arXiv v2, 31 December 2021 | https://arxiv.org/pdf/2007.07047v2 | 12, 13 | 1082784 | aa890364376796e8cb7b755aba6bca4aabdaacc5c9cfbf9472be86e03a98dc3a |
 
 Not checked: journal versions, live link replay, the full browser suite, screen readers (#587). No listing was run.
+
+## Independent review, 2026-12-24, revision 903df3c12d89bd63ee82127ca327087b9f380179
+
+PASS. The review is the `Review:` line for this revision on [#277](https://github.com/alinademi/quantum-computing-central/issues/277).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1914 of 1914. Large-text sweeps run at once: seven of eight passed; the 320px dark one timed out on /learn/adiabatic/ and passed when run alone. Not run: screen reader (#587).

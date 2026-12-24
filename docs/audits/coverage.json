@@ -471,9 +471,10 @@
     },
     {
       "id": "biased-noise",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/306",
-      "fingerprint": "0cc32efb3ba03514e7ff2ce5f9b3e780ad6b262a093bcb0431dfe4fb07d8ffb4",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/biased-noise.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "b7867018a4d6371fcc895a4d6d9e5c01d9c53e4fc3e46bebcdcc030ad8257d25",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -536,9 +537,10 @@
     },
     {
       "id": "bosonic-codes",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/304",
-      "fingerprint": "cc77963aa4c25d6cc81f29e698832e475f02ebcea2321bc985f777b635d4561e",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/bosonic-codes.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "fba5a4b8316c9b13e7faa0329e5ffde297db1e45f2abb1b117cc9ffd95f9fa8a",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -996,9 +998,10 @@
     },
     {
       "id": "debugging",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/277",
-      "fingerprint": "a2bf80b1cf29519bc731375180655255dd82f60d0b20fd61db3e788af99721ef",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/debugging.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "c91eddbda506857eb38edeadf7f9805d8268a5d9c5d9792ba0b11b221850bea7",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1025,9 +1028,10 @@
     },
     {
       "id": "decoy-states",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/308",
-      "fingerprint": "63c0a9df6563c493421ad83cd1719b61e66dbfb80fd8e1ffebf82d5c198e9d91",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/decoy-states.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "79b8b9e3c69874e9f32820c4ca316c5027776a3e2eadfa9de4d38e4227708e19",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1083,9 +1087,10 @@
     },
     {
       "id": "di-qkd",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/307",
-      "fingerprint": "097a948ced5f070c21fe4e5e14da1018b503956ee8ea9e5df0ddf897824a19c5",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/di-qkd.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "a778daacad210c79bd04aeaf34cd5e0f6d40c3ec390145b027831b89984243ae",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1285,9 +1290,10 @@
     },
     {
       "id": "entanglement-routing",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/305",
-      "fingerprint": "78673c1bb78e1fb3629ed5ad3aabd48f70c827231e9078cf8b6a376f03b28a3e",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entanglement-routing.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "d7e6a3fd0e27bfcbaf15ab3614e73399d60f07154a52472c772fb9fe8c1ca587",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1517,9 +1523,10 @@
     },
     {
       "id": "ftqc-architecture",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/292",
-      "fingerprint": "28b2b25753d2c4786082badcca708b38c487ee3a5381779d4d27aacbeb7e9952",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/ftqc-architecture.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "63e76976604db2efd0e0710e97674e6857824635a7b00bb1b9c63e80703225aa",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2402,9 +2409,10 @@
     },
     {
       "id": "open-systems-sim",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/296",
-      "fingerprint": "2f82970766d8fbf42027410526c4c1aaefdaf9bf7075cc7b53c825d576ac9a87",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/open-systems-sim.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "5051880036c8ff40f24389385323202576aa36066591b000ff9657561f0d9fe7",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2674,9 +2682,10 @@
     },
     {
       "id": "pqc-in-tls",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/302",
-      "fingerprint": "adc461695d3df40f9a60987c25fe3cc96b4a33e863f46b7d4710cb2020803cd5",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/pqc-in-tls.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "8719dec76ea3a29b28b0d1a833f5bf1d6d59bec9168935bffad20da2b67d98e7",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3343,9 +3352,10 @@
     },
     {
       "id": "run-on-hardware",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/275",
-      "fingerprint": "012183cf478939c755d84fbb7cfaf2e089cd24452555b7380e1af527912c88ff",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/run-on-hardware.md",
+      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
+      "fingerprint": "658f2675c1afee645627fe755d0753a2c8d265f57f58fac5051a03af5bd7f6e3",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {

@@ -77,10 +77,10 @@ export const mathLab: MathLab = {
   },
 };
 
-const options9 = [0, 1 / 9, 5 / 9];
+const answers = [0, 1 / 9, 5 / 9];
 export const guess = makeGuess({
   question: 'Two photons alike in every way meet on a splitter that passes 2/3 of the light. What is the chance of one photon at each output?',
   choices: ['0', '1/9', '5/9'],
-  answer: options9.findIndex((v) => Math.abs(v - coincidence(2 / 3, 0, 0, false)) < 1e-9),
+  answer: answers.findIndex((v) => Math.abs(v - coincidence(2 / 3, 0, 0, false)) < 1e-9),
   why: 'The two ways no longer cancel fully: (2/3 − 1/3)² = 1/9. Set the share to 2/3 and read the chance.',
 });

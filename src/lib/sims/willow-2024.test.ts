@@ -52,7 +52,7 @@ test('Given any distance, then the lab counts errors per cycle and carries the p
     assert.match(all, /per cycle/);
     assert.doesNotMatch(all, /per computation/);
     assert.match(all, /correlated errors/);
-    assert.match(all, /PDF pp\. 1, 2 and 6/);
+    assert.match(all, /PDF pp\. 1 and 5/);
   }
 });
 

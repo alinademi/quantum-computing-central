@@ -26,7 +26,7 @@ export const mathLab: MathLab = {
       { label: 'About one error in this many cycles', value: count(1 / error) },
       { label: 'At most one error in a million cycles?', value: error <= 1e-6 ? 'yes' : 'no' },
       { label: 'Physical qubits for one logical qubit, 2d\u00b2 \u2212 1', value: count(physicalQubits(d)) + (measured ? '. The experiment used ' + MEASURED.qubits + ': four more to remove leakage.' : '') },
-      { label: 'What this leaves out', value: 'The paper found rare bursts of correlated errors in separate repetition code tests. They set a floor of about 10\u207b\u00b9\u2070 there (PDF pp. 1, 2 and 6). This rule does not include them.' },
+      { label: 'What this leaves out', value: 'The paper found rare bursts of correlated errors in separate repetition code tests. They set a floor of about 10\u207b\u00b9\u2070 there (PDF pp. 1 and 5). This rule does not include them.' },
     ];
   },
 };

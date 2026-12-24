@@ -1,6 +1,6 @@
 # quantum-ml: lesson build (#244)
 
-[Issue #244](https://github.com/alinademi/quantum-algos/issues/244). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 9b9fb79a55240b243acaa3b70d7fe8533eadf76d. Line numbers refer to `src/content/stops/quantum-ml.mdx` at that commit. Sim `src/lib/sims/quantum-ml.ts`, tests `quantum-ml.test.ts`.
+[Issue #244](https://github.com/alinademi/quantum-algos/issues/244). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit f3ebee86cb7fe710e58c8458e000f57e4dd4554c. Line numbers refer to `src/content/stops/quantum-ml.mdx` at that commit. Sim `src/lib/sims/quantum-ml.ts`, tests `quantum-ml.test.ts`.
 
 **Scope:** promise and problems: loading data, barren plateaus and classical dequantized rivals. **Needs:** use-cases, variational (built). Each method has its own lesson and is linked: dequantization, hhl, qram, data-encoding, barren-plateaus, quantum-kernels, quantum-data-advantage.
 
@@ -20,8 +20,8 @@ Theorem statements marked "statement read" were read at the page given. Proofs a
 | ml-08 | Nearest centroid, principal components and singular value transformation under sampling access; sparse high-rank matrices may keep a gap (52) | Theorem, reported | SOURCE-VERIFIED, statements read | Tang (PCA paper) Theorems 4 (p. 9) and 8 (p. 4); Chia Theorem 5.1 (p. 27); Dalzell p. 168 | Theorem 8 has a non-degeneracy condition and its proof is in a supplement, not read |
 | ml-09 | Discrete logarithm kernel: separation under classical hardness, fault-tolerant (53) | Theorem, reported | SOURCE-VERIFIED, statements read | Liu et al. Theorem 1 (p. 3), Theorem 2 (p. 6), p. 1 | conditional |
 | ml-10 | All Pauli observables: O(n) copies with joint measurements, exponentially many one by one; no large gap for small average error (54) | Theorem, reported | SOURCE-VERIFIED, statements read | Huang, Kueng and Preskill Theorems 2, 3 (p. 4), Theorem 1 (p. 3) | counts copies, not time |
-| ml-11 | Benchmark: 12 quantum models, six tasks, 160 datasets, simulated to 18 qubits, tuned by grid search, simple classical models better overall (55) | Experiment (numerical), reported | SOURCE-VERIFIED | Bowles et al. pp. 1, 2, 8 | preprint by authors at a quantum company (Xanadu) |
-| ml-12 | Engineered labels: quantum kernel ahead up to 30 qubits; data makes some hard problems easy (56) | Numerical, reported | SOURCE-VERIFIED | Huang et al. 2021 pp. 1, 8 | none |
+| ml-11 | Benchmark: 12 quantum models, six tasks, 160 datasets, simulated to 18 qubits, tuned by grid search, simple classical models better overall; removing entanglement often as good or better (55) | Experiment (numerical), reported | SOURCE-VERIFIED | Bowles et al. pp. 1, 2, 8 | preprint by authors at a quantum company (Xanadu) |
+| ml-12 | Engineered labels: the projected quantum kernel (each qubit measured on its own) led the classical models by more than 20% at large sizes, simulated to 30 qubits; the plain quantum kernel did not do better; the lead shrinks with more training data; data makes some hard problems easy (56) | Numerical, reported | SOURCE-VERIFIED | Huang et al. 2021 pp. 1, 7, 8 (kernel used: eq. L6, p. 30; data sets: p. 31) | plain kernel results reported only up to 28 qubits |
 | ml-13 | Generative models: claim under conjectures, 68 qubits (57) | Preprint claim | SOURCE-VERIFIED as a claim | Huang et al. 2025 pp. 1, 3 | not assessed |
 | ml-14 | Loading and read-out are the main caveats; memory needs O(N) qubits; no end-to-end estimate (59) | Survey statement | SOURCE-VERIFIED | Dalzell p. 167 | none |
 | ml-15 | Lab rows, Guess, badge, not-shown list (63-65) | Model output | PROVEN (numerical) | proofs 1, 2; tests | idealized unit steps |
@@ -32,7 +32,7 @@ Theorem statements marked "statement read" were read at the page given. Proofs a
 
 **2. Amplitudes and bits.** n qubits have 2^n basis states, 2^20 = 1,048,576. A measurement of n qubits in this basis returns one string of n bits.
 
-**Lab count.** A run costs N (if it loads) plus ceil(log2 N); the number of runs equals the number of outputs. N = 10^6: 1,000,020 for one output loaded; 20 with memory ready; 20,000,000 for a million outputs. These are assumptions of the model, not theorems about any algorithm.
+**Lab count.** A run costs N (if it loads) plus ceil(log2 N); the number of runs equals the number of outputs. N = 10^6: 1,000,020 for one output loaded; 20 with memory ready; 20,000,000 for a million outputs. The classical count N is one pass, the least for a method that reads all the data; many tasks need more, so this favors the classical side. These are assumptions of the model, not theorems about any algorithm.
 
 ## What goes out of date
 
@@ -56,7 +56,7 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 | liu-2021-kernel | https://arxiv.org/pdf/2010.02174v2 | arXiv v2 | 545362 | `3bf063fe9bc33db71f81f7dc4cd9b635c5421c8bcc7f7d973c499e6e767988c0` | Title and authors on p. 1 | PDF pp. 1, 3, 6, 9 |
 | huang-2021-bounds | https://arxiv.org/pdf/2101.02464v2 | arXiv v2 | 1026312 | `51d3d528defc099d7dc10d90a695dff734e4c75aafa3e9afbaa95d9fd572fcb3` | Title and authors on p. 1 | PDF pp. 1, 3-5 |
 | bowles-2024-benchmark | https://arxiv.org/pdf/2403.07059v2 | arXiv v2, preprint | 5845730 | `19ff6f619980cbb3f450f2fd27811fa6ff792f81fdb9cf74604f8220bc02a2de` | Title and authors on p. 1 | PDF pp. 1, 2, 6, 8-11 |
-| huang-2021-power | https://arxiv.org/pdf/2011.01938v2 | arXiv v2 | 6156799 | `96728b4335a83135305fff83531b02ab064679af77d5ef2ee8c873942031b760` | Title and authors on p. 1; Crossref 10.1038/s41467-021-22539-9 | PDF pp. 1, 3, 7, 8 |
+| huang-2021-power | https://arxiv.org/pdf/2011.01938v2 | arXiv v2 | 6156799 | `96728b4335a83135305fff83531b02ab064679af77d5ef2ee8c873942031b760` | Title and authors on p. 1; Crossref 10.1038/s41467-021-22539-9 | PDF pp. 1, 3, 7, 8, 30, 31 |
 | huang-2025-generative | https://arxiv.org/pdf/2509.09033v1 | arXiv v1, preprint | 7953016 | `faef3a4dc98e017197a10c7e871c472b5c1d5d962cb18a03280ad6d1cc482bc2` | Title and authors on p. 1 | PDF pp. 1, 3-5 |
 | cerezo-2022-qml | https://arxiv.org/pdf/2303.09491v1 | arXiv v1 | 4251000 | `32b6a223a67d20bc77044cfcd749d0c7da34bdf5595a4df6cb3154a21758f7a7` | Registry row; title and authors on p. 1 | PDF pp. 1, 6, 7 |
 | dalzell-2023-survey | https://arxiv.org/pdf/2310.03011v2 | arXiv v2 | 2762236 | `5d026bc38957ccc4f193a6fdf4c096dcf9e202c91a56b9f1cb57cbc8df903166` | Registry row | PDF pp. 158, 165-168 |

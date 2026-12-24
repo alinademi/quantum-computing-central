@@ -1,6 +1,6 @@
 # noise-in-metrology: lesson build (#291)
 
-[Issue #291](https://github.com/alinademi/quantum-computing-central/issues/291). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit 8caed53ff0b271234741308fd97524401affcfd4. Line numbers refer to `src/content/stops/noise-in-metrology.mdx` at that commit. Sim `src/lib/sims/noise-in-metrology.ts`, tests `noise-in-metrology.test.ts`.
+[Issue #291](https://github.com/alinademi/quantum-computing-central/issues/291). Writer evidence for a new lesson. Audited 2026-12-24 at commit 8caed53ff0b271234741308fd97524401affcfd4. Line numbers refer to `src/content/stops/noise-in-metrology.mdx` at that commit. Sim `src/lib/sims/noise-in-metrology.ts`, tests `noise-in-metrology.test.ts`.
 
 **Scope:** with independent noise such as dephasing along the signal or photon loss, entanglement gives at most a constant factor over separate probes, not 1/N; other noise and error correction can do better. **Needs:** fisher-information, noise-channels (both built). The curriculum line was narrowed in this change (it said this of all realistic noise).
 
@@ -61,3 +61,9 @@ Fetched on 2026-12-24 from arXiv at the pinned version, generic client name, no 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#291](https://github.com/alinademi/quantum-computing-central/issues/291).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

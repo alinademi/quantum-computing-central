@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | qiskit-docs (build noise models) | page | 731138 | `29c5956b6f676c5024def7f9dc63ae2c1d4b0ba19ceac9b64cc0d77f56e13321` | noise model passage |
 
 **Not checked:** later versions of the preprint and of QuTiP; running any of the named simulators; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#274](https://github.com/alinademi/quantum-computing-central/issues/274).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

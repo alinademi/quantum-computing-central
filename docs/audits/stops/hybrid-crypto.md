@@ -1,6 +1,6 @@
 # hybrid-crypto: lesson build (#288)
 
-[Issue #288](https://github.com/alinademi/quantum-computing-central/issues/288). Writer evidence for a new lesson; independent review pending. Audited 2026-12-24 at commit c85ccee35c3e4c07b64a18cb9f2085252e17e9b0. Line numbers refer to `src/content/stops/hybrid-crypto.mdx` at that commit. Sim `src/lib/sims/hybrid-crypto.ts`, tests `hybrid-crypto.test.ts`.
+[Issue #288](https://github.com/alinademi/quantum-computing-central/issues/288). Writer evidence for a new lesson. Audited 2026-12-24 at commit c85ccee35c3e4c07b64a18cb9f2085252e17e9b0. Line numbers refer to `src/content/stops/hybrid-crypto.mdx` at that commit. Sim `src/lib/sims/hybrid-crypto.ts`, tests `hybrid-crypto.test.ts`.
 
 **Scope:** pair classical and post-quantum (for example X25519MLKEM768 in TLS 1.3) so both must break; over half of human traffic at Cloudflare used it by late 2025. **Needs:** ml-kem (built). Certificates, speed, compatibility and side channels belong to pqc-in-tls.
 
@@ -71,3 +71,9 @@ Fetched on 2026-12-24 with `curl`, generic client name, no cookies, logged out. 
 ## Verification
 
 Recorded on the issue with the reviewed commit. Native screen reader checks are tracked in #587.
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#288](https://github.com/alinademi/quantum-computing-central/issues/288).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

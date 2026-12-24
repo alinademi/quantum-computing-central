@@ -93,3 +93,9 @@ Fetched on 2026-12-24 with `curl`, client name `reference-check/1.0`, logged out
 | PyMatching README.md | v2.3.1 | 17307 | `1b61b585c437d062b5cdef04bc076b046b1db835d376490b80ec453e4617df6a` |
 
 **Not checked:** running any of the listings; Stim's own error model output; later releases; the live link check; screen readers (#587).
+
+## Independent review, 2026-12-24, revision 96df3223845043eed71d86050e994779b4d676ae
+
+PASS. The review is the `Review:` line for this revision on [#279](https://github.com/alinademi/quantum-computing-central/issues/279).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).

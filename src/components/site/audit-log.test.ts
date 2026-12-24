@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import log from '../../../docs/audits/log.json' with { type: 'json' };
-import { examples, facts, factsOf, kindOf, openTickets, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
+import { examples, facts, factsOf, followUp, kindOf, openTickets, rows, shortDate, timeline, when, type Lesson } from '../../lib/audit-log.ts';
 import { matches } from '../../lib/evidence-filter.ts';
 
 const repo = 'https://github.com/alinademi/quantum-computing-central/';
@@ -12,7 +12,7 @@ const repo = 'https://github.com/alinademi/quantum-computing-central/';
 test('Given log.json, when the page counts, then each count is the one in the data', () => {
   assert.equal(facts.lessons, readdirSync('src/content/stops').filter((f) => f.endsWith('.mdx')).length);
   assert.equal(facts.reports, log.lessons.filter((l) => existsSync(l.report)).length);
-  assert.equal(facts.secondRead, log.lessons.filter((l) => l.round !== null && l.round <= 12).length);
+  assert.equal(facts.secondRead, log.lessons.filter((l) => l.round !== null && (l.round <= 12 || 'full_read' in l)).length);
   assert.equal(facts.changedAfterAudit, log.lessons.filter((l) => l.changed_after_audit === true).length);
   assert.equal(facts.changedSinceCheck, log.lessons.filter((l) => l.changed_since_check === true).length);
   assert.equal(facts.noVersion, log.lessons.filter((l) => l.changed_since_check === null).length);
@@ -44,6 +44,26 @@ test('Given a lesson added after the rounds, then no count says it was reviewed 
   const passed = factsOf([...log.lessons, { ...added, record: 'reviewed', latest_check: '2027-01-06', latest_kind: 'lesson_review' }]);
   assert.deepEqual([passed.notReviewed, passed.narrower], [facts.notReviewed, facts.narrower + 1]);
   assert.equal(kindOf({ latest_kind: 'lesson_review', round: null }), 'lesson');
+});
+
+test('Given a lesson of rounds 13 to 22 read again in full, then it counts as read again, also after a later fix check', () => {
+  const sample: Lesson = log.lessons.find((l) => l.round === 13)!;
+  const { full_read: _read, follow_up: _follow, ...plain } = sample; // as before any full read
+  const base: Lesson = { ...plain, latest_check: '2026-12-05', latest_kind: 'round_review' };
+  const others = log.lessons.filter((l) => l.id !== sample.id);
+  const before = factsOf([...others, base]);
+  const read: Lesson = { ...base, record: 'reviewed', latest_check: '2027-01-06', latest_kind: 'second_read', full_read: '2027-01-06', follow_up: null };
+  assert.equal(factsOf([...others, read]).secondRead, before.secondRead + 1);
+  assert.equal(factsOf([...others, read]).narrower, before.narrower - 1);
+  assert.equal(kindOf(read), 'second');
+  assert.equal(followUp(read), null);
+  const fixed: Lesson = { ...read, latest_check: '2027-01-08', latest_kind: 'changed_parts', follow_up: '2027-01-08' };
+  assert.equal(factsOf([...others, fixed]).secondRead, before.secondRead + 1);
+  assert.equal(kindOf(fixed), 'changed');
+  assert.equal(followUp(fixed), '2027-01-08');
+  // An earlier fix check stays in the timeline after the full read.
+  assert.equal(followUp({ ...read, follow_up: '2026-12-08' }), '2026-12-08');
+  assert.equal(followUp({ ...base, latest_kind: 'changed_parts', latest_check: '2026-12-06' }), '2026-12-06');
 });
 
 test('Given the changed-since filter, then only the changed lessons match', () => {

@@ -2841,6 +2841,7 @@ test('audit log: every number in In short, Still open and the timeline is the on
   const all = auditLog.lessons, count = pick => all.filter(pick).length;
   // A lesson added after the rounds has round null; waiting: those with no review on record.
   const rounds = Object.values(auditLog.rounds), upTo12 = count(l => l.round !== null && l.round <= 12);
+  const readAgain = count(l => l.round !== null && (l.round <= 12 || l.full_read));
   const waiting = count(l => l.latest_kind === null), after12 = count(l => l.round > 12);
   const day = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const fact = key => page.locator(`[data-fact="${key}"]`).innerText();
@@ -2849,7 +2850,7 @@ test('audit log: every number in In short, Still open and the timeline is the on
   const dates = all.flatMap(l => [l.first_audit, l.latest_check]).filter(Boolean).sort();
   const first = day(dates[0]), latest = day(dates.at(-1));
   assert.equal(await fact('checks'), `${first.split(', ')[1] === latest.split(', ')[1] ? first.split(', ')[0] : first} to ${latest}`);
-  assert((await fact('second')).startsWith(`${upTo12} lessons. The other ${all.length - upTo12 - waiting} had a narrower review.`));
+  assert((await fact('second')).startsWith(`${readAgain} lessons. The other ${all.length - readAgain - waiting} had a narrower review.`));
   assert.match(await fact('changed'), new RegExp(`^${count(l => l.changed_after_audit)} lessons\\.`));
   assert.equal(await fact('since'), `${count(l => l.changed_since_check === true)} lessons. For ${count(l => l.changed_since_check === null)} more, no checked version was recorded, so we cannot tell.`);
   assert.match(await fact('sent'), new RegExp(`^At least ${rounds.filter(r => r.ticket_sent_back).length} of the ${rounds.length} rounds\\.`));
@@ -2861,7 +2862,7 @@ test('audit log: every number in In short, Still open and the timeline is the on
     `First audit of ${upTo12} lessons`, `First audit of ${after12} more lessons`,
     `${upTo12} lessons (rounds 1 to 12) had a second read`,
     `${count(l => [13, 14, 15].includes(l.round))} lessons (rounds 13 to 15) passed review`,
-    `checked on ${count(l => l.round > 12 && l.latest_kind === 'changed_parts')} lessons of rounds 13 to 22`,
+    `checked on ${count(l => l.round > 12 && (l.follow_up || l.latest_kind === 'changed_parts'))} lessons of rounds 13 to 22`,
     `${count(l => [16, 17, 18, 20].includes(l.round))} lessons (rounds 16, 17, 18 and 20)`,
     `${count(l => l.dec22 === 'changed')} lessons had changed. ${count(l => l.dec22 === 'unchanged')} had not`,
     `${n(auditLog.reading_links.uses)} uses of ${n(auditLog.reading_links.pages)} files or pages`,

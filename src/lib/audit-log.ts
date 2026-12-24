@@ -37,11 +37,14 @@ export function kindOf(l: { latest_kind: string | null; round: number | null }):
 }
 
 export type Lesson = Omit<(typeof log.lessons)[number], 'round' | 'latest_check' | 'latest_kind'>
-  & { round: number | null; latest_check: string | null; latest_kind: string | null };
+  // full_read and follow_up: only on a lesson of the rounds that was read again in full.
+  & { round: number | null; latest_check: string | null; latest_kind: string | null; full_read?: string; follow_up?: string | null };
 const lessons: Lesson[] = log.lessons;
 const inRounds = (...rounds: number[]) => lessons.filter((l) => l.round !== null && rounds.includes(l.round));
 const firstRead = (l: Lesson) => l.round !== null && l.round <= 12;
 const upTo12 = lessons.filter(firstRead), after12 = lessons.filter((l) => l.round !== null && l.round > 12);
+/** The date of the latest check of changed parts, also when a full read came after it. */
+export const followUp = (l: Lesson) => l.follow_up ?? (l.latest_kind === 'changed_parts' ? l.latest_check : null);
 const span = (dates: string[]) => { const s = [...dates].sort(); return { from: s[0], to: s[s.length - 1] }; };
 
 export const rows = lessons.map((l) => {
@@ -55,7 +58,7 @@ export const rows = lessons.map((l) => {
 }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
 export function factsOf(all: Lesson[]) {
-  const secondRead = all.filter(firstRead).length;
+  const secondRead = all.filter((l) => firstRead(l) || l.full_read !== undefined).length;
   const added = all.filter((l) => l.round === null);
   const notReviewed = added.filter((l) => l.latest_kind === null).length;
   return {
@@ -87,7 +90,7 @@ const rounds = log.rounds as Record<string, { tickets: number[]; passed: string 
 /** A review row: the dates and tickets of the named rounds, and how many lessons they hold. */
 const reviewed = (text: (n: number) => string, ...ns: number[]) => row(
   span(ns.map((n) => rounds[n].passed)), text(inRounds(...ns).length), ...ns.flatMap((n) => rounds[n].tickets).map(issue));
-const later = after12.filter((l) => l.latest_kind === 'changed_parts');
+const later = after12.filter((l) => followUp(l) !== null);
 const dec22 = (what: Lesson['dec22']) => upTo12.filter((l) => l.dec22 === what);
 const links = log.reading_links;
 const n = (x: number) => x.toLocaleString('en-GB');
@@ -105,9 +108,9 @@ export const timeline: Row[] = [
     issue(519), issue(526)),
   reviewed((c) => `${c} lessons (rounds 1 to 12) had a second read.`, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
   reviewed((c) => `${c} lessons (rounds 13 to 15) passed review. Each lesson had its own review.`, 13, 14, 15),
-  row(span(later.map((l) => l.latest_check!)), `Fixes and follow-ups were checked on ${later.length} lessons of rounds 13 to 22.`, reports),
+  row(span(later.map((l) => followUp(l)!)), `Fixes and follow-ups were checked on ${later.length} lessons of rounds 13 to 22.`, reports),
   reviewed((c) => `${c} lessons (rounds 16, 17, 18 and 20) passed a group review.`, 16, 17, 18, 20),
-  row(on(span(dec22('changed').map((l) => l.latest_check!)).from),
+  row(on(span(dec22('changed').map((l) => followUp(l)!)).from),
     `Only the changed parts of rounds 1 to 12 were checked again. ${dec22('changed').length} lessons had changed. ${dec22('unchanged').length} had not changed in their text, their own lab code, their curriculum line or their reading list. Shared lab code had changed.`,
     issue(330)),
   row({ from: links.first, to: links.last },

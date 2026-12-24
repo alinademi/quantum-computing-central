@@ -2188,6 +2188,13 @@
       "layout_fingerprint": "84e254648d7a5ccd885d93aac60aa8dd105e0d83906ddeb05be11054b1732bd6"
     },
     {
+      "id": "secret-sharing",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/122",
+      "fingerprint": "e0c51f6b02fd1ef85fe7eb590c5cb1c109bf90cf6ff1f6bdedb7a992a4065828",
+      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+    },
+    {
       "id": "self-testing",
       "kind": "queued",
       "issue": "https://github.com/alinademi/quantum-algos/issues/61",

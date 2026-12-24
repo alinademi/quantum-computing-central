@@ -72,7 +72,7 @@ Matching flips qubit 7. The best decoder picks the other class. With equal chanc
 
 **OSD, order 0** ([Roffe and others](https://arxiv.org/pdf/2005.07016v2#page=7), 2020). Order the qubits from most to least suspect. Keep the first ones whose check patterns are independent, and solve for those alone. With it, on this patch and at all three settings of the lab, the result is as good as matching.
 
-**Neural.** [AlphaQubit](https://arxiv.org/pdf/2310.05900v1#page=7) (2023) is a transformer network. On data from Google's Sycamore chip, twenty such networks voting together had a logical error per round of 2.901% at distance 3 and 2.748% at distance 5. A standard matching decoder on the same data had 4.015% and 4.356%.
+**Neural.** [AlphaQubit](https://arxiv.org/pdf/2310.05900v1#page=7) (2023) is a transformer network. On data from Google's Sycamore chip, twenty such networks voting together had a logical error per round of 2.901% at distance 3 and 2.748% at distance 5. The most accurate decoder reported for that data before, a tensor-network one, had 3.028% and 2.915%. Plain matching had 4.015% and 4.356%.
 
 **Reported figures.** Each belongs to its own set-up; do not rank them against each other.
 

@@ -1,6 +1,6 @@
 # use-cases: lesson build (#172)
 
-[Issue #172](https://github.com/alinademi/quantum-computing-central/issues/172). Writer evidence for a new lesson. Audited 2026-12-24 at commit 35773dcfbf5c56db84fb9d63ffd79f6f4fcf90c0. Line numbers refer to `src/content/stops/use-cases.mdx`.
+[Issue #172](https://github.com/alinademi/quantum-computing-central/issues/172). Writer evidence for a new lesson. Audited 2026-12-24 at commit ed4c260cd62922b87b3521a0ead52e33df8cf237. Line numbers refer to `src/content/stops/use-cases.mdx`.
 
 **Scope:** a map of candidate application areas with a status for each: proven, plausible or unclear. **Needs:** advantage (built). The curriculum line now states the rule and adds two sources, as approved for this ticket round.
 
@@ -18,17 +18,18 @@
 | uc-04 | Averaging: order 1/ε² samples against order 1/ε calls with the inverse (49; lab) | Theorem | PROVEN | P3, P4; Brassard et al. Theorem 12, p. 19 | Both at success 2/3, worst case |
 | uc-05 | Autocallable on 3 assets, 5 payment dates; about 10 MHz T gates for 1 s; about 50 MHz logical clock (49; lab) | Estimate, reported | SOURCE-VERIFIED | Chakrabarti pp. 3, 20; Dalzell p. 156 | One benchmark, 2021 methods |
 | uc-06 | Constant-depth quantum circuits solve 2D Hidden Linear Function; bounded fan-in classical circuits need depth growing with n (50; lab) | Theorem, reported | SOURCE-VERIFIED | Bravyi, Gosset, König p. 1 | Depth, not time |
-| uc-07 | Factoring: no tight classical lower bound; number field sieve superpolynomial; not ruled out that better exists (6, 54; lab; guess) | Reported | SOURCE-VERIFIED | Dalzell pp. 115, 116 | Status plausible, not proven |
-| uc-08 | Order finding with a sealed permutation: exponential query gap (54) | Theorem, reported | SOURCE-VERIFIED | Cleve p. 2, Theorem 2 | Not a bound for factoring |
+| uc-07 | Factoring: no tight classical lower bound; number field sieve superpolynomial; not ruled out that better exists (6, 55; lab; guess) | Reported | SOURCE-VERIFIED | Dalzell pp. 115, 116 | Status plausible, not proven |
+| uc-08 | Order finding with a sealed permutation: exponential query gap (55) | Theorem, reported | SOURCE-VERIFIED | Cleve p. 2, Theorem 2 | Not a bound for factoring |
 | uc-09 | Worked example: 785 checks, 7.85 ms against 0.5 ms (34) | Arithmetic | PROVEN | P2, P5; test | Step times are made up, said so |
-| uc-10 | Shor's method would factor quickly on a large enough error-corrected machine; no machine can yet at key sizes (36, 54) | Reported | SOURCE-VERIFIED | Dalzell pp. 115, 116 | none |
-| uc-11 | Fermi-Hubbard dynamics on a planar graph is BQP-complete; classical methods appear to scale exponentially (55; lab) | Theorem, reported | SOURCE-VERIFIED | Bao p. 1 abstract; Dalzell p. 18 | Worst case; no proof of a classical gap |
+| uc-10 | Shor's method would factor quickly on a large enough error-corrected machine; no machine can yet at key sizes (36, 55) | Reported | SOURCE-VERIFIED | Dalzell pp. 115, 116 | none |
+| uc-11 | Fermi-Hubbard dynamics on a planar graph is BQP-complete; classical methods appear to scale exponentially (56; lab) | Theorem, reported | SOURCE-VERIFIED | Bao p. 1 abstract; Dalzell p. 18 | Worst case; no proof of a classical gap |
 | uc-12 | Direct industrial impact of dynamics unclear (lab) | Reported | SOURCE-VERIFIED | Dalzell p. 26 | none |
-| uc-13 | Chemistry, two readings: most promising with exponential speedup; no evidence yet for exponential advantage in ground-state energies (36, 59; lab) | Reported | SOURCE-VERIFIED | Hoefler p. 4; Lee p. 2, quoted; Dalzell p. 48 | Different questions; neither says useless |
-| uc-14 | Optimisation: broad gains about quadratic; more is open (60; lab) | Reported | SOURCE-VERIFIED | Dalzell pp. 81, 87 | none |
-| uc-15 | Machine learning: dequantization seems to prohibit exponential speedup for many proposals; no end-to-end estimate known to the survey (61; lab) | Reported | SOURCE-VERIFIED | Dalzell pp. 167, 168 | Linear-algebra methods |
-| uc-16 | Differential equations: modest polynomial gains for real problems (62; lab) | Reported | SOURCE-VERIFIED | Dalzell p. 136 | none |
+| uc-13 | Chemistry, two readings: most promising with exponential speedup; no evidence yet for exponential advantage in ground-state energies (36, 60; lab) | Reported | SOURCE-VERIFIED | Hoefler p. 4; Lee p. 2, quoted; Dalzell p. 48 | Different questions; neither says useless |
+| uc-14 | Optimisation: broad gains about quadratic; more is open (61; lab) | Reported | SOURCE-VERIFIED | Dalzell pp. 81, 87 | none |
+| uc-15 | Machine learning: dequantization seems to prohibit exponential speedup for many proposals; no end-to-end estimate known to the survey (62; lab) | Reported | SOURCE-VERIFIED | Dalzell pp. 167, 168 | Linear-algebra methods |
+| uc-16 | Differential equations: modest polynomial gains for real problems (63; lab) | Reported | SOURCE-VERIFIED | Dalzell p. 136 | none |
 | uc-17 | "None found" items and the limit: loading, error correction and readout cost time (38, 44; lab) | Scope of the search | SOURCE-VERIFIED | Hoefler pp. 3, 4; Dalzell p. 48 | Limited to the sources listed |
+| uc-18 | The proven claims listed are examples; Simon's problem has an exponential, unconditional query separation, which alone is no end-to-end advantage (3, 32, 46, 51) | Theorem, reported | SOURCE-VERIFIED | Dalzell p. 361 | Query model; no claim about practical use |
 
 ## Proofs
 
@@ -59,7 +60,7 @@ Fetched on 2026-12-24 with `curl` and a generic client name, no cookies, logged 
 
 | Registry key | URL opened | Version | Bytes | SHA-256 | Locations checked |
 |---|---|---|---|---|---|
-| dalzell-2023-survey | https://arxiv.org/pdf/2310.03011v2 | v2 | 2762236 | `5d026bc38957ccc4f193a6fdf4c096dcf9e202c91a56b9f1cb57cbc8df903166` | pp. 18, 26, 27, 48, 81, 87, 115, 116, 136, 149, 153, 156, 157, 167, 168 |
+| dalzell-2023-survey | https://arxiv.org/pdf/2310.03011v2 | v2 | 2762236 | `5d026bc38957ccc4f193a6fdf4c096dcf9e202c91a56b9f1cb57cbc8df903166` | pp. 18, 26, 27, 48, 81, 87, 115, 116, 136, 149, 153, 156, 157, 167, 168, 361 |
 | hoefler-2023-disentangling | https://arxiv.org/pdf/2307.00523v1 | v1 | 529057 | `9abd1adbd4cd1dffd0b45111c8e33ab1504b1281126e84ac27dfb7d63bc979b2` | pp. 3-6 |
 | lee-2023-evidence | https://arxiv.org/pdf/2208.02199v3 | v3 | 8385154 | `90e3216ba6bb518723d09e8a6aa92259fa4d8e21f3cacdd046c34e5e5b975fa1` | pp. 1-4, 10, 11 |
 | bravyi-2018-shallow | https://arxiv.org/pdf/1704.00690v1 | v1 | 277229 | `7b7c633117d82f3901541ffaae4fc7812f4421c4e8513885ff8d0d5f5d22c97c` | p. 1; abstract page for the journal reference |

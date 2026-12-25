@@ -1,9 +1,9 @@
 ---
 description: "Sample binary equations that reveal an XOR period, then solve them over GF(2)."
-answer: "Simon's algorithm learns a nonzero secret XOR mask s of a promised two-to-one function by sampling random binary vectors y orthogonal to s and solving linear equations."
+answer: "Simon's algorithm finds a secret string s ≠ 0 of a function with f(x) = f(y) exactly when y = x or y = x ⊕ s. Each quantum query gives a random y with y·s = 0 modulo 2, and n − 1 independent ones fix s. That takes fewer than n + 1 queries on average, where a classical method needs about 2^(n/2)."
 myth:
   claim: "Each quantum query directly reveals the period."
-  truth: "Each shot gives one equation; several independent equations normally suffice."
+  truth: "Each run gives one equation about the bits of the period. It can be useless, and n − 1 independent ones are needed."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -14,27 +14,73 @@ import { guess } from '../../lib/sims/simon.ts';
 
 <Depth level="kid">
 
-Imagine a lock box with many numbered doors. Every door has exactly one partner, and both partners hold the same label. One secret rule pairs every door: flip the bits where a hidden mask has a 1. Opening doors at random until you find a matching pair takes about the square root of the number of doors. The quantum way uses about as many questions as there are bits in a door number. Each question gives a clue about which bit combinations fit the mask, not the mask itself. Some clues repeat or say nothing; gather enough different clues and the secret becomes clear. This clue idea later grew into Shor's method for factoring. The picture breaks because the quantum question does not open doors one at a time: it acts on all door numbers together as one wave, and each reading gives only one clue.
+Imagine doors numbered with 0s and 1s. Each label is behind exactly two doors. One secret rule makes the pairs: flip the digits at certain places. With the secret 101, the partner of 011 is 110.
+
+Ordinarily you open doors at random until a label repeats. With a million doors, that takes about 1300 on average.
+
+One quantum use asks about all doors in one wave and gives one clue: a row of 0s and 1s that shares an even number of 1s with the secret. The clue 010 says that the middle digit of the secret is 0. Partners have the same label, so their parts of the wave meet, and for a wrong clue they cancel. Some clues repeat or say nothing. A million doors take about 21 uses on average.
+
+This idea later led Shor to his factoring method. The picture breaks because no door is opened.
 
 </Depth>
 
 <Depth level="student">
 
-A function pairs inputs by XOR with a fixed nonzero string s, exactly two per output. For s = 101, input 011 is paired with 110. XOR flips just the positions selected by s.
+**Promise.** f(x)=f(y) exactly when y=x or y=x⊕s, for a secret n-bit s that is not zero. For s=101, the inputs 011 and 110 are a pair.
 
-Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it leaves a uniform input pair. A second Hadamard layer causes interference. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/learn/gf2/). Collect n−1 independent equations; samples may repeat or be zero. For a three-bit secret, the clues 010 and 101 tell us the middle bit is zero and the outer bits match, so the unique nonzero secret is 101. Fewer than n+1 queries suffice on average, versus about 2^(n/2) classical queries for a fixed error chance under this promise. Compare [Bernstein-Vazirani](/learn/bernstein-vazirani/). This pattern inspired [Shor](/learn/shor/).
+**One run.** Apply [H](/learn/hadamard/) to the inputs and call the [oracle](/learn/oracles/) once. A second register now holds f(x), a record of the pair, so only the partners interfere. After another H, their signs at a string y differ by (−1)^(s·y), where s·y is the parity of shared 1s. They cancel if s·y=1. So every y that you read has s·y=0.
+
+**Solve.** Each y is one equation in [binary arithmetic](/learn/gf2/). The clues 010 and 101 give s=101. You need n−1 independent clues.
+
+**Count.** Fewer than n+1 runs on average, against about 2^(n/2) classical calls, because k calls compare only k(k−1)/2 pairs. [Bernstein-Vazirani](/learn/bernstein-vazirani/) uses a similar circuit. [Shor](/learn/shor/) finds another kind of period.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a measured label the input is $(|x\rangle+|x\oplus s\rangle)/\sqrt2$. Under $H^{\otimes n}$, amplitude at y is proportional to $(-1)^{x\cdot y}(1+(-1)^{s\cdot y})$. The lab keeps both registers and sums output probabilities, so it samples the unconditional input distribution without silently postselecting. A zero equation or a dependent one adds no rank.
+Let $f$ on $\{0,1\}^n$ satisfy $f(x)=f(y)\iff y\in\{x,x\oplus s\}$ with $s\ne0^n$, and let $x\cdot y$ be the sum of the products $x_jy_j$ modulo 2. One run makes $2^{-n/2}\sum_x|x\rangle|f(x)\rangle$ and applies $H^{\otimes n}$ to the first register. For a label $f(x)$, the input is $(|x\rangle+|x\oplus s\rangle)/\sqrt2$ and becomes
 
-With an exact nonzero-mask two-to-one promise, Each fresh Fourier sample is uniform on the (n−1)-dimensional subspace perpendicular to s. Collecting n−1 linearly independent rows takes fewer than n+1 queries in expectation; for a failure target δ strictly between zero and one, n−1 + ceil(log₂(1/δ)) fresh samples suffice with failure probability at most δ by a union bound over nonzero linear functionals on that subspace. Binary elimination recovers the unique nonzero null vector in polynomial time. Worst-case classical randomized black-box recovery needs Θ(2^(n/2)) queries for bounded error. This is a proven query separation, not a claim about arbitrary explicit function descriptions. Simon (1997) proved it ([de Wolf, sections 3.1–3.3](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35)); his algorithm is a precursor of Shor’s period-finding method.
+$$
+2^{-(n+1)/2}\sum_y(-1)^{x\cdot y}\bigl(1+(-1)^{s\cdot y}\bigr)|y\rangle .
+$$
+
+The squares do not depend on the label, so with or without a measurement of the second register
+
+$$
+P(y)=\begin{cases}2^{-(n-1)}&\text{if }s\cdot y=0,\\0&\text{if }s\cdot y=1.\end{cases}
+$$
+
+**Number of runs.** The $y$ with $s\cdot y=0$ form a space of dimension $m=n-1$ over [GF(2)](/learn/gf2/). If the samples so far have rank $r$, they span $2^r$ strings, and the next one is new with probability $1-2^{r-m}$. The expected number of runs up to rank $m$ is
+
+$$
+\sum_{j=1}^{m}\frac1{1-2^{-j}}=m+\sum_{j=1}^{m}\frac1{2^j-1}<n+0.61 .
+$$
+
+Exactly $m$ runs are enough with probability $\prod_{j=1}^m(1-2^{-j})>0.288$. If the rank stays below $m$, all samples obey one more linear equation. There are $2^m-1$ such equations, and $q$ samples all obey a given one with probability $2^{-q}$. So $q$ runs fail with probability less than $2^{m-q}$. Hence $n-1+\lceil\log_2(1/\delta)\rceil$ runs fail with probability less than $\delta$, for $0<\delta<1$. Gaussian elimination with $O(n^3)$ bit operations then gives the two solutions $0^n$ and $s$.
+
+**If $s=0^n$ is also allowed,** $f$ may be one-to-one, and then $y$ is uniform on all strings. Stop at rank $n-1$, solve for the one nonzero $t$, and call $f$ on $0^n$ and $t$. The values are equal exactly when $s=t$. If they differ, $s=0^n$.
+
+**Classical lower bound.** Take a random $s\ne0^n$ and random labels. As long as no label repeats, the answers are random different labels and say nothing more about $s$. After $T$ different queries at most $T(T-1)/2$ values of $s$ would have shown a repeat, and one more can be guessed. So
+
+$$
+P(\text{success})\le\frac{T(T-1)/2+1}{2^n-1} ,
+$$
+
+also for adaptive and randomized methods. For success 2/3 this needs $T$ of at least about $1.15\cdot2^{n/2}$.
+
+**Classical upper bound.** Query all strings whose first $\lfloor n/2\rfloor$ bits are 0 and all strings whose last $\lceil n/2\rceil$ bits are 0. Write $s=ab$ with these two parts. Then $a0$ and $0b$ are both in the list and have the same label. So $2^{\lfloor n/2\rfloor}+2^{\lceil n/2\rceil}-1$ queries always find $s$, with no error. Together the classical query count is $\Theta(2^{n/2})$, with or without a small error ([Cai and Qiu, Section 4](https://arxiv.org/pdf/1610.01920v5#page=9), prove the same order for zero error).
+
+**Quantum lower bound.** [Koiran, Nesme and Portier (2005), Theorem 1](https://arxiv.org/pdf/quant-ph/0501060v1#page=3) prove that every quantum algorithm with error probability at most a fixed $\epsilon<1/2$ needs $\Omega(n)$ queries, even to decide only if $s=0^n$. So $O(n)$ queries are the best possible up to a constant factor. [Brassard and Høyer (1997)](https://arxiv.org/pdf/quant-ph/9704027v1#page=1) give a version that never fails and has a polynomial worst-case time.
+
+**What is counted.** Calls to a coherent, ideal black box that keeps the promise, against classical calls to the same $f$. The gap in queries is proven. It does not give a proven gap in run time for functions with a known circuit. If $f(x)=f(x\oplus s)$ holds but some labels repeat more often, $s\cdot y=0$ still holds for every $y$, but the $y$ need not be equally likely.
+
+**History.** Simon published the problem in 1994, and as a journal paper in 1997. It gave the first proven exponential gap between quantum queries and classical queries with bounded error ([de Wolf, Section 3.3.2](https://arxiv.org/pdf/1907.09415v6#page=37)). Shor writes that Simon's algorithm inspired his work on factoring ([Shor, p. 4](https://arxiv.org/pdf/quant-ph/9508027v2#page=4)).
 
 </Depth>
 
-<Lab title="Find the XOR constraints" intro="Choose a nonzero mask; inspect the actual two-register state and the ideal equation distribution." model={["Exact simulation", "Sampled from ideal model"]} notShown="Repeated sampling and GF(2) reconstruction; query separation assumes a promised two-to-one coherent oracle versus classical collision queries.">
+In the lab, "Nonzero hidden mask" is the secret s. The wires q0 to q2 hold the input x, and q3 to q5 hold f(x), which is the smaller number of the pair. "Allowed equations" lists the strings y that can come out. "Rank needed" is how many independent ones you need. Each shot is one run. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+<Lab title="Find the XOR constraints" intro="Choose a nonzero mask, follow the state of both registers, and see which strings y one run can give. Run shots to collect many of them." model={["Exact simulation", "Sampled from ideal model"]} notShown="Solving the equations for the mask, and the classical search. The comparison counts uses of an oracle that keeps the promise: fewer than n + 1 quantum queries on average, or about 2^(n/2) classical ones.">
   <Guess {...guess} />
   <GateLab id="simon" lab={lab} />
 </Lab>

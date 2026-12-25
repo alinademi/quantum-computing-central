@@ -1,9 +1,9 @@
 ---
-description: "Recover a hidden bit string with a single exact phase-oracle experiment."
-answer: "Bernstein-Vazirani finds an unknown n-bit string s with one query when the Boolean oracle is f(x)=s·x modulo 2."
+description: "Find a hidden bit string with one quantum query, where a classical method needs one query per bit."
+answer: "The Bernstein-Vazirani algorithm finds an unknown n-bit string s with one quantum query and no error, if the oracle computes f(x) = s·x modulo 2. A classical method needs n queries."
 myth:
   claim: "The one-query algorithm uses only one elementary quantum gate."
-  truth: "A query is a coherent oracle call; implementing it may take many gates."
+  truth: "One query is one use of the oracle, and building it may take many gates. In the lab, the oracle for 111 is three CNOTs."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -14,27 +14,57 @@ import { guess } from '../../lib/sims/bernstein-vazirani.ts';
 
 <Depth level="kid">
 
-Imagine a row of light switches behind a curtain. A secret mask tells the box which switches to pay attention to. You send in a row of bits, and the box answers whether an odd number of the chosen switches are on. Ordinary questions can find the mask one bit at a time: turn on one switch, ask, then move to the next. The Bernstein-Vazirani algorithm needs only one quantum question to learn the whole mask. It turns the secret into wave signs; combining those waves reveals the one matching pattern, a first example of Fourier sampling. Change the secret mask in the lab and see whether the measured string changes with it. The quantum box answers a special coherent question, not a pile of ordinary ones.
+Imagine a row of switches and a box with a lamp. Only some switches count, and the list is secret. The lamp tells whether the number of switches that count and are on is odd or even.
+
+With ordinary questions, turn on one switch alone: "odd" means that it counts. Three switches take three questions. Two are not enough: there are eight possible lists.
+
+A quantum box needs one use. You send in a wave with an equal part for every setting. The box turns a part upside down if its answer is "odd". Each secret list makes its own pattern of upside-down parts, and a last step turns the pattern into the list. Finding the pattern in such a wave is called Fourier sampling.
+
+The picture breaks because a box with a lamp answers one setting at a time. The quantum box keeps no record of the setting.
 
 </Depth>
 
 <Depth level="student">
 
-In Bernstein-Vazirani a secret n-bit string s defines f(x) as the parity of the positions where both x and s are 1. For s = 101, x = 110 gives 1, since exactly one shared position is on. A classical exact strategy needs n independent parity queries.
+A secret string s of n bits defines f(x)=s·x: 1 if s and x share an odd number of 1s, else 0. For s=101 and x=110 they share one, so f(x)=1.
 
-Start every input qubit in |+⟩ and the helper in |−⟩. The [phase oracle](/learn/phase-kickback/) multiplies each input amplitude by the corresponding parity sign. These signs are the [Hadamard](/learn/hadamard/) pattern for the secret itself. One Hadamard on each input reverses that pattern, giving s with certainty in a single oracle call. This is Fourier sampling over binary strings. Use the lab to toggle a secret bit and follow its effect on the final register. Unlike [Deutsch-Jozsa](/learn/deutsch-jozsa/), the output is the whole hidden string. One oracle call may contain many elementary gates.
+**Classical.** Ask 100, 010 and 001: each answer is one bit of s. Fewer than n calls cannot always work: k calls give at most 2ᵏ lists of answers, for 2ⁿ secrets.
+
+**Quantum.** Use the [Deutsch-Jozsa](/learn/deutsch-jozsa/) circuit. One [oracle](/learn/oracles/) call gives each x the sign (−1)^(s·x). For s=11 the input becomes (|00⟩−|01⟩−|10⟩+|11⟩)/2, which is |−⟩|−⟩, and [H](/learn/hadamard/) on each qubit gives |11⟩. In general, a 1 in s makes |−⟩, which H turns into |1⟩, and a 0 leaves |+⟩, which becomes |0⟩. This is Fourier sampling.
+
+**Limits.** The gain is 1 call against n, not exponential, and f must have this form. One call can take many gates.
 
 </Depth>
 
 <Depth level="engineer">
 
-For the [Bernstein-Vazirani hidden-string problem (1997)](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47), the modern one-query circuit ([Cleve et al.](https://arxiv.org/abs/quant-ph/9708016)) uses the kickback state $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters, the sign patterns $x\mapsto(-1)^{t\cdot x}$, one for each n-bit string t. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
+Let $s\in\{0,1\}^n$ and $f(x)=s\cdot x$, the sum of the products $s_jx_j$ modulo 2. With the target in $|-\rangle$, one call to $U_f$ turns the uniform input into
 
-One quantum query and O(n) Hadamards recover all n bits exactly under the linear promise; classical exact recovery needs n queries (each returns one bit). For worst-case query count k, any randomized classical algorithm has average success at most 2^(k−n) over uniform secrets: fix its coins and count the at most 2^k binary answer transcripts. Thus k ≥ n is required for worst-case success greater than 1/2. Oracle synthesis and output n bits still cost work. This is an exact binary Fourier sample: the character labelled s is the only nonzero Fourier component.
+$$
+2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle .
+$$
+
+Since $H^2=I$, the last layer of H gives exactly $|s\rangle$. For $f(x)=s\cdot x\oplus b$ with a fixed bit $b$, the state only gets the global sign $(-1)^b$: you read $s$, and $b$ stays hidden.
+
+**Any other $f$.** The same circuit gives the string $t$ with probability
+
+$$
+P(t)=\Bigl(\frac1N\sum_x(-1)^{f(x)+t\cdot x}\Bigr)^2=\Bigl(1-\frac{2d_t}{N}\Bigr)^2,
+$$
+
+where $N=2^n$ and $d_t$ is the number of inputs with $f(x)\ne t\cdot x$. These sums are the Fourier coefficients of $(-1)^f$ over bit strings, so the circuit samples from their squares. This is Fourier sampling. For $f(x)=s\cdot x$ only the coefficient of $s$ is not zero. With $t=0^n$ this is the Deutsch-Jozsa rule. If $f$ differs from $s\cdot x$ on one of four inputs, $s$ comes out with probability only 1/4.
+
+**Classical bound.** Let $s$ be uniformly random. A method with $k\le n$ classical queries and fixed random choices sees at most $2^k$ lists of answers and names one string for each, so it is right for at most $2^k$ of the $2^n$ secrets. The average over the random choices gives success at most $2^{k-n}$. So $n$ queries are needed for any worst-case success above 1/2, not only for certainty. And $n$ queries, one for each unit string, are enough.
+
+**What is counted.** One call to a coherent, ideal $U_f$ against $n$ classical calls. Both counts are proven. The circuit adds $2n+1$ H gates and one X. In the lab $U_f$ is one CNOT for each 1 in $s$. If you may look at such a circuit, you can read $s$ from it. The bound holds only for a black box.
+
+**History.** [Bernstein and Vazirani (1997), Section 8.4](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47) use two calls to $f$, the second to undo the first. The version with one call is in [Cleve et al. (1998), Section 3](https://arxiv.org/pdf/quant-ph/9708016v1#page=7). To get more than 1 against $n$, Bernstein and Vazirani nest the problem in itself. This recursive Fourier sampling takes polynomial time on a quantum computer, but classical methods with a small error need $n^{\Omega(\log n)}$ queries, more than any polynomial ([de Wolf, Section 2.4.2](https://arxiv.org/pdf/1907.09415v6#page=31)). [Simon's problem](/learn/simon/) has an exponential gap.
 
 </Depth>
 
-<Lab title="Decode a secret string" intro="Pick a hidden string and follow the actual oracle gates to the deterministic readout." model={["Exact simulation", "Sampled from ideal model"]} notShown="General oracle synthesis; one coherent linear-function query versus n classical parity queries, not one elementary gate.">
+In the lab, "Hidden string" is the secret s: 101 means that the first and the third bit count. The last wire, q3, is the target. Each CNOT is there for one 1 in s, and all the CNOTs together are one use of the oracle. For 000 there is no CNOT, because this oracle does nothing. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+<Lab title="Decode a secret string" intro="Pick a hidden string and follow the gates of the oracle to the final reading." model={["Exact simulation", "Sampled from ideal model"]} notShown="The classical method, and oracles for other functions. The comparison counts uses of the oracle: one quantum query, or n classical queries. One query is not one gate.">
   <Guess {...guess} />
   <GateLab id="bernstein-vazirani" lab={lab} />
 </Lab>

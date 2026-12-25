@@ -1,9 +1,9 @@
 ---
 description: "Decide whether a one-bit function is constant or balanced with one quantum query."
-answer: "Deutsch's algorithm distinguishes the two constant and two balanced Boolean functions of one bit with one exact quantum oracle query instead of two classical queries."
+answer: "Deutsch's algorithm finds f(0) ⊕ f(1) with one quantum query and no error. This bit is 0 if the one-bit function f is constant and 1 if it is balanced. A classical method that is always right needs two queries."
 myth:
   claim: "A quantum computer reads both function values in one measurement."
-  truth: "It learns one property, not both values: interference reveals their XOR."
+  truth: "It learns one property, not both values: interference reveals their XOR. The functions 00 and 11 give the same reading, and so do 01 and 10."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,29 +14,51 @@ import { guess } from '../../lib/sims/deutsch.ts';
 
 <Depth level="kid">
 
-Imagine a strange box with two buttons, left and right. Each button lights a lamp either red or blue. Your job is not to learn each color. You only need to find out whether the two buttons give the same color or different colors. With an ordinary box, you need two presses to be sure. With a quantum box, you can send two parts of a wave through the two choices in a single query, then join the waves. The result tells you whether the colors match. In the lab, try all four possible ways to paint the lamps. In Deutsch's test, the first qubit always tells you the answer. The box must let you use the two choices coherently; an ordinary lamp cannot do this.
+Imagine a sealed box with two buttons. Each button means red or blue. Do both have the same color, or different colors?
+
+With an ordinary box, one press shows one color. The other button can still have either color, so you can only guess. To be sure, you must press both.
+
+A quantum box needs one use. You send in a wave with two equal parts, one for each button. If a button means blue, the box turns its part upside down. Then the two parts meet. If both were turned, or none, they match. If only one was turned, they are opposites. The last step shows which, every time. You learn "same" or "different", but not the colors.
+
+The picture breaks because an ordinary box cannot do this. The quantum box takes both parts in one wave and keeps no record of them.
 
 </Depth>
 
 <Depth level="student">
 
-A one-bit function has two outputs, f(0) and f(1). There are four possible functions. The aim is to distinguish the two constant functions (outputs agree) from the two balanced ones (outputs differ), rather than learn both outputs.
+There are four functions f of one bit. f is constant if f(0)=f(1) (00, 11), and balanced if not (01, 10). Which is it?
 
-Start the input at 0 and a helper at 1. Apply [Hadamard](/learn/hadamard/) to both. The [oracle](/learn/oracles/) flips the helper according to the function. Because the helper is in |−⟩, the flip gives the input component a minus sign and leaves the helper state intact. This is [phase kickback](/learn/phase-kickback/). A final Hadamard makes the two input components add or cancel. Measure the input: 0 means constant, 1 means balanced. For example, f(0)=0 and f(1)=1 yields input 1 for certain. The quantum decision uses one coherent oracle call; an exact classical decision needs two. [Deutsch-Jozsa](/learn/deutsch-jozsa/) extends this puzzle.
+**Classical.** After one call the other value is still open, so a sure answer takes two calls.
+
+**Quantum.** Start the input in |0⟩, the target in |1⟩, and apply [H](/learn/hadamard/) to both. This makes the target |−⟩=(|0⟩−|1⟩)/√2. One [oracle](/learn/oracles/) call XORs f(x) into it. If f(x)=1, this swaps |0⟩ and |1⟩, so x gets a minus sign ([phase kickback](/learn/phase-kickback/)). A last H makes the two inputs [interfere](/learn/interference/).
+
+For 01 the signs are + and −. The input is |−⟩, H gives |1⟩: balanced. For 11 both are −. H gives −|0⟩, and you read 0: constant.
+
+**Limits.** You learn only f(0)⊕f(1). With target |0⟩ the target keeps a record of x, and a balanced f gives 0 or 1 at random. [Deutsch-Jozsa](/learn/deutsch-jozsa/) takes more input bits.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, the target $|-\rangle$ is unchanged and the input becomes $((-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle)/\sqrt2$. After H, the amplitudes are half the sum and difference of these signs. The measured bit is $f(0)\oplus f(1)$ with certainty: zero for a constant function and one for balanced. Classical deterministic or zero-error decision needs two queries; a random one-query guess is not an exact solution.
+Let $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$ for $f:\{0,1\}\to\{0,1\}$. Since $U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle$, one call on $|+\rangle|-\rangle$ leaves the input in
 
-The modern exact version ([Cleve et al., 1998](https://arxiv.org/abs/quant-ph/9708016), independently found by Tapp in 1997) improves Deutsch’s 1985 algorithm, which could return an inconclusive result. This version uses one coherent oracle call plus three Hadamards; a classical zero-error algorithm needs both evaluations. This constant-sized query separation is not an asymptotic runtime advantage.
+$$
+\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}.
+$$
 
-Prerequisites used by this method: [Interference](/learn/interference/).
+After H the amplitude of $|z\rangle$ is $\frac12\bigl[(-1)^{f(0)}+(-1)^{f(1)+z}\bigr]$. It is $(-1)^{f(0)}$ for $z=f(0)\oplus f(1)$ and 0 for the other $z$. So the measured bit is $f(0)\oplus f(1)$ with certainty.
+
+**Classical bound.** Take a uniformly random $f$. After one classical call the other value is still a fair coin, so $f(0)\oplus f(1)$ is one too, whatever was read. Every one-call method, also with random choices, is then right with probability exactly 1/2. So no one-call method is right with probability above 1/2 on all four functions. Two calls are always enough.
+
+**What is counted.** One call to a coherent $U_f$, on ideal qubits, against two calls to $f$. The circuit also uses three H gates and an X that prepares the target $|1\rangle$. This is a count of queries, not of run time. To build $U_f$ from a circuit for $f$, you may have to run that circuit forward and backward to [uncompute](/learn/uncomputation/) its helpers. If a record of $x$ stays, the interference is lost.
+
+**History.** The algorithm in [Deutsch (1985)](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=14) also makes one call. With probability 1/2 it gives the right answer, and otherwise it reports that it failed. No classical method with one call can do even that: after one value both answers are still possible, so a method that is never wrong can never answer. [Cleve, Ekert, Macchiavello and Mosca](https://arxiv.org/pdf/quant-ph/9708016v1#page=5) gave the version above, which never fails (1997 preprint, 1998 publication). By their account, Tapp found a similar algorithm independently in 1997.
 
 </Depth>
 
-<Lab title="Test one hidden rule" intro="Choose any of the four truth tables. Follow H, one oracle call and H, then compare ideal input probabilities or sample the final result." model={["Exact simulation", "Sampled from ideal model"]} notShown="Oracle synthesis; the comparison is coherent queries versus exact deterministic classical queries on a one-bit function.">
+In the lab, "Truth table f(0) f(1)" lists the two values, for example 01. The input is q0 and the target is q1. "Oracle U_f" is the box, used once. "f(0) XOR f(1)" is 0 for equal values and 1 for different ones. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+<Lab title="Test one hidden rule" intro="Choose any of the four truth tables. Follow the H gates, one oracle call and the last H, then compare the ideal chances of the input or run shots." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built. The comparison counts uses of the oracle: one quantum query, or two classical queries for an answer that is always right.">
   <Guess {...guess} />
   <GateLab id="deutsch" lab={lab} />
 </Lab>

@@ -182,6 +182,8 @@ test('a qubit set to |0> or |1> by a fair coin flip gives 0 half the time after 
   close(q.probs(q.matVec(q.H, q.plus()))[0], 1);
   // After one Hadamard each case alone gives 50/50, so the coin-picked qubit does too.
   for (const s of [q.ket0(), q.ket1()]) close(q.probs(q.matVec(q.H, s))[0], 0.5);
+  // After two, each case alone is sure again (not 50/50): the qubit is back where the coin put it.
+  close(q.probs(HH(q.ket0()))[0], 1); close(q.probs(HH(q.ket1()))[1], 1);
 });
 
 import { guess as auditGuess } from "./probabilistic-bits.ts";

@@ -1,6 +1,6 @@
 ---
 description: "Compute AND without losing the input, with Toffoli or Fredkin, and see a lower limit on the average heat of resetting a random bit."
-answer: "A reversible computation keeps enough information to get its input back. Any function f can be computed this way: keep the input x and XOR f(x) into an extra bit, so (x, y) becomes (x, y ⊕ f(x)). Ideal quantum gates are unitary, so they are always reversible."
+answer: "A reversible computation keeps enough information to get its input back. Any function f of finitely many bits can be computed this way: keep the input x and XOR f(x) into an extra bit, so (x, y) becomes (x, y ⊕ f(x)). Ideal quantum gates are unitary, so they are always reversible."
 myth:
   claim: "Every classical gate must dissipate at least kBT ln 2 of heat."
   truth: "That is a bound on average heat, for resetting a fair random bit with a heat bath at temperature T that has no link to the bit before. For a gate that loses no information, this argument gives no such bound."
@@ -29,7 +29,7 @@ The picture breaks because a real machine can waste far more heat than this smal
 
 AND and most other [classical gates](/learn/classical-gates/) lose information. If a AND b is 0, the input was 00, 01 or 10. A reversible gate never gives the same output for two different inputs, so the input can always be found again.
 
-Any function f can be computed reversibly. Keep the input x and XOR the result into an extra bit y: (x, y) becomes (x, y ⊕ f(x)). A second use gives y ⊕ f(x) ⊕ f(x) = y, so it undoes the first. If y starts at 0, it ends as f(x). Without the extra bit, two inputs with the same f(x) would end the same.
+Any function f can be computed reversibly. Keep the input x and XOR the result into an extra bit y: (x, y) becomes (x, y ⊕ f(x)). A second use gives y ⊕ f(x) ⊕ f(x) = y, so it undoes the first. If y starts at 0, it ends as f(x). A step from x to f(x) alone would send two inputs with the same f(x) to the same output, so it could not be undone.
 
 [Toffoli](/learn/toffoli/) is this rule for AND: (a, b, t) becomes (a, b, t ⊕ ab). For example, 110 becomes 111, and then 110 again. If the target t starts at 1, it ends as NAND. [Fredkin](/learn/fredkin/) swaps the last two bits if the first is 1. If the third bit starts at 0, it ends as a AND b. If b = 0 and the third bit starts at 1, it ends as NOT a.
 

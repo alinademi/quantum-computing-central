@@ -6,11 +6,11 @@ const zeroes=(n:number):Bit[]=>Array<Bit>(n).fill(0);
 const bitText=(v:Bit[]):string=>v.join('');
 function xor(a:Bit,b:Bit):Bit{return a===b?0:1;}
 function bitString(text:string):Bit[]{
-  if(!/^[01]+$/.test(text))throw new InputError('Each row and the right side must contain only bits 0 and 1.');
+  if(!/^[01]+$/.test(text))throw new InputError('Each row and the right side must be one or more bits, 0 or 1.');
   return [...text].map(c=>c==='1'?1:0);
 }
 export function parseSystem(rows:string,right:string):{a:Bit[][];b:Bit[]}{
-  const a=rows.split(';').map(s=>bitString(s.trim())), b=bitString(right.trim());
+  const a=rows.trim().replace(/;$/,'').split(';').map(s=>bitString(s.trim())), b=bitString(right.trim());
   if(a.length>MAX_DIM||a[0].length>MAX_DIM)throw new InputError('Use at most 12 rows and 12 columns.');
   if(a.some(row=>row.length!==a[0].length))throw new InputError('Every row needs the same number of bits.');
   if(b.length!==a.length)throw new InputError('The right side needs one bit for each equation.');

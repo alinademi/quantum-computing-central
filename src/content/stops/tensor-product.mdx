@@ -15,9 +15,9 @@ import { mathLab, guess } from '../../lib/sims/tensor-product.ts';
 
 Take two lists, (2,3) and (5,7). For each number in the first list, multiply it by every number in the second. First get 10 and 14, then 15 and 21. That is the tensor product, in a fixed order. It is not the list (2,3,5,7). The same idea works with grids of numbers: in a first grid, replace each number by a whole copy of the second grid multiplied by that number. Two grids with two rows and two columns each make a grid of four rows and four columns.
 
-A pure qubit state has two complex amplitudes. Pair its possible labels with those of a second qubit: 00, 01, 10, 11. Each added qubit doubles the length of the list of possible labels and the length of the list of pure-state amplitudes. We put the first qubit's label on the left. The first factor in a grid rule acts on that first qubit; the second acts on the next one.
+A qubit state of the simplest kind, called pure, is described by two numbers, its amplitudes: one for the label 0 and one for the label 1. They can be complex numbers. Pair these labels with those of a second qubit: 00, 01, 10, 11. Each added qubit doubles the number of possible labels, and so the length of the list of amplitudes. We put the first qubit's label on the left. When two grids are combined, the first grid acts on that first qubit; the second acts on the next one.
 
-The list picture makes a special kind of combined state. Some combined pure states cannot be made from two lists of local state numbers this way. They need a description of the whole system, not just separate descriptions of its parts.
+Combining two lists makes a special kind of combined state. Some pure states of two qubits cannot be made from one list for each qubit. They need a description of the whole system, not just separate descriptions of its parts.
 
 </Depth>
 
@@ -42,13 +42,13 @@ $$
 
 It flips the left bit, so it sends $|01\rangle$ to $|11\rangle$. The reverse product $I\otimes X$ flips the right bit instead, yielding $|00\rangle$. The tensor product is order-sensitive.
 
-Each qubit has two basis labels; n qubits have $2^n$ basis labels and a pure-state vector therefore has $2^n$ complex amplitudes. A product of local unit vectors is a unit vector, but some joint states are not such products: the Bell state has amplitudes on 00 and 11 only, which cannot come from two local vectors that each have both entries nonzero, since then all four amplitudes are nonzero. A zero entry instead makes the 00 or 11 amplitude zero.
+Each qubit has two basis labels; n qubits have $2^n$ basis labels and a pure-state vector therefore has $2^n$ complex amplitudes. A product of local unit vectors is a unit vector, but some joint states are not such products: the Bell state $(|00\rangle+|11\rangle)/\sqrt2$ has amplitudes on 00 and 11 only, which cannot come from two local vectors that each have both entries nonzero, since then all four amplitudes are nonzero. A zero entry instead makes the 00 or 11 amplitude zero.
 
 </Depth>
 
 <Depth level="engineer">
 
-For finite-dimensional complex spaces $\mathbb C^m,\mathbb C^n$ with positive dimensions and their ordered standard bases, the product space has basis $|j\rangle\otimes|k\rangle$ and dimension mn. The tensor product is bilinear, extended to the whole space by taking linear combinations of these basis pairs. For column vectors $u\in\mathbb C^m,v\in\mathbb C^n$, the coordinate rule is $(u\otimes v)_{jn+k}=u_jv_k$ for $0\le j<m,0\le k<n$. This orders the first factor as the slow index. In particular the squared norm is $\|u\otimes v\|^2=\|u\|^2\|v\|^2$ (Watrous, Multiple systems; Zwiebach, tensor product notes §1).
+For finite-dimensional complex spaces $\mathbb C^m,\mathbb C^n$ with positive dimensions and their ordered standard bases, the product space has basis $|j\rangle\otimes|k\rangle$ and dimension mn. The map $(u,v)\mapsto u\otimes v$ is bilinear: linear in each factor while the other stays fixed. The product space holds all linear combinations of the basis pairs. For column vectors $u\in\mathbb C^m,v\in\mathbb C^n$, the coordinate rule is $(u\otimes v)_{jn+k}=u_jv_k$ for $0\le j<m,0\le k<n$. This makes the first factor the slow index: k runs through all its values before j moves. In particular the squared norm is $\|u\otimes v\|^2=\|u\|^2\|v\|^2$ (Watrous, Multiple systems; Zwiebach, tensor product notes §1).
 
 For $A\in\mathbb C^{m\times n}$ and $B\in\mathbb C^{p\times q}$ with positive finite sizes, $A\otimes B$ is the mp-by-nq Kronecker product whose entry is
 

@@ -82,3 +82,12 @@ Reader links of this lesson (inline and reading rows) resolve to these bodies or
 ## Current revision, 2026-12-22, revision 9c540cc6b63d38e152c7361d39e58190f5e5ea63
 
 Ticket #611 changed no finding here. The section above was written on `68a25e542b2ee9f94699f630f20fa1272588b980`; the lesson, its sim and its tests are the same at this revision. This page was opened in a real browser at 320, 390, 768 and 1280px. Review pending.
+
+## Scoped refresh for #648, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+- **Changed input:** only `src/lib/sims/modular-arithmetic.ts`, between `13468fd7a683ea730e5ab41566de914a954c2ab4` (main) and this revision (checker inputs compared, this report apart). Commits `88a83f912246b45614853aaaeb2c86a208d71610` and `4dd1a0fe6d480f936a097d51aaa88efd93722fb5` add `parseWithin` and change the modulus check and its hint in the modular arithmetic lab.
+- **What this lesson uses:** `gcd`, through `fraction` in `matrices.ts` and `vectors.ts`. Its code is the same.
+- **Before and after:** [385-reviewed-labs.mjs](../repairs/385-reviewed-labs.mjs) gives the same output on both revisions, and on the last recorded revision `9c540cc6b63d38e152c7361d39e58190f5e5ea63`, for all 7 settings, 3 invalid inputs and the Guess. SHA-256 `3f0f0ab5a30352f67b57d9d2451d1bb9d84e48d20abded6644d59ffe1f9d24cb` on all three.
+- **Tests:** 2 of 2 pass in `threshold.test.ts`. The page loads with no problem at 320, 390, 768 and 1280 px.
+- **Layout:** the only layout change since the last record is commit `1b11dce55e54ba242d6e7b7cc0901bbe2534316c`: in `Lab.astro` the link label "Experimental source" became "Data source". It shows only when a lab has a `source`, and this lab has none.
+- **Claims:** none changed. The lesson was not read again.

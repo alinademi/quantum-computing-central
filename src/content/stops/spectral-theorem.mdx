@@ -1,6 +1,6 @@
 ---
 description: "Identify normal matrices, find their orthogonal eigenspaces and rebuild them from eigenvalues using a unitary basis change."
-answer: "A finite square complex matrix A is normal (AA† = A†A) exactly when it has an orthonormal eigenbasis. It is the sum of its distinct eigenvalues times the orthogonal projectors onto their eigenspaces."
+answer: "A finite square complex matrix A is normal (AA† = A†A) exactly when it has an orthonormal eigenbasis. Then it is the sum of its distinct eigenvalues times the orthogonal projectors onto their eigenspaces."
 myth:
   claim: "Any diagonalizable matrix has an orthonormal eigenbasis."
   truth: "The matrix with rows (1, 1) and (0, 2) has independent eigenvectors (1, 0) and (1, 1) for different eigenvalues. They are not orthogonal, so no orthonormal eigenbasis exists."
@@ -13,9 +13,11 @@ import { mathLab, guess } from '../../lib/sims/spectral-theorem.ts';
 
 <Depth level="kid">
 
-Imagine a rule that acts on a grid of arrows. The exact test is to swap the rows and columns of the number grid and reverse the sign on each imaginary part. The original rule and this new rule must give the same result in either order. For those rules you can turn the coordinate lines to find directions along which the action only stretches, shrinks or reverses arrows. When these directions form a complete set of perpendicular unit arrows, you can split any input into its parts along the lines, scale each part by its own number, then add the results. That gives the same action as the original rule.
+Imagine a rule that acts on a grid of arrows. This page is about rules of one kind, called normal. The test for them is exact: swap the rows and columns of the number grid and reverse the sign on each imaginary part. The original rule and this new rule must give the same result in either order. Every rule that passes has a full set of perpendicular special directions. When they can be drawn and their scale numbers are real, you can turn the coordinate lines to find them: along each one the action only stretches, shrinks or reverses arrows. Written along those lines, the rule's grid has numbers only on its main diagonal. When these directions form a complete set of perpendicular unit arrows, you can split any input into its parts along the lines, scale each part by its own number, then add the results. That gives the same action as the original rule.
 
-The rule that swaps the horizontal and vertical coordinates keeps arrows along the rising diagonal unchanged and reverses arrows along the falling diagonal. Not every rule has enough such directions, even if you let the numbers describe phases as well as lengths. The picture breaks for complex numbers: a scale factor may also turn a phase, and perpendicularity is tested with complex conjugation, not just drawn angles. For example, a rule that sends every arrow to its vertical coordinate along the horizontal line has only that horizontal line of special directions. It cannot give a full set of perpendicular lines in a plane.
+The rule that swaps the horizontal and vertical coordinates keeps arrows along the rising diagonal unchanged and reverses arrows along the falling diagonal. Not every rule has enough such directions, even if you let the numbers describe phases as well as lengths. The picture breaks for complex numbers: a scale factor may also turn a phase, and perpendicularity is tested with complex conjugation, not just drawn angles. This can happen even when every number in the grid is real. A quarter turn passes the test, but it moves every drawn arrow off its line. Its special directions need complex numbers, and each of its two scale numbers squares to −1.
+
+One rule without enough special directions sends every arrow to its vertical coordinate along the horizontal line. It has only that horizontal line of special directions. It cannot give a full set of perpendicular lines in a plane.
 
 </Depth>
 
@@ -23,9 +25,9 @@ The rule that swaps the horizontal and vertical coordinates keeps arrows along t
 
 A square complex matrix is called normal if $AA^\dagger=A^\dagger A$, where the dagger takes the conjugate transpose. Normal matrices have a full basis of perpendicular unit eigenvectors. Project a vector onto each eigenspace, multiply each part by its eigenvalue, then add the pieces. The result is exactly the action of the matrix. If an eigenvalue repeats, use one projector onto its entire eigenspace.
 
-For the swap matrix $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the eigenvalues are $+1$ and $-1$. Its two unit eigenvectors are $|+\rangle=(1,1)^T/\sqrt2$ and $|-\rangle=(1,-1)^T/\sqrt2$. If $P_+$ and $P_-$ project onto these lines, then $X=P_+-P_-$. Put those vectors in the columns of a unitary matrix and it changes to the basis where $X$ is diagonal.
+For the swap matrix $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the eigenvalues are $+1$ and $-1$. Its two unit eigenvectors are $|+\rangle=(1,1)^T/\sqrt2$ and $|-\rangle=(1,-1)^T/\sqrt2$. If $P_+$ and $P_-$ project onto these lines, then $X=P_+-P_-$. Put those vectors in the columns of a unitary matrix $U$. Then $U^\dagger XU=D$, with $1$ and $-1$ on the diagonal of $D$ and zeros elsewhere. This is called diagonalizing $X$ with a unitary.
 
-A non-normal matrix cannot be diagonalized this way. For example, the matrix with rows (0, 1) and (0, 0) does not have enough independent eigenvectors even for ordinary diagonalization.
+A non-normal matrix cannot be diagonalized this way. For example, the matrix with rows (0, 1) and (0, 0) does not have enough independent eigenvectors, even if the basis need not be perpendicular.
 
 </Depth>
 
@@ -44,7 +46,7 @@ $$
 
 For a repeated eigenvalue, the projector onto the whole eigenspace is unique even though its orthonormal basis need not be. For instance, if $A=\lambda I$, there is a single eigenspace with projector $I$.
 
-Why normality matters: $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ has two independent eigenvectors $(1,0)^T$ and $(1,1)^T$ for eigenvalues 1 and 2, respectively; they are not orthogonal. In fact $AA^\dagger\ne A^\dagger A$, so ordinary diagonalization is possible but unitary diagonalization is not. The matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ is worse: $N^2=0$ and $N\ne0$, so its only eigenvalue is zero and its eigenspace is the line spanned by $(1,0)^T$. It has no eigenbasis.
+Why normality matters: $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ has two independent eigenvectors $(1,0)^T$ and $(1,1)^T$ for eigenvalues 1 and 2, respectively; they are not orthogonal. In fact $AA^\dagger\ne A^\dagger A$, so ordinary diagonalization ($A=SDS^{-1}$ with $S$ invertible) is possible but unitary diagonalization is not. The matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ is worse: $N^2=0$ and $N\ne0$, so its only eigenvalue is zero and its eigenspace is the line spanned by $(1,0)^T$. It has no eigenbasis.
 
 </Depth>
 

@@ -45,6 +45,15 @@ test('Gauge all eight states via two-eigenstate spectral sum, constraint project
  assert.equal(gaugeGuess.choices[gaugeGuess.answer],'0%');
  assert.throws(()=>gauge.run({term:'bad',time:'0'}));
 });
+test('Gibbs total variation distance keeps tiny nonzero values',()=>{
+ // Given settings whose exact distance is below double-precision roundoff, When shown, Then it is not 0.
+ // Expected values: 80-digit decimal powers of the 2 by 2 transition matrix.
+ const tv=(beta:string,delta:string,steps:string)=>gibbs.run({beta,delta,steps})[0].rows!.find(r=>r.label==='Total variation distance to Gibbs distribution')!.value;
+ assert.equal(tv('1','0.25','16'),'2.19461e-16');
+ assert.equal(tv('0.5','0.25','16'),'9.44687e-21');
+ assert.equal(tv('0.5','1','16'),'1.90133e-12');
+ assert.equal(tv('0','1','1'),'0');assert.equal(tv('0','1','0'),'0.5');
+});
 test('Gibbs all 90 settings via matrix power, normalized thermal weights and exact support',()=>{
  for(const v of all(gibbs)){
   const beta=+v.beta,gap=+v.delta,n=+v.steps,out=gibbs.run(v)[0],p=1/(Math.exp(beta*gap)+1);

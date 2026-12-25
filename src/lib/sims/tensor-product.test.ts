@@ -92,6 +92,8 @@ test('zero vector, exact huge entries, lab defaults and invalid shape',()=>{
   assert.equal(rows[0].value,'[10, 14, 15, 21]ᵀ');
   assert.equal(rows[1].value,'2 × 2 = 4');
   assert.equal(rows[3].value,'4 rows × 4 columns');
+  assert.equal(runMathLab(mathLab,{u:'1;2',v:'1;2;3',a:'1 2',b:'1 2 3'})[3].value,'1 row × 6 columns');
+  assert.equal(runMathLab(mathLab,{u:'1',v:'1',a:'1;2',b:'3'})[3].value,'2 rows × 1 column');
   assert.equal(rows[4].value,rows[5].value);
   assert.throws(()=>vectorTensor(M('1 2'),one),/columns/);
   assert.throws(()=>kronecker([],X));
@@ -101,4 +103,52 @@ test('zero vector, exact huge entries, lab defaults and invalid shape',()=>{
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[10, 14, 15, 21]ᵀ");
+});
+
+test('lab shows the hand-worked matrix product and shape',()=>{
+  const shown=Object.fromEntries(mathLab.run({u:'1;2',v:'3;i',a:'1 2',b:'0 1;i 0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'A ⊗ B':'[0, 1, 0, 2] [i, 0, 2i, 0]','Shape of A ⊗ B':'2 rows × 4 columns','(A ⊗ B)(u ⊗ v)':'[5i, 15i]ᵀ','(Au) ⊗ (Bv)':'[5i, 15i]ᵀ'}))assert.equal(shown[label],value,label);
+});
+
+test('when the sizes do not fit, the lab says so, also when the full product would have a size that fits',()=>{
+  // A is 1 by 2, B is 1 by 3 and u ⊗ v has 6 entries, but A cannot act on the 3 entries of u.
+  const text='For the local action, A needs one column per entry of u, and B one per entry of v.';
+  for(const input of [{u:'1;2;3',v:'1;2',a:'1 2',b:'1 2 3'},{u:'1;2',v:'1;2',a:'1 2',b:'1 2 3'},{u:'1;2;3',v:'1;2;3',a:'1 2',b:'1 2 3'}]){
+    const rows=mathLab.run(input);
+    assert.equal(rows.length,5);
+    assert.deepEqual(rows[4],{label:'Apply the product to u ⊗ v',value:text});
+  }
+});
+
+test('each wrong shape gets its own message',()=>{
+  const shape={name:'InputError',message:'Each matrix needs at least one row and column, with equal row lengths.'};
+  for(const bad of [[],[[]],[[g(1n)],[g(1n),g(2n)]]])assert.throws(()=>kronecker(bad,M('1')),shape);
+  const column={name:'InputError',message:'Both vectors must be columns (one entry per row).'};
+  assert.throws(()=>vectorTensor(M('1 2'),M('1')),column);
+  assert.throws(()=>vectorTensor(M('1'),M('1 2')),column);
+  for(const [key,start] of [['u','Vector u, row 1'],['v','Vector v, row 1'],['a','Matrix A, row 1'],['b','Matrix B, row 1']])
+    assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries.
+  assert.deepEqual(mathLab.run({u:'1;2-i;3i',v:'2;1+i',a:'1 i 2',b:'1 2;-i 3'}).slice(0,6).map(r=>[r.label,r.value]),[
+    ['u ⊗ v (column, first factor slowest)','[2, 1+i, 4-2i, 3+i, 6i, -3+3i]ᵀ'],
+    ['Number of entries','3 × 2 = 6'],
+    ['A ⊗ B','[1, 2, i, 2i, 2, 4] [-i, 3, 1, 3i, -2i, 6]'],
+    ['Shape of A ⊗ B','2 rows × 6 columns'],
+    ['(A ⊗ B)(u ⊗ v)','[-8+36i, -2+26i]ᵀ'],
+    ['(Au) ⊗ (Bv)','[-8+36i, -2+26i]ᵀ'],
+  ]);
+  assert.equal(mathLab.run({u:'1;2;3',v:'1;2;3',a:'1',b:'1'})[1].value,'3 × 3 = 9');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('v').includes('Up to three entries'));
+  assert.ok(hint('v').includes('from -1000 to 1000'));
+  assert.ok(hint('a').includes('Up to 3 by 3'));
+  for(const input of [{v:'1000;-1000i;-1000'},{a:'1 0 0;0 1 0;0 0 1'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{v:'1001'},{v:'-1001i'},{v:'1;2;3;4'},{a:'1 2 3 4'},{a:'1;2;3;4'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

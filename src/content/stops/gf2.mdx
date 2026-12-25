@@ -17,25 +17,27 @@ Imagine lights that you can turn on or off. Instead of adding how many lights ar
 
 Try three unknown lights x, y and z. The first clue says x XOR y is 1. The second says x XOR z is 0. XOR the clues together and x cancels out. The new clue says y XOR z is 1. Now if z is 0, x is 0 and y is 1. If z is 1, x is 1 and y is 0. The two solutions are 010 and 101.
 
-Keep the first clue when you use it to change the second; this way you never lose a clue. Sometimes the clues disagree and there is no solution. Ordinary counting is different from this light picture: here adding two ones means zero, not two. Simon's algorithm uses such clues to find a hidden bit string, while stabilizer tables use bit rules to track quantum operators.
+Keep the first clue when you use it to change the second; this way you never lose a clue. Sometimes the clues disagree and there is no solution. Ordinary counting is different from this light picture: here adding two ones means zero, not two. Simon's algorithm, a quantum method, uses such clues to find a hidden string of bits. Another method keeps a table of bits to follow some quantum states. When two rows are multiplied, their bits combine by this same rule, and signs are tracked apart.
 
 </Depth>
 
 <Depth level="student">
 
-The [bits and binary](/learn/binary/) lesson introduced XOR. The field $\mathrm{GF}(2)=\{0,1\}$ uses addition and multiplication modulo 2. Addition is XOR, and multiplication is the usual product of two bits. In particular each bit is its own additive inverse, since $1\oplus1=0$.
+The [bits and binary](/learn/binary/) lesson introduced XOR. A field is a number system where you can add, subtract, multiply, and divide by anything but zero, with the usual rules. The field $\mathrm{GF}(2)=\{0,1\}$ uses addition and multiplication modulo 2. Addition is XOR, and multiplication is the usual product of two bits. In particular each bit is its own additive inverse, since $1\oplus1=0$.
 
-Solve the equations $x\oplus y=1$ and $x\oplus z=0$ by placing their coefficient rows and right sides in a table:
+Solve the equations $x\oplus y=1$ and $x\oplus z=0$ by placing their coefficient rows (for x, y and z) and right sides in a table, with a bar between them:
 
 $$
-\begin{array}{ccc|c}1&1&0&1\\1&0&1&0\end{array}
+\begin{array}{ccccc}1&1&0&|&1\\1&0&1&|&0\end{array}
 \quad\longrightarrow\quad
-\begin{array}{ccc|c}1&1&0&1\\0&1&1&1\end{array}
+\begin{array}{ccccc}1&1&0&|&1\\0&1&1&|&1\end{array}
 $$
 
-The second row is replaced by its XOR with the first, including the last column. We can recover the original by repeating the same operation. Now $y\oplus z=1$ and $x\oplus y=1$, so z is free to be 0 or 1. The matching solutions, in x,y,z order, are 010 and 101. If elimination creates an all-zero coefficient row with right side 1, there is no solution.
+The second row is replaced by its XOR with the first, including the last column. We can recover the original by repeating the same operation. Now $y\oplus z=1$ and $x\oplus y=1$, so z is free to be 0 or 1. The matching solutions, in x,y,z order, are 010 and 101. Elimination left two rows whose coefficients are not all zero; this count is called the rank. When a system with n unknowns and rank r has a solution, $n-r$ bits are free, so it has $2^{n-r}$ solutions: here $2^{3-2}=2$. If elimination creates an all-zero coefficient row with right side 1, there is no solution.
 
-Simon uses linear equations to narrow down a hidden string; stabilizer table updates use XOR for the bit parts of Pauli operators, with separate phase rules.
+Each run of [Simon's algorithm](/learn/simon/) gives one such equation about the bits of a hidden string. Enough of them, solved together, reveal it.
+
+A stabilizer table is another use. It stores each [Pauli matrix](/learn/pauli/) $I,X,Y,Z$ as two bits: $I=00$, $X=10$, $Z=01$ and $Y=11$. To multiply two of them, XOR their bits. For example X times Z gives $10\oplus01=11$, which is Y. A sign or a factor of $i$ can also appear ($XZ=-iY$), and a separate rule tracks it.
 
 </Depth>
 
@@ -43,9 +45,9 @@ Simon uses linear equations to narrow down a hidden string; stabilizer table upd
 
 On the field $\mathbb F_2=\mathrm{GF}(2)$, addition and multiplication are integer addition and multiplication reduced modulo 2. For $A\in\mathbb F_2^{m\times n}$ and $b\in\mathbb F_2^m$, with positive integer dimensions, solve $Ax=b$ for $x\in\mathbb F_2^n$.
 
-Swapping rows, or replacing one row with its XOR with a different row, preserves the solution set because each new row is a sum of old rows, so old solutions still satisfy it. Both operations on the augmented matrix $[A\mid b]$ are their own inverses, so the new solutions also satisfy the old rows. Each nonzero pivot is 1, so no division is needed. Gaussian elimination removes all other ones in a pivot column. If a zero coefficient row has right side 1, the system is inconsistent.
+Swapping rows, or replacing one row with its XOR with a different row, preserves the solution set because each new row is a sum of old rows, so old solutions still satisfy it. Both operations on the augmented matrix $[A\mid b]$ are their own inverses, so the new solutions also satisfy the old rows. Gaussian elimination goes through the coefficient columns from the left. In each column it looks for a 1 in a row not used yet, called the pivot, and XORs that row into every other row with a 1 in that column. A column with no such 1 is skipped. Every pivot is 1, so no division is needed. If a zero coefficient row has right side 1, the system is inconsistent.
 
-Otherwise, if r is the number of pivot columns, there are $n-r$ free variables. Set them all to zero to obtain one solution $x_0$. A basis $v_1,\ldots,v_{n-r}$ of $\ker A$ is obtained by setting each free coordinate to 1 in turn, the others to 0, and solving the homogeneous equations. The distinct solutions are
+Otherwise, let r be the number of pivot columns, the rank of A. The other $n-r$ columns belong to free variables. Set them all to zero to obtain one solution $x_0$. The null space, or kernel, $\ker A$ is the set of all $v$ with $Av=0$. A basis $v_1,\ldots,v_{n-r}$ of it is obtained by setting each free coordinate to 1 in turn, the others to 0, and solving the homogeneous equations. The distinct solutions are
 
 $$
 x=x_0\oplus\bigoplus_{j=1}^{n-r}t_jv_j,\qquad t_j\in\mathbb F_2.
@@ -53,7 +55,7 @@ $$
 
 There are $2^{n-r}$ solutions because each choice of free coordinates gives exactly one vector. In our worked example $r=2$, $x_0=010$, and the null-space basis is 111. For example, $010\oplus111=101$.
 
-For Simon's problem assume a nonzero XOR period $s\in\mathbb F_2^n$ with the collision promise $f(x)=f(z)$ exactly when $x=z$ or $x\oplus z=s$. Then ideal measured strings y obey $y\cdot s=0$ over this field. If we obtain $n-1$ linearly independent rows, their homogeneous system has exactly the two solutions $0$ and $s$. Fewer independent rows do not uniquely identify the nonzero period. In stabilizer tables the X and Z bit columns of Pauli products combine by XOR; the phase must be updated separately (Aaronson and Gottesman, 2004, §III).
+For Simon's problem take a function $f$ on n-bit strings and assume a nonzero XOR period $s\in\mathbb F_2^n$ with the collision promise $f(x)=f(z)$ exactly when $x=z$ or $x\oplus z=s$. Then ideal measured strings y obey $y\cdot s=0$, with the [binary dot product](/learn/binary/). If we obtain $n-1$ linearly independent rows (none is zero or an XOR of others), their homogeneous system has exactly the two solutions $0$ and $s$. Fewer independent rows do not uniquely identify the nonzero period. A stabilizer table stores an n-qubit Pauli product as bits $x_1\ldots x_n$ and $z_1\ldots z_n$, where qubit $j$ carries $I,X,Z,Y$ for $(x_j,z_j)=(0,0),(1,0),(0,1),(1,1)$. The x and z bits of a product of two rows are the XORs of the bits of the rows; the phase must be updated separately (Aaronson and Gottesman, 2004, §III).
 
 See de Wolf, *Quantum Computing: Lecture Notes*, §3.2, for the linear equations in Simon's algorithm.
 

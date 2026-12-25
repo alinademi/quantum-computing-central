@@ -85,6 +85,52 @@ test('subnormal inverse coordinates retain their angular direction',()=>{
   close(toSpherical([m,m,1]).phi!,Math.PI/4);
   close(toSpherical([m,m,Number.MAX_VALUE]).phi!,Math.PI/4);
 });
+test('Very small values show as plain decimals, not in e notation',()=>{
+  // Independent values: sin(0.00001 degrees) = 0.00000017453...
+  const row=(theta:string,j:number)=>runMathLab(mathLab,{r:'1',theta,phi:'90'})[j].value;
+  assert.equal(row('0.00001',0),'≈ (0, 0.0000001745, 1)');
+  assert.equal(row('0.000001',2),'≈ 0.000001°');
+  assert.equal(row('90',4),'≈ 1');
+  assert.equal(runMathLab(mathLab,{r:'100',theta:'180',phi:'-90'})[0].value,'≈ (0, 0, -100)');
+});
+test('Each readout row shows its own quantity',()=>{
+  // By hand: sin 60° = √3/2, so x = 2(√3/2)cos(−150°) = −3/2 and y = 2(√3/2)sin(−150°) = −√3/2.
+  assert.deepEqual(runMathLab(mathLab,{r:'2',theta:'60',phi:'-150'}).slice(0,5),[
+    {label:'Cartesian point (x, y, z)',value:'≈ (-1.5, -0.8660254038, 1)'},
+    {label:'Recovered radius',value:'≈ 2'},
+    {label:'Recovered polar angle θ',value:'≈ 60°'},
+    {label:'Recovered azimuth φ (modulo 360°)',value:'≈ 210°'},
+    {label:'Squared distance from origin',value:'≈ 4'},
+  ]);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
+});
+
+test('each wrong input gets its own message',()=>{
+  const refuse=(run:()=>unknown,message:string)=>assert.throws(run,{name:'InputError',message});
+  for(const r of [-1,NaN,Infinity])refuse(()=>toCartesian(r,1,1),'Radius must be a finite nonnegative number.');
+  for(const theta of [-0.1,3.2,NaN])refuse(()=>toCartesian(1,theta,1),'The polar angle must be from zero to pi radians.');
+  refuse(()=>toCartesian(1,1,NaN),'Azimuth must be a finite angle.');
+  refuse(()=>toSpherical([0,NaN,0]),'Cartesian coordinates must be finite.');
+  refuse(()=>toSpherical([Number.MAX_VALUE,Number.MAX_VALUE,0]),'The radius is too large to represent.');
+  refuse(()=>mathLab.run({r:'101',theta:'0',phi:'0'}),'Radius must be between 0 and 100.');
+  refuse(()=>mathLab.run({r:'1',theta:'181',phi:'0'}),'Polar angle must be between 0 and 180.');
+  refuse(()=>mathLab.run({r:'1',theta:'0',phi:'-721'}),'Azimuth must be between −720 and 720.');
+});
+
+test('coordinates that are negative or zero give the right radius',()=>{
+  for(const p of [[-2,0,0],[0,-2,0],[0,0,-2],[-1,-1,0]] as Point3[])
+    assert.ok(Math.abs(toSpherical(p).r-Math.sqrt(p[0]**2+p[1]**2+p[2]**2))<1e-12,p.join());
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('r').includes('From 0 to 100'));
+  assert.ok(hint('theta').includes('From 0°'));
+  assert.ok(hint('theta').includes('to 180°'));
+  assert.ok(hint('phi').includes('From −720° to 720°'));
+  for(const input of [{r:'0'},{r:'100'},{theta:'0'},{theta:'180'},{phi:'−720'},{phi:'720'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{r:'-0.1'},{r:'100.1'},{theta:'-0.1'},{theta:'180.1'},{phi:'−720.1'},{phi:'720.1'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

@@ -1242,9 +1242,9 @@
       "id": "ea-capacity",
       "kind": "reviewed",
       "report": "docs/audits/stops/ea-capacity.md",
-      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
-      "fingerprint": "18c1b07aa478ef98feb2cf7e1d9c7f0701f1e81a62654b6996383180794f605d",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "bdfb7e41f86bc178eecf59ba6097b71ad5fa3ab77d53b6e8f258e60cb22db45b",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "early-ft-qpe",
@@ -1324,9 +1324,9 @@
       "id": "entanglement-swapping",
       "kind": "reviewed",
       "report": "docs/audits/stops/entanglement-swapping.md",
-      "revision": "841060763b5740dffc2a935d344359bbbd7feb42",
-      "fingerprint": "ee48720658a880a60771e01d6820114f3ad97d0b5b52b6ae8c13998b2e9d06f6",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "283115990157754b07457144ea0c68833a9899f154be79a3c4bb8103f35f6c33",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "entropic-uncertainty",
@@ -3736,9 +3736,9 @@
       "id": "steering",
       "kind": "reviewed",
       "report": "docs/audits/stops/steering.md",
-      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
-      "fingerprint": "d23a5f2c723c8ee6f23cd1aa344d4bfaa02283c71d38040392c51e0565a54acb",
-      "layout_fingerprint": "0389374857301fb801ba590e7b70729c77479d2e76b881affb78c5517c8b1bb1"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "30f4698321aa2a503ea3d54b610cf772401d1ce8f667630776bbfbd98f780414",
+      "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
       "id": "stern-gerlach",
@@ -3758,9 +3758,9 @@
       "id": "strong-subadditivity",
       "kind": "reviewed",
       "report": "docs/audits/stops/strong-subadditivity.md",
-      "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
-      "fingerprint": "6d60e4b3b4610e9e066a78cd00596b1743861037782b502ecbcce84ce3f15c67",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "00ab51ea40281282fe118b51a658f42c1dfcdbb6def3ce6011faa21fbbed46d7",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "su2",
@@ -3788,9 +3788,9 @@
       "id": "superactivation",
       "kind": "reviewed",
       "report": "docs/audits/stops/superactivation.md",
-      "revision": "162fa8d4e64b19bc388f00bbccd74aef707080d5",
-      "fingerprint": "9f1babea36e1fe7e6fa2c25c2a06f42bb1ab9b6bb239fd97efd9dca1ed6da6dc",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "c05ef3e755b606ac53bd5ac62287618c085965e7dd9ac770bb251b60eee87812",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "superconducting",
@@ -3804,9 +3804,9 @@
       "id": "superdense",
       "kind": "reviewed",
       "report": "docs/audits/stops/superdense.md",
-      "revision": "35ccad0309e3f0ca5fbf3d0a48ba6726d97e4e79",
-      "fingerprint": "fc0138945a8c73830c820cb61c6bc64acf09c0b05d86b908697ad07cd53e6756",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "89c7729c2a1392bc9340c1d8dffa51d7ed1fb1fc083f3695028c3447295583bc",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "superposition",
@@ -3926,9 +3926,9 @@
       "id": "threshold",
       "kind": "reviewed",
       "report": "docs/audits/stops/threshold.md",
-      "revision": "9c540cc6b63d38e152c7361d39e58190f5e5ea63",
-      "fingerprint": "e6f990d0449d8b03084c932d5110cadafd9d541e6e75316d00f0cc3e9c528104",
-      "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
+      "revision": "be17daaf81e9a5b52f2b5d86759c6edf018f2f67",
+      "fingerprint": "24ca43b3b0580e6e14850fdbabb0db01f8d40cd37e3d7b9228ed56737c28d0d6",
+      "layout_fingerprint": "188ca30dfd5555d01289888acc0298b01e5b99cf484dc55b2f7da073d5ea4437"
     },
     {
       "id": "time-evolution",
@@ -4053,9 +4053,9 @@
       "id": "tsirelson",
       "kind": "reviewed",
       "report": "docs/audits/stops/tsirelson.md",
-      "revision": "2d4b9b3c6bb598c4f8036d1c5b22c4dfc2ce705a",
-      "fingerprint": "0a2e3b7d41786de7568b3e34d58ede55311a0f735304689755efec3e2f95749a",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
+      "fingerprint": "821cd94a8d8675e1cee7d79bc4685c15f5ec13863e8cad6847c92e02b47ca238",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "twin-field",

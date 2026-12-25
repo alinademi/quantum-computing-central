@@ -475,3 +475,17 @@ test('workspace-turn Guess and exact bit flip example have the independent 4/5 i
   assert.equal(guess.choices[guess.answer], '80%');
   close(keepFromChoi(choiFromCircuit(turned(stinespring(kraus('bit', 1/5)), turn(2,45))), 0), 4/5);
 });
+
+test('the two ideal odds in the readout add to 100% and are within 0.05% of the closed form, for every channel, strength and start state', () => {
+  for (const ch of CH) for (let k = 0; k <= 100; k++) for (let i = 0; i < 6; i++) {
+    const m = describe(ch, k / 100, i, 0).match(/with chance ([\d.]+)% and \S+ with chance ([\d.]+)%/);
+    if (!m) continue; // "every shot gives"
+    // Bloch form: the start axis (z, x, y) shrinks by s; damping also shifts z by p.
+    const p = k / 100, axis = i >> 1, root = Math.sqrt(1 - p);
+    const s = { bit: [1 - 2 * p, 1, 1 - 2 * p], phase: [1, 1 - 2 * p, 1 - 2 * p], depol: [1 - p, 1 - p, 1 - p], damp: [1 - p, root, root] }[ch][axis];
+    const want = 50 * (1 + s + (ch === 'damp' && axis === 0 ? (i === 0 ? p : -p) : 0));
+    close(Number(m[1]) + Number(m[2]), 100, 1e-9);
+    close(Number(m[1]), want, 0.05 + 1e-9);
+  }
+  assert.match(describe('depol', 0.13, 0, 0), /chance 93\.5% and \|1⟩ with chance 6\.5%/);
+});

@@ -43,7 +43,7 @@ All 100 seeds at 32, 64, 96 and 128 bits were driven in Chromium: the count of o
 
 Nine wrong sims were planted; the old tests caught all nine. The sentences under the lab had no unit test.
 
-A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 11 of 36 changes passed. Among them: a seeded row that changed was still called "all the same", and the upper end of the usual range was not checked. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. Now 5 of 36 pass: four fixed texts of the Guess and the unused branch of its key.
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 11 of 36 changes passed. Among them: a seeded row that changed was still called "all the same", and the upper end of the usual range was not checked. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. The Guess texts have tests since 3a9cec6c2054f8bc51f93b9326360b1315e9911c. In the final run of the wider script (also index, function call, order of two arguments) 7 of 51 changes pass: six swaps where the order cannot matter (a product, a minimum, a maximum, a count of equal bits) and the unused branch of the Guess key.
 
 ## Findings
 
@@ -89,3 +89,18 @@ Errata: a web search on 2026-12-25 for a correction to Brakerski and others and 
 - The proof of Brakerski and others: only what the paper states is reported.
 - How each browser fills getRandomValues. The page says its state is hidden.
 - The 2017 supplement of Bierhorst and others: the claim that uses it is unchanged and audited in batch-03.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 9ab0f72ca12bda7f2e28768a8607c38fa7465529.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | Scope items missing by name: \|+⟩, ideal, Born rule and pseudo-random at the kid level; \|+⟩ and Born rule at the student level. |
+| P2 | Engineer level: the tensor power, LCG, entropy, extraction, Bell test and conditional no-signaling had no meaning on the page. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| qr-01b | The state after the gate is \|+⟩; by the Born rule 0 and 1 have equal chances on an ideal qubit (kid, student) | PROVEN | \|1/√2\|² = 1/2 |
+| qr-12c | Entropy: how unpredictable the raw bits are. Extraction: a step that turns them into fewer, nearly uniform bits (engineer) | SOURCE-VERIFIED | the sources of qr-12 and qr-14; the lesson randomness-extraction |
+| qr-15b | Conditional no-signaling: given the side information, the setting of one device does not change the odds of the answer of the other (engineer) | Definition | the lesson di-randomness |

@@ -37,7 +37,7 @@
 
 325 pairs of slider values were set in Chromium, on the old page and again on the new build: both angles, both sizes, the ket and all four counts were compared with values from the check script. The global phase moved no dot at any setting. The relative phase moved only the second batch.
 
-Planted errors: 25 by hand on the old tests, 1 not seen (the Y basis sentence of the readout). The change-by-change script made 107 changes; 21 were not seen at first. One gave a wrong number: 1 + p in place of 1 - p for the chance of 1 in the slider model. The page shows only the chance of 0 from that function, and the Guess uses the chance of 1 at 180 degrees. Now both chances are checked at every whole degree against the closed form and against the gate simulation. The last 16 cannot change a number: two special cases where the general formula gives the same, eleven in the size of the dot grid (tests keep all dots inside the box), the Guess question and "why" texts, and the Guess answer fixed to the right value.
+Planted errors: 25 by hand on the old tests, 1 not seen (the Y basis sentence of the readout). The change-by-change script made 107 changes; 21 were not seen at first. One gave a wrong number: 1 + p in place of 1 - p for the chance of 1 in the slider model. The page shows only the chance of 0 from that function, and the Guess uses the chance of 1 at 180 degrees. Now both chances are checked at every whole degree against the closed form and against the gate simulation. In the final run of the script (now also index, function call, order of two arguments) 19 of 136 changes are not seen. One that could show was closed in f5bc3bff07e6314181277ddbf76f6f2ae3c90604: a percent with a long decimal part, such as 93.301% at 30 degrees. The last 19 cannot change a number: one swap in a product; two special cases where the general formula gives the same; fifteen in the size of the dot grid (tests keep all dots inside the box); and the Guess key fixed to the right value.
 
 ## Findings
 
@@ -69,3 +69,17 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for both. Copies are kept o
 | ph-12b | Two amplitudes of the same size, relative phase 180 degrees, Hadamard gate, then measure: always 1 | PROVEN | P2 |
 | ph-01b | phi = arg b - arg a, up to whole turns of 2 pi (53) | PROVEN | P1: arg is fixed only up to 2 pi |
 | ph-09b | A measurement that asks plus i or minus i tells 90 from 270 degrees every time (readout) | PROVEN; tested | P3 |
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 583e0a56619e439bed191808134a7dfd3283bd0c.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | Scope says "changes results in other bases". The kid and student levels never said that a Hadamard gate and then a measurement is a measurement in another basis. "Always" and "never" stood there without "ideal". |
+| P2 | Engineer level: after the text on the second H, "this state" in the Y basis could be read as the state after that gate. For φ = 90° the state before it gives +i always, the state after it never. "Rank-one projective" and "effects" had no meaning. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ph-04b | A Hadamard gate, then the usual measurement, measures in the basis plus, minus (kid: another basis; student) | PROVEN | ⟨0\|H = ⟨+\| and ⟨1\|H = ⟨-\| |
+| ph-09c | Before the second H, the state gives +i in the Y basis with probability (1 + sin φ)/2 (engineer) | PROVEN | \|(1 - i e^(iφ))/2\|² = (2 + 2 sin φ)/4. After the second H the state is a phase times (cos φ/2, -i sin φ/2), which gives (1 - sin φ)/2 |

@@ -38,11 +38,12 @@
 
 A separate JavaScript program checked all 181 angles: chance, words, ket text and the two bars agree. Browser (Chromium, page from main and again from the fixed build): angles 0, 1, 45, 90, 120, 179 and 180, all four picks in "Guess, then run", and all three Guess choices. No console errors.
 
-Tests: 23 wrong versions of `S` written by hand; three passed the old tests, all in the words; all 23 fail now. A script that changes each condition, comparison, arithmetic sign and text one at a time made 67 more on the fixed file; 7 pass the final tests and cannot change what the page shows:
+Tests: 23 wrong versions of `S` written by hand; three passed the old tests, all in the words; all 23 fail now. A script that changes each condition, comparison, arithmetic sign, index, real or imaginary part, function call, order of two arguments and text, one at a time, made 84 more on the fixed file; 10 pass the final tests and cannot change what the page shows:
 
-- the clean-up of rounding dust near 1e-12, and the exact edges of that limit (4): the page shows two decimals and whole percents, and no slider angle lands on the edge;
+- the clean-up of rounding dust near 1e-12, and the exact edges of that limit (5): no amplitude here is negative, the page shows two decimals and whole percents, and no slider angle lands on the edge;
 - the sign text for an amplitude of exactly 0 (1): the other half of the same condition already keeps "0.00";
-- a tie between two choices at the same distance (1): the only expected count here is 500;
+- the rule for the nearest choice, for a tie or without the absolute value (2): the only expected count here is 500, and the choices go up in order;
+- the chance of 1 read in place of the chance of 0 after one Hadamard gate (1): both are 1/2;
 - the Guess condition set to "true", which gives the same answer (1).
 
 Two wrong versions of the page tools (chance shown as amplitude, zeros and ones swapped after a run) fail the new browser test.
@@ -81,3 +82,18 @@ There is no P1.
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in cb9d6572925453bcf5e543719d01b4d60a0db46a.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | The kid level said "in a superposition" with no basis, against the engineer level, where ket 0 is itself a superposition of plus and minus. The answer did not say that both amplitudes are nonzero. |
+| P2 | The engineer level used plus and minus one paragraph before it defined them. "Mixture", global phase and relative phase had no meaning at the place of use. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| sp-13e | A pure superposition of 0 and 1 has two amplitudes, neither of them zero (answer); "in a superposition of 0 and 1" at every level | SOURCE-VERIFIED | Watrous PDF pp. 18-20 |
+| sp-07b | An equal mix is 0 half the time and 1 half the time; after the gate it still gives half and half (kid, student) | PROVEN | proof 1 |
+| sp-11b | Global phase: both amplitudes turned by the same angle. Relative phase: the angle between the two (engineer) | PROVEN | proof 3 |

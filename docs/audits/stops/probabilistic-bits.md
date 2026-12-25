@@ -36,13 +36,13 @@
 
 A separate JavaScript program, with no lab code for the expected values, compared all 101 settings at every number of flips from 0 to 1000: vector, expected counts and standard deviation agree to 1e-9. Browser (Chromium, page from main and again from the fixed build): settings 0, 1, 25, 50, 99 and 100, "Flip once", "Flip 100" up to the limit of 1,000, "Clear", and all three Guess choices. The last flip, the piles and the words agree. Extra presses at the limit add nothing. No console errors.
 
-Tests: 15 wrong versions of `S` written by hand; two passed the old tests, both in the Guess reason; all 15 fail now. A script that changes each condition, comparison, arithmetic sign and text one at a time made 72 more on the fixed file; 9 pass the final tests and cannot change what the page shows:
+Tests: 15 wrong versions of `S` written by hand; two passed the old tests, both in the Guess reason; all 15 fail now. A script that changes each condition, comparison, arithmetic sign, index, real or imaginary part, function call, order of two arguments and text, one at a time, made 92 more on the fixed file; 11 pass the final tests and cannot change what the page shows:
 
 - the text of an error that the slider cannot cause (1);
 - parts of the check "is this a probability vector" that the other parts already cover, and its rounding limit (4): an empty list has sum 0, NaN is not at least 0, an infinite entry breaks the sum;
 - 10 shown through the other branch, still "10" (1);
-- an extra step in the dot grid search with 1,000 columns, and which of two equal grids wins (2): layout only, no count changes;
-- the Guess condition set to "true", which gives the same answer (1).
+- an extra step in the dot grid search with 1,000 columns, and which of two equal grids wins, and the order of two arguments of a minimum (3): layout only, no count changes;
+- the Guess condition set to "true", or without rounding: the count is exactly 25, so the answer is the same (2).
 
 Two wrong versions of the page tool (swapped vector after a flip, swapped piles) fail the new browser test.
 
@@ -75,3 +75,17 @@ The earlier record (PB08) has the right result for pb-12. It did not catch the w
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 2adf8b046206305fb8078bfc0e67b7410e8af64d.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | The student level used "complex" and "pure" with no meaning; the kid level did not say that amplitudes set the chances; "stochastic" and "unitary" were only names. |
+| P3 | Kid: counting many flips brings you close to the chances, it does not show them. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| pb-08c | An amplitude can be a complex number x + yi with i² = -1 and squared size x² + y²; the chance is the size of the amplitude times itself (student); amplitudes set the chances (kid) | SOURCE-VERIFIED | Watrous PDF pp. 18-19; definition of the size |
+| pb-10b | Stochastic matrices keep the entries at least 0 with sum 1; unitary matrices keep the 2-norm (engineer) | PROVEN | each column is a probability vector, so a weighted mean of columns is one too; \|Uv\|² = v†U†Uv = \|v\|² |

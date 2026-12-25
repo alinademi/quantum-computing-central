@@ -39,11 +39,12 @@
 
 A separate JavaScript program with its own integration checked all 34 settings (17 spacings, mark on and off) and all 201 strips: every gap is under 2e-7. Browser (Chromium, page from main and again from the fixed build): spacings 0.04, 0.10 and 0.20 mm, the marker, "Sample 1,000 more" up to 30,000, and all three Guess choices. No console errors.
 
-Tests: 21 wrong versions of `S` written by hand (wrong sign, half phase, wrong factor, amplitude for chance, wrong words); four passed the old tests, all in the words; all 21 fail now. A script that changes each condition, comparison, arithmetic sign and text one at a time made 83 more on the fixed file; 6 pass the final tests and cannot change what the page shows:
+Tests: 21 wrong versions of `S` written by hand (wrong sign, half phase, wrong factor, amplitude for chance, wrong words); four passed the old tests, all in the words; all 21 fail now. A script that changes each condition, comparison, arithmetic sign, index, real or imaginary part, function call, order of two arguments and text, one at a time, made 104 more on the fixed file; 12 pass the final tests and cannot change what the page shows:
 
 - the short series for sin(x)/x below x = 1e-8 (3): the change is under 1e-16;
 - "less than" against "at most" for a drawn random number (2): equal only by exact chance; at a dark spot this needs a draw of exactly 0;
-- the Guess condition set to "true", which gives the same answer (1).
+- two arguments swapped where the order cannot matter: a product, a minimum, a maximum (5);
+- the Guess condition set to "true", or without rounding: the gap is exactly 5, so the answer is the same (2).
 
 Two wrong versions of the page tool (marker not used for the dots, spacing not used for the dots) fail the new browser test, which looks at the drawn dots.
 
@@ -84,3 +85,18 @@ There is no P1. P3, left: at the smallest spacing the readout says "about 12.5 m
 ## Not checked
 
 The movie files of the papers, other browsers than Chromium, screen readers (#587) and the full online link replay.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 5c03090b383fa685a8b4e7d8ad5606b1a9a29bd2 and b2f56222344f433241b74f8f9f569ce519df537d.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | No Needs, yet these words had no meaning on the page: "complex" and \|sum\|² (student); cross term, ψ*, Re, ⟨m₁\|m₂⟩, "modulation visibility", "orders", "envelope", "electron biprism" (engineer). |
+| P3 | The answer said that the amplitudes "add and cancel"; they cancel only in places. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ds-02b | When the two paths stay in step (coherent) and nothing records which slit, their amplitudes add, and in places cancel (answer) | PROVEN | ds-02 and ds-10 |
+| ds-13b | \|ψ₁ + ψ₂\|² is \|ψ₁\|² + \|ψ₂\|² plus the cross term 2Re(ψ₁*ψ₂); the overlap is 1 for equal marker states and 0 if one reading always tells them apart; visibility 1 means stripes down to zero, 0 means none (engineer) | PROVEN | proof 3; with equal \|ψ₁\| and \|ψ₂\| the pattern runs between 1 - \|c\| and 1 + \|c\| times the band |
+| ds-16b | The biprism is a thin filament between two plates, with one path on each side (engineer) | SOURCE-VERIFIED | Hitachi page: "two parallel plates and a fine filament at the center" |

@@ -42,7 +42,7 @@
 
 All 13 angles in Two magnets, all 26 cases of angle and beam in Three magnets, One magnet and Classical guess were run in Chromium on the old page and again on the new build. Expected values were computed in the check script from cos^2(t/2), not from the sim. Every theory value agrees, all counts add up, and all sampled shares are within 6 standard deviations. The button stops at 8,000 atoms.
 
-Planted errors: 25 by hand on the old tests, 3 not seen (adding two angles in place of the difference, two in the classical spot). After the fix 39 by hand: none left that changes a result. The change-by-change script then made 171 changes; 13 are not seen. Nine cannot change a result: a draw exactly at 0.5, dividing by a total of 1 (two places), a branch of weight 0 (two places), a classical spot exactly at 0, a tolerance edge, a setup name in the Guess that falls to the same default, and a theory text for a case that another line answers. Four are fixed texts: two error messages never shown on the page, the Guess question and the Guess "why".
+Planted errors: 25 by hand on the old tests, 3 not seen (adding two angles in place of the difference, two in the classical spot). After the fix 39 by hand: none left that changes a result. In the final run of the change-by-change script (now also index, function call, order of two arguments) 22 of 210 changes are not seen. None can change a result: ten swaps where the order cannot matter (a dot product, a minimum, a maximum, the size of an inner product); a draw exactly at 0.5; dividing by a total of 1 (two places); a branch of weight 0 (two places); a classical spot exactly at 0; a theory text for a case that another line answers; three parts of the Guess key that give the same answer; and two error messages never shown on the page. The Guess texts have tests since f5bc3bff07e6314181277ddbf76f6f2ae3c90604.
 
 ## Findings
 
@@ -81,3 +81,19 @@ Line numbers refer to this revision.
 | sg-10b | The row is a thought experiment; the 1922 setup had one magnet (20, 32) | SOURCE-VERIFIED | Gerlach and Stern pp. 2 to 5; Zwiebach p. 5 |
 | sg-01b | Two traces, each with some width, apart in the middle (30); two blurry marks (18) | SOURCE-VERIFIED | Gerlach and Stern, Figs. 4, 5, results a, b, d |
 | sg-14b | If no atom arrives, the readout says so and claims no share; Classical guess gives each atom a random direction | PROVEN; tested | `report` and `shoot` tests; run in the browser with fixed draws, old and new page |
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 4324144bd0e9b3576297227b5539f4c99202df0c.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | Student level: "ground-state", "unpaired", "spin magnetic moment", "hyperfine structure" and "field gradient" in one sentence, with no meaning. Engineer level: σ, S_z, μ_B, ħ and the commutator had none, and the measured matrix was not shown. |
+| P3 | Kid: "one at a time" is not how the 1922 beam was made. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| sg-04b | A silver atom in its lowest energy state has one electron without a partner, whose spin makes the atom a tiny magnet, if we leave out the small effect of the nucleus (student) | SOURCE-VERIFIED | same claim as before in plain words; the engineer level keeps the exact terms |
+| sg-07b | n·σ = sin t σ_x + cos t σ_z = [[cos t, sin t],[sin t, -cos t]], with +1 for up and -1 for down (engineer) | PROVEN | times (cos t/2, sin t/2): cos t cos t/2 + sin t sin t/2 = cos t/2, and sin t cos t/2 - cos t sin t/2 = sin t/2; the trace is 0, so the other value is -1 |
+| sg-11b | The commutator σ_z σ_x - σ_x σ_z = 2iσ_y would send a common eigenvector to zero, but σ_y is invertible (engineer) | PROVEN | for σ_z v = av and σ_x v = bv the commutator gives (ab - ba)v = 0; σ_y² = I |
+| sg-09c | Each result sets the odds at the next magnet (student) | PROVEN | P4 |

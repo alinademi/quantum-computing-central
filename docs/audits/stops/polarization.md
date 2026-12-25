@@ -44,7 +44,7 @@ In Chromium: B out, and B at all 181 angles with 1,000 photons each. For every a
 
 Fourteen wrong sims were planted (cos for cos², half angle, sine for cosine, lamp passing 1, state not updated, and so on); the old tests caught all. The text under the lab and its percents had no test, neither unit nor browser.
 
-A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 16 of 85 changes passed; the exact quarter turns, the edge 0.1% and the size of the dot grid were not checked. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. Now 11 of 85 pass, and none changes a number, a verdict or an answer: four fixed texts of the Guess and the unused branch of its key; three branches for 0° and 90° where the general formula gives the same number; and three comparisons in the dot grid, which only sets the size of the dots.
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 16 of 85 changes passed; the exact quarter turns, the edge 0.1% and the size of the dot grid were not checked. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. The Guess texts have tests since 3a9cec6c2054f8bc51f93b9326360b1315e9911c. In the final run of the wider script (also index, function call, order of two arguments) 15 of 114 changes pass, and none changes a number, a verdict or an answer: eight swaps where the order cannot matter (a minimum, a maximum, the size of an inner product, the angle between two axes); three branches for 0° and 90° where the general formula gives the same number; three comparisons in the dot grid, which only sets the size of the dots; and the unused branch of the Guess key.
 
 ## Findings
 
@@ -85,3 +85,17 @@ The two Learn more links open at these places. No separate errata search: the fa
 - Native screen readers (#587).
 - Feynman Lectures III 11-4, named in the curriculum: the site refuses scripts (403). The lesson does not link it, and no claim rests on it.
 - Real filters: loss, leakage and colour. The page says "ideal" for every number.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 363f327ac51b28aa611df14e20ca4b31658e5631.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | Scope says "measurement in a basis". The kid level never said that a filter is a measurement or what a basis is; the student level did not name the basis of the filter. |
+| P3 | "Fixed spatial mode", "transverse" and "Bloch sphere" had no meaning where used; the kid level said that a filter works like a fence and then that it does not. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| po-02b | An ideal filter asks: along my axis, or across it? The pair of answers is a basis, and a turned filter measures in another basis (kid, student) | PROVEN | P1: the two outcomes are the states at φ and φ + 90°, which are orthogonal. A turn by 90° or 180° gives the same pair of lines; at 90° the two answers change places |
+| po-01b | One fixed direction and beam shape (spatial mode); two basis states across the direction of travel (answer, student) | SOURCE-VERIFIED | the source of po-01 |

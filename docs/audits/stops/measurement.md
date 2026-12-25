@@ -47,7 +47,7 @@ The page was driven in Chromium. All 201 slider values: ket, both squares, both 
 
 Wrong labs were planted in the sim. Before the fix two passed all tests: the counts of 0 and 1 swapped, and a repeat compared with the result before it, not with the first. The sentence and the expected counts had no unit test, because they were written inside the component.
 
-A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 43 of 150 changes passed. Among them were false answers: |0⟩ on fresh copies told that each copy is a new random draw, "|0.710|² = 50%" with an equals sign, and "under 1%" shown for 1%. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. Now 17 of 147 pass, and none changes a number, a verdict or an answer: seven fixed texts (three error messages, the question, two wrong choices and the why); three branches of the Guess key that are not used; and seven changes with no effect (dividing by a total that is 1 within 1e-12, and comparisons that differ only at a value that is excluded or rounds the same).
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 43 of 150 changes passed. Among them were false answers: |0⟩ on fresh copies told that each copy is a new random draw, "|0.710|² = 50%" with an equals sign, and "under 1%" shown for 1%. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. The wider script (also index, real or imaginary part, function call, order of two arguments) found two more false answers on the page: "|0.995|² = 99%" and "|0.760|² = 58%" with an equals sign. Tests for them are in 3a9cec6c2054f8bc51f93b9326360b1315e9911c and f5bc3bff07e6314181277ddbf76f6f2ae3c90604. In the final run 17 of 172 changes pass, and none changes a number, a verdict or an answer: three error texts that the page cannot cause; three swaps in a minimum or maximum; a limit edge and two divisions by a total that is 1 within 1e-12; four parts of the Guess key that are not used; and four comparisons that differ only at a value that is excluded or rounds the same.
 
 ## Findings
 
@@ -84,3 +84,19 @@ The three Learn more links open at these places. No separate errata search: the 
 - Native screen readers (#587).
 - The quality of `Math.random` in each browser. The page says the draws come from it.
 - Nielsen and Chuang 2.2.3, named in the curriculum: no lawful free copy opened.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 2441802bd30ba3fea4f5abb9f3132f26a600dcf1.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | Scope names the Born rule. The kid level said only that the amplitudes "set the odds". |
+| P2 | The kid and student levels spoke of every qubit; amplitudes belong to a pure state. ⟨j\|ψ⟩, "projective" and P_j had no meaning on the page. |
+| P3 | Kid: "ideal" stood after the claim it limits, and the state jump was only "keeps its answer". |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| me-01b | In a pure state the chance of an answer is the size of its amplitude times itself, called the Born rule (kid) | SOURCE-VERIFIED | Watrous p. 23; de Wolf 1.2.2 |
+| me-02b | In an ideal measurement, one with no errors, the state jumps to the answer it gave (kid) | PROVEN from the postulate | P1 |
+| me-11b | P_j keeps only the ket j part, and dividing by the length gives a unit vector again (engineer) | PROVEN | P1 |

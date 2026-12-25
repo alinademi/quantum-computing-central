@@ -36,10 +36,11 @@
 
 A separate JavaScript program checked all 511 lists of half flips and flips with 0 to 8 steps: state, odds of both lanes and the amplitude text agree. Browser (Chromium, page from main and again from the fixed build): one to nine half flips (the ninth adds nothing), "Flip", mixed lists, "Read 100 new copies", "Start over" and all three Guess choices. The dots, counts, odds and words agree. No console errors.
 
-Tests: 23 wrong versions of `S` written by hand; four passed the old tests, all in the words; all 23 fail now. A script that changes each condition, comparison, arithmetic sign and text one at a time made 85 more on the fixed file; 11 pass the final tests and cannot change what the page shows:
+Tests: 23 wrong versions of `S` written by hand; four passed the old tests, all in the words; all 23 fail now. A script that changes each condition, comparison, arithmetic sign, index, real or imaginary part, function call, order of two arguments and text, one at a time, made 113 more on the fixed file; 13 pass the final tests and cannot change what the page shows:
 
 - the exact edge of the 1e-9 limit for "certain" (2): the odds here are 0, 1/2 or 1;
 - branches for a zero amplitude in the number text that give the same text (5): the number is already rounded to two decimals;
+- the width of a square matrix read from its other row (1), and a bit chance of exactly 1/2 or 0 or 1 shown without rounding (1);
 - parts of the Guess condition (4): the answer stays "Always 1", and the script's changed names do the same step in that sum.
 
 Two wrong versions of the page tool (swapped amplitudes, swapped lanes in the words) fail the new browser test.
@@ -75,3 +76,20 @@ There is no P1.
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
+
+## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+
+Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 98b20c4c68e587fa2b859ed7a43a001549754337.
+
+| Severity | What failed (status of the old text: FALSE as self-contained) |
+|---|---|
+| P2 | "Two-dimensional state space" was not explained at the student level, and "superposition" was missing there. "Superposition" at the kid level did not say "of 0 and 1", though the word depends on the basis. |
+| P2 | Engineer level: global phase was used before it was explained; "relative phase", "stochastic", "unitary", "Bell pair" and "preparation label" had no meaning. The conditions of the Holevo bound came after the claim; now they come first. |
+| P3 | "Mutual information" stood alone in the myth. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| qb-13c | Other states, called superpositions of 0 and 1 (kid); when neither amplitude is 0 the qubit is in a superposition of 0 and 1 (student) | SOURCE-VERIFIED | Watrous PDF pp. 18-20; the same words as the superposition lesson |
+| qb-01b | A pure state is set by two amplitudes, and that is why the state space is called two-dimensional (student) | PROVEN | ket 0 and ket 1 are a basis with two members |
+| qb-07b | An ideal qubit, one with no errors, can take a half flip (kid); the two parts of the amplitude for 0 go by way of 0 and by way of 1 (student) | PROVEN | proof 1: p·p and q·q |
+| qb-11b | Global phase: one factor of size 1 on both amplitudes, which no measurement sees; relative phase: the angle from α to β when neither is 0, which changes the odds after some gates (engineer) | PROVEN | proof 3 |

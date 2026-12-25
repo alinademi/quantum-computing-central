@@ -13,13 +13,15 @@ import QuditSteps from '../../components/tools/QuditSteps.astro';
 
 <Depth level="kid">
 
-A bit is like a light switch: off or on. A qudit is more like a dial with d clicks. A qubit has 2 clicks, a qutrit has 3.
+A bit is like a light switch: off or on. A qudit is more like a dial with d clicks, called levels. A qubit has 2 clicks, a qutrit has 3.
 
 Here the picture breaks: a dial sits on one click. For a pure quantum state, one wave picture has a number called an amplitude for each click, and the amplitudes set the odds. A mixed state needs more than one such wave picture. Measure the levels and you get just one click.
 
-Start a qutrit as 0 and send it through a Fourier gate. Now its three amplitudes are equal, so a measurement gives 0, 1 or 2, each with the same chance. A different machine that secretly prepares one of the three clicks at random with equal chances, without a Fourier gate, also gives those odds. The two preparations differ: instead of measuring right away, apply the inverse Fourier gate to each, then measure. The pure wave always gives 0, while the random mixture still gives all three with equal chances.
+Start a qutrit as 0 and send it through a Fourier gate. Now its three amplitudes are equal, so a measurement gives 0, 1 or 2, each with the same chance. A different machine that secretly prepares one of the three clicks at random with equal chances, without a Fourier gate, also gives those odds. The two preparations differ: instead of measuring right away, apply the inverse Fourier gate, which undoes the Fourier gate, to each, then measure. The pure wave always gives 0, while the random mixture still gives all three with equal chances.
 
 Picture each amplitude as an arrow. When the arrows for one result add up, two same-size arrows pointing opposite ways cancel. In a qutrit, three same-size arrows a third of a turn apart cancel too. The arrows are only a picture; you only ever see results.
+
+A phase step turns these arrows: click 0 not at all, click 1 by one step, click 2 by two steps. Their sizes stay the same, so measuring right away still gives equal chances. Steps of 0°, 120° and 240° on a qutrit are clock steps: after the inverse Fourier gate the arrows line up for one result and cancel for the other two, so you get that result every time.
 
 A few qubits can copy the calculations of a qudit, as closely as needed with the right gates. A qudit may use fewer parts.
 
@@ -33,7 +35,7 @@ A qutrit's pure state is $a|0\rangle + b|1\rangle + c|2\rangle$: one amplitude p
 
 Started as 0, a Fourier gate (the qutrit's Hadamard gate) gives three equal amplitudes, $1/\sqrt{3} \approx 0.58$ each, so a measurement gives 0, 1 or 2, each with chance 1/3. The equal random mixture has the same level probabilities but different interference: if we apply the inverse Fourier gate before measuring, the pure Fourier state gives 0 with certainty while the mixture stays uniform.
 
-Amplitudes can cancel in a new way: three contributions of the same size, 120° apart, add to zero, though no two point opposite ways. That is [interference](/learn/interference/) with three parts. A phase gate turns the amplitudes but keeps their size, so measuring right away still gives 1/3 each. The inverse Fourier gate followed by a measurement tells the three clock phase steps (0°, 120°, 240°) apart in this setup. Other phase steps need not give a certain result.
+Amplitudes can cancel in a new way: three contributions of the same size, 120° apart, add to zero, though no two point opposite ways. That is [interference](/learn/interference/) with three parts. A phase gate turns the amplitudes but keeps their size, so measuring right away still gives 1/3 each. The inverse Fourier gate followed by a measurement tells the three clock phase steps (0°, 120°, 240°) apart in this setup. Apart from whole turns added to these, no other phase step gives a certain result.
 
 Each finite qudit fits in a few qubits, and universal qubit gates can approximate a finite qudit unitary circuit. Qudits can sometimes save parts and steps; the cost depends on the hardware and gate set.
 
@@ -55,11 +57,11 @@ $$
 F|j\rangle = \frac{1}{\sqrt{d}} \sum_{k=0}^{d-1} \omega^{jk}|k\rangle
 $$
 
-For $d = 2$ these are $X$, $Z$ and $H$. For $d \ge 3$, $F$ is not its own inverse: $F^2|j\rangle = |{-j} \bmod d\rangle$ and $F^4 = I$.
+For $d = 2$ these are $X$, $Z$ and $H$. In every $d$, $X^d = Z^d = I$. For $d \ge 3$ the shift and the clock are unitary but not Hermitian, since $X^\dagger = X^{d-1} \ne X$ and not all eigenvalues of $Z$ are real, so they are not observables like the Pauli gates. $F$ is then not its own inverse: $F^2|j\rangle = |{-j} \bmod d\rangle$ and $F^4 = I$.
 
 Cancellation changes shape. Since $\sum_{j=0}^{d-1} \omega^{jm} = 0$ unless $d$ divides integer $m$ (when the sum is $d$) ([roots of unity](/learn/roots-of-unity/)), $F^\dagger Z^m F = X^m$: started as $|0\rangle$, the circuit $F$, $Z^m$, $F^\dagger$ gives $m \bmod d$ every time with ideal gates. Measured right after $Z^m$, every result has chance $1/d$: these relative phases are invisible to that measurement, and $F^\dagger$ turns them into a result. For a qutrit, $1 + \omega + \omega^2 = 0$: three terms cancel with no two opposite.
 
-Each qudit fits in $\lceil \log_2 d \rceil$ qubits because that many qubits have at least $d$ orthogonal basis states. Extend a qudit unitary by the identity on the unused subspace. A universal qubit gate set can approximate the extended unitary to any desired accuracy, by the definition of universality; exact synthesis and overhead depend on the allowed gates. Qudits can sometimes save carriers and gates: for one gate set a third level on the target reduces the number of two-body gates in a [Toffoli gate](/learn/toffoli/) construction (Lanyon et al. 2009, [Figure 1 of the author preprint (PDF p. 2)](https://arxiv.org/abs/0804.0272v1)). This is not a general resource-optimality claim.
+Each qudit fits in $\lceil \log_2 d \rceil$ qubits because that many qubits have at least $d$ orthogonal basis states. Extend a qudit unitary by the identity on the unused subspace. A universal qubit gate set can approximate the extended unitary to any desired accuracy, by the definition of universality; exact synthesis and overhead depend on the allowed gates. Qudits can sometimes save carriers and gates: with a third level on the target, Lanyon et al. (2009) need three two-body gates for a [Toffoli gate](/learn/toffoli/), up to one-body gates; the simplest qubit-only circuit they cite needs five, or six if only CNOT or CZ gates are allowed ([author preprint, PDF p. 1 and Figure 1 on p. 2](https://arxiv.org/abs/0804.0272v1)). This is not a general resource-optimality claim.
 
 </Depth>
 

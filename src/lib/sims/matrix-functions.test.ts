@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, add, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
-import { g, type GMatrix } from './conjugate-transpose.ts';
-import { parseSpectralMatrix, toNumeric, spectralTolerance } from './spectral-theorem.ts';
+import { g, multiply, type GMatrix } from './conjugate-transpose.ts';
+import { parseSpectralMatrix, toNumeric, matrixGap, checkErrorText, spectralTolerance } from './spectral-theorem.ts';
+import { defaults, runMathLab } from './math-lab.ts';
 import { guess, matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
 
 const get=(a:string)=>parseSpectralMatrix(a);
@@ -133,4 +134,60 @@ test('lab uses independent power and exponential paths; rejects invalid inputs',
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 0] [0, 1]");
+});
+
+test('Given a tiny time, then small parts show as plain decimals, not in e notation',()=>{
+  // cos(1e-7) rounds to 1 and sin(1e-7) to 1e-7 at nine places; 99 times that is 0.0000099.
+  const value=(h:string,label:string)=>runMathLab(mathLab,{h,t:'0.0000001'}).find(r=>r.label.startsWith(label))!.value;
+  assert.equal(value('99 0; 0 -1','e^(−iHt)'),'[1 - 0.0000099i, 0] [0, 1 + 0.0000001i]');
+  assert.equal(value('0 1; 1 0','cos(t)I'),'[1, 0.0000001i] [0.0000001i, 1]');
+});
+
+test('lab shows the hand-worked square on both paths',()=>{
+  const shown=Object.fromEntries(mathLab.run({h:'1 2;2 1',t:'1'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'H² via eigenvalues (approx.)':'[5, 4] [4, 5]','H² via matrix multiplication (exact)':'[5, 4] [4, 5]'}))assert.equal(shown[label],value,label);
+});
+
+test('the three printed checks are the computed ones',()=>{
+  const text='100 100;100 100',h=parseSpectralMatrix(text),u=timeEvolution(h,10),x=parseSpectralMatrix('0 1;1 0');
+  const h2='99 37;37 5',a=parseSpectralMatrix(h2);
+  const unitary=matrixGap(matMul(dagger(u),u),I),square=matrixGap(matrixFunction(a,z=>mul(z,z)),toNumeric(multiply(a,a)));
+  assert.ok(unitary>0&&square>0,'choose inputs with rounding errors');
+  const shown=(h:string,t:string,label:string)=>mathLab.run({h,t}).find(r=>r.label===label)!.value;
+  assert.equal(shown(text,'10','max |U†U − I|'),checkErrorText(unitary));
+  assert.equal(shown(h2,'1','max |spectral H² − exact H²|'),checkErrorText(square));
+  for(const t of [1,2,0.7,10])
+    assert.equal(shown(text,String(t),'max |spectral exp − cosine-sine exp|'),checkErrorText(matrixGap(matrixFunction(x,z=>expi(t*z.re)),pauliXExponential(t))));
+});
+
+test('each wrong input gets its own message',()=>{
+  assert.throws(()=>matrixFunction(parseSpectralMatrix('0 1;0 0'),z=>z),{name:'InputError',message:'This spectral calculation requires a normal matrix (AA† = A†A).'});
+  for(const h of ['0 1;0 0','i 0;0 1'])
+    assert.throws(()=>mathLab.run({h,t:'1'}),{name:'InputError',message:'For this time evolution, H must equal its conjugate transpose.'});
+  for(const t of [NaN,Infinity,10.5,-10.5])
+    assert.throws(()=>timeEvolution(parseSpectralMatrix('0 1;1 0'),t),{name:'InputError',message:'Enter a time between -10 and 10.'});
+  assert.throws(()=>pauliXExponential(NaN),{name:'InputError',message:'The angle must be finite.'});
+  assert.throws(()=>mathLab.run({h:'5',t:'1'}),{name:'InputError',message:'Hermitian matrix H: enter a 2 by 2 matrix.'});
+  assert.throws(()=>mathLab.run({h:'0 1;1 0',t:'11'}),{name:'InputError',message:'Time: enter a decimal between -10 and 10.'});
+  assert.throws(()=>mathLab.run({h:'0 1;1 0',t:'x'}),{name:'InputError',message:'Time: enter a decimal number of at most 24 characters.'});
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from H = I/2 + K, K² = 17/4 I, so e^(−iKt) = cos(wt)I − i sin(wt)K/w with w = √17/2.
+  assert.deepEqual(mathLab.run({h:'2 1-i;1+i -1',t:'0.7'}).slice(0,5).map(r=>[r.label,r.value]),[
+    ['H² via eigenvalues (approx.)','[6, 1 - i] [1 + i, 3]'],
+    ['H² via matrix multiplication (exact)','[6, 1-i] [1+i, 3]'],
+    ['e^(−iHt) via eigenvalues (approx.)','[-0.127822127 - 0.72160015i, -0.616927204 - 0.28697657i] [0.28697657 - 0.616927204i, 0.367103824 + 0.634255512i]'],
+    ['e^(itX) via eigenvalues (approx.)','[0.764842187, 0.644217687i] [0.644217687i, 0.764842187]'],
+    ['cos(t)I + i sin(t)X (approx.)','[0.764842187, 0.644217687i] [0.644217687i, 0.764842187]'],
+  ]);
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('h').includes('between -100 and 100'));
+  assert.ok(hint('t').includes('between -10 and 10 (up to 24 characters)'));
+  for(const input of [{h:'100 100i;-100i -100'},{t:'10'},{t:'-10'},{t:'1.'+'0'.repeat(22)}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{h:'101 0;0 0'},{h:'0 101i;-101i 0'},{t:'10.1'},{t:'-10.1'},{t:'1.'+'0'.repeat(23)}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

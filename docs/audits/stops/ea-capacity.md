@@ -73,3 +73,12 @@ In-scope result for `ea-capacity` (batch 16): None.
 ## Coverage pin (Claude Sonnet writer, 2026-12-24, #622)
 
 Reviewed revision of `ea-capacity` for [coverage.json](../coverage.json): `162fa8d4e64b19bc388f00bbccd74aef707080d5`, the batch 16 candidate that passed the observer on #55 (2026-12-12). The inputs the checker tracks for this stop, this report included, were the same there as on `main` at `3fbfd777`. This pin adds no new check of the lesson.
+
+## Scoped refresh for #644, 2026-12-25, revision 57606578db8407ce165a4a29c690c90b43decbf4
+
+- **Changed input:** only `src/lib/sims/separability.ts`, between `24b414a78cde33798e5032f390fc77b11a477d98` and this revision (checker inputs compared, this report apart). The changes are in `estimate`, `val`, `entry` and `witnessText`, which write the separability lab's readouts.
+- **What this lesson uses:** eigenvalues, outer and combine. Their code is the same.
+- **Before and after:** [385-reviewed-labs.mjs](../repairs/385-reviewed-labs.mjs) on both revisions gives the same output for all 24 settings, 5 invalid inputs and the Guess. The output for the seven refreshed lessons has SHA-256 `06fdc89f4507018368a0af4965b7586b04d65a506f7c18854fc458f9d3d8b7c4` on both.
+- **Tests:** 15 of 15 pass in `ea-capacity.test.ts`. The page loads with no problem at 320, 390, 768 and 1280 px.
+- **Layout:** the only layout change since the last record is commit `1b11dce55e54ba242d6e7b7cc0901bbe2534316c`: in `Lab.astro` the link label "Experimental source" became "Data source". It shows only when a lab has a `source`, and this lab has none.
+- **Claims:** none changed. The lesson was not read again.

@@ -17,7 +17,7 @@ Imagine a pair of numbers on a board. One rule X swaps the numbers; another rule
 
 To compare two rules, calculate what both orders do to every possible input, then subtract what X then Z does from what Z then X does, to form XZ − ZX. This new rule is the commutator. Here its effect on (1,0) is (0,2). Add the two results instead to get the anticommutator; for X and Z this gives zero on every input. Each of the three Pauli rules undoes itself when applied twice. Any two different ones give opposite results in opposite orders. This includes Y, a rule that uses the number i. The board picture breaks here: it shows only real numbers, so it cannot show Y.
 
-An eigenvector is a nonzero arrow that a rule only scales: the scale may be negative or zero. For two rules of the special Hermitian kind (rules whose matrices match their conjugate-transpose rows and columns), if swapping the order makes no difference, there are enough perpendicular arrows that both scale to describe every input. For example, X scales (1,1) and (1,−1), and the do-nothing rule keeps both unchanged. General rules need not have enough of these arrows, even if order does not matter.
+An eigenvector is a nonzero arrow that a rule only scales: the scale may be negative or zero. Some rules are of a special kind called Hermitian: swap the rows and columns of the rule's number table, reverse every imaginary part, and the table is unchanged. For two rules of this kind, if swapping the order makes no difference, there are enough perpendicular arrows that both scale to describe every input. For example, X scales (1,1) and (1,−1), and the do-nothing rule keeps both unchanged. General rules need not have enough of these arrows, even if order does not matter.
 
 </Depth>
 
@@ -25,7 +25,7 @@ An eigenvector is a nonzero arrow that a rule only scales: the scale may be nega
 
 The [matrix](/learn/matrices/) product AB applies B first, then A. For square matrices A and B of the same size, define $[A,B]=AB-BA$ and $\{A,B\}=AB+BA$. If the first is zero, the matrices commute; if the second is zero, they anticommute. Neither has to be zero.
 
-For the [Pauli matrices](/learn/pauli/), X swaps the two coordinates, Z negates the second, and Y sends $|0\rangle$ to $i|1\rangle$ and $|1\rangle$ to $-i|0\rangle$. In the computational basis,
+For the [Pauli matrices](/learn/pauli/), X swaps the two coordinates and Z negates the second. Write $|0\rangle=(1,0)^T$ and $|1\rangle=(0,1)^T$, the computational basis. Y sends $|0\rangle$ to $i|1\rangle$ and $|1\rangle$ to $-i|0\rangle$. In this basis,
 
 $$
 XZ=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
@@ -34,7 +34,7 @@ $$
 
 So $[X,Z]=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$ and $\{X,Z\}=0$. Each Pauli squares to the identity. The ordered products are $XY=iZ$, $YZ=iX$ and $ZX=iY$; reversing the order changes the sign.
 
-Two Hermitian matrices of equal size have a common orthonormal basis of [eigenvectors](/learn/eigen/) exactly when they commute. Orthonormal means each vector has length one and any two of them have [inner product](/learn/inner-product/) zero. Hermitian means equal to the conjugate transpose. The identity and X have such a basis, in the directions (1,1) and (1,−1), after normalization. The identity also commutes with $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, but N has only one independent eigenvector, so there is no complete common basis. Finding one shared eigenvector alone is not enough to conclude that the matrices commute.
+Two Hermitian matrices of equal size have a common orthonormal basis of [eigenvectors](/learn/eigen/) exactly when they commute. Orthonormal means each vector has length one and any two of them have [inner product](/learn/inner-product/) zero, which means they are at right angles. Hermitian means equal to the [conjugate transpose](/learn/conjugate-transpose/): swap rows and columns, then conjugate every entry. The identity and X have such a basis, in the directions (1,1) and (1,−1), each scaled to length one. The identity also commutes with $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, but N has only one independent eigenvector, so there is no complete common basis. Finding one shared eigenvector alone is not enough to conclude that the matrices commute.
 
 </Depth>
 
@@ -52,9 +52,9 @@ $$
 
 All three square to $I$. The cyclic pairs (X,Y), (Y,Z), (Z,X) multiply to $i$ times the third matrix; reversing a pair gives the negative product. Hence commutators of those cyclic pairs are $2iZ,2iX,2iY$ respectively, and their anticommutators are zero. A Pauli with itself has commutator zero and anticommutator $2I$ (Zwiebach, spin notes §3). The identity commutes with every matrix. For example $[X,Z]=-2iY$.
 
-An eigenvector is nonzero: $Av=\lambda v$ for a scalar $\lambda$. Two Hermitian matrices commute if and only if they have a common orthonormal eigenbasis (Zwiebach, uncertainty notes §7). To see why, if they commute and $Av=\lambda v$, then $A(Bv)=B(Av)=\lambda Bv$, so B preserves each eigenspace of A. The eigenspaces of A form an orthogonal direct sum. The restriction of Hermitian B to each is Hermitian and has an orthonormal eigenbasis, giving the shared basis. Conversely, two matrices diagonal in the same basis commute. Repeated eigenvalues require choosing the basis within an eigenspace: I has every nonzero vector as an eigenvector, but most are not eigenvectors of X.
+An eigenvector is nonzero: $Av=\lambda v$ for a scalar $\lambda$. Two Hermitian matrices commute if and only if they have a common orthonormal eigenbasis (Zwiebach, uncertainty notes §7). To see why, if they commute and $Av=\lambda v$, then $A(Bv)=B(Av)=\lambda Bv$, so B preserves each eigenspace of A. By the [spectral theorem](/learn/spectral-theorem/), the eigenspaces of a Hermitian A are orthogonal to each other and together span the space. On each of them B acts as a Hermitian matrix, so the same theorem gives an orthonormal eigenbasis of B there. Put together, these are the shared basis. Conversely, two matrices diagonal in the same basis commute. Repeated eigenvalues require choosing the basis within an eigenspace: I has every nonzero vector as an eigenvector, but most are not eigenvectors of X.
 
-Drop commutation: X and Z have no complete shared basis. Drop Hermitian structure: I and $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ commute, but $N^2=0$ and $\ker N$ is one-dimensional, so N is not diagonalizable. Sharing just one eigenvector is weaker: $0\oplus X$ and $0\oplus Z$ (block diagonal matrices with a leading zero block) share $(1,0,0)^T$, but do not commute.
+Drop commutation: X and Z have no complete shared basis. Drop Hermitian structure: I and $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ commute, but $N^2=0$ makes 0 the only eigenvalue of N, and its eigenvectors are only the nonzero multiples of $(1,0)^T$, so N has no eigenbasis. Sharing just one eigenvector is weaker: $0\oplus X$ and $0\oplus Z$ (block diagonal matrices with a leading zero block) share $(1,0,0)^T$, but do not commute.
 
 </Depth>
 

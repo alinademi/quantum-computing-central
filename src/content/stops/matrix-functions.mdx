@@ -1,6 +1,6 @@
 ---
 description: "Apply a function to a normal matrix through its eigenvalues, including the matrix exponential used in quantum time evolution."
-answer: "For a finite normal complex matrix A, a function f defined on its eigenvalues gives f(A) by weighting each eigenspace projector with f of that eigenvalue. For constant Hermitian H, real t and ħ = 1, e^(−iHt) is unitary and gives the time evolution."
+answer: "For a finite normal complex matrix A, a function f defined on its eigenvalues gives f(A) by weighting each eigenspace projector with f of that eigenvalue. For a constant Hermitian H, the Hamiltonian (energy matrix) of an isolated system, with real t and ħ = 1, e^(−iHt) is unitary and gives the time evolution."
 myth:
   claim: "To take a matrix exponential, exponentiate each entry separately."
   truth: "For the coordinate-swap matrix X, e^(iπX/2) = iX, whose diagonal is zero. Exponentiating the zero diagonal entries separately would give 1 instead."
@@ -17,7 +17,7 @@ Imagine a machine whose rule can be split into special, perpendicular directions
 
 A machine that swaps the horizontal and vertical coordinates twice is back where it began. The scale numbers along its two special directions are 1 and -1, whose squares are both 1.
 
-There is another recipe for scale numbers that turns their wave phases. This is how a steady energy rule changes a lone ideal quantum system as time passes: each special part has its own rate of turning, without changing its size. For the swapping rule, the recipe with a real turn angle θ, in radians, combines the unchanged input (weighted by the cosine) with the swapped input (weighted by i times the sine). Here i is our chosen number whose square is -1. The picture breaks because these are complex numbers, not physical wheels. Also, the same special directions need not keep working if the energy rule changes with time. And you need a complete set of perpendicular special directions to use this recipe of splitting and rejoining the input.
+Another recipe replaces each scale number by a number of size one, which goes around a circle like the tip of a clock hand. This is how a steady energy rule changes a lone ideal quantum system as time passes: each special part has its own rate of turning, without changing its size. For the swapping rule, the recipe with a real turn angle θ, in radians, combines the unchanged input (weighted by the cosine) with the swapped input (weighted by i times the sine). Here i is our chosen number whose square is -1. The picture breaks because these are complex numbers, not physical wheels. Also, the same special directions need not keep working if the energy rule changes with time. And this recipe needs enough special directions to split every input. Perpendicular ones, as here, make each part easy to find.
 
 </Depth>
 
@@ -33,7 +33,7 @@ $$
 
 At $\theta=\pi/2$ this is $iX$. This is not the same as exponentiating the entries of $i\theta X$.
 
-For an isolated quantum system with a Hermitian energy matrix $H$ that stays fixed, the time evolution matrix is $e^{-iHt}$ in units where $\hbar=1$. Each energy eigenvalue gives its part of the state a phase factor without changing its magnitude. If the energy matrix changes with time, this fixed-matrix formula does not generally apply. The spectral recipe requires a normal matrix, and the chosen scalar function must be defined on its eigenvalues.
+For an isolated quantum system with a Hermitian energy matrix $H$ that stays fixed, the time evolution matrix is $e^{-iHt}$ in units where $\hbar=1$. It turns the state at time 0 into the state at time $t$. Each energy eigenvalue gives its part of the state a phase factor without changing its magnitude. If the energy matrix changes with time, this fixed-matrix formula does not generally apply. This recipe with perpendicular eigenspaces requires a normal matrix, and the chosen scalar function must be defined on its eigenvalues.
 
 </Depth>
 
@@ -45,9 +45,9 @@ $$
 f(A)=\sum_{\lambda\in\sigma(A)} f(\lambda)P_\lambda .
 $$
 
-It is independent of the choice of orthonormal basis within a repeated eigenspace. The function needs a value at every eigenvalue; the reciprocal is undefined at zero, for example. For complex logarithms and square roots one must choose single values or specify a branch and its domain. The analytic principal logarithm excludes the nonpositive real axis; other choices are possible. For instance, $i$ and $-i$ both square to $-1$, and $i\pi$ and $-i\pi$ both exponentiate to $-1$.
+It is independent of the choice of orthonormal basis within a repeated eigenspace. The function needs a value at every eigenvalue; the reciprocal is undefined at zero, for example. For complex logarithms and square roots one must choose single values or specify a branch and its domain. The principal logarithm, $\ln|z|+i\arg z$ with $-\pi<\arg z<\pi$, leaves out zero and the negative real numbers; other choices are possible. For instance, $i$ and $-i$ both square to $-1$, and $i\pi$ and $-i\pi$ both exponentiate to $-1$.
 
-The matrix exponential itself is defined for every finite square complex matrix $M$ by the convergent series $e^M=\sum_{k=0}^{\infty}M^k/k!$, with $M^0=I$ (Aaronson, Section 25.2.1). For normal $M$ this agrees with applying the scalar exponential through the spectrum. For the defective non-normal matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, we have $N^2=0$, $e^N=I+N\ne I$: simply replacing its only eigenvalue zero by one is not enough.
+The matrix exponential itself is defined for every finite square complex matrix $M$ by the convergent series $e^M=\sum_{k=0}^{\infty}M^k/k!$, with $M^0=I$ (Aaronson, Section 25.2.1). For normal $M$ this agrees with applying the scalar exponential through the spectrum. For the non-normal matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, which has no eigenbasis, we have $N^2=0$, $e^N=I+N\ne I$: simply replacing its only eigenvalue zero by one is not enough.
 
 For the Pauli swap $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $X^2=I$, so the even powers of $X$ in the series are $I$ and the odd powers are $X$. Separating these terms gives
 
@@ -55,13 +55,13 @@ $$
 e^{i\theta X}=\cos\theta\,I+i\sin\theta\,X,\qquad \theta\in\mathbb R.
 $$
 
-In particular, $e^{i\pi X/2}=iX$. For time-independent Hermitian $H$, real time $t$ and $\hbar=1$, the Schrödinger equation gives
+In particular, $e^{i\pi X/2}=iX$. Let $H$ be a time-independent Hermitian matrix, the Hamiltonian of an isolated system, with real time $t$ and $\hbar=1$. The Schrödinger equation is $i\,\frac{d}{dt}|\psi(t)\rangle=H|\psi(t)\rangle$. Its solution is $|\psi(t)\rangle=U(t)|\psi(0)\rangle$ with
 
 $$
 U(t)=e^{-iHt}=\sum_\lambda e^{-i\lambda t}P_\lambda .
 $$
 
-The real eigenvalues make every multiplier a unit complex number. Orthogonal projectors then give $U(t)^\dagger U(t)=I$. If $H=iI$ instead of Hermitian, at $t=1$ the exponential is $eI$, not unitary. A time-dependent Hamiltonian cannot in general be substituted into this formula: if the first interval of length $\pi/2$ uses $X$ and the next interval of length $\pi/2$ uses the Pauli $Z=\mathrm{diag}(1,-1)$, the actual product is $(-iZ)(-iX)=-ZX$, not the constant-$Z$ evolution $e^{-i\pi Z}=-I$.
+This holds because the series gives $\frac{d}{dt}U(t)=-iHU(t)$ and $U(0)=I$. The real eigenvalues make every multiplier a complex number of size one. The projectors are orthogonal and add to $I$, so $U(t)^\dagger U(t)=I$. If $H=iI$ instead of Hermitian, at $t=1$ the exponential is $eI$, not unitary. A time-dependent Hamiltonian cannot in general be substituted into this formula: if the first interval of length $\pi/2$ uses $X$ and the next interval of length $\pi/2$ uses the Pauli $Z=\mathrm{diag}(1,-1)$ (also $Z^2=I$, so the same formula holds), the actual product is $(-iZ)(-iX)=-ZX$, not the constant-$Z$ evolution $e^{-i\pi Z}=-I$.
 
 </Depth>
 

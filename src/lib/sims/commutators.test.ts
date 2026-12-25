@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import { type GMatrix, g, multiply, parseGaussianMatrix as M } from './conjugate-transpose.ts';
-import { guess, commutators, isEigenvector, mathLab } from './commutators.ts';
+import { guess, commutators, equalMatrices, isEigenvector, mathLab } from './commutators.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 const X=M('0 1;1 0'), Y=M('0 -i;i 0'), Z=M('1 0;0 -1'), I=M('1 0;0 1'), O=M('0 0;0 0');
@@ -111,4 +111,70 @@ test('complex eigenvector checks use both real and imaginary coordinates',()=>{
 });
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "No");
+});
+
+test('lab shows the hand-worked rows for X and Z, and for a shared eigenvector',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'0 1;1 0',b:'1 0;0 -1',v:'1;0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'AB':'[0, -1] [1, 0]','BA':'[0, 1] [-1, 0]','Commutator [A,B] = AB − BA':'[0, -2] [2, 0]','Anticommutator {A,B} = AB + BA':'[0, 0] [0, 0]',
+    'Commute?':'No','Anticommute?':'Yes','v a common eigenvector?':'No'}))assert.equal(shown[label],value,label);
+  const both=Object.fromEntries(mathLab.run({a:'0 1;1 0',b:'2 1;1 2',v:'1;1'}).map(r=>[r.label,r.value]));
+  assert.equal(both['Commute?'],'Yes');assert.equal(both['Anticommute?'],'No');
+  assert.match(both['v a common eigenvector?'],/^Yes/);
+});
+
+test('lab prints each answer about a shared basis and a shared eigenvector',()=>{
+  const answer=(a:string,b:string,v:string,label:string)=>mathLab.run({a,b,v}).find(r=>r.label===label)!.value;
+  const basis=(a:string,b:string)=>answer(a,b,'1;0','Common eigenbasis?');
+  const yes='Yes, a common orthonormal eigenbasis exists.',unknown='They commute, but that alone does not prove an eigenbasis exists.';
+  assert.equal(basis('1 0;0 1','0 1;1 0'),yes);
+  // The myth of the lesson: I commutes with N, but N has no eigenbasis. Either order.
+  assert.equal(basis('1 0;0 1','0 1;0 0'),unknown);
+  assert.equal(basis('0 1;0 0','1 0;0 1'),unknown);
+  assert.equal(basis('0 1;1 0','1 0;0 -1'),'No complete common eigenbasis.');
+  // (1, 0) is an eigenvector of Z only, whichever input holds Z.
+  assert.equal(answer('1 0;0 -1','0 1;1 0','1;0','v a common eigenvector?'),'No');
+  assert.equal(answer('0 1;1 0','1 0;0 -1','1;0','v a common eigenvector?'),'No');
+  assert.equal(answer('1 0;0 1','0 1;1 0','1;1','v a common eigenvector?'),'Yes');
+});
+
+test('each wrong shape gets its own message',()=>{
+  const sizes={name:'InputError',message:'A and B must be square matrices of the same size.'};
+  for(const [a,b] of [['1 2 3;4 5 6','1 0;0 1'],['1 0;0 1','1 2 3;4 5 6'],['1 0;0 1','1'],['1 2','1 2']])assert.throws(()=>mathLab.run({a,b,v:'1;0'}),sizes,a+' and '+b);
+  assert.throws(()=>commutators([],[]),sizes);
+  const entries={name:'InputError',message:'Enter a column vector with as many entries as the matrix has rows.'};
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',b:'1 0;0 1',v:'1;0;0'}),entries);
+  assert.throws(()=>isEigenvector(M('1 2 3;4 5 6'),M('1;0')),entries);
+  assert.throws(()=>isEigenvector(X,M('1 0;0 1')),entries);
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',b:'1 0;0 1',v:'0;0'}),{name:'InputError',message:'The zero vector is not an eigenvector.'});
+  for(const [key,start] of [['a','Matrix A, row 1'],['b','Matrix B, row 1'],['v','Vector v, row 1']])
+    assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
+  assert.ok(!equalMatrices(M('1'),M('1;0'))&&!equalMatrices(M('1'),M('1 0'))&&equalMatrices(X,X));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries.
+  assert.deepEqual(mathLab.run({a:'1 2+i;i 3',b:'2 1;1-i -1',v:'1;0'}).slice(0,8).map(r=>[r.label,r.value]),[
+    ['AB','[5-i, -1-i] [3-i, -3+i]'],
+    ['BA','[2+i, 7+2i] [1-2i, -i]'],
+    ['Commutator [A,B] = AB − BA','[3-2i, -8-3i] [2+i, -3+2i]'],
+    ['Anticommutator {A,B} = AB + BA','[7, 6+i] [4-3i, -3]'],
+    ['Commute?','No'],
+    ['Anticommute?','No'],
+    ['v a common eigenvector?','No'],
+    ['Common eigenbasis?','No complete common eigenbasis.'],
+  ]);
+  // By hand: this matrix sends (0, 1, 0) to (0, 0, 1), and (0, 1, 1) to itself. The first entry of v is 0.
+  const swap='0 0 0;0 0 1;0 1 0',shared=(v:string)=>mathLab.run({a:swap,b:swap,v}).find(r=>r.label==='v a common eigenvector?')!.value;
+  assert.equal(shared('0;1;0'),'No');
+  assert.equal(shared('0;1;1'),'Yes');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('Up to 3 by 3'));
+  assert.ok(hint('b').includes('from -1000 to 1000'));
+  assert.ok(hint('v').includes('Must be nonzero'));
+  for(const input of [{b:'1000 -1000;1000i -1000i'},{a:'1 0 0;0 1 0;0 0 1',b:'1 0 0;0 1 0;0 0 1',v:'1;0;0'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{b:'1001 0;0 0'},{b:'0 0;0 -1001i'},{a:'1 0 0 0;0 1 0 0;0 0 1 0;0 0 0 1'},{v:'0;0'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

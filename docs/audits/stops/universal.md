@@ -48,7 +48,7 @@ All opened logged out on 2026-12-25, HTTP 200. Title and authors on each body ma
 
 First lab: a separate script with its own state vectors read each gate from the step titles of the page in Chromium: all 36 settings, 108 steps, 432 amplitudes and chances, 0 differences.
 
-Second lab: all 56 settings in Chromium. For each, the shown list of gates was multiplied with own quaternions, and its length and error compared with the readout, the table and an own search written before the lab code was read. 0 differences at five decimals.
+Second lab: all 56 settings in Chromium. For each, the shown list of gates was multiplied with own quaternions, and its length and error compared with the readout, the table and an own search. 0 differences at five decimals.
 
 One script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the first lab file, one at a time, in a copy: 78 changes, 5 not seen by the tests. Those 5 were run over all 36 settings with several draws. None changed a text, a number or a draw. The file with the second Guess has no code besides the call to the search, and its texts are asserted in full.
 
@@ -68,4 +68,4 @@ The strongest attack that failed: a rational angle for the turn made of H and T.
 
 - Screen reader (#587). Browsers other than Chromium.
 - The journal texts behind a paywall (Barenco, Boykin). The free preprints were read.
-- That the second lab finds the best list of all: it is a bounded search with rounded keys, and the page says "best found".
+- That the second lab finds the best list of all: it is a bounded search with rounded keys. The page says "the best list it finds".

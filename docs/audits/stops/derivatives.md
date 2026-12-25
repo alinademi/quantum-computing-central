@@ -79,3 +79,7 @@ The final run changed the lab file in 86 places, one at a time: conditions, comp
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay; no source row or registry reader link changed. The new link goes to the lesson inner-product on this site.
+
+## Independent review, 2026-12-25, revision ab35d4ca6868b8d7026f93161b420a28858e24fe
+
+PASS. The review is the `Review:` line for this revision on [#648](https://github.com/alinademi/quantum-computing-central/issues/648). The lab before and after the repairs that followed the first review was compared on 677 settings: no accepted input changed its result. Errors were planted in the lab code to see if its tests fail.

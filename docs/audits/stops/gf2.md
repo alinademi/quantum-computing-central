@@ -86,3 +86,7 @@ Second repair, [428de3e0](https://github.com/alinademi/quantum-computing-central
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed. Other lessons do not use a column line in a table; that was searched.
+
+## Independent review, 2026-12-25, revision ab35d4ca6868b8d7026f93161b420a28858e24fe
+
+PASS. The review is the `Review:` line for this revision on [#648](https://github.com/alinademi/quantum-computing-central/issues/648). The lab before and after the repairs that followed the first review was compared on 242 settings: no accepted input changed its result. Errors were planted in the lab code to see if its tests fail.

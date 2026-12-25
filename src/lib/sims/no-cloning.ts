@@ -152,8 +152,11 @@ export const degrees = (deg: number): string => `${deg < 0 ? '−' : ''}${Math.a
 /** The preset name of an input angle ("|+⟩"), "−|1⟩" for −180°, else null. */
 export const nameOf = (deg: number): string | null => (deg === -180 ? '−|1⟩' : PRESETS.find((p) => p.deg === deg)?.name ?? null);
 
-/** A rough count for readouts: whole at 10 and above, one decimal below ("2.5", "0", "50"). */
-export const about = (x: number): string => (x >= 10 ? String(Math.round(x)) : String(Math.round(x * 10) / 10));
+/** A rough count for readouts: whole at 10 and above, one decimal below ("2.5", "0", "50"). A real count never reads "0". The 1e-9 keeps ties like 0.75 from rounding down. */
+export const about = (x: number): string => {
+  if (x > 0 && x < 0.05 - 1e-9) return '<0.1';
+  return x >= 10 ? String(Math.round(x + 1e-9)) : String(Math.round(x * 10 + 1e-9) / 10);
+};
 
 // ---- Readout sentences. Each one names the start state, since a machine's effect depends on its input.
 
@@ -179,6 +182,12 @@ export function verdict(deg: number, m: Machine): string {
   return `${name} gives ${ket(p.out)}. Two true copies would be ${ket(p.two)}. Squared overlap: ${pct(p.match)}.`;
 }
 
+/** The slider's spoken value: "90°: input |+⟩ ≈ 0.707|0⟩ + 0.707|1⟩". */
+export const valueText = (deg: number): string => `${degrees(deg)}: input ${inputText(deg)}`;
+
+/** Added to the readout when no more runs fit. */
+export const FULL = ' The piles are full. Press Clear to run again.';
+
 /** The readout before any run. */
 export const idleText = (deg: number, m: Machine): string => `${startText(deg)} ${verdict(deg, m)} Press Run to test it.`;
 
@@ -196,7 +205,7 @@ export function reportText(deg: number, m: Machine, check: Check, counts: number
   const rest = `00 came up ${times(counts[0])}; 01, 10, 11: ${counts.slice(1).join(', ')}.`;
   const tail = p.match === 1
     ? `Two true copies read 00 every time, and so does this output: squared overlap 100%.`
-    : `Two true copies would read 00 ${N === 1 ? 'every time' : `all ${times(N)}`}. This machine's squared overlap, ${pct(p.match)}, predicts 00 about ${about(N * p.match)} ${N * p.match === 1 ? 'time' : 'times'}.`;
+    : `Two true copies would read 00 ${N === 1 ? 'every time' : `all ${times(N)}`}. This machine's squared overlap, ${pct(p.match)}, predicts 00 about ${about(N * p.match)} ${about(N * p.match) === '1' ? 'time' : 'times'}.`;
   return `${head} ${rest} ${tail}`;
 }
 

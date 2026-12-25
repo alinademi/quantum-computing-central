@@ -192,7 +192,9 @@ export function describe(deg: number, o: Obs, t: Tally): string {
   const full = t.n >= CAP ? ' The run is full.' : '';
   if (sd === 0) return `${head} ${counts} ${sure}, so the average is exactly ${A}.${full}`;
   const w = miss(sd, t.n), err = Math.abs(avg - e), inside = err <= w + DUST;
-  return `${head} ${counts} Typical error of an average of ${count(t.n)} shots: about ${num(w, 3)} (one standard deviation, the shaded band). Realized error here: ${errText(err)}, so this one is ${inside ? 'inside the band.' : 'outside the band. This can happen: the band is not a confidence guarantee.'}${full}`;
+  // Two equal printed numbers must not seem to contradict the verdict.
+  const near = Math.abs(err - w) < DUST ? ', exactly on its edge' : num(err, 3) === num(w, 3) ? ', by less than the rounded numbers show' : '';
+  return `${head} ${counts} Typical error of an average of ${count(t.n)} shots: about ${num(w, 3)} (one standard deviation, the shaded band). Realized error here: ${err < 1e-12 || err < 0.0005 || exact(err, 3) ? '' : 'about '}${errText(err)}, so this one is ${inside ? 'inside' : 'outside'} the band${near}.${inside ? '' : ' This can happen: the band is not a confidence guarantee.'}${full}`;
 }
 
 /** Labels in the pictures: "exact ⟨Z⟩ = 0.5", "average 0.54", "+1: 77" and "1,000 shots". */

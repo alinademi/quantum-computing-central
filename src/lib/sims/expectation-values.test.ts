@@ -354,8 +354,8 @@ test('every readout names the start state and the observable, and states only tr
       if (t.n === 1) assert.ok(text.includes(sd === 0 ? 'eigenstate' : `never ⟨${o}⟩ itself`), text);
       if (t.n >= 2 && sd > 0) {
         const inside = Math.abs(ev.average(t.plus, t.n) - e) <= ev.miss(sd, t.n);
-        assert.ok(text.includes(inside ? 'so this one is inside the band.' : 'so this one is outside the band. This can happen: the band is not a confidence guarantee.'), text);
-        assert.ok(text.includes(`Realized error here: ${ev.errText(Math.abs(ev.average(t.plus, t.n) - e))},`), text);
+        assert.ok(text.includes(inside ? 'so this one is inside the band.' : 'so this one is outside the band. This can happen: the band is not a confidence guarantee.'), text); // no near case among these shapes
+        assert.ok(text.includes(`${ev.errText(Math.abs(ev.average(t.plus, t.n) - e))}, so this one`), text);
         if (inside) assert.ok(!text.includes('That is normal'), text);
       }
       if (t.n >= 2 && sd === 0) assert.ok(text.includes('exactly'), text);
@@ -438,11 +438,30 @@ test('inside or outside the band, checked in whole numbers where ⟨A⟩ is 0, 1
   for (const [d, o, h] of cases) for (const n of [2, 3, 4, 12, 16, 27, 48, 75, 100, 108, 192, 243, 300, 400, 432, 507, 675, 768, 900, 1000]) for (let k = 0; k <= n; k++) {
     const gap = (2 * (2 * k - n) - h * n) ** 2 - (4 - h * h) * n;
     if (gap === 0) edge++;
-    assert.equal(ev.describe(d, o, { n, plus: k }).includes('so this one is inside the band.'), gap <= 0, `${d} ${o} ${k} of ${n}`);
+    assert.equal(ev.describe(d, o, { n, plus: k }).includes('so this one is inside the band'), gap <= 0, `${d} ${o} ${k} of ${n}`);
   }
   assert.ok(edge > 50, 'the edge itself is among the cases');
   assert.equal(ev.describe(-150, 'X', { n: 48, plus: 9 }),
-    'Started as 0, then RY(−150°). Measuring X: +1 (|+⟩) has chance 0.25 and −1 (|−⟩) has chance 0.75, so ⟨X⟩ is −0.5. 48 shots: 9 gave +1 and 39 gave −1, so their average is −0.625. Typical error of an average of 48 shots: about 0.125 (one standard deviation, the shaded band). Realized error here: 0.125, so this one is inside the band.');
+    'Started as 0, then RY(−150°). Measuring X: +1 (|+⟩) has chance 0.25 and −1 (|−⟩) has chance 0.75, so ⟨X⟩ is −0.5. 48 shots: 9 gave +1 and 39 gave −1, so their average is −0.625. Typical error of an average of 48 shots: about 0.125 (one standard deviation, the shaded band). Realized error here: 0.125, so this one is inside the band, exactly on its edge.');
+});
+
+test('two equal printed numbers never contradict the verdict, and a rounded error says "about"', () => {
+  // ⟨Z⟩ = cos 15° = 0.965926, spread sin 15°/10 = 0.025882; 97 of 100 gives 0.94, off by 0.025926.
+  assert.equal(ev.describe(15, 'Z', { n: 100, plus: 97 }),
+    'Started as 0, then RY(15°). Measuring Z: +1 (result 0) has chance about 0.983 and −1 (result 1) has chance about 0.017, so ⟨Z⟩ is about 0.97. 100 shots: 97 gave +1 and 3 gave −1, so their average is 0.94. Typical error of an average of 100 shots: about 0.026 (one standard deviation, the shaded band). Realized error here: about 0.026, so this one is outside the band, by less than the rounded numbers show. This can happen: the band is not a confidence guarantee.');
+  // Every angle, both observables, 2 to 200 shots: the note stands exactly when the two printed numbers are the same.
+  let out = 0, inn = 0;
+  for (const d of ev.ANGLES) for (const o of OBS) if (ev.spread(ev.prepare(d), o) > 0) for (let n = 2; n <= 200; n++) for (let k = 0; k <= n; k++) {
+    const m = ev.describe(d, o, { n, plus: k }).match(/shots: about (\S+) \(.*here: (about )?(under )?(\S+), so this one is (inside|outside) the band(, exactly on its edge|, by less than the rounded numbers show)?\./)!;
+    assert.equal(m[1] === m[4] && !m[3], m[6] !== undefined, m[0]);
+    if (m[6]?.includes('less')) m[5] === 'inside' ? inn++ : out++;
+    const e = Math.abs((2 * k - n) / n - (o === 'Z' ? Math.cos : Math.sin)(d * Math.PI / 180));
+    if (!m[3]) assert.equal(m[2] === undefined, Math.abs(+m[4] - e) < 1e-9, m[0]);
+  }
+  assert.ok(out > 100 && inn > 100);
+  assert.equal(ev.num(ev.average(197, 800), 3), '−0.508'); // −406/800 = −0.5075
+  assert.equal(ev.errText(0.002), '0.002');
+  assert.equal(ev.errText(0.0005), '0.001');
 });
 
 test('a tie in the last digit rounds away from 0, whatever the binary form of the number', () => {
@@ -465,7 +484,7 @@ test('readouts for one shot, no shots and a sure result, to the end', () => {
   assert.equal(ev.describe(180, 'Z', { n: 1, plus: 0 }), one + '1 shot gave −1. Every shot gives −1, since |1⟩ is an eigenstate of Z.');
   assert.equal(ev.describe(180, 'Z', { n: 1000, plus: 0 }), one + '1,000 shots: 0 gave +1 and 1,000 gave −1, so their average is −1. Every shot gives −1, since |1⟩ is an eigenstate of Z, so the average is exactly ⟨Z⟩. The run is full.');
   assert.equal(ev.describe(90, 'X', { n: 2, plus: 2 }), 'Started as 0, then RY(90°), which gives |+⟩. Measuring X: +1 (|+⟩) has chance 1 and −1 (|−⟩) has chance 0, so ⟨X⟩ is 1. 2 shots: 2 gave +1 and 0 gave −1, so their average is 1. Every shot gives +1, since |+⟩ is an eigenstate of X, so the average is exactly ⟨X⟩.');
-  assert.equal(ev.describe(15, 'X', { n: 7, plus: 6 }), 'Started as 0, then RY(15°). Measuring X: +1 (|+⟩) has chance about 0.629 and −1 (|−⟩) has chance about 0.371, so ⟨X⟩ is about 0.26. 7 shots: 6 gave +1 and 1 gave −1, so their average is about 0.714. Typical error of an average of 7 shots: about 0.365 (one standard deviation, the shaded band). Realized error here: 0.455, so this one is outside the band. This can happen: the band is not a confidence guarantee.');
+  assert.equal(ev.describe(15, 'X', { n: 7, plus: 6 }), 'Started as 0, then RY(15°). Measuring X: +1 (|+⟩) has chance about 0.629 and −1 (|−⟩) has chance about 0.371, so ⟨X⟩ is about 0.26. 7 shots: 6 gave +1 and 1 gave −1, so their average is about 0.714. Typical error of an average of 7 shots: about 0.365 (one standard deviation, the shaded band). Realized error here: about 0.455, so this one is outside the band. This can happen: the band is not a confidence guarantee.');
 });
 
 test('picture texts: the exact average, the shot average, the piles and the shot axis', () => {

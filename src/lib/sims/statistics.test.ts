@@ -200,9 +200,9 @@ test('every label, both decisions in full, and every message',()=>{
   assert.deepEqual(mathLab.controls[3].options,[{value:'90',label:'90%'},{value:'95',label:'95%'},{value:'99',label:'99%'}]);
   for(const n of ['0','501','-2','1.2','x','1234567890'])assert.equal(refusal({n}),'Number of shots n must be a whole number from 1 to 500.');
   for(const k of ['-1','11','2.5','x'])assert.equal(refusal({k}),'Count of ones k must be a whole number from 0 to 10.');
-  for(const p0 of ['','x','-0.3','12','1e-2','0.123456789','1/123456789','123456789/1'])
+  for(const p0 of ['','x','.','+','++1','-0.3','1e-2','0.123456789','1/123456789','123456789/1'])
     assert.equal(refusal({p0}),'Enter a probability from 0 to 1 as a fraction with up to 8 digits per part, such as 1/2, or a decimal with up to 8 places.');
-  for(const p0 of ['2','1.1','3/2'])assert.equal(refusal({p0}),'The probability must be between 0 and 1.');
+  for(const p0 of ['2','1.1','3/2','12','+12.5','99999999999'])assert.equal(refusal({p0}),'The probability must be between 0 and 1.');
   assert.equal(refusal({p0:'1/0'}),'The denominator must be positive.');
   for(const p0 of ['0.12345678','12345678/99999999'])assert.equal(refusal({p0}),'no error');
   for(const n of [0,501,1.5])assert.equal(failure(()=>estimate(n,0)),'Choose 1 to 500 shots.');
@@ -211,6 +211,13 @@ test('every label, both decisions in full, and every message',()=>{
   for(const a of [R(0n),R(1n)])assert.equal(failure(()=>confidenceInterval(1,1,a)),'The significance level must be strictly between 0 and 1.');
   assert.deepEqual(guess,{question:'Under a fair independent coin model, what is the equal-tailed two-sided p-value for 10 ones in 10 fixed shots?',choices:['1/512 (exact)','1/1024 (exact)','0'],answer:0,
     why:'At the starting n = k = 10 and p₀ = 1/2, both all-zero and all-one outcomes have probability 1/1024, so the two-sided value doubles that.'});
+});
+test('every usual way to write a probability is read, and no ones give a plug-in error of 0',()=>{
+  const read:[string,Rational][]=[['01',R(1n)],['1.',R(1n)],['0.',R(0n)],['000',R(0n)],['00.5',R(1n,2n)],['+0.5',R(1n,2n)],['+.5',R(1n,2n)],['+1/2',R(1n,2n)],[' 01.00000000 ',R(1n)],['0.00000001',R(1n,100000000n)]];
+  for(const [text,p] of read)assert.deepEqual(parseProbability(text),p);
+  assert.deepEqual(table({p0:'+00.5'}),table({p0:'1/2'}));
+  const none=table({k:'0'});
+  assert.equal(none['Plug-in standard error estimate'],'0');assert.equal(none['Standard error if p₀ is true'],'√(1/40) ≈ 0.158114');assert.equal(none['Observed fraction of ones (sample mean)'],'0');
 });
 test('exact values up to 12 characters, and the 0.000001 cut-off of the p-value',()=>{
   const p='Equal-tailed two-sided p-value',gap='Observed fraction minus the claimed probability',se='Standard error if p₀ is true';

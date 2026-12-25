@@ -20,11 +20,11 @@ function checkProbability(p:Rational) {
   if(p.den<=0n||p.num<0n||p.num>p.den)throw new InputError('The probability must be between 0 and 1.');
 }
 export function parseProbability(text:string):Rational {
-  const s=text.trim();
+  const s=text.trim().replace(/^\+/,'');
   let p:Rational;
-  const f=s.match(/^(\d{1,8})\/(\d{1,8})$/),d=s.match(/^(\d?)(?:\.(\d{1,8}))?$/);
+  const f=s.match(/^(\d{1,8})\/(\d{1,8})$/),d=s.match(/^(\d*)(?:\.(\d{0,8}))?$/);
   if(f)p=fraction(BigInt(f[1]),BigInt(f[2]));
-  else if(d&&s!==''){
+  else if(d&&/\d/.test(s)){
     const decimals=d[2]??'',den=10n**BigInt(decimals.length);
     p=fraction(BigInt(d[1]||'0')*den+BigInt(decimals||'0'),den);
   }else throw new InputError('Enter a probability from 0 to 1 as a fraction with up to 8 digits per part, such as 1/2, or a decimal with up to 8 places.');

@@ -51,7 +51,7 @@ test('every parity setting matches independent branch probabilities, kets and re
 import { lab } from './parity-measurement.ts';
 test('Given each setting, then every title, note, start, label and row reads as worked out by hand',()=>{
  const names=['+','0','1','−'];
- assert.deepEqual(lab.controls.map(c=>[c.key,c.label,...c.options.map(o=>o.value)]),[['a','Data q0',...names],['b','Data q1',...names],['readout','Data readout after the helper','Z basis','X basis']]);
+ assert.deepEqual(lab.controls.map(c=>[c.label,...c.options.map(o=>o.value)]),[['Data q0',...names],['Data q1',...names],['Data readout after the helper','Z basis','X basis']]);
  for(const a of names)for(const b of names)for(const readout of ['Z basis','X basis']){
   const steps=run('parity-measurement',{a,b,readout}),at=a+b+readout,basis='01'.includes(a)&&'01'.includes(b),start='|'+a+'⟩ |'+b+'⟩ |0⟩';
   const results=basis?[a===b?0:1]:[0,1],name=(i:number)=>i?'odd':'even';

@@ -503,7 +503,7 @@ test('stories keep their facts straight', () => {
   assert.match(storyText('pilot-wave', null), /quantum equilibrium/); assert.match(storyText('many-worlds', null), /not a count of worlds/);
   assert.match(sizeVerdict('collapse', 16), /63\.2%/); assert.match(sizeVerdict('collapse', 16), /36\.8%/); assert.match(sizeVerdict('collapse', 16), /100%/);
   assert.match(sizeVerdict('collapse', 20), />99\.9%/); assert.match(sizeVerdict('collapse', 20), /<0\.1%/);
-  assert.match(sizeVerdict('rule', 20), /Only the collapse model says otherwise, for large objects\.$/);
+  assert.match(sizeVerdict('rule', 20), /Only the collapse model says otherwise\.$/);
   assert.equal(startText(0), 'Each shot: one object, made of 1 particle, reaches the two slits with equal amplitudes for the two.');
 });
 
@@ -558,7 +558,7 @@ test('every size verdict, word for word, with numbers from e^{-N/10^16}', () => 
   for (let k = 0; k <= 20; k++) {
     const [hit, kept] = shown(k);
     assert.equal(sizeVerdict('collapse', k), `GRW: with ${size(k)} particles on paths kept far apart (much more than 10⁻⁷ m) for 1 second, at least one hit occurs in ${hit} of shots, so the stripes keep ${kept} of their strength (the coherence multiplier). Standard quantum mechanics keeps 100% in this model.`.replace('with 1 particles', 'with 1 particle'));
-    const head = 'For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.', tail = ' Only the collapse model says otherwise, for large objects.';
+    const head = 'For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.', tail = ' Only the collapse model says otherwise.';
     assert.equal(sizeVerdict('rule', k), head + tail);
     for (const s of ['copenhagen', 'many-worlds', 'pilot-wave', 'qbism'] as const) assert.equal(sizeVerdict(s, k), `${head} This story agrees.${tail}`);
   }

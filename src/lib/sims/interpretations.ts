@@ -343,7 +343,7 @@ export function storyText(story: Story, last: { x0: number; landing: Landing } |
 export function sizeVerdict(story: Story, k: number): string {
   const n = 10 ** k, v = coherence(n);
   if (story !== 'collapse')
-    return `For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the collapse model says otherwise, for large objects.`;
+    return `For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the collapse model says otherwise.`;
   return `GRW: with ${k === 0 ? '1 particle' : `${tenTo(k)} particles`} on paths kept far apart (much more than 10⁻⁷ m) for ${APART} second, at least one hit occurs in ${percent(hitChance(n), true)} of shots, so the stripes keep ${percent(v, true)} of their strength (the coherence multiplier). Standard quantum mechanics keeps 100% in this model.`;
 }
 

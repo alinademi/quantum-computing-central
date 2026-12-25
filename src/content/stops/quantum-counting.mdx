@@ -1,9 +1,9 @@
 ---
-description: "Estimate the marked fraction from the two eigenphases of a Grover operator."
-answer: "Quantum counting estimates the number of marked items M by applying phase estimation to the Grover operator and converting its eigenphase into M/N."
+description: "Estimate how many items are marked, by phase estimation on one round of Grover's search."
+answer: "Quantum counting estimates the number M of marked items among N. One round of Grover's search turns the state by an angle that depends only on M/N, and phase estimation reads this angle. With K − 1 controlled rounds the error is at most 2π√(M(N − M))/K + π²N/K² in at least 81% of the runs."
 myth:
   claim: "Phase estimation directly outputs an integer count."
-  truth: "It outputs a finite-resolution phase sample; converting it to an estimated count introduces uncertainty."
+  truth: "It outputs a point on a grid of phases. The count worked out from this point is an estimate, and usually not an integer."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import { guess } from '../../lib/sims/quantum-counting.ts';
@@ -13,27 +13,71 @@ import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Imagine a field of boxes, some marked with stars. You do not know how many stars there are. The quantum search trick turns a wave toward the marked boxes, but the speed of that turn depends on how many there are. If many boxes are marked, the turn is faster. If only one is marked, it is slower. This is quantum counting: use phase estimation to measure the turning rate of Grover's search step instead of running it just to find a star. In the lab, change the count and the size of the measuring grid, then measure one simulated result. Some counts give tidy peaks, while others spread across nearby results. The number worked out from one result is an estimate, not a count of individually opened boxes. The picture breaks because no box is opened: only the turning rate of one wave is measured.
+A hall has many closed boxes, and some hold a star. How many stars are there? Ordinarily you open some boxes at random and guess from the share of stars.
+
+One round of the quantum search turns a wave toward the star boxes. The more stars, the bigger the turn. With no star there is no turn. With a star in every box it is half a turn. Quantum counting measures the turn on a round scale, and works out the number of stars from the mark that it reads.
+
+Usually the turn lies between two marks. So the result is an estimate, such as 2.3 stars, and the next run can give another one. A finer scale helps, but needs more rounds. To halve the error takes about twice the rounds. Opening random boxes takes four times as many.
+
+The picture breaks because no single box is opened.
 
 </Depth>
 
 <Depth level="student">
 
-With [Grover's algorithm](/learn/grover/), the starting uniform state points into a two-dimensional plane of good and bad amplitudes. Its angle θ obeys sin²θ = M/N, where M is the number of marked inputs. A Grover round rotates by 2θ.
+**The turn.** One round of [Grover](/learn/grover/) turns the state by 2θ, where sin²θ = M/N. So the turn tells M.
 
-Think of that rotation as a clock whose speed is unknown. Apply [phase estimation](/learn/phase-estimation/) to the Grover iterate: its two relevant eigenphases are opposite angles, θ/π and −θ/π, measured in turns. Both give the same answer after applying the sine-squared formula. On a grid with B phase bins, a measured integer y yields the estimate N sin²(πy/B). For example, when all 16 items are marked and B=8, the only outcome is y=4, which decodes to 16. Increase counting bits to improve resolution at a cost in controlled Grover calls. Try the cases of no marks and all marks; the rotation model has simple limiting values.
+**Read it.** The round has two eigenstates with the phases θ/π and −θ/π, in full turns. The start state is an equal mix of both. [Phase estimation](/learn/phase-estimation/) with t control qubits gives an integer y from 0 to K − 1, where K = 2ᵗ. The estimate is N·sin²(πy/K). Both signs give the same estimate.
+
+**Example.** N = 16, M = 1: θ/π ≈ 0.080. With K = 16, 16 × 0.080 ≈ 1.29. So y = 1 is most likely, or 15 for the other sign. Both give 16·sin²(11.25°) ≈ 0.61, which rounds to 1. Together their chance is about 77%.
+
+**Limits.** The estimate is usually not an integer. Twice the K roughly halves the error bound and doubles the Grover rounds.
 
 </Depth>
 
 <Depth level="engineer">
 
-For N items and M marked, define $\theta=\arcsin\sqrt{M/N}$. For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the rounded count estimate for every possible y; it is not guaranteed to be an integer.
+Let $M$ of $N$ items be marked, $0<M<N$, and $\sin\theta=\sqrt{M/N}$ with $0<\theta<\pi/2$. As in the [Grover lesson](/learn/grover/), let $|\psi\rangle$ be the uniform start state, $|G\rangle$ and $|B\rangle$ its normalized marked and unmarked parts, and $Q=(2|\psi\rangle\langle\psi|-I)\,O$ one round.
 
-With N inputs and M marked and t phase bits (K=2^t bins), K−1 controlled Grover calls give a count error bounded by 2π√(M(N−M))/K+π²N/K² with probability at least 8/π² ([Brassard, Høyer, Mosca and Tapp, 2002, Theorem 13](https://arxiv.org/abs/quant-ph/0005055)). Dividing by N gives an additive fraction error O(1/K), hence O(1/ε) controlled Grover calls for worst-case fraction error ε at fixed confidence, assuming coherent controlled marking and uniform-state reflection access, in addition to initial state preparation. Classical independent uniform checks need Θ(1/ε²) samples for worst-case additive fraction error ε at fixed confidence, in the independent sampling model; reading all N entries gives an exact count. Exact count and rare-mark regimes have different costs.
+**Eigenphases.** In the plane of $|B\rangle$ and $|G\rangle$, $Q$ is a rotation by $2\theta$. Its eigenstates there are
+
+$$
+|g_\pm\rangle=\frac{|B\rangle\mp i|G\rangle}{\sqrt2},\qquad Q|g_\pm\rangle=e^{\pm2i\theta}|g_\pm\rangle,\qquad|\psi\rangle=\frac{e^{i\theta}|g_+\rangle+e^{-i\theta}|g_-\rangle}{\sqrt2}.
+$$
+
+So the phases are $\phi=\theta/\pi$ and $1-\theta/\pi$ in turns, each with weight $\frac12$. The eigenstates are orthogonal, so the two parts do not interfere. With $K=2^t$ grid values and $d=K\phi-y$, [phase estimation](/learn/phase-estimation/) reads $y$ with probability
+
+$$
+p(y)=\frac12\left(p_{\theta/\pi}(y)+p_{1-\theta/\pi}(y)\right),\qquad p_\phi(y)=\frac{\sin^2(\pi d)}{K^2\sin^2(\pi d/K)},
+$$
+
+with the value 1 if $d$ is a multiple of $K$. The estimate is $\widetilde M=N\sin^2(\pi y/K)$. It is the same for $y$ and $K-y$, so it does not matter which phase was read.
+
+For $M=0$ there is one phase, 0, and the estimate is 0. For $M=N$, $Q|\psi\rangle=-|\psi\rangle$. The phase is $\frac12$, so $y=K/2$, and the estimate is $N$. Both are always right. The sign of $Q$ matters here, because $Q$ is used under a control. With $-Q$, which acts the same as $Q$ in a search, the phases move by $\frac12$ and the formula gives an estimate of $N-M$.
+
+**Error.** With probability at least $8/\pi^2\approx0.81$, $y$ is one of the two grid values next to $K\phi$. Then the angle $\widetilde\theta=\pi y/K$, or $\pi-\pi y/K$ for the other phase, is off by $\Delta\le\pi/K$. From $\sin^2\widetilde\theta-\sin^2\theta=\sin(\widetilde\theta-\theta)\sin(\widetilde\theta+\theta)$ the error of the sine squared is at most $\Delta(\sin2\theta+\Delta)$. With $\sin2\theta=2\sqrt{M(N-M)}/N$,
+
+$$
+|\widetilde M-M|\le\frac{2\pi\sqrt{M(N-M)}}K+\frac{\pi^2N}{K^2}.
+$$
+
+This is [Brassard et al. (2002), Theorem 13](https://arxiv.org/pdf/quant-ph/0005055v1#page=21), with $k=1$ there. The median of $O(\log(1/\delta))$ runs keeps this bound with probability at least $1-\delta$.
+
+**Cost.** If the powers of $Q$ are built by repeating it, one run uses $K-1$ controlled rounds, so $K-1$ controlled uses of the oracle. The list counts oracle uses for a fixed chance of success, say $2/3$.
+
+- **$M/N$ up to $\pm\varepsilon$, worst case.** Quantum: $O(1/\varepsilon)$. Classical: $\Theta(1/\varepsilon^2)$ random samples. $N$ tests give $M$ exactly.
+- **$M$ up to $\pm\varepsilon M$, for $M\ge1$ and $0<\varepsilon\le1$.** Quantum: $O(\sqrt{N/M}/\varepsilon)$ on average. Classical: $O(N/(\varepsilon^2M))$ random samples on average.
+- **$M$ exactly.** Quantum: $\Theta(\sqrt{(M+1)(N-M+1)})$ on average. Classical: $\Theta(N)$ tests.
+
+The first line follows from the bound with $K$ of order $1/\varepsilon$. No quantum method with only the oracle has a smaller order than $1/\varepsilon$ as long as $\varepsilon\ge1/(2N)$ ([Nayak and Wu 1998, Theorem 1.11](https://arxiv.org/pdf/quant-ph/9804066v2#page=5)). For the other two, a first rough estimate chooses $K$ ([Theorem 15](https://arxiv.org/pdf/quant-ph/0005055v1#page=22) and [Theorem 17](https://arxiv.org/pdf/quant-ph/0005055v1#page=24)). In the last line, rounding gives $M$ when the error is below $\frac12$. If about half of the items are marked, this takes order $N$ uses. Then a classical test of every item is as good.
+
+**Without the Fourier transform.** The idea is from [Brassard, Høyer and Tapp (1998)](https://arxiv.org/pdf/quant-ph/9805082v1#page=8). [Aaronson and Rall (2020), Theorem 1](https://arxiv.org/pdf/1908.10846v3#page=4) reach the order of the second line with plain Grover rounds and measurements, and no controlled $Q$. [Amplitude estimation](/learn/amplitude-estimation/) is the same method for any circuit in place of the uniform start. All these costs assume a coherent oracle. They count its uses, not gates or time.
 
 </Depth>
 
-<Lab title="Count by measuring a phase" intro="Choose marked count M out of 16 and 3 to 5 phase bits. Inspect ideal bin probabilities and the count decoded from each bin, then draw one simulated measurement." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="Controlled Grover circuit and oracle synthesis. Query costs assume coherent marking access versus classical sampling/counting, not elapsed runtime.">
+In the lab, "Marked items out of 16" is M, and "Phase bits" is t. Each bar is the chance of one integer y. The list below the bars gives the estimate for each y. "≈" marks a rounded estimate. The chances in the list are rounded to six digits.
+
+<Lab title="Count by measuring a phase" intro="Choose how many of the 16 items are marked, and 3 to 5 phase bits. See the ideal chance of each integer and the count that it stands for. Then draw one simulated measurement." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="The controlled Grover circuit and how the oracle is built. The costs count uses of a coherent oracle, not gates or time.">
   <Guess {...guess} />
   <PhaseGrid mode="quantum-counting" />
 </Lab>

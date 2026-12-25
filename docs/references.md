@@ -36,6 +36,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | barrett-2013-memory | Barrett, Colbeck and Kent | 2013 | Memory Attacks on Device-Independent Quantum Cryptography | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.110.010503 | arXiv:1201.4407 | - | v6 p. 1 |
 | battistel-2023-realtime | Battistel et al. | 2023 | Real-Time Decoding for Fault-Tolerant Quantum Computing: Progress, Challenges and Outlook | arXiv | Preprint | Research | - | arXiv:2303.00054 | https://arxiv.org/pdf/2303.00054v2 | Preprint version of May 2023; read 24 December 2026 |
 | bernstein-2009-collision | Bernstein | 2009 | Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? | Author's website | Preprint | Research | - | - | https://cr.yp.to/hash/collisioncost-20090823.pdf | Version of 23 August 2009; read 24 December 2026 |
+| berry-2013-sparse | Berry et al. | 2013 | Exponential improvement in precision for simulating sparse Hamiltonians | arXiv | Paper | Research | - | arXiv:1312.1414 | https://arxiv.org/abs/1312.1414v2 | v2; Lemma 3.6 on p. 9 |
 | beullens-2022-ibm-note | Beullens | 2022 | Breaking Rainbow takes a weekend on a laptop | IBM Research blog | Docs | University | - | - | https://research.ibm.com/blog/breaking-rainbow-quantum-safe | Published 13 October 2022; an account of the paper, not the paper; read 24 December 2026 |
 | bichsel-2020-silq | Bichsel et al. | 2020 | Silq: a high-level quantum language with safe uncomputation and intuitive semantics | Proceedings of the 41st ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/3385412.3386007 | - | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf | pp. 1-3 |
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
@@ -57,6 +58,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
 | bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
 | caldwell-2025-nvqlink | Caldwell et al. | 2025 | Platform Architecture for Tight Coupling of High-Performance Computing with Quantum Processors | arXiv | Preprint | Research | - | arXiv:2510.25213 | https://arxiv.org/abs/2510.25213v1 | v1; authors at NVIDIA and other sites |
+| dohotaru-2008-exact | Dohotaru and Hoyer | 2008 | Exact quantum lower bound for Grover's problem | arXiv | Paper | Research | - | arXiv:0810.3647 | https://arxiv.org/abs/0810.3647v1 | v1; Theorem 9 on p. 6 |
+| grover-2005-fixed | Grover | 2005 | A different kind of quantum search | arXiv | Paper | Research | - | arXiv:quant-ph/0503205 | https://arxiv.org/abs/quant-ph/0503205v1 | v1; pp. 3 to 5 |
 | ma-2018-phase-matching | Ma, Zeng and Zhou | 2018 | Phase-Matching Quantum Key Distribution | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.031043 | arXiv:1805.05538 | - | v3 p. 1 |
 | nayak-1998-counting | Nayak and Wu | 1998 | The quantum query complexity of approximating the median and related statistics | arXiv | Paper | Research | - | arXiv:quant-ph/9804066 | https://arxiv.org/abs/quant-ph/9804066v2 | v2; Theorem 1.11 and Corollary 1.12 on p. 5 |
 | nvidia-2025-nvqlink-release | NVIDIA | 2025 | NVIDIA Introduces NVQLink | Press release | Docs | Intro | - | - | https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing | Read 24 December 2026 |
@@ -442,6 +445,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
 | yan-2025-dressed | Yan et al. | 2025 | Multi-dressed-state engineered Rydberg electrometry | arXiv | Preprint | Research | - | arXiv:2506.10541 | https://arxiv.org/abs/2506.10541v6 | v6, 3 June 2026 |
 | yin-2016-mdi | Yin et al. | 2016 | Measurement-Device-Independent Quantum Key Distribution Over a 404 km Optical Fiber | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.190501 | arXiv:1606.06821 | - | v1 pp. 2, 6 |
+| yoder-2014-fixed | Yoder, Low and Chuang | 2014 | Fixed-point quantum search with an optimal number of queries | arXiv | Paper | Research | - | arXiv:1409.3305 | https://arxiv.org/abs/1409.3305v2 | v2; pp. 1 and 2 |
 | yoshioka-2024-crossover | Yoshioka et al. | 2024 | Hunting for quantum-classical crossover in condensed matter problems | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00839-4 | arXiv:2210.14109 | https://arxiv.org/abs/2210.14109 | - |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
@@ -2233,13 +2237,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | regev-factoring | ragavan-2024-factoring | Full paper: space-efficient version of Regev's algorithm | https://arxiv.org/abs/2310.00899 |
 | regev-factoring | pilatte-2024-correctness | Theorems 1.1, 1.2 and 3.18, unconditional modified algorithms | https://arxiv.org/abs/2404.16450 |
 | grover | watrous-2025-understanding | Grover's algorithm: Description of Grover's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description |
-| grover | grover-1996-search | Original algorithm | https://arxiv.org/abs/quant-ph/9605043 |
-| grover | bennett-1997-strengths | Section 3, query lower bound | https://arxiv.org/abs/quant-ph/9701001 |
+| grover | grover-1996-search | Section 3, the algorithm, p. 3 | https://arxiv.org/pdf/quant-ph/9605043v3#page=3 |
+| grover | bennett-1997-strengths | Section 3, query lower bound, pp. 7 and 8 | https://arxiv.org/pdf/quant-ph/9701001v1#page=7 |
 | amplitude-amplification | dewolf-notes | Section 7.3, Amplitude amplification | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=68 |
-| amplitude-amplification | lin-2022-notes | Section 2.3, Amplitude amplification | https://arxiv.org/abs/2201.08309 |
-| amplitude-amplification | brassard-2002-amplification | Full paper: amplitude amplification and estimation | https://arxiv.org/abs/quant-ph/0005055 |
+| amplitude-amplification | lin-2022-notes | Section 2.3, Amplitude amplification, PDF p. 33 | https://arxiv.org/pdf/2201.08309v1#page=33 |
+| amplitude-amplification | brassard-2002-amplification | Section 2, Theorems 2 to 4, pp. 4 to 11 | https://arxiv.org/pdf/quant-ph/0005055v1#page=4 |
 | quantum-counting | childs-notes | Section 19.3, Amplitude amplification and quantum counting | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=96 |
-| quantum-counting | brassard-1998-counting | Full paper: quantum counting | https://arxiv.org/abs/quant-ph/9805082 |
+| quantum-counting | brassard-1998-counting | Section 4 and Theorem 5, p. 8 | https://arxiv.org/pdf/quant-ph/9805082v1#page=8 |
+| quantum-counting | brassard-2002-amplification | Section 4, Theorems 13 to 17, pp. 21 to 24 | https://arxiv.org/pdf/quant-ph/0005055v1#page=21 |
 | amplitude-estimation | lin-2022-notes | Section 4.2, Amplitude estimation, PDF p. 57 | https://arxiv.org/pdf/2201.08309v1#page=57 |
 | amplitude-estimation | dalzell-2023-survey | Section 14.2, Amplitude estimation, PDF p. 256 | https://arxiv.org/pdf/2310.03011v2#page=256 |
 | amplitude-estimation | brassard-2002-amplification | Section 4, Theorems 11 and 12, pp. 17 to 19 | https://arxiv.org/pdf/quant-ph/0005055v1#page=17 |

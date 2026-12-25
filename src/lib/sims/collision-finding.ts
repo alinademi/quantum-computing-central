@@ -10,4 +10,4 @@ export const lab:Lab={controls:[choice('k','Stored distinct outputs',['2','1','4
  steps[0].note+=' The stored table is prepared classically; measuring search indices samples only the ideal marked-state search.';
  return steps;}};
 
-export const guess=makeGuess({question:'With 8 stored labels and 1 Grover round, what is the marked probability?',choices:['0','1/2','1'],answer:[0,.5,1].findIndex(p=>Math.abs(Number(lab.run({k:'8',j:'1'}).at(-1)!.rows!.find(r=>r.label==='Marked probability')!.value)-p)<1e-12),why:'At k=8 and one round, half the 16 inputs are marked. Reflection does not improve the marked probability in this setting.'});
+export const guess=makeGuess({question:'With 8 stored distinct outputs and 1 Grover round, what is the marked probability?',choices:['0','1/2','1'],answer:[0,.5,1].findIndex(p=>Math.abs(Number(lab.run({k:'8',j:'1'}).at(-1)!.rows!.find(r=>r.label==='Marked probability')!.value)-p)<1e-12),why:'Choose Stored distinct outputs 8 and Grover rounds 1. Half of the 16 inputs are marked, so θ = 45°. One round makes this 135°, and sin² is again 1/2. With half of the inputs marked, no number of rounds helps.'});

@@ -3,7 +3,7 @@ description: "Combine Pauli operators on several wires and use the sign-counting
 answer: "A Pauli string is a tensor product of single-qubit I, X, Y and Z operators. Such strings describe observables and form an operator basis."
 myth:
   claim: "Every pair of Pauli strings anticommutes if any position differs."
-  truth: "Count sites where both letters are nonidentity and different. The strings anticommute only when that count is odd."
+  truth: "Count the sites where both letters are nonidentity and different. The strings anticommute exactly when that count is odd. X⊗Z and Z⊗X differ at both sites, yet they commute."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -13,13 +13,17 @@ import { lab, guess } from '../../lib/sims/pauli-strings.ts';
 
 <Depth level="kid">
 
-Imagine a row of three arrows. Each instruction has a mark above each arrow telling you to leave it alone or turn it half a circle around one of three axes. The corresponding single-qubit rotations differ from Pauli matrices by a global phase. Two rows of instructions can be performed in either order. In this quantum version, when two different active marks meet at a place, reversing their order produces a minus sign. Two such signs cancel, while a single sign remains. Count the mismatched active marks to decide whether the rows commute. The picture breaks because plain arrows do not track quantum signs; these instructions change a wave that can describe linked wires together. Weighted sums of these instruction matrices also describe operators beyond individual instructions.
+Imagine a row of three arrows. A row of instructions has one mark above each arrow: leave it alone, or turn it half a circle around one of three axes. Now take two such rows and carry them out one after the other. Does the order matter? In the quantum version, look at each place. If both marks there are active and they differ, swapping the order gives a minus sign. Two minus signs cancel. So an even count means that both orders do the same. An odd count leaves one minus sign on the whole wave, and measuring that wave alone cannot show it.
+
+The picture breaks because a plain arrow keeps no such sign: for plain arrows these half turns give the same result in either order. The marks also act on one shared wave, which can describe linked arrows together. Rows like these are building blocks too: add them up with the right weights, and you get every other operation on the same arrows.
 
 </Depth>
 
 <Depth level="student">
 
-A [Pauli](/learn/pauli/) string assigns one of I, X, Y or Z to every qubit. XZI means X on the first, Z on the second, and identity on the third. This is a [tensor product](/learn/tensor-product/). To swap the order of two strings, count sites having two different letters, neither I. Each gives a minus sign because those local matrices anticommute. Even count: the strings [commute](/learn/commutators/). Odd count: they anticommute. For example $X\otimes Z$ and $Z\otimes X$ commute because both sites give a sign change; $X\otimes Z$ and $Z\otimes Z$ anticommute because only the first site gives one. Even when the order gives a minus sign, the two output states differ only by global phase, invisible to measurement alone. Compare both matrix products.
+A [Pauli](/learn/pauli/) string assigns one of I, X, Y or Z to every qubit. XZI means X on the first, Z on the second, and identity on the third. It is short for the [tensor product](/learn/tensor-product/) $X\otimes Z\otimes I$. To swap the order of two strings, count sites having two different letters, neither I. Each gives a minus sign because those local matrices anticommute. Even count: the strings [commute](/learn/commutators/). Odd count: they anticommute. For example $X\otimes Z$ and $Z\otimes X$ commute because both sites give a sign change; $X\otimes Z$ and $Z\otimes Z$ anticommute because only the first site gives one. Even when the order gives a minus sign, the two output states differ only by global phase, invisible to measurement alone.
+
+Each string is also an [observable](/learn/observables/), a quantity you can measure. The string of only I always gives +1; every other string has the two possible results +1 and −1. And every matrix on the same qubits is a weighted sum of strings. In the lab, compare both matrix products.
 
 </Depth>
 

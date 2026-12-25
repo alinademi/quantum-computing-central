@@ -63,7 +63,7 @@ for one common phase α. The lab restores the placement, so $P_{out}=P_{in}$, an
 
 **Why rules of thumb.** Even the question "is there a placement that needs no SWAP?" is NP-complete, if the circuit and the coupling map are both part of the input and gates may not be rewritten. Proof: a placement is easy to check. Now take any graph with $n\ge3$ sites as the coupling map, where each link works in both directions, and the circuit CNOT(0,1), CNOT(1,2), …, CNOT(n−1,0). It runs without a SWAP exactly if the graph has a closed tour through all sites that uses only links, a Hamiltonian cycle, and finding out if a graph has one is NP-complete ([Erickson, Algorithms, Section 12.11](https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf#page=24)). So finding the fewest SWAPs is NP-hard: a method that is fast for every input would prove P = NP. This is about the worst case. Tools use heuristics such as SABRE ([Li, Ding and Xie, 2019, Section IV.B](https://arxiv.org/pdf/1809.02573v2#page=5)), which picks each SWAP by a score of how close it brings the next pairs. It does not promise the fewest.
 
-A [universal](/learn/universal/) native set makes translation possible for every gate. It says nothing about links or timing.
+A [universal](/learn/universal/) native set makes translation possible for every gate, up to a global phase. It says nothing about links or timing.
 
 </Depth>
 

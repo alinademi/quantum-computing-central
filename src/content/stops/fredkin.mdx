@@ -1,9 +1,9 @@
 ---
 description: "Use a third qubit to control a swap, and verify that the number of ones is conserved."
-answer: "The Fredkin gate swaps two target qubits only when its control is 1."
+answer: "The Fredkin gate, or controlled SWAP, swaps two target qubits only when its control is 1. It undoes itself, and it never changes how many 1s a bit string has."
 myth:
   claim: "SWAP never entangles separate inputs, so controlled SWAP cannot either."
-  truth: "A superposed control and distinct target states can become entangled by Fredkin."
+  truth: "With the control in a superposition, the swap happens in one part of the state only. Fredkin turns |+⟩|0⟩|1⟩ into (|001⟩ + |110⟩)/√2, which is entangled."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,27 +13,41 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine two labeled boxes and a lever. When the lever is off, leave the boxes exactly where they are. When it is on, exchange them. If one box carries a red ball and the other a blue ball, they trade places, but no ball is added or lost. Use the same lever and exchange again to undo it.
+Imagine two boxes and a lever. A box can hold a ball or be empty. When the lever is off, the boxes stay where they are. When it is on, the boxes change places. If one box has a ball and the other is empty, the ball moves to the other side. If both have a ball, or both are empty, nothing seems to happen. No ball is ever added or lost. Use the same lever again and everything is back.
 
-In the ideal quantum model the lever has a wave-like description of its possible results. The two boxes may become linked to it through the exchange. The picture breaks because the boxes and lever do not have definite hidden values for every measurement; the exchange changes a joint quantum state.
+Write 1 for a ball or a lever that is on, and 0 for an empty box or a lever that is off. The number of 1s never changes. This is the Fredkin gate: the lever is its control, and the two boxes are its targets. It can be done in one step, or in three smaller steps that each flip one mark under a condition. In the lab, q0 is the lever, and a control of + is a lever in a wave with equal parts for off and on. The three smaller steps are a CNOT, a Toffoli and a CNOT. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks here. A real lever is off or on. With the control in +, the boxes change places in one part of the wave and stay in the other. The lever and the boxes then share one wave, and none of them has a state of its own. If the two boxes hold the same, nothing links them.
 
 </Depth>
 
 <Depth level="student">
 
-Fredkin is controlled SWAP. On input (c,a,b), control 0 leaves both targets alone; control 1 exchanges a and b. It preserves the number of 1s in each basis string: 101 becomes 110, for example. In a superposition it preserves the probability distribution of that total, not necessarily a definite count. The gate is reversible.
+Fredkin is a controlled SWAP. On input (c, a, b), control c = 0 leaves both targets alone, and c = 1 exchanges a and b. Only 101 and 110 change: each becomes the other. The other six inputs stay as they are. The number of 1s in the string never changes, and a second Fredkin undoes the first.
 
-One construction uses CNOT from a to b, [Toffoli](/learn/toffoli/) from c and b to a, then CNOT from a to b again. A superposed control |+⟩ with target bits 01 produces equal amplitudes for 001 and 110, an entangled state. The direct and decomposed versions have the same amplitudes for all inputs. Try a target pair with unequal bits to see the change.
+It can be built from three gates you know: CNOT from a to b, [Toffoli](/learn/toffoli/) with controls c and b and target a, then CNOT from a to b again. Follow 110, so c = 1, a = 1, b = 0. The first CNOT gives 111. The Toffoli flips a, because c and b are 1: 101. The last CNOT does nothing, because a is 0. The result is 101. In between the number of 1s was 3, but at the end it is 2 again.
+
+Now put the control in |+⟩ = (|0⟩ + |1⟩)/√2, with targets 01. The state is (|001⟩ + |101⟩)/√2. Fredkin leaves the first part alone and swaps in the second: (|001⟩ + |110⟩)/√2. This state cannot be split into one state for the control and one for the targets, so it is entangled. Reading the control as 0 leaves the targets in 01, and reading it as 1 leaves them in 10. With equal targets, 00 or 11, the swap changes nothing and no entanglement appears. For a superposition the number of 1s need not be one definite number, but the chance of each number stays the same.
 
 </Depth>
 
 <Depth level="engineer">
 
-The controlled-SWAP matrix is $|0\rangle\langle0|\otimes I_4+|1\rangle\langle1|\otimes\mathrm{SWAP}$, so its square is identity. It also preserves the Hamming weight of every basis string, since it only permutes targets. Label control c and targets a,b. CNOT a→b, Toffoli (c,b)→a, CNOT a→b implements Fredkin; checking basis inputs proves the linear maps coincide. Some texts swap when the control is 0 instead ([Preskill notes, chapter 6, p. 16](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=16)); applying X to the control before and after that gate gives the control-on-one convention used here.
+With control on 1 the matrix is $F=|0\rangle\langle0|\otimes I_4+|1\rangle\langle1|\otimes\mathrm{SWAP}$. It is unitary, and $F^2=I$ because $\mathrm{SWAP}^2=I$. It permutes the basis strings and keeps the number of 1s of each, the Hamming weight. So for any input state, the probability of each weight is the same before and after.
+
+Write $c$ for the control and $a,b$ for the targets. The three gates CNOT $a\to b$, Toffoli $(c,b)\to a$, CNOT $a\to b$ act on basis states as
+
+$$
+(c,a,b)\to(c,a,a\oplus b)\to(c,\,a\oplus c(a\oplus b),\,a\oplus b)\to(c,\,a\oplus c(a\oplus b),\,b\oplus c(a\oplus b)).
+$$
+
+For $c=0$ this is $(0,a,b)$. For $c=1$ it is $(1,b,a)$. The two linear maps agree on a basis, so they are equal.
+
+For control $x|0\rangle+y|1\rangle$ and targets $|\alpha\rangle|\beta\rangle$ the output is $x|0\rangle|\alpha\rangle|\beta\rangle+y|1\rangle|\beta\rangle|\alpha\rangle$. The control stays unentangled exactly when $xy=0$ or when $|\alpha\rangle|\beta\rangle$ and $|\beta\rangle|\alpha\rangle$ are equal up to a phase, that is, when $|\alpha\rangle$ and $|\beta\rangle$ are the same state.
 
 </Depth>
 
-<Lab title="Control a swap" intro="Try the direct operation and its three-operation decomposition, including a superposed control." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Control a swap" intro="Choose the control and the two targets, and count the 1s before and after. Do the swap as one gate or as three smaller gates. Then try the control in +." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="fredkin" lab={lab} />
 </Lab>

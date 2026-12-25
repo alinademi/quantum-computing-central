@@ -1,0 +1,95 @@
+---
+description: "Send a gate circuit and a neutral-atom program to local simulators with the same Amazon Braket call."
+answer: "The Amazon Braket SDK is Amazon's open-source Python kit. The same run call, with a number of shots, takes a circuit of gates or an analog program for neutral atoms, and sends it to a simulator on your computer or to a device in Amazon's cloud."
+myth:
+  claim: "Every quantum program is a list of gates."
+  truth: "Not so. A neutral-atom program in Braket gives atom positions and a laser drive over time, with no gates."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/braket.ts';
+
+<Depth level="kid">
+
+Some quantum machines are told what to do step by step. Others are set up and left to move: you place [atoms](/learn/neutral-atoms/), shine light on them for a while, and look.
+
+Amazon's Braket kit talks to both kinds in the same way. It reaches simulators, and over the internet the machines of several makers. Put two atoms close together and the light almost never excites both of them. Move them far apart and it excites each one.
+
+Where the picture breaks: an atom is not a light switch. At distances in between, the answer is a matter of chance.
+
+</Depth>
+
+<Depth level="student">
+
+**Install.** In a fresh virtual environment (the [README](https://github.com/amazon-braket/amazon-braket-sdk-python/blob/v1.129.0/README.md) says how):
+
+```sh
+python -m pip install amazon-braket-sdk==1.129.0
+```
+
+**One call, two kinds of program.** `braket_sv` is a gate simulator and `braket_ahs` a [neutral-atom simulator](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-hello-ahs.html). Both run on your computer. No account is needed.
+
+```python
+import numpy as np
+from braket.ahs import AnalogHamiltonianSimulation, AtomArrangement, DrivingField
+from braket.circuits import Circuit
+from braket.devices import LocalSimulator
+from braket.timings.time_series import TimeSeries
+
+OMEGA = 15_708_000  # drive strength, rad/s
+T = 0.0000002       # seconds: a half turn for one atom alone
+
+def flat(value):
+    series = TimeSeries()
+    series.put(0, value)
+    series.put(T, value)
+    return series
+
+def atoms_program(gap):
+    atoms = AtomArrangement().add((0, 0)).add((gap, 0))
+    drive = DrivingField(amplitude=flat(OMEGA), phase=flat(0), detuning=flat(0))
+    return AnalogHamiltonianSimulation(register=atoms, hamiltonian=drive)
+
+def counts(device, program, attribute):
+    np.random.seed(1)
+    result = LocalSimulator(device).run(program, shots=1000).result()
+    found = result.measurement_counts if attribute == 'bits' else result.get_counts()
+    return dict(sorted(found.items()))
+
+print('circuit', counts('braket_sv', Circuit().h(0).cnot(0, 1), 'bits'))
+print('atoms 5 um apart', counts('braket_ahs', atoms_program(0.000005), 'states'))
+print('atoms 50 um apart', counts('braket_ahs', atoms_program(0.00005), 'states'))
+```
+
+It printed, in one run:
+
+```text
+circuit {'00': 489, '11': 511}
+atoms 5 um apart {'gg': 363, 'gr': 310, 'rg': 327}
+atoms 50 um apart {'rr': 1000}
+```
+
+The circuit gave the usual [Bell](/learn/bell-states/) counts. They changed between our two runs, although the listing sets a seed. For atoms, `g` is the ground state and `r` the [excited Rydberg state](/learn/rydberg/). At 5 µm no shot had both atoms excited. At 50 µm every shot had both. The two distances, 5 µm and 50 µm, are our choice of near and far.
+
+</Depth>
+
+<Depth level="engineer">
+
+**The model.** With ħ = 1, H = Σᵢ (Ω/2)(|gᵢ⟩⟨rᵢ| + |rᵢ⟩⟨gᵢ|) + V n₁n₂. Here g is the ground state, r the excited state, Ω the drive strength, nᵢ is 1 when atom i is excited, and V = C6/d⁶ for two atoms a distance d apart. The local simulator uses [C6 = 5.42 × 10⁻²⁴](https://github.com/amazon-braket/amazon-braket-default-simulator-python/blob/v1.43.4/src/braket/analog_hamiltonian_simulator/rydberg/constants.py#L26) in SI units, and [adds it for each excited pair](https://github.com/amazon-braket/amazon-braket-default-simulator-python/blob/v1.43.4/src/braket/analog_hamiltonian_simulator/rydberg/rydberg_simulator_helpers.py#L127).
+
+**Why the counts look so.** The pulse lasts so that Ω·t = π, which fully excites one atom on its own. Far apart, V is tiny, so both atoms turn fully. Close together, the state with both excited is out of reach, and the drive couples the start to the shared state with one excitation at √2 Ω. The chance that one is excited is then sin²(π/√2), about 0.633, in the limit of strong [blockade](/learn/rydberg/). Our run gave 637 of 1000. At 5 µm, V/Ω is about 22.
+
+**Shots.** This local simulator [does not offer shots=0](https://github.com/amazon-braket/amazon-braket-default-simulator-python/blob/v1.43.4/src/braket/analog_hamiltonian_simulator/rydberg/rydberg_simulator.py#L168) for atom programs.
+
+**The cloud.** With an AWS account the same `run` call reaches simulators on AWS and [machines from several makers](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html): AQT, IonQ, IQM, QuEra and Rigetti (read 24 December 2026). See [real hardware in the cloud](/learn/cloud/). We ran nothing there.
+
+**Run on 24 December 2026** with Python 3.12.13, amazon-braket-sdk 1.129.0 and its default simulator 1.43.4, on our own computer with no network.
+
+</Depth>
+
+<Lab title="Two atoms, near or far" intro="Move two atoms apart and see how often both are excited by a pulse that would excite one atom alone." model="Exact simulation" notShown="Braket itself, pulse shapes, decay, atom motion, readout errors and real devices.">
+  <Guess {...guess} />
+  <CalcLab id="braket" lab={mathLab} />
+</Lab>

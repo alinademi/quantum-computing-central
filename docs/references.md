@@ -2068,7 +2068,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
 | two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
 | two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |
-| circuit-identities | dewolf-notes | Section 20.2, Clifford circuits | https://arxiv.org/pdf/1907.09415v6#page=186 |
+| circuit-identities | dewolf-notes | Chapter 1, Exercises 3 and 4: HXH = Z, and Hadamards that turn a CNOT around | https://arxiv.org/pdf/1907.09415v6#page=23 |
 | circuit-identities | wilde-qit | Section 3.3.4, Hadamard Gate | https://markwilde.com/qit-notes.pdf#page=80 |
 | phase-kickback | watrous-2025-understanding | Deutsch's algorithm: Further remarks on the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm#further-remarks-on-the-phase-kickback |
 | phase-kickback | watrous-2025-understanding | Phase estimation procedure: Using the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#using-the-phase-kickback |

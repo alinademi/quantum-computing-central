@@ -1456,6 +1456,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | childs-2013-boolean-shift | Childs, Kothari, Ozols and Roetteler | 2013 | Easy and hard functions for the Boolean hidden shift problem | arXiv | Paper | Research | - | arXiv:1304.4642 | https://arxiv.org/abs/1304.4642v1 | v1; Theorem 8 on p. 6 |
 | childs-2010-isogenies | Childs, Jao and Soukharev | 2010 | Constructing elliptic curve isogenies in quantum subexponential time | arXiv | Paper | Research | - | arXiv:1012.4019 | https://arxiv.org/abs/1012.4019 | First arXiv version 2010 |
 | mcardle-2018-imaginary | McArdle et al. | 2019 | Variational ansatz-based quantum simulation of imaginary time evolution | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0187-2 | arXiv:1804.03023 | https://arxiv.org/abs/1804.03023 | First arXiv version 2018 |
+| coppersmith-1994-aqft | Coppersmith | 1994 | An approximate Fourier transform useful in quantum factoring | arXiv | Paper | Research | - | arXiv:quant-ph/0201067 | https://arxiv.org/abs/quant-ph/0201067v1 | IBM Research Report RC19642 of 1994, on arXiv since 2002; gate count on PDF p. 7 |
+| cleve-2000-parallel | Cleve and Watrous | 2000 | Fast parallel circuits for the quantum Fourier transform | arXiv | Paper | Research | - | arXiv:quant-ph/0006004 | https://arxiv.org/abs/quant-ph/0006004v1 | v1; Theorems 1 and 2 on p. 3 |
 | cleve-1997-revisited | Cleve et al. | 1997 | Quantum Algorithms Revisited | arXiv | Paper | Research | - | arXiv:quant-ph/9708016 | https://arxiv.org/abs/quant-ph/9708016 | First arXiv version 1997 |
 | wang-2020-qudits | Wang et al. | 2020 | Qudits and high-dimensional quantum computing | arXiv | Paper | Research | - | arXiv:2008.00959 | https://arxiv.org/abs/2008.00959 | First arXiv version 2020 |
 | pilatte-2024-correctness | Pilatte | 2024 | Unconditional correctness of recent quantum algorithms for factoring and computing discrete logarithms | arXiv | Paper | Research | - | arXiv:2404.16450 | https://arxiv.org/abs/2404.16450 | First arXiv version 2024; journal version Forum of Mathematics, Pi 14 (2026), e5 |
@@ -2185,7 +2187,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hidden-shift | childs-2010-isogenies | Section 5, from isogenies to a hidden shift, pp. 9 to 11 | https://arxiv.org/pdf/1012.4019v3#page=9 |
 | qft | watrous-2025-understanding | Phase estimation procedure: Quantum Fourier transform | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#quantum-fourier-transform |
 | qft | dewolf-notes | Section 4.4, The quantum Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=43 |
-| qft | cleve-1997-revisited | Section 4 and Figure 5, Fourier circuit | https://arxiv.org/abs/quant-ph/9708016 |
+| qft | cleve-1997-revisited | Section 4 and Figure 5, the circuit, pp. 8 and 9 | https://arxiv.org/pdf/quant-ph/9708016v1#page=8 |
 | phase-estimation | watrous-2025-understanding | Phase estimation and factoring: Phase estimation procedure | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure |
 | phase-estimation | dewolf-notes | Section 4.6, Application: phase estimation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=45 |
 | phase-estimation | cleve-1997-revisited | Section 5 and Appendix C, phase estimation | https://arxiv.org/abs/quant-ph/9708016 |

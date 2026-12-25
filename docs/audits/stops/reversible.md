@@ -64,6 +64,10 @@ The strongest attack that failed: random memory and bath states with a random un
 
 The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 64 settings, 256 steps, 1536 amplitudes and chances, 320 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The four heat rows read ≈ 2.8710 × 10⁻²¹, ≈ 7.3688 × 10⁻²², ≈ 3.8280 × 10⁻²³ and ≈ 9.5699 × 10⁻²⁴. The one-change-at-a-time run was repeated on the lab file with the new display: 81 changes, 7 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 7 changed a number, a text, the Guess or a draw.
 
+One more finding, P3: rv-21, fixed in d76a8f46590f090438ae316e0b0270eaafded702.
+
+Another script changed each number written in the lab file, one at a time: plus 1, and inside a list also to 0. 22 changes, 1 not seen by the tests. It was run over all settings and the same draws, 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, and it changed no number, text, Guess or draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
@@ -72,11 +76,11 @@ The shared lab display changed with #657, so the page was run again in Chromium 
 - Bennett 1973 was not opened. The method was read in Preskill, the credit in Li and Vitányi.
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
+## Changed claims, 2026-12-25, revision bfaad5a9b701850f1eee4ac5749b2ea66c8bb40d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
-| rv-13 | (x, y) to (x, y ⊕ f(x)) is reversible for every f of finitely many bits; x to f(x) alone only for a bijection | PROVEN | Proof 1 |
+| rv-13 | (x, y) to (x, y ⊕ f(x)) is reversible for every f of finitely many bits, with one bit of y for each bit of f(x); x to f(x) alone only for a bijection | PROVEN | Proof 1 |
 | rv-14 | Toffoli and constants give NAND and copies, so every finite Boolean calculation | PROVEN | Proof 2 |
 | rv-15 | t NAND and copy gates need 2t Toffoli gates and m CNOTs, with clean helper bits | PROVEN | Proof 2 |
 | rv-16 | T = 2^k equal steps: at most k + 1 stored results, 3^k = T^(log₂3) steps | PROVEN and SOURCE-VERIFIED | Proof 2; a full search with 1 to 4 stored results reaches 1, 3, 7 and 15 steps; Preskill, pp. 18 and 19 |
@@ -84,3 +88,4 @@ The shared lab display changed with #657, so the page was run again in Chromium 
 | rv-18 | For a reversible gate the bound is zero, which says nothing about real hardware | PROVEN | Proof 3 |
 | rv-19 | 00, 01 and 10 at 1/3 each lose about 1.58 bits | PROVEN | Proof 5 |
 | rv-20 | Guess: Fredkin sends 110 to 101 | PROVEN | Proof 1 |
+| rv-21 | "XOR f(x) into an extra bit" for any function f (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | FALSE if f(x) has more than one bit | It needs one extra bit for each bit of f(x). Replaced by rv-13 |

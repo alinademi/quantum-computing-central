@@ -55,12 +55,16 @@ The kid level says what a matrix row is, because the lab shows them. The student
 
 The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 120 settings (the menu keeps the angle for X and Z, so 60 of them differ), 660 steps, 2400 amplitudes and chances, 240 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 74 changes, 3 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 3 changed a number, a text, the Guess or a draw.
 
+One more finding, P3: ht-18, fixed in d37742d337dece043414c2c507ed9609b33de269.
+
+Another script changed each number written in the lab file, one at a time: plus 1, and inside a list also to 0. 15 changes, 1 not seen by the tests. It was run over all settings and the same draws, 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, and it changed no number, text, Guess or draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
 - `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were run, not changed. The shared lab shows ideal odds as whole percents (37.5% reads 38%), under the heading "ideal probability (rounded)".
 
-## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
+## Changed claims, 2026-12-25, revision bfaad5a9b701850f1eee4ac5749b2ea66c8bb40d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -68,6 +72,7 @@ The shared lab display changed with #657, so the page was run again in Chromium 
 | ht-12 | \|+⟩ with P(90°): z = (1 + i)/2, chance of 0 is 3/4 in each test | PROVEN | ½(1 + i), and (1 + ½)/2 = 3/4 |
 | ht-13 | 1/ε² shots make one standard deviation at most ε | PROVEN | (1 − E²)/N ≤ 1/N |
 | ht-14 | N ≥ 2ln(2/δ)/ε² shots miss by ε or more with chance at most δ; about 7.4/ε² for δ = 0.05 | PROVEN | Proof 3 |
-| ht-15 | After a result the data lie along (I ± U)\|ψ⟩, and stay only for an eigenstate; there p(0) = cos²(φ/2) | PROVEN | Proof 1 |
+| ht-15 | After a result the data lie along (I ± U)\|ψ⟩ in the real test and (I ∓ iU)\|ψ⟩ in the imaginary test, upper sign for 0, and stay only for an eigenstate; there p(0) = cos²(φ/2) in the real test | PROVEN | Proof 1, with −iU in place of U for the imaginary test |
 | ht-16 | With the preparation, controlled U and their inverses, amplitude estimation needs O(1/ε) uses at fixed confidence | PROVEN from the bound in the lesson it links to | Brassard et al. bound 2π√(p(1 − p))/M + π²/M² with p = p(0) |
 | ht-17 | Guess: \|−⟩, X, imaginary part: chance 50% | PROVEN | X\|−⟩ = −\|−⟩, z = −1 |
+| ht-18 | "A result of 0 leaves the data along \|ψ⟩ + U\|ψ⟩", with no word on which test (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | FALSE for the imaginary test | There it is \|ψ⟩ − iU\|ψ⟩. Replaced by ht-15 |

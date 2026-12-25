@@ -64,7 +64,7 @@ All fixed in 88eb2ab0b29e304201c2d0dd3ec2b891a39ed4b9.
 
 The strongest attack that failed: a rational angle for the turn made of H and T. Its number u is not an algebraic integer.
 
-## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
+## Changed claims, 2026-12-25, revision bfaad5a9b701850f1eee4ac5749b2ea66c8bb40d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -75,12 +75,17 @@ The strongest attack that failed: a rational angle for the turn made of H and T.
 | uv-17 | At least (4ⁿ − 1)/15 gates for almost all unitaries, exact, no extra qubits | PROVEN | Proof 6 |
 | uv-18 | A measurement chance changes by at most 2ε; for one qubit the Frobenius distance is √2 times the operator distance | PROVEN | Proofs 5 and 7 |
 | uv-19 | Guess: for 17° about y and at most four gates, no gate at all is nearest | PROVEN | The test multiplies all 120 lists of 1 to 4 gates |
+| uv-20 | Heading "Errors add up slowly" (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | Unclear: they add at most one by one, and "slowly" has no measure | Proof 5. Now "Errors only add up" |
 
 ## After the ten lessons were joined
 
 The kid level says what a matrix row is, because the lab shows them. Changed in 512084a6f69da0ae0738a66d2544f7d71217c93b.
 
 The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 36 settings, 108 steps, 432 amplitudes and chances, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such.
+
+One more finding, P3: uv-20, fixed in bfaad5a9b701850f1eee4ac5749b2ea66c8bb40d.
+
+Another script changed each number written in the lab file, one at a time: plus 1, and inside a list also to 0. 21 changes, all seen by the tests. In the file of the second Guess, 8 changes, 7 not seen. None of the 7 changed the question, the choices, the answer or the reason.
 
 ## Not checked
 

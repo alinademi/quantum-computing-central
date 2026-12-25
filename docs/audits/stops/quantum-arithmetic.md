@@ -20,7 +20,7 @@ L = `src/content/stops/quantum-arithmetic.mdx`, S = `src/lib/sims/quantum-arithm
 
 ## Proofs
 
-1. For fixed a, b to (a + b) mod 2^m is a bijection with inverse b − a mod 2^m. Two's complement stands for the same residues, so the map is the same.
+1. For fixed a, b to (a + b) mod 2^m is a bijection with inverse b − a mod 2^m. Two's complement with m bits stands for the same residues, so the map is the same if a and b both have m bits. An a with n < m bits must first get its sign bit repeated: without this its value is off by 2^n when it is negative, and 2^n is not 0 modulo 2^m. Checked on all inputs for n = 1 to 5 and m = n to 7.
 2. MAJ: a ⊕ (c ⊕ a)(b ⊕ a) differs from a only if b and c both differ from a, and then b = c is the majority. If one of them equals a, a is the majority. By induction the wire of a_i holds c_(i+1), and the copy gives z ⊕ c_n. UMA: the same Toffoli restores a_i, the CNOT from a_i restores c_i, and the last CNOT gives b_i ⊕ a_i ⊕ c_i. Then the wire of c_i, which is a_(i−1) after its MAJ, is ready for the next UMA. Each MAJ and UMA has 2 CNOTs and 1 Toffoli: 2n Toffolis and 4n + 1 CNOTs. The improved circuit of the paper (Fig. 5) was written again from its text: right on all inputs for n = 4 and 5, and for n = 4, 5, 6, 8, 12 it has 2n − 1 Toffolis, 5n − 3 CNOTs, 2n − 4 X gates, and 2n + 4 layers when X gates are not counted, as the paper says. In the circuit of Vedral and others the first carry step has 1 Toffoli and each other one 2, so n steps up and n − 1 back give (2n − 1) + (2n − 3) = 4n − 4 Toffolis for n ≥ 2, with n − 1 helpers. Checked on all inputs for n = 1 to 5.
 3. F\|b⟩ has the phase e^(2πi by/2^m) at y. Times e^(2πi ay/2^m) this is the phase of a + b, and it depends on a + b modulo 2^m only. With a = Σ a_i 2^i and y = Σ y_j 2^j the phase is a product over pairs (i, j), and it is 1 if i + j ≥ m. The pairs left: Σ_(i<n) (m − i) = nm − n(n−1)/2. The usual QFT circuit has one H for each wire and one controlled phase for each pair of wires. If a is known, all factors for one y_j join to one phase.
 4. Two bits: a < b if the high bits are 0, 1, or if they are equal and the low bits are 0, 1. The three cases exclude each other, so three flips never cancel. For n bits: flipping every bit gives 2^n − 1 − a, and 2^n − 1 − a + b ≥ 2^n is the same as b − a ≥ 1. For a = b the sum is 2^n − 1 and there is no carry. Checked on all inputs for n = 1 to 5, with both flag values: 2n Toffolis.
@@ -61,6 +61,10 @@ The kid level says what a matrix row is, because the lab shows them. The carries
 
 The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 96 settings, 1296 steps, 52224 amplitudes and chances, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such.
 
+Two more findings were fixed after the join. P2: qa-21, signed numbers of different lengths, in d6b8c727f91e56f7a205e543bef645450b8ce302. P2: the page says that a measurement gives one of the two sums, so only one of the old Guess choices had the right form. Now all three choices have it, and the kid level says that a "+" is one place that is 0 and 1 at once. Fixed in 9a39c7c753e9cc796aeeea4ca7a4fe8e4d37f623.
+
+The one-change-at-a-time run was repeated on the lab file with the new Guess: 175 changes, 18 not seen. Over all 96 settings and the draws above, none of the 18 changed a number, a text, the Guess or a draw. Another script changed each number written in the lab file, one at a time: plus 1, and inside a list also to 0. 164 changes, 8 not seen by the tests. They were run over all settings and the same draws, 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, and none changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
@@ -68,7 +72,7 @@ The shared lab display changed with #657, so the page was run again in Chromium 
 - MS Katas RippleCarryAdder, named in the curriculum row, was not opened. No claim rests on it.
 - The shared lab shows ideal chances as whole percents, under the heading "ideal probability (rounded)".
 
-## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
+## Changed claims, 2026-12-25, revision bfaad5a9b701850f1eee4ac5749b2ea66c8bb40d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -79,5 +83,6 @@ The shared lab display changed with #657, so the page was run again in Chromium 
 | qa-16 | [a < b] is the last carry of (2^n − 1 − a) + b; 2n Toffolis, one helper | PROVEN | Proof 4 |
 | qa-17 | Phase count nm − n(n−1)/2; m H and m(m−1)/2 phases in each transform; smallest angle 2π/2^m; at most m phases for a known a | PROVEN | Proof 3; the lab has 5 and 3 |
 | qa-18 | H, Z, H adds 1 modulo 2 | PROVEN | HZH = X |
-| qa-19 | One register cannot hold both numbers; two's complement uses the same circuit | PROVEN | Proof 1 |
-| qa-20 | Guess: 3 or 4, each with chance 1/2 | PROVEN | 0 + 3 and 1 + 3, amplitudes 1/√2 |
+| qa-19 | One register cannot hold both numbers; two's complement uses the same circuit if a and b both have m bits, and a shorter a first gets its sign bit repeated; −2 is 10 and 110 | PROVEN | Proof 1 |
+| qa-20 | Guess: A in 0+ and B in 11 give 3 or 4, not 4 or 5 and not 3 or 5, each with chance 1/2 | PROVEN | 0 + 3 and 1 + 3, amplitudes 1/√2; the test checks every choice against the lab rows |
+| qa-21 | "Signed numbers in two's complement are added by the same circuit", with no word on the length of a (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | FALSE | n = 2, m = 3: a = 10 (−2) and b = 000 give 010 (2), not 110 (−2). Wrong for 16 of 32 inputs, all with the sign bit of a set. Replaced by qa-19 |

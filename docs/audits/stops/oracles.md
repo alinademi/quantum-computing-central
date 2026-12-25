@@ -62,6 +62,8 @@ Helpers "keep a record", not a trace; "polynomially many helpers" in place of "w
 
 The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 90 settings, 215 steps, 1380 amplitudes and chances, 450 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 200 changes, 6 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 6 changed a number, a text, the Guess or a draw.
 
+Another script changed each number written in the lab file, one at a time: plus 1, and inside a list also to 0. 56 changes, 6 not seen by the tests. They were run over all settings and the same draws, 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, and none changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.

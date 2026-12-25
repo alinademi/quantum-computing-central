@@ -83,13 +83,17 @@ The kid level says what a matrix row is, because the lab shows them. "Helpers" i
 
 The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 4 settings, 30 steps, 416 amplitudes and chances, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such.
 
+One more finding, P3: no test saw a change of the measured wires from q0, q1 to q0, q2 in the lab, although it changed the readout of the steps before the last. The test now checks these wires on every step, and the readout after the last H (0.625 and three times 0.125 if a record is kept). Fixed in f188673ae59ea4e496a2cc2dc276a9152fb842e9.
+
+Another script changed each number written in the lab file, one at a time: plus 1, and inside a list also to 0. 35 changes, 6 not seen by the tests. They were run over all settings and the same draws, 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, and none changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
 - Bennett 1973 itself: no lawful free copy was opened. The construction is proved above, the credit rests on Li and Vitányi.
 - The shared lab shows ideal chances as whole percents (62.5% reads 63%), under the heading "ideal probability (rounded)". The row "Probability of 00" shows 0.625.
 
-## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
+## Changed claims, 2026-12-25, revision bfaad5a9b701850f1eee4ac5749b2ea66c8bb40d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

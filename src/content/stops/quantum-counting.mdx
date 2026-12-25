@@ -63,17 +63,15 @@ $$
 
 This is [Brassard et al. (2002), Theorem 13](https://arxiv.org/pdf/quant-ph/0005055v1#page=21), with $k=1$ there. The median of $O(\log(1/\delta))$ runs keeps this bound with probability at least $1-\delta$.
 
-**Cost.** If the powers of $Q$ are built by repeating it, one run uses $K-1$ controlled rounds, so $K-1$ controlled uses of the oracle. The table counts oracle uses for a fixed chance of success, say $2/3$.
+**Cost.** If the powers of $Q$ are built by repeating it, one run uses $K-1$ controlled rounds, so $K-1$ controlled uses of the oracle. The list counts oracle uses for a fixed chance of success, say $2/3$.
 
-| Goal | Quantum | Classical |
-|---|---|---|
-| $M/N$ up to $\pm\varepsilon$, worst case | $O(1/\varepsilon)$ | $\Theta(1/\varepsilon^2)$ random samples; $N$ tests give $M$ exactly |
-| $M$ up to $\pm\varepsilon M$, $M\ge1$, $0<\varepsilon\le1$ | $O\left(\frac1\varepsilon\sqrt{N/M}\right)$ on average | $O\left(\frac1{\varepsilon^2}\frac NM\right)$ random samples on average |
-| $M$ exactly | $\Theta(\sqrt{(M+1)(N-M+1)})$ on average | $\Theta(N)$ tests |
+- **$M/N$ up to $\pm\varepsilon$, worst case.** Quantum: $O(1/\varepsilon)$. Classical: $\Theta(1/\varepsilon^2)$ random samples. $N$ tests give $M$ exactly.
+- **$M$ up to $\pm\varepsilon M$, for $M\ge1$ and $0<\varepsilon\le1$.** Quantum: $O(\sqrt{N/M}/\varepsilon)$ on average. Classical: $O(N/(\varepsilon^2M))$ random samples on average.
+- **$M$ exactly.** Quantum: $\Theta(\sqrt{(M+1)(N-M+1)})$ on average. Classical: $\Theta(N)$ tests.
 
-The first row follows from the bound with $K$ of order $1/\varepsilon$. No quantum method with only the oracle has a smaller order than $1/\varepsilon$ as long as $\varepsilon\ge1/(2N)$ ([Nayak and Wu 1998, Theorem 1.11](https://arxiv.org/pdf/quant-ph/9804066v2#page=5)). For the other two rows, a first rough estimate chooses $K$ ([Theorem 15](https://arxiv.org/pdf/quant-ph/0005055v1#page=22) and [Theorem 17](https://arxiv.org/pdf/quant-ph/0005055v1#page=24)). In the last row, rounding gives $M$ when the error is below $\frac12$. If about half of the items are marked, this takes order $N$ uses. Then a classical test of every item is as good.
+The first line follows from the bound with $K$ of order $1/\varepsilon$. No quantum method with only the oracle has a smaller order than $1/\varepsilon$ as long as $\varepsilon\ge1/(2N)$ ([Nayak and Wu 1998, Theorem 1.11](https://arxiv.org/pdf/quant-ph/9804066v2#page=5)). For the other two, a first rough estimate chooses $K$ ([Theorem 15](https://arxiv.org/pdf/quant-ph/0005055v1#page=22) and [Theorem 17](https://arxiv.org/pdf/quant-ph/0005055v1#page=24)). In the last line, rounding gives $M$ when the error is below $\frac12$. If about half of the items are marked, this takes order $N$ uses. Then a classical test of every item is as good.
 
-**Without the Fourier transform.** The idea is from [Brassard, Høyer and Tapp (1998)](https://arxiv.org/pdf/quant-ph/9805082v1#page=8). [Aaronson and Rall (2020), Theorem 1](https://arxiv.org/pdf/1908.10846v3#page=4) reach the order of the second row with plain Grover rounds and measurements, and no controlled $Q$. [Amplitude estimation](/learn/amplitude-estimation/) is the same method for any circuit in place of the uniform start. All these costs assume a coherent oracle. They count its uses, not gates or time.
+**Without the Fourier transform.** The idea is from [Brassard, Høyer and Tapp (1998)](https://arxiv.org/pdf/quant-ph/9805082v1#page=8). [Aaronson and Rall (2020), Theorem 1](https://arxiv.org/pdf/1908.10846v3#page=4) reach the order of the second line with plain Grover rounds and measurements, and no controlled $Q$. [Amplitude estimation](/learn/amplitude-estimation/) is the same method for any circuit in place of the uniform start. All these costs assume a coherent oracle. They count its uses, not gates or time.
 
 </Depth>
 

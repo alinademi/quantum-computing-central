@@ -295,7 +295,7 @@ test('fromPercent and percent: whole percents; a real chance never shows as 0% o
   assert.equal(m.fromPercent(50), 0.5); assert.equal(m.fromPercent(-3), 0); assert.equal(m.fromPercent(140), 1); assert.equal(m.fromPercent(24.6), 0.25);
   assert.equal(m.percent(0), '0%'); assert.equal(m.percent(1), '100%'); assert.equal(m.percent(0.5), '50%');
   assert.equal(m.percent(0.004), 'under 1%'); assert.equal(m.percent(0.996), 'over 99%');
-  assert.equal(m.percent(0.625 - 1e-15), '63%'); assert.equal(m.percent(0.5 + Math.sqrt(3) / 4), '93%');
+  assert.equal(m.percent(0.625 - 1e-15), 'about 63%'); assert.equal(m.percent(0.5 + Math.sqrt(3) / 4), 'about 93%');
   // The superposition's + chance is never shown as 100% unless it is 1.
   for (let n = 1; n < 100; n++) if (n !== 50) assert.notEqual(m.percent(m.chance0('super', n / 100, 'x')), '100%', `p = ${n}%`);
 });
@@ -303,7 +303,7 @@ test('fromPercent and percent: whole percents; a real chance never shows as 0% o
 test('kets: |+>, |->, |0>, |1>, -|1>, and rounded amplitudes otherwise', () => {
   assert.equal(m.psiKet(0.5), '|+⟩'); assert.equal(m.psiKet(0.5, -1), '|−⟩');
   assert.equal(m.psiKet(0), '|0⟩'); assert.equal(m.psiKet(1), '|1⟩'); assert.equal(m.psiKet(1, -1), '−|1⟩');
-  assert.equal(m.psiKet(0.25), '0.87|0⟩ + 0.50|1⟩'); assert.equal(m.psiKet(0.25, -1), '0.87|0⟩ − 0.50|1⟩');
+  assert.equal(m.psiKet(0.25), 'about 0.87|0⟩ + 0.50|1⟩'); assert.equal(m.psiKet(0.25, -1), 'about 0.87|0⟩ − 0.50|1⟩');
   assert.equal(m.amp(1), '1'); assert.equal(m.amp(0), '0'); assert.equal(m.amp(S2), '0.71');
 });
 
@@ -322,10 +322,10 @@ test('every recipe text names the start state, and the readout names the gate or
 
 test('verdicts follow the odds', () => {
   const v = m.verdict(0.5);
-  assert.match(v, /The \+\/− test \(a Hadamard gate, then a measurement\) has different ideal odds for \|\+⟩ and both coins: \+ comes up with chance 100% against 50%\./);
+  assert.match(v, /The \+\/− test \(a Hadamard gate, then a measurement\) has different ideal odds for the superposition and for both coins: \+ comes up with chance 100% against 50%\./);
   assert.match(v, /The 0\/1 and \+i\/−i tests give the same ideal odds for all three recipes\./);
   assert.match(v, /no measurement on the qubits tells the two coins apart, when each qubit has its own coin flip/);
-  assert.match(m.verdict(0.25), /chance 93% against 50%/);
+  assert.match(m.verdict(0.25), /chance about 93% against 50%/);
   assert.equal(m.verdict(0), 'At p = 0% all three recipes make |0⟩, so no test tells them apart.');
   assert.equal(m.verdict(1), 'At p = 100% all three recipes make |1⟩, so no test tells them apart.');
 });
@@ -379,7 +379,7 @@ test('half a Bell pair is I/2, as is a fair 0/1 coin: the same rho from a coin (
 });
 
 test('computed Guess agrees with the independent equiprobable sign recipe', () => {
-  assert.equal(m.guess.choices[m.guess.answer], '50%');
+  assert.equal(m.guess.choices[m.guess.answer], '90%');
   assert.equal(m.sameIn('super', 'sign', 1e-26, 'x'), false); // sqrt(p(1-p)) > 0 even when the odds differ by less than dust
 });
 
@@ -392,8 +392,8 @@ test('readouts with no shots, word for word, at p = 0, 25%, 50% and 100%', () =>
   assert.equal(at(0), 'p = 0%. Superposition (started as 0, no gate: |0⟩) has chance of 0, + and +i: 100%, 50%, 50%. Coin over 0 and 1 (always |0⟩) has chance of 0, + and +i: 100%, 50%, 50%. Coin over the sign (always |0⟩) has chance of 0, + and +i: 100%, 50%, 50%. At p = 0% all three recipes make |0⟩, so no test tells them apart. Press Run to measure.');
   assert.equal(at(1), 'p = 100%. Superposition (started as 0, then an X gate: |1⟩) has chance of 0, + and +i: 0%, 50%, 50%. Coin over 0 and 1 (always |1⟩) has chance of 0, + and +i: 0%, 50%, 50%. Coin over the sign (a fair coin picks |1⟩ or −|1⟩, the same state) has chance of 0, + and +i: 0%, 50%, 50%. At p = 100% all three recipes make |1⟩, so no test tells them apart. Press Run to measure.');
   // The 0/1 test gives 75% and the +i/−i test 50%: "the same" is across the recipes, not across the tests.
-  assert.equal(at(0.25), `p = 25%. Superposition (started as 0, then an RY gate: 0.87|0⟩ + 0.50|1⟩) has chance of 0, + and +i: 75%, 93%, 50%. Coin over 0 and 1 (a coin picks |0⟩ or |1⟩ with odds 75% and 25%) has chance of 0, + and +i: 75%, 50%, 50%. Coin over the sign (a fair coin picks 0.87|0⟩ + 0.50|1⟩ or 0.87|0⟩ − 0.50|1⟩) has chance of 0, + and +i: 75%, 50%, 50%. The +/− test (a Hadamard gate, then a measurement) has different ideal odds for 0.87|0⟩ + 0.50|1⟩ and both coins: + comes up with chance 93% against 50%. The 0/1 and +i/−i tests give the same ideal odds for all three recipes. ${NONE} Press Run to measure.`);
-  assert.equal(at(0.5), `p = 50%. Superposition (started as 0, then a Hadamard gate: |+⟩) has chance of 0, + and +i: 50%, 100%, 50%. Coin over 0 and 1 (a fair coin picks |0⟩ or |1⟩) has chance of 0, + and +i: 50% each. Coin over the sign (a fair coin picks |+⟩ or |−⟩) has chance of 0, + and +i: 50% each. The +/− test (a Hadamard gate, then a measurement) has different ideal odds for |+⟩ and both coins: + comes up with chance 100% against 50%. The 0/1 and +i/−i tests give the same ideal odds for all three recipes. ${NONE} Press Run to measure.`);
+  assert.equal(at(0.25), `p = 25%. Superposition (started as 0, then an RY gate: about 0.87|0⟩ + 0.50|1⟩) has chance of 0, + and +i: 75%, about 93%, 50%. Coin over 0 and 1 (a coin picks |0⟩ or |1⟩ with odds 75% and 25%) has chance of 0, + and +i: 75%, 50%, 50%. Coin over the sign (a fair coin picks about 0.87|0⟩ + 0.50|1⟩ or about 0.87|0⟩ − 0.50|1⟩) has chance of 0, + and +i: 75%, 50%, 50%. The +/− test (a Hadamard gate, then a measurement) has different ideal odds for the superposition and for both coins: + comes up with chance about 93% against 50%. The 0/1 and +i/−i tests give the same ideal odds for all three recipes. ${NONE} Press Run to measure.`);
+  assert.equal(at(0.5), `p = 50%. Superposition (started as 0, then a Hadamard gate: |+⟩) has chance of 0, + and +i: 50%, 100%, 50%. Coin over 0 and 1 (a fair coin picks |0⟩ or |1⟩) has chance of 0, + and +i: 50% each. Coin over the sign (a fair coin picks |+⟩ or |−⟩) has chance of 0, + and +i: 50% each. The +/− test (a Hadamard gate, then a measurement) has different ideal odds for the superposition and for both coins: + comes up with chance 100% against 50%. The 0/1 and +i/−i tests give the same ideal odds for all three recipes. ${NONE} Press Run to measure.`);
 });
 
 test('readouts with shots: one shot, equal coins, a gap in one test only, full boxes', () => {
@@ -411,7 +411,7 @@ test('recipe texts, word for word', () => {
   assert.deepEqual(all(0), ['Started as 0, with no gate: |0⟩. At this p it is not a superposition.', 'Started as 0, and the coin never calls for the X gate: |0⟩ every time.', `Started as 0, ${z}. There is no 1 part, so it is |0⟩ either way.`]);
   assert.deepEqual(all(1), ['Started as 0, then an X gate: |1⟩. At this p it is not a superposition.', 'Started as 0, and the coin always calls for the X gate: |1⟩ every time.', `Started as 0, then an X gate, ${z}: |1⟩ or −|1⟩, which differ only by a global phase. The same state.`]);
   assert.deepEqual(all(0.5), ['Started as 0, then a Hadamard gate: |+⟩ = (|0⟩ + |1⟩)/√2, equal amplitudes for 0 and 1.', 'Started as 0, then a fair coin decides on an X gate: |0⟩ or |1⟩, plain odds 50% each.', `Started as 0, then a Hadamard gate, ${z}: |+⟩ or |−⟩, plain odds 50% each.`]);
-  assert.deepEqual(all(0.36), ['Started as 0, then an RY gate: 0.80|0⟩ + 0.60|1⟩, rounded amplitudes 0.80 for 0 and 0.60 for 1.', 'Started as 0, then a coin decides on an X gate: |0⟩ with chance 64% or |1⟩ with chance 36%. Plain odds.', `Started as 0, then an RY gate, ${z}: 0.80|0⟩ + 0.60|1⟩ or 0.80|0⟩ − 0.60|1⟩, plain odds 50% each.`]);
+  assert.deepEqual(all(0.36), ['Started as 0, then an RY gate: 0.80|0⟩ + 0.60|1⟩.', 'Started as 0, then a coin decides on an X gate: |0⟩ with chance 64% or |1⟩ with chance 36%. Plain odds.', `Started as 0, then an RY gate, ${z}: 0.80|0⟩ + 0.60|1⟩ or 0.80|0⟩ − 0.60|1⟩, plain odds 50% each.`]);
 });
 
 test('names, test descriptions and the Guess, word for word; 1% and 99% are shown as such', () => {
@@ -424,7 +424,11 @@ test('names, test descriptions and the Guess, word for word; 1% and 99% are show
   assert.equal(m.valueText(0.25), '25% chance of 1 in the 0/1 test');
   assert.equal(m.amp(-0.5), '-0.50'); assert.equal(m.amp(1.5), '1.50');
   for (const r of m.RECIPES) { assert.equal(m.percent(m.chance0(r, 0.01, 'z')), '99%'); assert.equal(m.percent(m.chance0(r, 0.99, 'z')), '1%'); }
-  assert.equal(m.guess.question, 'At p = 50%, what is the chance of + in the +/− test for the coin over the sign?');
-  assert.deepEqual(m.guess.choices, ['50%', '100%', '0%']);
-  assert.equal(m.guess.why, 'Set p to 50% and press Run 100 shots. In the +/− test box of Coin over the sign, the coin picks |+⟩ or |−⟩ with equal chance, so the ideal chance of + is 50%.');
+  assert.equal(m.guess.question, 'The superposition √0.8|0⟩ + √0.2|1⟩ gives 1 with chance 20% in the 0/1 test. What is its chance of + in the +/− test?');
+  assert.deepEqual(m.guess.choices, ['50%', '80%', '90%']);
+  assert.equal(m.guess.why, 'Set p, the chance of 1 in the 0/1 test, to 20% and press Run 100 shots. In the +/− test box of Superposition, the two contributions to the amplitude for + add up: ½ + √(0.2 × 0.8) = 90%. For both coins the chance of + stays 50%.');
+});
+
+test('the notes on the page, word for word', () => {
+  assert.equal(m.NOTE, "A simulation of ideal, noise-free qubits. Every shot makes a fresh qubit, with its own coin flip in a coin recipe. In a coin recipe the coin picks a state first, with plain odds, and then the test's result is a Born rule draw for that state. The boxes show only results, never the coin's picks. Amplitudes and odds with \"about\" are rounded. Every amplitude here is real, so the +i/−i test gives 50/50 for all three recipes; complex amplitudes could change that. For one qubit, the odds in these three tests fix the odds of every other test. Changing p clears the boxes.");
 });

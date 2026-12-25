@@ -176,14 +176,15 @@ export const TEST_HOW: Record<Test, string> = {
 /** Each test in a few words, for verdicts. */
 const DONE_BY: Record<Test, string> = { z: 'a measurement alone', x: 'a Hadamard gate, then a measurement', y: 'an S† gate and a Hadamard gate, then a measurement' };
 
-/** A chance as a whole percent on the tool's integer-percent control grid. A real chance never shows as 0% or 100%: it says "under 1%" or "over 99%". */
+/** A chance as a whole percent on the tool's integer-percent control grid, with "about" when it is rounded. A real chance never shows as 0% or 100%: it says "under 1%" or "over 99%". */
 export function percent(x: number): string {
   if (x <= DUST) return '0%';
   if (x >= 1 - DUST) return '100%';
   if (x < 0.01) return 'under 1%';
   if (x > 0.99) return 'over 99%';
-  // The nudge undoes float error, so 0.625 computed as 0.62499999... still shows 63%.
-  return `${Math.round(x * 100 + 1e-9)}%`;
+  // The nudge undoes float error, so 0.625 computed as 0.62499999... still shows about 63%.
+  const n = Math.round(x * 100 + 1e-9);
+  return `${Math.abs(n - x * 100) > 1e-9 ? 'about ' : ''}${n}%`;
 }
 
 /** A real amplitude: "0", "1", or two decimals ("0.87"). */
@@ -192,14 +193,16 @@ export function amp(x: number): string {
   if (Math.abs(1 - x) < DUST) return '1';
   return x.toFixed(2);
 }
+/** "about " in front of an amplitude that two decimals do not show exactly. */
+const near = (x: number): string => (Math.abs(Math.round(x * 100) - x * 100) > 1e-9 ? 'about ' : '');
 
-/** psi+(p) or psi-(p) as a ket: "|0⟩", "|1⟩", "−|1⟩", "|+⟩", "|−⟩", or "0.87|0⟩ + 0.50|1⟩". */
+/** psi+(p) or psi-(p) as a ket: "|0⟩", "|1⟩", "−|1⟩", "|+⟩", "|−⟩", or "about 0.87|0⟩ + 0.50|1⟩". */
 export function psiKet(p: number, sign: 1 | -1 = 1): string {
   const q = clamp01(p);
   if (q < DUST) return '|0⟩';
   if (q > 1 - DUST) return sign > 0 ? '|1⟩' : '−|1⟩';
   if (isHalf(q)) return sign > 0 ? '|+⟩' : '|−⟩';
-  return `${amp(Math.sqrt(1 - q))}|0⟩ ${sign > 0 ? '+' : '−'} ${amp(Math.sqrt(q))}|1⟩`;
+  return `${near(Math.sqrt(1 - q)) || near(Math.sqrt(q))}${amp(Math.sqrt(1 - q))}|0⟩ ${sign > 0 ? '+' : '−'} ${amp(Math.sqrt(q))}|1⟩`;
 }
 
 /** The gate that makes the superposition from 0: none, a Hadamard gate, an X gate, or an RY gate. */
@@ -217,7 +220,7 @@ export function recipeText(r: Recipe, p: number): string {
     if (q < DUST) return 'Started as 0, with no gate: |0⟩. At this p it is not a superposition.';
     if (q > 1 - DUST) return `Started as 0, then ${g}: |1⟩. At this p it is not a superposition.`;
     if (isHalf(q)) return `Started as 0, then ${g}: |+⟩ = (|0⟩ + |1⟩)/√2, equal amplitudes for 0 and 1.`;
-    return `Started as 0, then ${g}: ${psiKet(q)}, rounded amplitudes ${amp(Math.sqrt(1 - q))} for 0 and ${amp(Math.sqrt(q))} for 1.`;
+    return `Started as 0, then ${g}: ${psiKet(q)}.`;
   }
   if (r === 'coin01') {
     if (q < DUST) return 'Started as 0, and the coin never calls for the X gate: |0⟩ every time.';
@@ -251,7 +254,7 @@ export function verdict(p: number): string {
   if (!vsA.length && !vsB.length && alike('coin01', 'sign', q)) return `At p = ${percent(q)} all three recipes make ${psiKet(q)}, so no test tells them apart.`;
   for (const t of vsA.filter((t) => vsB.includes(t))) {
     const a = chance0('super', q, t), b = chance0('coin01', q, t);
-    out.push(`The ${TEST_NAME[t]} (${DONE_BY[t]}) has different ideal odds for ${psiKet(q)} and both coins: ${ZERO[t]} comes up with chance ${percent(a)} against ${percent(b)}.`);
+    out.push(`The ${TEST_NAME[t]} (${DONE_BY[t]}) has different ideal odds for the superposition and for both coins: ${ZERO[t]} comes up with chance ${percent(a)} against ${percent(b)}.`);
   }
   const blind = TESTS.filter((t) => !vsA.includes(t) && !vsB.includes(t));
   if (blind.length) out.push(`The ${blind.map((t) => TEST_NAME[t].replace(' test', '')).join(' and ')} test${blind.length > 1 ? 's' : ''} give the same ideal odds for all three recipes.`);
@@ -281,9 +284,11 @@ export function readout(p: number, x: Tally): string {
 /** The slider's spoken value. */
 export const valueText = (p: number): string => `${percent(clamp01(p))} chance of 1 in the 0/1 test`;
 
+export const NOTE = "A simulation of ideal, noise-free qubits. Every shot makes a fresh qubit, with its own coin flip in a coin recipe. In a coin recipe the coin picks a state first, with plain odds, and then the test's result is a Born rule draw for that state. The boxes show only results, never the coin's picks. Amplitudes and odds with \"about\" are rounded. Every amplitude here is real, so the +i/−i test gives 50/50 for all three recipes; complex amplitudes could change that. For one qubit, the odds in these three tests fix the odds of every other test. Changing p clears the boxes.";
+
 export const guess = makeGuess({
-  question: 'At p = 50%, what is the chance of + in the +/− test for the coin over the sign?',
-  choices: ['50%', '100%', '0%'],
-  answer: [0.5, 1, 0].findIndex((x) => Math.abs(x - chance0('sign', 0.5, 'x')) < 1e-12),
-  why: 'Set p to 50% and press Run 100 shots. In the +/− test box of Coin over the sign, the coin picks |+⟩ or |−⟩ with equal chance, so the ideal chance of + is 50%.',
+  question: 'The superposition √0.8|0⟩ + √0.2|1⟩ gives 1 with chance 20% in the 0/1 test. What is its chance of + in the +/− test?',
+  choices: ['50%', '80%', '90%'],
+  answer: [0.5, 0.8, 0.9].findIndex((x) => Math.abs(x - chance0('super', 0.2, 'x')) < 1e-12),
+  why: 'Set p, the chance of 1 in the 0/1 test, to 20% and press Run 100 shots. In the +/− test box of Superposition, the two contributions to the amplitude for + add up: ½ + √(0.2 × 0.8) = 90%. For both coins the chance of + stays 50%.',
 });

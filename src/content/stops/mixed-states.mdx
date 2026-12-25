@@ -13,13 +13,15 @@ import ThreeRecipes from '../../components/tools/ThreeRecipes.astro';
 
 <Depth level="kid">
 
-Three ways to make a qubit.
+Three ways to make an ideal qubit, one with no errors.
 
 Way one: start as 0, then a Hadamard gate. Now 0 and 1 have equal amplitudes, so a measurement gives either with equal chance. Way two: flip a coin for each qubit, and set it to 0 or 1. Measure it: 0 or 1, half and half again.
 
-Now add a Hadamard gate just before you measure. Way one gives 0 every time: the two parts that lead to 1 cancel. Way two still gives 0 or 1 at random. It is a mix: plain odds over states, and odds never cancel.
+Now add a Hadamard gate just before you measure. Way one gives 0 every time: the two parts that lead to 1 cancel. Way two still gives 0 or 1 at random. Each qubit of way one is in the same pure state: one definite state. Way two is a mixed state: plain odds over different states, and odds never cancel.
 
 Way three: flip a new coin for each qubit. Heads, make way one's qubit. Tails, make it with a minus sign on the 1 part. No test on the qubits tells ways two and three apart. A record of the coin flips, compared with many results, can reveal which recipe was used.
+
+In the lab, way one is called Superposition, way two Coin over 0 and 1, and way three Coin over the sign. p is the chance of 1 in the 0/1 test. The Hadamard gate is for p = 50%. For most other values, an RY gate, which turns the qubit by a set angle, takes its place. An X gate swaps 0 and 1. A Z gate flips the sign of the 1 part. At p = 50%, way one makes |+⟩, and the minus sign makes |−⟩. The +/− test is a Hadamard gate, then a measurement. The +i/−i test puts an S† gate first, which turns the 1 part by a quarter turn. Turning the 0 part and the 1 part together is a global phase, and no test can see it.
 
 Here the coin picture breaks: one qubit of a Bell pair, an entangled pair, tested on its own, acts like way two, though no coin was flipped.
 
@@ -33,7 +35,9 @@ Start as 0 and apply a Hadamard gate. This |+⟩ has equal amplitudes for 0 and 
 
 Different mixes can match exactly, if each qubit gets its own coin flip. A fair coin over |+⟩ and |−⟩ gives 50/50 when measured. With a Hadamard gate first, |+⟩ gives 0 and |−⟩ gives 1: 50/50 again. They match in every other test too: no measurement tells them apart.
 
-One qubit of a Bell pair, tested on its own, gives these same odds, though no coin picked its state.
+The lab adds a third test, +i/−i: an S† gate, which multiplies the amplitude for 1 by −i, then a Hadamard gate, then a measurement. For one qubit, the odds in these three tests fix the odds in every other test.
+
+One qubit of a Bell pair, tested on its own, gives the same odds as these two fair coins, though no coin picked its state.
 
 </Depth>
 
@@ -45,7 +49,7 @@ $$
 \Pr(k) = \sum_i p_i\,|\langle b_k|\psi_i\rangle|^2,
 $$
 
-which is $\langle b_k|\rho|b_k\rangle$. The $p_i$ weight probabilities, not amplitudes, so different $|\psi_i\rangle$ never interfere. More generally, a measurement with positive effects $E_k$ satisfying $\sum_k E_k=I$ gives $\operatorname{tr}(E_k\rho)$; a unitary gate maps $\rho$ to $U\rho U^\dagger$. Every statistic of one system thus depends on the ensemble only through its [density matrix](/learn/density-matrix/) $\rho$. For $N$ qubits each made with its own independent draw, the joint state is $\rho^{\otimes N}$, so the same holds for any joint test. For $N\ge 2$, a shared fair coin over two distinct states can give a different joint state: a shared coin over $|0\rangle$ and $|1\rangle$ makes all $N$ results agree in the 0/1 test, which independent coins do not.
+which is $\langle b_k|\rho|b_k\rangle$. The $p_i$ weight probabilities, not amplitudes, so different $|\psi_i\rangle$ never interfere. A general measurement ([POVM](/learn/povm/)), with positive operators $E_k$ that satisfy $\sum_k E_k=I$, gives result $k$ with probability $\operatorname{tr}(E_k\rho)$; a unitary gate maps $\rho$ to $U\rho U^\dagger$. Every statistic of one system thus depends on the ensemble only through its [density matrix](/learn/density-matrix/) $\rho$. For $N$ qubits each made with its own independent draw, the joint state is $\rho^{\otimes N}$, so the same holds for any joint test. For $N\ge 2$, a shared fair coin over two distinct states can give a different joint state: a shared coin over $|0\rangle$ and $|1\rangle$ makes all $N$ results agree in the 0/1 test, which independent coins do not.
 
 For a qubit, $\rho = \tfrac12(I + xX + yY + zZ)$, where $(x, y, z) = \sum_i p_i \vec r_i$ is the average [Bloch vector](/learn/bloch/). The 0/1, +/− and +i/−i tests (measure; $H$, then measure; $S^\dagger$, then $H$, then measure) give $\Pr(0) = \tfrac12(1+z)$, $\tfrac12(1+x)$ and $\tfrac12(1+y)$. These three fix $\rho$, and so every other test.
 

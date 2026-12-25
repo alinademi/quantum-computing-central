@@ -76,7 +76,7 @@ test('shot texts, controls and Guess: every word, with numbers worked out by han
  // The same state |1⟩ from the other side; one shot is a legal batch, and at p = 1/2 its error is always 1/2.
  for(const angle of ['-180','-540'])assert.deepEqual(lab.run({angle})[0].state,q.basis(1,1));
  assert.equal(stderr(.5,1),.5);
- assert.deepEqual(guess,{question:'You want a typical error one quarter as large. How many times as many shots do you need?',choices:['4 times','8 times','16 times'],answer:2,
+ assert.deepEqual(guess,{question:'At p = 0.5, you want a typical error one quarter as large. How many times as many shots do you need?',choices:['4 times','8 times','16 times'],answer:2,
   why:'Four times as many shots halve the typical error, and four times as many again halve it once more. Keep the RY angle at 90 and press “Run 64 batches at each size”: the table predicts 0.05 for 100 shots and 0.0125 for 1600.'});
  // By hand: √(1/4 / 100) = 0.5/10 = 0.05 and √(1/4 / 1600) = 0.5/40 = 0.0125, one quarter of it, with 1600/100 = 16.
  assert.deepEqual([0,2].map(i=>shotStudy(90,()=>0,1)[i].predicted),[.05,.0125]);

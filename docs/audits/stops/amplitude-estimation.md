@@ -55,13 +55,13 @@ A search of arXiv on 2026-12-25 for newer work on amplitude estimation found not
 
 A separate script drove the page in Chromium: all 72 settings with 2160 chances, bar heights, labels, the status text and one fresh measurement each. The expected values are direct Fourier sums of a 2 by 2 rotation in Python. 0 differences above 1e-6 and no console error, on the audited page and on the new one.
 
-One script changed each condition, comparison, + − × ÷, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file and `amplitude-audit.test.ts`: 84 changes, 1 unseen. Another changed each number in it by +1 and by −1: 116 changes, 8 unseen. All 9 unseen ones are in the two lines that compute the Guess and leave its answer, text and choices as they are. With the old lab file, 3 of these 8 tests fail.
+One script changed each condition, comparison, + − × ÷, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file and `amplitude-audit.test.ts`: 80 changes, 1 unseen. Another changed each number in it by +1 and by −1: 114 changes, 8 unseen. All 9 unseen ones are in the two lines that compute the Guess and leave its answer, text and choices as they are. With the old lab file, 3 of these 8 tests fail.
 
 ## Findings
 
 - F1, P2, L16, L22, L24, L30: Scope items without what a reader needs: the reason for the phases and the bound, larger k, repeats and the median, a count of uses, the lower bound, relative error, means, methods without a Fourier transform and which of them have a proof, the need for A† and depth. "Controlled preparation, inversion" was wrong. The kid text used "coherent circuit" with no picture. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb.
 - F2, P2, L24 and S lines 11 to 13: ae-06, ae-12. New Guess: which true probability is always estimated exactly. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb.
-- F3, P3, S line 9: rounded labels and chances now carry "≈"; 0, 0.5 and 1 are shown as exact. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb.
+- F3, P3, S line 9: a rounded chance in the status line now carries "≈", and the text above the lab says how the estimates and chances in the list are rounded. The labels stay plain numbers. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb and fc70c0768bf9d8fef956d5d41669dc73ad0f8180.
 - F4, P3, `docs/references.md`: three links open at the page. Fixed in 2899a6db8f746cf0748d34a458f41bb1ccf4a7c3.
 
 The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from 1 to 128, to find an error above the bound more often than Theorem 12 allows.
@@ -71,7 +71,7 @@ The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from
 - Screen reader (#587). Browsers other than Chromium.
 - The proof of the lower bounds of Nayak and Wu and of Tang and Wright, and the proofs of the QFT-free methods, were not redone; the statements were read at the source.
 
-## Changed claims, 2026-12-25, revision 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb
+## Changed claims, 2026-12-25, revision fc70c0768bf9d8fef956d5d41669dc73ad0f8180
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

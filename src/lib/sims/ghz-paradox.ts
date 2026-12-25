@@ -1,6 +1,7 @@
 // Pure math for the GHZ game stop: the rules, every classical plan, and the Born rule odds of the quantum team.
 // No DOM here. Core math comes from ../quantum.ts.
 import { makeGuess } from '../guess.ts';
+import { pct } from '../draw.ts';
 import { H, S, apply1, basis, cnot, dagger, draw, probs, type State } from '../quantum.ts';
 
 export type Bit = 0 | 1;
@@ -122,6 +123,9 @@ export function noisyChance(q: Trio, v: number): number {
 /** One round: the referee's question (index into QUESTIONS) and the quantum team's answers. The classical answers follow from the plan. */
 export type Round = { q: number; a: Trio };
 
+/** Most rounds the tool holds. */
+export const MAX = 200;
+
 /** The referee picks one of the four questions with equal chance. */
 export const pickQuestion = (rand: () => number): number => Math.min(3, Math.floor(rand() * 4));
 
@@ -158,6 +162,29 @@ export const sumText = (t: readonly Bit[]): string => {
 
 /** An expected count: whole numbers as they are, else one decimal ("37.5"). */
 export const about = (x: number): string => String(Math.round(x * 10) / 10);
+
+/** The line under the table of questions. */
+export const scoreLine = (w: number): string => `Your plan wins ${w} of 4. Every plan loses 1 or 3 of them.`;
+
+/** The line under the classical team's wins: what a plan that wins w questions should win in n rounds. */
+export const expectLine = (n: number, w: number): string =>
+  `its plan wins ${w} of 4 questions${n ? `, so expect about ${about((n * w) / 4)}` : ''}`;
+
+/** How often each quantum player answered 1. */
+export const onesLine = (t: Tally): string => (t.n ? PLAYERS.map((name, p) => `${name} ${pct(t.ones[p] / t.n)}`).join(', ') : 'none yet');
+
+/** What the readout says for a plan and the rounds played so far. */
+export function readout(rounds: readonly Round[], plan: Plan): string {
+  const w = score(plan), t = tally(rounds, plan), won = planWins(plan);
+  let txt = `Your plan wins ${w} of the 4 questions; it loses ${QUESTIONS.filter((_, k) => !won[k]).map(trio).join(', ')}. `;
+  if (w === 3) txt += 'That is the best any plan can do: every plan loses 1 or 3. ';
+  if (!t.n) return txt + 'Press Play to let the referee ask.';
+  txt += `${t.n} ${t.n === 1 ? 'round' : 'rounds'}. Classical team won ${t.classical} (${pct(t.classical / t.n)}), expected about ${about((t.n * w) / 4)}. Quantum team, three qubits started as 000 and made into the GHZ state by a Hadamard gate and two CNOTs: won ${t.quantum} of ${t.n}. `;
+  const s = rounds[rounds.length - 1], q = QUESTIONS[s.q], c = answers(plan, q);
+  txt += `Last round: asked ${trio(q)}, so the sum must be ${needOdd(q) ? 'odd' : 'even'}. Your plan said ${trio(c)}, ${sumText(c)}: ${wins(q, c) ? 'won' : 'lost'}. `;
+  txt += `The GHZ qubits, measured in ${q.map((b) => BASIS[b]).join(', ')}, gave ${trio(s.a)}, ${sumText(s.a)}: ${wins(q, s.a) ? 'won' : 'lost'}.`;
+  return t.n >= MAX ? txt + ' The grid is full. Press Clear to start again.' : txt;
+}
 
 export const guess = makeGuess({
   question: 'With four equally likely questions independent of the players’ plan, how often can the best fixed classical plan win?',

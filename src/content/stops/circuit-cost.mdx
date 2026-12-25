@@ -1,35 +1,63 @@
 ---
 description: "Compare the same circuit under serial and parallel schedules, and count its gates, depth and width."
-answer: "Circuit cost can measure qubit width, gate count, depth and costly operation counts. These metrics depend on the circuit and gate basis."
+answer: "A circuit has several costs. Width is the number of qubits. Gate count is the number of gates. Depth is the smallest number of layers when gates on different qubits may run together. CNOT gates and T gates are often counted apart, because they can cost more. Depth is not time: some gates take longer than others."
 myth:
   claim: "Circuit depth equals the total number of gates."
-  truth: "Operations on disjoint wires can run in the same ideal layer; actual hardware scheduling may impose extra constraints."
+  truth: "Gates on different wires can share a layer. An H on each of two wires is 2 gates, but depth 1. Depth equals the gate count only when no two gates can share a layer."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
-import { guess } from '../../lib/sims/circuit-cost.ts';
+import { guess } from '../../lib/sims/circuit-cost-guess.ts';
 import CircuitSchedule from '../../components/tools/CircuitSchedule.astro';
 
 <Depth level="kid">
 
-Imagine three workbenches and a list of tasks. Some tasks use one bench, some need two at the same time. If two tasks use different benches, the workers can finish them together. If they share a bench, they have to take turns. Count the total benches, the tasks and the rounds: these are three different measures of the work. You can also count only particular expensive tasks, such as those connecting benches or needing special equipment. This picture is about scheduling, not the quantum state itself. Real quantum hardware may have extra restrictions and tasks may take different amounts of time, so fewer rounds do not always mean a shorter physical runtime.
+Imagine three workbenches and a list of tasks. Some tasks use one bench, some need two at the same time. If two tasks use different benches, the workers can do them together. If they share a bench, they have to take turns, in the order of the list. Count the benches, the tasks and the rounds: these are three different measures of the work. You can also count only the expensive tasks, such as those that join two benches or need special equipment.
+
+In the lab, a bench is a qubit, a task is a gate and a round is a layer. The width is the number of benches. The depth is the smallest number of rounds that the list allows. H, T and T† are tasks for one bench, and a CNOT needs two. CNOT and T are counted on their own, because they are often the expensive ones.
+
+The picture breaks in two places. The benches show only the planning, not what happens to the qubits. And on a real machine some tasks take longer than others, so fewer rounds do not always mean less time.
 
 </Depth>
 
 <Depth level="student">
 
-The width of a [circuit](/learn/circuits/) is the number of qubit wires allocated. Gate count is the number of operations. Depth counts sequential layers when gates on disjoint wires may run together. For example two H gates on different wires fit in one layer, but a later CNOT depends on earlier gates on its own wires. Counting CNOT and T separately matters because they can be more expensive than simple local gates on some architectures. Compare a serial schedule with the parallel one in the lab: width and gate count stay unchanged while the chosen schedule may use more layers than the circuit depth. These measures help describe how a resource grows with input size ([asymptotic cost](/learn/big-o/)); real hardware time requires durations and constraints.
+The width of a [circuit](/learn/circuits/) is the number of qubit wires it uses. The gate count is the number of gates. A layer is a set of gates on different wires that run together. The depth is the smallest number of layers when the gates on each wire keep their order.
+
+**Worked example.** Take five gates on three wires, in this order: H on q0, H on q1, CNOT on q0 and q2, T on q1, CNOT on q1 and q2.
+
+- Layer 1: both H gates, because they are on different wires.
+- Layer 2: the first CNOT waits for the H on q0, and T waits for the H on q1. They share no wire, so they run together.
+- Layer 3: the last CNOT needs q1 and q2, which were both busy in layer 2.
+
+So the width is 3, the gate count is 5 and the depth is 3. If you run one gate at a time you need 5 layers, but the depth of the circuit is still 3.
+
+**Costly gates.** T is the gate that multiplies the 1 part by $e^{i\pi/4}$, and T† undoes it ([phase gates](/learn/phase-gates/)). The example has 2 CNOTs and 1 T. They are counted apart because on some machines they cost more than simple gates: CNOT because it joins two qubits, T because many error-correcting codes need extra steps for it.
+
+**Limit.** Depth is not time. Say a CNOT takes 10 units of time and a T takes 1. Two CNOTs in a row have depth 2 and take 20 units. Five T gates in a row have depth 5 and take 5 units. To see how a cost grows with the size of the input, use [Big-O](/learn/big-o/).
 
 </Depth>
 
 <Depth level="engineer">
 
-Width counts all allocated wires, including helpers. Gate count is the number of operations in the chosen basis. CNOT count counts CNOT gates, a proxy for the two-qubit gate count only in a CNOT-based basis. Whether two-qubit gates have higher error depends on the hardware; T count and T depth measure expensive magic-state resources in many fault-tolerant architectures. The T-layer count is the number of layers containing T or T† in a specified schedule; optimized T depth minimizes this over the allowed schedules and rewrites. Earliest-layer scheduling minimizes total depth for the fixed dependency order, not necessarily T-layer count. For a fixed ordered list of nonempty wire sets, assign each gate the earliest layer later than the last layer on any of its wires. The maximum assigned layer (zero for an empty circuit) is the depth for that dependency ordering and unit-duration model, independent of a deliberately serial schedule. A serial schedule may contain more layers. Commutation-based rewrites can change this value. Hardware duration, connectivity, measurement, classical latency and error are separate costs.
+**Definitions.** Fix a gate set and an ordered list of gates, each on a nonempty set of wires. Width is the number of wires allocated, helper qubits included. Gate count is the number of gates. A legal schedule gives each gate a layer number 1, 2, 3 and so on, so that of two gates that share a wire the earlier one gets the smaller number. Depth is the smallest possible last layer over all legal schedules, and 0 for an empty circuit.
+
+**How to compute it.** Give each gate, in list order, the first layer after the last layer already used on any of its wires. This greedy schedule reaches the depth. Proof: it is legal by construction. A gate in greedy layer $k>1$ has an earlier gate in layer $k-1$ on one of its wires. Going back this way gives a chain of $k$ gates, each sharing a wire with the next. Every legal schedule needs $k$ layers for that chain. So the depth is also the number of gates in the longest such chain, and no gate can start earlier than in the greedy schedule.
+
+**What it depends on.** The depth belongs to this list and this gate set. A rewrite can change it: two equal CNOTs in a row have depth 2, and they cancel to nothing. Other conventions exist too. As of 25 December 2026, Qiskit's [depth](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.QuantumCircuit#depth) leaves out barriers by default, and its [width](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.QuantumCircuit#width) adds the classical bits to the qubits. This page counts qubits only.
+
+**Costly gates.** CNOT count is the number of CNOTs. It stands for all two-qubit gates only if CNOT is the only one in the gate set. Whether two-qubit gates have more error depends on the hardware. T count is the number of T and T† gates.
+
+In 2013 [Amy, Maslov, Mosca and Roetteler, Section 3.1](https://arxiv.org/pdf/1206.0758v3#page=7), wrote that for the Steane code and surface codes a T gate is much harder than H, S or CNOT, and that the number of stages with T gates, the T depth, becomes the bottleneck. This gap can shrink: a [2024 preprint by Gidney, Shutty and Jones](https://arxiv.org/pdf/2409.17595v1#page=1) estimates, from simulations of a surface code, that the [special state](/learn/magic-states/) behind a T gate can be made with roughly as many physical gates as one error-corrected CNOT that is equally reliable (a lattice surgery CNOT). The estimate has a limit: the chance that the finished state is wrong goes down to about $2\cdot10^{-9}$ if each physical step has random noise of strength $10^{-3}$, and to about $4\cdot10^{-11}$ at $5\cdot10^{-4}$. It does not cover a T state that must be better than that.
+
+The lab counts the layers with T or T† in the schedule you choose, which is the T depth of that schedule. The greedy schedule does not always have the smallest T depth: take T on q0, H on q1, T on q1. Greedy puts the two T gates in layers 1 and 2. If the T on q0 waits for layer 2, one layer holds both, and the depth is still 2.
+
+**What it leaves out.** A layer takes as long as its slowest gate, so depth is time only if all gates take equally long. Which qubits are joined, measurement, classical control and errors are separate costs.
 
 </Depth>
 
-<Lab title="Schedule a circuit" intro="Compare a disjoint-wire schedule with a serial schedule and inspect width, depth and gate counts." model="Classical demo" notShown="Physical pulse duration, hardware scheduling constraints or noise; the diagram counts logical gates and ideal layers.">
+<Lab title="Schedule a circuit" intro="Run gates on different wires together, or one gate at a time, and compare width, depth and gate counts." model="Classical demo" notShown="Physical pulse duration, hardware scheduling constraints or noise; the diagram counts logical gates and ideal layers.">
   <Guess {...guess} />
   <CircuitSchedule />
 </Lab>

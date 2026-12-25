@@ -32,7 +32,50 @@ test('every legal native menu agrees with literal one-qubit formula or CNOT perm
   const expected=A.flatMap((z,i)=>B.map((w,j)=>mul(phase(k),mul(z,gate==='CNOT'&&i===1?B[1-j]:w))));
   expected.forEach((z,i)=>{assert.ok(Math.hypot(st.state![i].re-z[0],st.state![i].im-z[1])<1e-10);if(Math.hypot(...z)<1e-13)assert.equal(q.abs2(st.state![i]),0);});
   const count=gate==='General U'?5:gate==='H'?3:gate==='X'?(basis==='CZ'?2:1):basis==='CZ'?7:4;
-  assert.equal(Number(st.rows!.find(r=>r.label==='Native operations')!.value),count);
+  assert.deepEqual(st.rows!.map(r=>r.label),['Native operations','Phase applied to native matrix','Largest difference from the target matrix after that phase']);
+  assert.equal(Number(st.rows![0].value),count);
+  // The recipes are exact, so a computed remainder is named as rounding and never printed as a number.
+  assert.match(st.rows![2].value,/^0(, apart from computer rounding below 10⁻¹²)?$/);
+  if(gate==='CNOT')assert.equal(st.rows![1].value,basis==='CZ'?'1i':'1');
+  // The rounded products of the CZ recipe leave a remainder, so a plain 0 here means that nothing was compared.
+  if(gate==='CNOT'&&basis==='CZ')assert.equal(st.rows![2].value,'0, apart from computer rounding below 10⁻¹²');
+  if(gate==='X')assert.equal(st.rows![1].value,'1');
+  if(gate==='H')assert.equal(st.rows![1].value,'0.707107 + 0.707107i');
  }
- assert.equal(guess.choices[guess.answer],'4');
+ // Written out from the recipes on the page: CZ needs H, CZ, H with three gates for each H.
+ assert.deepEqual(guess.choices,['The CZ basis','The ECR basis','Both need the same number']);
+ assert.equal(guess.answer,1);
+ assert.equal(guess.question,'In this lab, which basis makes CNOT with fewer native operations?');
+ assert.equal(guess.why,'Set Target to CNOT, try both under Example native basis, and go to the last step: 7 operations with CZ, 4 with ECR. Fewer is not always faster: without the RZ gates, which can need no pulse, both have 3.');
+ const names=(basis:string)=>lab.run({basis,gate:'CNOT',a:'0',b:'0'})[0].diagram!.ops.map(o=>o.name).filter(n=>!n.startsWith('RZ'));
+ assert.deepEqual([names('CZ'),names('ECR')],[['SX','CZ','SX'],['X','ECR','SX']]);
+});
+
+test('the one-qubit pattern: the middle product, and when fewer SX gates are enough',()=>{
+ const m=(...ops:g.Op[])=>g.fullMatrix(1,ops),sx=()=>g.gate('SX'),rz=(d:number)=>g.rotation('Z',d);
+ const U=(t:number,p:number,l:number)=>[[q.c(Math.cos(t/2)),q.scale(q.expi(l),-Math.sin(t/2))],[q.scale(q.expi(p),Math.sin(t/2)),q.scale(q.expi(p+l),Math.cos(t/2))]];
+ for(const t of [0,33,90,180])matrix(m(sx(),rz(t+180),sx()),[[q.c(Math.cos(g.deg(t)/2)),q.c(-Math.sin(g.deg(t)/2))],[q.c(-Math.sin(g.deg(t)/2)),q.c(-Math.cos(g.deg(t)/2))]]);
+ for(const p of [-70,0,45])for(const l of [0,60,200]){
+  matrix(phase(m(rz(p+l)),g.deg(p+l)/2),U(0,g.deg(p),g.deg(l)));
+  const one=m(rz(l-90),sx(),rz(p+90));
+  assert.ok(Math.abs(q.abs(one[0][0])-Math.SQRT1_2)<1e-12);
+  matrix(phase(one,g.deg(p+l)/2-Math.PI/4),U(Math.PI/2,g.deg(p),g.deg(l)));
+ }
+});
+
+test('under control the phase of the native H counts: the control gets T†',()=>{
+ matrix(g.control(g.fullMatrix(1,nativeH(0))),g.fullMatrix(2,[g.op('CH',g.control(q.H),0,1),g.gate('T†',0)]));
+});
+
+test('lab texts: controls, gate names on wires, and the last note for each basis',async()=>{
+ const {lab}=await import('./native-gates.ts');
+ assert.deepEqual(lab.controls.map(c=>[c.key,c.label,c.options.map(o=>o.value).join(' ')]),[['basis','Example native basis','CZ ECR'],['gate','Target','CNOT General U H X'],['theta','U θ (degrees)','90 0 45 180'],['phi','U φ (degrees)','45 0 90'],['lambda','U λ (degrees)','60 0 180'],['a','q0','+ 0 1'],['b','q1','0 1 +']]);
+ for(const key of ['theta','phi','lambda'])for(const gate of ['CNOT','General U','H','X'])assert.equal(lab.controls.find(c=>c.key===key)!.active!({gate}),gate==='General U');
+ const half=['RZ(90°)','SX','RZ(90°)'],at=(w:number,...n:string[])=>n.map(x=>x+' on q'+w);
+ const recipes=[['CZ','CNOT',[...at(1,...half),'CZ on q0, q1',...at(1,...half)]],['ECR','CNOT',['X on q0','ECR on q0, q1','RZ(90°) on q0','SX on q1']],['CZ','H',at(0,...half)],['ECR','H',at(0,...half)],['CZ','X',at(0,'SX','SX')],['ECR','X',at(0,'X')],['CZ','General U',at(0,'RZ(60°)','SX','RZ(270°)','SX','RZ(225°)')],['ECR','General U',at(0,'RZ(60°)','SX','RZ(270°)','SX','RZ(225°)')]] as const;
+ for(const [basis,gate,titles] of recipes){
+  const s=lab.run({basis,gate,a:'0',b:'0'});
+  assert.deepEqual(s.map(x=>x.title),['Start state',...titles]);
+  assert.ok(s.at(-1)!.note.endsWith(': The target gate is expressed in the example '+(basis==='CZ'?'RZ, SX, CZ':'RZ, SX, X, ECR')+' basis.'+(gate==='General U'?' This five-gate pattern works for every U; some angles need fewer gates.':'')));
+ }
 });

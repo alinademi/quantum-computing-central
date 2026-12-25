@@ -3,7 +3,7 @@ description: "Borrow a clean or unknown helper qubit to build a controlled flip,
 answer: "An ancilla, here called a helper, is an extra qubit that a circuit uses for its work. A clean helper starts at 0 and is returned to 0. A dirty helper is borrowed in an unknown state, perhaps entangled with other qubits, and must be returned with that state and those links unchanged."
 myth:
   claim: "Any spare qubit can be treated as 0 and discarded afterward."
-  truth: "A dirty ancilla can be unknown or correlated. A valid protocol must respect its required state and restore it if promised."
+  truth: "A borrowed qubit can hold an unknown state or be entangled with other qubits. A circuit must return it exactly as it was, or it damages what the qubit was linked to."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';

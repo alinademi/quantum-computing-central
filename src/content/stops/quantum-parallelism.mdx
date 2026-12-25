@@ -29,7 +29,7 @@ The picture breaks because the box does not answer many separate callers. It act
 
 <Depth level="student">
 
-Put two input qubits in |+⟩ and a target in |0⟩. The four inputs then have amplitude 1/2 each. One [oracle](/learn/oracles/) call links each input to its value. For XOR:
+Put two [input qubits](/learn/multi-qubit/) in |+⟩ and a target in |0⟩. The four inputs then have amplitude 1/2 each. One [oracle](/learn/oracles/) call links each input to its value. For XOR:
 
 (|00⟩ + |01⟩ + |10⟩ + |11⟩)|0⟩/2 becomes (|00, 0⟩ + |01, 1⟩ + |10, 1⟩ + |11, 0⟩)/2.
 
@@ -59,7 +59,7 @@ $$
 U_f\sum_xa_x|x\rangle|0\rangle=\sum_xa_x|x\rangle|f(x)\rangle .
 $$
 
-A standard-basis measurement returns $(x,f(x))$ with probability $|a_x|^2$. For uniform $a_x$ this is $2^{-n}$. It is the same as drawing $x$ from $|a_x|^2$ and calling $f$ once. The Schmidt rank between input and output is the number of different values of $f$ on the inputs with $a_x\ne0$, so the state is a product exactly when $f$ is constant there.
+A standard-basis measurement returns $(x,f(x))$ with probability $|a_x|^2$. For uniform $a_x$ this is $2^{-n}$. It is the same as drawing $x$ from $|a_x|^2$ and calling $f$ once. The [Schmidt rank](/learn/schmidt/) between input and output is the number of different values of $f$ on the inputs with $a_x\ne0$, so the state is a product exactly when $f$ is constant there.
 
 **How much one call can tell.** Let $N=2^n$, so $f$ is a table of $N$ bits. The oracle acts as $I$ if the target is $|+\rangle$ and as the phase oracle if it is $|-\rangle$. So for any fixed start state, with any extra workspace, the state after one call is
 

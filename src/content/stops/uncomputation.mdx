@@ -1,9 +1,9 @@
 ---
 description: "Compare interference with and without reversing a temporary computation that leaves a record in a helper."
-answer: "Uncomputation reverses a temporary coherent computation to return its workspace to the required initial state while retaining the desired result."
+answer: "Uncomputation runs a temporary computation backward, after its result was used or copied, so that the helper qubits return to their start state. No record of the data stays in them that could stop later interference."
 myth:
-  claim: "Resetting scratch is the same as uncomputing it."
-  truth: "Resetting an entangled helper alone, without feedback, leaves the data mixed. In this ideal circuit P(00) stays 5/8, rather than returning to 1."
+  claim: "Resetting a helper to 0 is the same as uncomputing it."
+  truth: "The helper is 0 in both cases, but the data are not the same. If the helper held a record of the data, a reset does not bring the interference back. In the first lab circuit both data bits read 0 in 5 of 8 runs on average after a reset, and in every run after uncomputing."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -16,28 +16,68 @@ import { orderSteps } from '../../lib/learn/uncomputation.ts';
 
 <Depth level="kid">
 
-Imagine a puzzle with a temporary note that identifies which route a wave contribution came from. You can use the note to do something useful, but if the routes later join, leaving that distinguishing record behind can spoil their cancellation. Instead undo the instructions that wrote the note, after using the needed information. For example, if two switches are both on, write a 1 in a spare note, copy it to a blank answer note, then reverse the writing instructions on the spare note. You keep the original switches and the answer. The workspace returns to its original state while the desired change remains. Now the contributions can combine correctly. In the lab, clearing the note makes the desired result certain, whereas leaving it reduces that chance. The picture breaks because the record is a quantum helper; simply throwing away a real note is not the same as reversing its creation.
+Imagine that you work something out with a spare note. You ask: "Are both switches on?" You write yes or no on the note, and you use it for the next step. Then you want a blank note again.
+
+You could wipe the note. But in a quantum machine you have to clean it in a special way: do the writing steps again, backward. If you wrote the mark because both switches are on, do the same check again and flip the mark back. The note is blank, and you can use it again.
+
+Why does this matter? A quantum machine can hold many switch settings at once, each with its own small wave. A later step can make these waves meet, so that they add up or cancel. A note that says something about the switches is a record. Waves of settings with different records no longer meet, even if nobody reads the note.
+
+Be careful with the answer too. If you copy it to an answer mark and keep it, the copy is also a record. Often this is fine, because you want the answer. But if the waves must meet later, the answer must not stay on a mark. There is a trick: for "yes", turn the wave upside down, and write nothing. Then undo the note. Now no record is left, and all the waves can meet.
+
+In the lab, q0 and q1 are the two switches. The note is q2, called the helper, and q3 is the answer mark. "+" is an equal wave for 0 and 1. "−" is the same with the wave for 1 upside down. If q3 starts at "−", it does the trick and holds no record. If q3 starts at 0, it keeps a copy. Toffoli writes on the helper if both switches are on. CNOT passes the helper on to q3. CZ turns the wave of "both on" upside down. H makes waves meet. "00" means that both switches read 0. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks when you wipe the note or throw it away. A real note is then gone, and nothing is lost. With a quantum helper, this does not make the waves meet again.
 
 </Depth>
 
 <Depth level="student">
 
-Compute a Boolean AND of two |+⟩ inputs into a clean [ancilla](/learn/ancillas/) q2 using Toffoli. CNOT into q3, prepared in |−⟩, changes the sign of the 11 contribution by kickback. Apply Toffoli again to clear q2, then CZ and H on both inputs. With q2 restored, the two signs cancel and both input wires end in 0 with certainty. Without the inverse, q2 remains entangled with the inputs, spoiling [interference](/learn/interference/): the chance of 00 is only 5/8. This is the quantum version of [reversible computing](/learn/reversible/): compute, use or copy the result, then undo the temporary work. For definite input 11, compute AND into scratch started at 0, copy the resulting 1 into a separate blank output bit with CNOT, then apply Toffoli again to restore scratch to 0 while the copied 1 remains.
+A quantum circuit often needs a [helper qubit](/learn/ancillas/) for a result on the way. To uncompute means to run the gates that made this result backward, so that the helper returns to its start value. A helper that starts at 0 and returns to 0 is called clean. The wanted result must be used or copied first.
+
+**Compute, copy, undo.** Take input bits a = b = 1, a helper h = 0 and an answer bit o = 0.
+
+1. Toffoli XORs ab into h. Now h = 1.
+2. CNOT XORs h into o. Now o = 1.
+3. The same Toffoli again. Now h = 1 ⊕ 1 = 0, and o is still 1.
+
+This works for all four inputs, because a and b did not change between the two Toffolis. It is the quantum form of Bennett's method in [reversible computing](/learn/reversible/).
+
+**What a leftover does.** Put one data qubit in |+⟩. H turns it back into |0⟩, so you read 0 every time. This is [interference](/learn/interference/): the inputs 0 and 1 both add to the result 0. If a helper holds a record of the input, inputs with different records do not interfere. So sort the inputs into groups with the same record. A group with a share p of all inputs gives the result 0 with chance p², and the chances of the groups add. For a helper that holds a copy of the data qubit there are two groups, each with share 1/2. You read 0 with chance (1/2)² + (1/2)² = 1/2. The same rule holds for more data qubits that start in |+⟩ and all get an H: it gives the chance that all of them read 0. With one group the chance is 1.
+
+**The answer is a record too.** After step 3 the helper is clean, but o still holds ab. That is what you want if you read the answer. If the inputs must interfere later, o splits them into groups just like the helper did. To avoid this, start o in |−⟩ = (|0⟩ − |1⟩)/√2. If h = 1, the CNOT swaps |0⟩ and |1⟩, and |−⟩ becomes −|−⟩. So the input 11 gets a minus sign, and o stays the same for every input. This is [phase kickback](/learn/phase-kickback/). The lab does this with a and b in |+⟩ |+⟩. Then CZ, which also gives |11⟩ a minus sign, takes the sign away again, and an H on each data qubit makes the inputs interfere. So what you see is the effect of the records alone.
+
+**Undoing is not the same as erasing.** If you reset the helper, throw it away or measure it and do nothing with the result, the chances for the data stay exactly as bad as with the record. The record must be undone, or its measured value must be used to repair the data.
+
+**One limit.** Undoing is exact only if the helper holds a definite value for each input. If the computation is only nearly right, a small part of the leftover stays.
 
 </Depth>
 
 <Depth level="engineer">
 
-Bennett's compute-copy-uncompute construction (1973; steps in [Preskill notes, chapter 6, p. 17](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17), credit in [Li and Vitányi, p. 5](https://arxiv.org/pdf/quant-ph/9703022v1#page=5)) preserves classical basis labels. Let $W|x,0\rangle=|x,g(x),f(x)\rangle$, where the blank workspace contains room for junk and result. Copy the result by XOR into separate blank wires outside W, then apply $W^\dagger$ to the original wires. This gives $|x,0,f(x)\rangle$ with the workspace cleared. XOR copies orthogonal labels, not arbitrary unknown states. Here q3 starts in |−⟩ instead, so the copy step kicks back $(-1)^{ab}$. After uncomputation CZ cancels that phase and H on each data wire yields 00. Without cleanup the scratch retains the AND record, leaving the reduced input state mixed. After CZ and H, the probability of 00 is $(3/4)^2+(1/4)^2=5/8$, from the two orthogonal scratch records. A local, unconditional reset or discard of scratch leaves the reduced data state unchanged and cannot recover this interference.
+Let $f$ and $g$ be functions of the bit string $x$, and let the reversible circuit $W$ act on $x$ and on helpers that start at 0 as $W|x,0\rangle=|x,g(x),f(x)\rangle$ for every $x$. Here $f(x)$ is the result, $m$ bits long, and $g(x)$ is garbage, a record of the work that nobody needs. The construction of Bennett (1973; steps in [Preskill notes, chapter 6, p. 17](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17), credit in [Li and Vitányi, p. 5](https://arxiv.org/pdf/quant-ph/9703022v1#page=5)) XORs the result into a separate register $y$ and runs $W^\dagger$:
+
+$$|x,0\rangle|y\rangle\to|x,g(x),f(x)\rangle|y\rangle\to|x,g(x),f(x)\rangle|y\oplus f(x)\rangle\to|x,0\rangle|y\oplus f(x)\rangle.$$
+
+By linearity this holds for every superposition of $x$ and $y$, so it is exactly the bit [oracle](/learn/oracles/) of $f$. It costs the gates of $W$ and of $W^\dagger$ plus $m$ CNOTs. The CNOTs copy orthogonal basis labels, not unknown states. In place of the copy, any step that leaves the basis labels on the wires of $W$ unchanged is allowed, such as gates controlled by these wires, or phases.
+
+**Records and interference.** Start $n$ data qubits in $|+\rangle^{\otimes n}$ and leave a record: $2^{-n/2}\sum_x|x\rangle|r(x)\rangle$, with basis labels $r(x)$. Then apply H to each data qubit. Each $x$ brings the amplitude $2^{-n/2}\cdot2^{-n/2}$ to the data value $0^n$. Amplitudes add only for equal $r$, so with $n_r$ inputs of record $r$
+
+$$P(0^n)=\sum_r\left(\frac{n_r}{2^n}\right)^2 .$$
+
+This is 1 only if $r$ is constant. A kept copy of $f(x)$ counts as a record exactly like $g(x)$. In the labs $n=2$, and every record that is left is $r(x)=ab$: in the helper q2, in the answer wire q3, or in both. With q3 in $|{-}\rangle$ the CNOT gives the phase $(-1)^{ab}$ and no record, and CZ removes the phase. With q3 in $|0\rangle$ the CZ gives one sign to the whole group $r=1$, which changes no chance.
+
+**Without the inverse.** The data are in the mixed state $\rho=\operatorname{tr}_{\rm rest}|\Psi\rangle\langle\Psi|$, where $\Psi$ is the whole state. No operation on the other qubits alone changes $\rho$: not a reset, not a discard, not a measurement whose result is ignored. A measurement whose result is used can help. Here, apply H to q2 and measure it before the data gates. The result 1 leaves an extra phase $(-1)^{ab}$ on the data, and one more CZ on them removes it.
+
+**When $W$ is not exact.** Take one input $x$, and suppose that $W|x,0\rangle$ is a superposition in which measuring the result wires would give $f(x)$ with probability $p_x<1$. After the copy and $W^\dagger$, the wanted state $|x,0\rangle|y\oplus f(x)\rangle$ has amplitude $p_x$. So the result is right and all helpers are back at 0 with probability $p_x^2$ only.
 
 </Depth>
 
-<Lab title="Clear the workspace" intro="Compare the same interference experiment with and without uncomputation." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Undo the helper, or leave it" intro="Run the same interference circuit twice: with the helper undone, and with the helper left as it is. Compare how often both data wires read 0." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <JunkInterference />
 </Lab>
 
-<Lab title="Follow the compute and undo circuit" intro="Step through the preparation and temporary gates, then inspect the marginal data probabilities." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Follow the compute and undo circuit" intro="Choose whether the helper is undone and how the answer wire starts. Then go through the gates and compare the chances of the data at the end." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...circuitGuess} />
   <GateLab id="uncomputation" lab={lab} />
 </Lab>

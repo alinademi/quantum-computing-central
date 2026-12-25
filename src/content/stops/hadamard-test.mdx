@@ -1,9 +1,9 @@
 ---
-description: "Use interference on one helper to estimate the real or imaginary part of a unitary overlap."
-answer: "The Hadamard test estimates the real or imaginary part of the expectation value of a unitary on a prepared quantum state."
+description: "Use one helper qubit to estimate the real or the imaginary part of ⟨ψ|U|ψ⟩."
+answer: "The Hadamard test estimates the real or the imaginary part of ⟨ψ|U|ψ⟩ for a unitary gate U and a state |ψ⟩. A helper qubit controls U, and the average of its ±1 results over many fresh copies of |ψ⟩ is the estimate."
 myth:
   claim: "The Hadamard test measures the size of an overlap, regardless of its phase."
-  truth: "Its two settings estimate the real and imaginary components separately. The sign and relative phase matter."
+  truth: "It has two settings. One estimates the real part and the other the imaginary part, each with its sign. The size needs both."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,23 +13,53 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine comparing a wave with a changed copy of its shape. An extra helper switch lets the two wave paths represent the unchanged and changed contributions. A special device combines the original and altered contributions, so matching parts reinforce and opposing parts cancel. A second setting shifts one contribution by a quarter turn before combining them, helping reveal a different part of the comparison. Read only the helper. Give its two results the scores +1 and −1, and average the scores to estimate how the waves match. Repeat the experiment with freshly prepared waves to estimate the comparison more accurately. If there is random error, four times as many independent trials halves its typical size. The picture breaks because the helper itself is a quantum wave, not an ordinary switch. The experiment does not simply copy an unknown quantum wave, and it needs a controlled version of the change.
+You have a wave and a machine that changes it. How well does the changed wave match the old one? A helper can find out. It splits into two routes. On one route the wave stays as it is, and on the other route it is changed. Then the routes are joined. Where the two versions match, they add up at exit 0. Where one is the other turned upside down, they add up at exit 1.
+
+Read only the helper. Write +1 for exit 0 and −1 for exit 1. Do this for many waves, each made fresh, and take the average. Near +1 means that the change did almost nothing. Near −1 means that it turned the wave upside down. Near 0 means that no exit wins. There can be different reasons: for example, the versions have nothing in common, or the change moved the wave by a quarter of a cycle. A second setting helps to tell these two apart: it moves one route by a quarter cycle before the routes are joined. The average is never perfect. Four times as many tries make the typical error half as big.
+
+In the lab, q0 is the helper and q1 holds the wave, called the data. U is the change: X swaps the parts for 0 and 1, Z turns the part for 1 upside down, and P moves the part for 1 by the angle you choose. "Real" is the first setting and "Imaginary" is the second. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because the helper does not take one route or the other: its wave has both parts. And the machine must make the change on one route only. A machine that always makes it is not enough.
 
 </Depth>
 
 <Depth level="student">
 
-Prepare a helper in |0⟩, apply H, apply U controlled by that helper, then H and measure the helper. Give outcome 0 the value +1 and 1 the value −1. Their average estimates the real part of the [expectation](/learn/expectation-values/) of U in the original data state. For the imaginary part, put S† just before the last H. This is [phase kickback](/learn/phase-kickback/) and interference made measurable. The [controlled operation](/learn/controlled-gates/) must be available. For example, with data |1⟩ and a 90° phase gate U=P(90°), the overlap is i: the real test gives 0 or 1 with equal probability, and the imaginary test always gives 0. An arbitrary unknown operation alone need not provide its controlled version. Each shot produces one binary value; to halve the typical error use four times as many fresh shots, or about 1/ε² shots for additive error ε at fixed confidence.
+Take a gate U and a state |ψ⟩ that you can prepare many times. The number z = ⟨ψ|U|ψ⟩ is the overlap of |ψ⟩ with U|ψ⟩. It is a complex number of size at most 1. If U is also an observable, like X or Z, z is its [expectation value](/learn/expectation-values/).
+
+1. Start a helper in |0⟩ and apply H.
+2. Apply U to the data, [controlled](/learn/controlled-gates/) by the helper. The state is now (|0⟩|ψ⟩ + |1⟩U|ψ⟩)/√2.
+3. Apply H to the helper and measure only the helper.
+
+The chance of 0 is (1 + Re z)/2. So if you write +1 for 0 and −1 for 1, the average estimates Re z, the real part. For the imaginary part, apply S† to the helper just before the last H. It multiplies the |1⟩ part by −i. Then the chance of 0 is (1 + Im z)/2. With S in place of S† the sign would be wrong.
+
+Example: |ψ⟩ = |+⟩ and U = P(90°), which multiplies the |1⟩ part by i. Then z = (1 + i)/2. Both parts are 1/2, so each test gives 0 with chance 3/4.
+
+The results are random. After N shots, the typical error (one standard deviation) is at most 1/√N. So 1/ε² shots are enough to make it at most ε, and four times as many shots halve it.
+
+There are two limits. First, you need the controlled gate. A box that only applies U is not enough: U and −U do the same to every state, but their z have opposite signs. Second, each shot needs a fresh copy of |ψ⟩. In the test for the real part, a result of 0 leaves the data along |ψ⟩ + U|ψ⟩, and a result of 1 along |ψ⟩ − U|ψ⟩. In the test for the imaginary part, −iU takes the place of U. In both tests the data stay as they were only if |ψ⟩ is an eigenstate of U, as in [phase kickback](/learn/phase-kickback/).
 
 </Depth>
 
 <Depth level="engineer">
 
-For a normalized pure state and an available coherent controlled unitary U with specified phase, let $z=\langle\psi|U|\psi\rangle$. After controlled U the state is $(|0\rangle|\psi\rangle+|1\rangle U|\psi\rangle)/\sqrt2$. The helper has X expectation $\operatorname{Re}z$ and Y expectation $\operatorname{Im}z$. Measurement after H or after S† then H reports these respectively, with $p(0)=(1+E)/2$. The sample mean of N independent ±1 outcomes has variance $(1-E^2)/N$. Thus additive precision ε at fixed confidence costs $O(1/\epsilon^2)$ fresh preparations, assuming controlled U is available. The standard error can be zero for deterministic outcomes; this is an independent-shot upper bound, not a lower bound for all quantum algorithms.
+Let $|\psi\rangle$ be normalized and let $U$ be a unitary with a fixed phase. Assume that $C(U)=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes U$ is available as a coherent gate. Write $z=\langle\psi|U|\psi\rangle$. Then H, $C(U)$ and H on $|0\rangle|\psi\rangle$ give
+
+$$
+\tfrac12|0\rangle(I+U)|\psi\rangle+\tfrac12|1\rangle(I-U)|\psi\rangle .
+$$
+
+So $p(0)=\tfrac14\lVert(I+U)|\psi\rangle\rVert^2=\tfrac14(2+2\operatorname{Re}z)=\tfrac12(1+\operatorname{Re}z)$ ([Childs, Section 16.1](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75)). An $S^\dagger$ before the last H puts $-iU$ in place of $U$, and $\operatorname{Re}(-iz)=\operatorname{Im}z$. In both cases $p(0)=(1+E)/2$, where $E$ is the part that is estimated and the mean of the $\pm1$ results. For a mixed state $\rho$ the same holds with $z=\operatorname{tr}(\rho U)$.
+
+**Phase of U.** $C(e^{i\alpha}U)$ gives $e^{i\alpha}z$. As operations on the data alone, $U$ and $e^{i\alpha}U$ are the same, so no circuit that uses $U$ only in that way can tell their $z$ apart. The control is what fixes the phase.
+
+**State left over.** In the real test the data end in $(I\pm U)|\psi\rangle$, normalized, and in the imaginary test in $(I\mp iU)|\psi\rangle$. The upper sign belongs to the result 0. For $U|\psi\rangle=e^{i\varphi}|\psi\rangle$ they stay in $|\psi\rangle$, and $p(0)=\cos^2(\varphi/2)$ in the real test. For every other $|\psi\rangle$ they change.
+
+**Cost.** The mean of $N$ independent shots is unbiased and has variance $(1-E^2)/N$. This is zero only for $E=\pm1$, when every shot gives the same result. By Hoeffding's inequality, $N\ge2\ln(2/\delta)/\epsilon^2$ shots miss $E$ by $\epsilon$ or more with chance at most $\delta$. For $\delta=0.05$ this is about $7.4/\epsilon^2$. Each shot uses one fresh $|\psi\rangle$ and one $C(U)$, and $|z|$ needs both parts. The $1/\epsilon^2$ belongs to independent shots. It is not a lower bound for all quantum methods: if the preparation, $C(U)$ and their inverses can be used coherently, [amplitude estimation](/learn/amplitude-estimation/) needs $O(1/\epsilon)$ uses at fixed confidence.
 
 </Depth>
 
-<Lab title="Estimate a complex overlap" intro="Select the data, unitary and component. At the final measurement, run shots to estimate the component and compare with the direct inner product." model={["Exact simulation", "Sampled from ideal model"]} notShown="Preparation and implementation of controlled U. Precision costs count fresh prepared copies and controlled-unitary calls, not elementary gates.">
+<Lab title="Estimate a complex overlap" intro="Choose the data state, the gate U and the part to estimate. At the last step, run shots and compare their average with the value computed directly." model={["Exact simulation", "Sampled from ideal model"]} notShown="Preparation and implementation of controlled U. Precision costs count fresh prepared copies and controlled-unitary calls, not elementary gates.">
   <Guess {...guess} />
   <GateLab id="hadamard-test" lab={lab} />
 </Lab>

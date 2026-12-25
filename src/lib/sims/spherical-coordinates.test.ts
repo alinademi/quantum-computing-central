@@ -93,6 +93,16 @@ test('Very small values show as plain decimals, not in e notation',()=>{
   assert.equal(row('90',4),'≈ 1');
   assert.equal(runMathLab(mathLab,{r:'100',theta:'180',phi:'-90'})[0].value,'≈ (0, 0, -100)');
 });
+test('Each readout row shows its own quantity',()=>{
+  // By hand: sin 60° = √3/2, so x = 2(√3/2)cos(−150°) = −3/2 and y = 2(√3/2)sin(−150°) = −√3/2.
+  assert.deepEqual(runMathLab(mathLab,{r:'2',theta:'60',phi:'-150'}).slice(0,5),[
+    {label:'Cartesian point (x, y, z)',value:'≈ (-1.5, -0.8660254038, 1)'},
+    {label:'Recovered radius',value:'≈ 2'},
+    {label:'Recovered polar angle θ',value:'≈ 60°'},
+    {label:'Recovered azimuth φ (modulo 360°)',value:'≈ 210°'},
+    {label:'Squared distance from origin',value:'≈ 4'},
+  ]);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
 });

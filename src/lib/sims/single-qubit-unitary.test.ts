@@ -59,3 +59,24 @@ test('all custom angle choices produce chronological Euler operations with the d
   state(lab.run({start,preset:'Custom angles',theta,phi,lambda}).at(-1)!.state!,expected);
  }
 });
+
+test('every readout, at every angle choice and preset, against entrywise formulas',()=>{
+ const opts=Object.fromEntries(lab.controls.map(c=>[c.key,c.options.map(o=>o.value)]));
+ assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.label).join(',')]),[['Start state','0,1,+,−,+i,−i'],['Target preset','Custom angles,Hadamard,X,Z'],['θ (degrees)','90,0,30,45,60,120,180,270,360'],['φ (degrees)','45,0,30,60,90,120,180,270,360'],['λ (degrees)','0,30,45,60,90,120,180,270,360']]);
+ for(const preset of opts.preset)for(const c of lab.controls.slice(2))assert.equal(c.active!({preset}),preset==='Custom angles');
+ const cases=[['Hadamard',90,0,180],['X',180,0,180],['Z',0,0,180],...opts.theta.flatMap(t=>opts.phi.flatMap(p=>opts.lambda.map(l=>['Custom angles',+t,+p,+l])))] as [string,number,number,number][];
+ const polar=(r:number,a:number)=>({re:r*Math.cos(a),im:r*Math.sin(a)});
+ const text=(z:{re:number,im:number})=>{const n=(x:number)=>String(+x.toPrecision(6)),re=Math.abs(z.re)<1e-12,im=Math.abs(z.im)<1e-12;return im?re?'0':n(z.re):re?n(z.im)+'i':n(z.re)+(z.im<0?' − ':' + ')+n(Math.abs(z.im))+'i';};
+ for(const [preset,td,pd,ld] of cases){
+  const [t,p,l]=[td,pd,ld].map(x=>x*Math.PI/180),C=Math.cos(t/2),S=Math.sin(t/2);
+  const U=[[polar(C,0),polar(-S,l)],[polar(S,p),polar(C,p+l)]];
+  const E=[[polar(C,-(p+l)/2),polar(-S,(l-p)/2)],[polar(S,(p-l)/2),polar(C,(p+l)/2)]];
+  const s=lab.run({start:'0',preset,theta:String(td),phi:String(pd),lambda:String(ld)}).at(-1)!,rows=s.rows!.slice(2);
+  assert.deepEqual(rows.slice(0,5).map(r=>[r.label,r.value]),[...U.map((r,i)=>['U matrix row '+i,r.map(text).join('  ')]),...E.map((r,i)=>['Euler matrix row '+i,r.map(text).join('  ')]),['Phase factor f in U = f × Euler',text(polar(1,(p+l)/2))]]);
+  assert.equal(rows[5].label,'Difference before phase correction');
+  close(Number(rows[5].value),Math.max(Math.abs(C),Math.abs(S))*2*Math.abs(Math.sin((p+l)/4)),1e-5);
+  assert.deepEqual({...rows[6]},{label:'U vs phase-adjusted Euler (max entry error)',value:'0'});
+  assert.match(s.note,/: Read rightmost matrix first: the Euler form equals U up to global phase\.$/);
+ }
+ assert.deepEqual({...guess},{question:'Choose the Hadamard preset with input |0⟩. What is the ideal chance of 1 after all three turns?',choices:['0%','50%','100%'],answer:1,why:'The three turns give H up to a shared phase, and the first column of H has two entries of equal size, so 0 and 1 are equally likely. To see it, keep Start state at 0, set Target preset to Hadamard and go to step 4.'});
+});

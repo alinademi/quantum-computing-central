@@ -116,7 +116,7 @@ test('quantum counting: full sixteen-item phase oracle and diffusion, not the tw
   for(let y=0;y<K;y++){
    const expected=Array.from({length:N},(_,j)=>branches.reduce((sum,b,k)=>add(sum,c(b[j]*Math.cos(2*Math.PI*k*y/K)/K,-b[j]*Math.sin(2*Math.PI*k*y/K)/K)),c(0))).reduce((r,z)=>r+abs2(z),0);
    close(p[y],expected,1e-10);
-   close(Number(s.distribution!.labels[y].split(' → ')[1].replace('≈ ','')),N*Math.sin(Math.PI*y/K)**2,.00051);
+   close(Number(s.distribution!.labels[y].split(' → ')[1]),N*Math.sin(Math.PI*y/K)**2,.00051);
   }
   const bound=2*Math.PI*Math.sqrt(M*(N-M))/K+Math.PI**2*N/K**2;
   assert.ok(p.reduce((total,q,y)=>total+(Math.abs(N*Math.sin(Math.PI*y/K)**2-M)<=bound+1e-10?q:0),0)>=8/Math.PI**2-1e-10);

@@ -58,8 +58,8 @@ test('every counting and AE setting: independent controlled branches, exact supp
    near(odds[y],expected[y]);near(decoded(y,K),decodedRef);
    assert.equal(odds[y],odds[(K-y)%K]);mass+=odds[y];
    const shown=s.distribution!.labels[y].split(' → ')[1];
-   if(isCount)assert.equal(shown.startsWith('≈ '),y%(K/4)!==0);
-   near(+shown.replace('≈ ',''),decodedRef*(isCount?16:1),isCount?.00051:.000051);
+   if(isCount)assert.match(shown,/^\d+\.\d{3}$/);
+   near(+shown,decodedRef*(isCount?16:1),isCount?.00051:.000051);
    if(!isCount&&Math.abs(decodedRef-p)<=+v.eps)ok+=expected[y];
   }near(mass,1);assert.equal(+row(s,'Controlled Grover applications'),K-1);
   if(!isCount)near(+row(s,'Chance within tolerance').replace('≈ ',''),ok,1e-6);

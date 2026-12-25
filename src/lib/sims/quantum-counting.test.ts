@@ -17,7 +17,7 @@ function chances(N: number, M: number, K: number): number[] {
   });
 }
 // 16·sin²(πk/K) worked out by hand rules for K = 32 and k = 0 to 16; the grids of 8 and 16 are part of it.
-const grid32 = ['0', '≈ 0.154', '≈ 0.609', '≈ 1.348', '≈ 2.343', '≈ 3.555', '≈ 4.939', '≈ 6.439', '8', '≈ 9.561', '≈ 11.061', '≈ 12.445', '≈ 13.657', '≈ 14.652', '≈ 15.391', '≈ 15.846', '16'];
+const grid32 = ['0.000', '0.154', '0.609', '1.348', '2.343', '3.555', '4.939', '6.439', '8.000', '9.561', '11.061', '12.445', '13.657', '14.652', '15.391', '15.846', '16.000'];
 
 test('counting lab, all 18 settings: chances, labels, rows and texts', () => {
   assert.deepEqual(lab.controls.map(c => [c.key, c.label, c.options.map(o => o.value).join()]),

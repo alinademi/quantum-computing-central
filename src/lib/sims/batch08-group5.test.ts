@@ -17,7 +17,7 @@ test('Kuperberg exact branch labels, global amplitudes, probabilities and interm
    close(out[3+i].condition!.p,.5);assert.equal(out[3+i].rows![0].value,String((k+(i?-l:l)+16)%16));
   }
  }
- assert.equal(kg.answer,2);
+ assert.equal(kg.choices[kg.answer],'Result 1 (difference)');
 });
 test('Pell all possible powers compare with independently certified fundamental units and binomial expansion',()=>{
  for(const [D,x0,y0] of [[2,3,2],[3,2,1],[5,9,4],[6,5,2],[7,8,3],[13,649,180]]){

@@ -69,3 +69,11 @@ Screen reader (#587). Nielsen and Chuang 2.1.6 and the Microsoft Katas, named in
 ## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
 
 PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; the lesson was sent back twice (the adjoint was not defined, then a kid sentence lacked its condition, shown by a counterexample in a slanted basis), and 100,000 random inputs to the shared matrix reader, old against new, differed only where there was a comma.
+
+## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `conjugate-transpose.test.ts` and, because they use the same code, `gaussian-matrix-labs.test.ts`, `unitary-matrices.test.ts`, `projectors.test.ts`. A script changed the lab code in 169 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 36 changes passed (that count ran `conjugate-transpose.test.ts` and `gaussian-matrix-labs.test.ts`), now 22 do. Of those left, 10 are fixed texts that no input changes (labels, hints, the question and its answers) or messages that only a direct call can reach; 4 swap two arguments whose order does not matter; 8 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over 1,500 inputs from a fixed random list, 1,257 of them accepted and the rest refused: the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

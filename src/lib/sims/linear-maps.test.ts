@@ -93,6 +93,40 @@ test('singular map is allowed, zero vector, rational outputs and all lab default
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '2,-1;3,4', p: '1,2;-1,3', q: '2,1;0,-3', x: '5,-2' }, [
+      ['Input in basis P: P⁻¹x', '[19/5, 3/5]ᵀ'],
+      ['Reconstruct input: P(P⁻¹x)', '[5, -2]ᵀ'],
+      ['Output Ax (standard coordinates)', '[12, 7]ᵀ'],
+      ['Map using P for input and output: P⁻¹AP', '[[11/5, -33/5]; [2/5, 19/5]]'],
+      ['Output in basis P: P⁻¹Ax', '[22/5, 19/5]ᵀ'],
+      ['Same output via (P⁻¹AP)(P⁻¹x)', '[22/5, 19/5]ᵀ'],
+      ['Map using P for input and Q for output: Q⁻¹AP', '[[4/3, 7/2]; [1/3, -6]]'],
+      ['Output in basis Q: Q⁻¹Ax', '[43/6, -7/3]ᵀ'],
+      ['Same output via (Q⁻¹AP)(P⁻¹x)', '[43/6, -7/3]ᵀ'],
+      ['Reconstruct output in standard coordinates', '[12, 7]ᵀ'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: '1', p: '1,1;0,1', q: '1,0;0,2', x: '3,2' }, 'Map A: enter a 2 by 2 matrix like 1,2;3,4 (semicolon between rows).'],
+    [{ a: '2,0;0,1', p: '1', q: '1,0;0,2', x: '3,2' }, 'Basis P: enter a 2 by 2 matrix like 1,2;3,4 (semicolon between rows).'],
+    [{ a: '2,0;0,1', p: '1,1;0,1', q: '1', x: '3,2' }, 'Basis Q: enter a 2 by 2 matrix like 1,2;3,4 (semicolon between rows).'],
+    [{ a: '2,0;0,1', p: '1,1;0,1', q: '1,0;0,2', x: '1' }, 'Enter two whole-number vector entries separated by a comma.'],
+    [{ a: '2,0;0,1', p: '1,1;0,1', q: '1,0;0,2', x: '1,2,3' }, 'Enter two whole-number vector entries separated by a comma.'],
+    [{ a: '2,0;0,1', p: '1,1;0,1', q: '1,0;0,2', x: 'x,2' }, 'Vector entry 1: enter a signed whole number with at most nine digits.'],
+    [{ a: '2,0;0,1', p: '1,1;0,1', q: '1,0;0,2', x: '2,x' }, 'Vector entry 2: enter a signed whole number with at most nine digits.'],
+    [{ a: '2,0;0,1', p: '1,2;2,4', q: '1,0;0,2', x: '3,2' }, 'The new input basis P is singular. Its two columns must be linearly independent.'],
+    [{ a: '2,0;0,1', p: '1,1;0,1', q: '0,0;1,1', x: '3,2' }, 'The new output basis Q is singular. Its two columns must be linearly independent.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 2]ᵀ");
 });

@@ -67,6 +67,75 @@ test('calculator validates length and whole-number complex input and computes la
   assert.deepEqual(combination([[k,k],[k,0n]],[[0n,0n],[0n,0n]],[k,k],[0n,0n]),[[0n,2n*k*k],[k*k,k*k]]);
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ u: '1+i, 2', v: '3, -i', a: '2-i', b: '1+2i' }, [
+      ['au + bv', '[6 + 7i, 6 - 3i]ᵀ'],
+      ['Determinant of the two columns (exact)', '-5 - i'],
+      ['Dimension of their span', '2'],
+      ['Basis of C²?', 'Yes. Independent and span C².'],
+      ['Nontrivial relation', 'None. Only both weights zero give the zero vector.'],
+      ['Arithmetic', 'Exact complex integer arithmetic.'],
+    ]],
+    [{ u: '1+i, 2i', v: '3+i, 2+4i', a: '-3', b: 'i' }, [
+      ['au + bv', '[-4, -4 - 4i]ᵀ'],
+      ['Determinant of the two columns (exact)', '0'],
+      ['Dimension of their span', '1'],
+      ['Basis of C²?', 'No. The pair is dependent.'],
+      ['Nontrivial relation', '(3 + i)u + (-1 - i)v = 0'],
+      ['Arithmetic', 'Exact complex integer arithmetic.'],
+    ]],
+    [{ u: '0, 2', v: '0, 3-i', a: '1', b: '2' }, [
+      ['au + bv', '[0, 8 - 2i]ᵀ'],
+      ['Determinant of the two columns (exact)', '0'],
+      ['Dimension of their span', '1'],
+      ['Basis of C²?', 'No. The pair is dependent.'],
+      ['Nontrivial relation', '(3 - i)u + (-2)v = 0'],
+      ['Arithmetic', 'Exact complex integer arithmetic.'],
+    ]],
+    [{ u: '0, 0', v: '1, i', a: '2', b: 'i' }, [
+      ['au + bv', '[i, -1]ᵀ'],
+      ['Determinant of the two columns (exact)', '0'],
+      ['Dimension of their span', '1'],
+      ['Basis of C²?', 'No. The pair is dependent.'],
+      ['Nontrivial relation', '(1)u + (0)v = 0'],
+      ['Arithmetic', 'Exact complex integer arithmetic.'],
+    ]],
+    [{ u: '5, i', v: '0, 0', a: '2', b: '7' }, [
+      ['au + bv', '[10, 2i]ᵀ'],
+      ['Determinant of the two columns (exact)', '0'],
+      ['Dimension of their span', '1'],
+      ['Basis of C²?', 'No. The pair is dependent.'],
+      ['Nontrivial relation', '(0)u + (1)v = 0'],
+      ['Arithmetic', 'Exact complex integer arithmetic.'],
+    ]],
+    [{ u: '0, 0', v: '0, 0', a: '1', b: '1' }, [
+      ['au + bv', '[0, 0]ᵀ'],
+      ['Determinant of the two columns (exact)', '0'],
+      ['Dimension of their span', '0'],
+      ['Basis of C²?', 'No. The pair is dependent.'],
+      ['Nontrivial relation', '(1)u + (0)v = 0'],
+      ['Arithmetic', 'Exact complex integer arithmetic.'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ u: '1', v: '0, 1', a: 'i', b: '2' }, 'Each vector must have exactly two entries.'],
+    [{ u: '1,2,3', v: '0, 1', a: 'i', b: '2' }, 'Each vector must have exactly two entries.'],
+    [{ u: '1, i', v: '1', a: 'i', b: '2' }, 'Each vector must have exactly two entries.'],
+    [{ u: '1, i', v: '1,2,3', a: 'i', b: '2' }, 'Each vector must have exactly two entries.'],
+    [{ u: 'x,1', v: '0, 1', a: 'i', b: '2' }, 'First vector, entry 1: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ u: '1, i', v: '1,x', a: 'i', b: '2' }, 'Second vector, entry 2: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ u: '1, i', v: '0, 1', a: 'x', b: '2' }, 'Weight a: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ u: '1, i', v: '0, 1', a: 'i', b: '1.5' }, 'Weight b: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "2");
 });

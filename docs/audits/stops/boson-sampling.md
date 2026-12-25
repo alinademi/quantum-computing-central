@@ -99,3 +99,11 @@ Also opened for newer results: arXiv 2608.19314 and 2604.14323 (first pages). Se
 ## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The anticoncentration proof (P4) was rebuilt by hand for the complex case, with separate exact moments and a separate simulation of 3 to 6 modes with 1 to 4 million samples; it still rests on an unreviewed preprint. Small open points are listed above.
+
+## Changed claims, 2026-12-25, revision f5566ecc5eb8a785a037bb31315d2a575997ab96
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `boson-sampling.test.ts` and, because they use the same code, `algorithms-applications.test.ts`, `batch12-audit.test.ts`, `gate-lab-contracts.test.ts`. A script changed the lab code in 48 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 20 changes passed, now 12 do. Of those left, 8 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 4 are the special cases for 0° and 45°, which the general formula also gives, and the tolerance in the guess. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

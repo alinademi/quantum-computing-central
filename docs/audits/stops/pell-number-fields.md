@@ -97,3 +97,11 @@ Earlier audits: I agree with batch 08 and the #4 follow-up. They did not flag F1
 ## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The solutions were compared with a separate brute force search for seven values of D. Small open points are listed above.
+
+## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `pell-number-fields.test.ts` and, because they use the same code, `algorithms-fourier.test.ts`, `algorithms-round3-b5.test.ts`, `batch08-group5.test.ts`, `gate-lab-contracts.test.ts`, `notation-guesses.test.ts`. A script changed the lab code in 70 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 12 changes passed (this lab had no test file of its own, so only the others ran), now 10 do. 4 more make the lab run without end (the search for an exact root), so the test run hangs. Of those left, 9 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 1 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

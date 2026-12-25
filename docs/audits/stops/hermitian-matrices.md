@@ -100,3 +100,11 @@ Screen readers (#587). Observables on hardware: the lesson claims only the ideal
 ## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
 
 PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; about 90 edge inputs over the ten labs of #646 included scalar matrices and irrational roots.
+
+## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `hermitian-matrices.test.ts` and, because they use the same code, `gaussian-matrix-labs.test.ts`. A script changed the lab code in 124 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 41 changes passed, now 23 do. Of those left, 9 are fixed texts that no input changes (labels, hints, the question and its answers) or messages that only a direct call can reach; 2 swap two arguments whose order does not matter; 12 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over 1,500 inputs from a fixed random list, 1,334 of them accepted and the rest refused: the numbers, verdicts and texts stayed the same. The error for a nonzero inner product can never show, because the product is always 0; for the same reason dividing it by 4 or multiplying by 4 gives the same row. Expected values come from a separate calculation. |

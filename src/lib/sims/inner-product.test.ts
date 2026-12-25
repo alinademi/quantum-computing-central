@@ -93,6 +93,83 @@ test('both normalized basis columns group their compound radical denominator',()
     '[1 + 3i, 1 + i]ᵀ / (2√3); [-1 + i, 1 - 3i]ᵀ / (2√3)');
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ u: '1+i, 2, -i', v: '3, 1-2i, 2+i' }, [
+      ['u and v (columns)', '[1 + i, 2, -i]ᵀ and [3, 1 - 2i, 2 + i]ᵀ'],
+      ['⟨u|v⟩ (exact)', '4 - 5i'],
+      ['⟨v|u⟩ (exact)', '4 + 5i'],
+      ['Lengths (exact)', '√7 and √19'],
+      ['Orthogonal?', 'No. Inner product is not zero.'],
+      ['Cauchy-Schwarz, squared', '41 ≤ 133 (strict)'],
+      ['Orthonormal basis of the span (exact)', '[1 + i, 2, -i]ᵀ / √7; [12 + i, -1 - 4i, 19 + 11i]ᵀ / (2√161)'],
+      ['Arithmetic', 'Exact; square roots and fractions are not rounded.'],
+    ]],
+    [{ u: '1, i', v: '2, 2i' }, [
+      ['u and v (columns)', '[1, i]ᵀ and [2, 2i]ᵀ'],
+      ['⟨u|v⟩ (exact)', '4'],
+      ['⟨v|u⟩ (exact)', '4'],
+      ['Lengths (exact)', '√2 and 2√2'],
+      ['Orthogonal?', 'No. Inner product is not zero.'],
+      ['Cauchy-Schwarz, squared', '16 ≤ 16 (equality)'],
+      ['Orthonormal basis of the span (exact)', '[1, i]ᵀ / √2'],
+      ['Arithmetic', 'Exact; square roots and fractions are not rounded.'],
+    ]],
+    [{ u: 'i, 0', v: '0, 2' }, [
+      ['u and v (columns)', '[i, 0]ᵀ and [0, 2]ᵀ'],
+      ['⟨u|v⟩ (exact)', '0'],
+      ['⟨v|u⟩ (exact)', '0'],
+      ['Lengths (exact)', '1 and 2'],
+      ['Orthogonal?', 'Yes. Inner product is zero.'],
+      ['Cauchy-Schwarz, squared', '0 ≤ 4 (strict)'],
+      ['Orthonormal basis of the span (exact)', '[i, 0]ᵀ; [0, 1]ᵀ'],
+      ['Arithmetic', 'Exact; square roots and fractions are not rounded.'],
+    ]],
+    [{ u: '0, 0', v: '3i, 4' }, [
+      ['u and v (columns)', '[0, 0]ᵀ and [3i, 4]ᵀ'],
+      ['⟨u|v⟩ (exact)', '0'],
+      ['⟨v|u⟩ (exact)', '0'],
+      ['Lengths (exact)', '0 and 5'],
+      ['Orthogonal?', 'Yes. Inner product is zero.'],
+      ['Cauchy-Schwarz, squared', '0 ≤ 0 (equality)'],
+      ['Orthonormal basis of the span (exact)', '[3i, 4]ᵀ / 5'],
+      ['Arithmetic', 'Exact; square roots and fractions are not rounded.'],
+    ]],
+    [{ u: '0', v: '0' }, [
+      ['u and v (columns)', '[0]ᵀ and [0]ᵀ'],
+      ['⟨u|v⟩ (exact)', '0'],
+      ['⟨v|u⟩ (exact)', '0'],
+      ['Lengths (exact)', '0 and 0'],
+      ['Orthogonal?', 'Yes. Inner product is zero.'],
+      ['Cauchy-Schwarz, squared', '0 ≤ 0 (equality)'],
+      ['Orthonormal basis of the span (exact)', 'Empty basis (zero span).'],
+      ['Arithmetic', 'Exact; square roots and fractions are not rounded.'],
+    ]],
+    [{ u: '2, 1-i', v: '3-i, 5' }, [
+      ['u and v (columns)', '[2, 1 - i]ᵀ and [3 - i, 5]ᵀ'],
+      ['⟨u|v⟩ (exact)', '11 + 3i'],
+      ['⟨v|u⟩ (exact)', '11 - 3i'],
+      ['Lengths (exact)', '√6 and √35'],
+      ['Orthogonal?', 'No. Inner product is not zero.'],
+      ['Cauchy-Schwarz, squared', '130 ≤ 210 (strict)'],
+      ['Orthonormal basis of the span (exact)', '[2, 1 - i]ᵀ / √6; [-1 - 3i, 4 + 2i]ᵀ / √30'],
+      ['Arithmetic', 'Exact; square roots and fractions are not rounded.'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ u: '1, i', v: '1' }, 'Both vectors must have the same positive number of entries.'],
+    [{ u: '1,x', v: 'i, 1' }, 'First vector, entry 2: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ u: '1, i', v: 'x,1' }, 'Second vector, entry 1: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ u: '1, i', v: '1,1,1,1,1,1,1' }, 'Second vector: enter at most six coordinates separated by commas.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "0");
 });

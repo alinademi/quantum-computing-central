@@ -81,3 +81,11 @@ P3 found by the second review, fixed in a014618cf4477b571b6179dc36a98b10e10cd241
 ## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
 
 PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, and the sentence on scalars was tried with the scalar i on (3, 4) and on the zero vector. Small open points stay as listed above.
+
+## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `vectors.test.ts` and, because they use the same code, `dirac-notation.test.ts`, `inner-product.test.ts`, `matrices.test.ts`. A script changed the lab code in 124 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 73 changes passed (that count ran only `vectors.test.ts`), now 32 do. 3 more make the lab run without end (a square root loop or a common divisor loop), so the test run hangs. Of those left, 11 are fixed texts that no input changes (labels, hints, the question and its answers) or messages that only a direct call can reach; 5 swap two arguments whose order does not matter; 16 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over 1,500 inputs from a fixed random list, 1,220 of them accepted and the rest refused: the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

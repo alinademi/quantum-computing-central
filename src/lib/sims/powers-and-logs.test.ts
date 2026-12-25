@@ -86,6 +86,61 @@ test('invalid real log targets and input bounds; lab defaults', () => {
     assert.throws(() => runMathLab(mathLab, { bits: '3', target }));
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ bits: '11', target: '1000' }, [
+      ['Number of possible bit strings (exact)', '2048'],
+      ['Log base 2 of the target', '≈ 9.965784 (tolerance 0.000001)'],
+      ['Exact log bound', '9 < log₂(1000) < 10'],
+      ['Minimum number of bits (exact)', '10'],
+      ['Available patterns with that many bits (exact)', '1024'],
+    ]],
+    [{ bits: '0', target: '64' }, [
+      ['Number of possible bit strings (exact)', '1'],
+      ['Log base 2 of the target', '6 (exact)'],
+      ['Exact log bound', 'log₂(64) = 6'],
+      ['Minimum number of bits (exact)', '6'],
+      ['Available patterns with that many bits (exact)', '64'],
+    ]],
+    [{ bits: '1', target: '1' }, [
+      ['Number of possible bit strings (exact)', '2'],
+      ['Log base 2 of the target', '0 (exact)'],
+      ['Exact log bound', 'log₂(1) = 0'],
+      ['Minimum number of bits (exact)', '0'],
+      ['Available patterns with that many bits (exact)', '1'],
+    ]],
+    [{ bits: '256', target: '115792089237316195423570985008687907853269984665640564039457584007913129639936' }, [
+      ['Number of possible bit strings (exact)', '115792089237316195423570985008687907853269984665640564039457584007913129639936'],
+      ['Log base 2 of the target', '256 (exact)'],
+      ['Exact log bound', 'log₂(115792089237316195423570985008687907853269984665640564039457584007913129639936) = 256'],
+      ['Minimum number of bits (exact)', '256'],
+      ['Available patterns with that many bits (exact)', '115792089237316195423570985008687907853269984665640564039457584007913129639936'],
+    ]],
+    [{ bits: '255', target: '115792089237316195423570985008687907853269984665640564039457584007913129639935' }, [
+      ['Number of possible bit strings (exact)', '57896044618658097711785492504343953926634992332820282019728792003956564819968'],
+      ['Log base 2 of the target', '≈ 256.000000 (tolerance 0.000001)'],
+      ['Exact log bound', '255 < log₂(115792089237316195423570985008687907853269984665640564039457584007913129639935) < 256'],
+      ['Minimum number of bits (exact)', '256'],
+      ['Available patterns with that many bits (exact)', '115792089237316195423570985008687907853269984665640564039457584007913129639936'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ bits: '257', target: '5' }, 'Number of bits must be from 0 to 256.'],
+    [{ bits: '1000', target: '5' }, 'Number of bits must be at most 256.'],
+    [{ bits: '-1', target: '5' }, 'Enter a whole number for Number of bits.'],
+    [{ bits: '3', target: '0' }, 'Number of patterns must be from 1 to 115792089237316195423570985008687907853269984665640564039457584007913129639936.'],
+    [{ bits: '3', target: '115792089237316195423570985008687907853269984665640564039457584007913129639937' }, 'Number of patterns must be from 1 to 115792089237316195423570985008687907853269984665640564039457584007913129639936.'],
+    [{ bits: '3', target: '1000000000000000000000000000000000000000000000000000000000000000000000000000000' }, 'Number of patterns must be at most 115792089237316195423570985008687907853269984665640564039457584007913129639936.'],
+    [{ bits: '3', target: '2.5' }, 'Enter a whole number for Number of patterns.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "3");
 });

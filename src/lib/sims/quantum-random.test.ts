@@ -188,7 +188,12 @@ test('run the qubit again from the same start: about half the bits match, unlike
 });
 
 import { guess as auditGuess } from "./quantum-random.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "All 32"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "Generate 32 bits twice with the same exposed seed. How many match?");
+  assert.deepEqual(auditGuess.choices, ["None", "About 16", "All 32"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "All 32");
+  assert.match(auditGuess.why, /^Press "Generate again": the readout says all 32 bits of the weak LCG match last time, .* so only about half match\.$/);
+});
 
 // Seed 42, computed apart from the sim with exact integers: X -> (1103515245 X + 12345) mod 2^31, bit = 1 when X >= 2^30.
 const SEED42 = '11010001110110101001100100110100';

@@ -24,6 +24,7 @@ test('probability vector rules: entries never negative, entries add up to 1', ()
   for (const v of [[3 / 4, 1 / 4], [1, 0], [0, 1], [0.5, 0.5], [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6]]) assert.ok(b.isProbVec(v), String(v));
   assert.equal(b.isProbVec([-0.1, 1.1]), false, 'negative entry');
   assert.equal(b.isProbVec([0.5, 0.6]), false, 'sum is not 1');
+  assert.equal(b.isProbVec([0.2, 0.3]), false, 'sum is below 1');
   assert.equal(b.isProbVec([NaN, 1]), false);
   assert.equal(b.isProbVec([]), false);
   // Amplitude vectors of qubits are not probability vectors: |+> sums to sqrt 2, |-> has a negative entry.

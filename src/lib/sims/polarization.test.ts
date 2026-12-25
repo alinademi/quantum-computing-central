@@ -197,7 +197,12 @@ test('pileGrid fits n dots in the box', () => {
 
 
 import { guess as auditGuess } from "./polarization.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "How many incident unpolarized photons pass ideal filters at 0°, 45°, 90° on average?");
+  assert.deepEqual(auditGuess.choices, ["None", "1 in 8", "1 in 2"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8");
+  assert.equal(auditGuess.why, "Each of the three filters passes half of its incident photons.");
+});
 
 test('lab text: percents keep tiny chances apart from zero', () => {
   assert.deepEqual([0, 0.0003, 0.001, 0.125, 0.09375, 1].map(pol.pct1), ['0%', 'under 0.1%', 'about 0.1%', 'about 12.5%', 'about 9.4%', '100%']);

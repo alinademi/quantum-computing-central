@@ -77,8 +77,20 @@ test('certain states: |0> always gives 0 and |1> always gives 1, in both modes',
   }
 });
 
+test('chance: "≈" also when a shown number was rounded up (b = 0.1 and b = 0.76 on the slider)', () => {
+  // sqrt(0.99) = 0.99498..., shown as 0.995. 0.76 squared = 0.5776, shown as 58%.
+  assert.equal(chance(Math.sqrt(0.99), 0.99), '|0.995|² ≈ 99%');
+  assert.equal(chance(0.76, 0.5776), '|0.760|² ≈ 58%');
+});
+
+test('born: amplitudes with total chance below 1 are refused too', () => {
+  assert.throws(() => born([{ re: 0.6, im: 0 }, { re: 0.6, im: 0 }]), RangeError);
+});
+
 test('guess: measurement of independently prepared basis state |1> is certain even on fresh copies', () => {
   assert.deepEqual(born(q.ket1()), [0, 1]);
+  assert.equal(guess.question, 'Pick the state |1⟩ and choose two fresh copies. What can the three measurements give?');
+  assert.deepEqual(guess.choices, ['All three give 1, every time', 'All three give 0, every time', 'Both 0 and 1 can appear']);
   assert.equal(guess.choices[guess.answer], 'All three give 1, every time');
 });
 

@@ -17,7 +17,7 @@ test('Kuperberg exact branch labels, global amplitudes, probabilities and interm
    close(out[3+i].condition!.p,.5);assert.equal(out[3+i].rows![0].value,String((k+(i?-l:l)+16)%16));
   }
  }
- assert.equal(kg.answer,2);
+ assert.equal(kg.choices[kg.answer],'Result 1 (difference)');
 });
 test('Pell all possible powers compare with independently certified fundamental units and binomial expansion',()=>{
  for(const [D,x0,y0] of [[2,3,2],[3,2,1],[5,9,4],[6,5,2],[7,8,3],[13,649,180]]){
@@ -52,7 +52,7 @@ test('Regev every grid coordinate and gcd against independent exact arithmetic',
   assert.equal(Number(steps[0].rows![2].value),expected.filter(x=>x.relation).length);
   assert.equal(steps[1].rows!.length,expected.filter(x=>x.useful).length);
  }
- assert.equal(rg.answer,2);
+ assert.equal(rg.choices[rg.answer],'7 and 5');
 });
 test('Grover all legal settings, every signed amplitude and analytic exact support',()=>{
  for(const N of [8,16,32])for(const M of [0,1,2,4,N])for(let J=0;J<=5;J++){

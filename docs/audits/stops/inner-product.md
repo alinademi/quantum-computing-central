@@ -48,14 +48,14 @@ Retrieved 2026-12-25 without login. Title, author and version were read in each 
 
 None of severity P1 or P2. The strongest attacks were the equality case with zero vectors (ip-11) and Gram-Schmidt on dependent lists (ip-08). Both hold.
 
-P3, fixed in `7ef00b094d7ccc0ef3d059019792c915eefe3f76`: L:63 said "cross-product 2" for the value of the form on two different vectors, which a reader may take for the 3D cross product. The Zwiebach reading pick opened only Section 4; Gram-Schmidt is in Section 5, so that page is now a pick too.
+P3, fixed in `7ef00b094d7ccc0ef3d059019792c915eefe3f76`: L:63 said "cross-product 2" for the value of the form on two different vectors, which a reader may take for the 3D cross product. The Zwiebach reading pick opened only Section 4; Gram-Schmidt is in Section 5, so the pick now opens that page. A lesson has three picks at most. Section 4 starts four pages earlier in the same file, and the Watrous and de Wolf picks also cover the inner product and Cauchy-Schwarz.
 
-## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
+## Changed claims, 2026-12-25, revision 95ddac05d5f013636756ec37adac6380d5bd2b8b
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | ip-20 | B(a,a) = B(b,b) = 0 but B(a,b) = 2 for a = (1,1) and b = (1,-1) (L:63) | PROVEN | 1 - 1 = 0, 1 - 1 = 0, 1 + 1 = 2 |
-| ip-21 | New pick: Zwiebach, Section 5, Gram-Schmidt, PDF p. 18 | SOURCE-VERIFIED | Same file and SHA-256 as in the manifest; Section 5 and the Gram-Schmidt paragraph both start on that page |
+| ip-21 | The Zwiebach pick opens Section 5, Gram-Schmidt, PDF p. 18 | SOURCE-VERIFIED | Same file and SHA-256 as in the manifest; Section 5 and the Gram-Schmidt paragraph both start on that page |
 
 ## Not checked
 

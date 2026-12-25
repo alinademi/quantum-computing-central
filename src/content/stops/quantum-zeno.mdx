@@ -40,14 +40,14 @@ $$
 
 A π pulse, $\Omega T = \pi$, ends in $|1\rangle$. After a short time $\tau$ the chance to still read 0 is $\cos^2(\Omega\tau/2) \approx 1 - (\Omega\tau/2)^2$. It falls quadratically, with no linear term. For a pure initial state with finite energy variance evolving under a time-independent Hamiltonian $H$, the chance to stay in the start state is $S(\tau) \approx 1 - (\Delta H)^2\tau^2/\hbar^2$ at short times, where $\Delta H$ is the state's energy spread (the standard deviation of $H$). That is the root of the effect: if $n$ checks in a time $T$ each put the state back, the losses add up to about $(\Delta H)^2T^2/(n\hbar^2)$, which falls with $n$. A loss linear in $\tau$ would add up to the same total for every $n$.
 
-Now make $n$ ideal measurements in the standard basis at $T/n, 2T/n, \dots, T$. Each step turns the state by $\pi/n$ on the Bloch sphere, so each measurement flips the last result with probability $q = \sin^2(\pi/2n)$, from 0 or from 1. Then
+Now make $n$ ideal measurements in the standard basis at $T/n, 2T/n, \dots, T$. Each step turns the state by $\pi/n$ on the Bloch sphere, so each measurement flips the last result with probability $q = \sin^2(\pi/2n)$, from 0 or from 1. Then, with the approximations for large $n$,
 
 $$
 \Pr(\text{all } 0) = \cos^{2n}\tfrac{\pi}{2n} \approx 1 - \tfrac{\pi^2}{4n}, \qquad
 \Pr(\text{end at } 1) = \tfrac12\bigl[1 - \cos^{n}\tfrac{\pi}{n}\bigr] \approx \tfrac{\pi^2}{4n}.
 $$
 
-For the second: averaged over results, each projection wipes the Bloch vector's $x$ and $y$ parts, so its $z$ part shrinks by a factor $\cos(\pi/n)$ per step. This gives $1, \tfrac12, \tfrac38$ for $n = 1, 2, 4$, and about $0.037$ at $n = 64$.
+For the second: averaged over results, each projection wipes the Bloch vector's $x$ and $y$ parts, so each step multiplies its $z$ part by $\cos(\pi/n)$. This gives $1, \tfrac12, \tfrac38$ for $n = 1, 2, 4$, and about $0.037$ at $n = 64$.
 
 Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal measurements, evolution can be confined to the repeatedly measured subspace under their theorem’s hypotheses: a self-adjoint Hamiltonian bounded below, an antiunitary time-reversal symmetry preserving the measured subspace, and a strong limit of the repeated-projection products for every nonnegative time, tending strongly to the projector at time zero. For a rank-one projector this freezes the initial pure state up to phase. Itano, Heinzen, Bollinger and Wineland (1990) saw $\Pr(\text{end at } 1)$ fall with $n$, close to the formula (closer still once finite pulse duration and optical pumping are included), using trapped beryllium ions, an rf π pulse, and $n = 1, 2, 4, \dots, 64$ short laser pulses as the measurements. No detector counted the light from those pulses; what matters is that each acts like a projection.
 

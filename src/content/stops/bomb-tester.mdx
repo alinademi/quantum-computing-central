@@ -1,6 +1,6 @@
 ---
 description: "Explore interaction-free measurement in an ideal interferometer: how interference can reveal an absorbing object without absorption."
-answer: "The Elitzur-Vaidman bomb tester puts a photon-triggered bomb on one arm of an interferometer. A click at the detector where amplitudes normally cancel proves the bomb is live without setting it off: an interaction-free measurement."
+answer: "The Elitzur-Vaidman bomb tester is a thought experiment: a bomb that one photon can set off sits on one arm of an ideal, tuned interferometer. A click at the detector where the amplitudes normally cancel proves the bomb is live, and it did not go off. This is called an interaction-free measurement."
 myth:
   claim: "The quantum bomb tester checks every bomb safely."
   truth: "With one photon, the simple version finds only 1 in 4 live bombs safely, and half of all live bombs go off. Many small steps can push the safe share close to 100%, but never all the way."
@@ -12,21 +12,25 @@ import Lab from '../../components/stop/Lab.astro';
 import BombTester from '../../components/tools/BombTester.astro';
 
 <Depth level="kid">
-Picture a maze for light where two paths split and meet again. Send in one photon, a piece of light. Quantum rules give it an amplitude for each path, a number that can be plus or minus. The maze is built so the two amplitudes cancel at one exit, the dark door. So the dark door never beeps.
+Picture a maze for light where two paths split and meet again. Send in one photon, a piece of light. Quantum rules give it an amplitude for each path, a number that can be plus or minus. The maze is perfect, and built so the two amplitudes cancel at one exit, the dark door. So the dark door never beeps.
 
-Now put a bomb on one path. A live bomb goes off if the photon hits it. A dud lets it pass, so the dark door stays dark. A live bomb blocks its path like a wall, so nothing cancels, and the dark door can beep. A beep means: live bomb, and it did not go off!
+Now imagine a bomb on one path. A live bomb goes off if the photon hits it. A dud lets it pass, so the dark door stays dark. A live bomb blocks its path like a wall, so nothing cancels, and the dark door can beep. A beep means: live bomb, and it did not go off! This is called an interaction-free measurement.
 
-The catch: this works for only 1 in 4 live bombs. Half of all live bombs go off.
+The catch: this works for only 1 in 4 live bombs. Half of all live bombs go off, and the last 1 in 4 gives no answer.
+
+In the lab, the two doors are the dark and the bright detector, and a beep is a click. Balanced splitters are half mirrors that give the photon equal odds for each path. "One pass" is this maze. "Many small turns", or Zeno, is a second test. The photon starts as 0, each round turns it by the same step toward 1, and a live bomb checks it after each turn and goes off if it reads 1. If it still reads 0 at the end, the bomb is live and did not go off. With a dud, the turns add up and it reads 1. On the Bloch sphere, a drawing of the state of a qubit, each turn looks twice as big.
+
+Nobody does this with real bombs. Labs test the idea with light and something that soaks it up.
 
 Where the picture breaks: a photon is not a ball rolling down one path. Balls never cancel.
 </Depth>
 
 <Depth level="student">
-Send one photon into a [Mach-Zehnder interferometer](/learn/mach-zehnder/). The first beam splitter gives it an amplitude of 1/√2 for each arm. At the second splitter, the two amplitudes add at the bright detector and cancel at the dark one. So the dark detector never clicks.
+Send one photon into an ideal, tuned [Mach-Zehnder interferometer](/learn/mach-zehnder/). The first beam splitter gives it an amplitude of 1/√2 for each arm. At the second splitter, the two amplitudes add at the bright detector and cancel at the dark one. So the dark detector never clicks.
 
-Put a bomb on one arm. A dud lets the photon pass, so nothing changes. A live bomb is a [measurement](/learn/measurement/) of the arm. With chance |1/√2|² = 1/2 the result is the bomb's arm, and it goes off. Otherwise the photon is left in the free arm only, so nothing cancels, and each detector gets half of that 1/2: 1/4 each.
+Now a thought experiment: put a bomb that one photon can set off on one arm. A dud lets the photon pass, so nothing changes. A live bomb is a [measurement](/learn/measurement/) of the arm. With chance |1/√2|² = 1/2 the result is the bomb's arm, and it goes off. Otherwise the photon is left in the free arm only, so nothing cancels, and each detector gets half of that 1/2: 1/4 each.
 
-A dark click proves the bomb is live, and it did not go off. That is 1 in 4 live bombs. Many small steps, the [quantum Zeno effect](/learn/quantum-zeno/), can push this close to 100%, but not all the way.
+A dark click proves the bomb is live, and it did not go off. This is called an **interaction-free measurement**. It finds 1 in 4 live bombs. To do better, tilt the photon only a little toward the bomb arm, let the bomb check, and repeat many times. With ideal parts this trick, the [quantum Zeno effect](/learn/quantum-zeno/), can push the safe share close to 100%, but not all the way.
 </Depth>
 
 <Depth level="engineer">
@@ -38,7 +42,7 @@ $$
 P(\text{boom}) = \tfrac12, \qquad P(\text{bright}) = P(\text{dark}) = \tfrac12 \cdot \tfrac12 = \tfrac14 .
 $$
 
-A dark click is the interaction-free result: no boom, no photon absorbed, yet the bomb is shown to be live. Resending after each bright click finds $\sum_{n \ge 1} 4^{-n} = \tfrac13$ of live bombs. With matched inverse splitters sending a fraction $0<r\le1$ into the bomb arm, explosion has probability $r$ and safe dark click $r(1-r)$. The conclusive safe fraction $(1-r)/(2-r)$ tends to $\tfrac12$ as $r\to0^+$, but $r=0$ gives no conclusive clicks. The expected number of photons is $1/[r(2-r)]$.
+A dark click is the interaction-free result: no boom, no photon absorbed, yet the bomb is shown to be live. The name needs care: the bomb must be able to absorb the photon, and Elitzur and Vaidman themselves tie "without interacting" to one reading of quantum mechanics ([their section 2](https://arxiv.org/pdf/hep-th/9305002v2#page=6)). Resending after each bright click finds $\sum_{n \ge 1} 4^{-n} = \tfrac13$ of live bombs. Now let the first splitter send a fraction $0<r\le1$ into the bomb arm, and let the second undo the first. Then explosion has probability $r$ and safe dark click $r(1-r)$. With resending, the fraction of live bombs found safely is $(1-r)/(2-r)$. It tends to $\tfrac12$ as $r\to0^+$, but $r=0$ gives no conclusive clicks. A live bomb takes $1/[r(2-r)]$ photons on average. A dud never gives a conclusive click, so many bright clicks in a row only make a dud likely.
 
 The Zeno version beats $\tfrac12$ from $N = 4$ on. Start at $|0\rangle$ and repeat $N$ times: apply $R_\varepsilon$, which maps $|0\rangle$ to $\cos\varepsilon\,|0\rangle + \sin\varepsilon\,|1\rangle$ with $\varepsilon = \pi/2N$, then let the bomb measure. With a dud the turns add up to $\pi/2$, so the qubit ends as $|1\rangle$. With a live bomb each check sets it off with probability $\sin^2\varepsilon$ and otherwise resets the state to $|0\rangle$. Conditional on survival, a final measurement reads 0 for live and 1 for a dud, and
 
@@ -46,7 +50,7 @@ $$
 P(\text{safe}) = \cos^{2N}\!\frac{\pi}{2N} \;\ge\; 1 - \frac{\pi^2}{4N}.
 $$
 
-$N = 2$ gives $\tfrac14$, $N = 10$ about 78%, $N = 100$ about 97.6%. It tends to 1 but never reaches it. Each test costs $N$ rounds, and these are ideal numbers: real optical losses affect the observed efficiency depending on their location and trial accounting; the 1999 experiment found per-cycle losses reduced efficiency (Kwiat et al. 1999, Physical Review Letters, [arXiv:quant-ph/9909083](https://arxiv.org/abs/quant-ph/9909083)).
+$N = 2$ gives $\tfrac14$, $N = 10$ about 78%, $N = 100$ about 97.6%. It tends to 1 but never reaches it. Each test costs $N$ rounds, and these are ideal numbers. A 1999 experiment used weak laser pulses and no bombs, and counted safe detections as a share of safe detections plus absorptions. Loss in each round lowered that share: the best observed was $74.4 \pm 1.2\%$, or $53.1 \pm 1.6\%$ after correcting for detector and filter losses. With the filter taken out it was $72.3 \pm 1.1\%$, or $62.9 \pm 1.3\%$ corrected ([Kwiat et al. 1999, page 3](https://arxiv.org/pdf/quant-ph/9909083v1#page=3)).
 </Depth>
 
 <Lab title="Test bombs with one photon" intro="Test live bombs and duds, see which piles grow, then switch to many small turns and raise N." model="Sampled from ideal model">

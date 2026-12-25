@@ -2,15 +2,13 @@
 import { stableId } from '../../lib/uid.ts';
 // Plays the CHSH game one round at a time: the entangled pair answers with Born rule odds computed on its state
 // vector, the hidden plan answers from a random arrow and its own dial only, so it can never beat 75%.
-import { BEST, winChance, chsh, percent, LIMIT_NOTE } from '../../lib/sims/bell-test.ts';
+import { BEST, deg, emptyTally, report } from '../../lib/sims/bell-test.ts';
 const uid = stableId('chsh-', Astro.url.pathname);
-const deg = (t: number) => `${t < 0 ? '−' : ''}${Math.abs(t)}°`;
 const said = (t: number) => `${t < 0 ? 'minus ' : ''}${Math.abs(t)} degrees`;
 const sides = [
   { who: 'Alice', key: 'a', vals: BEST.a },
   { who: 'Bob', key: 'b', vals: BEST.b },
 ] as const;
-const p0 = percent(winChance('quantum', BEST)), s0 = +chsh('quantum', BEST).toFixed(2);
 ---
 <qce-chsh-game class="tool">
   <canvas aria-hidden="true"></canvas>
@@ -39,21 +37,19 @@ const p0 = percent(winChance('quantum', BEST)), s0 = +chsh('quantum', BEST).toFi
     </div>
     <button type="button" class="btn btn-sm play">Play 250 rounds</button>
   </div>
-  <p class="tool-readout" aria-live="polite">Entangled pair: both qubits started as 0, then a Hadamard gate and a CNOT made (|00⟩ + |11⟩)/√2. Dials: Alice 0° if asked 0 and 45° if asked 1; Bob 22.5° if asked 0 and −22.5° if asked 1. Predicted win chance: {p0} (S = {s0}). {LIMIT_NOTE} Press Play to run rounds.</p>
+  <p class="tool-readout" aria-live="polite">{report('quantum', BEST, emptyTally())}</p>
 </qce-chsh-game>
 
 <script>
   import {
-    BEST, SAME, PAIRS, TSIRELSON, CLASSICAL_MAX, LIMIT_NOTE, between, pairWin, winChance, chsh, player, emptyTally, record,
-    percent, pileGrid, pileRoom, type Dials, type Model, type Round, type Tally,
+    BEST, SAME, PAIRS, TSIRELSON, CLASSICAL_MAX, between, winChance, player, emptyTally, record, deg, report,
+    shown, pileGrid, pileRoom, type Dials, type Model, type Round, type Tally,
   } from '../../lib/sims/bell-test.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const BATCH = 250, CAP = 1000, FLASH = 350; // FLASH: ms a new dot stays large
   const num = (n: number) => n.toLocaleString('en');
-  const deg = (t: number) => `${t < 0 ? '−' : ''}${Math.abs(t)}°`;
   const said = (t: number) => `${t < 0 ? 'minus ' : ''}${Math.abs(t)} degrees`;
-  const sval = (s: number) => { const v = +s.toFixed(2); return `${v < 0 ? '−' : ''}${Math.abs(v)}`; };
   const same = (p: Dials, r: Dials) => p.a[0] === r.a[0] && p.a[1] === r.a[1] && p.b[0] === r.b[0] && p.b[1] === r.b[1];
   const copy = (p: Dials): Dials => ({ a: [p.a[0], p.a[1]], b: [p.b[0], p.b[1]] });
 
@@ -110,12 +106,12 @@ const p0 = percent(winChance('quantum', BEST)), s0 = +chsh('quantum', BEST).toFi
           ctx.textAlign = 'left'; ctx.fillText(text, Math.max(2, Math.min(x - tw, w - 2 - tw)), ty);
         };
         tag('local mean max 75% (S = 2)', X(CLASSICAL_MAX), y + 18);
-        tag('quantum mean max 85.4% (S = 2.83)', X(TSIRELSON), y + 33);
+        tag('quantum mean max ≈ 85.4% (S ≈ 2.83)', X(TSIRELSON), y + 33);
         // The prediction as a ring, the share won so far as a dot.
         const p = winChance(model, d);
         ctx.strokeStyle = col.signal; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(p), y, 7, 0, Math.PI * 2); ctx.stroke();
         if (tally.n) {
-          const f = tally.won / tally.n, text = `won ${percent(f)}`, tw = ctx.measureText(text).width;
+          const f = tally.won / tally.n, text = `won ${shown(f)}`, tw = ctx.measureText(text).width;
           dot(ctx, X(f), y, 4.5, col.signal);
           ctx.fillStyle = col.ink; ctx.textAlign = 'left';
           ctx.fillText(text, Math.max(2, Math.min(X(f) - tw / 2, w - 2 - tw)), y - 14);
@@ -171,26 +167,7 @@ const p0 = percent(winChance('quantum', BEST)), s0 = +chsh('quantum', BEST).toFi
         drawMeter(g, col, mono);
       }
 
-      function say() {
-        const n = tally.n, p = winChance(model, d), s = sval(chsh(model, d));
-        const who = model === 'quantum'
-          ? 'Entangled pair: both qubits started as 0, then a Hadamard gate and a CNOT made (|00⟩ + |11⟩)/√2.'
-          : 'Hidden plan: each pair carries a hidden arrow, and each side answers 0 if its dial is within 45° of it, else 1.';
-        const dials = `Dials: Alice ${deg(d.a[0])} if asked 0 and ${deg(d.a[1])} if asked 1; Bob ${deg(d.b[0])} if asked 0 and ${deg(d.b[1])} if asked 1.`;
-        const limit = LIMIT_NOTE;
-        const pred = model === 'quantum'
-          ? `Born rule prediction: ${percent(p)} (S = ${s})${Math.abs(p - TSIRELSON) < 1e-9 ? ', the most any quantum strategy can reach' : p > CLASSICAL_MAX + 1e-9 ? ', above the classical limit' : ', not above the classical limit. Try the best angles'}.`
-          : `This model's exact chance: ${percent(p)} (S = ${s}).`;
-        if (!n) { readout.textContent = `${who} ${dials} ${pred} ${limit} Press Play to run rounds.`; return; }
-        const won = `Won ${num(tally.won)} of ${num(n)} rounds (${percent(tally.won / n)}).`;
-        const each = PAIRS.map(([x, y]) => pairWin(model, d, x, y)), even = each.every((v) => Math.abs(v - each[0]) < 1e-9);
-        const pairs = `Won by question pair${even ? `, each predicted ${percent(each[0])}` : ''}: ` + PAIRS.map(([x, y], i) =>
-          `${x},${y}: ${num(tally.pairs[i].won)} of ${num(tally.pairs[i].n)}${even ? '' : ` (predicted ${percent(each[i])})`}`).join('; ') + '.';
-        const alone = model === 'quantum'
-          ? ` The model predicts a fair local marginal for every remote setting, so it cannot signal. Observed pooled zero shares: Alice ${percent(tally.aZero / n)}, Bob ${percent(tally.bZero / n)}; these shares alone do not prove no-signaling.`
-          : '';
-        readout.textContent = `${who} ${dials} ${won} ${pred} ${limit} ${pairs}${alone}`;
-      }
+      const say = () => { readout.textContent = report(model, d, tally); };
 
       function setControls() {
         ranges.forEach((r) => {

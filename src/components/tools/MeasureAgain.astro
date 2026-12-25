@@ -57,7 +57,7 @@ const presets = [['|0⟩', 0, 'amplitude of 1 is 0'], ['|+⟩', Math.SQRT1_2, 'a
 </qce-measure-again>
 
 <script>
-  import { prepare, born, run, tally, binomial, matchChance, ket, chance, percent, amp, about, type Bit, type Mode } from '../../lib/sims/measurement.ts';
+  import { prepare, born, run, tally, expected, readout as sentence, ket, chance, percent, amp, type Bit, type Mode } from '../../lib/sims/measurement.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   /** Runs the grid holds; ms between new runs; ms between the three dots of a run; ms a new dot stays enlarged. */
@@ -118,32 +118,21 @@ const presets = [['|0⟩', 0, 'amplitude of 1 is 0'], ['|+⟩', Math.SQRT1_2, 'a
       }
 
       function count() {
-        const s = state(), [p0, p1] = born(s), t = tally(shots.map((x) => x.bits)), m = matchChance(s, mode);
+        const s = state(), t = tally(shots.map((x) => x.bits)), e = expected(s, mode, t.runs);
         $('[data-n0]').textContent = String(t.zeros);
         $('[data-n1]').textContent = String(t.ones);
-        $('[data-e0]').textContent = `expected about ${about(binomial(t.runs, p0).mean)}`;
-        $('[data-e1]').textContent = `expected about ${about(binomial(t.runs, p1).mean)}`;
+        $('[data-e0]').textContent = e.zeros;
+        $('[data-e1]').textContent = e.ones;
         $('[data-m]').textContent = `${t.matches} of ${t.repeats}`;
-        $('[data-em]').textContent = mode === 'same' ? 'expected all' : `expected about ${percent(m)}`;
+        $('[data-em]').textContent = e.matches;
         const full = shots.length + queue >= MAX;
         goes.forEach((x) => x.setAttribute('aria-disabled', String(full)));
-        return { s, p0, p1, t, m };
+        return { s, t };
       }
 
       function say() {
-        const { s, p0, p1, t, m } = count();
-        if (!t.runs) { readout.textContent = `The qubit is ${ket(s)}. Born rule: 0 with chance ${percent(p0)}, 1 with chance ${percent(p1)}. Press Run to measure.`; return; }
-        let txt = `${t.runs} ${t.runs === 1 ? 'run' : 'runs'}. First results: ${t.zeros} gave 0 and ${t.ones} gave 1. The Born rule odds predict about ${about(t.runs * p0)} and ${about(t.runs * p1)}. `;
-        if (mode === 'same') {
-          txt += t.matches === t.repeats
-            ? `${t.repeats === 2 ? 'Both' : `All ${t.repeats}`} repeats matched their first result: once measured, the qubit's state is just that result.`
-            : `${t.matches} of ${t.repeats} repeats matched their first result.`;
-        } else {
-          txt += `Fresh copies matched the first result ${t.matches} of ${t.repeats} times (${percent(t.matches / t.repeats)}); expected about ${percent(m)}. `;
-          txt += p0 * p1 === 0 ? 'This state always gives the same result, so even fresh copies agree.' : 'Each fresh copy is a new random draw.';
-        }
-        if (t.runs >= MAX) txt += ' The grid is full. Press Clear to start again.';
-        readout.textContent = txt;
+        const { s, t } = count();
+        readout.textContent = sentence(s, mode, t) + (t.runs >= MAX ? ' The grid is full. Press Clear to start again.' : '');
       }
 
       const add = (t: number) => { shots.push({ bits: run(state(), mode, Math.random), t }); queue--; count(); };

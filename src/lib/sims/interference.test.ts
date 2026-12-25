@@ -286,5 +286,21 @@ test('one way blocked: zero the other middle amplitude (no renormalizing), then 
   }
 });
 
+test('a draw of exactly 0 never lands on an impossible result, and 0.995 reads over 99%', () => {
+  assert.equal(s.countZeros([0, 0.5], 0), 0);
+  assert.deepEqual(s.gaveZero([0, 0.5], 0), [false, false]);
+  assert.equal(s.percent(0.995), 'over 99%');
+});
+
+test('Guess: question, choices and why as shown', () => {
+  assert.equal(s.guess.question, 'With phase 180° in this coherent circuit, which result is certain?');
+  assert.deepEqual(s.guess.choices, ['0', '1', 'Neither']);
+  assert.equal(s.guess.why, 'Press "180°" under "Phase φ on the way through 1": the readout shows the two arrows for Result 0 cancel, so its chance is 0% and Result 1 is certain.');
+});
+
 import { guess as auditGuess } from "./interference.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1"));
+
+test('the pile takes the fewest columns when several give dots of the same size', () => {
+  assert.deepEqual(s.pileGrid(250, 200, 200), { cols: 10, rows: 20, pitch: 10 });
+});

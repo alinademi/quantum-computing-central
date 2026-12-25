@@ -25,7 +25,7 @@ const seedId = stableId('qc-seed-', Astro.url.pathname);
 </qce-quantum-coins>
 
 <script>
-  import { BATCH, MAX_BITS, flips, lcgBits, matches, ones, usualRange, type Bit } from '../../lib/sims/quantum-random.ts';
+  import { BATCH, MAX_BITS, flips, lcgBits, ones, readout as sentence, type Bit } from '../../lib/sims/quantum-random.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token } from '../../lib/draw.ts';
 
   const LABEL = 22, GAP = 14, PER_FRAME = 2;
@@ -88,21 +88,8 @@ const seedId = stableId('qc-seed-', Astro.url.pathname);
       };
 
       const say = () => {
-        const n = qBits.length, kq = ones(qBits), kp = ones(pBits), r = usualRange(n);
-        const inRange = (k: number) => k >= r.lo && k <= r.hi;
-        if (act === 'again' && prevQ && prevP) {
-          const mq = matches(prevQ, qBits), mp = matches(prevP, pBits);
-          readout.textContent = `Generate again, ${n} bits. Weak LCG, seed ${seed}: ${mp === n ? `all ${n}` : `${mp} of ${n}`} bits are the same as last time, because the seed fixes them. ` +
-            `Browser crypto: ${mq} of ${n} match last time. Its hidden state was not reset. Independent fair bits typically match ${r.lo} to ${r.hi} times.`;
-        } else if (act === 'seed') {
-          readout.textContent = `Seed ${seed}: ${kp} ones in ${n}. Each seed fixes its own list of bits. Go back to an earlier seed and you get its bits again.`;
-        } else {
-          readout.textContent = `${n} bits in each row. Browser crypto: ${kq} ones. Weak LCG, seed ${seed}: ${kp} ones. Fair coins usually give ${r.lo} to ${r.hi} ones in ${n}` +
-            (inRange(kq) && inRange(kp) ? ', and both rows do, so counting alone cannot tell them apart.' : '. A count outside that happens now and then.');
-        }
-        const full = n >= MAX_BITS;
-        flipBtn.setAttribute('aria-disabled', String(full));
-        if (full && act === 'flip') readout.textContent += ` The rows are full. Press Generate again, or change the seed.`;
+        readout.textContent = sentence(act === 'again' && prevQ && prevP ? { kind: act, prevQ, prevP } : { kind: act === 'seed' ? act : 'flip' }, seed, qBits, pBits);
+        flipBtn.setAttribute('aria-disabled', String(qBits.length >= MAX_BITS));
       };
 
       const step = () => {

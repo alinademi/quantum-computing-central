@@ -111,7 +111,8 @@ export function percent(p: number): string {
 
 /** An angle in radians as degrees with at most 2 decimals, "about" when rounded: "11.25°", "about 2.81°". */
 export function degrees(rad: number): string {
-  const d = (rad * 180) / Math.PI, r = Math.round(d * 100) / 100;
+  // The tiny nudge undoes float error, so 1.875 computed as 1.87499999... still shows 1.88.
+  const d = (rad * 180) / Math.PI, r = Math.round(d * 100 + 1e-9) / 100;
   return `${Math.abs(d - r) < 1e-9 ? '' : 'about '}${trim(r.toFixed(2))}°`;
 }
 
@@ -130,6 +131,9 @@ export function theory(n: number, qubits = QUBITS): string {
     + 'With no checks before the end, all would end at 1.';
 }
 
+/** The live readout while a new batch is swept in. */
+export const running = (n: number, qubits = QUBITS): string => `${checks(n)}: running ${qubits} new qubits…`;
+
 /** What one batch did, for the live readout. */
 export function summary(n: number, t: Tally): string {
   if (n === 1) return `1 check, at the end: ${t.endOne === t.qubits ? `all ${t.qubits}` : `${t.endOne} of ${t.qubits}`} qubits read 1. Theory: all read 1.`;
@@ -137,4 +141,9 @@ export function summary(n: number, t: Tally): string {
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "If a half-turn drive is checked only once, at the end, what is the chance of 1?", choices: ["0%", "50%", "100%"], answer: endOneChance(1)===1 ? 2 : 1, why: "The full drive turns |0⟩ to |1⟩ before the final check."});
+export const guess = makeGuess({
+  question: "A drive turns every qubit from 0 to 1. Now check each one 64 times, evenly spaced, the last at the end. How many end at 1?",
+  choices: ["About 4%", "About 50%", "All of them"],
+  answer: [0.04, 0.5, 1].findIndex((p) => Math.abs(p - endOneChance(64)) < 0.01),
+  why: `Press 64 in the lab: about ${percent(endOneChance(64))} end at 1. Press 1, a single check at the end, and all of them do.`,
+});

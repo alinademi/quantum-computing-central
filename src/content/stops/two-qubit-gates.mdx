@@ -1,6 +1,6 @@
 ---
 description: "Try exchange and interaction gates used to build real quantum processors, and undo their ideal actions."
-answer: "Two-qubit gate families include exchange, interaction rotations, controlled gates and hardware-inspired entanglers."
+answer: "Real chips use different two-qubit gates. iSWAP, √SWAP and fSim exchange the states 01 and 10, fully or in part. XX, ZZ and Mølmer-Sørensen gates rotate the pair by an angle that you choose. ECR is an echo of two opposite microwave pulses and a flip."
 myth:
   claim: "A gate that changes only computational-basis phases cannot create entanglement."
   truth: "RZZ at 90° turns |++⟩ into an entangled state without changing any 0/1 measurement probability."
@@ -15,15 +15,19 @@ import Guess from '../../components/stop/Guess.astro';
 
 Imagine two musical instruments coupled by a string. You can exchange their notes, partially share their waves, or change how their waves line up without exchanging the notes. Different machines make different interactions easier: one can exchange states directly, another can make the timing of two states depend on their combination.
 
-Ideal quantum gates describe a family of these interactions. iSWAP exchanges the labels 01 and 10 and gives their waves a quarter-turn. Two half swaps (√SWAP) make a whole swap. XX can mix the all-zero and all-one labels, while ZZ changes wave timing without changing the chance of each label. A version of XX called MS is natural in trapped ions. fSim combines exchange with an extra phase change. ECR uses two opposite microwave pulses and a flip as an echo in some superconducting machines. The picture breaks because the two instruments have ordinary waves. The waves of two qubits belong to the pair, and the interactions can make states that cannot be described separately.
+Ideal quantum gates describe a family of these interactions. iSWAP exchanges the labels 01 and 10 and gives their waves a quarter-turn. Two half swaps (√SWAP) make a whole swap. XX can mix the all-zero and all-one labels, while ZZ changes wave timing without changing the chance of each label. A version of XX called MS is natural in trapped ions. fSim combines exchange with an extra phase change. ECR uses two opposite microwave pulses and a flip as an echo in some superconducting machines.
+
+In the lab, RXX and RZZ are the XX and ZZ gates, and θ and φ are angles that set how far a gate goes. "Inverse" plays the gate backwards, and a small † marks that. "Same gate" uses the gate twice. The concurrence says how strongly the two qubits are linked: 0 is not at all, and 1 is as much as two qubits can be. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because the two instruments have ordinary waves. The waves of two qubits belong to the pair, and the interactions can make states that cannot be described separately.
 
 </Depth>
 
 <Depth level="student">
 
-There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP: it turns |01⟩ into (1+i)/2 |01⟩ + (1−i)/2 |10⟩, so each label then has chance 1/2. RXX and RZZ are Ising (XX and ZZ) interaction rotations; RZZ changes phases and can entangle a |++⟩ input. fSim can put 01 into a superposition of 01 and 10, and adds a phase to 11. Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with a maximally entangling operation at 90° for a suitable input, such as 00. It does not entangle every input. ECR is an echoed cross-resonance entangler: on 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
+There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP: it turns |01⟩ into (1+i)/2 |01⟩ + (1−i)/2 |10⟩, so each label then has chance 1/2. RXX and RZZ are Ising (XX and ZZ) interaction rotations. RXX(θ) turns |00⟩ into cos(θ/2)|00⟩ − i sin(θ/2)|11⟩. RZZ(θ) multiplies 00 and 11 by e^(−iθ/2), and 01 and 10 by e^(iθ/2). It changes only phases, but it can entangle a |++⟩ input. fSim(θ, φ) turns |01⟩ into cos θ|01⟩ − i sin θ|10⟩, and multiplies 11 by e^(−iφ). Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with a maximally entangling operation at 90° for a suitable input, such as 00. It does not entangle every input. ECR is an echoed cross-resonance entangler: on 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
 
-Different hardware makes different interactions natural: trapped ions use MS-like gates, some cross-resonance superconducting devices use ECR, and tunable couplers support exchange and fSim-like operations. The lab models ideal matrices, not actual pulse errors.
+Different hardware makes different interactions natural: trapped ions use MS-like gates, some cross-resonance superconducting devices use ECR, and tunable couplers support exchange and fSim-like operations. The lab models ideal matrices, not actual pulse errors. For amplitudes a, b, c, d of 00, 01, 10 and 11, it shows the concurrence 2|ad − bc|. This is 0 for a product state, where each qubit has a state of its own, and 1 for a maximally entangled one. A † marks the inverse of a gate.
 
 </Depth>
 

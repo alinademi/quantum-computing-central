@@ -70,7 +70,7 @@ test('every control label, gate name and note of the lab, against literal values
    assert.deepEqual(inverse.map(x=>x.title),['Start state',title+' on q0, q1',title+'† on q0, q1']);
    assert.deepEqual(same.map(x=>x.title),['Start state',title+' on q0, q1',title+' on q0, q1']);
    assert.equal(inverse[0].note,'Started as '+label+'. Qubit 0 is on the left.');
-   assert.ok(inverse[2].note.endsWith(': The exact adjoint restores the input; hardware errors are not simulated.'));
+   assert.ok(inverse[2].note.endsWith(': The inverse gate restores the input. Errors of real machines are not simulated.'));
    assert.ok(same[2].note.endsWith(name==='√SWAP'?': Two √SWAPs give SWAP.':': Applied the same gate twice; the result depends on this gate and its angles.'));
   }
  }

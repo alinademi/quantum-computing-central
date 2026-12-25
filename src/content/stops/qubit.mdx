@@ -3,7 +3,7 @@ description: "What is a qubit? A quantum system described by a two-dimensional s
 answer: "A qubit is a system described by a two-dimensional quantum state space, which can be encoded in two levels of a larger device. A standard-basis measurement gives 0 or 1; other measurements can have other outcomes. A pure state has two amplitudes."
 myth:
   claim: "A qubit can store endless information, because its state can be anything between 0 and 1."
-  truth: "Its state can take endless values, but a standard reading gives one bit, 0 or 1. Holevo's theorem says that from one qubit, with no entanglement shared beforehand, with no other preparation-dependent side information, any measurement gives at most one bit of mutual information on average about how it was set."
+  truth: "Its state can take endless values, but a standard reading gives one bit, 0 or 1. Holevo's theorem says that from one qubit, with no entanglement shared beforehand and no other side information that depends on how it was set, any measurement gives at most one bit of mutual information on average about how it was set."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -48,7 +48,11 @@ The basis states $|0\rangle = (1, 0)^\mathsf{T}$ and $|1\rangle = (0, 1)^\mathsf
 
 A random bit is a probability vector $(p_0, p_1)$, and its steps are stochastic matrices. A qubit has complex amplitudes instead, and its closed-system steps are unitary matrices (noisy steps need not be: [noise channels](/learn/noise-channels/)). An ideal measurement in the standard basis gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$ (Born rule). A general measurement ([POVM](/learn/povm/)) can have more than two outcomes, but no measurement of one qubit yields more than one bit of mutual information on average about its classical preparation label ([Holevo bound](/learn/holevo-bound/)), if there is no shared entanglement or other preparation-dependent side information; with a shared Bell pair, one sent qubit carries two bits ([superdense coding](/learn/superdense/)). A global phase, $|\psi\rangle \to e^{i\gamma}|\psi\rangle$, cannot be seen; the relative phase of $\alpha$ and $\beta$ can.
 
-The gap shows in a square root of NOT, often written $\sqrt{X}$ ($H$ the Hadamard gate, $S = \mathrm{diag}(1, i)$):
+The gap shows in a square root of NOT, often written $\sqrt{X}$. Take the NOT gate $X$, the Hadamard gate $H$ and the gate $S$:
+
+$$
+X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad H = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}
+$$
 
 $$
 R = HSH = \frac{1}{2}\begin{pmatrix} 1+i & 1-i \\ 1-i & 1+i \end{pmatrix}, \qquad R^2 = X

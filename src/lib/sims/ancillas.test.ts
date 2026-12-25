@@ -48,5 +48,36 @@ test('all legal dirty helpers and data controls: exact state and independently d
   close(value(s,'Borrowed register overlap with original (squared fidelity ⟨h|ρ|h⟩)'),reduced);
   close(value(s,'Whole-state fidelity to ideal CCCX |⟨ψ|φ⟩|²'),full);
  }
- assert.equal(guess.choices[guess.answer],'All (squared fidelity 1)');
+ assert.deepEqual(guess.choices,['0 every time','0 or 1 with equal chance','1 every time']);
+ assert.equal(guess.choices[guess.answer],'0 every time');
+ assert.match(guess.why,/from 1 to 0, so the second gate does not flip the target\. .*"Borrowed q3 start" to 1, "First control q0" to 1 and "Protocol" to First three only, and compare it with All four Toffolis\.$/);
+});
+
+test('menus, start values and every note of the helper lab, step by step',async()=>{
+ const {lab}=await import('./ancillas.ts');
+ assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.label)]),[
+  ['Borrowed q3 start',['+','0','1','+i','Bell pair with q5']],['First control q0',['+','0','1']],['Second control q1',['1','0','+']],['Third control q2',['1','0','+']],['Target q4',['0','1']],['Protocol',['All four Toffolis','First three only (clean-helper circuit)']]]);
+ for(const scratch of ['+','0','1','+i','Bell pair with q5'])for(const data of ['+','0','1'])for(const b of ['1','0','+'])for(const c of ['1','0','+'])for(const target of ['0','1'])for(const mode of ['All four Toffolis','First three only (clean-helper circuit)']){
+  const steps=lab.run({scratch,data,b,c,target,mode}),four=mode==='All four Toffolis';
+  const start=`Started as |${data}⟩|${b}⟩|${c}⟩, target |${target}⟩, borrowed q3 ${scratch==='Bell pair with q5'?'in Bell pair with q5':'|'+scratch+'⟩'}`;
+  const end=four?'The triple-controlled flip is correct and the borrowed register is restored.':scratch==='0'?'With a clean |0⟩ helper these three Toffolis already give CCCX (compute, use, uncompute). The fourth is the price of an unknown borrowed helper.':'Without the fourth Toffoli the target receives an extra flip controlled by the original helper and third control. It can give a wrong answer or alter correlations.';
+  assert.deepEqual(steps.map(s=>s.title),['Start state','Toffoli on q0, q1, q3','Toffoli on q3, q2, q4','Toffoli on q0, q1, q3','Toffoli on q3, q2, q4'].slice(0,four?5:4));
+  assert.deepEqual(steps.map(s=>s.note),steps.map((_,i)=>i===0?start+'. Qubit 0 is on the left.':start+', after Toffoli: '+(i===steps.length-1?end:'the state below is before measurement.')));
+  // Follow every path by hand: helper amplitude, bits after each gate, overlap with the finished ideal and with the start helper.
+  const on=(v:string)=>v==='+'?[0,1]:[+v],bell=scratch==='Bell pair with q5';
+  const helper=(scratch==='0'?[[0,1,0]]:scratch==='1'?[[1,1,0]]:[[0,Math.SQRT1_2,0],scratch==='+i'?[1,0,Math.SQRT1_2]:[1,Math.SQRT1_2,0]]).map(([d,re,im])=>({d,h:q.c(re,im)}));
+  const w=1/Math.sqrt(on(data).length*on(b).length*on(c).length);
+  steps.forEach((s,i)=>{
+   const now=new Map<string,q.C>(),ideal=new Map<string,q.C>(),put=(m:Map<string,q.C>,k:string,z:q.C)=>m.set(k,q.add(m.get(k)??q.c(0),z));
+   for(const x of on(data))for(const y of on(b))for(const z of on(c))for(const {d,h} of helper){
+    const r=bell?d:0,flips=(i>1?z&(d^(x&y)):0)^(i>3?z&d:0);
+    put(now,[x,y,z,+target^flips,d^(i===1||i===2?x&y:0),r].join(''),q.scale(h,w));
+    put(ideal,[x,y,z,+target^(x&y&z),d,r].join(''),q.scale(h,w));
+   }
+   let full=q.c(0);for(const [k,z] of ideal)full=q.add(full,q.mul(q.conj(z),now.get(k)??q.c(0)));
+   let kept=0;for(let rest=0;rest<16;rest++){let z=q.c(0);for(const {d,h} of helper)z=q.add(z,q.mul(q.conj(h),now.get(rest.toString(2).padStart(4,'0')+d+(bell?d:0))??q.c(0)));kept+=q.abs2(z);}
+   close(value(s,'Whole-state fidelity to ideal CCCX |⟨ψ|φ⟩|²'),q.abs2(full),1e-6);
+   close(value(s,'Borrowed register overlap with original (squared fidelity ⟨h|ρ|h⟩)'),kept,1e-6);
+  });
+ }
 });

@@ -1,6 +1,6 @@
 ---
 description: "Borrow a clean or unknown helper qubit to build a controlled flip, then return it in its original state."
-answer: "Ancillas are helper qubits used for intermediate computations, measurements or control, with specified initial and final state requirements."
+answer: "An ancilla, here called a helper, is an extra qubit that a circuit uses for its work. A clean helper starts at 0 and is returned to 0. A dirty helper is borrowed in an unknown state, perhaps entangled with other qubits, and must be returned with that state and those links unchanged."
 myth:
   claim: "Any spare qubit can be treated as 0 and discarded afterward."
   truth: "A dirty ancilla can be unknown or correlated. A valid protocol must respect its required state and restore it if promised."
@@ -13,23 +13,70 @@ import { lab, guess } from '../../lib/sims/ancillas.ts';
 
 <Depth level="kid">
 
-Imagine borrowing a friend's notebook to help calculate an answer. If they give you an empty page, you know its starting condition. If the notebook already has a secret mark, you need a method that works without reading it or assuming it is blank. A clever sequence of four reversible instructions can use the notebook to flip a separate answer mark only when three other marks are all yes, then restore the borrowed page. Skipping an instruction may leave the wrong answer or change the notebook. The picture breaks because a borrowed qubit can be linked to another qubit, so even those relationships must be preserved.
+Imagine that you borrow a friend's notebook to work something out. If the page is blank, you know how it starts, and you give it back blank. This is a clean helper. If the page already has a secret mark, you need a method that works without reading the mark, and you must give the page back with the same mark. This is a dirty helper.
+
+Say you want to flip an answer mark only when three other marks are all yes, and each step can check only two marks. With a blank page, three steps are enough: note on the page if the first two are both yes, use the note and the third mark to flip the answer, then clear the note. With a secret mark on the page, a clever list of four steps still works, whatever the secret is.
+
+Why must the page be returned as it was? A note about your marks is a record. While the record exists, the waves in a quantum machine that should meet and cancel no longer do. The answer to a later question can then be wrong, even if you never look at the page. Throwing the page away does not help. You have to undo the note.
+
+In the lab, q0, q1 and q2 are the three marks to check, called controls. The helper is q3, and the answer mark is the target q4. "+" and "+i" are equal waves for 0 and 1. A step that checks two marks and flips a third is a Toffoli gate. "Bell pair with q5" means that the helper is linked to one more qubit, q5, that the circuit never touches. "Borrowed register overlap" tells how well the helper, with its link, is back as it was: 1 is perfect. "Whole-state fidelity" compares everything with the finished perfect job, so it can be below 1 until the last step.
+
+The picture breaks because a qubit is not a page. It can be linked to other qubits, and those links must come back too.
 
 </Depth>
 
 <Depth level="student">
 
-An ancilla is an extra qubit in a [circuit](/learn/circuits/). A clean helper has a known starting state, commonly |0⟩; a dirty helper may be in an unknown state or entangled with another system. In the lab, four Toffoli gates implement a flip on target t controlled by three data bits a,b,c, using borrowed helper d. First XOR ab into d, XOR dc into t, restore d, then XOR dc into t again. The two target flips combine to abc, regardless of d's previous value. The whole transformation restores the helper and its correlations. With a clean |0⟩ helper, the first three Toffolis already give CCCX: compute, use, uncompute. In this sequence the fourth is needed when the helper is unknown. Try an entangled helper and omit the last operation: the borrowed register can lose its original correlations, even when a basis-value check would look fine.
+An ancilla, or helper, is an extra qubit in a [circuit](/learn/circuits/). A **clean** helper starts at |0⟩ and is returned to |0⟩. A **dirty**, or borrowed, helper may start in any state, also entangled with qubits outside your circuit. It must be returned with the same state and the same links.
+
+**A clean helper.** Flip a target t only if a, b and c are all 1, with helper d = 0 and three [Toffoli](/learn/toffoli/) gates:
+
+1. XOR ab into d. Now d = ab.
+2. XOR dc into t. Now t has changed by abc.
+3. XOR ab into d again. Now d = 0.
+
+**A dirty helper.** If d is unknown, step 2 changes t by (d ⊕ ab)c. Step 3 restores d. A fourth gate XORs dc into t. The total change is (d ⊕ ab)c ⊕ dc = abc, whatever d was. This is a common trade: any idle qubit can serve as a dirty helper, but the circuit needs more gates.
+
+**Why a record does damage.** Put a data qubit in |+⟩. H turns it into |0⟩, so you read 0 every time. Now let a CNOT write the data bit into a clean helper before the H. The state is (|00⟩ + |11⟩)/√2, and after H on the data qubit you read 0 only half of the time. Nobody looked at the helper, but its record is enough. A second CNOT before the H clears the helper, and you read 0 every time again. This is the idea of [uncomputation](/learn/uncomputation/).
+
+**Measure, reset, use again.** A helper that is back at |0⟩ is not linked to anything. If you measure it, you get 0 every time and disturb nothing, so this is also a useful check. You can use it again. If it still holds a record, reading its 0 or 1, resetting it or throwing it away does not repair the data: in the example you still read 0 half of the time.
+
+**Odds of 0 and 1 are not a full check.** Stop after three gates with a dirty helper in |+⟩ and c = 1. The helper still gives 0 and 1 with equal chance, but it is now entangled with the target. In the lab, "Borrowed register overlap with original" is 1 only if the helper, together with q5 if it is linked to it, is back in its start state. "Whole-state fidelity" compares the present state with the finished ideal result.
 
 </Depth>
 
 <Depth level="engineer">
 
-For data operation V a clean helper may satisfy $U|\psi\rangle|0\rangle=V|\psi\rangle|0\rangle$. For arbitrary data states, an exact borrowed-helper operation satisfies $U=V\otimes I_d$, with factors named by subsystem, regardless of physical wire order (an overall phase is irrelevant to the channel). This preserves arbitrary correlations with a reference. The example uses Toffolis in order: $(a,b\to d)$, $(d,c\to t)$, $(a,b\to d)$, then $(d,c\to t)$. In Boolean algebra the target changes by $(d\oplus ab)c\oplus dc=abc$, while d returns unchanged. For d=0 the first three gates alone already give CCCX and restore d; the fourth of this sequence is essential to guarantee the same operation for an arbitrary borrowed helper. Checking every basis column proves the exact operator identity, hence it also holds for superpositions and entangled inputs. The lab optionally entangles q3 with an untouched reference q5. It reports the overlap of their reduced state with the original Bell pair, as well as squared fidelity $|\langle\psi|\phi\rangle|^2$ of the entire output to the ideal operation. Both equal 1 after the complete protocol; testing only the borrowed bit’s 0/1 odds would not suffice.
+Let $V$ be the wanted operation on the data and $U$ the circuit on data and helper.
+
+- **Clean:** $U|\psi\rangle|0\rangle=(V|\psi\rangle)|0\rangle$ for every data state $|\psi\rangle$. What $U$ does to $|1\rangle$ on the helper is free.
+- **Dirty:** $U=V\otimes I$, where the two factors are the data and the helper, in any wire order. A global phase does not matter. Then all links of the helper with outside qubits survive as well.
+
+It is enough that the circuit returns every pure helper state for every data state. If $U|\psi\rangle|0\rangle=(V_0|\psi\rangle)|0\rangle$ and $U|\psi\rangle|1\rangle=(V_1|\psi\rangle)|1\rangle$, then a helper in $|+\rangle$ is returned only if $V_0|\psi\rangle=V_1|\psi\rangle$. So $U=V\otimes I$. To return only $|0\rangle$ and $|1\rangle$ is not enough: a CZ between data and helper does that, but it is not of this form.
+
+**Example.** The gates are
+
+$$
+(a,b\to d),\quad(d,c\to t),\quad(a,b\to d),\quad(d,c\to t).
+$$
+
+The target changes by $(d\oplus ab)c\oplus dc=abc$ and $d$ is restored. This holds on every basis state with no extra phase, so $U=V\otimes I$ exactly, with $V$ the three-controlled X. For $d=0$ the first three gates are enough. This sequence needs the fourth one for a dirty helper. For $m\ge3$ controls and $m-2$ borrowed qubits, the same trick takes $4(m-2)$ Toffolis ([Barenco et al., Lemma 7.2](https://arxiv.org/pdf/quant-ph/9503016v1#page=18), and the note after its proof), against $2m-3$ with $m-2$ clean helpers.
+
+**What the lab reports.** Let $p_c$ be the probability of $c=1$ and $p_d$ the probability of helper 1. For its start states, stopping after three gates leaves an extra flip of $t$ by $dc$. The overlap of the helper with its start state is then $1-2p_cp_d(1-p_d)$, and the squared fidelity $|\langle\psi|\phi\rangle|^2$ of the whole state with the ideal one is $(1-p_cp_d)^2$. With $c=1$ and a helper in a Bell pair these are 1/2 and 1/4. For the Bell pair the first number is the overlap of q3 and q5 together with the Bell pair. After all four gates both numbers are 1.
+
+**Leftover records.** If the helper ends in $|g_x\rangle$ for data $x$, the state is $\sum_xa_x|x\rangle|g_x\rangle$. Each coherence of the data between $x$ and $x'$ is multiplied by $\langle g_{x'}|g_x\rangle$. Orthogonal records remove it completely. For one data qubit in $|+\rangle$, H then gives
+
+$$
+p(0)=\frac{1+\operatorname{Re}\langle g_0|g_1\rangle}{2},
+$$
+
+which is 1 without a record and 1/2 with a perfect one. A measurement or a reset of the helper acts only on the helper, so on average it does not change this number. Using the result can help: if the record is $|x\rangle$, measure the helper in the $|\pm\rangle$ basis and apply Z to the data when the result is $|-\rangle$. Then $p(0)=1$ again.
+
+**Helpers and depth.** More helpers, or another order, can save time. For $k=2^r$ controls and $k-2$ clean helpers, a ladder and a tree both take $2k-3$ Toffolis. In the ladder each gate waits for the one before, which gives $2k-3$ layers. The tree pairs up the controls and takes $2r-1$ layers: for 8 controls, 5 instead of 13. This counts Toffoli layers, not run time on hardware. See [multi-controlled gates](/learn/multi-controlled/).
 
 </Depth>
 
-<Lab title="Try clean and dirty scratch" intro="Choose all three controls and a possible borrowed-helper state. Compare the overlaps with and without the last gate. The chosen states represent examples of an unknown helper." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Try clean and dirty helpers" intro="Choose the three controls, the target and the start state of the helper. Compare the overlaps with and without the last gate. The start states are examples of what an unknown helper could hold." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="ancillas" lab={lab} />
 </Lab>

@@ -1,6 +1,6 @@
 ---
 description: "Measure a slowly turning qubit often and it barely changes. That is the quantum Zeno effect. Run 50 simulated qubits and count."
-answer: "The quantum Zeno effect is the slowing of a quantum change by frequent projective measurement. A qubit that slowly turns from 0 to 1, checked often with 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
+answer: "The quantum Zeno effect is the slowing of a quantum change by frequent measurement. A qubit that slowly turns from 0 to 1, checked often with ideal 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
 myth:
   claim: "A qubit freezes because someone is watching it."
   truth: "No eyes or minds are needed: for this fixed drive, frequent ideal 0 or 1 checks do it, each one leaving the qubit in the state it just read. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
@@ -18,13 +18,13 @@ Now check it again and again. A check can only answer "up" or "down", nothing in
 
 Check often enough and it almost never gets to down. This is the quantum Zeno effect: checking a slowly changing qubit often, this way, almost always keeps it where it started.
 
-The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its amplitudes. And no eyes are needed: these ideal checks leave the qubit in the state corresponding to the answer.
+The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its amplitudes. And no eyes are needed: these ideal checks, with no errors, leave the qubit in the state it just answered.
 </Depth>
 
 <Depth level="student">
 A qubit starts as 0. A steady drive turns it on the [Bloch sphere](/learn/bloch/), and by the end of the run it would be 1: a 180° turn.
 
-Now [measure](/learn/measurement/) it at n checks along the way, evenly spaced, the last at the end. Between two checks it turns only 180°/n. A small turn gives a small amplitude of 1, and the chance of reading 1 is |amplitude|², far smaller still. With 100 checks, each turn is 1.8° on the Bloch sphere, and the amplitude of 1 is sin(0.9°), half that angle: about 0.016 and the chance about 0.00025. A check that reads 0 puts the qubit back at 0, so the turn starts over.
+Now [measure](/learn/measurement/) it at n ideal checks along the way, evenly spaced, the last at the end. Between two checks it turns only 180°/n. A small turn gives a small amplitude of 1, and the chance of reading 1 is |amplitude|², far smaller still. With 100 checks, each turn is 1.8° on the Bloch sphere, and the amplitude of 1 is sin(0.9°), half that angle: about 0.016 and the chance about 0.00025. A check that reads 0 puts the qubit back at 0, so the turn starts over.
 
 Why do more checks help? For small turns, twice as many checks make the chance of reading 1 about four times smaller at each check, so about half as big in all. If that chance only halved, the total would stay about the same.
 

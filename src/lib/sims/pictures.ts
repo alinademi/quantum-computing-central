@@ -213,6 +213,10 @@ export function percent(p: number): string {
   return `${Math.round(p * 100)}%`;
 }
 
+/** The same chance after "P(0)": "is 75%" when the percent is exact, "is about 93%" when it is rounded. */
+const isPercent = (p: number): string =>
+  `is ${/^\d/.test(percent(p)) && Math.abs(p * 100 - Math.round(p * 100)) > 1e-9 ? 'about ' : ''}${percent(p)}`;
+
 /** A chance to two decimals, for the formula lines. */
 export const fixed = (p: number): string => p.toFixed(2);
 
@@ -221,7 +225,7 @@ const where = (v: Vec): string => nameOf(v) ?? `the point ${vecText(v)}`;
 
 /** What the time slider says to a screen reader. */
 export function valueText(d: Drive, m: Meas, deg: number): string {
-  return `${deg} degrees. Started as 0: P(${MEASURES[m].results[0]}) is ${percent(schrodingerP(d, m, deg))} in both pictures.`;
+  return `${deg} degree${deg === 1 ? '' : 's'}. Started as 0: P(${MEASURES[m].results[0]}) ${isPercent(schrodingerP(d, m, deg))} in both pictures.`;
 }
 
 /** Counts in words: "all 100 gave 0" or "52 gave 0 and 48 gave 1". */
@@ -240,7 +244,7 @@ export function readout(d: Drive, m: Meas, deg: number, plus?: number, n = COPIE
       ? `Heisenberg picture: the state stays |0⟩, and ${m} stays ${m}: it lies on the drive axis and commutes with the drive, so it is conserved.`
       : `Heisenberg picture: the state stays |0⟩ and the measurement turns ${deg}° the other way, to approximately ${opText(axisVec(d, m, deg))}.`);
   }
-  parts.push(`Both pictures put the state about ${gap}° from the ${up} end of the measurement axis, so P(${up}) = ${percent(p)}.`);
+  parts.push(`Both pictures put the state about ${gap}° from the ${up} end of the measurement axis, so P(${up}) ${isPercent(p)}.`);
   if (d === 'h' && deg === 180) parts.push('At 180° this drive is a Hadamard gate times −i, a global phase that no measurement can see.');
   if (deg === 360) parts.push('A full turn multiplies the state by −1, a global phase, so every result has its starting odds.');
   if (plus !== undefined) parts.push(`Of ${n} fresh copies, ${tally(plus, n, up, down)}.`);
@@ -252,5 +256,5 @@ export const guess = makeGuess({
   choices: ['75% in both', '75% only in Schrödinger', '50% in both'],
   answer: Math.abs(schrodingerP('x', 'Z', 60) - .75) < 1e-9
     ? Math.abs(heisenbergP('x', 'Z', 60) - .75) < 1e-9 ? 0 : 1 : 2,
-  why: 'Choose the x drive, Z measurement and 60°: both pictures compute P(0) = 3/4.',
+  why: 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 60°: both pictures give P(0) = 3/4.',
 });

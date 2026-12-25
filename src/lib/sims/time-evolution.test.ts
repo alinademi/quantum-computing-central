@@ -329,3 +329,66 @@ test('continuous clock: nonzero probabilities below the former dust cutoff survi
   }
   assert.deepEqual(te.oddsAt('0', 90, 0.5, 'Z'), [0,1]);
 });
+
+// ---- Whole texts, to their last word. The numbers were worked out by hand from r(t) and P(1), not taken from the sim.
+
+test('readouts, word for word: a turning point, both bases, both eigenstates, t = 0, T and 2T', () => {
+  const x = (...a: Parameters<typeof te.describe>) => te.describe(...a);
+  assert.equal(x('0', 90, 0, 'Z', { ones: 0, columns: 1 }),
+    'Started as 0. The axis of H points along X, through |+⟩ and |−⟩. At t = 0 the point is at the start, (0.00, 0.00, 1.00). Measured in 0/1, the chance to read 1 is 0% now, and over time it goes between 0% and 100%. Of 12 fresh copies (at t = 0), 0 gave 1.');
+  // α = 30°, half a turn: r = (sin 60°, 0, cos 60°), so P(1) = 1/4.
+  assert.equal(x('0', 30, 0.5, 'Z', { ones: 40, columns: te.columnsUpTo(0.5) }),
+    'Started as 0. The axis of H points 30° from Z toward X. At t = 0.50 T the point has turned about 180° around that axis, to approximately (0.87, 0.00, 0.50). Measured in 0/1, the chance to read 1 is 25% now, and over time it goes between 0% and 25%. Of 132 fresh copies (12 at each of 11 times from 0 to 0.50 T), 40 gave 1.');
+  // Started as |−⟩, H along Z, a quarter turn: (−1, 0, 0) goes to (0, −1, 0).
+  assert.equal(x('-', 0, 0.25, 'X'),
+    'Started as 1, then a Hadamard gate (|−⟩). The axis of H points along Z, through |0⟩ and |1⟩. At t = 0.25 T the point has turned about 90° around that axis, to approximately (0.00, −1.00, 0.00). In the X basis (a Hadamard gate, then the 0/1 measurement), the chance to read 1 is 50% now, and over time it goes between 0% and 100%.');
+  assert.equal(x('+', 0, 1.25, 'Z'),
+    'Started as 0, then a Hadamard gate (|+⟩). The axis of H points along Z, through |0⟩ and |1⟩. At t = 1.25 T the point has turned about 450° around that axis, to approximately (0.00, 1.00, 0.00). Measured in 0/1, the chance to read 1 is 50% at every time. Only the relative phase turns. A Hadamard gate before the measurement shows it.');
+  // The odds are also constant here, but the hint about a Hadamard gate would not help.
+  assert.equal(x('0', 90, 2, 'X'),
+    'Started as 0. The axis of H points along X, through |+⟩ and |−⟩. At t = 2.00 T the point has turned about 720° around that axis, to approximately (0.00, 0.00, 1.00). At t = 2T the state is exactly the start state again. In the X basis (a Hadamard gate, then the 0/1 measurement), the chance to read 1 is 50% at every time.');
+  const stays = 'so it only gains a global phase: the point stays put and no chance ever changes.';
+  assert.equal(x('1', 180, 1, 'Z'),
+    `Started as 1. The axis of H points along −Z, through |1⟩ and |0⟩. This start state is an energy eigenstate of H, with energy +ħω/2, ${stays} At t = T the state is −1 times the start state: a global phase, which no measurement can see. Measured in 0/1, the chance to read 1 is 100% at every time.`);
+  assert.equal(x('-', 90, 0.4, 'Z'),
+    `Started as 1, then a Hadamard gate (|−⟩). The axis of H points along X, through |+⟩ and |−⟩. This start state is an energy eigenstate of H, with energy −ħω/2, ${stays} Measured in 0/1, the chance to read 1 is 50% at every time.`);
+});
+
+test('a chance near 1 is never shown as 100%, nor one near 0 as 0%; an exact tie rounds up', () => {
+  // H 89° from Z: P(1) at half a turn is sin² 89° = 0.99970.
+  assert.match(te.describe('0', 89, 0.5, 'Z'), /is >99\.9% now, and over time it goes between 0% and >99\.9%\.$/);
+  assert.match(te.describe('0', 1, 0.5, 'Z'), /is <0\.1% now, and over time it goes between 0% and <0\.1%\.$/);
+  // So close to t = T/2 that 1 − P(1) = sin²(π·10⁻⁸) is lost in rounding.
+  assert.match(te.describe('0', 90, 0.5 - 1e-8, 'Z'), /is >99\.9% now/);
+  assert.match(te.describe('0', 90, 0.5, 'Z'), /is 100% now/);
+  // z = cos² 18° + sin² 18° cos 252° = 7/8 exactly, by the golden ratio.
+  assert.match(te.describe('0', 18, 0.7, 'Z'), /to approximately \(0\.38, 0\.29, 0\.88\)\./);
+  assert.equal(te.energyText(te.energy('1', 45)), '−0.71 × ħω/2');
+});
+
+test('odds at 45° and 135° are exact: half a turn swaps the Z and X axes', () => {
+  assert.deepEqual(te.oddsAt('0', 45, 0.5, 'X'), [1, 0]); assert.deepEqual(te.oddsAt('1', 45, 0.5, 'X'), [0, 1]);
+  assert.deepEqual(te.oddsAt('0', 135, 0.5, 'X'), [0, 1]); assert.deepEqual(te.oddsAt('+', 135, 0.5, 'Z'), [0, 1]);
+});
+
+test('start buttons, labels and the Guess, word for word', () => {
+  assert.deepEqual(te.STARTS.map(te.ketName), ['|0⟩', '|1⟩', '|+⟩', '|−⟩']);
+  assert.equal(te.startText('1'), 'Started as 1');
+  // Each label sits at the Bloch point of its own state.
+  const kets: Record<string, q.State> = { '|0⟩': q.ket0(), '|1⟩': q.ket1(), '|+⟩': q.plus(), '|−⟩': q.minus(), '|+i⟩': [q.c(Math.SQRT1_2), q.c(0, Math.SQRT1_2)], '|−i⟩': [q.c(Math.SQRT1_2), q.c(0, -Math.SQRT1_2)] };
+  assert.equal(te.NAMED.length, 6);
+  for (const [name, v] of te.NAMED) closeV(v, q.bloch(kets[name]));
+  assert.equal(te.guess.question, 'Start as 0 with the Hamiltonian along X. At half a period, what is the chance to read 1 in a 0/1 measurement?');
+  assert.deepEqual(te.guess.choices, ['0%', '50%', '100%']);
+  assert.equal(te.guess.why, 'Set Start state to |0⟩, Axis of H to X, Measure in to 0/1 and Time t to 0.50 T: the state has turned to |1⟩, up to a global phase.');
+});
+
+test('rotate about a general axis, the fixed view, and evenly spread sphere points', () => {
+  const d = 1 / Math.sqrt(3);
+  closeV(te.rotate([1, 0, 0], [d, d, d], 120), [0, 1, 0]); closeV(te.rotate([0, 1, 0], [d, d, d], 120), [0, 0, 1]);
+  closeV(te.view([1, 0, 0]), [-0.5, -Math.sin(rad(20)) * Math.cos(rad(30)), Math.cos(rad(20)) * Math.cos(rad(30))]);
+  closeV(te.view([0, 0, 1]), [0, Math.cos(rad(20)), Math.sin(rad(20))]);
+  const p = te.spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
+  close(((turned * 180) / Math.PI + 360) % 360, 137.50776405003785, 1e-9); // the golden angle
+  close(p[0][2], 0.9); close(p[9][2], -0.9);
+});

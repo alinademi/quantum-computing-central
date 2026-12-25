@@ -3,7 +3,7 @@ description: "Let the state change in time, or let the measurement change instea
 answer: "The Schrödinger and Heisenberg pictures are two ways to write change in time in quantum theory. For closed unitary evolution and observables without explicit time dependence, the Schrödinger picture moves the state and keeps observables fixed. The Heisenberg picture moves observables instead, keeping the initial state fixed. Both give the same odds for every measurement."
 myth:
   claim: "In the Heisenberg picture nothing happens, because the state never changes."
-  truth: "The state stays still, but the observables change in time, by just the amount that gives the same odds as the Schrödinger picture. Results change exactly as they do there."
+  truth: "The state stays still, but the observables can change in time, by just the amount that gives the same odds as the Schrödinger picture. The odds change exactly as they do there."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -31,7 +31,9 @@ A qubit started as 0. A steady drive (a Hamiltonian) turns the state on the [Blo
 
 **Heisenberg picture.** The state stays |0⟩, and the [observable](/learn/observables/) changes instead: it turns by the same angle, the other way. After the 90° turn, measuring Z gives the same odds as measuring Y on the start state, and Y on |0⟩ gives 50/50.
 
-Either way, the angle between the state and the measurement axis is the same, so the odds match. After a 60° turn that angle is 60°, and P(0) = cos²(30°) = 75% in both pictures.
+Either way, the angle between the state and the measurement axis is the same, so the odds match. P(0) is cos² of half that angle. After a 60° turn the angle is 60°, and P(0) = cos²(30°) = 75% in both pictures.
+
+The limit: this is for a qubit with no noise. With noise the two pictures still agree, but the change is no longer just a turn.
 
 </Depth>
 
@@ -51,7 +53,7 @@ $$
 
 If $[A, H] = 0$, then $A_H = A$ at all times: $A$ is conserved. Products keep their form, $(AB)_H = A_H B_H$, and so do [commutators](/learn/commutators/).
 
-For one qubit, take $H = \tfrac{\hbar\omega}{2}\,\hat n\cdot\vec\sigma$. Then $U$ turns Bloch vectors by $\omega t$ about $\hat n$, while $U^\dagger(\hat m\cdot\vec\sigma)\,U = (R_{\hat n}(-\omega t)\,\hat m)\cdot\vec\sigma$, where $R_{\hat n}(\alpha)$ turns a vector by $\alpha$ about $\hat n$. The state turns one way, the measurement axis the other, and
+For one qubit, take $H = \tfrac{\hbar\omega}{2}\,\hat n\cdot\vec\sigma$ and measure $\hat m\cdot\vec\sigma$, with unit vectors $\hat n$ and $\hat m$. Let $\vec r(t)$ be the Bloch vector of $|\psi(t)\rangle$. Then $U$ turns Bloch vectors by $\omega t$ about $\hat n$, while $U^\dagger(\hat m\cdot\vec\sigma)\,U = (R_{\hat n}(-\omega t)\,\hat m)\cdot\vec\sigma$, where $R_{\hat n}(\alpha)$ turns a vector by $\alpha$ about $\hat n$. The state turns one way, the measurement axis the other, and
 
 $$
 P({+1}) = \tfrac12\bigl(1 + \hat m\cdot\vec r(t)\bigr)
@@ -59,7 +61,7 @@ $$
 
 is the same either way. With $\hat n = \hat x$, $Z_H = \cos\omega t\,Z + \sin\omega t\,Y$, so started as 0, $P(0) = \tfrac12(1 + \cos\omega t)$.
 
-Gottesman's Heisenberg representation follows Pauli operators through a circuit as $N \mapsto UNU^\dagger$: whatever $N$ did to the old state, $UNU^\dagger$ does to the new state $U|\psi\rangle$. This is the inverse of the physics map $A \mapsto U^\dagger A U$. For a self-inverse gate such as $H$, which swaps $X$ and $Z$, the two agree; for $S$ they do not ($SXS^\dagger = Y$, $S^\dagger XS = -Y$). Under [Clifford gates](/learn/clifford-group/) a Pauli stays a Pauli, so a classical computer can follow a circuit of these gates and Pauli measurements on $n$ qubits started as all 0s with time polynomial in $n$ and the circuit length, given an explicit circuit of elementary Clifford gates and Pauli measurements. For noisy evolution, the Heisenberg picture uses the adjoint channel.
+Gottesman's Heisenberg representation follows Pauli operators through a circuit as $N \mapsto UNU^\dagger$: whatever $N$ did to the old state, $UNU^\dagger$ does to the new state $U|\psi\rangle$. This is the inverse of the physics map $A \mapsto U^\dagger A U$. For a self-inverse gate such as the Hadamard gate, which swaps $X$ and $Z$, the two agree; for the $S$ gate they do not ($SXS^\dagger = Y$, $S^\dagger XS = -Y$). Under [Clifford gates](/learn/clifford-group/) a Pauli stays a Pauli, up to a sign. The all-0 start state of $n$ qubits is fixed, up to global phase, by the $n$ Paulis $Z_1,\dots,Z_n$ that leave it unchanged. So a classical computer can follow $n$ signed Paulis through a circuit of these gates and Pauli measurements on $n$ qubits started as all 0s, with time polynomial in $n$ and the circuit length, given an explicit circuit of elementary Clifford gates and Pauli measurements. For noisy evolution, a [channel](/learn/channels/) $\mathcal E$ on [density matrices](/learn/density-matrix/) $\rho$, the Heisenberg picture uses the adjoint channel $\mathcal E^\dagger$, defined by $\operatorname{tr}\bigl(A\,\mathcal E(\rho)\bigr) = \operatorname{tr}\bigl(\mathcal E^\dagger(A)\,\rho\bigr)$ for all $A$ and $\rho$.
 
 </Depth>
 

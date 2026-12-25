@@ -57,7 +57,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
             ))}
           </tbody>
         </table>
-        <p class="hint">The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals; values within 10⁻¹² of 0 or ±1 show without decimals.</p>
+        <p class="hint">The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals, except an exact half such as 0.845; values within 10⁻¹² of 0 or ±1 show without decimals.</p>
         <dl>
           <div><dt class="label">Point (x, y, z)</dt><dd data-v="vec">{vecText(v0)}</dd></div>
           <div><dt class="label">Length</dt><dd data-v="len">{num(len(v0))}</dd></div>
@@ -85,7 +85,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(r0, 'z')}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Each result is drawn from your browser's random numbers with Born rule odds ⟨v|ρ|v⟩, and each copy is made with its own coin flip. A recipe here mixes two pure states, and that reaches every point of the ball: every one-qubit state is some mix of two pure states.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. Each result is drawn from your browser's random numbers with Born rule odds ⟨v|ρ|v⟩, and each copy is made with its own coin flip. Most odds in the sentence above are rounded to a whole percent. A recipe here mixes two pure states. With any angles and chances, not only the whole steps of these sliders, that reaches every point of the ball: every one-qubit state is some mix of two pure states.</p>
 </qce-density-ball>
 
 <script>

@@ -13,11 +13,11 @@ import DensityBall from '../../components/tools/DensityBall.astro';
 
 <Depth level="kid">
 
-Picture a machine that flips a hidden coin before it makes each qubit. Heads, it makes 0. Tails, it makes +, with equal amplitudes for 0 and 1. You get the qubits, never the coin.
+Picture a machine that flips a fair, hidden coin before it makes each qubit. Heads, it makes 0. Tails, it makes +, with equal amplitudes for 0 and 1. You get the qubits, never the coin.
 
 A density matrix is a grid of four numbers that gives the odds of any measurement on one of these qubits. Its diagonal gives the odds of reading 0 and 1: here ¾ and ¼.
 
-For one qubit, the grid is also a point in a ball. Making the same pure state every time puts the point on the skin. Mixing different pure states with positive chances pulls it inside. At the center, whichever two opposite states you test, each has equal chance.
+For one qubit, the grid is also a point in a ball. A pure state is one exact state, with no mix. Making the same pure state every time puts the point on the skin. Mixing different pure states with positive chances pulls it inside. At the center, whichever two opposite states you test, each has equal chance.
 
 Where the picture breaks: with everyday things, you could check each one to learn the recipe. Here, a machine that makes 0 or 1 by a fair coin and one that makes + or − by a fair coin give the same grid. In quantum theory, no measurement can tell them apart, not even on many qubits, if each is made with its own coin flip.
 
@@ -25,7 +25,7 @@ Where the picture breaks: with everyday things, you could check each one to lear
 
 <Depth level="student">
 
-A density matrix ρ ("rho") describes a qubit as a 2 by 2 grid. For a pure state |ψ⟩ = a|0⟩ + b|1⟩, ρ = |ψ⟩⟨ψ|. Its diagonal holds |a|² and |b|², the odds of 0 and 1, which add to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there.
+A density matrix ρ ("rho") describes a qubit as a 2 by 2 grid. For a pure state |ψ⟩ = a|0⟩ + b|1⟩, ρ = |ψ⟩⟨ψ|. Its diagonal holds |a|² and |b|², the odds of 0 and 1, which add to 1. The other two entries, ab* and its conjugate a*b, describe the coherence between 0 and 1: how strongly they can interfere, and with what phase. In a mix these entries are averaged too; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there.
 
 Making |0⟩ with chance ½, else |+⟩, mixes the grids the same way: ρ = ½|0⟩⟨0| + ½|+⟩⟨+|. Its diagonal is ¾ and ¼, and both other entries are ¼.
 

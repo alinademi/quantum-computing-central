@@ -27,9 +27,9 @@ Where the picture breaks: the ball is a map of the state, not a thing in space, 
 
 Between measurements, an isolated quantum system changes by a fixed rule, the Schrödinger equation, with no chance involved. The rule comes from the Hamiltonian H, the system's energy as a matrix. Here H stays the same over time. For a qubit, H has an orthonormal basis of two energy eigenstates, with energies that may be equal.
 
-Each energy turns the phase of its own eigenstate's amplitude, at a speed set by that energy. So an eigenstate alone gains only a global phase, which no measurement can see. In a superposition of the two, the relative phase turns, and results can change. Only the energy gap ΔE matters.
+After time t, the rule U = e^(−iHt/ħ) multiplies the amplitude of an eigenstate with energy E by e^(−iEt/ħ), where ħ is Planck's constant h divided by 2π. So each energy turns the phase of its own eigenstate's amplitude, at its own speed. An eigenstate alone gains only a global phase, which no measurement can see. In a superposition of two eigenstates with different energies, the relative phase turns, and results can change. Of the two energies, only their gap ΔE matters.
 
-On the [Bloch sphere](/learn/bloch/), if the energy gap ΔE is positive, the point circles the axis through the two eigenstates, at one turn every T = h/ΔE (h is Planck's constant), unless it lies on the axis and stays still. If the gap is zero, all states stay fixed up to global phase. Say the axis runs through |+⟩ and |−⟩. Started as 0, the chance to read 1 is 0%, 50%, 100%, 50% and 0% at times 0, T/4, T/2, 3T/4 and T.
+On the [Bloch sphere](/learn/bloch/), if the energy gap ΔE is positive, the point circles the axis through the two eigenstates, at one turn every T = h/ΔE, unless it lies on the axis and stays still. If the gap is zero, all states stay fixed up to global phase. Say the axis runs through |+⟩ and |−⟩. Started as 0, the chance to read 1 is 0%, 50%, 100%, 50% and 0% at times 0, T/4, T/2, 3T/4 and T.
 
 </Depth>
 
@@ -47,17 +47,17 @@ $$
 U(t) = \sum_k e^{-iE_k t/\hbar}\,|k\rangle\langle k|
 $$
 
-The $E_k$ are real, so $U$ is unitary. Each amplitude $\langle k|\psi\rangle$ only turns in phase, so the eigenbasis weights $|\langle k|\psi\rangle|^2$ (summed over labels with the same energy to obtain each energy probability) and the mean energy $\langle H\rangle$ never change, and an eigenstate gains only a global phase. Results depend only on the differences $E_j - E_k$.
+The $E_k$ are real, so $U$ is unitary. Each amplitude $\langle k|\psi\rangle$ only turns in phase, so the eigenbasis weights $|\langle k|\psi\rangle|^2$ (summed over labels with the same energy to obtain each energy probability) and the mean energy $\langle H\rangle$ never change, and an eigenstate gains only a global phase. Adding the same energy to every $E_k$ changes only the global phase, so the odds of a fixed measurement depend on the energies only through the differences $E_j - E_k$.
 
-Every one-qubit Hamiltonian can be written $H = g_0 I + \tfrac{\hbar\omega}{2}\,\hat n\cdot\vec\sigma$, with energies $g_0 \pm \tfrac{\hbar\omega}{2}$, where $\omega=\Delta E/\hbar\ge 0$ (with arbitrary axis if $\omega=0$). The $g_0 I$ part only adds the global phase $e^{-ig_0 t/\hbar}$. For the traceless shifted Hamiltonian, since $(\hat n\cdot\vec\sigma)^2 = I$,
+Every one-qubit Hamiltonian can be written $H = g_0 I + \tfrac{\hbar\omega}{2}\,\hat n\cdot\vec\sigma$, with energies $g_0 \pm \tfrac{\hbar\omega}{2}$, where $\hat n$ is a unit vector, $\hat n\cdot\vec\sigma = n_x X + n_y Y + n_z Z$ and $\omega=\Delta E/\hbar\ge 0$ (with arbitrary axis if $\omega=0$). The $g_0 I$ part only adds the global phase $e^{-ig_0 t/\hbar}$. For the traceless shifted Hamiltonian, since $(\hat n\cdot\vec\sigma)^2 = I$,
 
 $$
 U(t) = \cos\tfrac{\omega t}{2}\,I - i\,\sin\tfrac{\omega t}{2}\,\hat n\cdot\vec\sigma
 $$
 
-This is the [rotation](/learn/rotations/) $R_{\hat n}(\omega t)$: the Bloch vector precesses about $\hat n$, $d\vec r/dt = \omega\,\hat n \times \vec r$, with period $T = 2\pi/\omega = h/\Delta E$ for nonstationary Bloch vectors. This needs a steady $H$ (if $\omega = 0$, $H = g_0 I$ has no axis and only a global phase). If $H(t)$ changes, $U$ is a time-ordered product, and when $H(t)$ at different times do not commute it is in general not $e^{-i\int H\,dt/\hbar}$: the axis can move and there is no single circle. At $t = T$ for the traceless Hamiltonian, $U = -I$, only a global sign; for the full Hamiltonian it is $-e^{-ig_0 T/\hbar}I$. A spin-½ in a magnetic field $\vec B$ has $H = -\gamma\,\vec B\cdot\vec S$, so it precesses about the line of $\vec B$ at the angular Larmor frequency $\omega = |\gamma| B$, where $B=|\vec B|$. Here $\omega\,\hat n = -\gamma\vec B$, so the sense of the turn flips with the sign of $\gamma$ (electron vs proton).
+This is the [rotation](/learn/rotations/) $R_{\hat n}(\omega t)$: the Bloch vector precesses about $\hat n$, $d\vec r/dt = \omega\,\hat n \times \vec r$, with period $T = 2\pi/\omega = h/\Delta E$ for nonstationary Bloch vectors. This needs a steady $H$ (if $\omega = 0$, $H = g_0 I$ has no axis and only a global phase). If an outside control changes $H(t)$, the mean energy can change, and $U$ is a time-ordered product: the limit of many short steps $e^{-iH(t)\,\delta t/\hbar}$, each later step multiplied on the left. When $H(t)$ at different times do not commute, $U$ is in general not $e^{-i\int H\,dt/\hbar}$: the axis can move and there is no single circle. At $t = T$ for the traceless Hamiltonian, $U = -I$, only a global sign; for the full Hamiltonian it is $-e^{-ig_0 T/\hbar}I$. A spin-½ in a magnetic field $\vec B$ has $H = -\gamma\,\vec B\cdot\vec S$, with spin $\vec S = \tfrac{\hbar}{2}\vec\sigma$ and gyromagnetic ratio $\gamma$ (magnetic moment divided by spin), so it precesses about the line of $\vec B$ at the angular Larmor frequency $\omega = |\gamma| B$, where $B=|\vec B|$. Here $\omega\,\hat n = -\gamma\vec B$, so the sense of the turn flips with the sign of $\gamma$ (electron vs proton).
 
-Take $\hat n = (\sin\alpha, 0, \cos\alpha)$ and start in $|0\rangle$:
+Take $\hat n = (\sin\alpha, 0, \cos\alpha)$ and start in $|0\rangle$. In a 0/1 measurement, the chance of 1 is
 
 $$
 P_1(t) = \sin^2\!\alpha\,\sin^2\tfrac{\omega t}{2}

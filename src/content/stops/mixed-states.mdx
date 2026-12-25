@@ -1,6 +1,6 @@
 ---
 description: "Distinguish mixtures from superpositions, and learn why different ensembles can represent the same density matrix."
-answer: "A mixed state is a state that is not one pure state. One way to make it is plain odds over quantum states, like a coin that picks |0⟩ or |1⟩ for a qubit. Unlike a superposition, the picks never interfere, and different recipes can give the same odds in every measurement."
+answer: "A mixed state is a state that is not one pure state. One way to make it is plain odds over different quantum states, like a coin that picks |0⟩ or |1⟩ for a qubit. Unlike the parts of a superposition, the picks never interfere, and different recipes can give the same odds in every measurement."
 myth:
   claim: "If two batches of qubits are made in different ways, some test can tell them apart."
   truth: "Not always. If each qubit gets its own coin flip, a fair coin that picks |0⟩ or |1⟩ and a fair coin that picks |+⟩ or |−⟩ give the same odds in every test. A separate record correlated with the preparation could reveal the recipe; the qubits alone cannot."
@@ -27,7 +27,7 @@ Here the coin picture breaks: one qubit of a Bell pair, an entangled pair, teste
 
 <Depth level="student">
 
-A mixed state is not one pure state. A common kind is plain odds over states: a coin picks the state, and nobody tells you which. A superposition is one pure state, with an amplitude for each result.
+A pure state is one ket, like |0⟩ or |+⟩. A mixed state is not one pure state. A common kind is plain odds over different states: a coin picks the state, and nobody tells you which. A superposition is one pure state, with an amplitude for each result.
 
 Start as 0 and apply a Hadamard gate. This |+⟩ has equal amplitudes for 0 and 1, so a measurement gives either with equal chance. A fair coin that picks |0⟩ or |1⟩ also gives 50/50. Now put a Hadamard gate before the measurement. |+⟩ gives 0 every time: the two contributions to the amplitude for 1 cancel. Each coin pick gives 50/50, so the mix still does.
 
@@ -39,7 +39,7 @@ One qubit of a Bell pair, tested on its own, gives these same odds, though no co
 
 <Depth level="engineer">
 
-In finite dimensions, a mixed state is a density operator $\rho \ge 0$, $\operatorname{tr}\rho = 1$, of rank above 1. It is not one ensemble. An ensemble $\{(p_i, |\psi_i\rangle)\}$, the pure state $|\psi_i\rangle$ with probability $p_i$, gives $\rho = \sum_i p_i |\psi_i\rangle\langle\psi_i|$, and many ensembles give the same $\rho$. The kets are normalized, $p_i \ge 0$ and $\sum_i p_i = 1$; the kets need not be orthogonal. A measurement in the orthonormal basis $\{|b_k\rangle\}$ gives
+In finite dimensions, a mixed state is a density operator: a matrix $\rho \ge 0$ (Hermitian, with no negative eigenvalue) with $\operatorname{tr}\rho = 1$ (its diagonal adds to 1), of rank above 1. (Some books also count rank 1, the pure states.) It is not one ensemble. An ensemble $\{(p_i, |\psi_i\rangle)\}$, the pure state $|\psi_i\rangle$ with probability $p_i$, gives $\rho = \sum_i p_i |\psi_i\rangle\langle\psi_i|$, and many ensembles give the same mixed $\rho$. The kets are normalized, $p_i \ge 0$ and $\sum_i p_i = 1$; the kets need not be orthogonal. A measurement in the orthonormal basis $\{|b_k\rangle\}$ gives
 
 $$
 \Pr(k) = \sum_i p_i\,|\langle b_k|\psi_i\rangle|^2,
@@ -57,7 +57,7 @@ $$
 
 so no measurement tells them apart. For $0<p<1$, the pure state $|\psi_+\rangle$ adds nonzero off-diagonal entries $\sqrt{p(1-p)}$, its coherence. The 0/1 test misses them; the +/− test gives $\Pr({+}) = \tfrac12 + \sqrt{p(1-p)}$ against $\tfrac12$.
 
-At $p = \tfrac12$ both mixes are $I/2$. So is either qubit of a Bell pair, tested on its own ([partial trace](/learn/partial-trace/)), though no coin picked its state. A coin recipe is a proper mixture: a real choice was made and its result is not available to the observer. The Bell qubit is an improper mixture: it is part of a pure pair. Both are the same $\rho$, and no test on that qubit alone tells them apart, so "the true ket is just unknown" is not justified in general.
+At $p = \tfrac12$ both mixes are $I/2$. So is either qubit of a Bell pair, tested on its own ([partial trace](/learn/partial-trace/)), though no coin picked its state. A coin recipe is a proper mixture: a real choice was made and its result is not available to the observer. The Bell qubit is an improper mixture: it is part of an entangled pure pair. Both are the same $\rho$, and no test on that qubit alone tells them apart, so "the true ket is just unknown" is not justified in general.
 
 </Depth>
 

@@ -161,7 +161,7 @@ const MINUS = '−';
 
 /** A real number to two decimals with a true minus sign, never "−0.00". */
 export function num(x: number): string {
-  const s = Math.abs(x).toFixed(2);
+  const s = (Math.abs(x) + DUST).toFixed(2); // the nudge undoes float error, so an exact 0.875 shows as 0.88
   return x < 0 && s !== '0.00' ? MINUS + s : s;
 }
 
@@ -227,8 +227,8 @@ export function describe(id: StartId, alpha: number, turns: number, basis: Basis
   } else {
     parts.push(`At t = ${timeText(turns)} the point has turned about ${turnedDeg(turns)}° around that axis, to approximately ${pointText(pointAt(id, alpha, turns))}.`);
   }
-  if (turns === 1) parts.push('After one full turn the state is −1 times the start state: a global phase, which no measurement can see.');
-  if (turns === 2) parts.push('After two full turns the state is exactly the start state again.');
+  if (turns === 1) parts.push('At t = T the state is −1 times the start state: a global phase, which no measurement can see.');
+  if (turns === 2) parts.push('At t = 2T the state is exactly the start state again.');
   const [p0, p1] = oddsAt(id, alpha, turns, basis), [lo, hi] = range(id, alpha, basis);
   const now = p0 > 0 && p1 === 1 ? '>99.9%' : pct(p1);
   parts.push(lo === hi
@@ -268,8 +268,8 @@ export const NAMED: readonly [string, Vec3][] = [
 ];
 
 export const guess = makeGuess({
-  question: 'Start as 0 with the Hamiltonian along X. At half a period, what is the chance to read 1 in Z?',
+  question: 'Start as 0 with the Hamiltonian along X. At half a period, what is the chance to read 1 in a 0/1 measurement?',
   choices: ['0%', '50%', '100%'],
   answer: [0, .5, 1].findIndex((p) => Math.abs(oddsAt('0', 90, .5, 'Z')[1] - p) < 1e-9),
-  why: 'Set H along X, Z measurement and t = 0.50 T: the state has turned to |1⟩ up to a global phase.',
+  why: 'Set Start state to |0⟩, Axis of H to X, Measure in to 0/1 and Time t to 0.50 T: the state has turned to |1⟩, up to a global phase.',
 });

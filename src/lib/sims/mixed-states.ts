@@ -254,7 +254,7 @@ export function verdict(p: number): string {
     out.push(`The ${TEST_NAME[t]} (${DONE_BY[t]}) has different ideal odds for ${psiKet(q)} and both coins: ${ZERO[t]} comes up with chance ${percent(a)} against ${percent(b)}.`);
   }
   const blind = TESTS.filter((t) => !vsA.includes(t) && !vsB.includes(t));
-  if (blind.length) out.push(`The ${blind.map((t) => TEST_NAME[t].replace(' test', '')).join(' and ')} test${blind.length > 1 ? 's' : ''} give the same ideal odds.`);
+  if (blind.length) out.push(`The ${blind.map((t) => TEST_NAME[t].replace(' test', '')).join(' and ')} test${blind.length > 1 ? 's' : ''} give the same ideal odds for all three recipes.`);
   if (alike('coin01', 'sign', q)) out.push('The two coins give the same odds in all three tests, and for one qubit these three fix the odds of every test: no measurement on the qubits tells the two coins apart, when each qubit has its own coin flip.');
   return out.join(' ');
 }
@@ -285,5 +285,5 @@ export const guess = makeGuess({
   question: 'At p = 50%, what is the chance of + in the +/− test for the coin over the sign?',
   choices: ['50%', '100%', '0%'],
   answer: [0.5, 1, 0].findIndex((x) => Math.abs(x - chance0('sign', 0.5, 'x')) < 1e-12),
-  why: 'Set p to 50% and run the +/− test. The coin chooses |+⟩ or |−⟩ with equal chance, so its ideal + chance is 50%.',
+  why: 'Set p to 50% and press Run 100 shots. In the +/− test box of Coin over the sign, the coin picks |+⟩ or |−⟩ with equal chance, so the ideal chance of + is 50%.',
 });

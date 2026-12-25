@@ -351,7 +351,7 @@ test('percents add to 100 and show a real chance as neither 0% nor 100%', () => 
     else if (k === 1000) assert.deepEqual([a, b], ['100%', '0%']);
     else {
       assert.ok(a !== '0%' && a !== '100%' && b !== '0%' && b !== '100%', `${p}: ${a} ${b}`);
-      if (a.endsWith('%') && b.endsWith('%') && !a.includes(' ') && !b.includes(' ')) assert.equal(parseInt(a) + parseInt(b), 100);
+      if (!a.includes(' ') && !b.includes(' ')) assert.equal(parseFloat(a) + parseFloat(b), 100);
     }
   }
   assert.deepEqual(d.percents(0.75), ['75%', '25%']);
@@ -430,4 +430,58 @@ test('smallest angular separation near a pole still produces a genuinely mixed a
   const determinant = 0.01 * 0.99 * Math.sin(Math.PI / 180) ** 2 * Math.sin(Math.PI / 360) ** 2;
   assert.ok(determinant > 1e-12);
   close(d.eigenvalues(d.rhoOf(r))[1], determinant, 1e-12);
+});
+
+// ---- Whole texts and exact limits. The numbers were worked out by hand, not taken from the sim.
+
+test('a chance of exactly 1% or 99% is not shown as "under 1%" or "over 99%", in any basis', () => {
+  // A in the first outcome's state, B in the second's: the chance of the first is p percent exactly.
+  for (const [i, j, k] of [[0, 1, 'z'], [2, 3, 'x'], [4, 5, 'y']] as const) for (let p = 0; p <= 100; p++) {
+    assert.deepEqual(d.percents(d.odds(d.rhoOf({ a: d.NAMED[i], b: d.NAMED[j], p }), k)[0]), [`${p}%`, `${100 - p}%`], `${k} ${p}`);
+    assert.deepEqual(d.percents(d.odds(d.rhoOf({ a: d.NAMED[j], b: d.NAMED[i], p }), k)[0]), [`${100 - p}%`, `${p}%`], `${k} ${p}`);
+  }
+  assert.deepEqual(d.percents(0.991), ['over 99%', 'under 1%']); assert.deepEqual(d.percents(0.009), ['under 1%', 'over 99%']);
+});
+
+test('an exact half is shown in full, so the matrix and the odds never round it two ways', () => {
+  // Chance p of |0⟩, else |+⟩: ρ₀₀ = (100 + p)/200, ρ₁₁ = ρ₀₁ = (100 − p)/200.
+  for (let p = 1; p < 100; p += 2) {
+    const rho = d.rhoOf({ ...d.START, p }), [a, b] = d.percents(d.odds(rho, 'z')[0]);
+    assert.equal(d.num(rho[0][0].re), `0.${500 + 5 * p}`, `p = ${p}`);
+    assert.equal(d.num(rho[1][1].re), `0.${String(500 - 5 * p).padStart(3, '0')}`);
+    assert.equal(d.num(rho[0][1].re), d.num(rho[1][1].re));
+    if (p < 98) assert.deepEqual([a, b], [`${50 + (p - 1) / 2}.5%`, `${49 - (p - 1) / 2}.5%`]);
+  }
+  assert.equal(d.num(-0.125), '−0.125'); assert.equal(d.num(0.8451), '0.85');
+  assert.deepEqual(d.percents(Math.cos(Math.PI / 8) ** 2), ['85%', '15%']); // 0.8536: rounded, not a tie
+  assert.equal(d.cnum(q.c(0.375, -0.125)), '0.375 − 0.125i');
+});
+
+test('describe, word for word: a pure state, the center, and chances near 0 and 1', () => {
+  assert.equal(d.describe(preset('Just |+⟩'), 'x'),
+    'Recipe: |+⟩ every time. The point is on the surface of the ball: a pure state, ρ = |ψ⟩⟨ψ|, with purity 1. In the +/− basis, the ideal odds are 100% for + and 0% for −.');
+  assert.equal(d.describe(preset('|0⟩ or |1⟩'), 'y', 48),
+    'Recipe: |0⟩ with chance 50%, else |1⟩. The point is at the center: the completely mixed state I/2, with purity 0.50. Every orthonormal basis gives 50/50 here. In the +i/−i basis, the ideal odds are 50% for +i and 50% for −i. Of 100 fresh copies, each measured once, 48 gave +i and 52 gave −i.');
+  // z = cos 1° = 0.99985 for both states, so the chance of 0 is 0.99992.
+  assert.match(d.describe({ a: { theta: 1, phi: 0 }, b: { theta: 1, phi: 90 }, p: 50 }, 'z'), /the ideal odds are over 99% for 0 and under 1% for 1, the diagonal of ρ\.$/);
+  assert.match(d.describe({ a: { theta: 179, phi: 0 }, b: { theta: 179, phi: 90 }, p: 50 }, 'z'), /the ideal odds are under 1% for 0 and over 99% for 1, the diagonal of ρ\.$/);
+});
+
+test('recipes, their spoken names, presets and the Guess, word for word', () => {
+  assert.deepEqual(d.RECIPES.map((r) => [r.name, r.said]), [['Just |+⟩', '|+⟩ every time'], ['|0⟩ or |1⟩', 'half |0⟩, half |1⟩'], ['|+⟩ or |−⟩', 'half |+⟩, half |−⟩'], ['|0⟩ or |+⟩', 'half |0⟩, half |+⟩'], ['|0⟩ or |+i⟩', 'half |0⟩, half |+i⟩']]);
+  for (const r of d.RECIPES) {
+    const moved = [{ ...r, a: { ...r.a, theta: r.a.theta + 1 } }, { ...r, a: { ...r.a, phi: r.a.phi + 1 } }, { ...r, b: { ...r.b, theta: r.b.theta + 1 } }, { ...r, b: { ...r.b, phi: r.b.phi + 1 } }];
+    for (const x of moved) assert.equal(d.presetAt(x), null);
+  }
+  assert.equal(d.guess.question, 'At 50% |0⟩ and 50% |+⟩, what is the chance of 0 in a 0/1 test?');
+  assert.deepEqual(d.guess.choices, ['75%', '50%', '25%']);
+  assert.equal(d.guess.why, 'Under Recipes to try, press |0⟩ or |+⟩ (one button). The two preparations give 0 with chances 1 and ½, so their average is ¾.');
+});
+
+test('the camera angles are degrees, and sphere points are spread by the golden angle', () => {
+  const cs = (x: number) => Math.cos((x * Math.PI) / 180), sn = (x: number) => Math.sin((x * Math.PI) / 180), v = d.camera(30, 20);
+  closeVec(v.right, [-0.5, cs(30), 0]); closeVec(v.up, [-sn(20) * cs(30), -sn(20) / 2, cs(20)]); closeVec(v.toward, [cs(20) * cs(30), cs(20) / 2, sn(20)]);
+  const p = d.spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
+  close(((turned * 180) / Math.PI + 360) % 360, 137.50776405003785, 1e-9);
+  close(p[0][2], 0.9); close(p[9][2], -0.9);
 });

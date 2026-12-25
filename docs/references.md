@@ -2144,7 +2144,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | two-qubit-synthesis | vatan-2004-optimal | Theorems 5 and 6 and Figs. 6 and 7 (PDF p. 4) | https://arxiv.org/pdf/quant-ph/0308006v3#page=4 |
 | two-qubit-synthesis | vidal-2004-universal | Theorems 1 and 2, when three CNOTs are needed (PDF pp. 1 to 3) | https://arxiv.org/pdf/quant-ph/0307177v2#page=2 |
 | qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages#routing-stage |
-| qubit-routing | li-2019-sabre | Section IV, the search, the reverse pass and the cost function (PDF pp. 5 to 8) | https://arxiv.org/pdf/1809.02573v2#page=5 |
+| qubit-routing | li-2019-sabre | Section IV, the search, the reverse pass and the cost function (PDF pp. 4 to 8) | https://arxiv.org/pdf/1809.02573v2#page=4 |
 | stabilizer-states | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | stabilizer-states | aaronson-2018-qclec | Lecture 28, The Stabilizer Formalism | https://www.scottaaronson.com/qclec.pdf#page=249 |
 | stabilizer-states | aaronson-2004-stabilizer | Theorem 1 and section III, states fixed by Pauli rules and their storage (PDF p. 3) | https://arxiv.org/pdf/quant-ph/0406196v5#page=3 |

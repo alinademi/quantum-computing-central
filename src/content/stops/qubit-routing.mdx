@@ -37,7 +37,7 @@ For endpoints at distance d on an undirected line, the displayed restore-layout 
 
 Two other methods may reduce cost. Keep the updated layout, and the $d-1$ SWAPs back are not needed. Or use a bridge circuit, which has no SWAP at all: on three sites in a row, the neighboring CNOTs $1\to2$, $0\to1$, $1\to2$, $0\to1$, in this order, equal one CNOT $0\to2$.
 
-[SABRE](/learn/transpilation/) uses a heuristic that scores candidate SWAPs by distances for ready two-qubit gates and a look-ahead set; routing forward and backward heuristically seeks a better initial map, without guaranteeing an improvement ([Li, Ding and Xie, 2019, section IV](https://arxiv.org/pdf/1809.02573v2#page=7)).
+[SABRE](/learn/transpilation/) uses a heuristic that scores candidate SWAPs by distances for ready two-qubit gates and a look-ahead set; routing forward and backward heuristically seeks a better initial map, without guaranteeing an improvement ([Li, Ding and Xie, 2019, section IV, pp. 4-8](https://arxiv.org/pdf/1809.02573v2#page=4)).
 
 </Depth>
 

@@ -57,7 +57,7 @@ No new source.
 - All 181 × 360 = 65,160 whole-degree states, against sin and cos: averages, spreads, product, bound and verdict agree within 1e-9.
 - In 12,176 of them the lab said "The product is above the bound" next to two equal rounded numbers, for example 0.02 and 0.02 at tilt 1°, turn 60°. It also printed "ΔX = ≈1" (F4).
 - Browser: 12 states times 10, 100 and 400 copies, before and after the fixes, at 1280 px: the ideal column, the copies column and the captions match, 0 console errors. The sliders stop at their ends. There are no text fields.
-- Planted errors: `mutall.mjs` made 234 changes in S, one at a time. The first run left 41 unseen, the last run 27. What is left: order of two arguments that gives the same size; `<` against `<=` at a number no setting reaches; the Guess answer found with two tests where one is enough; the sign of a difference that is never negative.
+- Planted errors: `mutall.mjs` made 240 changes in S, one at a time. The first run left 41 unseen, the last run 26. What is left: order of two arguments that gives the same size; `<` against `<=`; the Guess answer found with two tests where one is enough; the sign of a difference that is never negative. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. None changes a number, a text, a verdict, the picture or a draw. An earlier version of this line said that no setting reaches the numbers at `<` against `<=`. That was false: 201 and 399 of 400 copies give averages of 0.005 and 0.995. Tests now hold both.
 
 ## Findings
 
@@ -71,6 +71,8 @@ No new source.
 | F6 | P2 (tests) | Captions built in T were seen by no test; the notes on noisy batches and the verdicts were tested by their first words | `4cd491ab`, `1c264568` |
 | F7 | P2 | Kid: "make many copies of a qubit" reads against the no-cloning lesson; "localized in time" and "single exact frequency" in plain words | `ef53d3f2` |
 | F8 | P2 | The starting lab showed the answer to the Guess | `a800882d` |
+| F9 | P2 | S `headText`: "ΔZ = 0.02", "is ≈0": now "=" only before exact numbers and "≈" before all others. S `fmt`: ties such as 0.015 now round away from 0 | `108d70aa` |
+| F10 | P3 | L20: the order "matters" was said of all states; for \|+i⟩ the odds of both questions are 50/50 in either order | `108d70aa` |
 
 Nothing the earlier audit accepted is refuted in its math. Its rows U02 and U04 did not say that F1 and F2 were missing.
 
@@ -80,11 +82,11 @@ Nothing the earlier audit accepted is refuted in its math. Its rows U02 and U04 
 - The curriculum row names "Busch, Lahti and Werner 2014". The lesson links their 2013 paper, which has the theorem. The 2014 review was not read.
 - The journal text of Ozawa (Physical Review A 67, 042105) was not compared with the arXiv copy.
 
-## Changed claims, 2026-12-25, revision a800882d1efb86588dd8925d4537a35a19b4a023
+## Changed claims, 2026-12-25, revision 60bad7c279e071414c1b7a236b1496ae2028e373
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
-| un-18 | Kid: each state has a floor for one scatter times the other; for some states it is 0; the order of asking matters for these two questions; some other such pairs share a state with sure answers | PROVEN | Proof 1; un-08; Z then X on \|0⟩ gives a sure Z result, X then Z does not |
+| un-18 | Kid: each state has a floor for one scatter times the other; for some states it is 0; the order of asking can matter for these two questions; some other such pairs share a state with sure answers | PROVEN | Proof 1; un-08; Z then X on \|0⟩ gives a sure Z result, X then Z does not |
 | un-19 | Student: ΔA and ΔB are lengths, their product is at least the size of the inner product, and the floor is the size of its imaginary part | PROVEN | Proof 1 |
 | un-20 | Student: the floor is 0 for \|0⟩; Z and X are still never both sharp, since 2iY turns no state into 0 | PROVEN | Proof 2 |
 | un-21 | Student: three levels, A with 0, 1, −1, and B that gives 0 on the first level and swaps the others; the first level gives 0 for both | PROVEN | un-08 |

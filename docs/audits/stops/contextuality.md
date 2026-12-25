@@ -39,7 +39,7 @@
 
 20,000 random pairs of sheets: the number of winning questions and of broken rules agrees with a separate count. All 9 questions: 8 joint answers with chance 1/8 each, right products and agreement on the shared cell. In the browser: flips, one round, 90 rounds, the way back to the best plan, and 811 quantum rounds with no loss. At 900 rounds the board starts over. The lab has no text input.
 
-`mutall` made 220 one-place changes. Before the last tests 38 went unseen; now 14 do. They are: the rounding guard near chance 0 and 1, which the exact chances here never need; arguments that may be swapped (a sum, a maximum, the number of cells that differ); `*` against `/` by ±1; a filter for wins where every branch wins; `>` against `>=` at 0, which is no sign. None changes the page.
+`mutall` made 220 one-place changes. Before the last tests 38 went unseen; now 14 do. They are: the rounding guard near chance 0 and 1, which the exact chances here never need; arguments that may be swapped (a sum, a maximum, the number of cells that differ); `*` against `/` by ±1; a filter for wins where every branch wins; `>` against `>=` at 0, which is no sign. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. None changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 

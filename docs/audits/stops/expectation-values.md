@@ -59,7 +59,7 @@ No new source.
 - All 22,572,405 possible tallies of 2 to 1,000 shots. In 436 of them the average lies exactly on the edge of the band. The lab called 66 of these "outside" while it printed the same number twice. Example: RY(−150°), X, 48 shots, 9 of them +1: "Typical error ... about 0.125 ... Realized error here: 0.125, so this one is outside the band" (F4).
 - 352 averages that end in a tie were rounded toward 0, for example 0.0375 to 0.037 (F5).
 - Browser: all 50 settings with 101 shots each, before and after the fixes, at 1280 px: average, band and texts match, 0 console errors. The run stops at 1,000 shots. The slider stops at ±180°. There are no text fields.
-- Planted errors: `mutall.mjs` made 235 changes in S, one at a time. The first run left 38 unseen, the last run 33 again, after the new Guess. What is left: order of two arguments that gives the same value; `<` against `<=` at a number no setting reaches; clean-up of rounding dust; two tests of the same fact (the odds are exact together or not at all); a fallback no setting reaches.
+- Planted errors: `mutall.mjs` made 256 changes in S, one at a time. The first run left 38 unseen, the last run 34. What is left: order of two arguments that gives the same value; `<` against `<=`; clean-up of rounding dust; two tests of the same fact (the odds are exact together or not at all); a fallback no setting reaches. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. None changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 
@@ -74,6 +74,7 @@ No new source.
 | F7 | P2 (tests) | Texts built in T were seen by no test; the readouts were tested by their parts, not to the end | `7b4b2b63`, `1c264568` |
 | F8 | P3 | L58: one sentence held four facts, and "sharp" and "unsharp" had no meaning | `88aca8d2` |
 | F9 | P2 | The starting lab showed the answer to the Guess | `93492127` |
+| F10 | P2 | S `describe`: "about 0.026 ... Realized error here: 0.026, so this one is outside the band" at RY(15°), Z, 97 of 100. The numbers are 0.025882 and 0.025926. The text now adds "by less than the rounded numbers show", "exactly on its edge" where they are equal, and "about" before a rounded error | `104ba83a`, `c02bd2b4` |
 
 EV06 and EV07 of the earlier audit accepted the wording of F3 and of ev-16. The math there stands.
 
@@ -83,7 +84,7 @@ EV06 and EV07 of the earlier audit accepted the wording of F3 and of ev-16. The 
 - Hoeffding's 1963 paper: not opened. The bound is proved here (Proof 3).
 - EstimatorV2 was not run, only its documentation read.
 
-## Changed claims, 2026-12-25, revision 9349212747026eba7f851cd017d3e04b25fd9795
+## Changed claims, 2026-12-25, revision c02bd2b460d4eb92b9152dd4c8500e633d1e7ab3
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -97,3 +98,4 @@ EV06 and EV07 of the earlier audit accepted the wording of F3 and of ev-16. The 
 | ev-26 | Lab: on the edge counts as inside; ties round away from 0 | PROVEN | Tests in whole numbers |
 | ev-27 | Two anticommuting Pauli strings: no state gives a sure result for both | PROVEN | If Aψ = aψ and Bψ = bψ with a, b = ±1, then 0 = (AB + BA)ψ = 2abψ, so ψ = 0 |
 | ev-28 | Guess: ⟨X⟩ at RY(60°) is √3/2, about 0.87 | PROVEN | ev-22 |
+| ev-29 | Lab: the note on two equal printed numbers stands exactly when they are equal | PROVEN | Test over every angle, both observables and 14 run lengths |

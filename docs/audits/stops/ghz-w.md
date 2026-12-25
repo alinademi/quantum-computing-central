@@ -42,7 +42,7 @@
 
 **P7.** One party measures with Kᵢ, ΣKᵢ†Kᵢ = I, and pᵢ = tr(ρEᵢ), Eᵢ = Kᵢ†Kᵢ. Since D has degree 4, pᵢτᵢ = τ det(Eᵢ)/pᵢ. In the eigenbasis of ρ (eigenvalues r, 1 − r), tr(ρE) tr((I − ρ)E) = r(1 − r)(e₁₁² + e₂₂²) + (r² + (1 − r)²)e₁₁e₂₂, which is at least e₁₁e₂₂ and so at least det E. Hence det(Eᵢ)/pᵢ ≤ tr((I − ρ)Eᵢ), and the sum over i is tr(I − ρ) = 1. The average does not grow; this holds for any number of outcomes and rounds.
 
-**P8.** (0 + ε1)⊗(0 + ε1)⊗(0 + ε1) − 000 = ε√3 W + O(ε²). It is a sum of 2 product terms, all ranks are 2 for small ε, so it is in the GHZ class, and its fidelity with W goes to 1 (0.915, 0.990, 0.9999 at ε = 0.3, 0.1, 0.01). The chance must go to 0: if it stayed above some p > 0, the matrices (norm at most 1, a compact set) would have a limit that gives W exactly with chance at least p, against P4.
+**P8.** (0 + ε1)⊗(0 + ε1)⊗(0 + ε1) − 000 = ε√3 W + O(ε²). It is a sum of 2 product terms, all ranks are 2 for small ε, so it is in the GHZ class, and its fidelity with W goes to 1 (0.915, 0.990, 0.9999 at ε = 0.3, 0.1, 0.01). The chance must go to 0. A protocol gives ρ → Σᵢ pᵢ|φᵢ⟩⟨φᵢ|, a sum over its branches, one for each list of results, and each branch acts as Aᵢ⊗Bᵢ⊗Cᵢ on GHZ. Say that for each n the branches with fidelity at least 1 − 1/n with W have total chance at least p > 0. Put those branches together into one map Λₙ(ρ) = Σᵢ KᵢρKᵢ†, with every Kᵢ a product and ΣKᵢ†Kᵢ ≤ I. Such maps on three qubits need only a bounded number of terms, so they form a compact set and a subsequence has a limit Λ of the same form. Then Λ(GHZ) has trace at least p and fidelity 1 with W, so each of its branches gives W or 0, and at least one gives W with a chance above 0. That is an exact step from GHZ to W, against P4.
 
 **P9.** Tracing out C gives the two matrices on the page. The first is a mix of product states. Every pure state in the range of the second is x 00 + y Ψ+, with 2|ad − bc| = |y|². In any mix the average of |y|² is ⟨Ψ+|ρ|Ψ+⟩ = 2/3, so the smallest average, the concurrence, is 2/3, and the state is entangled. A mixture has concurrence 0 exactly when it is a mix of product states, because the minimum is reached (Wootters: with at most four states). What C does to a lost or unread qubit cannot change these matrices.
 
@@ -52,7 +52,7 @@
 
 All 4 settings were run in the browser at 200 runs each against a table made by hand: chances, pairs, the words for the link, and the match chances (1, 1/2), (1, 1/2); (1, 1), (1, 0); (0, 1), (1, 1/2); (1/3, 5/6) twice. All agree, "always" and "never" rows had no exception, and the box holds 200. The lab has no text input.
 
-`mutall` made 208 one-place changes. Before the last tests 49 went unseen; now 28 do. They are: the same sum or product in another order, `<` against `<=` at a value never reached, a guard for chance 0 that no branch needs, `Math.abs` around a difference of equal numbers, and one operator in the Guess. None changes a number, a verdict or an answer on the page.
+`mutall` made 208 one-place changes. Before the last tests 49 went unseen; now 28 do. They are: the same sum or product in another order, `<` against `<=` at a value never reached, a guard for chance 0 that no branch needs, `Math.abs` around a difference of equal numbers, and one operator in the Guess. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. None changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 

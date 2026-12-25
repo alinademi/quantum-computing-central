@@ -53,7 +53,7 @@ Both reader links open at the named part. No new source.
 - All 729 matrices times all 181 angles (131,949 settings). The odds were worked out here from the average alone, P = (⟨A⟩ − lo)/(hi − lo). Eigenvalues, odds and amplitudes agree within 1e-12.
 - In 816 of the 260,640 amplitudes shown, a real one read 0.00, next to the words "Each chance is \|amplitude\|²". Example: rows (−2, −2) and (−2, −1), angle 38: amplitude −0.0003, odds "under 1%" (F4).
 - Browser: 77 settings with 100 copies each, before and after the fixes, at 1280 px: eigenvalues, odds and counts match, 0 console errors. The run stops at 300 copies. The sliders stop at their ends. There are no text fields.
-- Planted errors: `mutall.mjs` made 322 changes in S, one at a time. The first run (after the first new tests) left 69 unseen, the last run 46. What is left: order of two arguments that gives the same value; `<` against `<=` at a number no setting reaches; clean-up of rounding dust with no visible effect; the text of an error the page never reaches; a second formula that gives the same numbers (S lines 78 to 82).
+- Planted errors: `mutall.mjs` made 322 changes in S, one at a time. The first run (after the first new tests) left 69 unseen, the last run 45. What is left: order of two arguments that gives the same value; `<` against `<=`; clean-up of rounding dust; the text of an error the page never reaches; a second formula that gives the same numbers. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. One did change the page: without the exact eigenvectors for equal diagonal entries, a sure result such as \|+⟩ with rows (−2, −2) and (−2, −2) reads "under 1%" and "over 99%". A test now holds it (427d78630affec12beaabb1bd86e041a0ff2be71). Of the rest: none changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 
@@ -67,6 +67,7 @@ Both reader links open at the named part. No new source.
 | F6 | P2 (tests) | Texts built in T were seen by no test; preset names, one copy with the larger result, wide piles and the complex projector were not tested | `6a678be7`, `1c264568` |
 | F7 | P3 | "Ideal" (kid) and "eigenspace" (student) had no meaning where they were used; POVM not named as in the other lessons | `d0c490c9` |
 | F8 | P2 | The starting lab showed the answer to the Guess | `05b78d61` |
+| F9 | P3 | S `vecText`: "1.00\|0⟩ + 0.02\|1⟩" for a start state close to \|0⟩, while the amplitude line said "≈1" | `81f6d1b8` |
 
 Nothing the earlier audit accepted is refuted in its math. It passed F1 to F4 without a remark.
 
@@ -75,7 +76,7 @@ Nothing the earlier audit accepted is refuted in its math. It passed F1 to F4 wi
 - Screen readers: not run, see #587.
 - N&C is not cited here and was not read.
 
-## Changed claims, 2026-12-25, revision 05b78d61aebc75bd844d6988ed24e96969a1c045
+## Changed claims, 2026-12-25, revision 81f6d1b8c97c42a24238a4841290d01df8dcd821
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

@@ -35,7 +35,7 @@
 
 The joint odds of the four pairs of bases agree with a table made by hand (1/2 on the diagonal for equal bases, 1/4 everywhere for different ones). In the browser all 6 settings were filled to 300 pairs, with the phone on and off: counts and percents add up, "100%" rows had no exception, and Clear and a change of Bob's basis start over. The lab has no text input.
 
-`mutall` made 194 one-place changes. Before the last tests 37 went unseen; now 30 do. They are: arguments that may be swapped; the branch for "Alice does nothing", which gives Bob the same odds as a measurement, and that is the theorem; his chance of 1 against his chance of 0, both 1/2; guards for chance 0; a start size in a loop that ends at the same grid; and a heading drawn on the canvas. None changes the page.
+`mutall` made 194 one-place changes. Before the last tests 37 went unseen; now 29 do. They are: arguments that may be swapped; the branch for "Alice does nothing", which gives Bob the same odds as a measurement, and that is the theorem; his chance of 1 against his chance of 0, both 1/2; guards for chance 0; a start size in a loop that ends at the same grid. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. One did change the page, the heading "nothing" over a pile; a test now holds it (3519382361e2fa9df8cbfc42984bfadd6b398789). Of the rest: none changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 

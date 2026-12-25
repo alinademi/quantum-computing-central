@@ -34,7 +34,7 @@
 
 All 64 plans were set by clicking: score, the four won or lost rows and the list of lost questions agree with a separate count. The odds of all 32 question and answer pairs agree with (1 + (−1)^s E)/8 within 1e-12. The quantum team won 200 of 200. The grid stops at 200. The lab has no text input.
 
-`mutall` made 135 one-place changes in `ghz-paradox.ts` and `ghz-paradox-words.ts`, run against both test files; 12 go unseen. They are: q0 against q1 in "some player got a 1", which is the same on the four promised questions; a cache; a player index in a chance that is 1/2 for each player; `*` against `/` by a factor of 1; a helper used only in tests whose sum is always 0; a cap at 3 with its arguments swapped; and the fixed words of the old Guess in `ghz-paradox.ts`, which the page no longer uses. None changes the page. Every change in the words file is caught (54).
+`mutall` made 138 one-place changes in `ghz-paradox.ts` and `ghz-paradox-words.ts`, run against both test files; 12 go unseen. They are: q0 against q1 in "some player got a 1", which is the same on the four promised questions; a cache; a player index in a chance that is 1/2 for each player; `*` against `/` by a factor of 1; a helper used only in tests whose sum is always 0; a cap at 3 with its arguments swapped; and the fixed words of the old Guess in `ghz-paradox.ts`, which the page no longer uses. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. None changes a number, a text, a verdict, the picture or a draw. The words of the old Guess are the one exception, and the page does not show them. Every change in the words file is caught (57).
 
 ## Findings
 
@@ -47,6 +47,7 @@ All 64 plans were set by clicking: score, the four won or lost rows and the list
 | F5 | P2 | engineer | The paradox needs answers fixed in advance that are also independent of which question is asked; the page left this out. | b802d8500ed32ad83eac55cfedc209fd72f6cbb5 |
 | F6 | P3 | kid | "Ideal" had no meaning at kid level. | b802d8500ed32ad83eac55cfedc209fd72f6cbb5 |
 | F7 | P2 | sim | The starting lab showed the answer to the Guess. A new Guess is in `ghz-paradox-words.ts`; the old one stays unused in `ghz-paradox.ts`, since the secret-sharing lesson tracks that file. | 03f12eeaa77db400a4703d9eaacde80fa08a4b26 |
+| F8 | P3 | sim | Before any change of the plan the line under the table said that every plan loses 1 or 3, which rules out the choice "2 of 4" of the Guess. It now appears after the first change. | 5628560da4c292b7929b467dfbddf00ec23fd753 |
 
 ## Source manifest
 
@@ -59,7 +60,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 
 **Pages opened again, 2026-12-25.** The cited page of every SOURCE-VERIFIED row was opened a second time. PDF page first, printed page in brackets where it differs. No page was wrong; the exact pages were added.
 
-## Changed claims, 2026-12-25, revision 03f12eeaa77db400a4703d9eaacde80fa08a4b26
+## Changed claims, 2026-12-25, revision 5628560da4c292b7929b467dfbddf00ec23fd753
 
 New: the two bases, the results that stand for 0 and 1, the X-basis form of GHZ and the odd list for 011 (P2), and what X and Y do (P2). The rest is unchanged.
 

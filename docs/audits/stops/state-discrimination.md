@@ -46,7 +46,7 @@ All opened logged out on 2026-12-25, HTTP 200. Title and authors on each body ma
 
 A script with its own closed forms ran all 91 angles with the three measurements: right, wrong and "not sure" agree within 3e-16. In Chromium 9 angles with the three measurements (27 settings) gave the right percents, batches of 400, no wrong shot for "Never wrong", and no console error. The three Guess choices gave the right verdicts. There is no text field.
 
-One script changed each condition, comparison, + − × ÷, index, real or imaginary part, conjugate call, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file. At first 71 of 335 changes passed; now 27 of 337. Left: ties and float dust, the order of two factors, the opposite end of the same line at 90° or 0°, a branch for three nonzero chances that no measurement here reaches, and details of the circuit helper that the page does not show.
+One script changed each condition, comparison, + − × ÷, index, real or imaginary part, conjugate call, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file. At first 71 of 335 changes passed; now 25 of 352. Left: ties and float dust, the order of two factors, the opposite end of the same line at 90° or 0°, a branch for three nonzero chances that no measurement here reaches, and details of the circuit helper that the page does not show. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. Four did change something: two the dot grid, one the number of random draws in a batch, one the sign before the overlap. Tests now hold them (3519382361e2fa9df8cbfc42984bfadd6b398789). One is left that can change a result: at 0°, where both answers have chance 1/2, a random number of exactly 1/2 would give the other answer. Of the rest: none changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 
@@ -57,6 +57,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F5, P2, L kid: "Bloch arrows" and "half a turn on the Bloch sphere" need another lesson; the arrows are now explained in plain words. Fixed in fa3f3dd5528d851e483a14b1953f92160c46deed.
 - F6, P2, L student: the formula for the best guess had no reason at that level, and "never be wrong" lost the fair coin. Fixed in fa3f3dd5528d851e483a14b1953f92160c46deed.
 - F7, P2, S: the starting lab showed the answer to the Guess. Fixed in b8d042d731c251405ded1d32ba30155936ee85f6.
+- F8, P3, S and T: "=" stood before rounded numbers, for example "\|ψ₁⟩ = 0.71\|0⟩ + 0.71\|1⟩"; it is "≈" now, and "=" stays at exact values. At 89° the plain 0/1 measurement and the best guess both read ">99.9%"; the text now says that the best one is right more often by less than the numbers show. Fixed in ff5fbfde82de6dea81a3c47c673d6ba3ef95a2dd.
 
 The strongest attack that failed: one-sided never-wrong measurements (a₀ = 1, a₁ = 0). They reach ½(1−c²), at most 1 − c for equal priors.
 
@@ -65,7 +66,7 @@ The strongest attack that failed: one-sided never-wrong measurements (a₀ = 1, 
 - Screen reader (#587). Other browsers than Chromium.
 - The 1987 and 1988 papers of Ivanovic, Dieks and Peres were not opened; the credit rests on Clarke et al., who cite all three.
 
-## Changed claims, 2026-12-25, revision b8d042d731c251405ded1d32ba30155936ee85f6
+## Changed claims, 2026-12-25, revision ff5fbfde82de6dea81a3c47c673d6ba3ef95a2dd
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

@@ -8,7 +8,7 @@ L = `src/content/stops/postulates.mdx`, S = `src/lib/sims/postulates.ts`.
 |---|---|---|---|---|---|
 | po-01 | Four rules: unit vectors, unitary change, Born rule, tensor product, for pure states, isolated systems and ideal measurements (L2, L3, L15 to L20, L26 to L31, L37 to L42) | Postulates | SOURCE-VERIFIED | Mixed states, open systems and POVMs break the short form; the page says so. Books group the rules differently; the page says so | de Wolf §1.2, PDF p. 15 (3) tensor product, p. 16 (4) Born rule, phase and projective rule, pp. 18 and 19 (6 and 7) unitary; Vazirani pp. 2 and 3; Ismael §3 |
 | po-02 | Vectors that differ by a global phase give the same predictions (L3 "ray", L39) | Theorem from rule 3 | PROVEN; missing at kid and student level | None found | Proof 1; F1 |
-| po-03 | A closed system changes in a predictable way; results may be random (L6) | From rules 2 and 3 | PROVEN | \|0⟩ read in the 0/1 basis is not random; the page says "may" | Direct |
+| po-03 | An isolated system changes in a predictable way; results may be random (L6) | From rules 2 and 3 | PROVEN | \|0⟩ read in the 0/1 basis is not random; the page says "may" | Direct |
 | po-04 | Unitary steps keep the total at 1 for every state and can be undone (L18, L29, L33, L44) | Theorem; finite dimension | PROVEN | A map can keep the total for one state and not be unitary; "for every state" is there | Proof 2 |
 | po-05 | After an ideal basis measurement the state is that basis state (L19, L30) | Postulate; nondegenerate | SOURCE-VERIFIED | False for degenerate outcomes; the engineer level treats them | de Wolf PDF p. 16 and 17 (4 and 5) |
 | po-06 | 0.36 + 0.64 = 1; the product 0.6\|00⟩+0.8\|10⟩; some joint states do not split (L28, L31) | Example | PROVEN | By hand | Proof 3 |
@@ -48,7 +48,7 @@ All opened logged out on 2026-12-25, HTTP 200. Title and authors on each body ma
 
 A script with its own amplitudes ran 203 by 203 slider and preset values with the four changes: all amplitudes agree within 3e-16, and the "entangled" verdict is right each time. In Chromium 6 by 4 slider values with the four changes (96 settings) gave the right table and no console error; measuring stays off for the change that is not unitary. The three Guess choices gave the right verdicts. There is no text field.
 
-One script changed each condition, comparison, + − × ÷, index, real or imaginary part, conjugate call, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file. At first 57 of 227 changes passed; now 40 of 246. Left: ties and float dust, the order of two factors or terms whose size only is used, the list of change names inside the file, one name and one error message that the page never shows, and a second check that a unitary step always passes.
+One script changed each condition, comparison, + − × ÷, index, real or imaginary part, conjugate call, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file. At first 57 of 227 changes passed; now 35 of 272. Left: ties and float dust, the order of two factors or terms whose size only is used, one name and one error message that the page never shows, and a second check that a unitary step always passes. Each of them was then run over the settings of the lab (a wide sample where they are too many), with every number to 1e-9, every text, the layout and the draws compared with the unchanged lab. The first such run found that the names in the list of changes, which the page uses, and two limits of rounding were held by no test. Tests now hold them (0d8412ea62a07c5322401a5936db240740a88367). Of the rest: none changes a number, a text, a verdict, the picture or a draw.
 
 ## Findings
 
@@ -57,8 +57,9 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F3, P3, L42 and L48: the joining rule needs systems that can be told apart; an observable needs a different number for each outcome. Fixed in 3c3804846e8975f7242fcb39faecb975514e88a7.
 - F4, P3, S: an expected count such as 0.01 was shown as 0, and 0.75 as 0.7. Fixed in 97b24bf24128731b6776ef1813a95b24001f29bb.
 - F5, P2, L kid: rule 3 used "basis" and "basis state" with no meaning at that level; "pure state" and "global phase" were not named. Fixed in eb22f756377c3b4495422483cc6bb39e80ef7bd4.
-- F6, P3, L student, T: "closed" and "isolated" system stood for one idea; the tool said "closed" too. Fixed in c80694284e57685c51e4403fa4eb6128d9ffa09d.
+- F6, P3, L student, T, S: "closed" and "isolated" system stood for one idea. The lesson and the tool page were changed in c80694284e57685c51e4403fa4eb6128d9ffa09d, but the readout for the not-unitary change still said "closed system", and the tests held it there. The readout says "isolated system" since cfe0643391428e574d7b30f4b5dcb6579bb772ce, and the engineer level ties the two words together once.
 - F7, P3, S: the Guess reason did not say which controls to press. Fixed in 71fdbc50b32b1d1893ed40b8153257264ccc6bbc.
+- F8, P3, S and T: "=" stood before rounded amplitudes, for example "A = 0.707\|0⟩ + 0.707\|1⟩", and an amplitude of 0.99995 read 1.000. Now "≈" and 0.9999. Fixed in cfe0643391428e574d7b30f4b5dcb6579bb772ce.
 
 The strongest attack that failed: a linear map that keeps the norm of all basis states but is not unitary. The one in the lab does this, and \|+⟩ shows it.
 
@@ -66,7 +67,7 @@ The strongest attack that failed: a linear map that keeps the norm of all basis 
 
 - Screen reader (#587). Other browsers than Chromium.
 
-## Changed claims, 2026-12-25, revision c80694284e57685c51e4403fa4eb6128d9ffa09d
+## Changed claims, 2026-12-25, revision cfe0643391428e574d7b30f4b5dcb6579bb772ce
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

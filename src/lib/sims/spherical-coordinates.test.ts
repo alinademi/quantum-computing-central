@@ -106,3 +106,15 @@ test('Each readout row shows its own quantity',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
 });
+
+test('each wrong input gets its own message',()=>{
+  const refuse=(run:()=>unknown,message:string)=>assert.throws(run,{name:'InputError',message});
+  for(const r of [-1,NaN,Infinity])refuse(()=>toCartesian(r,1,1),'Radius must be a finite nonnegative number.');
+  for(const theta of [-0.1,3.2,NaN])refuse(()=>toCartesian(1,theta,1),'The polar angle must be from zero to pi radians.');
+  refuse(()=>toCartesian(1,1,NaN),'Azimuth must be a finite angle.');
+  refuse(()=>toSpherical([0,NaN,0]),'Cartesian coordinates must be finite.');
+  refuse(()=>toSpherical([Number.MAX_VALUE,Number.MAX_VALUE,0]),'The radius is too large to represent.');
+  refuse(()=>mathLab.run({r:'101',theta:'0',phi:'0'}),'Radius must be between 0 and 100.');
+  refuse(()=>mathLab.run({r:'1',theta:'181',phi:'0'}),'Polar angle must be between 0 and 180.');
+  refuse(()=>mathLab.run({r:'1',theta:'0',phi:'-721'}),'Azimuth must be between −720 and 720.');
+});

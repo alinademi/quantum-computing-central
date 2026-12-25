@@ -458,6 +458,8 @@ test('independent conditional distribution table, including all four outcomes fo
 test('Guess uses independently calculated Bell fraction 2/3', async () => {
   const { guess } = await import('./ghz-w.ts');
   assert.equal(guess.choices[guess.answer],'2 in 3');
+  assert.equal(guess.question, 'Carol measures a W state in 0/1. How often is Alice and Bob’s remaining pair a Bell pair?');
+  assert.deepEqual(guess.choices, ['1 in 3', '2 in 3', 'Every time']);
   assert.equal(guess.why, 'Under “Alice, Bob and Carol share” pick W, and under “Carol measures her qubit in” pick 0/1. Carol gets 0 with chance 2 in 3, and then Alice and Bob share a Bell pair. If she gets 1, they share |00⟩.');
 });
 

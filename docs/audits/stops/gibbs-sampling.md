@@ -66,6 +66,6 @@ Both reader links and the pinned v2 abstract page answered 200. Searched for a j
 - The Metropolis-style weight of S2 was not run in Check 4; only the Gaussian weight was.
 - The journal text of S1, and screen readers (#587).
 
-## Changed claims, 2026-12-25, revision 430a8b7381382dfff9113b62374d34ce0504892e
+## Changed claims, 2026-12-25, revision c3a625ea19520c3a47c30ba25d60137cee9810c4
 
 G8 replaces G7 on lines 25 and 35. The lab distance row (G15) now shows pλ^s with six digits. No source was added.

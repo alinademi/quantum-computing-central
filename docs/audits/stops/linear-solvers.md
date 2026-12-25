@@ -55,7 +55,7 @@ At a = 1 the geometric error is 0 for every d, and the Chebyshev error is 0.51, 
 
 ## Findings
 
-- **F1, P2, fixed in `908347944c0dfc0876143a39ff6eecee68241c06` and `eabb6d6d31c2b574729cde18b9e6e453c8019b49`.** The page promised a faster approximation, and the lab shows the opposite at several settings, with no reason given in the text.
+- **F1, P2, fixed in `908347944c0dfc0876143a39ff6eecee68241c06`, `eabb6d6d31c2b574729cde18b9e6e453c8019b49` and `c3a625ea19520c3a47c30ba25d60137cee9810c4`.** The page promised a faster approximation, and the lab shows the opposite at several settings, with no reason given in the text.
 - **F2, P2, fixed in `4785a000236f667b5005a2ddd1e2ddd1be49e969`.** HHL's log factors were dropped without a mark.
 - P3, not changed: Patel's preprint (S4, v1 of 18 September 2026) proved the joint lower bound Ω(κ√s log(1/ε)) ten days before S3. The page does not say S3 was first, but it names only S3. The Ω(κ log(1/ε)) sentence has no link of its own. The error in the S3 sentence is trace distance, and the page says only ε.
 
@@ -81,6 +81,6 @@ Searched on 2026-12-25 for errata of S1 and S2 and for later optimal solvers: no
 - The discrete adiabatic theorem and variable-time amplification were not proved again; see batch-10.
 - The journal texts, the Harrow and Kothari note (unpublished), and screen readers (#587).
 
-## Changed claims, 2026-12-25, revision 430a8b7381382dfff9113b62374d34ce0504892e
+## Changed claims, 2026-12-25, revision c3a625ea19520c3a47c30ba25d60137cee9810c4
 
 L10 replaces L9 on lines 16 and 24. Line 38 now has Õ(κ²/ε) for HHL (L11) and says what Õ hides. No source was added to the registry.

@@ -205,6 +205,8 @@ export function percent(p: number): string {
 const num = (n: number) => n.toLocaleString('en');
 /** A dial angle as text: "22.5°", "−22.5°". */
 export const deg = (t: number): string => `${t < 0 ? '−' : ''}${Math.abs(t)}°`;
+/** "S = 2", or "S ≈ 2.83" when the shown number is rounded. */
+const sText = (s: number) => `S ${Math.abs(s - +s.toFixed(2)) < 1e-9 ? '=' : '≈'} ${sval(s)}`;
 const sval = (s: number) => { const v = +s.toFixed(2); return `${v < 0 ? '−' : ''}${Math.abs(v)}`; };
 
 /** What the readout says: the start, the dials, the rounds so far, the exact prediction and the classical limit. */
@@ -212,7 +214,7 @@ export function report(model: Model, d: Dials, tally: Tally): string {
   const n = tally.n, p = winChance(model, d), over = p > CLASSICAL_MAX + 1e-9;
   // A prediction just over the classical limit must not round to the limit itself.
   const chance = over && percent(p) === '75%' ? 'just over 75%' : percent(p);
-  const s = over && sval(chsh(model, d)) === '2' ? 'S just over 2' : `S = ${sval(chsh(model, d))}`;
+  const s = over && sval(chsh(model, d)) === '2' ? 'S just over 2' : sText(chsh(model, d));
   const who = model === 'quantum'
     ? 'Entangled pair: both qubits started as 0, then a Hadamard gate and a CNOT made (|00⟩ + |11⟩)/√2.'
     : 'Hidden plan: each pair carries a hidden arrow, and each side answers 0 if its dial is within 45° of it, else 1.';
@@ -243,4 +245,4 @@ export function pileGrid(w: number, h: number, n: number, max = 7): { pitch: num
  *  plus four standard deviations (sqrt(n * 3/16)) so a pile rarely outgrows it. */
 export const pileRoom = (n: number): number => Math.ceil(n / 4 + 4 * Math.sqrt((3 * n) / 16)) + 4;
 
-export const guess=makeGuess({question:'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?',choices:['Yes','No'],answer:winChance('quantum',BEST)>CLASSICAL_MAX?0:1,why:'At the starting dials, ideal success is about 85.4%, above the local 75% bound. A small batch may fluctuate.'});
+export const guess=makeGuess({question:'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?',choices:['Yes','No'],answer:winChance('quantum',BEST)>CLASSICAL_MAX?0:1,why:'Choose "an entangled pair" and press "Best angles", the starting dials: the readout predicts 85.4%. No fixed local plan can win more than 75% on average, though a small batch may differ by luck.'});

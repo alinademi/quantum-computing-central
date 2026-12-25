@@ -310,7 +310,7 @@ const made = (pairs: [number, number][], aZero: number, bZero: number): bt.Tally
 
 test('readout before any round: start, dials, prediction, limit', () => {
   assert.equal(bt.report('quantum', bt.BEST, bt.emptyTally()),
-    `${PAIR} Dials: Alice 0° if asked 0 and 45° if asked 1; Bob 22.5° if asked 0 and −22.5° if asked 1. Born rule prediction: 85.4% (S = 2.83), the most any quantum strategy can reach. ${LIMIT} Press Play to run rounds.`);
+    `${PAIR} Dials: Alice 0° if asked 0 and 45° if asked 1; Bob 22.5° if asked 0 and −22.5° if asked 1. Born rule prediction: 85.4% (S ≈ 2.83), the most any quantum strategy can reach. ${LIMIT} Press Play to run rounds.`);
   assert.equal(bt.report('hidden', bt.SAME, bt.emptyTally()),
     `${PLAN} Dials: Alice 0° if asked 0 and 0° if asked 1; Bob 0° if asked 0 and 0° if asked 1. This model's exact chance: 75% (S = 2). ${LIMIT} Press Play to run rounds.`);
 });
@@ -322,10 +322,10 @@ test('readout after rounds: uneven counts, uneven dials and each side alone land
     `${PAIR} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). Born rule prediction: 56.3% (S = 0.5), not above the classical limit. Try the best angles. ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted 25%); 1,0: 290 of 400 (predicted 75%); 1,1: 20 of 100 (predicted 25%). In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes. In these rounds Alice answered 0 in 52% and Bob in 47%; these shares alone do not prove that no message passes.`);
   // Hidden plan, same dials: agree 1, 1/3, 2/3, 2/3, so wins 1, 1/3, 2/3, 1/3. Mean 7/12 = 58.3%, S = 2/3.
   assert.equal(bt.report('hidden', d, t),
-    `${PLAN} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). This model's exact chance: 58.3% (S = 0.67). ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted 33.3%); 1,0: 290 of 400 (predicted 66.7%); 1,1: 20 of 100 (predicted 33.3%).`);
+    `${PLAN} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). This model's exact chance: 58.3% (S ≈ 0.67). ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted 33.3%); 1,0: 290 of 400 (predicted 66.7%); 1,1: 20 of 100 (predicted 33.3%).`);
   assert.match(bt.report('quantum', bt.BEST, t), / Won by question pair, each predicted 85\.4%: 0,0: 300 of 300; 0,1: 50 of 200; /);
   // Worst dials: b = 67.5, 112.5 loses with cos^2 22.5, S = -2.83.
-  assert.match(bt.report('quantum', { a: [0, 45], b: [-67.5, 67.5] }, t), /prediction: 14\.6% \(S = −2\.83\), not above/);
+  assert.match(bt.report('quantum', { a: [0, 45], b: [-67.5, 67.5] }, t), /prediction: 14\.6% \(S ≈ −2\.83\), not above/);
 });
 
 test('a prediction over the classical limit never shows as 75% or S = 2', () => {
@@ -338,7 +338,7 @@ test('a prediction over the classical limit never shows as 75% or S = 2', () => 
     near++;
     const text = bt.report('quantum', { a: [0, a1], b: [b0, b1] }, bt.emptyTally());
     assert.match(text, /, above the classical limit\./);
-    assert.doesNotMatch(text, /prediction: 75%|\(S = 2\), above/);
+    assert.doesNotMatch(text, /prediction: 75%|\(S [=≈] 2\), above/);
   }
   assert.ok(near > 100);
   assert.match(bt.report('quantum', { a: [0, 62.5], b: [32.5, 12.5] }, bt.emptyTally()), /prediction: just over 75% \(S just over 2\), above the classical limit\./);
@@ -353,6 +353,6 @@ test('the player answers 1 when the arrow is exactly 45 degrees from the dial, a
 test('the guess: yes, and the reason names the starting dials', () => {
   assert.deepEqual([...bt.guess.choices], ['Yes', 'No']);
   assert.equal(bt.guess.answer, 0);
-  assert.match(bt.guess.question, /starting optimal dials.*entangled pair.*local hidden plan/);
-  assert.match(bt.guess.why, /starting dials.*85\.4%.*75%/);
+  assert.equal(bt.guess.question, 'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?');
+  assert.equal(bt.guess.why, 'Choose "an entangled pair" and press "Best angles", the starting dials: the readout predicts 85.4%. No fixed local plan can win more than 75% on average, though a small batch may differ by luck.');
 });

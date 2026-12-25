@@ -6,7 +6,7 @@ import { unitaryError } from './gates.ts';
 import { family,guess } from './two-qubit-gates.ts';
 
 import { checkLabs,close,state,matrix,value } from './gate-lab-checks.ts';
-const {run,last}=await checkLabs(['two-qubit-gates']);
+const {labs,run,last}=await checkLabs(['two-qubit-gates']);
 test('two-qubit families: unitary, exchange phases, fSim limits, XX interaction, square-root SWAP and ECR',()=>{
  for(const n of ['iSWAP','√SWAP','RXX','RZZ','MS (XX convention)','fSim','ECR'])close(unitaryError(family(n,.31,.73)),0);
  state(q.matVec(family('iSWAP',0,0),q.basis(2,1)),[q.c(0),q.c(0),q.c(0,1),q.c(0)]);
@@ -50,5 +50,28 @@ test('cardinal rotations and fSim preserve mathematically exact support; Guess v
  state(s,[q.c(0),q.c(0),q.c(0,-1),q.c(0)]);
  const step=run('two-qubit-gates',{name:'RZZ',start:'++',theta:'90'})[1];
  q.probs(step.state!).forEach(v=>close(v,.25));close(value(step,'Concurrence (0 product, 1 maximal)'),1);
- assert.equal(guess.choices[guess.answer],'Entangles; equal probabilities');
+ // iSWAP|++⟩ = (1, i, i, 1)/2, so 2|ad - bc| = 2|1/4 + 1/4| = 1. SWAP keeps ++, and iSWAP|01⟩ = i|10⟩ is a product.
+ const swapped=run('two-qubit-gates',{name:'iSWAP',start:'++'})[1];
+ state(swapped.state!,[q.c(.5),q.c(0,.5),q.c(0,.5),q.c(.5)]);
+ for(const [name,start,want] of [['iSWAP','++','1'],['SWAP','++','0'],['iSWAP','01','0'],['√SWAP','01','1']] as const)
+  assert.equal(run('two-qubit-gates',{name,start})[1].rows!.find(r=>r.label==='Concurrence (0 product, 1 maximal)')!.value,want);
+ assert.equal(guess.choices[guess.answer],'It becomes maximally entangled');
+});
+test('every control label, gate name and note of the lab, against literal values',()=>{
+ const d=labs['two-qubit-gates'],[gate,start,theta,phi,second]=d.controls;
+ assert.deepEqual(d.controls.map(c=>[c.key,c.label,c.options.map(o=>o.label)]),[['name','Gate family',['√SWAP','iSWAP','SWAP','RXX','RZZ','MS (XX convention)','fSim','ECR']],['start','Start state',['01','++','00','10','11','+0','0+']],['theta','θ (degrees, for rotations and fSim)',['90','45','180','0']],['phi','φ (degrees, fSim only)',['45','0','90','180']],['second','Second operation',['Inverse','Same gate']]]);
+ assert.equal(start.active??second.active,undefined);
+ for(const {value:name} of gate.options){
+  const angled=['RXX','RZZ','MS (XX convention)','fSim'].includes(name);
+  assert.equal(theta.active!({name}),angled);assert.equal(phi.active!({name}),name==='fSim');
+  const title=name==='fSim'?'fSim(45°, 180°)':name==='MS (XX convention)'?'MS(45°)':angled?name+'(45°)':name;
+  for(const [s,label] of [['0+','|0⟩ |+⟩'],['10','|10⟩']]){
+   const inverse=run('two-qubit-gates',{name,start:s,theta:'45',phi:'180',second:'Inverse'}),same=run('two-qubit-gates',{name,start:s,theta:'45',phi:'180',second:'Same gate'});
+   assert.deepEqual(inverse.map(x=>x.title),['Start state',title+' on q0, q1',title+'† on q0, q1']);
+   assert.deepEqual(same.map(x=>x.title),['Start state',title+' on q0, q1',title+' on q0, q1']);
+   assert.equal(inverse[0].note,'Started as '+label+'. Qubit 0 is on the left.');
+   assert.ok(inverse[2].note.endsWith(': The exact adjoint restores the input; hardware errors are not simulated.'));
+   assert.ok(same[2].note.endsWith(name==='√SWAP'?': Two √SWAPs give SWAP.':': Applied the same gate twice; the result depends on this gate and its angles.'));
+  }
+ }
 });

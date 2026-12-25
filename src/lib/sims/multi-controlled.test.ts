@@ -5,7 +5,7 @@ import * as g from './gate-lab.ts';
 import { noScratch,cleanScratch,phaseSequence,costRows,guess } from './multi-controlled.ts';
 
 import { checkLabs,state,matrix,close } from './gate-lab-checks.ts';
-const {run,last}=await checkLabs(['multi-controlled']);
+const {labs,run,last}=await checkLabs(['multi-controlled']);
 test('multi-controlled scratch ladder acts correctly on definite and coherent controls and cleans scratch',()=>{
  for(const count of ['2','3','4'])for(const pattern of ['All 1','First 0','First +'])for(const target of ['0','1']){
   const direct=last('multi-controlled',{count,pattern,target,mode:'Direct gate'}).state!;
@@ -65,5 +65,55 @@ test('phase ladder evaluates actual gate sequence and preserves exact forbidden 
  assert.ok(p[1]>0);assert.ok(Math.abs(p[1]/(tiny*tiny)-1)<1e-12);assert.equal(q.draw(p,()=>0),1);
  assert.throws(()=>costRows(1),RangeError);
  assert.throws(()=>cleanScratch(0),RangeError);
- assert.equal(guess.choices[guess.answer],'3');
+ // Subsets of m wires with s members cost 2(s-1) CNOTs: 34 for m=4 and 98 for m=5.
+ assert.equal(guess.choices[guess.answer],'64 more: almost three times as many');
+});
+test('the start screen and the Guess: the question states two counts that the lab shows, and no choice is ruled out there',()=>{
+ const first=run('multi-controlled',{count:'3'})[0].rows!,next=run('multi-controlled',{count:'4'})[0].rows!;
+ const get=(rows:g.Row[],k:string)=>rows.find(r=>r.label===k)!.value;
+ assert.deepEqual(first.map(r=>[r.label,r.value]),[['Clean ladder: helper qubits','1'],['Clean ladder: Toffolis','3'],['Clean ladder: CNOTs at 6 per Toffoli','18'],['Shown phase ladder: helper qubits','0'],['Shown phase ladder: CNOTs','34'],['Shown phase ladder: phase gates','15'],['Shown phase ladder: H gates','2']]);
+ assert.deepEqual([get(next,'Clean ladder: CNOTs at 6 per Toffoli'),get(next,'Shown phase ladder: CNOTs'),get(next,'Shown phase ladder: phase gates')],['30','98','31']);
+ for(const r of first)assert.ok(!r.value.includes('64')&&!r.value.includes('98'));
+});
+test('step 1 names the role of every wire, and the last step says what happened to the helpers',()=>{
+ const roles:Record<string,string>={2:'Controls: q0 to q1. Target: q2. No helper.',3:'Controls: q0 to q2. Target: q3. Helper: q4, starting at 0.',4:'Controls: q0 to q3. Target: q4. Helpers: q5 and q6, starting at 0.'};
+ for(const count of ['2','3','4'])for(const mode of ['Clean scratch','No scratch (phase ladder)','Direct gate']){
+  const steps=run('multi-controlled',{count,mode,pattern:'All 1',target:'0'}),wires=Math.log2(steps[0].state!.length);
+  const want=mode==='Clean scratch'?roles[count]:roles[count].replace(/Helper.*$/,'No helper.');
+  assert.ok(steps[0].note.includes(' '+want+' Compare CNOT counts, not total hardware cost.'),steps[0].note);
+  assert.equal(wires,+count+1+(mode==='Clean scratch'?+count-2:0));
+  const end=steps.at(-1)!.note;
+  if(mode==='Clean scratch')assert.ok(end.endsWith(count==='2'?': Two controls need no helper.':': Every scratch wire returns to 0.'),end);
+ }
+});
+test('every control label, start state, step title, note and row of the lab, against literal values',()=>{
+ const d=labs['multi-controlled'];
+ assert.deepEqual(d.controls.map(c=>[c.key,c.label,c.options.map(o=>o.label)]),[['count','Number of controls',['3','2','4']],['mode','Implementation',['Clean scratch','No scratch (phase ladder)','Direct gate']],['pattern','Control preparation',['All 1','First 0','First +']],['target','Target',['0','1']]]);
+ const h=Math.SQRT1_2,cost:Record<string,string[]>={2:['0','1','6','0','10','7','2'],3:['1','3','18','0','34','15','2'],4:['2','5','30','0','98','31','2']};
+ for(const count of ['2','3','4'])for(const [pattern,ket,firsts] of [['All 1','1',[1]],['First 0','0',[0]],['First +','+',[0,1]]] as const)for(const target of ['0','1'])for(const mode of ['Clean scratch','No scratch (phase ladder)','Direct gate']){
+  const k=+count,steps=run('multi-controlled',{count,mode,pattern,target}),end=steps.at(-1)!,spare=mode==='Clean scratch'?k-2:0;
+  const at=(first:number,t:number)=>(((first*2**(k-1)+2**(k-1)-1)*2+t)<<spare);
+  const amp=(list:number[])=>q.basis(k+1+spare,0).map((_z,i)=>q.c(list.includes(i)?(list.length===2?h:1):0));
+  state(steps[0].state!,amp(firsts.map(f=>at(f,+target))));
+  state(end.state!,amp(firsts.map(f=>at(f,f?1-+target:+target))));
+  assert.deepEqual(steps[0].rows!.map(r=>r.value),cost[count]);
+  const started='Started as |'+ket+'⟩ '+'|1⟩ '.repeat(k-1)+'|'+target+'⟩'+' |0⟩'.repeat(spare);
+  assert.ok(steps[0].note.startsWith(started+'. Qubit 0 is on the left. Controls:'),steps[0].note);
+  assert.ok(steps[0].note.endsWith('Compare CNOT counts, not total hardware cost. The clean ladder also uses local gates within each Toffoli; other decompositions can cost less.'));
+  if(mode==='Direct gate'){
+   assert.equal(end.title,'Multi-controlled X on '+Array.from({length:k+1},(_,i)=>'q'+i).join(', '));
+   assert.ok(end.note.endsWith(': This is an abstract gate, not a native-gate cost.'));
+  }else if(mode==='Clean scratch')assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Clean scratch qubits',cost[count][0]],['Toffoli count',cost[count][1]],['CNOTs if each Toffoli uses 6',cost[count][2]]]);
+  else{
+   assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Scratch qubits','0'],['CNOT count',cost[count][4]],['Phase gates',cost[count][5]],['Hadamards','2']]);
+   assert.ok(end.note.endsWith(': The subset parity phases implement a multi-controlled Z, conjugated by H on the target. No extra wires are used.'));
+   const turn={2:'0.25',3:'0.125',4:'0.0625'}[count]!;
+   assert.deepEqual([...new Set(steps.filter(s=>s.title.startsWith('P(')).map(s=>s.title.split(' on ')[0]))].sort(),['P(-'+turn+'π)','P('+turn+'π)']);
+  }
+ }
+});
+test('wrong sizes and wires are refused',()=>{
+ for(const k of [1,5,2.5,NaN])assert.throws(()=>costRows(k),{name:'RangeError',message:'the lab supports 2, 3 or 4 controls'});
+ for(const [controls,target] of [[[0,1],1],[[0,1],3],[[0,3],2],[[0,.5],2],[[-1,0],1]] as [number[],number][])assert.throws(()=>noScratch(controls,target),{message:'invalid wires'});
+ assert.throws(()=>phaseSequence(q.basis(2,0),[0,1],2),{message:'invalid phase-ladder state'});
 });

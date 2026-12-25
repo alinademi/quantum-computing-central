@@ -522,6 +522,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | li-1996-reversibility | Li and Vitányi | 1996 | Reversibility and adiabatic computation: trading time and space for energy | Proceedings of the Royal Society A | Paper | Research | 10.1098/rspa.1996.0039 | arXiv:quant-ph/9703022 | https://arxiv.org/pdf/quant-ph/9703022v1#page=5 | arXiv v1 read, p. 5 credits Bennett 1973; journal version not read |
 | shi-2003-universality | Shi | 2003 | Both Toffoli and controlled-NOT need little help to do universal quantum computation | Quantum Information and Computation | Paper | Research | - | arXiv:quant-ph/0205115 | https://arxiv.org/abs/quant-ph/0205115 | 2002 preprint; journal 2003 |
 | claudon-2024-mcx | Claudon et al. | 2024 | Polylogarithmic-depth controlled-NOT gates without ancilla qubits | Nature Communications | Paper | Research | 10.1038/s41467-024-50065-x | arXiv:2312.13206 | https://arxiv.org/abs/2312.13206 | - |
+| khattar-2025-conditionally-clean | Khattar and Gidney | 2025 | Rise of conditionally clean ancillae for efficient quantum circuit constructions | Quantum | Paper | Research | 10.22331/q-2025-05-21-1752 | arXiv:2407.17966 | https://arxiv.org/pdf/2407.17966v2#page=9 | v2 read, Section 5.2 |
+| nie-2024-toffoli | Nie, Zi and Sun | 2024 | Quantum circuit for multi-qubit Toffoli gate with optimal resource | arXiv | Preprint | Research | - | arXiv:2402.05053 | https://arxiv.org/pdf/2402.05053v1#page=8 | v1 read, Theorem 6 |
 | kirchmair-2009-ion-entanglement | Kirchmair et al. | 2009 | Deterministic entanglement of ions in thermal states of motion | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/2/023002 | arXiv:0810.0670 | https://arxiv.org/abs/0810.0670 | Sections 2–4 |
 | sheldon-2016-cr | Sheldon et al. | 2016 | Procedure for systematically tuning up cross-talk in the cross-resonance gate | Physical Review A | Paper | Research | 10.1103/PhysRevA.93.060302 | arXiv:1603.04821 | https://arxiv.org/abs/1603.04821 | Fig. 1 |
 | ibm-ecr-convention | IBM | - | ECRGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | Matrix convention only |
@@ -2063,10 +2065,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | fredkin | preskill-1998-ph229-ch6 | Section 6.1.4: the Fredkin gate, Eq. (6.44), swaps on control zero | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=16 |
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |
 | multi-controlled | claudon-2024-mcx | Results, Propositions 1–3; distinct cost models | https://arxiv.org/abs/2312.13206 |
+| multi-controlled | khattar-2025-conditionally-clean | Section 5.2, 2n-3 Toffolis with one clean helper | https://arxiv.org/pdf/2407.17966v2#page=9 |
 | two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
 | two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
 | two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |
-| circuit-identities | dewolf-notes | Section 20.2, Clifford circuits | https://arxiv.org/pdf/1907.09415v6#page=186 |
+| circuit-identities | dewolf-notes | Chapter 1, Exercises 3 and 4: HXH = Z, and Hadamards that turn a CNOT around | https://arxiv.org/pdf/1907.09415v6#page=23 |
 | circuit-identities | wilde-qit | Section 3.3.4, Hadamard Gate | https://markwilde.com/qit-notes.pdf#page=80 |
 | phase-kickback | watrous-2025-understanding | Deutsch's algorithm: Further remarks on the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm#further-remarks-on-the-phase-kickback |
 | phase-kickback | watrous-2025-understanding | Phase estimation procedure: Using the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#using-the-phase-kickback |

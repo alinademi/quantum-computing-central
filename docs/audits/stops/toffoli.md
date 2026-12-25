@@ -25,7 +25,7 @@
 
 **P2.** t = 1 gives 1⊕ab, NAND. NOT x = NAND(x, x), AND is NOT of NAND, OR(x, y) = NAND(NOT x, NOT y), so NAND and copies give every Boolean function. With a = 1, (b, t) goes to (b, t⊕b): CNOT, and t = 0 gives a copy of a bit. With a = b = 1 the target is flipped. A product of permutations, also on more wires, is a permutation, so it sends one basis state to one basis state.
 
-**P3.** Source statements. Shi, Theorem 1: "The Toffoli gate and any basis-changing single-qubit real gate are universal for quantum computing." By his Definition 1 (PDF p. 3, printed 86) this means, for real gates, that every real gate can be approximated with extra qubits. Aharonov, Theorem 2: Toffoli and Hadamard are computationally universal; Definition 3 on the same page gives n, t, ε, circuits "from a strictly universal set" and the polylogarithmic overhead; Definition 1 (p. 2) gives the extra qubit. This is reported as her result (preprint). Its short step was checked: the real version of controlled-S is H, T, H, T on the third qubit, exact as a matrix; it rests on Kitaev's theorem that controlled-S and H are strictly universal, which is not proved here. S cannot be approached by a real matrix even up to a phase: the ratio of its two entries is i.
+**P3.** Source statements. Shi, Theorem 1: "The Toffoli gate and any basis-changing single-qubit real gate are universal for quantum computing." By the definition of "universal" after his Definition 1 (PDF p. 3, printed 86) this means, for real gates, that every real gate can be approximated with extra qubits. Aharonov, Theorem 2: Toffoli and Hadamard are computationally universal; Definition 3 on the same page gives n, t, ε, circuits "from a strictly universal set" and the polylogarithmic overhead; Definition 1 (p. 2) gives the extra qubit. This is reported as her result (preprint). Its short step was checked: the real version of controlled-S is H, T, H, T on the third qubit, exact as a matrix; it rests on Kitaev's theorem that controlled-S and H are strictly universal, which is not proved here. S cannot be approached by a real matrix even up to a phase: the ratio of its two entries is i.
 
 ## Lab
 
@@ -61,7 +61,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 
 - Native screen readers (#587).
 - CNOT and T counts of Toffoli: the page makes no claim about them, and they are outside the Scope.
-- The proof of Shi's theorem and Kitaev's theorem were read or cited, not rebuilt (reported theorems).
+- The proof of Shi's theorem and Kitaev's theorem were read or cited, not rebuilt (reported theorems). Batch-06 records a density proof of its own; it was not run again here.
 
 ## Changed claims, 2026-12-25, revision 1cb63bee2f703ab7d176b6cddf5032e2434faf42
 

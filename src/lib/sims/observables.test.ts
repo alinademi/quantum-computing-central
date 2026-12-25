@@ -460,3 +460,12 @@ test('texts at their limits: −|0⟩, 0.5%, a rounded percent and one copy with
   assert.match(o.describe(0, o.PRESETS[3].o, [1, 0]), /Odds: 80% for 2, 20% for −3\. 1 fresh copy gave 2 and was left in its eigenvector\.$/);
   assert.equal(o.guess.question, 'Keep the starting Surprise matrix, but start from |1⟩. What is the chance of seeing 2?');
 });
+
+test('a start state that is an eigenvector gives a sure result: 0% and 100%, never "under 1%"', () => {
+  // Rows (a, b) and (b, a): the eigenvectors are |+⟩ with a + b and |−⟩ with a − b, for every b that is not 0.
+  for (const g of GRID) if (g.a === g.d && g.b !== 0) for (const deg of [45, -45]) {
+    const v = g.a + (deg > 0 ? g.b : -g.b), w = 2 * g.a - v, hi = v > w;
+    const odds = hi ? `Odds: 100% for ${o.num(v)}, 0% for ${o.num(w)}.` : `Odds: 0% for ${o.num(w)}, 100% for ${o.num(v)}.`;
+    assert.ok(o.describe(deg, g, [0, 0]).includes(odds), JSON.stringify([g, deg]));
+  }
+});

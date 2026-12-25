@@ -59,6 +59,16 @@ test('input validation and numerical display',()=>{
   const unitTime=runMathLab(mathLab,{t:'0',qt:'1'});
   assert.equal(unitTime.find(r=>r.label==='Qubit state from |0⟩')!.value,'≈ [0.54030231 + 0.00000000i, 0.00000000 - 0.84147098i]ᵀ');
   assert.equal(unitTime.find(r=>r.label==='Qubit rate of change')!.value,'≈ [-0.84147098 + 0.00000000i, 0.00000000 - 0.54030231i]ᵀ');
+  // Every readout at settings that separate sign, magnitude and row mix-ups.
+  // cos and sin of 1, 2.5 and 100 are known decimals, not computed here.
+  const value=(t:string,qt:string)=>runMathLab(mathLab,{t,qt}).map(r=>r.value);
+  assert.deepEqual(value('-3','-1').slice(0,5),['10','-6',
+    '≈ [0.54030231 + 0.00000000i, 0.00000000 + 0.84147098i]ᵀ','≈ [0.84147098 + 0.00000000i, 0.00000000 - 0.54030231i]ᵀ','≈ 1.00000000']);
+  assert.deepEqual(value('5','2.5').slice(0,5),['26','10',
+    '≈ [-0.80114362 + 0.00000000i, 0.00000000 - 0.59847214i]ᵀ','≈ [-0.59847214 + 0.00000000i, 0.00000000 + 0.80114362i]ᵀ','≈ 1.00000000']);
+  assert.deepEqual(value('0','100').slice(0,5),['1','0',
+    '≈ [0.86231887 + 0.00000000i, 0.00000000 + 0.50636564i]ᵀ','≈ [0.50636564 + 0.00000000i, 0.00000000 - 0.86231887i]ᵀ','≈ 1.00000000']);
+  assert.equal(value('0','0.00000012')[2],'≈ [1.00000000 + 0.00000000i, 0.00000000 - 0.00000012i]ᵀ');
   for(const t of ['','NaN','Infinity','101','-101','1e2','abc'])assert.throws(()=>parseTime(t));
   for(const t of ['-100','100','0','.5','-1.2'])assert.ok(Number.isFinite(parseTime(t)));
   for(const t of ['100.00000000000000001','-100.00000000000000001'])assert.throws(()=>parseTime(t),/between/);

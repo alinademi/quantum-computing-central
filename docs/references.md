@@ -2058,7 +2058,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | controlled-gates | barenco-1995-elementary | Lemmas 4.3 and 5.1–5.2, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
 | toffoli | watrous-2025-understanding | Classical computations on quantum computers: Toffoli gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#toffoli-gates |
 | toffoli | watrous-2025-understanding | Multiple systems: The swap operation | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#the-swap-operation |
-| toffoli | shi-2003-universality | Section 3, Theorem 1.1; universality | https://arxiv.org/abs/quant-ph/0205115 |
+| toffoli | shi-2003-universality | Theorem 1.1 (journal: Theorem 1), Toffoli and any basis-changing one-qubit real gate are universal; proof in Section 3 | https://arxiv.org/abs/quant-ph/0205115 |
 | fredkin | aaronson-2018-qclec | Section 16.2.1, the Fredkin gate (controlled-SWAP) swaps the second and third bits when the first bit is 1 | https://www.scottaaronson.com/qclec.pdf#page=128 |
 | fredkin | preskill-1998-ph229-ch6 | Section 6.1.4: the Fredkin gate, Eq. (6.44), swaps on control zero | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=16 |
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |

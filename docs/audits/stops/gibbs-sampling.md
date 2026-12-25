@@ -70,7 +70,7 @@ Both reader links and the pinned v2 abstract page answered 200. Searched for a j
 
 G8 replaces G7 on lines 25 and 35. The lab distance row (G15) now shows pλ^s with six digits. No source was added.
 
-## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+## Changed claims, 2026-12-25, revision 54310c9107bed03fa2ba28c192bc879dd0aabefc
 
 - G6 (31): the text now says to read 0⁰ as 1 at β = 0, s = 0.
 - G10 (33): "unless BQP = QMA, no quantum sampler takes polynomial time for every Hamiltonian and temperature. No general exponential speedup is proven." SOURCE-VERIFIED: S1 v2, p. 4, efficient thermalization for an arbitrary Hamiltonian "would allow one to solve QMA-complete problems in polynomial time".

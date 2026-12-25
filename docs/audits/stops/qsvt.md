@@ -17,7 +17,7 @@
 | q2-05 | Odd: W p(Σ) V†. Even: V p(Σ) V†, with p(0) on the right kernel (30) | Theorem, input projector first | PROVEN | Rectangular blocks with a kernel, wide and tall, odd and even. No failure | P1; Definition 16 |
 | q2-06 | p_φ(x) = T3(x) cos φ − i x sin φ; block diag(p_φ(a), p_φ(b)) (30) | Calculation | PROVEN | 20,000 random x in [−1,1] and φ in [−10,10]: largest error 5e-16 | P2 |
 | q2-07 | Real p, degree d, parity d mod 2, \|p\| ≤ 1 on [−1,1]: O(d) uses of U and U† (30) | Theorem | PROVEN | Boundedness and parity are both stated. Neither can be dropped (P5) | P1, P3; Corollary 18 |
-| q2-08 | "plus phase reflections and auxiliary controlled access" (30) | Cost and access model | **IMPRECISE as an access statement**, P2 (first marked FALSE) | The real-part circuit was built with no controlled call to U: largest error 5.3e-15 in 300 cases | P3; Corollary 18 and Lemma 19. Fixed, q2-20 |
+| q2-08 | "plus phase reflections and auxiliary controlled access" (30) | Cost and access model | **FALSE as a statement of what is needed**, P2 | The real-part circuit was built with no controlled call to U: largest error 5.3e-15 in 300 cases | P3; Corollary 18 and Lemma 19. Fixed, q2-20 |
 | q2-09 | "Odd transformations alternate U and U† in general" (30) | Construction | Incomplete, part of the q2-08 finding | Even ones alternate too. With U in place of U† every one of the square random blocks failed, odd and even; smallest error 0.12 | Definition 15. Fixed, q2-20 |
 | q2-10 | Bounded polynomial near c/(κx) on [1/κ,1] within ε, degree O(κ log(κ/ε)), κ ≥ 2, 0 < ε < 1/2 (30) | Upper bound | PROVEN | Built one for κ = 2, 5, 20 and ε = 0.4, 0.01, 1e-5: bounded by 0.39, error under ε each time. The published degree O(κ log(1/ε)) is lower, so this is true and not tight | P4; Corollary 69 |
 | q2-11 | "use the encoding of A† for the pseudoinverse" (30) | Orientation | PROVEN | Zero singular values: p is odd, so p(0) = 0, as A⁺ needs | A† = VΣW†, so an odd p gives V p(Σ) W† |
@@ -101,4 +101,4 @@ The first finding reopens a row of batch-10 ("O(d) calls with controlled phase/r
 ## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
 
 - Kid (16): "using the bigger operation three times" replaces "three signal uses". PROVEN: q2-04.
-- Row q2-08 is now IMPRECISE. A circuit with controlled access does exist, so the old list was enough. It asked for more access than the theorem needs.
+- Row q2-08 now says FALSE "as a statement of what is needed", not "as an access statement". The old list was enough, but it asked for more access than Corollary 18 needs.

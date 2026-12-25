@@ -87,8 +87,8 @@ L10 replaces L9 on lines 16 and 24. Line 38 now has Õ(κ²/ε) for HHL (L11) an
 
 ## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
 
-- Line 38 names Patel's lower bound Ω(κ√s log(1/ε)) before the matching pair of S3. SOURCE-VERIFIED: S4 Theorem 1, p. 5 (κ ≥ 31, s ≥ 5, 0 < ε ≤ 1/64; error in Euclidean norm). S4 p. 2 and S3 call each other concurrent. v1 dates: 18 and 28 September 2026.
-- The Ω(κ log(1/ε)) bound links S3 Section 3.2.2, p. 13, which proves it for constant sparsity and large κ. Trace distance is at most the Euclidean distance (S4 eq. 63), so it covers normalized-state error too.
+- Line 38 names Patel's lower bound Ω(κ√s log(1/ε)) before the matching pair of S3. SOURCE-VERIFIED: S4 Theorem 1, p. 5 (κ ≥ 31, s ≥ 5, 0 < ε ≤ 1/64; error in Euclidean norm). S4 p. 2 and S3 p. 4 call each other concurrent. The text read is S4 v2 (16 November 2026, new title). That v1 of 18 September 2026 already had the bound rests on the v1 abstract (https://arxiv.org/abs/2609.22445v1, title "A Near-Optimal Joint Lower Bound for Sparse Quantum Linear System Solvers") and on S3 p. 4; the v1 text was not read. S3 v1 is of 28 September 2026.
+- The Ω(κ log(1/ε)) bound links S3 Section 3.2.2, p. 13, which proves it for constant sparsity and large κ. Trace distance is at most the Euclidean distance (S4 eq. 63), so it covers normalized-state error too. It counts sparse-oracle queries, and it covers block-encoding queries because a matrix of constant sparsity has a block encoding that costs O(1) sparse-oracle queries (S4 p. 2).
 - "ε as trace distance" is S3's own definition, p. 1.
 
 Registry row added: `patel-2026-joint`.

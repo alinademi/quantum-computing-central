@@ -93,7 +93,7 @@ Currency search, 2026-12-25: two web searches for later exponents, plus the pape
 | Severity | Where | What was wrong | Fix |
 |---|---|---|---|
 | P2 | line 32 | Gave 1.44042… as the current improvement in a lesson about one-qubit gates. A July 2026 preprint has 1.13746…, and Clifford+T, the lab's own gate set, does better still. The preprint was not marked | `94b100b31caf0fdb137e7172712d47968f5258f1` |
-| P3 | line 18 | "a power of the logarithm of the inverse error" is jargon for the kid level | Fixed in `7ce2f6edb86d0047fb69d475dc82d41452695088` |
+| P3 | line 18 | "a power of the logarithm of the inverse error" is jargon for the kid level | Fixed in `7ce2f6edb86d0047fb69d475dc82d41452695088`; that sentence was wrong and was replaced (s2-22, s2-23) |
 
 Outside this ticket: `gate-synthesis.mdx`, line 54, gives Kuperberg's exponent for SU(d). That is still right. It could also name the one-qubit result.
 
@@ -104,7 +104,11 @@ Outside this ticket: `gate-synthesis.mdx`, line 54, gives Kuperberg's exponent f
 - Whether any exponent is the best possible. The page does not claim it.
 - The proofs of the number-theoretic Clifford+T methods. They are reported.
 
-## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+## Changed claims, 2026-12-25, revision 54310c9107bed03fa2ba28c192bc879dd0aabefc
 
-- Kid (18): "the list only has to grow slowly. Once the error is tiny, making it ten times smaller raises the limit on the length only a little." PROVEN: for k = log₁₀(1/ε), the limit grows by the factor ((k+1)/k)^c, which goes to 1.
+| ID | Claim (18, kid) | Status | Evidence |
+|---|---|---|---|
+| s2-22 | "the list only has to grow slowly. Once the error is tiny, making it ten times smaller raises the limit on the length only a little." | FALSE, replaced | For error 10⁻ᵏ the limit is a constant times kᶜ. With c = 3.97, going from k = 10 to 11 multiplies it by 1.1^3.97 = 1.46. The added length per step grows without end, since c > 1 |
+| s2-23 | "there is a limit on how long the list has to be. Each time the error gets ten times smaller, the limit on the length grows by a smaller share than before." | PROVEN | The limit grows by the factor (1 + 1/k)ᶜ, which falls as k grows, for every k > 0 and c > 0 |
+
 - Engineer (32), replaces s2-21: the Clifford+T sentence is now about turns about Z and cites Ross and Selinger (https://arxiv.org/pdf/1403.2975, v3, 15 June 2016, SHA-256 `4792f897a1326cb5e039e167d13620d5d7d8c0ef82a3de6ce891a9ab4ed74a70`), p. 1. SOURCE-VERIFIED: typical T count 3 log₂(1/ε) + O(log log(1/ε)), expected time O(polylog(1/ε)) "under the above-mentioned number-theoretic hypothesis".

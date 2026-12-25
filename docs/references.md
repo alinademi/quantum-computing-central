@@ -1235,6 +1235,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
 | vandersypen-2005-nmr | Vandersypen and Chuang | 2005 | NMR techniques for quantum control and computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.76.1037 | arXiv:quant-ph/0404064 | - | - |
 | vandewetering-2020-zx | van de Wetering | 2020 | ZX-calculus for the working quantum computer scientist | arXiv | Review | Graduate | - | arXiv:2012.13966 | - | - |
+| amy-2013-mitm | Amy, Maslov, Mosca and Roetteler | 2013 | A Meet-in-the-Middle Algorithm for Fast Synthesis of Depth-Optimal Quantum Circuits | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | Paper | Research | 10.1109/TCAD.2013.2244643 | arXiv:1206.0758 | https://arxiv.org/pdf/1206.0758v3#page=7 | v3; T depth in Section 3.1, PDF page 7 |
 | vandewetering-amy-2023-hard | van de Wetering and Amy | 2023 | Optimising quantum circuits is generally hard | arXiv | Preprint | Research | - | arXiv:2310.05958 | https://arxiv.org/abs/2310.05958v3 | Preprint; v3 of 12 August 2024 |
 | vatan-2004-optimal | Vatan and Williams | 2004 | Optimal quantum circuits for general two-qubit gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032315 | arXiv:quant-ph/0308006 | - | - |
 | vazirani-2004-cs294 | Vazirani | 2004 | CS 294-2 Quantum Computation, Fall 2004: Lecture Notes | UC Berkeley | Lecture notes | University | - | - | https://people.eecs.berkeley.edu/~vazirani/f04quantum/quantum.html | - |
@@ -2120,6 +2121,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clifford-t | boykin-1999-universal | Proof of universality of Hadamard, T and CNOT | https://arxiv.org/abs/quant-ph/9906054 |
 | circuit-cost | watrous-2025-understanding | Measuring computational cost: Circuit size and depth | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#circuit-size-and-depth |
 | circuit-cost | watrous-2025-understanding | Measuring computational cost: Assigning costs to different gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#assigning-costs-to-different-gates |
+| circuit-cost | amy-2013-mitm | Section 3.1, T depth | https://arxiv.org/pdf/1206.0758v3#page=7 |
 | native-gates | qiskit-docs | QPU information: Supported instructions | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information#supported-instructions |
 | native-gates | krantz-2019-guide | Section IV.B and IV.D.2, microwave gates | https://arxiv.org/abs/1904.06560 |
 | native-gates | mckay-2017-virtual-z | Section I, virtual Z frame updates | https://arxiv.org/abs/1612.00858 |

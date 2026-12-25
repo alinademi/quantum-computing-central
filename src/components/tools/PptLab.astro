@@ -5,6 +5,7 @@ import { stableId } from '../../lib/uid.ts';
 // every eigenvalue and value comes from the sim file, every shot is a Born rule draw, and a gate on B shows the witness
 // going blind while the PPT eigenvalues do not move.
 import { rho, partialTransposeB, moves, entry, madeText, eigenText, pptText, witnessText, measuredText, smallestPpt, isPpt, witness, val, fromPercent, recipe, recipeLines, SETTING, BASES } from '../../lib/sims/separability.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = stableId('ppt-', Astro.url.pathname);
 const N0 = 'white', X0: number = 60, B0 = 0;
 const r0 = rho(N0, fromPercent(X0), B0), t0 = partialTransposeB(r0);
@@ -50,7 +51,7 @@ const bPicks = [[0, 'no gate: the Bell pair'], [90, ''], [180, 'the singlet']] a
 
   <div class="grids">
     <figure>
-      <table data-rho>
+      <ScrollTable><table data-rho>
         <caption>ρ, the pair's density matrix. Rows and columns are the bits of A and B.</caption>
         <thead><tr><td></td>{names.map((n) => <th scope="col">{n}</th>)}</tr></thead>
         <tbody>
@@ -58,10 +59,10 @@ const bPicks = [[0, 'no gate: the Bell pair'], [90, ''], [180, 'the singlet']] a
             <tr><th scope="row">{n}</th>{names.map((_, j) => <td data-i={i} data-j={j} class:list={{ moved: moves(i, j) && nonzero(r0[i][j].re) }}>{entry(r0[i][j].re)}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></ScrollTable>
     </figure>
     <figure>
-      <table data-pt>
+      <ScrollTable><table data-pt>
         <caption>ρ^Γ, the same matrix with B's half flipped (partial transpose).</caption>
         <thead><tr><td></td>{names.map((n) => <th scope="col">{n}</th>)}</tr></thead>
         <tbody>
@@ -69,7 +70,7 @@ const bPicks = [[0, 'no gate: the Bell pair'], [90, ''], [180, 'the singlet']] a
             <tr><th scope="row">{n}</th>{names.map((_, j) => <td data-i={i} data-j={j} class:list={{ moved: moves(i, j) && nonzero(t0[i][j].re) }}>{entry(t0[i][j].re)}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></ScrollTable>
     </figure>
   </div>
   <p class="hint">An outlined entry swaps places under the flip, with its mirror entry (B's bit flipped in both its row and its column). The other entries stay. Every entry is a real number here.</p>
@@ -358,7 +359,7 @@ const bPicks = [[0, 'no gate: the Bell pair'], [90, ''], [180, 'the singlet']] a
   .made { max-width: var(--read); padding: var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); overflow-wrap: anywhere }
 
   .grids { display: grid; gap: var(--s4) }
-  .grids figure { min-width: 0; margin: 0; overflow-x: auto }
+  .grids figure { min-width: 0; margin: 0 }
   table { border-collapse: collapse; font: 500 .78rem var(--mono) }
   caption { max-width: 22rem; padding-bottom: var(--s2); text-align: left; font: 500 .9375rem var(--sans); color: var(--ink-2) }
   th, td { padding: var(--s1) .3rem; border: 1px solid var(--rule); text-align: center; white-space: nowrap }

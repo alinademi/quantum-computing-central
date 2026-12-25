@@ -196,7 +196,8 @@ export const measuredCorr = (t: Tally): number => (2 * t.agree - t.pairs) / t.pa
 /** The witness from the shots so far, and the standard deviation (from true Born rule correlations, which only a simulation knows): sqrt(sum (1 - c^2)/n)/4. Null until every setting has a pair. */
 export function estimate(r: Matrix, t: Record<Basis, Tally>): { value: number; wobble: number } | null {
   if (BASES.some((b) => t[b].pairs === 0)) return null;
-  const value = witnessFrom(measuredCorr(t.x), measuredCorr(t.y), measuredCorr(t.z));
+  // tidy: the average can be exactly 0 while its floats add up to -3e-17, which would read as "below 0".
+  const value = tidy(witnessFrom(measuredCorr(t.x), measuredCorr(t.y), measuredCorr(t.z)));
   const wobble = Math.sqrt(BASES.reduce((s, b) => s + Math.max(0, 1 - corr(r, b) ** 2) / t[b].pairs, 0)) / 4;
   return { value, wobble };
 }
@@ -242,12 +243,12 @@ export const mixture = (rec: readonly Product[]): Matrix => combine(rec.map((p) 
 
 // ---- Words and numbers for the page
 
-/** An eigenvalue or a witness value: two decimals, three below 0.1; exact 0 as "0", a minus sign as "−". */
+/** An eigenvalue or a witness value: two decimals, three below 0.1, five below 0.0005; exact 0 as "0", a minus sign as "−". */
 export function val(x: number): string {
   const v = tidy(x);
   if (v === 0) return '0';
   const a = Math.abs(v);
-  return (v < 0 ? '−' : '') + (a >= 0.1 ? a.toFixed(2) : a.toFixed(3));
+  return (v < 0 ? '−' : '') + a.toFixed(a >= 0.1 ? 2 : a >= 0.0005 ? 3 : 5);
 }
 
 /** A matrix entry (all the tool's matrices are real): two decimals, exact 0 and 1 as "0" and "1". */

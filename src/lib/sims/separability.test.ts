@@ -551,3 +551,25 @@ test('audit: Guess independent from eigenvalue -0.05 and singlet orthogonality',
   close(s.smallestPpt(s.rho('white',0.4,180)),-0.05);
   close(s.witness(s.rho('white',0.4,180)),0.35);
 });
+
+test('shots whose correlations make the witness exactly 0 are not called below 0, for every tally of 10 pairs per setting', () => {
+  const r = s.rho('white', 0.4, 0), pairs = (agree: number): s.Pair[] => Array.from({ length: 10 }, (_, i) => (i < agree ? [0, 0] : [0, 1]));
+  for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) for (let z = 0; z <= 10; z++) {
+    // 40 times the witness, in whole numbers: (1 - <XX> + <YY> - <ZZ>)/4 with <..> = (2 agree - 10)/10.
+    const w40 = 10 - (2 * x - 10) + (2 * y - 10) - (2 * z - 10);
+    const said = s.measuredText(r, { x: pairs(x), y: pairs(y), z: pairs(z) });
+    assert.equal(/That is not below 0/.test(said), w40 >= 0, `${x} ${y} ${z}: ${said}`);
+  }
+});
+
+test('the exact witness never reads as zero digits unless it is 0: every whole percent and whole degree', () => {
+  for (const n of NOISES) for (let k = 0; k <= 100; k++) for (let b = 0; b <= 180; b++) {
+    // Closed form. It is exactly 0 only at the four settings listed here.
+    const x = k / 100, rad = (b * Math.PI) / 180;
+    const w = n === 'white' ? (1 - x * (1 + 2 * Math.cos(rad))) / 4 : 0.5 - ((1 + x) * Math.cos(rad / 2) ** 2) / 2;
+    const zero = n === 'white' ? (k === 50 && b === 60) || (k === 100 && b === 90) : (k === 0 && b === 0) || (k === 100 && b === 90);
+    const shown = s.val(s.witness(s.rho(n, x, b)));
+    assert.equal(!/[1-9]/.test(shown), zero, `${n} ${k}% ${b}°: ${shown}`);
+    if (!zero) assert.equal(shown.startsWith('−'), w < 0, `${n} ${k}% ${b}°: ${shown}`);
+  }
+});

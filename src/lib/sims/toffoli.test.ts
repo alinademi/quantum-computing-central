@@ -30,7 +30,7 @@ test('Toffoli and SWAP lab steps follow their exact Boolean truth tables',()=>{
    for(let j=0;j<steps.length;j++)assert.deepEqual(q.probs(steps[j].state!),Array.from({length:8},(_,i)=>+(i===expected[j])));
   }
  }
- assert.equal(guess.choices[guess.answer],'111');
+ assert.equal(guess.choices[guess.answer],'110');
 });
 
 test('controls, titles, notes and Guess',()=>{
@@ -41,7 +41,7 @@ test('controls, titles, notes and Guess',()=>{
   assert.deepEqual(run('toffoli',{mode:'Toffoli',start}).map(s=>[s.title,s.note]),[['Start state',from+'. Qubit 0 is on the left.'],['Toffoli on q0, q1, q2',from+', after Toffoli'+plain],['Toffoli on q0, q1, q2',from+', after Toffoli: The second Toffoli undid the first, and the input bits are back.']]);
   assert.deepEqual(run('toffoli',{mode:'SWAP via CNOTs',start}).map(s=>[s.title,s.note]),[['Start state',from+'. Qubit 0 is on the left.'],['CNOT on q0, q1',from+', after CNOT'+plain],['CNOT on q1, q0',from+', after CNOT'+plain],['CNOT on q0, q1',from+', after CNOT: The first two bits have changed places. The third did not change.']]);
  }
- assert.equal(guess.question,'Start with 110. The first two bits are the controls and the third is the target. Apply Toffoli once, then measure. Which result do you get every time?');
- assert.deepEqual(guess.choices,['110','111','000']);
- assert.equal(guess.why,'Both controls are 1, so the target flips from 0 to 1: it now holds 1 AND 1. The controls keep their values. In the lab, set "Gate" to Toffoli and "Input bits" to 110, and go to step 2. Step 3 is the second Toffoli, which brings back 110.');
+ assert.equal(guess.question,'Start with 111. The first two bits are the controls and the third is the target. Apply Toffoli once, then measure. Which result do you get every time?');
+ assert.deepEqual(guess.choices,['111','110','001']);
+ assert.equal(guess.why,'Both controls are 1, so the target flips, here from 1 to 0. The controls keep their values. The target holds the AND of the controls only if it starts at 0; from 1 it ends with the opposite, called NAND. In the lab, set "Gate" to Toffoli and "Input bits" to 111, and go to step 2. Step 3 is the second Toffoli, which brings back 111.');
 });

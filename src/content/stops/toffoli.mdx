@@ -17,6 +17,8 @@ Imagine a machine with two keys and a token. It flips the token only if both key
 
 There is another useful trick that you can undo. To swap two switches without a spare one, flip the second if the first is on, then flip the first if the second is on, then flip the second if the first is on. Try it with on, off: it becomes on, on, then off, on, and stays off, on. The two values have swapped. Each of the three steps is a CNOT gate, and together they make the SWAP gate.
 
+In the lab, the three input bits are q0, q1 and q2. For Toffoli, q0 and q1 are the keys and q2 is the token. SWAP uses only q0 and q1. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
 These pictures break because each switch is on or off, while qubits can be in one shared wave over all the settings. The real gates act on every part of that wave, and nobody reads the switches.
 
 </Depth>

@@ -379,3 +379,10 @@ test('the Guess names the change as the lab labels it', () => {
   assert.ok(po.guess.question.includes(po.changeLabel.merge));
   assert.deepEqual(po.guess.choices, ['0%', '100%', '200%']);
 });
+
+test('Text: a state past |−⟩ is not named |−⟩, and the full note follows the counts', () => {
+  assert.equal(po.name(-0.8), '0.600|0⟩ − 0.800|1⟩');
+  assert.equal(po.name(-1), '−1.000|1⟩');
+  assert.ok(po.shotsText(0, 0, 'none', new Array(po.CAP).fill(0)).endsWith('predicts about 400, 0, 0, 0. The plot is full. Press Clear to start again.'));
+  assert.equal(po.guess.why, 'This change adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate, and the results are not odds.');
+});

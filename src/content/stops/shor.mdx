@@ -1,9 +1,9 @@
 ---
-description: "Use a modular order to factor a small odd composite and see when the reduction fails."
-answer: "Shor's factoring algorithm reduces factoring an odd composite that is not a prime power (prime powers can be handled classically) to order finding; a suitable even order gives nontrivial factors by greatest common divisors."
+description: "Turn the order of a number modulo N into factors of N, and see when it fails."
+answer: "Shor's algorithm factors a number N with a number of quantum gates that grows only like a power of its number of digits. A quantum computer finds the order r of a random a modulo N. If r is even and a^(r/2) is not −1 mod N, greatest common divisors with N then give factors. This works for odd N that is not a prime power. A classical computer handles the other cases first."
 myth:
   claim: "Shor tries every factor at once."
-  truth: "Shor estimates a modular period by interference, then uses classical gcds. Odd orders or a^(r/2)≡−1 mod N can fail."
+  truth: "It tries no factors. It finds the order of one number a modulo N by interference and then takes two gcds. If the order is odd, or a^(r/2) ≡ −1 mod N, this a gives no factor and you take another one."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -15,25 +15,51 @@ import { finishExample } from '../../lib/learn/shor.ts';
 
 <Depth level="kid">
 
-A large number may have been made by multiplying two smaller secret numbers. Multiplying is easy, but taking the large number apart can be hard. Here is a surprising way to get a clue. Multiply around a circular clock, starting at one, until the result repeats. If the loop length is even, look halfway around the loop. Sometimes that halfway number helps split the large number into two factors. A quantum algorithm is useful for finding the length of such a loop quickly in terms of the number of bits. In the lab, try different starting multipliers. Some give a useful split, some give no split, and some reveal a factor immediately. A failed choice is not a broken algorithm. The clock picture breaks because the quantum part never walks the loop: it finds the loop length from wave interference, then ordinary arithmetic does the split.
+Multiplying two secret numbers is easy. Taking the result apart again is very hard when the numbers are large. Many secret codes rely on that.
+
+Shor's method uses a clock with as many spots as the large number. Start at 1 and keep multiplying by one chosen number, going around the clock, until you are back at 1. If the loop has an even number of steps, look at the spot halfway. The number just before it and the number just after it often share a factor with the large number. Ordinary arithmetic finds that factor.
+
+Sometimes the loop is odd, or the halfway spot is no help. Then choose another number and start again. The slow part is finding the length of the loop, and only that needs a quantum computer.
+
+The picture breaks here: nothing walks around the clock. Waves that add up or cancel show the length.
 
 </Depth>
 
 <Depth level="student">
 
-[Order finding](/learn/order-finding/) supplies a period r for the powers of a modulo N, assuming a and N are coprime. Shor's factoring algorithm turns that period into a factor with ordinary arithmetic. First choose a between 1 and N − 1; if its greatest common divisor with N is already greater than 1, you have a shortcut.
+Let N be odd and no prime power. Pick a random a from 2 to N − 1. A shared factor ends the search. If not, [order finding](/learn/order-finding/) gives the smallest r above 0 with aʳ = 1 mod N. This is the only quantum step. Its gate count grows like a power of the digit count. No known classical method does that.
 
-For N = 15 and a = 2, the order is 4. Halfway around the loop, x = 2² = 4. The numbers x − 1 and x + 1 are 3 and 5; their greatest common divisors with 15 give the factors. If the period is odd, or the halfway residue is minus one modulo N, try again. Quantum [phase estimation](/learn/phase-estimation/) makes the expensive period step efficient in the ideal circuit model. The lab computes small orders directly and tests the classical reduction.
+For even r, let x be a to the power r/2, mod N. Then x² = 1 mod N, so N divides (x − 1)(x + 1). If x is not N − 1, N divides neither bracket, so each shares a factor with N.
+
+N = 15, a = 2: r = 4, x = 4. Then gcd(3, 15) = 3 and gcd(5, 15) = 5.
+
+If r is odd or x = N − 1, pick another a. At least half of all a work.
 
 </Depth>
 
 <Depth level="engineer">
 
-From $a^r\equiv1\pmod N$, even r implies $(x-1)(x+1)\equiv0\pmod N$ for $x=a^{r/2}$. Minimality excludes x=1; x=−1 gives no factor via this split. If x differs from ±1 modulo N, both gcds are nontrivial and their product is N for odd N. For an odd composite N that is not a prime power, a uniformly random base from the units modulo N (including 1) gives a useful split with probability at least 1/2; a noncoprime base may give a factor directly. Prime powers and even inputs can be handled classically. With $n=\lceil\log_2 N\rceil$, standard schoolbook modular arithmetic gives $O(n^3)$ elementary gates in the ideal circuit model, per order-finding run (up to rotation synthesis costs); continued fractions on a phase register of size at least $N^2$ give reduced candidate denominators; repeat and retain the smallest candidate d with $a^d\equiv1\pmod N$. With polynomially many runs this is the true order with bounded error. The general number field sieve has heuristic subexponential runtime $\exp(O(n^{1/3}(\log n)^{2/3}))$ on general inputs. This comparison is to a heuristic scaling estimate, not a proven lower bound on classical factoring. The lab enumerates a small orbit to illustrate the reduction rather than claiming to run Shor at cryptographic size.
+**First, classically.** Check whether N is even or prime. Check whether it is a prime power, by testing whole numbers near $N^{1/j}$ for $2\le j\le\log_2N$. All of this takes polynomial time. What is left is an odd N with $k\ge2$ different prime factors.
+
+**The reduction.** Pick a at random from 1 to N − 1. If $\gcd(a,N)>1$, it is a factor. Otherwise find the order r. If r is even, put $x=a^{r/2}\bmod N$. Then $x^2\equiv1\pmod N$, and $x\not\equiv1$ because r is the smallest such power. If also $x\not\equiv-1$, N divides $(x-1)(x+1)$ but neither bracket, so
+
+$$1<\gcd(x-1,N)<N,\qquad1<\gcd(x+1,N)<N.$$
+
+A common divisor of the two brackets divides 2, and N is odd. So the two gcds share no factor, and their product is N. If $x\equiv-1$, the gcds are N and 1.
+
+**How often it works.** For a uniform a among the numbers that share no factor with N, the chance of a split is at least
+
+$$1-\frac1{2^{k-1}}\ge\frac12$$
+
+([Shor 1997, p. 16](https://arxiv.org/pdf/quant-ph/9508027v2#page=16)). The reason: look at the order of a modulo each of the k prime powers in N. Take the largest power of 2 that divides each order. The split fails exactly when these k powers of 2 are all equal. By the Chinese remainder theorem they are independent. Modulo a power of an odd prime, none of them comes up with chance above 1/2. So each one after the first equals it with chance at most 1/2. N = 21 reaches the bound: 6 of its 12 values of a work.
+
+**Cost.** One run of [order finding](/learn/order-finding/) for an n-bit N takes $O(n^3)$ gates with schoolbook arithmetic. With fast multiplication Shor gives $O(n^2\log n\log\log n)$ for the quantum part ([p. 15](https://arxiv.org/pdf/quant-ph/9508027v2#page=15)). These are ideal gates, without error correction. The best general classical method known, the number field sieve, has a running time of about $\exp(c\,n^{1/3}(\log n)^{2/3})$ with a constant c > 0. This estimate is heuristic, not proved. It grows faster than any power of n. Nobody has proved that classical factoring must be slow.
+
+**In real numbers.** The first version of the algorithm is from 1994. For a 2048-bit RSA number, [Gidney and Ekerå 2019](https://arxiv.org/pdf/1905.09749v3#page=1) estimated 20 million noisy qubits and 8 hours. A 2025 preprint by [Gidney](https://arxiv.org/pdf/2505.15917v1#page=1) estimates less than a million noisy qubits and less than a week. Both assume a square grid of qubits with neighbor links, 0.1% gate error, a surface code cycle of 1 microsecond and a reaction time of 10 microseconds. They are calculations, not runs. [Q-Day](/learn/q-day/) follows newer estimates, and [RSA](/learn/rsa/) shows what the factors would break.
 
 </Depth>
 
-<Lab title="Turn an order into factors" intro="Choose N and a; see the gcd shortcut, order and success or failure of the final classical split." model="Classical demo" notShown="Quantum modular exponentiation and controlled QPE; the modular orbit is enumerated classically. Polynomial quantum gate bounds assume reversible arithmetic; compare known classical factoring algorithms, not a proven lower bound.">
+<Lab title="Turn an order into factors" intro="Choose N and a base a. See a shared factor at once, or the loop of powers, its order, the halfway number and the two gcds. Some bases fail: find one with an odd order and one that lands on N − 1 halfway." model="Classical demo" notShown="The quantum part. The computer finds the order by walking the loop, which is only possible because N is tiny.">
   <Guess {...guess} />
   <ModularOrbit mode="shor" />
 </Lab>

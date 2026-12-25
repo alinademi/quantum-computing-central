@@ -2194,10 +2194,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | iterative-qpe | kitaev-1995-stabilizer | Section 3, Eqs. (16)-(17) and Lemmas 9 and 10 | https://arxiv.org/pdf/quant-ph/9511026v1#page=16 |
 | order-finding | watrous-2025-understanding | Shor's algorithm: Order finding through phase estimation | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#order-finding-through-phase-estimation |
 | order-finding | dewolf-notes | Section 5.3, Shor's period-finding algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=51 |
-| order-finding | shor-1997-algorithms | Sections 4–5, Fourier sampling and continued fractions | https://arxiv.org/abs/quant-ph/9508027 |
+| order-finding | shor-1997-algorithms | Section 5, order finding, chance per run and continued fractions | https://arxiv.org/pdf/quant-ph/9508027v2#page=16 |
 | shor | watrous-2025-understanding | Shor's algorithm: Factoring by order finding | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#factoring-by-order-finding |
 | shor | dewolf-notes | Section 5.2, Reduction from factoring to period-finding | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=49 |
-| shor | shor-1997-algorithms | Sections 4–5, original factoring algorithm | https://arxiv.org/abs/quant-ph/9508027 |
+| shor | shor-1997-algorithms | Section 5, Prime factorization: the reduction and its success chance | https://arxiv.org/pdf/quant-ph/9508027v2#page=15 |
 | discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm | https://arxiv.org/abs/quant-ph/9508027 |
 | discrete-log | roetteler-2017-ecc | Section 3 and resource estimates | https://arxiv.org/abs/1706.06752 |
 | discrete-log | haner-2026-ecdlog | Sections II.B–II.C and Tables I–III, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |

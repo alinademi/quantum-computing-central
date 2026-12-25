@@ -38,6 +38,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | beullens-2022-ibm-note | Beullens | 2022 | Breaking Rainbow takes a weekend on a laptop | IBM Research blog | Docs | University | - | - | https://research.ibm.com/blog/breaking-rainbow-quantum-safe | Published 13 October 2022; an account of the paper, not the paper; read 24 December 2026 |
 | bichsel-2020-silq | Bichsel et al. | 2020 | Silq: a high-level quantum language with safe uncomputation and intuitive semantics | Proceedings of the 41st ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/3385412.3386007 | - | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf | pp. 1-3 |
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
+| biamonte-2008-adiabatic | Biamonte and Love | 2008 | Realizable Hamiltonians for universal adiabatic quantum computers | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.012352 | arXiv:0704.1287 | https://arxiv.org/abs/0704.1287v2 | v2 p. 1; journal text not read |
 | biamonte-2017-qml | Biamonte et al. | 2017 | Quantum machine learning | Nature | Review | Graduate | 10.1038/nature23474 | arXiv:1611.09347 | https://arxiv.org/abs/1611.09347v2 | journal text not read |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bip-360-p2mr | Beast et al. | 2024 | BIP 360: Pay-to-Merkle-Root (P2MR) | Bitcoin Improvement Proposals | Docs | Research | - | - | https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki | Draft, version 0.13.0 |
@@ -2162,8 +2163,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |
 | adiabatic | aaronson-2018-qclec | Section 26.2, The Adiabatic Algorithm | https://www.scottaaronson.com/qclec.pdf#page=223 |
-| adiabatic | aharonov-2007-adiabatic | Section 3, circuit-to-adiabatic simulation | https://arxiv.org/abs/quant-ph/0405098 |
-| adiabatic | jansen-2007-adiabatic | Theorems 3–4, gap and derivative bounds | https://arxiv.org/abs/quant-ph/0603175 |
+| adiabatic | aharonov-2007-adiabatic | Theorem 1.1, equal power up to polynomial cost; proof in Section 3 | https://arxiv.org/pdf/quant-ph/0405098v2#page=3 |
+| adiabatic | jansen-2007-adiabatic | Theorem 3, a proved bound with gap and derivatives | https://arxiv.org/pdf/quant-ph/0603175v3#page=4 |
 | topological-model | nayak-2008-anyons | Full review | https://arxiv.org/abs/0707.1889 |
 | topological-model | freedman-2002-universal | Section 2, braid representations and density | https://arxiv.org/abs/quant-ph/0001108 |
 | cv-model | lloyd-1999-cv | Full paper | https://arxiv.org/abs/quant-ph/9810082 |

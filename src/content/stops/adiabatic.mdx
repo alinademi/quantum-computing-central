@@ -1,9 +1,9 @@
 ---
-description: "Vary the minimum energy gap and runtime of a one-qubit adiabatic path, and compare ground-state probabilities."
-answer: "Adiabatic quantum computation changes a Hamiltonian from an easy ground state toward a solution Hamiltonian; for a smooth path with a nonzero ground-state gap, sufficiently slow ideal evolution keeps the state close to the moving ground state."
+description: "How a slow change of a quantum system's energy rule can compute, and how the energy gap sets the time it needs."
+answer: "Adiabatic quantum computation starts in the easy ground state of one Hamiltonian and slowly changes it into another, whose ground state holds the answer. If the ground state is unique, the gap above it never closes and the path is smooth, then a slow enough change in an ideal system keeps the state close to the ground state of each moment."
 myth:
   claim: "Quantum annealing solves hard problems quickly."
-  truth: "Small gaps can demand long runtimes, often on an inverse-square gap scale. Annealing is not a general fast solver."
+  truth: "The time often grows like one over the gap squared, and for hard problems the gap can be tiny. Annealing is no general fast solver."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,30 +14,58 @@ import { lab, guess, avoidedGuess } from '../../lib/sims/adiabatic.ts';
 
 <Depth level="kid">
 
-Imagine a ball in a bowl whose lowest point moves slowly from one side to another. If you move the bowl gently, the ball can stay near its lowest point. A quantum experiment can similarly begin in the lowest-energy state of an easy system and slowly change the energy rule to encode an answer. The smaller the separation from the next energy level, the more carefully you generally need to move. A rapidly shrinking separation can make the process very slow. Sometimes the ball returns near the lowest point at the end despite wandering earlier. A general, carefully controlled version can do the same computations as a circuit with only polynomial overhead; this does not promise a fast solution to hard puzzles. The picture breaks because a ball with friction settles by itself, but an isolated qubit evolves without friction.
+Imagine a ball at rest at the lowest point of a bowl. Move the bowl slowly, and the ball stays near the lowest point. Jerk the bowl, and the ball swings up the side.
+
+A quantum computer can work in the same way. Start with a simple system in its state of lowest energy. Then slowly change the energy rule, until the state of lowest energy under the new rule is the answer you want. If the change is slow enough, the system stays close to the lowest energy all the way.
+
+How slow is slow enough? It depends on the next higher energy the system can have. If that energy comes very close to the lowest one, you must often go very slowly. For hard puzzles it can come so close that you would wait far too long. So this is no promise of a quick answer. Sometimes the system leaves the lowest energy a little on the way and is close to it again at the end.
+
+A general machine of this kind can do everything that a quantum computer made of gates can do, and the other way round. The extra work stays reasonable.
+
+The picture breaks here: friction brings a real ball to rest. A quantum system that is well shielded has no friction, so nothing makes it settle down again.
 
 </Depth>
 
 <Depth level="student">
 
-Start in |+⟩, the ground state of −X, and [evolve](/learn/time-evolution/) toward the ground state |0⟩ of −Z. Their interpolated Hamiltonian has a minimum gap of √2 in the chosen units. A common adiabatic time-scale estimate is change-rate scale divided by the squared minimum gap: smaller gaps may require much longer runtime, potentially exponential. The first lab instead uses a different path, turning an energy bias from negative to positive with a fixed mixing term. In that lab, halve the minimum gap and increase runtime about fourfold to compare final success. In the second, time 5 nearly reaches 1 despite an earlier dip. Efficient general local adiabatic computation is polynomially equivalent to [universal circuits](/learn/universal/), but this theorem does not establish universality or speed for restricted stoquastic (real nonpositive off-diagonal entries in the chosen basis) [annealing](/learn/annealing/). This simulator is an ideal one-qubit numerical example.
+A [Hamiltonian](/learn/time-evolution/) H is the energy rule of a quantum system. Its state of lowest energy is the **ground state**. The **gap** is the energy difference between the ground state and the next level.
+
+**The method.** Choose a start Hamiltonian whose ground state is easy to make, and an end Hamiltonian whose ground state holds the answer. Begin in the first ground state and change the first Hamiltonian smoothly into the second, over a total time T. The adiabatic theorem says: if the ground state is unique and the gap never closes on the way, then the state comes as close as you like to the ground state of each moment when T is large enough.
+
+**A small example.** Take H(s) = −(1−s)X − sZ, where s = t/T runs from 0 to 1. At the start H = −X, with ground state |+⟩. At the end H = −Z, with ground state |0⟩. The gap is 2√((1−s)² + s²). It is 2 at both ends and smallest in the middle: √2 ≈ 1.41 at s = 1/2. It never closes, so a slow change turns |+⟩ into |0⟩.
+
+**How slow?** A common rule of thumb: T must be much larger than (how fast H changes with s) / (smallest gap)². In the example H changes at rate √2, so this is √2/(√2)² ≈ 0.71. The first lab below uses another path, where you can choose the smallest gap. There the rule gives 2/(smallest gap)². If the gap shrinks exponentially with the size of the problem, this time grows exponentially. The rule is no guarantee, and a longer time does not always end better: small errors on the way can add up or cancel.
+
+**Compared with circuits.** Suppose each part of H acts on only a few qubits, and strengths and times grow at most polynomially with the problem size. Then this model and [circuits](/learn/universal/) can simulate each other with polynomial extra cost. The proof does not cover the restricted Hamiltonians of the usual [annealing](/learn/annealing/) recipe, and it does not say that hard optimization becomes fast.
 
 </Depth>
 
 <Depth level="engineer">
 
-With $\hbar=1$, $H(s)=-(1-s)X-sZ$ and $s=t/T$. The spectral gap is $2\sqrt{(1-s)^2+s^2}$, minimum √2 at s=1/2. For a smooth finite-dimensional path with a unique gapped ground state and that initial state, the adiabatic theorem suppresses transitions as T grows. A rough scale is $T\gg\|\partial_s H\|/\Delta_{\min}^2$; rigorous sufficient bounds also contain derivative and inverse-cubed-gap terms; a small gap alone is not a necessary runtime lower bound. An exponentially small gap can lead to an exponentially long runtime under such schedules. The second lab uses that interpolation. The first instead sweeps $H(s)=(2s-1)Z-gX$, beginning in its exact ground state. Its gap is $2\sqrt{(2s-1)^2+g^2}$, so $\Delta_{\min}=2g$ and $\|\partial_sH\|=2$. Halving g quadruples the rough time scale. Both numerical models use midpoint constant-H exponentials. Final success need not increase monotonically with T: finite-time interference can produce a nearly perfect final overlap even after an earlier dip. Uniform efficiently described local Hamiltonian paths with polynomially bounded norm, smoothness, duration and efficient input/output are polynomially equivalent in computational power to circuits ([Aharonov et al.](https://arxiv.org/abs/quant-ph/0405098)). This result does not establish universality for restricted stoquastic annealing (real off-diagonal entries ≤ 0 in the chosen basis), including this simple minus-X/minus-Z example. No optimization speedup is implied.
+Set $\hbar=1$ and $s=t/T$, and let $H(s)$ be a fixed path with a unique ground state and gap $\Delta(s)>0$. Start in the ground state of $H(0)$. A prime means $d/ds$, and $\|A\|$ is the largest singular value of $A$.
 
-Like [Hamiltonian simulation](/learn/simulation/), the lab builds evolution from short constant-H steps and compares it with instantaneous ground states.
+**Theorem.** Let $P(s)$ project on the ground state of $H(s)$ and $P_T(s)$ on the real state. If H is twice continuously differentiable in finite dimension, then
+
+$$
+\|P_T(s)-P(s)\|\le\frac1T\left[\frac{\|H'(0)\|}{\Delta(0)^2}+\frac{\|H'(s)\|}{\Delta(s)^2}+\int_0^s\!\left(\frac{\|H''\|}{\Delta^2}+\frac{7\|H'\|^2}{\Delta^3}\right)dx\right].
+$$
+
+This is [Theorem 3 of Jansen, Ruskai and Seiler (2007)](https://arxiv.org/pdf/quant-ph/0603175v3#page=4) for one ground level. The probability to be outside the ground state is the square of the left side. So the error goes to 0 as T grows.
+
+**Rule of thumb.** Often people use only $T\gg\max_s\|H'\|/\Delta_{\min}^2$. This is not a theorem. Counterexample: $H(s)=aZ+b(\cos ks\,X+\sin ks\,Y)$ with $k=\pi a/b$ and $T=\pi/2b$. Here $T\Delta^2/\|H'\|=2(a^2+b^2)/ab$, about 100 for $b=a/50$. But the drive is in resonance with the gap, and the final ground-state probability is only $b^2/(a^2+b^2)\approx0.0004$. The rule is no lower bound either: if H does not change, any T works, however small the gap is.
+
+**The two labs.** For $H(s)=-(1-s)X-sZ$ we have $H^2=((1-s)^2+s^2)I$, because X and Z anticommute. The energies are $\pm\sqrt{(1-s)^2+s^2}$ and the gap is $2\sqrt{(1-s)^2+s^2}\ge\sqrt2$, with equality at $s=1/2$. Also $\|H'\|=\|X-Z\|=\sqrt2$, so the rule gives $\sqrt2/2\approx0.71$. The first lab uses $H(s)=(2s-1)Z-gX$. In the same way its gap is $2\sqrt{(2s-1)^2+g^2}$, so $\Delta_{\min}=2g$, $\|H'\|=2$, and the rule gives $2/\Delta_{\min}^2$. It starts in the exact ground state of $H(0)$, which is not a basis state. Both labs multiply many short evolutions with constant H, as in [Hamiltonian simulation](/learn/simulation/), each with H from the middle of its step. The final probability need not grow with T, because transitions at different times interfere.
+
+**Power.** In the model of [Aharonov et al. (2007), Theorem 1.1](https://arxiv.org/pdf/quant-ph/0405098v2#page=3), $H(s)=(1-s)H_{\rm init}+sH_{\rm final}$. Both ends are k-local (each term acts on at most k particles, with k fixed) and have unique ground states, and the first ground state is a product state. The cost is $T\max_s\|H(s)\|$, because a stronger H makes the same evolution faster. With an efficient description and polynomial cost, this model and circuits are polynomially equivalent. Three-local terms are enough. The theorem does not cover stoquastic Hamiltonians, whose off-diagonal entries in the chosen basis are real and ≤ 0. The usual annealing Hamiltonian, with −X fields and Z terms, is of this kind, and so are both labs. It is [unlikely to be universal](https://arxiv.org/pdf/0704.1287v2#page=1) for adiabatic computation. None of this proves a speedup for optimization.
 
 </Depth>
 
-<Lab title="Follow a moving ground state" intro="Vary the minimum gap and runtime in the avoided-crossing model, then compare success." model="Exact simulation" notShown="Exact continuous-time integration or a universal runtime guarantee; midpoint products approximate each specified Hamiltonian (different gap models).">
+<Lab title="Follow a moving ground state" intro="Change the minimum gap and the total time, and compare how often the run ends in the ground state." model="Exact simulation" notShown="Exact integration in continuous time (short steps approximate it), a guaranteed runtime, noise, or more than one qubit.">
   <Guess {...avoidedGuess} />
   <AdiabaticPath />
 </Lab>
 
-<Lab title="Interpolate from −X to −Z" intro="Change the runtime of this separate interpolation with a fixed minimum gap of √2; inspect its instantaneous ground-state probability at each step." model={["Exact simulation", "Sampled from ideal model"]} notShown="Exact continuous-time evolution; this different fixed-gap Hamiltonian is approximated by 1,000 midpoint steps, not a universal runtime guarantee.">
+<Lab title="Interpolate from −X to −Z" intro="Here the minimum gap stays √2. Change the total time and follow the ground-state probability step by step." model={["Exact simulation", "Sampled from ideal model"]} notShown="Exact integration in continuous time (1000 short steps approximate it), a guaranteed runtime, or noise.">
   <Guess {...guess} />
   <GateLab id="adiabatic" lab={lab} />
 </Lab>

@@ -57,7 +57,8 @@ test('Given each setting, then every title, note, start, label and row reads as 
 });
 test('Given the Guess, then its reason names the lab settings that show it',()=>{
  for(const c of lab.controls.slice(0,2))assert.ok(guess.why.includes('"'+c.label+'" to '),c.label);
- assert.deepEqual(guess.choices,['25%','50%','75%','100%']);
+ // (1 + 1/√2)/2 ≈ 0.854 is what comes out without the square.
+ assert.deepEqual(guess.choices,['62.5%','75%','about 85%']);
  assert.equal(guess.question,'The two states are |+⟩ and |1⟩. What is the ideal chance that the helper gives 0?');
- assert.equal(guess.why,'The inner product of |+⟩ and |1⟩ is 1/√2, so the squared overlap is 1/2. The chance of 0 is (1 + 1/2)/2. In the lab, set "First pure state" to + and "Second polar angle (degrees)" to 180, and go to the last step.');
+ assert.equal(guess.why,'The inner product of |+⟩ and |1⟩ is 1/√2, so the squared overlap is 1/2. The chance of 0 is (1 + 1/2)/2. If you forget the square, you get about 85%. In the lab, set "First pure state" to + and "Second polar angle (degrees)" to 180, and go to the last step.');
 });

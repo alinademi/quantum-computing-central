@@ -2502,6 +2502,24 @@ test('a stop not in the beginner labs has no Try this and no fold (#591)', { tim
   assert.equal(await page.locator('.try').count(), 0);
 }));
 
+test('bases: a rounded angle in the picture has "≈", a whole one has not (#655)', { timeout: 180_000 }, () => visit(390, '/learn/bases/', async page => {
+  await page.evaluate(() => {
+    window.drawn = [];
+    const fill = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) { window.drawn.push(text); return fill.call(this, text, ...rest); };
+  });
+  const tool = await readyLab(page, { tag: 'qce-basis-meter' });
+  const slide = (axis, value) => tool.locator(`[data-axis="${axis}"]`).evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, String(value));
+  const drawn = async text => page.waitForFunction(t => window.drawn.includes(t), text);
+  await slide('tilt', 37);
+  await drawn('37°');
+  // cos⁻¹(sin 37° cos 211°) = 121.05…°
+  await tool.locator('input[type="radio"][value="+"]').check();
+  await slide('turn', 211);
+  await drawn('≈ 121°');
+  assert.equal(await page.evaluate(() => window.drawn.includes('121°')), false);
+}));
+
 // Guess why names the lab setting that shows the answer (#595), on the seven First steps stops that named none.
 // `guess` is the sim's own Guess. `labels` are the quoted names in its why: 'control' is a visible button, slider or radio of the tool, 'text' is visible text in it.
 // `shows` does what the why says with every fold closed and checks the answer on the page. Only exact results: no sampled count is asserted.

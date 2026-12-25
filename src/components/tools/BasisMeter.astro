@@ -48,7 +48,7 @@ const bases = ['Z', 'X', 'Y'] as const;
 </qce-basis-meter>
 
 <script>
-  import { CARDINAL, startState, ketText, named, direction, odds, angle, outcomes, describe, recipeText, axisText, shoot, room, expected, view, arc, point, NAMED, CAP, COLS, ROWS, type Axis, type BasisName, type Bit, type StateId, type Vec3 } from '../../lib/sims/bases.ts';
+  import { CARDINAL, startState, ketText, named, direction, odds, angle, outcomes, describe, recipeText, axisText, degText, shoot, room, expected, view, arc, point, NAMED, CAP, COLS, ROWS, type Axis, type BasisName, type Bit, type StateId, type Vec3 } from '../../lib/sims/bases.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2;
@@ -193,10 +193,10 @@ const bases = ['Z', 'X', 'Y'] as const;
         const r = point(id), g = angle(startState(id), axis), pts = arc(r, nv, 24);
         if (pts.length) {
           pts.forEach((p) => { const [x, y] = at(times(p, 0.3)); dot(ctx, x, y, 1.3, C.ink); });
-          const [mx, my] = at(times(pts[12], 0.44));
+          const [mx, my] = at(times(pts[12], 0.44)), text = degText(g).replace('about', '≈');
           ctx.font = `500 11px ${mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.lineWidth = 3; ctx.strokeStyle = C.plate; ctx.strokeText(`${Math.round(g)}°`, mx, my);
-          ctx.fillStyle = C.ink; ctx.fillText(`${Math.round(g)}°`, mx, my);
+          ctx.lineWidth = 3; ctx.strokeStyle = C.plate; ctx.strokeText(text, mx, my);
+          ctx.fillStyle = C.ink; ctx.fillText(text, mx, my);
         }
 
         // The start state: a dotted line from the center and a ring.

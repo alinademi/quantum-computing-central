@@ -193,6 +193,11 @@ test('every row for a length that is not a power of two, every label, and every 
     'Scalar normalization multiplications per transform': '3',
     'Numerical precision': 'Rounded to 8 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).',
   });
+  assert.equal(Object.keys(table({})).at(-1), 'Numerical precision');
+  // A single entry is its own transform. Rounding noise of either sign prints as 0, not as -0 or - 0i.
+  assert.equal(table({ x: '-2i' })['Direct DFT coefficients (positive exponent)'], '≈ [0 - 2i]');
+  for (const x of ['1,1,1', '-1,-1,-1'])
+    assert.match(table({ x })['Direct DFT coefficients (positive exponent)'], /^≈ \[-?1\.73205081 \+ 0i, 0 \+ 0i, 0 \+ 0i\]$/);
   assert.equal(maxDifference([c(1), c(0, 3), c(2)], [c(1), c(4), c(1)]), 5);
   assert.deepEqual(controls(), [['Input list', '1, -1, 1, -1', '1 to 16 comma-separated entries such as 3 or 1-2i. Whole-number real and imaginary parts between −100 and 100.']]);
   assert.equal(table({ x: Array(16).fill('0').join(',') })['Transform length N'], '16');

@@ -78,6 +78,8 @@ test('every readout keeps its own row and sign, for both costs and a slope error
   // W(2) = 48-128+72 = -8, W'(2) = 24·1·(-1) = -24, used -26, next 2 + 26/2 = 15.
   // W(15) = 225·(675-240+18) = 101925.
   assert.deepEqual(show('unequal-wells','2','1/2','-2'),['-8','-24','-26','15','101925','Increased']);
+  // Fractions everywhere: slope 2/3, used 2/3 + 1/2 = 7/6, next 1/3 - (2/5)(7/6) = -2/15, cost 4/225 < 1/9.
+  assert.deepEqual(show('quadratic','1/3','2/5','1/2'),['1/9','2/3','7/6','-2/15','4/225','Decreased']);
   // One step from the small hill between the valleys to the lower valley.
   assert.deepEqual(show('unequal-wells','2','1/24','0'),['-8','-24','-24','3','-27','Decreased']);
 });

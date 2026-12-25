@@ -68,6 +68,8 @@ test('input validation and numerical display',()=>{
     '≈ [-0.80114362 + 0.00000000i, 0.00000000 - 0.59847214i]ᵀ','≈ [-0.59847214 + 0.00000000i, 0.00000000 + 0.80114362i]ᵀ','≈ 1.00000000']);
   assert.deepEqual(value('0','100').slice(0,5),['1','0',
     '≈ [0.86231887 + 0.00000000i, 0.00000000 + 0.50636564i]ᵀ','≈ [0.50636564 + 0.00000000i, 0.00000000 - 0.86231887i]ᵀ','≈ 1.00000000']);
+  // Close to π both the sine and the rate are about -3·10⁻¹⁵: shown as 0, without a minus sign.
+  assert.deepEqual(value('0','3.14159265358979').slice(2,4),['≈ [-1.00000000 + 0.00000000i, 0.00000000 + 0.00000000i]ᵀ','≈ [0.00000000 + 0.00000000i, 0.00000000 + 1.00000000i]ᵀ']);
   assert.equal(value('0','0.00000012')[2],'≈ [1.00000000 + 0.00000000i, 0.00000000 - 0.00000012i]ᵀ');
   for(const t of ['','NaN','Infinity','101','-101','1e2','abc'])assert.throws(()=>parseTime(t));
   for(const t of ['-100','100','0','.5','-1.2'])assert.ok(Number.isFinite(parseTime(t)));

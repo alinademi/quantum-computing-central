@@ -401,3 +401,8 @@ test('the guess: yes, and the reason names the starting dials', () => {
   assert.equal(bt.guess.question, 'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?');
   assert.equal(bt.guess.why, 'Choose "an entangled pair" and press "Best angles", the starting dials: the readout predicts about 85.4%. No fixed local plan can win more than 75% on average, though a small batch may differ by luck.');
 });
+
+test('a chance of 7/16 shows as about 43.8%, also when all dials are turned by the same angle', () => {
+  for (const t of [0, 10, -10, 20]) assert.match(bt.report('quantum', { a: [t, t - 70], b: [t - 10, t + 70] }, bt.emptyTally()), /prediction: about 43\.8% \(S = −0\.5\)/);
+  assert.equal(bt.percent(0.4375 - 1e-16), '43.8%');
+});

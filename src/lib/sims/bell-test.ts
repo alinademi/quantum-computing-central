@@ -196,7 +196,8 @@ export function play(m: Model, d: Dials, n: number, rand: () => number): Tally {
 /** A chance as a percent with at most one decimal: 0.75 -> "75%", 0.8536 -> "85.4%".
  *  Never shows a real chance as 0% or 100%. */
 export function percent(p: number): string {
-  const v = Math.round(p * 1000) / 10;
+  // The nudge undoes float error, so 0.4375 computed as 0.43749999... still shows 43.8%.
+  const v = Math.round(p * 1000 + 1e-9) / 10;
   if (p > 0 && v === 0) return '<0.1%';
   if (p < 1 && v === 100) return '>99.9%';
   return `${v}%`;

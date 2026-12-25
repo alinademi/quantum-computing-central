@@ -53,12 +53,16 @@ A company says that it has built topological qubits. Whether its devices work th
 
 More σ anyons do not help: with the total charge fixed, braids still give only Clifford gates. If each qubit has its own four anyons, a braid between two qubits can also leak out of the code space. So the braids stay inside the Clifford [group](/learn/groups/), and a universal set needs operations from outside it.
 
-[Bravyi (2006)](https://arxiv.org/pdf/quant-ph/0511178v1#page=2) showed that two kinds of prepared states are enough, even if they are very noisy, as long as all braids and fusions are perfect. With four anyons per qubit, the state for a T gate must have an error below 0.14, and the state for a CNOT below 0.38. Here the error is $1-\langle a|\rho|a\rangle$, where $|a\rangle$ is the wanted state and $\rho$ the prepared one.
+[Bravyi (2006)](https://arxiv.org/pdf/quant-ph/0511178v1#page=2) showed that two kinds of prepared states are enough, even if they are very noisy, as long as all braids and fusions are perfect. With four anyons per qubit, his method works if the state for a T gate has an error below 0.14, and the state for a CNOT an error below 0.38. Here the error is $1-\langle a|\rho|a\rangle$, where $|a\rangle$ is the wanted state and $\rho$ the prepared one.
 
 **Fibonacci anyons.** There is one nontrivial type, with τ×τ = 1+τ. For n anyons τ with total charge 1 the dimension is the Fibonacci number $F_{n-1}$, and with total charge τ it is $F_n$ ($F_1=F_2=1$). So three τ with total charge τ give one qubit. With $\varphi=(1+\sqrt5)/2$, one convention is
 
 $$
-R=\begin{pmatrix}e^{-4\pi i/5}&0\\0&e^{3\pi i/5}\end{pmatrix},\qquad F=\begin{pmatrix}\varphi^{-1}&\varphi^{-1/2}\\\varphi^{-1/2}&-\varphi^{-1}\end{pmatrix}.
+R=\begin{pmatrix}e^{-4\pi i/5}&0\\0&e^{3\pi i/5}\end{pmatrix},
+$$
+
+$$
+F=\begin{pmatrix}\varphi^{-1}&\varphi^{-1/2}\\\varphi^{-1/2}&-\varphi^{-1}\end{pmatrix}.
 $$
 
 The braids of $R$ and $FRF$ are dense in the one-qubit gates, up to phase. For six anyons, [Freedman, Larsen and Wang (2002), Theorem 4.1](https://arxiv.org/pdf/quant-ph/0001108v2#page=17) prove density on the spaces of dimension 5 and 8, and from this they build a universal computer.

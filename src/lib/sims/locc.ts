@@ -20,6 +20,7 @@
 //   (M_k)_ii^2 = p_k (P_k y)_i / x_i. They add up to the identity, outcome k has chance p_k, and it leaves a state with
 //   weights P_k y. Alice tells Bob k, and both relabel their levels with that permutation: the state is phi again.
 import { makeGuess } from '../guess.ts';
+import { pct } from '../draw.ts';
 import { c, abs2, add, mul, conj, scale, type C, type State, type Matrix } from '../quantum.ts';
 
 export const MAXD = 4;
@@ -257,11 +258,20 @@ export const GAMBLE = { w: [0.9, 0.1], a: [1 / 3, 1] } as const;
 
 // ---- Words and numbers for the page
 
-/** Ebits for a sentence: "1 ebit", "0.47 ebits", "0 ebits". Two decimals at most, no trailing zeros. */
+/** A number with at most n decimals and no trailing zeros, with "≈" in front when that rounds it. */
+const about = (x: number, n: number): string => {
+  const t = String(Number(tidy(x).toFixed(n)));
+  return Math.abs(Number(t) - x) < 1e-9 ? t : `≈${t}`;
+};
+
+/** Ebits for a sentence: "1 ebit", "≈0.47 ebits", "0 ebits". Two decimals at most. */
 export function ebitText(e: number): string {
-  const t = String(Number(tidy(e).toFixed(2)));
+  const t = about(e, 2);
   return `${t} ${t === '1' ? 'ebit' : 'ebits'}`;
 }
+
+/** A chance as a percent, with "≈" when the whole percent is rounded. */
+export const chanceText = (p: number): string => (Math.abs(p * 100 - Math.round(p * 100)) < 1e-9 ? '' : '≈') + pct(p);
 
 /** Standard deviation of a count with chance p over n independent runs (binomial): sqrt(n p (1 - p)). */
 export const spread = (n: number, p: number): number => Math.sqrt(n * p * (1 - p));
@@ -269,8 +279,8 @@ export const spread = (n: number, p: number): number => Math.sqrt(n * p * (1 - p
 /** The first n sums of the k largest weights, for a sentence: "0.4, 0.8, 1". */
 export const sumsText = (w: readonly number[], n: number): string => sums(w).slice(0, n).map(sumText).join(', ');
 
-/** A sum for a sentence: 0.8, 0.75, 1. */
-export const sumText = (x: number): string => String(Number(tidy(x).toFixed(3)));
+/** A sum for a sentence: 0.8, 0.75, 1, ≈0.333. */
+export const sumText = (x: number): string => about(x, 3);
 
 /** Dot gauge: how many of `n` dots are filled for e ebits, when the full gauge is MAX_E ebits. */
 export const MAX_E = Math.log2(MAXD);
@@ -287,22 +297,31 @@ export function pileGrid(w: number, h: number, n: number, max = 8): { pitch: num
 /** The sentence that names a state and its ebits, so every readout says where it started. */
 export const describe = (s: Named): string => `${s.name} (weights ${s.text}; ${ebitText(ebits(s.w))})`;
 
+/** How many weights are nonzero: the Schmidt rank. */
+const rank = (w: readonly number[]): number => w.filter((x) => x > 0).length;
+
 /** The verdict in words for a start and a target. Names the start state. */
 export function verdictText(from: Named, to: Named): string {
-  const v = compare(from.w, to.w);
+  const v = compare(from.w, to.w), rf = rank(from.w), rt = rank(to.w);
   if (v.same) return `These two have the same weights, so they are the same state up to relabeling levels. Nothing to do, and the way back works too.`;
   if (v.ok) {
     const br = protocol(from.w, to.w)!, n = br.length;
-    const lost = ebitText(Number(v.eFrom.toFixed(2)) - Number(v.eTo.toFixed(2)));
-    return `Yes, every time. Alice measures her half, tells Bob which of ${n} outcome${n > 1 ? 's' : ''} she got, and each side relabels its levels by the rule for that outcome. ${ebitText(v.eFrom)} became ${ebitText(v.eTo)}: ${lost} less, and LOCC cannot take it back every time, since that would raise the entanglement.`;
+    const back = rt < rf ? 'LOCC can never take it back, not even by luck, since the number of nonzero weights cannot rise'
+      : 'LOCC cannot take it back every time, since that would raise the entanglement';
+    return `Yes, every time. Alice measures her half, tells Bob which of ${n} outcome${n > 1 ? 's' : ''} she got, and each side relabels its levels by the rule for that outcome. ${ebitText(v.eFrom)} became ${ebitText(v.eTo)}: ${ebitText(v.eFrom - v.eTo)} less, and ${back}.`;
   }
-  const rank = (w: readonly number[]) => w.filter((x) => x > 0).length, rf = rank(from.w), rt = rank(to.w);
   if (rt > rf) return `No, never, not even by luck: LOCC cannot raise the number of nonzero weights. The start has ${rf}, the target ${rt}.`;
   const k = v.k, a = sumText(v.sumFrom[k - 1]), b = sumText(v.sumTo[k - 1]);
-  const fall = `The k = ${k} largest weights of the start add up to ${a}, the target's only to ${b}. In a change that works every time, that sum can only stay or rise, so this fails.`;
-  const more = v.eTo > v.eFrom ? ` The target also has more entanglement (${ebitText(v.eTo)}) than the start (${ebitText(v.eFrom)}), and LOCC cannot raise it.`
+  const fall = `${k === 1 ? `The largest weight of the start is ${a}, the target's only ${b}.` : `The ${k} largest weights of the start add up to ${a}, the target's only to ${b}.`} In a change that works every time, that ${k === 1 ? 'weight' : 'sum'} can only stay or rise, so this fails.`;
+  const more = v.eTo > v.eFrom ? ` The target also has more entanglement (${ebitText(v.eTo)}) than the start (${ebitText(v.eFrom)}), and LOCC cannot raise it on average.`
     : ` Counting ebits alone would allow it (${ebitText(v.eFrom)} is at least ${ebitText(v.eTo)}), but the ebit count does not decide this.`;
-  return `No, not every time. ${fall}${more}`;
+  return `No, not every time. ${fall}${more} A lucky try can still end with the target.`;
 }
 
-export const guess = makeGuess({question:"Can the starting Bell pair become the 90/10 pair every time using only local actions and messages?",choices:["Yes","No"],answer:canConvert(stateById("bell").w,stateById("p90").w)?0:1,why:"At the starting settings the Bell pair has weights 1/2, 1/2, majorized by 0.9, 0.1. The change is allowed, but the reverse is not deterministic."});
+const [GF, GT] = [stateById('a3').w, stateById('b3').w];
+export const guess = makeGuess({
+  question: 'Alice and Bob share the 40/40/20 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?',
+  choices: ['Yes, every time', 'Not every time, but a lucky try can', 'Never, not even by luck'],
+  answer: canConvert(GF, GT) ? 0 : rank(GT) > rank(GF) ? 2 : 1,
+  why: 'Pick "Three levels, 40/40/20" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.',
+});

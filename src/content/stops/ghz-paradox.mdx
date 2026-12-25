@@ -16,7 +16,7 @@ Three friends sit in far-apart rooms. A referee gives each a card, 0 or 1: all t
 
 They can plan ahead but cannot talk during the game. Every plan fails on at least one of the four deals, so with all four deals equally likely and chosen independently of their plan or qubits, a plan wins at most 3 rounds in 4 on average.
 
-Now give each friend one of three entangled qubits, in a GHZ state. Each measures their qubit one way for a 0 card, another way for a 1 card, and writes the result. With ideal qubits, the team wins every round.
+Now give each friend one of three entangled qubits, in a GHZ state. Each measures their qubit one way for a 0 card, another way for a 1 card, and writes the result. With ideal qubits, ones with no errors, the team wins every round.
 
 Is a note with the answers hidden in each qubit? That picture breaks: notes written in advance are just another plan, and every plan loses sometimes.
 </Depth>
@@ -64,7 +64,7 @@ $$
 
 So the product of outcomes, $(-1)^{a \oplus b \oplus c}$, is $+1$ for 000 and $-1$ otherwise: the team wins with probability 1. The outcomes are uniform over the four strings of the right parity, so each single bit, and each pair, is uniform. Nothing is signalled.
 
-**Paradox.** Suppose each qubit carried results $x_i, y_i = \pm 1$ for $X$ and $Y$, fixed in advance and not changed by the other players' choices. The three $-1$ predictions multiply to $x_1 x_2 x_3 (y_1 y_2 y_3)^2 = x_1 x_2 x_3 = -1$, but $XXX$ predicts $+1$. This rules out local values fixed in advance, not every deterministic theory. Unlike the [CHSH test](/learn/bell-test/), it uses only predictions that hold with certainty.
+**Paradox.** Suppose each qubit carried results $x_i, y_i = \pm 1$ for $X$ and $Y$, fixed in advance, not changed by the other players' choices, and independent of which question is asked. The three $-1$ predictions multiply to $x_1 x_2 x_3 (y_1 y_2 y_3)^2 = x_1 x_2 x_3 = -1$, but $XXX$ predicts $+1$. This rules out such local values fixed in advance, not every deterministic theory. Unlike the [CHSH test](/learn/bell-test/), it uses only predictions that hold with certainty.
 
 With noise, say the GHZ state with probability $v \in [0,1]$ and the fully mixed state $I/8$ otherwise (white noise; $I/8$ wins half the time), the win probability is $(1 + v)/2$. It beats $3/4$ exactly when $v > 1/2$.
 </Depth>

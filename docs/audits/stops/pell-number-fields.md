@@ -13,7 +13,7 @@
 | PN3 | Myth: short integer output for every D; truth: the smallest solution may have exponentially many bits (5-6) | Theorem | PROVEN | Built my own family, D = 2·25^k (Q2): log₂ D < 4.65k + 2, but log₂ x₁ > 7.6·5^(k−1) − 1. At k = 7: 34-bit D, 119208-bit x₁. | Q2; pell.py |
 | PN4 | Kid: squares differ by one after a fixed scaling; 9 − 2·4 = 1 (16) | Example | PROVEN | 3² − 2·2² = 1. | direct |
 | PN5 | Kid, old: "Answers can grow huge, but on a ruler that measures growth by multiplication they sit at equal distances." (16) | Plain-words claim | FALSE as worded (which quantity?) | Read as the whole numbers: x = 3, 17, 99, 577 gives ratios 5.667, 5.824, 5.828, which are not equal. ln x steps are 1.735, 1.761, 1.763. Only x + y√D is exactly geometric. | F1 |
-| PN5' | Kid, new: "Give each answer one size: the first number, plus the second times the square root of the scaling. On a ruler that measures growth by multiplication, these sizes sit at equal distances." ... "equal multiplications of the size" (16, commit `efa0d5e0`) | Plain-words claim | PROVEN | ln(x_k + y_k√D) = k ln u (Q1). | Q1 |
+| PN5' | Kid, new: "Give each answer one size: the first number, plus the second times the square root of the scaling. On a ruler that measures growth by multiplication, these sizes sit at equal distances." (16, commits `efa0d5e0`, `3c1bfc86`) | Plain-words claim | PROVEN | ln(x_k + y_k√D) = k ln u (Q1). | Q1 |
 | PN6 | Kid: Hallgren finds the repeating distance without listing huge numbers; extends to units, principal ideals, ideal classes; lab uses exact arithmetic; picture breaks (16) | Plain-words Scope | SOURCE-VERIFIED / PROVEN | Matches S1 Theorems 2 and 3, Corollary 5.1, and the lab code (BigInt). | S1 |
 | PN7 | Student: x² − Dy² = 1 for positive nonsquare D; D = 2: (3, 2); u has norm one, so all powers solve it (22) | Theorem | PROVEN | Norm is multiplicative (Q1). D square: only the trivial solution exists, and the lesson excludes it. | Q1 |
 | PN8 | Student: Hallgren encodes distances along reduced ideals in a quadratic order; repeats with the regulator; discretization and HSP methods recover this period, not a finite cycle; related phase estimation ideas resolve frequencies (24) | Reported method | SOURCE-VERIFIED | Def. 2.1 (f periodic with period R), Claim 2.1 (shifted grid), Lemma 3.2 and Algorithm 3.1 (Fourier sampling over Z_q, continued fractions). "Related" phase estimation is a fair pointer, not a claim that Hallgren uses phase estimation. | S1 pp. 6-12 |
@@ -71,7 +71,7 @@ S1-S4 have the same SHA-256 as the bodies recorded in the #4 follow-up (2026-12-
 
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
-| F1 | P2 (misleading) | `pell-number-fields.mdx:16` kid | "Answers ... sit at equal distances" on a multiplication ruler. The answers a kid sees are whole numbers, and x = 3, 17, 99, 577 are not equally spaced on a log ruler (ratios 5.667, 5.824, 5.828). Only x + y√D is. | `efa0d5e0` names the size x + y√D in plain words |
+| F1 | P2 (misleading) | `pell-number-fields.mdx:16` kid | "Answers ... sit at equal distances" on a multiplication ruler. The answers a kid sees are whole numbers, and x = 3, 17, 99, 577 are not equally spaced on a log ruler (ratios 5.667, 5.824, 5.828). Only x + y√D is. | `efa0d5e0`, trimmed in `3c1bfc86`: names the size x + y√D in plain words |
 | F2 | P3 | `:24`, `:32` | "Units are invertible algebraic integers": unit and invertible depend on the ring (Z[√5] vs the ring of integers, which contains φ). Suggest "elements of the ring whose inverse is also in the ring". | list only |
 | F3 | P3 | sim row label and status line | "Fundamental ln period" is the norm-one period. For D = 2, 5, 13 the order's regulator is half of it. Suggest "Norm-one ln period". | list only |
 
@@ -83,8 +83,8 @@ Earlier audits: I agree with batch 08 and the #4 follow-up. They did not flag F1
 - The 21 February 2026 ePrint PDF of de Boer and Felderhoff (eprint.iacr.org not contacted).
 - Native screen reader: #587.
 
-## Changed claims, 2026-12-25, revision efa0d5e0d382c6697d82ee7112988b0412e56fb3
+## Changed claims, 2026-12-25, revision 3c1bfc86e5beb4663cf9471db855f7eb560769be
 
 | ID | New text | Status | Evidence |
 |---|---|---|---|
-| PN5' | kid (16): "Answers can grow huge. Give each answer one size: the first number, plus the second times the square root of the scaling. On a ruler that measures growth by multiplication, these sizes sit at equal distances." ... "equal steps on it are equal multiplications of the size, not equal gaps between the whole numbers." | PROVEN | Q1 |
+| PN5' | kid (16): "Answers can grow huge. Give each answer one size: the first number, plus the second times the square root of the scaling. On a ruler that measures growth by multiplication, these sizes sit at equal distances." To stay within the 150-word limit the lab sentence became "The lab shows the smallest answer and its powers exactly." (the whole numbers are exact BigInt values), and "made from just one number" became "made from one number". | PROVEN | Q1; sim code |

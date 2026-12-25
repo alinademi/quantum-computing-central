@@ -67,7 +67,7 @@ The search covers what was found on 2026-12-25. It is not a proof that no algori
 
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
-| F1 | P2 (missing hypothesis) | `non-abelian-hsp.mdx:3` answer, `:23` student; `:33` made explicit too | "few oracle queries suffice" with no group class. For infinite groups this is false: Kuperberg 2025, Corollary 1.3 gives 2^Θ(n) quantum queries for normal HSP existence in the non-abelian free group F_k. EHK needs G finite. | `c541c57c` adds "For finite (non-abelian) groups" and "in any finite group G" |
+| F1 | P2 (missing hypothesis) | `non-abelian-hsp.mdx:3` answer, `:23` student; `:33` made explicit too | "few oracle queries suffice" with no group class. For infinite groups this is false: Kuperberg 2025, Corollary 1.3 gives 2^Θ(n) quantum queries for normal HSP existence in the non-abelian free group F_k. EHK needs G finite. | `c541c57c` adds "For finite (non-abelian) groups" and "in any finite group G"; `3c1bfc86` trims three words |
 | F2 | P3 | `:33` | "There is no universal quantum-versus-classical time separation" can be read as a proof that none exists. Say "No general quantum-versus-classical time separation is proven." | list only |
 | F3 | P3 | `:37` lab intro | It says "exact weak Fourier probabilities", but the page shows them rounded to whole percents. | list only |
 
@@ -79,10 +79,10 @@ Earlier audit (batch 08, NH1-NH8): I agree with all of its rows. It did not cons
 - Kuperberg 2025 proofs (used only as a counterexample to an unscoped claim; preprint).
 - Native screen reader: #587.
 
-## Changed claims, 2026-12-25, revision c541c57cb99e387213052cfd45f78e003f4a8da8
+## Changed claims, 2026-12-25, revision 3c1bfc86e5beb4663cf9471db855f7eb560769be
 
 | ID | New text | Status | Evidence |
 |---|---|---|---|
 | NA2' | answer (3): "For finite non-abelian groups, hidden subgroup algorithms use coset states ...; few oracle queries suffice, but no general polynomial-time method ... is known." | PROVEN / SOURCE-VERIFIED | P1, S1, S6 |
-| NA8 | student (23): "For finite groups, few queries suffice in principle, but no efficient general algorithm is known." | PROVEN / SOURCE-VERIFIED | P1, S6 |
+| NA8 | student (23): "For finite groups, few queries suffice in principle, but no efficient general algorithm is known." To stay within the 150-word limit, "frequencies become matrix representations, not scalar characters" became "frequencies become matrix representations" (`3c1bfc86`); the contrast with "scalar frequencies" stays in the first sentence. | PROVEN / SOURCE-VERIFIED | P1, S6 |
 | NA16 | engineer (33): "show identification in any finite group G with O(log |G|) oracle queries and bounded error" | PROVEN / SOURCE-VERIFIED | P1, S1 Theorem 1 ("Let G be a finite group") |

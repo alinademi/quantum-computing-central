@@ -61,7 +61,7 @@ $$
 P_p\{L(K)\le p\le U(K)\}\ge1-\alpha .
 $$
 
-The coverage is generally conservative, not identically $1-\alpha$, because counts are discrete. For n = 10, p = 1/2 and α = 1/20 the interval misses p only when K is 0, 1, 9 or 10, which has chance $22/1024$, so the coverage is $1002/1024\approx97.9\%$. Brown, Cai and DasGupta note that this interval is wider than needed unless the guarantee itself is required. This is a repeated-sample property of the interval procedure, not a posterior probability assigned to the fixed parameter after seeing data.
+The coverage is generally conservative, not identically $1-\alpha$, because counts are discrete. For n = 10, p = 1/2 and α = 1/20 the interval misses p only when K is 0, 1, 9 or 10, which has chance $22/1024$, so the coverage is $1002/1024\approx97.9\%$. Brown, Cai and DasGupta advise against this interval in practice unless that guarantee is demanded, and say that better exact methods exist even then. This is a repeated-sample property of the interval procedure, not a posterior probability assigned to the fixed parameter after seeing data.
 
 For the two-sided test $H_0:p=p_0$ against $H_1:p\ne p_0$, with $p_0\in[0,1]$ also fixed before seeing the data, use the equal-tailed p-value
 

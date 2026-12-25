@@ -15,25 +15,27 @@ import { lab, guess } from '../../lib/sims/gates.ts';
 
 Imagine two waves on a pond. They can meet and make a bigger wave, or cancel each other. Now imagine a device that changes their shapes according to a fixed rule. Suppose that rule preserves the total strength of the two waves and has a reverse, so you can get the original waves back.
 
-A qubit also carries numbers called amplitudes. An ideal quantum gate changes those numbers without losing information. Its rule is written as a table of numbers called a matrix. Try an ideal gate, then run its exact reverse without measuring in between, and you get the original qubit back. The picture breaks because qubit amplitudes are complex numbers, not physical ripples of water; the total probability is the sum of their squared sizes, not the height of the combined waves.
+A qubit also carries numbers called amplitudes. An ideal quantum gate, with nothing outside disturbing the qubit, changes those numbers without losing information. Its rule is written as a table of numbers called a matrix. Try an ideal gate, then run its exact reverse without measuring in between, and you get the original qubit back. In the lab, letters such as H and X name gates, and the small sign † marks the reverse of a gate. The picture breaks because qubit amplitudes are complex numbers, not physical ripples of water; the total probability is the sum of their squared sizes, not the height of the combined waves.
 
 </Depth>
 
 <Depth level="student">
 
-An ideal [qubit](/learn/qubit/) has two amplitudes. A one-qubit gate multiplies that pair by a two-by-two matrix. X exchanges the amplitudes, H gives their sum and difference over √2, and Z changes the sign of the amplitude for 1. Every ideal gate preserves the sum of the squared sizes of the amplitudes, which is always 1.
+A [qubit](/learn/qubit/) in a pure state has two amplitudes, for 0 and for 1. An ideal one-qubit gate, on a qubit that nothing outside disturbs (a closed system), multiplies that pair by a two-by-two matrix. X exchanges the amplitudes. H gives their sum and difference, each divided by √2. Z, S and T leave the amplitude for 0 alone and multiply the amplitude for 1 by −1, i and (1 + i)/√2. Y exchanges the two, then multiplies the new amplitude for 0 by −i and the new one for 1 by i.
 
-A gate has an inverse: use the inverse after the gate, without measuring in between, and the entire state returns, not just its 0/1 odds. In the lab choose H and compare the [superpositions](/learn/superposition/) |+⟩ and |−⟩. They start with identical 0/1 odds but after H and measurement give opposite results. In a separate run without measurement, undo the gate. Measurement is different: it can leave a record and change the state.
+These matrices are unitary: they keep the sum of the squared sizes of the amplitudes, which is always 1. Take 0.6 and 0.8, where 0.36 + 0.64 = 1. X gives 0.8 and 0.6. H gives 1.4/√2 and −0.2/√2, with squares 0.98 and 0.02, and the sum is 1 again.
+
+Each gate has an inverse, written with a † in the lab. Use it after the gate, without measuring in between, and the entire state returns, not just its 0/1 odds. In the lab choose H and compare the [superpositions](/learn/superposition/) |+⟩ and |−⟩. They start with identical 0/1 odds, but after H a measurement gives 0 for |+⟩ and 1 for |−⟩, every time. Measurement and reset are not such gates. Reset sends every state to |0⟩, and measuring |+⟩ or |−⟩ can leave the same state |0⟩, so no gate can undo them.
 
 </Depth>
 
 <Depth level="engineer">
 
-A gate on $n$ qubits is a $2^n$ by $2^n$ matrix $U$ satisfying $U^\dagger U=I$. For states $\psi,\phi$, $(U\psi)^\dagger U\phi=\psi^\dagger\phi$, so normalization is preserved. The inverse is $U^\dagger$ because a square matrix with a left inverse is invertible. For example H has rows $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$. It sends $(1,1)^T/\sqrt2$ to $(1,0)^T$ and $(1,-1)^T/\sqrt2$ to $(0,1)^T$. These inputs have identical Z-basis odds but H followed by measurement distinguishes them; the measured odds alone were not the state. For a circuit applying $U$ then $V$, the resulting matrix is $VU$. A general physical operation can be a channel rather than a unitary, but the ideal gates here are unitaries.
+An ideal gate on $n$ qubits that form a closed system is a $2^n$ by $2^n$ unitary matrix $U$: $U^\dagger U=I$, where $U^\dagger$ is the conjugate transpose of $U$. For states $\psi,\phi$, $(U\psi)^\dagger U\phi=\psi^\dagger U^\dagger U\phi=\psi^\dagger\phi$; with $\phi=\psi$ this says that total probability is preserved. The inverse is $U^\dagger$, because a left inverse of a square matrix is also its right inverse. For example H has rows $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$. It sends $(1,1)^T/\sqrt2$ to $(1,0)^T$ and $(1,-1)^T/\sqrt2$ to $(0,1)^T$. These inputs have identical Z-basis odds but H followed by measurement distinguishes them; the measured odds alone were not the state. For a circuit applying $U$ then $V$, the resulting matrix is $VU$. The first gate stands on the right. Reset, measurement and most noise are not unitary gates; the general description is a [channel](/learn/channels/).
 
 </Depth>
 
-<Lab title="Apply and undo a gate" intro="Compare the input, the transformed amplitudes, the unitarity error and the inverse." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Apply and undo a gate" intro="Compare the start state, the amplitudes after the gate, and the state after its inverse. Check that total probability stays 1." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="gates" lab={lab} />
 </Lab>

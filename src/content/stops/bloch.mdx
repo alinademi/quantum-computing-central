@@ -18,7 +18,7 @@ Think of a globe. Put 0 at the North Pole and 1 at the South Pole. Every superpo
 
 How far south the spot sits sets the odds. Near the North Pole you almost always read 0. On the equator, 0 and 1 are equally likely. A qubit that starts as 0 sits at the North Pole, and a Hadamard gate moves it to the equator.
 
-How far around the spot sits, east or west, is the relative phase, except at either pole. It does not change the odds of 0 and 1. It matters later, when amplitudes add up or cancel.
+How far around the spot sits, east or west, is called the relative phase, except at the poles, where there is no "around". It does not change the odds of 0 and 1. It matters when a gate comes before you measure, because then amplitudes can add up or cancel.
 
 Where the picture breaks: the globe is a map of the qubit's state, not a place in space. And you can't read the spot off one qubit. Measure it and you get just 0 or 1.
 
@@ -33,7 +33,7 @@ A qubit in a pure state is a|0⟩ + b|1⟩, with two complex amplitudes. Two ang
 
 Why only two? The odds must add up to 1, and turning both amplitudes by the same angle (a global phase) changes nothing you can measure.
 
-The height of the point sets the odds: the chance of 0 is (1 + height)/2. Started as 0, then a Hadamard gate, the qubit is |+⟩, on the equator at height 0: a 50% chance of 0. φ leaves these odds alone, but it changes results in [other bases](/learn/bases/). Opposite points, like |0⟩ and |1⟩, are orthogonal: a measurement along the line through them tells them apart every time. For |0⟩ and |1⟩ that is the usual 0/1 measurement. Points inside the ball are mixed states, like a noisy qubit.
+The height of the point sets the odds. The height is cos θ: 1 at the top, 0 on the equator, −1 at the bottom. The chance of 0 is (1 + height)/2. At θ = 60° the height is 0.5, so the chance of 0 is 1.5/2 = 75%. Started as 0, then a Hadamard gate, the qubit is |+⟩, on the equator at height 0: a 50% chance of 0. φ leaves these odds alone, but it can change results in [other bases](/learn/bases/). Opposite points, like |0⟩ and |1⟩, are orthogonal: a measurement along the line through them tells them apart every time. For |0⟩ and |1⟩ that is the usual 0/1 measurement. Points inside the ball are mixed states, like a noisy qubit.
 
 </Depth>
 

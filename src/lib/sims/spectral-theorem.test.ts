@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { defaults } from './math-lab.ts';
 import { c, add, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
 import { guess, isNormal, isHermitian, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, formatApprox, mathLab } from './spectral-theorem.ts';
@@ -169,4 +170,33 @@ test('each wrong input gets its own message, and the printed checks are the comp
   const gaps=[matrixGap(fromSpectrum(s),toNumeric(a)),matrixGap(matMul(dagger(s.u),matMul(toNumeric(a),s.u)),s.d)];
   assert.ok(gaps.every(x=>x>0),'choose an input with rounding errors');
   assert.deepEqual(mathLab.run({a:text}).filter(r=>r.label.startsWith('max')).map(r=>r.value),gaps.map(checkErrorText));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from A = 3I + (1+i)H, H = (1 2-i; 2+i -1), H² = 6I.
+  assert.deepEqual(mathLab.run({a:'4+i 3+i;1+3i 2-i'}).slice(0,11).map(r=>[r.label,r.value]),[
+    ['AA† (exact)','[27, 12-6i] [12+6i, 15]'],
+    ['A†A (exact)','[27, 12-6i] [12+6i, 15]'],
+    ['Normal?','Yes: the products agree.'],
+    ['Eigenvalue 1 (approx.)','5.449489743 + 2.449489743i'],
+    ['Projector 1 (approx.)','[0.704124145, 0.40824829 - 0.204124145i] [0.40824829 + 0.204124145i, 0.295875855]'],
+    ['Eigenvalue 2 (approx.)','0.550510257 - 2.449489743i'],
+    ['Projector 2 (approx.)','[0.295875855, -0.40824829 + 0.204124145i] [-0.40824829 - 0.204124145i, 0.704124145]'],
+    ['U (columns are eigenvectors, approx.)','[0.839121055, -0.486518945 + 0.243259472i] [0.486518945 + 0.243259472i, 0.839121055]'],
+    ['D (diagonal, approx.)','[5.449489743 + 2.449489743i, 0] [0, 0.550510257 - 2.449489743i]'],
+    ['Rebuilt A from weighted projectors (approx.)','[4 + i, 3 + i] [1 + 3i, 2 - i]'],
+    ['U†AU (approx.)','[5.449489743 + 2.449489743i, 0] [0, 0.550510257 - 2.449489743i]'],
+  ]);
+  // By hand: (1, -i) and (1, i), each over √2, belong to i and -i. Each column of U is one of them.
+  const turn=mathLab.run({a:'0 -1;1 0'});
+  assert.equal(turn.find(r=>r.label.startsWith('U (columns'))!.value,'[0.707106781, 0.707106781] [-0.707106781i, 0.707106781i]');
+  assert.equal(turn.find(r=>r.label.startsWith('D (diagonal'))!.value,'[i, 0] [0, -i]');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('between -100 and 100'));
+  for(const input of [{a:'100 0;0 -100'},{a:'100i 0;0 -100i'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{a:'101 0;0 0'},{a:'-101 0;0 0'},{a:'101i 0;0 0'},{a:'-101i 0;0 0'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

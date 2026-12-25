@@ -111,6 +111,13 @@ test('lab displays computed norms and supports or rejects shape appropriately',(
   for(const s of ['','1 2 3;4 5 6;7 8 9','101','2.5'])assert.throws(()=>mathLab.run({a:s}));
 });
 
+test('the hint says how a comma is read, since 1,2;3,4 is one column of complex entries',()=>{
+  const value=(a:string,label:string)=>mathLab.run({a}).find(r=>r.label.startsWith(label))!.value;
+  assert.equal(value('1,2','Ordinary trace'),'1+2i');
+  assert.match(value('1,2;3,4','Ordinary trace'),/Undefined/);
+  assert.match(mathLab.controls[0].hint??'',/1,2 means 1\+2i/);
+});
+
 test('submultiplicativity and accumulated unitary gate error bound',()=>{
   const a=get('1 2;3 4'),b=get('2 i; -i 1');
   assert.ok(matrixNorms(multiply(a,b)).operator<=matrixNorms(a).operator*matrixNorms(b).operator+svdTolerance);

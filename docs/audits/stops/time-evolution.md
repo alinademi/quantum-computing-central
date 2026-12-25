@@ -74,3 +74,9 @@ The student level writes the phase factor of an eigenstate and says that, of the
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The review found that the note on rounding was false for chances under 1% and over 99%, and that no test had a small energy that is not 0. Both were repaired before this revision.
+
+Open, small (P3): with "≈", a number that is 1 only after rounding is shown as 1. At tilt 5° the energy of |0⟩ reads "≈ 1.00 × ħω/2" for 0.9962, and after half a turn the state starts with "≈ −i|0⟩" for a size of 0.9962.

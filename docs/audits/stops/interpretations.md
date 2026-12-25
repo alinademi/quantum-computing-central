@@ -87,3 +87,9 @@ The lesson and the lab say that a search for X-rays in 2026 excluded GRW's numbe
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay. The Nature and Nature Physics articles themselves: nature.com was not opened, so the preprint and the supplement were read. The Pusey, Barrett and Rudolph theorem and relational quantum mechanics are not in the Scope and not on the page. Which view is right: the page gives no verdict.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The review tried five small errors that move a dot at extreme draws, and no test saw them. Tests were added before this revision.
+
+Open, small (P3): a place draw above about 1 − 10⁻¹⁵ lands short of the true value (see the lab comparison).

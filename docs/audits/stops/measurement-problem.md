@@ -71,3 +71,9 @@ The answer says that the superposition comes from the start of the qubit. All le
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay. Maudlin 1995 and Wigner 1961 in the original. Which view is right: the page says that this is open.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The audit above rebuilt the lab from exact fractions for 0 to 60 molecules and all three tests, 0 differences.
+
+Open, small (P3): at 3 molecules the readout says "about 86%" and, for the gap to 50%, "about 36.5%". The two are rounded to different places (86.45% and 36.45%).

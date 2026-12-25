@@ -70,3 +70,7 @@ The kid level says that the coin is fair and what a pure state is. The student l
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The audit above compared 90,000 readouts with its own numbers, 0 differences, and the page gave the same text at 900 of them.

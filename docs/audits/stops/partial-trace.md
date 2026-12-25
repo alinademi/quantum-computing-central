@@ -70,3 +70,7 @@ The kid level starts with the photo and explains the lab words. The engineer lev
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The audit above rebuilt all 202 settings and all counts of 100, 200 and 300 pairs from whole-number arithmetic, 0 differences.

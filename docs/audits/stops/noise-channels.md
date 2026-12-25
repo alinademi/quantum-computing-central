@@ -71,3 +71,7 @@ The answer names the strengths. The kid level explains coherence, dephasing, bas
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay. The canvas pictures were looked at by eye at 320px for one setting; their dot positions are tested only through the layout numbers.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The audit above compared 12,120 texts over all 2,424 settings with its own numbers, 0 differences, and the page gave the same texts.

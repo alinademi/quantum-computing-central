@@ -71,3 +71,9 @@ The kid level explains levels, the inverse Fourier gate, the phase step and the 
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay. The canvas pictures were looked at by eye at 320px for one setting; their dot positions are tested only through the layout numbers.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The review tried a small error in the code that picks a result. With the largest draw below 1 it gave a qubit the result 2, and no test saw it. A test was added before this revision.
+
+Open, small (P3): the lab starts at a phase step of 120°, which gives 1 every time. The Guess asks about 240°, the next step.

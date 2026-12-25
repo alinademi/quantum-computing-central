@@ -73,3 +73,7 @@ The kid level says what the phase turn φ and the stripes are. The engineer leve
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay. The canvas pictures were looked at by eye at 320px for one setting; their dot positions are tested only through the layout numbers.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The review found that no test had a best guess between 99% and 99.9%. A test for 25 particles at 45° ("about 99.5%") was added before this revision.

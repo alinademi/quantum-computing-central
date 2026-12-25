@@ -73,3 +73,9 @@ Observables can change, not always do. The student level says where the turn pic
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The review found that "conserved" needs an observable with no time dependence of its own, and that no test had a chance close to the limits for "under 1%" and "over 99%". Both were repaired before this revision.
+
+Open, small (P3): for the x drive and Z, the box of the sum shows P(0) "≈ 1.00" at 1° and "≈ 0.00" at 179°, beside "over 99%" and "under 1%" in the readout.

@@ -69,3 +69,9 @@ The student level says what a pure state is. The engineer level explains ρ ≥ 
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay.
+
+## Independent review, 2026-12-25, revision 3fb9ae4368266b55985babe9bbacf9e5e588bb6f
+
+PASS. The review is the `Review:` line for this revision on [#654](https://github.com/alinademi/quantum-computing-central/issues/654). The audit above compared the readouts and recipe texts at all 101 settings of p with its own numbers, 0 differences.
+
+Open, small (P3): `docs/curriculum.md`, line 88, names de Wolf §15.1 for this lesson, but the page no longer links it.

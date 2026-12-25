@@ -319,8 +319,8 @@ export const countText = (n: number, shown: number): string => (shown ? `${n} of
 export const valueText = (gamma: number): string => `${gamma} ${gamma === 1 ? 'degree' : 'degrees'}, overlap ${num(overlap(gamma))}`;
 
 export const guess = makeGuess({
-  question: 'At the starting 45° angle, approximately how often is Best guess right?',
-  choices: ['75%', '85%', '100%'],
-  answer: [75,85,100].indexOf(Math.round(100*rates('best',45).right)),
-  why: 'The best basis gives (1 + 1/√2)/2, about 85%. The plain 0/1 basis gives 75%.'
+  question: 'Keep the starting 45° angle, but pick “Never wrong” under “Measurement”. About how often does it name the right state?',
+  choices: ['29%', '50%', '85%'],
+  answer: [29, 50, 85].indexOf(Math.round(100 * rates('sure', 45).right)),
+  why: '“Never wrong” names the state with chance 1 − 1/√2, about 29%, and says “not sure” the rest of the time. “Best guess” is right about 85% of the time, but it is sometimes wrong.'
 });

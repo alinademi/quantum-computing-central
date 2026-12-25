@@ -431,10 +431,10 @@ test('the never-wrong measurement as a circuit: a 4x4 unitary on |ψ>|0>, then a
   close(p[1], 1 - S2, 1e-9); close(p[0], 0, 1e-12);
 });
 
-test('first Guess agrees with independent exact Helstrom value at 45 degrees', () => {
-  const optimum = (1 + 1/Math.sqrt(2))/2;
+test('the Guess agrees with the exact never-wrong limit 1 − cos 45°', () => {
+  const optimum = 1 - 1/Math.sqrt(2);
   assert.equal(sd.guess.choices[sd.guess.answer], String(Math.round(100*optimum))+'%');
-  assert.equal(sd.guess.choices[sd.guess.answer], '85%');
+  assert.equal(sd.guess.choices[sd.guess.answer], '29%');
   assert.equal(sd.eig2([[q.c(1e-13),q.c(0)],[q.c(0),q.c(-1e-13)]]).deg,0);
 });
 
@@ -496,6 +496,6 @@ test('the readout after a batch, the names and the Guess, word for word', () => 
   assert.equal(sd.describe('sure', 60, [[90, 0, 110], [0, 104, 96]]),
     'Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = 0.50|0⟩ + 0.87|1⟩, each half the time. They are 60° apart, with overlap 0.50. Never wrong: it names the state 50% of the time and says “not sure” 50% of the time, and it is never wrong. No never-wrong measurement names the state more often. This batch of 400 shots: 194 right, 0 wrong, 206 not sure.');
   assert.deepEqual(sd.NAMES, { best: 'Best guess', sure: 'Never wrong', plain: 'Plain 0 or 1' });
-  assert.deepEqual(sd.guess, { question: 'At the starting 45° angle, approximately how often is Best guess right?', choices: ['75%', '85%', '100%'], answer: 1,
-    why: 'The best basis gives (1 + 1/√2)/2, about 85%. The plain 0/1 basis gives 75%.' });
+  assert.deepEqual(sd.guess, { question: 'Keep the starting 45° angle, but pick “Never wrong” under “Measurement”. About how often does it name the right state?', choices: ['29%', '50%', '85%'], answer: 0,
+    why: '“Never wrong” names the state with chance 1 − 1/√2, about 29%, and says “not sure” the rest of the time. “Best guess” is right about 85% of the time, but it is sometimes wrong.' });
 });

@@ -40,9 +40,9 @@ The page gives no SIC numbers and no best chance for telling |0⟩ from |+⟩ (t
 
 ## Lab
 
-All 181 angles in all three modes were compared with separate code: chances, amplitudes and the projections, largest difference 6e-16. The test now holds all 543 readouts, the slider texts and the lines on the parts word for word. The old Guess asked for the 50% shown on the start screen. The new one asks how often A comes up for |0⟩ in the trine, and the note that gave the rule 2/3 on the start screen now shows only when the trine is picked. In the browser every control was used by keyboard at 320 and 1280 px, with no error and no overflow.
+All 181 angles in all three modes were compared with separate code: chances, amplitudes and the projections, largest difference 6e-16. The test now holds all 543 readouts, the slider texts and the lines on the parts word for word. The old Guess asked for the 50% shown on the start screen. The new one asks how often B comes up for |1⟩ in the trine, and the note that gave the rule 2/3 on the start screen now shows only when the trine is picked. In the browser every control was used by keyboard at 320 and 1280 px, with no error and no overflow.
 
-`mutall` made 415 one-place changes; 108 go unseen (147 of 402 before). Each was run over all angles and modes, the texts, the draws and the dot grid: none changes anything.
+`mutall` made 416 one-place changes; 109 go unseen (147 of 402 before). Each was run over all angles and modes, the texts, the draws and the dot grid: none changes anything.
 
 ## Findings
 
@@ -55,6 +55,8 @@ All 181 angles in all three modes were compared with separate code: chances, amp
 | V5 | P3 | line 17 | Kid level opened with "real amplitudes" and "Bloch sphere" without a meaning. | f24367213ae029d395bbb056d892e81159ea5026 |
 | V6 | P3 | references | The reader link opened one page before the definition. | f24367213ae029d395bbb056d892e81159ea5026 |
 | V7 | P2 | `povm.test.ts` | The dot grid and the Guess texts could change unseen. | e0e828f333093a661c9e5ced0ce1cf0ceda8c820 |
+| V8 | P2 | Guess | The student text gives the 2/3 for \|0⟩ that the second Guess asked for. | 2bd7d69ba0c19a34bfc0e620c0ba5a6b9f346fba |
+| V9 | P2 | lines 51, 53, `TrineMeter.astro` | "Isometry", "informationally complete" and the lab word "projector" had no meaning there. | 854c44a05b592e1fac4c1db5bc9e4cbe8612fbf4 |
 
 ## Source manifest
 
@@ -65,9 +67,9 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=330 | v1 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF p. 330 (324) definition; p. 340 (334) Naimark; p. 342 (336) proof |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 | as served 2026-12-25 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | PDF p. 139-140 (127-128), section 15.1 |
 
-## Changed claims, 2026-12-25, revision 9ccdf2da2801e5801213ea5accf437789b217a10
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
-New: a part is a matrix and gives the chance ⟨ψ|E|ψ⟩; projectors that add up to I are at right angles (P1); the helper measurement as projectors |k⟩⟨k|⊗I (P3); two sure outcomes would need a right angle, and "each of them" (P4); the short proofs of 2/3 and 62% (P5); the Guess (2/3, P2).
+New: a part is a matrix and gives the chance ⟨ψ|E|ψ⟩; projectors that add up to I are at right angles (P1); the helper measurement as projectors |k⟩⟨k|⊗I (P3); two sure outcomes would need a right angle, and "each of them" (P4); the short proofs of 2/3 and 62% (P5); the Guess: for |1⟩ the trine gives A 0, B and C 1/2, since (2/3) sin²120° = 1/2 (P2).
 
 ## Not checked
 

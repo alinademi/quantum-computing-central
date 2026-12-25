@@ -53,7 +53,7 @@ No new source. The cited pages were opened a second time the same day. No page w
 - Before the fixes: 9,184 small real amplitudes showed as "0.00", 400 as "1.00" though not 1, and 483,440 rounded chances had no "about" (F6).
 - Browser at 1280 px: 63 settings, 100 pairs on 33 of them, New, Show, Clear and the Guess (one wrong and the right choice): 0 mismatches, 0 console errors.
 - Pages at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: 0 problems.
-- Planted errors: `mutall.mjs` made 360 changes in S, one at a time. The first run left 61 unseen, the last run 45. Each of the 45 was run over the lab settings (three fixed states, 1,860 random ones): no text and no number to 1e-9 changed. They are the order of two arguments, `<` against `<=`, clean-up of rounding dust and tests of the same fact twice.
+- Planted errors: `mutall.mjs` made 371 changes in S, one at a time. The first run (360 changes) left 61 unseen, the last run 48. Each of the 48 was run over the lab settings (three fixed states, 1,860 random ones): no text and no number to 1e-9 changed. They are the order of two arguments, `<` against `<=`, clean-up of rounding dust and tests of the same fact twice.
 
 ## Findings
 
@@ -65,8 +65,10 @@ No new source. The cited pages were opened a second time the same day. No page w
 | F4 | P2 | L44, L46 | "That eigenspace" had no meaning; the chance used λ_i past the rank | d972aa95 |
 | F5 | P2 | T, note | False for other states with equal coefficients | d972aa95: now about this Bell pair |
 | F6 | P3 | L16, L22, S, T | "Pure state" at kid level; one dial does not reach each basis; "0.00", "1.00" and rounded numbers without "about" | d972aa95; more tests in 19e58e8b and 08ac88bb |
+| F7 | P2 | S, Guess | The student text works out the same pair and gives the matching bases, so it answered the Guess | 2bd7d69b: the question is now the pair with the two turns swapped |
+| F8 | P3 | S | "about near 1"; an amplitude of 0.9998 shown as 1.00 | c513ffc8, d53f747f |
 
-## Changed claims, 2026-12-25, revision 08ac88bba4e07f56a2690db464035e6144e30b1a
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -76,7 +78,7 @@ No new source. The cited pages were opened a second time the same day. No page w
 | sc-08b | Any orthonormal vectors can complete either basis; for a repeated λ any orthonormal basis of the eigenspace of ρ_A for λ² | PROVEN | Proof 2 |
 | sc-10b | Chance λ_i² if i = j ≤ r and 0 otherwise | PROVEN | Proof 1: ⟨a_i b_j\|ψ⟩ = λ_i δ_ij for i ≤ r, else 0 |
 | sc-13b | This Bell pair: each turn of A works if B is turned the same way | PROVEN | R⊗R keeps \|00⟩ + \|11⟩ for a real rotation R, since RRᵀ = I |
-| sc-14b | Guess: only A 0°, B 45° matches each time | PROVEN | 45, 0 gives 0.49, 0.01, 0.01, 0.49 (2% differ); 45, 45 gives 50% |
+| sc-14b | Guess: the lopsided pair with A at 45° and B at 0° agrees on 98% of pairs | PROVEN | (0.8 + 0.6)/2 = 0.7 and (0.8 − 0.6)/2 = 0.1: 0.49, 0.01, 0.01, 0.49 |
 
 ## Not checked
 

@@ -53,6 +53,7 @@ Before the fix the text for a certain change always ended with "LOCC cannot take
 | L4 | P2 | lines 40, 50 | Rounds were missing from the definition. The average, the 0.2 bound and the rank had no reason, or one for product states only. | b4c3e32cf0b15979be14f18abed7c2c603158b3d |
 | L5 | P3 | lines 18, 20 | "Pure" was used at kid level without a meaning. | b4c3e32cf0b15979be14f18abed7c2c603158b3d |
 | L6 | P2 | `locc.test.ts` | The chances of most changes, the dot grid and the Guess texts could change unseen. | e0e828f333093a661c9e5ced0ce1cf0ceda8c820 |
+| L7 | P2 | line 48, `PairConverter.astro` | "Schur-concave" and the lab word "level" had no meaning; "ordinary" and "classical" messages were not tied together. | 854c44a05b592e1fac4c1db5bc9e4cbe8612fbf4 |
 
 ## Source manifest
 
@@ -66,9 +67,9 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | Vidal 1999 (evidence only) | https://arxiv.org/abs/quant-ph/9902033v2 | v2 | `ef104f644da018a687b4b26fbef5bd50e89e2662d8f3ca7d2a4531e94f98e473` | p. 1-2, best chance |
 | Bennett et al. 1996 (evidence only) | https://arxiv.org/abs/quant-ph/9511030v1 | v1 | `38e44b76c092507786e21ea312e53295109e844e7c8417a1369ddc7d5f0190c0` | p. 4 concentration; p. 14-18 dilution |
 
-## Changed claims, 2026-12-25, revision 31e71b27676322e53559eb6a566df08461971774
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
-New: the student lines on LOCC, on nothing from nothing (P1) and on the average (P2); the lucky try with 0.2 (P4); both directions of Nielsen's theorem in words (P3); the reasons for the average, the 0.2 bound and the rank (P2, P4); in the lab "never, not even by luck" and "a lucky try can" (P4); the Guess (0.8 against 0.75, four weights to three).
+New: the student lines on LOCC, on nothing from nothing (P1) and on the average (P2); the lucky try with 0.2 (P4); both directions of Nielsen's theorem in words (P3); the reasons for the average, the 0.2 bound and the rank (P2, P4); in the lab "never, not even by luck" and "a lucky try can" (P4); the Guess (0.8 against 0.75, four weights to three); Schur-concave as "never rises when the list is replaced by one that majorizes it" (P3).
 
 ## Not checked
 

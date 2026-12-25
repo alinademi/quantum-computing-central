@@ -40,9 +40,9 @@ The page makes no claim about key distribution, so none was checked. The curricu
 
 ## Lab
 
-All 91 angles and GHZ were compared with separate code: tangles, both match chances, both partners. Largest difference 1.8e-8. Every text is now tested to its last word. The old Guess asked for the chance shown on the start screen; the new one asks about 45°, which the start screen does not show. In the browser every control was used by keyboard at 320 and 1280 px, with no error and no overflow.
+All 91 angles and GHZ were compared with separate code: tangles, both match chances, both partners. Largest difference 1.8e-8. Every text is now tested to its last word. The old Guess asked for the chance shown on the start screen; the new one asks about Carol at 60°, which neither the start screen nor the text gives. In the browser every control was used by keyboard at 320 and 1280 px, with no error and no overflow.
 
-`mutall` made 302 one-place changes; 51 go unseen (60 of 288 before). Each was run over all angles, both states, all texts and the drawn runs: none changes a number, a text or a draw.
+`mutall` made 303 one-place changes; 51 go unseen (60 of 288 before). Each was run over all angles, both states, all texts and the drawn runs: none changes a number, a text or a draw.
 
 ## Findings
 
@@ -54,6 +54,8 @@ All 91 angles and GHZ were compared with separate code: tangles, both match chan
 | M4 | P2 | line 59 | The three-level failure was named, but its measure was not defined. | 67b1ce66e908c4bec978b3bfdbc6f6e0328ec4e1 |
 | M5 | P3 | sim, references | "1 degrees"; the label "Tangle" did not say with whom; the page of one paper was wrong in the reference list. | 67b1ce66e908c4bec978b3bfdbc6f6e0328ec4e1 |
 | M6 | P2 | `monogamy.test.ts` | The Guess texts and one readout ending could change unseen. | e0e828f333093a661c9e5ced0ce1cf0ceda8c820 |
+| M7 | P2 | Guess | The student text gives the 75% at 45° that the second Guess asked for. | 2bd7d69ba0c19a34bfc0e620c0ba5a6b9f346fba and 229d59a4c0de7eb62a56c033cba096c48d662f94 |
+| M8 | P2 | lines 2, 3, 33, 49 | "Convex roof" had no meaning; "fully entangled" and "maximally entangled" were not tied together. | 854c44a05b592e1fac4c1db5bc9e4cbe8612fbf4 |
 
 ## Source manifest
 
@@ -66,9 +68,9 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | ou-2006 (link in the text) | https://arxiv.org/abs/quant-ph/0612127v3 | v3 | `1a31931bb5fc6f5907199d2abe9b2ef4a413e85ac4559f0faf732ee782f2b5d4` | p. 2, state (10), result (14) |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=73 | as served 2026-12-25 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | PDF p. 73-74, 10.1.2 |
 
-## Changed claims, 2026-12-25, revision 67b1ce66e908c4bec978b3bfdbc6f6e0328ec4e1
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
-New: the reason why tangle 1 leaves no link of any kind (P1), at student and engineer level; the measure used for three-level systems (P5); the Guess and its reason (P2).
+New: the reason why tangle 1 leaves no link of any kind (P1), at student and engineer level; the measure used for three-level systems (P5); the Guess and its reason: at 60° Carol matches with 1/2 + sin²60°/2 = 7/8 and Bob with 1/2 + cos²60°/2 = 5/8 (P2).
 
 ## Not checked
 

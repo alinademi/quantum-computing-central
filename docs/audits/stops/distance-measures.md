@@ -1,6 +1,6 @@
 # distance-measures: adversarial re-audit (#656)
 
-[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/distance-measures.mdx`, S is `src/lib/sims/distance-measures.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. A second look at one angle is in [the axis report](../batch-05-distance-395-2026-12-06.md). Result: FIX. No P1. Four P2, all fixed.
+[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/distance-measures.mdx`, S is `src/lib/sims/distance-measures.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. A second look at one angle is in [the axis report](../batch-05-distance-395-2026-12-06.md). Result: FIX. No P1. Five P2, all fixed.
 
 Checks ran with own code for complex matrices (double precision, Node 24). No lesson code produced an expected value.
 
@@ -47,6 +47,8 @@ Planted errors: a script changed each condition, comparison, + − × ÷, index,
 | F2 | P2 | S:253 | The Guess asked for the gap that the start screen shows. New question: \|0⟩ against the center, 75% | 77d75426 |
 | F3 | P2 | L:46 | "supports" was not explained here or in a lesson this one needs | b183087f |
 | F4 | P2 | L:46 | "quantum channel" was not explained here or in a lesson this one needs | dc0001ee |
+| F5 | P2 | S, Guess | The page gives T = ½ for a pure state against the center, next to ½ + ½T, so it answered the second Guess | 2bd7d69b: B is now a mix with 75% \|0⟩ |
+| F6 | P3 | L, S | "Completely mixed" where the other lessons say "fully mixed" | 2bd7d69b, 854c44a0 |
 
 ## Source manifest
 
@@ -65,11 +67,11 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 - Screen readers: tracked in #587.
 - Text cuts and drawn pictures are not read by the tests; the pictures were looked at only through the page checks (load, overflow, contrast, keyboard names).
 
-## Changed claims, 2026-12-25, revision 7850264a79608425cb93856555fc30f92e39bd78
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | dm-r01 | The support is the span of the eigenvectors with nonzero eigenvalue | PROVEN | Definition for a Hermitian matrix |
 | dm-r02 | A quantum channel is a physical change of the state with no result picked out | SOURCE-VERIFIED | Same words as the channels lesson; Wilde PDF 150 |
-| dm-r03 | Guess: \|0⟩ against the center, equal odds, one copy: right with 75% | PROVEN | T = ½, so ½ + ¼; measuring 0 or 1 reaches it: (1 + ½)/2 |
+| dm-r03 | Guess: \|0⟩ against the mix 75% \|0⟩, 25% \|1⟩, equal odds, one copy: right with 62.5% | PROVEN | T = ¼, so ½ + ⅛; measuring 0 or 1 reaches it: (1 + ¼)/2 |
 | dm-r04 | Lab: "=" for exact, "≈" or "about" for rounded, "<" and ">" near 0 and 1; 0° in place of 360°; equal rounded percents say "a little less" | PROVEN | Grid test with own formulas |

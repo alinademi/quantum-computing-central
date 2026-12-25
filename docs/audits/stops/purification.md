@@ -54,7 +54,7 @@ S is also used by the bit-commitment lesson, so it did not change. The new texts
 - Before the fixes: at 28 settings the two partner chances did not add to 100. Example: 51% and 60° said "51%" and "50%" where the values are 50.5% and 49.5%. In 166 texts a small real term was left out without a word in that line. Example: 76% and 1° said A is "1.00|0⟩".
 - After the fixes a test reads both chances at each of the 9,231 settings: right within the rounding, 100 in sum, and 0% or 100% only for a sure result.
 - Browser at 1280 px: 56 settings, 40 pairs, the preset and the Guess (one wrong and the right choice): 0 mismatches, 0 console errors. Pages at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: 0 problems.
-- Planted errors: `mutall.mjs` made 85 changes in the new file (7 unseen) and 309 in S (101 unseen). Each unseen one was run over all settings: no text and no number to 1e-9 changed. Many of those in S are input checks and helper functions the page does not call.
+- Planted errors: `mutall.mjs` made 80 changes in the new file (9 unseen) and 309 in S (101 unseen). Each unseen one was run over all settings: no text and no number to 1e-9 changed. Many of those in S are input checks and helper functions the page does not call.
 
 ## Findings
 
@@ -64,8 +64,11 @@ S is also used by the bit-commitment lesson, so it did not change. The new texts
 | F2 | P2 | L30 | Student level never said that each finite mixed state has a purification, or how large the partner must be | 1fee1386 |
 | F3 | P2 | L2, L3, L22 | "Of the same state" was missing | 1fee1386 |
 | F4 | P3 | L18, L42, L50, S, T | A purification is a state, not an act; needed size; eigenvalue 0; exact states shown as "1.00\|0⟩", rounded numbers without "about", chances that did not add to 100. Student level now says that a purification is mathematics and not a history | 1fee1386, 19e58e8b |
+| F5 | P2 | S, Guess | The student text gives the state after the 90° turn, so it answered the Guess; one choice was ruled out by the text | 2bd7d69b, 229d59a4: the question is now the 180° turn |
+| F6 | P2 | L2, L56, T | "Auxiliary system" beside "extra system"; "isometry" and the lab words "ρ" and "purity" without a meaning | 854c44a0 |
+| F7 | P3 | S | An amplitude of 0.99996 shown as 1.00 | c513ffc8 |
 
-## Changed claims, 2026-12-25, revision 08ac88bba4e07f56a2690db464035e6144e30b1a
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -74,7 +77,7 @@ S is also used by the bit-commitment lesson, so it did not change. The new texts
 | pu-08b | Any mixed state of finite size has one: one partner state per chance above zero, √chance in front; the partner needs at least that many levels | PROVEN | Proof 1 |
 | pu-08c | The purification does not say how A was made, only that such a pure pair is possible | PROVEN | Proof 1 gives a state for any ρ, whatever made it |
 | pu-09b | No smaller R works; v_i = 0 for eigenvalue 0; Ψ′ = Σ√p_i\|i⟩\|r_i⟩ | PROVEN | Proofs 1, 2 |
-| pu-13b | Guess: partner turned by 90° and read as 0 leaves about 0.89\|0⟩ − 0.45\|1⟩ | PROVEN | ⟨0\|R_Y(90°) = (⟨0\| − ⟨1\|)/√2 |
+| pu-13b | Guess: partner turned by 180° and read as 0 leaves A in \|1⟩, chance 20% | PROVEN | R_Y(180°) sends \|0⟩ to \|1⟩ and \|1⟩ to −\|0⟩: √0.8\|01⟩ − √0.2\|10⟩ |
 
 ## Not checked
 

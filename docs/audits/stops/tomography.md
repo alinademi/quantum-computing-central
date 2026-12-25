@@ -1,6 +1,6 @@
 # tomography: adversarial re-audit (#656)
 
-[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/tomography.mdx`, S is `src/lib/sims/tomography.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. Result: FIX. No P1. Four P2, all fixed.
+[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/tomography.mdx`, S is `src/lib/sims/tomography.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. Result: FIX. No P1. Five P2, all fixed.
 
 Checks ran with own code for complex matrices (double precision, Node 24). No lesson code produced an expected value.
 
@@ -42,7 +42,7 @@ Checks ran with own code for complex matrices (double precision, Node 24). No le
 
 100,000 random cases (state, bases, counts) against own numbers: point, length, eigenvalues, verdict, rounded point, distance. No number or verdict was wrong. The text was wrong as in F3. After the fix the same cases give none of these faults. The built page was opened with Playwright at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility problem. 346 browser readouts of the three labs of this ticket part agreed with the lab files. The route named in the Guess reason was followed in the page.
 
-Planted errors: a script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time (411 changes), and ran the lab's tests. 44 passed. Each of these was then run over the presets, 90 more states, all choices of bases and four batch sizes, and compared with the real lab. One gives another result: it mirrors the faint dots of the states that match the data, which is the same disc. The others change nothing a reader can see: a sum in the other order, a guard for input the sliders cannot give, or a tie that no count reaches. Not tried: changes in the component and in shared files.
+Planted errors: a script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time (420 changes), and ran the lab's tests. 44 passed. Each of these was then run over the presets, 90 more states, all choices of bases and four batch sizes, and compared with the real lab. One gives another result: it mirrors the faint dots of the states that match the data, which is the same disc. The others change nothing a reader can see: a sum in the other order, a guard for input the sliders cannot give, or a tie that no count reaches. Not tried: changes in the component and in shared files.
 
 ## Findings
 
@@ -56,6 +56,9 @@ Planted errors: a script changed each condition, comparison, + − × ÷, index,
 | F6 | P3 | S:255 | "in one of Z" for a single basis | babd901c |
 | F7 | P3 | `src/components/tools/StateRebuild.astro`:68, 328 | "That is the most this tool runs: 10000 shots" at 9,110 shots | babd901c |
 | F8 | P3 | L:50 | Pauli strings not said in words | 7850264a |
+| F9 | P2 | S:274, `src/components/tools/StateRebuild.astro` | The student text says that Z alone is not enough, so it answered the Guess. The new one asks how many shots halve the error; the key under the picture no longer gives that | 2bd7d69b, 38bfcbc3 |
+| F10 | P3 | S | A coordinate of 0.998 shown as 1.00 and one of 0.002 as 0.00 | c513ffc8, d53f747f |
+| F11 | P3 | L:20, S | "The edge" of an arrow without a meaning; "completely mixed" where the other lessons say "fully mixed" | 229d59a4, 2bd7d69b, 854c44a0 |
 
 ## Source manifest
 
@@ -73,7 +76,7 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 - Screen readers: tracked in #587.
 - Text cuts and drawn pictures are not read by the tests; the pictures were looked at only through the page checks (load, overflow, contrast, keyboard names).
 
-## Changed claims, 2026-12-25, revision 7850264a79608425cb93856555fc30f92e39bd78
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -81,4 +84,4 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 | to-r02 | Classical shadows estimate many chosen averages, each to a small error; small errors there do not by themselves make the trace distance small | PROVEN | P6; Huang et al., Theorem 1 |
 | to-r03 | Maximum likelihood looks among density matrices for one that makes the data most likely, so its estimate is a state | SOURCE-VERIFIED | James et al., PDF p. 8 |
 | to-r04 | Lab: "just above 1", "just under 1", "just above 0", "under 0.001" where rounding would show 1, 0 or 0.000 | PROVEN | Edge cases in the tests |
-| to-r05 | Guess reason: with only “Z basis” checked, φ at 0° and at 180° both give +1 with chance 50% | PROVEN | r_z = 0 for both |
+| to-r05 | Guess: 4 times the shots halve the typical error; for the start state about 0.071 at 100 shots per basis and about 0.035 at 400 | PROVEN | ½√(2/n) |

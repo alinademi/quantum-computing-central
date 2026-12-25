@@ -1,6 +1,6 @@
 # channels: adversarial re-audit (#656)
 
-[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/channels.mdx`, S is `src/lib/sims/channels.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. Result: FIX. No P1. Four P2, all fixed.
+[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/channels.mdx`, S is `src/lib/sims/channels.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. Result: FIX. No P1. Five P2, all fixed.
 
 Checks ran with own code for complex matrices (double precision, Node 24). No lesson code produced an expected value.
 
@@ -41,7 +41,7 @@ All 5 maps, every slider value, 72 start angles (41,472 settings): operators, ch
 
 The built page was opened with Playwright at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility problem. In the browser 346 readouts of the three labs of this ticket part were compared with the lab file; no difference. A slider set to text or far out of range falls back to a value in range.
 
-Planted errors: a script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time (520 changes), and ran the lab's tests. 61 passed. Each of these was then run over all lab settings and compared with the real lab. Three give another result, all in the choice of an operator for a random draw that lies within rounding (about 10⁻¹⁶) of the edge between two operators; no chance, number or verdict changes. The others change nothing a reader can see: a sum in the other order, a guard for input the sliders cannot give, or an error message for such input. Not tried: changes in the component and in shared files.
+Planted errors: a script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time (527 changes), and ran the lab's tests. 66 passed; one more made a loop that never ends. Each of these was then run over all lab settings and compared with the real lab. Three give another result, all in the choice of an operator for a random draw that lies within rounding (about 10⁻¹⁶) of the edge between two operators; no chance, number or verdict changes. The others change nothing a reader can see: a sum in the other order, a guard for input the sliders cannot give, or an error message for such input. Not tried: changes in the component and in shared files.
 
 ## Findings
 
@@ -53,6 +53,9 @@ Planted errors: a script changed each condition, comparison, + − × ÷, index,
 | F4 | P2 | S:317 | The Guess asked for a number that the start screen shows. New question on the lowest scale factor; the lab intro no longer gives the answer | cc6fb3d5, 1fd2e6fd |
 | F5 | P3 | L:60 | "loses shots" is not true when the qubit starts as 0: now "can lose shots" | 1fd2e6fd |
 | F6 | P3 | L:56 | SWAP was not said in words | 7850264a |
+| F7 | P2 | S, Guess | The engineer text gives −⅓, so it answered the second Guess | 2bd7d69b, 229d59a4: the question is now the share of lost shots |
+| F8 | P3 | S | A coordinate of 0.996 shown as 1.00 and one of 0.002 as 0.00 | c513ffc8 |
+| F9 | P3 | L:36 | "Maximally entangled qubit pair" where the lesson says Bell pair | 854c44a0 |
 
 ## Source manifest
 
@@ -70,12 +73,12 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 - Screen readers: tracked in #587.
 - Text cuts and drawn pictures are not read by the tests; the pictures were looked at only through the page checks (load, overflow, contrast, keyboard names).
 
-## Changed claims, 2026-12-25, revision 7850264a79608425cb93856555fc30f92e39bd78
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | ch-r01 | Kid: feeding a coin's pick of two qubits gives the same coin's mix of the two results. Student: a mix of inputs gives the same mix of outputs | PROVEN | Linearity with weights q and 1 − q |
 | ch-r02 | Student: any list of operators obeys the linear and completely positive rules by itself, so only the sum needs a check | PROVEN | P1 |
 | ch-r03 | Engineer: a linear map with input dimension n is completely positive exactly when its result on half of (1/√n)Σ\|jj⟩ is positive semidefinite | PROVEN | P1; Watrous TQI Theorem 2.22 |
-| ch-r04 | Guess: on the slider the lowest scale factor that passes is −0.33 (eigenvalue 0.0025); −0.34 gives −0.005; the bound is −⅓ | PROVEN | (1 + 3λ)/4 |
+| ch-r04 | Guess: "Damping, drop left out" at γ = 100% loses half of the shots that start as \|+⟩; every survivor is \|0⟩ | PROVEN | K₀ = diag(1, 0): ⟨+\|K₀†K₀\|+⟩ = ½ |
 | ch-r05 | Lab: "=" only before exact numbers; no real chance or eigenvalue shows as 0 or 1 | PROVEN | All weights and eigenvalues are multiples of 1/400, so four decimals are exact |

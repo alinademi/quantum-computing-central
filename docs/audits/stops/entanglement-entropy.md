@@ -54,7 +54,7 @@ About 17 other lessons use S, so it did not change. The new texts and the Guess 
 - Before the fixes: 22,496 settings had the text of ee-13 and 28 had that of ee-14. Four real amplitudes showed as "0.00" and eight as "1.00" though not 1.
 - After the fixes a test reads the sentence and the note at each of the 138,269 settings.
 - Browser at 1280 px: 225 settings, Lowest, 200 shots (the limit) and the Guess (one wrong and the right choice): 0 mismatches, 0 console errors. Pages at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: 0 problems.
-- Planted errors: `mutall.mjs` made 126 changes in the new file (23 unseen) and 364 in S (117 unseen, with 2 of them now seen by new tests). Each unseen one was run over the settings. The new file: no text and no number to 1e-9 changed. In S one is left: `/ n` against `* n` for the squared length n, which is 1 up to rounding. It changes the last bit of a weight, and the page prints no text from it: for one weight of 1 it writes "One weight is 100%".
+- Planted errors: `mutall.mjs` made 131 changes in the new file (28 unseen) and 364 in S (117 unseen, with 2 of them now seen by new tests). Each unseen one was run over the settings. The new file: no text and no number to 1e-9 changed. In S one is left: `/ n` against `* n` for the squared length n, which is 1 up to rounding. It changes the last bit of a weight, and the page prints no text from it: for one weight of 1 it writes "One weight is 100%".
 
 ## Findings
 
@@ -65,8 +65,10 @@ About 17 other lessons use S, so it did not change. The new texts and the Guess 
 | F3 | P2 | L6 | The reason fits a product pair as well | 1ea53a52 |
 | F4 | P3 | references.md, L60 | Page numbers; "ch. 19" was no exact place | 1ea53a52 |
 | F5 | P3 | L20, L30, S, T | "Pure state" at kid level; a chance of 0; "≈" before exact kets; the Guess reason did not name the controls | 1ea53a52, 19e58e8b, 08ac88bb |
+| F6 | P2 | S, Guess | The kid text gives 1 bit in any basis for a Bell pair, so it answered the Guess | 2bd7d69b: the question is now p at 90% against 10% |
+| F7 | P2 | L46, L58 | "POVM" and "Gibbs" without a meaning or a link | 854c44a0 |
 
-## Changed claims, 2026-12-25, revision 08ac88bba4e07f56a2690db464035e6144e30b1a
+## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -74,6 +76,7 @@ About 17 other lessons use S, so it did not change. The new texts and the Guess 
 | ee-04b | A chance of 0 adds nothing | PROVEN | Proof 1 |
 | ee-07b | n copies of a pure pair with entropy E: almost n × E Bell pairs with local actions and classical messages, and back from a little more; as n grows the error goes to zero and both rates go to E | SOURCE-VERIFIED | Wilde Theorem 19.4.1 and Remark 19.4.1, p. 541; Bennett et al. pp. 5 to 8, 15 and 16 |
 | ee-13b | A value above E that rounds to the same number says so | PROVEN | Test over each setting |
+| ee-15b | Guess: p at 10% and at 90% have the same entropy, about 0.47 bits | PROVEN | h(p) = h(1 − p) = 0.4690 |
 
 ## Not checked
 

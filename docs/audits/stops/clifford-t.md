@@ -82,3 +82,13 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ct-05b | Engineer: HTHT turns by the same angle about another axis | PROVEN | P4 |
 | ct-11b | Lab: Bloch row with six digits, "≈" before each rounded number, 0 for zero | PROVEN; tested | 24 settings, every step |
 | ct-12b | Guess: plus through H, T, H ends in one of the six states | PROVEN; tested | P5 |
+
+## Changed claims, 2026-12-25, revision b3e7901ebf35e97b652d2d70b61aa234d1cf509e
+
+Made when the ten lessons of #660 were joined, after a read of all ten as a new reader. Paragraphs were also split at sentence ends.
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| The cost of T depends on the architecture and changes over time; circuit-cost has two dated examples | SOURCE-VERIFIED | Ledger of circuit-cost, cc-06 |
+| Fault-tolerant designs correct errors while they compute (student) | Definition | Fault tolerance: errors are corrected during the computation, faulty gates included |
+| The Bravyi-Gosset link opens PDF p. 2, with both tasks. The page still gives no exponent; classical-simulation does, for the same two tasks | SOURCE-VERIFIED | 1601.07601v3, PDF p. 1, abstract, and p. 2, equations 2 to 4 |

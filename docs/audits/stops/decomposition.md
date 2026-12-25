@@ -69,3 +69,14 @@ The strongest attack that failed: a unitary with zeros, equal phases or a permut
 | dc-15 | The Givens matrix is unitary and maps (a, b) to (r, 0) | PROVEN | Proof 1 |
 | dc-16 | ⌈(4ⁿ − 3n − 1)/4⌉ CNOTs for almost every unitary, with CNOTs and one-qubit gates only; 3 for n = 2 | PROVEN and SOURCE-VERIFIED | Proof 4; Shende, Markov and Bullock, PDF p. 2 |
 | dc-17 | "0 up to rounding (below 10⁻¹²)" for each of the six factor lists | PROVEN by calculation | Largest gap 5.2 × 10⁻¹⁶; tested |
+
+## Changed claims, 2026-12-25, revision 79f05ae236a7922f7049c1f2cb967049373fd0d3
+
+Made when the ten lessons of #660 were joined, after a read of all ten as a new reader. Paragraphs were also split at sentence ends.
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| Student: \|+i⟩ = (\|0⟩ + i\|1⟩)/√2, a start state of the lab | Definition | Lab control "Start q0" |
+| Last row: "0, apart from computer rounding below 10⁻¹²", the words of the other labs, and "0" for the two-level factors of SWAP, where the gap is exactly 0 | PROVEN by calculation; tested | All 72 settings |
+| "Helper qubits", also called ancillas once, for "extra qubits" and "ancillary wires" | Wording | Same condition as before |
+| The lab file now has 289 one-place changes and 36 unseen. Each of the 36 was run over the 72 settings, 400 random unitary matrices, 10 broken matrices and 9 qubit counts, with matrix entries to 9 decimals: none changed a number, a text or a refusal | Test record | Same script as in Lab |

@@ -73,3 +73,11 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | cg-04b | X on the target and Z on the control stay; XZ maps to −YY | PROVEN; tested | P2 |
 | cg-09b | Lab note: U is the circuit chosen in "Conjugate by", P the "Pauli input" | PROVEN; tested | Code and page |
 | cg-10b | Guess: the Bell preparation maps ZI to XX | PROVEN; tested | H: ZI → XI; CNOT: XI → XX |
+
+## Changed claims, 2026-12-25, revision 61e60a56eff7742fea3442a85f5aa0157a0f78f1
+
+Made when the ten lessons of #660 were joined, after a read of all ten as a new reader. Paragraphs were also split at sentence ends.
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| Student: concurrence 0 means no entanglement, 1 a Bell state or one just as entangled | PROVEN | Pure two-qubit state: C = 2\|ad − bc\| = 2 s₁s₂ with s₁² + s₂² = 1 for the Schmidt numbers. C = 0 exactly if one is 0; C = 1 exactly if both are 1/√2, a Bell state up to one-qubit gates |

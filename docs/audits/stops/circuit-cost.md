@@ -70,3 +70,12 @@ All opened logged out on 2026-12-25, HTTP 200. Copies are kept outside Git.
 | cc-01 | Qiskit leaves out barriers in depth by default and adds classical bits to width, as of 25 December 2026 | Qiskit API page |
 | cc-08 | CNOT 10 units, T 1 unit: depth 2 takes 20, depth 5 takes 5 | Arithmetic |
 | cc-10 | New Guess, answer 3 | P1 |
+
+## Changed claims, 2026-12-25, revision b3e7901ebf35e97b652d2d70b61aa234d1cf509e
+
+Made when the ten lessons of #660 were joined, after a read of all ten as a new reader. Paragraphs were also split at sentence ends.
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| T depth is the number of layers with T or T† in the chosen schedule. It was called the smallest such number, against clifford-t | SOURCE-VERIFIED | Dalzell et al. 2310.03011v2, PDF p. 354 (printed the same): T depth 2, "since only 2 of the 6 layers contain T gates" |
+| The greedy schedule does not always have the smallest T depth | PROVEN | P2 |

@@ -72,3 +72,11 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | pr-03b | Student: the ladder from wire to wire gives the same result with the same number of CNOTs; XYZ at 45° uses RZ(90°) and four CNOTs | PROVEN; tested | P2; all 63 strings built both ways |
 | pr-05b | Student: purity 1 means a pure state of its own; lower, down to 0.5, means entangled with the others | PROVEN | P3; the joint state in the lab is pure |
 | pr-09b | Guess: XIX uses 2 CNOTs | PROVEN; tested | P2 with k = 2 |
+
+## Changed claims, 2026-12-25, revision 61e60a56eff7742fea3442a85f5aa0157a0f78f1
+
+Made when the ten lessons of #660 were joined, after a read of all ten as a new reader. Paragraphs were also split at sentence ends.
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| "No helper qubits" for "no added helper wires"; kid: "extra steps", not "helper steps" | Wording | Helper now means a helper qubit in all ten lessons |

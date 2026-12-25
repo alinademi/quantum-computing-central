@@ -70,3 +70,12 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ps-05b | Student: all-I always gives +1, every other string has results +1 and −1; every matrix on the same qubits is a weighted sum of strings | PROVEN | P1, P3 |
 | ps-07b | Kid: for plain arrows two half turns about different axes give the same result in either order | PROVEN | X and Y half turns are diag(1, −1, −1) and diag(−1, 1, −1); diagonal matrices commute |
 | ps-09b | Guess: swapping XYZ and YYI gives one minus sign | PROVEN; tested | X against Y counts, Y against Y and Z against I do not |
+
+## Changed claims, 2026-12-25, revision 61e60a56eff7742fea3442a85f5aa0157a0f78f1
+
+Made when the ten lessons of #660 were joined, after a read of all ten as a new reader. Paragraphs were also split at sentence ends.
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| Kid: the lab marks are I (leave alone), X, Y and Z | Definition | Lab controls |
+| An output overlap of 1 means equal up to global phase (student) | PROVEN | For unit vectors \|⟨ψ\|φ⟩\| = 1 holds exactly if φ is a phase times ψ (equality in Cauchy-Schwarz). The row is 1 in all 64 settings |

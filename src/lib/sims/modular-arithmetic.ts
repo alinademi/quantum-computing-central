@@ -13,7 +13,7 @@ export function parseInteger(value: string, label: string, maxDigits = 40): bigi
 
 /** An integer with a small range: every rejected input gets the range in the message. */
 export function parseWithin(value: string, label: string, low: bigint, high: bigint): bigint {
-  const s = numericInput(value), n = /^[+-]?\d{1,40}$/.test(s) ? BigInt(s) : low - 1n;
+  const s = numericInput(value).replace(/^([+-]?)0+(?=\d)/, '$1'), n = /^[+-]?\d{1,40}$/.test(s) ? BigInt(s) : low - 1n;
   if (n < low || n > high) throw new InputError(label + ' must be a whole number from ' + low + ' to ' + high + '.');
   return n;
 }

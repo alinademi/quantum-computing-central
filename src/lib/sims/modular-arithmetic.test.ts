@@ -85,3 +85,30 @@ test('every lab readout for a unit, a non-unit and the largest modulus',()=>{
   assert.deepEqual(values({a:'-2',b:'0',N:'4'}),['2','0','2','0','No divisions needed.','2','2','Undefined: a and N are not coprime.','No return to the multiplicative identity.','Exact integers.']);
   assert.equal(values({a:'3',b:'0',N:'256'})[7],'64');
 });
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('modulus 1, every label, and every message',()=>{
+  assert.deepEqual(table({a:'7',b:'3',N:'1'}),{
+    'a mod N':'0','b mod N':'0','(a + b) mod N':'0','ab mod N':'0',
+    'Euclid’s divisions (using absolute values)':'7 = 2 × 3 + 1; 3 = 3 × 1 + 0',
+    'gcd(a,b)':'1','gcd(a,N)':'1','Multiplicative order of a':'1','Powers from exponent 0 to first return':'0 → 0',
+    'Arithmetic':'Exact integers. Modulus 1 has only residue 0, also its multiplicative identity.',
+  });
+  assert.deepEqual(controls(),[['Integer a','2','Try a negative number, such as -2.'],['Integer b','48','Used in the sum, product and gcd.'],['Modulus N','21','A whole number from 1 to 256.']]);
+  for(const N of ['0','-1','257','x','','1.5','1'+'0'.repeat(50)])assert.equal(refusal({N}),'Modulus N must be a whole number from 1 to 256.');
+  assert.equal(table({N:'0'.repeat(45)+'21'})['a mod N'],'2');
+  assert.equal(table({N:'+0256',a:'257'})['a mod N'],'1');
+  for(const key of ['a','b']){
+    assert.equal(refusal({[key]:'9'.repeat(40)}),'no error');
+    for(const bad of ['9'.repeat(41),'1.5'])assert.equal(refusal({[key]:bad}),key+' must be an integer of at most 40 digits.');
+  }
+  assert.equal(failure(()=>mod(1n,0n)),'The modulus N must be positive.');
+  assert.equal(failure(()=>orderOrbit(2n,4n)),'Multiplicative order needs gcd(a,N) = 1.');
+  assert.deepEqual(guess,{question:'At a = 2 and N = 21, what is the multiplicative order?',choices:['6','3','21'],answer:0,
+    why:'At the starting a and N, the residues of powers 1 through 6 are 2, 4, 8, 16, 11, 1; the first return to 1 is at 6.'});
+});

@@ -72,8 +72,8 @@ S1-S4 have the same SHA-256 as the bodies recorded in the #4 follow-up (2026-12-
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
 | F1 | P2 (misleading) | `pell-number-fields.mdx:16` kid | "Answers ... sit at equal distances" on a multiplication ruler. The answers a kid sees are whole numbers, and x = 3, 17, 99, 577 are not equally spaced on a log ruler (ratios 5.667, 5.824, 5.828). Only x + y√D is. | `efa0d5e0`, trimmed in `3c1bfc86`: names the size x + y√D in plain words |
-| F2 | P3 | `:24`, `:32` | "Units are invertible algebraic integers": unit and invertible depend on the ring (Z[√5] vs the ring of integers, which contains φ). Suggest "elements of the ring whose inverse is also in the ring". | list only |
-| F3 | P3 | sim row label and status line | "Fundamental ln period" is the norm-one period. For D = 2, 5, 13 the order's regulator is half of it. Suggest "Norm-one ln period". | list only |
+| F2 | P3 | `:24`, `:32` | "Units are invertible algebraic integers": unit and invertible depend on the ring (Z[√5] vs the ring of integers, which contains φ). Suggest "elements of the ring whose inverse is also in the ring". | `05115749` |
+| F3 | P3 | sim row label and status line | "Fundamental ln period" is the norm-one period. For D = 2, 5, 13 the order's regulator is half of it. Suggest "Norm-one ln period". | `05115749` |
 
 Earlier audits: I agree with batch 08 and the #4 follow-up. They did not flag F1. No resolved finding is reopened.
 
@@ -88,3 +88,8 @@ Earlier audits: I agree with batch 08 and the #4 follow-up. They did not flag F1
 | ID | New text | Status | Evidence |
 |---|---|---|---|
 | PN5' | kid (16): "Answers can grow huge. Give each answer one size: the first number, plus the second times the square root of the scaling. On a ruler that measures growth by multiplication, these sizes sit at equal distances." To stay within the 150-word limit the lab sentence became "The lab shows the smallest answer and its powers exactly." (the whole numbers are exact BigInt values), and "made from just one number" became "made from one number". | PROVEN | Q1; sim code |
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- PN10 (24, 32): units are the numbers invertible within the order. PROVEN (definition). For D = 5, (1+√5)/2 is a unit of the larger ring of integers and is not in Z[√5].
+- Lab: the row is "Norm-one ln period" and the status says "norm-one natural-log period". The test on that row failed before.

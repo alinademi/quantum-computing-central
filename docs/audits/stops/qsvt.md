@@ -17,7 +17,7 @@
 | q2-05 | Odd: W p(Σ) V†. Even: V p(Σ) V†, with p(0) on the right kernel (30) | Theorem, input projector first | PROVEN | Rectangular blocks with a kernel, wide and tall, odd and even. No failure | P1; Definition 16 |
 | q2-06 | p_φ(x) = T3(x) cos φ − i x sin φ; block diag(p_φ(a), p_φ(b)) (30) | Calculation | PROVEN | 20,000 random x in [−1,1] and φ in [−10,10]: largest error 5e-16 | P2 |
 | q2-07 | Real p, degree d, parity d mod 2, \|p\| ≤ 1 on [−1,1]: O(d) uses of U and U† (30) | Theorem | PROVEN | Boundedness and parity are both stated. Neither can be dropped (P5) | P1, P3; Corollary 18 |
-| q2-08 | "plus phase reflections and auxiliary controlled access" (30) | Cost and access model | **FALSE as an access statement**, P2 | The real-part circuit was built with no controlled call to U: largest error 5.3e-15 in 300 cases | P3; Corollary 18 and Lemma 19. Fixed, q2-20 |
+| q2-08 | "plus phase reflections and auxiliary controlled access" (30) | Cost and access model | **IMPRECISE as an access statement**, P2 (first marked FALSE) | The real-part circuit was built with no controlled call to U: largest error 5.3e-15 in 300 cases | P3; Corollary 18 and Lemma 19. Fixed, q2-20 |
 | q2-09 | "Odd transformations alternate U and U† in general" (30) | Construction | Incomplete, part of the q2-08 finding | Even ones alternate too. With U in place of U† every one of the square random blocks failed, odd and even; smallest error 0.12 | Definition 15. Fixed, q2-20 |
 | q2-10 | Bounded polynomial near c/(κx) on [1/κ,1] within ε, degree O(κ log(κ/ε)), κ ≥ 2, 0 < ε < 1/2 (30) | Upper bound | PROVEN | Built one for κ = 2, 5, 20 and ε = 0.4, 0.01, 1e-5: bounded by 0.39, error under ε each time. The published degree O(κ log(1/ε)) is lower, so this is true and not tight | P4; Corollary 69 |
 | q2-11 | "use the encoding of A† for the pseudoinverse" (30) | Orientation | PROVEN | Zero singular values: p is odd, so p(0) = 0, as A⁺ needs | A† = VΣW†, so an odd p gives V p(Σ) W† |
@@ -86,7 +86,7 @@ Errata search: the arXiv page of Gilyén and others shows one version. One web s
 |---|---|---|---|
 | P2 | line 30 | Said the real-polynomial circuit needs "auxiliary controlled access". It needs no controlled call to U. Also said only odd transforms alternate U and U† | `0faddefe825be4404348c8bbda9a48bff4ce0b47` |
 | P2 | line 30 | "No generic classical speedup" says the opposite of what is meant, and dequantization was missing | `a8fa5644d9eaafb53cad45f42b4a5a402f3a94a2`, `e3ac6b60f3c28703e41a9f35c0aad0d8355363f3` |
-| P3 | line 16 | "three signal uses" is jargon for the kid level | Listed only |
+| P3 | line 16 | "three signal uses" is jargon for the kid level | Fixed in `6d1e213231e38d56651ca358b9339456e1eb3fdd` |
 | P3 | `qsvt.ts` | An empty string is read as 0. The page cannot send it | Listed only |
 
 The first finding reopens a row of batch-10 ("O(d) calls with controlled phase/reflection access"). That row is right for phases. The page text did not say phases.
@@ -97,3 +97,8 @@ The first finding reopens a row of batch-10 ("O(d) calls with controlled phase/r
 - The proof of Chia and others. It is reported as their result.
 - The journal texts of the arXiv papers.
 - Whether O(κ log(1/ε)) is the lowest degree. The page does not claim it.
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- Kid (16): "using the bigger operation three times" replaces "three signal uses". PROVEN: q2-04.
+- Row q2-08 is now IMPRECISE. A circuit with controlled access does exist, so the old list was enough. It asked for more access than the theorem needs.

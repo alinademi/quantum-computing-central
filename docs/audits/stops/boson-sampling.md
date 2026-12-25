@@ -55,7 +55,7 @@ All 12 settings read from the page in a browser against P1: largest difference 3
 
 - **F1, P2.** Line 32 gave the 2013 hardness proof a wider range of m than it has. Theorem 36 needs m ≥ (n⁵/δ)log²(n/δ), and the proof of Theorem 3 sets m to a constant times that. The authors write that they "strongly believe" order n² would do. Fixed in 4bda12582bada0165ff51bcd53cb4aacb814297f. The batch 12 audit noted that the bound is stronger than n² but kept the loose wording.
 - **F2, P2.** Line 32 left anticoncentration as a plain assumption. Fixed in 4d58ab66820e87cb53bf1f58dd697e52c716478a.
-- **P3, not fixed.** The status line starts the second sentence with a small letter. The lab badge could add "Ideal probabilities", since most readouts are exact odds. The curriculum row says output odds are permanents; they are squared permanents over factorials, as the lesson says.
+- **P3, fixed in `f815e89c77a4899a1647b64123bcc22a0b32a949`.** The status line starts the second sentence with a small letter. The lab badge could add "Ideal probabilities", since most readouts are exact odds. The curriculum row says output odds are permanents; they are squared permanents over factorials, as the lesson says.
 
 A note on F1: the wider range may well be true. The relative entropy of a truncated Haar matrix from a Gaussian one, computed from its density, is close to (n²/m)²/4 for n = 4, 10 and 30. That is a numerical remark, not a proof, and the lesson does not use it.
 
@@ -90,3 +90,8 @@ Also opened for newer results: arXiv 2608.19314 and 2604.14323 (first pages). Se
 - Section 3.5 of Koehler and Leung on the density bound; P4 uses a shorter last step.
 - The journal versions of the papers.
 - A native screen reader (#587).
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- Curriculum row: "output odds are squared matrix permanents over factorials". PROVEN: the square of the size of the amplitude on line 32.
+- Lab: the badge adds "Ideal probabilities", and the status line has no sentence that starts with a small letter.

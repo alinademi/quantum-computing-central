@@ -67,9 +67,9 @@ G marks the partial transpose on B, F = |Phi+><Phi+|.
 | P1 | sim line 199 | sp-18: a shot witness of exactly 0 was called "below 0", next to "reads 0" | 05f9c605, test over all 1331 tallies of 10 pairs per setting |
 | P2 | sim line 250 | sp-19: a small witness value was shown as 0.000 or -0.000 beside "exact value" | 9e10917b, test over every setting |
 | P2 | tool lines 51-75, 361 | At 200% text the two matrices scroll but could not take keyboard focus (WCAG 2.1.1) | 02e52968, the shared scroll wrapper; axe clean at 320, 390, 768 and 1280 px, light and dark |
-| P3 | lesson line 22 | "A certain negative ideal score" can be read as "some negative score". "A truly negative ideal score" is clearer | listed only |
-| P3 | lesson line 60 | "the lab uses 90 to 180 degrees" names the blind part; the slider runs from 0 to 180 | listed only |
-| P3 | sim `entry` | A small matrix entry can show as "0.00" or "-0.00" (for example at 1 degree) | listed only |
+| P3 | lesson line 22 | "A certain negative ideal score" can be read as "some negative score". "A truly negative ideal score" is clearer | 545a4bb9 |
+| P3 | lesson line 60 | "the lab uses 90 to 180 degrees" names the blind part; the slider runs from 0 to 180 | 545a4bb9 |
+| P3 | sim `entry` | A small matrix entry can show as "0.00" or "-0.00" (for example at 1 degree) | 545a4bb9 |
 
 The math of the lesson text was not broken. The strongest attack was a search for a two-qubit state on which PPT and the concurrence rule disagree.
 
@@ -102,3 +102,8 @@ One web search for an erratum to the 1996 theorem found none.
 - Native screen readers: not run (#587).
 - The theorems of Stormer and Woronowicz were not opened; S2 rests on the Horodecki paper.
 - The journal versions were not compared with the arXiv versions.
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- Lab: the rounded witness is called "ideal value ... rounded", not "exact value". A matrix entry that is not 0 but is below 0.005 in size reads "≈0", not "0.00" or "-0.00". Tests changed or added, one over every lab setting; they failed before.
+- Lesson lines 22 and 60: wording only.

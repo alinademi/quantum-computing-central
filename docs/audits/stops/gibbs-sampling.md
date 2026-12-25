@@ -45,7 +45,7 @@ All 90 settings: every row was compared with 80-digit decimals (own code, no imp
 
 - **F1, P2, fixed in `fb5e2c020d46b489f1fdff47eabaed3b72e90637` and `430a8b7381382dfff9113b62374d34ce0504892e`.** Lines 25 and 35 called the Metropolis proposals energy-based.
 - **F2, P2, fixed in `d83e89b1b71f785f458ef8eea22624855f0ee570`.** The lab showed distance 0 for a chain that has not reached the target. That contradicts the page's own point that finite time is not exact. Cause: subtraction of two near-equal floats, then rounding below 1e-12 to 0. The older test compared with an absolute tolerance of 5e-6, so it could not see it. A new test failed first ('0' against '2.19461e-16') and now passes.
-- P3, not changed: G6 needs 0⁰ = 1 at β = 0, s = 0. G10 does not name its complexity assumption. The lab writes "Start: two-level Gibbs mixture" while two rows are for a chain that starts in the ground level (the row label says so).
+- P3, fixed in `036cb303371f1469e88510d92647af27b7c16107`: G6 needs 0⁰ = 1 at β = 0, s = 0. G10 does not name its complexity assumption. The lab writes "Start: two-level Gibbs mixture" while two rows are for a chain that starts in the ground level (the row label says so).
 
 What the earlier audit accepted and this one refutes: batch-10 passed the "energy-based" wording and the distance row for all 90 settings.
 
@@ -69,3 +69,10 @@ Both reader links and the pinned v2 abstract page answered 200. Searched for a j
 ## Changed claims, 2026-12-25, revision c3a625ea19520c3a47c30ba25d60137cee9810c4
 
 G8 replaces G7 on lines 25 and 35. The lab distance row (G15) now shows pλ^s with six digits. No source was added.
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- G6 (31): the text now says to read 0⁰ as 1 at β = 0, s = 0.
+- G10 (33): "unless BQP = QMA, no quantum sampler takes polynomial time for every Hamiltonian and temperature. No general exponential speedup is proven." SOURCE-VERIFIED: S1 v2, p. 4, efficient thermalization for an arbitrary Hamiltonian "would allow one to solve QMA-complete problems in polynomial time".
+- Line 35: a rejected move is undone "by repeated measurements, with probability as close to 1 as wanted". SOURCE-VERIFIED: S1 p. 4, "a success probability exponentially close to 1". The old "is undone" was too strong.
+- Lab: the start label says that the two chain rows start in the ground level. Test added; it failed before.

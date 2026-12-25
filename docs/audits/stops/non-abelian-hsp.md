@@ -68,8 +68,8 @@ The search covers what was found on 2026-12-25. It is not a proof that no algori
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
 | F1 | P2 (missing hypothesis) | `non-abelian-hsp.mdx:3` answer, `:23` student; `:33` made explicit too | "few oracle queries suffice" with no group class. For infinite groups this is false: Kuperberg 2025, Corollary 1.3 gives 2^Θ(n) quantum queries for normal HSP existence in the non-abelian free group F_k. EHK needs G finite. | `c541c57c` adds "For finite (non-abelian) groups" and "in any finite group G"; `3c1bfc86` trims three words |
-| F2 | P3 | `:33` | "There is no universal quantum-versus-classical time separation" can be read as a proof that none exists. Say "No general quantum-versus-classical time separation is proven." | list only |
-| F3 | P3 | `:37` lab intro | It says "exact weak Fourier probabilities", but the page shows them rounded to whole percents. | list only |
+| F2 | P3 | `:33` | "There is no universal quantum-versus-classical time separation" can be read as a proof that none exists. Say "No general quantum-versus-classical time separation is proven." | `53cdf379` |
+| F3 | P3 | `:37` lab intro | It says "exact weak Fourier probabilities", but the page shows them rounded to whole percents. | `53cdf379` |
 
 Earlier audit (batch 08, NH1-NH8): I agree with all of its rows. It did not consider infinite groups, so it missed F1. F1 rests on new evidence (Kuperberg 2025). No resolved finding is reopened.
 
@@ -86,3 +86,8 @@ Earlier audit (batch 08, NH1-NH8): I agree with all of its rows. It did not cons
 | NA2' | answer (3): "For finite non-abelian groups, hidden subgroup algorithms use coset states ...; few oracle queries suffice, but no general polynomial-time method ... is known." | PROVEN / SOURCE-VERIFIED | P1, S1, S6 |
 | NA8 | student (23): "For finite groups, few queries suffice in principle, but no efficient general algorithm is known." To stay within the 150-word limit, "frequencies become matrix representations, not scalar characters" became "frequencies become matrix representations" (`3c1bfc86`); the contrast with "scalar frequencies" stays in the first sentence. | PROVEN / SOURCE-VERIFIED | P1, S6 |
 | NA16 | engineer (33): "show identification in any finite group G with O(log |G|) oracle queries and bounded error" | PROVEN / SOURCE-VERIFIED | P1, S1 Theorem 1 ("Let G be a finite group") |
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- NA20 (33): "No general quantum-versus-classical time separation is proven." SOURCE-VERIFIED as in the ledger row.
+- NA21 (37): the lab intro says "ideal weak Fourier probabilities, rounded to whole percents".

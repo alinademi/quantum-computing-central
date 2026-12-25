@@ -64,7 +64,7 @@ All 35 settings, read from the page in a browser, equal the sim rows. The sim ag
 - **F2, P2.** Line 30 and the readout gave only t = A⁻⁴, so two-component links showed two values at the same t. Fixed in bd0d64215e962c2685b3cca935779c0d6f19b5ca, with a test that failed before.
 - **F3, P2.** Line 32 used only exhaustive expansion as the classical method. Fixed in 2985905058fdf787e08768189c50d6cd56c4c642.
 - **F4, P2.** Line 32 reported a hardware run without its error. Fixed in 1aa5b31826c403cb5c4628fc58fb450e34e7c793.
-- **P3, not fixed.** "(for suitable root parameters)" should say t = e^(2πi/k) with cost polynomial in k. "1 crossings" in the sketch and status. The white gap of a crossing trims the end of the strand above it by a pixel or so.
+- **P3, the first two fixed in `1ff44bb34a48e81b46d7509c22617a0648b8fdb4`.** "(for suitable root parameters)" should say t = e^(2πi/k) with cost polynomial in k. "1 crossings" in the sketch and status. The white gap of a crossing trims the end of the strand above it by a pixel or so; this is left, since the crossing sign stays clear.
 
 ## Changed claims, 2026-12-25, revision 4d58ab66820e87cb53bf1f58dd697e52c716478a
 
@@ -96,3 +96,8 @@ Searched for errata and newer work: arXiv listings and one web search for 2026 p
 - The density proof of Aharonov and Arad and the compiler of Shor and Jordan were not proved again here. They are reported as those papers' results; batch 12 has a reconstruction.
 - The journal versions of the papers.
 - A native screen reader (#587).
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- jp-11 (32): "at t = e^(2πi/k) with quantum cost polynomial in braid length, strand count, k and inverse additive error". SOURCE-VERIFIED: AJL Theorems 1.1 and 1.2.
+- Lab: one crossing reads "1 crossing" in the sketch and the status. Test added; it failed before.

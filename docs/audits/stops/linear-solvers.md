@@ -57,7 +57,7 @@ At a = 1 the geometric error is 0 for every d, and the Chebyshev error is 0.51, 
 
 - **F1, P2, fixed in `908347944c0dfc0876143a39ff6eecee68241c06`, `eabb6d6d31c2b574729cde18b9e6e453c8019b49` and `c3a625ea19520c3a47c30ba25d60137cee9810c4`.** The page promised a faster approximation, and the lab shows the opposite at several settings, with no reason given in the text.
 - **F2, P2, fixed in `4785a000236f667b5005a2ddd1e2ddd1be49e969`.** HHL's log factors were dropped without a mark.
-- P3, not changed: Patel's preprint (S4, v1 of 18 September 2026) proved the joint lower bound Ω(κ√s log(1/ε)) ten days before S3. The page does not say S3 was first, but it names only S3. The Ω(κ log(1/ε)) sentence has no link of its own. The error in the S3 sentence is trace distance, and the page says only ε.
+- P3, fixed in `e0dbec31bebfc56fdab5a5630e4f225e6f07e8ca`: Patel's preprint (S4, v1 of 18 September 2026) proved the joint lower bound Ω(κ√s log(1/ε)) ten days before S3. The page does not say S3 was first, but it names only S3. The Ω(κ log(1/ε)) sentence has no link of its own. The error in the S3 sentence is trace distance, and the page says only ε.
 
 What the earlier audit accepted and this one refutes: batch-10 corrected a "universal faster claim" but the kid level still said "a faster approximation"; it passed O(κ²/ε) without the log factors.
 
@@ -70,7 +70,7 @@ Copies are outside Git (no redistribution license checked). Fetch again from the
 | S1 childs-2017-linear | https://arxiv.org/pdf/1511.02306 | v2, 29 September 2017 | `3b184d2cf07b46e85fdc905aca12acae44b0ab9a6bfaec7565b3393ffd26de69` | pp. 1 to 5, 19 to 21 |
 | S2 costa-2022-linear | https://arxiv.org/pdf/2111.08152 | v1, 16 November 2021 | `e5837678c1edb2a45328aff275b18cfc7ef8c5c55d6248d5fe9346182e8f9af1` | pp. 1 to 3, 27, 28 |
 | S3 bravo-prieto-2026-optimal | https://arxiv.org/pdf/2609.35660 | v1, 28 September 2026 | `82b1de042691486cb046682596d61a6d657f0a7498494a6653b217d5088ce38d` | pp. 1 to 11 |
-| S4 Patel (ledger only) | https://arxiv.org/pdf/2609.22445 | v2, 16 November 2026 | `aa4d3f3475ca4b7b0911a1a9112b48116d808332149729b7c5081bc384618dc3` | pp. 1, 2, Theorem 1 |
+| S4 patel-2026-joint | https://arxiv.org/pdf/2609.22445 | v2, 16 November 2026 | `aa4d3f3475ca4b7b0911a1a9112b48116d808332149729b7c5081bc384618dc3` | pp. 1, 2, Theorem 1 |
 | S5 Gao, Ji, Liu (ledger only) | https://arxiv.org/pdf/2609.33686 | v1, 27 September 2026 | `d7901132d1adde073356de849b6bfd9ecba47119f8603f5fe7a540fa696e5be6` | pp. 1 to 3 |
 
 Searched on 2026-12-25 for errata of S1 and S2 and for later optimal solvers: no erratum found; S4 and S5 found. Neither changes a statement on the page.
@@ -84,3 +84,11 @@ Searched on 2026-12-25 for errata of S1 and S2 and for later optimal solvers: no
 ## Changed claims, 2026-12-25, revision c3a625ea19520c3a47c30ba25d60137cee9810c4
 
 L10 replaces L9 on lines 16 and 24. Line 38 now has Õ(κ²/ε) for HHL (L11) and says what Õ hides. No source was added to the registry.
+
+## Changed claims, 2026-12-25, revision 545a4bb9d0b8de9074123bfbd08c9dd20db386dc
+
+- Line 38 names Patel's lower bound Ω(κ√s log(1/ε)) before the matching pair of S3. SOURCE-VERIFIED: S4 Theorem 1, p. 5 (κ ≥ 31, s ≥ 5, 0 < ε ≤ 1/64; error in Euclidean norm). S4 p. 2 and S3 call each other concurrent. v1 dates: 18 and 28 September 2026.
+- The Ω(κ log(1/ε)) bound links S3 Section 3.2.2, p. 13, which proves it for constant sparsity and large κ. Trace distance is at most the Euclidean distance (S4 eq. 63), so it covers normalized-state error too.
+- "ε as trace distance" is S3's own definition, p. 1.
+
+Registry row added: `patel-2026-joint`.

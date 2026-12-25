@@ -101,3 +101,7 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 `mutall.mjs`, with `batch-03-regressions.test.ts`: 157 changes, 22 not seen. A new script then ran each unseen change at all 361 phases and for boxes 60 to 600 px wide, and compared all chances, texts, draws and dot places with those of the real lab. None differed. The case where several column counts give dots of the same size has a test now (`cedbfb387f152d04418fc69645631216d338e105`). So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: in-02. The sources hold the sum of the amplitudes and the squared size, not the conditions "in step" and "no record", which P2 and P3 prove. In both notes the printed page is the PDF page.
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The cited pages whose rows had been corrected were opened again. Small errors were planted in the lab code, one at a time, to see if its tests fail.

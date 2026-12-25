@@ -90,3 +90,7 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 `mutall.mjs`, with `batch-03-regressions.test.ts`: 128 changes, 19 not seen. A new script then ran each unseen change at all 8 settings, and compared all chances, texts, draws and dot places with those of the real lab. None differed. Two cases have tests now: a result with chance 0 for a draw of exactly 0 (`cedbfb387f152d04418fc69645631216d338e105`), and "Every time", which is said only when no pair had equal results (`c14a03c282262004e6b5a0fce892c2b583a5a52c`). So these changes were tried, not only read. The sentence above, that what is left cannot change a page, was written after reading the list, not after trying it.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: ep-06 now names the page. ep-02 now says which section holds which quote. The two web pages of the Stanford Encyclopedia have sections, no pages.
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The lab output was checked at every setting. Small errors were planted in the lab code, one at a time, to see if its tests fail.

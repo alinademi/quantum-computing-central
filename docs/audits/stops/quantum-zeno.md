@@ -110,3 +110,7 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 Lab unchanged. `mutall.mjs`, with `batch-03-regressions.test.ts`: 103 changes, 10 not seen. A new script then ran each unseen change for n = 1 to 100, with every possible count of qubits that end at 1, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: qz-11 (the paper holds only the second formula; cos^(2n) is ours), qz-15b (Table I is on p. 2298; "not recorded" is in Itano 2006), qz-07b ("depends on the system" is in Itano 2006, not in Fischer), and the pages of qz-02, qz-09, qz-14, qz-15, qz-16 and qz-17. Itano 2006 prints no page numbers. In the notes of Aaronson and in Fischer the printed page is the PDF page. The papers of 1977 and 1990 are scans; their pages were read as pictures.
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The cited pages whose rows had been corrected were opened again. Small errors were planted in the lab code, one at a time, to see if its tests fail.

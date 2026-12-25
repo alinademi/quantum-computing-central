@@ -93,3 +93,7 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 `mutall.mjs`, with `batch-03-regressions.test.ts`: 186 changes, 21 not seen. A new script then ran each unseen change at all 120 settings of 1 to 4 qubits, in both bit orders, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: mq-05 (the pages named held no word on rank or on the diagonal), mq-01 (one entry per string is on both pages; the count 2^n is ours), and printed pages for mq-03, mq-07 and mq-08. Watrous: the printed page is the PDF page minus 6. Aaronson: the same page.
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The cited pages whose rows had been corrected were opened again. Small errors were planted in the lab code, one at a time, to see if its tests fail.

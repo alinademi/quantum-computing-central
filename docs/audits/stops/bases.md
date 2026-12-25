@@ -109,3 +109,7 @@ Found: an exact 62.5% read "63% and 37%" on most axes and "62% and 38%" on a few
 | ba-20c | With any other setting of the sliders the answers are b₀ and b₁ (kid) | PROVEN | The lab names only tilt 0°, and tilt 90° with turn 0° or 90° |
 
 BB84 tracks this sim. Its lab output did not change: see [bb84](bb84.md).
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). Small errors were planted in the lab code, one at a time, to see if its tests fail.

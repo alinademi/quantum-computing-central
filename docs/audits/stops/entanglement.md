@@ -100,3 +100,7 @@ Fixed in `9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf`.
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | en-25 | At p = 0% the lab uses no gates, and the pair stays 00 (kid) | PROVEN | √(1−0) = 1 and √0 = 0; the lab says "Started as 00, with no gates" there |
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The lab output was checked at all 101 slider values. Small errors were planted in the lab code, one at a time, to see if its tests fail.

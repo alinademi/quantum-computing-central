@@ -141,3 +141,7 @@ Found: the practice block below the lab used ⊕, "mod 2", AND, "Parity", a(x, �
 | bt-31 | Practice: a(x, λ) is the answer of Alice, set by her question and the plan; b(y, λ) is that of Bob; p(λ) is the chance of the plan; parity means even or odd, and mod 2 keeps only that | Definition | As in Proof 1. The text stands in the block, so every reading level shows it |
 | bt-32 | Practice: no plan made in advance wins with a chance above 3/4 | PROVEN | Proof 1. Before: "wins more than 3/4 of the time", which a short run can do |
 | bt-33 | Lab: "This model's exact chance: about 58.3%" | FALSE | 7/12 is exact, 58.3% is rounded. It says "chance" now |
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The lab output was computed again at all 28,398,241 dial settings for both plans, with no mismatch. Small errors were planted in the lab code, one at a time, to see if its tests fail.

@@ -104,3 +104,7 @@ Fixed in `9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf`.
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | pm-20c | The strings left are all divided by the same number, the normalization factor (kid) | PROVEN | P1: the number is √(chance), as the lab shows it, for example √0.36 = 0.6. pm-20b gave the inverse, 1/√(chance), which the lab does not show |
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The cited pages whose rows had been corrected were opened again. Small errors were planted in the lab code, one at a time, to see if its tests fail.

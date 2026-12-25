@@ -101,3 +101,7 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 `mutall.mjs`, with `batch-03-regressions.test.ts`: 221 changes, 21 not seen. A new script then ran each unseen change for both methods, both bombs and N = 1 to 100, for boxes 40 to 400 px wide, and compared all chances, texts, draws and dot places with those of the real lab. One differed, only in the number of random draws: it skips a last draw whose result is always 0. An exactly filled pile and a splitter of reflectivity 0 have tests now (`cedbfb387f152d04418fc69645631216d338e105`). So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: bo-05 and bo-07 (the papers hold the odds, "about a half" and ≈; the closed form and the bound ≥ are ours), bo-09b (Elitzur and Vaidman hold the second half, Kwiat the first), and the pages of bo-03, bo-04, bo-09, bo-10, bo-01b, bo-10b and bo-09c. In all three sources the printed page is the PDF page.
+
+## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
+
+PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The cited pages whose rows had been corrected were opened again. Small errors were planted in the lab code, one at a time, to see if its tests fail.

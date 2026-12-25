@@ -17,7 +17,7 @@ Imagine a coin showing 0 on one side and 1 on the other. At each step, if it sho
 
 Write the chances of the coin showing 0 and 1 as two numbers, one above the other. They add up to one. Start with the coin showing 0 for sure. After one step, the chances are three quarters for 0 and one quarter for 1. After a second step, there are two ways to get 0: stay at 0, or return from 1. Their chances add up to 11/16.
 
-A grid of numbers can describe the entire random rule, not just what happens on one step. The first column describes what to do from 0, the second from 1. Each column lists all the possible outputs, so it adds up to one. The rows need not add up to one. This picture tracks chances, not a record of actual coin tosses. A pure quantum state uses a different kind of number, called an amplitude. An amplitude need not itself be a chance; its squared size gives the chance of the corresponding outcome when measured in that basis.
+A grid of numbers can describe the entire random rule, not just what happens on one step. The first column describes what to do from 0, the second from 1. Each column lists all the possible outputs, so it adds up to one. The rows need not add up to one. This picture tracks chances, not a record of actual coin tosses. A pure quantum state uses a different kind of number, called an amplitude. An amplitude need not itself be a chance. Write the state as a list with one amplitude for each result of a chosen measurement. The squared size of each amplitude then gives the chance of that result.
 
 </Depth>
 
@@ -25,7 +25,7 @@ A grid of numbers can describe the entire random rule, not just what happens on 
 
 For a bit, a [probability](/learn/probability/) vector is a real column vector $p=(p_0,p_1)^T$ with $p_0,p_1\ge0$ and $p_0+p_1=1$. A fair coin has vector $(1/2,1/2)^T$.
 
-A random operation uses a [matrix](/learn/matrices/) M where $M_{ij}$ is the chance of output i given input j. We multiply a column vector on the left by M to get the new column vector. For the coin rule above,
+A random operation uses a [matrix](/learn/matrices/) M where $M_{ij}$ is the chance of output i given input j. So no entry is negative, and every column sums to 1, because exactly one output happens. Such a matrix is called stochastic. We multiply a column vector on the left by M to get the new column vector. For the coin rule above,
 
 $$
 M=\begin{pmatrix}3/4&1/2\\1/4&1/2\end{pmatrix},

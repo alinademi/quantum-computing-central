@@ -81,6 +81,26 @@ test('Lab controls, exact and approximate outputs, and domain restrictions', () 
     assert.throws(() => runMathLab(mathLab, { z: invalid, w: '1,2' }), RangeError);
 });
 
+test('Each readout row shows its own quantity when the angle sum wraps', () => {
+  // By hand: (-1 + 2i)(-3 + i) = 1 - 7i. Angles: independent 60-digit bisection, rounded to 10 places.
+  const rows = runMathLab(mathLab, { z: '-1+2i', w: '-3+i' });
+  assert.deepEqual(rows.slice(0, 10).map(row => [row.label, row.value]), [
+    ['Modulus of z', '√(5)'], ['Principal angle of z', '≈ 2.0344439358 rad'],
+    ['Modulus of w', '√(10)'], ['Principal angle of w', '≈ 2.8198420992 rad'],
+    ['Multiply the moduli', '≈ 7.0710678119'], ['Add the angles', '≈ 4.854286035 rad'],
+    ['Product modulus (exact)', '√(50)'], ['Product principal angle', '≈ -1.4288992722 rad'],
+    ['Product from the polar formula', '≈ 1 - 7i'], ['Product from exact arithmetic', '1 - 7i'],
+  ]);
+});
+
+test('The product of the moduli is right to the tenth decimal', () => {
+  // floor(10^10 √n + 1/2) from separate exact integers, n = 12085 · 1717 and 6184 · 1.
+  const shown = (z: string, w: string) => runMathLab(mathLab, { z, w })[4].value;
+  assert.equal(shown('57+94i', '14-39i'), '≈ 4555.2107525338');
+  assert.equal(shown('78+10i', '1'), '≈ 78.6384130053');
+  assert.equal(shown('3+4i', '-100i'), '≈ 500');
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "-2");
 });

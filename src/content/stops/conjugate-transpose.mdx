@@ -50,7 +50,7 @@ $$
 \end{aligned}
 $$
 
-Without the matching dimensions, AB is not defined: even two row matrices of shape $1\times2$ cannot be multiplied in that order. For $A=(i,2)$ and $B=(3,i)^T$, the rule gives $(AB)^\dagger=B^\dagger A^\dagger=(-5i)$. A dagger is not an inverse in general.
+Without the matching dimensions, AB is not defined: for example, two row matrices of shape $1\times2$ cannot be multiplied in either order. For $A=(i,2)$ and $B=(3,i)^T$, the rule gives $(AB)^\dagger=B^\dagger A^\dagger=(-5i)$. A dagger is not an inverse in general.
 
 See Zwiebach, *Dirac's bra and ket notation*, §2.2, for the adjoint rule with the conjugate-linear first argument.
 
@@ -58,7 +58,7 @@ See Zwiebach, *Dirac's bra and ket notation*, §2.2, for the adjoint rule with t
 
 This is used in the [uncomputation](/learn/uncomputation/), [density matrices](/learn/density-matrix/) and [observables](/learn/observables/) lessons.
 
-<Lab title="Multiply, then dagger" intro="Enter compatible matrices of whole-number complex entries. Compare taking the dagger of the product with reversing the order." model="Math calculation">
+<Lab title="Multiply, then dagger" intro="Enter compatible matrices of whole-number complex entries. Compare taking the dagger of the product with reversing the order. In the results, each pair of brackets is one row." model="Math calculation">
   <Guess {...guess} />
   <MathLab id="conjugate-transpose" lab={mathLab} />
 </Lab>

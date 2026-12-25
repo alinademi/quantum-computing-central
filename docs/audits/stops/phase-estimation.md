@@ -49,7 +49,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 ## Findings
 
-- F1, P2, L17, L23, L25, L31: Scope items without what a reader needs: a worked example with numbers, what a phase near 1 does, the reason for 4/π² and for the register size with its source, the need for a control, for powers and for an eigenstate, the phase of U itself, repeats and rare large errors, and the lab words for the kid. Fixed in 58cbc08c228cbede1fd16445b4ec11f90ffbeb31.
+- F1, P2, L17, L23, L25, L31: Scope items without what a reader needs: a worked example with numbers, what a phase near 1 does, the reason for 4/π² and for the register size with its source, the need for a control, for powers and for an eigenstate, the phase of U itself, repeats and rare large errors, and the lab words for the kid. Fixed in 58cbc08c228cbede1fd16445b4ec11f90ffbeb31. The kid and student texts were then cut to the 80 to 150 words that `algorithms-coverage.test.ts` asks for: details moved to the engineer text, and the lab words to a paragraph above the lab, in 8a2ffc86d185da8f0ee3c297c33beca3ff0b4b5f.
 - F2, P2, S: pe-10. New Guess: two control bits and phase 0.95. Fixed in 58cbc08c228cbede1fd16445b4ec11f90ffbeb31.
 - F3, P3, `docs/references.md`: the link to Cleve and others opens at the section. Fixed in 17978b3e86fb24974642b615986c2e20746403dc.
 - Not fixed here, P3, `src/components/tools/PhaseGrid.astro` (shared by six lessons): rounded chances have no "≈", and line 16 speaks of Monte Carlo means and option values on this page too.
@@ -61,13 +61,12 @@ The strongest attack that failed: phases between two grid values on 1 to 8 bits,
 - Screen reader (#587). Browsers other than Chromium.
 - Kitaev 1995 and Nielsen and Chuang, named in the curriculum row, were not read for this audit. No claim rests on them.
 
-## Changed claims, 2026-12-25, revision ced54e4ad770d11267641459d097f77bba40105a
+## Changed claims, 2026-12-25, revision 8a2ffc86d185da8f0ee3c297c33beca3ff0b4b5f
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | pe-11 | t = n + ⌈log₂(1/2 + 1/(2ε))⌉; 6 extra qubits for ε = 0.01 | PROVEN; SOURCE-VERIFIED | Proof 3; Appendix C, (C 9) |
-| pe-12 | With n + 3 qubits a larger error than 1/2^n has a chance below 7% | PROVEN | K = 8: 1/15 |
-| pe-13 | 0.7: about 88% for 3 with 2 bits; about 58% for 6 and 26% for 5 with 3 bits | PROVEN | Test |
+| pe-13 | φ = 0.7 with 2 bits: about 88% for 3 | PROVEN | Test |
 | pe-14 | O(2^n log(1/ε)) uses with repeats | PROVEN | Proof 6 |
 | pe-15 | Root mean square error of order 2^(−t/2) in the middle between two values | PROVEN | Proof 7 |
 | pe-16 | e^(iα)U moves the estimate by α/2π | PROVEN | Proof 5 |

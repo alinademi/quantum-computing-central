@@ -56,7 +56,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 ## Findings
 
-- F1, P2, L17, L23, L25, L33: Scope items without what a reader needs. Missing: what bent and Walsh mean for the student, even n, what a dual is, the lower bound for ordinary queries, the case where f is a black box too, how the value 0 of the Legendre symbol is handled and the chance, why there is no general method, what the isogeny attack costs, and the lab words for the kid. Fixed in 6a29cbf3954e190282f72d0ffa37e62b7c73fe8b.
+- F1, P2, L17, L23, L25, L33: Scope items without what a reader needs. Missing: what bent and Walsh mean for the student, even n, what a dual is, the lower bound for ordinary queries, the case where f is a black box too, how the value 0 of the Legendre symbol is handled and the chance, why there is no general method, what the isogeny attack costs, and the lab words for the kid. Fixed in 6a29cbf3954e190282f72d0ffa37e62b7c73fe8b. The kid and student texts were then cut to the 80 to 150 words that `algorithms-coverage.test.ts` asks for: details moved to the engineer text, and the lab words to a paragraph above the lab, in e4899c0e8e69471ae3e19f17ec42478b1a482829.
 - F2, P2, S: hs-09. New Guess: the chance of reading 10 just before "Known dual phase". The new test fails on the old lab file. Fixed in 6a29cbf3954e190282f72d0ffa37e62b7c73fe8b.
 - F3, P3, S and `docs/references.md`: the last note of the lab now says what a measurement gives, and the reading links open at the theorems. Fixed in 6a29cbf3954e190282f72d0ffa37e62b7c73fe8b and 52f7e0d05eb530c4b1cae1bad0b6b16e86bc9772.
 - F4, P3, new text: "no polynomial-time algorithm is known" now says "for all such groups". Fixed in da23fb0f3bb0a626e8f6416b4f11a92d4e75fc90.
@@ -69,7 +69,7 @@ The strongest attack that failed: all 896 bent functions of 4 bits with all 16 s
 - UNRESOLVED as an own proof: the number theory under hs-07 (class group action, cost of one evaluation under GRH) and Kuperberg's theorem. They are reported with place and assumptions. Next step: a separate ticket for a proof of the evaluation bound, if the site wants more than a cited theorem.
 - The papers on the IACR archive named above.
 
-## Changed claims, 2026-12-25, revision ced54e4ad770d11267641459d097f77bba40105a
+## Changed claims, 2026-12-25, revision e4899c0e8e69471ae3e19f17ec42478b1a482829
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

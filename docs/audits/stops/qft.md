@@ -46,7 +46,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 ## Findings
 
-- F1, P2, L17, L25, L31: Scope items without what a reader needs: why the circuit works, a period that does not divide N, one reading gives one multiple and how r follows, the start of the pattern, the approximate version with its error, why loading is slow, and the lab words for the kid. A new input "Every third position" shows a period that does not fit. Fixed in 07eaf60e940e93c32130bdc86c974301e0b6b402, 871e38b867cff7923ee065dc93970b103d86031b and c07e1d9faf2b0d7be84419bfd5e6e6a172ec001c.
+- F1, P2, L17, L25, L31: Scope items without what a reader needs: why the circuit works, a period that does not divide N, one reading gives one multiple and how r follows, the start of the pattern, the approximate version with its error, why loading is slow, and the lab words for the kid. A new input "Every third position" shows a period that does not fit. Fixed in 07eaf60e940e93c32130bdc86c974301e0b6b402, 871e38b867cff7923ee065dc93970b103d86031b and c07e1d9faf2b0d7be84419bfd5e6e6a172ec001c. The kid and student texts were then cut to the 80 to 150 words that `algorithms-coverage.test.ts` asks for: details moved to the engineer text, and the lab words to a paragraph above the lab, in 1e4310e55609313bb7a83e82bb0e68d45339d91f.
 - F2, P2, S: qf-07. The note now says when the swaps came, for each direction. A test reads the whole note for all 30 settings. Fixed in 07eaf60e940e93c32130bdc86c974301e0b6b402.
 - F3, P2, S: qf-09. New Guess: three qubits, the input 000 and 100. Fixed in 07eaf60e940e93c32130bdc86c974301e0b6b402.
 - F4, P3, L17: "about n squared gates" now says that the number grows like n². Fixed in ced54e4ad770d11267641459d097f77bba40105a.
@@ -59,7 +59,7 @@ The strongest attack that failed: leaving out small angles, to break the bound 2
 - UNRESOLVED as an own proof: the exact circuit with O(n(log n)² log log n) gates. It is cited with its theorem. Next step: go through section 7 and the multiplication step of that paper.
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision ced54e4ad770d11267641459d097f77bba40105a
+## Changed claims, 2026-12-25, revision 1e4310e55609313bb7a83e82bb0e68d45339d91f
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

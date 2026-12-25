@@ -464,6 +464,8 @@ test('layout: the exact places at one narrow and one wide width', () => {
   assert.deepEqual(a.blocks.map((b) => [b.x, b.w]), [[12, 276], [12, 276]]);
   close(a.blocks[0].h, 22 + 2 * (18 + 34.5) + 8); close(a.blocks[1].y, 12 + 135 + 20); close(a.h, 24 + 135 + 20 + 135);
   close(a.blocks[0].grids[0].y, 52); close(a.blocks[0].grids[1].y, 52 + 34.5 + 8 + 18);
+  // Dot 7 is third in the second column: x = 12 + 1.5 pitches, y = 52 + 2.5 pitches.
+  const [cx, cy] = cell(a.blocks[0].grids[0], 7); close(cx, 12 + 1.5 * 6.9); close(cy, 52 + 2.5 * 6.9);
   // 800 px: two blocks of 378 px, dots every 9 px, 42 across, 5 rows.
   const b = layout(800);
   assert.deepEqual(b.blocks.map((x) => [x.x, x.y, x.w]), [[12, 12, 378], [410, 12, 378]]);

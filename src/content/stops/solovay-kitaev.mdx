@@ -15,7 +15,7 @@ import { guess } from '../../lib/sims/solovay-kitaev.ts';
 
 Imagine building a clock hand that can turn only in a few fixed ways. You want it to point at a mark that none of those turns reaches exactly. Combine turns, including some backward turns, and the hand can get much closer. For an ordinary clock hand there is no general promise of quickly reaching every mark.
 
-The picture breaks because quantum turns can tilt around different axes, and reversing their order can change the answer. This allows clever combinations of turns that almost cancel, leaving a tiny new turn. Under the right mathematical conditions the list only has to grow slowly. Once the error is tiny, making it ten times smaller raises the limit on the length only a little. The numerical search below tries short lists to show how the best error found falls.
+The picture breaks because quantum turns can tilt around different axes, and reversing their order can change the answer. This allows clever combinations of turns that almost cancel, leaving a tiny new turn. Under the right mathematical conditions there is a limit on how long the list has to be. Each time the error gets ten times smaller, the limit on the length grows by a smaller share than before. The numerical search below tries short lists to show how the best error found falls.
 
 </Depth>
 

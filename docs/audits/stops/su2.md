@@ -54,7 +54,7 @@ In the browser: 17 inputs, among them empty, 2pi, two coordinates, zero axis, te
 | F1 | P2 | lines 2, 108 | "Spinor" was in the description and the lab title and explained nowhere on the site. | 249bda8f9100fd57aee8f7f84b5d4b95cc109aa0 |
 | F2 | P2 | lines 16-20 | Kid level: "unitary gate", "mixed state", "amplitudes", "unitary matrices" and "common phase" had no plain words. | 3540791e9dcfc98aef47051163b7cadf1255fee2 |
 | F3 | P2 | lines 68, 96, 98 | The cross product was used in two formulas and defined nowhere on the site. The fixed-axis step gave three words, not the reason. "Product in that order" left the order open, and the order matters. | 62019cbf096828ffaf093f2da69b755ffcb03183 |
-| F4 | P2 | lines 26-28, 55 | Group and determinant are in no lesson this one builds on, and the reason that the determinant has magnitude one was missing. | 7c5279075a6e55fdb80a39dddbcfc3abf275ea26 |
+| F4 | P2 | lines 26-28, 55 | "Group" is in no lesson this one builds on. The student level used the determinant without a formula; vector-spaces gives one only at the engineer level. The reason that the determinant has magnitude one was missing. | 7c5279075a6e55fdb80a39dddbcfc3abf275ea26 |
 | F5 | P2 | `src/lib/sims/su2.ts:46` | α = 0.00001° showed `8.73e-8i`; e notation is explained nowhere in this path. | de5da4b4505fd671dce37ef15574e9be89ead766 |
 | F6 | P2 | `src/lib/sims/su2.test.ts` | 14 of 16 planted wrong labs passed, for example the two determinants swapped, the start ket shown as the result, the axis not normalized, and the rotation run backwards. | 59dabd16be3c1a448286d63a9eb4135a7d3c1fa9 (all now fail) |
 

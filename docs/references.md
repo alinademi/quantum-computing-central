@@ -40,6 +40,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | beullens-2022-ibm-note | Beullens | 2022 | Breaking Rainbow takes a weekend on a laptop | IBM Research blog | Docs | University | - | - | https://research.ibm.com/blog/breaking-rainbow-quantum-safe | Published 13 October 2022; an account of the paper, not the paper; read 24 December 2026 |
 | bichsel-2020-silq | Bichsel et al. | 2020 | Silq: a high-level quantum language with safe uncomputation and intuitive semantics | Proceedings of the 41st ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/3385412.3386007 | - | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf | pp. 1-3 |
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
+| biamonte-2008-adiabatic | Biamonte and Love | 2008 | Realizable Hamiltonians for universal adiabatic quantum computers | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.012352 | arXiv:0704.1287 | https://arxiv.org/abs/0704.1287v2 | v2 p. 1; journal text not read |
 | biamonte-2017-qml | Biamonte et al. | 2017 | Quantum machine learning | Nature | Review | Graduate | 10.1038/nature23474 | arXiv:1611.09347 | https://arxiv.org/abs/1611.09347v2 | journal text not read |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bip-360-p2mr | Beast et al. | 2024 | BIP 360: Pay-to-Merkle-Root (P2MR) | Bitcoin Improvement Proposals | Docs | Research | - | - | https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki | Draft, version 0.13.0 |
@@ -474,6 +475,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aliferis-2005-threshold | Aliferis, Gottesman and Preskill | 2005 | Quantum accuracy threshold for concatenated distance-3 codes | arXiv | Paper | Research | - | arXiv:quant-ph/0504218 | https://arxiv.org/abs/quant-ph/0504218 | Published 2006 |
 | horodecki-1997-distillability | Horodecki, Horodecki and Horodecki | 1997 | Inseparable Two Spin-1/2 Density Matrices Can Be Distilled to a Singlet Form | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.574 | arXiv:quant-ph/9607009 | https://arxiv.org/abs/quant-ph/9607009 | arXiv title: "Distillability of Inseparable Quantum Systems" |
 | aaronson-2004-stabilizer | Aaronson and Gottesman | 2004 | Improved simulation of stabilizer circuits | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.052328 | arXiv:quant-ph/0406196 | - | - |
+| jozsa-2013-clifford | Jozsa and Van den Nest | 2013 | Classical simulation complexity of extended Clifford circuits | arXiv | Preprint | Research | - | arXiv:1305.6190 | https://arxiv.org/abs/1305.6190v1 | v1 read, Theorem 2, PDF p. 10 |
 | aaronson-2003-spatial | Aaronson and Ambainis | 2003 | Quantum Search of Spatial Regions | arXiv | Paper | Research | - | arXiv:quant-ph/0303041 | https://arxiv.org/abs/quant-ph/0303041 | - |
 | aaronson-2005-npcomplete | Aaronson | 2005 | Guest Column: NP-complete problems and physical reality | ACM SIGACT News | Review | University | 10.1145/1052796.1052804 | arXiv:quant-ph/0502072 | https://arxiv.org/abs/quant-ph/0502072 | - |
 | aaronson-2005-postselection | Aaronson | 2005 | Quantum computing, postselection, and probabilistic polynomial-time | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2005.1546 | arXiv:quant-ph/0412187 | https://arxiv.org/abs/quant-ph/0412187 | - |
@@ -1259,6 +1261,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
 | vandersypen-2005-nmr | Vandersypen and Chuang | 2005 | NMR techniques for quantum control and computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.76.1037 | arXiv:quant-ph/0404064 | - | - |
 | vandewetering-2020-zx | van de Wetering | 2020 | ZX-calculus for the working quantum computer scientist | arXiv | Review | Graduate | - | arXiv:2012.13966 | - | - |
+| debeaudrap-2022-extraction | de Beaudrap, Kissinger and van de Wetering | 2022 | Circuit Extraction for ZX-Diagrams Can Be #P-Hard | 49th International Colloquium on Automata, Languages, and Programming (ICALP 2022), LIPIcs 229 | Paper | Research | - | arXiv:2202.09194 | https://arxiv.org/pdf/2202.09194v1#page=9 | arXiv v1 read, Theorem 3.1; proceedings copy not read |
+| nishimura-2002-uniform | Nishimura and Ozawa | 2002 | Computational complexity of uniform quantum circuit families and quantum Turing machines | Theoretical Computer Science | Paper | Research | 10.1016/s0304-3975(01)00111-6 | arXiv:quant-ph/9906095 | https://arxiv.org/pdf/quant-ph/9906095v3#page=25 | arXiv v3 read, Theorem 5.2 and Remark 1; journal version not read |
 | amy-2013-mitm | Amy, Maslov, Mosca and Roetteler | 2013 | A Meet-in-the-Middle Algorithm for Fast Synthesis of Depth-Optimal Quantum Circuits | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | Paper | Research | 10.1109/TCAD.2013.2244643 | arXiv:1206.0758 | https://arxiv.org/pdf/1206.0758v3#page=7 | v3; T depth in Section 3.1, PDF page 7 |
 | vandewetering-amy-2023-hard | van de Wetering and Amy | 2023 | Optimising quantum circuits is generally hard | arXiv | Preprint | Research | - | arXiv:2310.05958 | https://arxiv.org/abs/2310.05958v3 | Preprint; v3 of 12 August 2024 |
 | vatan-2004-optimal | Vatan and Williams | 2004 | Optimal quantum circuits for general two-qubit gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032315 | arXiv:quant-ph/0308006 | - | - |
@@ -1268,6 +1272,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | veitch-2014-magic | Veitch et al. | 2014 | The resource theory of stabilizer quantum computation | New Journal of Physics | Paper | Research | 10.1088/1367-2630/16/1/013009 | arXiv:1307.7171 | - | - |
 | vidal-2003-simulation | Vidal | 2003 | Efficient Classical Simulation of Slightly Entangled Quantum Computations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.91.147902 | arXiv:quant-ph/0301063 | - | - |
 | vidal-2004-universal | Vidal and Dawson | 2004 | Universal quantum circuit for two-qubit transformations with three controlled-NOT gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.010301 | arXiv:quant-ph/0307177 | - | - |
+| shende-2004-recognizing | Shende, Bullock and Markov | 2004 | Recognizing small-circuit structure in two-qubit operators | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.012310 | arXiv:quant-ph/0308045 | https://arxiv.org/abs/quant-ph/0308045v3 | arXiv title: "Recognizing Small-Circuit Structure in Two-Qubit Operators and Timing Hamiltonians to Compute Controlled-Not Gates"; v3 read, Propositions III.1 to III.3, PDF p. 2 |
 | villalonga-2021-gbs | Villalonga et al. | 2021 | Efficient approximation of experimental Gaussian boson sampling | arXiv | Paper | Research | - | arXiv:2109.11525 | https://arxiv.org/abs/2109.11525 | - |
 | viola-1999-decoupling | Viola, Knill and Lloyd | 1999 | Dynamical Decoupling of Open Quantum Systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.2417 | arXiv:quant-ph/9809071 | - | - |
 | wack-2021-clops | Wack et al. | 2021 | Quality, Speed, and Scale: three key attributes to measure the performance of near-term quantum computers | arXiv | Paper | Research | - | arXiv:2110.14108 | - | - |
@@ -1433,6 +1438,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | poulin-2005-subsystem | Poulin | 2005 | Stabilizer Formalism for Operator Quantum Error Correction | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.230504 | arXiv:quant-ph/0508131 | https://arxiv.org/abs/quant-ph/0508131 | - |
 | aliferis-2007-bs | Aliferis and Cross | 2007 | Subsystem Fault Tolerance with the Bacon-Shor Code | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.220502 | arXiv:quant-ph/0610063 | https://arxiv.org/abs/quant-ph/0610063 | Abstract: lower bound 1.94e-4 on the threshold for adversarial stochastic noise (read from the arXiv abstract) |
 | aliferis-2007-thesis | Aliferis | 2007 | Level Reduction and the Quantum Threshold Theorem | California Institute of Technology | Thesis | Research | - | arXiv:quant-ph/0703230 | https://arxiv.org/pdf/quant-ph/0703230v2#page=99 | PhD thesis, arXiv v2 (2011); Ch. 5.3.3.2 Eqs. 5.17-5.19, independent check of published Bacon-Shor threshold recurrence |
+| bravyi-2006-ising | Bravyi | 2006 | Universal quantum computation with the ν=5∕2 fractional quantum Hall state | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.042313 | arXiv:quant-ph/0511178 | https://arxiv.org/abs/quant-ph/0511178v1 | v1 pp. 1-2; journal text not read |
 | bravyi-2010-tradeoffs | Bravyi, Poulin and Terhal | 2010 | Tradeoffs for Reliable Quantum Information Storage in 2D Systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.104.050503 | arXiv:0909.5200 | https://arxiv.org/abs/0909.5200 | Abstract: k d^2 = O(n) for local 2D codes |
 | bravyi-2010-stability | Bravyi, Hastings and Michalakis | 2010 | Topological quantum order: stability under local perturbations | Journal of Mathematical Physics | Paper | Research | 10.1063/1.3490195 | arXiv:1001.0344 | https://arxiv.org/abs/1001.0344v1 | Theorem 1: zero temperature, weak static local perturbations |
 | tillich-2014-hgp | Tillich and Zemor | 2014 | Quantum LDPC Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2013.2292061 | arXiv:0903.0566 | https://arxiv.org/abs/0903.0566 | arXiv title: "Quantum LDPC codes with positive rate and minimum distance proportional to n^{1/2}" |
@@ -2163,40 +2169,40 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | decomposition | aaronson-2018-qclec | Section 16.1, Complexity of General Unitaries: Counting Argument | https://www.scottaaronson.com/qclec.pdf#page=124 |
 | decomposition | shende-2006-synthesis | Table 1, CNOT counts of several methods and the lower bound (PDF p. 14) | https://arxiv.org/pdf/quant-ph/0406176v5#page=14 |
 | decomposition | barenco-1995-elementary | Section 8, two-level unitary decomposition and Gray code (PDF pp. 27 and 28) | https://arxiv.org/pdf/quant-ph/9503016v1#page=27 |
-| two-qubit-synthesis | vatan-2004-optimal | Theorems 5–6 and Figs. 6–7 | https://arxiv.org/abs/quant-ph/0308006 |
-| two-qubit-synthesis | vidal-2004-universal | Theorems 1–2, three-CNOT synthesis | https://arxiv.org/abs/quant-ph/0307177 |
-| qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages#routing-stage |
-| qubit-routing | li-2019-sabre | Full paper | https://arxiv.org/abs/1809.02573 |
+| two-qubit-synthesis | vatan-2004-optimal | Theorems 5 and 6 and Figs. 6 and 7 (PDF p. 4) | https://arxiv.org/pdf/quant-ph/0308006v3#page=4 |
+| two-qubit-synthesis | vidal-2004-universal | Theorems 1 and 2, when three CNOTs are needed (PDF pp. 1 to 3) | https://arxiv.org/pdf/quant-ph/0307177v2#page=2 |
+| qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages#routing-stage |
+| qubit-routing | li-2019-sabre | Section IV, the search, the reverse pass and the cost function (PDF pp. 4 to 8) | https://arxiv.org/pdf/1809.02573v2#page=4 |
 | stabilizer-states | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | stabilizer-states | aaronson-2018-qclec | Lecture 28, The Stabilizer Formalism | https://www.scottaaronson.com/qclec.pdf#page=249 |
-| stabilizer-states | aaronson-2004-stabilizer | Full paper | https://arxiv.org/abs/quant-ph/0406196 |
+| stabilizer-states | aaronson-2004-stabilizer | Theorem 1 and section III, states fixed by Pauli rules and their storage (PDF p. 3) | https://arxiv.org/pdf/quant-ph/0406196v5#page=3 |
 | gottesman-knill | dewolf-notes | Section 20.3, Efficient simulation of Cliffords: Gottesman-Knill theorem | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=187 |
 | gottesman-knill | aaronson-2018-qclec | Section 28.1, The Gottesman-Knill Theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |
-| gottesman-knill | aaronson-2004-stabilizer | Full paper | https://arxiv.org/abs/quant-ph/0406196 |
+| gottesman-knill | aaronson-2004-stabilizer | Section III, the tableau algorithm and its costs (PDF pp. 3 to 5) | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | solovay-kitaev | childs-notes | Chapter 2, Efficient universality of quantum circuits | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=15 |
 | solovay-kitaev | kuperberg-2023-solovay | Theorem 1.1, improved length exponent (2025 revision of 2023 preprint) | https://arxiv.org/abs/2306.13158v2 |
 | solovay-kitaev | dawson-2005-solovay | Sections 3–5, recurrence and commutator construction | https://arxiv.org/abs/quant-ph/0505030 |
 | gate-teleportation | watrous-2025-understanding | Controlling error propagation: Implementing gates with magic states | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#implementing-gates-with-magic-states |
-| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/abs/quant-ph/0403025 |
-| gate-teleportation | gottesman-1999-gate | Full paper | https://arxiv.org/abs/quant-ph/9908010 |
+| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/pdf/quant-ph/0403025v2#page=4 |
+| gate-teleportation | gottesman-1999-gate | Section II, equations 2 to 4: any gate whose Pauli corrections are Clifford | https://arxiv.org/pdf/quant-ph/9908010v1#page=3 |
 | who-builds | doe-qis-centers | The five US national research centers | https://science.osti.gov/Initiatives/QIS/QIS-Centers |
 | who-builds | darpa-qbi | Companies a US program is assessing | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative |
-| zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/abs/2012.13966 |
-| zx-calculus | coecke-2011-zx | Sections 6–7, spider theorem and phases | https://arxiv.org/abs/0906.4725 |
+| zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/pdf/2012.13966v1#page=18 |
+| zx-calculus | coecke-2011-zx | Theorem 7.11, spider fusion with phases | https://arxiv.org/pdf/0906.4725v3#page=51 |
 | qtm | deutsch-1985-universal | Section 2, quantum computer model | https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=5 |
 | qtm | molina-2019-qtm | Introduction: Yao's result in both directions (pp. 1–2) | https://arxiv.org/pdf/1808.01701v1#page=1 |
 | qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
-| mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |
+| mbqc | briegel-2009-mbqc | Introduction, and "Entanglement as a resource for computational power" (pp. 9–10) | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |
 | adiabatic | aaronson-2018-qclec | Section 26.2, The Adiabatic Algorithm | https://www.scottaaronson.com/qclec.pdf#page=223 |
-| adiabatic | aharonov-2007-adiabatic | Section 3, circuit-to-adiabatic simulation | https://arxiv.org/abs/quant-ph/0405098 |
-| adiabatic | jansen-2007-adiabatic | Theorems 3–4, gap and derivative bounds | https://arxiv.org/abs/quant-ph/0603175 |
-| topological-model | nayak-2008-anyons | Full review | https://arxiv.org/abs/0707.1889 |
-| topological-model | freedman-2002-universal | Section 2, braid representations and density | https://arxiv.org/abs/quant-ph/0001108 |
-| cv-model | lloyd-1999-cv | Full paper | https://arxiv.org/abs/quant-ph/9810082 |
-| cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/abs/quant-ph/0410100 |
-| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/abs/quant-ph/0109047v2 |
+| adiabatic | aharonov-2007-adiabatic | Theorem 1.1, equal power up to polynomial cost; proof in Section 3 | https://arxiv.org/pdf/quant-ph/0405098v2#page=3 |
+| adiabatic | jansen-2007-adiabatic | Theorem 3, a proved bound with gap and derivatives | https://arxiv.org/pdf/quant-ph/0603175v3#page=4 |
+| topological-model | nayak-2008-anyons | Section IV, computing with anyons: Ising braids, then Fibonacci anyons | https://arxiv.org/pdf/0707.1889v2#page=52 |
+| topological-model | freedman-2002-universal | Theorem 4.1, density of the braids | https://arxiv.org/pdf/quant-ph/0001108v2#page=17 |
+| cv-model | lloyd-1999-cv | Pages 4-5, the Kerr step to all polynomials | https://arxiv.org/pdf/quant-ph/9810082v1#page=4 |
+| cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/pdf/quant-ph/0410100v1#page=48 |
+| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/pdf/quant-ph/0109047v2#page=4 |
 | deutsch | watrous-2025-understanding | Quantum query algorithms: Deutsch's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm |
 | deutsch | aaronson-2018-qclec | Lecture 17.3, Deutsch's Algorithm | https://www.scottaaronson.com/qclec.pdf#page=138 |
 | deutsch | cleve-1997-revisited | Section 2, exact modern Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |

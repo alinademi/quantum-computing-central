@@ -24,7 +24,6 @@ test('all physical permutations and basis columns implement the stated XOR indep
    assert.deepEqual(v,out);
   }
  }
- assert.equal(guess.answer,2);
 });
 test('invalid physical endpoints and invalid layouts are rejected',()=>{
  for(const [a,b] of [[1,1],[Infinity,0],[-1,2],[0,4],[0,1.5]])assert.throws(()=>route(a,b),/distinct sites/);
@@ -38,4 +37,31 @@ test('all 240 menu combinations have the analytically expected direct logical CN
   for(let i=0;i<16;i++){const bits=i.toString(2).padStart(4,'0').split('').map(Number),amp=bits.reduce((value,x,j)=>value*(k[p[j]]==='+'?Math.SQRT1_2:+(Number(k[p[j]])===x)),1);bits[p.indexOf(b)]^=bits[p.indexOf(a)];out[parseInt(bits.join(''),2)]=q.c(amp);}
   state(lab.run(v).at(-1)!.state!,out);
  }
+});
+
+test('menus, texts and counts for all 240 settings, and every word of the Guess',()=>{
+ assert.deepEqual(lab.controls.map(c=>[c.key,c.label,c.options.map(o=>o.value).join(' | ')]),[['pair','Logical CNOT','0→3 | 3→0 | 0→2 | 1→2 | 2→0'],['layout','Initial placement','Straight [0,1,2,3] | Reordered [1,2,0,3]'],['start','Logical q0','1 | + | 0'],['q1','Logical q1','0 | 1'],['q2','Logical q2','1 | 0'],['q3','Logical q3','0 | 1']]);
+ // SWAPs there and back, by hand: straight 0→3 and 3→0 are three links apart, 0→2 and 2→0 two, 1→2 one. Reordered makes all five neighbors.
+ const swaps:Record<string,number>={'0→3':4,'3→0':4,'0→2':2,'2→0':2,'1→2':0};
+ for(const [pair,k] of Object.entries(swaps))for(const layout of Object.keys(placements)){
+  const n=layout.startsWith('Straight')?k:0;
+  for(const start of ['1','+','0'])for(const q1 of ['0','1'])for(const q2 of ['1','0'])for(const q3 of ['0','1']){
+   const steps=lab.run({pair,layout,start,q1,q2,q3}),end=steps.at(-1)!;
+   assert.equal(steps.length,n+2);
+   assert.deepEqual(end.rows,[{label:'SWAPs',value:String(n)},{label:'CNOTs if each SWAP costs 3',value:String(3*n+1)},{label:'Full matrix gap',value:'0'}]);
+   assert.ok(end.note.endsWith(': The reverse SWAPs restore the original logical layout.'));
+  }
+ }
+ // Settings an older page did not send fall back to the first menu values.
+ assert.deepEqual(lab.run({pair:'0→3',layout:'Straight [0,1,2,3]',start:'1'}),lab.run({pair:'0→3',layout:'Straight [0,1,2,3]',start:'1',q1:'0',q2:'1',q3:'0'}));
+ assert.deepEqual(layoutTrace(0,2).map(s=>[s.name,s.wires.join(),s.sites.join()]),[['Start','','0,1,2,3'],['SWAP','0,1','1,0,2,3'],['CNOT','1,2','1,0,2,3'],['SWAP','0,1','0,1,2,3']]);
+ assert.deepEqual(guess,{question:'Four qubits stand in order on the line 0–1–2–3. The lab applies a CNOT from q0 to q2 and restores the order. How many CNOTs is that in total, if each SWAP costs three?',choices:['1','4','7'],answer:2,why:'One SWAP brings q0 next to q2, and one SWAP takes it back: six CNOTs, plus the CNOT itself. In the lab, set “Logical CNOT” to 0→2 and “Initial placement” to Straight [0,1,2,3], and read “CNOTs if each SWAP costs 3”.'});
+});
+test('the four neighbor CNOTs of the bridge on the page equal one CNOT from q0 to q2',()=>{
+ matrix(g.fullMatrix(3,[g.cx(1,2),g.cx(0,1),g.cx(1,2),g.cx(0,1)]),g.fullMatrix(3,[g.cx(0,2)]));
+});
+
+test('wrong sites and wrong placements are refused with their own message',()=>{
+ for(const [a,b] of [[1,1],[NaN,0],[-1,2],[0,4],[0,1.5]])assert.throws(()=>route(a,b),/^Error: Routing requires two distinct sites 0 through 3\.$/);
+ for(const p of [[],[0,1,2],[0,1,2,2],[0,1,2,3,3],[0,1,2,4],[0,1,2,-1],[0,1,2,2.5],[0,1,2,3,4]])assert.throws(()=>layoutTrace(0,2,p),/^Error: Placement must be a permutation of 0 through 3\.$/,String(p));
 });

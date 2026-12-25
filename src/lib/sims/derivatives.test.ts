@@ -57,3 +57,14 @@ test('lab validates the selected curve, point and positive step',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "4");
 });
+
+test('every readout matches slopes worked out by hand, on both curves and both sides of the corner',()=>{
+  const rows=(curve:string,x:string,k:string,y:string)=>runMathLab(mathLab,{curve,x,k,y}).slice(0,5).map(row=>row.value);
+  // x² at -3 with step 1/5: (9-10.24)·5 = -31/5 and (7.84-9)·5 = -29/5.
+  assert.deepEqual(rows('square','-3','5','-2'),['1/5','-31/5','-29/5','-6','(-6, -8)']);
+  assert.deepEqual(rows('square','2','1000','3'),['1/1000','3999/1000','4001/1000','4','(4, 12)']);
+  assert.deepEqual(rows('square','0','1','0'),['1','-1','1','0','(0, 0)']);
+  assert.deepEqual(rows('absolute','5','3','2'),['1/3','1','1','1','(10, 8)']);
+  assert.deepEqual(rows('absolute','-1','1','7'),['1','-1','-1','-1','(-2, 28)']);
+  assert.deepEqual(rows('absolute','0','4','1'),['1/4','-1','1','Does not exist at the corner','(0, 4)']);
+});

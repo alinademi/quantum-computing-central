@@ -1499,6 +1499,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clarke-2001-idp | Clarke, Chefles, Barnett and Riis | 2001 | Experimental demonstration of optimal unambiguous state discrimination | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.040305 | arXiv:quant-ph/0007063 | https://arxiv.org/abs/quant-ph/0007063v1 | Equations 1–2, experiment |
 | schwindt-1999-duality | Schwindt, Kwiat and Englert | 1999 | Quantitative wave-particle duality and non-erasing quantum erasure | Physical Review A | Paper | Research | - | arXiv:quant-ph/9908072 | https://arxiv.org/abs/quant-ph/9908072v1 | Equation 1 and experimental test |
 | schlosshauer-2005-measurement | Schlosshauer | 2005 | Decoherence, the measurement problem, and interpretations of quantum mechanics | Reviews of Modern Physics | Review | Research | - | arXiv:quant-ph/0312059 | https://arxiv.org/abs/quant-ph/0312059 | Measurement model and interpretation |
+| passon-2006-bohmian | Passon | 2006 | What you always wanted to know about Bohmian mechanics but were afraid to ask | arXiv | Review | Graduate | - | arXiv:quant-ph/0611032 | https://arxiv.org/pdf/quant-ph/0611032v1#page=10 | Section 3.3 (p. 10) quotes the three claims of Maudlin 1995, p. 7; read 25 December 2026 |
+| xenon-2026-collapse | Aprile et al. | 2026 | Challenging Spontaneous Quantum Collapse with the XENONnT Dark Matter Detector | Physical Review Letters | Paper | Research | 10.1103/2jm3-4976 | arXiv:2506.05507 | https://arxiv.org/pdf/2506.05507v2#page=4 | arXiv title: "Challenging Spontaneous Quantum Collapse with XENONnT"; v2 p. 4: limit on the CSL rate, GRW values excluded; read 25 December 2026 |
 | kochen-1967-problem | Kochen and Specker | 1967 | The problem of hidden variables in quantum mechanics | Journal of Mathematics and Mechanics | Paper | Research | - | - | https://www.iumj.indiana.edu/IUMJ/FTDLOAD/1968/17/17004/pdf#page=11 | Theorem 1, pp. 69–70 (original scan) |
 | mermin-1990-simple | Mermin | 1990 | Simple unified form for the major no-hidden-variables theorems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.65.3373 | - | - | No lawful free copy reached; not read from a lawful copy. Magic square read from dewolf-notes, Section 17.3 |
 | durr-2004-observables | Dürr, Goldstein and Zanghì | 2004 | Quantum equilibrium and the role of operators as observables in quantum theory | Journal of Statistical Physics | Paper | Research | - | arXiv:quant-ph/0308038 | https://arxiv.org/abs/quant-ph/0308038v2 | Sections 2.6 and 8.3 |
@@ -1970,7 +1972,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pictures | gottesman-1998-heisenberg | Section 8, classical simulation (PDF p. 17) | https://arxiv.org/abs/quant-ph/9807006 |
 | mixed-states | aaronson-2018-qclec | Section 6.1, Mixed States | https://www.scottaaronson.com/qclec.pdf#page=43 |
 | mixed-states | watrous-2025-understanding | Probabilistic selections of density matrices | https://arxiv.org/pdf/2507.11536v1#page=268 |
-| mixed-states | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| mixed-states | schlosshauer-2019-decoherence | Section 2, proper and improper mixtures (PDF p. 9) | https://arxiv.org/pdf/1911.06282v1#page=9 |
 | density-matrix | watrous-2025-understanding | Density matrix basics | https://arxiv.org/pdf/2507.11536v1#page=262 |
 | density-matrix | watrous-2025-understanding | Convex combinations of points | https://arxiv.org/pdf/2507.11536v1#page=280 |
 | density-matrix | aaronson-2018-qclec | Section 6.1.1, Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=44 |
@@ -1985,7 +1987,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qudits | lanyon-2009-qudits | Figure 1, qudit circuit (PDF p. 2) | https://arxiv.org/abs/0804.0272v1 |
 | measurement-problem | myrvold-2022-issues | Section 4.1, The measurement problem formulated | https://plato.stanford.edu/entries/qt-issues/#MeasProbForm |
 | measurement-problem | bacciagaluppi-2025-decoherence | Section 2.1, Solving the measurement problem? | https://plato.stanford.edu/entries/qm-decoherence/#SolMeaPro |
-| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF p. 58) | https://arxiv.org/abs/1911.06282v1 |
+| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF pp. 57 and 58) | https://arxiv.org/abs/1911.06282v1 |
 | interpretations | aaronson-2018-qclec | Lecture 12, Interpretations of Quantum Mechanics | https://www.scottaaronson.com/qclec.pdf#page=83 |
 | interpretations | myrvold-2022-issues | Section 4.2, Approaches to the measurement problem | https://plato.stanford.edu/entries/qt-issues/#ApprMeasProb |
 | interpretations | bassi-2003-dynamical | Section 6, GRW localization (PDF pp. 41–52) | https://arxiv.org/abs/quant-ph/0302164v2 |

@@ -38,7 +38,7 @@ export const mathLab:MathLab={
     {key:'v',label:'Test vector v',initial:'1 -1',hint:'Two complex integer entries separated by a space.'},
   ],
   run:({a:text,v:vec})=>{
-    const a=parseSpectralMatrix(text), row=parseGaussianMatrix(vec, "Test vector v");
+    const a=parseSpectralMatrix(text), row=parseGaussianMatrix(vec, "Test vector v", 1000n, 1, 2);
     if(row.length!==1||row[0].length!==2)throw new InputError('Enter two entries for the test vector, separated by a space.');
     const result=positiveStatus(a), form=quadraticForm(a,row[0]);
     const rows=[

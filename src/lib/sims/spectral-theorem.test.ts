@@ -58,7 +58,7 @@ test('counterexamples: diagonalizable nonsymmetric matrix is nonnormal; nilpoten
 });
 
 test('repeated eigenvalues use one projector onto the whole eigenspace',()=>{
-  for(const a of [get('4 0;0 4'),get('2,3 0;0 2,3'),get('0 0;0 0')]){
+  for(const a of [get('4 0;0 4'),get('2+3i 0;0 2+3i'),get('0 0;0 0')]){
     const s=spectralDecomposition(a)!;
     assert.equal(s.pieces.length,1);
     close(s.pieces[0].projector,I);
@@ -98,7 +98,7 @@ test('normal spectral reconstruction, unitary diagonalization and orthogonal com
 });
 
 test('normalization near bounds, invalid shape and entries',()=>{
-  for(const m of [get('100 1;1 100'),get('100 0,1;0,-1 99'),get('100,100 0;0 99,100')]){
+  for(const m of [get('100 1;1 100'),get('100 i;-i 99'),get('100+100i 0;0 99+100i')]){
     const s=spectralDecomposition(m)!;
     close(fromSpectrum(s),toNumeric(m));
     close(matMul(dagger(s.u),matMul(toNumeric(m),s.u)),s.d);

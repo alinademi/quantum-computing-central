@@ -16,15 +16,18 @@ function shape(matrix: GMatrix): [number, number] {
   return [matrix.length, matrix[0].length];
 }
 
-export function parseGaussianMatrix(text: string, label = 'Matrix'): GMatrix {
-  if (text.length > 200) throw new InputError(label + ': use at most three rows and three columns.');
+/** Each lab passes its own largest part and largest size, so the messages name the limits it has. */
+export function parseGaussianMatrix(text: string, label = 'Matrix', bound = 1000n, maxRows = 3, maxColumns = maxRows): GMatrix {
+  if (text.length > 200) throw new InputError(label + ': use at most 200 characters.');
+  if (text.includes(',')) throw new InputError(label + ': put a space, not a comma, between entries. Write a complex number as 1+2i.');
   const rows = text.trim().split(';').map((row, i) => row.trim().split(/\s+/).map((entry, j) => {
-    const [re, im] = parseComplexParts(entry, label + ', row ' + (i + 1) + ', column ' + (j + 1), 200, true, 1000n);
+    const [re, im] = parseComplexParts(entry, label + ', row ' + (i + 1) + ', column ' + (j + 1), 200, false, bound);
     return g(re, im);
   }));
   if (!rows.length || !rows[0].length || rows.some(row => row.length !== rows[0].length))
     throw new InputError(label + ': use equal-length nonempty rows.');
-  if (rows.length > 3 || rows[0].length > 3) throw new InputError(label + ': use at most three rows and three columns.');
+  if (rows.length > maxRows || rows[0].length > maxColumns)
+    throw new InputError(label + ': use at most ' + maxRows + ' row' + (maxRows === 1 ? '' : 's') + ' and ' + maxColumns + ' column' + (maxColumns === 1 ? '' : 's') + '.');
   return rows;
 }
 
@@ -55,7 +58,7 @@ export const formatMatrix = (a: GMatrix): string => a.map(row => '[' + row.map(f
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'a', label: 'Matrix A', initial: 'i 2', hint: 'Whole numbers or complex integers like 2-i. Space between entries, semicolon between rows. A comma does not separate entries: 1,2 means 1+2i.' },
+    { key: 'a', label: 'Matrix A', initial: 'i 2', hint: 'Whole numbers or complex integers like 2-i. Space between entries, semicolon between rows.' },
     { key: 'b', label: 'Matrix B', initial: '3; i', hint: 'Use at most three rows and columns; keep each part from -1000 to 1000.' },
   ],
   run: ({a,b}) => {

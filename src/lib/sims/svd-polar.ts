@@ -16,7 +16,7 @@ function checkShape(a:GMatrix):[number,number]{
   return [m,n];
 }
 export function parseSvdMatrix(text:string):GMatrix{
-  const a=parseGaussianMatrix(text, "Matrix A");
+  const a=parseGaussianMatrix(text, "Matrix A", 100n);
   checkShape(a);
   return a;
 }

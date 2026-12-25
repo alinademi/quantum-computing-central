@@ -87,7 +87,7 @@ test('Controls validate domain and include zero input and perpendicular input ca
   assert.equal(runMathLab(mathLab,{v:'1;1',x:'4;1'}).find(r=>r.label==='Squared length kept')?.value,'25/2');
   for (const x of ['0; 0', '1; -1'])
     assert.equal(runMathLab(mathLab, { v: '1; 1', x })[7].value, '0');
-  assert.equal(runMathLab(mathLab, { v: '1; 0,1', x: '3; 0,1' })[6].value, '0');
+  assert.equal(runMathLab(mathLab, { v: '1; i', x: '3; i' })[6].value, '0');
   for (const v of ['', '0;0', '1 2', '1;2;3', 'a'])
     assert.throws(() => runMathLab(mathLab, { v, x: '3;1' }));
 });

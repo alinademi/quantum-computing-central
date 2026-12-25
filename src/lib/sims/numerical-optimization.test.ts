@@ -99,3 +99,37 @@ test('long exact results are shown as short rounded numbers, and size errors nam
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "1");
 });
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('every label and every message',()=>{
+  assert.deepEqual(table({}),{'True starting cost':'4','True slope':'4','Slope used for the update':'4','Next point':'1','True cost at next point':'1','True cost change':'Decreased',
+    'Precision':'Calculated with exact fractions. A long result is shown rounded to 7 digits (≈). The added error is a value you choose, not sampled shots.'});
+  assert.deepEqual(controls(),[['True cost D(x)','quadratic',undefined],['Starting point x','2','Whole number or fraction like 1/2, not a decimal. Numbers up to 1000 in size.'],
+    ['Step size η','1/4','Positive whole number or fraction. Numbers up to 1000.'],['Error added to the slope','0','Whole number or fraction, may be negative like −1/2. Numbers up to 1000 in size.']]);
+  assert.deepEqual(mathLab.controls[0].options,[{value:'quadratic',label:'x² (one valley)'},{value:'unequal-wells',label:'3x⁴ − 16x³ + 18x² (two unequal valleys)'}]);
+  for(const [key,name] of [['x','Starting point'],['eta','Step size'],['noise','Slope error']]){
+    for(const bad of ['','1.2','x','1/-2'])assert.equal(refusal({[key]:bad}),name+': enter a whole number or fraction like 1/4.');
+    for(const bad of ['1001','-1001','1/1001','1/0','1234567890','-1234567890','1/1234567890'])
+      assert.equal(refusal({[key]:bad}),name+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');
+    assert.equal(refusal({[key]:'1000/1000'}),'no error');
+  }
+  assert.equal(refusal({x:'-1000',noise:'-1000'}),'no error');
+  assert.deepEqual(parseRational('-0000000000003/00000000006','x'),F(-1n,2n));
+  assert.deepEqual(parseRational('000','x'),F(0n));
+  for(const eta of ['0','-1/2'])assert.equal(refusal({eta}),'Choose a positive step size.');
+  for(const f of [cost,slope])assert.equal(failure(()=>f('cubic' as 'quadratic',F(1n))),'Choose a listed cost.');
+  // Results of 12 characters stay exact. Powers of ten appear only above 10⁶ and below 10⁻⁶.
+  assert.equal(readable(F(123457n,10000n)),'123457/10000');
+  assert.equal(readable(F(1234567n,10000n)),'≈ 123.4567');
+  assert.equal(readable(F(8888888888889n,1000000n)),'≈ 8888889');
+  assert.equal(readable(F(88888888888889n,1000000n)),'≈ 8.888889 × 10⁷');
+  assert.equal(readable(F(1234567n,10n**12n)),'≈ 0.000001234567');
+  assert.equal(readable(F(1234567n,10n**13n)),'≈ 1.234567 × 10⁻⁷');
+  assert.deepEqual(guess,{question:'For f(x) = x², start at x = 2 with step size 1/4 and no slope error. What is the next point?',choices:['3','1','0'],answer:1,
+    why:'At the starting x and step size, gradient descent subtracts (1/4) × 4 from 2.'});
+});

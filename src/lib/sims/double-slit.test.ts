@@ -289,9 +289,11 @@ test('shots show stripes without a mark and none with a mark', () => {
 
 test('spread: a bell curve cut at 2.4, centered on 0', () => {
   const rand = q.rng(3);
-  let sum = 0;
-  for (let k = 0; k < 20000; k++) { const v = spread(rand); assert.ok(Math.abs(v) <= 2.4); sum += v; }
+  let sum = 0, squares = 0;
+  for (let k = 0; k < 20000; k++) { const v = spread(rand); assert.ok(Math.abs(v) <= 2.4); sum += v; squares += v * v; }
   assert.ok(Math.abs(sum / 20000) < 0.03);
+  // A standard bell curve cut at c = 2.4 has mean square 1 - 2 c f(c) / (area inside) = 1 - 4.8 x 0.022395 / 0.983605 = 0.8907.
+  assert.ok(Math.abs(squares / 20000 - 0.8907) < 0.04, String(squares / 20000));
 });
 
 test('rate: 6 photons a second at first, faster as dots land, capped at 9,600', () => {
@@ -315,6 +317,8 @@ test('readout: no mark names the stripe gap from stripeGap; a mark says the stri
 
 import { guess as auditGuess } from "./double-slit.ts";
 test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "With slits 0.10 mm apart, about how far apart are the bright stripes?");
+  assert.deepEqual(auditGuess.choices, ["2.5 mm", "5 mm", "10 mm"]);
   assert.equal(auditGuess.choices[auditGuess.answer], "5 mm");
   // 500 nm = 0.0005 mm, 1 m = 1,000 mm; the reason must name the lab setting and the readout that shows the answer.
   assert.equal(SPACING_UM.start, 100);

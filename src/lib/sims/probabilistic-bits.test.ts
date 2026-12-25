@@ -206,7 +206,9 @@ test('a qubit set to |0> or |1> by a fair coin flip gives 0 half the time after 
 
 import { guess as auditGuess } from "./probabilistic-bits.ts";
 test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "If the chance of 1 is 25%, what is the expected count of 1s in 100 independent flips?");
+  assert.deepEqual(auditGuess.choices, ["25", "50", "75"]);
   assert.equal(auditGuess.choices[auditGuess.answer], "25");
   // The reason names the right pile and the right product.
-  assert.match(auditGuess.why, /"Chance of 1" at 25%.*in the "Gave 1" pile marks the expected count, 100 times 0\.25 = 25;/);
+  assert.match(auditGuess.why, /^With "Chance of 1" at 25%.*in the "Gave 1" pile marks the expected count, 100 times 0\.25 = 25;/);
 });

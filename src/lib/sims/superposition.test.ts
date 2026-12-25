@@ -71,6 +71,8 @@ test('Words: odds add to 100% at every angle, mirror at 180 - d, and never claim
   assert.deepEqual(s.odds(0.125), ['13%', '87%']);
   assert.deepEqual(s.odds(0.99), ['99%', '1%']);
   assert.deepEqual(s.odds(0.995), ['over 99%', 'under 1%']);
+  assert.deepEqual(s.odds(0.01), ['1%', '99%']);
+  assert.deepEqual(s.odds(1), ['100%', '0%']); assert.deepEqual(s.odds(0), ['0%', '100%']);
 });
 
 test('Ket and vector text: two decimals, true minus sign, never -0.00', () => {
@@ -211,8 +213,10 @@ test('Text: a global phase changes no odds, even after a Hadamard gate', () => {
 
 import { guess as auditGuess } from "./superposition.ts";
 test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "After a 90° rotation from 0, what is the chance of 0?");
+  assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]);
   assert.equal(auditGuess.choices[auditGuess.answer], "50%");
-  assert.match(auditGuess.why, /at 90°, where it starts, "Words" reads 50% chance of 0, 50% chance of 1\. "Ket" shows two equal amplitudes, so their squares are equal and add to 1\.$/);
+  assert.match(auditGuess.why, /^With "Rotate the qubit" at 90°, where it starts, "Words" reads 50% chance of 0, 50% chance of 1\. "Ket" shows two equal amplitudes, so their squares are equal and add to 1\.$/);
 });
 
 test('Verdict, word for word', () => {

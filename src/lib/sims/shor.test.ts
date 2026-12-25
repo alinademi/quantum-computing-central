@@ -16,7 +16,7 @@ const say = {
 };
 
 test('Given every N and base, then each title, reason and number agrees with integer arithmetic', () => {
-  assert.deepEqual(lab.controls.map(c => [c.label, c.options.map(o => o.value)]), [['Odd composite', moduli.map(String)], ['Base', bases.map(String)]]);
+  assert.deepEqual(lab.controls.map(c => [c.key, c.label, c.options.map(o => o.value)]), [['N', 'Odd composite', moduli.map(String)], ['a', 'Base', bases.map(String)]]);
   const seen: Record<string, string[]> = { shared: [], odd: [], minus: [], split: [] };
   for (const N of moduli) for (const a of bases) {
     const steps = lab.run({ N: String(N), a: String(a) }), g = divisor(a, N);

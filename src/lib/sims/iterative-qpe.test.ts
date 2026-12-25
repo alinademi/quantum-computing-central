@@ -21,7 +21,7 @@ function branches(t: number, phi: number, turnBack = true) {
 const phases = ['0.25', '0.375', '0.7', '0.95', '0'];
 
 test('Given every setting, then each round has the odds of the gate by gate run and the texts name the power and the turn back', () => {
-  assert.deepEqual(lab.controls.map(c => [c.label, c.options.map(o => o.value)]), [['Output bits', ['2', '3', '4', '5']], ['Eigenphase', phases]]);
+  assert.deepEqual(lab.controls.map(c => [c.key, c.label, c.options.map(o => o.value)]), [['n', 'Output bits', ['2', '3', '4', '5']], ['phi', 'Eigenphase', phases]]);
   for (const n of [2, 3, 4, 5]) for (const phi of phases) {
     const steps = lab.run({ n: String(n), phi }), expected = branches(n, +phi);
     assert.equal(steps.length, n);

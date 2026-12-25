@@ -32,7 +32,7 @@ function fractions(y: number, M: number) {
 const rows = (v: Record<string, string>) => lab.run(v).flatMap(s => s.rows ?? []);
 
 test('Given every setting, then the loop, the odds, the benchmark and the fractions agree with separate sums', () => {
-  assert.deepEqual(lab.controls.map(c => [c.label, c.options.map(o => o.value)]), [['Modulus', ['15', '21', '35']], ['Base', ['2', '4', '11', '13']], ['Counting bits', ['4', '6', '8']]]);
+  assert.deepEqual(lab.controls.map(c => [c.key, c.label, c.options.map(o => o.value)]), [['N', 'Modulus', ['15', '21', '35']], ['a', 'Base', ['2', '4', '11', '13']], ['t', 'Counting bits', ['4', '6', '8']]]);
   for (const v of settings) {
     const M = 2 ** +v.t, list = loop(+v.a, +v.N), r = list.length, p = odds(M, r), [first, last] = lab.run(v), name = JSON.stringify(v);
     assert.deepEqual(first.rows, [{ label: 'Successive residues', value: list.join(', ') }, { label: 'Order', value: String(r) }]);

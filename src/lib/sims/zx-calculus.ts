@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
 import { c,expi,scale,add,mul,abs2,H,P,X,matMul,type Matrix } from '../quantum.ts';
-import { choice,deg,gate,op,sequence,ket,fullMatrix,matrixGap,row,product,control,type Lab } from './gate-lab.ts';
+import { choice,deg,gate,op,sequence,ket,fullMatrix,matrixGap,num,row,product,control,type Lab } from './gate-lab.ts';
 // Independently define the X-basis projectors, not H P H.
 export const red=(t:number):Matrix=>[[c(.5),c(.5)],[c(.5),c(.5)]].map((r,i)=>r.map((v,j)=>add(v,scale(expi(t),i===j?.5:-.5))));
 export const greenCopy:Matrix=[[c(1),c(0)],[c(0),c(0)],[c(0),c(0)],[c(0),c(1)]];
@@ -38,9 +38,21 @@ function certifyRedSupport(s:import('../quantum.ts').State,start:string,degrees:
  const zero=start==='0'?(d===0?1:d===180?0:-1):start==='1'?(d===0?0:d===180?1:-1):start==='+i'?(d===90?1:d===270?0:-1):-1;
  if(zero>=0){if(abs2(s[zero])>1e-24)throw Error('ZX analytic support violated');s[zero]=c(0);}
 }
+// What the page prints and draws. Angles add modulo a full turn.
+export const fusedDegrees=(a:string,b:string)=>(+a + +b)%360;
+export const gapText=(gap:number)=>gap<1e-12?'0, up to computer rounding below 10⁻¹²':'≈ '+num(gap);
+export function rewriteText(rule:string,a:string,b:string,rewritten:boolean):string{
+ const sum=fusedDegrees(a,b),cnot=rule==='CNOT as spiders',through=rule==='Fuse through CNOT',kind=rule==='Red fusion'?'X':'Z';
+ const text=cnot?(rewritten?'CNOT equals the Z copy and X merge, multiplied by '+spiderCXScalar.label+'.':'the Z copy joined to the X merge is CNOT/'+spiderCXScalar.label+', so the scalar '+spiderCXScalar.label+' in front makes it CNOT.')
+  :through?(rewritten?'both phases are now in the Z spider of the CNOT, at '+sum+'°. The scalar '+spiderCXScalar.label+' stays.':'a Z spider at '+a+'° before the CNOT and one at '+b+'° after it, both on the control. The scalar '+spiderCXScalar.label+' belongs to the CNOT.')
+  :rule==='H changes color'?(rewritten?'one X spider at '+a+'° replaces all three.':'a Z spider at '+a+'° with an H on each side.')
+  :rewritten?'one '+kind+' spider at '+sum+'°'+(sum===0?', the same as a plain wire,':'')+' replaces the two. Angles add modulo 360°.':'two '+kind+' spiders at '+a+'° and '+b+'°, joined by one wire.';
+ const gap=Number(lab.run({rule,a,b,start:'+'}).at(-1)!.rows!.at(-1)!.value);
+ return (rewritten?'Rewritten: ':'Original: ')+text+' Both drawings give the same map for every '+(cnot||through?'two-qubit':'one-qubit')+' input. Largest difference between matrix entries: '+gapText(gap)+'.';
+}
 export const guess=makeGuess({
- question:'Two ordinary-wire Z spiders have phases 45° and 90°. What is the fused phase?',
- choices:['45°','90°','135°'],
- answer:[45,90,135].findIndex(d=>lab.run({rule:'Green fusion',a:'45',b:'90',start:'+'}).some(step=>step.title==='Rewrite: Z spider '+d+'° on q0')),
- why:'Choose Green fusion, α=45°, β=90°: phase factors multiply so angles add modulo 360°.'
+ question:'Two Z spiders, both at 180° and each with one input and one output, are joined by one ordinary wire. What do they fuse to?',
+ choices:['A Z spider at 180°','A Z spider at 90°','A plain wire','Nothing: the two cancel to the number 0'],
+ answer:[180,90,0].indexOf(fusedDegrees('180','180')),
+ why:'Set Diagram to Z fusion, Phase α and Phase β to 180, then press Rewrite diagram. The angles add to 360°, a full turn, which is 0°. A Z spider at 0° with one input and one output is a plain wire. In gates: Z twice is the identity.'
 });

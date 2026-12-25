@@ -347,6 +347,7 @@ test('text: amplitudes, kets, percents, decimals and square roots', () => {
   assert.equal(ketText(real([0, 0, 0, -1])), '−|11⟩');
   for (const im of [1, -1]) assert.throws(() => ketText([q.c(0, im), q.c(0)]), /^Error: ketText writes real amplitudes only$/);
   assert.equal(percent(0.1296), '13%'); assert.equal(percent(0.5000000000000001), '50%'); assert.equal(percent(0.125), '13%');
+  assert.equal(percent(0.01), '1%'); assert.equal(percent(0.99), '99%');
   assert.equal(percent(0.004), 'under 1%'); assert.equal(percent(0.996), 'over 99%'); assert.equal(percent(0), '0%'); assert.equal(percent(1), '100%');
   assert.equal(dec(0.36), '0.36'); assert.equal(dec(0.5000000000000001), '0.5'); assert.equal(dec(0.5392), '0.5392');
   assert.equal(rootText(0.36), '√0.36 = 0.60'); assert.equal(rootText(0.64), '√0.64 = 0.80');

@@ -282,6 +282,9 @@ test('readout: one string, all strings, one qubit, and many strings', () => {
     '3 qubits, pure-state vector: 8 amplitudes. Only the amplitude on |100⟩ (entry 4) is not zero: it is 1. Qubit 0 is the leftmost bit, worth 4 in the entry number. All 100 shots gave the string 100. None gave a string with amplitude 0.');
   assert.equal(m.readout(['+', '+'], 'right', [23, 27, 24, 26]),
     '2 qubits, pure-state vector: 4 amplitudes. All 4 are 0.50, so each string has a 1 in 4 chance. Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 23 gave 00, 27 gave 01, 24 gave 10 and 26 gave 11.');
+  assert.equal(m.readout(['+', '0', '+'], 'left', [30, 21, 0, 0, 27, 22, 0, 0]),
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.50 on |000⟩ (entry 0), 0.50 on |001⟩ (entry 1), 0.50 on |100⟩ (entry 4) and 0.50 on |101⟩ (entry 5), a 1 in 4 chance each. ' +
+    'Qubit 0 is the leftmost bit, worth 4 in the entry number. Of 100 shots, 30 gave 000, 21 gave 001, 27 gave 100 and 22 gave 101. None gave a string with amplitude 0.');
   assert.equal(m.readout(['+'], 'left', [52, 48]),
     '1 qubit, pure-state vector: 2 amplitudes. Both are 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
   const many = [7, 5, 6, 8, 4, 9, 6, 5, 11, 2, 7, 6, 8, 5, 6, 5];

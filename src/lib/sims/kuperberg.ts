@@ -8,5 +8,5 @@ export const lab:Lab={controls:[choice('s','Hidden shift',['0','1','3','7']),cho
 
 const choices=['Result 0 (sum)','Result 1 (difference)','Both give the same number of zeros'];
 const zeros=(x:number)=>{let z=0;while(x>0&&x%2===0){x/=2;z++;}return z;};
-const [sum,diff]=lab.run({s:'0',k:'7',l:'3'}).slice(-2).map(x=>zeros(+x.rows![0].value));
-export const guess=makeGuess({question:'First label 7, second label 3: which result gives a new label with more zeros at the end in binary?',choices,answer:sum===diff?2:sum>diff?0:1,why:'Choose First label 7 and Second label 3, then read New label mod 16 at If result 0 and If result 1: 7 + 3 = 10 is 1010 in binary, one zero at the end; 7 − 3 = 4 is 0100, two zeros.'});
+const [sum,diff]=lab.run({s:'0',k:'7',l:'5'}).slice(-2).map(x=>zeros(+x.rows![0].value));
+export const guess=makeGuess({question:'First label 7, second label 5: which result gives a new label with more zeros at the end in binary?',choices,answer:sum===diff?2:sum>diff?0:1,why:'Choose First label 7 and Second label 5, then read New label mod 16 at If result 0 and If result 1: 7 + 5 = 12 is 1100 in binary, two zeros at the end; 7 − 5 = 2 is 0010, one zero. For odd labels the difference wins only if the last two bits agree.'});

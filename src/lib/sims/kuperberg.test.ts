@@ -16,12 +16,13 @@ test('Given every setting, when the lab runs, then titles, notes, rows, conditio
   for(const x of [st[0],st[1],st[2]])assert.equal(x.rows,undefined);
  }
 });
-test('Given the Guess, when labels 7 and 3, then the difference 4 has more zeros than the sum 10',()=>{
- assert.equal(guess.question,'First label 7, second label 3: which result gives a new label with more zeros at the end in binary?');
+test('Given the Guess, when labels 7 and 5, then the sum 12 has more zeros than the difference 2',()=>{
+ assert.equal(guess.question,'First label 7, second label 5: which result gives a new label with more zeros at the end in binary?');
  assert.deepEqual(guess.choices,['Result 0 (sum)','Result 1 (difference)','Both give the same number of zeros']);
- assert.equal(guess.choices[guess.answer],'Result 1 (difference)');
- assert.equal((10).toString(2),'1010');assert.equal((4).toString(2),'100');
- assert.equal(guess.why,'Choose First label 7 and Second label 3, then read New label mod 16 at If result 0 and If result 1: 7 + 3 = 10 is 1010 in binary, one zero at the end; 7 − 3 = 4 is 0100, two zeros.');
+ assert.equal(guess.choices[guess.answer],'Result 0 (sum)');
+ assert.equal((12).toString(2),'1100');assert.equal((2).toString(2),'10');
+ for(const k of [1,3,5,7])for(const l of [1,3,5,7])if(k!==l)assert.equal((k-l)%4===0,(k+l)%4!==0);
+ assert.equal(guess.why,'Choose First label 7 and Second label 5, then read New label mod 16 at If result 0 and If result 1: 7 + 5 = 12 is 1100 in binary, two zeros at the end; 7 − 5 = 2 is 0010, one zero. For odd labels the difference wins only if the last two bits agree.');
 });
 test('Given hostile inputs, when the lab runs, then it refuses them; the menus are as shown',()=>{
  for(const [s,k,l] of [['','1','1'],['0','','1'],['0','1',''],['2','1','1'],['0','2','1'],['0','1','9'],['0','abc','1'],['1e0','1','1'],['0','1','-1']])assert.throws(()=>lab.run({s,k,l}),/^Error: Unsupported Kuperberg lab input\.$/);

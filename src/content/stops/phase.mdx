@@ -18,9 +18,9 @@ Picture each amplitude as an arrow, like a clock hand. A longer arrow makes its 
 
 Start a qubit as 0, then send it through a Hadamard gate. Now it has two arrows, one for 0 and one for 1, the same length and pointing the same way.
 
-Turn both arrows together and nothing you can measure changes, ever. That is a global phase. Turn only one arrow and the angle between them changes. That is a relative phase.
+Turn both arrows by the same angle and nothing you can measure changes, ever. That is a global phase. Turn only one arrow and the angle between them changes. That is a relative phase.
 
-Measure right away and you still get 0 half the time. But add one more Hadamard gate first. It adds the two arrows to make the arrow for 0. Same way: they add up, and you always get 0. Opposite ways: they cancel, and you never get 0.
+Measure right away and you still get 0 half the time. But add one more Hadamard gate first. It adds the two arrows, then shrinks the sum a little, to make the arrow for 0. Same way: they add up, and you always get 0. Opposite ways: they cancel, and you never get 0.
 
 The arrows are only a picture. You never see them, only results.
 
@@ -50,7 +50,7 @@ $$
 
 Drop $e^{i\gamma}$, and $\theta$ and $\varphi$ are the Bloch angles.
 
-**Relative phase.** $\varphi = \arg\beta - \arg\alpha$. Changing it turns the Bloch vector about the $z$ axis: the $Z$-basis odds $\cos^2\frac{\theta}{2}$ and $\sin^2\frac{\theta}{2}$ stay, but odds in other bases can change. If $\alpha$ or $\beta$ is 0 (a pole), there is no relative phase. Start at $|0\rangle$, apply $H$, then $P(\varphi) = \mathrm{diag}(1, e^{i\varphi})$ ([phase gates](/learn/phase-gates/)), then $H$ again:
+**Relative phase.** $\varphi = \arg\beta - \arg\alpha$, up to whole turns of $2\pi$. Changing it turns the Bloch vector about the $z$ axis: the $Z$-basis odds $\cos^2\frac{\theta}{2}$ and $\sin^2\frac{\theta}{2}$ stay, but odds in other bases can change. If $\alpha$ or $\beta$ is 0 (a pole), there is no relative phase. Start at $|0\rangle$, apply $H$, then $P(\varphi) = \mathrm{diag}(1, e^{i\varphi})$ ([phase gates](/learn/phase-gates/)), then $H$ again:
 
 $$
 \Pr(0) = \left|\frac{1 + e^{i\varphi}}{2}\right|^2 = \cos^2\frac{\varphi}{2}

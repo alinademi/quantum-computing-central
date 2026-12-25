@@ -217,6 +217,7 @@ test('readout: known texts', () => {
   assert.match(s.readout(360, 360, 50, 100), /This is \|\+⟩\. A Hadamard gate sends it to 0 every time\.$/);
   assert.match(s.readout(40, 90, 52, 49), /points at 40°, the one for 1 at 130°\..*50% chance of 0\. This batch of 100 gave 49 zeros and 51 ones\. After a Hadamard gate, 90° and 270° give the same odds\./);
   assert.match(s.readout(0, 60, 1, 99), /gave 1 zero and 99 ones\..*75% chance of 0\. This batch of 100 gave 99 zeros and 1 one\.$/);
+  for (const r of [90, 270]) assert.ok(s.readout(0, r, 50, 50).endsWith(' After a Hadamard gate, 90° and 270° give the same odds. A measurement that asks |+i⟩ or |−i⟩ would tell them apart every time.'), `${r}°`);
   for (const g of some) for (const r of some) {
     assert.doesNotMatch(s.readout(g, r, 50, 50), /—|both at once|mix|watch|square the amplitude/i);
   }

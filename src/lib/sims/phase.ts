@@ -123,7 +123,7 @@ export function readout(g: number, r: number, zNow: number, zAfterH: number, n =
     const who = gw === 0 ? `This is ${name}.` : gw === 180 ? `This is −1 times ${name}, the same state as ${name}.` : `This is ${name} times a global phase, the same state as ${name}.`;
     parts.push(`${who} A Hadamard gate sends it to ${name === '|+⟩' ? 0 : 1} every time.`);
   }
-  if (wrapDeg(r) === 90 || wrapDeg(r) === 270) parts.push('After a Hadamard gate, 90° and 270° give the same odds. Their Y-basis probabilities differ.');
+  if (wrapDeg(r) === 90 || wrapDeg(r) === 270) parts.push('After a Hadamard gate, 90° and 270° give the same odds. A measurement that asks |+i⟩ or |−i⟩ would tell them apart every time.');
   return parts.join(' ');
 }
 

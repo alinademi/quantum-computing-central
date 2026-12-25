@@ -43,13 +43,14 @@ Retrieved 2026-12-25 without login. Title, author and version were read in each 
 
 1. **P2, fixed in 903510bf1694ffa3788aaa5bb85616bd22629f52.** L:57 cited de Wolf, Appendix A.10, for completeness. A.10 does not state it. The lesson now cites only Zwiebach, Eq. 2.54, which does. The reading pick for A.10 stays: it is about bra-ket notation. The batch-01 record lists A.10 as covering outer products; it does show |v⟩⟨v|, but not this relation.
 
-P3, not changed: the description (L:2) says "the outer products of any orthonormal basis"; it means each vector with itself, as L:3 says. The Guess choices print a hyphen for minus and the question prints a minus sign.
+P3, fixed in `c83fc86a2bf19dab05c31722c2c652ecdce8faeb`: the description (L:2) said "the outer products of any orthonormal basis" and meant each vector with itself. The Guess choices printed a hyphen for minus and the question a minus sign.
 
-## Changed claims, 2026-12-25, revision dbe7669b1632872610ac4edc77a0afd831e126a2
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | op-07b | Completeness is Eq. 2.54 in Section 2.1 of the Zwiebach bra-ket notes | SOURCE-VERIFIED | PDF p. 7: "This is the completeness relation for the chosen orthonormal basis"; the theorem itself is proof 2 |
+| op-06b | The outer products of each vector with itself, over any orthonormal basis, add to the identity (description) | PROVEN | proof 2 |
 
 ## Not checked
 

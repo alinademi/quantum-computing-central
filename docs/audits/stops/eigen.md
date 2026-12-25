@@ -48,15 +48,16 @@ In Chromium: defaults, defective, quarter turn, zero matrix, lower triangular, i
 
 - **F1, P2, L30, fixed in `d15925b7b7d4b7018fb6820f2f3b1b2871c26bec`.** The determinant was used with no definition. The text now gives ad − bc and says why it must be 0.
 - **F2, P2, L50, fixed in `d74d4c3c407983c69d44bcafa8c348050e399f50`.** The cited notes count the zero vector as an eigenvector, against this page. The text now says so. The mathematics on the page was right.
-- P3, S77 and S79: the lab says "Trace" and "Discriminant"; the page writes them only as t and Δ, with no names. Not fixed.
+- P3, L38, L46, S77 to S79, fixed in `774b42f38ff1e1251707720d7282e0d1572cb2b8`: the determinant test now comes before the polynomial, the page names the trace t and the discriminant Δ, and the lab shows their formulas.
 
-## Changed claims, 2026-12-25, revision d74d4c3c407983c69d44bcafa8c348050e399f50
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | ei-17 | The determinant of rows (a, b), (c, d) is ad − bc; a square matrix sends some nonzero vector to zero exactly when its determinant is 0 (L30) | PROVEN | Proof 1 |
 | ei-18 | The cited notes call the zero vector an eigenvector, for convenience (L50) | SOURCE-VERIFIED | §3, p. 12, the paragraph after eq. 3.50 |
 | ei-19 | The eigenvalues are the same, because both definitions of an eigenvalue need a nonzero vector (L50) | PROVEN | The notes, p. 12, define an eigenvalue by a nonzero vector, as ei-01 does |
+| ei-20 | Lab labels: Trace t = a + d, Determinant ad − bc, Discriminant Δ = t² − 4(ad − bc) | PROVEN | Same values as before; Proof 3. The test reads the labels |
 
 ## Not checked
 

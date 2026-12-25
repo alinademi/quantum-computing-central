@@ -48,13 +48,15 @@ Retrieved 2026-12-25 without login. Title, author and version were read in each 
 
 1. **P2, fixed in dbe7669b1632872610ac4edc77a0afd831e126a2.** The answer (L:3) said "over a number field". A finite-degree extension of the rationals is countable and the real numbers are not, so neither the real nor the complex numbers are a number field. The answer must be true when read alone. It now says "of real or complex numbers", as the student level does.
 
-P3, not changed: L:32 says that transposition "does not conjugate" before the site path has defined conjugate (the lesson needs only vectors). L:51 uses "one-sided inverse" without a definition. The two OpenStax picks do not cover the transpose; the de Wolf pick does.
+P3, fixed in `08b2590f953b5acc77865c0a2bf4ca1f5769749e`: L:32 and L:40 spoke of conjugation, which no needed lesson defines. L:51 used "one-sided inverse" without a definition. The reading picks need no change: the two OpenStax picks do not cover the transpose, but the third pick, de Wolf A.2, does.
 
-## Changed claims, 2026-12-25, revision dbe7669b1632872610ac4edc77a0afd831e126a2
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | ma-01b | A matrix is a rectangular table of real or complex numbers (answer) | SOURCE-VERIFIED | OpenStax 9.5: a matrix is a rectangular array of numbers; same definition as L:26 and L:38 |
+| ma-07b | Transposing only moves the numbers and changes none, complex entries included (L:32, L:40) | PROVEN | The definition, entry by entry |
+| ma-11b | A non-square A has no inverse. It can have a one-sided inverse, a B with BA = I or AB = I, but not both (L:51) | PROVEN | proof 3; with A = (1,0)ᵀ and B = (1,0), BA = (1) and AB = diag(1,0) |
 
 ## Not checked
 

@@ -1,6 +1,6 @@
 # conjugate-transpose: adversarial audit
 
-Ticket [#646](https://github.com/alinademi/quantum-computing-central/issues/646). Audited commit `24b414a78cde33798e5032f390fc77b11a477d98`, 2026-12-25. Line numbers are at that commit; the fix moves no line. The earlier audit is [batch 01](../batch-01.md), section 18. It was read only after the attack below.
+Ticket [#646](https://github.com/alinademi/quantum-computing-central/issues/646). Audited commit `24b414a78cde33798e5032f390fc77b11a477d98`, 2026-12-25. Line numbers are at that commit; later fixes move lines. The earlier audit is [batch 01](../batch-01.md), section 18. It was read only after the attack below.
 
 L = `src/content/stops/conjugate-transpose.mdx`, S = `src/lib/sims/conjugate-transpose.ts`.
 
@@ -8,6 +8,7 @@ L = `src/content/stops/conjugate-transpose.mdx`, S = `src/lib/sims/conjugate-tra
 |---|---|---|---|---|---|
 | ct-01 | The dagger swaps rows and columns and conjugates every entry (L2, L3, L16, L26, L36) | Definition; finite complex matrix | PROVEN | Consistent for every shape m by n | de Wolf A.2; Zwiebach eq. 2.64 |
 | ct-02 | In orthonormal bases it is the matrix of the adjoint (L3, L26); ⟨u∣Av⟩ = ⟨A†u∣v⟩ (L36) | Theorem; standard inner product, conjugate-linear in the first entry | PROVEN | Dropping "orthonormal" breaks it (Proof 2), so the condition is needed, and it is there | Proof 1; Zwiebach eqs. 2.57 and 2.64 |
+| ct-02a | "the adjoint" as a term the reader knows (L2, L3, L6, L26) | Definition on first use; Scope item at every level | FALSE | It is defined nowhere on the page, in the needed lessons or in the word list. The kid level leaves it out. L6 uses it as another word for dagger | Finding F2 |
 | ct-03 | (A†)† = A (L36) | Theorem | PROVEN | 6,000 exact random cases, no break | Swap twice, conjugate twice |
 | ct-04 | (AB)† = B†A† (L2, L3, L18, L30, L38 to L49) | Theorem; columns of A = rows of B | PROVEN | 6,000 exact random cases, sizes 1 to 4, zero and singular included: no break. With transpose alone in place of dagger it fails in 3,550 | Proof 3 |
 | ct-05 | A = (i,2), B = (3,i)ᵀ: A† = (−i,2)ᵀ, B† = (3,−i), AB = 5i, (AB)† = −5i = B†A† (L18, L28, L49) | Example | PROVEN | 3i + 2i = 5i; 3(−i) + (−i)2 = −5i | By hand |
@@ -45,15 +46,20 @@ In Chromium: defaults, comma input, wrong shapes, empty, zero, `2 - i`, `j`, 100
 
 ## Findings
 
-- **F1, P2, S58, fixed in `e774bacfdec66d862bc4d4c5969ba661b6a0fc2c`.** Typing `1,2` for A and `3,4` for B gave AB = −5+10i with no message, because each was read as one complex number. The hint did not say so. The hint now says it. The new test failed before the fix. The reading rule itself is shared by other labs and was not changed.
-- P3, L49: "cannot be multiplied in that order" hints that the other order works. Both orders fail. "in either order" is better. Not fixed.
-- P3, S54: the readout puts each row in its own brackets, and the page does not say so. Not fixed.
+- **F1, P2, S19 to S29, fixed in `3784795ebec2c000c31ba6f82f08c10dba1719ee`.** Typing `1,2` for A and `3,4` for B gave AB = −5+10i with no message, because each was read as one complex number. In projectors, v = `1,1` and x = `3,1` gave P = [1]. A first fix (`e774bacfdec66d862bc4d4c5969ba661b6a0fc2c`) only changed this lab's hint; it is gone again. `parseGaussianMatrix` now refuses a comma, in every lab that uses it. It also takes the largest part and size from the lab, so that its messages name the limits that lab has. Before, labs for 2 by 2 matrices or parts up to 100 printed "three rows" or "-1000 to 1000".
+- **F2, P2, L2, L3, L6, L26, L36 and the kid level, fixed in `3cf06a219da3aedd4e5a4f407513b82ebfb53e42`.** The adjoint was used and never defined. Each level now says what it is, and the page keeps it apart from the dagger.
+- P3, L49 "in that order", and row brackets with no explanation: fixed in `2c638b9344a1e62b42c7d27c464130fb7cc5bfca`.
 
-## Changed claims, 2026-12-25, revision d74d4c3c407983c69d44bcafa8c348050e399f50
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
-| ct-15 | "A comma does not separate entries: 1,2 means 1+2i." (S58) | PROVEN | Lab run: A = `1,2` prints A† = 1−2i. Test in `src/lib/sims/conjugate-transpose.test.ts` |
+| ct-15 | The adjoint takes u to the one vector w with ⟨u∣Av⟩ = ⟨w∣v⟩ for every v; the map with ⟨u∣Av⟩ = ⟨(adjoint of A)u∣v⟩ for all u and v is unique (answer, student, engineer) | PROVEN | Proof 1; Zwiebach eq. 2.57, and ch. 3, eqs. 6.7 and 6.8 |
+| ct-16 | In orthonormal bases of both spaces its matrix is the dagger of the matrix of A; in other bases it need not be (kid, student, engineer) | PROVEN | Proofs 1 and 2 |
+| ct-17 | Kid level: the overlap after a table changes the second arrow is the overlap after the dagger changes the first, if the step arrows have length one and are at right angles | PROVEN | ct-16 in plain words |
+| ct-18 | u = (1), v = B: ⟨u∣Av⟩ = 5i and ⟨A†u∣v⟩ = i·3 + 2·i = 5i (student) | PROVEN | A†u = (−i, 2)ᵀ; conjugate it, multiply by (3, i) and add |
+| ct-19 | Two 1×2 matrices cannot be multiplied in either order (engineer) | PROVEN | Both orders are 1×2 times 1×2 |
+| ct-20 | Lab: a comma is refused, and each message names the limits of the lab | PROVEN | `src/lib/sims/gaussian-matrix-labs.test.ts`, 22 inputs in 11 labs, plus the comma in svd-polar and eigen. Both tests failed before the fix. The same inputs were typed into all 13 labs in Chromium at 320 px |
 
 ## Not checked
 

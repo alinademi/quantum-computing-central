@@ -60,6 +60,14 @@ Retrieved 2026-12-25 without a login. Titles and authors match the registry. Cop
 
 No lesson text changed.
 
+P2, lab, fixed in `3784795ebec2c000c31ba6f82f08c10dba1719ee`: v = `1,1` and x = `3,1` were read as 1+i and 3+i, so the lab gave P = [1] with no message.
+
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| pj-20 | Lab: a comma is refused, and the size message for a vector says 3 rows and 1 column | PROVEN | `src/lib/sims/gaussian-matrix-labs.test.ts`, fixed in `3784795ebec2c000c31ba6f82f08c10dba1719ee`. Details: [conjugate-transpose](conjugate-transpose.md), F1 |
+
 ## Not checked
 
 Screen readers (#587). Measurement on hardware: the lesson claims only the ideal model.

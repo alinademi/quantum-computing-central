@@ -56,11 +56,12 @@ Retrieved 2026-12-25 without a login. Titles and authors match the registry. Cop
 | P2 | mdx 57 | Wrong reason for leaving out zero vectors (um-05). Batch 01 (UM2) had accepted the passage; its own proof divides by the product of lengths | `a0d1aa167f74c64fe172d6eacc4db525b4fdc7da` |
 | P2 | `unitary-matrices.test.ts` | Four wrong lab readouts passed the tests | `291876a38b6c99d790784a8a7b55f420072bc295` |
 
-## Changed claims, 2026-12-25, revision 291876a38b6c99d790784a8a7b55f420072bc295
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
 
 | ID | Claim | Status | Proof |
 |---|---|---|---|
 | um-05b | "Both divide by the product of the two lengths, so neither is defined when a vector is zero." (57) | PROVEN | Both cosines have the denominator ‖x‖‖y‖, which is 0 exactly when x = 0 or y = 0 |
+| um-20 | Lab: a comma is refused, and the size message for a vector says 3 rows and 1 column | PROVEN | `src/lib/sims/gaussian-matrix-labs.test.ts`, fixed in `3784795ebec2c000c31ba6f82f08c10dba1719ee`. Details: [conjugate-transpose](conjugate-transpose.md), F1 |
 
 ## Not checked
 

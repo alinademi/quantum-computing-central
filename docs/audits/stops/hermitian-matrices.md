@@ -77,10 +77,21 @@ Retrieved 2026-12-25 without a login. Titles and authors match the registry. Cop
 
 ## Findings
 
-No P1 or P2. No lesson text or code changed.
+No P1 or P2 in this audit. The P3s were fixed later, in `731ce6be590e11dca081466bc93d552da901cd02`.
 
-- P3, line 20: the kid level uses "eigenvectors" and "inner product" without plain words for them. The example in line 22 shows the meaning.
-- P3, Learn more: the de Wolf link opens where A.5 starts (PDF p. 207). Hermitian matrices come on the next page.
+- P3, line 20: the kid level uses "eigenvectors" and "inner product" without plain words for them. The example in line 22 shows the meaning. Fixed.
+- P3, Learn more: the de Wolf link opens where A.5 starts (PDF p. 207). Hermitian matrices come on the next page. Fixed: it opens PDF p. 208.
+- P3, lines 49 to 55: the last step needs μ real, and the text did not say so. Fixed.
+- P3, line 34: "The distinction" pointed at the sentence before, which is about something else. Fixed.
+
+## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| hm-20 | Kid level: special arrows are only multiplied by a number, always real; two with different numbers are at right angles, so neither has any part along the other | PROVEN | P1 of this audit; the part of v along u is u⟨u\|v⟩/⟨u\|u⟩, which is 0 |
+| hm-21 | μ is real too, so ⟨Hu\|v⟩ = μ⟨u\|v⟩ | PROVEN | The first slot gives the conjugate of μ, which is μ |
+| hm-22 | The de Wolf notes treat Hermitian matrices on PDF p. 208 | SOURCE-VERIFIED | Same copy as in Sources: "An important class of normal ... matrices are the Hermitian matrices", printed p. 196 |
+| hm-23 | Lab: a comma is refused, and the size message says 2 rows and 2 columns | PROVEN | `src/lib/sims/gaussian-matrix-labs.test.ts`, fixed in `3784795ebec2c000c31ba6f82f08c10dba1719ee` |
 
 ## Not checked
 

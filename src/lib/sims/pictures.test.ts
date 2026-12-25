@@ -366,3 +366,8 @@ test('limits: a part that rounds to 1.00 beside another part stays written out; 
   assert.equal(s.opText(s.axisVec('x', 'Z', 90)), 'Y');
   assert.equal(s.plusCount([0.2, 0.5, 0.8], 0.5), 1);
 });
+
+test('a small and a large rounded chance say about', () => {
+  assert.equal(s.valueText('x', 'Z', 165), '165 degrees. Started as 0: P(0) is about 2% in both pictures.'); // cos² 82.5° = 1.704%
+  assert.equal(s.valueText('x', 'Z', 15), '15 degrees. Started as 0: P(0) is about 98% in both pictures.'); // cos² 7.5° = 98.296%
+});

@@ -2066,7 +2066,6 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |
 | multi-controlled | claudon-2024-mcx | Results, Propositions 1–3; distinct cost models | https://arxiv.org/abs/2312.13206 |
 | multi-controlled | khattar-2025-conditionally-clean | Section 5.2, 2n-3 Toffolis with one clean helper | https://arxiv.org/pdf/2407.17966v2#page=9 |
-| multi-controlled | nie-2024-toffoli | Theorem 6, linear size with no helper | https://arxiv.org/pdf/2402.05053v1#page=8 |
 | two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
 | two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
 | two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |

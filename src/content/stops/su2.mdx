@@ -1,5 +1,5 @@
 ---
-description: "Connect one-qubit unitary matrices to rotations of the Bloch sphere and explain the spinor sign after a full turn."
+description: "Connect one-qubit unitary matrices to rotations of the Bloch sphere and explain the minus sign after a full turn."
 answer: "Every two-by-two unitary matrix is a global phase times a matrix in SU(2), the unitary matrices of determinant one. Acting on a qubit's Bloch vector, it is a three-dimensional rotation. Two SU(2) matrices, V and −V, give each rotation. A fixed-axis SU(2) rotation through 360° is −I, and through 720° it is I."
 myth:
   claim: "One full turn must give the identity matrix for a qubit rotation."
@@ -105,7 +105,7 @@ See Aaronson's Introduction to Quantum Information Science lecture notes, sectio
 
 Used in [rotation gates](/learn/rotations/) and [single-qubit unitaries](/learn/single-qubit-unitary/) to turn the Bloch vector around an axis; the global phase does not shift the Bloch point.
 
-<Lab title="Compare spinor and 3D rotation" intro="Enter an axis and a rotation angle, choose the initial Bloch point and an extra global phase. Compare the SU(2) matrix and its action on the ket with the ordinary 3D rotation. Try 360° and 720°." model="Math calculation">
+<Lab title="Compare the SU(2) matrix with the 3D rotation" intro="Enter an axis and a rotation angle, choose the initial Bloch point and an extra global phase. Compare the SU(2) matrix and its action on the ket with the ordinary 3D rotation. Try 360° and 720°." model="Math calculation">
   <Guess {...guess} />
   <MathLab id="su2" lab={mathLab} />
 </Lab>

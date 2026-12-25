@@ -16,15 +16,18 @@ function shape(matrix: GMatrix): [number, number] {
   return [matrix.length, matrix[0].length];
 }
 
-export function parseGaussianMatrix(text: string, label = 'Matrix'): GMatrix {
-  if (text.length > 200) throw new InputError(label + ': use at most three rows and three columns.');
+/** Each lab passes its own largest part and largest size, so the messages name the limits it has. */
+export function parseGaussianMatrix(text: string, label = 'Matrix', bound = 1000n, maxRows = 3, maxColumns = maxRows): GMatrix {
+  if (text.length > 200) throw new InputError(label + ': use at most 200 characters.');
+  if (text.includes(',')) throw new InputError(label + ': do not use a comma. Put a space between entries in a row and a semicolon between rows. Write a complex number as 1+2i.');
   const rows = text.trim().split(';').map((row, i) => row.trim().split(/\s+/).map((entry, j) => {
-    const [re, im] = parseComplexParts(entry, label + ', row ' + (i + 1) + ', column ' + (j + 1), 200, true, 1000n);
+    const [re, im] = parseComplexParts(entry, label + ', row ' + (i + 1) + ', column ' + (j + 1), 200, false, bound);
     return g(re, im);
   }));
   if (!rows.length || !rows[0].length || rows.some(row => row.length !== rows[0].length))
     throw new InputError(label + ': use equal-length nonempty rows.');
-  if (rows.length > 3 || rows[0].length > 3) throw new InputError(label + ': use at most three rows and three columns.');
+  if (rows.length > maxRows || rows[0].length > maxColumns)
+    throw new InputError(label + ': use at most ' + maxRows + ' row' + (maxRows === 1 ? '' : 's') + ' and ' + maxColumns + ' column' + (maxColumns === 1 ? '' : 's') + '.');
   return rows;
 }
 

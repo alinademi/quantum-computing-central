@@ -61,6 +61,7 @@ test('all small real matrices satisfy the characteristic polynomial and Av = λv
 });
 test('lab allows bounded whole-number matrices and reports exact output',()=>{
   const r=runMathLab(mathLab,defaults(mathLab));
+  assert.deepEqual(r.slice(0,3),[{label:'Trace t = a + d',value:'4'},{label:'Determinant ad − bc',value:'3'},{label:'Discriminant Δ = t² − 4(ad − bc)',value:'4'}]);
   assert.ok(r.some(row=>row.value==='3; (1, 1)ᵀ'));
   assert.ok(r.some(row=>row.value==='1; (1, -1)ᵀ'));
   assert.deepEqual(parseReal2('-1000 1000; 0 -5'),[[-1000n,1000n],[0n,-5n]]);

@@ -68,7 +68,7 @@ test('lab handles input and reports the exact Hermiticity and eigenvector data',
   assert.ok(rows.some(r=>r.value==='3; (i, 1)ᵀ'));
   assert.ok(rows.some(r=>r.value==='1; (i, -1)ᵀ'));
   assert.ok(rows.some(r=>r.label==='Inner product of listed vectors'&&r.value==='0'));
-  assert.ok(runMathLab(mathLab,{a:'0,1 1; 0 0'}).some(r=>r.label==='Hermitian?'&&r.value==='No'));
+  assert.ok(runMathLab(mathLab,{a:'i 1; 0 0'}).some(r=>r.label==='Hermitian?'&&r.value==='No'));
   assert.ok(runMathLab(mathLab,{a:'1 0; 0 1'}).some(r=>r.value.startsWith('Repeated')));
   for(const a of ['', '1 2', '1 2; 3', '1.2 2; 3 4','1001 0; 0 1'])assert.throws(()=>runMathLab(mathLab,{a}));
   assert.equal(isHermitian([]),false);

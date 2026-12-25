@@ -44,6 +44,8 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 | lehman-2015-mcs | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf | 18 May 2015 | a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a | 200 | Section 8.2 with Lemma 8.2.1 (PDF pages 257, 258); Theorem 8.1.4 (d > 0); Section 8.6 (PDF pages 272 to 274) |
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1, the only version listed | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | 200 | Some basic number theory and the order finding problem (PDF pages 222 to 224) |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab comparison
 
 The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 32,968 settings: every a from 0 to N−1 (some shifted below 0) for every N from 1 to 256 with a varied b, plus 40-digit, zero and signed inputs. 0 differences. In a real browser at 320px, 17 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 9 of 11 at the audited commit went unnoticed by the tests. The first repair of the tests did not read the row list for N = 1; the final run is below.

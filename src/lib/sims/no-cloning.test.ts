@@ -253,6 +253,8 @@ test('text: amplitudes, kets, angles and rough counts', () => {
   assert.equal(nc.amp(-0), '0');
   assert.equal(nc.amp(0.0001), '0.0001');
   assert.equal(nc.amp(-0.00008), '−0.00008');
+  assert.equal(nc.amp(Math.cos(Math.PI / 360)), '0.99996'); // the input at 1°: close to 1, not 1
+  assert.equal(nc.amp(-1), '−1.000');
   assert.equal(nc.ket(q.plus()), '0.707|0⟩ + 0.707|1⟩');
   assert.equal(nc.ket(q.minus()), '0.707|0⟩ − 0.707|1⟩');
   assert.equal(nc.ket(q.ket0()), '|0⟩');
@@ -313,5 +315,58 @@ test('independent undo probability oracle over the whole angle grid', () => {
       nc.predict(d,mode,'undo').pOut.forEach((x,k)=>close(x,u[k]**2));
     }
   }
-  assert.equal(nc.guess.choices[nc.guess.answer], 'No');
+  assert.equal(nc.guess.choices[nc.guess.answer], 'Yes');
+});
+
+test('about: a real count never reads 0, and a tie rounds up in spite of float error', () => {
+  assert.equal(nc.about(0.0076), '<0.1');
+  assert.equal(nc.about(0.05), '0.1');
+  assert.equal(nc.about(0.7499999999999998), '0.8');
+  assert.equal(nc.about(9.94), '9.9');
+  assert.equal(nc.about(10), '10');
+  // 1° and the 0/1 copier: b² = sin²(0.5°) = 0.0000762, so 0.0076 in 100 runs.
+  assert.match(nc.reportText(1, 'z', 'read', [100, 0, 0, 0]), /predicts about 100, 0, 0, <0\.1\. Two true copies would give about 100, <0\.1, <0\.1, <0\.1\. Not two copies/);
+});
+
+test('one predicted time reads "1 time"', () => {
+  assert.match(nc.reportText(90, 'z', 'undo', [1, 0, 0, 1]), /predicts 00 about 1 time\.$/);
+  assert.match(nc.reportText(90, 'z', 'undo', [2, 0, 0, 2]), /predicts 00 about 2 times\.$/);
+});
+
+test('a copied input says so in both checks, and the full note is added on request', () => {
+  assert.equal(nc.reportText(90, 'x', 'read', [1, 1, 1, 1]),
+    '4 runs. Input: started as 0, turned 90°: |+⟩. +/− copier, read both. Counts for 00, 01, 10, 11: 1, 1, 1, 1. The machine\'s output predicts about 1, 1, 1, 1. Two true copies would give about 1, 1, 1, 1. Same odds: this input is copied, squared overlap 100%.');
+  assert.equal(nc.FULL, ' The piles are full. Press Clear to run again.');
+  assert.equal(nc.valueText(-90), '−90°: input |−⟩ ≈ 0.707|0⟩ − 0.707|1⟩');
+  assert.deepEqual(nc.OUTCOMES, ['00', '01', '10', '11']);
+  assert.deepEqual(nc.PRESETS.map((p) => [p.deg, p.name]), [[0, '|0⟩'], [90, '|+⟩'], [-90, '|−⟩'], [180, '|1⟩']]);
+});
+
+test('complex inputs: both machines and the global phase check use the imaginary parts', () => {
+  // a = 0.6, b = 0.8i. CNOT: (a, 0, 0, b). +/− copier: (a, b, b, a)/√2.
+  const a = q.c(0.6), b = q.c(0, 0.8), O = q.c(0), half = (z: q.C) => q.scale(z, S);
+  closeState(nc.copier('z', [a, b]), [a, O, O, b]);
+  closeState(nc.copier('x', [a, b]), [a, b, b, a].map(half));
+  // ⟨ψψ|out⟩ = 0.6³ + (−0.64)(0.8i), so the squared overlap is 0.046656 + 0.262144.
+  close(nc.match(nc.copier('z', [a, b]), nc.copies([a, b])), 0.3088);
+  const s = [q.c(0.5, 0.5), O, O, q.c(0.5, -0.5)], turned = s.map((z) => q.mul(z, q.c(0, 1)));
+  assert.equal(nc.phaseOnly(turned, s), true);
+  assert.equal(nc.phaseOnly(s, s), false);
+  assert.equal(nc.phaseOnly([q.c(0, 1), O, O, O], [q.c(0, -1), O, O, O]), true);
+});
+
+test('pile layout picks the biggest dots', () => {
+  assert.deepEqual(nc.pileGrid(100, 200), { cols: 10, rows: 20, pitch: 10 });
+  assert.deepEqual(nc.pileGrid(200, 100), { cols: 20, rows: 10, pitch: 10 });
+});
+
+test('the Guess, word for word', () => {
+  assert.deepEqual(nc.guess, { question: 'Keep the starting + input, but switch to the “+/− copier”. Can “Read both” now give 01?', choices: ['Yes', 'No'], answer: 0,
+    why: 'Pick “+/− copier” under “Copy machine”. It copies + perfectly, so the two outputs are two separate + qubits, and 00, 01, 10 and 11 each have chance 1/4. The 0/1 copier links its outputs instead, and gives only 00 or 11.' });
+  nc.predict(90, 'x', 'read').pOut.forEach((x) => close(x, 0.25)); // |+⟩|+⟩ has four equal amplitudes 1/2
+});
+
+test('pileGrid: of two grids with equally big dots the narrow one stands', () => {
+  // 200 dots in a square box of 100: 10 columns of 20 and 20 columns of 10 both give a pitch of 5.
+  assert.deepEqual(nc.pileGrid(100, 100), { cols: 10, rows: 20, pitch: 5 });
 });

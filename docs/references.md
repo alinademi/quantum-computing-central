@@ -1947,7 +1947,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | contextuality | held-2022-kochenspecker | Section 1, Introduction | https://plato.stanford.edu/entries/kochen-specker/#intro |
 | contextuality | dewolf-notes | Section 17.3, Magic square game | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=160 |
 | no-signaling | aaronson-2018-qclec | Section 6.1.3, Partial Trace and Reduced Density Matrices (no-communication) | https://www.scottaaronson.com/qclec.pdf#page=48 |
-| no-signaling | watrous-2025-understanding | Kraus representation of channels | https://arxiv.org/pdf/2507.11536v1#page=317 |
+| no-signaling | watrous-2025-understanding | Section 9.4, Reduced states and the partial trace | https://arxiv.org/pdf/2507.11536v1#page=285 |
 | no-cloning | watrous-2025-understanding | No-cloning theorem | https://arxiv.org/pdf/2507.11536v1#page=93 |
 | no-cloning | duan-1998-probabilistic-cloning | Theorem 1, exact probabilistic cloning (PDF pp. 3–6) | https://arxiv.org/abs/quant-ph/9804064v1 |
 | state-discrimination | watrous-2025-understanding | Discriminating between two states | https://arxiv.org/pdf/2507.11536v1#page=347 |

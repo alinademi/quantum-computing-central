@@ -18,7 +18,7 @@ Checks ran in Python 3.12 with exact fractions. No lesson code produced an expec
 | de-08 | D_uF = ∇F·u; largest slope ‖∇F‖, in the gradient direction; all zero if ∇F = 0 (L:20, 36, 50) | Theorem; F differentiable, u unit | PROVEN | 200,000 directions at (2,1): best 5.65685 at 45°, against 4√2. For xy/√(x²+y²) at 0 the partials are 0 but the slope along (1,1)/√2 is 1/2; the page demands differentiability | P1; OpenStax V3, Theorems 4.12, 4.13 |
 | de-09 | G = xy/(x²+y²), G(0,0) = 0 has both partials 0 but is not continuous (L:54) | Counterexample | PROVEN | G(t,t) = 1/2 for t not 0 | Exact |
 | de-10 | Every term on the page is explained there or in its Needs | Can be followed | FALSE | Need is only powers-and-logs. The dot product, ‖v‖, directional derivative and Cauchy-Schwarz were used with no meaning given; the student gradient had no step | P1; added |
-| de-11 | Derivatives of gate-angle costs guide variational circuits (L:20, 60) | Link to use | SOURCE-VERIFIED | Real gate angles are real variables, so the definitions apply | Lessons variational and parameter-shift |
+| de-11 | Derivatives of gate-angle costs guide variational circuits (L:20, 60) | Link to use | SOURCE-VERIFIED | Real gate angles are real variables, so the definitions apply | de Wolf notes, 19.4.1, PDF p. 181 (printed 169): the parameters are gate angles, and gradient descent on the cost is one way to tune them. Before, the row named two lessons of this site, which are no source |
 | de-12 | Lab, Guess and its reason (L:62; S) | Exact calculation | PROVEN | 2,160 settings | Lab comparison |
 
 ## Proofs
@@ -34,6 +34,10 @@ All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay o
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative | page dated 15 July 2026 | fd1cecd25cc095a37d95974e0a6e7734d3152d9092c05326fc0dde4e5b2187b3 | Definition of the derivative at a point |
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient | page dated 15 July 2026 | 79f84a09bd0d769e257c07a09093c23b6e7672adb7808b2f9223807e0f429e76 | Directional derivative, Theorems 4.12, 4.13 |
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations | page dated 15 July 2026 | 1a2384a68be22d816ef744e1c5aaeec59e392c1d7b56b5a890e37b6f0ca69657 | Definition of differentiability; not a reader link |
+
+For de-11, not cited in the lesson: https://homepages.cwi.nl/~rdewolf/qcnotes.pdf, PDF p. 181, SHA-256 `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1`.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: de-11. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Lab comparison
 

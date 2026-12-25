@@ -49,6 +49,8 @@ Description (2) is covered by um-01 to um-03. No claim is UNRESOLVED.
 
 Retrieved 2026-12-25 without a login. Titles and authors match the registry. Copies are kept outside Git; no right to redistribute was checked. Fetch them again from the URLs above. The arXiv page lists v1 as the only version. Zwiebach defines unitary as onto and length keeping, then derives U†U = UU† = I (eq. 7.40). In finite dimension that is the lesson's definition.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 | Severity | Where | Problem | Fix |

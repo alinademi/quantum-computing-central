@@ -13,9 +13,11 @@ import { guess } from '../../lib/sims/uncertainty.ts';
 
 <Depth level="kid">
 
-A short clap happens at one clear moment, but it has no clear pitch. A long whistle has a clear pitch, but no single moment. A nonzero sound cannot be perfectly localized in time and have a single exact frequency.
+A short clap happens at one clear moment, but it has no clear pitch. A long whistle has a clear pitch, but no single moment. No sound can sit at one exact moment and also have one exact pitch.
 
-A qubit has a trade like that. Make many copies of a qubit, all started as 0. Ask some copies "up or down?" and others "left or right?". Each copy answers one question, once. "Up or down?" gets "up" every time. "Left or right?" gets left or right at random, about half each. Change the start: if one question gets nearly sure answers, the other one's answers must scatter. Quantum theory says no qubit state gives sure answers to both of these two questions.
+A qubit has a trade like that. Take many ideal qubits, ones with no errors, all started as 0. We call them copies. Ask some copies "up or down?" and others "left or right?". Each copy answers one question, once. "Up or down?" gets "up" every time. "Left or right?" gets left or right at random, about half each. Change the start: if one question gets nearly sure answers, the other one's answers must scatter. Quantum theory says no qubit state gives sure answers to both of these two questions.
+
+The theory also gives each state a floor: one scatter times the other is never below it. For some states the floor is 0, and then it rules nothing out. For these two questions, the order of asking can matter. Some other pairs where the order matters still share a special state that gives sure answers to both.
 
 Where the picture breaks: you hear a whole sound, but a qubit gives one answer per copy, so the scatter only shows over many copies. And no copy is asked twice, so this is not one question spoiling the next.
 
@@ -27,7 +29,11 @@ An [observable](/learn/observables/) like Z gives +1 for 0 and −1 for 1. Measu
 
 Copies started as 0 give +1 every time in Z, so $\Delta Z = 0.$ Measure X on other copies: +1 and −1 come up half each, so $\Delta X = 1.$ No qubit state makes both spreads 0.
 
-Robertson's relation sets a floor: $\Delta A \times \Delta B \ge \tfrac{1}{2}\,|\langle AB - BA\rangle|.$ For Z and X, the [commutator](/learn/commutators/) ZX − XZ is 2iY, so $\Delta Z \times \Delta X \ge |\langle Y\rangle|.$ Take |+i⟩ = (|0⟩ + i|1⟩)/√2, made from 0 by a Hadamard gate, then an S gate, with [Bloch vector](/learn/bloch/) along Y. There $\langle Y\rangle = 1,$ so $\Delta Z \times \Delta X \ge 1.$ A ±1 result spreads at most 1, so both spreads are exactly 1.
+Robertson's relation sets a floor: $\Delta A \times \Delta B \ge \tfrac{1}{2}\,|\langle AB - BA\rangle|.$ Why? $\Delta A$ is the length of the vector $(A - \langle A\rangle)|\psi\rangle,$ and $\Delta B$ is the length of $(B - \langle B\rangle)|\psi\rangle.$ Two lengths multiplied are at least the size of the vectors' [inner product](/learn/inner-product/), and the floor is the size of its imaginary part.
+
+For Z and X, the [commutator](/learn/commutators/) ZX − XZ is 2iY, so $\Delta Z \times \Delta X \ge |\langle Y\rangle|.$ Take |+i⟩ = (|0⟩ + i|1⟩)/√2, made from 0 by a Hadamard gate, then an S gate, with [Bloch vector](/learn/bloch/) along Y. There $\langle Y\rangle = 1,$ so $\Delta Z \times \Delta X \ge 1.$ A ±1 result spreads at most 1, so both spreads are exactly 1.
+
+The floor depends on the state. For copies started as 0, $\langle Y\rangle = 0,$ so the floor is 0 and the relation rules nothing out there. Still, Z and X are never both sharp: if they were, $(ZX - XZ)|\psi\rangle$ would be 0, but $2iY$ turns no state into 0. Other pairs with $AB \ne BA$ can share a sharp state. Take three levels: A has 0, 1, −1 on its diagonal, and B gives 0 on the first level and swaps the other two. The first level gives 0 every time, for A and for B.
 
 Each copy is measured once, so this is not one measurement disturbing the next. Measuring a copy can change its state. An ideal projective measurement leaves an eigenstate of that measurement unchanged, for example Z on |0⟩. Measurement disturbance is a different claim.
 
@@ -41,13 +47,13 @@ $$
 \Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}
 $$
 
-It is 0 exactly when $|\psi\rangle$ is an eigenstate of $A.$ Let $|f\rangle = (A - \langle A\rangle)|\psi\rangle$ and $|g\rangle = (B - \langle B\rangle)|\psi\rangle.$ Cauchy-Schwarz gives $\Delta A\,\Delta B \ge |\langle f|g\rangle| \ge |\mathrm{Im}\langle f|g\rangle|,$ and $\mathrm{Im}\langle f|g\rangle = \langle[A, B]\rangle/2i.$ That is Robertson's relation:
+It is 0 exactly when $|\psi\rangle$ is an eigenstate of $A.$ Let $|f\rangle = (A - \langle A\rangle)|\psi\rangle$ and $|g\rangle = (B - \langle B\rangle)|\psi\rangle.$ Then $\langle f|f\rangle = \langle(A - \langle A\rangle)^2\rangle = (\Delta A)^2,$ and $\langle g|g\rangle = (\Delta B)^2.$ Cauchy-Schwarz gives $\Delta A\,\Delta B \ge |\langle f|g\rangle| \ge |\mathrm{Im}\langle f|g\rangle|.$ Both matrices are Hermitian, so $\langle f|g\rangle = \langle AB\rangle - \langle A\rangle\langle B\rangle,$ and its complex conjugate is $\langle g|f\rangle = \langle BA\rangle - \langle A\rangle\langle B\rangle.$ Subtract: $\mathrm{Im}\langle f|g\rangle = \langle[A, B]\rangle/2i.$ That is Robertson's relation:
 
 $$
 \Delta A\,\Delta B \ge \tfrac{1}{2}\left|\langle[A, B]\rangle\right|
 $$
 
-If both spreads are 0, $|\psi\rangle$ is a common eigenvector, so $[A, B]|\psi\rangle = 0.$ For Paulis, $[Z, X] = 2iY$ and $Y$ has eigenvalues $\pm 1,$ so $[Z, X]$ sends no state to 0: $Z$ and $X$ are never both sharp. Not commuting alone does not forbid both being sharp: with $A = \mathrm{diag}(0, 1, -1)$ and $B = 0 \oplus X$ (zero on $|0\rangle$, $X$ on $|1\rangle, |2\rangle$), $[A, B] \neq 0$, yet $|0\rangle$ is an eigenvector of both, so both spreads are 0 there and the bound is 0. With Bloch vector $\vec r,$ $(\Delta Z)^2 = 1 - r_z^2,$ $(\Delta X)^2 = 1 - r_x^2,$ and
+If both spreads are 0, $|\psi\rangle$ is a common eigenvector, so $[A, B]|\psi\rangle = 0.$ For Paulis, $[Z, X] = 2iY$ and $Y$ has eigenvalues $\pm 1,$ so $[Z, X]$ sends no state to 0: $Z$ and $X$ are never both sharp. Not commuting alone does not forbid both being sharp: with $A = \mathrm{diag}(0, 1, -1)$ and $B = 0 \oplus X$ (zero on $|0\rangle$, $X$ on $|1\rangle, |2\rangle$), $[A, B] \neq 0$, yet $|0\rangle$ is an eigenvector of both, so both spreads are 0 there and the bound is 0. Robertson's relation also holds for mixed states, with averages $\mathrm{tr}(\rho A)$ ([density matrix](/learn/density-matrix/)). With Bloch vector $\vec r,$ $(\Delta Z)^2 = 1 - r_z^2,$ $(\Delta X)^2 = 1 - r_x^2,$ and
 
 $$
 \Delta Z\,\Delta X \ge |r_y|
@@ -55,7 +61,7 @@ $$
 
 The bound depends on the state: 0 for $|0\rangle$ (where $\Delta Z = 0,$ $\Delta X = 1$), 1 for $|{+i}\rangle.$ Since $|\vec r| \le 1,$ every qubit state has $(\Delta Z)^2 + (\Delta X)^2 \ge 1.$ For a particle on the real line, $\Delta x\,\Delta p \ge \hbar/2$ also holds for normalized wavefunctions with finite position and momentum spreads. The operators $x$ and $p=-i\hbar\,d/dx$ are unbounded: $[x,p]=i\hbar I$ holds on a common suitable domain (such as smooth compactly supported wavefunctions), and the bound extends to all finite-spread states by the quadratic-form version of Cauchy–Schwarz and integration by parts. Finite spreads alone need not make both operator products $xp$ and $px$ defined.
 
-The meaning is statistical: measure $A$ on some copies and $B$ on others, each copy once. It does not say that measuring $A$ on a copy disturbs $B$ for that copy. That disturbance is real: measuring $Z$ on $|{+}\rangle$ leaves $|0\rangle$ or $|1\rangle,$ so a later $X$ result is random. But it is a different claim. Does error times disturbance have a floor of $\hbar/2$? It depends on the definitions. With Ozawa's state-dependent rms definitions ([arXiv:quant-ph/0207121](https://arxiv.org/abs/quant-ph/0207121)), no: his theoretical model measures one quadrature with zero error and finite conjugate-quadrature disturbance for finite-spread inputs, giving product 0. With Busch, Lahti and Werner's worst-case device-error definitions ([arXiv:1306.1565](https://arxiv.org/abs/1306.1565)), yes: when both calibration errors are finite, the product of the position and momentum device errors (calibrated over all suitable inputs) is at least ħ/2. These are different definitions, not contradictory results. Which fits Heisenberg's idea is still [debated](https://plato.stanford.edu/entries/qt-uncertainty/#ReceDebaErroDistRela). Either way, these are separate results from Robertson's.
+The meaning is statistical: measure $A$ on some copies and $B$ on others, each copy once. It does not say that measuring $A$ on a copy disturbs $B$ for that copy. That disturbance is real: measuring $Z$ on $|{+}\rangle$ leaves $|0\rangle$ or $|1\rangle,$ so a later $X$ result is random. But it is a different claim. Does error times disturbance have a floor of $\hbar/2$? It depends on the definitions. With Ozawa's state-dependent rms definitions ([arXiv:quant-ph/0207121](https://arxiv.org/abs/quant-ph/0207121)), no: his theoretical model measures one of a light mode's two quadratures (they behave like position and momentum) with zero error, and for finite-spread inputs it disturbs the other by a finite amount, giving product 0. With Busch, Lahti and Werner's worst-case device-error definitions ([arXiv:1306.1565](https://arxiv.org/abs/1306.1565)), yes: when both calibration errors are finite, the product of the position and momentum device errors (calibrated over all suitable inputs) is at least ħ/2. These are different definitions, not contradictory results. Which fits Heisenberg's idea is still [debated](https://plato.stanford.edu/entries/qt-uncertainty/#ReceDebaErroDistRela). Either way, these are separate results from Robertson's.
 
 </Depth>
 

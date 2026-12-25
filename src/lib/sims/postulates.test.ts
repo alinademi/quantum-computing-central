@@ -306,13 +306,26 @@ test('Readout: names the start state, the change and the Born odds', () => {
   );
   assert.match(po.describe(S2, 0, 'h'), /^Started as A = \|\+⟩ and B = \|0⟩\. .*gives 1\.000\|00⟩\. .*splits into one state for A and one for B\. Born rule: 00 with chance 100%; the other strings never come up\.$/);
   assert.match(po.describe(0, 0, 'none'), /With no change it stays that way\./);
-  for (const [bA, bB] of pairs) for (const k of po.CHANGES) assert.ok(po.describe(bA, bB, k).startsWith(`Started as A = ${po.name(bA)} and B = ${po.name(bB)}.`));
+  for (const [bA, bB] of pairs) for (const k of po.CHANGES) assert.ok(po.describe(bA, bB, k).startsWith(`${po.startText(bA, bB)}.`));
+});
+
+test('"=" stands only before exact amplitudes, and an amplitude close to 1 does not read 1', () => {
+  assert.equal(po.ketLine('A', S2), 'A ≈ 0.707|0⟩ + 0.707|1⟩');
+  assert.equal(po.ketLine('B', 0.6), 'B = 0.800|0⟩ + 0.600|1⟩');
+  assert.equal(po.ketLine('B', 1), 'B = 1.000|1⟩');
+  assert.equal(po.ketLine('A', 0.01), 'A ≈ 0.9999|0⟩ + 0.010|1⟩'); // √(1 − 0.0001) = 0.99994999
+  assert.equal(po.startText(0.61, S2), 'Started as A ≈ 0.792|0⟩ + 0.610|1⟩ and B = |+⟩');
+  assert.equal(po.startText(-1, 0.6), 'Started as A = −1.000|1⟩ and B = 0.800|0⟩ + 0.600|1⟩');
+  assert.equal(po.amp(-0.99995), '−0.99995');
+  assert.equal(po.amp(1.00004), '1.00004');
+  for (let k = -100; k <= 100; k++) { const a = Math.sqrt(100 * 100 - k * k) / 100; // 0.6 and 0.8, 0.28 and 0.96: the rational ones
+    assert.equal(po.ketLine('A', k / 100).startsWith('A = '), Math.abs(a * 1000 - Math.round(a * 1000)) < 1e-9, `${k}`); }
 });
 
 test('Readout: the not-unitary change says the total and that the rules forbid it', () => {
   const plus = po.describe(S2, 0, 'merge');
   assert.match(plus, /gives 1\.414\|00⟩\. The \|amplitude\|² values now add up to 200%, not 100%, so they cannot be odds\./);
-  assert.match(plus, /not unitary, so the rules forbid it in a closed system\. Measuring is off for it\.$/);
+  assert.match(plus, /not unitary, so the rules forbid it in an isolated system\. Measuring is off for it\.$/);
   assert.match(po.describe(-S2, 0, 'merge'), /gives 0\. The \|amplitude\|² values now add up to 0%/);
   assert.match(po.describe(1, 0, 'merge'), /still add up to 100%, but only because A started as 0 or 1\. Start A as \|\+⟩ and they add up to 200%\./);
 });
@@ -331,4 +344,67 @@ test('first Guess: merge of the independent +,0 pair gives total 2, not valid pr
   assert.equal(po.guess.choices[po.guess.answer], '200%');
   assert.throws(()=>po.shot([2,0,0,0],()=>0.5),/invalid probability distribution/);
   assert.equal(po.isUnitary([[q.c(1)],[q.c(0)]]),false); // rectangular norm-preserving isometry
+});
+
+test('isUnitary is U†U = I: a complex phase gate passes; a non-unitary matrix that squares to I and an empty one fail', () => {
+  assert.equal(po.isUnitary([[q.c(1), q.c(0)], [q.c(0), q.c(0, 1)]]), true); // S² = Z, not I
+  const M: q.Matrix = [[q.c(1), q.c(1)], [q.c(0), q.c(-1)]];
+  close(q.matMul(M, M)[0][1].re, 0); close(q.matMul(M, M)[1][1].re, 1);
+  assert.equal(po.isUnitary(M), false);
+  assert.equal(po.isUnitary([]), false);
+});
+
+test('about: a real count never reads 0, and a tie rounds up in spite of float error', () => {
+  assert.equal(po.about(0.01), '<0.1');
+  assert.equal(po.about(0), '0');
+  assert.equal(po.about(0.7499999999999998), '0.8');
+  assert.equal(po.about(37.5), '37.5');
+  // A = √0.9999|0⟩ + 0.01|1⟩: 0.0001 × 100 = 0.01 expected for 10.
+  assert.match(po.shotsText(0.01, 0, 'none', [0, 0]), /predicts about 2, 0, <0\.1, 0\.$/);
+});
+
+test('Text: a list of three or four strings, totals with a decimal, and the slider text', () => {
+  assert.equal(po.oddsText([0.25, 0.25, 0.5, 0]), '00 with chance 25%, 01 with chance 25%, 10 with chance 50%; the other string never comes up');
+  assert.equal(po.oddsText([0.25, 0.25, 0.25, 0.25]), '00 with chance 25%, 01 with chance 25%, 10 with chance 25%, 11 with chance 25%');
+  assert.equal(po.totalText(1.045), '104.5%');
+  assert.equal(po.valueText('B', -0.6), '−0.600. Qubit B is 0.800|0⟩ − 0.600|1⟩.');
+});
+
+test('Table: chances are shown only when they are odds', () => {
+  const at = (b: number, k: po.Change) => po.chanceCells(po.change(k, po.join(po.qubit(b), po.qubit(0))), k);
+  assert.deepEqual(at(0.6, 'cnot'), { cells: ['64%', '0%', '0%', '36%'], total: '100%' });
+  assert.deepEqual(at(0.6, 'merge'), { cells: ['', '', '', ''], total: 'no odds' });
+  assert.deepEqual(at(0, 'merge'), { cells: ['', '', '', ''], total: 'no odds' }); // total 100%, but not a unitary step
+});
+
+test('Readout: whole sentences for each change', () => {
+  const head = 'Started as A = 0.800|0⟩ + 0.600|1⟩ and B = |0⟩. Joined, the pair is 0.800|00⟩ + 0.600|10⟩. ';
+  assert.equal(po.describe(0.6, 0, 'none'), head + 'With no change it stays that way. The |amplitude|² values still add up to 100%. The pair splits into one state for A and one for B. Born rule: 00 with chance 64%, 10 with chance 36%; the other strings never come up.');
+  // (0.8 + 0.6)² = 1.96.
+  assert.equal(po.describe(0.6, 0, 'merge'), head + "Then sending A's 0 and 1 both to 0 gives 1.400|00⟩. The |amplitude|² values now add up to 196%, not 100%, so they cannot be odds. This change is not unitary, so the rules forbid it in an isolated system. Measuring is off for it.");
+  assert.equal(po.describe(1, 0, 'merge'), "Started as A = |1⟩ and B = |0⟩. Joined, the pair is 1.000|10⟩. Then sending A's 0 and 1 both to 0 gives 1.000|00⟩. The |amplitude|² values still add up to 100%, but only because A started as 0 or 1. Start A as |+⟩ and they add up to 200%. This change is not unitary, so the rules forbid it in an isolated system. Measuring is off for it.");
+  assert.match(po.describe(0.6, 0, 'h'), /Then a Hadamard gate on A gives 0\.990\|00⟩ \+ 0\.141\|10⟩\./); // 1.4/√2 and 0.2/√2
+  assert.ok(po.shotsText(0, 0, 'none', new Array(po.CAP).fill(0)).endsWith(' The plot is full. Press Clear to start again.'));
+});
+
+test('the Guess names the change as the lab labels it', () => {
+  assert.deepEqual(po.changeLabel, { none: 'No change', h: 'Hadamard gate on A', cnot: 'CNOT: A controls, B is the target', merge: "Not unitary: A's 0 and 1 both go to 0" });
+  assert.ok(po.guess.question.includes(po.changeLabel.merge));
+  assert.deepEqual(po.guess.choices, ['0%', '100%', '200%']);
+});
+
+test('Text: a state past |−⟩ is not named |−⟩, and the full note follows the counts', () => {
+  assert.equal(po.name(-0.8), '0.600|0⟩ − 0.800|1⟩');
+  assert.equal(po.name(-1), '−1.000|1⟩');
+  assert.ok(po.shotsText(0, 0, 'none', new Array(po.CAP).fill(0)).endsWith('predicts about 400, 0, 0, 0. The plot is full. Press Clear to start again.'));
+  assert.equal(po.guess.why, 'Press |+⟩ under “Qubit A” and |0⟩ under “Qubit B”, then pick this change: the total under “After change” reads 200%. This change adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate, and the results are not odds.');
+});
+
+test('the list of changes and their names; an amplitude and a count right at the limit of what is shown', () => {
+  assert.deepEqual(po.CHANGES, ['none', 'h', 'cnot', 'merge']);
+  assert.equal(po.changeName.none, 'no change');
+  assert.equal(po.amp(0.0005), '0.001'); // 0.05 × 0.01, both on the slider
+  assert.equal(po.amp(-0.0005), '−0.001');
+  assert.equal(po.about(20 * 0.05 ** 2), '0.1'); // 0.05, a tie, rounds up
+  assert.equal(po.about(0.0499), '<0.1');
 });

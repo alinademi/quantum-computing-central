@@ -19,7 +19,7 @@
 | cx-07 | Multiplying by i is a quarter turn to the left; in general multiplication turns and scales (20) | Theorem; a nonzero factor for the turn | PROVEN | A zero factor has no turn; the next sentence says a zero arrow has no direction | P3 | none |
 | cx-08 | No real number squares to -1; no phase at zero (57, 20, 40) | Theorem | PROVEN | Squares of reals are at least 0 | P1, P3 | none |
 | cx-09 | Worked numbers: 4 + 5i, -1 + 7i, 3 - 4i, size 5 (18, 28-38) | Example | PROVEN | Redone by hand | P4 | none |
-| cx-10 | Qubit amplitudes are complex; coherent contributions to the same outcome add before the squared modulus (63) | Model statement | SOURCE-VERIFIED | Tried distinguishable paths: there the chances add, but the line says "coherent" and "same outcome" | Aaronson 3.3, pp. 22-23 | none |
+| cx-10 | Qubit amplitudes are complex; coherent contributions to the same outcome add before the squared modulus (63) | Model statement | SOURCE-VERIFIED | Tried distinguishable paths: there the chances add, but the line says "coherent" and "same outcome" | Aaronson 2.1, p. 14: complex amplitudes, eqs. (2.1) to (2.3), the sum before the squared modulus; 3.3, pp. 22-23: the sum over paths | none |
 | cx-11 | Lab: integer parts, exact sums, products, conjugates and sizes (65-67) | Math calculation | PROVEN; tested | See Lab | Lab, P5 | F1 |
 | cx-12 | Guess: (3 + 4i)(1 + i) = -1 + 7i (66) | Example | PROVEN | none broke | P4 | none |
 
@@ -59,11 +59,13 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all.
 |---|---|---|---|
 | abramson-2021-precalc | https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers | `9e94714d3ba596f1bb4f316c057c52bb244c61234c7315e2e93af24c40fc9236` | "Multiplying Complex Numbers Together": (ac - bd) + (ad + bc)i; box "The Complex Conjugate" |
 | abramson-2021-precalc | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers | `1f347b61b472c6562946a9d6d8df0888aeaf34320fdc6abd3da470d3bf95b8d7` | box "Absolute Value of a Complex Number"; r is the modulus and theta the argument; box "Products of Complex Numbers in Polar Form" |
-| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=22 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` (file made 2020-09-21, 260 pages; no license stated, kept outside git) | section 3.3, PDF pages 22-23: amplitudes of paths to the same output are summed |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=22 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` (file made 2020-09-21, 260 pages; no license stated, kept outside git) | PDF page 14, equations (2.1) to (2.3); section 3.3, PDF pages 22-23: amplitudes of paths to the same output are summed |
 
 OpenStax pages: Precalculus 2e, content version 789b540, archive 20260604.144757, revised 2026-06-12, CC BY-NC-SA 4.0 by the notice on the page. Copies are kept outside git; the same URLs return them. The bytes can change when the page is rebuilt.
 
 Errata: all 273 entries of the OpenStax errata list for Precalculus 2e (58 current, 215 archived; read 2026-12-25 through https://openstax.org/apps/cms/api/errata/) were filtered for sections 3.1, 5.1, 5.2, 7.3 and 8.5. They concern exercises, figure labels, answer keys and wording ("subtend", the name "imaginary part"). None changes a definition or formula used here.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: cx-10. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Not checked
 

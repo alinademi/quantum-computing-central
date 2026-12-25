@@ -80,6 +80,8 @@ Fetched 2026-12-25 with `curl`, logged out, all HTTP 200, kept outside Git. No l
 
 Errata search: the arXiv page of Gilyén and others shows one version. One web search for corrections to Corollary 18 found none. This does not show that none exists. Chia v4 is a "minor correction to regression result", not to Theorem 6.2.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 | Severity | Where | What was wrong | Fix |

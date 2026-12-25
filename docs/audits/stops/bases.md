@@ -113,3 +113,11 @@ BB84 tracks this sim. Its lab output did not change: see [bb84](bb84.md).
 ## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
 
 PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). Small errors were planted in the lab code, one at a time, to see if its tests fail.
+
+## Changed claims, 2026-12-25, revision d65c2229ed485b14a4228ded42fa30e44a44fae2
+
+P3 of the review of #651, fixed in this commit (#655): the picture gave a rounded angle as if it were exact, while the text beside it said "about".
+
+| ID | New text | Status | Evidence |
+|---|---|---|---|
+| ba-22 | Lab picture: a rounded angle has "≈", a whole one has not | PROVEN | The picture and the text use the same function. Browser test: 37° from \|0⟩ reads "37°"; from \|+⟩ to tilt 37°, turn 211° reads "≈ 121°" (cos⁻¹(sin 37° cos 211°) = 121.05…°). It failed before the fix |

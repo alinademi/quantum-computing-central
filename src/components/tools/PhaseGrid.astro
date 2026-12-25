@@ -6,6 +6,7 @@ import {lab as estimate} from '../../lib/sims/amplitude-estimation.ts';
 import {lab as pca} from '../../lib/sims/qpca.ts';
 import {lab as mc} from '../../lib/sims/mc-speedup.ts';
 import {lab as option} from '../../lib/sims/option-pricing.ts';
+import {decodedNote} from '../../lib/sims/chance-text.ts';
 const labs={'phase-estimation':phase,'quantum-counting':counting,'amplitude-estimation':estimate,qpca:pca,'mc-speedup':mc,'option-pricing':option};
 interface Props{mode:keyof typeof labs}
 const {mode}=Astro.props;
@@ -13,7 +14,7 @@ const {mode}=Astro.props;
 <qce-phase-grid class="tool algorithm-tool" data-mode={mode}>
  <AlgorithmControls lab={labs[mode]}/>
  <svg class="algorithm-picture" role="img" aria-label="Ideal probability of each integer phase bin" viewBox="0 0 340 210"></svg>
- <p class="note">Each bar is the chance of one phase-register integer. A larger register has a finer grid, not a guarantee of exact estimation. The decoded value of a bin is listed below. Monte Carlo means and option values are rounded to four and three decimal places respectively.</p>
+ <p class="note">Each bar is the chance of one phase-register integer. A larger register has a finer grid, not a guarantee of exact estimation. The list below gives the value of each bin. A value with "≈" was rounded.{decodedNote(mode)}</p>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <button type="button" class="btn btn-sm" data-measure>Measure one fresh register</button>
  <p aria-live="polite" data-observed>No measurement yet.</p>
@@ -29,6 +30,8 @@ const {mode}=Astro.props;
  import {connect,select,put,textAt,ink,rule,signal,rows,fmt} from '../../lib/algorithm-ui.ts';
  import {probs,sample} from '../../lib/quantum.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
+ import {approx,shown} from '../../lib/sims/gate-lab-text.ts';
+ import {chance} from '../../lib/sims/chance-text.ts';
  const labs={'phase-estimation':phase,'quantum-counting':counting,'amplitude-estimation':estimate,qpca:pca,'mc-speedup':mc,'option-pricing':option};
  class PhaseGrid extends HTMLElement{connectedCallback(){
   const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg'),observed=select(this,'[data-observed]');
@@ -44,8 +47,8 @@ const {mode}=Astro.props;
    for(const i of [0,Math.floor(n/4),Math.floor(n/2),Math.floor(3*n/4),n-1])textAt(s,left+(i+.5)*w,188,String(i),'middle',10);
    textAt(s,left,15,'Probability','start');textAt(s,185,205,'Phase-register integer y');
    const starts={'phase-estimation':'Start: '+v.n+' control qubits in |0⟩ and a unitary eigenstate of phase '+v.phi+' turns; Hadamards prepare uniform controls.','quantum-counting':'Start: uniform search state over 16 inputs with '+v.M+' marked.','amplitude-estimation':'Start: prepared good probability '+v.p+'.','qpca':'Start: selected density-matrix eigenvector |'+v.u+'⟩.','mc-speedup':'Start: equal weights on the two payoffs.','option-pricing':'Start: equal risk-neutral weights on the two prices.'};
-   select(this,'.algorithm-status').textContent=starts[mode]+' '+(steps.length>1&&steps[0].rows?steps[0].rows.map(r=>r.label+' '+r.value).join('; ')+'. ':'')+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';
-   rows(select(this,'dl'),labels.map((l,i)=>row('Bin '+i+' · '+l,p[i])));observed.textContent='No measurement yet.';
+   select(this,'.algorithm-status').textContent=starts[mode]+' '+(steps.length>1&&steps[0].rows?steps[0].rows.map(r=>r.label+' '+approx(r.value)).join('; ')+'. ':'')+(end.rows??[]).map(r=>r.label+': '+approx(r.value)).join('; ')+'.';
+   rows(select(this,'dl'),labels.map((l,i)=>row('Bin '+i+' · '+l,shown(chance(p[i])))));observed.textContent='No measurement yet.';
   });
  }}
  if(!customElements.get('qce-phase-grid'))customElements.define('qce-phase-grid',PhaseGrid);

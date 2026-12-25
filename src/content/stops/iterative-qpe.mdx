@@ -1,9 +1,9 @@
 ---
-description: "Use one reusable phase probe and feedback to estimate bits of an eigenphase."
-answer: "Iterative phase estimation can recover a grid-aligned eigenphase one bit at a time with a recycled control qubit, controlled powers and classically chosen phase corrections."
+description: "Read a phase digit by digit with one reusable probe qubit, turning back by what is already known."
+answer: "Iterative phase estimation reads the t binary digits of an eigenphase with one control qubit, last digit first. Each round uses a controlled power of U and turns the probe back by an angle set by the digits already read. A phase with at most t binary digits is read exactly. For any other phase the odds are the same as with t control qubits."
 myth:
   claim: "Recycling the control removes the cost of large controlled powers."
-  truth: "It reduces control qubit count; the coherent evolution time and controlled-power cost remain."
+  truth: "It saves control qubits, not uses of U. Reading t digits still takes controlled U, U², U⁴ and so on up to U to the power 2ᵗ⁻¹. If a power is made by repeating U, that is 2ᵗ − 1 uses in all, the same as with t controls."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,27 +14,57 @@ import { guess } from '../../lib/sims/iterative-qpe.ts';
 
 <Depth level="kid">
 
-Suppose a mystery wheel spins a hidden fraction of a turn. The same spare quantum bit reads a digit of that fraction in ones and zeros at a time, starting at the end. You use a long spin first, then shorter spins. After each result, write it on paper and adjust the next experiment to remove what you already learned. You do not need a whole row of meters sitting on the table at once. The same single meter is reset and used again. In the lab, compare a fraction that fits the chosen digits with one between two possible answers. In the second case different trails of answers are possible. Reusing the meter saves hardware, not necessarily time. The picture breaks because the spare bit never looks at the wheel: the turn reaches it only as a wave phase, which a reading turns into odds.
+A wheel turns by the same hidden part of a full turn each time you press a button. You want to write that part with the digits 0 and 1. One spare quantum bit is enough. It reads one digit per round, starting with the last one.
+
+In the first round you press many times, so that even the last digit makes a big difference. You read it and write it on paper. In the next round you press half as many times and turn back by what you already know. Now the next digit shows. The spare bit is used again each round. You save spare bits, not presses.
+
+If the hidden part needs more digits than you ask for, the result is a matter of odds. The picture breaks here: the spare bit never sees the wheel. It picks up the turn as part of a wave.
 
 </Depth>
 
 <Depth level="student">
 
-Ordinary [phase estimation](/learn/phase-estimation/) uses multiple controls. In the iterative version, reset a single probe to |+⟩, apply a controlled power of U, compensate for the bits already observed with a phase rotation, then apply [Hadamard](/learn/hadamard/) and measure.
+[Phase estimation](/learn/phase-estimation/) uses t control qubits. Here one probe qubit does the work in t rounds. The target stays in an eigenstate of U with phase φ, measured in turns.
 
-For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes the least significant bit determine whether the probe's phase is 0 or half a turn. Save that bit and move to the next smaller power. Feedback removes the fractional contribution of the saved bits so the next bit is readable. Repeat for t bits. For example, 0.375 = 0.011 in binary: with three bits the results in time order are 1, 1, 0. The lab includes off-grid phases and follows the probabilities of all feedback histories, not just a lucky path. Kitaev’s related single-probe method estimates sine and cosine of powered phases. Reuse saves controls, not coherent evolution time.
+Each round: set the probe to |+⟩, apply a controlled power of U, turn the probe back by the digits you know, apply [Hadamard](/learn/hadamard/) and measure. The first power is 2ᵗ⁻¹. Full turns do not count, so only the last digit is left: no turn or half a turn.
+
+Example: φ = 0.375, in binary 0.011, with t = 3.
+
+- U⁴ gives 1.1 in binary, so half a turn: read 1.
+- U² gives 0.11. Turn back 0.01, half a turn is left: read 1.
+- U gives 0.011. Turn back 0.011, nothing is left: read 0.
+
+If φ needs more than t digits, each result has a chance. Kitaev's older method repeats rounds instead of turning back.
 
 </Depth>
 
 <Depth level="engineer">
 
-Assume an eigenstate $U|\psi\rangle=e^{2\pi i\phi}|\psi\rangle$. At round j (from t−1 down to 0), the probe starts at $|+\rangle$ and gains phase $2\pi 2^j\phi$. If r lower bits have been recorded as integer l, subtract $2\pi l/2^{r+1}$ before H. The chance of 1 is $\sin^2(\pi(2^j\phi-l/2^{r+1}))$. The lab branches over both results to show the full output distribution; no single sampled feedback path is mistaken for certainty.
+Take an eigenstate $U|u\rangle=e^{2\pi i\phi}|u\rangle$ and ideal gates. In round $r=0,1,\ldots,t-1$ use the power $2^j$ with $j=t-1-r$. The probe $|+\rangle$ becomes $(|0\rangle+e^{2\pi i2^j\phi}|1\rangle)/\sqrt2$. Let l be the integer made by the r bits read so far, with the first bit read as its lowest bit. Give $|1\rangle$ the extra phase $-2\pi l/2^{r+1}$, then apply H. The chance of reading 1 is
 
-Dobšíček et al. (2007) give this iterative feedback circuit. A t-bit exact-grid estimate uses one reusable control qubit, t controlled powers and t rounds of measurement/feedback; if the powered gates are not directly available, the repeated controlled base-U cost is 2ᵗ−1. The same ideal outcome distribution as full-register QPE holds even off the grid. For off-grid estimates, use extra precision bits for a chosen confidence target, as in full-register QPE. Repetitions with suitable classical processing are another option. The full-register algorithm uses t controls and O(t²) inverse-QFT gates, trading width for feedback rather than improving the fundamental interrogation-time scaling.
+$$\sin^2\!\left(\pi\left(2^j\phi-\frac{l}{2^{r+1}}\right)\right).$$
+
+**A phase on the grid.** Let $\phi=y/2^t$ with a whole number y. Then $2^j\phi=y/2^{r+1}$ and, if all earlier bits are right, $l=y\bmod2^r$. The difference is half of the next bit of y, up to full turns. So every bit is certain.
+
+**Any phase.** Write $\delta=\phi-y/2^t$ for an output y. The bit of y in round r has chance $\cos^2(\pi2^j\delta)$ when the earlier bits agree with y. The product over the rounds is
+
+$$P(y)=\prod_{j=0}^{t-1}\cos^2(\pi2^j\delta)=\left|\frac1{2^t}\sum_{k=0}^{2^t-1}e^{2\pi ik\delta}\right|^2,$$
+
+because $\prod_j(1+z^{2^j})=\sum_kz^k$ with $z=e^{2\pi i\delta}$. This is exactly the chance in [phase estimation](/learn/phase-estimation/) with t controls. So the nearest grid point keeps its chance of at least $4/\pi^2$, and extra bits raise the confidence in the same way. Distance is measured on a circle: with three bits, φ = 0.95 is nearest to 0.
+
+[Griffiths and Niu 1995](https://arxiv.org/pdf/quant-ph/9511007v1#page=2) found the reason. In the inverse QFT each control bit can be measured first, so a two-qubit phase gate becomes a one-qubit phase set by a classical bit. [Dobšíček et al. 2007](https://arxiv.org/pdf/quant-ph/0610214v3#page=2) give the version with one probe.
+
+**What it needs.** The probe is measured and reset in the middle of the circuit, and the result sets a later gate. The target must stay coherent all this time. If the target is a superposition of eigenstates with different phases, the output is the mixture of their distributions, weighted by squared overlaps.
+
+**Cost.** One probe, t rounds and $2^t-1$ uses of controlled U if powers are made by repetition. The version with t controls has the same number of uses and $t(t-1)/2$ more controlled phases. One probe saves qubits and two-qubit gates, not evolution time under U.
+
+**Kitaev's method** ([1995](https://arxiv.org/pdf/quant-ph/9511026v1#page=17)) has no feedback. For each j it repeats the round without the extra phase, which estimates $\cos(2\pi2^j\phi)$, and with an extra quarter turn, which estimates the sine. For each of the t powers, a number of repeats that grows like $\log(t/\epsilon)$ is enough to place every $2^j\phi$ within 1/8 of a turn, with total failure chance at most ε. A classical step then joins them to φ within $2^{-(t+2)}$. A phase on the grid can fail too: for $\phi=1/8$ and $j=0$ both kinds of round read 0 or 1 by chance.
 
 </Depth>
 
-<Lab title="Recycle a probe" intro="Choose an eigenphase and two to five output bits; inspect ideal probabilities for the accumulated low bits after each feedback round, then the full phase distribution." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="A synthesized controlled-U or physical feed-forward timing; the branch tree uses ideal powers and classical feedback.">
+In the lab, "Eigenphase" is the hidden part of a turn, and "Output bits" is the number of digits that you ask for. "Controlled power used" says how many times U acts in this round. "Turned back before the last H" is the correction from the digits already read. "Output resolution" is the distance between two neighboring results.
+
+<Lab title="Recycle a probe" intro="Choose an eigenphase and two to five output bits. Each step adds one round and shows the ideal odds of the digits read so far. The last step gives the odds of the whole result." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="How the controlled powers of U are built, and the time that reset, readout and feedback take on a device. Kitaev's method with repeats is not in this lab.">
   <Guess {...guess} />
   <GateLab id="iterative-qpe" lab={lab} />
 </Lab>

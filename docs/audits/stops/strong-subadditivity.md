@@ -68,3 +68,11 @@ Reviewed revision of `strong-subadditivity` for [coverage.json](../coverage.json
 - **Claims:** no lesson text, simulator, Guess or lab input of this stop changed, so every claim in the review above is unchanged.
 - **Tests on the candidate:** `npm test` 3333/3333; focused (`guess`, `lab-model`, `math-lab`, `math-lab-loader` and the 20 reviewed stop tests) 74/74.
 - **Review:** the independent observer reviews this evidence and the candidate before this record counts as reviewed.
+
+## Scoped refresh for #644, 2026-12-25, revision 57606578db8407ce165a4a29c690c90b43decbf4
+
+- **Changed input:** only `src/lib/sims/separability.ts`, between `24b414a78cde33798e5032f390fc77b11a477d98` and this revision (checker inputs compared, this report apart). The changes are in `estimate`, `val`, `entry` and `witnessText`, which write the separability lab's readouts.
+- **What this lesson uses:** eigenvalues, outer and combine. Their code is the same.
+- **Before and after:** [385-reviewed-labs.mjs](../repairs/385-reviewed-labs.mjs) on both revisions gives the same output for all 25 settings, 5 invalid inputs and the Guess. The output for the seven refreshed lessons has SHA-256 `06fdc89f4507018368a0af4965b7586b04d65a506f7c18854fc458f9d3d8b7c4` on both.
+- **Tests:** 10 of 10 pass in `strong-subadditivity.test.ts`. The page loads with no problem at 320, 390, 768 and 1280 px.
+- **Claims:** none changed. The lesson was not read again.

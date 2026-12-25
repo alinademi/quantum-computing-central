@@ -63,3 +63,11 @@ APS Letters pages are not reader links: `scripts/check-ref.py` rejects them, so 
 ## Independent review, 2026-12-24, revision 841060763b5740dffc2a935d344359bbbd7feb42
 
 PASS. The review is the `Review:` line for this revision on [#118](https://github.com/alinademi/quantum-algos/issues/118).
+
+## Scoped refresh for #644, 2026-12-25, revision 57606578db8407ce165a4a29c690c90b43decbf4
+
+- **Changed input:** only `src/lib/sims/separability.ts`, between `24b414a78cde33798e5032f390fc77b11a477d98` and this revision (checker inputs compared, this report apart). The changes are in `estimate`, `val`, `entry` and `witnessText`, which write the separability lab's readouts.
+- **What this lesson uses:** outer, combine and isPpt. Their code is the same.
+- **Before and after:** [385-reviewed-labs.mjs](../repairs/385-reviewed-labs.mjs) on both revisions gives the same output for all 24 settings, 7 invalid inputs and the Guess. The output for the seven refreshed lessons has SHA-256 `06fdc89f4507018368a0af4965b7586b04d65a506f7c18854fc458f9d3d8b7c4` on both.
+- **Tests:** 9 of 9 pass in `entanglement-swapping.test.ts`. The page loads with no problem at 320, 390, 768 and 1280 px.
+- **Claims:** none changed. The lesson was not read again.

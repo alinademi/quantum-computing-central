@@ -26,7 +26,7 @@ test('circuit endpoints have separately derived amplitudes and Guess answer',()=
   state(result,expected);
   result.forEach((z,i)=>{if(expected[i].re===0&&expected[i].im===0)assert.equal(q.abs2(z),0);});
  }
- assert.equal(guess.choices[guess.answer],'50%');
+ assert.equal(guess.choices[guess.answer],'01 or 11');
 });
 
 import { lab } from './circuits.ts';
@@ -43,6 +43,8 @@ test('circuits lab texts, whole-circuit numbers and Guess, every word',()=>{
   assert.equal(s.note,'Started as |00⟩, after '+after+':'+end);
   assert.deepEqual(s.rows!.slice(-4),rows.map((x,i)=>({label:'Whole circuit, row |'+['00','01','10','11'][i]+'⟩',value:x.join('  ')})));
  }
- assert.deepEqual(guess,{question:'From 00, what is the ideal chance of reading 11 after H then CNOT?',choices:['0%','50%','100%'],answer:1,
-  why:'H then CNOT on 00 makes equal amplitudes for 00 and 11. Step to the end with Circuit set to H then CNOT, then set it to CNOT then H: there 11 has chance 0%.'});
+ assert.deepEqual(guess,{question:'Start with 10. Apply CNOT, then H on the first qubit. Which results can a measurement give?',choices:['00 or 11','01 or 11','10 or 11'],answer:1,
+  why:'CNOT turns 10 into 11. H then gives the first qubit equal chances of 0 and 1, and the second qubit stays 1. In the lab, set Input bits to 10 and Circuit to CNOT then H, and go to step 3.'});
+ // By hand: 10 goes to 11, and H on the first 1 gives (|01⟩ − |11⟩)/√2.
+ state(last('circuits',{start:'10',order:'CNOT then H'}).state!,[q.c(0),q.c(Math.SQRT1_2),q.c(0),q.c(-Math.SQRT1_2)]);
 });

@@ -64,10 +64,10 @@ export const mathLab: MathLab = {
 };
 
 const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "⟨b|x⟩")?.value;
-const guessChoices = ["-2i", "0", "2i"] as const;
+const guessChoices = ["−2i", "0", "2i"] as const;
 export const guess = makeGuess({
   question: "For the starting b = (i, 1)ᵀ and x = (1, −i)ᵀ, what is ⟨b|x⟩?",
   choices: guessChoices,
-  answer: guessChoices.findIndex(choice => choice === guessValue),
+  answer: guessChoices.findIndex(choice => choice === guessValue?.replace('-', '−')),
   why: "At these starting columns, the bra is (−i, 1), giving −i − i rather than i − i.",
 });

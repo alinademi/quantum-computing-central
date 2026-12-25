@@ -5,7 +5,7 @@ import { type GMatrix, g, multiply, parseGaussianMatrix as M } from './conjugate
 import { guess, commutators, isEigenvector, mathLab } from './commutators.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
-const X=M('0 1;1 0'), Y=M('0 0,-1;0,1 0'), Z=M('1 0;0 -1'), I=M('1 0;0 1'), O=M('0 0;0 0');
+const X=M('0 1;1 0'), Y=M('0 -i;i 0'), Z=M('1 0;0 -1'), I=M('1 0;0 1'), O=M('0 0;0 0');
 const scale=(m:GMatrix,r:bigint,im=0n):GMatrix=>m.map(row=>row.map(z=>g(r*z.re-im*z.im,r*z.im+im*z.re)));
 const asQ=(m:GMatrix)=>m.map(r=>r.map(z=>q.c(Number(z.re),Number(z.im))));
 const asG=(m:q.Matrix)=>m.map(r=>r.map(z=>g(BigInt(z.re),BigInt(z.im))));

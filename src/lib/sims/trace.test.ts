@@ -22,7 +22,7 @@ test('worked examples: trace, product orders and changed basis',()=>{
   assert.deepEqual(changed.sinv,M('1 -1;0 1'));
   assert.deepEqual(changed.transformed,M('-2 -4;3 7'));
   assert.deepEqual(trace(changed.transformed),g(5n));
-  assert.deepEqual(trace(M('0,1 0;0 1')),g(1n,1n));
+  assert.deepEqual(trace(M('i 0;0 1')),g(1n,1n));
 });
 
 test('cyclicity for rectangular products and not arbitrary reordering',()=>{

@@ -17,7 +17,7 @@ import { mathLab, guess } from '../../lib/sims/hermitian-matrices.ts';
 
 Picture a square table of numbers whose entries obey a mirror rule. Each number across the main diagonal matches the number on the other side, with the sign of its imaginary part switched. Numbers on the diagonal have no imaginary part.
 
-For such a table, the special scale factors of its eigenvectors are always real. Two arrows belonging to different scale factors are at right angles in the sense of the inner product. If the scale factors are the same, the arrows need not be at right angles.
+Some special arrows are only multiplied by a number when such a table acts on them. That number, the scale factor, is always real. Two special arrows with different scale factors are at right angles: neither has any part along the other. If the scale factors are the same, the arrows need not be at right angles.
 
 An easy example is the table with rows (2, 1) and (1, 2). It satisfies the mirror rule. It gives the arrow (1, 1) a scale factor of 3 and the arrow (1, -1) a scale factor of 1. These arrows are at right angles. The mirror picture helps with the entries, but an ordinary mirror by itself cannot switch the imaginary signs.
 
@@ -31,7 +31,7 @@ For example, $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ is Hermitian. Its eigenvec
 
 Every eigenvalue of a Hermitian matrix is real, and eigenvectors belonging to distinct eigenvalues have inner product zero. Eigenvectors belonging to the same eigenvalue need not be orthogonal: the identity matrix acts as multiplication by 1 on every vector, including $(1,0)^T$ and $(1,1)^T$.
 
-The distinction matters for quantum mechanics, where a Hermitian observable has real possible measurement outcomes.
+This matters for quantum mechanics: a Hermitian observable has real possible measurement outcomes.
 
 </Depth>
 
@@ -46,7 +46,7 @@ $$
 =\langle Hv|v\rangle=\overline\lambda\langle v|v\rangle.
 $$
 
-Because $\langle v|v\rangle>0$, this implies $\lambda=\overline\lambda\in\mathbb R$. For eigenvectors $Hu=\mu u$ and $Hv=\lambda v$, the same adjoint identity gives
+Because $\langle v|v\rangle>0$, this implies $\lambda=\overline\lambda\in\mathbb R$. For eigenvectors $Hu=\mu u$ and $Hv=\lambda v$, $\mu$ is real too, so the same adjoint identity gives
 
 $$
 \lambda\langle u|v\rangle

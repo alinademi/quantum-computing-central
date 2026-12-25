@@ -87,11 +87,16 @@ test('Controls validate domain and include zero input and perpendicular input ca
   assert.equal(runMathLab(mathLab,{v:'1;1',x:'4;1'}).find(r=>r.label==='Squared length kept')?.value,'25/2');
   for (const x of ['0; 0', '1; -1'])
     assert.equal(runMathLab(mathLab, { v: '1; 1', x })[7].value, '0');
-  assert.equal(runMathLab(mathLab, { v: '1; 0,1', x: '3; 0,1' })[6].value, '0');
+  assert.equal(runMathLab(mathLab, { v: '1; i', x: '3; i' })[6].value, '0');
   for (const v of ['', '0;0', '1 2', '1;2;3', 'a'])
     assert.throws(() => runMathLab(mathLab, { v, x: '3;1' }));
 });
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[2] ; [2]");
+});
+
+test('Given v = (1, i) and x = (1, 0), when the lab runs, then every shown row matches the hand calculation', () => {
+  assert.deepEqual(runMathLab(mathLab, { v: '1; i', x: '1; 0' }).slice(0, 9).map(r => r.value), ['[1/2, -i/2] ; [i/2, 1/2]', 'Yes', 'Yes',
+    '[1/2] ; [i/2]', '[1/2] ; [i/2]', '[1/2] ; [-i/2]', '0', '1/2', '1/2']);
 });

@@ -99,3 +99,13 @@ test('unitary lab reduces common integer factors in matrices and vectors', () =>
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "25");
 });
+
+test('Given a unitary and a non-unitary complex matrix, when the lab runs, then every shown row matches the hand calculation', () => {
+  const shown = (a: string, d: string, x: string, y: string) => runMathLab(mathLab, { a, d, x, y }).slice(0, 9).map(r => r.value);
+  assert.deepEqual(shown('3 4i; 4i 3', '5', '1; i', 'i; -2-i'), ['([3, 4i] [4i, 3]) / 5', '[1, 0] [0, 1]', 'Yes: U†U is the identity.',
+    '([-1] [7i]) / 5', '[1] [i]', '2', '2', '-1+3i', '-1+3i']);
+  // U = (1/2)[[1, i], [0, 0]]: the off-diagonal entries of U†U are purely imaginary, so a real-part check alone would miss them.
+  assert.deepEqual(shown('1 i; 0 0', '2', '1; 0', '0; 1'), ['([1, i] [0, 0]) / 2', '([1, i] [-i, 1]) / 4', 'No: U†U is not the identity.',
+    '([1] [0]) / 2', '([1] [-i]) / 4', '1', '1/4', '0', 'i/4']);
+  assert.match(shown('1 i; 0 0', '1', '1; 0', '0; 1')[2], /^No/);
+});

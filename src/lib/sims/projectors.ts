@@ -42,7 +42,7 @@ export const mathLab: MathLab = {
     { key: 'x', label: 'Input x (column)', initial: '3; 1', hint: 'Same number of entries as v.' },
   ],
   run: ({ v, x }) => {
-    const s = projectOnLine(parseGaussianMatrix(v, "Direction v"), parseGaussianMatrix(x, "Input x"));
+    const s = projectOnLine(parseGaussianMatrix(v, "Direction v", 1000n, 3, 1), parseGaussianMatrix(x, "Input x", 1000n, 3, 1));
     return [
       { label: 'Projector P = |v⟩⟨v| / ⟨v|v⟩', value: matrixOver(s.numerator, s.d) },
       { label: 'P† = P?', value: s.check.hermitian ? 'Yes' : 'No' },

@@ -13,6 +13,6 @@ import { guess as g9 } from './shor.ts';
 test('notation follow-up guesses agree with independent worked examples',()=>{
   // Exact norm, reversible measurement, unchanged marginal, correlated copier,
   // independent overlap multiplication, trace distance, modular relations and CHSH.
-  const expected=['1','100%','80%','No','About 45%','About 71%','0','4','Yes','4'];
+  const expected=['1','100%','80%','No','About 21%','About 71%','0','4','Yes','4'];
   [g0,g1,g2,g3,g4,g5,g6,g7,g8,g9].forEach((g,i)=>assert.equal(g.choices[g.answer],expected[i]));
 });

@@ -55,6 +55,8 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git because 
 | https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events | e542fa25eb8441e9a63bf0a4e802fd0f6aa9b51889131bb2a2853309661ae3f1 | Independence conditions; draws with replacement |
 | https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation | c2ec945da4bd0f46bcda0969ec3d4a6ab12c6587e0c89d67112d272c4c5e8e0c | Mean and standard deviation formulas |
 
+Corrections: the public OpenStax errata list was read for these sections on 2026-12-25. The entries concern exercises, examples and wording, none a fact used here.
+
 ## Not checked
 
-Screen readers (#587). The OpenStax errata list was not searched.
+Screen readers (#587).

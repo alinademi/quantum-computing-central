@@ -49,9 +49,11 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git because 
 | kirk-2023-contemporary | https://openstax.org/books/contemporary-mathematics/pages/4-3-converting-with-base-systems | Publication date Mar 22, 2023; CC BY-NC-SA 4.0 | 301159306b2046a9f407dca32d2685d98330bef8b5c592f7f1d91647ae35ef6c | Place values, counting to 100 in base 2, repeated division in reverse order |
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=148 | v1, the only version on this date; CC BY-SA 4.0 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | Printed pp. 142-143 (PDF 148-149): binary dot product, sign factor |
 
+Corrections: the public OpenStax errata list was read for these sections on 2026-12-25. The entries concern exercises, examples and wording, none a fact used here.
+
 ## Not checked
 
-Screen readers (#587). OpenStax errata lists were not searched.
+Screen readers (#587).
 
 ## Changed claims, 2026-12-25, revision ca0388de8af5f4bb554789dc124107333f5e6b45
 

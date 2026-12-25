@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers refer to `src/content/stops/shots.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md), read only after the attack below.
 
-**Verdict:** no wrong formula or number. Five P2: the histogram was missing at every level, the lab answered its own Guess on load, the chance of a 1 was never tied to the angle control, and the kid text used terms it did not explain, and the text gave the answer of the Guess. Four P3. All fixed on the issue branch.
+**Verdict:** no wrong formula or number. Six P2: the histogram was missing at every level, the lab answered its own Guess on load, the chance of a 1 was never tied to the angle control, the kid text used terms it did not explain, the text gave the answer of the Guess, and then ruled out one choice of the new one. Five P3. All fixed on the issue branch.
 
 **Scope (curriculum):** read the histogram of independent identical runs; standard error scales as 1/√shots for fixed non-deterministic odds, not each realized error. The error rule was at all levels. The word and the use of a histogram were at none (F1).
 
@@ -25,7 +25,7 @@
 | sh-13 | Lab: counts, ideal chance, standard error, table (44-47) | Ideal model, software draws | PROVEN against own numbers | see Lab | Lab | F2, F3, F7 |
 | sh-14 | New: the 95% limit after N zeros is 1 − 0.05^(1/N), just below 3/N for large N | Independent, fixed p, one-sided | PROVEN | N = 1000: 0.0029912 against 0.003 | P2 | added for F6 |
 | sh-15 | New: each count of a histogram with more outcomes is binomial on its own | Independent, same odds | PROVEN | none broke | "This outcome or not" is one Bernoulli trial per shot; P1 | added for F1 |
-| sh-16 | New: the Guess, one quarter of the typical error needs 16 times as many shots | p = 0.5 | PROVEN | 4 times gives only half; at p = 0 or 1 it fails, so the question names p | P1; √(1/400) and √(1/6400) | F9 |
+| sh-16 | New: the Guess, one quarter of the typical error needs 16 times as many shots | p = 0.5 | PROVEN | 4 times gives only half; at p = 0 or 1 it fails, so the question names the chance | P1; √(1/400) and √(1/6400) | F9 |
 
 ## Proofs
 
@@ -69,6 +69,8 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F7 | P3 | lab readouts | Rounded numbers not marked, two roundings of one value; Guess reason named no control. | 91bd7e1dabe6018f194f4af9a6fa4b2ecb3fc906 |
 | F8 | P3 | line 2 | The description called the page an experiment. | 1eedff70589a7ddf50c8477fcf1bc3c3692cfb43 |
 | F9 | P2 | `shots.ts` | The student text gives 0.05 and 0.025 and says that four times as many shots halve the typical error, which was the answer of the Guess | 2d872e65247085038fd187208133dc13c889eb67, 6ddb8cd12857aa57a466797469698ce6fca4c1b8 |
+| F10 | P2 | `shots.ts` | The Guess choice "4 times" was ruled out by the text: four times as many shots only halve the error | 84327a88707ddf3e0708d246ac7915beb33c71ad: 8, 16 and 64 times |
+| F11 | P3 | `shots.ts`, `shots.mdx:18` | The Guess reason did not use the label of the control; "p" stood in the question; the kid level did not explain "predicted standard error" and "RMS error" of the lab | 84327a88707ddf3e0708d246ac7915beb33c71ad |
 
 ## Not checked
 
@@ -76,7 +78,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 - Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed.
 - Hoeffding's 1963 paper itself: no lawful free copy was reached. The bound is proved and read in Duchi.
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision fcb36d650efc50245ed3ffa7ac65d026cbb365b2
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|
@@ -85,3 +87,4 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | sh-08, sh-14 | 0 ones in 100 shots is no proof of p = 0; about 13% of runs at p = 0.02; the 95% limit | P2 |
 | sh-13 | p = sin²(θ/2); 0% at 0°, 50% at 90°, 100% at 180° | P4 |
 | sh-16 | Guess: at p = 0.5, one quarter of the typical error needs 16 times as many shots | P1; √(1/400) = 0.05, √(1/6400) = 0.0125 |
+| sh-04b | The lab calls the typical miss that the rule gives the predicted standard error, and the typical miss of the 64 batches it draws the RMS error (kid) | P1; the table of the lab |

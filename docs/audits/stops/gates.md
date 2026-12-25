@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/gates.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md) (part D), read only after the attack below.
 
-**Verdict:** the matrix facts and every lab number held. Three P2 findings, all fixed: the Scope word "closed system" was missing at every level (F1), half of the lab gates and its signs were explained nowhere (F2), and the lab showed rounding noise as the unitary error (F3).
+**Verdict:** the matrix facts and every lab number held. Four P2 findings, all fixed: the Scope word "closed system" was missing at every level (F1), half of the lab gates and its signs were explained nowhere (F2), and the lab showed rounding noise as the unitary error (F3). The note of the shared lab was not true for every rounded value (F5).
 
 **Scope (curriculum):** describe ideal closed-system quantum gates as reversible unitary matrices.
 
@@ -37,9 +37,11 @@ All 36 settings and three steps were set in Chromium on the old page and on the 
 
 The lab now opens on 0 and not on plus, so the start screen no longer shows the answer of the Guess. The page text gives the rule (the entire state returns) but not the 50% that the Guess asks for.
 
-The change-by-change script made 69 changes; 13 are not seen. The 13 were run again over these 36 settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+The change-by-change script made 56 changes; 13 are not seen. The 13 were run again over these 36 settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
-The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end, no word on other wires for one qubit. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end, no word on other wires for one qubit. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step. The old note said that "≈" marks a rounded detail, which was false on some of the 79 lessons with this lab: a short rounded value such as 0.3894 for 0.3894003915 (gibbs-sampling) has no mark (F5). e9086a030e98aee78041bae8a0643a4fb96c920e repairs the note and puts "≈" before each rounded matrix entry.
+
+What checked the new display on the 79 lessons: (1) a run in node over 2,849 settings (all settings of a lab with at most 300, otherwise the first and last choice of every menu together and each choice in turn) and 57,136 detail rows: each value marked "≈" was really rounded, and 7,117 rows changed only the place of "≈"; (2) all 79 pages in Chromium at 320 and 1280 px, first and last choice of every menu, 1,560 steps and 1,496 shot runs: no hyphen for a minus, no 1i, no e-notation, no double period, no overflow, counts add to 100. Not covered: the values of the other lessons against own numbers, and short rounded values without a mark there, which the note now names.
 
 ## Findings
 
@@ -49,6 +51,8 @@ The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c
 | F2 | P2 | `gates.mdx:18, 24` | The lab has Y, S, T and the sign †, and no level said what they do | 5fd516a17b00e90f409ad0f708b33bd8e65b8cd6 |
 | F3 | P2 | `src/lib/sims/gates.ts:11` | Rounding noise shown as the error of a gate, "2.220e-16" and "0.000e+0" on a beginner page; "adjoint" | bd094f172cad03186968a358d9cdc107160bbb47, 9403ada76c49e7f6485f457f0f8cdc979e3f162e |
 | F4 | P3 | `gates.mdx:26, 32`, `gates.ts:10, 14 to 20` | No example of an operation that is not a gate; the start screen showed the Guess state with its odds; "Z odds" before the word is taught; the reason did not name the controls; no worked numbers at the student level | 5fd516a17b00e90f409ad0f708b33bd8e65b8cd6, bd094f172cad03186968a358d9cdc107160bbb47, 50ad34c9d285d16efcf9492b16b854c4cde2c26a |
+| F5 | P2 | `gate-lab-text.ts` | The note under the shared gate lab said that "≈" marks a rounded detail; short rounded values have no mark on other lessons, and amplitudes never have one | e9086a030e98aee78041bae8a0643a4fb96c920e |
+| F6 | P3 | `gates.test.ts`, `gate-lab-text.ts` | No test fixed the text of a real unitary error such as 0.000001; "≈" stood before a whole matrix row, exact entries included | 2f8bf1d151d84aa4bae108e4193ff5d83f27e9ad, e9086a030e98aee78041bae8a0643a4fb96c920e |
 
 
 ## Source manifest
@@ -67,7 +71,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision fcb36d650efc50245ed3ffa7ac65d026cbb365b2
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -77,3 +81,4 @@ All are teaching texts used for standard results; every formula is also proved a
 | ga-07b | Reset, measurement and most noise are not unitary gates; reset sends every state to 0, and measuring plus or minus can leave 0, so no gate undoes them (student, engineer) | PROVEN | P3 |
 | ga-09b | Unitary check text; fidelity 1 means the same state | PROVEN; tested | Lab; fidelity 1 of unit vectors means equal up to a global phase (Cauchy-Schwarz) |
 | ga-10b | Guess with the word "measure" in place of "Z odds" | PROVEN; tested | P1 |
+| ga-11 | Lab note: a detail with "≈" was rounded, and any other number can be rounded too, even a 0 or a 1 | PROVEN; tested | Run over 57,136 detail rows of the 79 lessons with this lab |

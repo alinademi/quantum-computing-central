@@ -10,9 +10,9 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
-| cg-01 | A gate computes one output bit from one or more input bits; tables of NOT, AND, OR, XOR, NAND (2, 3, 16, 24, 32) | Definition | PROVEN, SOURCE-VERIFIED | All inputs. "Five gates with two input bits": NOT has one | P1; Watrous PDF pp. 70, 71 (printed 64, 65) | F5 |
+| cg-01 | A gate computes one output bit from one or more input bits; tables of NOT, AND, OR, XOR, NAND (2, 3, 16, 24, 32) | Definition | PROVEN, SOURCE-VERIFIED | All inputs. "Five gates with two input bits": NOT has one | P1; Watrous PDF pp. 70, 71 (printed 64, 65) has the tables of NOT, AND, OR and XOR; NAND by definition only | F5 |
 | cg-02 | AND is ab, OR is a+b-ab, XOR is (a+b) mod 2, NAND is 1-ab, NOT is 1-a (32) | Theorem, bits | PROVEN | All inputs | P1 | none |
-| cg-03 | NOT(a) = NAND(a,a); AND = NOT(NAND(a,b)); OR = NAND(NOT a, NOT b) (18, 26, 32) | Theorem | PROVEN, SOURCE-VERIFIED | All inputs; OR with AND in place of NAND: fails, as it must | P2; Aaronson p. 127, Fig. 16.1 | none |
+| cg-03 | NOT(a) = NAND(a,a); AND = NOT(NAND(a,b)); OR = NAND(NOT a, NOT b) (18, 26, 32) | Theorem | PROVEN, SOURCE-VERIFIED | All inputs; OR with AND in place of NAND: fails, as it must | P2; Aaronson p. 127, Fig. 16.1 shows only OR from NANDs and says that NOT and AND can be built too; their formulas are proved here | none |
 | cg-04 | NAND alone builds every Boolean function of one or more input bits, a wire may feed more than one gate (18, 26, 32) | Theorem, n at least 1 | PROVEN, SOURCE-VERIFIED | All 65,812 functions of 1 to 4 bits built with NAND only; constant 0; n = 0 | P3; Aaronson p. 127; de Wolf PDF p. 26 (printed 14) | F1 |
 | cg-05 | One common XOR circuit has four NAND gates (26) | Example | PROVEN | "Four are needed" is not said, so no lower bound to check | P2 | F2 |
 | cg-06 | Constants come from a and not a; functions with no input need a source of constants (32) | Theorem | PROVEN | A circuit of two-input gates with no input wire has no first gate | P3 | none |
@@ -36,7 +36,7 @@ All 20 settings (5 gates, 4 input pairs) and all three steps were set in Chromiu
 
 The change-by-change script made 127 changes in the lab file; 1 is not seen by the tests. It was run again over these 20 settings, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: it changed no text, no number, no count and not the Guess there. It is the unused second digit for NOT. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
-The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end: the spoken line of this lab ended in two. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end: the spoken line of this lab ended in two. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step. Since e9086a030e98aee78041bae8a0643a4fb96c920e "≈" stands before each rounded matrix entry and not before the whole row, and the note under the lab says that any other number can be rounded too; the page was opened again.
 
 ## Findings
 
@@ -66,7 +66,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision fcb36d650efc50245ed3ffa7ac65d026cbb365b2
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

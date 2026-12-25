@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/phase-gates.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md), read only after the attack below.
 
-**Verdict:** the math held. Three P2 findings, all fixed: symbols used but defined nowhere on the page or in its Needs (F1), and tests that did not see a wrong lab sentence (F2). The text also ruled out two choices of the Guess (F5).
+**Verdict:** the math held. Four P2 findings, all fixed: symbols used but defined nowhere on the page or in its Needs (F1), and tests that did not see a wrong lab sentence (F2). The text also ruled out two choices of the Guess (F5), and "P(1)" stood unexplained beside the gate P(φ) (F6).
 
 **Scope (curriculum):** use Z, S, T and P(φ) to change relative phase without changing computational-basis probabilities. Present at all three levels.
 
@@ -43,7 +43,7 @@ All 72 settings and 3 steps (216 screens) were read from the page in Chromium, b
 
 Planted changes by script: 73. Before: 22 not seen, one of them the sentence that explains why H cannot tell two states apart. After: 6 not seen. The 6 were run again over the 216 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there.
 
-From 1 with P(120°) the page showed "≈100%" where the value is exactly 100% (P3, shared lab code). The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end, no word on other wires for one qubit. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
+From 1 with P(120°) the page showed "≈100%" where the value is exactly 100% (P3, shared lab code). The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end, no word on other wires for one qubit. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step. Since e9086a030e98aee78041bae8a0643a4fb96c920e "≈" stands before each rounded matrix entry and not before the whole row, and the note under the lab says that any other number can be rounded too; the page was opened again.
 
 ## Findings
 
@@ -54,6 +54,7 @@ From 1 with P(120°) the page showed "≈100%" where the value is exactly 100% (
 | F3 | P3 | `phase-gates.mdx:2, 32` | "real φ in radians" missing; "relative coherence" not explained; "its 0/1 odds" gave the odds to an amplitude | 76b7dd9a3f7a41d02c513b44f98a9fda031e0d2e, e366a4e6e7192c5fef56a7fbeb8eec51c6c722b6 |
 | F4 | P3 | `src/lib/sims/phase-gates.ts:17-19, 32`, kid level | Notes used "basis input" and "standard-basis odds"; the Guess reason named no control; the kid level did not explain the lab's start states | 76b7dd9a3f7a41d02c513b44f98a9fda031e0d2e |
 | F5 | P2 | `phase-gates.ts` | The student text says that every lab angle other than 0°, 180° and 360° gives intermediate odds, which ruled out the Guess choices 0% and 100% | 01538760f131e5d4feb84912af810f9ff8d3a43a |
+| F6 | P2 | `phase-gates.ts`, `phase-gates.mdx:32` | "P(1)" was explained nowhere and looks like the gate P(φ) | e01cc62cbacf3833e6b3fbd472b9fe9b1c350b35: "chance of 1" in the lab and the Guess, "with probability" in the text |
 
 ## Source manifest
 
@@ -70,7 +71,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision fcb36d650efc50245ed3ffa7ac65d026cbb365b2
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -79,3 +80,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | pg-10b | H alone detects only the real part of a* e^(iφ) b (engineer) | PROVEN | P2 |
 | pg-13b | Kid: the starts plus, minus, plus i, minus i have two amplitudes of the same size that line up in four ways; 0 and 1 have one amplitude. Lab notes say the same in "0/1 odds" | PROVEN; tested | Relative phases 0°, 180°, 90°, −90°; P1 |
 | pg-14b | The Guess choices are 15%, 25%, 50% and 85% | PROVEN; tested | (2 − √2)/4 = 0.1464; 85% is the chance of 0 |
+| pg-11b | Lab rows "Chance of 1 after H alone" and "Chance of 1 after the phase gate, then H"; engineer: 0 with probability cos²(φ/2), 1 with probability sin²(φ/2) | PROVEN; tested | P2 |

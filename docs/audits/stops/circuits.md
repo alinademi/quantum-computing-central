@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers refer to `src/content/stops/circuits.mdx` at that commit. Earlier audit: [batch-06](../batch-06.md), read only after the attack below.
 
-**Verdict:** no false formula. Four P2: the matrix of the example was shown at no level, the lab used RZ without a word about it, and the first reading link shows another matrix for the same circuit with no warning, and the text gave the answer of the Guess. Four P3. All fixed on the issue branch.
+**Verdict:** no false formula. Four P2: the matrix of the example was shown at no level, the lab used RZ without a word about it, and the first reading link shows another matrix for the same circuit with no warning, and the text gave the answer of the Guess. Six P3. All fixed on the issue branch.
 
 **Scope (curriculum):** read wires, gates and meters left to right, and match a small circuit to its matrix. The first half was present at all levels. The match to a matrix was only a formula or an instruction, never the numbers (F1).
 
@@ -42,7 +42,7 @@ A script changed each condition, comparison, + - * /, index, call and text of `c
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation.
 
-The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step. Since e9086a030e98aee78041bae8a0643a4fb96c920e "≈" stands before each rounded matrix entry and not before the whole row, and the note under the lab says that any other number can be rounded too; the page was opened again.
 
 ## Source manifest
 
@@ -67,13 +67,15 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F6 | P3 | line 18 | ci-07. | 240b1a6b4dd9be5ab1beb2e13fd7f3c48e06d0f3: fill each column by following one start |
 | F7 | P3 | lab, Guess | Rows and columns of the whole matrix had no names; the Guess reason did not name the control. | 8cc1c558b08e033bb999676848bdebe28faaaca0 |
 | F8 | P2 | `circuits.ts` | The student text gives the Bell pair and its column for 00, which was the answer of the Guess | a689fc12ab15d77423b18f2ec9eb6134da976eae |
+| F9 | P3 | `circuits.mdx:18` | Kid level did not say what RZ does, nor name H and CNOT of the lab menu | 8354d6c6170d8587fdf8b32ca43e88c3993ff819, fcb36d650efc50245ed3ffa7ac65d026cbb365b2 |
+| F10 | P3 | `circuits.mdx:44` | The link text "Qiskit" opened a course by Watrous | 8354d6c6170d8587fdf8b32ca43e88c3993ff819 |
 
 ## Not checked
 
 - Screen readers by hand: tracked in #587.
 - Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed; `GateLab.astro` was.
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision fcb36d650efc50245ed3ffa7ac65d026cbb365b2
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|
@@ -83,3 +85,5 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | ci-11 | RZ(90°) changes phases only; here the chances stay | P4 |
 | ci-07 | A table with one column for each start | P1 |
 | ci-13 | Guess: from 10, CNOT then H on q0 gives 01 or 11 | P1; 10 goes to 11, then to (01 − 11)/√2 |
+| ci-11b | Kid: RZ changes only how the parts of the wave line up; here the chances of 00, 01, 10 and 11 stay the same | P4 |
+| ci-10b | The order of Qiskit is cited as Watrous, printed page 68 | Watrous PDF p. 74, printed 68, opened again |

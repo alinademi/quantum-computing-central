@@ -14,7 +14,7 @@
 | ro-02 | A full turn gives −I, two turns give I; the sign is not seen when the gate acts alone (5, 6, 18, 26, 32) | Theorem | PROVEN | 360°, −360°, 720°; under a control the sign does show, and the page says so | P1, P4 | F1 at student level |
 | ro-03 | A turn about the vertical line leaves an arrow on it; a quarter turn about a horizontal line moves it (18) | Example | PROVEN | none broke | P2 | none |
 | ro-04 | Right-hand rule for positive angles (24, 32) | Convention | PROVEN | Opposite sign of the exponent turns the other way; the lesson uses the minus sign throughout | P2; Cross et al. PDF p. 12 | F4: rule named, not told |
-| ro-05 | 180° has the Bloch effect of the Pauli gate; R_P(π) = −iP (24, 32) | Theorem | PROVEN, SOURCE-VERIFIED | The factor −i | P1; Aaronson p. 54 | none |
+| ro-05 | 180° has the Bloch effect of the Pauli gate; R_P(π) = −iP (24, 32) | Theorem | PROVEN, SOURCE-VERIFIED | The factor −i | P1; Aaronson p. 54 has the half turns; the factor −i is proved here only | none |
 | ro-06 | From 0, 90° about X gives (0 − i 1)/√2, about Y (0 + 1)/√2, equal odds; Z changes only a global phase (26) | Example | PROVEN | Sign of i | P3 | none |
 | ro-07 | R_P(θ) = e^(−iθP/2) = cos(θ/2) I − i sin(θ/2) P (32) | Theorem; P² = I | PROVEN, SOURCE-VERIFIED for Y, Z | Power series with 80 terms against the closed form | P1; Cross et al. PDF p. 12 | none |
 | ro-08 | R_Y(θ) on 0 is cos(θ/2) 0 + sin(θ/2) 1; chance of 1 is sin²(θ/2) (34) | Theorem | PROVEN | θ against θ/2 | P3 | none |
@@ -55,6 +55,7 @@ Planted changes by script in `rotations.ts`: 44 with the old Guess, 19 of them n
 | F5 | P3 | `src/lib/sims/rotations.test.ts` | Bloch rows and Guess text not tested | 7024d492462eb95115e19bf632985fee9fb68bea |
 | F7 | P2 | `rotations.ts` | The student and engineer texts say that 90° about Y takes 0 to the +X arrow, which was the answer of the Guess | 83247d588ddc2a8a5c2073ce9364816ceaa449c1 |
 | F8 | P3 | `bloch-gate-text.ts` | The readout showed rounded amplitudes and coordinates such as 0.707107 and 0.866 with no sign for rounding, and an exact half as 0.500; only the note said that numbers with decimals may be rounded | f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d |
+| F9 | P3 | `rotations.mdx:18` | Kid level did not name RX, RY and RZ, which the lab prints | 2b47b6e6b9fbc2c692e2fd38576c12af04dc37ba |
 
 The earlier audit called the readout fixed (R09). F3 is new evidence: its test looked at the numbers, not at the text on the page.
 
@@ -72,7 +73,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d
+## Changed claims, 2026-12-25, revision fcb36d650efc50245ed3ffa7ac65d026cbb365b2
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -82,3 +83,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ro-09b | ρ = ψψ† = (I + r·σ)/2, P = n·σ, the gate sends ρ to RρR†, and the meaning of δ and ε (engineer) | PROVEN | P2; Uψ(Uψ)† = Uψψ†U† |
 | ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal chance of 1. "≈" stands before a rounded amplitude or coordinate, once per number; all others are exact | PROVEN; tested at every whole degree | A sine or cosine at a whole or half degree is 0, 1/2 or 1 in size, or irrational (Niven) |
 | ro-12b | Guess: from 0, 120° about Y gives 1 with a chance of 75% | PROVEN; tested | sin² 60° = 3/4; also (1 − cos 120°)/2 |
+| ro-01b | RX, RY and RZ are the turns around X, Y and Z; RX(90°) is a quarter turn around X (kid) | PROVEN | Definition; 90° is a quarter of 360° |

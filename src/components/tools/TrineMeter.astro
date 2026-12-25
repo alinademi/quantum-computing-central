@@ -57,7 +57,7 @@ const presets = [
 </qce-trine-meter>
 
 <script>
-  import { ANGLE, BATCH, OUTCOMES, chances, qutritAmps, parts, foot, batch, outcome, tally, grid, describe, partsText, stateText, valueText, chanceTexts, signed, type Mode } from '../../lib/sims/povm.ts';
+  import { ANGLE, BATCH, OUTCOMES, chances, qutritAmps, parts, foot, batch, outcome, tally, grid, describe, partsText, stateText, valueText, chanceTexts, ampText, type Mode } from '../../lib/sims/povm.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2, RAD = Math.PI / 180;
@@ -102,7 +102,7 @@ const presets = [
           if (k >= names.length) continue;
           $(`[data-name="${k}"]`).textContent = names[k];
           $(`[data-p="${k}"]`).textContent = t[k];
-          $(`[data-a="${k}"]`).textContent = amps ? `amplitude ${signed(amps[k])}` : '';
+          $(`[data-a="${k}"]`).textContent = amps ? `amplitude ${ampText(amps[k])}` : '';
           $(`[data-n="${k}"]`).textContent = shown ? `${n[k]} of ${shown} shots` : '';
         }
         draw();
@@ -213,7 +213,7 @@ const presets = [
             ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
             ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + cw, y0); ctx.stroke(); ctx.setLineDash([]);
             ctx.fillStyle = C.signal; ctx.fillRect(xb - bw2 / 2, Math.min(y0, y0 - h), bw2, Math.max(1.5, Math.abs(h)));
-            text(signed(amps[i]), xb + bw2 / 2 + 6, Math.min(bot - 6, Math.max(top + 6, y0 - h)), C, C.ink, `600 11px ${mono}`, 'left');
+            text(ampText(amps[i]), xb + bw2 / 2 + 6, Math.min(bot - 6, Math.max(top + 6, y0 - h)), C, C.ink, `600 11px ${mono}`, 'left');
           }
         }
 

@@ -220,6 +220,9 @@ export function stateText(deg: number): string {
   return deg === 45 ? '|+⟩ = (|0⟩ + |1⟩)/√2' : deg === 135 ? '(−|0⟩ + |1⟩)/√2, the same state as |−⟩' : t;
 }
 
+/** One amplitude of the bigger system as a label: √(2/3) times a cosine is never a short decimal, so all but 0 are rounded. */
+export const ampText = (v: number): string => (v === 0 ? '0' : `≈${signed(v)}`);
+
 /** Chances as percents, in outcome order, with "≈" when rounded. Never shows a real chance as 0% or 100%. */
 export const chanceTexts = (p: number[]): string[] => p.map((x) => {
   const t = pct(Math.max(0, Math.min(1, x)));

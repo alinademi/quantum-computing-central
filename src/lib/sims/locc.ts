@@ -318,10 +318,10 @@ export function verdictText(from: Named, to: Named): string {
   return `No, not every time. ${fall}${more} A lucky try can still end with the target.`;
 }
 
-const [GF, GT] = [stateById('a3').w, stateById('b3').w];
+const [GF, GT] = [stateById('a4').w, stateById('b3').w];
 export const guess = makeGuess({
-  question: 'Alice and Bob share the 40/40/20 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?',
+  question: 'Alice and Bob share the 40/40/10/10 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?',
   choices: ['Yes, every time', 'Not every time, but a lucky try can', 'Never, not even by luck'],
   answer: canConvert(GF, GT) ? 0 : rank(GT) > rank(GF) ? 2 : 1,
-  why: 'Pick "Three levels, 40/40/20" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.',
+  why: 'Pick "Four levels, 40/40/10/10" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.',
 });

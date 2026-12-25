@@ -347,13 +347,13 @@ test('names, weights, sums, chances and spread as the page prints them', () => {
   assert.deepEqual([0, 0.4689955936, 1, 1.5849625007, 2].map(L.gaugeFilled), [0, 9, 20, 32, 40]);
 });
 
-test('Guess: 40/40/20 to 50/25/25 needs luck (0.8 > 0.75, both three weights), and the start screen does not say so', () => {
+test('Guess: 40/40/10/10 to 50/25/25 needs luck (0.8 > 0.75, four weights to three), and the start screen does not say so', () => {
   assert.deepEqual(L.guess.choices, ['Yes, every time', 'Not every time, but a lucky try can', 'Never, not even by luck']);
   assert.equal(L.guess.answer, 1);
-  assert.equal(L.guess.question, 'Alice and Bob share the 40/40/20 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?');
-  assert.equal(L.guess.why, 'Pick "Three levels, 40/40/20" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.');
-  assert.ok(!/40\/40\/20|50\/25\/25|luck/.test(L.verdictText(L.stateById('bell'), L.stateById('p90'))));
-  for (const s of ['Three levels, 40/40/20', 'Three levels, 50/25/25']) assert.ok(L.guess.why.includes(`"${s}"`) && L.STATES.some((x) => x.name === s));
+  assert.equal(L.guess.question, 'Alice and Bob share the 40/40/10/10 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?');
+  assert.equal(L.guess.why, 'Pick "Four levels, 40/40/10/10" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.');
+  assert.ok(!/40\/40\/10|50\/25\/25|luck/.test(L.verdictText(L.stateById('bell'), L.stateById('p90'))));
+  for (const s of ['Four levels, 40/40/10/10', 'Three levels, 50/25/25']) assert.ok(L.guess.why.includes(`"${s}"`) && L.STATES.some((x) => x.name === s));
 });
 
 test('rank mismatch is forbidden even for a nonzero Schmidt weight below the old float-dust threshold', () => {

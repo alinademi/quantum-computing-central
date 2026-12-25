@@ -360,6 +360,11 @@ test('every readout names the start state and the measurement', () => {
   assert.ok(pv.describe('trine', 0, null).includes('2/3 (about 67%) is the most'));
 });
 
+test('amplitude labels: 0 bare, all others rounded and marked', () => {
+  assert.deepEqual(pv.qutritAmps(150).map(pv.ampText), ['≈−0.71', '≈0.71', '0']);
+  assert.deepEqual(pv.qutritAmps(0).map(pv.ampText), ['≈0.82', '≈−0.41', '≈−0.41']);
+});
+
 test('the batch line lists counts for the outcomes the mode has', () => {
   assert.ok(pv.describe('trine', 0, [190, 50, 60]).endsWith('This batch of 300 shots: A 190, B 50, C 60.'));
   assert.ok(pv.describe('standard', 0, [300, 0, 0]).endsWith('This batch of 300 shots: 0 300, 1 0.'));

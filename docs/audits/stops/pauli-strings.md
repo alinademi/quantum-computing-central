@@ -79,3 +79,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 |---|---|---|
 | Kid: the lab marks are I (leave alone), X, Y and Z | Definition | Lab controls |
 | An output overlap of 1 means equal up to global phase (student) | PROVEN | For unit vectors \|⟨ψ\|φ⟩\| = 1 holds exactly if φ is a phase times ψ (equality in Cauchy-Schwarz). The row is 1 in all 64 settings |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried with separate code: the sign rule and the orthogonality of the strings, for all pairs of three-qubit strings.

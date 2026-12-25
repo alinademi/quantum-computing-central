@@ -81,3 +81,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | New or changed claim | Status | Evidence |
 |---|---|---|
 | Student: concurrence 0 means no entanglement, 1 a Bell state or one just as entangled | PROVEN | Pure two-qubit state: C = 2\|ad − bc\| = 2 s₁s₂ with s₁² + s₂² = 1 for the Schmidt numbers. C = 0 exactly if one is 0; C = 1 exactly if both are 1/√2, a Bell state up to one-qubit gates |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried with separate code: all sign rules of H, S and CNOT.

@@ -92,3 +92,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | The cost of T depends on the architecture and changes over time; circuit-cost has two dated examples | SOURCE-VERIFIED | Ledger of circuit-cost, cc-06 |
 | Fault-tolerant designs correct errors while they compute (student) | Definition | Fault tolerance: errors are corrected during the computation, faulty gates included |
 | The Bravyi-Gosset link opens PDF p. 2, with both tasks. The page still gives no exponent; classical-simulation does, for the same two tasks | SOURCE-VERIFIED | 1601.07601v3, PDF p. 1, abstract, and p. 2, equations 2 to 4 |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried: the six one-qubit stabilizer states and the irrational angle of THTH, with separate code. The two simulation bounds were read again at the source page.

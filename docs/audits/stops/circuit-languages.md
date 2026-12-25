@@ -89,3 +89,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | A parser is a small program that reads code (student) | Definition | S: `parseStatements` |
 | Kid: the lab is like a cook who knows four words | Picture | "Helper" now means a helper qubit in all ten lessons |
 | The Q# template, line by line: `import Std.Intrinsic.*;` is allowed and not needed; no namespace is needed, the file name is used; `Main()` is the default entry point; `use q = Qubit[2]`; `M` returns `Result`, stored with `let`; `ResetAll` puts the qubits back so that they can be released | SOURCE-VERIFIED | Q# overview, sections on namespaces, entry points, types, allocation and reset; `ResetAll` page |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried: 37 typed inputs in the lab and all presets in the four languages. The saved copies of the language docs were read again.

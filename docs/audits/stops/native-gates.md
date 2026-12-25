@@ -87,3 +87,7 @@ All opened logged out on 2026-12-25, HTTP 200. Copies are kept outside Git.
 | New or changed claim | Status | Evidence |
 |---|---|---|
 | ng-02, ng-06: "up to a global phase" also in the answer and in the student text on both bases (P3) | PROVEN | P2: the RZ, SX pattern gives U times e^(−i(π+φ+λ)/2). The words are needed: RZ has determinant 1 and SX has determinant i, so a one-qubit chain has determinant 1, i, −1 or −i, and T (determinant e^(iπ/4)) cannot be made with its exact phase |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried with separate code: 2,000 random angle sets, the SX counts and the ECR recipe for CNOT. IBM's pages were read again.

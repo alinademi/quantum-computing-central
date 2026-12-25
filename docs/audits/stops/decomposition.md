@@ -80,3 +80,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | Last row: "0, apart from computer rounding below 10⁻¹²", the words of the other labs, and "0" for the two-level factors of SWAP, where the gap is exactly 0 | PROVEN by calculation; tested | All 72 settings |
 | "Helper qubits", also called ancillas once, for "extra qubits" and "ancillary wires" | Wording | Same condition as before |
 | The lab file now has 289 one-place changes and 36 unseen. Each of the 36 was run over the 72 settings, 400 random unitary matrices, 10 broken matrices and 9 qubit counts, with matrix entries to 9 decimals: none changed a number, a text or a refusal | Test record | Same script as in Lab |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried with separate code: the factor counts, and the three lab targets rebuilt from the printed gates.

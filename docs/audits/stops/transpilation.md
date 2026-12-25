@@ -95,3 +95,7 @@ All opened logged out on 2026-12-25, HTTP 200. Copies are kept outside Git.
 |---|---|---|
 | Engineer: a universal native set makes translation possible for every gate, up to a global phase (P3) | PROVEN | The universal lesson; ledger of native-gates, ng-06 |
 | tr-05: the step from directed to undirected graphs was called proved by the source, which only states it (P2). The page text did not change | PROVEN | P4 |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried with separate code: the placement question against closed tours on 1,096 graphs, and the step from directed to undirected graphs on 4,164 small graphs and 3,000 larger random ones.

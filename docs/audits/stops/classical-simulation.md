@@ -82,3 +82,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | Same exponents; now "n qubits that start in all zeros" | SOURCE-VERIFIED | Bravyi and Gosset v3, PDF p. 1, abstract: poly(n,m) + 2^{0.5t}t³ for a probability, poly(n,m) + 2^{0.23t}t³w³ for a sample of w bits; input 0ⁿ. PDF p. 2: relative error and failure probability in (2), distance in L₁ in (3), β ≤ 1/2, γ ≈ 0.228 |
 | Letters: w is the output size only, tw the treewidth, m the gate count, M the circuit size of Markov and Shi | Notation | Theorem 4.6, PDF p. 12: time T^{O(1)} exp[O(tw(G_C))], their T is the size |
 | The de Wolf link opens PDF p. 190 | SOURCE-VERIFIED | The exponential in t is on that page, not on p. 189 |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried: the memory numbers and the cut ranks, with separate code. The conditions in the sources were read again.

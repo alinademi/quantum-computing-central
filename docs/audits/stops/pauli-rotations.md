@@ -80,3 +80,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | New or changed claim | Status | Evidence |
 |---|---|---|
 | "No helper qubits" for "no added helper wires"; kid: "extra steps", not "helper steps" | Wording | Helper now means a helper qubit in all ten lessons |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried with separate code: the circuit against the exponential for all 64 three-letter strings at six angles. For strings with two or more active letters, the exponential was a product of one-qubit gates exactly when θ is a multiple of 90°.

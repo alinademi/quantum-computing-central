@@ -85,3 +85,7 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 | New or changed claim | Status | Evidence |
 |---|---|---|
 | cc-06: the 2024 estimate compares with one error-corrected (lattice surgery) CNOT of the same reliability, and holds down to a logical error of about 2 · 10⁻⁹ at noise 10⁻³ and 4 · 10⁻¹¹ at 5 · 10⁻⁴. The first wording, "about as many physical gates as one CNOT", dropped these conditions (P2) | SOURCE-VERIFIED | Gidney, Shutty and Jones v1, PDF p. 1, abstract. It agrees with the magic-states lesson |
+
+## Independent review, 2026-12-25, revision 29117efe37d9a3b81809db81710443a8b5cb1ab7
+
+PASS. The review is the `Review:` line for this revision on [#660](https://github.com/alinademi/quantum-computing-central/issues/660). Tried: the schedule proof and the counterexample, with separate code. The 2013 and 2024 sources on the cost of T were read again.

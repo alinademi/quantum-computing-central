@@ -42,13 +42,13 @@ At the north pole $\theta=0$ or the south pole $\theta=\pi$, any azimuth gives t
 
 <Depth level="engineer">
 
-For any real Cartesian vector $(x,y,z)$ set $R=\sqrt{x^2+y^2+z^2}$ and $h=\sqrt{x^2+y^2}$. For $R>0$ the polar angle is determined by the right triangle with sides $h$ and $z$:
+For any real Cartesian vector $(x,y,z)$ set $R=\sqrt{x^2+y^2+z^2}$ and $h=\sqrt{x^2+y^2}$. For $(u,v)\ne(0,0)$, the two-argument arctangent $\operatorname{atan2}(v,u)$ is the angle in $(-\pi,\pi]$ from the positive u axis to the point $(u,v)$: its cosine is $u/\sqrt{u^2+v^2}$ and its sine is $v/\sqrt{u^2+v^2}$. For $R>0$ the polar angle has cosine $z/R$ and sine $h/R$, so, because $h\ge0$,
 
 $$
 \theta=\operatorname{atan2}(h,z)\in[0,\pi].
 $$
 
-For $h>0$ the azimuth is $\phi=\operatorname{atan2}(y,x)$ taken modulo $2\pi$ in $[0,2\pi)$. The two-argument arctangent selects the correct quadrant. For $h=0$ and $R>0$, $\phi$ is undefined and $\theta$ is $0$ or $\pi$. At $R=0$, both angles are undefined. These restrictions matter: replacing the two-argument arctangent by $\arctan(y/x)$ loses quadrant information, and the ratio itself is undefined when $x=0$.
+For $h>0$ the azimuth is $\phi=\operatorname{atan2}(y,x)$ taken modulo $2\pi$ in $[0,2\pi)$. This selects the correct quadrant. For $h=0$ and $R>0$, $\phi$ is undefined and $\theta$ is $0$ or $\pi$. At $R=0$, both angles are undefined. These restrictions matter: replacing the two-argument arctangent by $\arctan(y/x)$ loses quadrant information, and the ratio itself is undefined when $x=0$.
 
 The forward map is
 

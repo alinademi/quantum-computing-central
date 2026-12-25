@@ -4058,6 +4058,13 @@
       "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
     },
     {
+      "id": "twin-field",
+      "kind": "queued",
+      "issue": "https://github.com/alinademi/quantum-algos/issues/310",
+      "fingerprint": "470f161b10d6868591f8170e2d91ec9968cb367b56129f69c5b6a3beba5b5869",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
+    },
+    {
       "id": "twirling",
       "kind": "reviewed",
       "report": "docs/audits/stops/twirling.md",

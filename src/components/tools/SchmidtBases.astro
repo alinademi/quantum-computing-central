@@ -2,7 +2,7 @@
 import { stableId } from '../../lib/uid.ts';
 // Two ideal qubits in one real pure state. The reader turns A's measuring basis and B's, and each pair of Born rule results lands as a
 // dot in one of four cells. Where A and B never differ, the bases are Schmidt bases and the state is a short sum of matched pairs.
-import { makeState, schmidt, jointChances, turnedBasis, amplitudeMatrix, amplitudesIn, entropy, amp, lambdaText, basisText, readout, type Kind } from '../../lib/sims/schmidt.ts';
+import { makeState, schmidt, jointChances, turnedBasis, amplitudeMatrix, amplitudesIn, entropyText, amp, lambdaText, basisText, readout, type Kind } from '../../lib/sims/schmidt.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
 const uid = stableId('sb-', Astro.url.pathname);
 const kind: Kind = 'lopsided', state = makeState(kind), sd = schmidt(state), ch = jointChances(state, turnedBasis(0), turnedBasis(0));
@@ -73,18 +73,18 @@ const choices: [Kind, string][] = [
   </div>
 
   <dl class="score">
-    <div><dt class="label">Schmidt coefficients</dt><dd><b class="doto" data-lambda>{lambdaText(sd)}</b><span>Positive numbers, largest first. A matched pair has chance |coefficient|², and the chances add to 100%.</span></dd></div>
+    <div><dt class="label">Schmidt coefficients</dt><dd><b class="doto" data-lambda>{lambdaText(sd)}</b><span>Positive numbers, largest first, to two decimals. A matched pair has chance |coefficient|², and the chances add to 100%.</span></dd></div>
     <div><dt class="label">Schmidt rank</dt><dd><b class="doto" data-rank>{sd.rank}</b><span data-rank-text>{sd.rank === 1 ? 'One term: a product state.' : 'Two terms: entangled.'}</span></dd></div>
-    <div><dt class="label">Entanglement entropy</dt><dd><b class="doto" data-entropy>{entropy(sd.lambda).toFixed(2)}</b><span>bits. 0 for a product state, 1 for the most entangled pair of qubits.</span></dd></div>
+    <div><dt class="label">Entanglement entropy</dt><dd><b class="doto" data-entropy>{entropyText(sd)}</b><span>bits, to two decimals. 0 for a product state, 1 for the most entangled pair of qubits.</span></dd></div>
   </dl>
 
   <p class="tool-readout" aria-live="polite">{readout(kind, state, 0, 0, [0, 0, 0, 0])}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Numbers are rounded for display. The numerical decomposition and dot products treat relative cancellation within 32 machine epsilons as zero; exact rank and exact zero probabilities are mathematical properties, not facts established by a finite sample. Each result is a Born rule draw from your browser's random numbers. Turning a basis by θ makes result 0 the state cos θ|0⟩ + sin θ|1⟩ and result 1 the state −sin θ|0⟩ + cos θ|1⟩. That is a turn of 2θ on the Bloch sphere, in one plane only. So the tool reaches real states and these real bases only. A state with complex amplitudes can need complex bases, which are not here. Turn one basis by 90° and its two results swap names: "agree" becomes "differ". With equal coefficients, as in the Bell pair, every turn of A works, as long as B is turned the same way.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. Numbers are rounded for display. The numerical decomposition and dot products treat relative cancellation within 32 machine epsilons as zero; exact rank and exact zero probabilities are mathematical properties, not facts established by a finite sample. Each result is a Born rule draw from your browser's random numbers. Turning a basis by θ makes result 0 the state cos θ|0⟩ + sin θ|1⟩ and result 1 the state −sin θ|0⟩ + cos θ|1⟩. That is a turn of 2θ on the Bloch sphere, in one plane only. So the tool reaches real states and these real bases only. A state with complex amplitudes can need complex bases, which are not here. Turn one basis by 90° and its two results swap names: "agree" becomes "differ". The Bell pair here has two equal coefficients, so every turn of A works, as long as B is turned the same way.</p>
 </qce-schmidt-bases>
 
 <script>
   import {
-    makeState, randomHidden, schmidt, jointChances, turnedBasis, amplitudeMatrix, amplitudesIn, entropy, amp, lambdaText, percent, basisText, readout,
+    makeState, randomHidden, schmidt, jointChances, turnedBasis, amplitudeMatrix, amplitudesIn, entropyText, amp, lambdaText, percent, basisText, readout,
     schmidtTurns, shoot, tally, type Kind, type Hidden, type Chances, type Schmidt,
   } from '../../lib/sims/schmidt.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
@@ -176,7 +176,7 @@ const choices: [Kind, string][] = [
         $('[data-lambda]').textContent = lambdaText(sd);
         $('[data-rank]').textContent = String(sd.rank);
         $('[data-rank-text]').textContent = sd.rank === 1 ? 'One term: a product state.' : 'Two terms: entangled.';
-        $('[data-entropy]').textContent = entropy(sd.lambda).toFixed(2);
+        $('[data-entropy]').textContent = entropyText(sd);
         paint();
       }
 

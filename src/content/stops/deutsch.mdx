@@ -1,42 +1,71 @@
 ---
 description: "Decide whether a one-bit function is constant or balanced with one quantum query."
-answer: "Deutsch's algorithm distinguishes the two constant and two balanced Boolean functions of one bit with one exact quantum oracle query instead of two classical queries."
+answer: "Deutsch's algorithm finds f(0) ⊕ f(1) with one quantum query and no error. This bit is 0 if the one-bit function f is constant and 1 if it is balanced. A classical method that is always right needs two queries."
 myth:
   claim: "A quantum computer reads both function values in one measurement."
-  truth: "It learns one property, not both values: interference reveals their XOR."
+  truth: "It learns one property, not both values: interference reveals their XOR. The functions 00 and 11 give the same reading, and so do 01 and 10."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/deutsch.ts';
-import { guess } from '../../lib/sims/deutsch.ts';
+import { lab, guess } from '../../lib/sims/deutsch.ts';
 
 <Depth level="kid">
 
-Imagine a strange box with two buttons, left and right. Each button lights a lamp either red or blue. Your job is not to learn each color. You only need to find out whether the two buttons give the same color or different colors. With an ordinary box, you need two presses to be sure. With a quantum box, you can send two parts of a wave through the two choices in a single query, then join the waves. The result tells you whether the colors match. In the lab, try all four possible ways to paint the lamps. In Deutsch's test, the first qubit always tells you the answer. The box must let you use the two choices coherently; an ordinary lamp cannot do this.
+Imagine a sealed box with two buttons, left and right. Each button means red or blue. You do not have to find the two colors. You only want to know: do both buttons have the same color, or different colors?
+
+With an ordinary box, you press a button and a lamp shows its color. After one press you know one color, but the other button can still have either color. So you can only guess the answer. To be sure, you must press both.
+
+With a quantum box, one use is enough. You send in a wave with two equal parts, one for each button. The box does not light a lamp. If a button means blue, the box turns the part of that button upside down. Then you bring the two parts together. If both parts were turned, or none, they still match. If only one was turned, they are opposites. The last step shows which it is, every time. You learn "same" or "different", but not the colors.
+
+In the lab, colors are numbers: 0 for red and 1 for blue. "Truth table f(0) f(1)" gives the color of the left button and then of the right one, so 01 is red and blue. The wave with the two parts is on q0. "H" makes the two parts, and a second H brings them together. "Oracle U_f" is the box, used once. The box also needs a second wave on q1, called the target. This wave lets it turn parts upside down. "f(0) XOR f(1)" is 0 for the same color and 1 for different colors. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because a real box with a lamp cannot do this, even if you press both buttons at once. It has to be a box that takes both parts in one wave and keeps no record of the buttons.
 
 </Depth>
 
 <Depth level="student">
 
-A one-bit function has two outputs, f(0) and f(1). There are four possible functions. The aim is to distinguish the two constant functions (outputs agree) from the two balanced ones (outputs differ), rather than learn both outputs.
+A function f of one bit has two values, f(0) and f(1). So there are four such functions. Two are constant: the values are equal (00 and 11). Two are balanced: the values differ (01 and 10). The task is to tell which kind f is.
 
-Start the input at 0 and a helper at 1. Apply [Hadamard](/learn/hadamard/) to both. The [oracle](/learn/oracles/) flips the helper according to the function. Because the helper is in |−⟩, the flip gives the input component a minus sign and leaves the helper state intact. This is [phase kickback](/learn/phase-kickback/). A final Hadamard makes the two input components add or cancel. Measure the input: 0 means constant, 1 means balanced. For example, f(0)=0 and f(1)=1 yields input 1 for certain. The quantum decision uses one coherent oracle call; an exact classical decision needs two. [Deutsch-Jozsa](/learn/deutsch-jozsa/) extends this puzzle.
+**Classical.** One call gives one value. The other value can still be 0 or 1, so f can still be constant or balanced. If all four functions are equally likely, every plan with one call is right half of the time, like a coin. To be sure you need two calls.
+
+**Quantum.** The [oracle](/learn/oracles/) is a gate that turns |x, y⟩ into |x, y ⊕ f(x)⟩. One call is enough:
+
+1. Start the input q0 in |0⟩ and the target q1 in |1⟩. [H](/learn/hadamard/) on both gives |+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2.
+2. Call the oracle once. If f(x) = 1, it swaps |0⟩ and |1⟩ in the target, and |−⟩ becomes −|−⟩. So the part of the input with value x gets the sign (−1)^f(x), and the target does not change. This is [phase kickback](/learn/phase-kickback/). The input is now ((−1)^f(0) |0⟩ + (−1)^f(1) |1⟩)/√2.
+3. H on the input. It turns |+⟩ into |0⟩ and |−⟩ into |1⟩. Measure the input: 0 means constant and 1 means balanced.
+
+For f(0) = 0 and f(1) = 1 the signs are + and −. The input is |−⟩, H gives |1⟩, and you read 1 every time. For f(0) = f(1) = 1 both signs are −. The input is −|+⟩, and the minus sign of a whole state cannot be seen. H gives 0 every time, the same as for f(0) = f(1) = 0.
+
+So you learn f(0) ⊕ f(1), one fact about both values, and neither value itself.
+
+**The target matters.** With target |0⟩ there is no sign. If f is balanced, the target then holds a record of the input: the two are [entangled](/learn/entanglement/), and the last H gives 0 or 1 with equal chance. So a 0 would not tell you that f is constant.
+
+**One limit.** The gain is one call in place of two, no more. [Deutsch-Jozsa](/learn/deutsch-jozsa/) extends the puzzle to many input bits.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, the target $|-\rangle$ is unchanged and the input becomes $((-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle)/\sqrt2$. After H, the amplitudes are half the sum and difference of these signs. The measured bit is $f(0)\oplus f(1)$ with certainty: zero for a constant function and one for balanced. Classical deterministic or zero-error decision needs two queries; a random one-query guess is not an exact solution.
+Let $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$ for $f:\{0,1\}\to\{0,1\}$. Since $U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle$, one call on $|+\rangle|-\rangle$ leaves the input in
 
-The modern exact version ([Cleve et al., 1998](https://arxiv.org/abs/quant-ph/9708016), independently found by Tapp in 1997) improves Deutsch’s 1985 algorithm, which could return an inconclusive result. This version uses one coherent oracle call plus three Hadamards; a classical zero-error algorithm needs both evaluations. This constant-sized query separation is not an asymptotic runtime advantage.
+$$
+\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}.
+$$
 
-Prerequisites used by this method: [Interference](/learn/interference/).
+After H the amplitude of $|z\rangle$ is $\frac12\bigl[(-1)^{f(0)}+(-1)^{f(1)+z}\bigr]$. It is $(-1)^{f(0)}$ for $z=f(0)\oplus f(1)$ and 0 for the other $z$. So the measured bit is $f(0)\oplus f(1)$ with certainty.
+
+**Classical bound.** Take a uniformly random $f$. After one classical call the other value is still a fair coin, so $f(0)\oplus f(1)$ is one too, whatever was read. Every one-call method, also with random choices, is then right with probability exactly 1/2. So no one-call method is right with probability above 1/2 on all four functions. Two calls are always enough.
+
+**What is counted.** One call to a coherent $U_f$, on ideal qubits, against two calls to $f$. The circuit also uses three H gates and an X that prepares the target $|1\rangle$. This is a count of queries, not of run time. To build $U_f$ from a circuit for $f$, you may have to run that circuit forward and backward to [uncompute](/learn/uncomputation/) its helpers. If a record of $x$ stays, the interference is lost.
+
+**History.** The algorithm in [Deutsch (1985)](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=14) also makes one call. With probability 1/2 it gives the right answer, and otherwise it reports that it failed. No classical method with one call can do even that: after one value both answers are still possible, so a method that is never wrong can never answer. [Cleve, Ekert, Macchiavello and Mosca](https://arxiv.org/pdf/quant-ph/9708016v1#page=5) gave the version above, which never fails (1997 preprint, 1998 publication). By their account, Tapp found a similar algorithm independently in 1997.
 
 </Depth>
 
-<Lab title="Test one hidden rule" intro="Choose any of the four truth tables. Follow H, one oracle call and H, then compare ideal input probabilities or sample the final result." model={["Exact simulation", "Sampled from ideal model"]} notShown="Oracle synthesis; the comparison is coherent queries versus exact deterministic classical queries on a one-bit function.">
+<Lab title="Test one hidden rule" intro="Choose any of the four truth tables. Follow the H gates, one oracle call and the last H, then compare the ideal chances of the input or run shots." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built. The comparison counts uses of the oracle: one quantum query, or two classical queries for an answer that is always right.">
   <Guess {...guess} />
   <GateLab id="deutsch" lab={lab} />
 </Lab>

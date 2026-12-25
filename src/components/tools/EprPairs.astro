@@ -44,8 +44,8 @@ const start = opposite(theory('quantum', 'Z', 'Z'));
 </qce-epr-pairs>
 
 <script>
-  import { pair, theory, opposite, resultName, type Setting, type Source, type Pair, type Result } from '../../lib/sims/epr.ts';
-  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, pct, token } from '../../lib/draw.ts';
+  import { pair, report, resultName, type Setting, type Source, type Pair, type Result } from '../../lib/sims/epr.ts';
+  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token } from '../../lib/draw.ts';
 
   const BATCH = 200, CAP = 600;
   const CELL_CAP = 360; // dots a cell can show (a cell averages 300 at most). Beyond that, pairs still count but are not drawn.
@@ -188,25 +188,10 @@ const start = opposite(theory('quantum', 'Z', 'Z'));
         lastLand = t;
       };
 
-      // ---- Readout, at the end of each batch
-      const report = () => {
-        const n = cells.reduce((t, x) => t + x, 0), opp = cells[1] + cells[2], same = n - opp, bobUp = cells[0] + cells[2];
-        const other: Setting = alice === 'Z' ? 'X' : 'Z';
-        const begin = src === 'quantum'
-          ? 'Quantum theory: each pair started in the singlet state.'
-          : "Hidden answers: each pair started with a random card of set answers for Z and X, Bob's the opposite of Alice's.";
-        const head = `${begin} Alice measured ${alice}, Bob measured ${bob}, ${n} pairs: opposite results ${opp} times (${pct(opp / n)}), the same ${same} times. ${src === 'quantum' ? 'Theory' : 'Model'}: ${pct(opposite(theory(src, alice, bob)))} opposite.`;
-        const meaning = alice === bob
-          ? (same === 0 ? ` Every time, Alice's result told her Bob's, though nothing touched his particle.` : '')
-          : ` Alice's ${alice} result tells nothing about Bob's ${bob} result.`;
-        const why = src === 'quantum'
-          ? ` Given her ${alice} result, quantum theory gives his qubit a state that is sure for ${alice}, with amplitudes of equal size for up and down along ${other}.`
-          : ' For these two settings, the odds of this model equal those of quantum theory.';
-        return `${head}${meaning}${why} Bob alone: ${bobUp} up, ${n - bobUp} down; ${src === 'quantum' ? 'theory' : 'model'} 50% up, whatever Alice measures.`;
-      };
+      // ---- Readout, at the end of each batch. Its text is built and tested in epr.ts.
       const done = () => {
         reported = true;
-        readout.textContent = report();
+        readout.textContent = report(src, alice, bob, cells);
         sendBtn.disabled = sent >= CAP;
         sendBtn.textContent = sent >= CAP ? 'The grid is full' : `Send ${BATCH} more pairs`;
       };

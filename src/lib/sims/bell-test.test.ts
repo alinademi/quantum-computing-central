@@ -299,3 +299,60 @@ test('a local plan wins 3/4 on average, yet a 250-round batch tops 75% about hal
   for (let k = 0; k <= n; k++) { if (k >= 188) tail += pmf; pmf *= ((n - k) / (k + 1)) * (p / (1 - p)); }
   assert.ok(tail > 0.4 && tail < 0.6, `tail ${tail}`);
 });
+
+// The readout. Expected numbers are worked by hand from cos^2 of the angle between the dials.
+const LIMIT = 'With uniform independent questions unrelated to the shared plan, local answers win at most 75% on average (S = 2); finite samples can exceed this.';
+const PAIR = 'Entangled pair: both qubits started as 0, then a Hadamard gate and a CNOT made (|00⟩ + |11⟩)/√2.';
+const PLAN = 'Hidden plan: each pair carries a hidden arrow, and each side answers 0 if its dial is within 45° of it, else 1.';
+const made = (pairs: [number, number][], aZero: number, bZero: number): bt.Tally => ({
+  n: sum(pairs.map((p) => p[0])), won: sum(pairs.map((p) => p[1])), pairs: pairs.map(([n, won]) => ({ n, won })), aZero, bZero,
+});
+
+test('readout before any round: start, dials, prediction, limit', () => {
+  assert.equal(bt.report('quantum', bt.BEST, bt.emptyTally()),
+    `${PAIR} Dials: Alice 0° if asked 0 and 45° if asked 1; Bob 22.5° if asked 0 and −22.5° if asked 1. Born rule prediction: 85.4% (S = 2.83), the most any quantum strategy can reach. ${LIMIT} Press Play to run rounds.`);
+  assert.equal(bt.report('hidden', bt.SAME, bt.emptyTally()),
+    `${PLAN} Dials: Alice 0° if asked 0 and 0° if asked 1; Bob 0° if asked 0 and 0° if asked 1. This model's exact chance: 75% (S = 2). ${LIMIT} Press Play to run rounds.`);
+});
+
+test('readout after rounds: uneven counts, uneven dials and each side alone land in the right places', () => {
+  // Dials a = 0, 30 and b = 0, 60: angles 0, 60, 30, 30. Wins: 1, cos^2 60 = 1/4, cos^2 30 = 3/4, sin^2 30 = 1/4. Mean 9/16 = 56.25%, S = 1/2.
+  const d: bt.Dials = { a: [0, 30], b: [0, 60] }, t = made([[300, 300], [200, 50], [400, 290], [100, 20]], 520, 470);
+  assert.equal(bt.report('quantum', d, t),
+    `${PAIR} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). Born rule prediction: 56.3% (S = 0.5), not above the classical limit. Try the best angles. ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted 25%); 1,0: 290 of 400 (predicted 75%); 1,1: 20 of 100 (predicted 25%). In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes. In these rounds Alice answered 0 in 52% and Bob in 47%; these shares alone do not prove that no message passes.`);
+  // Hidden plan, same dials: agree 1, 1/3, 2/3, 2/3, so wins 1, 1/3, 2/3, 1/3. Mean 7/12 = 58.3%, S = 2/3.
+  assert.equal(bt.report('hidden', d, t),
+    `${PLAN} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). This model's exact chance: 58.3% (S = 0.67). ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted 33.3%); 1,0: 290 of 400 (predicted 66.7%); 1,1: 20 of 100 (predicted 33.3%).`);
+  assert.match(bt.report('quantum', bt.BEST, t), / Won by question pair, each predicted 85\.4%: 0,0: 300 of 300; 0,1: 50 of 200; /);
+  // Worst dials: b = 67.5, 112.5 loses with cos^2 22.5, S = -2.83.
+  assert.match(bt.report('quantum', { a: [0, 45], b: [-67.5, 67.5] }, t), /prediction: 14\.6% \(S = −2\.83\), not above/);
+});
+
+test('a prediction over the classical limit never shows as 75% or S = 2', () => {
+  // Every dial setting of the sliders, up to a common turn (Alice\'s first dial at 0).
+  const E = (t: number) => Math.cos(2 * t * RAD), steps = Array.from({ length: 73 }, (_, k) => 2.5 * k - 90);
+  let near = 0;
+  for (const a1 of steps) for (const b0 of steps) for (const b1 of steps) {
+    const s = E(b0) + E(b1) + E(a1 - b0) - E(a1 - b1);
+    if (s <= 2 + 1e-9 || s >= 2.02) continue;
+    near++;
+    const text = bt.report('quantum', { a: [0, a1], b: [b0, b1] }, bt.emptyTally());
+    assert.match(text, /, above the classical limit\./);
+    assert.doesNotMatch(text, /prediction: 75%|\(S = 2\), above/);
+  }
+  assert.ok(near > 100);
+  assert.match(bt.report('quantum', { a: [0, 62.5], b: [32.5, 12.5] }, bt.emptyTally()), /prediction: just over 75% \(S just over 2\), above the classical limit\./);
+});
+
+test('the player answers 1 when the arrow is exactly 45 degrees from the dial, and pileGrid reserves room in proportion', () => {
+  assert.equal(bt.hiddenAnswer(0, 45), 1); assert.equal(bt.hiddenAnswer(0, 135), 1); assert.equal(bt.hiddenAnswer(0, 44.9), 0);
+  assert.equal(bt.pileRoom(1000), Math.ceil(250 + 4 * Math.sqrt(187.5)) + 4); // 309
+  assert.equal(bt.pileRoom(1000), 309);
+});
+
+test('the guess: yes, and the reason names the starting dials', () => {
+  assert.deepEqual([...bt.guess.choices], ['Yes', 'No']);
+  assert.equal(bt.guess.answer, 0);
+  assert.match(bt.guess.question, /starting optimal dials.*entangled pair.*local hidden plan/);
+  assert.match(bt.guess.why, /starting dials.*85\.4%.*75%/);
+});

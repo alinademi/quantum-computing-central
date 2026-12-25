@@ -4,7 +4,7 @@ import { stableId } from '../../lib/uid.ts';
 // with Born rule odds, so the reader sees the same linked results in one test and what a coin cannot copy in the other.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { pairState, pairKet, sourceText, splitText, readout, tally, amp, percent, scoreText, agreeChance, score, UNENTANGLED_MAX } from '../../lib/sims/entanglement.ts';
+import { pairState, ketLine, sourceText, splitText, readout, tally, amp, percent, scoreText, agreeChance, score, UNENTANGLED_MAX } from '../../lib/sims/entanglement.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
 const uid = stableId('lp-', Astro.url.pathname);
 const P0 = 50, p = P0 / 100, s = pairState(p), none = tally([]);
@@ -33,7 +33,7 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
   </div>
 
   <div class="state">
-    <p><code data-ket>|ψ⟩ ≈ {pairKet(p)}</code></p>
+    <p><code data-ket>{ketLine('quantum', p)}</code></p>
     <ScrollTable><table data-amps>
       <caption>Amplitudes: A's bit by row, B's bit by column</caption>
       <thead><tr><td></td><th scope="col">B = 0</th><th scope="col">B = 1</th></tr></thead>
@@ -79,7 +79,7 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
 </qce-linked-pairs>
 
 <script>
-  import { pairState, pairKet, sourceText, splitText, readout, tally, measured, amp, percent, scoreText, agreeChance, score, shoot, testFor, fromPercent, CAP, type Source, type Test, type Pair } from '../../lib/sims/entanglement.ts';
+  import { pairState, ketLine, sourceText, splitText, readout, tally, measured, amp, percent, scoreText, agreeChance, score, shoot, testFor, fromPercent, CAP, type Source, type Test, type Pair } from '../../lib/sims/entanglement.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   /** ms between new pairs; ms a new pair stays enlarged. */
@@ -198,7 +198,7 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
        *  speak: also update the live readout. Slider steps do not speak; its release (change) does. */
       function show(speak: boolean) {
         const s = pairState(p), coin = src === 'coin';
-        $('[data-ket]').textContent = coin ? '|00⟩ or |11⟩' : `|ψ⟩ ≈ ${pairKet(p)}`;
+        $('[data-ket]').textContent = ketLine(src, p);
         $<HTMLTableElement>('[data-amps]').hidden = coin;
         cells.forEach((td) => { td.textContent = amp(s[+td.dataset.amp!].re); });
         // The source line names its gates; CNOT links to its stop.

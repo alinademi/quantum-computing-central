@@ -193,6 +193,13 @@ export function pairKet(p: number): string {
   return `${amp(a)}|00⟩ + ${amp(b)}|11⟩`;
 }
 
+/** The state line: "=" when the shown amplitudes are exact, "≈" when they are rounded. The coin pair has no one ket. */
+export function ketLine(src: Source, p: number): string {
+  if (src === 'coin') return '|00⟩ or |11⟩';
+  const [a, , , b] = pairState(p), ket = pairKet(p);
+  return `|ψ⟩ ${ket.includes('√') || (shownExactly(a.re) && shownExactly(b.re)) ? '=' : '≈'} ${ket}`;
+}
+
 /** RY angle in degrees that turns A, started as 0, so that a CNOT then makes pairState(p): 2 asin(sqrt p). */
 export const turnDegrees = (p: number): number => (2 * Math.asin(Math.sqrt(clamp01(p))) * 180) / Math.PI;
 
@@ -257,4 +264,4 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?", choices: ["0%", "50%", "100%"], answer: Math.round(100*agreeChance("coin",0.5,"pm"))===50 ? 1 : 2, why: "Conditioned on either prepared product state, two independent X outcomes are fair."});
+export const guess = makeGuess({question: "For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?", choices: ["0%", "50%", "100%"], answer: Math.round(100*agreeChance("coin",0.5,"pm"))===50 ? 1 : 2, why: "Whichever state the coin picks, the +/− test then gives two separate 50/50 results, so they match half the time. In the lab, choose the coin pair at p = 50%."});

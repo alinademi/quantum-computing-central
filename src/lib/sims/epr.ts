@@ -11,6 +11,7 @@
 // - Joint odds are listed by index 2a + b for Alice's result a and Bob's result b: [up up, up down, down up, down down].
 // - 'hidden' is a local hidden-variable model built for comparison: each pair leaves the source carrying set answers.
 //   It is not quantum theory, and the EPR paper proposed no such model.
+import { pct } from '../draw.ts';
 import { H, RY, abs2, add, apply1, basis, cnot, conj, inner, ket0, ket1, matVec, mul, norm2, normalize, tensor, type State } from '../quantum.ts';
 
 export type Setting = 'Z' | 'X';
@@ -114,5 +115,22 @@ export const pair = (src: Source, a: Setting, b: Setting, rand: () => number): P
 export const resultName = (r: Result): string => (r === 0 ? 'up' : 'down');
 export const settingWords = (s: Setting): string => (s === 'Z' ? 'Z (upright)' : 'X (on its side)');
 
+/** What the readout says after a batch. cells counts the pairs by result, in the order of jointAt: index 2a + b. */
+export function report(src: Source, alice: Setting, bob: Setting, cells: readonly number[]): string {
+  const n = cells.reduce((t, x) => t + x, 0), opp = cells[1] + cells[2], same = n - opp, bobUp = cells[0] + cells[2];
+  const other: Setting = alice === 'Z' ? 'X' : 'Z';
+  const begin = src === 'quantum'
+    ? 'Quantum theory: each pair started in the singlet state.'
+    : "Hidden answers: each pair started with a random card of set answers for Z and X, Bob's the opposite of Alice's.";
+  const head = `${begin} Alice measured ${alice}, Bob measured ${bob}, ${n} pairs: opposite results ${opp} times (${pct(opp / n)}), the same ${same} times. ${src === 'quantum' ? 'Theory' : 'Model'}: ${pct(opposite(theory(src, alice, bob)))} opposite.`;
+  const meaning = alice === bob
+    ? (same === 0 ? ` Every time, Alice's result told her Bob's, though nothing touched his particle.` : '')
+    : ` Alice's ${alice} result tells nothing about Bob's ${bob} result.`;
+  const why = src === 'quantum'
+    ? ` Given her ${alice} result, quantum theory gives his qubit a state that is sure for ${alice}, with amplitudes of equal size for up and down along ${other}.`
+    : ' For these two settings, the odds of this model equal those of quantum theory.';
+  return `${head}${meaning}${why} Bob alone: ${bobUp} up, ${n - bobUp} down; ${src === 'quantum' ? 'theory' : 'model'} 50% up, whatever Alice measures.`;
+}
+
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "For a singlet, if both measure Z, how often do their results agree?", choices: ["Never", "Half the time", "Always"], answer: quantumJoint("Z","Z")[0]+quantumJoint("Z","Z")[3]===0 ? 0 : 1, why: "Only opposite outcomes have nonzero amplitude."});
+export const guess = makeGuess({question: "For a singlet, if both measure Z, how often do their results agree?", choices: ["Never", "Half the time", "Always"], answer: quantumJoint("Z","Z")[0]+quantumJoint("Z","Z")[3]===0 ? 0 : 1, why: 'The singlet holds only up down and down up. In the lab, with both sides set to Z, no pair lands in a "same" box.'});

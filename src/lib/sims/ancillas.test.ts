@@ -50,7 +50,8 @@ test('all legal dirty helpers and data controls: exact state and independently d
  }
  assert.deepEqual(guess.choices,['0 every time','0 or 1 with equal chance','1 every time']);
  assert.equal(guess.choices[guess.answer],'0 every time');
- assert.match(guess.why,/from 1 to 0, so the second gate does not flip the target\. .*"Borrowed q3 start" to 1, "First control q0" to 1 and "Protocol" to First three only, and compare it with All four Toffolis\.$/);
+ assert.equal(guess.question,'All three controls are 1 and the target is 0, so a correct circuit ends with target 1. You run only the first three gates, but the helper starts at 1 instead of 0. What does the target read?');
+ assert.equal(guess.why,'The first gate turns the helper from 1 to 0, so the second gate does not flip the target. The third gate only restores the helper. In the lab, set "Borrowed q3 start" to 1, "First control q0" to 1 and "Protocol" to First three only (clean-helper circuit), and compare it with All four Toffolis.');
 });
 
 test('menus, start values and every note of the helper lab, step by step',async()=>{
@@ -58,7 +59,7 @@ test('menus, start values and every note of the helper lab, step by step',async(
  assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.label)]),[
   ['Borrowed q3 start',['+','0','1','+i','Bell pair with q5']],['First control q0',['+','0','1']],['Second control q1',['1','0','+']],['Third control q2',['1','0','+']],['Target q4',['0','1']],['Protocol',['All four Toffolis','First three only (clean-helper circuit)']]]);
  for(const scratch of ['+','0','1','+i','Bell pair with q5'])for(const data of ['+','0','1'])for(const b of ['1','0','+'])for(const c of ['1','0','+'])for(const target of ['0','1'])for(const mode of ['All four Toffolis','First three only (clean-helper circuit)']){
-  const steps=lab.run({scratch,data,b,c,target,mode}),four=mode==='All four Toffolis';
+  const steps=lab.run(Object.fromEntries([scratch,data,b,c,target,mode].map((x,i)=>[lab.controls[i].key,x]))),four=mode==='All four Toffolis';
   const start=`Started as |${data}⟩|${b}⟩|${c}⟩, target |${target}⟩, borrowed q3 ${scratch==='Bell pair with q5'?'in Bell pair with q5':'|'+scratch+'⟩'}`;
   const end=four?'The triple-controlled flip is correct and the borrowed register is restored.':scratch==='0'?'With a clean |0⟩ helper these three Toffolis already give CCCX (compute, use, uncompute). The fourth is the price of an unknown borrowed helper.':'Without the fourth Toffoli the target receives an extra flip controlled by the original helper and third control. It can give a wrong answer or alter correlations.';
   assert.deepEqual(steps.map(s=>s.title),['Start state','Toffoli on q0, q1, q3','Toffoli on q3, q2, q4','Toffoli on q0, q1, q3','Toffoli on q3, q2, q4'].slice(0,four?5:4));

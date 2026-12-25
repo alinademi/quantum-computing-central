@@ -25,7 +25,8 @@ test('every input preparation retains the expected positive coherent amplitudes 
  }
  assert.deepEqual(guess.choices,['25%','50%','100%']);
  assert.equal(guess.choices[guess.answer],'25%');
- assert.match(guess.why,/one of four equal parts\. .*"Function" to AND, "Prepare input q0" and "Prepare input q1" to \+, and look at 111 in step 2\.$/);
+ assert.equal(guess.question,'The function is AND and both input qubits are in +. You use the oracle once and read all three qubits. What is the chance that the answer qubit q2 reads 1?');
+ assert.equal(guess.why,'Only the input 11 has the answer 1, and it is one of four equal parts. This is the chance you would also get with one random input. In the lab, set "Function" to AND, "Prepare input q0" and "Prepare input q1" to +, and look at 111 in step 2.');
  const steps=lab.run({f:'AND',a:'+',b:'+'});
  assert.equal(steps.length,2);
  assert.ok(Math.abs(probs(steps[1].state!)[7]-.25)<1e-12);
@@ -34,9 +35,10 @@ test('every input preparation retains the expected positive coherent amplitudes 
 test('labels, menus and the end note of the lab',()=>{
  assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.label)]),[['Function',['zero','one','copy x1','NOT x1','AND','XOR']],['Prepare input q0',['+','0','1']],['Prepare input q1',['+','0','1']]]);
  for(const f of ['zero','AND'])for(const a of ['+','0','1'])for(const b of ['+','0','1']){
-  const s=lab.run({f,a,b}).at(-1)!;
+  const s=lab.run(Object.fromEntries([f,a,b].map((x,i)=>[lab.controls[i].key,x]))).at(-1)!;
   assert.equal(s.title,'Bit oracle on q0, q1, q2');
   assert.equal(s.note,`Started as |${a}⟩ |${b}⟩ |0⟩, after Bit oracle: One standard-basis measurement returns just one input-output pair.`);
+  assert.deepEqual(s.rows!.map(r=>r.value),f==='AND'?['0','0','0','1']:['0','0','0','0']);
   assert.deepEqual(s.rows!.map(r=>r.label),['00','01','10','11'].map(x=>`f(${x}) (computed classically, not read from state)`));
  }
 });

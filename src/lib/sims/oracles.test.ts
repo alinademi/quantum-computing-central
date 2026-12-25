@@ -46,9 +46,9 @@ test('all 90 selected outputs match independent truth table amplitudes, not only
  }
 });
 test('oracle examples explicitly reject unsupported dimensions and unknown functions',()=>{
- for(const n of [0,1,3,4,2.5,NaN]){assert.throws(()=>bitOracle('XOR',n),RangeError);assert.throws(()=>phaseOracle('AND',n),RangeError);}
- for(const x of [-1,4,8,1.5,NaN])assert.throws(()=>f('XOR',x),RangeError);
- assert.throws(()=>f('unknown',0),RangeError);
+ for(const n of [0,1,3,4,2.5,NaN]){assert.throws(()=>bitOracle('XOR',n),/^RangeError: Only two-bit oracle inputs are supported$/);assert.throws(()=>phaseOracle('AND',n),/^RangeError: Only two-bit oracle inputs are supported$/);}
+ for(const x of [-1,4,8,1.5,NaN])assert.throws(()=>f('XOR',x),/^RangeError: Two-bit oracle input must be 0 through 3$/);
+ assert.throws(()=>f('unknown',0),/^RangeError: Unknown two-bit oracle function$/);
  assert.throws(()=>bitOracle('unknown'),RangeError);
  assert.throws(()=>phaseOracle('unknown'),RangeError);
  assert.throws(()=>oracleOps('unknown',true),RangeError);
@@ -57,14 +57,15 @@ test('oracle examples explicitly reject unsupported dimensions and unknown funct
 test('Given the AND phase oracle on ++, when both qubits are read at once, then 11 keeps the chance 1/4 (Guess)',()=>{
  assert.deepEqual(guess.choices,['0%','25%','50%','100%']);
  assert.equal(guess.choices[guess.answer],'25%');
- assert.match(guess.why,/stays 1\/4\. .*"Boolean function" to AND, "Input" to \+\+ and "Oracle" to Phase flip, and compare the two steps\.$/);
+ assert.equal(guess.question,'Four inputs start with equal waves (++). You use the phase oracle for AND once and read both qubits right away. What is the chance to read 11?');
+ assert.equal(guess.why,'The oracle turns 1/2 into −1/2 for 11. The chance is the square of the size, so it stays 1/4. The sign needs a later gate, such as H, to change a chance. In the lab, set "Boolean function" to AND, "Input" to ++ and "Oracle" to Phase flip, and compare the two steps.');
  const steps=run('oracles',{f:'AND',input:'++',type:'Phase flip'});
  assert.equal(steps.length,2);
  state(steps[1].state!,[q.c(.5),q.c(.5),q.c(.5),q.c(-.5)]);
 });
 test('every end note says what the final state shows: value, sign, link or global phase',()=>{
  for(const [name,table] of Object.entries(tables))for(const input of ['++','00','01','10','11'])for(const type of ['Bit flip (target 0)','Bit flip (target −)','Phase flip']){
-  const s=last('oracles',{f:name,input,type}),y=table[parseInt(input,2)];
+  const s=oracleLab.run(Object.fromEntries([name,input,type].map((x,i)=>[oracleLab.controls[i].key,x]))).at(-1)!,y=table[parseInt(input,2)];
   const bit=type==='Bit flip (target 0)',start=[...input].map(x=>'|'+x+'⟩').join(' ')+(type==='Phase flip'?'':bit?' |0⟩':' |−⟩');
   const gates:Record<string,string>=type==='Phase flip'?{one:'X','copy x1':'Z','NOT x1':'X',AND:'CZ',XOR:'Z'}:{one:'X','copy x1':'CNOT','NOT x1':'CNOT',AND:'Toffoli',XOR:'CNOT'};
   const end=name==='zero'?null:bit

@@ -1,9 +1,9 @@
 ---
-description: "Rotate amplitudes toward a marked item using an oracle and diffusion."
-answer: "Grover's algorithm finds a marked input via a match-recognizing oracle in O(√N) queries when there is one mark, versus Θ(N) classical queries at bounded error; the quadratic query speedup is asymptotically optimal for bounded-error black-box search."
+description: "Find a marked item among many with two reflections per round: flip the sign of the marked amplitudes, then mirror all amplitudes at their mean."
+answer: "Grover's algorithm finds one of M marked items among N with about (π/4)·√(N/M) uses of an oracle that recognizes them, when M is much smaller than N. A classical search needs about N/M tests. No quantum algorithm that only uses the oracle needs a smaller order of queries."
 myth:
   claim: "Grover searches every item and reads them all at once."
-  truth: "It uses interference to increase the chance of measuring a marked item; the oracle must recognize a match."
+  truth: "One measurement gives one item. If it read all items at once, one query would always be enough. It needs about √N queries to make the amplitude of one marked item large by interference."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -14,25 +14,78 @@ import { guess } from '../../lib/sims/grover.ts';
 
 <Depth level="kid">
 
-Imagine eight closed boxes, one containing a prize. An ordinary search can check them one by one. In a quantum search, start with a wave spread evenly across all eight boxes. Mark the prize box by turning its little arrow upside down. Then reflect the whole pattern of arrows about their average. That makes the prize box's share bigger. Repeat a few times and the prize is much more likely to appear when you measure. Try two rounds in the lab, then try more. Too many rounds can make the chance go down again. For a single prize among N boxes, the number of quantum checks grows like the square root of N, instead of N. With more prizes, fewer rounds are needed. This isn't a machine that opens all the boxes and reads them at once; it uses interference to improve one measured guess.
+There are eight closed boxes and one prize. Ordinarily you open them one by one, 4.5 boxes on average.
+
+A quantum search starts with a wave that is spread evenly over the boxes. Each box has the same small arrow. Step one turns the arrow of the prize box upside down. This alone changes no chance. Step two mirrors each arrow at the average of all arrows. Now the prize arrow is longer and the others are shorter. These two steps are one round.
+
+After one round the chance of the prize is about 78%, after two about 95%. After three it falls to about 33%: the wave has turned too far. So stop in time, look, and check the box.
+
+With a million boxes, 785 rounds are enough, not half a million tries. More prizes need fewer rounds.
+
+The picture breaks because no box is opened during the rounds.
 
 </Depth>
 
 <Depth level="student">
 
-Suppose one of eight inputs satisfies a test. For eight inputs (three bits), give every input the same amplitude using [Hadamard](/learn/hadamard/) gates. A phase [oracle](/learn/oracles/) flips the sign of each marked amplitude by [phase kickback](/learn/phase-kickback/), without revealing its location. Next, diffusion uses [interference](/learn/interference/) to reflect amplitudes about their mean. The marked amplitude, which was below the mean after the sign flip, becomes larger.
+**Setup.** M of N items are marked. An [oracle](/learn/oracles/) recognizes them, and [phase kickback](/learn/phase-kickback/) turns its yes into a minus sign. Start with equal amplitudes, for example with [H](/learn/hadamard/) on each qubit.
 
-In the lab, follow the marked probability after zero, one, and two rounds. For one marked input among eight, two rounds give roughly 95% success. A third round overshoots and makes success lower. For a small number M of marks among N possibilities, about √(N/M) oracle calls suffice for a high success chance with a suitable schedule. Measure and verify the guess. [Amplitude amplification](/learn/amplitude-amplification/) generalizes this rotation to other initial states.
+**One round.** The oracle flips the marked amplitudes. Then diffusion replaces each amplitude a by 2m − a, where m is the mean. This is [interference](/learn/interference/).
+
+**Example.** N = 8, M = 1. In units of 1/√8, all amplitudes are 1. After the flip the mean is 3/4. So the marked one becomes 5/2 and the others 1/2. The chance is (5/2)²/8 ≈ 78%. Round two gives 11/4 and −1/4, about 95%. Round three overshoots: about 33%.
+
+**Rounds.** About 0.79·√(N/M) if M is small. If a quarter is marked, one round is certain. If half is marked, no round helps. Measure, then check the item.
+
+[Amplitude amplification](/learn/amplitude-amplification/) allows other start states.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $0<M<N$, let $\sin^2\theta=M/N$ and $|\psi\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, with normalized uniform bad and good states. $G=(2|\psi\rangle\langle\psi|-I)O$ with O negating good components. After j rounds, the success probability is $\sin^2((2j+1)\theta)$. For known $0<M\ll N$, choose the nearest nonnegative integer to $\pi/(4\theta)-1/2$ (approximately $(\pi/4)\sqrt{N/M}$ rounds). Bounded-error black-box search requires $\Omega(\sqrt{N/M})$ quantum queries in the sparse-mark regime versus $\Theta(N/M)$ classical queries; the lower bound is a query result, not a wall-clock claim. See [Grover (1996)](https://arxiv.org/abs/quant-ph/9605043). One oracle query per round; preparing, diffusing and verifying also cost gates. At M=0 every round has success probability zero; at M=N every measurement succeeds. The two-sector formula is interpreted by continuity at these endpoints.
+Let $f$ mark $M$ of $N$ items, $0<M<N$, and let $\sin\theta=\sqrt{M/N}$ with $0<\theta<\pi/2$. With $|G\rangle$ and $|B\rangle$, the uniform superpositions of the marked and of the unmarked items, the start state is
+
+$$
+|\psi\rangle=\frac1{\sqrt N}\sum_x|x\rangle=\cos\theta\,|B\rangle+\sin\theta\,|G\rangle .
+$$
+
+**One round is a rotation.** The oracle $O|x\rangle=(-1)^{f(x)}|x\rangle$ keeps $|B\rangle$ and flips $|G\rangle$. In the plane of these two states it is a mirror at $|B\rangle$. The diffusion $D=2|\psi\rangle\langle\psi|-I$ is a mirror at $|\psi\rangle$. In amplitudes it maps $a_x$ to $2m-a_x$, where $m$ is the mean of all $a_x$. A state at the angle $\alpha$ above $|B\rangle$ goes to $-\alpha$, and then to $2\theta+\alpha$. So one round adds $2\theta$, and after $j$ rounds
+
+$$
+(DO)^j|\psi\rangle=\cos((2j+1)\theta)|B\rangle+\sin((2j+1)\theta)|G\rangle,\qquad P_j=\sin^2((2j+1)\theta).
+$$
+
+$N$ need not be a power of two. It is enough that a circuit can prepare $|\psi\rangle$.
+
+**How many rounds.** Take $k=\lfloor\pi/(4\theta)\rfloor$. This is an integer nearest to $\pi/(4\theta)-\frac12$, so $(2k+1)\theta$ is at most $\theta$ away from $\pi/2$. Therefore
+
+$$
+P_k\ge\cos^2\theta=1-\frac MN,\qquad k\le\frac\pi4\sqrt{\frac NM},
+$$
+
+where the second part uses $\theta\ge\sin\theta$. For $N=8$ and $M=1$ this is $k=2$ and $P_2=121/128$. This is the first peak. After it, the chance falls and rises again.
+
+- $M=N/4$: $\theta=30°$, so $P_1=1$.
+- $M=N/2$: $\theta=45°$, so $P_j=1/2$ for every $j$.
+- $N/2<M<N$: $k=0$. One round lowers the chance, because $\sin3\theta=\sin\theta\,(3-4\sin^2\theta)$.
+- $M=0$ and $M=N$: the chance stays 0 or 1.
+
+**Unknown M.** A fixed number of rounds can overshoot. Boyer, Brassard, Høyer and Tapp pick $j$ at random from $0,\dots,m-1$. The mean chance is then
+
+$$
+\frac12-\frac{\sin(4m\theta)}{4m\sin(2\theta)}\ge\frac14\qquad\text{for }m\ge\frac1{\sin(2\theta)}.
+$$
+
+They check the item. If it is wrong, they start again with a larger $m$, up to $\sqrt N$. For $1\le M\le3N/4$ this finds a marked item after $O(\sqrt{N/M})$ rounds on average ([1996, Theorem 3](https://arxiv.org/pdf/quant-ph/9605034v1#page=4)). For larger $M$ a few random tests are enough. For $M=0$ it never finds one, so it needs a time limit.
+
+**It cannot be done with fewer queries.** Let one item be marked, and let an algorithm use the oracle $T$ times with $(2T+1)\theta\le\pi/2$. Then its chance, for the worst place of the mark, is at most $\sin^2((2T+1)\theta)$. Grover reaches this value ([Zalka 1999](https://arxiv.org/pdf/quant-ph/9711070v2#page=8); short proof in [Dohotaru and Høyer 2008, Theorem 9](https://arxiv.org/pdf/0810.3647v1#page=6)). With $M$ marks, think of a list of $\lfloor N/M\rfloor$ items, each copied $M$ times. A search with $M$ marks would also search this shorter list. So for success at least $2/3$ and small $M/N$ it needs $\Omega(\sqrt{N/M})$ queries. The [search lower bound](/learn/bbbv/) lesson shows an argument. A classical search that tests items in random order without repeats needs $(N+1)/(M+1)$ tests on average, and $\Theta(N/M)$ is optimal for success at least $2/3$.
+
+**What it costs.** These are counts of oracle uses, one per round, not times. The run time is about the number of rounds times the cost of a circuit for $f$ and of $D$. For $N=2^n$ and $H^{\otimes n}|0^n\rangle=|\psi\rangle$, $D=H^{\otimes n}(2|0^n\rangle\langle0^n|-I)H^{\otimes n}$ takes $O(n)$ gates if there are enough helper qubits. The final check takes one more use of $f$. The rounds must run one after the other: $S$ machines that share the search save only a factor $\sqrt S$ in time ([Zalka, Section 4](https://arxiv.org/pdf/quant-ph/9711070v2#page=8)). If $f$ has structure, a classical method may be faster than testing. The lesson on [symmetric ciphers](/learn/grover-symmetric/) shows real costs. The algorithm is from [Grover (1996)](https://arxiv.org/pdf/quant-ph/9605043v3#page=3).
 
 </Depth>
 
-<Lab title="Amplify the marked items" intro="Choose width, number marked and rounds; inspect signed good/bad amplitudes and ideal success probabilities by completed round (rounded for display)." model="Exact simulation" notShown="Construction of the marking oracle; comparison counts coherent searches versus classical black-box queries, not gate count.">
+In the lab, "Input bits" sets the number of items: 3 bits give 8 items, 4 give 16, 5 give 32. The first picture shows the state as an arrow. Its height is the good amplitude, the part on the marked items. The square of the height is the success probability. Try a setting with a quarter of the items marked, and one with half.
+
+<Lab title="Amplify the marked items" intro="Choose the number of items, how many are marked, and the rounds. Follow the good and the bad amplitude, with their signs, and the ideal success probability after each round." model="Exact simulation" notShown="How the marking oracle is built. Rounds count oracle queries, not gates or time.">
   <Guess {...guess} />
   <GroverRotation mode="grover" />
 </Lab>

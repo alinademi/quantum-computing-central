@@ -142,12 +142,10 @@ test('Guess: only "About 500" is right for 1,000 shots at 50/50', () => {
 });
 
 test('Verdict: judged on the guess, says the counts, and never says "not exactly 500" when it was 500', () => {
-  assert.match(s.verdict(500, 512), /^Right\. You got 512 zeros and 488 ones, not exactly 500 each, because each shot is random\./);
-  assert.match(s.verdict(500, 487), /^Right\./);
-  const exact = s.verdict(500, 500);
-  assert.match(exact, /^Right\. You got exactly 500 zeros and 500 ones this time\./);
-  assert.doesNotMatch(exact, /not exactly/);
-  for (const g of [0, 250, 1000]) assert.match(s.verdict(g, 503), /^Not quite\. You got 503 zeros and 497 ones\..*about 500 of each\.$/);
+  assert.equal(s.verdict(500, 512), 'Right. You got 512 zeros and 488 ones, not exactly 500 each, because each shot is random. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(500, 487), 'Right. You got 487 zeros and 513 ones, not exactly 500 each, because each shot is random. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(500, 500), 'Right. You got exactly 500 zeros and 500 ones this time. Each shot is random, so most runs land a little off. Started as 0, a Hadamard gate gives a 50/50 split.');
+  for (const g of [0, 250, 1000]) assert.equal(s.verdict(g, 503), 'Not quite. You got 503 zeros and 497 ones. Started as 0, a Hadamard gate gives a 50/50 split, so about 500 of each.');
   for (const g of s.GUESSES) assert.doesNotMatch(s.verdict(g, 503), /square the amplitude|both at once/i);
 });
 

@@ -108,3 +108,7 @@ Read once more. Fixed in 161aea62c52165ce643577e901d3e0f879973627.
 | P3 | "Turn the filter, and you measure in another basis." | FALSE as written | A turn by 90° or 180° gives the same pair of lines (po-02b). |
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: po-01 and po-01b. The cited place did not hold the whole claim, or no page was named; the claim itself stands.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The lab output with filter B at every degree from 0° to 180°, and with B out, was computed again with separate formulas, with no mismatch. Errors were planted in the lab code to see if its tests fail.

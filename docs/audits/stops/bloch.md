@@ -101,3 +101,7 @@ Read once more. Fixed in d2d8db37d6740951c2736b5457a841308d6fdf6b.
 | bl-04c | The readout writes "z =" only where two decimals are exact (0°, 60°, 90°, 120°, 180°), else "z ≈" | PROVEN; tested | all 181 angles of the slider, with the cosine worked out in the test |
 
 The cited page of every source row above was opened again on 2026-12-25. No row needed a correction.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The lab output at all 181 × 360 slider settings was computed again with separate formulas, with no mismatch. Errors were planted in the lab code to see if its tests fail.

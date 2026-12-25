@@ -116,3 +116,7 @@ Read once more. Fixed in bcef12eaebe92fa5a1f2e2146534b7c772a58ecb.
 | qr-18b | Guess: the readout says all the bits of the weak LCG match last time | PROVEN; tested | the same seed gives the same list, whatever its length |
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: qr-12c. The cited place did not hold the whole claim, or no page was named; the claim itself stands.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The page was compared with its source pages, and the formulas were derived again by hand. Errors were planted in the lab code to see if its tests fail.

@@ -110,3 +110,7 @@ Read once more. Fixed in e499855e9058761a26dc92743f93480095d311cf.
 | sg-12b | Turning a magnet by less than 180° is measuring in another basis (engineer) | PROVEN | for 0° < t < 180°, cos²(t/2) is not 0 or 1, so the up state of the turned magnet is neither up nor down |
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: sg-04b. The cited place did not hold the whole claim, or no page was named; the claim itself stands.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The lab output for all 4 setups, 13 angles and both beams was computed again with separate formulas, with no mismatch, and the page was compared with its source pages. Errors were planted in the lab code to see if its tests fail.

@@ -112,3 +112,7 @@ Read once more. Fixed in 1883dd1f70dfab6c6b66c74267ce0409e9396928.
 | me-14b | For 0 < p < 1 the error of k/n falls like 1/√n (engineer) | PROVEN | P5: √(p(1−p)) is a positive number that does not depend on n |
 
 The cited page of every source row above was opened again on 2026-12-25. No row needed a correction.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The lab output at all 201 slider values was computed again with separate formulas, with no mismatch. Errors were planted in the lab code to see if its tests fail.

@@ -97,3 +97,7 @@ Read once more. Fixed in 6424cf088b7d5ca00232d3c88b41edfb55cce1cc.
 | ph-04c | The right gate first, then the measurement, is a way to measure in another basis (kid) | PROVEN | for a basis a, b take U with U a = 0 and U b = 1; H is this gate for plus, minus |
 
 The cited page of every source row above was opened again on 2026-12-25. No row needed a correction.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The lab output at all 361 × 361 slider settings was computed again with separate formulas, with no mismatch. Errors were planted in the lab code to see if its tests fail.

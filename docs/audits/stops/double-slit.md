@@ -102,3 +102,7 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | ds-16b | The biprism is a thin filament between two plates, with one path on each side (engineer) | SOURCE-VERIFIED | Hitachi page: "two parallel plates and a fine filament at the center" |
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: ds-02. The cited place did not hold the whole claim, or no page was named; the claim itself stands.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The formulas were derived again by hand. Errors were planted in the lab code to see if its tests fail.

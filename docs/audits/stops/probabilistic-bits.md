@@ -102,3 +102,7 @@ Read once more. Fixed in fafb12db0ba634ffe0522be62c2bc939782e04c4.
 | pb-08d | A measurement in the standard basis gives 0 with probability \|α\|² and 1 with probability \|β\|² (engineer) | SOURCE-VERIFIED | Watrous PDF p. 23 |
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: pb-08, pb-08b, pb-08c, pb-08d and pb-10. The cited place did not hold the whole claim, or no page was named; the claim itself stands.
+
+## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
+
+PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The formulas were derived again by hand. Errors were planted in the lab code to see if its tests fail.

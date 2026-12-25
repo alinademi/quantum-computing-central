@@ -1,9 +1,9 @@
 ---
 description: "A pure entangled pair has one state that cannot be split into one state per qubit. See linked results, and a second test that coin-picked qubits fail."
-answer: "Two qubits are entangled when their joint state is not one state for each qubit, nor a chance mix of such pairs. The Bell state Φ+ = (|00⟩ + |11⟩)/√2 agrees in Z/Z and X/X; other Bell states differ (the singlet disagrees in both). No separable qubit pair agrees perfectly in both tests."
+answer: "Two qubits are entangled when their joint state is not one state for each qubit, nor a chance mix of such pairs. The Bell state Φ+ = (|00⟩ + |11⟩)/√2 is entangled. Its two results agree every time when you measure both qubits, and also when each qubit goes through a Hadamard gate first. No pair of qubits without entanglement always agrees in both tests."
 myth:
   claim: "Entangled just means the two results are linked."
-  truth: "The state Φ+ agrees every time in X/X and Z/Z, which no separable pair of qubits can do. Local preassigned answers could fake these two tests; a Bell test with independent settings checks a different bound."
+  truth: "A coin that sets two qubits to 00 or 11 links the results too, but that pair is not entangled. Put a Hadamard gate on each qubit first: the coin pair now agrees half the time, the Bell pair Φ+ still every time. No pair of qubits without entanglement always agrees in both tests. Boxes that carry answers fixed in advance could fake both; a Bell test checks for that."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -19,7 +19,7 @@ Now start two qubits as 00 and use two gates to make the Bell pair Φ+. Measure 
 
 A Bell pair is in one shared state that cannot be split into a state for each qubit. That makes it entangled.
 
-The sock picture breaks here: socks have no second test. Could secret notes with answers for both tests fake this? For these two tests, yes. The [Bell test](/learn/bell-test/) can rule out local preassigned answers when the questions are independent of the plan.
+The sock picture breaks here: socks have no second test. Could secret notes with answers for both tests fake this? For these two tests, yes. The [Bell test](/learn/bell-test/) can rule out such notes, if no signal can pass between the two sides and the questions are picked independently of the notes.
 
 </Depth>
 
@@ -29,7 +29,7 @@ Take two qubits in one pure joint state. If A and B each have a state of their o
 
 Start as 00, apply a Hadamard gate to A, then a [CNOT](/learn/cnot/): you get the Bell pair Φ+ = (|00⟩ + |11⟩)/√2. It fails the test: (1/√2) × (1/√2) = 1/2 is not 0 × 0. It has equal amplitudes for 00 and 11, so a measurement gives either with equal chance, and A and B always agree.
 
-A coin that picks |00⟩ or |11⟩ agrees too. Now put a Hadamard gate on each qubit, then measure. The coin pair agrees half the time. In the Bell pair the two contributions to the amplitude for 01 cancel, as do those for 10, so it always agrees. The two chances of agreeing add to 200%; if each pair has one state per qubit, or a coin picks among such pairs, they never top 150%. Some entangled pairs score less, so this test works one way. This trusts that both tests really measure qubits: boxes that read out answers fixed in advance could reach 200%. The [Bell test](/learn/bell-test/) does not need trusted X/Z axes, but assumes local separation and independent settings to test local models.
+A coin that picks |00⟩ or |11⟩ agrees too. Now put a Hadamard gate on each qubit, then measure. The coin pair agrees half the time. In the Bell pair the two contributions to the amplitude for 01 cancel, as do those for 10, so it always agrees. The two chances of agreeing add to 200%; if each pair has one state per qubit, or a coin picks among such pairs, they never top 150%. Some entangled pairs score less, so this test works one way. This trusts that both tests really measure qubits: boxes that read out answers fixed in advance could reach 200%. The [Bell test](/learn/bell-test/) can rule out such boxes without trusting what the devices measure, if no signal can pass between the two sides and the tests are picked independently of the boxes.
 
 </Depth>
 

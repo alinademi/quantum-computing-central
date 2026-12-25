@@ -1796,7 +1796,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | roots-of-unity | aaronson-2018-qclec | Section 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |
 | vectors | strang-2016-calculus | Calculus Volume 3, Section 2.1, Vectors in the Plane | https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane |
 | vectors | strang-2016-calculus | Calculus Volume 3, Section 2.2, Vectors in Three Dimensions | https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions |
-| vectors | dewolf-notes | Appendix A.1, Vector spaces | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 |
+| vectors | dewolf-notes | Appendix A.3, Inner product and norms for vectors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=206 |
 | vector-spaces | zwiebach-2013-805 | Linear Algebra notes, Section 1, Vector spaces and dimensionality | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=1 |
 | vector-spaces | dewolf-notes | Appendix A.1, Vector spaces | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 |
 | dirac-notation | watrous-2025-understanding | Classical states and probability vectors | https://arxiv.org/pdf/2507.11536v1#page=10 |

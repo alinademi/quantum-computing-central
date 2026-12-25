@@ -133,4 +133,4 @@ export function report(src: Source, alice: Setting, bob: Setting, cells: readonl
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "For a singlet, if both measure Z, how often do their results agree?", choices: ["Never", "Half the time", "Always"], answer: quantumJoint("Z","Z")[0]+quantumJoint("Z","Z")[3]===0 ? 0 : 1, why: "Only opposite outcomes have nonzero amplitude."});
+export const guess = makeGuess({question: "For a singlet, if both measure Z, how often do their results agree?", choices: ["Never", "Half the time", "Always"], answer: quantumJoint("Z","Z")[0]+quantumJoint("Z","Z")[3]===0 ? 0 : 1, why: 'The singlet holds only up down and down up. In the lab, with both sides set to Z, no pair lands in a "same" box.'});

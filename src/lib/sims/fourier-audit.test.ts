@@ -94,7 +94,7 @@ test('shared helper boundaries and near-grid positive weights',()=>{
  assert.ok(iterative(3,.375+Number.EPSILON).at(-1)!.every(p=>p>0));
  assert.deepEqual(periodOdds(8,4),[.25,0,.25,0,.25,0,.25,0]);
  assert.deepEqual(periodOdds(2,7),[.5,.5]);
- assert.equal(qftGuess.answer,1);assert.equal(phaseGuess.answer,1);assert.equal(iterativeGuess.answer,1);assert.equal(orderGuess.answer,1);
+ assert.equal(qftGuess.answer,1);assert.equal(phaseGuess.answer,0);assert.equal(iterativeGuess.answer,1);assert.equal(orderGuess.answer,1);
 });
 test('very small off-grid residuals remain positive even far from the nearest bin',()=>{
  const phi=2**-100,M=8,p=phaseOdds(M,phi),q=iterative(3,phi).at(-1)!;

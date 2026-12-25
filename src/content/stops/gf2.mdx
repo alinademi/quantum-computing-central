@@ -35,7 +35,9 @@ $$
 
 The second row is replaced by its XOR with the first, including the last column. We can recover the original by repeating the same operation. Now $y\oplus z=1$ and $x\oplus y=1$, so z is free to be 0 or 1. The matching solutions, in x,y,z order, are 010 and 101. If elimination creates an all-zero coefficient row with right side 1, there is no solution.
 
-Simon uses linear equations to narrow down a hidden string; stabilizer table updates use XOR for the bit parts of Pauli operators, with separate phase rules.
+Simon uses linear equations to narrow down a hidden string.
+
+A stabilizer table is another use. It stores each [Pauli matrix](/learn/pauli/) $I,X,Y,Z$ as two bits: $I=00$, $X=10$, $Z=01$ and $Y=11$. To multiply two of them, XOR their bits. For example X times Z gives $10\oplus01=11$, which is Y. A sign or a factor of $i$ can also appear ($XZ=-iY$), and a separate rule tracks it.
 
 </Depth>
 
@@ -53,7 +55,7 @@ $$
 
 There are $2^{n-r}$ solutions because each choice of free coordinates gives exactly one vector. In our worked example $r=2$, $x_0=010$, and the null-space basis is 111. For example, $010\oplus111=101$.
 
-For Simon's problem assume a nonzero XOR period $s\in\mathbb F_2^n$ with the collision promise $f(x)=f(z)$ exactly when $x=z$ or $x\oplus z=s$. Then ideal measured strings y obey $y\cdot s=0$ over this field. If we obtain $n-1$ linearly independent rows, their homogeneous system has exactly the two solutions $0$ and $s$. Fewer independent rows do not uniquely identify the nonzero period. In stabilizer tables the X and Z bit columns of Pauli products combine by XOR; the phase must be updated separately (Aaronson and Gottesman, 2004, §III).
+For Simon's problem assume a nonzero XOR period $s\in\mathbb F_2^n$ with the collision promise $f(x)=f(z)$ exactly when $x=z$ or $x\oplus z=s$. Then ideal measured strings y obey $y\cdot s=0$ over this field. If we obtain $n-1$ linearly independent rows, their homogeneous system has exactly the two solutions $0$ and $s$. Fewer independent rows do not uniquely identify the nonzero period. A stabilizer table stores an n-qubit Pauli product as bits $x_1\ldots x_n$ and $z_1\ldots z_n$, where qubit $j$ carries $I,X,Z,Y$ for $(x_j,z_j)=(0,0),(1,0),(0,1),(1,1)$. The x and z bits of a product of two rows are the XORs of the bits of the rows; the phase must be updated separately (Aaronson and Gottesman, 2004, §III).
 
 See de Wolf, *Quantum Computing: Lecture Notes*, §3.2, for the linear equations in Simon's algorithm.
 

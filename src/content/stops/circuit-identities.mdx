@@ -15,21 +15,30 @@ import Guess from '../../components/stop/Guess.astro';
 
 Imagine two instruction cards for moving a toy. One says turn left twice and then right twice. The other says do nothing. The two cards always have the same effect if those turns undo each other. You can replace one card with the other and save work. In a quantum circuit, two equal controlled flips cancel. A wave sign change that acts when both labels are one works the same if you swap the labels. A mixing step on both wires before and after a controlled flip reverses its control arrow. Putting that mixing step before and after a plain flip makes a sign change instead. Two mixing steps also cancel.
 
+In the lab, the two cards are the left and the right circuit. X is the plain flip, Z is the sign change, H is the mixing step, CNOT is the controlled flip, and CZ is the sign change that needs both labels to be one. The last step compares the cards. Fidelity 1 means that both give the same result for your start, apart from a sign or timing shared by the whole wave, and 0 means completely different results. "P(q0=1) after H" is the chance to read 1 on q0 after one more mixing step. The matrix is the table of numbers that describes a whole card. If the largest difference between the two tables is 0, the cards agree for every start.
+
 But two different cards might happen to give the same answer for one toy position and not for another. Check every input, and for quantum instructions check the size and the timing of each wave too. The picture breaks because a real quantum circuit acts on a joint wave of possibilities, not just on a list of positions. Equal measured odds alone do not establish that two instructions are equivalent.
 
 </Depth>
 
 <Depth level="student">
 
-Circuit identities let us replace a sequence by another with the same operation. H X H equals Z. Two H gates cancel. Two CNOTs on the same wires cancel. CZ is symmetric between its two wires. H on both wires before and after a CNOT reverses the direction of the control.
+Circuit identities let us replace a sequence by another with the same operation.
 
-To prove a replacement, compare the complete matrices, not one selected input. For example Z and I agree exactly on |0⟩, but Z turns |+⟩ into |−⟩. Z and I give the same 0/1 odds on every input, yet are not the same gate. On |1⟩ they differ only by an invisible global sign. The lab compares both gate counts, amplitude differences, and the full matrices. Apply H then measure to distinguish the outputs on |+⟩.
+- Two H gates cancel, and two CNOTs on the same wires cancel.
+- H X H equals Z. H turns |0⟩ into |+⟩, X leaves |+⟩ alone, and H turns it back into |0⟩. H turns |1⟩ into |−⟩, X gives −|−⟩, and H gives −|1⟩. That is what Z does.
+- CZ is symmetric between its two wires, because it only multiplies |11⟩ by −1.
+- H on both wires before and after a CNOT reverses the direction of the control. The two H gates on the target turn the X of the CNOT into Z, so the CNOT becomes CZ. CZ has no direction. The two H gates on the other wire then turn it into a CNOT that has its target there.
+
+To prove a replacement, compare the complete matrices, not one selected input. For example Z and I agree exactly on |0⟩, but Z turns |+⟩ into |−⟩. Z and I give the same 0/1 odds on every input, yet are not the same gate. On |1⟩ they differ only by an invisible global sign. To tell the outputs apart on |+⟩, apply H and then measure.
+
+The last step of the lab compares the two sides. For your start, the fidelity is 1 if the outputs are equal up to a global phase, and 0 if they are orthogonal. The largest amplitude difference is 0 only if they are exactly equal. The largest entry difference compares the full matrices, so 0 there means equal for every input. For Z and I it is 2, and the lab calls it the counterexample difference.
 
 </Depth>
 
 <Depth level="engineer">
 
-Use $HXH=Z$, $H^2=I$, $CX^2=I$. HXH to Z cuts three gates to one; two identical consecutive CNOTs cancel to nothing. In two-qubit notation, $(H\otimes H)CX_{0,1}(H\otimes H)=CX_{1,0}$. Equality of all matrix entries establishes equality on arbitrary superpositions and entangled inputs. Equality only up to a global phase needs care if a subcircuit is controlled.
+Use $HXH=Z$, $H^2=I$, $CX^2=I$. HXH to Z cuts three gates to one; two identical consecutive CNOTs cancel to nothing. In two-qubit notation, $HXH=Z$ gives $(I\otimes H)CX_{0,1}(I\otimes H)=CZ$. Since CZ is symmetric, $(H\otimes H)CX_{0,1}(H\otimes H)=(H\otimes I)CZ(H\otimes I)=CX_{1,0}$. Equality of all matrix entries establishes equality on arbitrary superpositions and entangled inputs. Equality only up to a global phase needs care if a subcircuit is controlled.
 
 For [controlled gates](/learn/controlled-gates/), CZ is diagonal with entries $(1,1,1,-1)$, so swapping its two wires leaves its matrix unchanged. The lab compares the complete matrices using the chronological ordering described in [reading a circuit](/learn/circuits/).
 

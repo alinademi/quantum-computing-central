@@ -25,12 +25,12 @@ Keep the first clue when you use it to change the second; this way you never los
 
 The [bits and binary](/learn/binary/) lesson introduced XOR. The field $\mathrm{GF}(2)=\{0,1\}$ uses addition and multiplication modulo 2. Addition is XOR, and multiplication is the usual product of two bits. In particular each bit is its own additive inverse, since $1\oplus1=0$.
 
-Solve the equations $x\oplus y=1$ and $x\oplus z=0$ by placing their coefficient rows and right sides in a table:
+Solve the equations $x\oplus y=1$ and $x\oplus z=0$ by placing their coefficient rows (for x, y and z) and right sides in a table, with a bar between them:
 
 $$
-\begin{array}{ccc|c}1&1&0&1\\1&0&1&0\end{array}
+\begin{array}{ccccc}1&1&0&|&1\\1&0&1&|&0\end{array}
 \quad\longrightarrow\quad
-\begin{array}{ccc|c}1&1&0&1\\0&1&1&1\end{array}
+\begin{array}{ccccc}1&1&0&|&1\\0&1&1&|&1\end{array}
 $$
 
 The second row is replaced by its XOR with the first, including the last column. We can recover the original by repeating the same operation. Now $y\oplus z=1$ and $x\oplus y=1$, so z is free to be 0 or 1. The matching solutions, in x,y,z order, are 010 and 101. If elimination creates an all-zero coefficient row with right side 1, there is no solution.

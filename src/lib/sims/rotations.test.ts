@@ -33,5 +33,7 @@ test('all 25,938 combinations on the degree slider match a real-space rotation a
   }
  }
  assert.match(lab.run({start:'0',axis:'Y',angle:'90'})[2].note,/: The inverse turn returns the state\.$/);
- assert.deepEqual({...guess},{question:'Start in |0⟩ and rotate around Y by +90°. Where does the Bloch arrow point?',choices:['+X','−X','+Z'],answer:0,why:'A positive Y rotation carries the +Z arrow toward +X, and 90° takes it all the way. To see it, keep Start state at |0⟩ and Angle (degrees) at 90°, and set Axis to Y.'});
+ assert.deepEqual({...guess},{question:'Start in |0⟩ and rotate around Y by 120°. What is the chance of reading 1?',choices:['67%','75%','87%'],answer:1,why:'The amplitude for 1 is sin(120°/2) = sin 60° = √3/2, and its square is 3/4. To see it, keep Start state at |0⟩, set Axis to Y and set Angle (degrees) to 120°.'});
+ // By hand: the arrow ends at height z = cos 120° = −1/2, so the chance of 1 is (1 − z)/2 = 3/4.
+ assert.equal(guess.choices[guess.answer],(1+1/2)/2*100+'%');
 });

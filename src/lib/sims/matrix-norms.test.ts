@@ -163,6 +163,26 @@ test('trace distance equals the optimal two-outcome probability difference',()=>
   }
 });
 
+test('each readout row shows its own quantity',()=>{
+  // Values from a separate 50-digit program using the 2 by 2 minors.
+  const rows=mathLab.run({a:'2-i 3;4 -i'}),value=(i:number)=>rows[i].value;
+  assert.equal(value(0),'4.868327201, 2.701738379');
+  assert.equal(value(1),'4.868327201');
+  assert.equal(value(2),'7.570065579');
+  assert.equal(value(3),'2-2i');
+  assert.equal(value(4),'2');
+  assert.equal(value(6),'4.868327201');
+  // The displayed input is fixed only up to a phase, so check what it does.
+  const v=value(5).slice(1,-2).split(', ').map(s=>{
+    const [,re,sign,im]=/^([\d.-]+)(?: ([+-]) ([\d.]+)i)?$/.exec(s)!;
+    return c(Number(re),Number((sign??'')+(im??0)));
+  });
+  near(norm2(v),1);
+  near(Math.sqrt(norm2(matVec(toNumeric(get('2-i 3;4 -i')),v))),4.868327201);
+  // Rank one with two rows, so the rank is not the number of rows.
+  assert.deepEqual(mathLab.run({a:'1 2 3;2 4 6'}).slice(0,5).map(r=>r.value),
+    ['8.366600265, 0','8.366600265','8.366600265','Undefined for a non-square matrix.','1']);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "4");
 });

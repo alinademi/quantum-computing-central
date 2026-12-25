@@ -238,5 +238,5 @@ export const guess = makeGuess({
     const {p, pair} = afterCarol('w', 'Z', r);
     return t + (link(pair) === 'bell' ? p : 0);
   }, 0)) < 1e-9),
-  why: 'Select W and measure Carol in 0/1. Outcome 0 leaves a Bell pair, and has probability 2/3.',
+  why: 'Under “Alice, Bob and Carol share” pick W, and under “Carol measures her qubit in” pick 0/1. Carol gets 0 with chance 2 in 3, and then Alice and Bob share a Bell pair. If she gets 1, they share |00⟩.',
 });

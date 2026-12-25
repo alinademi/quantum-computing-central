@@ -51,7 +51,7 @@ $$
 \rho_{AB}\mapsto|0\rangle\langle0|\otimes\rho_B,\qquad\rho_B=\operatorname{tr}_A\rho_{AB}.
 $$
 
-So averaged over the result, the other part keeps its reduced state and loses its correlations with the reset qubit. If you keep the result $m$, the other part is in the state that goes with $m$: for the Bell state $(|00\rangle+|11\rangle)/\sqrt2$ that is $|m\rangle$.
+So averaged over the result, the other part keeps its reduced state (the [partial trace](/learn/partial-trace/) over the reset qubit) and loses its correlations with the reset qubit. If you keep the result $m$, the other part is in the state that goes with $m$: for the Bell state $(|00\rangle+|11\rangle)/\sqrt2$ that is $|m\rangle$.
 
 On hardware, the classical electronics must read the result and act on it within the coherence times of the qubits that wait. [Córcoles et al. (2021), Fig. 3](https://arxiv.org/pdf/2102.01682v1#page=4) did this on two superconducting qubits, in an adaptive phase estimation. One qubit was measured, reset and used again for each bit of the phase, and earlier bits set the angle of later gates. Measuring and resetting, done twice in a row, took 1.4 μs and left a reset error of 0.01. The median echo coherence times of the two qubits were about 60 and 42 μs ([supplement](https://arxiv.org/pdf/2102.01682v1#page=8)).
 

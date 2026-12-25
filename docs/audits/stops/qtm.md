@@ -66,7 +66,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision ca09aca0b6509b7151d23cebd4925767256f7afc
+## Changed claims, 2026-12-25, revision 2b4d02d066a5daae988c6fb767f63ff1b1ecff68
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

@@ -16,7 +16,9 @@ import TwoWays from '../../components/tools/TwoWays.astro';
 
 Drop two pebbles in a pond. Where a bump from one meets a bump from the other, the water rises higher. Where a bump meets an equally deep dip, the water goes flat.
 
-A qubit does something like this. Start an ideal qubit, one with no errors, as 0. There can be two ways for it to end up as 1, and each way has a number called an amplitude. If the two ways stay in step, and nothing records which way it was, the two amplitudes add, like the bumps and dips. When they line up, the result 1 shows up more. When one is a bump and the other an equally deep dip, they cancel, and 1 never shows up, even though either way alone would give it now and then.
+A qubit does something like this. Start an ideal qubit, one with no errors, as 0. There can be two ways for it to end up as 1, and each way has a number called an amplitude. If the two ways stay in step (coherent), and nothing records which way it was, the two amplitudes add, like the bumps and dips. When they line up, the result 1 shows up more. When one is a bump and the other an equally deep dip, they cancel, and 1 never shows up, even though either way alone would give it now and then.
+
+In the lab, one Hadamard gate (H) opens the two ways and a second one joins them. You turn the arrow of the way through 1. How far you turn it is the phase φ.
 
 The pond picture breaks in two places. You never see the amplitudes: each run gives just one result, one dot, and only a pile of many dots shows where the ways added up or cancelled. And there is one qubit, not two pebbles: its two ways cancel each other.
 

@@ -15,11 +15,13 @@ import { nameReason } from '../../lib/learn/bell-test.ts';
 
 <Depth level="kid">
 
-Alice and Bob play a team game in two far-apart rooms, with no talking. Each round, a referee independently picks a fair random question for each player, unrelated to their plan: 0 or 1. Each answers 0 or 1. They win if their answers match, except when both are asked 1: then the answers must differ.
+Alice and Bob play a team game, the CHSH game, in two far-apart rooms, with no talking. Each round, a referee independently picks a fair random question for each player, unrelated to their plan: 0 or 1. Each answers 0 or 1. They win if their answers match, except when both are asked 1: then the answers must differ.
 
 They can agree on a plan first, like matching socks: see one sock, and you know the other. But every fixed plan loses on at least one of the four question pairs. So the best plans win 3 rounds in 4 on average.
 
 Now give each player one qubit of an entangled pair. Each turns a dial set by the question, then measures. With perfect devices and the best dials, they win about 85 rounds in 100 on average! Quantum theory allows no more than that. Here the socks picture breaks: no local plan made in advance can achieve that average. Yet no message passes: each player's own answers look like coin flips, whatever the other is asked.
+
+A plan is local when each answer comes only from the player's own question and what was shared before. The hidden plan in the lab is one, with a random arrow for each round. S is another way to write the win chance, which is 1/2 + S/8. So S = 2 means 75%.
 
 The most careful tests keep the rooms so far apart that no signal, not even light, can pass between them in time, count every round that starts, and pick the questions at random. No test can prove that nothing secretly links the questions to the pair. That part is assumed.
 

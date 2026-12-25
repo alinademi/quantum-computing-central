@@ -93,6 +93,14 @@ test('Each readout row shows its own quantity when the angle sum wraps', () => {
   ]);
 });
 
+test('The product of the moduli is right to the tenth decimal', () => {
+  // floor(10^10 √n + 1/2) from separate exact integers, n = 12085 · 1717 and 6184 · 1.
+  const shown = (z: string, w: string) => runMathLab(mathLab, { z, w })[4].value;
+  assert.equal(shown('57+94i', '14-39i'), '≈ 4555.2107525338');
+  assert.equal(shown('78+10i', '1'), '≈ 78.6384130053');
+  assert.equal(shown('3+4i', '-100i'), '≈ 500');
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "-2");
 });

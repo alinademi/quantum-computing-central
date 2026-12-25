@@ -647,3 +647,8 @@ test('pileGrid: the exact pitch for a few boxes', () => {
   assert.deepEqual(pt.pileGrid(0.5, 10, 1), { pitch: 1, cols: 1 });
   assert.equal(pt.pileGrid(200, 200, 5, 6).pitch, 6);
 });
+
+test('the pair count in the readout holds when every pair gave the first result', () => {
+  const shots = Array.from({ length: 100 }, (_, i) => ({ test: 'z' as const, u: i / 100 }));
+  assert.match(pt.report(0, false, shots), /0\/1 test, 0 on 100 of 100 \(100%\)\..* With up to 100 pairs a test, a typical chance wobble in a count is at most about 5\.$/);
+});

@@ -120,3 +120,26 @@ test('power-of-two predicate is exact for safe integers; overflowing transforms 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ 4");
 });
+
+const labRows = (x: string) => Object.fromEntries(runMathLab(mathLab, { x }).map(row => [row.label, row.value]));
+
+test('small coefficients print as plain decimals at the stated tolerance, without rounding noise', () => {
+  // Coefficient 1 has real part (-79 + 78 cos(pi/8) + 32 cos(pi/4) - 41 cos(3pi/8))/4 = -0.0000000483.
+  const small = labRows('-79,78,32,-41' + ',0'.repeat(12));
+  assert.ok(small['Direct DFT coefficients (positive exponent)'].startsWith('≈ [-2.5 + 0i, -0.00000005 + 3.64941597i, '));
+  assert.ok(small['FFT coefficients'].startsWith('≈ [-2.5 + 0i, -0.00000005 + 3.64941597i, '));
+  // Integer inputs have an integer squared length, also after the transform.
+  const random = rng(648);
+  for (let trial = 0; trial < 300; trial++) {
+    const parts = Array.from({ length: 1 + Math.floor(random() * 16) }, () => [Math.floor(random() * 201) - 100, Math.floor(random() * 201) - 100]);
+    const rows = labRows(parts.map(([a, b]) => a + (b < 0 ? '' : '+') + b + 'i').join(','));
+    const total = parts.reduce((sum, [a, b]) => sum + a * a + b * b, 0);
+    assert.equal(rows['DFT squared length'], '≈ ' + total);
+    assert.doesNotMatch(Object.values(rows).join(' '), /\de-\d/);
+  }
+});
+
+test('input errors name the entry and the limits of this lab', () => {
+  assert.throws(() => labRows('1,101'), /Entry 2: use real and imaginary parts from -100 to 100/);
+  assert.throws(() => labRows('1/2'), /Entry 1: .*parts from -100 to 100/);
+});

@@ -1,6 +1,6 @@
 ---
 description: "Change a finite list into frequency coefficients with a unitary matrix, and compute the same transform by the FFT."
-answer: "The unitary discrete Fourier transform expresses a finite complex vector as coefficients of discrete waves. It preserves the squared length and is reversed by its adjoint. The FFT computes the same mathematical transform with fewer arithmetic operations; the radix-two version divides a list of power-of-two length into even and odd indices."
+answer: "The unitary discrete Fourier transform expresses a finite complex vector as coefficients of discrete waves. It preserves the squared length and is reversed by its adjoint. The FFT computes the same mathematical transform with fewer arithmetic operations than direct sums on long lists; the radix-two version divides a list of power-of-two length into even and odd indices."
 myth:
   claim: "The FFT is a different transform from the DFT."
   truth: "Both compute the same Fourier coefficients. With the normalization used here, the input (1, −1, 1, −1) gives (0, 0, 2, 0) by either method. Only the computation changes."
@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/discrete-fourier.ts';
 
 Think of a row of numbers that might repeat a pattern. A Fourier transform changes the row into a list that tells us how much of each repeating wave we need to build it. Each wave, slow or fast, has its own coefficient. How fast a wave repeats is its frequency. A square grid of mixing numbers, called a matrix, tells how each input contributes to each output.
 
-For example, the row $(1,-1,1,-1)$ alternates at every step. Its Fourier coefficients are $(0,0,2,0)$ with the scaling used here. All the weight is at the index for that alternating wave.
+For example, the row $(1,-1,1,-1)$ alternates at every step. Its Fourier coefficients are $(0,0,2,0)$ with the scaling used here. All the weight is in the third place, which belongs to that alternating wave.
 
 This is a way of describing the same numbers, not a machine that hears sound. We work with complex numbers, which can describe both the size and angle of a wave. Nothing is lost in the transform; it can be undone, and the sum of the squared sizes of the numbers stays the same. This is what unitary means for this change of description.
 
@@ -49,7 +49,7 @@ F_4\begin{pmatrix}1\\-1\\1\\-1\end{pmatrix}
 =\begin{pmatrix}0\\0\\2\\0\end{pmatrix}.
 $$
 
-The squared length is $4$ before and after. This holds for every input, not just unit vectors: the normalized DFT is unitary. The inverse uses the same formula but with the negative exponent. For $N=1$ the transform is the identity.
+The squared length is $4$ before and after. Every input keeps its squared length, not just unit vectors: the normalized DFT is unitary. The inverse uses the same formula but with the negative exponent. For $N=1$ the transform is the identity.
 
 The fast Fourier transform computes the same coefficients. For a power-of-two length, its radix-two version splits the entries by even and odd indices and reuses the results. Counting complex arithmetic with the root factors supplied, the four-entry example uses 16 multiplications to form the direct sums, or four by the FFT. Both then scale each output by $1/2$. The math is the same; the number of operations is not.
 

@@ -37,7 +37,7 @@ An isolated quantum system with a [Hermitian](/learn/hermitian-matrices/) energy
 
 An ODE is an equation for an unknown function of one real variable involving one or more of its derivatives. For finite complex vectors, write the isolated-system Schrödinger equation with $\hbar=1$ as $\psi'(t)=-iH\psi(t)$, where $H\in\mathbb C^{n\times n}$ is Hermitian, $t\in\mathbb R$, $n\ge1$, and $\psi(0)=\psi_0\in\mathbb C^n$ has norm 1.
 
-For constant $k,y_0\in\mathbb R$ (or $\mathbb C$), the scalar equation $y'=ky$ with $y(0)=y_0$ has unique solution $y(t)=y_0e^{kt}$: differentiating $e^{-kt}y(t)$ gives zero. If the fixed matrix H satisfies $H\psi_0=E\psi_0$, the same argument gives $\psi(t)=e^{-iEt}\psi_0$. A Hermitian H has an orthonormal eigenbasis, so the rule extends by linearity to any starting state.
+For constant $k,y_0\in\mathbb R$ (or $\mathbb C$), the scalar equation $y'=ky$ with $y(0)=y_0$ has unique solution $y(t)=y_0e^{kt}$: differentiating $e^{-kt}y(t)$ gives zero. A fixed Hermitian H has an orthonormal eigenbasis $v_1,\ldots,v_n$ with $Hv_j=E_jv_j$ and real $E_j$. Each coordinate $c_j(t)=\langle v_j|\psi(t)\rangle$ obeys a scalar equation, $c_j'=-i\langle v_j|H\psi\rangle=-iE_jc_j$, so $\psi(t)=\sum_je^{-iE_jt}c_j(0)v_j$. If $H\psi_0=E\psi_0$, only coordinates with $E_j=E$ are nonzero, and $\psi(t)=e^{-iEt}\psi_0$.
 
 If H is independent of time, the solution is
 

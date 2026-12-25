@@ -23,7 +23,9 @@ The T gate is a [phase gate](/learn/phase-gates/) of 45°. Two T gates give S, f
 
 Clifford gates alone cannot do that. From |0⟩ they reach only six one-qubit states, up to global phase: |0⟩, |1⟩, |+⟩, |−⟩, |+i⟩ and |−i⟩, where |±i⟩ = (|0⟩ ± i|1⟩)/√2. These are the one-qubit stabilizer states. T can leave this set: it turns |+⟩ into (|0⟩ + e^(iπ/4)|1⟩)/√2, which on the [Bloch sphere](/learn/bloch/) is halfway between |+⟩ and |+i⟩.
 
-In many fault-tolerant designs T gates need costly resources, so engineers count T and T† separately from Clifford operations. They also count T depth, the number of sequential layers containing T or T† in a specified schedule; optimization can reduce both counts. Raw T symbols may overstate cost: adjacent powers can be merged into Clifford gates, sometimes removing every T. For example, T, T, H, T has three T symbols, but the first two merge into S, so one T remains. The lab compares raw and simplified counts.
+In many fault-tolerant designs, which correct errors while they compute, T gates need costly resources, so engineers count T and T† separately from Clifford operations. They also count T depth, the number of sequential layers containing T or T† in a specified schedule; optimization can reduce both counts.
+
+Raw T symbols may overstate cost: adjacent powers can be merged into Clifford gates, sometimes removing every T. For example, T, T, H, T has three T symbols, but the first two merge into S, so one T remains. The lab compares raw and simplified counts.
 
 </Depth>
 
@@ -31,9 +33,11 @@ In many fault-tolerant designs T gates need costly resources, so engineers count
 
 T is $\operatorname{diag}(1,e^{i\pi/4})$ and is non-Clifford: $TXT^\dagger=(X+Y)/\sqrt2$. For each n, the Clifford group modulo global phase is finite, so Clifford gates alone cannot approximate every unitary. Circuits with stabilizer inputs, Clifford gates and Pauli measurements can be sampled classically in time polynomial in the number of qubits, gates and measurements ([Gottesman-Knill](/learn/gottesman-knill/)).
 
-Adding T gives access to rotations about distinct axes by angles that are irrational multiples of $2\pi$: for example, the Bloch rotation of THTH has half-angle cosine $\cos^2(\pi/8)$, and HTHT turns by the same angle about another axis. Together these rotations give a dense single-qubit set ([Boykin et al.](https://arxiv.org/abs/quant-ph/9906054)); adding CNOT gives universality up to global phase. [Solovay-Kitaev](/learn/solovay-kitaev/) explains approximation. For circuits starting in the all-zero basis state with terminal computational-basis measurements, [Bravyi-Gosset](https://arxiv.org/abs/1601.07601) gives classical algorithms for estimating output probabilities to fixed relative error and failure probability, and for sampling to fixed distribution error. Their upper bounds are polynomial in circuit size and exponential in T count, not a hardness lower bound.
+Adding T gives access to rotations about distinct axes by angles that are irrational multiples of $2\pi$: for example, the Bloch rotation of THTH has half-angle cosine $\cos^2(\pi/8)$, and HTHT turns by the same angle about another axis. Together these rotations give a dense single-qubit set ([Boykin et al.](https://arxiv.org/abs/quant-ph/9906054)); adding CNOT gives universality up to global phase. [Solovay-Kitaev](/learn/solovay-kitaev/) explains approximation.
 
-Fault-tolerant resource estimates often count T gates and T depth because a logical T can require expensive [magic-state](/learn/magic-states/) resources in common error-correcting architectures. These are architecture-dependent costs, and a plain count of T symbols may be higher than the count of a simplified circuit.
+For circuits starting in the all-zero basis state with terminal computational-basis measurements, [Bravyi-Gosset](https://arxiv.org/pdf/1601.07601v3#page=2) gives classical algorithms for estimating output probabilities to fixed relative error and failure probability, and for sampling to fixed distribution error. Their upper bounds are polynomial in circuit size and exponential in T count, not a hardness lower bound.
+
+Fault-tolerant resource estimates often count T gates and T depth because a logical T can require expensive [magic-state](/learn/magic-states/) resources in common error-correcting architectures. These costs depend on the architecture and change over time ([circuit cost](/learn/circuit-cost/) gives two dated examples), and a plain count of T symbols may be higher than the count of a simplified circuit.
 
 </Depth>
 

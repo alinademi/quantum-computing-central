@@ -109,3 +109,26 @@ test('exponential scalar solution and the fixed-energy eigenstate rule',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "5");
 });
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('every label, the 30-character limit, and every message',()=>{
+  // cos 1 and sin 1 as in the test above.
+  assert.deepEqual(table({qt:'1'}),{"Scalar y(t) for y'=2t, y(0)=1":'5',"Scalar derivative y'(t)":'4',
+    'Qubit state from |0⟩':'≈ [0.54030231 + 0.00000000i, 0.00000000 - 0.84147098i]ᵀ','Qubit rate of change':'≈ [-0.84147098 + 0.00000000i, 0.00000000 - 0.54030231i]ᵀ',
+    'Qubit squared norm':'≈ 1.00000000','Precision':'Scalar values exact; qubit numbers rounded to 8 decimal places; tested absolute tolerance 10⁻⁸ (runtime-dependent).'});
+  assert.deepEqual(controls(),[['Scalar time t','2','Whole-number time with at most nine digits.'],
+    ['Qubit time (reduced Planck constant ħ = 1, H = X)','1.5707963267948966','Decimal number from −100 to 100, up to 30 characters. The angle t is in radians; the starting value is π/2.']]);
+  assert.equal(parseTime('1.'+'0'.repeat(28)),1);
+  for(const qt of ['1.'+'0'.repeat(29),'1e2',''])assert.equal(refusal({qt}),'Qubit time: enter a decimal number of at most 30 characters.');
+  for(const qt of ['100.1','-101'])assert.equal(refusal({qt}),'Qubit time: enter a decimal between -100 and 100.');
+  assert.equal(table({t:'-999999999'})["Scalar derivative y'(t)"],'-1999999998');
+  for(const t of ['1000000000','1/2'])assert.equal(refusal({t}),'Scalar time: enter a signed whole number with at most nine digits.');
+  for(const t of [NaN,100.5,-100.5])assert.equal(failure(()=>qubitSolution(t)),'Enter a finite time between -100 and 100.');
+  assert.equal(failure(()=>qubitSolution(-100)),'no error');
+  assert.deepEqual(guess,{question:'With y′ = 2t and y(0) = 1, what is y(2)?',choices:['4','9','5'],answer:2,why:'At the starting t = 2, integrating gives y(t) = 1 + t², hence 5.'});
+});

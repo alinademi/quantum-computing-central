@@ -291,7 +291,7 @@ test('readout: one string, all strings, one qubit, and many strings', () => {
   assert.equal(m.readout(['+', '+', '+', '+'], 'left', many),
     '4 qubits, pure-state vector: 16 amplitudes. All 16 are 0.25, so each string has a 1 in 16 chance. Qubit 0 is the leftmost bit, worth 8 in the entry number. Of 100 shots, each of these 16 strings got between 2 and 11.');
   const some = new Array(16).fill(0); [0, 1, 2, 3, 8, 9, 10, 11].forEach((i, j) => { some[i] = 10 + j; });
-  assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /8 are 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\..*between 10 and 17\. None gave a string with amplitude 0\.$/);
+  assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /8 are 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\. Qubit 0 is the leftmost bit, worth 8 in the entry number\. Of 108 shots, each of these 8 strings got between 10 and 17\. None gave a string with amplitude 0\.$/);
 });
 
 test('readout always states the right number of amplitudes, and says "None gave" only when some amplitude is 0', () => {
@@ -307,7 +307,7 @@ test('readout always states the right number of amplitudes, and says "None gave"
 import { guess as auditGuess } from "./multi-qubit.ts";
 test("audit: prediction has an independent expected answer", () => assert.deepEqual(auditGuess, {
   question: "How many amplitude slots are in the full vector of a pure three-qubit state?", choices: ["3", "6", "8"], answer: 2,
-  why: "Set the lab to 3 qubits: the pure-state vector has 8 rows. Each additional qubit doubles the dimension.",
+  why: "Set the lab to 3 qubits: the pure-state vector has 8 rows. Each additional qubit doubles the number of rows.",
 }));
 
 // Independent Walsh-Hadamard oracle: uniform pure amplitudes do not describe a uniform mixture.

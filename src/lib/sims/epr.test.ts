@@ -248,6 +248,6 @@ test('the born rule conjugates the axis state: a complex state has the right odd
 test('the guess: question, choices and a reason that names the lab setting', () => {
   assert.deepEqual([...auditGuess.choices], ['Never', 'Half the time', 'Always']);
   assert.equal(auditGuess.answer, 0);
-  assert.match(auditGuess.question, /singlet.*both measure Z.*agree/);
-  assert.match(auditGuess.why, /both sides set to Z.*no pair lands in a "same" box/);
+  assert.equal(auditGuess.question, 'For a singlet, if both measure Z, how often do their results agree?');
+  assert.equal(auditGuess.why, 'The singlet holds only up down and down up. In the lab, with both sides set to Z, no pair lands in a "same" box.');
 });

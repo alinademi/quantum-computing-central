@@ -392,7 +392,7 @@ test('readout: odds and both leftovers before any copy; counts, predictions and 
   assert.equal(intro(sg.state, 0),
     'Start state: 0.36|000⟩ + 0.48|011⟩ + 0.48|101⟩ − 0.64|110⟩. Measuring q0 gives 0 with chance 36% and 1 with chance 64%. If it gives 0, q1 q2 are left in 0.60|00⟩ + 0.80|11⟩. If it gives 1, they are left in 0.60|01⟩ − 0.80|10⟩.');
   assert.match(intro(preset('separate').state, 1), /left in that same state, so q1's result changes nothing for q0 q2\.$/);
-  assert.match(intro(q.tensor(q.tensor(q.plus(), q.minus()), q.plus()), 1), /that same state times −1, a global phase no measurement can see/);
+  assert.match(intro(q.tensor(q.tensor(q.plus(), q.minus()), q.plus()), 1), /If it gives 1, they are left in that same state times −1, a global phase no measurement can see, so q1's result changes nothing for q0 q2\.$/);
   assert.equal(intro(q.basis(3, 2), 1), 'Start state: |010⟩. Measuring q1 gives 1 every time. It leaves q0 q2 in |00⟩.');
   assert.equal(intro(q.basis(3, 2), 2), 'Start state: |010⟩. Measuring q2 gives 0 every time. It leaves q0 q1 in |01⟩.');
   assert.match(intro(preset('separate').state, 0, preset('separate').start), /^Start state: q0 = \|\+⟩, q1 = 0\.6\|0⟩ \+ 0\.8\|1⟩, q2 = \|\+⟩, each set on its own\. /);

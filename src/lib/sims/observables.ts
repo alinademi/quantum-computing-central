@@ -252,8 +252,8 @@ export function describe(deg: number, o: Sym, counts: [number, number]): string 
 }
 
 export const guess = makeGuess({
-  question: 'For the starting Surprise matrix and |0⟩, what is the chance of seeing 2?',
-  choices: ['20%', '80%', '100%'],
-  answer: [20,80,100].indexOf(Math.round(100*odds({a:1,b:2,d:-2},stateAt(0))[0])),
-  why: 'Press Surprise under Observable A and |0⟩ under Start state: the odds read 80% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |0⟩ has amplitude 2/√5 along it, and (2/√5)² = 4/5.'
+  question: 'Keep the starting Surprise matrix, but start from |1⟩. What is the chance of seeing 2?',
+  choices: ['20%', '50%', '80%'],
+  answer: [20, 50, 80].indexOf(Math.round(100 * odds({ a: 1, b: 2, d: -2 }, stateAt(90))[0])),
+  why: 'Press |1⟩ under Start state, with Surprise under Observable A: the odds read 20% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |1⟩ has amplitude 1/√5 along it, and (1/√5)² = 1/5.'
 });

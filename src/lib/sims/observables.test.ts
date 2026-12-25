@@ -388,8 +388,8 @@ test('impossible outcomes have no conditional state and tiny nonzero gaps are no
   assert.equal(o.spectrum({a:1e-13,b:0,d:-1e-13}).degenerate,false);
 });
 test('first Guess agrees with independent characteristic roots and normalized eigenvector', () => {
-  // det(A-λI)=(λ-2)(λ+3); v=(2,1)/√5 so Born probability 4/5.
-  assert.equal(o.guess.choices[o.guess.answer], '80%');
+  // det(A-λI)=(λ-2)(λ+3); v=(2,1)/√5, so |1⟩ gives 2 with Born probability 1/5.
+  assert.equal(o.guess.choices[o.guess.answer], '20%');
 });
 
 test('amplitude line: a small real amplitude is never shown as 0, nor one just under 1 as 1', () => {
@@ -431,8 +431,8 @@ test('slider and pile texts', () => {
 });
 
 test('the Guess names the controls that show it, and says why', () => {
-  assert.deepEqual(o.guess.choices, ['20%', '80%', '100%']);
-  assert.equal(o.guess.why, 'Press Surprise under Observable A and |0⟩ under Start state: the odds read 80% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |0⟩ has amplitude 2/√5 along it, and (2/√5)² = 4/5.');
+  assert.deepEqual(o.guess.choices, ['20%', '50%', '80%']);
+  assert.equal(o.guess.why, 'Press |1⟩ under Start state, with Surprise under Observable A: the odds read 20% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |1⟩ has amplitude 1/√5 along it, and (1/√5)² = 1/5.');
 });
 
 test('presets by name, and a preset is matched only when all three entries agree', () => {
@@ -456,5 +456,5 @@ test('texts at their limits: −|0⟩, 0.5%, a rounded percent and one copy with
   assert.deepEqual(o.pctPair(0.005), ['under 1%', 'over 99%']);
   assert.deepEqual(o.pctPair(0.2345), ['23%', '77%']);
   assert.match(o.describe(0, o.PRESETS[3].o, [1, 0]), /Odds: 80% for 2, 20% for −3\. 1 fresh copy gave 2 and was left in its eigenvector\.$/);
-  assert.equal(o.guess.question, 'For the starting Surprise matrix and |0⟩, what is the chance of seeing 2?');
+  assert.equal(o.guess.question, 'Keep the starting Surprise matrix, but start from |1⟩. What is the chance of seeing 2?');
 });

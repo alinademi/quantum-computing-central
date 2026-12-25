@@ -9,42 +9,30 @@ import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab, guess } from '../../lib/sims/deutsch-jozsa.ts';
+import { lab } from '../../lib/sims/deutsch-jozsa.ts';
+import { guess } from '../../lib/sims/deutsch-jozsa.ts';
 
 <Depth level="kid">
 
-Imagine a machine with a button for each secret code, perhaps a million of them. Each button gives a black or a white token. Somebody makes a promise: either all buttons give the same color, or exactly half give black and half give white. Which of the two is it?
+Imagine a machine with a million buttons. Each gives a black or a white token. Somebody promises: all buttons give the same color, or exactly half give black. Which is it?
 
-With ordinary presses, two different colors settle it at once. But if you see the same color again and again, you must press half of the buttons and one more to be sure. If you accept a small risk, it is quick. Press three buttons at random, and if the colors agree, say "all the same". You are right at least three times out of four. With more presses the risk gets as small as you like.
+With ordinary presses, you may need half of the buttons plus one to be sure. With some risk it is quick: press three at random, and if they agree, say "all the same". You are right at least three times out of four.
 
-A quantum machine needs one use, with no risk. You send in one wave with an equal part for every button. The machine turns the part of a button upside down if its token is black. Then you bring all the parts together and read a code. If all parts still match, they add up at the code with only zeros, and you read that code every time. If half of them are upside down, they cancel there, and you never read it.
+A quantum machine needs one use, with no risk. One wave has an equal part for every button. The machine turns the parts of black buttons upside down, and then all parts meet. If all colors are the same, the parts add up at one special reading. If half differ, they cancel there.
 
-The promise matters. If only one button gives black, neither case is true, and you may read only zeros or something else.
-
-In the lab, "Input bits" is the length of a code: with 3 bits there are 8 codes. "Function" says which codes give 1, the black token. "Constant 0" and "Constant 1" give the same answer for all. "Parity" gives 1 if the code has an odd number of 1s. "Threshold half" gives 1 for the second half of the list, the codes that start with 1. "Only zero marked" gives 1 only for the code with only zeros, so it breaks the promise. The last wire is the target, a second wave that lets the machine turn parts upside down. "Oracle U_f" is the machine, used once. "Number of ones" counts the codes that give 1. "Ideal zero-string probability" is the chance to read only zeros.
-
-The picture breaks because a real machine answers one press at a time. Pressing all buttons at once is not the same: the quantum machine gives one reading, not a list of tokens.
+If the promise is broken, one use settles little. The picture breaks because a real machine answers one press at a time.
 
 </Depth>
 
 <Depth level="student">
 
-[Deutsch](/learn/deutsch/) handles one input bit. Here f takes n bits and gives one, so there are N = 2ⁿ inputs. The promise: f is constant, or it is balanced, which means that it is 1 for exactly half of the inputs. The task is to tell which.
+[Deutsch](/learn/deutsch/) has one input bit. Here f takes n bits, so there are N=2ⁿ inputs. The promise: f is constant, or balanced, which means 1 for exactly half of them.
 
-**Classical, always right.** In the worst case you need N/2 + 1 calls. After N/2 equal answers, the other half can still be the same or all different. One more equal answer rules out balanced. For three bits, N = 8 and you may need five calls.
+**Classical.** After N/2 equal answers both are still possible. So a sure answer can take N/2+1 calls: five for N=8. With some risk, call k random inputs and say "balanced" only if you see both values. The error is at most 2·(1/2)ᵏ: 1/4 for k=3.
 
-**Classical, small risk.** Call f on k random inputs. Say "balanced" if you see both values, and "constant" if not. For a constant f this is always right. For a balanced f it is wrong only if all k answers agree: all 0 or all 1, each with chance (1/2)ᵏ. So the error is at most 2 · (1/2)ᵏ. For k = 3 this is 1/4, and for k = 11 it is less than 1/1000, for any n.
+**Quantum.** [H](/learn/hadamard/) on all inputs gives each x the amplitude 1/√N. One [oracle](/learn/oracles/) call with target |−⟩ gives x the sign (−1)^f(x). After H on each input, the amplitude of 00…0 is the average sign. Constant f: ±1, so you always read 00…0. Balanced f: 0, so you never do. Signs +, −, −, + average to 0.
 
-**Quantum, one call, always right.**
-
-1. Start the n input qubits in |0⟩ and the target in |1⟩, and apply [H](/learn/hadamard/) to each. All N inputs now have the same amplitude, 1/√N, and the target is |−⟩.
-2. Call the [oracle](/learn/oracles/) once. By [phase kickback](/learn/phase-kickback/), each input x gets the sign (−1)^f(x).
-3. Apply H to each input qubit. Every x passes on 1/√N of its amplitude to the string 00…0, always with a plus sign. So the amplitude of 00…0 is the sum of the N signs divided by N: their average.
-4. Measure the inputs. If f is constant, the average is 1 or −1, and you always read 00…0. If f is balanced, the signs cancel, the average is 0, and you never read it.
-
-Take two bits and f(x) = 1 for 01 and 10. The signs are +, −, −, + and their average is 0. So you never read 00, and you know that f is balanced.
-
-**If the promise is broken.** Let f be 1 on w of the N inputs. The average sign is 1 − 2w/N, and its square is the chance to read 00…0. For N = 4 and w = 1 this is (1/2)² = 1/4. Now one reading settles little. If you read 00…0, f is not balanced. If you read anything else, f is not constant.
+**Broken promise.** For N=4 and a single 1, the average is 1/2, so 00 has chance 1/4.
 
 </Depth>
 
@@ -73,6 +61,8 @@ The gap of 1 against $2^{n-1}+1$ queries therefore exists only if no error at al
 **History.** Deutsch and Jozsa posed the problem in 1992, and their algorithm called the oracle twice. The version with one call is in [Cleve et al. (1998), Section 3](https://arxiv.org/pdf/quant-ph/9708016v1#page=7), which also states the count of the 1992 algorithm.
 
 </Depth>
+
+In the lab, "Function" says which inputs give 1. "Parity" gives 1 for an odd number of 1s. "Threshold half" gives 1 if the first bit is 1. "Only zero marked" gives 1 only if all bits are 0, so it breaks the promise. The last wire is the target. "Number of ones" counts the inputs that give 1, and "Ideal zero-string probability" is the chance to read only zeros.
 
 <Lab title="Make the zero result disappear" intro="Choose 2 to 4 input bits and a function. Follow the circuit with one query, compare the ideal chance of the string with only zeros, and run shots. One function breaks the promise." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built, and the classical methods. The comparison counts uses of the oracle under the promise: one quantum query, 2^(n−1) + 1 classical queries for an answer that is always right, or a few random ones if a small error is allowed.">
   <Guess {...guess} />

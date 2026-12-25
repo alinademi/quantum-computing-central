@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Pure math for the Postulates stop: the four rules on two qubits, A and B. No DOM.
 // State: each qubit is a unit vector. Joining: the pair is A ⊗ B (A is qubit 0, written on the left, as in quantum.ts).
-// Change: a 4x4 matrix acts on the pair; the rules allow only unitary ones in a closed system.
+// Change: a 4x4 matrix acts on the pair; the rules allow only unitary ones in an isolated system.
 // Measurement: each string 00, 01, 10, 11 comes up with chance |amplitude|^2 (the Born rule), and the state becomes that string.
 // Amplitudes here are real. The rules allow complex ones too; the tool says so.
 import { draw, c, abs, sub, mul, tensor, norm2, probs, matVec, matMul, dagger, kron, inner, I, H, type C, type State, type Matrix } from '../quantum.ts';
@@ -79,7 +79,7 @@ export function isUnitary(m: Matrix, eps = 1e-12): boolean {
   return p.every((row, i) => row.every((x, j) => abs(sub(x, c(i === j ? 1 : 0))) < eps));
 }
 
-/** True for the changes the rules allow in a closed system. */
+/** True for the changes the rules allow in an isolated system. */
 export const allowed = (k: Change): boolean => isUnitary(matrix(k));
 
 // ---- Product or entangled
@@ -131,10 +131,15 @@ export const after = (s: State, j: number): State => project(s, stringProjector(
 
 // ---- Words and numbers the tool shows. Real amplitudes only.
 
-/** One real amplitude to 3 decimals with a true minus sign. A tiny but real amplitude keeps one digit (0.0001), never 0.000. */
+/** v to d decimals, or with more when that would read 1 and v is not 1. */
+const nearOne = (v: number, d: number): string =>
+  Number(v.toFixed(d)) === 1 && Math.abs(v - 1) > DUST ? nearOne(v, d + 1) : v.toFixed(d);
+
+/** One real amplitude to 3 decimals with a true minus sign. A tiny but real amplitude keeps one digit (0.0001), never 0.000,
+ *  and one that is only close to 1 keeps enough digits not to read 1 (0.9999). */
 export function amp(x: number): string {
   const v = Math.abs(x);
-  const s = v === 0 ? '0.000' : v < 0.0005 ? v.toPrecision(1) : v.toFixed(3);
+  const s = v === 0 ? '0.000' : v < 0.0005 ? v.toPrecision(1) : nearOne(v, 3);
   return x < 0 && v !== 0 ? `−${s}` : s;
 }
 
@@ -191,6 +196,12 @@ export const changeLabel: Record<Change, string> = {
   merge: "Not unitary: A's 0 and 1 both go to 0",
 };
 
+/** A qubit by its letter: "A = 0.800|0⟩ + 0.600|1⟩", with "≈" when an amplitude is rounded. */
+export const ketLine = (q: string, b: number): string => {
+  const s = qubit(b);
+  return `${q} ${s.every((a) => Math.abs(Number(a.re.toFixed(3)) - a.re) < DUST) ? '=' : '≈'} ${ket(s)}`;
+};
+
 /** The slider's spoken value: "0.600. Qubit A is 0.800|0⟩ + 0.600|1⟩." */
 export const valueText = (q: string, b: number): string => `${amp(b)}. Qubit ${q} is ${ket(qubit(b))}.`;
 
@@ -201,8 +212,9 @@ export const canMeasure = (out: State, k: Change): boolean => allowed(k) && isSt
 export const chanceCells = (out: State, k: Change): { cells: string[]; total: string } =>
   canMeasure(out, k) ? { cells: born(out).map(pct), total: '100%' } : { cells: ['', '', '', ''], total: 'no odds' };
 
+const startOf = (q: string, b: number) => (name(b) === ket(qubit(b)) ? ketLine(q, b) : `${q} = ${name(b)}`);
 /** "Started as A = |+⟩ and B = |0⟩" */
-export const startText = (bA: number, bB: number): string => `Started as A = ${name(bA)} and B = ${name(bB)}`;
+export const startText = (bA: number, bB: number): string => `Started as ${startOf('A', bA)} and ${startOf('B', bB)}`;
 
 /** The Born rule odds of every string with a nonzero chance, like "00 with chance 50%, 11 with chance 50%". */
 export function oddsText(p: readonly number[]): string {
@@ -222,7 +234,7 @@ export function describe(bA: number, bB: number, k: Change): string {
     } else {
       txt += `The |amplitude|² values now add up to ${totalText(t)}, not 100%, so they cannot be odds. `;
     }
-    return txt + 'This change is not unitary, so the rules forbid it in a closed system. Measuring is off for it.';
+    return txt + 'This change is not unitary, so the rules forbid it in an isolated system. Measuring is off for it.';
   }
   txt += 'The |amplitude|² values still add up to 100%. ';
   txt += isProduct(out) ? 'The pair splits into one state for A and one for B. ' : 'The pair no longer splits into one state for A and one for B: it is entangled. ';

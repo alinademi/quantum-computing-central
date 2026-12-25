@@ -306,13 +306,26 @@ test('Readout: names the start state, the change and the Born odds', () => {
   );
   assert.match(po.describe(S2, 0, 'h'), /^Started as A = \|\+⟩ and B = \|0⟩\. .*gives 1\.000\|00⟩\. .*splits into one state for A and one for B\. Born rule: 00 with chance 100%; the other strings never come up\.$/);
   assert.match(po.describe(0, 0, 'none'), /With no change it stays that way\./);
-  for (const [bA, bB] of pairs) for (const k of po.CHANGES) assert.ok(po.describe(bA, bB, k).startsWith(`Started as A = ${po.name(bA)} and B = ${po.name(bB)}.`));
+  for (const [bA, bB] of pairs) for (const k of po.CHANGES) assert.ok(po.describe(bA, bB, k).startsWith(`${po.startText(bA, bB)}.`));
+});
+
+test('"=" stands only before exact amplitudes, and an amplitude close to 1 does not read 1', () => {
+  assert.equal(po.ketLine('A', S2), 'A ≈ 0.707|0⟩ + 0.707|1⟩');
+  assert.equal(po.ketLine('B', 0.6), 'B = 0.800|0⟩ + 0.600|1⟩');
+  assert.equal(po.ketLine('B', 1), 'B = 1.000|1⟩');
+  assert.equal(po.ketLine('A', 0.01), 'A ≈ 0.9999|0⟩ + 0.010|1⟩'); // √(1 − 0.0001) = 0.99994999
+  assert.equal(po.startText(0.61, S2), 'Started as A ≈ 0.792|0⟩ + 0.610|1⟩ and B = |+⟩');
+  assert.equal(po.startText(-1, 0.6), 'Started as A = −1.000|1⟩ and B = 0.800|0⟩ + 0.600|1⟩');
+  assert.equal(po.amp(-0.99995), '−0.99995');
+  assert.equal(po.amp(1.00004), '1.00004');
+  for (let k = -100; k <= 100; k++) { const a = Math.sqrt(100 * 100 - k * k) / 100; // 0.6 and 0.8, 0.28 and 0.96: the rational ones
+    assert.equal(po.ketLine('A', k / 100).startsWith('A = '), Math.abs(a * 1000 - Math.round(a * 1000)) < 1e-9, `${k}`); }
 });
 
 test('Readout: the not-unitary change says the total and that the rules forbid it', () => {
   const plus = po.describe(S2, 0, 'merge');
   assert.match(plus, /gives 1\.414\|00⟩\. The \|amplitude\|² values now add up to 200%, not 100%, so they cannot be odds\./);
-  assert.match(plus, /not unitary, so the rules forbid it in a closed system\. Measuring is off for it\.$/);
+  assert.match(plus, /not unitary, so the rules forbid it in an isolated system\. Measuring is off for it\.$/);
   assert.match(po.describe(-S2, 0, 'merge'), /gives 0\. The \|amplitude\|² values now add up to 0%/);
   assert.match(po.describe(1, 0, 'merge'), /still add up to 100%, but only because A started as 0 or 1\. Start A as \|\+⟩ and they add up to 200%\./);
 });
@@ -368,8 +381,8 @@ test('Readout: whole sentences for each change', () => {
   const head = 'Started as A = 0.800|0⟩ + 0.600|1⟩ and B = |0⟩. Joined, the pair is 0.800|00⟩ + 0.600|10⟩. ';
   assert.equal(po.describe(0.6, 0, 'none'), head + 'With no change it stays that way. The |amplitude|² values still add up to 100%. The pair splits into one state for A and one for B. Born rule: 00 with chance 64%, 10 with chance 36%; the other strings never come up.');
   // (0.8 + 0.6)² = 1.96.
-  assert.equal(po.describe(0.6, 0, 'merge'), head + "Then sending A's 0 and 1 both to 0 gives 1.400|00⟩. The |amplitude|² values now add up to 196%, not 100%, so they cannot be odds. This change is not unitary, so the rules forbid it in a closed system. Measuring is off for it.");
-  assert.equal(po.describe(1, 0, 'merge'), "Started as A = |1⟩ and B = |0⟩. Joined, the pair is 1.000|10⟩. Then sending A's 0 and 1 both to 0 gives 1.000|00⟩. The |amplitude|² values still add up to 100%, but only because A started as 0 or 1. Start A as |+⟩ and they add up to 200%. This change is not unitary, so the rules forbid it in a closed system. Measuring is off for it.");
+  assert.equal(po.describe(0.6, 0, 'merge'), head + "Then sending A's 0 and 1 both to 0 gives 1.400|00⟩. The |amplitude|² values now add up to 196%, not 100%, so they cannot be odds. This change is not unitary, so the rules forbid it in an isolated system. Measuring is off for it.");
+  assert.equal(po.describe(1, 0, 'merge'), "Started as A = |1⟩ and B = |0⟩. Joined, the pair is 1.000|10⟩. Then sending A's 0 and 1 both to 0 gives 1.000|00⟩. The |amplitude|² values still add up to 100%, but only because A started as 0 or 1. Start A as |+⟩ and they add up to 200%. This change is not unitary, so the rules forbid it in an isolated system. Measuring is off for it.");
   assert.match(po.describe(0.6, 0, 'h'), /Then a Hadamard gate on A gives 0\.990\|00⟩ \+ 0\.141\|10⟩\./); // 1.4/√2 and 0.2/√2
   assert.ok(po.shotsText(0, 0, 'none', new Array(po.CAP).fill(0)).endsWith(' The plot is full. Press Clear to start again.'));
 });

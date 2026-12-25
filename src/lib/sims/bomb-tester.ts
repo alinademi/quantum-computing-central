@@ -214,4 +214,4 @@ export const dotAt = (k: number, g: { pitch: number; cols: number; x0: number },
   [g.x0 + ((k % g.cols) + 0.5) * g.pitch, h - (Math.floor(k / g.cols) + 0.5) * g.pitch];
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "For a live bomb and two balanced splitters, what is the chance of a safe dark click per incident photon?", choices: ["0%", "25%", "50%"], answer: Math.round(mzOdds("live")[2]*100)===25 ? 1 : 0, why: 'With "Live" and "One pass" chosen, half of the bombs go off. In the other half nothing cancels, so half of those photons reach the dark detector: 1/2 × 1/2 = 1/4.'});
+export const guess = makeGuess({question: "For a live bomb and two balanced splitters, what is the chance of a safe dark click per photon sent in?", choices: ["0%", "25%", "50%"], answer: Math.round(mzOdds("live")[2]*100)===25 ? 1 : 0, why: 'With "Live" and "One pass" chosen, half of the bombs go off. In the other half nothing cancels, so half of those photons reach the dark detector: 1/2 × 1/2 = 1/4.'});

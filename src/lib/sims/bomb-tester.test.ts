@@ -264,7 +264,7 @@ test('dots sit one pitch apart, row by row from the bottom', () => {
 });
 
 test('Guess: question, choices and why as shown', () => {
-  assert.equal(bt.guess.question, 'For a live bomb and two balanced splitters, what is the chance of a safe dark click per incident photon?');
+  assert.equal(bt.guess.question, 'For a live bomb and two balanced splitters, what is the chance of a safe dark click per photon sent in?');
   assert.deepEqual(bt.guess.choices, ['0%', '25%', '50%']);
   assert.equal(bt.guess.why, 'With "Live" and "One pass" chosen, half of the bombs go off. In the other half nothing cancels, so half of those photons reach the dark detector: 1/2 × 1/2 = 1/4.');
 });

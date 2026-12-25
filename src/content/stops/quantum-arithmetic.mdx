@@ -52,7 +52,7 @@ The carries are leftover records at the end, so they need [uncomputation](/learn
 
 <Depth level="engineer">
 
-Let $a=\sum_i a_i2^i$ have $n$ bits. An in-place adder on an $m$-bit register is the permutation $|a,b\rangle\mapsto|a,(a+b)\bmod2^m\rangle$. Its inverse subtracts $a$. The two registers must be different: $x\mapsto2x\bmod2^m$ on one register sends both 0 and $2^{m-1}$ to 0, so it is not reversible. Signed numbers in two's complement are added by the same circuit, because they are also numbers modulo $2^m$.
+Let $a=\sum_i a_i2^i$ have $n$ bits. An in-place adder on an $m$-bit register is the permutation $|a,b\rangle\mapsto|a,(a+b)\bmod2^m\rangle$. Its inverse subtracts $a$. The two registers must be different: $x\mapsto2x\bmod2^m$ on one register sends both 0 and $2^{m-1}$ to 0, so it is not reversible. The same circuit adds signed numbers in two's complement if both are written with $m$ bits, because then they are also numbers modulo $2^m$. If $a$ is shorter, first repeat its sign bit, the highest one, until it has $m$ bits. For example, −2 is 10 with two bits and 110 with three.
 
 **Carries.** With $c_0=0$,
 

@@ -58,7 +58,7 @@ const presetName: Record<number, string> = { 0: '0° Bob', 45: '45° split', 90:
       <figure data-box={who}>
         <figcaption>
           <span class="who">{NAME[who]} against Alice</span>
-          <span data-tangle>Tangle {num(who === BOB ? b0.bob : b0.carol)}</span>
+          <span data-tangle>Tangle with Alice {num(who === BOB ? b0.bob : b0.carol)}</span>
         </figcaption>
         {tests.map((t) => (
           <div class="strip">

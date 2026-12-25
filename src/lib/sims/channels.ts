@@ -18,7 +18,6 @@
 //   The result is positive semidefinite iff E is completely positive. A channel also preserves trace on all inputs.
 import { makeGuess } from '../guess.ts';
 import { c, add, mul, scale, conj, norm2, normalize, matMul, matVec, dagger, fromBloch, I, X, Y, Z, type C, type Matrix, type State } from '../quantum.ts';
-import { pct } from '../draw.ts';
 
 export type Kind = 'gate' | 'flip' | 'damp' | 'shrink' | 'drop';
 export type Pt = [number, number];
@@ -63,13 +62,19 @@ export const gap = (a: Matrix, b: Matrix): number =>
 
 // ---- Numbers as text
 
-/** "0.75", "−0.5", "0.063": up to 3 decimals, a real minus sign, never "−0". */
-export const num = (x: number, digits = 2): string => {
-  const t = x.toFixed(digits);
-  return Number(t) === 0 ? (0).toFixed(digits) : t.replace('-', '−');
+/** "0.75", "−0.50": two decimals, a real minus sign, never "−0". More decimals when two would show 0 or 1 for a value that is not. */
+export const num = (x: number): string => {
+  const near = [-1, 0, 1].find((k) => Math.abs(x - k) < 0.005);
+  if (near !== undefined && Math.abs(x - near) < 1e-9) return near.toFixed(2).replace('-', '−');
+  let d = 2;
+  while (near !== undefined && Number(x.toFixed(d)) === near) d++;
+  return x.toFixed(d).replace('-', '−');
 };
-const w3 = (x: number): string => String(Number(x.toFixed(3)));
+/** Up to 4 decimals. Exact for every weight, eigenvalue and trace total here: with whole-percent sliders each is a multiple of 1/400. */
+export const exact = (x: number): string => String(Number(x.toFixed(4))).replace('-', '−');
 export const pointText = (p: Pt): string => `(${num(p[0])}, ${num(p[1])})`;
+/** "= (0.00, 0.50)" when two decimals are exact, else "≈ (0.71, 0.71)". */
+const isPoint = (p: Pt): string => `${p.every((x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9) ? '=' : '≈'} ${pointText(p)}`;
 
 // ---- Start state
 
@@ -113,18 +118,18 @@ export function krausOps(kind: Kind, v: number): Op[] | null {
     items.filter(([, , w]) => w > 0).map(([m, text], k) => ({ name: 'K' + SUB[k], m, text }));
   switch (kind) {
     case 'gate': { const [a,b] = startKet(v); return [{ name: 'K₀', m: S([[a.re, -b.re], [b.re, a.re]]), text: `RY(${v}°)` }]; }
-    case 'flip': return list([[mScale(I, Math.sqrt(1 - p)), `√${w3(1 - p)} · I`, 1 - p], [mScale(X, Math.sqrt(p)), `√${w3(p)} · X`, p]]);
+    case 'flip': return list([[mScale(I, Math.sqrt(1 - p)), `√${exact(1 - p)} · I`, 1 - p], [mScale(X, Math.sqrt(p)), `√${exact(p)} · X`, p]]);
     case 'damp': return list([
-      [S([[1, 0], [0, Math.sqrt(1 - p)]]), `diag(1, √${w3(1 - p)})`, 1],
-      [S([[0, Math.sqrt(p)], [0, 0]]), `√${w3(p)} · |0⟩⟨1|`, p],
+      [S([[1, 0], [0, Math.sqrt(1 - p)]]), `diag(1, √${exact(1 - p)})`, 1],
+      [S([[0, Math.sqrt(p)], [0, 0]]), `√${exact(p)} · |0⟩⟨1|`, p],
     ]);
     case 'shrink': {
       const { identity, pauli } = shrinkWeights(p);
       if (identity < 0) return null;
-      return list([[mScale(I, Math.sqrt(identity)), `√${w3(identity)} · I`, identity],
-        [mScale(X, Math.sqrt(pauli)), `√${w3(pauli)} · X`, pauli], [mScale(Y, Math.sqrt(pauli)), `√${w3(pauli)} · Y`, pauli], [mScale(Z, Math.sqrt(pauli)), `√${w3(pauli)} · Z`, pauli]]);
+      return list([[mScale(I, Math.sqrt(identity)), `√${exact(identity)} · I`, identity],
+        [mScale(X, Math.sqrt(pauli)), `√${exact(pauli)} · X`, pauli], [mScale(Y, Math.sqrt(pauli)), `√${exact(pauli)} · Y`, pauli], [mScale(Z, Math.sqrt(pauli)), `√${exact(pauli)} · Z`, pauli]]);
     }
-    case 'drop': return [{ name: 'K₀', m: S([[1, 0], [0, Math.sqrt(1 - p)]]), text: `diag(1, √${w3(1 - p)})` }];
+    case 'drop': return [{ name: 'K₀', m: S([[1, 0], [0, Math.sqrt(1 - p)]]), text: `diag(1, √${exact(1 - p)})` }];
   }
 }
 
@@ -285,7 +290,7 @@ export function describe(kind: Kind, v: number, theta: number, sample?: ReturnTy
   const parts: string[] = [`${startText(theta)}. ${CHANNELS[kind].name}, ${symbol(kind)} = ${valueShort(kind, v)}.`];
 
   if (!ops) {
-    parts.push(`No set of operators in Kraus form gives this map, because it is not completely positive: the weight on "do nothing" would be ${num(shrinkWeights(v / 100).identity, 3)}, below 0.`);
+    parts.push(`No set of operators in Kraus form gives this map, because it is not completely positive: the weight on "do nothing" would be ${exact(shrinkWeights(v / 100).identity)}, below 0.`);
   } else {
     parts.push(`${ops.length === 1 ? 'One operator' : `${ops.length} operators`}: ${ops.map((o) => `${o.name} = ${o.text}`).join(', ')}.`);
     const tot = completeness(ops);
@@ -295,28 +300,35 @@ export function describe(kind: Kind, v: number, theta: number, sample?: ReturnTy
   }
 
   if (!out.point) parts.push('Nothing survives this map for this start state.');
-  else if (ops && !verdict.keeps) parts.push(`The ideal survival probability is ${num(out.trace)}, and the survivors, rescaled to trace 1, sit at (x, z) = ${pointText(out.point)}.`);
-  else parts.push(`Out comes the point (x, z) = ${pointText(out.point)}, at distance ${num(Math.hypot(...out.point))} from the center${Math.hypot(...out.point) > 1 - 1e-9 ? ': still a pure state' : ''}.`);
+  else if (ops && !verdict.keeps) parts.push(`The ideal chance to survive is ${chanceText(out.trace)}, and the survivors, rescaled to trace 1, sit at (x, z) ${isPoint(out.point)}.`);
+  else {
+    const r = Math.hypot(...out.point), t = num(r);
+    parts.push(`Out comes the point (x, z) ${isPoint(out.point)}, ${r > 1 - 1e-9 ? 'at distance 1 from the center: still a pure state' : `at distance ${Math.abs(r - Number(t)) < 1e-9 ? '' : 'about '}${t} from the center`}.`);
+  }
 
   const eig = pairEigenvalues(kind, v);
-  parts.push(`Half of the pair (|00⟩ + |11⟩)/√2 through the same map gives eigenvalues (rounded) ${eig.map((x) => num(x, 3)).join(', ')}.`);
+  parts.push(`Half of the pair (|00⟩ + |11⟩)/√2 through the same map gives eigenvalues ${eig.map(exact).join(', ')}.`);
   parts.push(verdict.state
-    ? (verdict.keeps ? 'None is negative: a state.' : `None is negative, so the map is completely positive, but they add to ${num(verdict.sum)}, not 1: the trace is not kept.`)
+    ? (verdict.keeps ? 'None is negative: a state.' : `None is negative, so the map is completely positive, but they add to ${exact(verdict.sum)}, not 1: the trace is not kept.`)
     : `The lowest is negative, so the pair would predict an impossible negative probability. No physical process does this, even though one qubit alone comes out as a state.`);
 
   if (sample && ops) {
-    const mean = sample.mean ? ` Average of the dots: (x, z) = ${pointText(sample.mean)}.` : '';
+    const mean = sample.mean ? ` Average of the dots: (x, z) ${isPoint(sample.mean)}.` : '';
     parts.push(`${sample.kept + sample.lost} shots: ${sample.kept} fired an operator${sample.lost ? `, ${sample.lost} were lost` : ''}.${mean}`);
   }
   return parts.join(' ');
 }
 
-/** The chance of each door as a percent, for the operator list. */
-export const chanceText = (p: number): string => pct(p);
+/** A chance as a percent with up to 2 decimals, never 0% or 100% for a real chance between them. */
+export function chanceText(p: number): string {
+  if (p > 1 - 1e-12) return '100%';
+  const t = Number((100 * p).toFixed(2));
+  return p > 0 && t === 0 ? '<0.01%' : t === 100 ? '>99.99%' : `${t}%`;
+}
 
 export const guess = makeGuess({
-  question: 'At the starting settings, what is the chance that the bit flip changes |0⟩ to |1⟩?',
-  choices: ['0%', '25%', '75%', '100%'],
-  answer: ['0%', '25%', '75%', '100%'].indexOf(pct(output('flip', CHANNELS.flip.start, THETA.start).rho[1][1].re)),
-  why: 'The bit-flip setting is 25%. A flip changes the starting |0⟩ to |1⟩; otherwise it remains |0⟩.'
+  question: 'Pick “Damping, drop left out”, set γ to 100% and start as |+⟩ (an RY turn of 90°). What share of the shots is lost, in the ideal model?',
+  choices: ['A quarter', 'Half', 'All'],
+  answer: [0.25, 0.5, 1].findIndex((x) => Math.abs(1 - x - output('drop', 100, 90).trace) < 1e-12),
+  why: 'Set “Chance γ that a 1 drops to 0” to 100% and “Start state: RY turn from 0” to 90°. The one operator kept keeps the 0 part of |+⟩ and removes the 1 part, so the ideal chance to survive is 50%. Every survivor is |0⟩.',
 });

@@ -52,12 +52,12 @@ const presets = [
 
   <p class="tool-readout" aria-live="polite">{describe('standard', ANGLE.start, null)}</p>
   <p class="note" data-parts>{partsText('standard')}</p>
-  <p class="note">Each dot is one shot: a fresh qubit that started in the state you set, measured once, its outcome drawn at random by the Born rule. A batch is 300 shots. Each dot keeps its own random draw, so changing the state or the measurement moves dots between piles instead of re-rolling them. Switching between the trine and the bigger system moves none, because their chances are the same. Only the chances match: the picture does not show the state left after a measurement, which can differ between builds. The dashed line on each pile marks shots × chance. Percents are rounded.</p>
-  <p class="note">In the picture, the solid arrow is the state and the dotted lines are the directions of the parts, with a ring where the arrow's shadow falls on each line. For the trine, the chance of an outcome is 2/3 times the squared length of that shadow, when the arrow has length 1. In the bigger system, the amplitude is √(2/3) times that signed length (the bars), and the chance is the amplitude squared. These are real amplitude arrows, not Bloch arrows: a 90° angle between states here corresponds to 180° on the Bloch sphere. The tool reaches only real amplitudes, corresponding to one great circle of the Bloch sphere. The parts and the chances work for every qubit state, only this picture is limited. Ideal qubits, no noise.</p>
+  <p class="note">Each dot is one shot: a fresh qubit that started in the state you set, measured once, its outcome drawn at random by the Born rule. A batch is 300 shots. Each dot keeps its own random draw, so changing the state or the measurement moves dots between piles instead of re-rolling them. The picture does not show the state left after a measurement. The dashed line on each pile marks shots × chance. Percents marked ≈ are rounded.</p>
+  <p class="note">A projector is the matrix |s⟩⟨s| of one direction: it gives the shadow of an arrow on that line. In the picture, the solid arrow is the state and the dotted lines are the directions of the parts, with a ring where the arrow's shadow falls on each line. These are real amplitude arrows, not Bloch arrows: a 90° angle between states here corresponds to 180° on the Bloch sphere. The tool reaches only real amplitudes, corresponding to one great circle of the Bloch sphere. The parts and the chances work for every qubit state, only this picture is limited. Ideal qubits, no noise.</p>
 </qce-trine-meter>
 
 <script>
-  import { ANGLE, BATCH, OUTCOMES, chances, qutritAmps, parts, foot, batch, outcome, tally, grid, describe, partsText, stateText, valueText, chanceTexts, signed, type Mode } from '../../lib/sims/povm.ts';
+  import { ANGLE, BATCH, OUTCOMES, chances, qutritAmps, parts, foot, batch, outcome, tally, grid, describe, partsText, stateText, valueText, chanceTexts, ampText, type Mode } from '../../lib/sims/povm.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2, RAD = Math.PI / 180;
@@ -102,7 +102,7 @@ const presets = [
           if (k >= names.length) continue;
           $(`[data-name="${k}"]`).textContent = names[k];
           $(`[data-p="${k}"]`).textContent = t[k];
-          $(`[data-a="${k}"]`).textContent = amps ? `amplitude ${signed(amps[k])}` : '';
+          $(`[data-a="${k}"]`).textContent = amps ? `amplitude ${ampText(amps[k])}` : '';
           $(`[data-n="${k}"]`).textContent = shown ? `${n[k]} of ${shown} shots` : '';
         }
         draw();
@@ -213,7 +213,7 @@ const presets = [
             ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
             ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + cw, y0); ctx.stroke(); ctx.setLineDash([]);
             ctx.fillStyle = C.signal; ctx.fillRect(xb - bw2 / 2, Math.min(y0, y0 - h), bw2, Math.max(1.5, Math.abs(h)));
-            text(signed(amps[i]), xb + bw2 / 2 + 6, Math.min(bot - 6, Math.max(top + 6, y0 - h)), C, C.ink, `600 11px ${mono}`, 'left');
+            text(ampText(amps[i]), xb + bw2 / 2 + 6, Math.min(bot - 6, Math.max(top + 6, y0 - h)), C, C.ink, `600 11px ${mono}`, 'left');
           }
         }
 

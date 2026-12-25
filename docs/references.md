@@ -2002,22 +2002,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | purification | watrous-2025-understanding | Hughston–Jozsa–Wootters theorem | https://arxiv.org/pdf/2507.11536v1#page=366 |
 | entanglement-entropy | aaronson-2018-qclec | Section 11.2.1, Entanglement Entropy | https://www.scottaaronson.com/qclec.pdf#page=79 |
 | entanglement-entropy | wilde-qit | Section 11.2.1, Marginal Entropies of a Pure Bipartite State | https://arxiv.org/pdf/1106.1445v8#page=325 |
-| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 14–16) | https://arxiv.org/abs/quant-ph/9511030v1 |
+| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 15–16) | https://arxiv.org/pdf/quant-ph/9511030v1#page=5 |
 | separability | horodecki-1996-ppt | Theorem 3, low-dimensional PPT criterion (p. 8) | https://arxiv.org/abs/quant-ph/9605038v2 |
 | separability | peres-1996-separability | Equations 1–7, partial transpose and example (pp. 2–3) | https://arxiv.org/abs/quant-ph/9604005 |
 | separability | watrous-tqi | Section 6.2.3, Bound entanglement and partial transposition | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360 |
 | monogamy | aaronson-2018-qclec | Section 10.1.2, The GHZ State and Monogamy of Entanglement | https://www.scottaaronson.com/qclec.pdf#page=73 |
-| monogamy | coffman-2000-distributed | Three-qubit inequality and residual tangle (PDF p. 2) | https://arxiv.org/abs/quant-ph/9907047v2 |
-| monogamy | osborne-2006-monogamy | Proof of N-qubit squared-concurrence inequality (PDF p. 2) | https://arxiv.org/abs/quant-ph/0502176v5 |
+| monogamy | coffman-2000-distributed | The tangle (PDF p. 3), the three-qubit inequality (p. 5), mixed states (p. 6) and the three-way tangle (pp. 8-10) | https://arxiv.org/abs/quant-ph/9907047v2 |
+| monogamy | osborne-2006-monogamy | The inequality for any number of qubits, Eq. (1) (PDF p. 1), and its proof (pp. 2-3) | https://arxiv.org/abs/quant-ph/0502176v5 |
 | locc | watrous-tqi | Section 6.1.2, Separable maps and the LOCC paradigm | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=332 |
-| locc | chitambar-2014-locc | LOCC instruments and communication rounds (PDF p. 4) | https://arxiv.org/abs/1210.4583v2 |
+| locc | chitambar-2014-locc | What LOCC allows, round by round (Section 2.2, PDF pp. 5-6) | https://arxiv.org/abs/1210.4583v2 |
 | locc | nielsen-1999-conversion | Theorem 1, deterministic pure-state transformation (PDF p. 1) | https://arxiv.org/abs/quant-ph/9811053v2 |
 | povm | watrous-2025-understanding | General measurement definition | https://arxiv.org/pdf/2507.11536v1#page=330 |
 | povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=340 |
-| povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| povm | dewolf-notes | Section 15.1, projective measurements and POVMs on mixed states (printed p. 128) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
 | channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
 | channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
-| channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/pdf/1106.1445v8#page=147 |
+| channels | wilde-qit | Theorem 4.4.1, Choi-Kraus, and Choi's test | https://arxiv.org/pdf/1106.1445v8#page=151 |
 | channel-representations | watrous-2025-understanding | Stinespring representations | https://arxiv.org/pdf/2507.11536v1#page=303 |
 | channel-representations | watrous-2025-understanding | Choi matrix definition | https://arxiv.org/pdf/2507.11536v1#page=314 |
 | channel-representations | watrous-tqi | Section 2.2.2, Representations and characterizations of channels | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=85 |

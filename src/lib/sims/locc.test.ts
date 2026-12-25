@@ -41,12 +41,12 @@ test('ebits: a Bell pair is exactly 1, a product 0, d even levels log2 d', () =>
 
 test('ebits: known values from the text (0.9/0.1 is 0.47, 50/25/25 is 1.5, 40/40/20 is 1.52, 40/40/10/10 is 1.72)', () => {
   close(L.ebits(W('p90')), -(0.9 * Math.log2(0.9) + 0.1 * Math.log2(0.1)));
-  assert.equal(L.ebitText(L.ebits(W('p90'))), '0.47 ebits');
-  assert.equal(L.ebitText(L.ebits(W('p75'))), '0.81 ebits');
+  assert.equal(L.ebitText(L.ebits(W('p90'))), '≈0.47 ebits');
+  assert.equal(L.ebitText(L.ebits(W('p75'))), '≈0.81 ebits');
   assert.equal(L.ebits(W('b3')), 1.5);
   assert.equal(L.ebitText(L.ebits(W('b3'))), '1.5 ebits');
-  assert.equal(L.ebitText(L.ebits(W('a3'))), '1.52 ebits');
-  assert.equal(L.ebitText(L.ebits(W('a4'))), '1.72 ebits');
+  assert.equal(L.ebitText(L.ebits(W('a3'))), '≈1.52 ebits');
+  assert.equal(L.ebitText(L.ebits(W('a4'))), '≈1.72 ebits');
   assert.equal(L.ebitText(1), '1 ebit');
   assert.equal(L.ebitText(0), '0 ebits');
   assert.equal(L.ebitText(2), '2 ebits');
@@ -273,10 +273,10 @@ test('pileGrid: dots fit in the box', () => {
 test('verdict text names the start state, the rule and the ebits', () => {
   const ok = L.verdictText(L.stateById('bell'), L.stateById('p90'));
   assert.match(ok, /^Yes, every time/);
-  assert.match(ok, /1 ebit became 0\.47 ebits: 0\.53 ebits less/);
+  assert.match(ok, /1 ebit became ≈0\.47 ebits: ≈0\.53 ebits less/);
   const no = L.verdictText(L.stateById('a3'), L.stateById('b3'));
-  assert.match(no, /k = 2 largest weights of the start add up to 0\.8, the target's only to 0\.75/);
-  assert.match(no, /Counting ebits alone would allow it \(1\.52 ebits is at least 1\.5 ebits\)/);
+  assert.match(no, /The 2 largest weights of the start add up to 0\.8, the target's only to 0\.75/);
+  assert.match(no, /Counting ebits alone would allow it \(≈1\.52 ebits is at least 1\.5 ebits\)/);
   const up = L.verdictText(L.stateById('product'), L.stateById('bell'));
   assert.match(up, /^No, never, not even by luck: LOCC cannot raise the number of nonzero weights\. The start has 1, the target 2\./);
   assert.match(L.verdictText(L.stateById('bell'), L.stateById('b3')), /^No, never/);
@@ -284,13 +284,77 @@ test('verdict text names the start state, the rule and the ebits', () => {
   assert.match(no, /^No, not every time/);
   assert.match(L.verdictText(L.stateById('a4'), L.stateById('b3')), /^No, not every time/);
   assert.match(no, /In a change that works every time, that sum can only stay or rise/);
-  // The ebit loss is the difference of the rounded numbers: 1.58 - 0.47 = 1.11.
-  assert.match(L.verdictText(L.stateById('e3'), L.stateById('p90')), /1\.58 ebits became 0\.47 ebits: 1\.11 ebits less, and LOCC cannot take it back every time/);
+  // The ebit loss is rounded once, from log2 3 - 0.46900 = 1.11597.
+  assert.match(L.verdictText(L.stateById('e3'), L.stateById('p90')), /≈1\.58 ebits became ≈0\.47 ebits: ≈1\.12 ebits less, and LOCC can never take it back/);
   assert.match(L.verdictText(L.stateById('bell'), L.stateById('bell')), /same state up to relabeling/);
-  assert.match(L.describe(L.stateById('p90')), /^Two levels, 90\/10 \(weights 0\.9, 0\.1; 0\.47 ebits\)$/);
+  assert.match(L.describe(L.stateById('p90')), /^Two levels, 90\/10 \(weights 0\.9, 0\.1; ≈0\.47 ebits\)$/);
 });
 
-test("Guess: Bell to 90/10 is allowed by the first cumulative weight",()=>{assert.equal(L.guess.choices[L.guess.answer],"Yes");assert.ok(0.5<=0.9);});
+test('all 81 verdicts, word for word, from a table of exact fractions computed apart from this code', () => {
+  // id: list of weights as the page writes it, ebits, number of nonzero weights
+  const T: Record<string, [string, number, number]> = {
+    product: ['0', 0, 1], p90: ['≈0.47', 0.4689955936, 2], p75: ['≈0.81', 0.8112781245, 2], bell: ['1', 1, 2], b3: ['1.5', 1.5, 3],
+    a3: ['≈1.52', 1.5219280949, 3], e3: ['≈1.58', 1.5849625007, 3], a4: ['≈1.72', 1.7219280949, 4], e4: ['2', 2, 4],
+  };
+  // The ten pairs that only luck can change: the first sum that would fall, at the start and in the target.
+  const luck: Record<string, [number, string, string]> = {
+    'p90 p75': [1, '0.9', '0.75'], 'p90 bell': [1, '0.9', '0.5'], 'p75 bell': [1, '0.75', '0.5'], 'b3 a3': [1, '0.5', '0.4'], 'b3 e3': [1, '0.5', '≈0.333'],
+    'a3 b3': [2, '0.8', '0.75'], 'a3 e3': [1, '0.4', '≈0.333'], 'a4 b3': [2, '0.8', '0.75'], 'a4 e3': [1, '0.4', '≈0.333'], 'a4 e4': [1, '0.4', '0.25'],
+  };
+  const exactLoss: Record<string, string> = { 'bell product': '1', 'b3 product': '1.5', 'e4 product': '2', 'b3 bell': '0.5', 'e4 bell': '1', 'e4 b3': '0.5', 'a4 a3': '0.2' };
+  const unit = (s: string) => `${s} ${s === '1' ? 'ebit' : 'ebits'}`;
+  assert.deepEqual(L.STATES.map((s) => s.id), Object.keys(T));
+  for (const a of L.STATES) for (const b of L.STATES) {
+    const key = `${a.id} ${b.id}`, [ea, xa, ra] = T[a.id], [eb, xb, rb] = T[b.id];
+    let want: string;
+    if (a.id === b.id) want = 'These two have the same weights, so they are the same state up to relabeling levels. Nothing to do, and the way back works too.';
+    else if (rb > ra) want = `No, never, not even by luck: LOCC cannot raise the number of nonzero weights. The start has ${ra}, the target ${rb}.`;
+    else if (luck[key]) {
+      const [k, x, y] = luck[key];
+      want = `No, not every time. ${k === 1 ? `The largest weight of the start is ${x}, the target's only ${y}. In a change that works every time, that weight` : `The 2 largest weights of the start add up to ${x}, the target's only to ${y}. In a change that works every time, that sum`} can only stay or rise, so this fails.`
+        + (xb > xa ? ` The target also has more entanglement (${unit(eb)}) than the start (${unit(ea)}), and LOCC cannot raise it on average.`
+          : ` Counting ebits alone would allow it (${unit(ea)} is at least ${unit(eb)}), but the ebit count does not decide this.`)
+        + ' A lucky try can still end with the target.';
+    } else {
+      const n = L.protocol(a.w, b.w)!.length;
+      want = `Yes, every time. Alice measures her half, tells Bob which of ${n} outcomes she got, and each side relabels its levels by the rule for that outcome. ${unit(ea)} became ${unit(eb)}: ${unit(exactLoss[key] ?? `≈${(xa - xb).toFixed(2)}`)} less, and `
+        + (rb < ra ? 'LOCC can never take it back, not even by luck, since the number of nonzero weights cannot rise.' : 'LOCC cannot take it back every time, since that would raise the entanglement.');
+    }
+    assert.equal(L.verdictText(a, b), want, key);
+  }
+});
+
+test('a lucky try reaches every target with no more nonzero weights: a filter on Alice\'s side, for the ten blocked pairs', () => {
+  for (const a of L.STATES) for (const b of L.STATES) {
+    if (b.w.length > a.w.length) continue;
+    const y = [...b.w, 0, 0, 0].slice(0, a.w.length), c2 = Math.min(...a.w.map((x, i) => (y[i] ? x / y[i] : Infinity)));
+    const f = L.filter(a.w, a.w.map((x, i) => Math.min(1, Math.sqrt((c2 * y[i]) / x))));
+    assert.ok(f.p[0] > 0.1, `${a.id} ${b.id}`); closeAll(f.post[0], y);
+  }
+});
+
+test('names, weights, sums, chances and spread as the page prints them', () => {
+  assert.deepEqual(L.STATES.map((s) => [s.name, s.text]), [
+    ['Product state, no link', '1'], ['Two levels, 90/10', '0.9, 0.1'], ['Two levels, 75/25', '0.75, 0.25'], ['Bell pair', '0.5, 0.5'],
+    ['Three levels, 50/25/25', '0.5, 0.25, 0.25'], ['Three levels, 40/40/20', '0.4, 0.4, 0.2'], ['Three levels, even', '1/3, 1/3, 1/3'],
+    ['Four levels, 40/40/10/10', '0.4, 0.4, 0.1, 0.1'], ['Four levels, even', '1/4, 1/4, 1/4, 1/4'],
+  ]);
+  assert.equal(L.stateById('nothing').id, 'product');
+  assert.equal(L.sumsText(W('e3'), 3), '≈0.333, ≈0.667, 1');
+  assert.equal(L.sumsText(W('a4'), 4), '0.4, 0.8, 0.9, 1');
+  assert.deepEqual([0.5, 1, 1 / 3, 0.125, 0.8125].map(L.chanceText), ['50%', '100%', '≈33%', '≈13%', '≈81%']);
+  close(L.spread(100, 0.5), 5); close(L.spread(100, 0.2), 4); close(L.spread(400, 0.1), 6);
+  assert.deepEqual([0, 0.4689955936, 1, 1.5849625007, 2].map(L.gaugeFilled), [0, 9, 20, 32, 40]);
+});
+
+test('Guess: 40/40/10/10 to 50/25/25 needs luck (0.8 > 0.75, four weights to three), and the start screen does not say so', () => {
+  assert.deepEqual(L.guess.choices, ['Yes, every time', 'Not every time, but a lucky try can', 'Never, not even by luck']);
+  assert.equal(L.guess.answer, 1);
+  assert.equal(L.guess.question, 'Alice and Bob share the 40/40/10/10 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?');
+  assert.equal(L.guess.why, 'Pick "Four levels, 40/40/10/10" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.');
+  assert.ok(!/40\/40\/10|50\/25\/25|luck/.test(L.verdictText(L.stateById('bell'), L.stateById('p90'))));
+  for (const s of ['Four levels, 40/40/10/10', 'Three levels, 50/25/25']) assert.ok(L.guess.why.includes(`"${s}"`) && L.STATES.some((x) => x.name === s));
+});
 
 test('rank mismatch is forbidden even for a nonzero Schmidt weight below the old float-dust threshold', () => {
   const eps=2**-40;
@@ -306,5 +370,64 @@ test('zero-success filter cannot normalize an impossible branch', () => {
   const f=L.filter([1,0],[0,1]);
   assert.deepEqual(f.p,[0,1]);
   assert.deepEqual(f.post,[[0,0],[1,0]]);
-  assert.equal(L.guess.choices[L.guess.answer], 'Yes'); // Bell weights 1/2 ≤ 9/10
+});
+
+test('chances of all 33 changes that work every time, from a table of exact fractions computed apart from this code, one outcome per shuffle', () => {
+  const T: Record<string, string> = {
+    'p90 product': '9/10 1/10',
+    'p75 product': '3/4 1/4',
+    'p75 p90': '13/16 3/16',
+    'bell product': '1/2 1/2',
+    'bell p90': '1/2 1/2',
+    'bell p75': '1/2 1/2',
+    'b3 product': '1/2 1/4 1/4',
+    'b3 p90': '13/24 13/48 1/8 1/16',
+    'b3 p75': '2/3 1/3',
+    'b3 bell': '1/2 1/2',
+    'a3 product': '2/5 2/5 1/5',
+    'a3 p90': '5/12 1/4 5/24 1/8',
+    'a3 p75': '7/15 7/30 1/5 1/10',
+    'a3 bell': '3/5 1/5 1/5',
+    'e3 product': '1/3 1/3 1/3',
+    'e3 p90': '17/48 17/48 7/48 7/48',
+    'e3 p75': '5/12 5/12 1/12 1/12',
+    'e3 bell': '1/3 1/3 1/3',
+    'e3 b3': '1/3 1/3 1/3',
+    'e3 a3': '1/3 1/3 1/3',
+    'a4 product': '2/5 2/5 1/10 1/10',
+    'a4 p90': '5/12 1/4 5/48 5/48 1/16 1/16',
+    'a4 p75': '7/15 1/5 7/60 7/60 1/20 1/20',
+    'a4 bell': '16/25 4/25 4/25 1/25',
+    'a4 a3': '1/2 1/2',
+    'e4 product': '1/4 1/4 1/4 1/4',
+    'e4 p90': '13/48 13/48 13/48 1/16 1/16 1/16',
+    'e4 p75': '1/3 1/3 1/3',
+    'e4 bell': '1/4 1/4 1/4 1/4',
+    'e4 b3': '1/2 1/2',
+    'e4 a3': '15/56 15/56 3/14 5/56 5/56 1/28 1/28',
+    'e4 e3': '1/4 1/4 1/4 1/4',
+    'e4 a4': '1/4 1/4 1/4 1/4',
+  };
+  const seen: string[] = [];
+  for (const a of L.STATES) for (const b of L.STATES) {
+    const br = a.id === b.id ? null : L.protocol(a.w, b.w);
+    if (!br) continue;
+    const key = `${a.id} ${b.id}`; seen.push(key);
+    closeAll(L.chances(br), T[key].split(' ').map((s) => { const [n, d = 1] = s.split('/').map(Number); return n / d; }));
+    const after = br.map((x) => L.afterWeights(x, b.w).join());
+    assert.equal(new Set(after).size, after.length, key); // equal shuffles are merged
+  }
+  assert.deepEqual(seen, Object.keys(T));
+});
+
+test('shuffleText: two separate swaps are written as four moves', () => {
+  assert.equal(L.shuffleText([3, 2, 1, 0]), 'move level 1 to 4, level 2 to 3, level 3 to 2, level 4 to 1');
+});
+
+test('pileGrid: the largest pitch in quarter steps, from 1 to 8, that holds the dots', () => {
+  for (const w of [20, 41, 63, 97, 160]) for (const h of [60, 97, 200]) for (const n of [25, 40, 100]) {
+    let best = 1;
+    for (let p = 1; p <= 8 && p <= Math.min(w, h); p += 0.25) if (Math.floor(w / p) * Math.floor(h / p) >= n) best = p;
+    assert.deepEqual(L.pileGrid(w, h, n), { pitch: best, cols: Math.floor(w / best) }, `${w} ${h} ${n}`);
+  }
 });

@@ -279,7 +279,7 @@ test('readout: an own axis rounded from a non-integer best axis that matches T t
   assert.ok(d.gap(u, v, own) < d.traceDistance(u, v));
   assert.equal(d.num(d.gap(u, v, own)), d.num(d.traceDistance(u, v)));
   const s = d.describe(a, b, own, false);
-  assert.match(s, /That matches T to 3 decimals\. Say A on \+: right with chance/);
+  assert.match(s, /That matches T to 3 decimals\. Say A on \+: right with chance about 89%\.$/);
   assert.ok(!/below T/.test(s));
   // A clearly worse axis still says "below T".
   assert.match(d.describe(a, b, own + 60, false), /That is below T/);
@@ -365,10 +365,10 @@ test('readout: names the start states, gives T and F, and agrees with the number
   const [a, b] = [d.START.a, d.START.b], u = d.vecOf(a), v = d.vecOf(b), mu = d.bestAxis(u, v);
   const s = d.describe(a, b, mu, true, 86);
   assert.match(s, /A started as \|0⟩, B as \|\+⟩\./);
-  assert.match(s, /T = 0\.707/); assert.match(s, /F = 0\.500/);
+  assert.match(s, /T ≈ 0\.707/); assert.match(s, /F = 0\.500/);
   assert.match(s, /best axis \(315°\)/);
-  assert.match(s, /A gives \+ with chance 85% and B with chance 15%/);
-  assert.match(s, /right with chance 85%/);
+  assert.match(s, /A gives \+ with chance about 85% and B with chance about 15%/);
+  assert.match(s, /right with chance about 85%/);
   assert.match(s, /86 guesses were right/);
   assert.match(s, /Both are pure/);
   // Another axis: the gap is smaller and the readout says the best axis does better.
@@ -378,7 +378,7 @@ test('readout: names the start states, gives T and F, and agrees with the number
   assert.match(d.describe(a, a, 0, true), /same state/);
   assert.match(d.describe({ angle: 0, len: 0 }, { angle: 99, len: 0 }, 0, true), /same state/);
   // A mix: the range is named.
-  assert.match(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 0, true), /between 0\.293 and 0\.707/);
+  assert.match(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 0, true), /from 1 − √F ≈ 0\.293 to √\(1 − F\) ≈ 0\.707\./);
   // No em or en dashes anywhere in the words.
   for (const p of d.PRESETS) for (const mu2 of [0, 50]) {
     const text = d.describe(p.a, p.b, mu2, mu2 === 0) + p.name + d.nameOf(p.a) + d.nameOf(p.b) + d.angleText(30) + d.lenText(40);
@@ -409,8 +409,40 @@ test('tiny nonzero Bloch separation and PSD square root are not snapped to zero'
   assert.ok(d.boundsOnT(f)[1] > 0);
 });
 
-test('distance Guess is independently the gap between |0⟩ and H|0⟩, not a sampled count', () => {
-  assert.equal(d.guess.choices[d.guess.answer], 'About 71%');
+// Expected numbers worked out by hand: T = |r − s|/2, F = (1 + r·s + √((1 − r²)(1 − s²)))/2, "+" chance (1 + r·m)/2.
+test('whole readouts, to the end: "=" only before exact numbers, "about" for rounded ones, ties say so', () => {
+  const S = (angle: number, len: number): d.St => ({ angle, len }), P = d.PRESETS;
+  const pure = 'Both are pure, so T is at the top of its range.', none = 'No axis does better.';
+  assert.equal(d.describe(P[0].a, P[0].b, 315, true, 86), `A started as |0⟩, B as |+⟩. T ≈ 0.707, F = 0.500. ${pure} Along the best axis (315°), A gives + with chance about 85% and B with chance about 15%, a gap of about 0.707. ${none} Say A on +: right with chance about 85%. In the 100 copies shown, 86 guesses were right.`);
+  assert.equal(d.describe(P[1].a, P[1].b, 0, true), `A started as |0⟩, B as |1⟩. T = 1, F = 0. ${pure} Along the best axis (0°), A gives + with chance 100% and B with chance 0%, a gap of 1. ${none} Say A on +: right with chance 100%.`);
+  assert.equal(d.describe(P[3].a, P[3].b, 0, true), `A started as |0⟩, B as the center I/2 (fully mixed). T = 0.500, F = 0.500. By Fuchs-van de Graaf, this F allows T from 1 − √F ≈ 0.293 to √(1 − F) ≈ 0.707. Along the best axis (0°), A gives + with chance 100% and B with chance 50%, a gap of 0.500. ${none} Say A on +: right with chance 75%.`);
+  // cos² 22.5° for both: no gap at 45°, and rounding dust does not show as a tiny gap.
+  assert.ok(d.describe(P[0].a, P[0].b, 45, false).endsWith('Along your axis (45°), A gives + with chance about 85% and B with chance about 85%, a gap of 0. That is below T. Say A on +: right with chance 50%, where the best axis gives about 85%.'));
+  // Two different chances that round to the same percent: 71.6% and 72.2%.
+  assert.ok(d.describe(S(40, 60), S(200, 30), 200, false).endsWith('Along your axis (200°), A gives + with chance about 22% and B with chance 65%, a gap of about 0.432. That is below T. Say A on −: right with chance about 72%, a little less than the best axis gives.'));
+  // A best axis of 359.98° is about 0°, never 360°.
+  const a = S(0, 37), b = S(1, 1), mu = d.bestStateAxis(a, b);
+  assert.ok(mu > 359.9 && mu < 360);
+  assert.match(d.describe(a, b, mu, true), /Along the best axis \(about 0°\)/);
+  // One degree from opposite, and two nearly equal states: never a false 0 or 1.
+  assert.equal(d.describe(S(0, 100), S(179, 100), 359.5, true), `A started as |0⟩, B as the pure state at 179°. T > 0.999, F < 0.001. ${pure} Along the best axis (about 0°), A gives + with chance over 99.9% and B with chance under 0.1%, a gap of over 0.999. ${none} Say A on +: right with chance over 99.9%.`);
+  assert.match(d.describe(S(0, 1), S(1, 1), 270.5, true), /T < 0\.001, F > 0\.999\. By Fuchs-van de Graaf, this F allows T from 1 − √F < 0\.001 to √\(1 − F\) < 0\.001\./);
+  assert.equal(d.describe(P[0].a, P[0].a, 0, true, 34), 'A started as |0⟩, B as |0⟩. They are the same state: T = 0, F = 1. No measurement tells A from B, and the ideal chance of a right guess is 50%. In the 100 copies shown, 34 guesses were right.');
+});
+
+test('distance Guess: diag(1, 0) − diag(3/4, 1/4) has eigenvalues ±1/4', () => {
+  assert.deepEqual(d.guess, {
+    question: 'A is |0⟩. B is a mix: |0⟩ with chance 75%, else |1⟩. A fair coin picks A or B and you measure it once. How often can your best guess be right?',
+    choices: ['50%: both mostly give 0', '62.5%', '75%'], answer: 1,
+    why: 'Press “|0⟩ and a mix”. The trace distance is 0.250, so the best guess is right with chance ½ + ½T = 62.5%, shown as about 63%. Measure 0 or 1: A always gives 0, B gives 0 in 75% of tries. So a 1 means B, and a 0 is more likely A.',
+  });
+  close((1 + 1 / 4) / 2, 0.625); // say A on 0: right every time for A, a quarter of the time for B
+  close(d.vecOf(d.PRESETS[4].b)[2], 0.75 - 0.25);
+  assert.doesNotMatch(d.describe(d.START.a, d.START.b, 315, true), /75%|62|63|50%/);
+  assert.match(d.guess.why, /“\|0⟩ and a mix”/); assert.equal(d.PRESETS[4].name, '|0⟩ and a mix');
+});
+
+test('the start pair: T is √(−det) of |0⟩⟨0| − H|0⟩⟨0|H, not a sampled count', () => {
   const rho = q.ket0().map(x => q.ket0().map(y => q.mul(x,q.conj(y))));
   const h = q.matVec(q.H,q.ket0());
   const sigma = h.map(x => h.map(y => q.mul(x,q.conj(y))));
@@ -437,5 +469,60 @@ test('every integer-angle pair of orthogonal pure states gives exact ideal endpo
     close(vals.t,d.traceDistanceMatrix(rho,sigma),1e-9);
     close(vals.f,d.fidelityMatrix(rho,sigma),1e-7);
     close(d.stateChance(a,m),d.chanceOf(d.plusProjector(d.axisVec(m)),rho));
+  }
+});
+
+// Reference written from the definitions with plain sines and cosines, not from the lab's formulas.
+test('a grid of settings, center and opposite states included: T, F, best axis, both odds, the rule and the words', () => {
+  const p2 = (s: d.St) => [(s.len / 100) * Math.sin(s.angle * RAD), (s.len / 100) * Math.cos(s.angle * RAD)];
+  const states = [0, 1, 60, 90, 180, 250, 270, 359].flatMap((angle) => [0, 1, 50, 100].map((len) => ({ angle, len })));
+  for (const a of states) for (const b of states) {
+    const [ax, az] = p2(a), [bx, bz] = p2(b), id = JSON.stringify([a, b]);
+    const T = Math.hypot(ax - bx, az - bz) / 2, F = (1 + ax * bx + az * bz + Math.sqrt((1 - (a.len / 100) ** 2) * (1 - (b.len / 100) ** 2))) / 2;
+    const m = d.stateMetrics(a, b), mu = d.bestStateAxis(a, b);
+    close(m.t, T, 1e-12); close(m.f, F, 1e-12);
+    const plus = (x: number, z: number, deg: number) => (1 + x * Math.sin(deg * RAD) + z * Math.cos(deg * RAD)) / 2;
+    if (T < 1e-12) { assert.deepEqual([m.t, m.f, mu], [0, 1, 0], id); continue; }
+    assert.ok(mu >= 0 && mu < 360, id);
+    // Along the best axis A gives "+" more often, by exactly T.
+    close(d.stateChance(a, mu) - d.stateChance(b, mu), T, 1e-12);
+    assert.ok(d.stateSaysAOnPlus(a, b, mu), id);
+    for (const deg of [0, 45, 180, 200, 301]) {
+      const pa = plus(ax, az, deg), pb = plus(bx, bz, deg), g = Math.abs(pa - pb);
+      close(d.stateChance(a, deg), pa, 1e-12); close(d.stateChance(b, deg), pb, 1e-12); close(d.stateGap(a, b, deg), g, 1e-12);
+      const words = d.describe(a, b, deg, false);
+      if (g > 1e-12) { assert.equal(d.stateSaysAOnPlus(a, b, deg), pa > pb, id); assert.ok(words.includes(pa > pb ? 'Say A on +:' : 'Say A on −:'), id); }
+      else assert.equal(d.stateGap(a, b, deg), 0, id);
+      if (Math.abs(g - T) < 1e-13) assert.ok(words.includes('No axis does better.') || words.includes('That matches T to 3 decimals.'), id);
+      else if (T - g > 0.001) assert.ok(words.includes('That is below T.'), id);
+      assert.equal(words.includes('Both are pure'), a.len === 100 && b.len === 100, id);
+    }
+  }
+  for (let len = 0; len <= 100; len++) assert.deepEqual(d.stateMetrics({ angle: 7, len }, { angle: 7, len }), { t: 0, f: 1 });
+  for (let angle = 0; angle < 360; angle++) assert.deepEqual(d.stateMetrics({ angle, len: 0 }, { angle: 7, len: 0 }), { t: 0, f: 1 });
+  // An axis of your own that is exactly the best one.
+  assert.ok(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 0, false).endsWith('Along your axis (0°), A gives + with chance 100% and B with chance 50%, a gap of 0.500. No axis does better. Say A on +: right with chance 75%.'));
+  assert.ok(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 180, false).endsWith('Along your axis (180°), A gives + with chance 0% and B with chance 50%, a gap of 0.500. No axis does better. Say A on −: right with chance 75%.'));
+});
+
+test('percent and slider words, and preset names', () => {
+  assert.deepEqual([0, 0.0004, 0.0005, 0.004, 0.0099, 0.01, 0.6, 0.99, 0.991, 0.9994, 0.9995, 0.9999, 1].map(d.pct),
+    ['0%', '<0.1%', '0.1%', '0.4%', '1.0%', '1%', '60%', '99%', '99.1%', '99.9%', '>99.9%', '>99.9%', '100%']);
+  assert.deepEqual([0, 0.0004, 0.25, 0.707106781, 0.9996, 1].map(d.rel), ['= 0', '< 0.001', '= 0.250', '≈ 0.707', '> 0.999', '= 1']);
+  assert.deepEqual([0, 40, 100].map(d.lenText), ['0 percent, the fully mixed state', '40 percent, a mix', '100 percent, a pure state']);
+  assert.deepEqual(d.PRESETS.map((p) => p.name), ['|0⟩ and |+⟩', '|0⟩ and |1⟩', 'Two pure states 60° apart', 'Pure state and the center', '|0⟩ and a mix']);
+  assert.deepEqual([-360, -1, 0, 720, 361].map(d.wrap), [0, 359, 0, 0, 1]);
+});
+
+test('best axis: exact on one line through the center, and the readout never offers a better one', () => {
+  for (let angle = 0; angle < 360; angle++) for (const [la, lb] of [[1, 2], [37, 100], [50, 13]]) {
+    const a = { angle, len: la }, b = { angle, len: lb }, mu = d.bestStateAxis(a, b);
+    assert.equal(mu, la > lb ? angle : (angle + 180) % 360);
+    if (lb === 100) assert.equal(d.stateChance(b, mu), 0);
+  }
+  assert.equal(d.bestAxis([0, 0, -0.5], [0, 0, 0.5]), 180);
+  for (let i = 0; i < 360; i += 7) for (const len of [1, 60, 100]) {
+    const a = { angle: i, len }, b = { angle: (i * 5 + 40) % 360, len: 101 - len };
+    if (d.stateMetrics(a, b).t > 0) assert.match(d.describe(a, b, d.bestStateAxis(a, b), true), /No axis does better\./);
   }
 });

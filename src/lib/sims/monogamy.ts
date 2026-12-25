@@ -210,22 +210,25 @@ export const NAME: Record<Partner, string> = { 1: 'Bob', 2: 'Carol' };
 /** Test name for people: "0/1" or "+/−". */
 export const basisName = (b: Basis): string => (b === 'Z' ? '0/1' : '+/−');
 
-/** A tangle for people: "0", "1", "0.75", "0.5", and never "0.00" or "1.00" for a value that is not exactly 0 or 1. */
+/** "≈" in front of a rounded text, nothing in front of an exact one. */
+const about = (text: string, v: number): string => (Math.abs(Number(text) - v) < 1e-9 ? text : `≈${text}`);
+
+/** A tangle for people: "0", "1", "0.75", "≈0.97", and never "0.00" or "1.00" for a value that is not exactly 0 or 1. */
 export function num(x: number): string {
   const v = clamp(x);
   if (v === 0 || v === 1) return String(v);
   const r = v.toFixed(2);
   if (r === '0.00') return '<0.01';
   if (r === '1.00') return '>0.99';
-  return r.replace(/0$/, '');
+  return about(r.replace(/0$/, ''), v);
 }
 
-/** A chance as a percent: whole numbers, one decimal near 0 and 100, and never 0% or 100% for a chance that is not exact. */
+/** A chance as a percent: whole numbers, one decimal near 0 and 100, "≈" when rounded, and never 0% or 100% for a chance that is not exact. */
 export function percent(p: number): string {
   const v = clamp(p) * 100;
   if (v > 0 && v < 0.05) return '<0.1%';
   if (v >= 99.95 && v < 100) return '>99.9%';
-  return `${(v > 0 && v < 1) || (v > 99 && v < 100) ? v.toFixed(1) : Math.round(v)}%`;
+  return `${about((v > 0 && v < 1) || (v > 99 && v < 100) ? v.toFixed(1) : String(Math.round(v)), v)}%`;
 }
 
 const amp = (x: number) => x.toFixed(2);
@@ -249,7 +252,7 @@ export function madeText(k: Kind, deg: number): string {
 /** The slider's spoken value. */
 export function sliderText(deg: number): string {
   const b = budget('pass', deg);
-  return `${deg} degrees. Tangle with Bob ${num(b.bob)}, with Carol ${num(b.carol)}.`;
+  return `${deg} ${deg === 1 ? 'degree' : 'degrees'}. Tangle with Bob ${num(b.bob)}, with Carol ${num(b.carol)}.`.replace(/≈/g, 'about ').replace(/</g, 'below ').replace(/>/g, 'above ');
 }
 
 /** The tangle budget in words. */
@@ -296,8 +299,8 @@ export function readout(k: Kind, deg: number, runs: readonly Run[]): string {
 }
 
 export const guess = makeGuess({
-  question: "At the starting angle, how often will Carol's 0/1 result match Alice's?",
-  choices: ['0%', '50%', '100%'],
-  answer: ['0%', '50%', '100%'].indexOf(percent(matchChance('pass', 0, 'Z', CAROL))),
-  why: "Alice is equally likely to read 0 or 1. Carol is still in state |0⟩, independent of Alice and Bob."
+  question: "Set Bob and Carol's gate to 60°. When all three measure 0/1, how often will Carol match Alice?",
+  choices: ['75%', 'About 83%', 'About 88%'],
+  answer: [0.75, 5 / 6, 0.875].findIndex((x) => Math.abs(x - matchChance('pass', 60, 'Z', CAROL)) < 1e-12),
+  why: 'Set "Bob and Carol\'s gate" to 60° and read Carol\'s line "All three measure 0/1": ≈88%. Bob\'s falls to ≈63%. The change is not in step with the angle.',
 });

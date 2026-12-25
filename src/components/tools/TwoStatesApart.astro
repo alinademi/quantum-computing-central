@@ -18,7 +18,7 @@ const states = [
 <qce-two-states-apart class="tool">
   <div class="cols">
     <canvas aria-hidden="true"></canvas>
-    <p class="key">A picture, not a photograph. The disc is a slice of the Bloch ball: the real states, with |0⟩ up and |+⟩ to the right. Pure states sit on the rim, mixes inside, the completely mixed state at the center. The dotted line from A to B is as long as 2T. The solid line is the measurement axis: its filled end is the outcome +, its open end is −, and the small marks on it are where A and B land when dropped straight onto it. The more A lands toward + than B does, the more their odds differ. Under the disc, one band shows T and the range 1 − √F to √(1 − F) that F allows for it. Under that, each dot is one fresh copy, measured once along the axis: filled gave +, open gave −. Each dot keeps its own random draw, so moving a slider flips dots instead of re-rolling them.</p>
+    <p class="key">A picture, not a photograph. The disc is a slice of the Bloch ball: the real states, with |0⟩ up and |+⟩ to the right. Pure states sit on the rim, mixes inside, the fully mixed state at the center. The dotted line from A to B is as long as 2T. The solid line is the measurement axis: its filled end is the outcome +, its open end is −, and the small marks on it are where A and B land when dropped straight onto it. The more A lands toward + than B does, the more their odds differ. Under the disc, one band shows T and the range 1 − √F to √(1 − F) that F allows for it. Under that, each dot is one fresh copy, measured once along the axis: filled gave +, open gave −. Each dot keeps its own random draw, so moving a slider flips dots instead of re-rolling them.</p>
 
     <div class="tool-controls">
       <fieldset>
@@ -69,13 +69,13 @@ const states = [
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(START.a, START.b, mu0, true)}</p>
-  <p class="note">The tool reaches only the real states, one slice of the ball: that is why the angle goes around one circle. T and F follow the same formulas on the whole ball. Length 100% is a pure state; at length 0% the angle makes no difference. Here F = (tr √(√ρ σ √ρ))², or |⟨ψ|φ⟩|² for pure states. The ideal success chance of the better guessing rule is at least 50% when A and B are equally likely. A batch of 100 guesses can do worse or better than that ideal chance. Ideal qubits, no noise; numbers are evaluated in floating point.</p>
+  <p class="note">The tool reaches only the real states, one slice of the ball: that is why the angle goes around one circle. T and F follow the same formulas on the whole ball. Length 100% is a pure state; at length 0% the angle makes no difference. Here F = (tr √(√ρ σ √ρ))², or |⟨ψ|φ⟩|² for pure states. The ideal success chance of the better guessing rule is at least 50% when A and B are equally likely. A batch of 100 guesses can do worse or better than that ideal chance. Ideal qubits, no noise; T, F and the gap are rounded to three decimals.</p>
 </qce-two-states-apart>
 
 <script>
   import {
     SHOTS, PRESETS, START, vecOf, bestStateAxis, axisVec, stateMetrics, boundsOnT, stateChance, stateGap, stateGuessChance, stateSaysAOnPlus,
-    results, countRight, describe, num, pct, nameOf, angleText, lenText, type St,
+    results, countRight, describe, num, rel, pct, nameOf, angleText, lenText, type St,
   } from '../../lib/sims/distance-measures.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
@@ -156,7 +156,7 @@ const states = [
         const {t,f} = stateMetrics(a,b), [lo, hi] = boundsOnT(f);
         const y0 = cy + R + 40, x0 = PAD + 12, span = w - 2 * PAD - 24, X = (p: number) => x0 + p * span, ty = y0 + 34;
         g.font = `500 ${Math.max(11, fs - 1)}px ${token('--mono')}`;
-        label(`T = ${num(t)}, F allows ${num(lo)} to ${num(hi)}`, PAD, y0 + 6, col.ink2, 'left');
+        label(`T ${rel(t)}, F allows ${num(lo)} to ${num(hi)}`, PAD, y0 + 6, col.ink2, 'left');
         for (let i = 0; i <= 50; i++) { const p = i / 50; dot(g, X(p), ty, p >= lo - 1e-9 && p <= hi + 1e-9 ? 2.6 : 1.3, p >= lo - 1e-9 && p <= hi + 1e-9 ? col.signal : col.ink2); }
         dot(g, X(t), ty, 8.5, col.plate); g.lineWidth = 2.2; g.strokeStyle = col.hot; g.beginPath(); g.arc(X(t), ty, 6.5, 0, Math.PI * 2); g.stroke();
         label('0', X(0), ty + 20, col.ink2); label('1', X(1), ty + 20, col.ink2); label('T', X(t), ty - 17, col.hot);

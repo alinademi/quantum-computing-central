@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { g, gadd, gmul, adjoint, multiply, type GMatrix } from './conjugate-transpose.ts';
-import { parseSpectralMatrix, spectralDecomposition, spectralTolerance } from './spectral-theorem.ts';
+import { parseSpectralMatrix, spectralDecomposition, spectralTolerance, matrixGap, toNumeric, checkErrorText } from './spectral-theorem.ts';
+import { matMul, dagger } from '../quantum.ts';
 import { guess, positiveStatus, quadraticForm, complement, isEffect, mathLab } from './positive-matrices.ts';
 
 const get=(s:string)=>parseSpectralMatrix(s);
@@ -121,4 +122,36 @@ test('lab shows hand-worked rows: a positive definite matrix, a projector and a 
     for(const [label,value] of Object.entries(rows))assert.equal(shown[label],value,a+' '+label);
   }
   assert.match(mathLab.run({a:'1 2;3 4',v:'1 1'}).find(r=>r.label==='Hermitian?')!.value,/^No/);
+});
+
+test('lab prints each answer of every yes or no row',()=>{
+  const requires='Requires a nonzero positive semidefinite A.';
+  const cases:[string,string,string,string,string,string][]=[
+    // A, Hermitian, semidefinite, definite, density row, effect
+    ['0 0;0 0','Yes','Yes','No',requires,'Yes'],['1 0;0 1','Yes','Yes','Yes','[1, 0] [0, 1] / 2','Yes'],
+    ['1 -1;-1 1','Yes','Yes','No','[1, -1] [-1, 1] / 2','No'],['1 2;2 1','Yes','No','No',requires,'No'],
+    ['-1 0;0 0','Yes','No','No',requires,'No'],['0 0;0 -1','Yes','No','No',requires,'No'],['-1 0;0 -1','Yes','No','No',requires,'No'],
+  ];
+  for(const [a,hermitian,psd,pd,density,effect] of cases){
+    const shown=Object.fromEntries(mathLab.run({a,v:'1 0'}).map(r=>[r.label,r.value]));
+    assert.deepEqual([shown['Hermitian?'],shown['Positive semidefinite?'],shown['Positive definite?'],shown['Density matrix A / trace(A)']],[hermitian,psd,pd,density],a);
+    assert.equal(shown['Can A be one of two measurement effects?'],effect==='Yes'?'Yes: A and I − A are both positive semidefinite.':'No: A and I − A must both be positive semidefinite.',a);
+  }
+  // Not Hermitian: a triangle, a wrong sign of the imaginary part, and a complex diagonal entry in each place.
+  for(const a of ['2 1;0 2','2 i;i 2','2+i 0;0 2','2 0;0 2+i']){
+    const rows=mathLab.run({a,v:'1 0'});
+    assert.deepEqual(rows.filter((_,j)=>j!==1).map(r=>r.value),['No: not positive semidefinite.','No','No'],a);
+  }
+});
+
+test('each wrong input gets its own message, and the printed check is the computed one',()=>{
+  const shape={name:'InputError',message:'Enter a 2 by 2 matrix.'},pair={name:'InputError',message:'Enter two entries for the test vector, separated by a space.'};
+  for(const bad of [[[g(1n),g(0n)]],[[g(1n)],[g(1n)]]])assert.throws(()=>positiveStatus(bad),shape);
+  assert.throws(()=>quadraticForm(parseSpectralMatrix('1 0;0 1'),[g(1n)]),{name:'InputError',message:'Enter a vector with two entries.'});
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',v:'1'}),pair);
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',v:'x'}),/^InputError: Test vector v, row 1/);
+  const a=parseSpectralMatrix('2 i;-i 2'),s=spectralDecomposition(a)!;
+  const gap=matrixGap(matMul(dagger(s.u),matMul(toNumeric(a),s.u)),s.d);
+  assert.ok(gap>0,'choose an input with a rounding error');
+  assert.equal(mathLab.run({a:'2 i;-i 2',v:'1 0'}).find(r=>r.label==='max |U†AU − D|')!.value,checkErrorText(gap));
 });

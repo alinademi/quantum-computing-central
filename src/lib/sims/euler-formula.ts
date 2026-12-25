@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Polar coordinates and Euler's formula, compared to exact complex multiplication.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
-import { type Gaussian, parseGaussian, mulGaussian, exactModulus, formatGaussian } from './complex-numbers.ts';
+import { type Gaussian, parseGaussian, mulGaussian, exactModulus, formatGaussian, integerSqrt, modulusSquared } from './complex-numbers.ts';
 
 export type Cartesian = { re: number; im: number };
 export type Polar = { radius: number; angle: number | null };
@@ -32,11 +32,13 @@ export function polarProduct(z: Gaussian, w: Gaussian) {
 }
 
 const fmt = (x: number) => (Number(x.toFixed(10))).toString();
+// √n to 10 decimals, rounded in exact integers: a product of two rounded roots can miss the last digit.
+const root = (n: bigint) => fmt(Number((integerSqrt(4n * n * 10n ** 20n) + 1n) / 2n) / 1e10);
 const angle = (x: number | null) => x === null ? 'Undefined at zero' : '≈ ' + fmt(x) + ' rad';
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'z', label: 'Complex number z', initial: '2i', hint: 'Use complex integers such as 2i or 3-2i; parts from −100 to 100.' },
+    { key: 'z', label: 'Complex number z', initial: '2i', hint: 'Use complex integers such as 2i or 3-2i; parts from −100 to 100. In both fields, 1,5 means 1+5i.' },
     { key: 'w', label: 'Complex number w', initial: 'i', hint: 'Use complex integers such as i; parts from −100 to 100.' },
   ],
   run: values => {
@@ -48,7 +50,7 @@ export const mathLab: MathLab = {
       { label: 'Principal angle of z', value: angle(s.a.angle) },
       { label: 'Modulus of w', value: exactModulus(w) },
       { label: 'Principal angle of w', value: angle(s.b.angle) },
-      { label: 'Multiply the moduli', value: '≈ ' + fmt(s.radiusProduct) },
+      { label: 'Multiply the moduli', value: '≈ ' + root(modulusSquared(z) * modulusSquared(w)) },
       { label: 'Add the angles', value: s.angleSum === null ? 'No sum: a factor is zero' : angle(s.angleSum) },
       { label: 'Product modulus (exact)', value: exactModulus(s.product) },
       { label: 'Product principal angle', value: angle(s.p.angle) },

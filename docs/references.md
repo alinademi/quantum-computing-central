@@ -2058,7 +2058,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bell-states | zwiebach-2013-805 | Tensor product notes, Section 3, Bell basis states | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=9 |
 | controlled-gates | watrous-2025-understanding | Multiple systems: Controlled-unitary operations | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#controlled-unitary-operations |
 | controlled-gates | wilde-qit | Section 3.5.3, Controlled Gates | https://arxiv.org/abs/1106.1445 |
-| controlled-gates | barenco-1995-elementary | Lemmas 4.3 and 5.1–5.2, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
+| controlled-gates | barenco-1995-elementary | Lemmas 4.3, 5.1 and 5.2 and Corollary 5.3, pp. 9 to 11, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
 | toffoli | watrous-2025-understanding | Classical computations on quantum computers: Toffoli gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#toffoli-gates |
 | toffoli | watrous-2025-understanding | Multiple systems: The swap operation | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#the-swap-operation |
 | toffoli | shi-2003-universality | Theorem 1.1 (journal: Theorem 1), Toffoli and any basis-changing one-qubit real gate are universal; proof in Section 3 | https://arxiv.org/abs/quant-ph/0205115 |

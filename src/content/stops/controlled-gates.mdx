@@ -74,7 +74,7 @@ $$
 AXBXC=R_Z(\phi)R_Y(\theta)R_Z\bigl(\tfrac{\phi+\lambda}{2}+\tfrac{\lambda-\phi}{2}\bigr)=V.
 $$
 
-Apply C, CNOT, B, CNOT, A to the target, and $P(\gamma)$ to the control. With control 0 the target gets $ABC=I$; with control 1 it gets $e^{i\gamma}AXBXC=U$. So two CNOTs are enough for every one-qubit $U$. This is the construction of [Barenco et al. (1995), Lemma 4.3](https://arxiv.org/pdf/quant-ph/9503016v1#page=9), who write the angles of $R_Y$ and $R_Z$ with the opposite sign.
+Apply C, CNOT, B, CNOT, A to the target, and $P(\gamma)$ to the control. With control 0 the target gets $ABC=I$; with control 1 it gets $e^{i\gamma}AXBXC=U$. So two CNOTs are enough for every one-qubit $U$. This is the construction of [Barenco et al. (1995)](https://arxiv.org/pdf/quant-ph/9503016v1#page=9), Lemmas 4.3, 5.1 and 5.2 and Corollary 5.3, pp. 9 to 11, who write the angles of $R_Y$ and $R_Z$ with the opposite sign.
 
 Angles in the formulas are in radians, in the lab in degrees. The lab uses $\gamma=(\phi+\lambda)/2$, so its U has rows $(\cos\tfrac\theta2,\,-e^{i\lambda}\sin\tfrac\theta2)$ and $(e^{i\phi}\sin\tfrac\theta2,\,e^{i(\phi+\lambda)}\cos\tfrac\theta2)$.
 

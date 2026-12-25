@@ -313,7 +313,7 @@ test('independent undo probability oracle over the whole angle grid', () => {
       nc.predict(d,mode,'undo').pOut.forEach((x,k)=>close(x,u[k]**2));
     }
   }
-  assert.equal(nc.guess.choices[nc.guess.answer], 'No');
+  assert.equal(nc.guess.choices[nc.guess.answer], 'Yes');
 });
 
 test('about: a real count never reads 0, and a tie rounds up in spite of float error', () => {
@@ -359,6 +359,7 @@ test('pile layout picks the biggest dots', () => {
 });
 
 test('the Guess, word for word', () => {
-  assert.deepEqual(nc.guess, { question: 'At the starting + input, with the 0/1 copier, can its output give 01 when read in the 0/1 basis?', choices: ['Yes', 'No'], answer: 1,
-    why: 'The starting copier gives only 00 and 11. Two independent + copies would also give 01 and 10.' });
+  assert.deepEqual(nc.guess, { question: 'Keep the starting + input, but switch to the “+/− copier”. Can “Read both” now give 01?', choices: ['Yes', 'No'], answer: 0,
+    why: 'Pick “+/− copier” under “Copy machine”. It copies + perfectly, so the two outputs are two separate + qubits, and 00, 01, 10 and 11 each have chance 1/4. The 0/1 copier links its outputs instead, and gives only 00 or 11.' });
+  nc.predict(90, 'x', 'read').pOut.forEach((x) => close(x, 0.25)); // |+⟩|+⟩ has four equal amplitudes 1/2
 });

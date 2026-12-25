@@ -209,4 +209,9 @@ export function reportText(deg: number, m: Machine, check: Check, counts: number
   return `${head} ${rest} ${tail}`;
 }
 
-export const guess=makeGuess({question:'At the starting + input, with the 0/1 copier, can its output give 01 when read in the 0/1 basis?',choices:['Yes','No'],answer:predict(90,'z','read').pOut[1]>0?0:1,why:'The starting copier gives only 00 and 11. Two independent + copies would also give 01 and 10.'});
+export const guess = makeGuess({
+  question: 'Keep the starting + input, but switch to the “+/− copier”. Can “Read both” now give 01?',
+  choices: ['Yes', 'No'],
+  answer: predict(90, 'x', 'read').pOut[1] > 0 ? 0 : 1,
+  why: 'Pick “+/− copier” under “Copy machine”. It copies + perfectly, so the two outputs are two separate + qubits, and 00, 01, 10 and 11 each have chance 1/4. The 0/1 copier links its outputs instead, and gives only 00 or 11.',
+});

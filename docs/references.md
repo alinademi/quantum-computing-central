@@ -2168,9 +2168,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | adiabatic | jansen-2007-adiabatic | Theorem 3, a proved bound with gap and derivatives | https://arxiv.org/pdf/quant-ph/0603175v3#page=4 |
 | topological-model | nayak-2008-anyons | Section IV, computing with anyons: Ising braids, then Fibonacci anyons | https://arxiv.org/pdf/0707.1889v2#page=52 |
 | topological-model | freedman-2002-universal | Theorem 4.1, density of the braids | https://arxiv.org/pdf/quant-ph/0001108v2#page=17 |
-| cv-model | lloyd-1999-cv | Full paper | https://arxiv.org/abs/quant-ph/9810082 |
-| cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/abs/quant-ph/0410100 |
-| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/abs/quant-ph/0109047v2 |
+| cv-model | lloyd-1999-cv | Pages 4-5, the Kerr step to all polynomials | https://arxiv.org/pdf/quant-ph/9810082v1#page=4 |
+| cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/pdf/quant-ph/0410100v1#page=48 |
+| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/pdf/quant-ph/0109047v2#page=4 |
 | deutsch | watrous-2025-understanding | Quantum query algorithms: Deutsch's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm |
 | deutsch | aaronson-2018-qclec | Lecture 17.3, Deutsch's Algorithm | https://www.scottaaronson.com/qclec.pdf#page=138 |
 | deutsch | cleve-1997-revisited | Section 2, exact modern Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |

@@ -35,6 +35,8 @@ test('Pauli lab independent Bloch-coordinate and probability oracle for every na
       }
     }
   }
+  // By hand: Y sends (1, 1)/√2 to (−i, i)/√2. H adds to 0 and subtracts to −i, so the odds are 0 and 1.
+  assert.deepEqual(q.probs(run('pauli',{start:'+',axis:'Y',follow:'Hadamard'})[2].state!).map(p=>Math.round(p*1e12)/1e12), [0,1]);
   assert.equal(guess.choices[guess.answer], 'Always 1');
   const f=run('pauli',{start:'+',axis:'Z',follow:'Hadamard'})[2].state!;
   assert.equal(q.abs2(f[0]),0); // no forbidden shot even for u=0
@@ -51,9 +53,9 @@ test('controls, titles, notes and Guess text of the Pauli lab', () => {
     [`${axis} on q0`,`Started as |+i⟩, after ${axis}: the state below is before measurement.`],
     [`${name} on q0`,`Started as |+i⟩, after ${name}: ${end}`],
   ]);
-  assert.equal(guess.question, 'Start in |+⟩. Apply Z and then H. What does a Z measurement (0 or 1) give?');
+  assert.equal(guess.question, 'Start in |+⟩. Apply Y and then H. What does a Z measurement (0 or 1) give?');
   assert.deepEqual(guess.choices, ['Always 0','Always 1','50% for each']);
-  assert.equal(guess.why, 'Z changes |+⟩ to |−⟩, which has the same odds of 0 and 1. H then turns |−⟩ into |1⟩. In the lab, set "Start state" to |+⟩, "Axis" to Z, "Second operation" to Hadamard and "Show state" to After second gate.');
+  assert.equal(guess.why, 'Y turns the arrow of |+⟩ to the opposite side, to |−⟩. H then turns |−⟩ into |1⟩. In the lab, set "Start state" to |+⟩, "Axis" to Y, "Second operation" to Hadamard and "Show state" to After second gate.');
 });
 test('amplitudes of all six states after X, Y and Z, with the signs and factors i written out by hand', () => {
   const r = Math.SQRT1_2, c = q.c;

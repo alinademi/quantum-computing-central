@@ -466,6 +466,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aliferis-2005-threshold | Aliferis, Gottesman and Preskill | 2005 | Quantum accuracy threshold for concatenated distance-3 codes | arXiv | Paper | Research | - | arXiv:quant-ph/0504218 | https://arxiv.org/abs/quant-ph/0504218 | Published 2006 |
 | horodecki-1997-distillability | Horodecki, Horodecki and Horodecki | 1997 | Inseparable Two Spin-1/2 Density Matrices Can Be Distilled to a Singlet Form | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.574 | arXiv:quant-ph/9607009 | https://arxiv.org/abs/quant-ph/9607009 | arXiv title: "Distillability of Inseparable Quantum Systems" |
 | aaronson-2004-stabilizer | Aaronson and Gottesman | 2004 | Improved simulation of stabilizer circuits | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.052328 | arXiv:quant-ph/0406196 | - | - |
+| jozsa-2013-clifford | Jozsa and Van den Nest | 2013 | Classical simulation complexity of extended Clifford circuits | arXiv | Preprint | Research | - | arXiv:1305.6190 | https://arxiv.org/abs/1305.6190v1 | v1 read, Theorem 2, PDF p. 10 |
 | aaronson-2003-spatial | Aaronson and Ambainis | 2003 | Quantum Search of Spatial Regions | arXiv | Paper | Research | - | arXiv:quant-ph/0303041 | https://arxiv.org/abs/quant-ph/0303041 | - |
 | aaronson-2005-npcomplete | Aaronson | 2005 | Guest Column: NP-complete problems and physical reality | ACM SIGACT News | Review | University | 10.1145/1052796.1052804 | arXiv:quant-ph/0502072 | https://arxiv.org/abs/quant-ph/0502072 | - |
 | aaronson-2005-postselection | Aaronson | 2005 | Quantum computing, postselection, and probabilistic polynomial-time | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2005.1546 | arXiv:quant-ph/0412187 | https://arxiv.org/abs/quant-ph/0412187 | - |
@@ -1243,6 +1244,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | veitch-2014-magic | Veitch et al. | 2014 | The resource theory of stabilizer quantum computation | New Journal of Physics | Paper | Research | 10.1088/1367-2630/16/1/013009 | arXiv:1307.7171 | - | - |
 | vidal-2003-simulation | Vidal | 2003 | Efficient Classical Simulation of Slightly Entangled Quantum Computations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.91.147902 | arXiv:quant-ph/0301063 | - | - |
 | vidal-2004-universal | Vidal and Dawson | 2004 | Universal quantum circuit for two-qubit transformations with three controlled-NOT gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.010301 | arXiv:quant-ph/0307177 | - | - |
+| shende-2004-recognizing | Shende, Bullock and Markov | 2004 | Recognizing small-circuit structure in two-qubit operators | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.012310 | arXiv:quant-ph/0308045 | https://arxiv.org/abs/quant-ph/0308045v3 | arXiv title: "Recognizing Small-Circuit Structure in Two-Qubit Operators and Timing Hamiltonians to Compute Controlled-Not Gates"; v3 read, Propositions III.1 to III.3, PDF p. 2 |
 | villalonga-2021-gbs | Villalonga et al. | 2021 | Efficient approximation of experimental Gaussian boson sampling | arXiv | Paper | Research | - | arXiv:2109.11525 | https://arxiv.org/abs/2109.11525 | - |
 | viola-1999-decoupling | Viola, Knill and Lloyd | 1999 | Dynamical Decoupling of Open Quantum Systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.2417 | arXiv:quant-ph/9809071 | - | - |
 | wack-2021-clops | Wack et al. | 2021 | Quality, Speed, and Scale: three key attributes to measure the performance of near-term quantum computers | arXiv | Paper | Research | - | arXiv:2110.14108 | - | - |
@@ -2135,16 +2137,16 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | decomposition | aaronson-2018-qclec | Section 16.1, Complexity of General Unitaries: Counting Argument | https://www.scottaaronson.com/qclec.pdf#page=124 |
 | decomposition | shende-2006-synthesis | Section 1 and appendix A, gate-count bounds | https://arxiv.org/abs/quant-ph/0406176 |
 | decomposition | barenco-1995-elementary | Section VIII, two-level unitary decomposition | https://arxiv.org/abs/quant-ph/9503016 |
-| two-qubit-synthesis | vatan-2004-optimal | Theorems 5–6 and Figs. 6–7 | https://arxiv.org/abs/quant-ph/0308006 |
-| two-qubit-synthesis | vidal-2004-universal | Theorems 1–2, three-CNOT synthesis | https://arxiv.org/abs/quant-ph/0307177 |
-| qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages#routing-stage |
-| qubit-routing | li-2019-sabre | Full paper | https://arxiv.org/abs/1809.02573 |
+| two-qubit-synthesis | vatan-2004-optimal | Theorems 5 and 6 and Figs. 6 and 7 (PDF p. 4) | https://arxiv.org/pdf/quant-ph/0308006v3#page=4 |
+| two-qubit-synthesis | vidal-2004-universal | Theorems 1 and 2, when three CNOTs are needed (PDF pp. 1 to 3) | https://arxiv.org/pdf/quant-ph/0307177v2#page=2 |
+| qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages#routing-stage |
+| qubit-routing | li-2019-sabre | Section IV, the search, the reverse pass and the cost function (PDF pp. 5 to 8) | https://arxiv.org/pdf/1809.02573v2#page=5 |
 | stabilizer-states | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | stabilizer-states | aaronson-2018-qclec | Lecture 28, The Stabilizer Formalism | https://www.scottaaronson.com/qclec.pdf#page=249 |
-| stabilizer-states | aaronson-2004-stabilizer | Full paper | https://arxiv.org/abs/quant-ph/0406196 |
+| stabilizer-states | aaronson-2004-stabilizer | Theorem 1 and section III, states fixed by Pauli rules and their storage (PDF p. 3) | https://arxiv.org/pdf/quant-ph/0406196v5#page=3 |
 | gottesman-knill | dewolf-notes | Section 20.3, Efficient simulation of Cliffords: Gottesman-Knill theorem | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=187 |
 | gottesman-knill | aaronson-2018-qclec | Section 28.1, The Gottesman-Knill Theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |
-| gottesman-knill | aaronson-2004-stabilizer | Full paper | https://arxiv.org/abs/quant-ph/0406196 |
+| gottesman-knill | aaronson-2004-stabilizer | Section III, the tableau algorithm and its costs (PDF pp. 3 to 5) | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | solovay-kitaev | childs-notes | Chapter 2, Efficient universality of quantum circuits | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=15 |
 | solovay-kitaev | kuperberg-2023-solovay | Theorem 1.1, improved length exponent (2025 revision of 2023 preprint) | https://arxiv.org/abs/2306.13158v2 |
 | solovay-kitaev | dawson-2005-solovay | Sections 3–5, recurrence and commutator construction | https://arxiv.org/abs/quant-ph/0505030 |

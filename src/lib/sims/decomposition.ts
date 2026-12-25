@@ -13,7 +13,7 @@ export function twoLevel(u:Matrix):Op[]{
  const diagonal=m.map((r,i)=>r.map((a,j)=>i===j?a:c(0)));
  return [op('Diagonal phases',diagonal,0,1),...gs.reverse().map(g=>({...g,matrix:dagger(g.matrix)}))];
 }
-import { controlledEuler, implementation } from './controlled-gates.ts';
+import { controlledEuler, gapText, implementation } from './controlled-gates.ts';
 const phase=(a:{re:number;im:number})=>Math.atan2(a.im,a.re);
 // Only the 4x4 lab uses this elementary decomposition.
 export function elementary(factors:Op[]):Op[]{
@@ -48,8 +48,6 @@ export function elementary(factors:Op[]):Op[]{
  return kept;
 }
 export const parameterBound=(n:number)=>{if(!Number.isInteger(n)||n<1||n>26)throw Error('Use 1–26 qubits');return (4**n-1)/15;};
-// Doubles leave a gap near 10⁻¹⁶ even when the factors are exact; print it as a number only when it is more than rounding.
-export const gapText=(gap:number)=>gap<1e-12?'0 up to rounding (below 10⁻¹²)':'≈ '+gap.toExponential(2);
 const atLeast=(n:number)=>row('Almost every '+n+'-qubit unitary needs at least',Math.ceil(parameterBound(n)).toLocaleString('en-US')+' one- or two-qubit gate'+(n===2?'':'s'));
 // Long angles in the names, two decimals each. After applyExactSupport, which reads the full names.
 const tidy=(t:string)=>t.replace(/-?\d+\.\d{5,}/g,x=>'≈ '+(+x).toFixed(2));

@@ -50,7 +50,7 @@ test('every row of the last step, for each target and factor size',async()=>{
  for(const [example,[two,given,givenCx,small,cnots]] of Object.entries(want))for(const mode of ['Elementary gates','Two-level factors']){
   const steps=lab.run({example,mode,a:'0',b:'0'}),last=steps.at(-1)!,drawn=last.diagram!.ops;
   assert.deepEqual(last.rows!.map(r=>r.label+': '+r.value),['Two-level factors, besides the diagonal phases: '+two,'Given target gate count: '+given,'Given target CNOT count: '+givenCx,'Constructive elementary gate count: '+small,'Constructive CNOT count: '+cnots,'KAK upper bound on CNOT count: 3',
-   'Almost every 2-qubit unitary needs at least: 1 one- or two-qubit gate','Almost every 4-qubit unitary needs at least: 17 one- or two-qubit gates','Almost every 8-qubit unitary needs at least: 4,369 one- or two-qubit gates','Almost every 12-qubit unitary needs at least: 1,118,481 one- or two-qubit gates','Largest error in the rebuilt matrix: 0 up to rounding (below 10⁻¹²)']);
+   'Almost every 2-qubit unitary needs at least: 1 one- or two-qubit gate','Almost every 4-qubit unitary needs at least: 17 one- or two-qubit gates','Almost every 8-qubit unitary needs at least: 4,369 one- or two-qubit gates','Almost every 12-qubit unitary needs at least: 1,118,481 one- or two-qubit gates','Largest error in the rebuilt matrix: '+(example==='SWAP'&&mode==='Two-level factors'?'0':'0, apart from computer rounding below 10⁻¹²')]);
   assert.equal(drawn.length,mode==='Elementary gates'?small:two+1);assert.equal(steps.length,drawn.length+1);
   if(mode==='Elementary gates')assert.equal(drawn.filter(o=>o.name==='CNOT').length,cnots);
   assert.match(last.note,/: This constructive factorization is not an optimizer\. Compare it with the given target circuit, or the three-CNOT upper bound for a different synthesis method\.$/);
@@ -59,9 +59,8 @@ test('every row of the last step, for each target and factor size',async()=>{
  assert.deepEqual(guess.choices,['15','17','255']);assert.equal(guess.answer,1);
  assert.equal(guess.why,'Without the global phase there are 4⁴ − 1 = 255 real parameters, and one gate supplies at most 15: 255 ÷ 15 = 17. Move “Step” to the end and read the row “Almost every 4-qubit unitary needs at least”.');
 });
-test('a rounding gap is not printed as a real one, a real gap keeps its size, long angles are marked as rounded',async()=>{
- const {gapText,lab}=await import('./decomposition.ts');
- assert.deepEqual([0,5.117875e-16,9e-13,1e-12,.03125,1.4142].map(gapText),['0 up to rounding (below 10⁻¹²)','0 up to rounding (below 10⁻¹²)','0 up to rounding (below 10⁻¹²)','≈ 1.00e-12','≈ 3.13e-2','≈ 1.41e+0']);
+test('long angles are marked as rounded',async()=>{
+ const {lab}=await import('./decomposition.ts');
  const steps=lab.run({example:'Rotations and CNOT',mode:'Elementary gates',a:'0',b:'0'});
  // By hand: the two angles are θ/2 with cos θ = 1/5 and cos θ = −1/4.
  const half=(x:number)=>(Math.acos(x)*90/Math.PI).toFixed(2);

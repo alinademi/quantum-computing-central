@@ -56,6 +56,16 @@ All 128 settings were rebuilt by repeated adding and doubling and compared as te
 
 The student level names exponential growth, the engineer level defines it and gives a count between the two classes (P3). Long counts in the lab show their number of digits.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [9108329b](https://github.com/alinademi/quantum-computing-central/commit/9108329b4737e3b430d3101beabab9c6e73a1d8d).
+
+P3: "oracle queries" had no meaning on the page (line 49). All three levels were read again; nothing else changed.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| bo-L1 | A query is one use of a given function (line 49) | PROVEN consistent | Wording of the query model on this site |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay; no source row or reader link changed.

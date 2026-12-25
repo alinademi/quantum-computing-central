@@ -64,6 +64,17 @@ The script `check.py` recomputed every row of the lab from its own formulas and 
 
 For k ≥ 1 no fraction with denominator at most q_k is closer to x than p_k/q_k (P4). The new test tries every fraction for all n/d with abs(n) ≤ 40 and d ≤ 40, and holds the counterexample 2/3 for k = 0. The student level says the same in words. The order-finding step defines y, Q, the base b and N.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [0d8a193f](https://github.com/alinademi/quantum-computing-central/commit/0d8a193f6d06fa3c78b8349ce7454007f39c8b92).
+
+P2: the student level said that a close convergent proposes the order, but not close to what (line 40). P3: the linked page states its theorem for x ≥ 0 only, now said next to the shift argument (line 55).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| cf-L1 | In order finding the measured fraction is likely to be close to s/r with r the unknown order (line 40) | SOURCE-VERIFIED | de Wolf 5.3: the measured b/q is not exactly c/r but within 1/(2q) of it with probability at least 4/π²; c is not known |
+| cf-L2 | Adding an integer to x and p/q keeps the error and the denominator (line 55) | PROVEN | (x + m) − (p + mq)/q = x − p/q, and gcd(p + mq, q) = gcd(p, q) |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

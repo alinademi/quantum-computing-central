@@ -61,6 +61,18 @@ Left as it is: no reading link covers hypothesis tests. OpenStax, *Introductory 
 
 An average over independent shots under the same conditions has standard error σ/√n with σ the standard deviation of one shot's score, whatever the score is; √(p(1−p)/n) is the 0 or 1 case (P1). XEB averages 2^n p(s) − 1, as the site's XEB lesson defines it. If the chance were (1/40)^(1/10), ten ones would have chance 1/40 = 2.5%. The level is fixed before the data (P2). Coverage 1002/1024 in the example (P3). The advice on the interval is from Brown, Cai and DasGupta, Section 4.2.1: they call it not a good choice for practical use unless the coverage guarantee is demanded, and say that better exact methods exist even then.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [8f092a1e](https://github.com/alinademi/quantum-computing-central/commit/8f092a1e8be9f9021d74783ea93fb482c643bca3).
+
+P2: the 95% rule and the averages of quantum runs did not say "fresh tosses, one fixed chance" next to the claim (lines 18, 20). P2: the engineer level used P_p, the binomial coefficient, "unbiased", "cross-covariance" and "degenerate nulls" without a meaning (lines 40, 42, 48, 66, 72, 74). P3: what a 5% level promises, and that σ is usually estimated (lines 32, 34).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| st-L1 | With this p-value a true claim is rejected at the 5% level at most 5% of the time (line 32) | PROVEN | Rejecting means one tail below α/2; each side has chance below α/2 or never happens (P2) |
+| st-L2 | For independent shots the mean of (X_i − μ)(X_j − μ) is zero for i ≠ j (line 40) | PROVEN | The mean of a product of independent variables is the product of the means, 0·0 |
+| st-L3 | One fair bit copied ten times gives an observed fraction with mean 1/2 and standard error 1/2 (line 74) | PROVEN | The fraction is 0 or 1 with chance 1/2 each |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

@@ -59,6 +59,16 @@ The earlier audit accepted the tests as adequate (DF7). The planted errors show 
 
 All levels now name frequency (P2). The student level gives the turns for N = 4. The answer compares the FFT with direct sums on long lists (P3). The lab prints 8 decimals.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [14d3e5db](https://github.com/alinademi/quantum-computing-central/commit/14d3e5db387c35ab2c3c6d843f5da475c289827d), [3cd95583](https://github.com/alinademi/quantum-computing-central/commit/3cd95583d91253026dd65e3f49b58e8f24db461d).
+
+P2: the student level called the index the frequency while the engineer level gave −k/N, so a learner saw two rules (lines 36, 68). P3: O was used without a meaning or link (line 83), and "root factors" were not named (line 54).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| df-L1 | Wave k turns clockwise by k/N of a circle per entry; counted counterclockwise this is −k/N; whole turns change nothing (lines 36, 68) | PROVEN | The ratio of neighbouring entries of b_k is e^(−2πik/N), and e^(2πim) = 1 for integer m |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay; no source row or reader link changed. The 1e-8 tolerance is tested, not proven for every browser, as the lab says.

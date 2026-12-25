@@ -63,6 +63,17 @@ The script `check.py` recomputed every row of the lab from its own formulas and 
 
 Euclid is now explained in both directions, the kid level says that powers return to 1 exactly when the multiplier and the number of spots share no divisor above 1 (P3), and the bound is proved with N+1 powers (P3).
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [16e4bcd7](https://github.com/alinademi/quantum-computing-central/commit/16e4bcd74798a07cf4a48f750020ce79581f6661).
+
+P2: the student recipe said "repeat the division" without saying of what (line 38). P3: "the multiplier" and "coprime bases" had no clear meaning (lines 20, 28).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ma-L1 | One division step a = qb + r keeps every common divisor, so the gcd does not change (line 38) | PROVEN | d divides a and b exactly when it divides b and r, as r = a − qb |
+| ma-L2 | For N ≥ 1, powers of a return to 1 modulo N exactly when gcd(a, N) = 1 (lines 20, 28) | PROVEN | If a·a^(r−1) = 1 + mN, a common divisor divides 1. The other direction: the bound proof above |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

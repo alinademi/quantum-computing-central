@@ -53,6 +53,17 @@ All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay o
 
 The answer keeps one end at the point (de-02). The kid level asks for right angles (P1). The student level shows both quotients. The engineer level defines the dot product, the length and the directional derivative, states Cauchy-Schwarz and links to the lesson that proves it (P1).
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [c2f2e2ec](https://github.com/alinademi/quantum-computing-central/commit/c2f2e2ec59aafa5a8cd0a7abd6e2b5e441b001b2).
+
+P2: the kid definition let one side decide the slope, against the myth on the same page (line 16). P2: "differentiable" for several variables had no meaning at student level (line 36). P3: "circuit training" at kid level (line 20).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| de-L1 | The slope exists when the steps to the right and to the left approach the same number (line 16) | PROVEN | Two-sided limit; \|x\| at 0 gives 1 and −1 |
+| de-L2 | Differentiable means that very close to the point the graph looks like a flat, possibly tilted, plane (line 36) | PROVEN consistent | F(a+v) = F(a) + g·v + R(v) with R(v)/‖v‖ → 0; said for two variables, the case on the page |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay; no source row or registry reader link changed. The new link goes to the lesson inner-product on this site.

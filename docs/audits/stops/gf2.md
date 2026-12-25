@@ -58,6 +58,19 @@ The script `check.py` recomputed every row of the lab from its own formulas and 
 
 Student and engineer levels now define the two bits of a Pauli matrix and show X times Z: 10 XOR 01 = 11, which is Y, with XZ = −iY (P4). The kid level names the use in plain words. The worked table draws its bar.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [75c19a85](https://github.com/alinademi/quantum-computing-central/commit/75c19a85bb5c344b505a761ef98faefa2385514e).
+
+P2: field, rank, pivot, kernel and independent rows were used without a meaning, and the student level did not say how the equations of Simon's algorithm arise (lines 26, 36, 38, 48, 50, 58).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| gf-L1 | A solvable system with n unknowns and rank r has 2^(n−r) solutions; the example has 2^(3−2) = 2 (line 36) | PROVEN | Each choice of the n−r free bits fixes the pivot bits; 010 and 101 enumerated |
+| gf-L2 | Column by column elimination with one unused pivot row clears every other 1 in that column (line 48) | PROVEN | Every nonzero entry is 1, so one XOR clears it; used rows have 0 there or are cleared too, and the pivot row has 0 in earlier pivot columns |
+| gf-L3 | Rows over GF(2) are linearly independent exactly when none is zero or an XOR of others (line 58) | PROVEN | A nontrivial zero combination is an XOR of some rows equal to 0; move one row across |
+| gf-L4 | Each run of Simon's algorithm gives one equation about the hidden string (lines 38, 58) | SOURCE-VERIFIED | de Wolf 3.2: each run gives y with y·s = 0 |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed. Other lessons do not use a column line in a table; that was searched.

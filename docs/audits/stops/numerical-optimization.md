@@ -55,6 +55,18 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 In VQE and QAOA the variables are gate angles and the cost is D(θ) = ⟨ψ(θ)|M|ψ(θ)⟩, estimated by repeated preparation and measurement (de Wolf 19.4.1: f(θ) can be computed approximately by repeatedly preparing the state and measuring M; the energy for VQE; QAOA as a structured version). M is minus the score when QAOA maximizes a score: the smallest D is then the largest average score, because ⟨−C⟩ = −⟨C⟩. A finite number of measurements gives an average that differs from ⟨M⟩ in general, which is the error ξ.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [44bad79f](https://github.com/alinademi/quantum-computing-central/commit/44bad79ff94f6c015dcaabfcc8860e6c3d59d395).
+
+P2: the kid claim that a short step lowers the cost had no smoothness condition (line 18). P2: the student level did not say what VQE and QAOA look for, and the engineer formula was not said to be an average result (lines 36, 63). P3: "noisy" at kid level (line 20).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| no-L1 | On a smooth path a short enough downhill step lowers the cost when the slope is not zero (line 18) | PROVEN | D(x − ηD'(x)) = D(x) − ηD'(x)² + o(η). Without smoothness it can fail to have a slope at all |
+| no-L2 | ⟨ψ|M|ψ⟩ is the average result of measuring a Hermitian M on the state (line 63) | PROVEN | Σ m‖P_mψ‖² = ⟨ψ|Σ mP_m|ψ⟩; same rule as the expectation-values lesson |
+| no-L3 | VQE looks for a low energy, QAOA for a good answer to a problem with many choices (line 36) | SOURCE-VERIFIED | de Wolf 19.4.1 |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

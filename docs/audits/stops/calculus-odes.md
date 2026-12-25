@@ -61,6 +61,18 @@ Left as it is: the Zwiebach reading link opens at Section 2.2; the solution for 
 
 The kid level states the rule with −i times H in place of k, says that e is the number for which the rate of e^t is e^t, and that e^(−iEt) has size 1 and turns by the angle Et (clockwise for positive Et): P1, P3. The student level quotes e^(−iθ) = cos θ − i sin θ and works out the bit-flip example from the two eigenvectors: P3. The engineer level derives the eigenstate rule from coordinates in an eigenbasis: P2.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [bf7a139c](https://github.com/alinademi/quantum-computing-central/commit/bf7a139c62ccd33727340b371f54ffb608ad182d).
+
+P2: "fixed number k" stood after the claim it limits, the kid level did not say that a changing table breaks the recipe, and the student level used a basis of eigenvectors without saying why there is one (lines 20, 22, 32). P3: "Hamiltonian" in the answer, radians, the reason for the rate of e^(kt), the product rule (lines 3, 22, 30, 40). Compared with the matrix-functions lesson: both need a fixed Hermitian H, a lone system and ħ = 1, and e^(iθX) = cos θ I + i sin θ X there is e^(−itX) = cos t I − i sin t X here with θ = −t.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ode-L1 | A Hermitian table has a full set of perpendicular directions and scales along each by a real number (lines 22, 32) | PROVEN | Spectral theorem, as in P2 |
+| ode-L2 | The rate of e^(kt) is k e^(kt), also for complex k (lines 20, 30) | PROVEN | Chain rule for real k; for k = a + ib differentiate e^(at)(cos bt + i sin bt) |
+| ode-L3 | If the table changes with time the recipe need not work (line 22) | PROVEN | The page's own H(t) = tX, P3 |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

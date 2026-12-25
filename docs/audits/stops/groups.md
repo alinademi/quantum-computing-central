@@ -56,6 +56,17 @@ The script `check.py` recomputed every row of the lab from its own formulas and 
 
 The kid clock moves are 0 to 5 spots, with six spots equal to zero: this is addition modulo 6, so 0, 2, 4 is closed. The student level says why 2 has no inverse modulo 8: a multiple of 2 is even, so its residue modulo 8 is even and never 1.
 
+## Changed claims, 2026-12-25, revision 3cd95583d91253026dd65e3f49b58e8f24db461d
+
+A second reading of all three levels as a learner who knows only this page and the lessons it needs. Line numbers refer to this revision. Fixed in [858d0d00](https://github.com/alinademi/quantum-computing-central/commit/858d0d00a21fedabfcde210ca26fff154d8ccb82).
+
+P2: the student level used the names X, Y and Z without showing the matrices, and the kid level did not say what the "four number factors" are (lines 20, 32). P3: how three moves are grouped (line 16); "equivalence classes modulo phase" (line 63).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| gr-L1 | I, X, Y, Z with the factors 1, −1, i, −i are 16 operations that form a group; X after Y is iZ, Y after X is −iZ (lines 20, 32) | PROVEN | The two matrix products are diag(i, −i) and diag(−i, i); closure as in the engineer level |
+| gr-L2 | Counting matrices that differ only by such a factor as one element gives a group of four elements (line 63) | PROVEN | The factors commute with every matrix, so the product of two classes does not depend on the choice; 16/4 = 4 |
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

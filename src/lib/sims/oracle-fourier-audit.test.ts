@@ -88,7 +88,7 @@ test('hidden shift all four masks: literal self-dual signs, every gate strict su
   H(t,2,0);H(t,2,1);
   inspect(hs.run({shift:s.toString(2).padStart(2,'0')}),t,4);
  }
- assert.equal(hsGuess.choices[hsGuess.answer],'10');
+ assert.equal(hsGuess.choices[hsGuess.answer],'25%');
 });
 const rowsOf=(s:Step)=>(s.rows??[]).map(r=>[r.label,r.value]);
 const menus=(l:typeof dj)=>l.controls.map(c=>[c.key,c.label,c.options.map(o=>o.label)]);

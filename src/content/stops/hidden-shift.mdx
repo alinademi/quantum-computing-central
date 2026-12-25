@@ -1,9 +1,9 @@
 ---
-description: "Recover a hidden shift of a known two-bit bent Boolean function using Fourier phases."
-answer: "Hidden-shift algorithms recover a translation between function oracles using interference, with few queries for special families such as bent functions or shifted Legendre symbols."
+description: "Find the hidden shift of a two-bit bent function with one query: mix the signs, take out the known ones, and mix again."
+answer: "In a hidden shift problem, a function g is a known kind of function f moved by an unknown amount s. Quantum algorithms turn the move into signs or phases, and a last transform reads s from them. For special f, such as bent functions and the Legendre symbol, one or two queries to g can be enough. For other f it takes many queries, or cannot be done."
 myth:
   claim: "Every hidden shift has an efficient quantum algorithm."
-  truth: "There is no generic efficient algorithm; some functions, such as constant functions, cannot even identify the shift."
+  truth: "If f is 1 at one point only, finding the shift is the same as searching for that point. With N possible shifts, any quantum method needs about √N queries. If f is constant, no method can find the shift at all."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -14,29 +14,75 @@ import { guess } from '../../lib/sims/hidden-shift.ts';
 
 <Depth level="kid">
 
-Two pictures hang on a wall. One is a pattern of black and white tiles; the other is the same pattern slid by a secret amount. You want the slide without reading every tile. Special patterns called bent functions allow one quantum question about the shifted picture, if the original pattern's matching wave signs are known and can be applied. Mixing the waves, removing the known signs and mixing again reveals the slide. Another special number pattern, the Legendre symbol, also needs few questions. Related shift problems appear in a kind of cryptography based on links between curves (isogenies). Not every picture works: a blank picture looks the same after any slide, so no method can find the secret. The picture breaks because the quantum question never looks at tiles one by one: it turns the whole pattern into wave signs at once, and only the final reading is seen.
+Two walls show black and white tiles. The second pattern is the first one, slid by a secret amount. How far?
+
+A quantum computer asks about all tiles of the second wall in one question. It gets many small waves, and those of black tiles are upside down. Then it mixes them. For special patterns, called bent, all mixed waves are equally high, and the slide only turns some upside down. Turn back the ones that the known first wall turned, mix again, and only the secret slide is left.
+
+A pattern of square numbers, the Legendre symbol, needs two questions, and nearly always works on long walls.
+
+A blank wall never shows its slide. Some secret codes hide a slide with maps between curves, called isogenies. The best known attack is still slow.
+
+The picture breaks because you never see the second wall, only the slide.
 
 </Depth>
 
 <Depth level="student">
 
-Given known binary f and oracle g(x) = f(x XOR s), recover hidden s if unique. Bent functions have equal-magnitude Walsh spectra.
+An [oracle](/learn/oracles/) gives g(x) = f(x ⊕ s), where ⊕ flips the bits of x where s has a 1. You know f. Find s.
 
-The lab uses f(x) = x₀ x₁. Apply g once as a [phase oracle](/learn/phase-kickback/) to a uniform state. The next [Hadamard](/learn/hadamard/) layer exposes its Walsh spectrum. Translation of f means the spectrum of g differs by a sign depending on s. Multiply by the known spectral signs of f. That leaves the pure hidden sign pattern, which the final Hadamards decode into s, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). For shift 10, the four signs are +, −, +, + before the middle wave transform; the final readout is 10. The Legendre-symbol shift over integers modulo an odd prime also admits efficient bounded-error quantum recovery. Hidden shifts in other groups also arise in isogeny cryptography, but can be harder to solve.
+**Bent f.** Write f as a list of signs, − where f is 1. H on every qubit turns the shift into extra signs, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). If the list of f itself becomes only signs, f is bent. You know these signs, so take them out.
+
+**Example.** f is AND, s = 01. One query: ++−+. H on both qubits: +−++. Take out +++−, and +−+− is left. H on both qubits gives 01, always.
+
+**Legendre symbol.** It tells squares modulo a prime p. With the [QFT](/learn/qft/) modulo p, two queries give s with chance (1 − 1/p)².
+
+**Limits.** If f is 1 at one point, this is slow [search](/learn/grover/). For the shift behind isogeny cryptography, [Kuperberg's sieve](/learn/kuperberg/) is still slow.
 
 </Depth>
 
 <Depth level="engineer">
 
-Write $g(x)=f(x\oplus s)$ and $\widehat F(y)=2^{-n/2}\sum_x(-1)^{f(x)+x\cdot y}$. Translation multiplies the spectrum by $(-1)^{s\cdot y}$. For bent f, $\widehat F(y)=\pm1$; the known dual phase removes that sign, leaving $H^{\otimes n}|s\rangle$. The lab implements this exact small case, not an arbitrary hidden-shift solver.
+**Bent functions.** Let $f:\{0,1\}^n\to\{0,1\}$ and
 
-As in [Roetteler’s algorithm](https://arxiv.org/abs/0811.3208), for a known even-variable bent Boolean f with efficiently computable dual sign, a single phase query to g plus O(n) Hadamards and one dual-phase application recover s exactly. Without efficient dual access that gate cost may dominate; for known f, k independent uniform classical queries leave any fixed wrong candidate consistent with probability 2^(−k), because distinct bent shifts disagree on half their inputs. Thus O(n + log(1/δ)) queries suffice with failure probability δ, but enumerating up to 2^n candidates can cost exponential processing time. No generic classical runtime lower bound follows. Shifted Legendre symbols over an odd prime field can be recovered with bounded error in polynomial time in the bit length of the prime (excluding coherent oracle implementation) using Fourier transforms and the quadratic character’s spectrum ([van Dam, Hallgren and Ip](https://arxiv.org/abs/quant-ph/0211140)). For two ordinary elliptic curves over the same finite field that are isogenous and have the same endomorphism ring with known discriminant, a reduction to an abelian hidden shift yields a subexponential-time quantum isogeny construction algorithm conditional on the generalized Riemann hypothesis ([Childs, Jao and Soukharev](https://arxiv.org/abs/1012.4019)); this is not the exact bent-function solver.
+$$
+F(y)=2^{-n/2}\sum_x(-1)^{f(x)+x\cdot y},
+$$
 
-Prerequisites used by this method: [Quantum Fourier transform](/learn/qft/).
+where $x\cdot y$ is the sum of the products $x_jy_j$ modulo 2. $f$ is bent if $F(y)=\pm1$ for every $y$. Then $F(y)=(-1)^{\tilde f(y)}$ defines the dual $\tilde f$. $F(0)$ is an integer divided by $2^{n/2}$, so $n$ must be even. For $g(x)=f(x\oplus s)$ put $z=x\oplus s$ in the sum. This gives the factor $(-1)^{s\cdot y}$, and the steps are
+
+$$
+\begin{aligned}
+|0^n\rangle&\to2^{-n/2}\sum_x(-1)^{g(x)}|x\rangle\\
+&\to2^{-n/2}\sum_y(-1)^{s\cdot y}F(y)|y\rangle\\
+&\to2^{-n/2}\sum_y(-1)^{s\cdot y}|y\rangle\to|s\rangle .
+\end{aligned}
+$$
+
+This is [Rötteler's algorithm (Theorem 6)](https://arxiv.org/pdf/0811.3208v2#page=9): one phase query to $g$, one phase $(-1)^{\tilde f}$, $3n$ Hadamards, no error. For known $f$ and $n\ge2$, an exact algorithm with one query exists only if $f$ is bent ([Childs, Kothari, Ozols and Roetteler 2013, Theorem 8](https://arxiv.org/pdf/1304.4642v1#page=6)).
+
+**What the query count hides.** Compare the same access:
+
+- $f$ is known, and $\tilde f$ has a small circuit. Quantum: one query to $g$ and few gates. Classical: $k$ answers are $k$ bits, so for uniform $s$ the success is at most $2^{k-n}$. On the other side, two different shifts of a bent function differ on exactly half of the inputs. So $k$ random queries leave a wrong shift with probability at most $2^{n-k}$, and $n+\log_2(1/\delta)$ queries are enough for failure $\delta$. Testing all $2^n$ shifts takes exponential time, but this does not prove that a classical computer needs that time.
+- $f$ and $g$ are both black boxes, and there is no access to $\tilde f$. Then $O(n)$ quantum queries find $s$ with constant probability ([Theorem 7](https://arxiv.org/pdf/0811.3208v2#page=10)). Take $f(u,v)=u\cdot\pi(v)$ with a random permutation $\pi$ of the strings of $n/2$ bits. Then any classical method needs $\Omega(2^{n/4})$ queries for constant success ([Theorem 9](https://arxiv.org/pdf/0811.3208v2#page=12), where $n$ is half of our $n$).
+
+**Legendre symbol.** Let $p$ be an odd prime, and count modulo $p$. $\chi(x)$ is 0 for $x=0$, 1 if $x$ is another square, and $-1$ if not. The oracle gives $\chi(x+s)$. Let $\omega=e^{2\pi i/p}$ and $G=\sum_z\chi(z)\omega^z$. For $y\ne0$, putting $z=xy$ gives $\sum_x\chi(x)\omega^{xy}=\chi(y)G$. For $y=0$ both sides are 0, because there are as many squares as non-squares. The transform keeps the squared length, so $|G|^2=p$. Now
+
+1. compute $\chi(x+s)$ into a helper for all $x$ at once, and measure only whether it is 0. It is not 0 with probability $1-1/p$. Then turn the value into a sign and uncompute the helper. This uses two queries.
+2. The Fourier transform modulo $p$ gives $\frac{G}{\sqrt{p(p-1)}}\sum_y\omega^{-sy}\chi(y)|y\rangle$.
+3. Multiply by $\chi(y)$ for $y\ne0$. The signs cancel.
+4. The inverse transform gives $|-s\bmod p\rangle$ with probability $1-1/p$.
+
+In total $s$ is found with probability $(1-1/p)^2$, as in [van Dam, Hallgren and Ip, Theorem 1](https://arxiv.org/pdf/quant-ph/0211140v1#page=6). The gates are polynomial in $\log p$, plus the cost of the two queries. The transform modulo $p$ is approximated, with an error that can be made exponentially small. The authors [conjecture](https://arxiv.org/pdf/quant-ph/0211140v1#page=1) that no classical algorithm predicts the shifted symbol efficiently from polynomially many queries. This is not proven.
+
+**No general method.** If $f$ is constant, $g$ says nothing about $s$. For $f(x)=1$ only at $x=0$, $g$ marks the single point $s$, and the [search lower bound](/learn/bbbv/) gives $\Omega(2^{n/2})$ queries.
+
+**Injective functions and isogenies.** Now let $f$ be injective on a finite abelian group $A$, with $g(x)=f(x+s)$. If $x+x=0$ for every $x$, as for bit strings with $\oplus$, this is [Simon's problem](/learn/simon/) and easy. In general the best known methods take subexponential time: $2^{O(\sqrt{\log|A|})}$ for Kuperberg's ([Theorem 7.1](https://arxiv.org/pdf/quant-ph/0302112v2#page=7)). No polynomial-time algorithm for all such groups is known. [Childs, Jao and Soukharev](https://arxiv.org/pdf/1012.4019v3#page=11) use it for ordinary elliptic curves over a field with $q$ elements that are isogenous and have the same endomorphism ring, with known discriminant. The class group moves one curve to the other, and the hidden shift gives an isogeny between them. Assuming the generalized Riemann hypothesis, their Theorem 5.4 gives the time $\exp\bigl((\tfrac{\sqrt3}2+o(1))\sqrt{\ln q\,\ln\ln q}\bigr)$. This is less than exponential and more than polynomial in $\log q$. It is not the one-query method above, which needs a flat Fourier transform that is known in advance.
 
 </Depth>
 
-<Lab title="Shift a bent pattern" intro="Select one of four shifts in a two-bit bent function. Follow ideal circuit states and sample the decoded string." model={["Exact simulation", "Sampled from ideal model"]} notShown="General hidden shift or dual-oracle synthesis. Query comparison assumes a known bent function and efficient dual phase access; known f permits a linear number of randomized classical queries at fixed confidence, with potentially exponential classical candidate processing.">
+In the lab, f is AND: it is 1 only at 11. "Hidden shift" is the secret s. H mixes the waves. "Shifted phase oracle" is the one query to g, and it gives a minus sign where g is 1. "Known dual phase" takes out the known signs of f. "Expected shift" is the s that you chose. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+<Lab title="Shift a bent pattern" intro="Choose one of the four shifts of the two-bit function AND. Follow the signs through the circuit and read the shift at the end." model={["Exact simulation", "Sampled from ideal model"]} notShown="Larger functions, the Legendre symbol, isogenies, and the cost of building the oracle and the dual phase. The circuit makes one query to the shifted function. With known AND, an ordinary method needs three queries to be sure.">
   <Guess {...guess} />
   <GateLab id="hidden-shift" lab={lab} />
 </Lab>

@@ -10,8 +10,8 @@ export const shown = (t: string) => t
 export const approx = (t: string) => /≈|× 10[⁻¹²³⁴⁵⁶⁷⁸⁹]/.test(shown(t))
   ? shown(t).replace(/^(?!.*≈)/, '≈ ')
   : ((t.match(/\d+\.\d+/g) ?? []).some(x => x.replace(/^0\.0*|\./g, '').length >= 5 && !Number.isInteger(+x * 2 ** 20)) ? '≈ ' : '') + shown(t);
-/** A detail row as shown: commas between matrix entries, ≈ before rounded values. */
-export const shownRow = (t: string) => approx(t.replace(/(\S) {2,}(?=\S)/g, '$1, '));
+/** A detail row as shown: commas between matrix entries, ≈ before each rounded entry. */
+export const shownRow = (t: string) => t.split(/ {2,}/).map(approx).join(', ');
 /** Doubles cannot tell 1 − 10⁻¹⁵ from an exact 1 that went through a few rounded steps. */
 export const chanceText = (p: number) => idealProbabilityText(p > 1 - 1e-15 ? 1 : p);
 const oneQubit = (s: Step) => s.state?.length === 2;
@@ -31,7 +31,7 @@ export const statusText = (s: Step, start: string, i: number, total: number, all
   return shown('Start or preparation: '+start+'. Step '+(i+1)+' of '+total+': '+s.title+'. '+summary+'.'+(s.condition?' Conditional on '+s.condition.outcome+'; branch probability '+approx(num(s.condition.p))+'. Only accepted shots are counted.':''));
 };
 /** The note under a lab: only what these steps have. */
-export const modelNote = (steps: Step[]) => ['This is an ideal mathematical model, not a quantum device. The computer keeps about 16 digits, so tiny rounding errors can remain. Details and amplitudes show up to six digits; "≈" marks a rounded detail; a part smaller than 10⁻¹² is shown as 0. Shots use the unrounded chances. Shots at a step with a state act as if you measured for 0 or 1 at that step; they add no measurement to the circuit.',
+export const modelNote = (steps: Step[]) => ['This is an ideal mathematical model, not a quantum device. The computer keeps about 16 digits, so tiny rounding errors can remain. Details and amplitudes usually show up to six digits. A detail with "≈" was rounded. Any other number can be rounded too, even a 0 or a 1. A part smaller than 10⁻¹² is usually shown as 0. Shots use the unrounded chances. Shots at a step with a state act as if you measured for 0 or 1 at that step; they add no measurement to the circuit.',
   steps.some(alternateReadout) ? 'If only some wires are measured, or in another order, the readout follows that list; the hypothetical readout of all wires in standard order is separate.' : '',
   steps.some(s=>s.distribution) ? 'At a step that lists outcomes only, shots draw from the listed outcomes.' : '',
   'Each shot uses a freshly prepared copy.',

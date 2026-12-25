@@ -14,14 +14,14 @@ test('Given printed numbers, Then the lab shows a true minus, a bare i and power
 
 test('Given a detail row, Then ≈ marks rounded values only and commas part the matrix entries',()=>{
  for(const [a,b] of [['0.146447','≈ 0.146447'],['0.92388','≈ 0.92388'],['-1.41421','≈ −1.41421'],['0.5','0.5'],['0.140625','0.140625'],['0.015625','0.015625'],['1.37e-9','≈ 1.37 × 10⁻⁹'],['≈ 0.146447','≈ 0.146447'],
-  ['0  -1i','0, −i'],['0.707107  -0.707107','≈ 0.707107, −0.707107'],['0.5 − 0.5i  0','0.5 − 0.5i, 0'],['3','3'],['0.1455','0.1455'],['8 × 8','8 × 8'],['XX, YY','XX, YY']])assert.equal(g.shownRow(a),b);
+  ['0  -1i','0, −i'],['0.707107  -0.707107','≈ 0.707107, ≈ −0.707107'],['0.5 − 0.5i  0','0.5 − 0.5i, 0'],['0  0.707107 + 0.707107i','0, ≈ 0.707107 + 0.707107i'],['0.5  0.866025  -0.25','0.5, ≈ 0.866025, −0.25'],['3','3'],['0.1455','0.1455'],['8 × 8','8 × 8'],['XX, YY','XX, YY']])assert.equal(g.shownRow(a),b);
 });
 
 test('Given one qubit, Then no text speaks of other wires; two qubits keep the order sentence',()=>{
  const one=gates.run({gate:'H',start:'0'}),two=cnot.run({a:'0',b:'0'});
  assert.equal(g.noteText(one[0]),'Started as |0⟩.');assert.equal(g.readoutText(one[1]),'Readout if measured now (0 or 1)');
  assert.equal(g.noteText(two[0]),'Started as |0⟩ |0⟩. Qubit 0 is on the left.');assert.equal(g.readoutText(two[0]),'Hypothetical all-wire readout (standard basis)');
- assert.equal(g.modelNote(one),'This is an ideal mathematical model, not a quantum device. The computer keeps about 16 digits, so tiny rounding errors can remain. Details and amplitudes show up to six digits; "≈" marks a rounded detail; a part smaller than 10⁻¹² is shown as 0. Shots use the unrounded chances. Shots at a step with a state act as if you measured for 0 or 1 at that step; they add no measurement to the circuit. Each shot uses a freshly prepared copy. Change a setting or step to clear old counts.');
+ assert.equal(g.modelNote(one),'This is an ideal mathematical model, not a quantum device. The computer keeps about 16 digits, so tiny rounding errors can remain. Details and amplitudes usually show up to six digits. A detail with "≈" was rounded. Any other number can be rounded too, even a 0 or a 1. A part smaller than 10⁻¹² is usually shown as 0. Shots use the unrounded chances. Shots at a step with a state act as if you measured for 0 or 1 at that step; they add no measurement to the circuit. Each shot uses a freshly prepared copy. Change a setting or step to clear old counts.');
  assert.match(g.modelNote([{...two[0],diagram:{n:2,ops:[],current:-1,measureWires:[1]}}]),/circuit\. If only some wires are measured, or in another order, the readout follows that list; the hypothetical readout of all wires in standard order is separate\. Each/);
  assert.match(g.modelNote([{title:'a',note:'b',distribution:{labels:['0'],p:[1]}}]),/circuit\. At a step that lists outcomes only, shots draw from the listed outcomes\. Each/);
  assert.match(g.modelNote([{title:'a',note:'b',state:one0,condition:{outcome:'q0 = 0',p:.5}}]),/copy\. Conditional steps count only runs with the stated earlier result\. Change/);
@@ -45,5 +45,5 @@ test('the component sends every printed text through the shared display rules',(
 });
 
 test('Given a chance one rounding step below 1, Then it reads 100%; a tiny chance never reads a plain 0%',()=>{
- for(const [p,t] of [[1-4e-16,'100%'],[1,'100%'],[1-1e-8,'>99.9%'],[0,'0%'],[1e-16,'≈0%'],[1e-8,'<0.1%'],[.5,'50%']] as [number,string][])assert.equal(g.chanceText(p),t);
+ for(const [p,t] of [[1-4e-16,'100%'],[1,'100%'],[1-1e-8,'>99.9%'],[1-1e-12,'>99.9%'],[0,'0%'],[1e-16,'≈0%'],[1e-8,'<0.1%'],[.5,'50%']] as [number,string][])assert.equal(g.chanceText(p),t);
 });

@@ -464,3 +464,15 @@ test('the Guess: three choices, and a reason that names what to press and read',
   assert.deepEqual(u.guess.choices, ['Both zero', 'Z is zero, X is one', 'Z is one, X is zero']);
   assert.equal(u.guess.why, 'Press |0⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 0 and Spread ΔX is 1. Every copy gives +1 in Z, while X gives +1 or −1 with chance 1/2 each.');
 });
+
+test('covariance of an observable with itself is its variance; list statistics beyond ±1', () => {
+  for (const a of GRID) for (const P of [X, Y, Z]) close(u.covariance(u.stateAt(a), P, P), u.spread(u.stateAt(a), P) ** 2);
+  assert.deepEqual(u.listStats([2, 0]), { mean: 1, spread: 1 });
+  assert.deepEqual(u.listStats([]), { mean: 0, spread: 0 });
+});
+
+test('pile shapes for each choice of copies, and no bound curve above 1', () => {
+  assert.deepEqual(u.COPIES.map(u.pileShape), [{ cols: 5, rows: 2 }, { cols: 10, rows: 10 }, { cols: 20, rows: 20 }]);
+  assert.deepEqual(u.boundCurve(1.5, 4), []);
+  assert.equal(u.guess.question, 'At the state |0⟩, what are the ideal spreads of Z and X?');
+});

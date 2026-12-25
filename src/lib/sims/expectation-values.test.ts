@@ -482,3 +482,19 @@ test('the Guess: 1/2 from chances 3/4 and 1/4, with the controls named as on the
   assert.equal(ev.guess.choices[ev.guess.answer], '0.5');
   assert.equal(ev.guess.why, 'Move the slider "Started as 0, then RY" to 60° and pick Measure Z: +1 has chance 3/4 and −1 has chance 1/4, so the mean is 3/4 − 1/4 = 1/2.');
 });
+
+test('the pile grid is the smallest that holds the bigger pile', () => {
+  const want: [number, [number, number]][] = [[0, [5, 5]], [25, [5, 5]], [26, [10, 10]], [100, [10, 10]], [101, [20, 20]], [400, [20, 20]], [401, [20, 50]], [1000, [20, 50]]];
+  for (const [k, g] of want) assert.deepEqual(ev.grid(k), g, String(k));
+});
+
+test('"=" and "≈" at every setting: the averages 0, ±1/2 and ±1 and their odds are exact, all others rounded', () => {
+  for (const d of ev.ANGLES) for (const o of OBS) {
+    const m = o === 'Z' ? Math.cos(d * RAD) : Math.sin(d * RAD), whole = Math.abs(2 * m - Math.round(2 * m)) < 1e-9;
+    assert.deepEqual(ev.sumText(d, o).match(/[=≈]/g), whole ? ['=', '='] : ['≈', '≈'], `${d} ${o}`);
+    assert.equal(ev.ketText(d).includes('='), d % 180 === 0, String(d));
+  }
+  assert.equal(ev.ketText(120), '|ψ⟩ ≈ 0.5|0⟩ + 0.866|1⟩');
+  assert.equal(ev.keepTerms(ev.sumText(60, 'Z')), '⟨Z⟩ =\u00a0(+1)\u2060(0.75) +\u00a0(−1)\u2060(0.25) =\u00a00.5');
+  assert.equal(ev.guess.question, 'Start as 0, then apply RY(60°). What is the ideal average of repeated Z results?');
+});

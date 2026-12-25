@@ -434,3 +434,27 @@ test('the Guess names the controls that show it, and says why', () => {
   assert.deepEqual(o.guess.choices, ['20%', '80%', '100%']);
   assert.equal(o.guess.why, 'Press Surprise under Observable A and |0⟩ under Start state: the odds read 80% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |0⟩ has amplitude 2/√5 along it, and (2/√5)² = 4/5.');
 });
+
+test('presets by name, and a preset is matched only when all three entries agree', () => {
+  assert.deepEqual(o.PRESETS.map((p) => p.name), ['Z', 'X', '|1⟩⟨1|', 'Surprise']);
+  const s = { a: 1, b: 2, d: -2 };
+  assert.ok(o.sameSym(s, { ...s }));
+  for (const t of [{ ...s, a: 0 }, { ...s, b: 0 }, { ...s, d: 0 }]) assert.ok(!o.sameSym(s, t) && !o.sameSym(t, s));
+});
+
+test('the projector of a complex vector conjugates the bra: |+i><+i| = (I + Y)/2', () => {
+  closeM(o.projector([q.c(Math.SQRT1_2), q.c(0, Math.SQRT1_2)]), [[q.c(0.5), q.c(0, -0.5)], [q.c(0, 0.5), q.c(0.5)]]);
+});
+
+test('piles too wide for the box are centered on it, still sep apart', () => {
+  assert.deepEqual(o.placePiles([200, 60], 100, 90, 190), [210, 70]); // 140 apart in a box 100 wide: middle 140
+  assert.deepEqual(o.placePiles([100, 90], 120, 100, 200), [210, 90]); // pushed 120 apart, then centered on 150
+});
+
+test('texts at their limits: −|0⟩, 0.5%, a rounded percent and one copy with the larger result', () => {
+  assert.equal(o.vecText([q.c(-1), q.c(0)]), '−|0⟩');
+  assert.deepEqual(o.pctPair(0.005), ['under 1%', 'over 99%']);
+  assert.deepEqual(o.pctPair(0.2345), ['23%', '77%']);
+  assert.match(o.describe(0, o.PRESETS[3].o, [1, 0]), /Odds: 80% for 2, 20% for −3\. 1 fresh copy gave 2 and was left in its eigenvector\.$/);
+  assert.equal(o.guess.question, 'For the starting Surprise matrix and |0⟩, what is the chance of seeing 2?');
+});

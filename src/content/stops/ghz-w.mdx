@@ -12,7 +12,7 @@ import { guess } from '../../lib/sims/ghz-w.ts';
 import GhzW from '../../components/tools/GhzW.astro';
 
 <Depth level="kid">
-Alice, Bob and Carol each hold one qubit. For pure states entangled across all three qubits, there are two kinds: GHZ and W.
+Alice, Bob and Carol each hold one qubit. When all three are entangled together in a pure state (one definite quantum state, not a random mix of several), there are two kinds: GHZ and W.
 
 GHZ is like three linked rings: cut any one and the other two fall apart. Measure all three in 0/1 and they always agree: all 0 or all 1. Lose Carol's qubit, and Alice and Bob keep no entanglement.
 
@@ -20,7 +20,7 @@ W is like three friends in a circle, each holding both others' hands. Measure al
 
 The surprise: working on each qubit alone, even while talking (without extra shared entanglement), nobody can turn one GHZ into one W, or back, not even with luck.
 
-The pictures break. Nothing ties real qubits: the link lives in their amplitudes. And Carol can measure her GHZ qubit in a way that leaves Alice and Bob fully entangled, which no cut ring could do.
+The pictures break. Nothing ties real qubits: the link is in the state they share. And Carol can measure her GHZ qubit in a way that leaves Alice and Bob fully entangled, if she tells them her result. No cut ring could do that.
 </Depth>
 
 <Depth level="student">
@@ -32,7 +32,9 @@ W = (|001⟩ + |010⟩ + |100⟩)/√3: amplitude 1/√3 on each string with exa
 
 Neither separates across any one qubit versus the other two: both are genuinely three-way [entangled](/learn/entanglement/). Let Carol measure 0/1. From GHZ, Alice and Bob are left with |00⟩ or |11⟩: not entangled. From W, Carol's 0 comes from |010⟩ and |100⟩, so its chance is |1/√3|² + |1/√3|² = 2/3. Then Alice and Bob share the Bell pair (|01⟩ + |10⟩)/√2.
 
-Dür, Vidal and Cirac proved that local actions plus talk, without extra shared entanglement, cannot turn one GHZ into one W or back, not even with a small chance. One clue: GHZ is a sum of 2 product states, but W needs at least 3. No local step, lucky or not, can raise that number, so GHZ cannot become W. For a successful branch, each local operation combines into a linear map on that qubit. If all three maps are invertible, their inverses prove that the number cannot change. Otherwise a map has rank at most one, separating its qubit from the others. So W cannot become GHZ.
+Dür, Vidal and Cirac proved that local actions plus talk, without extra shared entanglement, cannot turn one GHZ into one W or back, not even with a small chance. One clue: GHZ is a sum of 2 product states, but W needs at least 3. A lucky run of local steps multiplies each qubit's part by some 2 by 2 matrix. A sum of 2 product states then stays a sum of at most 2, so GHZ cannot become W.
+
+Now the way back. If all three matrices can be undone, the smallest possible number of product states stays the same: 3 for W, but GHZ has 2. If one matrix cannot be undone, it sends its qubit to one fixed state, whatever came in. That qubit is then separate from the others, and GHZ has no separate qubit. So W cannot become GHZ.
 </Depth>
 
 <Depth level="engineer">
@@ -48,9 +50,15 @@ $$
 
 GHZ is $|000\rangle$, then $H$ on A, then CNOT A→B and B→C.
 
-For pure states of three labeled qubits, call two states the same kind if local operations and classical communication (LOCC), without extra shared entanglement, turn each into the other with nonzero probability (SLOCC), from a single copy. Dür, Vidal and Cirac showed this holds exactly when $|\phi\rangle \propto (A\otimes B\otimes C)|\psi\rangle$ with invertible $A, B, C$. For two qubits every entangled pure state is one kind, the Bell pair's. Pure states of three labeled qubits split into six classes: product, three with one qubit apart, and two with genuine three-way entanglement, GHZ and W.
+For pure states of three labeled qubits, call two states the same kind if local operations and classical communication (LOCC), without extra shared entanglement, turn each into the other with nonzero probability (SLOCC), from a single copy. This is about exact conversion: lucky local steps can take GHZ as close to W as you like, with a chance that goes to 0. Dür, Vidal and Cirac showed that two states are the same kind exactly when $|\phi\rangle \propto (A\otimes B\otimes C)|\psi\rangle$ with invertible $A, B, C$. For two qubits every entangled pure state is one kind, the Bell pair's. Pure states of three labeled qubits split into six classes: product, three with one qubit apart, and two with genuine three-way entanglement, GHZ and W.
 
-Two things keep them apart. Invertible local operators keep the fewest product terms: 2 for GHZ, 3 for W. The 3-tangle $\tau$ of Coffman, Kundu and Wootters is 1 for GHZ, nonzero on its whole class and 0 on the W class, and it never grows on average over pure-state local measurement branches under LOCC. Nonzero rank-deficient local steps, such as a rank-one projective measurement on a qubit, separate that qubit and can only move to lower classes.
+Two things keep them apart. Invertible local operators keep the fewest product terms: 2 for GHZ, 3 for W. The other is the 3-tangle of Coffman, Kundu and Wootters:
+
+$$
+\tau = 4\det\rho_A - C_{AB}^2 - C_{AC}^2
+$$
+
+Here $\rho_A$ is the state of A alone and $C_{AB}$ is the concurrence of A and B when C is lost. For a pure pair $a|00\rangle + b|01\rangle + c|10\rangle + d|11\rangle$ the concurrence is $2|ad - bc|$; for a mixed pair it is the smallest average of that over all ways to mix pure pairs. It is 0 exactly when the pair is separable, and 1 for a Bell pair. So $\tau = 1 - 0 - 0 = 1$ for GHZ and $\tau = \tfrac89 - \tfrac49 - \tfrac49 = 0$ for W. It is nonzero on the whole GHZ class and 0 on the W class, and it never grows on average over pure-state local measurement branches under LOCC. On GHZ or W, a nonzero rank-deficient local step, such as a rank-one projective measurement on a qubit, separates that qubit, so it leads only to a lower class.
 
 Losing C shows the difference:
 
@@ -62,7 +70,7 @@ $$
 \rho^{W}_{AB} = \tfrac23|\Psi^+\rangle\langle\Psi^+| + \tfrac13|00\rangle\langle 00|
 $$
 
-with $|\Psi^+\rangle = (|01\rangle + |10\rangle)/\sqrt2$. The first is separable; the second is entangled, with concurrence $2/3$. Yet GHZ yields a Bell pair with certainty: measure C in the $X$ basis, then apply $Z$ to A on outcome $-$. Measuring C of $|W\rangle$ in $Z$ gives $|\Psi^+\rangle$ only with probability $2/3$. A Haar-uniform random three-qubit pure state is in the GHZ class with probability 1.
+with $|\Psi^+\rangle = (|01\rangle + |10\rangle)/\sqrt2$. The first is separable; the second is entangled, with concurrence $2/3$. Yet GHZ yields a Bell pair with certainty: measure C in the $X$ basis, then apply $Z$ to A on outcome $-$. Measuring C of $|W\rangle$ in $Z$ gives $|\Psi^+\rangle$ only with probability $2/3$. A random three-qubit pure state, all directions equally likely (Haar-uniform), is in the GHZ class with probability 1.
 </Depth>
 
 <Lab title="Let Carol measure" intro="Pick a state and how Carol measures, then run, and compare Alice and Bob's agreement in both bases. Ideal perfect agreement or opposition in both bases identifies a Bell state; a finite sample alone does not prove perfection." model={["Exact simulation", "Sampled from ideal model"]}>

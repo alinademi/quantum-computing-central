@@ -247,3 +247,8 @@ test('Guess and counterexample to a distribution-free classical bound', async ()
   // If the referee always asks 000, even the all-zero plan wins every time.
   assert.deepEqual(answers([[0,0],[0,0],[0,0]], [0,0,0]), [0,0,0]);
 });
+
+test('off the promise, on question 001, the same measurements win only half the time', () => {
+  // X, X, Y on GHZ have expected product 0, so odd and even sums are equally likely.
+  close(quantumChance([0, 0, 1]), 0.5);
+});

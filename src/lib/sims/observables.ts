@@ -178,12 +178,18 @@ export function num(x: number): string {
 /** An amplitude with exactly two decimals and a true minus sign: 0.89, −0.45. */
 export const amp = (x: number): string => (Math.abs(x) < 0.005 ? '0.00' : (x < 0 ? MINUS : '') + Math.abs(x).toFixed(2));
 
+/** An amplitude for the amplitude line and the kets: 0 and ±1 only when exact, "≈0" and "≈±1" when only close, else two decimals. */
+const ampText = (x: number): string => {
+  const v = clean(x), m = Math.abs(v), sign = v < 0 ? MINUS : '';
+  return m === 0 || m === 1 ? `${sign}${m}` : m < 0.005 ? '≈0' : m > 0.995 ? `≈${sign}1` : amp(v);
+};
+
 /** A real vector (x, y) as a ket: "|0⟩", "|1⟩", or "0.89|0⟩ − 0.45|1⟩". */
 export function vecText(v: State): string {
   const x = clean(v[0].re), y = clean(v[1].re);
   if (y === 0) return `${x < 0 ? MINUS : ''}|0⟩`;
   if (x === 0) return `${y < 0 ? MINUS : ''}|1⟩`;
-  return `${amp(x)}|0⟩ ${y < 0 ? MINUS : '+'} ${amp(Math.abs(y))}|1⟩`;
+  return `${ampText(x)}|0⟩ ${y < 0 ? MINUS : '+'} ${ampText(Math.abs(y))}|1⟩`;
 }
 
 /** The start state at angle t: its name when it has one (|0⟩, |1⟩, |+⟩, |−⟩), else its amplitudes. */
@@ -206,12 +212,21 @@ export function pctPair(p0: number): [string, string] {
   return [`${a}%`, `${100 - a}%`];
 }
 
+/** Shown under the picture when A has one eigenvalue. */
+export const EVERY = 'Every state is an eigenvector';
+/** A pile's label: its result and its count. */
+export const pileText = (value: number, count: number): string => `${num(value)}: ${count}`;
+/** Spoken value of an entry slider. */
+export const entryText = (key: keyof Sym, v: number): string => (key === 'b' ? `${num(v)}, in both off-diagonal places` : num(v));
+/** Spoken value of the start state slider. */
+export const turnText = (deg: number): string => `${num(deg)} degrees: ${ketText(deg)}`;
+
 /** The amplitude for each result, which the picture shows as the state's shadow on each eigenvector. */
 export function calcText(deg: number, o: Sym): string {
   const sp = spectrum(o), [hi, lo] = sp.values.map(num);
-  if (sp.degenerate) return `Every vector is an eigenvector of A here, with eigenvalue ${hi}. So the only result is ${hi}, with chance 100%.`;
+  if (sp.degenerate) return `${EVERY} of A here, with eigenvalue ${hi}. So the only result is ${hi}, with chance 100%.`;
   const [c0, c1] = amplitudes(o, stateAt(deg));
-  return `Amplitude for result ${hi}: ${amp(c0)}. Amplitude for result ${lo}: ${amp(c1)}. Each chance is |amplitude|².`;
+  return `Amplitude for result ${hi}: ${ampText(c0)}. Amplitude for result ${lo}: ${ampText(c1)}. Each chance is |amplitude|².`;
 }
 
 /** The readout: what the canvas shows, in words. Eigenvalues and odds are exact math; counts are the shots so far. */
@@ -222,7 +237,7 @@ export function describe(deg: number, o: Sym, counts: [number, number]): string 
   const none = 'Press a Measure button to test fresh copies.';
   if (sp.degenerate) {
     const shots = n === 0 ? none : n === 1 ? `1 fresh copy gave ${hi}.` : `All ${n} fresh copies gave ${hi}.`;
-    return `${head} The sole distinct eigenvalue is ${hi}, and every vector is an eigenvector. So every copy gives ${hi} and is left as it was. ${shots}${full}`;
+    return `${head} The sole distinct eigenvalue is ${hi}, and every state is an eigenvector. So every copy gives ${hi} and is left as it was. ${shots}${full}`;
   }
   const [v0, v1] = sp.vectors.map(vecText);
   const diag = o.a === o.d ? `The diagonal entry ${num(o.a)} never shows up.` : `The diagonal entries, ${num(o.a)} and ${num(o.d)}, never show up.`;
@@ -237,8 +252,8 @@ export function describe(deg: number, o: Sym, counts: [number, number]): string 
 }
 
 export const guess = makeGuess({
-  question: 'For the starting Surprise matrix and |0⟩, what is the chance of seeing 2?',
-  choices: ['20%', '80%', '100%'],
-  answer: [20,80,100].indexOf(Math.round(100*odds({a:1,b:2,d:-2},stateAt(0))[0])),
-  why: 'The normalized eigenvector for 2 is (2,1)/√5, so |0⟩ has squared overlap 4/5, or 80%.'
+  question: 'Keep the starting Surprise matrix, but start from |1⟩. What is the chance of seeing 2?',
+  choices: ['20%', '50%', '80%'],
+  answer: [20, 50, 80].indexOf(Math.round(100 * odds({ a: 1, b: 2, d: -2 }, stateAt(90))[0])),
+  why: 'Press |1⟩ under Start state, with Surprise under Observable A: the odds read 20% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |1⟩ has amplitude 1/√5 along it, and (1/√5)² = 1/5.'
 });

@@ -129,10 +129,15 @@ export const fillHeight = (count: number, cols: number, pitch: number): number =
 
 // ---- Text. Real amplitudes only.
 
-/** An amplitude with 3 decimals and a true minus sign. Exact 0 is "0"; a tiny nonzero one keeps one digit ("0.00008"), never "0.000". */
+/** a to d decimals, or with more when that would read 1 and a is not 1. */
+const nearOne = (a: number, d: number): string =>
+  Number(a.toFixed(d)) === 1 && Math.abs(a - 1) > DUST ? nearOne(a, d + 1) : a.toFixed(d);
+
+/** An amplitude with 3 decimals and a true minus sign. Exact 0 is "0"; a tiny nonzero one keeps one digit ("0.00008"), never "0.000",
+ *  and one only close to 1 keeps enough digits not to read 1 ("0.99996"). */
 export function amp(x: number): string {
   if (x === 0) return '0';
-  const a = Math.abs(x), s = a < 0.0005 ? a.toPrecision(1) : a.toFixed(3);
+  const a = Math.abs(x), s = a < 0.0005 ? a.toPrecision(1) : nearOne(a, 3);
   return x < 0 ? `−${s}` : s;
 }
 
@@ -152,8 +157,11 @@ export const degrees = (deg: number): string => `${deg < 0 ? '−' : ''}${Math.a
 /** The preset name of an input angle ("|+⟩"), "−|1⟩" for −180°, else null. */
 export const nameOf = (deg: number): string | null => (deg === -180 ? '−|1⟩' : PRESETS.find((p) => p.deg === deg)?.name ?? null);
 
-/** A rough count for readouts: whole at 10 and above, one decimal below ("2.5", "0", "50"). */
-export const about = (x: number): string => (x >= 10 ? String(Math.round(x)) : String(Math.round(x * 10) / 10));
+/** A rough count for readouts: whole at 10 and above, one decimal below ("2.5", "0", "50"). A real count never reads "0". The 1e-9 keeps ties like 0.75 from rounding down. */
+export const about = (x: number): string => {
+  if (x > 0 && x < 0.05 - 1e-9) return '<0.1';
+  return x >= 10 ? String(Math.round(x + 1e-9)) : String(Math.round(x * 10 + 1e-9) / 10);
+};
 
 // ---- Readout sentences. Each one names the start state, since a machine's effect depends on its input.
 
@@ -179,6 +187,12 @@ export function verdict(deg: number, m: Machine): string {
   return `${name} gives ${ket(p.out)}. Two true copies would be ${ket(p.two)}. Squared overlap: ${pct(p.match)}.`;
 }
 
+/** The slider's spoken value: "90°: input |+⟩ ≈ 0.707|0⟩ + 0.707|1⟩". */
+export const valueText = (deg: number): string => `${degrees(deg)}: input ${inputText(deg)}`;
+
+/** Added to the readout when no more runs fit. */
+export const FULL = ' The piles are full. Press Clear to run again.';
+
 /** The readout before any run. */
 export const idleText = (deg: number, m: Machine): string => `${startText(deg)} ${verdict(deg, m)} Press Run to test it.`;
 
@@ -196,8 +210,13 @@ export function reportText(deg: number, m: Machine, check: Check, counts: number
   const rest = `00 came up ${times(counts[0])}; 01, 10, 11: ${counts.slice(1).join(', ')}.`;
   const tail = p.match === 1
     ? `Two true copies read 00 every time, and so does this output: squared overlap 100%.`
-    : `Two true copies would read 00 ${N === 1 ? 'every time' : `all ${times(N)}`}. This machine's squared overlap, ${pct(p.match)}, predicts 00 about ${about(N * p.match)} ${N * p.match === 1 ? 'time' : 'times'}.`;
+    : `Two true copies would read 00 ${N === 1 ? 'every time' : `all ${times(N)}`}. This machine's squared overlap, ${pct(p.match)}, predicts 00 about ${about(N * p.match)} ${about(N * p.match) === '1' ? 'time' : 'times'}.`;
   return `${head} ${rest} ${tail}`;
 }
 
-export const guess=makeGuess({question:'At the starting + input, with the 0/1 copier, can its output give 01 when read in the 0/1 basis?',choices:['Yes','No'],answer:predict(90,'z','read').pOut[1]>0?0:1,why:'The starting copier gives only 00 and 11. Two independent + copies would also give 01 and 10.'});
+export const guess = makeGuess({
+  question: 'Keep the starting + input, but switch to the “+/− copier”. Can “Read both” now give 01?',
+  choices: ['Yes', 'No'],
+  answer: predict(90, 'x', 'read').pOut[1] > 0 ? 0 : 1,
+  why: 'Pick “+/− copier” under “Copy machine”. It copies + perfectly, so the two outputs are two separate + qubits, and 00, 01, 10 and 11 each have chance 1/4. The 0/1 copier links its outputs instead, and gives only 00 or 11.',
+});

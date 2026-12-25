@@ -185,6 +185,13 @@ export const pairLine = (k: Kind, b: Basis, r: Bit): string => {
   return `Alice and Bob now share ${ketText(pair)}: ${linkText[link(pair)]}.`;
 };
 
+/** The line under Carol's result: its chance and how many runs gave it. */
+export const oddsLine = (p: number, n: number): string => `Chance ${chanceText(p)}. ${n} ${n === 1 ? 'run' : 'runs'}.`;
+
+/** The line above a strip: how often Alice and Bob matched, and the exact chance p that they do. */
+export const matchLine = (cell: Cell, p: number): string =>
+  cell.runs ? `Matched ${cell.same} of ${cell.runs}, expected ${chanceText(p)}.` : `Expected to match ${chanceText(p)}.`;
+
 /** The take-home sentence for a state and Carol's basis, from the exact pairs. */
 export function lesson(k: Kind, b: Basis): string {
   const [l0, l1] = ([0, 1] as Bit[]).map((r) => link(afterCarol(k, b, r).pair));
@@ -231,5 +238,5 @@ export const guess = makeGuess({
     const {p, pair} = afterCarol('w', 'Z', r);
     return t + (link(pair) === 'bell' ? p : 0);
   }, 0)) < 1e-9),
-  why: 'Select W and measure Carol in 0/1. Outcome 0 leaves a Bell pair, and has probability 2/3.',
+  why: 'Under “Alice, Bob and Carol share” pick W, and under “Carol measures her qubit in” pick 0/1. Carol gets 0 with chance 2 in 3, and then Alice and Bob share a Bell pair. If she gets 1, they share |00⟩.',
 });

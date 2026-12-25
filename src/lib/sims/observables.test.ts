@@ -334,6 +334,8 @@ test('kets: named presets, a true minus sign, amplitudes otherwise', () => {
   assert.deepEqual([0, 90, 45, -45, -90].map(o.ketText), ['|0⟩', '|1⟩', '|+⟩', '|−⟩', '−|1⟩']);
   assert.equal(o.ketText(30), '0.87|0⟩ + 0.50|1⟩');
   assert.equal(o.ketText(-60), '0.50|0⟩ − 0.87|1⟩');
+  assert.equal(o.ketText(1), '≈1|0⟩ + 0.02|1⟩'); // cos 1° = 0.9998
+  assert.equal(o.ketText(-89), '0.02|0⟩ − ≈1|1⟩');
   const [v0, v1] = o.spectrum(o.PRESETS[3].o).vectors;
   assert.equal(o.vecText(v0), '0.89|0⟩ + 0.45|1⟩');
   assert.equal(o.vecText(v1), '0.45|0⟩ − 0.89|1⟩');
@@ -364,7 +366,7 @@ test('readout: names the start state, the matrix, the eigenvalues, the odds and 
   assert.match(o.describe(45, { a: 0, b: 1, d: 0 }, [0, 0]), /^Started as \|\+⟩\. .* The diagonal entry 0 never shows up\. Odds: 100% for 1, 0% for −1\./);
   assert.match(o.describe(0, { a: 1, b: 0, d: -1 }, [0, 0]), /A is diagonal, so its eigenvalues are its diagonal entries: 1, with eigenvector \|0⟩, and −1, with eigenvector \|1⟩\. Odds: 100% for 1, 0% for −1\./);
   assert.match(o.describe(90, { a: 0, b: 0, d: 1 }, [0, 0]), /eigenvalues are its diagonal entries: 1, with eigenvector \|1⟩, and 0, with eigenvector \|0⟩\. Odds: 100% for 1, 0% for 0\./);
-  assert.equal(o.describe(30, { a: 1, b: 0, d: 1 }, [7, 0]).endsWith('The sole distinct eigenvalue is 1, and every vector is an eigenvector. So every copy gives 1 and is left as it was. All 7 fresh copies gave 1.'), true);
+  assert.equal(o.describe(30, { a: 1, b: 0, d: 1 }, [7, 0]).endsWith('The sole distinct eigenvalue is 1, and every state is an eigenvector. So every copy gives 1 and is left as it was. All 7 fresh copies gave 1.'), true);
   for (const s of GRID) for (const deg of [0, 90, -45, 30]) assert.ok(o.describe(deg, s, [0, 0]).startsWith(`Started as ${o.ketText(deg)}. A has ${o.matrixText(s)}.`));
 });
 
@@ -388,6 +390,82 @@ test('impossible outcomes have no conditional state and tiny nonzero gaps are no
   assert.equal(o.spectrum({a:1e-13,b:0,d:-1e-13}).degenerate,false);
 });
 test('first Guess agrees with independent characteristic roots and normalized eigenvector', () => {
-  // det(A-λI)=(λ-2)(λ+3); v=(2,1)/√5 so Born probability 4/5.
-  assert.equal(o.guess.choices[o.guess.answer], '80%');
+  // det(A-λI)=(λ-2)(λ+3); v=(2,1)/√5, so |1⟩ gives 2 with Born probability 1/5.
+  assert.equal(o.guess.choices[o.guess.answer], '20%');
+});
+
+test('amplitude line: a small real amplitude is never shown as 0, nor one just under 1 as 1', () => {
+  // Rows (−2, −2) and (−2, −1), state at 38 degrees: the result (−3 + √17)/2 has amplitude sin(37.9819° − 38°) = −0.0003.
+  const s = { a: -2, b: -2, d: -1 };
+  assert.equal(o.calcText(38, s), 'Amplitude for result 0.56: ≈0. Amplitude for result −3.56: ≈1. Each chance is |amplitude|².');
+  assert.equal(o.calcText(-52, s), 'Amplitude for result 0.56: ≈1. Amplitude for result −3.56: ≈0. Each chance is |amplitude|².');
+  assert.equal(o.calcText(0, { a: 1, b: 0, d: -1 }), 'Amplitude for result 1: 1. Amplitude for result −1: 0. Each chance is |amplitude|².');
+  assert.equal(o.calcText(-90, { a: 1, b: 0, d: -1 }), 'Amplitude for result 1: 0. Amplitude for result −1: −1. Each chance is |amplitude|².');
+  // Every setting, against the angle between the state and the eigenvector line, computed here from tan 2u = 2b/(a − d).
+  for (const g of GRID) for (let deg = -90; deg <= 90; deg++) {
+    if (g.b === 0 && g.a === g.d) continue;
+    const u = Math.atan2(2 * g.b, g.a - g.d) / 2, hi = Math.abs(Math.cos(deg * Math.PI / 180 - u)), lo = Math.abs(Math.sin(deg * Math.PI / 180 - u));
+    const m = o.calcText(deg, g).match(/^Amplitude for result \S+: (\S+)\. Amplitude for result \S+: (\S+)\. Each/)!;
+    [hi, lo].forEach((x, k) => {
+      const t = m[k + 1].replace('−', '');
+      assert.equal(t, x < 1e-12 ? '0' : x < 0.005 ? '≈0' : x > 1 - 1e-12 ? '1' : x > 0.995 ? '≈1' : x.toFixed(2), JSON.stringify([g, deg]));
+    });
+  }
+});
+
+test('one eigenvalue: the amplitude line, the picture text and each shot count, to the end', () => {
+  const s = { a: -1, b: 0, d: -1 };
+  assert.equal(o.calcText(0, s), 'Every state is an eigenvector of A here, with eigenvalue −1. So the only result is −1, with chance 100%.');
+  assert.equal(o.EVERY, 'Every state is an eigenvector');
+  const head = 'Started as |+⟩. A has rows (−1,\u00a00) and (0,\u00a0−1). The sole distinct eigenvalue is −1, and every state is an eigenvector. So every copy gives −1 and is left as it was. ';
+  assert.equal(o.describe(45, s, [0, 0]), head + 'Press a Measure button to test fresh copies.');
+  assert.equal(o.describe(45, s, [1, 0]), head + '1 fresh copy gave −1.');
+  assert.equal(o.describe(45, s, [300, 0]), head + 'All 300 fresh copies gave −1. The piles are full.');
+});
+
+test('slider and pile texts', () => {
+  assert.equal(o.entryText('a', -0.5), '−0.5');
+  assert.equal(o.entryText('d', 2), '2');
+  assert.equal(o.entryText('b', -1.5), '−1.5, in both off-diagonal places');
+  assert.equal(o.turnText(-45), '−45 degrees: |−⟩');
+  assert.equal(o.turnText(30), '30 degrees: 0.87|0⟩ + 0.50|1⟩');
+  assert.equal(o.pileText(-3, 21), '−3: 21');
+});
+
+test('the Guess names the controls that show it, and says why', () => {
+  assert.deepEqual(o.guess.choices, ['20%', '50%', '80%']);
+  assert.equal(o.guess.why, 'Press |1⟩ under Start state, with Surprise under Observable A: the odds read 20% for 2. The eigenvector for 2, at length one, is (2, 1)/√5, so |1⟩ has amplitude 1/√5 along it, and (1/√5)² = 1/5.');
+});
+
+test('presets by name, and a preset is matched only when all three entries agree', () => {
+  assert.deepEqual(o.PRESETS.map((p) => p.name), ['Z', 'X', '|1⟩⟨1|', 'Surprise']);
+  const s = { a: 1, b: 2, d: -2 };
+  assert.ok(o.sameSym(s, { ...s }));
+  for (const t of [{ ...s, a: 0 }, { ...s, b: 0 }, { ...s, d: 0 }]) assert.ok(!o.sameSym(s, t) && !o.sameSym(t, s));
+});
+
+test('the projector of a complex vector conjugates the bra: |+i><+i| = (I + Y)/2', () => {
+  closeM(o.projector([q.c(Math.SQRT1_2), q.c(0, Math.SQRT1_2)]), [[q.c(0.5), q.c(0, -0.5)], [q.c(0, 0.5), q.c(0.5)]]);
+});
+
+test('piles too wide for the box are centered on it, still sep apart', () => {
+  assert.deepEqual(o.placePiles([200, 60], 100, 90, 190), [210, 70]); // 140 apart in a box 100 wide: middle 140
+  assert.deepEqual(o.placePiles([100, 90], 120, 100, 200), [210, 90]); // pushed 120 apart, then centered on 150
+});
+
+test('texts at their limits: −|0⟩, 0.5%, a rounded percent and one copy with the larger result', () => {
+  assert.equal(o.vecText([q.c(-1), q.c(0)]), '−|0⟩');
+  assert.deepEqual(o.pctPair(0.005), ['under 1%', 'over 99%']);
+  assert.deepEqual(o.pctPair(0.2345), ['23%', '77%']);
+  assert.match(o.describe(0, o.PRESETS[3].o, [1, 0]), /Odds: 80% for 2, 20% for −3\. 1 fresh copy gave 2 and was left in its eigenvector\.$/);
+  assert.equal(o.guess.question, 'Keep the starting Surprise matrix, but start from |1⟩. What is the chance of seeing 2?');
+});
+
+test('a start state that is an eigenvector gives a sure result: 0% and 100%, never "under 1%"', () => {
+  // Rows (a, b) and (b, a): the eigenvectors are |+⟩ with a + b and |−⟩ with a − b, for every b that is not 0.
+  for (const g of GRID) if (g.a === g.d && g.b !== 0) for (const deg of [45, -45]) {
+    const v = g.a + (deg > 0 ? g.b : -g.b), w = 2 * g.a - v, hi = v > w;
+    const odds = hi ? `Odds: 100% for ${o.num(v)}, 0% for ${o.num(w)}.` : `Odds: 0% for ${o.num(w)}, 100% for ${o.num(v)}.`;
+    assert.ok(o.describe(deg, g, [0, 0]).includes(odds), JSON.stringify([g, deg]));
+  }
 });

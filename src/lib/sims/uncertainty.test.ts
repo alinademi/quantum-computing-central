@@ -357,11 +357,11 @@ test('verdicts: each named case gets the right words', () => {
 
 test('readout: known values, in words, naming the start state', () => {
   assert.equal(u.readout({ tilt: 0, turn: 0 }, 100, 100, 52),
-    'Started as |0⟩. Ideal values (rounded): ΔZ = 0 and ΔX = 1, so ΔZ × ΔX = 0, and Robertson\'s bound |⟨Y⟩| is 0. ' +
+    'Started as |0⟩. Ideal values: ΔZ = 0 and ΔX = 1, so ΔZ × ΔX = 0, and Robertson\'s bound |⟨Y⟩| = 0. ' +
     'Of 100 copies measured in Z, 100 gave +1 and 0 gave −1 (spread 0). Of 100 other copies measured in X, 52 gave +1 and 48 gave −1 (spread ≈1). ' +
     'Z is sharp here, so X is fully spread: ΔX = 1. No state makes both sharp.');
   assert.equal(u.readout({ tilt: 90, turn: 90 }, 10, 7, 5),
-    'Started as |+i⟩. Ideal values (rounded): ΔZ = 1 and ΔX = 1, so ΔZ × ΔX = 1, and Robertson\'s bound |⟨Y⟩| is 1. ' +
+    'Started as |+i⟩. Ideal values: ΔZ = 1 and ΔX = 1, so ΔZ × ΔX = 1, and Robertson\'s bound |⟨Y⟩| = 1. ' +
     'Of 10 copies measured in Z, 7 gave +1 and 3 gave −1 (spread 0.92). Of 10 other copies measured in X, 5 gave +1 and 5 gave −1 (spread 1). ' +
     'The product equals the bound: for this state, Robertson\'s relation allows nothing smaller. ' +
     'Here the product from these 10 copies is below the bound: a batch only estimates the spreads, and larger independent batches tend to estimate the exact ones more closely. ' +
@@ -408,8 +408,90 @@ test('Text: a ±1 result spreads at most 1, reached exactly when both results ha
 });
 
 test('Guess matches independently known Z and X eigenstate spreads', () => {
-  assert.equal(u.guess.choices[u.guess.answer], 'Z is zero, X is one');
+  assert.equal(u.guess.choices[u.guess.answer], 'Both one');
   const result = q.measureQubit(q.ket0(), 0, () => 0.5);
   assert.deepEqual(result.state, q.ket0());
   assert.equal(result.result, 0);
+});
+
+test('verdict: above the bound, but the same rounded numbers, says so; every whole-degree state', () => {
+  const near = 'The product is above the bound, by less than the rounded numbers show. Robertson\'s relation only requires that the product is not below it.';
+  const above = 'The product is above the bound. Robertson\'s relation only requires that the product is not below it.';
+  assert.equal(u.verdict({ tilt: 1, turn: 60 }), near); // both read 0.02
+  assert.equal(u.verdict({ tilt: 60, turn: 45 }), above); // 0.69 and 0.61
+  assert.equal(u.verdict({ tilt: 89, turn: 89 }), near); // both read ≈1
+  /** The text for a number from 0 to 1, from its own rule. */
+  const shown = (v: number) => v < 1e-12 ? '0' : v > 1 - 1e-12 ? '1' : v < 0.005 ? '≈0' : v > 0.995 ? '≈1' : v.toFixed(2);
+  for (let tilt = 0; tilt <= 180; tilt++) for (let turn = 0; turn < 360; turn++) {
+    const [x, y, z] = blochOf({ tilt, turn }).map((v) => (Math.abs(v) < 1e-14 ? 0 : v)), dz = Math.hypot(x, y), dx = Math.hypot(y, z), b = Math.abs(y);
+    const want = dz === 0 ? 'Z is sharp here, so X is fully spread: ΔX = 1. No state makes both sharp.'
+      : dx === 0 ? 'X is sharp here, so Z is fully spread: ΔZ = 1. No state makes both sharp.'
+      : b === 0 ? 'This state has ⟨Y⟩ = 0, so Robertson\'s bound is only 0 here. Still neither spread is 0: no qubit state makes both sharp.'
+      : x === 0 || z === 0 ? 'The product equals the bound: for this state, Robertson\'s relation allows nothing smaller.'
+      : shown(dz * dx) === shown(b) ? near : above;
+    assert.equal(u.verdict({ tilt, turn }), want, `${tilt}, ${turn}`);
+  }
+});
+
+test('head text: a number that is only close to 0 or 1 reads "≈ 1", never "= ≈1"', () => {
+  assert.equal(u.headText({ tilt: 1, turn: 60 }), 'Started as 0, then turned to tilt 1°, turn 60°. Ideal values: ΔZ ≈ 0.02 and ΔX ≈ 1, so ΔZ × ΔX ≈ 0.02, and Robertson\'s bound |⟨Y⟩| ≈ 0.02.');
+  assert.equal(u.headText({ tilt: 89, turn: 89 }), 'Started as 0, then turned to tilt 89°, turn 89°. Ideal values: ΔZ ≈ 1 and ΔX ≈ 1, so ΔZ × ΔX ≈ 1, and Robertson\'s bound |⟨Y⟩| ≈ 1.');
+  assert.equal(u.headText({ tilt: 1, turn: 1 }), 'Started as 0, then turned to tilt 1°, turn 1°. Ideal values: ΔZ ≈ 0.02 and ΔX ≈ 1, so ΔZ × ΔX ≈ 0.02, and Robertson\'s bound |⟨Y⟩| ≈ 0.');
+  assert.equal(u.headText({ tilt: 30, turn: 90 }), 'Started as 0, then turned to tilt 30°, turn 90°. Ideal values: ΔZ = 0.50 and ΔX = 1, so ΔZ × ΔX = 0.50, and Robertson\'s bound |⟨Y⟩| = 0.50.');
+  // "=" only in front of an exact number, over every state: sin and cos of whole degrees, worked out here.
+  const D = Math.PI / 180;
+  for (let t = 0; t <= 180; t++) for (let p = 0; p < 360; p++) {
+    const x = Math.sin(t * D) * Math.cos(p * D), dz = Math.sin(t * D), dx = Math.sqrt(Math.max(0, 1 - x * x)), want = [dz, dx, dz * dx, Math.abs(Math.sin(t * D) * Math.sin(p * D))];
+    const got = [...u.headText({ tilt: t, turn: p }).matchAll(/([=≈]) (\d(?:\.\d+)?)(?=[ ,.])/g)];
+    assert.equal(got.length, 4);
+    got.forEach((m, i) => { const off = Math.abs(+m[2] - want[i]); assert.equal(m[1] === '=', off < 1e-9, `${t} ${p} ${m[0]}`); assert.ok(off <= 0.005 + 1e-9); });
+  }
+});
+
+test('averages of 400 copies: 0.005 and 0.995 are reached, and ties round away from 0', () => {
+  assert.equal(u.fmt(u.countStats(201, 400).mean), '0.01'); // (402 − 400)/400 = 0.005
+  assert.equal(u.fmt(u.countStats(199, 400).mean), '−0.01');
+  assert.equal(u.fmt(u.countStats(399, 400).mean), '≈1'); // 0.995
+  assert.equal(u.fmt(u.countStats(203, 400).mean), '0.02'); // 0.015
+  assert.equal(u.fmt(0.0049), '≈0');
+  assert.equal(u.fmt(0.9949), '0.99');
+});
+
+test('note on a noisy batch: each case to the end, and its limits', () => {
+  const tail = ': a batch only estimates the spreads, and larger independent batches tend to estimate the exact ones more closely.';
+  // |0⟩, 10 copies, 8 of +1 in X: spreads 0 and 0.8, so 1 − 0.64 = 0.36 inside the quarter circle.
+  assert.equal(u.noiseText({ tilt: 0, turn: 0 }, 10, 10, 8), ' Here the pair from these 10 copies lands inside the quarter circle, where no state can be' + tail);
+  // Tilt 90, turn 45: ⟨Y⟩ = 0.71. 5 of 10 and 9 of 10: spreads 1 and 0.6, product 0.6, below 0.71.
+  assert.equal(u.noiseText({ tilt: 90, turn: 45 }, 10, 5, 9), ' Here the product from these 10 copies is below the bound' + tail);
+  assert.equal(u.noiseText({ tilt: 90, turn: 45 }, 10, 5, 8), ''); // product 0.8, and 1 + 0.64 is outside
+  assert.equal(u.noiseText({ tilt: 90, turn: 270 }, 100, 60, 50), ' Here the product from these 100 copies is below the bound' + tail + ' At |−i⟩ a batch can never land above the bound: both exact spreads are already 1, the most a ±1 result can have.');
+  // |+i⟩, 100 copies: 57 of +1 gives product √(1 − 0.14²) = 0.9902, a dip of 0.0098; 58 gives 0.9871.
+  assert.equal(u.noiseText({ tilt: 90, turn: 90 }, 100, 57, 50), '');
+  assert.match(u.noiseText({ tilt: 90, turn: 90 }, 100, 58, 50), /below the bound/);
+  // |0⟩: 57 of 100 in X gives 0.14² = 0.0196, left alone; 58 gives 0.0256.
+  assert.equal(u.noiseText({ tilt: 0, turn: 0 }, 100, 100, 57), '');
+  assert.match(u.noiseText({ tilt: 0, turn: 0 }, 100, 100, 58), /inside the quarter circle/);
+});
+
+test('captions of the result pictures, and the slider text', () => {
+  assert.equal(u.capText('Z', 100, 77), 'on 100 copies: 77 gave +1, 23 gave −1');
+  assert.equal(u.capText('X', 10, 4), 'on 10 other copies: 4 gave +1, 6 gave −1');
+  assert.equal(u.sliderText(270, { tilt: 90, turn: 270 }), '270 degrees, the state |−i⟩');
+});
+
+test('the Guess: three choices, and a reason that names what to press and read', () => {
+  assert.deepEqual(u.guess.choices, ['Both zero', 'Z is zero, X is one', 'Both one']);
+  assert.equal(u.guess.why, 'Press |+i⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 1 and Spread ΔX is 1. In this state both Z and X give +1 or −1 with chance 1/2 each.');
+});
+
+test('covariance of an observable with itself is its variance; list statistics beyond ±1', () => {
+  for (const a of GRID) for (const P of [X, Y, Z]) close(u.covariance(u.stateAt(a), P, P), u.spread(u.stateAt(a), P) ** 2);
+  assert.deepEqual(u.listStats([2, 0]), { mean: 1, spread: 1 });
+  assert.deepEqual(u.listStats([]), { mean: 0, spread: 0 });
+});
+
+test('pile shapes for each choice of copies, and no bound curve above 1', () => {
+  assert.deepEqual(u.COPIES.map(u.pileShape), [{ cols: 5, rows: 2 }, { cols: 10, rows: 10 }, { cols: 20, rows: 20 }]);
+  assert.deepEqual(u.boundCurve(1.5, 4), []);
+  assert.equal(u.guess.question, 'At the state |+i⟩, what are the ideal spreads of Z and X?');
 });

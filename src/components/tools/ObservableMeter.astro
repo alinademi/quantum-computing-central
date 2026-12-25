@@ -2,7 +2,7 @@
 import { stableId } from '../../lib/uid.ts';
 // Measures fresh copies of a qubit with any real symmetric 2x2 matrix as the observable. Results are only its eigenvalues,
 // and each shot is a Born-rule draw with odds |<v_k|ψ>|² along its eigenvectors, from sims/observables.ts.
-import { PRESETS, STATES, ENTRY, BATCH, describe, calcText, ketText, matrixText, num } from '../../lib/sims/observables.ts';
+import { PRESETS, STATES, ENTRY, BATCH, describe, calcText, entryText, ketText, matrixText, num, turnText } from '../../lib/sims/observables.ts';
 const uid = stableId('om-', Astro.url.pathname);
 const start = PRESETS.find((p) => p.id === 'S')!.o;
 const entries = [
@@ -32,7 +32,7 @@ const entries = [
             <label for={`${uid}-${e.key}`}>{e.text}</label>
             <output for={`${uid}-${e.key}`} data-out={e.key}>{num(start[e.key])}</output>
           </div>
-          <input id={`${uid}-${e.key}`} data-entry={e.key} type="range" min={ENTRY.min} max={ENTRY.max} step={ENTRY.step} value={start[e.key]} aria-valuetext={num(start[e.key])} />
+          <input id={`${uid}-${e.key}`} data-entry={e.key} type="range" min={ENTRY.min} max={ENTRY.max} step={ENTRY.step} value={start[e.key]} aria-valuetext={entryText(e.key, start[e.key])} />
         </div>
       ))}
     </fieldset>
@@ -48,7 +48,7 @@ const entries = [
           <output for={`${uid}-turn`} data-out="turn">{ketText(0)}</output>
         </div>
         <p class="hint" id={`${uid}-hint`}>The angle in the picture, from |0⟩ toward |1⟩.</p>
-        <input id={`${uid}-turn`} data-turn type="range" min="-90" max="90" step="1" value="0" aria-describedby={`${uid}-hint`} aria-valuetext={`0 degrees: ${ketText(0)}`} />
+        <input id={`${uid}-turn`} data-turn type="range" min="-90" max="90" step="1" value="0" aria-describedby={`${uid}-hint`} aria-valuetext={turnText(0)} />
       </div>
     </fieldset>
 
@@ -65,7 +65,7 @@ const entries = [
 </qce-observable-meter>
 
 <script>
-  import { PRESETS, sameSym, spectrum, stateAt, amplitudes, odds, after, shoot, room, expected, along, placePiles, describe, calcText, ketText, matrixText, num, RULER, CAP, COLS, ROWS, type Sym, type Bit } from '../../lib/sims/observables.ts';
+  import { PRESETS, sameSym, spectrum, stateAt, amplitudes, odds, after, shoot, room, expected, along, placePiles, describe, calcText, entryText, pileText, turnText, EVERY, ketText, matrixText, num, RULER, CAP, COLS, ROWS, type Sym, type Bit } from '../../lib/sims/observables.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2;
@@ -99,14 +99,14 @@ const entries = [
         entrySliders.forEach((s) => {
           const k = s.dataset.entry as keyof Sym, v = num(o[k]);
           s.value = String(o[k]);
-          s.setAttribute('aria-valuetext', k === 'b' ? `${v}, in both off-diagonal places` : v);
+          s.setAttribute('aria-valuetext', entryText(k, o[k]));
           $(`[data-out="${k}"]`).textContent = v;
         });
         $$('[data-cell]').forEach((c) => { c.textContent = num(o[(c as HTMLElement).dataset.cell as keyof Sym]); });
         mat.setAttribute('aria-label', `A has ${matrixText(o)}`);
         turn.value = String(deg);
         $('[data-out="turn"]').textContent = ketText(deg);
-        turn.setAttribute('aria-valuetext', `${deg} degrees: ${ketText(deg)}`);
+        turn.setAttribute('aria-valuetext', turnText(deg));
         presetButtons.forEach((b) => b.setAttribute('aria-pressed', String(sameSym(o, PRESETS.find((p) => p.id === b.dataset.preset)!.o))));
         stateButtons.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.deg! === deg)));
         put(calc, calcText(deg, o));
@@ -253,7 +253,7 @@ const entries = [
         const near = (x: number, y: number) => ends.some((e) => ((e.x - cx) * x + (cy - e.y) * y) / R > Math.cos(Math.PI / 5));
         if (!near(1, 0)) text('|0⟩', cx + R + 12, cy, C.ink2, C, `500 12px ${mono}`, 'left');
         if (!near(0, 1)) text('|1⟩', cx, cy - R - 11, C.ink2, C, `500 12px ${mono}`);
-        if (sp.degenerate) text('Every vector is an eigenvector', cx, by + bh - 10, C.ink2, C, `500 12px ${mono}`);
+        if (sp.degenerate) text(EVERY, cx, by + bh - 10, C.ink2, C, `500 12px ${mono}`);
         // The state's name, beside the middle of its arrow.
         const mx = cx + (tx - cx) * 0.55, my = cy + (ty - cy) * 0.55, nx = -(ty - cy) / R, ny = (tx - cx) / R;
         text('|ψ⟩', mx + nx * 14, my + ny * 14, C.ink, C, `600 13px ${mono}`);
@@ -267,7 +267,7 @@ const entries = [
         const gw = pitch * COLS, r = pitch * 0.36;
         const sp = spectrum(o), p = odds(o, stateAt(deg)), total = counts[0] + counts[1];
         const values = sp.degenerate ? [sp.values[0]] : sp.values;
-        const labels = values.map((v, k) => `${num(v)}: ${counts[k]}`);
+        const labels = values.map((v, k) => pileText(v, counts[k]));
 
         text('Results', left, by + 12, C.ink2, C, `500 12px ${mono}`, 'left');
 

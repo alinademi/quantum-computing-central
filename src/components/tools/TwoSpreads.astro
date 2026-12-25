@@ -74,7 +74,7 @@ const rows = [
 </qce-two-spreads>
 
 <script>
-  import { exact, stateName, countPlus, countStats, pileFit, boundCurve, fmt, readout, sliderText, MAX, type Angles, type Exact, type Obs } from '../../lib/sims/uncertainty.ts';
+  import { exact, stateName, countPlus, countStats, pileFit, boundCurve, capText, fmt, readout, sliderText, MAX, type Angles, type Exact, type Obs } from '../../lib/sims/uncertainty.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   type Pane = { c: HTMLCanvasElement; ctx: CanvasRenderingContext2D | null; w: number; h: number };
@@ -111,7 +111,7 @@ const rows = [
       const cellsE = [...this.querySelectorAll<HTMLElement>('[data-e]')], cellsM = [...this.querySelectorAll<HTMLElement>('[data-m]')];
       const fresh = () => Array.from({ length: MAX }, () => Math.random());
       /** Set text, keeping kets, |⟨Y⟩| and short formulas like "ΔX = 0.87" on one line. */
-      const put = (el: Element, t: string) => el.replaceChildren(...t.split(/(\|⟨Y⟩\||Δ[ZX] × Δ[ZX] = \S+?(?=[,.]?(?:\s|$))|Δ[ZX] = \S+?(?=[,.]?(?:\s|$))|\|[^|⟩\s]{1,3}⟩)/).map((part, i) =>
+      const put = (el: Element, t: string) => el.replaceChildren(...t.split(/(\|⟨Y⟩\||Δ[ZX] × Δ[ZX] [=≈] \S+?(?=[,.]?(?:\s|$))|Δ[ZX] [=≈] \S+?(?=[,.]?(?:\s|$))|\|[^|⟩\s]{1,3}⟩)/).map((part, i) =>
         i % 2 ? Object.assign(document.createElement('span'), { className: 'ket', textContent: part }) : part));
 
       let a: Angles = { tilt: 0, turn: 0 };
@@ -125,8 +125,8 @@ const rows = [
 
       function words(e: Exact, kZ: number, kX: number) {
         const mz = countStats(kZ, shown), mx = countStats(kX, shown);
-        $('[data-cap="Z"]').textContent = `on ${shown} copies: ${kZ} gave +1, ${shown - kZ} gave −1`;
-        $('[data-cap="X"]').textContent = `on ${shown} other copies: ${kX} gave +1, ${shown - kX} gave −1`;
+        $('[data-cap="Z"]').textContent = capText('Z', shown, kZ);
+        $('[data-cap="X"]').textContent = capText('X', shown, kX);
         const ex: Record<string, number> = { z: e.z, dZ: e.dZ, x: e.x, dX: e.dX, product: e.product, bound: e.bound };
         const me: Record<string, number> = { z: mz.mean, dZ: mz.spread, x: mx.mean, dX: mx.spread, product: mz.spread * mx.spread };
         cellsE.forEach((td) => { td.textContent = fmt(ex[td.dataset.e!]); });

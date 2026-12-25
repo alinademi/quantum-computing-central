@@ -354,8 +354,8 @@ test('every readout names the start state and the observable, and states only tr
       if (t.n === 1) assert.ok(text.includes(sd === 0 ? 'eigenstate' : `never ⟨${o}⟩ itself`), text);
       if (t.n >= 2 && sd > 0) {
         const inside = Math.abs(ev.average(t.plus, t.n) - e) <= ev.miss(sd, t.n);
-        assert.ok(text.includes(inside ? 'so this one is inside the band.' : 'so this one is outside the band. This can happen: the band is not a confidence guarantee.'), text);
-        assert.ok(text.includes(`Realized error here: ${ev.errText(Math.abs(ev.average(t.plus, t.n) - e))},`), text);
+        assert.ok(text.includes(inside ? 'so this one is inside the band.' : 'so this one is outside the band. This can happen: the band is not a confidence guarantee.'), text); // no near case among these shapes
+        assert.ok(text.includes(`${ev.errText(Math.abs(ev.average(t.plus, t.n) - e))}, so this one`), text);
         if (inside) assert.ok(!text.includes('That is normal'), text);
       }
       if (t.n >= 2 && sd === 0) assert.ok(text.includes('exactly'), text);
@@ -426,7 +426,96 @@ test('shots needed: round up; a standard-error target is not a guarantee, and Ho
   }
 });
 
-// Independent answer: 3/4 - 1/4 = 1/2.
+// Independent answer: ⟨X⟩ = 2ab with a = cos 30°, b = sin 30°, so √3/2 = 0.866...
 test('computed lab guess has the independently derived answer', () => {
-  assert.equal(ev.guess.choices[ev.guess.answer], '0.5');
+  assert.equal(ev.guess.choices[ev.guess.answer], (Math.sqrt(3) / 2).toFixed(2));
+});
+
+test('inside or outside the band, checked in whole numbers where ⟨A⟩ is 0, 1/2 or −1/2, up to the full run', () => {
+  // With ⟨A⟩ = h/2: |(2k − n)/n − h/2| ≤ √((1 − h²/4)/n) is the same as (2(2k − n) − hn)² ≤ (4 − h²)n.
+  const cases: [number, ev.Obs, number][] = [[60, 'Z', 1], [-60, 'Z', 1], [120, 'Z', -1], [90, 'Z', 0], [30, 'X', 1], [150, 'X', 1], [-150, 'X', -1], [0, 'X', 0]];
+  let edge = 0;
+  for (const [d, o, h] of cases) for (const n of [2, 3, 4, 12, 16, 27, 48, 75, 100, 108, 192, 243, 300, 400, 432, 507, 675, 768, 900, 1000]) for (let k = 0; k <= n; k++) {
+    const gap = (2 * (2 * k - n) - h * n) ** 2 - (4 - h * h) * n;
+    if (gap === 0) edge++;
+    assert.equal(ev.describe(d, o, { n, plus: k }).includes('so this one is inside the band'), gap <= 0, `${d} ${o} ${k} of ${n}`);
+  }
+  assert.ok(edge > 50, 'the edge itself is among the cases');
+  assert.equal(ev.describe(-150, 'X', { n: 48, plus: 9 }),
+    'Started as 0, then RY(−150°). Measuring X: +1 (|+⟩) has chance 0.25 and −1 (|−⟩) has chance 0.75, so ⟨X⟩ is −0.5. 48 shots: 9 gave +1 and 39 gave −1, so their average is −0.625. Typical error of an average of 48 shots: about 0.125 (one standard deviation, the shaded band). Realized error here: 0.125, so this one is inside the band, exactly on its edge.');
+});
+
+test('two equal printed numbers never contradict the verdict, and a rounded error says "about"', () => {
+  // ⟨Z⟩ = cos 15° = 0.965926, spread sin 15°/10 = 0.025882; 97 of 100 gives 0.94, off by 0.025926.
+  assert.equal(ev.describe(15, 'Z', { n: 100, plus: 97 }),
+    'Started as 0, then RY(15°). Measuring Z: +1 (result 0) has chance about 0.983 and −1 (result 1) has chance about 0.017, so ⟨Z⟩ is about 0.97. 100 shots: 97 gave +1 and 3 gave −1, so their average is 0.94. Typical error of an average of 100 shots: about 0.026 (one standard deviation, the shaded band). Realized error here: about 0.026, so this one is outside the band, by less than the rounded numbers show. This can happen: the band is not a confidence guarantee.');
+  // Every angle, both observables, fourteen run lengths: the note stands exactly when the two printed numbers are the same.
+  let out = 0, inn = 0;
+  for (const d of ev.ANGLES) for (const o of OBS) if (ev.spread(ev.prepare(d), o) > 0) for (const n of [2, 3, 7, 10, 100, 181, 184, 187, 190, 193, 196, 199, 200, 400]) for (let k = 0; k <= n; k++) {
+    const m = ev.describe(d, o, { n, plus: k }).match(/shots: about (\S+) \(.*here: (about )?(under )?(\S+), so this one is (inside|outside) the band(, exactly on its edge|, by less than the rounded numbers show)?\./)!;
+    assert.equal(m[1] === m[4] && !m[3], m[6] !== undefined, m[0]);
+    if (m[6]?.includes('less')) m[5] === 'inside' ? inn++ : out++;
+    const e = Math.abs((2 * k - n) / n - (o === 'Z' ? Math.cos : Math.sin)(d * Math.PI / 180));
+    if (!m[3]) assert.equal(m[2] === undefined, Math.abs(+m[4] - e) < 1e-9, m[0]);
+  }
+  assert.ok(out > 5 && inn > 5, `${out} ${inn}`);
+  // 983 of 1,000 gives 0.966, off by 0.00007.
+  assert.match(ev.describe(15, 'Z', { n: 1000, plus: 983 }), /\. Realized error here: under 0\.001, so this one is inside the band\. The run is full\.$/);
+  assert.equal(ev.num(ev.average(197, 800), 3), '−0.508'); // −406/800 = −0.5075
+  assert.equal(ev.errText(0.002), '0.002');
+  assert.equal(ev.errText(0.0005), '0.001');
+});
+
+test('a tie in the last digit rounds away from 0, whatever the binary form of the number', () => {
+  // (2·7 − 160)/160 = −0.9125 and (2·83 − 160)/160 = 0.0375: neither is exact in binary.
+  assert.equal(ev.num(ev.average(7, 160), 3), '−0.913');
+  assert.equal(ev.num(ev.average(83, 160), 3), '0.038');
+  for (let n = 1; n <= 200; n++) for (let k = 0; k <= n; k++) {
+    // Thousandths of |2k − n|/n, rounded half up in whole numbers.
+    const t = Math.floor((2000 * Math.abs(2 * k - n) + n) / (2 * n));
+    assert.equal(ev.num(ev.average(k, n), 3), t === 0 ? '0' : `${2 * k < n ? '−' : ''}${String(t / 1000)}`, `${k} of ${n}`);
+  }
+});
+
+test('readouts for one shot, no shots and a sure result, to the end', () => {
+  const head = 'Started as 0, then RY(60°). Measuring Z: +1 (result 0) has chance 0.75 and −1 (result 1) has chance 0.25, so ⟨Z⟩ is 0.5. ';
+  assert.equal(ev.describe(60, 'Z', { n: 0, plus: 0 }), head + 'Press Run to measure fresh copies.');
+  assert.equal(ev.describe(60, 'Z', { n: 1, plus: 1 }), head + '1 shot gave +1. One shot gives only +1 or −1, never ⟨Z⟩ itself.');
+  assert.equal(ev.describe(60, 'Z', { n: 1, plus: 0 }), head + '1 shot gave −1. One shot gives only +1 or −1, never ⟨Z⟩ itself.');
+  const one = 'Started as 0, then RY(180°), which gives |1⟩. Measuring Z: +1 (result 0) has chance 0 and −1 (result 1) has chance 1, so ⟨Z⟩ is −1. ';
+  assert.equal(ev.describe(180, 'Z', { n: 1, plus: 0 }), one + '1 shot gave −1. Every shot gives −1, since |1⟩ is an eigenstate of Z.');
+  assert.equal(ev.describe(180, 'Z', { n: 1000, plus: 0 }), one + '1,000 shots: 0 gave +1 and 1,000 gave −1, so their average is −1. Every shot gives −1, since |1⟩ is an eigenstate of Z, so the average is exactly ⟨Z⟩. The run is full.');
+  assert.equal(ev.describe(90, 'X', { n: 2, plus: 2 }), 'Started as 0, then RY(90°), which gives |+⟩. Measuring X: +1 (|+⟩) has chance 1 and −1 (|−⟩) has chance 0, so ⟨X⟩ is 1. 2 shots: 2 gave +1 and 0 gave −1, so their average is 1. Every shot gives +1, since |+⟩ is an eigenstate of X, so the average is exactly ⟨X⟩.');
+  assert.equal(ev.describe(15, 'X', { n: 7, plus: 6 }), 'Started as 0, then RY(15°). Measuring X: +1 (|+⟩) has chance about 0.629 and −1 (|−⟩) has chance about 0.371, so ⟨X⟩ is about 0.26. 7 shots: 6 gave +1 and 1 gave −1, so their average is about 0.714. Typical error of an average of 7 shots: about 0.365 (one standard deviation, the shaded band). Realized error here: about 0.455, so this one is outside the band. This can happen: the band is not a confidence guarantee.');
+});
+
+test('picture texts: the exact average, the shot average, the piles and the shot axis', () => {
+  assert.equal(ev.meanText('Z', 0.5), 'exact ⟨Z⟩ = 0.5');
+  assert.equal(ev.meanText('X', Math.sin(-Math.PI / 4)), 'exact ⟨X⟩ ≈ −0.71');
+  assert.equal(ev.averageText(ev.average(83, 160)), 'average 0.038');
+  assert.equal(ev.pileText(1, 77), '+1: 77');
+  assert.equal(ev.pileText(-1, 23), '−1: 23');
+  assert.equal(ev.axisText(1000), '1,000 shots');
+});
+
+test('the Guess: √3/2 for X at 60°, with the controls named as on the page', () => {
+  assert.deepEqual(ev.guess.choices, ['0', '0.5', '0.87']);
+  assert.equal(ev.guess.choices[ev.guess.answer], '0.87');
+  assert.equal(ev.guess.why, 'Pick Measure X under Observable: +1 has chance about 0.933 and −1 about 0.067, so the mean is √3/2, about 0.87. The same qubit has mean 0.5 for Z.');
+});
+
+test('the pile grid is the smallest that holds the bigger pile', () => {
+  const want: [number, [number, number]][] = [[0, [5, 5]], [25, [5, 5]], [26, [10, 10]], [100, [10, 10]], [101, [20, 20]], [400, [20, 20]], [401, [20, 50]], [1000, [20, 50]]];
+  for (const [k, g] of want) assert.deepEqual(ev.grid(k), g, String(k));
+});
+
+test('"=" and "≈" at every setting: the averages 0, ±1/2 and ±1 and their odds are exact, all others rounded', () => {
+  for (const d of ev.ANGLES) for (const o of OBS) {
+    const m = o === 'Z' ? Math.cos(d * RAD) : Math.sin(d * RAD), whole = Math.abs(2 * m - Math.round(2 * m)) < 1e-9;
+    assert.deepEqual(ev.sumText(d, o).match(/[=≈]/g), whole ? ['=', '='] : ['≈', '≈'], `${d} ${o}`);
+    assert.equal(ev.ketText(d).includes('='), d % 180 === 0, String(d));
+  }
+  assert.equal(ev.ketText(120), '|ψ⟩ ≈ 0.5|0⟩ + 0.866|1⟩');
+  assert.equal(ev.keepTerms(ev.sumText(60, 'Z')), '⟨Z⟩ =\u00a0(+1)\u2060(0.75) +\u00a0(−1)\u2060(0.25) =\u00a00.5');
+  assert.equal(ev.guess.question, 'Keep the start, 0 turned by RY(60°), but measure X. About what is the ideal average of many results?');
 });

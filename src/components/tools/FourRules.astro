@@ -3,7 +3,7 @@ import { stableId } from '../../lib/uid.ts';
 // Two simulated qubits run through the four rules: each one a unit vector, joined by the tensor product, changed by a 4x4
 // matrix, then measured. Every number comes from postulates.ts and each dot is one copy measured with Born rule odds.
 // One change on offer is linear but not unitary, to show what the rules forbid: the |amplitude|² total stops being 100%.
-import { qubit, join, change, born, amp, ket, describe, STRINGS, type Change } from '../../lib/sims/postulates.ts';
+import { qubit, join, change, born, amp, ketLine, describe, valueText, changeLabel, CHANGES, STRINGS, type Change } from '../../lib/sims/postulates.ts';
 import { pct } from '../../lib/draw.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
 const uid = stableId('fr-', Astro.url.pathname);
@@ -12,7 +12,6 @@ const A0 = S2, B0 = 0, K0: Change = 'cnot';
 const joined = join(qubit(A0), qubit(B0)), out = change(K0, joined), p = born(out);
 const presets = [['|0⟩', 0, 'amplitude of 1 is 0'], ['|+⟩', S2, 'amplitude of 1 is 0.707'], ['|−⟩', -S2, 'amplitude of 1 is minus 0.707'], ['|1⟩', 1, 'amplitude of 1 is 1']] as const;
 const qubits = [['A', A0], ['B', B0]] as const;
-const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'CNOT: A controls, B is the target'], ['merge', "Not unitary: A's 0 and 1 both go to 0"]] as const;
 ---
 <qce-four-rules class="tool" data-a={A0} data-b={B0}>
   <div class="qubits">
@@ -23,13 +22,13 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
           <label for={`${uid}-${q}`}>Amplitude of 1</label>
           <output for={`${uid}-${q}`}>{amp(b)}</output>
         </div>
-        <input id={`${uid}-${q}`} type="range" min="-1" max="1" step="0.01" value={Math.round(b * 100) / 100} aria-valuetext={`${amp(b)}. Qubit ${q} is ${ket(qubit(b))}.`} />
+        <input id={`${uid}-${q}`} type="range" min="-1" max="1" step="0.01" value={Math.round(b * 100) / 100} aria-valuetext={valueText(q, b)} />
         <div class="picks" role="group" aria-label={`Preset states for qubit ${q}`}>
           {presets.map(([n, v, said]) => (
             <button type="button" class="pick" data-b={v} aria-pressed={v === b ? 'true' : 'false'}>{n}<span class="visually-hidden">, {said}</span></button>
           ))}
         </div>
-        <p><code data-ket>{q} = {ket(qubit(b))}</code></p>
+        <p><code data-ket>{ketLine(q, b)}</code></p>
       </fieldset>
     ))}
   </div>
@@ -38,7 +37,7 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
   <fieldset class="change">
     <legend>Change the joined pair</legend>
     <div class="opts">
-      {changes.map(([v, t]) => <label><input type="radio" name={`${uid}-k`} value={v} checked={v === K0} />{t}</label>)}
+      {CHANGES.map((v) => <label><input type="radio" name={`${uid}-k`} value={v} checked={v === K0} />{changeLabel[v]}</label>)}
     </div>
   </fieldset>
 
@@ -65,13 +64,13 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(A0, B0, K0)}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Strings read A's bit, then B's. Each dot is one fresh copy of the pair: each qubit set, the two joined, the change made, then both qubits measured, with the string drawn by the Born rule. After its measurement, that copy's state is just the string it gave. The dashed line in each column marks the expected count, chance × copies. Changing anything clears the plot. Displayed amplitudes and odds are rounded. Amplitudes here are real, so the tool reaches only real states; the rules allow complex amplitudes too. The last change is not unitary: it adds amplitudes in a way the rules forbid for a closed system. It is not a model of a reset. A physical reset can be made by measuring a qubit and then flipping it if it gave 1. That is not a unitary step either: it uses a measurement or a larger system, and it never adds the amplitudes of 0 and 1.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. Strings read A's bit, then B's. Each dot is one fresh copy of the pair: each qubit set, the two joined, the change made, then both qubits measured, with the string drawn by the Born rule. After its measurement, that copy's state is just the string it gave. The dashed line in each column marks the expected count, chance × copies. Changing anything clears the plot. Displayed amplitudes and odds are rounded. Amplitudes here are real, so the tool reaches only real states; the rules allow complex amplitudes too. The last change is not unitary: it adds amplitudes in a way the rules forbid for an isolated system. It is not a model of a reset. A physical reset can be made by measuring a qubit and then flipping it if it gave 1. That is not a unitary step either: it uses a measurement or a larger system, and it never adds the amplitudes of 0 and 1.</p>
 </qce-four-rules>
 
 <script>
-  import { qubit, join, change, born, total, isState, allowed, shot, counts, expected, amp, ket, totalText, describe, shotsText,
+  import { qubit, join, change, born, total, isState, canMeasure, chanceCells, valueText, shot, counts, expected, amp, ketLine, totalText, describe, shotsText,
     STRINGS, CAP, BATCH, type Change } from '../../lib/sims/postulates.ts';
-  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token, pct } from '../../lib/draw.ts';
+  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token } from '../../lib/draw.ts';
 
   /** ms a new dot stays enlarged; frames a batch takes to land. */
   const POP = 260, FRAMES = 36;
@@ -105,11 +104,10 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
       let g = layout(0), ctx: CanvasRenderingContext2D | null = null, w = 0, h = 0, P = palette(), mono = token('--mono');
 
       const after = () => change(k, join(qubit(bs[0]), qubit(bs[1])));
-      const canMeasure = () => allowed(k) && isState(after());
 
       function paint(now = performance.now()) {
         if (!ctx) return;
-        const { gap, colW, pitch, per, base } = g, n = shots.length, r = pitch * 0.36, live = canMeasure();
+        const { gap, colW, pitch, per, base } = g, n = shots.length, r = pitch * 0.36, live = canMeasure(after(), k);
         const e = live ? expected(after(), n) : [0, 0, 0, 0], seenAt = [0, 0, 0, 0];
         ctx.clearRect(0, 0, w, h);
         ctx.font = `500 13px ${mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -146,14 +144,14 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
       const say = () => { readout.textContent = shots.length ? shotsText(bs[0], bs[1], k, shots.map((s) => s.i)) : describe(bs[0], bs[1], k); };
 
       function table() {
-        const j = join(qubit(bs[0]), qubit(bs[1])), o = change(k, j), t = total(o), ok = canMeasure(), p = born(o);
+        const j = join(qubit(bs[0]), qubit(bs[1])), o = change(k, j), t = total(o), ok = canMeasure(o, k), p = chanceCells(o, k);
         cells.j.forEach((c, i) => { c.textContent = amp(j[i].re); });
         cells.o.forEach((c, i) => { c.textContent = amp(o[i].re); });
-        cells.p.forEach((c, i) => { c.textContent = ok ? pct(p[i]) : ''; });
+        cells.p.forEach((c, i) => { c.textContent = p.cells[i]; });
         const to = $('[data-to]');
         to.textContent = totalText(t);
         to.toggleAttribute('data-bad', !isState(o));
-        $('[data-tp]').textContent = ok ? '100%' : 'no odds';
+        $('[data-tp]').textContent = p.total;
         fire.setAttribute('aria-disabled', String(!ok || shots.length + queue >= CAP));
       }
 
@@ -168,8 +166,8 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
         if (!fromSlider) sliders[q].value = String(Math.round(b * 100) / 100);
         const s = qubit(b);
         outs[q].textContent = amp(b);
-        sliders[q].setAttribute('aria-valuetext', `${amp(b)}. Qubit ${NAMES[q]} is ${ket(s)}.`);
-        kets[q].textContent = `${NAMES[q]} = ${ket(s)}`;
+        sliders[q].setAttribute('aria-valuetext', valueText(NAMES[q], b));
+        kets[q].textContent = ketLine(NAMES[q], b);
         picks[q].forEach((p) => p.setAttribute('aria-pressed', String(Math.abs(+p.dataset.b! - b) < 1e-9)));
         clear();
       }
@@ -198,7 +196,7 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
       radios.forEach((r) => r.addEventListener('change', () => { if (r.checked) { k = r.value as Change; clear(); say(); } }));
       fire.addEventListener('click', () => {
         const room = CAP - shots.length - queue;
-        if (!canMeasure() || room <= 0) { say(); return; }
+        if (!canMeasure(after(), k) || room <= 0) { say(); return; }
         queue += Math.min(BATCH, room);
         fire.setAttribute('aria-disabled', String(shots.length + queue >= CAP));
         kick();

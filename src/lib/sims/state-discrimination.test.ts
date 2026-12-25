@@ -378,7 +378,7 @@ test('words name both start states and match the numbers', () => {
   for (const g of INNER) { const t = sd.num(sd.overlap(g)); assert.ok(t !== '1' && t !== '1.00' && t !== '0' && t !== '0.00', `${g}: ${t}`); }
   for (const g of [0, 1, 30, 45, 89, 90]) for (const s of sd.STRATEGIES) for (const counts of [null, [[1, 2, 3], [4, 5, 6]]]) {
     const t = sd.describe(s, g, counts);
-    assert.ok(t.startsWith('Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = '), t);
+    assert.ok(t.startsWith(`Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ ${g === 0 || g === 90 ? '=' : '≈'} `), t);
     assert.ok(!t.includes('—'), 'no em dash');
     assert.ok(t.includes(`${g}° apart`));
   }
@@ -431,9 +431,97 @@ test('the never-wrong measurement as a circuit: a 4x4 unitary on |ψ>|0>, then a
   close(p[1], 1 - S2, 1e-9); close(p[0], 0, 1e-12);
 });
 
-test('first Guess agrees with independent exact Helstrom value at 45 degrees', () => {
-  const optimum = (1 + 1/Math.sqrt(2))/2;
+test('the Guess agrees with the exact never-wrong limit 1 − cos 45°', () => {
+  const optimum = 1 - 1/Math.sqrt(2);
   assert.equal(sd.guess.choices[sd.guess.answer], String(Math.round(100*optimum))+'%');
-  assert.equal(sd.guess.choices[sd.guess.answer], '85%');
+  assert.equal(sd.guess.choices[sd.guess.answer], '29%');
   assert.equal(sd.eig2([[q.c(1e-13),q.c(0)],[q.c(0),q.c(-1e-13)]]).deg,0);
+});
+
+test('proj uses the conjugate: |v><v| for a complex v', () => {
+  // v = (0.6, 0.8i): off-diagonal entry 0.6 · (0.8i)* = −0.48i.
+  const P = sd.proj([q.c(0.6), q.c(0, 0.8)]);
+  close(P[0][0].re, 0.36); close(P[1][1].re, 0.64); close(P[1][1].im, 0);
+  close(P[0][1].im, -0.48); close(P[1][0].im, 0.48); close(P[0][1].re, 0);
+});
+
+test('grid() picks the biggest dots, up to the limit', () => {
+  assert.deepEqual(sd.grid(100, 100, 100), { pitch: 9, cols: 10, rows: 10 });
+  assert.deepEqual(sd.grid(20, 80, 100), { pitch: 4, cols: 5, rows: 20 });
+});
+
+test('batch shuffle can leave the order alone, and counts after a shuffle include "not sure"', () => {
+  const same = sd.batch(() => 0.999999);
+  assert.ok(same.every((s, i) => s.sent === (i < 200 ? 0 : 1)));
+  assert.ok(sd.describe('sure', 45, [[58, 0, 142], [0, 60, 140]]).endsWith('This batch of 400 shots: 118 right, 0 wrong, 282 not sure.'));
+  assert.equal(sd.countText(118, 400), '118 of 400 shots');
+  assert.equal(sd.countText(0, 0), '');
+});
+
+test('small and near-sure percents keep one digit', () => {
+  assert.deepEqual(sd.split(0.0001), ['<0.1%', '>99.9%']);
+  assert.deepEqual(sd.split(0.999), ['99.9%', '0.1%']);
+  assert.deepEqual(sd.split(0.29), ['29%', '71%']);
+  assert.deepEqual(sd.oddsText(sd.rates('sure', 1)), { right: '<0.1%', wrong: '0%', unsure: '>99.9%' });
+  assert.equal(sd.valueText(0), '0 degrees, overlap 1');
+});
+
+test('the words of each measurement at 0°, 45° and 90°', () => {
+  const text = (s: sd.Strategy, g: number) => [sd.strategyText(s, g), sd.recipeText(s, g)];
+  const says = ' 0 means say |ψ₀⟩, 1 means say |ψ₁⟩.', none = 'In a circuit: no gate, just the standard measurement.' + says;
+  const three = 'This POVM uses three possible answer labels, including “not sure”. A circuit builds it with one helper qubit, a gate on both qubits, then a measurement of both.';
+  assert.deepEqual(text('best', 0), ['Best guess: the states are the same, so no measurement beats a coin flip. Right 50%, wrong 50%.',
+    'In a circuit: here every measurement does equally well. The tool uses an RY(90°) gate, then the standard measurement.' + says]);
+  assert.deepEqual(text('best', 45), ['Best guess (Helstrom): measure in the basis set evenly around the two states. Right 85%, wrong 15%, never “not sure”. No measurement is right more often.',
+    'In a circuit: an RY(45°) gate turns the best basis into 0 and 1, then the standard measurement reads it.' + says]);
+  assert.deepEqual(text('best', 90), ['Best guess: the states are orthogonal, so measuring 0 or 1 tells them apart. Right 100%.',
+    'In a circuit: here the best basis is 0 and 1, so no gate is needed, just the standard measurement.' + says]);
+  assert.deepEqual(text('sure', 0), ['Never wrong: the states are the same, so it says “not sure” every time.', three]);
+  assert.deepEqual(text('sure', 45), ['Never wrong: it names the state 29% of the time and says “not sure” 71% of the time, and it is never wrong. No never-wrong measurement names the state more often.', three]);
+  assert.deepEqual(text('sure', 90), ['Never wrong: the states are orthogonal, so it names the state every time.', 'Here the measurement reduces to the ordinary 0/1 measurement, and “not sure” has chance zero.']);
+  assert.deepEqual(text('plain', 0), ['Plain 0 or 1: both states give 0 every time, so it always says |ψ₀⟩. Right 50%, wrong 50%.', none]);
+  assert.deepEqual(text('plain', 45), ['Plain 0 or 1: right 75%, wrong 25%. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right 85%.', none]);
+  assert.deepEqual(text('plain', 90), ['Plain 0 or 1: here it is the best measurement. Right 100%.', none]);
+});
+
+test('the picture: which way each part of the measurement points', () => {
+  const at = (s: sd.Strategy, g: number) => sd.parts(s, g).map((p) => [p.said, Math.round(p.deg * 1e6) / 1e6]);
+  assert.deepEqual(at('best', 40), [[0, -25], [1, 65]]);
+  assert.deepEqual(at('sure', 40), [[0, -50], [1, 90], [2, 20]]);
+  assert.deepEqual(at('sure', 90), [[0, 0], [1, 90]]);
+  assert.deepEqual(at('plain', 40), [[0, 0], [1, 90]]);
+});
+
+test('"=" stands only before an exact overlap, and two equal percents do not contradict "best"', () => {
+  assert.deepEqual([0, 45, 60, 89, 90].map(sd.overlapText), ['1', '0.71', '0.50', '0.02', '0'].map((t, i) => `Overlap |⟨ψ₀|ψ₁⟩| ${[0, 2, 4].includes(i) ? '=' : '≈'} ${t}`));
+  // 89°: plain ½(1 + sin² 89°) = 0.99985, best ½(1 + sin 89°) = 0.99992: both read ">99.9%".
+  assert.equal(sd.strategyText('plain', 89), 'Plain 0 or 1: right >99.9%, wrong <0.1%. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right >99.9%, more often by less than the rounded numbers show.');
+  for (let g = 1; g < 90; g++) { const m = sd.strategyText('plain', g).match(/right ([^,]+), wrong.*is right (\S+%)(, more often)?/)!; assert.equal(m[1] === m[2], !!m[3], `${g}`); }
+});
+
+test('the readout after a batch, the names and the Guess, word for word', () => {
+  assert.equal(sd.describe('sure', 60, [[90, 0, 110], [0, 104, 96]]),
+    'Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ ≈ 0.50|0⟩ + 0.87|1⟩, each half the time. They are 60° apart, with overlap 0.50. Never wrong: it names the state 50% of the time and says “not sure” 50% of the time, and it is never wrong. No never-wrong measurement names the state more often. This batch of 400 shots: 194 right, 0 wrong, 206 not sure.');
+  assert.deepEqual(sd.NAMES, { best: 'Best guess', sure: 'Never wrong', plain: 'Plain 0 or 1' });
+  assert.deepEqual(sd.guess, { question: 'Keep the starting 45° angle, but pick “Never wrong” under “Measurement”. About how often does it name the right state?', choices: ['29%', '50%', '85%'], answer: 0,
+    why: '“Never wrong” names the state with chance 1 − 1/√2, about 29%, and says “not sure” the rest of the time. “Best guess” is right about 85% of the time, but it is sometimes wrong.' });
+});
+
+test('grid(): one dot, and of two grids with equally big dots the narrow one stands', () => {
+  assert.deepEqual(sd.grid(20, 20, 1, 60), { pitch: 20, cols: 1, rows: 1 });
+  assert.deepEqual(sd.grid(100, 100, 2, 60), { pitch: 50, cols: 1, rows: 2 });
+});
+
+test('a batch asks for 399 draws to shuffle and one for each shot, no more', () => {
+  let n = 0;
+  sd.batch(() => (n++, 0.5));
+  assert.equal(n, 399 + 400);
+});
+
+test('overlap line: "=" exactly when the shown number is the overlap, at every angle', () => {
+  for (let g = 0; g <= 90; g++) {
+    const m = sd.overlapText(g).match(/^Overlap \|⟨ψ₀\|ψ₁⟩\| ([=≈]) (\S+)$/)!;
+    assert.equal(m[1], g === 0 || g === 60 || g === 90 ? '=' : '≈', `${g}`); // cos γ with two decimals is exact only there
+    assert.ok(Math.abs(+m[2] - Math.cos((g * Math.PI) / 180)) < 0.01);
+  }
 });

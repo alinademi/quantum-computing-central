@@ -92,6 +92,8 @@ test('zero vector, exact huge entries, lab defaults and invalid shape',()=>{
   assert.equal(rows[0].value,'[10, 14, 15, 21]ᵀ');
   assert.equal(rows[1].value,'2 × 2 = 4');
   assert.equal(rows[3].value,'4 rows × 4 columns');
+  assert.equal(runMathLab(mathLab,{u:'1;2',v:'1;2;3',a:'1 2',b:'1 2 3'})[3].value,'1 row × 6 columns');
+  assert.equal(runMathLab(mathLab,{u:'1',v:'1',a:'1;2',b:'3'})[3].value,'2 rows × 1 column');
   assert.equal(rows[4].value,rows[5].value);
   assert.throws(()=>vectorTensor(M('1 2'),one),/columns/);
   assert.throws(()=>kronecker([],X));

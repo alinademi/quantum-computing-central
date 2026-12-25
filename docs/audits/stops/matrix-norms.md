@@ -75,3 +75,15 @@ Errata: the 15 entries of Watrous's list (21 June 2021, https://cs.uwaterloo.ca/
 
 - Native screen readers (#587); JavaScript engines other than V8.
 - The same comma reading in the svd-polar lab: its hint has the same gap, but that lesson is not in this part.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 0b293748eba5ff53b9a11945128ac46b596827a2.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| mn-17 | Kid: mistakes in two length-preserving rules used one after the other change the output by at most the sum of their sizes | PROVEN | The two-gate bound, proved in this file |
+| mn-18 | A gate is a unitary matrix applied to a state; a global phase is a common factor of size one | PROVEN | Definitions, as in the lessons this one builds on |
+| mn-19 | Lab: a comma is refused, and the hint gives it no meaning. This replaces mn-16 and the fix of F1 | PROVEN | Test "a comma is refused"; the old hint was wrong from the day the shared reader changed, fixed in 851f390f |
+
+- The point under "Not checked" on the svd-polar comma is closed: the shared reader refuses it there too.

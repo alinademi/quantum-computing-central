@@ -71,3 +71,17 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | spectral-theorem-r01 | Every rule that passes the test has a full set of perpendicular special directions. If they can be drawn and the scale numbers are real, turning the coordinate lines finds them | PROVEN | P1, P4 |
 | spectral-theorem-r02 | A quarter turn passes the test and moves every drawn arrow off its line; its two scale numbers square to −1 | PROVEN | P4; the lab shows i and −i for `0 -1; 1 0` |
 | spectral-theorem-r03 | Answer: when A is normal, then it is the sum of its distinct eigenvalues times the orthogonal projectors | PROVEN | P2 |
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 03ced9b8b2debaf1975cafea977ea83e38ffd814.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| spectral-theorem-r04 | Kid: the page is about rules called normal; written along their special directions, the grid has numbers only on its main diagonal | PROVEN | P2: U†AU = D |
+| spectral-theorem-r05 | Student: U†XU = D with 1 and −1 on the diagonal | PROVEN | Multiplied by hand; lab row "U†AU" for `0 1; 1 0` |
+| spectral-theorem-r06 | Engineer: A = SDS⁻¹ with S invertible is ordinary diagonalization, and it exists for rows (1, 1), (0, 2) | PROVEN | Columns (1, 0) and (1, 1), D = diag(1, 2): SD has rows (1, 2), (0, 2), and AS is the same |
+| spectral-theorem-r07 | Lab numbers are plain decimals with nine places, for tiny values too | PROVEN | Test "numbers show as plain decimals with nine places"; it failed before f87b7344 |
+
+- F3 is closed: the shared reader now takes the limits of each lab, and the message here says -100 to 100 and at most 2 rows and 2 columns.
+- A planted wrong value passed the old tests in 10 of 13 computed lab rows. All are caught now (18739ff1).

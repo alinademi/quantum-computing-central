@@ -62,3 +62,20 @@ No P1 or P2. The strongest attack was the search in pm-02: a non-Hermitian matri
 
 - Screen reader (#587).
 - The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 26d4989ee71597f14f0ff65100e1cafdd152884c.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| pm-16 | Student: in a state given by a unit column v, the result of effect E has probability v†Ev | SOURCE-VERIFIED (postulate) and PROVEN | Watrous, arXiv:2507.11536v1, PDF p. 330: probability Tr(Pρ). With ρ = vv† this is v†Ev |
+| pm-17 | Engineer: in state ρ, result j has probability tr(ρE_j) | SOURCE-VERIFIED (postulate) | The same page; the order inside the trace does not matter |
+| pm-18 | E ⪯ I means I − E ⪰ 0 | PROVEN | Definition of the order |
+| pm-19 | A Hermitian matrix has an orthonormal eigenbasis; eigenvalues replaced by their nonnegative square roots in that basis give B with B†B = A | PROVEN | B = U√D U†, so B†B = UDU† = A |
+| pm-20 | Lab hint: each part of v is between -1000 and 1000 | PROVEN | Test of the limits in `gaussian-matrix-labs.test.ts` |
+
+- The points on the hint for v, on the shared message and on E ⪯ I are closed.
+- S60 stays: the row is true.
+- F1, P2, found and fixed here: the page asked for E and I − E to be positive without the probability rule that needs it.
+- A planted wrong value passed the old tests in 8 of 10 computed lab rows. All are caught now (18739ff1).

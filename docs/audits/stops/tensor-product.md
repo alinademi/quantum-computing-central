@@ -58,3 +58,19 @@ No P1 or P2. The strongest attack was the exact search in tp-10 and tp-13.
 
 - Screen reader (#587).
 - The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: ca5ace1fc404fb7433aa9a713d46461374b5fd81.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| tp-15 | The map (u, v) to u⊗v is linear in each factor while the other stays fixed; the product space holds all linear combinations of the basis pairs | PROVEN | Proof 1 |
+| tp-16 | Kid: a pure qubit state has two amplitudes, one for the label 0 and one for the label 1, and they can be complex | SOURCE-VERIFIED (postulate) | Watrous, arXiv:2507.11536v1, PDF p. 19, examples of qubit states |
+| tp-17 | Student: the Bell state is (\|00⟩ + \|11⟩)/√2 | PROVEN | Same state as at the engineer level |
+| tp-18 | k runs through all its values before j moves | PROVEN | Place jn + k with 0 ≤ k < n |
+| tp-19 | Lab: "1 row × 6 columns", "2 rows × 1 column" | PROVEN | Test failed before c9c0b04a |
+
+- The points on "1 rows", on the comma and on L51 are closed. The shared reader now refuses a comma.
+- S45 stays: the message is true.
+- A planted wrong value passed the old tests in the row "A ⊗ B". It is caught now (18739ff1).

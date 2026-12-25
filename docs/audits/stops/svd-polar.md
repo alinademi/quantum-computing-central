@@ -69,3 +69,19 @@ In Chromium: defaults, zero, X, Y, all ones, (3 0; 4 0), near-singular, empty, l
 
 - Screen reader (#587).
 - The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened. Row sv-12 rests on the earlier read.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 021cb049361a1d4cb5a2c27b6dbf0c2e92de75b8.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| sv-21 | The names left and right are not fixed: SciPy calls A = WP, positive factor on the right, the right form (L57) | SOURCE-VERIFIED | SciPy v1.18.0 manual, scipy.linalg.polar: "a = up (if side is “right”)". Fetched 2026-12-25, HTTP 200, SHA-256 `7497b5c1b619c957cff5e343a86fb64a67f3739d6cf45538be49d0b3860fe74b` |
+| sv-22 | Student: with a basis of eigenvectors, a matrix whose eigenvalues are all zero sends every vector to zero; this A does not | PROVEN | Every vector is a sum of eigenvectors, each sent to zero; A(0, 1)ᵀ = (2, 0)ᵀ |
+| sv-23 | A partial isometry keeps the length of every direction that survives and sends the rest to zero; (ker A)^⊥ is all vectors orthogonal to what A sends to zero | PROVEN | Definitions; W†W is the projector onto that subspace |
+| sv-24 | Student: A_ij is the amplitude of the label pair i, j | PROVEN | Definition of the coefficient matrix |
+| sv-25 | Lab messages name its own limits: a shape over 2 by 2 gets "use at most 2 rows and 2 columns", a bad entry gets "parts from -100 to 100", and smaller shapes get "needs a 2 by 2 matrix". This replaces sv-20 | PROVEN | Tests in `svd-polar.test.ts` and `gaussian-matrix-labs.test.ts`; they failed before e1aad2a7 |
+
+- Both P3 points (shared reader, L57) are closed.
+- `parseSvdMatrix` keeps its limit of 3 rows and 3 columns, because the matrix-norms lab uses it and takes up to 3.
+- A planted wrong value passed the old tests in 6 of 9 computed lab rows. All are caught now (18739ff1).

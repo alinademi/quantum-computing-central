@@ -85,3 +85,17 @@ These are textbook results, proved above. No errata list was found or needed for
 
 - Native screen readers (#587); JavaScript engines other than V8.
 - The curriculum source row (Sakurai and Napolitano 3.3, Nielsen and Chuang 4.2) is not a reader link and was not opened.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 49e559d7a667988b17d06cfbace53e977db69f2d.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| su-21 | Kid: a unitary gate keeps the odds that tell any two states apart, so it cannot stretch or bend the ball | PROVEN | \|⟨Uψ\|Uχ⟩\| = \|⟨ψ\|χ⟩\|, which fixes the angle between the two points |
+| su-22 | Student: the eigenvectors of A sit at n and −n, and V multiplies them by e^(−iα/2) and e^(iα/2) | PROVEN | A = n·σ has Bloch vector n for the eigenvalue 1; e^(−iαA/2) on eigenvalues 1 and −1 |
+| su-23 | Student: the relative phase of any other pure state grows by α, so its point goes around the axis by α | PROVEN | e^(iα/2)/e^(−iα/2) = e^(iα) |
+| su-24 | Student: every matrix in SU(2) has this form | PROVEN | Shown at the engineer level |
+
+- F7, P2, found and fixed here: the Scope asks why each one-qubit unitary turns the sphere, and only the engineer level said why.
+- The number format moved to one shared line in `math-lab.ts` (f87b7344); shown values are the same.

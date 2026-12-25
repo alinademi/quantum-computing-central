@@ -58,3 +58,17 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.
 - Screen readers: tracked in #587.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 4ddbe9fbd02c3492054d42e27fb52f45b42a0c89.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| trace-r01 | Kid: for any two such rules (square grids) the two sums are equal; the trace is the same for every valid set of direction markers | PROVEN | tr(AB) = tr(BA) and tr(S⁻¹AS) = tr(A), proved in this file |
+| trace-r02 | Student: tr(AB) = tr(BA) whenever both products are defined, even if A and B are not square | PROVEN | A is m by n and B is n by m, so both products are square |
+| trace-r03 | Student: in the new coordinates the rule is S⁻¹AS, because S turns new coordinates into old ones | PROVEN | The old vector is Sx, its image is ASx, whose new coordinates are S⁻¹ASx |
+| trace-r04 | Engineer: S⁻¹ = S† exactly when S is unitary; the tilt matrix is unitary only at t = 0 | PROVEN | Columns (1, 0) and (t, 1) have inner product t |
+
+- F1, F2 and F3 are closed by these rows.
+- A planted wrong value passed the old tests in 6 of 8 lab rows. All are caught now (18739ff1).

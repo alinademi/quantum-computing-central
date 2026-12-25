@@ -57,3 +57,18 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.
 - Screen readers: tracked in #587.
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: d2776a719f99d1188c7fff85d31adb3bd3baf4c2.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| commutators-r01 | Kid: Hermitian means that swapping rows and columns and reversing every imaginary part leaves the table unchanged | PROVEN | Definition A = A† |
+| commutators-r02 | Student: \|0⟩ = (1, 0)ᵀ, \|1⟩ = (0, 1)ᵀ; Y sends \|0⟩ to i\|1⟩ and \|1⟩ to −i\|0⟩ | PROVEN | Columns of Y |
+| commutators-r03 | Engineer: eigenspaces of a Hermitian A are orthogonal and together span the space; B acts on each as a Hermitian matrix | PROVEN | Spectral theorem; B keeps each eigenspace because AB = BA |
+| commutators-r04 | Engineer: N² = 0 makes 0 the only eigenvalue, with eigenvectors only the nonzero multiples of (1, 0)ᵀ | PROVEN | Nv = λv gives λ²v = 0; N(x, y) = (y, 0) is zero only for y = 0 |
+
+- F1 is closed by the first row.
+- F2, P2, found and fixed here: the engineer level used "direct sum" and "ker", which no needed lesson explains.
+- A planted wrong value passed the old tests in 7 of 8 lab rows. All are caught now (18739ff1).

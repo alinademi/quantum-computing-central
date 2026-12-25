@@ -72,3 +72,21 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 |---|---|---|---|
 | matrix-functions-r01 | The recipe needs enough special directions to split every input; perpendicular ones make each part easy to find | PROVEN | P2. For perpendicular unit directions the part along v is (v†x)v |
 | matrix-functions-r02 | The recipe with perpendicular eigenspaces requires a normal matrix | PROVEN | P2 |
+
+## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+
+Lesson text: 4d07c40aa21f0c6aeede203c5eb3f901aa203340.
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| matrix-functions-r03 | Answer: H is the Hamiltonian (energy matrix) of an isolated system | SOURCE-VERIFIED (postulate) | Zwiebach, Lecture Notes 6, PDF pp. 14 to 17 |
+| matrix-functions-r04 | The Schrödinger equation i d/dt ψ = Hψ is solved by U(t)ψ(0), since d/dt U = −iHU and U(0) = I | PROVEN; the equation itself SOURCE-VERIFIED | Zwiebach, Lecture Notes 6, PDF p. 14. The series can be differentiated term by term in finite dimension |
+| matrix-functions-r05 | The projectors are orthogonal and add to I, so U†U = I | PROVEN | U†U = Σ \|e^(−iλt)\|² P_λ = Σ P_λ = I |
+| matrix-functions-r06 | Principal logarithm: ln\|z\| + i arg z with −π < arg z < π, without zero and the negative real numbers | PROVEN | This is the definition used on the page; the cut leaves out exactly arg z = π |
+| matrix-functions-r07 | Z² = I, so the same cosine and sine formula holds for Z | PROVEN | The series step uses only the square |
+| matrix-functions-r08 | Lab: tiny parts show as 0.0000001, not 1e-7 | PROVEN | Test "Given a tiny time"; it failed before f87b7344 |
+
+- F2 and F3 are closed by these rows.
+- F4, P2, found and fixed here: with t = 0.0000001 the lab showed `1e-7i`; e notation is explained nowhere in this path (f87b7344).
+- F5, P2, found and fixed here: the engineer level named the Schrödinger equation but did not show it.
+- A planted wrong value passed the old tests in 1 of 8 computed lab rows. It is caught now (18739ff1).

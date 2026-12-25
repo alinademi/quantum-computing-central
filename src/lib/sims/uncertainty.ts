@@ -183,10 +183,10 @@ export function fmt(v: number): string {
   return sign + r.toFixed(2);
 }
 
-/** The same number after its sign: "= 0.50" when that text is exact, "≈ 0.02", "≈ 0" or "≈ 1" when it is rounded. */
+/** The same for a number of 0 or more, after its sign: "= 0.50" when that text is exact, "≈ 0.02", "≈ 0" or "≈ 1" when it is rounded. */
 export const rel = (v: number): string => {
   const t = fmt(v);
-  return t[0] !== '≈' && Math.abs(Number(t.replace('−', '-')) - v) < DUST ? `= ${t}` : `≈ ${t.replace('≈', '')}`;
+  return Math.abs(Number(t) - v) < DUST ? `= ${t}` : `≈ ${t.replace('≈', '')}`; // "≈0" and "≈1" are no numbers, so they take the second way
 };
 
 /** What the exact numbers say about this state, in one or two sentences. */

@@ -42,13 +42,13 @@ A separate Python program checked 20625 settings: 20000 random ones, many forced
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=1 | notes dated 21 October 2013 | 200 | 5f2fe91126099299450537ee22b80e758278e1ec95b47d6d027a2988b6607fdf | Section 1, PDF pp. 1-5; p. 4: a basis exists, all bases have the same length |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 205, all of A.1; pp. 15-16 |
 
-Retrieved 2026-12-25 without login. Working copies are outside Git; the URLs above re-fetch them.
+Retrieved 2026-12-25 without login. Working copies are outside Git; the URLs above re-fetch them. Licenses: zwiebach-2013-805, CC BY-NC-SA 4.0 (MIT OpenCourseWare course page); dewolf-notes, arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute.
 
 ## Findings
 
 1. **P2, fixed in 0d22c0d647818f4bc923ba1df34159cd5a6cb061.** L:45 rests two facts on de Wolf A.1, which states only one. The mathematics was right. The lesson now names Zwiebach, Section 1, which states both. That source is already in the registry and in this lesson's reading list.
 
-P3, not changed: L:3 says "set" and the rest says "list". For a repeated vector the two differ: the list (u, u) is dependent, the set holds u once. The lab and the engineer level use lists.
+P3, fixed later: L:3 says "set" and the rest says "list". For a repeated vector the two differ: the list (u, u) is dependent, the set holds u once. The lab and the engineer level use lists.
 
 ## Changed claims, 2026-12-25, revision 0d22c0d647818f4bc923ba1df34159cd5a6cb061
 
@@ -59,3 +59,15 @@ P3, not changed: L:3 says "set" and the rest says "list". For a repeated vector 
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- P3, all fixed in 847d8f241c5d83a0b1ad3663638e8a21f15047a9: line 3 says "list", as the rest of the page does; line 49 no longer uses an invertible matrix, which is in no lesson it needs; the lab text (line 55) says what the determinant row means, for every level.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| vs-01b | A basis is a linearly independent list that spans (line 3) | PROVEN consistent | (u, u) is dependent as a list; proof 1 |
+| vs-11b | If the determinant is not zero, the weights for any column can be solved for in exactly one way, so the pair is a basis (line 49) | PROVEN | proof 5 gives the weights; independence makes them unique |
+| vs-11c | The determinant u₁v₂ - u₂v₁ is zero exactly when the two columns do not span C² (line 55) | PROVEN | proof 5, both directions |

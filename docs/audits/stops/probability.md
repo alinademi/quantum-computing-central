@@ -38,7 +38,7 @@ Expected rows came from separate Python code that sums over the four outcomes by
 
 ## Findings
 
-No P1 or P2. Listed only:
+No P1 or P2. P3, fixed later, see the last section:
 
 - **P3** (line 55). "Four kinds of equally likely tickets" can be read as four equally likely kinds. The tickets are equally likely; the kinds are not once the counts differ.
 - **P3** (line 49). "Standard deviation in radical form": the lab shows a plain fraction when the root is rational, for example 24/25. The value is still exact.
@@ -60,3 +60,15 @@ Corrections: the public OpenStax errata list was read for these sections on 2026
 ## Not checked
 
 Screen readers (#587).
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- P3, fixed in 0729f121d5ca845c41e4d2f2da3732d2a30bdfd7 (line 55): every ticket is equally likely; the four labels need not be.
+- P3, fixed in the same commit (line 49): the lab shows the standard deviation as a fraction when the root is rational, else as a root.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| pr-13b | Each ticket is equally likely, so a label has chance count over total | PROVEN | Uniform choice; the counts add up to the total |
+| pr-12b | The standard deviation is shown as an exact fraction or square root | PROVEN | The two branches of the sim: a fraction when both parts of the variance are squares, else the root as is |

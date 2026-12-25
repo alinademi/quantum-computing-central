@@ -60,3 +60,15 @@ Screen readers (#587).
 | ID | New text (line 28) | Status | Evidence |
 |---|---|---|---|
 | sm-12b | No entry is negative, and every column sums to 1, because some output always happens. Such a matrix is called stochastic | PROVEN; name SOURCE-VERIFIED | For a fixed input j the entries M_ij are the chances of all outputs, so they are >= 0 and sum to 1; Watrous p. 10 |
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- P3, fixed in 79f70c58e01ff77caea964bad7209ed1c0a81af3 (line 28): "some output" does not give a sum of 1. "Exactly one output" does.
+- P3, fixed in the same commit (line 20): the kid level used "basis" without a definition. It now speaks of the outcomes of a measurement.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| sm-12c | Every column sums to 1, because exactly one output happens | PROVEN | For a fixed input the outputs exclude each other and cover every case, so their chances add up to 1 |
+| sm-10b | There is one amplitude for each outcome of a measurement, and its squared size gives the chance of that outcome (pure state) | SOURCE-VERIFIED | Watrous p. 12; same rule as sm-10 |

@@ -61,3 +61,13 @@ Screen readers (#587).
 |---|---|---|---|
 | bin-03b | For 0 <= v < 2^n, n integer divisions by two give the n digits from right to left as remainders | PROVEN | P1; every v for n = 1 to 12 |
 | bin-13b | Counting one higher turns the run of ones at the right end into zeros and the 0 just before it into 1; if all n bits are 1, the value is 2^n - 1 and the next number needs n+1 bits | PROVEN | P2; every v for n = 1 to 12; existing 8-bit and 128-bit tests of the lab |
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- P3, fixed in 6c6556c0fe1d1efa168b1fba0a692816e41cb891 (line 32): the run of ones may be empty. For 100 the last digit is 0, and adding one only turns that 0 into 1.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| bin-13c | Counting one higher turns the run of ones at the right end, which may be empty, into zeros and the 0 just before it into 1 | PROVEN | P2, case t = 0 |

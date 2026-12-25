@@ -2,7 +2,7 @@
 
 [Issue #645](https://github.com/alinademi/quantum-computing-central/issues/645). Audited 2026-12-25 at commit 24b414a78cde33798e5032f390fc77b11a477d98. Line numbers refer to `src/content/stops/trigonometry.mdx` at that commit. Earlier audit: [batch-01](../batch-01.md), read only after the attack below.
 
-**Verdict:** the lesson text is correct as it stands; no sentence changed. One P2 in the tests, fixed in d39ce9d40f64ee9c9ae0d64e8a2307deb106aaa4.
+**Verdict of the first pass:** no wrong statement in the lesson text; one P2 in the tests, fixed in d39ce9d40f64ee9c9ae0d64e8a2307deb106aaa4. The review then found F2 below, which this pass had missed.
 
 **Scope (curriculum):** radians, the unit circle, sine, cosine and half-angle forms. Every item is present at all three levels.
 
@@ -51,7 +51,7 @@ In the browser 37 inputs were typed, among them empty, -0, 1e999, NaN, markup, 4
 |---|---|---|---|---|
 | F1 | P2 | `src/lib/sims/trigonometry.test.ts` | The test named "All controls, boundaries, output labels and bad inputs" checked only that there are nine rows starting with the "about" sign. Seven wrong versions of the lab (cosine shown as sine, the positive root shown as cos(theta/2), degrees shown as radians, and so on) passed all tests. | d39ce9d40f64ee9c9ae0d64e8a2307deb106aaa4: one input (200 degrees) with eight different values, every label and value fixed from the separate program. All seven wrong versions now fail. |
 
-P3 (not fixed): the hint could say that a decimal times pi, like 1.5 pi, is not accepted (3 pi/2 is). The error message does give the accepted form.
+P3 (fixed later, see the last section): the hint could say that a decimal times pi, like 1.5 pi, is not accepted (3 pi/2 is). The error message does give the accepted form.
 
 ## Source manifest
 
@@ -72,3 +72,15 @@ Errata: all 273 entries of the OpenStax errata list for Precalculus 2e (58 curre
 
 - Native screen readers (#587). The page itself did not change, so the four-width layout sweep was not repeated; the lab was driven by keyboard at 390 px in Chromium.
 - JavaScript engines other than V8. The stated tolerance is "tested" and "runtime-dependent", which is what was tested.
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- F2, P2, fixed in c24255edd9a144f82325c895b138138d92e0af41 (`src/lib/sims/trigonometry.ts:40`): values between 5e-11 and 1e-6 were shown as 1.745e-7, on a beginner page that says "rounded to 10 decimal places". The first pass compared numbers and read that form without a complaint. The lab now shows plain decimals. A test with 89.99999 and -0.00001 degrees failed before the fix. The 17,113 inputs were run again with a reader that accepts plain decimals only: no difference above 5e-11.
+- P3, fixed in d92b4d4995eccd6f2facf36a5bbdeea338870e9b: line 16 says counterclockwise (up first) for "left"; the hint says that 3 pi/2 works and 1.5 pi does not.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| tr-01b | A positive angle turns counterclockwise, up first; a negative one clockwise, down first (line 16) | PROVEN | From (1, 0) the direction of motion is (0, 1) for a positive angle, P1 |
+| tr-09b | Rows are plain decimals rounded to 10 places | PROVEN in form; tested | Fixed-point text with end zeros removed; test and rerun above |

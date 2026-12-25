@@ -2,7 +2,7 @@
 
 [Issue #645](https://github.com/alinademi/quantum-computing-central/issues/645). Audited 2026-12-25 at commit 24b414a78cde33798e5032f390fc77b11a477d98. Line numbers refer to `src/content/stops/complex-numbers.mdx` at that commit. Earlier audit: [batch-01](../batch-01.md), read only after the attack below.
 
-**Verdict:** the lesson text is correct as it stands; no sentence changed. One P2 in the tests, fixed in 9ee95da59c9579b2832d35193d2aa3a367c65e55.
+**Verdict:** the lesson text is correct as it stands; no lesson sentence changed. One P2 in the tests, fixed in 9ee95da59c9579b2832d35193d2aa3a367c65e55.
 
 **Scope (curriculum):** add, multiply and conjugate complex numbers and find their size (modulus). Every item is present at all three levels.
 
@@ -47,7 +47,7 @@ In the browser 17 pairs were typed, among them zero, -0-0i, 12-digit parts, 13 d
 |---|---|---|---|---|
 | F1 | P2 | `src/lib/sims/complex-numbers.test.ts` | No test looked at the text of a purely imaginary result. A lab that shows 3i for -3i passed all tests. (The other rows were already pinned for the starting pair.) | 9ee95da59c9579b2832d35193d2aa3a367c65e55: one pair with a purely imaginary number, every label and value worked out by hand. The wrong version now fails. |
 
-P3 (not fixed): the lab also takes a pair such as 1,5 as 1 + 5i. A reader who writes a decimal comma gets 1 + 5i for 1.5 without a message, and the hint does not mention pairs. The rows show 1 - 5i as the conjugate, so the reading is visible. An older test relies on the pair form.
+P3 (fixed later, see the last section): the lab also takes a pair such as 1,5 as 1 + 5i. A reader who writes a decimal comma gets 1 + 5i for 1.5 without a message, and the hint does not mention pairs. The rows show 1 - 5i as the conjugate, so the reading is visible. An older test relies on the pair form.
 
 Source difference (P3, not fixed): OpenStax 3.1 calls bi the imaginary part of a + bi. The lesson calls the real number y the imaginary part (line 26), which is the usual convention and is stated openly. Errata entries 23816 and 23805 asked OpenStax to change this; the page still says bi. A reader who follows the link sees two names, not two formulas.
 
@@ -69,3 +69,13 @@ Errata: all 273 entries of the OpenStax errata list for Precalculus 2e (58 curre
 
 - Native screen readers (#587). The page itself did not change, so the four-width layout sweep was not repeated; the lab was driven by keyboard at 390 px in Chromium.
 - JavaScript engines other than V8. The stated tolerance is "tested" and "runtime-dependent", which is what was tested.
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- P3, fixed in ca2ccd500595c53283788a81f128759a1c3e2e45: the hint now says that a comma splits the parts, so 1,5 means 1+5i.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| cx-11b | In both fields 1,5 means 1+5i (hint) | PROVEN | Typed in the browser: conjugate 1 - 5i, modulus √(26); older test of the pair form |

@@ -1,6 +1,6 @@
 # roots-of-unity: adversarial check of the lesson (#645)
 
-[Issue #645](https://github.com/alinademi/quantum-computing-central/issues/645). Audited commit 24b414a78cde33798e5032f390fc77b11a477d98, 2026-12-25. `L` is `src/content/stops/roots-of-unity.mdx`, `S` is `src/lib/sims/roots-of-unity.ts`, both at that commit. Earlier record: [batch-01](../batch-01.md), section 10. No text or code was changed.
+[Issue #645](https://github.com/alinademi/quantum-computing-central/issues/645). Audited commit 24b414a78cde33798e5032f390fc77b11a477d98, 2026-12-25. `L` is `src/content/stops/roots-of-unity.mdx`, `S` is `src/lib/sims/roots-of-unity.ts`, both at that commit. Earlier record: [batch-01](../batch-01.md), section 10. The first pass changed no text or code; the P3s were fixed after the review, see the last section.
 
 **Scope:** place the N points e^(2πik/N) on the circle and show they sum to zero for N > 1, the core of Fourier sums. **Needs:** euler-formula (built).
 
@@ -49,9 +49,11 @@ The output of the sim was compared with a separate Python program. It gets cosin
 
 Retrieved 2026-12-25 without login. Title and author pages match the registry. Working copies are outside Git; the URLs above re-fetch them.
 
+Licenses: dewolf-notes, arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute; aaronson-2018-qclec, no license stated, not free to redistribute.
+
 ## Findings
 
-No P1 or P2. P3, not changed:
+No P1 or P2. P3, fixed later:
 
 - L:32 uses the word "order" at student level; it is defined only at engineer level (L:40).
 - S:31: for 1.5 or empty input the message speaks of 7 digits, while the limit is 1 to 32. The hint under the field states the right range.
@@ -60,3 +62,14 @@ No P1 or P2. P3, not changed:
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587), other JavaScript engines (the lab says its tolerance depends on the runtime), and the full online link replay.
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- P3, all fixed in 9664cbc8a191726707c160d46daeaf3b6aa13093: "order" is defined where it is first used (line 32); the lab says it lists the roots, not that you see them (line 63), and line 2 says "find"; a bad N or m now gets the range of its own field (`src/lib/sims/roots-of-unity.ts:24`). The new test failed before the fix. 2,912 settings give the same rows before and after.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ru-06b | The first positive power of ω equal to 1 is the N-th; its order is N (line 32) | PROVEN | proof 1 |
+| ru-13b | Empty, 1.5, 0, 33 or 400 digits in N: "N must be a whole number from 1 to 32." The same for m with its range | PROVEN | test; typed in the browser |

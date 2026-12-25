@@ -2,7 +2,7 @@
 
 [Issue #645](https://github.com/alinademi/quantum-computing-central/issues/645). Audited 2026-12-25 at commit 24b414a78cde33798e5032f390fc77b11a477d98. Line numbers refer to `src/content/stops/euler-formula.mdx` at that commit. Earlier audit: [batch-01](../batch-01.md), read only after the attack below.
 
-**Verdict:** the lesson text is correct as it stands; no sentence changed. One P2 in the tests, fixed in ab5bb4dba7b9e4ab1764ddca381f9e4126d25bdb.
+**Verdict of the first pass:** no wrong statement in the lesson text; one P2 in the tests, fixed in ab5bb4dba7b9e4ab1764ddca381f9e4126d25bdb. The review then found F2 below, which this pass had missed.
 
 **Scope (curriculum):** write a complex number as size and angle, r e^(i theta), and see why multiplying adds angles. Every item is present at all three levels.
 
@@ -65,3 +65,19 @@ The text of the Aaronson notes has no correction list; the site was not searched
 
 - Native screen readers (#587). The page itself did not change, so the four-width layout sweep was not repeated; the lab was driven by keyboard at 390 px in Chromium.
 - JavaScript engines other than V8. The stated tolerance is "tested" and "runtime-dependent", which is what was tested.
+
+## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
+
+Repairs after the review of #645. Line numbers refer to this revision.
+
+- F2, P2, fixed in 88401916d14f031b64e9de9cfd72e34dfa7e1d4e (lines 34-44, 70-76): the Scope asks why angles add. The page gave the addition formulas as the reason, but they were neither on the page nor in a lesson it needs. The student level now multiplies out the product and names the two brackets. The engineer level states both formulas. OpenStax 7.2 is a new reading link.
+- P3, fixed in 272806b0b6659511068e273d6eeaa58d4938c8e6 (`src/lib/sims/euler-formula.ts:36`): the tenth decimal of "Multiply the moduli" could be off by one, for example for 57+94i and 14-39i. It is now rounded in exact integers. Over all 3,955,520 possible products a plain square root still missed the last digit 11,231 times, so that shorter fix was not enough. The test failed before the fix.
+- P3, fixed in the same commit: the hint says that 1,5 means 1+5i.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| eu-05b | (cos a + i sin a)(cos b + i sin b) = (cos a cos b - sin a sin b) + i(sin a cos b + cos a sin b) | PROVEN | Expand; the only sign change is i² = -1 on sin a sin b |
+| eu-05c | cos(a + b) = cos a cos b - sin a sin b and sin(a + b) = sin a cos b + cos a sin b, for all real a, b | PROVEN; SOURCE-VERIFIED | [trigonometry ledger](trigonometry.md), P2; OpenStax 7.2, sum formulas for cosine and sine |
+| eu-10b | The product of the moduli is rounded right at the tenth decimal | PROVEN | floor(sqrt(4n·10^20)) = f; floor((f + 1)/2) is sqrt(n)·10^10 rounded to the nearest integer; a tie would need 4n·10^20 to be an odd square, which it is not. The result is below 2^53, and its division by 10^10 prints back as the same 10 decimals (checked for all products) |
+
+New source, fetched 2026-12-25, logged out, HTTP 200: abramson-2021-precalc, https://openstax.org/books/precalculus-2e/pages/7-2-sum-and-difference-identities, SHA-256 `8449b4639d1fbef2ae0e7fd333378d645f274a18dbc54aff69cb5fdef2791cbc`, CC BY-NC-SA 4.0. Checked: the sum formulas for cosine and for sine.

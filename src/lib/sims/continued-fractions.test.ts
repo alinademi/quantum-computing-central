@@ -51,6 +51,17 @@ test('every prefix evaluated backwards, recurrence, determinant, reduced denomin
   }
 });
 
+test('no fraction with a denominator up to q_k beats convergent k, for k at least 1', () => {
+  for (let n = -40n; n <= 40n; n++) for (let d = 1n; d <= 40n; d++)
+    convergents(continuedFraction(n,d)).slice(1).forEach(({ numerator:p, denominator:q }) => {
+      for (let v = 1n; v <= q; v++) for (let u = n*v/d-2n; u <= n*v/d+2n; u++)
+        assert.ok(abs(n*q-p*d)*v <= abs(n*v-u*d)*q);
+    });
+  // k = 0 can fail: 1/1 is closer to 2/3 than 0/1.
+  assert.deepEqual(convergents(continuedFraction(2n,3n))[0], f(0n,1n));
+  assert.ok(abs(2n-3n) < 2n);
+});
+
 test('strict Legendre condition for reduced nearby fractions and equality counterexample', () => {
   for (let n = -12n; n <= 12n; n++) for (let d = 1n; d <= 15n; d++) {
     const c = convergents(continuedFraction(n,d));

@@ -57,7 +57,7 @@ Fixed in ccca2e737c7627b2ec5e7e852beb7a7866a480a2. The kid and student texts wer
 
 The strongest attack that failed: the best classical play for n = 2 and 3 over all secrets. It meets the bound of Proof 3 with equality and does not beat it.
 
-## Changed claims, 2026-12-25, revision a0066b71310f1609de7139a69873aeb91002a6b7
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

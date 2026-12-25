@@ -59,7 +59,7 @@ The strongest attack that failed: leaving out small angles, to break the bound 2
 - No own proof of the exact circuit with O(n(log n)² log log n) gates. It is a deep published theorem. The page reports it with authors, theorem and place, so its status is SOURCE-VERIFIED (science rules, Science).
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision 1e4310e55609313bb7a83e82bb0e68d45339d91f
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

@@ -52,7 +52,7 @@ Fixed in 995f0a161d055a31bdedadd910b9758e1b893b80. The kid and student texts wer
 
 The strongest attack that failed: all functions up to 3 bits, and the best deterministic play up to 64 inputs, to beat N/2 + 1.
 
-## Changed claims, 2026-12-25, revision 3617b17a72309cb2e899e0ac572c3dfb16ef211e
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

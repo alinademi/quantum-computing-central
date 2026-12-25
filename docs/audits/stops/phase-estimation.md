@@ -61,7 +61,7 @@ The strongest attack that failed: phases between two grid values on 1 to 8 bits,
 - Screen reader (#587). Browsers other than Chromium.
 - Kitaev 1995 and Nielsen and Chuang, named in the curriculum row, were not read for this audit. No claim rests on them.
 
-## Changed claims, 2026-12-25, revision 8a2ffc86d185da8f0ee3c297c33beca3ff0b4b5f
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

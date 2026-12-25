@@ -62,7 +62,7 @@ The strongest attack that failed: every N < 70, every order and every s, to find
 - Screen reader (#587). Browsers other than Chromium.
 - Hardy and Wright, Theorem 328, cited by Shor for φ(r)/r, is a paid book and was not opened. Batch 08 proves the weaker φ(r)/r ≥ 1/(1 + log₂ r).
 
-## Changed claims, 2026-12-25, revision 27cc519c16b3a7a40e1ba4153afafa8b5399d42f
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

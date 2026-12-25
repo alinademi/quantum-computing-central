@@ -84,7 +84,7 @@ The strongest attack that failed: every odd N < 1200 with at least two primes an
 - The resource estimates were read, not recomputed.
 - Regev's algorithm, small "compiled" runs and symmetric ciphers are not on this page. The page does not claim that Shor breaks symmetric ciphers.
 
-## Changed claims, 2026-12-25, revision 27cc519c16b3a7a40e1ba4153afafa8b5399d42f
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

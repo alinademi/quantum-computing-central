@@ -60,7 +60,7 @@ The strongest attack that failed: superposed targets with random weights and off
 - Screen reader (#587). Browsers other than Chromium.
 - `gate-lab.ts` and `GateLab.astro` were run, not changed. The shared lab shows chances as whole percents.
 
-## Changed claims, 2026-12-25, revision 27cc519c16b3a7a40e1ba4153afafa8b5399d42f
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

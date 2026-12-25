@@ -69,7 +69,7 @@ The strongest attack that failed: all 896 bent functions of 4 bits with all 16 s
 - No own proof of the number theory under hs-07 (class group action, cost of one evaluation under GRH) or of Kuperberg's theorem. Both are deep published theorems. The page reports them with authors, theorem, place and assumptions, so their status is SOURCE-VERIFIED (science rules, Science).
 - The papers on the IACR archive named above.
 
-## Changed claims, 2026-12-25, revision e4899c0e8e69471ae3e19f17ec42478b1a482829
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

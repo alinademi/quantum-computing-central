@@ -51,7 +51,7 @@ Fixed in 966f06b38a3f7b736d8309150d0f15cb4a0c3ff2. The kid and student texts wer
 
 The strongest attack that failed: the best classical play for n ≤ 3, and 400 random functions, to beat 2^(k−n) or to break the formula for other f.
 
-## Changed claims, 2026-12-25, revision 6199cb12eed1bb9eb62d31075df01715d6c868c1
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

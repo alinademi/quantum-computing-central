@@ -52,7 +52,7 @@ Fixed in db2baeeb0ba104f69af28c532c158d99439977ab. The kid and student texts wer
 
 The strongest attack that failed: every one-query classical plan on all four functions, and the four possible starting targets, to find a better classical play or a circuit that needs no \|−⟩.
 
-## Changed claims, 2026-12-25, revision 28f87f7b0f1f46a484330f376e1d85476eced4c8
+## Changed claims, 2026-12-25, revision 53593a6ff830250d71655c5936909c0ce2d4e38a
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

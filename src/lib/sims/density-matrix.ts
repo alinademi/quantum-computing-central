@@ -158,14 +158,17 @@ export const presetAt = (r: Recipe): string | null =>
 
 const MINUS = '−';
 
+/** True when 100x ends in exactly one half (within float dust): 0.845, not 0.85. It is shown in full, so it never rounds two ways. */
+const isTie = (x: number) => Math.abs(Math.abs(x * 100) % 1 - 0.5) < 1e-9;
+
 /**
- * A real number to two decimals with a true minus sign. Exactly 0, 1 or −1 (within float dust) shows with no
- * decimals, so "0" means zero and "0.00" means a small number rounded. Never "−0.00".
+ * A real number to two decimals with a true minus sign; an exact tie such as 0.845 keeps its third decimal. Exactly 0, 1
+ * or −1 (within float dust) shows with no decimals, so "0" means zero and "0.00" means a small number rounded. Never "−0.00".
  */
 export function num(x: number): string {
   if (Math.abs(x) < DUST) return '0';
   if (Math.abs(Math.abs(x) - 1) < DUST) return x < 0 ? `${MINUS}1` : '1';
-  const s = Math.abs(x).toFixed(2);
+  const s = Math.abs(x).toFixed(isTie(x) ? 3 : 2);
   return x < 0 && s !== '0.00' ? MINUS + s : s;
 }
 
@@ -189,13 +192,13 @@ export function amount(x: number): string {
   return s;
 }
 
-/** Whole-percent odds of the two outcomes. They add to 100, and a real chance is never shown as 0% or 100%. */
+/** Whole-percent odds of the two outcomes, or an exact tie in full (84.5%). They add to 100, and a real chance is never shown as 0% or 100%. */
 export function percents(p0: number): [string, string] {
   if (p0 >= 1 - DUST) return ['100%', '0%'];
   if (p0 <= DUST) return ['0%', '100%'];
-  if (p0 > 0.99) return ['over 99%', 'under 1%'];
-  if (p0 < 0.01) return ['under 1%', 'over 99%'];
-  const a = Math.round(p0 * 100);
+  if (p0 > 0.99 + DUST) return ['over 99%', 'under 1%'];
+  if (p0 < 0.01 - DUST) return ['under 1%', 'over 99%'];
+  const a = isTie(p0) ? Math.round(p0 * 1000) / 10 : Math.round(p0 * 100);
   return [`${a}%`, `${100 - a}%`];
 }
 
@@ -283,5 +286,5 @@ export const guess = makeGuess({
   question: 'At 50% |0⟩ and 50% |+⟩, what is the chance of 0 in a 0/1 test?',
   choices: ['75%', '50%', '25%'],
   answer: [0.75, 0.5, 0.25].findIndex((x) => Math.abs(x - odds(rhoOf(START), 'z')[0]) < 1e-12),
-  why: 'Select |0⟩ or |+⟩. The two preparations give 0 with chances 1 and ½, so their average is ¾.',
+  why: 'Under Recipes to try, press |0⟩ or |+⟩ (one button). The two preparations give 0 with chances 1 and ½, so their average is ¾.',
 });

@@ -196,7 +196,8 @@ export const measuredCorr = (t: Tally): number => (2 * t.agree - t.pairs) / t.pa
 /** The witness from the shots so far, and the standard deviation (from true Born rule correlations, which only a simulation knows): sqrt(sum (1 - c^2)/n)/4. Null until every setting has a pair. */
 export function estimate(r: Matrix, t: Record<Basis, Tally>): { value: number; wobble: number } | null {
   if (BASES.some((b) => t[b].pairs === 0)) return null;
-  const value = witnessFrom(measuredCorr(t.x), measuredCorr(t.y), measuredCorr(t.z));
+  // tidy: the average can be exactly 0 while its floats add up to -3e-17, which would read as "below 0".
+  const value = tidy(witnessFrom(measuredCorr(t.x), measuredCorr(t.y), measuredCorr(t.z)));
   const wobble = Math.sqrt(BASES.reduce((s, b) => s + Math.max(0, 1 - corr(r, b) ** 2) / t[b].pairs, 0)) / 4;
   return { value, wobble };
 }

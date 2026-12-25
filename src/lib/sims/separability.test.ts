@@ -551,3 +551,13 @@ test('audit: Guess independent from eigenvalue -0.05 and singlet orthogonality',
   close(s.smallestPpt(s.rho('white',0.4,180)),-0.05);
   close(s.witness(s.rho('white',0.4,180)),0.35);
 });
+
+test('shots whose correlations make the witness exactly 0 are not called below 0, for every tally of 10 pairs per setting', () => {
+  const r = s.rho('white', 0.4, 0), pairs = (agree: number): s.Pair[] => Array.from({ length: 10 }, (_, i) => (i < agree ? [0, 0] : [0, 1]));
+  for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) for (let z = 0; z <= 10; z++) {
+    // 40 times the witness, in whole numbers: (1 - <XX> + <YY> - <ZZ>)/4 with <..> = (2 agree - 10)/10.
+    const w40 = 10 - (2 * x - 10) + (2 * y - 10) - (2 * z - 10);
+    const said = s.measuredText(r, { x: pairs(x), y: pairs(y), z: pairs(z) });
+    assert.equal(/That is not below 0/.test(said), w40 >= 0, `${x} ${y} ${z}: ${said}`);
+  }
+});

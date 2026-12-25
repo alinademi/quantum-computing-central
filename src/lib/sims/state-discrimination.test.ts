@@ -483,3 +483,19 @@ test('the words of each measurement at 0°, 45° and 90°', () => {
   assert.deepEqual(text('plain', 45), ['Plain 0 or 1: right 75%, wrong 25%. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right 85%.', none]);
   assert.deepEqual(text('plain', 90), ['Plain 0 or 1: here it is the best measurement. Right 100%.', none]);
 });
+
+test('the picture: which way each part of the measurement points', () => {
+  const at = (s: sd.Strategy, g: number) => sd.parts(s, g).map((p) => [p.said, Math.round(p.deg * 1e6) / 1e6]);
+  assert.deepEqual(at('best', 40), [[0, -25], [1, 65]]);
+  assert.deepEqual(at('sure', 40), [[0, -50], [1, 90], [2, 20]]);
+  assert.deepEqual(at('sure', 90), [[0, 0], [1, 90]]);
+  assert.deepEqual(at('plain', 40), [[0, 0], [1, 90]]);
+});
+
+test('the readout after a batch, the names and the Guess, word for word', () => {
+  assert.equal(sd.describe('sure', 60, [[90, 0, 110], [0, 104, 96]]),
+    'Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = 0.50|0⟩ + 0.87|1⟩, each half the time. They are 60° apart, with overlap 0.50. Never wrong: it names the state 50% of the time and says “not sure” 50% of the time, and it is never wrong. No never-wrong measurement names the state more often. This batch of 400 shots: 194 right, 0 wrong, 206 not sure.');
+  assert.deepEqual(sd.NAMES, { best: 'Best guess', sure: 'Never wrong', plain: 'Plain 0 or 1' });
+  assert.deepEqual(sd.guess, { question: 'At the starting 45° angle, approximately how often is Best guess right?', choices: ['75%', '85%', '100%'], answer: 1,
+    why: 'The best basis gives (1 + 1/√2)/2, about 85%. The plain 0/1 basis gives 75%.' });
+});

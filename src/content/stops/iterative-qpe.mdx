@@ -58,7 +58,7 @@ because $\prod_j(1+z^{2^j})=\sum_kz^k$ with $z=e^{2\pi i\delta}$. This is exactl
 
 **Cost.** One probe, t rounds and $2^t-1$ uses of controlled U if powers are made by repetition. The version with t controls has the same number of uses and $t(t-1)/2$ more controlled phases. One probe saves qubits and two-qubit gates, not evolution time under U.
 
-**Kitaev's method** ([1995](https://arxiv.org/pdf/quant-ph/9511026v1#page=17)) has no feedback. For each j it repeats the round without the extra phase, which estimates $\cos(2\pi2^j\phi)$, and with an extra quarter turn, which estimates the sine. For each of the t powers, a number of repeats that grows like $\log(t/\epsilon)$ is enough to place every $2^j\phi$ within 1/8 of a turn, with total failure chance at most ε. A classical step then joins them to φ within $2^{-(t+2)}$. It is never certain, not even on the grid.
+**Kitaev's method** ([1995](https://arxiv.org/pdf/quant-ph/9511026v1#page=17)) has no feedback. For each j it repeats the round without the extra phase, which estimates $\cos(2\pi2^j\phi)$, and with an extra quarter turn, which estimates the sine. For each of the t powers, a number of repeats that grows like $\log(t/\epsilon)$ is enough to place every $2^j\phi$ within 1/8 of a turn, with total failure chance at most ε. A classical step then joins them to φ within $2^{-(t+2)}$. A phase on the grid can fail too: for $\phi=1/8$ and $j=0$ both kinds of round read 0 or 1 by chance.
 
 </Depth>
 

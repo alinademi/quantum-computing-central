@@ -192,3 +192,15 @@ test('each wrong input gets its own message',()=>{
   refuse(()=>mathLab.run({...start,phi:'721'}),'Azimuth must be between −720 and 720.');
   refuse(()=>mathLab.run({...start,gamma:'721'}),'Global phase must be between −720 and 720.');
 });
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('axis').includes('from −100 to 100, not all zero'));
+  assert.ok(hint('theta').includes('From 0° to 180°'));
+  assert.ok(hint('alpha').includes('From −720° to 720°'));
+  assert.ok(hint('phi').includes('From −720° to 720°'));
+  assert.ok(hint('gamma').includes('From −720° to 720°'));
+  for(const input of [{axis:'100, −100, 100'},{theta:'0'},{theta:'180'},{alpha:'720'},{alpha:'−720'},{phi:'720'},{phi:'−720'},{gamma:'720'},{gamma:'−720'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{axis:'100.1, 0, 0'},{axis:'0, −100.1, 0'},{axis:'0, 0, 0'},{theta:'-0.1'},{theta:'180.1'},{alpha:'720.1'},{alpha:'−720.1'},{phi:'720.1'},{phi:'−720.1'},{gamma:'720.1'},{gamma:'−720.1'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
+});

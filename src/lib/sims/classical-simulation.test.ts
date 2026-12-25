@@ -29,3 +29,23 @@ test('all memory menus match independent crossing count and reject invalid reque
  }
  assert.throws(()=>bondDimension(3,1,'Crossed Bell pairs'));assert.throws(()=>bondDimension(4,5,'GHZ'));assert.throws(()=>memory(4,'Unknown'));assert.throws(()=>sampleState('GHZ','Y'));
 });
+
+test('sizes in every unit, limits of the domain and the rows of the memory step',async()=>{
+ const {bondDimension,memory,sampleState,lab}=await import('./classical-simulation.ts');
+ const units=['bytes','KiB','MiB','GiB','TiB','PiB'];
+ for(let i=1;i<6;i++){const b=1024n**BigInt(i);assert.equal(formatBytes(b).split(' (')[0],'1 '+units[i]);assert.ok(formatBytes(b-1n).split(' (')[0].endsWith(units[i-1]));}
+ assert.equal(formatBytes(44739200n),'42.667 MiB (44,739,200 bytes)');
+ assert.equal(storage(1),32n);for(const n of [0,-1,51,1.5,NaN])assert.throws(()=>storage(n),/Use 1–50 qubits/);
+ for(const k of [-1,1.5,11,NaN])assert.throws(()=>bondDimension(10,k,'GHZ'),/Invalid cut or paired qubit count/);
+ assert.throws(()=>bondDimension(3,1,'Neighbor Bell pairs'),/Invalid cut or paired qubit count/);assert.equal(bondDimension(3,1,'GHZ'),2);
+ assert.throws(()=>memory(4,'Unknown'),/Unknown state pattern/);assert.throws(()=>sampleState('GHZ','Y'),/Unknown basis/);
+ state(sampleState('Product','Z'),Array(16).fill(q.c(.25)));
+ // X basis: GHZ keeps even parity; Z basis: the four crossed strings.
+ const p=q.probs(sampleState('GHZ','X'));for(let i=0;i<16;i++)assert.ok(Math.abs(p[i]-([...i.toString(2)].filter(x=>x==='1').length%2?0:.125))<1e-12);
+ assert.deepEqual(lab.controls.map(c=>c.label),['Number of qubits','Example on four qubits']);
+ const first=(n:string,shape:string)=>lab.run({n,shape})[0];
+ assert.deepEqual(first('10','Crossed Bell pairs').rows!.map(r=>r.label+': '+r.value),['Complex amplitudes: 1024','Memory: 16 KiB (16,384 bytes)','If a stabilizer state: generator entries: 200 binary positions + 10 signs (n generators)','Crossed Bell pairs MPS bond dimension: 32','Crossed Bell pairs MPS complex slots (including zeros): 2728']);
+ assert.equal(first('20','T product').rows![2].value,'Not a stabilizer state');
+ assert.equal(first('10','GHZ').title,'Dense storage');assert.equal(first('10','GHZ').note,'Assuming two 64-bit floats per complex amplitude. This is a calculated memory cost, not a measured machine limit.');
+ assert.match(lab.run({n:'10',shape:'GHZ'}).at(-1)!.note,/The four-qubit example uses the same state pattern; memory is calculated for the selected qubit count\.$/);
+});

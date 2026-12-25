@@ -1,44 +1,93 @@
 ---
 description: "Build exact gates from rotations and CNOT, then explore how a fixed alphabet approximates a target."
-answer: "An exactly universal quantum gate set implements every unitary on the specified qubit space up to global phase. An approximately universal set approximates every such unitary to arbitrary accuracy. Universality in an encoding refers to the encoded space."
+answer: "A universal gate set can build every quantum gate on any number of qubits, up to a global phase that no measurement sees. All one-qubit gates plus CNOT do it exactly. The fixed set H, T and CNOT cannot reach every gate exactly, but it can come as near as you like."
 myth:
-  claim: "A finite universal gate set represents every unitary exactly with a finite word."
-  truth: "There are only countably many finite words, but uncountably many inequivalent unitaries. Approximate universality is enough."
+  claim: "With a finite universal gate set, every quantum gate has an exact circuit."
+  truth: "All finite circuits from a finite set can be put in one numbered list. The quantum gates cannot, because a turn can have any angle. So most gates are never reached exactly. The set can still come as near as you like, and that is enough in practice."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import ApproximationSearch from '../../components/tools/ApproximationSearch.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { guess as searchGuess } from '../../lib/sims/solovay-kitaev.ts';
+import { searchGuess } from '../../lib/sims/universal-search-guess.ts';
 import { lab, guess } from '../../lib/sims/universal.ts';
 
 <Depth level="kid">
 
-Imagine building machines from a box of parts. With parts that can turn by any angle and a part that connects two moving pieces, you can reproduce any allowed transformation of a finite collection of pieces. What if your box contains only a few fixed parts? You cannot reproduce every turn exactly, but a well-chosen box lets you get as close as you need. More parts give you more choices of approximations. This is the difference between exact and approximate universality. The picture breaks because the parts are gates that change quantum amplitudes, and some transformations need enormously many rules even when the box is universal.
+Think of a clock hand that you can turn, and a mark on the clock that you want to reach.
+
+If you have a knob that turns the hand by any amount, you can reach every mark exactly. If you have a button that turns the hand by one fixed step, you cannot. But if the step is chosen well, the hand never comes back to a place where it was before. Then, with enough presses, it comes as near as you like to every mark.
+
+Quantum gates work like this too. With one-qubit gates that can turn by any amount, and one gate that links two qubits, called CNOT, you can build every quantum gate exactly. That is one kind of universal box. The other kind has only a few fixed gates, for example H, T and CNOT. With them you can come as near as you like to every gate, but most gates are never reached exactly.
+
+Not every box of fixed gates is good enough. H, S and CNOT look much the same. But for a fixed number of qubits they can build only a limited number of different gates, however long you go on.
+
+"You can build it" does not mean "it is quick". For many qubits, almost every gate needs an enormous number of steps.
+
+In the first lab, RY and RZ are turns by any amount, and you build three known gates from simple parts. "Phase π/4" is the gate T. "Matrix error" 0 means that the result is the same gate. The "comparison phase" is a turn of the whole wave at once, which no measurement can see. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it. In the second lab you may use only H, T and T†, which is T backward. You choose a turn, and the lab looks for the list of gates that comes nearest. An error of 0 would be perfect.
+
+The picture breaks because a clock hand can only go round its clock. A qubit can turn about many directions, and the order of the turns matters.
 
 </Depth>
 
 <Depth level="student">
 
-Arbitrary [one-qubit rotations](/learn/rotations/) plus [CNOT](/learn/cnot/) build any finite-qubit unitary up to global phase. For example H is a quarter-turn about Y after a half-turn about Z, up to global phase, and CZ is H on the target before and after CNOT. A finite set like [H](/learn/hadamard/), T and CNOT is approximately universal: for any positive error tolerance it can approximate the target. It cannot exactly represent every possible gate because there are only countably many finite words. Try the approximation ladder below and compare the errors at different budgets. [Solovay-Kitaev](/learn/solovay-kitaev/) explains how a suitable alphabet reaches arbitrarily high precision with polylogarithmic length.
+A gate set is **exactly universal** if its gates can build every quantum gate on any number n of qubits, up to a global phase. A global phase multiplies the whole state by one number of size 1, and no measurement can see it. A set is **approximately universal** if it can come as near as you like to every gate.
+
+**Exact.** All [one-qubit rotations](/learn/rotations/) together with [CNOT](/learn/cnot/) are exactly universal. The proof has three steps. Every gate on n qubits is a product of gates that each change only two of the 2ⁿ amplitudes. X gates and controlled flips can relabel the states so that these two amplitudes differ in one qubit only. What is left is a one-qubit gate with controls, and that can be built from CNOTs and one-qubit gates. The lesson [Breaking down any gate](/learn/decomposition/) shows this. Two small examples: a turn by 180° about z and then 90° about y is H, up to a global phase. And H on the target, CNOT, H on the target is CZ.
+
+**Approximate.** The fixed set [H](/learn/hadamard/), T and CNOT is approximately universal. T turns by 45° about z. H, T, H together turn by 45° about x. Do one after the other, and the result is one turn about a tilted axis, by about 62.8°. This angle is not a fraction of a full turn. So if you repeat it, you never come back to the start, and you come as near as you like to every angle about this axis. With an H before and after, you get the same turns about a second axis. Turns about two different axes together give every turn of one qubit. With CNOT, this is enough for every gate.
+
+**Never all gates exactly.** All circuits from a finite set can be put in one list: first those with one gate, then with two, and so on. The gates that exist cannot be put in a list, because a turn can have any angle. So most of them are not in the list.
+
+**Not every set works.** H, S and CNOT on n qubits reach only a finite number of gates, up to global phase, so they cannot come near all of them. They make the [Clifford group](/learn/clifford-group/). T is what is missing.
+
+**Errors only add up.** If a circuit has 1000 gates and each one is replaced by one with error at most 0.000001, the whole circuit has error at most 0.001. So each gate must be more exact if the circuit is longer. The [Solovay-Kitaev theorem](/learn/solovay-kitaev/) says that this is cheap: to make one gate more exact, the number of steps grows only like a power of log(1/error).
+
+**Universal does not mean short.** To build them exactly without extra qubits, almost all gates on n qubits need a number of steps that grows exponentially with n, even if turns by any angle are allowed.
+
+In the second lab, the error is measured like this: remove the best global phase, subtract the two tables of numbers, add the squares of the sizes of all entries, and take the root. It is 0 only if the gates are the same up to a global phase.
 
 </Depth>
 
 <Depth level="engineer">
 
-Single-qubit gates plus CNOT can synthesize any finite-dimensional qubit unitary up to global phase ([Barenco et al.](https://arxiv.org/abs/quant-ph/9503016)). H, T and CNOT generate a dense family up to global phase ([Boykin et al.](https://arxiv.org/abs/quant-ph/9906054)). One example is $R_Y(\pi/2)R_Z(\pi)=-iH$; another is CZ from conjugating CNOT by H on the target. For a circuit of m ideal unitaries, replace each by a unitary within operator-norm error $\epsilon/m$ after aligning its global phase. A telescoping expansion of the product, using unitary norm 1, bounds the total error by ε. [Solovay-Kitaev](/learn/solovay-kitaev/) gives polylogarithmic overhead in inverse precision for a suitable finite inverse-closed set generating a dense subgroup of SU(d), at fixed dimension (after removal of global phases). Universality does not guarantee short circuits: almost all n-qubit unitaries require exponentially many continuously parameterized one- and two-qubit gates for exact synthesis with arbitrary wire connectivity, no ancillas, by the parameter count in [decomposition](/learn/decomposition/).
+Distances are in operator norm, $\|A\|=\max_{\|\psi\|=1}\|A\psi\|$, and gates are taken up to global phase. If $\|U-V\|\le\epsilon$, the chance of any measurement outcome changes by at most $2\epsilon$.
 
-The T [phase gate](/learn/phase-gates/) supplies the extra non-Clifford rotation.
+**Exact.** One-qubit gates and CNOT generate every unitary on n qubits ([Barenco et al. 1995](https://arxiv.org/pdf/quant-ph/9503016v1#page=27), section 8). Rotations are enough up to global phase. The steps are: a product of two-level unitaries; a Gray code of controlled flips that makes the two basis labels differ in one bit; and controlled one-qubit gates from CNOTs and one-qubit gates. See [decomposition](/learn/decomposition/). The lab shows $R_Y(\pi/2)R_Z(\pi)=-iH$, $R_Z(\pi/4)=e^{-i\pi/8}T$ and $\mathrm{CZ}=(I\otimes H)\,\mathrm{CNOT}\,(I\otimes H)$.
+
+**Approximate.** H, T and CNOT generate a dense set for every n ([Boykin et al. 1999](https://arxiv.org/pdf/quant-ph/9906054v1#page=4), section 3). Up to phase, T is $R_Z(\pi/4)$ and $HTH$ is $R_X(\pi/4)$. With $c=\cos\frac\pi8$ and $s=\sin\frac\pi8$,
+
+$$R_Z(\tfrac\pi4)R_X(\tfrac\pi4)=c^2\,I-is\,(cX+sY+cZ).$$
+
+This is a rotation by $\theta$ about the axis $(c,s,c)$, with $\cos\frac\theta2=c^2=\frac12+\frac1{2\sqrt2}$. If $\theta/2$ were a rational multiple of $\pi$, then $2\cos\frac\theta2$ would be an algebraic integer. But $u=2c^2$ has the minimal polynomial $u^2-2u+\frac12$, which is not integral. So the powers of this rotation are dense in all rotations about its axis. Conjugation by H gives the axis $(c,-s,c)$, which is not parallel to it, and rotations about two axes that are not parallel generate SU(2). With CNOT the exact theorem extends this to n qubits.
+
+**Errors.** Let $\|U_k-V_k\|\le\epsilon/m$ for $k=1,\dots,m$. Then
+
+$$U_m\cdots U_1-V_m\cdots V_1=\sum_{k=1}^m U_m\cdots U_{k+1}\,(U_k-V_k)\,V_{k-1}\cdots V_1,$$
+
+and unitaries have norm 1, so the total error is at most $\epsilon$.
+
+**Length.** For a finite set in SU(d) that generates a dense subgroup and is closed under inverses, [Solovay-Kitaev](/learn/solovay-kitaev/) gives error $\epsilon$ with a number of gates polynomial in $\log(1/\epsilon)$, for fixed d. The set H, T, CNOT qualifies, because $T^\dagger=T^7$, and H and CNOT are their own inverses. The condition on inverses is convenient, not necessary: [Bouland and Giurgica-Tiron (2021 preprint)](https://arxiv.org/pdf/2112.02040v1#page=2) give an algorithm without it.
+
+**Limits.**
+
+- A finite set has countably many finite circuits. The unitaries up to phase are uncountable already for one qubit, since the $R_Z(\varphi)$ with $0\le\varphi<2\pi$ are all different. So exact universality needs an uncountable set of gates.
+- H, S and CNOT permute the Pauli strings up to sign. For fixed n this gives a finite group up to phase, which is not dense.
+- H and Toffoli have real matrices, so no circuit of them comes near $S=\mathrm{diag}(1,i)$ on the same qubits. They are universal only in a weaker sense: one more qubit marks the real and the imaginary part of the amplitudes ([Aharonov 2003 preprint](https://arxiv.org/pdf/quant-ph/0301040v1#page=3), Theorem 2; see [Toffoli](/learn/toffoli/)). In general, a set can be universal on an encoded subspace and not on the whole space.
+- Without extra qubits, almost all n-qubit unitaries need at least $(4^n-1)/15$ one- and two-qubit gates for exact synthesis, even if every angle is allowed. This is a count of real parameters ([decomposition](/learn/decomposition/)).
+
+The second lab uses the Frobenius distance $\min_\alpha\|U-e^{i\alpha}V\|_F$. For one qubit it is exactly $\sqrt2$ times the operator-norm distance with the best phase.
 
 </Depth>
 
-<Lab title="Build gates from a small alphabet" intro="Choose a target and check the decomposition on all matrix entries, by aligning the stated comparison phase; the displayed circuit state is unadjusted." model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only.">
+<Lab title="Build gates from simple parts" intro="Choose a gate to build and the start of both qubits. The last step compares all matrix entries with the wanted gate, after the comparison phase is removed. The shown state still has that phase." model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only.">
   <Guess {...guess} />
   <GateLab id="universal" lab={lab} />
 </Lab>
 
-<Lab title="Approximate with a finite alphabet" intro="Increase the gate budget and compare the best-found phase-aligned Frobenius errors, not the operator-norm bound above." model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration.">
+<Lab title="Come near with H, T and T†" intro="Choose a turn and the largest number of gates. The lab shows the best list it finds and the error, the root of the summed squares of all entries after the best global phase is removed (Frobenius)." model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration.">
   <Guess {...searchGuess} />
   <ApproximationSearch />
 </Lab>

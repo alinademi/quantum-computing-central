@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { bstate, bits, ccx, cx, runOps } from '../sims/gate-lab.ts';
 import { orderSteps } from './uncomputation.ts';
 
-// Built here on its own: state vectors on six wires a, b, c, s, t, o (a is the leftmost bit).
+// Built here on its own: state vectors on six wires a, b, c, h, k, o (a is the leftmost bit).
 const gate = { A: ccx(0, 1, 3), B: ccx(3, 2, 4), C: cx(4, 5) } as const;
 const end = (order: string, abc: string) => {
   const state = runOps(bstate(abc + '000'), [...order].map(k => gate[k as keyof typeof gate]));
@@ -14,7 +14,7 @@ const orders = (cards: string): string[] => cards === '' ? [''] :
 const firstFault = (order: string) => {
   for (const abc of bits(3)) {
     const got = end(order, abc), want = abc + '00' + (abc === '111' ? '1' : '0');
-    for (const [i, wire] of [[3, 's'], [4, 't'], [5, 'o']] as const)
+    for (const [i, wire] of [[3, 'h'], [4, 'k'], [5, 'o']] as const)
       if (got[i] !== want[i]) return { start: `a=${abc[0]}, b=${abc[1]} and c=${abc[2]}`, end: `${wire} ends as ${got[i]}` };
   }
 };
@@ -35,8 +35,8 @@ test('Given each order on all 8 inputs, then only one is right and each other na
 });
 
 test('Given two orders worked by hand, then the message names that input and wire', () => {
-  assert.equal(orderSteps.results.ABCAB, 'Not yet. With a=1, b=1 and c=1, t ends as 1, but it must end as 0.');
-  assert.equal(orderSteps.results.CBABA, 'Not yet. With a=1, b=1 and c=1, t ends as 1, but it must end as 0.');
+  assert.equal(orderSteps.results.ABCAB, 'Not yet. With a=1, b=1 and c=1, k ends as 1, but it must end as 0.');
+  assert.equal(orderSteps.results.CBABA, 'Not yet. With a=1, b=1 and c=1, k ends as 1, but it must end as 0.');
 });
 
 test('Given the start order, then it uses the same cards and is not already right', () => {
@@ -46,8 +46,8 @@ test('Given the start order, then it uses the same cards and is not already righ
 
 test('Given the card texts, then each names the wires of its gate', () => {
   assert.deepEqual(orderSteps.cards, {
-    A: 'Toffoli: controls a and b, target s',
-    B: 'Toffoli: controls s and c, target t',
-    C: 'CNOT: control t, target o',
+    A: 'Toffoli: controls a and b, target h',
+    B: 'Toffoli: controls h and c, target k',
+    C: 'CNOT: control k, target o',
   });
 });

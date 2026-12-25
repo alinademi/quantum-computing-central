@@ -1,13 +1,14 @@
 import { makeGuess } from '../guess.ts';
-import { choice,product,gate,cx,sequence,row,type Lab,type Op } from './gate-lab.ts';
+import { choice,product,gate,cx,sequence,row,idealProbabilityText,type Lab,type Op } from './gate-lab.ts';
 export const code:Record<string,string>={'OpenQASM 3':'OPENQASM 3.0;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\nreset q;\nh q[0];\ncx q[0], q[1];\nc = measure q;',
 'Qiskit (Python)':'from qiskit import QuantumCircuit\nqc = QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure([0, 1], [0, 1])',
 'Cirq (Python)':'import cirq\na, b = cirq.LineQubit.range(2)\ncircuit = cirq.Circuit(cirq.H(a), cirq.CNOT(a,b), cirq.measure(a,b,key="m"))',
-'Q#':'import Std.Intrinsic.*;\noperation Bell() : (Result, Result) {\n    use q = Qubit[2];\n    H(q[0]);\n    CNOT(q[0], q[1]);\n    let a = M(q[0]);\n    let b = M(q[1]);\n    ResetAll(q);\n    return (a, b);\n}'};
+'Q#':'import Std.Intrinsic.*;\noperation Main() : (Result, Result) {\n    use q = Qubit[2];\n    H(q[0]);\n    CNOT(q[0], q[1]);\n    let a = M(q[0]);\n    let b = M(q[1]);\n    ResetAll(q);\n    return (a, b);\n}'};
 export function programOps(name:string):Op[]{
  if(!['Bell pair','CNOT before H','X on q0','X on q1'].includes(name))throw Error('Unknown preset');
  return name==='Bell pair'?[gate('H'),cx(0,1)]:name==='CNOT before H'?[cx(0,1),gate('H')]:[gate('X',name==='X on q0'?0:1)];
 }
+const qubitNames:Record<string,string>={'OpenQASM 3':'q[0] and q[1]','Qiskit (Python)':'qubits 0 and 1','Cirq (Python)':'a and b','Q#':'q[0] and q[1]'};
 // Parse only gate statements on these two wires. No user code is executed.
 export function gateStatement(language:string,o:Op):string {
  if(!Object.hasOwn(code,language))throw Error('Unknown language');
@@ -36,7 +37,8 @@ export function parseStatements(language:string,source:string):Op[]{
   const wire=(w:string)=>w==='a'?0:w==='b'?1:+w;
   if(m)return gate(m[1].toUpperCase(),wire(m[2]));
   if(n&&n[1]!==n[2])return cx(wire(n[1]),wire(n[2]));
-  throw Error('Line '+number+': use H, X, Z or CNOT on distinct supported wires, in the selected syntax.');
+  if(n)throw Error('Line '+number+': CNOT needs two different qubits.');
+  throw Error('Line '+number+': cannot read “'+(line.length>40?line.slice(0,40)+'…':line)+'”. Write one statement per line, H, X, Z or CNOT, only on '+qubitNames[language]+' and with no comment. “'+gateStatement(language,gate('H'))+'” and “'+gateStatement(language,cx(0,1))+'” work.');
  });
 }
 export function renderCode(language:string,ops:Op[]):string{
@@ -45,15 +47,16 @@ export function renderCode(language:string,ops:Op[]):string{
  if(language==='OpenQASM 3')return code[language].replace('h q[0];\ncx q[0], q[1];',lines.join('\n'));
  if(language==='Qiskit (Python)')return code[language].replace('qc.h(0)\nqc.cx(0, 1)',lines.join('\n'));
  if(language==='Cirq (Python)')return code[language].replace('cirq.H(a), cirq.CNOT(a,b), ',lines.length?lines.join(', ')+', ':'');
- return code[language].replace('operation Bell()', 'operation Example()').replace('    H(q[0]);\n    CNOT(q[0], q[1]);',lines.map(line=>'    '+line).join('\n'));
+ return code[language].replace('    H(q[0]);\n    CNOT(q[0], q[1]);',lines.map(line=>'    '+line).join('\n'));
 }
 export function compileStatements(language:string,source:string){
  const ops=parseStatements(language,source);
  return {ops,code:renderCode(language,ops),state:sequence(product('0','0'),ops).at(-1)!.state!};
 }
+export const readout=(gates:number,counts:number[],p:number[])=>'Started as |00⟩. '+gates+(gates===1?' gate; ':' gates; ')+counts.reduce((a,b)=>a+b,0)+' shots, q0 first: '+counts.map((n,i)=>i.toString(2).padStart(2,'0')+' '+n+' (ideal '+idealProbabilityText(p[i])+')').join('; ')+'. Counts from the Qiskit program show q1 first.';
 export const lab:Lab={
  controls:[choice('language','Language',Object.keys(code)),choice('program','Circuit',['Bell pair','CNOT before H','X on q0','X on q1'])],
  run:v=>{const steps=sequence(product('0','0'),programOps(v.program),'The selected gates have the same mathematical meaning in each language. q0 is displayed first here.');steps[0].rows=[row('Code (illustrative, not executed here)',renderCode(v.language,programOps(v.program)))];if(v.program.startsWith('X on'))steps.at(-1)!.rows=[row('Lab q0-first result',v.program==='X on q0'?'10':'01'),row('Qiskit classical bit string',v.program==='X on q0'?'01':'10')];return steps}
 };
 
-export const guess=makeGuess({question:'What result does X on q0 produce in this lab?',choices:['01','10','11'],answer:['01','10','11'].indexOf(sequence(product('0','0'),programOps('X on q0')).at(-1)!.state!.findIndex(z=>z.re!==0||z.im!==0).toString(2).padStart(2,'0')),why:'X flips the leftmost wire q0; Qiskit counts strings reverse these bits for the shown mapping. Load X on q0 to check.'});
+export const guess=makeGuess({question:'What result does X on q0 produce in this lab?',choices:['01','10','11'],answer:['01','10','11'].indexOf(sequence(product('0','0'),programOps('X on q0')).at(-1)!.state!.findIndex(z=>z.re!==0||z.im!==0).toString(2).padStart(2,'0')),why:'X flips q0, and this lab shows q0 first. Counts from the Qiskit program show q1 first, so there the same result reads 01. Set “Load an example” to “X on q0” to see it.'});

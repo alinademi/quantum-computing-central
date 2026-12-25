@@ -1,9 +1,9 @@
 ---
-description: "Use one helper qubit to learn whether two data bits agree while preserving their remaining coherence."
-answer: "Parity measurement tells whether two qubits agree (ZZ = +1) or differ (ZZ = −1), without separately measuring either value."
+description: "Use one helper qubit to learn if two qubits agree or differ, and keep the superposition that fits the answer."
+answer: "A ZZ parity measurement tells if two qubits agree (+1) or differ (−1) when read as 0 and 1. It records neither bit. So a superposition of states with the same parity survives, and one that mixes both parities does not."
 myth:
   claim: "Measuring parity means measuring both bits separately and taking XOR."
-  truth: "That gives the same parity statistic but can destroy coherence within a parity subspace."
+  truth: "That gives the same parity odds, but it also fixes each bit. A parity measurement leaves (|00⟩ + |11⟩)/√2 as it is. Measuring both qubits leaves only |00⟩ or |11⟩."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,23 +13,57 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine two cards inside a special box. A helper reports only whether the cards match, without showing either card. If the answer is yes, that answer alone does not tell you whether both cards show zero or both show one. If you already know one card, though, you can work out the other. In a quantum experiment that distinction is more than missing knowledge: the two possibilities can still contribute together to a wave. They can still cancel or reinforce in a later experiment. Reading both cards would give too much information and ruin that ability. The picture breaks because ordinary hidden cards already have definite faces; the quantum description uses amplitudes for the possible paired results.
+Imagine two cards in a closed box. A helper says only "same" or "different", and shows neither card. If the answer is "same", you still do not know if both cards show 0 or both show 1. But if you already know one card, the answer tells you the other.
+
+For two qubits this is more than a secret. After "same", the wave can still have two parts, one for 00 and one for 11, and later these parts can still add up or cancel. Reading both qubits would leave only one part. The answer does remove something: after "same", the parts 01 and 10 are gone.
+
+In the lab, q0 and q1 are the two qubits, called the data, and q2 is the helper. A step called CNOT flips the helper in the part of the wave where a data qubit is 1. After two such steps the helper is 0 for "same", which is called even, and 1 for "different", which is called odd. Then you can read the data in two ways. The Z basis asks "0 or 1?". The X basis asks "+ or −?". These are two waves with equal parts for 0 and 1, and in − the part for 1 is upside down. Write +1 if the two X answers agree and −1 if they differ. This number is called XX, and the lab shows its average. An average of +1 or −1 needs both parts, still together. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because a card in a box already shows one number. A qubit in such a wave shows none until it is read.
 
 </Depth>
 
 <Depth level="student">
 
-Prepare a helper in |0⟩. Apply [CNOT](/learn/cnot/) from each data wire into the helper. Its value on each basis input is the XOR of the two data bits. [Measure just the helper](/learn/partial-measurement/): 0 means even parity (00 or 11), and 1 means odd (01 or 10). With both data qubits in |+⟩, the even result leaves equal amplitudes for 00 and 11; the odd result leaves equal amplitudes for 01 and 10. Each is a Bell state. The measurement records no distinction within the chosen parity, so coherence survives. If one bit was already known, parity can also reveal the other. Both methods give the same parity odds, but try the separate XX test: from |++⟩, either helper result has XX expectation +1, whereas measuring both Z values first gives 0.
+Start a helper in |0⟩. Apply a [CNOT](/learn/cnot/) from each data qubit to the helper. For data bits a and b, the helper then holds a XOR b. [Measure only the helper](/learn/partial-measurement/): 0 means even parity (00 or 11), and 1 means odd parity (01 or 10). There are two results, not four.
+
+Take both data qubits in |+⟩. Then 00, 01, 10 and 11 all have amplitude 1/2, and each helper result has chance 1/2. After 0 the data are in (|00⟩ + |11⟩)/√2. After 1 they are in (|01⟩ + |10⟩)/√2. Both are [Bell states](/learn/bell-states/). Parts with the same parity are rescaled by the same number, so their superposition survives, also its signs. A superposition of different parities does not survive: |+⟩|0⟩ = (|00⟩ + |10⟩)/√2 ends as |00⟩ or as |10⟩.
+
+You could also measure both data qubits and compare the bits. The odds of "even" and "odd" are the same, but the data end in one of 00, 01, 10 and 11. The superposition is gone. XX shows the difference: put H on both data qubits, measure them, and write +1 if the bits agree and −1 if they differ. For data that started in |+⟩|+⟩, both states above give +1 every time. If both bits were measured first, the average is 0.
+
+The result names neither bit. But if you already know one bit, the parity gives you the other.
+
+The parity of XX can be measured with a helper too. Put H on both data qubits, do the same two CNOTs, and put H on both data qubits again.
 
 </Depth>
 
 <Depth level="engineer">
 
-The observable is $Z\otimes Z$, with projectors $P_+=(I+ZZ)/2$ and $P_-=(I-ZZ)/2$. The two CNOTs map $|a,b,0\rangle$ to $|a,b,a\oplus b\rangle$. Helper outcome 0 has eigenvalue +1; 1 has eigenvalue −1. For a normalized input density matrix $\rho$, the ideal branch has probability $p_\pm=\operatorname{tr}(P_\pm\rho)$ and state $P_\pm\rho P_\pm/p_\pm$ when this probability is nonzero. This particular helper circuit preserves superpositions within the corresponding subspace. The result does not record individual bit labels, but prior knowledge of either bit can reveal the other. Measuring both data qubits separately is a finer measurement. For $|++\rangle$, each outcome of the parity-only measurement yields a Bell state with XX expectation +1. Recording both Z values instead makes each parity-conditioned data state diagonal in Z, with XX expectation 0. The same parity check reads the bit-flip code syndrome without measuring the encoded data values ([Watrous, Pauli observables for the repetition code](https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code)).
+The observable is $Z\otimes Z$, with projectors $P_\pm=(I\pm Z\otimes Z)/2$. The two CNOTs map $|a,b,0\rangle$ to $|a,b,a\oplus b\rangle$. By linearity, for every state $|\psi\rangle$ of the data,
+
+$$
+|\psi\rangle|0\rangle\mapsto P_+|\psi\rangle|0\rangle+P_-|\psi\rangle|1\rangle.
+$$
+
+So helper result 0 stands for the eigenvalue $+1$ and result 1 for $-1$. For a normalized density matrix $\rho$ of the data, a result has probability $p_\pm=\operatorname{tr}(P_\pm\rho)$ and leaves $P_\pm\rho P_\pm/p_\pm$ when $p_\pm>0$. The terms between the two parities are removed. All terms inside the parity that was found stay, with their phases.
+
+Measuring Z on each data qubit is a finer measurement, with four projectors $|ab\rangle\langle ab|$. Its results give the same parity odds, but it leaves a basis state, and then $\langle X\otimes X\rangle=0$. After the parity measurement alone, data amplitudes $\alpha_{ab}$ and result 0 give
+
+$$
+\langle X\otimes X\rangle=\frac{2\operatorname{Re}(\alpha_{00}^*\alpha_{11})}{|\alpha_{00}|^2+|\alpha_{11}|^2},
+$$
+
+and result 1 gives the same with $01$ and $10$. For $|{+}{+}\rangle$ this is $+1$ for each result.
+
+The result carries no label of a single bit. Knowledge from elsewhere can add one: if one bit is known for certain, the parity gives the other.
+
+$X\otimes X$ is measured by the same circuit between two layers of H on the data, because $HXH=Z$. $X$ and $Z$ anticommute on each qubit, and the two signs cancel, so $X\otimes X$ and $Z\otimes Z$ commute. Both parities can be measured one after the other, each with its own helper, and neither spoils the other. The four pairs of results stand for the four Bell states.
+
+Such checks are the measurements of [stabilizer codes](/learn/stabilizers/). The three-qubit bit-flip code uses two of them, $Z\otimes Z\otimes I$ and $I\otimes Z\otimes Z$ ([Watrous, Pauli observables for the repetition code](https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code)). If at most one qubit flipped, the two results tell which one, and they say nothing about the encoded state.
 
 </Depth>
 
-<Lab title="Measure only parity" intro="Follow the two CNOTs, measure the helper, then switch conditional readout to X to sample the surviving XX correlation. Compare with recording both Z values separately." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Measure only parity" intro="Step through the two CNOTs and read the helper. Then read the data in the X basis, and compare XX with the value it has if both bits are measured first." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="parity-measurement" lab={lab} />
 </Lab>

@@ -24,8 +24,8 @@ export function wirePurity(s:State,wire:number){
 }
 export const lab:Lab={
  controls:[choice('p','Pauli string',['ZZZ','XYZ','XIX','YZI','IZX','ZII','III']),choice('start','Start state',['+++','+01','000','111','+0+','++0']),choice('theta','θ in exp(−iθP), degrees',['45','30','90','180','0'])],
- run:v=>{const t=deg(v.theta),ops=ladder(v.p,t),s=sequence(product(...v.start),ops,v.p==='III'?'All identity: only a formal global phase, no physical gate needed in an unconditional circuit.':'Each basis change and parity computation is undone.');s.forEach(step=>{const purities=[0,1,2].map(i=>wirePurity(step.state!,i));step.rows=[...(step.rows??[]),...purities.map((p,i)=>row('Purity of q'+i,p)),row('Entangled? (pure joint state)',purities.some(p=>p<1-1e-9)?'Yes':'No')];});s.at(-1)!.rows!.push(row('Full matrix vs exp(−iθP)',matrixGap(fullMatrix(3,ops),phaseRotation(pauli(v.p),t))));return s}
+ run:v=>{const t=deg(v.theta),ops=ladder(v.p,t),s=sequence(product(...v.start),ops,v.p==='III'?'All identity: only a formal global phase, no physical gate needed in an unconditional circuit.':'Each basis change and parity computation is undone.');s.forEach(step=>{const purities=[0,1,2].map(i=>wirePurity(step.state!,i));step.rows=[...(step.rows??[]),...purities.map((p,i)=>row('Purity of q'+i,p)),row('Entangled? (pure joint state)',purities.some(p=>p<1-1e-9)?'Yes':'No')];});s.at(-1)!.rows!.push(row('Full matrix vs exp(−iθP): largest entry gap',matrixGap(fullMatrix(3,ops),phaseRotation(pauli(v.p),t))));return s}
 };
 
-const purity=lab.run({p:'ZZZ',start:'+++',theta:'45'}).at(-1)!.rows!.find(r=>r.label==='Purity of q0')!.value;
-export const guess=makeGuess({question:'ZZZ at 45° on |+++⟩: what is the final purity of q0?',choices:['1','0.75','0.5'],answer:['1','0.75','0.5'].indexOf(purity),why:'The two orthogonal branches give the first qubit an equal mixture, with purity one half.'});
+const cnots=lab.run({p:'XIX',start:'+++',theta:'45'}).filter(s=>s.title.startsWith('CNOT')).length;
+export const guess=makeGuess({question:'How many CNOTs does this construction use for the string XIX?',choices:['1','2','4'],answer:['1','2','4'].indexOf(String(cnots)),why:'Only the two X sites are active; the I in the middle is skipped. One CNOT collects the parity and one undoes it. In the lab, set “Pauli string” to XIX and look at the circuit.'});

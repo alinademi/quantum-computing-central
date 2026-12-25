@@ -72,3 +72,7 @@ Repairs after the review of #645. Line numbers refer to this revision.
 |---|---|---|---|
 | pr-13b | Each ticket is equally likely, so a label has chance count over total | PROVEN | Uniform choice; the counts add up to the total |
 | pr-12b | The standard deviation is shown as an exact fraction or square root | PROVEN | The two branches of the sim: a fraction when both parts of the variance are squares, else the root as is |
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number and every changed sentence was checked by hand, and none was wrong. Small open points stay as listed above.

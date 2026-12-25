@@ -51,3 +51,7 @@ Corrections: the public OpenStax errata list was read for these sections on 2026
 ## Not checked
 
 Screen readers (#587). No errata list was looked for on the MCS text.
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number and every changed sentence was checked by hand, and none was wrong. Small open points stay as listed above.

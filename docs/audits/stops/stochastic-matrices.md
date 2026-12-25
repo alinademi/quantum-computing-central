@@ -83,3 +83,7 @@ P2 found by the second review, fixed in 99db83daab5fd85b60ae6b920e72f36a1ffdfa68
 | sm-10c | Write the state as a list with one amplitude for each result of a chosen measurement. The squared size of each amplitude then gives the chance of that result (pure state) | SOURCE-VERIFIED | Watrous p. 17 (PDF 23), "Measuring quantum states": the rule for a standard basis measurement; p. 12 (PDF 18): entries and norm. For another orthonormal basis, a unitary takes it to the standard basis and the list to the amplitudes in that basis. For the state above the plus/minus list is (1, 0), with chances 1 and 0 |
 
 Citation correction: row sm-10 and the source table name p. 12 for this rule. That page gives the state vectors and their norm only; the rule for the chances is on p. 17 (PDF 23), read 2026-12-25 in the same file.
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, and two counterexamples were tried against the sentence on amplitudes at the kid level. An earlier wording was sent back once; the present one passed. Small open points stay as listed above.

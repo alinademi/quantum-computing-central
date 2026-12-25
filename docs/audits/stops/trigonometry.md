@@ -84,3 +84,7 @@ Repairs after the review of #645. Line numbers refer to this revision.
 |---|---|---|---|
 | tr-01b | A positive angle turns counterclockwise, up first; a negative one clockwise, down first (line 16) | PROVEN | From (1, 0) the direction of motion is (0, 1) for a positive angle, P1 |
 | tr-09b | Rows are plain decimals rounded to 10 places | PROVEN in form; tested | Fixed-point text with end zeros removed; test and rerun above |
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, and 823 angles were compared with 90-digit values. Small open points stay as listed above.

@@ -77,3 +77,7 @@ P3 found by the second review, fixed in a014618cf4477b571b6179dc36a98b10e10cd241
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | ve-01c | A real scalar keeps a real vector real; a complex scalar can make its entries complex | PROVEN | Real times real is real; i(3, 4) = (3i, 4i). "Can", because i times the zero vector is still real |
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, and the sentence on scalars was tried with the scalar i on (3, 4) and on the zero vector. Small open points stay as listed above.

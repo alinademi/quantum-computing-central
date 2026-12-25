@@ -81,3 +81,7 @@ Repairs after the review of #645. Line numbers refer to this revision.
 | eu-10b | The product of the moduli is rounded right at the tenth decimal | PROVEN | floor(sqrt(4n·10^20)) = f; floor((f + 1)/2) is sqrt(n)·10^10 rounded to the nearest integer; a tie would need 4n·10^20 to be an odd square, which it is not. The result is below 2^53, and its division by 10^10 prints back as the same 10 decimals (checked for all products) |
 
 New source, fetched 2026-12-25, logged out, HTTP 200: abramson-2021-precalc, https://openstax.org/books/precalculus-2e/pages/7-2-sum-and-difference-identities, SHA-256 `8449b4639d1fbef2ae0e7fd333378d645f274a18dbc54aff69cb5fdef2791cbc`, CC BY-NC-SA 4.0. Checked: the sum formulas for cosine and for sine.
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, the addition formulas were expanded by hand, and 60,135 products of moduli were checked with an exact bracket. Small open points stay as listed above.

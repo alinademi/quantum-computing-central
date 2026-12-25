@@ -71,3 +71,7 @@ Repairs after the review of #645. Line numbers refer to this revision.
 | vs-01b | A basis is a linearly independent list that spans (line 3) | PROVEN consistent | (u, u) is dependent as a list; proof 1 |
 | vs-11b | If the determinant is not zero, the weights for any column can be solved for in exactly one way, so the pair is a basis (line 49) | PROVEN | proof 5 gives the weights; independence makes them unique |
 | vs-11c | The determinant u₁v₂ - u₂v₁ is zero exactly when the two columns do not span C² (line 55) | PROVEN | proof 5, both directions |
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, and the determinant test was checked with Cramer's rule. Small open points stay as listed above.

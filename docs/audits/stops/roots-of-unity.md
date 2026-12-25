@@ -73,3 +73,7 @@ Repairs after the review of #645. Line numbers refer to this revision.
 |---|---|---|---|
 | ru-06b | The first positive power of ω equal to 1 is the N-th; its order is N (line 32) | PROVEN | proof 1 |
 | ru-13b | Empty, 1.5, 0, 33 or 400 digits in N: "N must be a whole number from 1 to 32." The same for m with its range | PROVEN | test; typed in the browser |
+
+## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
+
+PASS. The review is the `Review:` line for this revision on [#645](https://github.com/alinademi/quantum-computing-central/issues/645). The whole lesson was read at all levels; every worked number was redone by hand, and 1,312 lab settings were compared with separately computed rows. Small open points stay as listed above.

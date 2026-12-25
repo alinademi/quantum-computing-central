@@ -2015,7 +2015,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
 | channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
 | channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
-| channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/pdf/1106.1445v8#page=147 |
+| channels | wilde-qit | Theorem 4.4.1, Choi-Kraus, and Choi's test | https://arxiv.org/pdf/1106.1445v8#page=151 |
 | channel-representations | watrous-2025-understanding | Stinespring representations | https://arxiv.org/pdf/2507.11536v1#page=303 |
 | channel-representations | watrous-2025-understanding | Choi matrix definition | https://arxiv.org/pdf/2507.11536v1#page=314 |
 | channel-representations | watrous-tqi | Section 2.2.2, Representations and characterizations of channels | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=85 |

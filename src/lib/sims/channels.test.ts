@@ -677,7 +677,7 @@ test('a draw just under 1 is never a lost shot for a channel, and is one when sh
   const top = 1 - 2 ** -53;
   for (const kind of KINDS) for (let v = CHANNELS[kind].min; v <= CHANNELS[kind].max; v++) for (let t = 0; t < 360; t += 5) {
     const js = jumps(kind, v, t);
-    if (js.length && kind !== 'drop') assert.ok(pick(js, top) >= 0, `${kind} ${v} ${t}`);
+    if (js.length && kind !== 'drop') assert.equal(pick(js, top), js.length - 1, `${kind} ${v} ${t}`);
     if (kind === 'drop' && v > 0 && t !== 0) assert.equal(pick(js, top), -1, `${v} ${t}`);
   }
   // Edges between operators: a draw equal to the first chance belongs to the next operator.

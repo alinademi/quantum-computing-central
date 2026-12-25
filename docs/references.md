@@ -581,6 +581,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | suzuki-2020-amplitude | Suzuki et al. | 2020 | Amplitude estimation without phase estimation | Quantum Information Processing | Paper | Research | 10.1007/s11128-019-2565-2 | arXiv:1904.10246 | https://arxiv.org/abs/1904.10246v2 | v2; pp. 11 and 12 |
 | grinko-2021-iterative | Grinko et al. | 2021 | Iterative Quantum Amplitude Estimation | npj Quantum Information | Paper | Research | 10.1038/s41534-021-00379-1 | arXiv:1912.05559 | https://arxiv.org/abs/1912.05559v3 | v3; Theorem 1 on pp. 3 and 4 |
 | giurgica-tiron-2020-lowdepth | Giurgica-Tiron et al. | 2020 | Low depth algorithms for quantum amplitude estimation | arXiv | Paper | Research | - | arXiv:2012.03348 | https://arxiv.org/abs/2012.03348v1 | v1; p. 4 |
+| gilliam-2021-adaptive | Gilliam, Woerner and Gonciulea | 2021 | Grover Adaptive Search for Constrained Polynomial Binary Optimization | Quantum | Paper | Research | 10.22331/q-2021-04-08-428 | arXiv:1912.04088 | https://arxiv.org/abs/1912.04088v3 | v3; Algorithm 1 on p. 2 |
 | brassard-2004-telepathy | Brassard, Broadbent and Tapp | 2004 | Quantum Pseudo-Telepathy | arXiv | Review | Graduate | - | arXiv:quant-ph/0407221 | - | - |
 | braunstein-2005-cv | Braunstein and van Loock | 2005 | Quantum information with continuous variables | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.77.513 | arXiv:quant-ph/0410100 | - | - |
 | bravyi-1998-lattice | Bravyi and Kitaev | 1998 | Quantum codes on a lattice with boundary | arXiv | Paper | Research | - | arXiv:quant-ph/9811052 | https://arxiv.org/abs/quant-ph/9811052 | - |
@@ -2233,8 +2234,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | amplitude-estimation | lin-2022-notes | Section 4.2, Amplitude estimation, PDF p. 57 | https://arxiv.org/pdf/2201.08309v1#page=57 |
 | amplitude-estimation | dalzell-2023-survey | Section 14.2, Amplitude estimation, PDF p. 256 | https://arxiv.org/pdf/2310.03011v2#page=256 |
 | amplitude-estimation | brassard-2002-amplification | Section 4, Theorems 11 and 12, pp. 17 to 19 | https://arxiv.org/pdf/quant-ph/0005055v1#page=17 |
-| minimum-finding | durr-1996-minimum | Full paper: Durr-Hoyer minimum finding | https://arxiv.org/abs/quant-ph/9607014 |
-| minimum-finding | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (minimum finding) | https://arxiv.org/abs/2310.03011 |
+| minimum-finding | durr-1996-minimum | Theorem 1 and the algorithm, p. 1; proof, p. 2 | https://arxiv.org/pdf/quant-ph/9607014v2#page=1 |
+| minimum-finding | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (minimum finding), PDF p. 75 | https://arxiv.org/pdf/2310.03011v2#page=75 |
 | collision-finding | brassard-1997-collision | Section 2, collision algorithm | https://arxiv.org/abs/quant-ph/9705002 |
 | collision-finding | shi-2001-collision | Section 4, collision lower bound | https://arxiv.org/abs/quant-ph/0112086 |
 | collision-finding | kutin-2005-collision | Section 3, small range proof | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=5 |

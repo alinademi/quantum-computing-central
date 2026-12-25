@@ -1453,6 +1453,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clifford-2017-boson | Clifford and Clifford | 2018 | The Classical Complexity of Boson Sampling | SODA 2018 | Paper | Research | 10.1137/1.9781611975031.10 | arXiv:1706.01260 | https://arxiv.org/abs/1706.01260 | First arXiv version 2017 |
 | lee-2020-thc | Lee et al. | 2020 | Even more efficient quantum computations of chemistry through tensor hypercontraction | arXiv | Paper | Research | - | arXiv:2011.03494 | https://arxiv.org/abs/2011.03494 | First arXiv version 2020 |
 | roetteler-2008-bent | Roetteler | 2008 | Quantum algorithms for highly non-linear Boolean functions | arXiv | Paper | Research | - | arXiv:0811.3208 | https://arxiv.org/abs/0811.3208 | First arXiv version 2008 |
+| childs-2013-boolean-shift | Childs, Kothari, Ozols and Roetteler | 2013 | Easy and hard functions for the Boolean hidden shift problem | arXiv | Paper | Research | - | arXiv:1304.4642 | https://arxiv.org/abs/1304.4642v1 | v1; Theorem 8 on p. 6 |
 | childs-2010-isogenies | Childs, Jao and Soukharev | 2010 | Constructing elliptic curve isogenies in quantum subexponential time | arXiv | Paper | Research | - | arXiv:1012.4019 | https://arxiv.org/abs/1012.4019 | First arXiv version 2010 |
 | mcardle-2018-imaginary | McArdle et al. | 2019 | Variational ansatz-based quantum simulation of imaginary time evolution | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0187-2 | arXiv:1804.03023 | https://arxiv.org/abs/1804.03023 | First arXiv version 2018 |
 | cleve-1997-revisited | Cleve et al. | 1997 | Quantum Algorithms Revisited | arXiv | Paper | Research | - | arXiv:quant-ph/9708016 | https://arxiv.org/abs/quant-ph/9708016 | First arXiv version 1997 |
@@ -2179,9 +2180,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bernstein-vazirani | bernstein-1997-complexity | Section 8.4, the parity problem and Fourier sampling | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |
 | simon | watrous-2025-understanding | Quantum query algorithms: Simon's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm |
 | simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
-| hidden-shift | vandam-2006-shift | Full paper: hidden shift problems | https://arxiv.org/abs/quant-ph/0211140 |
-| hidden-shift | roetteler-2008-bent | Theorem 6, bent hidden shifts | https://arxiv.org/abs/0811.3208 |
-| hidden-shift | childs-2010-isogenies | Sections 1.1 and 5, isogeny hidden shift under GRH | https://arxiv.org/abs/1012.4019 |
+| hidden-shift | vandam-2006-shift | Section 4 and Theorem 1, shifted Legendre symbol, pp. 5 and 6 | https://arxiv.org/pdf/quant-ph/0211140v1#page=5 |
+| hidden-shift | roetteler-2008-bent | Section 4, Theorems 6 to 9, bent functions, pp. 9 to 12 | https://arxiv.org/pdf/0811.3208v2#page=9 |
+| hidden-shift | childs-2010-isogenies | Section 5, from isogenies to a hidden shift, pp. 9 to 11 | https://arxiv.org/pdf/1012.4019v3#page=9 |
 | qft | watrous-2025-understanding | Phase estimation procedure: Quantum Fourier transform | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#quantum-fourier-transform |
 | qft | dewolf-notes | Section 4.4, The quantum Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=43 |
 | qft | cleve-1997-revisited | Section 4 and Figure 5, Fourier circuit | https://arxiv.org/abs/quant-ph/9708016 |

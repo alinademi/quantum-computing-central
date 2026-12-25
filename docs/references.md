@@ -2123,11 +2123,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | circuit-cost | watrous-2025-understanding | Measuring computational cost: Assigning costs to different gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#assigning-costs-to-different-gates |
 | circuit-cost | amy-2013-mitm | Section 3.1, T depth | https://arxiv.org/pdf/1206.0758v3#page=7 |
 | native-gates | qiskit-docs | QPU information: Supported instructions | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information#supported-instructions |
-| native-gates | krantz-2019-guide | Section IV.B and IV.D.2, microwave gates | https://arxiv.org/abs/1904.06560 |
-| native-gates | mckay-2017-virtual-z | Section I, virtual Z frame updates | https://arxiv.org/abs/1612.00858 |
-| transpilation | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages |
-| transpilation | li-2019-sabre | Section IV.B, Algorithm 1, routing heuristic | https://arxiv.org/abs/1809.02573 |
-| transpilation | sivarajah-2020-tket | Compiler architecture and passes | https://arxiv.org/abs/2003.10611 |
+| native-gates | krantz-2019-guide | Section IV.D.2, virtual Z gate, Eq. (100) | https://arxiv.org/pdf/1904.06560v5#page=30 |
+| native-gates | mckay-2017-virtual-z | Eq. (19), every one-qubit gate from Z turns and two X half-pulses | https://arxiv.org/pdf/1612.00858v2#page=3 |
+| transpilation | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages |
+| transpilation | li-2019-sabre | Section IV.B, Algorithm 1, routing heuristic | https://arxiv.org/pdf/1809.02573v2#page=5 |
+| transpilation | sivarajah-2020-tket | Section 5, compiler passes; Section 7, mapping to the device (from page 19) | https://arxiv.org/pdf/2003.10611v2#page=13 |
 | circuit-languages | cross-2022-openqasm | Sections 4–5, OpenQASM 3 language and control | https://arxiv.org/abs/2104.14722 |
 | circuit-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | circuit-languages | cirq-docs | Circuits | https://quantumai.google/cirq/build/circuits |

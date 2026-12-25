@@ -34,8 +34,8 @@ export const lab:Lab={
 };
 
 export const guess=makeGuess({
- question:'First result 1, intended second angle 45°: what angle should the adaptive measurement use?',
- choices:['−45°','0°','45°'],
- answer:[-45,0,45].findIndex(x=>chain(ket('0'),0,Math.PI/4,true).find(b=>b.m===1)!.angle===deg(x)),
- why:'Choose Two edges, second angle 45°, adaptation Yes and inspect first result 1: its X byproduct reverses the next angle.'
+ question:'One edge, input |+⟩, angle 0°, and the result is 1. You ignore the byproduct. What is the squared fidelity of the raw output to the wanted state H|+⟩?',
+ choices:['0','1/2','1'],
+ answer:[0,.5,1].findIndex(x=>Math.abs(x-Number(lab.run({input:'+',angle:'0',correct:'No',mode:'One edge',beta:'45',adapt:'Yes'}).at(-1)!.rows![0].value))<1e-9),
+ why:'Set First measurement angle to 0 and Interpret Pauli correction to No, then open the step If result 1. The wanted state is H|+⟩ = |0⟩, and the extra X makes it |1⟩, which is orthogonal. With input 0 the same X does no harm, because it leaves |+⟩ unchanged.'
 });

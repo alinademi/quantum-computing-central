@@ -657,3 +657,18 @@ test('tiny but nonzero survival, jump probability and complete positivity violat
   assert.throws(() => krausOps('shrink', 101), RangeError);
   assert.throws(() => pick(js, 1), RangeError);
 });
+
+test('the words of the table and of the Guess, whole', () => {
+  assert.deepEqual(CHANNELS, {
+    gate: { name: 'A gate', slider: 'Turn (RY angle)', min: 0, max: 355, step: 5, start: 90, what: 'One operator: a turn of the state. A gate is a channel with a single operator.' },
+    flip: { name: 'Bit flip', slider: 'Chance p of a flip', min: 0, max: 100, step: 1, start: 25, what: 'Two operators: do nothing, or swap 0 and 1 (an X gate). The chances are 1 − p and p.' },
+    damp: { name: 'Amplitude damping', slider: 'Chance γ that a 1 drops to 0', min: 0, max: 100, step: 1, start: 50, what: 'Two operators: no drop, and drop. A 1 can fall to 0, but a 0 never rises.' },
+    shrink: { name: 'Shrink the ball', slider: 'Scale factor λ', min: -100, max: 100, step: 1, start: 50, what: 'Every arrow from the center is scaled by λ. At 1 nothing changes, at 0 every state becomes the center, below 0 the arrow also flips.' },
+    drop: { name: 'Damping, drop left out', slider: 'Chance γ that a 1 drops to 0', min: 0, max: 100, step: 1, start: 50, what: 'The damping operators with the drop operator removed. Only "no drop" is kept: one result of a measurement. For γ above 0 the chances can add to less than 1, so this is not a channel.' },
+  });
+  assert.deepEqual(guess, {
+    question: 'In “Shrink the ball”, a scale factor λ below 0 also flips every arrow. How low can λ go before half of an entangled pair comes out with a negative eigenvalue?',
+    choices: ['Only down to 0: no flip is allowed', 'Down to −1/3', 'Down to −1, the full flip'], answer: 1,
+    why: 'Choose “Shrink the ball” and move “Scale factor λ”. At −0.33 the lowest eigenvalue is 0.0025, at −0.34 it is −0.005. One qubit alone still comes out as a state all the way down to −1.',
+  });
+});

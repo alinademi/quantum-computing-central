@@ -46,7 +46,7 @@ In contrast, $2^n\notin O(n^k)$ for any fixed such k. For $r_n=2^n/n^k$, the rat
 
 Here growth is exponential when, for some fixed $c>1$, the count is at least $c^n$ for all large n. A count can be neither polynomially bounded nor exponential in this sense. Take $n^{\log_2 n}=2^{(\log_2 n)^2}$: it passes every fixed power of n, yet for each $c>1$ it falls below $c^n$, since $(\log_2 n)^2/n\to0$. Some texts use the word exponential more widely.
 
-Always say which resource is counted, for example elementary gates, oracle queries or time under a stated model. The size n of a fixed-width binary input is not the number of possible n-bit strings, $N=2^n$. A count linear in N is exponential in n. The lab compares mathematical count functions only, so it makes no speed or accuracy claim about any quantum algorithm.
+Always say which resource is counted, for example elementary gates, queries (uses of a given function) or time under a stated model. The size n of a fixed-width binary input is not the number of possible n-bit strings, $N=2^n$. A count linear in N is exponential in n. The lab compares mathematical count functions only, so it makes no speed or accuracy claim about any quantum algorithm.
 
 See Lehman, Leighton and Meyer, *Mathematics for Computer Science*, §13.7.2, and Watrous, *Measuring computational cost*, Asymptotic notation.
 

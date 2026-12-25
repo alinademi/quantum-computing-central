@@ -25,7 +25,7 @@ A grid of numbers can describe the entire random rule, not just what happens on 
 
 For a bit, a [probability](/learn/probability/) vector is a real column vector $p=(p_0,p_1)^T$ with $p_0,p_1\ge0$ and $p_0+p_1=1$. A fair coin has vector $(1/2,1/2)^T$.
 
-A random operation uses a [matrix](/learn/matrices/) M where $M_{ij}$ is the chance of output i given input j. We multiply a column vector on the left by M to get the new column vector. For the coin rule above,
+A random operation uses a [matrix](/learn/matrices/) M where $M_{ij}$ is the chance of output i given input j. So no entry is negative, and every column sums to 1, because some output always happens. Such a matrix is called stochastic. We multiply a column vector on the left by M to get the new column vector. For the coin rule above,
 
 $$
 M=\begin{pmatrix}3/4&1/2\\1/4&1/2\end{pmatrix},

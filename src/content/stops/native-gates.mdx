@@ -1,9 +1,9 @@
 ---
 description: "Translate arbitrary one-qubit gates and CNOT into alternative example hardware gate bases and verify their matrices."
-answer: "Native gates are the operations a target device or execution model offers directly. A compiler translates other gates into the target basis."
+answer: "Native gates are the operations a device offers directly. Every other gate must be translated into them. RZ turns and the SX gate make any one-qubit gate, and one two-qubit gate, such as CZ or ECR, then makes CNOT. Two qubits that are not linked on the device need extra steps."
 myth:
   claim: "Every device supports the same native gates and each takes the same time."
-  truth: "Native operations, couplings, calibrated parameters, duration and error depend on the target."
+  truth: "IBM's Eagle chips, now retired, used ECR as their two-qubit gate. On 25 December 2026 IBM's pages give CZ for its Heron and Nighthawk chips. Its RZ is done in software, while SX takes a pulse."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,23 +13,61 @@ import { lab, guess } from '../../lib/sims/native-gates.ts';
 
 <Depth level="kid">
 
-Imagine two workshops with different tools. One can connect pieces by pressing them together, while the other uses a different kind of connection. You give both workshops the same finished-shape instructions, but each must translate them into its own available actions. Two short turns may replace one larger turn, and a connection plus a few local turns may replace a different kind of connection. In this lab one workshop uses RZ, SX and CZ quantum gates; the other uses RZ, SX, X and ECR. Both workshops can make the same final transformation even though their lists of tasks differ. Each workshop can also join only certain pairs of pieces, so the plan must fit its layout. The picture breaks because quantum gates change amplitudes and their overall phase may differ without changing the observed results. Real workshops also differ in speed and accuracy.
+Imagine two workshops with different tools. One can join two pieces with a clamp, the other only with glue. You give both the same drawing, and each must translate it into its own tools. Two short turns may replace one longer turn, and one way of joining plus a few turns may replace another way. Both make the same shape, although their lists of steps differ. Each workshop can also join only certain pairs of pieces, so the plan must fit its layout.
+
+In the lab, the drawing is a gate for qubits. One workshop has the tools RZ, SX and CZ, the other has RZ, SX, X and ECR. RZ and SX turn one qubit, X flips it, and CZ and ECR join two. The target CNOT flips the second qubit if the first is 1. H is a mixing step. "General U" is any turn of one qubit, set by the three angles θ, φ and λ. The last step counts the tools used and compares the two tables of numbers, called matrices, that describe the target and the result. A largest difference of 0 means that they agree. The "phase" there is one shared shift of the whole wave, which no measurement of the finished result can see.
+
+The picture breaks because quantum gates change waves, not shapes. Real machines also differ in speed and in how often they make mistakes.
 
 </Depth>
 
 <Depth level="student">
 
-A device has a set of native gates it can execute directly using its control system. Some gates use calibrated [pulses](/learn/qubit-control/); others, such as a virtual Z rotation, can update the drive phase without an added physical pulse. In one example basis RZ, SX and CZ are available, while another offers RZ, SX, X and ECR. Two SX gates make X; RZ(90°), SX, RZ(90°) make H up to global phase. H on the target around CZ implements [CNOT](/learn/cnot/). ECR, with different local gates, can implement the same CNOT. Try both bases and compare gate counts and numerical matrix error after correcting the common global phase. Any one-qubit unitary can be built up to global phase with Z turns and two SX gates, so either basis plus its entangling gate is universal. These are mathematical illustrations of [two-qubit gate families](/learn/two-qubit-gates/), not calibrated schedules. A [universal](/learn/universal/) native basis can implement other gates exactly or approximately; a compiler uses the particular device's instructions and topology.
+A device can run only its own set of native gates. All other gates must be written in that set, which is called a basis. Most native gates are [pulses](/learn/qubit-control/). On many superconducting chips a Z turn is not: the control system only shifts the phase of the later pulses.
+
+**One qubit.** SX is a square root of X: two SX gates make X. RZ(90°), SX, RZ(90°) make H, up to a global phase, which is one common factor that no measurement can see. The pattern RZ, SX, RZ, SX, RZ makes every one-qubit gate up to a global phase, if you choose the three angles well. It is not always the shortest way: a gate that only changes the phase of 1 needs a single RZ.
+
+**Two qubits.** H on the target before and after CZ makes [CNOT](/learn/cnot/). If the device has [ECR](/learn/two-qubit-gates/) instead, X on the first qubit before it, and an RZ and an SX after it, make the same CNOT. So with either basis you can build every gate on any number of qubits ([universal gate sets](/learn/universal/)).
+
+**Which pairs.** A native two-qubit gate works only on linked pairs of qubits, and sometimes in only one direction. H on both qubits before and after a CNOT turns its direction around. If two qubits are not linked, the compiler must first [move their states together](/learn/transpilation/).
+
+**Example from real devices.** IBM's Eagle chips used ECR and are now retired. On 25 December 2026, IBM's pages give CZ for Heron and Nighthawk. The lab shows ideal gates, not the timing or errors of any chip.
 
 </Depth>
 
 <Depth level="engineer">
 
-Here $SX=HSH$, so $SX^2=X$. $R_Z(\pi/2)SX R_Z(\pi/2)=e^{-i\pi/4}H$. Conjugating CZ by H on the target gives CX. Each native H carries $e^{-i\pi/4}$, so that native CX carries $e^{-i\pi/2}$. In the q0-left ECR convention, CX is X on q0, ECR, then $R_Z(\pi/2)$ on q0 and SX on q1, with no additional global phase. For the [general one-qubit U](/learn/single-qubit-unitary/), the product $R_Z(\phi+\pi)SX R_Z(\theta+\pi)SX R_Z(\lambda)$ equals U times the global phase $e^{-i(\pi+\phi+\lambda)/2}$. Adding CZ or ECR gives a universal basis, since each can make CNOT. These exact identities illustrate two possible bases; real devices have specific calibrated operations, coupling directions, durations and errors. Consult the target instructions rather than assuming one basis fits every chip.
+**The gates.** Take $S=\operatorname{diag}(1,i)$ and $SX=HSH$, so $SX^2=X$, and $R_Z(\alpha)=\operatorname{diag}(e^{-i\alpha/2},e^{i\alpha/2})$. Then $R_Z(\pi/2)\,SX\,R_Z(\pi/2)=e^{-i\pi/4}H$.
+
+**Every one-qubit gate.** Up to a global phase, each one-qubit unitary is
+
+$$
+U(\theta,\phi,\lambda)=\begin{pmatrix}\cos(\theta/2)&-e^{i\lambda}\sin(\theta/2)\\e^{i\phi}\sin(\theta/2)&e^{i(\phi+\lambda)}\cos(\theta/2)\end{pmatrix}
+$$
+
+for some angles ([proof](/learn/single-qubit-unitary/)). Multiplying the matrices gives
+
+$$
+SX\,R_Z(\theta+\pi)\,SX=\cos(\theta/2)\,Z-\sin(\theta/2)\,X,
+$$
+
+and with one more turn on each side
+
+$$
+R_Z(\phi+\pi)\,SX\,R_Z(\theta+\pi)\,SX\,R_Z(\lambda)=e^{-i(\pi+\phi+\lambda)/2}\,U(\theta,\phi,\lambda).
+$$
+
+This holds for all angles, also for diagonal gates. [McKay and others (2017), Eq. (19)](https://arxiv.org/pdf/1612.00858v2#page=3), give the same pattern with other signs of the angles. With RZ and SX only, take θ from 0 to π. A product with no SX has a top left entry of size 1, and with one SX that size is $1/\sqrt2$. So $\theta=0$ needs one RZ, $\theta=\pi/2$ needs one SX between two RZ, and every other θ needs two SX. The lab always uses the full pattern for U.
+
+**CNOT.** $(I\otimes H)\,CZ\,(I\otimes H)=CX$. Each native H carries $e^{-i\pi/4}$, so the native CX carries $e^{-i\pi/2}$. With $ECR=(XI-YX)/\sqrt2$, q0 on the left, CX is X on q0, then ECR, then $R_Z(\pi/2)$ on q0 and SX on q1, with no extra phase. One-qubit gates and CNOT together make every unitary on n qubits up to a global phase ([universal](/learn/universal/)), so each basis does too.
+
+**When the phase counts.** A global phase disappears in every measurement, but not if the block is used under control. If $V=e^{i\alpha}W$, then controlled-V is controlled-W times the phase $e^{i\alpha}$ on control 1. For the native H, $\alpha=-\pi/4$: the control gets an extra T†.
+
+**What the target fixes.** The basis, the coupling map (which pairs have a two-qubit gate), the direction of an unsymmetric gate such as ECR, and the durations and errors all come from the device. CZ is the same in both directions. As of 25 December 2026, IBM's documentation gives the two-qubit gate as CZ for Heron and Nighthawk and as ECR for [Eagle](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information#2q-error), which is a [retired family](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/retired-qpus#retired-processor-families). RZ on IBM's chips is [virtual](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information#rz-error): done in software, by shifting the phase of later pulses.
 
 </Depth>
 
-<Lab title="Translate into a native basis" intro="Choose CNOT or a general one-qubit U; compare native counts and the phase-adjusted matrix error." model={["Exact simulation", "Sampled from ideal model"]} notShown="Live device calibration, noise, pulse timing or hardware-specific routing.">
+<Lab title="Translate into a native basis" intro="Choose a target gate and a basis. The last step counts the native operations and compares the two matrices." model={["Exact simulation", "Sampled from ideal model"]} notShown="Live device calibration, noise, pulse timing or hardware-specific routing.">
   <Guess {...guess} />
   <GateLab id="native-gates" lab={lab} />
 </Lab>

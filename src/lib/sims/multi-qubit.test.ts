@@ -155,6 +155,16 @@ test('Born rule: the chance a shot lands on entry x is |alpha_x|^2, in both orde
   });
 });
 
+test('a draw equal to the chance reads 0: 1 comes up only below P(1)', () => {
+  assert.deepEqual(m.measureAll([[0, 0, 0], [0.5, 0.5, 0.5], [0.4999, 0.4999, 0.4999], [0.9999, 0.9999, 0.9999]], ['0', '1', '+']),
+    [[0, 1, 1], [0, 1, 0], [0, 1, 1], [0, 1, 0]]);
+});
+
+test('isZero looks at the size of both parts, not at their signs', () => {
+  assert.equal(m.isZero(q.c(0, 0)), true); assert.equal(m.isZero(q.c(1e-17, -1e-17)), true);
+  for (const a of [q.c(1, 0), q.c(-1, 0), q.c(0, 1), q.c(0, -1)]) assert.equal(m.isZero(a), false);
+});
+
 test('shots: counts add to the batch size, and no shot lands on an amplitude of 0', () => {
   const rand = q.rng(7);
   for (let rep = 0; rep < 5; rep++) {
@@ -232,6 +242,8 @@ test('chance: exact 1 in N for 1/N, else a whole percent', () => {
   assert.equal(m.chance(1 / 8), '1 in 8');
   assert.equal(m.chance(1 / 16), '1 in 16');
   assert.equal(m.chance(0.3), '30%');
+  // 1/0.4 = 2.5 and 1/0.38 = 2.63 are below the next whole number, so not 1 in 3.
+  assert.equal(m.chance(0.4), '40%'); assert.equal(m.chance(0.3819), '38%');
 });
 
 test('order line: |q0 q1 q2> on the left, |q2 q1 q0> on the right', () => {
@@ -290,7 +302,10 @@ test('readout always states the right number of amplitudes, and says "None gave"
 });
 
 import { guess as auditGuess } from "./multi-qubit.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "8"));
+test("audit: prediction has an independent expected answer", () => assert.deepEqual(auditGuess, {
+  question: "How many amplitude slots are in the full vector of a pure three-qubit state?", choices: ["3", "6", "8"], answer: 2,
+  why: "Set the lab to 3 qubits: the pure-state vector has 8 rows. Each additional qubit doubles the dimension.",
+}));
 
 // Independent Walsh-Hadamard oracle: uniform pure amplitudes do not describe a uniform mixture.
 test('uniform pure vector and maximally mixed density have equal basis odds but different Hadamard outcomes', () => {

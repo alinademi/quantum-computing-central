@@ -46,13 +46,13 @@ $$
 
 The standard deviation is $\sigma=\sqrt{\sigma^2}$ (§4.2). Expanding the square and using normalization gives $\sigma^2=\mathbb E[X^2]-\mu^2$. Variance is zero precisely when X is constant on the positive-probability outcomes. Finite distributions make all these moments finite.
 
-In the lab $\Omega=\{00,01,10,11\}$ and each probability is its integer ticket count divided by the positive total count. With equal weights and A and B as above, $P(A)=P(B)=1/2$, $P(A\cap B)=1/4$, $P(A\mid B)=1/2$, and the events are independent. But with only the equally likely labels 00 and 11, both marginal probabilities are still $1/2$ while $P(A\cap B)=1/2\ne1/4$. For the count X of ones, the four equally likely labels give $\mathbb E X=1$ and $\mathbb E[X^2]=3/2$, hence variance $1/2$. The lab computes rational probabilities and moments exactly, with the standard deviation in radical form.
+In the lab $\Omega=\{00,01,10,11\}$ and each probability is its integer ticket count divided by the positive total count. With equal weights and A and B as above, $P(A)=P(B)=1/2$, $P(A\cap B)=1/4$, $P(A\mid B)=1/2$, and the events are independent. But with only the equally likely labels 00 and 11, both marginal probabilities are still $1/2$ while $P(A\cap B)=1/2\ne1/4$. For the count X of ones, the four equally likely labels give $\mathbb E X=1$ and $\mathbb E[X^2]=3/2$, hence variance $1/2$. The lab computes rational probabilities and moments exactly, with the standard deviation as an exact fraction or square root.
 
 </Depth>
 
 Used in [probabilistic bits](/learn/probabilistic-bits/), [partial measurement](/learn/partial-measurement/) and [expectation values](/learn/expectation-values/), where the probabilities of quantum outcomes describe what we can read.
 
-<Lab title="Calculate chances and spread" intro="Change the counts of four kinds of equally likely tickets. Compare the joint and conditional chances of their bits, and the average and spread of the number of ones." model="Math calculation">
+<Lab title="Calculate chances and spread" intro="Change how many tickets carry each of the four labels. Every ticket is equally likely. Compare the joint and conditional chances of their bits, and the average and spread of the number of ones." model="Math calculation">
   <Guess {...guess} />
   <MathLab id="probability" lab={mathLab} />
 </Lab>

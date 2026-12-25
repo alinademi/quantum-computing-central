@@ -312,7 +312,7 @@ test('readout before any round: start, dials, prediction, limit', () => {
   assert.equal(bt.report('quantum', bt.BEST, bt.emptyTally()),
     `${PAIR} Dials: Alice 0° if asked 0 and 45° if asked 1; Bob 22.5° if asked 0 and −22.5° if asked 1. Born rule prediction: about 85.4% (S ≈ 2.83), the most any quantum strategy can reach. ${LIMIT} Press Play to run rounds.`);
   assert.equal(bt.report('hidden', bt.SAME, bt.emptyTally()),
-    `${PLAN} Dials: Alice 0° if asked 0 and 0° if asked 1; Bob 0° if asked 0 and 0° if asked 1. This model's exact chance: 75% (S = 2). ${LIMIT} Press Play to run rounds.`);
+    `${PLAN} Dials: Alice 0° if asked 0 and 0° if asked 1; Bob 0° if asked 0 and 0° if asked 1. This model's chance: 75% (S = 2). ${LIMIT} Press Play to run rounds.`);
 });
 
 test('readout after rounds: uneven counts, uneven dials and each side alone land in the right places', () => {
@@ -322,7 +322,7 @@ test('readout after rounds: uneven counts, uneven dials and each side alone land
     `${PAIR} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). Born rule prediction: about 56.3% (S = 0.5), not above the classical limit. Try the best angles. ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted 25%); 1,0: 290 of 400 (predicted 75%); 1,1: 20 of 100 (predicted 25%). In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes. In these rounds Alice answered 0 in 52% and Bob in 47%; these shares alone do not prove that no message passes.`);
   // Hidden plan, same dials: agree 1, 1/3, 2/3, 2/3, so wins 1, 1/3, 2/3, 1/3. Mean 7/12 = 58.3%, S = 2/3.
   assert.equal(bt.report('hidden', d, t),
-    `${PLAN} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). This model's exact chance: about 58.3% (S ≈ 0.67). ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted about 33.3%); 1,0: 290 of 400 (predicted about 66.7%); 1,1: 20 of 100 (predicted about 33.3%).`);
+    `${PLAN} Dials: Alice 0° if asked 0 and 30° if asked 1; Bob 0° if asked 0 and 60° if asked 1. Won 660 of 1,000 rounds (66%). This model's chance: about 58.3% (S ≈ 0.67). ${LIMIT} Won by question pair: 0,0: 300 of 300 (predicted 100%); 0,1: 50 of 200 (predicted about 33.3%); 1,0: 290 of 400 (predicted about 66.7%); 1,1: 20 of 100 (predicted about 33.3%).`);
   assert.match(bt.report('quantum', bt.BEST, t), / Won by question pair, each predicted about 85\.4%: 0,0: 300 of 300; 0,1: 50 of 200; /);
   // Worst dials: b = 67.5, 112.5 loses with cos^2 22.5, S = -2.83.
   assert.match(bt.report('quantum', { a: [0, 45], b: [-67.5, 67.5] }, t), /prediction: about 14\.6% \(S ≈ −2\.83\), not above/);
@@ -361,7 +361,7 @@ test('S = 0 shows no minus sign, and each side of 0 shows its own', () => {
   // All dials 45 degrees apart: every pair agrees half the time, so S = 0 and the win chance is 1/2 in both models.
   const d: bt.Dials = { a: [0, 0], b: [45, 45] };
   assert.match(bt.report('quantum', d, bt.emptyTally()), /prediction: 50% \(S = 0\), not above/);
-  assert.match(bt.report('hidden', d, bt.emptyTally()), /exact chance: 50% \(S = 0\)\. /);
+  assert.match(bt.report('hidden', d, bt.emptyTally()), /This model's chance: 50% \(S = 0\)\. /);
   // Alice 0, 0 and Bob 47.5, 45: E = cos 95 and 0, so S = 2 cos 95 = -0.17, chance 47.8%; with 42.5, +0.17 and 52.2%.
   assert.match(bt.report('quantum', { a: [0, 0], b: [47.5, 45] }, bt.emptyTally()), /prediction: about 47\.8% \(S ≈ −0\.17\)/);
   assert.match(bt.report('quantum', { a: [0, 0], b: [42.5, 45] }, bt.emptyTally()), /prediction: about 52\.2% \(S ≈ 0\.17\)/);

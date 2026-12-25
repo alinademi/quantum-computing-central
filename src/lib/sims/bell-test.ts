@@ -229,7 +229,7 @@ export function report(model: Model, d: Dials, tally: Tally): string {
   const dials = `Dials: Alice ${deg(d.a[0])} if asked 0 and ${deg(d.a[1])} if asked 1; Bob ${deg(d.b[0])} if asked 0 and ${deg(d.b[1])} if asked 1.`;
   const pred = model === 'quantum'
     ? `Born rule prediction: ${chance} (${s})${Math.abs(p - TSIRELSON) < 1e-9 ? ', the most any quantum strategy can reach' : over ? ', above the classical limit' : ', not above the classical limit. Try the best angles'}.`
-    : `This model's exact chance: ${chance} (${s}).`;
+    : `This model's chance: ${chance} (${s}).`;
   if (!n) return `${who} ${dials} ${pred} ${LIMIT_NOTE} Press Play to run rounds.`;
   const won = `Won ${num(tally.won)} of ${num(n)} rounds (${shown(tally.won / n)}).`;
   const each = PAIRS.map(([x, y]) => pairWin(model, d, x, y)), even = each.every((v) => Math.abs(v - each[0]) < 1e-9);

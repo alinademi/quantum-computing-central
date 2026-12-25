@@ -80,6 +80,6 @@ export const lab:Lab={
   s.at(-1)!.rows=[row('Clean scratch qubits',n-2),row('Toffoli count',ops.length),row('CNOTs if each Toffoli uses 6',6*ops.length)];return summary(s);
  }
 };
-const count=Number(lab.run({count:'3',mode:'Clean scratch',pattern:'All 1',target:'0'}).at(-1)!.rows!.find(r=>r.label==='Toffoli count')!.value);
-const choices=['1','3','5','7'];
-export const guess=makeGuess({question:'With three controls and one clean helper, how many Toffoli gates does the shown ladder use?',choices,answer:choices.indexOf(String(count)),why:'Choose three controls and Clean scratch. One Toffoli computes the first AND, one uses it, and one clears the helper.'});
+const cnots=(k:number)=>Number(costRows(k).find(r=>r.label==='Shown phase ladder: CNOTs')!.value);
+const choices=['12 more, like the clean ladder','34 more: twice as many','64 more: almost three times as many','102 more: four times as many'];
+export const guess=makeGuess({question:'Go from three controls to four. The clean ladder needs 12 more CNOTs. The shown phase ladder has 34 CNOTs with three controls. How many more does it need?',choices,answer:choices.findIndex(x=>x.startsWith((cnots(4)-cnots(3))+' more')),why:'Set Number of controls to 3 and then 4, and read the row Shown phase ladder: CNOTs in step 1. It goes from 34 to 98. A fourth control takes the phase gates from 15 to 31, and longer parities need more CNOTs each.'});

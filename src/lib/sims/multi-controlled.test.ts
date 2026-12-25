@@ -65,5 +65,13 @@ test('phase ladder evaluates actual gate sequence and preserves exact forbidden 
  assert.ok(p[1]>0);assert.ok(Math.abs(p[1]/(tiny*tiny)-1)<1e-12);assert.equal(q.draw(p,()=>0),1);
  assert.throws(()=>costRows(1),RangeError);
  assert.throws(()=>cleanScratch(0),RangeError);
- assert.equal(guess.choices[guess.answer],'3');
+ // Subsets of m wires with s members cost 2(s-1) CNOTs: 34 for m=4 and 98 for m=5.
+ assert.equal(guess.choices[guess.answer],'64 more: almost three times as many');
+});
+test('the start screen and the Guess: the question states two counts that the lab shows, and no choice is ruled out there',()=>{
+ const first=run('multi-controlled',{count:'3'})[0].rows!,next=run('multi-controlled',{count:'4'})[0].rows!;
+ const get=(rows:g.Row[],k:string)=>rows.find(r=>r.label===k)!.value;
+ assert.deepEqual(first.map(r=>[r.label,r.value]),[['Clean ladder: helper qubits','1'],['Clean ladder: Toffolis','3'],['Clean ladder: CNOTs at 6 per Toffoli','18'],['Shown phase ladder: helper qubits','0'],['Shown phase ladder: CNOTs','34'],['Shown phase ladder: phase gates','15'],['Shown phase ladder: H gates','2']]);
+ assert.deepEqual([get(next,'Clean ladder: CNOTs at 6 per Toffoli'),get(next,'Shown phase ladder: CNOTs'),get(next,'Shown phase ladder: phase gates')],['30','98','31']);
+ for(const r of first)assert.ok(!r.value.includes('64')&&!r.value.includes('98'));
 });

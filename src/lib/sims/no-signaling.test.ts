@@ -310,3 +310,7 @@ test('small boxes: the pitch goes down in steps of 0.25 and at least one dot fit
   assert.deepEqual(ns.pileGrid(5.3, 100, 1), { pitch: 5.25, cols: 1 });
   assert.deepEqual(ns.pileGrid(100, 5.3, 1), { pitch: 5.25, cols: 19 });
 });
+
+test('the heading over each pile, and what the readout calls each choice', () => {
+  assert.deepEqual(ns.HEAD, { none: 'nothing', z: '0/1', x: '+/−' });
+});

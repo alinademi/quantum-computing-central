@@ -506,3 +506,22 @@ test('the readout after a batch, the names and the Guess, word for word', () => 
   assert.deepEqual(sd.guess, { question: 'Keep the starting 45° angle, but pick “Never wrong” under “Measurement”. About how often does it name the right state?', choices: ['29%', '50%', '85%'], answer: 0,
     why: '“Never wrong” names the state with chance 1 − 1/√2, about 29%, and says “not sure” the rest of the time. “Best guess” is right about 85% of the time, but it is sometimes wrong.' });
 });
+
+test('grid(): one dot, and of two grids with equally big dots the narrow one stands', () => {
+  assert.deepEqual(sd.grid(20, 20, 1, 60), { pitch: 20, cols: 1, rows: 1 });
+  assert.deepEqual(sd.grid(100, 100, 2, 60), { pitch: 50, cols: 1, rows: 2 });
+});
+
+test('a batch asks for 399 draws to shuffle and one for each shot, no more', () => {
+  let n = 0;
+  sd.batch(() => (n++, 0.5));
+  assert.equal(n, 399 + 400);
+});
+
+test('overlap line: "=" exactly when the shown number is the overlap, at every angle', () => {
+  for (let g = 0; g <= 90; g++) {
+    const m = sd.overlapText(g).match(/^Overlap \|⟨ψ₀\|ψ₁⟩\| ([=≈]) (\S+)$/)!;
+    assert.equal(m[1], g === 0 || g === 60 || g === 90 ? '=' : '≈', `${g}`); // cos γ with two decimals is exact only there
+    assert.ok(Math.abs(+m[2] - Math.cos((g * Math.PI) / 180)) < 0.01);
+  }
+});

@@ -365,3 +365,8 @@ test('the Guess, word for word', () => {
     why: 'Pick “+/− copier” under “Copy machine”. It copies + perfectly, so the two outputs are two separate + qubits, and 00, 01, 10 and 11 each have chance 1/4. The 0/1 copier links its outputs instead, and gives only 00 or 11.' });
   nc.predict(90, 'x', 'read').pOut.forEach((x) => close(x, 0.25)); // |+⟩|+⟩ has four equal amplitudes 1/2
 });
+
+test('pileGrid: of two grids with equally big dots the narrow one stands', () => {
+  // 200 dots in a square box of 100: 10 columns of 20 and 20 columns of 10 both give a pitch of 5.
+  assert.deepEqual(nc.pileGrid(100, 100), { cols: 10, rows: 20, pitch: 5 });
+});

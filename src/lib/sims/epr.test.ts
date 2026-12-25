@@ -255,3 +255,8 @@ test('the guess: question, choices and a reason that names the lab setting', () 
 test('a result with chance 0 never comes up, not even for a random draw of exactly 0', () => {
   for (const s of e.SETTINGS) assert.deepEqual(e.quantumPair(s, s, () => 0), { a: 0, b: 1 });
 });
+
+test('same axis: "every time" is said only when no pair had equal results', () => {
+  assert.match(e.report('quantum', 'Z', 'Z', [0, 60, 40, 0]), /Every time, Alice's result told her Bob's/);
+  assert.doesNotMatch(e.report('quantum', 'Z', 'Z', [1, 59, 40, 0]), /Every time/);
+});

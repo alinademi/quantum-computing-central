@@ -566,6 +566,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bonnetain-2020-offline-simon | Bonnetain et al. | 2020 | Quantum Attacks without Superposition Queries: the Offline Simon's Algorithm | arXiv | Paper | Research | - | arXiv:2002.12439 | https://arxiv.org/abs/2002.12439 | - |
 | bouchard-2020-hom | Bouchard et al. | 2020 | Two-photon interference: the Hong–Ou–Mandel effect | Reports on Progress in Physics | Review | University | 10.1088/1361-6633/abcd7a | arXiv:2006.09335 | - | - |
 | bouland-2019-rcs | Bouland et al. | 2018 | On the complexity and verification of quantum random circuit sampling | Nature Physics | Paper | Research | 10.1038/s41567-018-0318-2 | arXiv:1803.04402 | https://arxiv.org/abs/1803.04402 | arXiv title: "Quantum Supremacy and the Complexity of Random Circuit Sampling" |
+| bouland-2021-inverse-free | Bouland and Giurgica-Tiron | 2021 | Efficient Universal Quantum Compilation: An Inverse-free Solovay-Kitaev Algorithm | arXiv | Preprint | Research | - | arXiv:2112.02040 | https://arxiv.org/abs/2112.02040v1 | v1 read, 3 December 2021; no journal version named on arXiv on 25 December 2026 |
 | boykin-1999-universal | Boykin et al. | 1999 | On Universal and Fault-Tolerant Quantum Computing | arXiv | Paper | Graduate | - | arXiv:quant-ph/9906054 | https://arxiv.org/abs/quant-ph/9906054 | - |
 | boykin-2003-encryption | Boykin and Roychowdhury | 2003 | Optimal encryption of quantum bits | Physical Review A | Paper | Research | 10.1103/PhysRevA.67.042317 | arXiv:quant-ph/0003059 | - | - |
 | brakerski-2021-quantumness | Brakerski et al. | 2021 | A Cryptographic Test of Quantumness and Certifiable Randomness from a Single Quantum Device | Journal of the ACM | Paper | Research | 10.1145/3441309 | arXiv:1804.00640 | https://arxiv.org/abs/1804.00640 | - |
@@ -2107,8 +2108,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1 to 4: MAJ, UMA and the adder with one helper | https://arxiv.org/pdf/quant-ph/0410184v1#page=2 |
 | quantum-arithmetic | draper-2000-adder | Section 5, Quantum Addition: the phases that add | https://arxiv.org/pdf/quant-ph/0008033v1#page=6 |
 | universal | dewolf-notes | Section 2.2, Universality of various sets of elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
-| universal | barenco-1995-elementary | Section VIII, exact synthesis | https://arxiv.org/abs/quant-ph/9503016 |
-| universal | boykin-1999-universal | Section 3 and Appendix B, density of H and T | https://arxiv.org/abs/quant-ph/9906054 |
+| universal | barenco-1995-elementary | Section 8: every gate from one-qubit gates and CNOT | https://arxiv.org/pdf/quant-ph/9503016v1#page=27 |
+| universal | boykin-1999-universal | Section 3, A Proof of Universality: H and T come near every one-qubit gate | https://arxiv.org/pdf/quant-ph/9906054v1#page=4 |
 | pauli-strings | watrous-2025-understanding | Pauli operations: Pauli operations on multiple qubits | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables#pauli-operations-on-multiple-qubits |
 | pauli-strings | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | pauli-rotations | whitfield-2011-simulation | Section 4.2, Quantum circuit primitives | https://arxiv.org/abs/1001.3855 |

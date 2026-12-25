@@ -85,3 +85,7 @@ It agrees on the covariance formulas, the Gaussian simulation and the polynomial
 - Screen readers by hand: not run, tracked in #587.
 - The journal texts behind a paywall. The arXiv versions in the manifest were read.
 - Convergence of the commutator construction on all states: not proved, and the page does not claim it.
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all 64 readouts, and the CZ gate built from photon states. The conditions of the simulation theorem were checked.

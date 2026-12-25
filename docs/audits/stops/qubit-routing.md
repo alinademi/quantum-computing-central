@@ -74,3 +74,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | qr-11b | Guess: 0→2 with restoring costs 7 CNOTs | PROVEN; tested | P2: 2 × 3 + 1 |
 | wording | Logical qubits are "the ones in your circuit"; paragraphs split at sentence ends | none new | reading |
 | link | Text and link for SABRE: section IV, PDF pp. 4 to 8, opened at p. 4 | none new | PDF p. 4 read again: heading of section IV |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all 240 settings of the lab, and the bridge circuit.

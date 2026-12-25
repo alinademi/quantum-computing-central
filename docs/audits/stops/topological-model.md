@@ -90,3 +90,7 @@ It agrees on the matrices, the 24 gates and the density. It accepted the word "p
 - The journal texts behind a paywall. The arXiv versions in the manifest were read.
 - The density proof for more than one qubit was read, not rebuilt here. The earlier audit has its own proof.
 - Preskill's chapter 9, named in the curriculum: the host did not answer. No claim rests on it.
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: both braid relations, the 24 gates and the fusion dimensions. The two error limits and their conditions were read at the source.

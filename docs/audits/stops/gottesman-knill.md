@@ -106,3 +106,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | gk-13 | Engineer: the chance of a full list is a product of 1, 0 and ½; the exact chance of one late result is #P-hard | PROVEN; SOURCE-VERIFIED | P4; Jozsa and Van den Nest, Theorem 2 |
 | gk-12b | Guess: X on the first qubit of GHZ gives −1 with chance 50% | PROVEN; tested | P1: it anticommutes with ZZ |
 | wording | Paragraphs split at sentence ends, no word changed | none new | text compared with all spaces treated as one |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all settings of the lab, the bit counts, and the update after a random result with its sign. The #P-hard claim was read at the source page.

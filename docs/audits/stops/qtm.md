@@ -76,3 +76,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | qt-06b | One polynomial-time universal QTM simulates every such circuit family to any accuracy; both models solve the same decision problems in polynomial time with bounded error | SOURCE-VERIFIED | Nishimura and Ozawa PDF p. 25 |
 | qt-10 | A QTM must not be observed before the end; so fix the number of steps | SOURCE-VERIFIED | Deutsch PDF p. 7 |
 | qt-11 | Guess: coin plus, site 0, one step: always site 3 | PROVEN; tested | P2 |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all 48 settings of the lab. The claims on overhead were read at the source pages.

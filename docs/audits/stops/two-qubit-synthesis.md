@@ -81,3 +81,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | tq-10b | Lab row "Fewest CNOTs possible for this target" and the two notes | PROVEN; tested | P3; own numbers on all settings |
 | tq-12b | Guess: a = 25°, b = 15°, c = 0° needs 2 | PROVEN; tested | P3 |
 | wording | "Helper qubits" as in the other circuit lessons, with "ancillas" named once; XX and ⊕ explained; paragraphs split at sentence ends | none new | reading |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: the steps of the proof that every two-qubit gate has the KAK form, the three-CNOT formula with its phase on 200 random angle triples, and the rule for 0, 1, 2 or 3 CNOTs on 15,625 angle triples. The proof that SWAP needs three was checked too.

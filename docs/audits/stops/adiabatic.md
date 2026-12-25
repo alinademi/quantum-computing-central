@@ -84,3 +84,7 @@ It agrees on the gaps, the equivalence and the bounds. It accepted the lab text 
 - Screen readers by hand: not run, tracked in #587.
 - The journal texts behind a paywall. The arXiv versions in the manifest were read.
 - The full proof of the equivalence (gap of the history state) was read, not rebuilt.
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with a separate integrator: every number of both labs, and the resonance counterexample. The theorem was compared with the source term by term.

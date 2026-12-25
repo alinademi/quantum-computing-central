@@ -73,3 +73,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ss-09b | Lab note: the signed rules together fix the pure state | PROVEN; tested | P1 |
 | ss-11b | Guess: +ZII becomes +XXX | PROVEN; tested | H: Z → X; each CNOT copies X from control to target |
 | ss-01b | Student: a gate U turns the rule g into UgU†, again a signed Pauli string (U is a Clifford gate); generators give all other rules as products | PROVEN | If gψ = ψ then (UgU†)Uψ = Uψ; P1 |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all settings of the lab, and the bit counts.

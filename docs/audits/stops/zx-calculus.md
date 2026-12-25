@@ -2,7 +2,7 @@
 
 [Issue #661](https://github.com/alinademi/quantum-computing-central/issues/661). Audited 2026-12-25 at commit 55a30b23f5e03b7efdf071b747318c197ed5571b. Line numbers refer to `src/content/stops/zx-calculus.mdx` at that commit. Earlier audit: [batch-07](../batch-07.md), read only after the attack below.
 
-**Verdict:** the rules on the page held. Six P2, all fixed: rounding noise shown as if it were a real difference (F1), menu names "Green" and "Red" for dots drawn in other colors (F2), the result of a rewrite not said in text (F3), three rules only named (F4), boundary conditions missing for engineers and thin for students (F5), a Guess whose answer stood in the text plus weak tests (F6). Two P3, fixed.
+**Verdict:** the rules on the page held. Six P2, all fixed: rounding noise shown as if it were a real difference (F1), menu names "Green" and "Red" for dots drawn in other colors (F2), the result of a rewrite not said in text (F3), three rules only named (F4), boundary conditions missing for engineers and thin for students (F5), a Guess whose answer stood in the text plus weak tests (F6). Three P3, fixed.
 
 **Scope (curriculum):** represent linear maps as spider diagrams and simplify them under valid rewrite conditions, including scalar and boundary conventions.
 
@@ -90,3 +90,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | zx-12 | Finding a circuit of polynomial size for a general diagram of a unitary, or saying there is none, is #P-hard | SOURCE-VERIFIED | de Beaudrap et al., Theorem 3.1 |
 | zx-13 | Guess: 180° and 180° fuse to a plain wire | PROVEN; tested | P1, Z² = I |
 | zx-13b | Guess: each spider has one input and one output | PROVEN; tested | P1 |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: 320 settings, and every rule with its exact scalar. The pages with the theorems were read again.

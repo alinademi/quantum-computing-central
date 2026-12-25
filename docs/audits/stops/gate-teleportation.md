@@ -75,3 +75,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | gt-07b | The general rule works for each gate U with UPU† Clifford for every Pauli string P; T qualifies | PROVEN; SOURCE-VERIFIED | P4; Gottesman and Chuang, equations 2 to 4 |
 | gt-09 | Each T uses up one magic state | PROVEN | The helper is measured |
 | gt-10 | Guess: input 0, result 1, no S gives fidelity 1 | PROVEN; tested | P2 |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all 10 settings of the lab and both corrections. The source pages were read again.

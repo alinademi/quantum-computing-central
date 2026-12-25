@@ -77,3 +77,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | mb-11 | In a longer chain X reverses the next angle and Z flips the next result | PROVEN; tested | P2 |
 | mb-12 | Guess: plus, 0°, result 1, byproduct ignored: fidelity 0 | PROVEN; tested | P2: X|0⟩ = |1⟩ |
 | mb-03b | Student: input plus, 45° and 45°, first result 1: with +45° the record gives 3/4 for both second results and no other X or Z gives more; with −45° it is 1 | PROVEN; tested | P2; I, X, Z, XZ on the raw output give 0, 1/2, 3/4, 3/4 for second result 0 and 1/2, 0, 3/4, 3/4 for 1. The lab shows 0.75 and 1 |
+
+## Independent review, 2026-12-25, revision a54d69db1f18e2d3e28495b2058202909f43e0db
+
+PASS. The review is the `Review:` line for this revision on [#661](https://github.com/alinademi/quantum-computing-central/issues/661). Tried with separate code: all 640 settings of the lab, and the new example for both second results.

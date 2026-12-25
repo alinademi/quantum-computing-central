@@ -190,3 +190,16 @@ test('pileGrid fits n dots in the box', () => {
 
 import { guess as auditGuess } from "./polarization.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8"));
+
+test('lab text: percents keep tiny chances apart from zero', () => {
+  assert.deepEqual([0, 0.0003, 0.125, 0.09375, 1].map(pol.pct1), ['0%', 'under 0.1%', 'about 12.5%', 'about 9.4%', '100%']);
+});
+
+// By hand: 1/2 x cos^2(30) x cos^2(60) = 1/2 x 3/4 x 1/4 = 3/32 = 9.375%.
+test('lab text: the prediction and formula for B out, B at 30, 120 and 90 degrees', () => {
+  assert.equal(pol.readout(null, [510, 0, 490, 0]), 'A at 0° and C at 90°, crossed. B is out. Of 1,000 lamp photons, A stopped 510, C stopped 490, and 0 reached the screen (0%). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ½ × cos²90°: 0%.');
+  assert.equal(pol.readout(30, [500, 124, 282, 94]), 'A at 0°, B at 30°, C at 90°. Of 1,000 lamp photons, A stopped 500, B stopped 124, C stopped 282, and 94 reached the screen (about 9.4%). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ½ × cos²30° × cos²60°: about 9.4%.');
+  assert.match(pol.readout(120, [0, 0, 0, 0]), /Of 0 lamp photons, .*\(no shots yet\).*½ × cos²60° × cos²30°: about 9\.4%\.$/);
+  assert.match(pol.readout(90, [5, 5, 0, 0]), /½ × cos²90° × cos²0°: 0%\.$/);
+  assert.deepEqual([null, 0, 1, 45, 135, 180].map(pol.predicted), ['0%', '0%', 'under 0.1%', 'about 12.5%', 'about 12.5%', '0%']);
+});

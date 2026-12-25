@@ -26,7 +26,7 @@ export const mathLab: MathLab = {
     {key:'t',label:'Basis tilt t',initial:'1',hint:'A signed whole number (up to nine digits). The new second basis vector is (t,1).'},
   ],
   run: ({a,b,t}) => {
-    const A=parseGaussianMatrix(a, "Matrix A"),B=parseGaussianMatrix(b, "Matrix B");
+    const A=parseGaussianMatrix(a, "Matrix A", 1000n, 2),B=parseGaussianMatrix(b, "Matrix B", 1000n, 2);
     if(A.length!==2 || B.length!==2 || [...A,...B].some(r=>r.length!==2))
       throw new InputError('This lab needs two 2 by 2 matrices.');
     const ab=multiply(A,B),ba=multiply(B,A);

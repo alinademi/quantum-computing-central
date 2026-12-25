@@ -1793,19 +1793,20 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | complex-numbers | abramson-2021-precalc | Section 3.1, Complex Numbers | https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers |
 | complex-numbers | abramson-2021-precalc | Section 8.5, Polar Form of Complex Numbers | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers |
 | euler-formula | abramson-2021-precalc | Section 8.5, Polar Form of Complex Numbers | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers |
+| euler-formula | abramson-2021-precalc | Section 7.2, Sum and Difference Identities | https://openstax.org/books/precalculus-2e/pages/7-2-sum-and-difference-identities |
 | euler-formula | aaronson-2018-qclec | Section 3.2, Equation (3.4) (Euler's equation) | https://www.scottaaronson.com/qclec.pdf#page=22 |
 | roots-of-unity | dewolf-notes | Section 4.1, The classical discrete Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 |
 | roots-of-unity | aaronson-2018-qclec | Section 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |
 | vectors | strang-2016-calculus | Calculus Volume 3, Section 2.1, Vectors in the Plane | https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane |
 | vectors | strang-2016-calculus | Calculus Volume 3, Section 2.2, Vectors in Three Dimensions | https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions |
-| vectors | dewolf-notes | Appendix A.1, Vector spaces | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 |
+| vectors | dewolf-notes | Appendix A.3, Inner product and norms for vectors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=206 |
 | vector-spaces | zwiebach-2013-805 | Linear Algebra notes, Section 1, Vector spaces and dimensionality | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=1 |
 | vector-spaces | dewolf-notes | Appendix A.1, Vector spaces | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 |
 | dirac-notation | watrous-2025-understanding | Classical states and probability vectors | https://arxiv.org/pdf/2507.11536v1#page=10 |
 | dirac-notation | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
 | dirac-notation | dewolf-notes | Appendix A.10, Dirac notation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 |
 | inner-product | watrous-2025-understanding | Inner products | https://arxiv.org/pdf/2507.11536v1#page=79 |
-| inner-product | zwiebach-2013-805 | Linear Algebra notes, Section 4, Inner products | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=14 |
+| inner-product | zwiebach-2013-805 | Linear Algebra notes, Section 5, Gram-Schmidt | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=18 |
 | inner-product | dewolf-notes | Appendix A.3, Inner product and norms for vectors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=206 |
 | outer-product | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |
 | outer-product | dewolf-notes | Appendix A.10, Dirac notation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 |
@@ -1823,7 +1824,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | unitary-matrices | watrous-2025-understanding | Unitary operations | https://arxiv.org/pdf/2507.11536v1#page=24 |
 | unitary-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
 | hermitian-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
-| hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
+| hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values: Hermitian matrices | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=208 |
 | projectors | watrous-2025-understanding | Projection matrices | https://arxiv.org/pdf/2507.11536v1#page=85 |
 | projectors | zwiebach-2013-805 | Linear Algebra notes, Section 5, Orthonormal basis and orthogonal projectors | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=18 |
 | projectors | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |

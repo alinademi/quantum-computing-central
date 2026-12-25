@@ -84,5 +84,5 @@ test('calculator exercises all basis options, zero, rectangular and invalid inpu
 });
 
 test('guess agrees with the independently calculated starting example', () => {
-  assert.equal(guess.choices[guess.answer], "-2i");
+  assert.equal(guess.choices[guess.answer], "−2i");
 });

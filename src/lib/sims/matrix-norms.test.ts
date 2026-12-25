@@ -73,7 +73,7 @@ test('norm axioms and invariance under unitary changes of basis',()=>{
       assert.ok(sum[key]<=p[key]+q[key]+svdTolerance);
     }
     if(m===2&&n===2){
-      const u=get('0 1;1 0'),v=get('1 0;0 0,1');
+      const u=get('0 1;1 0'),v=get('1 0;0 i');
       const changed=matrixNorms(multiply(u,multiply(a,v)));
       near(changed.operator,p.operator);near(changed.trace,p.trace);
     }

@@ -98,6 +98,14 @@ test('Lab default and valid boundary inputs; rejects empty, fractional, oversize
   for (const m of ['', '1.5', '1e3', '1000001', '-1000001']) assert.throws(() => runMathLab(mathLab, { n: '4', m }), RangeError);
 });
 
+test('A bad N or m gives the range of that field, not a digit count', () => {
+  for (const n of ['', '1.5', '0', '33', '9'.repeat(400)])
+    assert.throws(() => runMathLab(mathLab, { n, m: '1' }), { message: 'N must be a whole number from 1 to 32.' });
+  for (const m of ['', '1.5', '1000001', '9'.repeat(400)])
+    assert.throws(() => runMathLab(mathLab, { n: '4', m }), { message: 'm must be a signed whole number between −1000000 and 1000000.' });
+  assert.equal(runMathLab(mathLab, { n: ' +4 ', m: '-0' })[4].value, '4');
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "0");
 });

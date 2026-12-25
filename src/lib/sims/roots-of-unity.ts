@@ -1,8 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Roots on the unit circle and the geometric-sum identity.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, numericInput, type MathLab } from './math-lab.ts';
 import { c, add, expi } from '../quantum.ts';
-import { parseInteger } from './modular-arithmetic.ts';
 
 export function rootStudy(n: number, m: number) {
   if (!Number.isInteger(n) || n < 1 || n > 32)
@@ -21,6 +20,8 @@ export function rootStudy(n: number, m: number) {
 const fmt = (x: number) => Number(x.toFixed(10)).toString();
 const ztext = (z: { re: number; im: number }) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
 
+// NaN fails the range checks of rootStudy, so a reader sees the range of that field.
+const whole = (text: string) => { const s = numericInput(text); return /^[+-]?\d+$/.test(s) ? Number(s) : NaN; };
 
 export const mathLab: MathLab = {
   controls: [
@@ -28,7 +29,7 @@ export const mathLab: MathLab = {
     { key: 'm', label: 'Power m', initial: '1', hint: 'A signed whole number between −1000000 and 1000000.' },
   ],
   run: values => {
-    const n = Number(parseInteger(values.n, 'N', 7)), m = Number(parseInteger(values.m, 'm', 7));
+    const n = whole(values.n), m = whole(values.m);
     const result = rootStudy(n, m);
     return [
       { label: 'Roots in order of k', value: '≈ [' + result.roots.map(ztext).join(', ') + ']' },

@@ -31,7 +31,7 @@ export const mathLab:MathLab={
     {key:'b',label:'Matrix B',initial:'1 0; 0 1',hint:'Same input format as A; shape may differ.'},
   ],
   run:({u,v,a,b})=>{
-    const U=parseGaussianMatrix(u, "Vector u"),V=parseGaussianMatrix(v, "Vector v"),A=parseGaussianMatrix(a, "Matrix A"),B=parseGaussianMatrix(b, "Matrix B");
+    const U=parseGaussianMatrix(u, "Vector u", 1000n, 3, 1),V=parseGaussianMatrix(v, "Vector v", 1000n, 3, 1),A=parseGaussianMatrix(a, "Matrix A"),B=parseGaussianMatrix(b, "Matrix B");
     const uv=vectorTensor(U,V),ab=kronecker(A,B);
     const compatible=A[0].length===U.length && B[0].length===V.length;
     return [

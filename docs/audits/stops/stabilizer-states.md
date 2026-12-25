@@ -34,7 +34,7 @@
 
 All 24 settings, 276 screens (every step), were read from the page in Chromium before and after the fixes. A script compared them with own numbers (own Python matrices and Pauli rules, no code shared with the site). Each rule was applied to an own state vector up to 6 qubits and compared with rules written by hand above that. No wrong value, before or after; one wrong note, before (F3). All Guess choices were clicked after the fix. No console error, no sideways overflow at 320, 390, 768 and 1280 px.
 
-Planted changes by script, after the fixes: 225; 20 not seen by the tests. They change comparisons at a tolerance, the sides of a gap, a cache that then only works more, a check that a later check repeats, an error that cannot occur, or a wrong choice of the Guess. The unseen changes were run again over all 24 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. No such run was made on the old tests.
+Planted changes by script, after the fixes: 225; 20 not seen by the tests. They change comparisons at a tolerance, the sides of a gap, a cache that then only works more, a check that a later check repeats, an error that cannot occur, or a wrong choice of the Guess. The unseen changes were run again over all 24 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. The old lab and old tests, in a scratch copy: 224 changes, 62 not seen. 2 more ran into the time limit. The new tests on the old lab file: 8 run, 1 fails, 7 pass. The one that fails is the one that reads every text, menu and Guess word; the others test numbers that were already right.
 
 ## Findings
 
@@ -46,6 +46,7 @@ Planted changes by script, after the fixes: 225; 20 not seen by the tests. They 
 | F4 | P2 | `stabilizer-states.test.ts` | No test read the notes; wrong input was tested only in part | c803f524e41ad00db0e922e29658b9d105edd8ce |
 | F5 | P3 | `stabilizer-states.mdx:22, 28, 32` | No example of a state without rules; exact bit count and the meaning of "signed state" missing | c803f524e41ad00db0e922e29658b9d105edd8ce |
 | F6 | P3 | `docs/references.md` | "Full paper" in place of the page | c77c022705125fd88acc1c17a7466e82ac57fad8 |
+| F7 | P3 | student level | "Generators" and "conjugate" used before they were explained; one paragraph of over 1000 signs | 52f34b2c3319247e0b1807a0a93964f2bd243abe |
 
 ## Source manifest
 
@@ -63,7 +64,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision fb4bdb9e08a52bdb8cbda33731672a8ae51ba7bc
+## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -71,3 +72,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ss-07b | Student: for one qubit just six states have a rule, up to global phase | PROVEN | P3 |
 | ss-09b | Lab note: the signed rules together fix the pure state | PROVEN; tested | P1 |
 | ss-11b | Guess: +ZII becomes +XXX | PROVEN; tested | H: Z → X; each CNOT copies X from control to target |
+| ss-01b | Student: a gate U turns the rule g into UgU†, again a signed Pauli string (U is a Clifford gate); generators give all other rules as products | PROVEN | If gψ = ψ then (UgU†)Uψ = Uψ; P1 |

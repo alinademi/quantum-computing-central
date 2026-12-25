@@ -37,7 +37,7 @@
 
 All 1620 settings, 7128 screens (every step), were read from the page in Chromium before and after the fixes. A script compared them with own numbers (own Python matrices and Pauli rules, no code shared with the site). Amplitudes, chances, gate matrices, CNOT counts, the target matrix and the new row were all checked. No wrong number, before or after; before, the count 3 stood alone for angles that need fewer (F3). All Guess choices were clicked after the fix. No console error, no sideways overflow at 320, 390, 768 and 1280 px.
 
-Planted changes by script, after the fixes: 155; 13 not seen by the tests. They swap factors that commute or the two sides of a gap, or change an internal name of a target or a wrong choice inside the search for the right index. The unseen changes were run again over all 1620 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. No such run was made on the old tests.
+Planted changes by script, after the fixes: 155; 13 not seen by the tests. They swap factors that commute or the two sides of a gap, or change an internal name of a target or a wrong choice inside the search for the right index. The unseen changes were run again over all 1620 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. The old lab and old tests, in a scratch copy: 145 changes, 56 not seen. The new tests on the old lab file: 7 run, 1 fails, 6 pass. The one that fails is the one that reads every text, menu and Guess word; the others test numbers that were already right.
 
 ## Findings
 
@@ -50,6 +50,7 @@ Planted changes by script, after the fixes: 155; 13 not seen by the tests. They 
 | F5 | P2 | `two-qubit-synthesis.test.ts` | No own test read a note or a row label | 824f30211cbb00980c639c0c51a0fc4a3366a7b2 |
 | F6 | P3 | `two-qubit-synthesis.ts:15` (new) | The new reason left out angles of 90° | fb4bdb9e08a52bdb8cbda33731672a8ae51ba7bc |
 | F7 | P3 | `docs/references.md` | Reader links opened the abstract, not the theorem | c77c022705125fd88acc1c17a7466e82ac57fad8 |
+| F8 | P3 | answer, student and engineer level, note under the lab | "Ancillas" and "helper qubits" for one thing; "fixed native alphabet", XX and ⊕ not explained; "magic basis" can be mixed up with magic states; long paragraphs | 52f34b2c3319247e0b1807a0a93964f2bd243abe |
 
 ## Source manifest
 
@@ -67,7 +68,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision fb4bdb9e08a52bdb8cbda33731672a8ae51ba7bc
+## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -79,3 +80,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | tq-07b | Student: SWAP on 10 goes 11, 01, 01 | PROVEN | Each CNOT by hand |
 | tq-10b | Lab row "Fewest CNOTs possible for this target" and the two notes | PROVEN; tested | P3; own numbers on all settings |
 | tq-12b | Guess: a = 25°, b = 15°, c = 0° needs 2 | PROVEN; tested | P3 |
+| wording | "Helper qubits" as in the other circuit lessons, with "ancillas" named once; XX and ⊕ explained; paragraphs split at sentence ends | none new | reading |

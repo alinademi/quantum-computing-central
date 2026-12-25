@@ -63,7 +63,7 @@ Alfieri, Nokes, Schunn 2011, [SREE abstract, Findings](https://files.eric.ed.gov
 
 All 48 settings, 96 screens (every step), were read from the page in Chromium before and after the fixes. A script compared them with own numbers (own Python matrices and Pauli rules, no code shared with the site). Rules, bit counts, expectations and odds were all checked. No wrong value, before or after. All Guess choices were clicked after the fix. No console error, no sideways overflow at 320, 390, 768 and 1280 px.
 
-Planted changes by script, after the fixes: 212; 19 not seen by the tests. They swap the sides of an XOR or of a minimum, run a loop one step further over nothing, weaken a check that cannot fail for valid input, or change a wrong choice of the Guess. The unseen changes were run again over all 48 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. No such run was made on the old tests.
+Planted changes by script, after the fixes: 212; 19 not seen by the tests. They swap the sides of an XOR or of a minimum, run a loop one step further over nothing, weaken a check that cannot fail for valid input, or change a wrong choice of the Guess. The unseen changes were run again over all 48 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. The old lab and old tests, in a scratch copy: 212 changes, 97 not seen. 1 more ran into the time limit. The new tests on the old lab file: 7 run, 1 fails, 6 pass. The one that fails is the one that reads every text, menu and Guess word; the others test numbers that were already right.
 
 The six cases of "Sort the cases" were read again: they agree with the new text.
 
@@ -95,7 +95,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision fb4bdb9e08a52bdb8cbda33731672a8ae51ba7bc
+## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -105,3 +105,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | gk-08b | Engineer: O(n), O(n²), O(n³), and O(n²) with n destabilizers | PROVEN; SOURCE-VERIFIED | P3; Aaronson and Gottesman PDF p. 3 and 4 |
 | gk-13 | Engineer: the chance of a full list is a product of 1, 0 and ½; the exact chance of one late result is #P-hard | PROVEN; SOURCE-VERIFIED | P4; Jozsa and Van den Nest, Theorem 2 |
 | gk-12b | Guess: X on the first qubit of GHZ gives −1 with chance 50% | PROVEN; tested | P1: it anticommutes with ZZ |
+| wording | Paragraphs split at sentence ends, no word changed | none new | text compared with all spaces treated as one |

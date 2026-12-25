@@ -20,8 +20,8 @@
 | to-08 | Local operators near one anyon act trivially (16, 22, 28) | Ideal, far apart, fixed fusion space | SOURCE-VERIFIED | True only in the ideal limit. The page named the limits but gave no size | Nayak et al., PDF p. 7 (splitting, slow and fast limits), pp. 59-60 (heat) | F4 |
 | to-09 | Kid: strings can be bent and the braid stays the same (16) | Picture | PROVEN | none broke; what the swaps do in time was not said | reading | F5 |
 | to-10 | Lab: rounded matrix entries and gaps shown with "=" style text (32-35) | Exact values | FALSE | 0.707 is not 1/√2 | Lab | F6 |
-| to-11 | New text: noise up to about 14% may be tolerated (engineer) | Perfect braids and fusions, noisy other operations | SOURCE-VERIFIED | It is not a threshold for the braids themselves, and the text says so | Bravyi, PDF pp. 1-2 | none |
-| to-12 | New text: in December 2026 it is disputed whether any device holds a topological qubit (student) | Dated | SOURCE-VERIFIED | A search on 2026-12-25 found the critique by Legg and the reply of June 2026, no retraction or later settlement | [topological](topological.md), read of 24 December 2026; [The Register, 24 June 2026](https://theregister.com/research/2026/06/24/boffin-claims-microsofts-supposed-quantum-leap-does-not-compute-due-to-basic-python-errors/5260489), search result only | none |
+| to-11 | New text: two prepared states are enough, with an error below 0.14 for the T state (four anyons) and below 0.38 for the CNOT state (eight anyons) (engineer) | Perfect braids and fusions; four anyons per qubit; error 1 − ⟨a\|ρ\|a⟩ | SOURCE-VERIFIED | The first new text said "errors up to about 14%" for all of them. These are limits for the prepared states, not for the braids, and they are enough for this method, not shown to be the best | Bravyi, PDF p. 2 (abstract on p. 1) | F8 |
+| to-12 | New text: a company says that it has built topological qubits, and whether its devices work that way is disputed, as read on 24 December 2026 (student) | Dated | SOURCE-VERIFIED | It rests only on the lesson about these devices and its record, which name the claims, the objections and their sources | [topological](topological.md), read of 24 December 2026 | F9 |
 
 ## Proofs
 
@@ -65,11 +65,15 @@ Misprint in a source: Nayak et al. v2, PDF p. 55, has R for two τ fusing to τ 
 | F5 | P2 | line 16 | Kid level: "joint" information and "extra resource" not explained | 5132d9954cebc63fbb055f79a210877e0c501eab |
 | F6 | P2 | `topological-model.ts:17` | Rounded entries without a mark; three digits; gap labels did not say what they compare | f69c23567dabb6ff19ba2a4850ee4a3d70c007cc |
 | F7 | P3 | `topological-model.ts:21`, references | The Guess reason did not name its control; both reading links opened page 1 | f69c23567dabb6ff19ba2a4850ee4a3d70c007cc, 5132d9954cebc63fbb055f79a210877e0c501eab |
+| F8 | P2 | engineer and student level | The 14% stood for both prepared states and without a definition of the error; the link opened the abstract; the student level named only the T gate as missing | 9543377877f82fd94406249e6bdcb131136e44a9, f00ca10921d7a795867f92e4d267625767c6db29 |
+| F9 | P3 | student level, last sentence; lab label | The sentence on devices spoke of all devices and gave no read date; "vacuum" stood in the lab menu and on no level | 9543377877f82fd94406249e6bdcb131136e44a9 |
 
-## Changed claims, 2026-12-25, revision 5132d9954cebc63fbb055f79a210877e0c501eab
+## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
 
 - to-04 corrected. to-07 and to-08 now carry their formulas and limits.
 - to-11 and to-12 are new.
+- to-11 now gives both limits with their conditions; to-12 rests on the lesson about devices.
+- Long paragraphs split at sentence ends; R and F stand on two lines.
 
 ## Against the earlier audit
 

@@ -33,7 +33,7 @@
 
 Own code (Runge-Kutta, 200000 steps, no code of the page) was compared with the lab at all 5 settings of the second lab and all 18 of the first. End probabilities of the second lab for T = 1, 5, 20, 50, 100: 0.5776182884, 0.9999999693, 0.9998731239, 0.9999922840, 0.9999935922. The lab agrees within the numbers it shows.
 
-A script changed each condition, comparison, + - * /, index, call and text of `adiabatic.ts`, one at a time: 194 changes, 23 not seen by a test. These 23 were run again over all 5 + 18 settings, the Guesses and bad inputs: none changed a text or a number. They are equal by symmetry (order of the two arguments of a length or of an overlap) or sit exactly on a limit that no setting reaches. Random draws belong to the shared gate lab, not to this file.
+A script changed each condition, comparison, + - * /, index, call and text of `adiabatic.ts`, one at a time: 206 changes, 33 not seen by a test. These 33 were run again over all 5 + 18 settings, both Guesses and 42 bad inputs: none changed a text, a number or a refusal. They are equal by symmetry (order of the two arguments of a length or of an overlap), sit exactly on a limit that no setting reaches, or change a wrong choice inside the search for the right index. Random draws belong to the shared gate lab, not to this file.
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no automated accessibility violation. Every setting was driven.
 
@@ -62,12 +62,16 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F5 | P2 | line 29 | The rule of thumb had no counterexample, and the proved bound was only named | dbf4ac061451685231e7fcc0eeeff6732d8de14a |
 | F6 | P2 | line 29 | Cost measure and locality of the equivalence missing | dbf4ac061451685231e7fcc0eeeff6732d8de14a |
 | F7 | P2 | line 17 | Unexplained words at the kid level | dbf4ac061451685231e7fcc0eeeff6732d8de14a |
+| F8 | P2 | `adiabatic.ts`, first Guess | The answer "4 times" follows at once from the formula 2/(minimum gap)² on the page and under the lab. New Guess: T = 12.5, gap 0.5, how likely is the ground state at the end | 29ea8c8ad7f99dfbe71e3ddac6e15e5099e28868 |
 
-## Changed claims, 2026-12-25, revision dbf4ac061451685231e7fcc0eeeff6732d8de14a
+## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
 
 - ad-01, ad-02, ad-06: conditions added at all levels; the bound and the counterexample are new.
 - ad-09: the lab writes "≈" with enough digits, never an exact 1 for a smaller value.
 - The second Guess is new (ad-12).
+- ad-13, new first Guess: at T = 12.5 the run ends at 0.99148954 for gap 1 and at 0.69223814 for gap 0.5. PROVEN by numbers: own Runge-Kutta, 60000 steps; the lab agrees within 10⁻⁶ and a test holds both values. No page text, start readout or compared run gives the second value.
+- Paragraphs split at sentence ends, no word changed.
+- The bound was read again on the page image: PDF p. 5 (printed 5), second line of A(s). With m = 1 it is the formula of the page, term by term.
 
 ## Against the earlier audit
 

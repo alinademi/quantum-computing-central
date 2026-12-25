@@ -36,7 +36,7 @@ The lesson does not say that finding the best routing is hard, so no such claim 
 
 All 240 settings, 768 screens (every step), were read from the page in Chromium before and after the fixes. A script compared them with own numbers (own Python matrices and Pauli rules, no code shared with the site). Site texts, chances, SWAP and CNOT counts, the gap and the step counter were all checked. No wrong value, before or after. All Guess choices were clicked after the fix. No console error, no sideways overflow at 320, 390, 768 and 1280 px.
 
-Planted changes by script, after the fixes: 107; 5 not seen by the tests. They set the matrix gap to 0 or swap its sides (the gap is 0 for each setting; own tests multiply the route out), or change a wrong choice inside the search for the right index. The unseen changes were run again over all 240 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. No such run was made on the old tests.
+Planted changes by script, after the fixes: 107; 5 not seen by the tests. They set the matrix gap to 0 or swap its sides (the gap is 0 for each setting; own tests multiply the route out), or change a wrong choice inside the search for the right index. The unseen changes were run again over all 240 settings, with shots at the draws 0, 1/2 and 1 − 2^-53: over these settings and draws none changed a text, a number, a draw, a menu or the Guess. The old lab and old tests, in a scratch copy: 107 changes, 35 not seen. 4 more ran into the time limit. The new tests on the old lab file: 10 run, 1 fails, 9 pass. The one that fails is the one that reads every text, menu and Guess word; the others test numbers that were already right.
 
 ## Findings
 
@@ -47,6 +47,7 @@ Planted changes by script, after the fixes: 107; 5 not seen by the tests. They s
 | F3 | P2 | `qubit-routing.test.ts` | No own test read a note, a label or a title | 03c4e7034c60a234ab36df62a86ae42718466743 |
 | F4 | P3 | `qubit-routing.mdx:22, 32` | "Compare distances", and the list in "Straight [0,1,2,3]" was not explained | 03c4e7034c60a234ab36df62a86ae42718466743 |
 | F5 | P3 | `qubit-routing.mdx:28`, `docs/references.md` | The SABRE link gave no section; the IBM link was an old address that redirects | 03c4e7034c60a234ab36df62a86ae42718466743, c77c022705125fd88acc1c17a7466e82ac57fad8 |
+| F6 | P3 | student and engineer level | "Logical qubits" not explained at the student level; long paragraphs | 52f34b2c3319247e0b1807a0a93964f2bd243abe |
 
 ## Source manifest
 
@@ -63,10 +64,11 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision fb4bdb9e08a52bdb8cbda33731672a8ae51ba7bc
+## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | qr-06b | Keep the new layout: the d − 1 SWAPs back are not needed. Bridge: 1→2, 0→1, 1→2, 0→1 equals CNOT 0→2 | PROVEN; tested | P2, P3 |
 | qr-09b | Lab intro: the list says which logical qubit stands at sites 0 to 3 | PROVEN; tested | Page and code |
 | qr-11b | Guess: 0→2 with restoring costs 7 CNOTs | PROVEN; tested | P2: 2 × 3 + 1 |
+| wording | Logical qubits are "the ones in your circuit"; paragraphs split at sentence ends | none new | reading |

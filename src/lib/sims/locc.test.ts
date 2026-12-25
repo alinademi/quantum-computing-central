@@ -290,7 +290,7 @@ test('verdict text names the start state, the rule and the ebits', () => {
   assert.match(L.describe(L.stateById('p90')), /^Two levels, 90\/10 \(weights 0\.9, 0\.1; ≈0\.47 ebits\)$/);
 });
 
-test('all 81 verdicts, word for word, from a table worked out by hand with fractions', () => {
+test('all 81 verdicts, word for word, from a table of exact fractions computed apart from this code', () => {
   // id: list of weights as the page writes it, ebits, number of nonzero weights
   const T: Record<string, [string, number, number]> = {
     product: ['0', 0, 1], p90: ['≈0.47', 0.4689955936, 2], p75: ['≈0.81', 0.8112781245, 2], bell: ['1', 1, 2], b3: ['1.5', 1.5, 3],
@@ -350,6 +350,8 @@ test('names, weights, sums, chances and spread as the page prints them', () => {
 test('Guess: 40/40/20 to 50/25/25 needs luck (0.8 > 0.75, both three weights), and the start screen does not say so', () => {
   assert.deepEqual(L.guess.choices, ['Yes, every time', 'Not every time, but a lucky try can', 'Never, not even by luck']);
   assert.equal(L.guess.answer, 1);
+  assert.equal(L.guess.question, 'Alice and Bob share the 40/40/20 pair and want the 50/25/25 pair, which has fewer ebits. Can local actions and phone calls do it?');
+  assert.equal(L.guess.why, 'Pick "Three levels, 40/40/20" under "Alice and Bob share" and "Three levels, 50/25/25" under "They want". The two largest weights add up to 0.8 at the start and only 0.75 in the target, and a change that works every time cannot lower that sum. Fewer ebits is not enough.');
   assert.ok(!/40\/40\/20|50\/25\/25|luck/.test(L.verdictText(L.stateById('bell'), L.stateById('p90'))));
   for (const s of ['Three levels, 40/40/20', 'Three levels, 50/25/25']) assert.ok(L.guess.why.includes(`"${s}"`) && L.STATES.some((x) => x.name === s));
 });
@@ -368,4 +370,64 @@ test('zero-success filter cannot normalize an impossible branch', () => {
   const f=L.filter([1,0],[0,1]);
   assert.deepEqual(f.p,[0,1]);
   assert.deepEqual(f.post,[[0,0],[1,0]]);
+});
+
+test('chances of all 32 changes that work every time, from a table of exact fractions computed apart from this code, one outcome per shuffle', () => {
+  const T: Record<string, string> = {
+    'p90 product': '9/10 1/10',
+    'p75 product': '3/4 1/4',
+    'p75 p90': '13/16 3/16',
+    'bell product': '1/2 1/2',
+    'bell p90': '1/2 1/2',
+    'bell p75': '1/2 1/2',
+    'b3 product': '1/2 1/4 1/4',
+    'b3 p90': '13/24 13/48 1/8 1/16',
+    'b3 p75': '2/3 1/3',
+    'b3 bell': '1/2 1/2',
+    'a3 product': '2/5 2/5 1/5',
+    'a3 p90': '5/12 1/4 5/24 1/8',
+    'a3 p75': '7/15 7/30 1/5 1/10',
+    'a3 bell': '3/5 1/5 1/5',
+    'e3 product': '1/3 1/3 1/3',
+    'e3 p90': '17/48 17/48 7/48 7/48',
+    'e3 p75': '5/12 5/12 1/12 1/12',
+    'e3 bell': '1/3 1/3 1/3',
+    'e3 b3': '1/3 1/3 1/3',
+    'e3 a3': '1/3 1/3 1/3',
+    'a4 product': '2/5 2/5 1/10 1/10',
+    'a4 p90': '5/12 1/4 5/48 5/48 1/16 1/16',
+    'a4 p75': '7/15 1/5 7/60 7/60 1/20 1/20',
+    'a4 bell': '16/25 4/25 4/25 1/25',
+    'a4 a3': '1/2 1/2',
+    'e4 product': '1/4 1/4 1/4 1/4',
+    'e4 p90': '13/48 13/48 13/48 1/16 1/16 1/16',
+    'e4 p75': '1/3 1/3 1/3',
+    'e4 bell': '1/4 1/4 1/4 1/4',
+    'e4 b3': '1/2 1/2',
+    'e4 a3': '15/56 15/56 3/14 5/56 5/56 1/28 1/28',
+    'e4 e3': '1/4 1/4 1/4 1/4',
+    'e4 a4': '1/4 1/4 1/4 1/4',
+  };
+  const seen: string[] = [];
+  for (const a of L.STATES) for (const b of L.STATES) {
+    const br = a.id === b.id ? null : L.protocol(a.w, b.w);
+    if (!br) continue;
+    const key = `${a.id} ${b.id}`; seen.push(key);
+    closeAll(L.chances(br), T[key].split(' ').map((s) => { const [n, d = 1] = s.split('/').map(Number); return n / d; }));
+    const after = br.map((x) => L.afterWeights(x, b.w).join());
+    assert.equal(new Set(after).size, after.length, key); // equal shuffles are merged
+  }
+  assert.deepEqual(seen, Object.keys(T));
+});
+
+test('shuffleText: two separate swaps are written as four moves', () => {
+  assert.equal(L.shuffleText([3, 2, 1, 0]), 'move level 1 to 4, level 2 to 3, level 3 to 2, level 4 to 1');
+});
+
+test('pileGrid: the largest pitch in quarter steps, from 1 to 8, that holds the dots', () => {
+  for (const w of [20, 41, 63, 97, 160]) for (const h of [60, 97, 200]) for (const n of [25, 40, 100]) {
+    let best = 1;
+    for (let p = 1; p <= 8 && p <= Math.min(w, h); p += 0.25) if (Math.floor(w / p) * Math.floor(h / p) >= n) best = p;
+    assert.deepEqual(L.pileGrid(w, h, n), { pitch: best, cols: Math.floor(w / best) }, `${w} ${h} ${n}`);
+  }
 });

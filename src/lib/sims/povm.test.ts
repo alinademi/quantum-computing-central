@@ -389,6 +389,8 @@ test('zero effects have zero square roots and can appear anywhere in a Naimark d
 test('Guess: the trine gives A two times in three for |0>, and nothing on the start screen says so', () => {
   assert.deepEqual(pv.guess.choices, ['1/3 of the time', '2/3 of the time', 'Every time']);
   assert.equal(pv.guess.answer, 1); // E_A = (2/3)|0><0|, so <0|E_A|0> = 2/3
+  assert.equal(pv.guess.question, 'Set the state to |0⟩ (0°) and pick the trine. The arrow now lies exactly along the direction of outcome A. How often does A come up?');
+  assert.equal(pv.guess.why, 'Press "0°" and pick "Trine": A has chance 2/3. The three parts must add up to I, so each is only 2/3 of a projector, and no state makes a trine outcome certain.');
   assert.ok(pv.guess.why.includes('"0°"') && pv.guess.why.includes(`"${pv.NAMES.trine}"`) && pv.guess.question.includes('0°'));
   assert.ok(!/2\/3|1\/3|67|33|[Tt]rine/.test(pv.describe('standard', pv.ANGLE.start, [150, 150, 0]) + pv.partsText('standard') + pv.valueText(pv.ANGLE.start)));
 });
@@ -438,4 +440,12 @@ test('empty POVM, non-Hermitian idempotent, rectangular isometry are rejected by
   assert.equal(pv.isPovm([]), false);
   assert.equal(pv.isProjector([[q.c(1),q.c(1)],[q.c(0),q.c(0)]]), false);
   assert.equal(pv.isUnitary([[q.c(1)],[q.c(0)]]), false);
+});
+
+test('the pile grid has the biggest pitch any number of columns allows, and the fewest columns for it', () => {
+  for (const [w, h] of [[60, 80], [110, 200], [30, 30], [300, 20], [47, 131], [600, 600]]) {
+    const pitch = (c: number) => Math.min(w / c, h / Math.ceil(pv.BATCH / c));
+    const all = Array.from({ length: pv.BATCH }, (_, i) => pitch(i + 1)), best = Math.max(...all), cols = all.indexOf(best) + 1;
+    assert.deepEqual(pv.grid(w, h, pv.BATCH), { pitch: Math.min(best, 9), cols, rows: Math.ceil(pv.BATCH / cols) });
+  }
 });

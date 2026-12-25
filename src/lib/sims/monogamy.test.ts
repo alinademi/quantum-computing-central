@@ -483,6 +483,7 @@ test('readout says when the panels are full', () => {
   const runs = Array.from({ length: MAX }, (_, n) => newRun(n, () => 0.5));
   assert.ok(readout('ghz', 0, runs).endsWith('The panels are full. Press Clear to start again.'));
   assert.ok(!readout('ghz', 0, runs.slice(0, MAX - 1)).includes('panels are full'));
+  assert.ok(readout('pass', 45, runs).endsWith(' The panels are full. Press Clear to start again.'));
 });
 
 test('a full set of runs fills each strip exactly', () => {
@@ -566,7 +567,8 @@ test('Guess: at 45 degrees Bob and Carol each match Alice 75% in 0/1, and the st
   // By hand: |000>/√2 + (|110> + |101>)/2 matches in 000 (1/2) and in one of the other two strings (1/4).
   assert.equal(guess.choices[guess.answer], 'Each 75%');
   assert.deepEqual(guess.choices, ['Each 50%', 'Each 75%', 'Each 100%']);
-  assert.ok(guess.question.includes('gate to 45°'));
+  assert.equal(guess.question, "Set Bob and Carol's gate to 45°, halfway. When all three measure 0/1, how often will Bob match Alice, and how often will Carol?");
+  assert.equal(guess.why, 'Press "45° split" and read the lines "All three measure 0/1": 75% for both. Each tangle with Alice is then 0.5. What Carol gains, Bob loses.');
   assert.ok(guess.why.includes('"45° split"') && guess.why.includes('"All three measure 0/1"') && guess.why.includes('0.5'));
   assert.ok(!/75|45/.test(readout('pass', 0, [])));
 });

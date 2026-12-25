@@ -458,3 +458,12 @@ test('the notes on the page, to their end', () => {
     model: "A simulation of ideal qubits in a toy model. Each particle starts as 0, and a bump is a controlled turn of that particle, with the qubit in control. Real surroundings bump in many other ways, and can also flip the qubit or take its energy; these bumps only record 0 versus 1, so the qubit's own odds of 0 and 1 stay even. Each shot is a Born-rule draw from your browser's random numbers. A shot keeps its draw when you move a slider, so dots flip instead of re-rolling.",
   });
 });
+
+test('the slider text with nothing to undo, and the reduced state of an uneven complex state', () => {
+  assert.equal(bumpsValueText(0, 45, true), 'no particles. Stripes left: 100%.');
+  assert.equal(bumpsValueText(1, 45, true), '1 particle. Stripes left: 100%, bumps undone.');
+  // (0.1 + 0.3i, 0.5, 0.4i, 0.7): rho00 = 0.35, rho11 = 0.65, rho10 = 0.4i(0.1 - 0.3i) + 0.7*0.5 = 0.47 + 0.04i.
+  const rho = reduced([q.c(0.1, 0.3), q.c(0.5), q.c(0, 0.4), q.c(0.7)]);
+  closeM(rho, [[q.c(0.35), q.c(0.47, -0.04)], [q.c(0.47, 0.04), q.c(0.65)]]);
+  blochOf(rho).forEach((x, i) => close(x, [0.94, 0.08, -0.3][i]));
+});

@@ -505,3 +505,15 @@ test('names, labels and notes, to their end', () => {
   });
   assert.equal(KEY, 'A picture of the Bloch ball, not a measurement. Faint dots draw its surface: every pure state. The larger dots show where the noise sends each of them, so they outline what is left of the ball. The ring is the start state; the large dot is where the noise leaves it, and the line from the center is its Bloch vector (length 1 for a pure state, 0 for the fully mixed state at the center). Each of the 100 dots below is one fresh copy: started in the start state, sent through the noise, measured once in the start state\'s basis. Filled gave the start state, open gave the opposite one. Each copy keeps its own random draw, so the slider flips dots instead of re-rolling them. These are ideal textbook channels; real devices can combine them and have other errors. You can start only from the six states at the ends of the axes. Drag the ball, or use Turn. Points are rounded to two decimals; other rounded numbers say "about", "over" or "under".');
 });
+
+test('a sure flip or a full decay gives the opposite state every time, for every start state it moves', () => {
+  for (const [ch, starts] of [['bit', [0, 1, 4, 5]], ['phase', [2, 3, 4, 5]], ['damp', [1]]] as const) for (const i of starts) {
+    assert.ok(describe(ch, 1, i).endsWith(`In the ${STARTS[i].basis} basis, every ideal measurement gives ${STARTS[i].other}.`), `${ch} ${i}`);
+  }
+});
+
+test('the Guess offers three chances, and the camera turns by degrees', () => {
+  assert.deepEqual(guess.choices, ['70%', '50%', '100%']);
+  closeV(camera(90, 0).toward, [0, 1, 0]); closeV(camera(90, 0).right, [-1, 0, 0]);
+  closeV(camera(0, 30).toward, [Math.sqrt(3) / 2, 0, 0.5]); closeV(camera(0, 30).up, [-0.5, 0, Math.sqrt(3) / 2]);
+});

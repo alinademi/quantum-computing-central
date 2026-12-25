@@ -428,3 +428,21 @@ test('for d >= 3 the shift and the clock are unitary but not Hermitian; for d = 
     closeM(q.dagger(m), s.power(m, d - 1));
   }
 });
+
+test('gate names at every clock step, and the slider text of a qubit and of a full turn', () => {
+  assert.deepEqual([0, 60, 120, 180, 240, 300, 360].map((deg) => s.gateName(6, deg)), ['no change at all', 'the clock gate Z', 'Z², the clock gate 2 times', 'Z³, the clock gate 3 times', 'Z⁴, the clock gate 4 times', 'Z⁵, the clock gate 5 times', 'no change at all']);
+  assert.equal(s.valueText(2, 180, true), '180 degrees, the clock gate Z, for a qubit the Pauli Z gate. Gives 1 every time.');
+  assert.equal(s.valueText(3, 360, true), '360 degrees, no change at all. Gives 0 every time.');
+});
+
+test('layout worked by hand: one row, three rows of rings, and two rows of piles', () => {
+  const near = (a: number[], b: number[]) => { assert.equal(a.length, b.length); a.forEach((x, i) => close(x, b[i], 1e-9)); };
+  const wide = s.layout(700, 3);
+  near(wide.rings.at.flat(), [230, 60, 350, 60, 470, 60]); near(wide.rings.labelY, [128, 128, 128]);
+  near([wide.rings.R, wide.h, wide.piles.pitch, wide.piles.cols, wide.piles.rows, wide.piles.top, wide.piles.base, wide.piles.labelY, ...wide.piles.x, ...wide.piles.dy], [54, 276, 9, 12, 10, 150, 240, 252, 176, 296, 416, 0, 0, 0]);
+  const phone = s.layout(288, 5);
+  near(phone.rings.at.flat(), [84, 60, 204, 60, 84, 196, 204, 196, 144, 332]); near(phone.rings.labelY, [128, 128, 264, 264, 400]);
+  near([phone.h, phone.piles.pitch, phone.piles.cols, phone.piles.rows, phone.piles.base, ...phone.piles.x], [584, 7, 7, 18, 548, 4.3, 61.9, 119.5, 177.1, 234.7]);
+  const two = s.layout(240, 5);
+  near([two.h, two.piles.pitch, two.piles.cols, two.piles.rows, two.piles.base, ...two.piles.x, ...two.piles.dy], [770.5, 8.75, 8, 15, 553.25, 5, 85, 165, 45, 125, 0, 0, 0, 181.25, 181.25]);
+});

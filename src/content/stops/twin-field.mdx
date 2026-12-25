@@ -1,0 +1,61 @@
+---
+description: "Why a station in the middle that only watches two faint pulses interfere lets the secret key rate fall far more slowly with distance."
+answer: "Alice and Bob send very faint pulses to a middle station, which lets them interfere. One click needs a photon to cross only half the line, so the rate falls like the square root of a direct link's."
+myth:
+  claim: "Twin-field QKD is a quantum repeater."
+  truth: "It shares the square-root fall with distance of a one-station repeater, but its middle station stores nothing, and it cannot beat the published limit for one station."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import CalcLab from '../../components/tools/CalcLab.astro';
+import { mathLab, guess } from '../../lib/sims/twin-field.ts';
+
+<Depth level="kid">
+
+Light fades in a long glass fiber. The longer the road, the fewer flashes get to the end.
+
+Twin-field is a trick with a helper **halfway**. Alice and Bob each send a very faint flash to the helper at the same moment. Now and then one light particle arrives. It only had to travel **half** the road. And the helper cannot tell whose side it came from.
+
+The two flashes act like waves. When they are in step, the particle goes to one detector. When they are out of step, it goes to the other. So the click says whether Alice and Bob chose the **same** or **opposite**, not what each chose.
+
+Where the picture breaks: keeping two lasers in step over hundreds of kilometers is very hard, and a method that is safe against a spy needs more care than this story.
+
+</Depth>
+
+<Depth level="student">
+
+**The problem.** Over a direct fiber, the best secret key per use of the line falls in step with the share $\eta$ of photons that survive. [No protocol without a middle station beats that bound](/learn/repeaterless-bound/).
+
+**Two ways to use a middle station.** Numbers for fiber that loses 0.2 dB per km. This is a toy with ideal single photons, not a protocol.
+
+- [Measurement-device-independent QKD](/learn/mdi-qkd/) needs one photon from **each** side to arrive: chance $\eta$, no better than direct.
+- A single photon **shared** by both sides needs only to cover one half: chance $\sqrt\eta$.
+
+**Worked example.** At 100 km, $\eta = 0.01$: the chance per try, with one photon used per try, is 0.01 direct and 0.1 shared. At 500 km it is $10^{-10}$ against $10^{-5}$.
+
+**The price.** The click depends on the phases of the two halves, as in [interference](/learn/interference/). If they are out of step by $\delta$, the wrong detector clicks with chance $\sin^2(\delta/2)$: 1% at 0.2 radians, 23% at 1 radian. In a test with spooled fiber, the phase [drifted by about 2.4 radians in a millisecond at 100 km and 6.0 at 550 km](https://arxiv.org/pdf/1811.06826v1#page=3) (standard deviations). It has to be tracked and corrected all the time.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Why the square root.** The state $(|10\rangle + |01\rangle)/\sqrt2$ sends each half through a fiber with transmission $\sqrt\eta$. The photon arrives with chance $\tfrac12\sqrt\eta + \tfrac12\sqrt\eta = \sqrt\eta$. On a 50:50 splitter the two ports get $\cos^2(\delta/2)$ and $\sin^2(\delta/2)$ of it. If the halves let through $t_a$ and $t_b$, then even in step the wrong port gets a share $\tfrac12\big(1 - 2\sqrt{t_a t_b}/(t_a + t_b)\big)$.
+
+**With lasers.** Two weak pulses of $\mu$ photons each, with a fixed phase between them, contain exactly one photon between them with chance $2\mu e^{-2\mu}$ before loss, and that part is the shared photon above. Real protocols pick phases at random and use decoy strengths.
+
+**Security.** [Lucamarini and others](https://arxiv.org/pdf/1811.06826v1#page=1) proposed twin-field QKD in 2018 and proved its key under an explicit security assumption; they [left the analysis of general attacks open](https://arxiv.org/pdf/1811.06826v1#page=3). [Ma, Zeng and Zhou](https://arxiv.org/pdf/1805.05538v3#page=1) gave their own proof for a related protocol, phase matching.
+
+**The limit for one station.** With one ideal repeater station, best placed halfway, [no protocol gets more than](https://arxiv.org/pdf/1601.00966v4#page=14) $-\log_2(1 - \sqrt\eta)$ key bits per use. So the square root is the best one station gives.
+
+**Over long fiber, both on spools in a lab.**
+
+- Pittaluga and others (2021): [605 km in the limit of very long runs and 555 km with finite data](https://arxiv.org/pdf/2012.15099v2#page=1), in ultralow-loss fiber with [0.171 dB per km including splices](https://arxiv.org/pdf/2012.15099v2#page=2).
+- Liu and others (2023): [1002 km in the limit of very long runs](https://arxiv.org/pdf/2303.15795v1#page=9), at 0.0034 key bits per second, and [952 km with finite data](https://arxiv.org/pdf/2303.15795v1#page=2), in fiber with [under 0.157 dB per km](https://arxiv.org/pdf/2303.15795v1#page=5).
+
+</Depth>
+
+<Lab title="Half the road" intro="Compare three ways to get a click over the same fiber, then knock the two sides out of step. These are chances of a click, not key rates." model="Math calculation" notShown="Noise, detectors, weak pulses, security, how the phases are locked and any real system. The chances are not rates of a real pulse source.">
+<Guess {...guess} />
+<CalcLab id="twin-field" lab={mathLab} />
+</Lab>

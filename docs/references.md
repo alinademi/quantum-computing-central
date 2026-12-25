@@ -55,6 +55,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
 | bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
 | caldwell-2025-nvqlink | Caldwell et al. | 2025 | Platform Architecture for Tight Coupling of High-Performance Computing with Quantum Processors | arXiv | Preprint | Research | - | arXiv:2510.25213 | https://arxiv.org/abs/2510.25213v1 | v1; authors at NVIDIA and other sites |
+| ma-2018-phase-matching | Ma, Zeng and Zhou | 2018 | Phase-Matching Quantum Key Distribution | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.031043 | arXiv:1805.05538 | - | v3 p. 1 |
 | nvidia-2025-nvqlink-release | NVIDIA | 2025 | NVIDIA Introduces NVQLink | Press release | Docs | Intro | - | - | https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing | Read 24 December 2026 |
 | cuda-q-docs-0-17 | NVIDIA | - | CUDA-Q 0.17.0 documentation | Official docs | Docs | Intro | - | - | https://nvidia.github.io/cuda-quantum/0.17.0/ | Read 24 December 2026 |
 | canada-2021-budget-innovation | Department of Finance Canada | 2021 | Budget 2021: Building an Innovation Economy of the Future | Canada.ca | Report | University | - | - | https://www.canada.ca/en/department-finance/news/2021/04/budget-2021-building-an-innovation-economy-of-the-future.html | - |
@@ -240,6 +241,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pirnay-2024-advantage | Pirnay et al. | 2024 | An in-principle super-polynomial quantum advantage for approximating combinatorial optimization problems via computational learning theory | Science Advances | Paper | Research | 10.1126/sciadv.adj5170 | arXiv:2212.08678 | https://arxiv.org/abs/2212.08678 | - |
 | pironio-2009-diqkd | Pironio et al. | 2009 | Device-independent quantum key distribution secure against collective attacks | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/4/045021 | arXiv:0903.4460 | - | - |
 | mitiq-docs | Mitiq developers | 2026 | Mitiq documentation | Mitiq (Read the Docs) | Docs | University | - | - | https://mitiq.readthedocs.io/en/stable/ | Read 24 December 2026 |
+| pittaluga-2021-twinfield | Pittaluga et al. | 2021 | 600-km repeater-like quantum communications with dual-band stabilization | Nature Photonics | Paper | Research | 10.1038/s41566-021-00811-0 | arXiv:2012.15099 | - | v2 pp. 1-2; v1 December 2020 |
 | pogorelov-2021-compact | Pogorelov et al. | 2021 | A compact ion-trap quantum computing demonstrator | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.020343 | arXiv:2101.11390 | https://arxiv.org/abs/2101.11390v3 | journal text not read; read 24 December 2026 |
 | preskill-2000-clock | Preskill | 2000 | Quantum clock synchronization and quantum error correction | arXiv | Preprint | Research | - | arXiv:quant-ph/0010098 | https://arxiv.org/abs/quant-ph/0010098v1 | v1 read |
 | proietti-2021-cka | Proietti et al. | 2021 | Experimental quantum conference key agreement | Science Advances | Paper | Research | 10.1126/sciadv.abe0395 | arXiv:2002.01491 | - | - |
@@ -2615,9 +2617,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/pdf/1903.09051v3#page=36 |
 | mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/pdf/1906.01645v1#page=22 |
 | mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/pdf/1109.1473v2#page=1 |
-| twin-field | pirandola-2020-advances | Section IV.H, Twin-field QKD | https://arxiv.org/abs/1906.01645v1 |
-| twin-field | lucamarini-2018-twinfield | Full paper: twin-field QKD | https://arxiv.org/abs/1811.06826v1 |
-| twin-field | liu-2023-twinfield | Full paper: twin-field QKD over 1002 km | https://arxiv.org/abs/2303.15795v1 |
+| twin-field | pirandola-2020-advances | Section IV.H, Twin-field QKD | https://arxiv.org/pdf/1906.01645v1#page=24 |
+| twin-field | lucamarini-2018-twinfield | Full paper: twin-field QKD | https://arxiv.org/pdf/1811.06826v1#page=1 |
+| twin-field | liu-2023-twinfield | Full paper: twin-field QKD over 1002 km | https://arxiv.org/pdf/2303.15795v1#page=2 |
 | di-qkd | primaatmaja-2023-diqkd | Full paper: security of DI-QKD, a review | https://quantum-journal.org/papers/q-2023-03-02-932/pdf/#page=1 |
 | di-qkd | pironio-2009-diqkd | Full paper: the proof against collective attacks | https://arxiv.org/pdf/0903.4460v1#page=1 |
 | di-qkd | nadlinger-2022-diqkd | Full paper: experimental DI-QKD (2022) | https://arxiv.org/pdf/2109.14600v2#page=1 |

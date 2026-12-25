@@ -1,9 +1,9 @@
 ---
-description: "Build a reversible AND with Toffoli or Fredkin and explore the lower bound on average heat for an ideal bit reset."
-answer: "Reversible computation preserves enough information to recover its input. Ideal closed-system quantum gates are unitary; real noisy gates can act as nonunitary quantum channels."
+description: "Compute AND without losing the input, with Toffoli or Fredkin, and see a lower limit on the average heat of resetting a random bit."
+answer: "A reversible computation keeps enough information to get its input back. Any function f can be computed this way: keep the input x and XOR f(x) into an extra bit, so (x, y) becomes (x, y ⊕ f(x)). Ideal quantum gates are unitary, so they are always reversible."
 myth:
   claim: "Every classical gate must dissipate at least kBT ln 2 of heat."
-  truth: "That is an average heat bound for erasing an independent unbiased bit with an initially uncorrelated thermal reservoir at temperature T, not for every gate."
+  truth: "That is a bound on average heat, for resetting a fair random bit with a heat bath at temperature T that has no link to the bit before. For a gate that loses no information, this argument gives no such bound."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,23 +13,63 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a notebook containing two yes-or-no answers. If you write only whether both answers are yes and throw away the originals, you cannot always reconstruct the pages. Instead keep both original answers and flip a third mark only when both are yes. Repeat the same instruction and the third mark returns to its starting value. Another reversible rule swaps the last two marks only when the first is on. With suitable starting marks, it also gives the result of the two-answer test. Using rules like these, any ordinary calculation can be arranged so that it can be reversed. There is a physical reason to care: resetting a fair random mark without keeping a copy, using an ordinary heat bath initially separate from the mark, has a lower bound on its average heat cost. Known marks and marks with a saved copy are different. The notebook picture does not say how much extra heat a real machine produces.
+Write down two yes-or-no answers. Then write only whether both are yes, and throw the two answers away. If the note says "no", you cannot tell what the answers were. That step cannot be undone.
+
+There is another way. Keep both answers, and flip a third mark only when both are yes. Do the same step again, and the third mark is back at its old value. Nothing was lost. The third mark is needed: it is the place for the result, so that the answers can stay. A second rule swaps the last two marks only when the first mark is on. With the right starting marks it also finds "both yes". With rules like these, every ordinary calculation can be done in steps that can be undone, if there is enough extra paper.
+
+There is a physical reason to care. Think of a mark that is on or off with equal chance. Setting it to "off" without keeping a copy costs heat. On average the heat cannot be less than a certain tiny amount, if the surroundings were not linked to the mark before. This is not true for a known mark, or for a mark with a saved copy. And a step that can be undone has no such smallest amount.
+
+In the lab the three marks are called a, b and target. The first rule is called Toffoli and the second Fredkin. AND means "both yes". The temperature is in kelvin (K), and 300 K is about room temperature. Heat is in joules (J).
+
+The picture breaks because a real machine can waste far more heat than this smallest amount, also in steps that can be undone.
 
 </Depth>
 
 <Depth level="student">
 
-AND and other [classical gates](/learn/classical-gates/) can lose information when only their output is kept. [Toffoli](/learn/toffoli/) XORs the AND into a target, leaving the two controls intact. It is its own inverse. Set target to 1 to compute NAND. Fredkin with inputs a,b,0 writes AND into the third bit; with a,0,1 it writes NOT a there. For example, Toffoli turns 110 into 111, then back into 110. NAND alone, or AND and NOT with the ability to copy classical bits, builds any finite classical Boolean calculation. Bennett showed how ordinary computations can be run reversibly by keeping enough history, copying the answer and undoing the work. Landauer's principle gives an average heat transfer to an initially uncorrelated thermal reservoir of at least $k_BT\ln 2$ for resetting an independent unbiased bit to a definite value, about 3 × 10⁻²¹ joules at 300 K. This is an ideal-reset bound, not an amount that every operation must reach. With a finite heat bath whose starting state has no zero-probability directions, a perfectly random bit cannot be reset exactly by reversible dynamics alone. Known, biased or correlated bits can have lower erasure costs. Reversible gates can still dissipate heat in real hardware.
+AND and most other [classical gates](/learn/classical-gates/) lose information. If a AND b is 0, the input was 00, 01 or 10. A reversible gate never gives the same output for two different inputs, so the input can always be found again.
+
+Any function f can be computed reversibly. Keep the input x and XOR the result into an extra bit y: (x, y) becomes (x, y ⊕ f(x)). A second use gives y ⊕ f(x) ⊕ f(x) = y, so it undoes the first. If y starts at 0, it ends as f(x). Without the extra bit, two inputs with the same f(x) would end the same.
+
+[Toffoli](/learn/toffoli/) is this rule for AND: (a, b, t) becomes (a, b, t ⊕ ab). For example, 110 becomes 111, and then 110 again. If the target t starts at 1, it ends as NAND. [Fredkin](/learn/fredkin/) swaps the last two bits if the first is 1. If the third bit starts at 0, it ends as a AND b. If b = 0 and the third bit starts at 1, it ends as NOT a.
+
+NAND gates and copies of bits are enough for every finite Boolean calculation. Toffoli gives both if you supply constant bits: (1, a, 0) becomes (1, a, a), which is a copy. The price is work bits, which fill up with leftovers. Bennett showed how to clear them: compute, copy the answer, and run everything backward ([uncomputation](/learn/uncomputation/)).
+
+This matters for heat. Take a bit that is 0 or 1 with equal chance and is not linked to anything else. Landauer's principle says that resetting it to 0 gives, on average, at least $k_BT\ln 2$ of heat to a heat bath at temperature T that was not linked to the bit before. Here $k_B$ is Boltzmann's constant. At 300 K this is about 3 × 10⁻²¹ joules. Bits that are known, biased or linked to a copy can cost less. For a reversible gate this bound is zero. That does not mean that real reversible hardware gives off no heat: nothing here says how close a real machine can get. A perfect reset is also an ideal limit. A finite heat bath above absolute zero can bring the bit close to 0, but not to exactly 0 every time.
 
 </Depth>
 
 <Depth level="engineer">
 
-Reversible classical gates are bijections and therefore extend to unitary permutation matrices. Toffoli maps $(a,b,t)\mapsto(a,b,t\oplus ab)$ and with target 1 writes NAND. Fredkin maps $(a,b,0)$ to $(a,(1-a)b,ab)$ and $(a,0,1)$ to $(a,a,1-a)$, supplying AND, NOT and copying of classical bits. With appropriate constants and workspace these are functionally complete. Bennett's reversible simulation (1973; steps in [Preskill notes, chapter 6, p. 17](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17), credit in [Li and Vitányi, p. 5](https://arxiv.org/pdf/quant-ph/9703022v1#page=5)) stores intermediate history, copies the classical answer and runs the computation backward to recover workspace. This does not imply zero energy dissipation in hardware. For an initially uncorrelated memory and thermal reservoir at temperature T>0, let the combined system evolve unitarily and let Q be the average increase in reservoir energy. The Landauer bound is $Q\ge k_BT\Delta S$, where $\Delta S$ is the memory's entropy decrease in natural-log units. In fact $Q/(k_BT)=\Delta S+I+D$, with I the final memory-reservoir mutual information and D the reservoir's relative entropy to its initial thermal state, both nonnegative ([Reeb and Wolf 2014](https://arxiv.org/abs/1306.4352), Theorem 3). Hence for an independent equiprobable bit reset perfectly, $Q\ge k_BT\ln 2$ (Landauer 1961 (paywalled; no reader link)), where the [SI defining constant](https://www.bipm.org/en/measurement-units/si-defining-constants) is $k_B=1.380649\times10^{-23}$ J/K exactly; at 300 K this is about $2.87\times10^{-21}$ J. Equality need not be attainable. A finite, full-rank reservoir at positive temperature cannot exactly purify a full-rank memory by joint unitary evolution (the total state remains full rank). For uniform independent AND inputs, the conditional entropy lost by keeping only the output is $2-H_2(1/4)\approx1.19$ bits, where $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. This is logical information loss, not measured heat. Correlations and nonuniform inputs may lower the erasure cost; a real reset may dissipate more.
+A reversible classical gate is a bijection on bit strings, so it extends to a permutation matrix, which is unitary. (Real, noisy quantum gates need not be unitary.) For $f:\{0,1\}^n\to\{0,1\}^m$, the map
+
+$$
+(x,y)\mapsto(x,y\oplus f(x))
+$$
+
+on $n+m$ bits is its own inverse, for every $f$. The map $x\mapsto f(x)$ alone is reversible only if $f$ is a bijection.
+
+Toffoli maps $(a,b,t)\mapsto(a,b,t\oplus ab)$ and writes NAND if $t=1$. Fredkin maps $(a,b,0)\mapsto(a,(1-a)b,ab)$ and $(a,0,1)\mapsto(a,a,1-a)$, which gives AND, NOT and a copy of a classical bit. With constant bits and workspace, each of the two gates alone can compute every Boolean function.
+
+**Workspace.** Take a circuit of $t$ NAND and copy gates. Replace each gate by a Toffoli gate that writes into a fresh constant bit. Then copy the $m$ answer bits with $m$ CNOTs and run the Toffoli gates backward. This uses $2t$ Toffoli gates and brings all work bits back to their constants. It is Bennett's method of 1973 ([Preskill notes, chapter 6, p. 17](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17); credit in [Li and Vitányi, p. 5](https://arxiv.org/pdf/quant-ph/9703022v1#page=5)). The workspace grows with the length of the computation. Space can be traded for time. If a computation has $T=2^k$ equal steps and each needs only the result of the one before, undoing old results on the way needs at most $k+1$ stored results at a time, but $3^k=T^{\log_23}\approx T^{1.58}$ steps ([Preskill notes, pp. 18 and 19](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=18)).
+
+**Heat.** Let a memory and a heat bath at temperature $T>0$, both finite-dimensional, start uncorrelated, with the bath in its thermal state. Let them evolve together by a unitary, and let $Q$ be the average increase of the bath's energy. Then [Reeb and Wolf (2014), Theorem 3](https://arxiv.org/pdf/1306.4352v3#page=9) gives
+
+$$
+\frac{Q}{k_BT}=\Delta S+I+D\ \ge\ \Delta S .
+$$
+
+Here $\Delta S$ is the decrease of the memory's entropy in natural-log units, $I$ is the final mutual information of memory and bath, and $D$ is the relative entropy of the final bath state to its initial thermal state. $I$ and $D$ are never negative. Both are zero only if $\Delta S=0$, so every real decrease costs more than the bound (Corollary 4 there). If the final memory state has full rank, larger and larger baths can come as close to it as you like (Proposition 8 there).
+
+For a fair independent bit, $\Delta S$ goes to $\ln2$ as the reset gets better, and the bound goes to $k_BT\ln2$ (Landauer 1961, paywalled, no reader link). With $k_B=1.380649\times10^{-23}$ J/K, exact in the [SI](https://www.bipm.org/en/measurement-units/si-defining-constants), this is about $2.87\times10^{-21}$ J at 300 K. A finite bath at $T>0$ cannot make the reset perfect: its thermal state has full rank, a fair bit has full rank, and a unitary keeps the rank of the total state, so the final bit still has full rank.
+
+Reversible logic has $\Delta S=0$, so the bound is $Q\ge0$. That is only the absence of a minimum in this argument. It says nothing about the heat of real hardware.
+
+**Information lost by AND.** For uniform independent inputs, keeping only the output loses the conditional entropy $2-H_2(1/4)\approx1.19$ bits, where $H_2(p)=-p\log_2p-(1-p)\log_2(1-p)$. This is lost information, not measured heat. Other input odds can lose less or more: with 00, 01 and 10 at 1/3 each, it is $\log_23\approx1.58$ bits.
 
 </Depth>
 
-<Lab title="Keep the information" intro="Change the temperature and three input bits, then run and reverse either gate. Set target to 0 to compute AND." model={["Exact simulation", "Sampled from ideal model", "Classical demo", "Math calculation"]} notShown="Physical heat dynamics or measured energy. The heat bound assumes an independent unbiased bit and an initially uncorrelated thermal reservoir; perfect reset is an ideal limit.">
+<Lab title="Keep the information" intro="Choose three input bits, a gate and a temperature. Apply the gate twice and see the input come back. Set the target to 0 to compute AND." model={["Exact simulation", "Sampled from ideal model", "Classical demo", "Math calculation"]} notShown="Physical heat dynamics or measured energy. The heat bound assumes an independent unbiased bit and an initially uncorrelated thermal reservoir; perfect reset is an ideal limit.">
   <Guess {...guess} />
   <GateLab id="reversible" lab={lab} />
 </Lab>

@@ -35,7 +35,7 @@ test('every Gaussian menu setting agrees with rotated independent axes; endpoint
  for(const v of [-1,1,NaN,Infinity])assert.throws(()=>quadratureShots(0,1,1,()=>v));
  assert.throws(()=>quadratureShots(0,0,1,()=>.5));assert.throws(()=>quadratureShots(0,1,1.5,()=>.5));
  assert.throws(()=>gaussian(Infinity,0,0));assert.throws(()=>gaussian(1000,0,0));
- assert.equal(guess.choices[guess.answer],'It becomes larger');
+ assert.equal(guess.choices[guess.answer],'It becomes about 1.9');
 });
 
 // Closed forms in double angles, worked separately: with C = cosh 2r and Q = sinh 2r,
@@ -56,8 +56,8 @@ test('the lab text gives the closed-form numbers of all 64 settings, with = only
 test('Guess words, sample formula and input limits',async()=>{
  const {guess}=await import('./cv-model.ts');
  assert.equal(guess.question,'Squeeze vacuum with r = 1, then rotate by 45°. What happens to the uncertainty product Δx·Δp? For vacuum it is 1/2.');
- assert.deepEqual(guess.choices,['It stays 1/2','It becomes larger','It becomes smaller']);
- assert.equal(guess.why,'Set "Squeezing r" to 1 and "Rotation (degrees)" to 45: the product is about 1.881. The long side of the ellipse now widens both x and p. Without squeezing, or with rotation 0 or 90, the product is 1/2.');
+ assert.deepEqual(guess.choices,['It stays 1/2','It becomes about 1.9','It becomes about 3.7']);
+ assert.equal(guess.why,'Set "Squeezing r" to 1 and "Rotation (degrees)" to 45: the product is about 1.881. The long side of the ellipse now widens both x and p: each variance is the average of e⁻²/2 and e²/2. Without squeezing, or with rotation 0 or 90, the product is 1/2.');
  // The largest draw below 1: sqrt(−2 ln 2^−53) = 8.5717..., cos(2π(1 − 2^−53)) = 1.
  const top=quadratureShots(0,1,1,()=>1-2**-53)[0];close(top,Math.sqrt(106*Math.LN2),1e-6);
  const half=[.5,.25],quarter=quadratureShots(1,9,1,()=>half.shift()!)[0];close(quarter,1);

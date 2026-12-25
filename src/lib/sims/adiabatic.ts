@@ -56,7 +56,7 @@ export function avoidedText(time:number,gap:number){
 }
 export const compareText=()=>'Three runs that end near 99%: '+[[1,12.5],[.5,49],[.25,192]].map(([d,t])=>'minimum gap '+d+', T = '+t+': '+about(avoidedPath(t,d).at(-1)!.ground)).join('; ')+'.';
 
-const ratio=adiabaticScale(.5)/adiabaticScale(1);
-export const avoidedGuess=makeGuess({question:'Halve the minimum gap from 1 to 0.5. How much larger is the rough time scale?',choices:['2 times','4 times','Same'],answer:[2,4,1].indexOf(ratio),why:'Change "Minimum gap" from 1 to 0.5: the rough time scale goes from 2 to 8, because the gap is squared. This is a rule of thumb. It promises no success probability.'});
+const halved=avoidedPath(12.5,.5).at(-1)!.ground;
+export const avoidedGuess=makeGuess({question:'With minimum gap 1 and total time 12.5, a run ends in the ground state about 99% of the time. Keep the time and halve the gap to 0.5. How likely is the ground state at the end now?',choices:['Still about 99%','About 70%','Less than 10%'],answer:halved>.985?0:halved>.65&&halved<.75?1:halved<.1?2:-1,why:'Set "Minimum gap" to 0.5 and keep "Total evolution time (ħ = 1)" at 12.5: about 69%. The gap is squared in the rough time scale, so that scale grows from 2 to 8, and 12.5 is no longer much larger.'});
 const end1=path(1).at(-1)!.ground;
 export const guess=makeGuess({question:'The rough time scale of this path is about 0.71. How likely is the ground state at the end of a run with total time 1?',choices:['More than 95%, because 1 is more than 0.71','Between 50% and 60%','Less than 10%'],answer:end1>.95?0:end1>.5&&end1<.6?1:end1<.1?2:-1,why:'Set "Total evolution time (ħ = 1)" to 1 and go to the last step: about 58%. The state starts as |+⟩, which already gives |0⟩ with 50%, and in this short time it moves only a little. T must be much larger than 0.71, not just larger.'});

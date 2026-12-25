@@ -73,7 +73,7 @@ test('each menu setting agrees with explicit component midpoint evolution and in
    assert.ok(a.psi.every(y=>q.abs2(y)>0));close(q.norm2(a.psi),1,1e-10);
   }
  }
- assert.equal(guess.answer,1);assert.equal(avoidedGuess.choices[avoidedGuess.answer],'4 times');
+ assert.equal(guess.answer,1);assert.equal(avoidedGuess.choices[avoidedGuess.answer],'About 70%');
 });
 test('invalid paths rejected, zero runtime leaves the initial state unchanged',async()=>{
  for(const t of [-1,Infinity,NaN])assert.throws(()=>evolution(t));
@@ -129,8 +129,10 @@ test('fixed words, labels named in the Guess, and the limits of the inputs',asyn
  assert.equal(m.path(1,10).length,11);assert.throws(()=>m.path(-1),/^Error: Expected finite nonnegative time$/);
  assert.throws(()=>m.adiabaticScale(0),/^Error: Expected positive finite gap$/);
  assert.equal(m.avoidedPath(1,1,10).length,11);
- assert.equal(m.avoidedGuess.question,'Halve the minimum gap from 1 to 0.5. How much larger is the rough time scale?');
+ assert.equal(m.avoidedGuess.question,'With minimum gap 1 and total time 12.5, a run ends in the ground state about 99% of the time. Keep the time and halve the gap to 0.5. How likely is the ground state at the end now?');
  assert.equal(m.guess.question,'The rough time scale of this path is about 0.71. How likely is the ground state at the end of a run with total time 1?');
- assert.deepEqual(m.avoidedGuess.choices,['2 times','4 times','Same']);assert.match(m.avoidedGuess.why,/^Change "Minimum gap" from 1 to 0\.5: the rough time scale goes from 2 to 8,/);
+ assert.deepEqual(m.avoidedGuess.choices,['Still about 99%','About 70%','Less than 10%']);assert.equal(m.avoidedGuess.why,'Set "Minimum gap" to 0.5 and keep "Total evolution time (ħ = 1)" at 12.5: about 69%. The gap is squared in the rough time scale, so that scale grows from 2 to 8, and 12.5 is no longer much larger.');
+ // Independent end values (Runge-Kutta, 60000 steps).
+ assert.ok(Math.abs(m.avoidedPath(12.5,1).at(-1)!.ground-.99148954)<1e-6);assert.ok(Math.abs(m.avoidedPath(12.5,.5).at(-1)!.ground-.69223814)<1e-6);
  assert.deepEqual(m.guess.choices,['More than 95%, because 1 is more than 0.71','Between 50% and 60%','Less than 10%']);assert.match(m.guess.why,/^Set "Total evolution time \(ħ = 1\)" to 1 and go to the last step: about 58%\./);
 });

@@ -106,7 +106,7 @@ test('a real difference is printed as a number, rounding noise is not',()=>{
 // Two turns by 180° make a full turn: Z Z = I.
 test('Guess: two 180° spiders fuse to a plain wire',async()=>{
  const {guess}=await import('./zx-calculus.ts');matrix(q.matMul(q.Z,q.Z),q.I);
- assert.deepEqual(guess,{question:'Two Z spiders, both at 180°, are joined by one ordinary wire. What do they fuse to?',
+ assert.deepEqual(guess,{question:'Two Z spiders, both at 180° and each with one input and one output, are joined by one ordinary wire. What do they fuse to?',
   choices:['A Z spider at 180°','A Z spider at 90°','A plain wire','Nothing: the two cancel to the number 0'],answer:2,
   why:'Set Diagram to Z fusion, Phase α and Phase β to 180, then press Rewrite diagram. The angles add to 360°, a full turn, which is 0°. A Z spider at 0° with one input and one output is a plain wire. In gates: Z twice is the identity.'});
 });

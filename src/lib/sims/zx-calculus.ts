@@ -51,7 +51,7 @@ export function rewriteText(rule:string,a:string,b:string,rewritten:boolean):str
  return (rewritten?'Rewritten: ':'Original: ')+text+' Both drawings give the same map for every '+(cnot||through?'two-qubit':'one-qubit')+' input. Largest difference between matrix entries: '+gapText(gap)+'.';
 }
 export const guess=makeGuess({
- question:'Two Z spiders, both at 180°, are joined by one ordinary wire. What do they fuse to?',
+ question:'Two Z spiders, both at 180° and each with one input and one output, are joined by one ordinary wire. What do they fuse to?',
  choices:['A Z spider at 180°','A Z spider at 90°','A plain wire','Nothing: the two cancel to the number 0'],
  answer:[180,90,0].indexOf(fusedDegrees('180','180')),
  why:'Set Diagram to Z fusion, Phase α and Phase β to 180, then press Rewrite diagram. The angles add to 360°, a full turn, which is 0°. A Z spider at 0° with one input and one output is a plain wire. In gates: Z twice is the identity.'

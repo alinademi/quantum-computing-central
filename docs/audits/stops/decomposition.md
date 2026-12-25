@@ -45,7 +45,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 ## Findings
 
 - F1, P2, L6, L16, L22: dc-06. Fixed in 5bafc3a989f3baff0ed6361536a1de134f56d3d9. The kid level also used "complex amplitudes".
-- F2, P2, S: dc-08. The row now says "0 up to rounding (below 10⁻¹²)"; a larger gap would print as a number. Fixed in the same commit.
+- F2, P2, S: dc-08. The row now says "0, apart from computer rounding below 10⁻¹²"; a larger gap would print as a number. Fixed in the same commit.
 - F3, P3, S7, S20: dc-09. No visitor can reach it. Fixed in the same commit.
 - F4, P3: the student level had no numbers for the count or the elimination, and the Givens rotation was named, not given; the CNOT lower bound was missing; the Guess reason did not name the control "Step"; "Generic exact gate lower bound" is now a plain sentence; angles had 12 decimals and now have two with "≈"; two picks opened abstracts. Fixed in the same commit.
 
@@ -68,7 +68,7 @@ The strongest attack that failed: a unitary with zeros, equal phases or a permut
 | dc-14 | Three qubits: 63 parameters, at least 5 gates | PROVEN | Proof 3 |
 | dc-15 | The Givens matrix is unitary and maps (a, b) to (r, 0) | PROVEN | Proof 1 |
 | dc-16 | ⌈(4ⁿ − 3n − 1)/4⌉ CNOTs for almost every unitary, with CNOTs and one-qubit gates only; 3 for n = 2 | PROVEN and SOURCE-VERIFIED | Proof 4; Shende, Markov and Bullock, PDF p. 2 |
-| dc-17 | "0 up to rounding (below 10⁻¹²)" for each of the six factor lists | PROVEN by calculation | Largest gap 5.2 × 10⁻¹⁶; tested |
+| dc-17 | "0, apart from computer rounding below 10⁻¹²" for five of the six factor lists, and "0" for the two-level factors of SWAP | PROVEN by calculation | Largest gap 5.2 × 10⁻¹⁶; tested |
 
 ## Changed claims, 2026-12-25, revision 79f05ae236a7922f7049c1f2cb967049373fd0d3
 

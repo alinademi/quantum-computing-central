@@ -107,5 +107,25 @@ test('guess agrees with the independently calculated starting example', () => {
 
 test('lab shows the hand-worked matrix product and shape',()=>{
   const shown=Object.fromEntries(mathLab.run({u:'1;2',v:'3;i',a:'1 2',b:'0 1;i 0'}).map(r=>[r.label,r.value]));
-  for(const [label,value] of Object.entries({'A ⊗ B':'[0, 1, 0, 2] [i, 0, 2i, 0]','Shape of A ⊗ B':'2 rows × 4 columns','(A ⊗ B)(u ⊗ v)':'[5i, 15i]ᵀ'}))assert.equal(shown[label],value,label);
+  for(const [label,value] of Object.entries({'A ⊗ B':'[0, 1, 0, 2] [i, 0, 2i, 0]','Shape of A ⊗ B':'2 rows × 4 columns','(A ⊗ B)(u ⊗ v)':'[5i, 15i]ᵀ','(Au) ⊗ (Bv)':'[5i, 15i]ᵀ'}))assert.equal(shown[label],value,label);
+});
+
+test('when the sizes do not fit, the lab says so, also when the full product would have a size that fits',()=>{
+  // A is 1 by 2, B is 1 by 3 and u ⊗ v has 6 entries, but A cannot act on the 3 entries of u.
+  const text='For the local action, A needs one column per entry of u, and B one per entry of v.';
+  for(const input of [{u:'1;2;3',v:'1;2',a:'1 2',b:'1 2 3'},{u:'1;2',v:'1;2',a:'1 2',b:'1 2 3'},{u:'1;2;3',v:'1;2;3',a:'1 2',b:'1 2 3'}]){
+    const rows=mathLab.run(input);
+    assert.equal(rows.length,5);
+    assert.deepEqual(rows[4],{label:'Apply the product to u ⊗ v',value:text});
+  }
+});
+
+test('each wrong shape gets its own message',()=>{
+  const shape={name:'InputError',message:'Each matrix needs at least one row and column, with equal row lengths.'};
+  for(const bad of [[],[[]],[[g(1n)],[g(1n),g(2n)]]])assert.throws(()=>kronecker(bad,M('1')),shape);
+  const column={name:'InputError',message:'Both vectors must be columns (one entry per row).'};
+  assert.throws(()=>vectorTensor(M('1 2'),M('1')),column);
+  assert.throws(()=>vectorTensor(M('1'),M('1 2')),column);
+  for(const [key,start] of [['u','Vector u, row 1'],['v','Vector v, row 1'],['a','Matrix A, row 1'],['b','Matrix B, row 1']])
+    assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
 });

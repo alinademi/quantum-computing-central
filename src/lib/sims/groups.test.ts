@@ -91,7 +91,7 @@ test('calculator examples and rejected memberships or invalid input',()=>{
   assert.equal(runMathLab(mathLab,{...d,N:'1'})[0].value,'{0}');
   assert.throws(()=>runMathLab(mathLab,{...d,a:'2'}),/coprime/);
   assert.throws(()=>runMathLab(mathLab,{...d,N:'0'}),/1 to 64/);
-  assert.throws(()=>runMathLab(mathLab,{...d,N:'65'}),/1 to 64/);
+  for(const N of ['65','','x'])assert.throws(()=>runMathLab(mathLab,{...d,N}),/1 to 64/);
   assert.throws(()=>pauliMultiply(16,0),/Pauli/);
 });
 

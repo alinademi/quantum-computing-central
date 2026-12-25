@@ -126,6 +126,7 @@ test('large exact integer arithmetic, default lab readouts, malformed and out-of
   assert.throws(()=>convergents([1n,0n]));
   assert.throws(()=>closestFraction(1n,2n,0n));
   assert.throws(()=>closestFraction(1n,2n,10_001n));
+  for (const limit of ['0','10001','10,000','x']) assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),limit}),/1 to 10000/);
   const invalidValues: Record<string, string>[] = [{num:'1.5'}, {num:'1'.repeat(41)}, {den:'0'}, {limit:'-1'}, {limit:'10001'}];
   for (const bad of invalidValues)
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));

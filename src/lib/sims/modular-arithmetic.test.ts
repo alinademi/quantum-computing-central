@@ -71,7 +71,7 @@ test('integer values beyond Number safe range stay exact, and invalid inputs are
   assert.equal(runMathLab(mathLab,{a:'-2',b:'0',N:'5'})[0].value,'3');
   assert.equal(runMathLab(mathLab,{a:'2',b:'0',N:'4'})[7].value,'Undefined: a and N are not coprime.');
   assert.throws(()=>runMathLab(mathLab,{...d,N:'0'}),/1 to 256/);
-  assert.throws(()=>runMathLab(mathLab,{...d,N:'257'}),/1 to 256/);
+  for(const N of ['257','','x','1.5'])assert.throws(()=>runMathLab(mathLab,{...d,N}),/1 to 256/);
 });
 
 test('guess agrees with the independently calculated starting example', () => {

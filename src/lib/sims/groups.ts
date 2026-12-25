@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Finite groups of integer residues and one-qubit Pauli matrices with phases.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
-import { mod, gcd, orderOrbit, parseInteger } from './modular-arithmetic.ts';
+import { mod, gcd, orderOrbit, parseInteger, parseWithin } from './modular-arithmetic.ts';
 
 type Operation = 'add'|'multiply';
 type FiniteGroup<T> = {
@@ -80,7 +80,7 @@ export const mathLab:MathLab={
     {key:'B',label:'Second Pauli B',initial:'2',options:pauliOptions},
   ],
   run:values=>{
-    const N=parseInteger(values.N,'N'),operation=values.operation as Operation;
+    const N=parseWithin(values.N,'Modulus N',1n,64n),operation=values.operation as Operation;
     const G=residueGroup(N,operation),a=mod(parseInteger(values.a,'a'),N),b=mod(parseInteger(values.b,'b'),N);
     if(!G.elements.includes(a)||!G.elements.includes(b))
       throw new InputError('For multiplication choose a and b coprime to N. Otherwise select addition.');

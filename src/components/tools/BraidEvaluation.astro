@@ -10,19 +10,19 @@ import {lab} from '../../lib/sims/jones-polynomial.ts';
  <p class="note">The braid sketch shows the repeated crossing pattern before closure. The crossings are positive: the strand on top runs from lower left to upper right. The complex-plane point is the classical normalized polynomial evaluation, not an amplitude of a simulated quantum circuit.</p>
 </qce-braid-evaluation>
 <script>
- import {lab,bracket,crossing} from '../../lib/sims/jones-polynomial.ts';
+ import {lab,bracket,crossing,count} from '../../lib/sims/jones-polynomial.ts';
  import {deg} from '../../lib/sims/gate-lab.ts';
  import {connect,select,put,textAt,signal,ink,paper,rows,fmt} from '../../lib/algorithm-ui.ts';
  class BraidEvaluation extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
   const n=+v.n,s=select<SVGSVGElement>(this,'[data-braid]'),t=select<SVGSVGElement>(this,'[data-value]'),r=bracket(n,deg(v.phi)),a=lab.run(v);
-  s.setAttribute('viewBox','0 0 340 230');s.replaceChildren();textAt(s,90,15,n+' crossings');textAt(s,240,15,'Algebra basis');
+  s.setAttribute('viewBox','0 0 340 230');s.replaceChildren();textAt(s,90,15,count(n));textAt(s,240,15,'Algebra basis');
   for(let j=0;j<n;j++){const strand=([x1,y1,x2,y2]:readonly number[],stroke:string,width:number)=>put(s,'path',{d:'M'+x1+' '+(27+j*32+y1)+'L'+x2+' '+(27+j*32+y2),stroke,'stroke-width':width,fill:'none'});strand(crossing.under,ink,3);strand(crossing.over,paper,8);strand(crossing.over,ink,3);}
   put(s,'path',{d:'M181 28V90M218 28V90',stroke:ink,'stroke-width':3,fill:'none'});
   put(s,'path',{d:'M258 28Q277 65 296 28M258 90Q277 53 296 90',stroke:ink,'stroke-width':3,fill:'none'});
   textAt(s,200,108,'I');textAt(s,277,108,'e');textAt(s,240,145,'Bⁿ = uI + ve');textAt(s,90,213,n%2?'Knot after closure':'2-component link');
   t.setAttribute('viewBox','0 0 340 220');t.replaceChildren();const range=Math.max(1,Math.ceil(Math.max(Math.abs(r.jones.re),Math.abs(r.jones.im)))),x=(z:number)=>170+83*z/range,y=(z:number)=>105-83*z/range;
   put(t,'path',{d:'M87 105H253M170 22V188',stroke:ink,fill:'none'});textAt(t,258,109,'Re','start');textAt(t,176,17,'Im','start');textAt(t,87,122,String(-range));textAt(t,253,122,String(range));textAt(t,164,26,String(range),'end');textAt(t,164,190,String(-range),'end');put(t,'line',{x1:170,y1:105,x2:x(r.jones.re),y2:y(r.jones.im),stroke:signal,'stroke-width':2});put(t,'circle',{cx:x(r.jones.re),cy:y(r.jones.im),r:5,fill:signal,stroke:ink});textAt(t,170,211,'Jones value');
-  select(this,'.algorithm-status').textContent='Classical input: '+n+' positive crossings at phase '+v.phi+' degrees. Jones value: real '+fmt(r.jones.re)+', imaginary '+fmt(r.jones.im)+'.';rows(select(this,'dl'),a.flatMap(q=>q.rows??[]));
+  select(this,'.algorithm-status').textContent='Classical input: '+count(n,'positive ')+' at phase '+v.phi+' degrees. Jones value: real '+fmt(r.jones.re)+', imaginary '+fmt(r.jones.im)+'.';rows(select(this,'dl'),a.flatMap(q=>q.rows??[]));
  });}}
  if(!customElements.get('qce-braid-evaluation'))customElements.define('qce-braid-evaluation',BraidEvaluation);
 </script>

@@ -35,11 +35,20 @@ const message = (lab: MathLab, key: string, value: string): string => {
   return assert.fail(key + ' accepted ' + JSON.stringify(value));
 };
 
-test('Given a comma in a matrix or vector, then every lab refuses it and says to use a space', () => {
+test('Given a comma in a matrix or vector, then every lab refuses it and says how to separate entries', () => {
   for (const [name, lab, key] of [...inputs, ['svd-polar', svdPolar, 'a'] as const])
     for (const value of ['1,1', '1,0;0,1', '1, 0; 0, 1'])
-      assert.match(message(lab, key, value), /put a space, not a comma, between entries. Write a complex number as 1\+2i/, name + ' ' + key);
+      assert.match(message(lab, key, value), /do not use a comma\. Put a space between entries in a row and a semicolon between rows\. Write a complex number as 1\+2i\./, name + ' ' + key);
   assert.match(message(eigen, 'a', '2,1;1,2'), /with a space between entries/);
+});
+
+test('Given a refused comma in a column, when a semicolon replaces it as the message says, then the lab runs', () => {
+  for (const [name, lab, key] of inputs.filter(row => row[5] === 1)) {
+    assert.match(message(lab, key, '1,1'), /semicolon between rows/, name + ' ' + key);
+    assert.ok(runMathLab(lab, { ...defaults(lab), [key]: '1;1' }).length > 0);
+  }
+  const kept = runMathLab(projectors, { v: '1;1', x: '3;1' }).find(row => row.label === 'Kept part Px');
+  assert.equal(kept?.value, '[2] ; [2]');
 });
 
 test('Given a wrong part or size, then the message names the limits of that lab', () => {

@@ -596,6 +596,14 @@ test('audit: whole readouts, to the last word', () => {
   assert.equal(s.readout('random', s.randomState({ phi: 40, ta: 0, tb: 0 }), 0, 0, [0, 0, 0, 0]), "Started as 00, then an RY gate on A, a CNOT from A to B, and an RY gate on each qubit, all with random settings, which gives a random real state. Schmidt coefficients: about 0.77 and about 0.64. Schmidt rank 2: entangled (entropy about 0.98 bits). A's basis is turned 0°, B's 0°. A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances about 59% and about 41%: the coefficients are about 0.77 and about 0.64, since a pair's chance is |coefficient|². No pairs sent yet.");
 });
 
+test('audit: "(very close)" starts below 1%', () => {
+  // With A at 0° and B at b°, A and B differ on sin²(45° − b): 1.94% at 37°, 1.09% at 39°, 0.76% at 40°.
+  const at = (b: number) => s.readout('lopsided', s.lopsidedState(), 0, b, [0, 0, 0, 0]);
+  assert.match(at(37), / A and B differ on about 2% of pairs, so these are not Schmidt bases\. Turn /);
+  assert.match(at(39), / A and B differ on about 1% of pairs, so these are not Schmidt bases\. Turn /);
+  assert.match(at(40), / A and B differ on about 0\.8% of pairs, so these are not Schmidt bases \(very close\)\. Turn /);
+});
+
 test('audit: a coefficient or an amplitude below 1 never shows as 1', () => {
   // cos 5° = 0.996195, sin 5° = 0.087156; cos 1° = 0.999848.
   const st = [q.c(Math.cos(Math.PI / 36)), q.c(0), q.c(0), q.c(Math.sin(Math.PI / 36))];

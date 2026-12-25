@@ -397,7 +397,9 @@ test('numbers: two decimals, a real minus sign, never −0.00, and 0 or 1 only f
   assert.equal(t.eigText(-0.05), '−0.05');
   assert.equal(t.eigText(0.0004), 'just above 0');
   assert.deepEqual([0, -5e-13, 0.0051, 0.9999].map(t.eigText), ['0.00', '0.00', '0.01', '0.9999']);
-  assert.deepEqual([0, 0.0004, 0.0006, 0.0999, 0.1].map(t.dist), ['0.000', 'under 0.001', '0.001', '0.100', '0.10']);
+  assert.deepEqual([0, 0.0004, 0.0005, 0.0006, 0.0999, 0.1].map(t.dist), ['0.000', 'under 0.001', '0.001', '0.001', '0.100', '0.10']);
+  // The fully mixed state, only Y, 5,005 of 10,000: α = 0.001, distance 0.0005.
+  assert.match(t.describe(t.PRESETS[5].t, [false, true, false], { plus: [0, 5005, 0], total: [0, 10000, 0] }), / Trace distance from the rebuilt state to the truth: 0\.001\.$/);
   assert.deepEqual([1, 1 + 1e-13, 1.004, 0.996, 1.006, 0.6].map(t.lenText), ['1.00', '1.00', 'just above 1', 'just under 1', '1.01', '0.60']);
   assert.equal(t.chosenText([true, true, true]), 'X, Y and Z');
   assert.equal(t.chosenText([true, false, true]), 'X and Z');
@@ -552,6 +554,10 @@ test('drawing: the disc of matching states is even in area, one point sits in th
 test('typical raw error with uneven shots and coordinates: √(0.64/10 + 0.91/20 + 1/40)/2 for r = (0.6, 0.3, 0)', () => {
   close(t.rmsError([0.6, 0.3, 0], [10, 20, 40], ALL), Math.sqrt(0.64 / 10 + 0.91 / 20 + 1 / 40) / 2);
   close(t.rmsError([0.6, 0.3, 0.2], [10, 0, 40], [true, false, true]), Math.sqrt(0.64 / 10 + 0.09 + 0.96 / 40) / 2);
+  // X never measured: its 0.6² stays, Y and Z still count with their own shots.
+  close(t.rmsError([0.6, 0.3, 0.2], [0, 20, 40], [false, true, true]), Math.sqrt(0.36 + 0.91 / 20 + 0.96 / 40) / 2);
+  // Tilted pure state (sin 60° cos 40°, sin 60° sin 40°, ½), only Y and Z ticked, 100 shots each: ½√(0.440116 + 0.006901 + 0.0075) = 0.337.
+  assert.equal(t.dist(t.rmsError(t.truthVec(t.PRESETS[3].t), [0, 100, 100], [false, true, true])), '0.34');
 });
 test('drawing: no two points of the disc or the ball fall together', () => {
   const near = (ps: Vec3[]) => Math.min(...ps.flatMap((p, i) => ps.slice(i + 1).map((r) => 2 * t.traceDistance(p, r))));

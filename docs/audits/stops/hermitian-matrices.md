@@ -96,3 +96,7 @@ No P1 or P2 in this audit. The P3s were fixed later, in `731ce6be590e11dca081466
 ## Not checked
 
 Screen readers (#587). Observables on hardware: the lesson claims only the ideal model.
+
+## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
+
+PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; about 90 edge inputs over the ten labs of #646 included scalar matrices and irrational roots.

@@ -65,3 +65,7 @@ In Chromium: defaults, comma input, wrong shapes, empty, zero, `2 - i`, `j`, 100
 ## Not checked
 
 Screen reader (#587). Nielsen and Chuang 2.1.6 and the Microsoft Katas, named in the curriculum row, were not opened; no claim on the page leans on them.
+
+## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
+
+PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; the lesson was sent back twice (the adjoint was not defined, then a kid sentence lacked its condition, shown by a counterexample in a slanted basis), and 100,000 random inputs to the shared matrix reader, old against new, differed only where there was a comma.

@@ -62,3 +62,7 @@ In Chromium: defaults, defective, quarter turn, zero matrix, lower triangular, i
 ## Not checked
 
 Screen reader (#587). Nielsen and Chuang 2.1.5, the Microsoft Katas and MIT 18.06, named in the curriculum row, were not opened; no claim on the page leans on them.
+
+## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
+
+PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; about 90 edge inputs over the ten labs of #646 included defective and scalar matrices and complex and irrational roots.

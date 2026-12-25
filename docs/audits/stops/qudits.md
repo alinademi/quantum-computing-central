@@ -49,7 +49,7 @@ The journal version of Lanyon et al. was not read.
 
 All 3,610 settings (d = 2 to 6, 361 steps, with and without the last gate) were rebuilt: amplitudes, odds and texts. Numbers: 0 differences before and after. The first readout said "gives 1 every time", the answer of the Guess under which it stands. Rounded chances had no "about" (1/6 as "17%"), and the chances near 0% and 100% were cut to one decimal without a word. After the fix: 0 differences in 7,220 texts, and the page gave the same texts at all 3,610 settings. Hostile slider values stay in range. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding. The controls work by keyboard, and the smallest is 44px.
 
-`t/mutall.mjs` changed the lab file in 335 places, one at a time (312 before). The tests see 300 (221 before). The 35 left cannot change a number, a verdict or an answer: another order of a product, sum, minimum or maximum, a limit that no setting hits exactly, a sum of odds that is 1 already, texts for powers that d ≤ 6 never reaches. Two limits of the drawing are also not tested: where a pile of dots fits exactly, and a canvas of exactly 50px per result. They move only the size or the row of the dots.
+The last run changed S in 335 places, one at a time; `qudits.test.ts` ran (only this file). The tests see 306, 1 of them by a run that never ends (221 of 312 before). Each of the other 29 was then run over all 3,610 settings, and canvases from 180 to 1100px in half pixels. All but one of them change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a product, sum, minimum or maximum, `<` against `<=` at a limit that is not reached, and texts for powers that d ≤ 6 never reaches. One more, the division of the odds by their sum (in `odds`), changes only the result of a draw that equals a limit to about 16 digits, because the sum is 1 already. The two limits of the drawing now have a test: a pile of dots that fills its box exactly (no canvas from 180 to 1100px gives one), and a canvas of exactly 50px per result, which keeps one row of piles.
 
 ## Findings
 
@@ -60,10 +60,12 @@ All 3,610 settings (d = 2 to 6, 361 steps, with and without the last gate) were 
 | P2 | T, C | 91 changes of the lab were seen by no test, and the note under the picture was in no test | [ea45be27](https://github.com/alinademi/quantum-computing-central/commit/ea45be273a722dee7e270a16fde77534865a8abe), [0b1ea073](https://github.com/alinademi/quantum-computing-central/commit/0b1ea073a820ffc5339ec2250a72a3abcaf42f44), [30c2a0a3](https://github.com/alinademi/quantum-computing-central/commit/30c2a0a37bdb0a0d89a65a4660730f6f4bb27014), [5a953660](https://github.com/alinademi/quantum-computing-central/commit/5a9536604981b1ad3c00447f1161fb316fdfa3fb) |
 | P3 | S:238 to 270 | Rounded chances without "about"; the exact ½ for d = 4 as "about 0.50" | [ea45be27](https://github.com/alinademi/quantum-computing-central/commit/ea45be273a722dee7e270a16fde77534865a8abe) |
 | P3 | L:36, 52, 58, 62 | qd-08, qd-10, qd-11 | [466f11c5](https://github.com/alinademi/quantum-computing-central/commit/466f11c586824fd500614128cb1597e07dd0ab49) |
+| P3 | L:50 | "Maximally mixed" now says "fully mixed" | [35fc3d5f](https://github.com/alinademi/quantum-computing-central/commit/35fc3d5ffafe8a691d691d45be4031e01e0ff4f8) |
+| P2 | T | The limits of the drawing and the scaling of a draw were seen by no test | [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 
-## Changed claims, 2026-12-25, revision 5a9536604981b1ad3c00447f1161fb316fdfa3fb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The kid level explains levels, the inverse Fourier gate, the phase step and the clock steps. The student level says that no other step gives a certain result. The engineer level says that shift and clock have order d and are not Hermitian for d ≥ 3, and gives the gate counts of Lanyon et al. The lab says "about" for rounded chances and shows 1/d.
+The kid level explains levels, the inverse Fourier gate, the phase step and the clock steps. The student level says that no other step gives a certain result. The engineer level says that shift and clock have order d and are not Hermitian for d ≥ 3, and gives the gate counts of Lanyon et al. The lab says "about" for rounded chances and shows 1/d. The engineer level says "fully mixed", like the other lessons.
 
 ## Not checked
 

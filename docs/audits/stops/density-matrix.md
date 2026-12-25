@@ -8,7 +8,7 @@ Checks ran in plain Python 3.12 with matrices written out by hand and the expone
 
 | ID | Claim (file:line) | Type and hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| de-01 | ρ is Hermitian, has no negative eigenvalue and trace 1; pure is rank one (L:38) | Definition | SOURCE-VERIFIED | Both parts needed: diag(2, −1) has trace 1 | Watrous Section 9.1 (pp. 262, 263); Aaronson Section 6.1.1 (pp. 44, 45) |
+| de-01 | ρ is Hermitian, has no negative eigenvalue and trace 1; pure is rank one (L:38) | Definition | SOURCE-VERIFIED | Both parts needed: diag(2, −1) has trace 1 | Watrous Section 9.1 (p. 263, printed 257; corrected, p. 262 only starts the section); Aaronson Section 6.1.1 (pp. 44, 45) |
 | de-02 | Half 0, half plus gives diagonal ¾, ¼ and ¼ beside it (L:18, 30) | Worked example | PROVEN | Needs a fair coin, which the kid level did not say | P1 |
 | de-03 | The two other entries "describe coherence" (L:28) | Definition | FALSE as complete | The entries were never written and the word had no meaning | P1; ab* and a*b added; Watrous (p. 265) |
 | de-04 | Same ρ, same odds in every measurement on that system; own coin for each copy (L:6, 22, 32, 44) | Theorem | PROVEN | Shared coin: joint state differs, and the page says so | P2; Watrous (pp. 268 to 270) |
@@ -31,7 +31,7 @@ Checks ran in plain Python 3.12 with matrices written out by hand and the expone
 
 ## Source manifest
 
-All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages.
+All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages. Every cited page was opened again for the final check, and each one holds its claim. The printed page is the PDF page, but 6 lower in Watrous.
 
 | Key | URL | Version | SHA-256 | Places read |
 |---|---|---|---|---|
@@ -44,7 +44,9 @@ The arXiv pages were checked for later versions and withdrawal notes on 2026-12-
 
 All 101 chances for all pairs of the six named states and 32,000 random recipes were rebuilt, each in three bases: 106,908 comparisons of matrix, point, purity, eigenvalues, odds and every text. Before the fix an exact 99% or 1% showed as "over 99%" or "under 1%" at 32 settings (for example 0 with chance 2%, else plus, +/− basis), and exact half percents were sometimes rounded down (0 or minus at 17%: 8.5% as 8%). After the fix: 0 differences. On the page, every control and hostile slider values gave the calculated text. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding.
 
-The final run changed the lab file in 333 places, one at a time. The tests see 297 (262 of 319 before). The other 36 cannot change a result: other order of a product, `<` against `<=` at a limit that is never hit, and terms of the camera that are always 0.
+Rounded odds, lengths and purities now say "about". After that change 90,000 readouts (30,000 random recipes in three bases) were compared again with own numbers in Python, 0 differences, and the page gave the same text at 900 of them.
+
+The last run changed S in 349 places, one at a time; `density-matrix.test.ts` ran (only this file). The tests see 314 (262 of 319 before). Each of the other 35 was then run over the 5 recipes with all 101 chances, a grid of angles and 20,000 random recipes, in three bases, and 360 turns of the ball. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a product, `<` against `<=` at a limit that is not reached, and terms of the camera that are always 0.
 
 ## Findings
 
@@ -55,10 +57,15 @@ The final run changed the lab file in 333 places, one at a time. The tests see 2
 | P2 | L:28 | de-03 | [50d62105](https://github.com/alinademi/quantum-computing-central/commit/50d62105fa013ad68005afef1312d18c687d2b30) |
 | P2 | C:88 | de-09 | [08cfad5f](https://github.com/alinademi/quantum-computing-central/commit/08cfad5f1131fbc369ef333e8d1e76d365572deb) |
 | P3 | L:16, 20; S:286 | Fair coin; "pure state" at the kid level; the Guess reason could be read as a choice of two | [08cfad5f](https://github.com/alinademi/quantum-computing-central/commit/08cfad5f1131fbc369ef333e8d1e76d365572deb), [d6980404](https://github.com/alinademi/quantum-computing-central/commit/d698040448df57e6d9325db78c39a8a82124c9af) |
+| P2 | S:282 | The start of the lab showed 75%, the answer of the Guess. It now asks for 20% of A (60%) | [9cb2b9c8](https://github.com/alinademi/quantum-computing-central/commit/9cb2b9c870c237013e6a8bf250dbdf15b0415331) |
+| P2 | L:16 to 32 | Kid level: ρ, θ, φ, Bloch vector, coherence, purity and eigenvalues stand in the lab and were not explained; the student level did not explain the last two | [9cb2b9c8](https://github.com/alinademi/quantum-computing-central/commit/9cb2b9c870c237013e6a8bf250dbdf15b0415331) |
+| P2 | S:193 to 215 | Rounded numbers were shown as exact | [9cb2b9c8](https://github.com/alinademi/quantum-computing-central/commit/9cb2b9c870c237013e6a8bf250dbdf15b0415331) |
+| P2 | T; C:15, 60, 88 | 4 changes that alter a shown text, a draw or the drawing were seen by no test; the key, the hint and the note were in no test | [9cb2b9c8](https://github.com/alinademi/quantum-computing-central/commit/9cb2b9c870c237013e6a8bf250dbdf15b0415331), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
+| P3 | L:52 | "Completely mixed" where the other lessons say "fully mixed" | [9cb2b9c8](https://github.com/alinademi/quantum-computing-central/commit/9cb2b9c870c237013e6a8bf250dbdf15b0415331) |
 
-## Changed claims, 2026-12-25, revision 08cfad5f1131fbc369ef333e8d1e76d365572deb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The kid level says that the coin is fair and what a pure state is. The student level writes the two other entries and says what coherence is. The lab shows exact 1%, 99% and half percents as they are, and its note says which mixes reach every point of the ball.
+The kid level says that the coin is fair and what a pure state is. The student level writes the two other entries and says what coherence is. The lab shows exact 1%, 99% and half percents as they are, and its note says which mixes reach every point of the ball. Kid and student level explain purity and eigenvalues, the kid level also the other words of the lab. The engineer level says "general measurement (POVM)" and "fully mixed". The lab marks rounded numbers, and the Guess asks for 20% of |0⟩.
 
 ## Not checked
 

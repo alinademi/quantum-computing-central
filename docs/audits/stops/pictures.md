@@ -31,7 +31,7 @@ Checks ran in plain Python 3.12 with matrices written out by hand and the expone
 
 ## Source manifest
 
-All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages.
+All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages. Every cited page was opened again for the final check, and each one holds its claim. The printed page is the PDF page.
 
 | Key | URL | Version | SHA-256 | Places read |
 |---|---|---|---|---|
@@ -45,7 +45,9 @@ The arXiv pages were checked for later versions and withdrawal notes on 2026-12-
 
 All 2166 settings (2 drives, 3 measurements, 361 angles) were rebuilt from the series for U: state, axis, both chances, both angles and every text, with 0 differences after the fix. On the page, every control and hostile slider values gave the calculated text, and the counts add up to 100. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding.
 
-The final run changed the lab file in 272 places, one at a time. The tests see 238 (194 of 258 before). The other 34 cannot change a result: other order of a product or of an inner product whose size alone is used, `<` against `<=` at a limit that is never hit, and the tolerance in the Guess.
+The point of the state now says that it is rounded. After that change all 2166 readouts and slider texts were compared again with own numbers in Python, 0 differences, and the page gave the same text at 722 settings.
+
+The last run changed S in 265 places, one at a time; `pictures.test.ts` ran (only this file). The tests see 237 (194 of 258 before). Each of the other 28 was then run over all 2166 settings, with 0, 100 and a random number of first results. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a sum, product, inner product or limit, `<` against `<=` at a limit that is not reached, float dust, and the tolerance in the Guess.
 
 ## Findings
 
@@ -57,10 +59,14 @@ The final run changed the lab file in 272 places, one at a time. The tests see 2
 | P2 | S:255 | The Guess reason named no control as the page does | [0295624d](https://github.com/alinademi/quantum-computing-central/commit/0295624def6000852c18b4e7e50c19803d312efd) |
 | P2 | T | 64 changes of the lab were seen by no test | [0295624d](https://github.com/alinademi/quantum-computing-central/commit/0295624def6000852c18b4e7e50c19803d312efd) |
 | P3 | L:6, 54 | pi-02; r(t) and m had no meaning | [263aa10d](https://github.com/alinademi/quantum-computing-central/commit/263aa10d35139ccaf5fe5dc9b5a4100539013a01) |
+| P2 | S:250 | The start of the lab showed 75%, the answer of the Guess. It now asks for 120° (25%) | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66) |
+| P2 | L:16 to 34 | Kid level: the names of the two pictures, drive, observable, "commutes" and "conserved" were not explained; the student level did not say when an observable stays | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66) |
+| P3 | S:220; L:3, 40 | Rounded coordinates shown as exact; "closed" where the other lessons say "isolated" | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66) |
+| P2 | T; C:77, 78 | 2 changes that alter a shown text or a draw were seen by no test; the key and the note were in no test | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 
-## Changed claims, 2026-12-25, revision 08cfad5f1131fbc369ef333e8d1e76d365572deb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-Observables can change, not always do. The student level says where the turn picture stops. The engineer level names the Hadamard gate, keeps the sign of a Pauli, says why n Paulis are enough and defines the adjoint channel. The lab says "about" for a rounded chance.
+Observables can change, not always do. The student level says where the turn picture stops. The engineer level names the Hadamard gate, keeps the sign of a Pauli, says why n Paulis are enough and defines the adjoint channel. The lab says "about" for a rounded chance. Kids get the names of both pictures and the words of the lab. The student level says that an observable that commutes with the Hamiltonian is conserved. The Guess asks for a 120° turn.
 
 ## Not checked
 

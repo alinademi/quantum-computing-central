@@ -47,7 +47,7 @@ No separate search for errata of the books and lecture notes was made; every for
 
 All 202 settings (0 to 100%, with and without the CNOT) and all counts of 100, 200 and 300 pairs were rebuilt from whole-number arithmetic: state, four sums, matrix, purity, angle, odds and every text to its end. Before the fix the lab opened on the Bell pair, so the odds 50% / 50% of the Guess stood on the page. Exact amplitudes such as 0.80 and 0.60 had "≈", rounded angles such as 66.4° had nothing, and an exact 28.5% (57 of 200) could show as 28%. After the fix: 0 differences. In the browser every control and hostile slider values (−5, "abc", 1e9) ran at 320 and 1280px without an error.
 
-The last run changed S in 365 places, one at a time; only T ran. It sees 324 (229 of 295 before). The other 41 cannot change what a visitor gets: the other order of a sum or product, `<` against `<=` where the two sides are never equal, a pure state read from its other column, and test names that the type check would catch.
+The last run changed S in 365 places, one at a time; `partial-trace.test.ts` ran (only this file). The tests see 325 (229 of 295 before). Each of the other 40 was then run over all 202 settings, with 1, 100, 200 and 300 pairs in a test. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a sum or product, `<` against `<=` at a limit that is not reached, a pure state read from its other column, and test names that the type check would catch.
 
 ## Findings
 
@@ -60,10 +60,12 @@ The last run changed S in 365 places, one at a time; only T ran. It sees 324 (22
 | P2 | L:46, 54 | pa-03, pa-06: no reason for "the one operator", no rule for the other part, "trine" not explained | [dad12674](https://github.com/alinademi/quantum-computing-central/commit/dad12674867d99b8a4c8233237284159ea3bcf2e) |
 | P2 | T | 66 changes of the lab were seen by no test | [4364cce4](https://github.com/alinademi/quantum-computing-central/commit/4364cce4a66679b1e6b0a521f49fb41a16481e56), [8cc4a1a7](https://github.com/alinademi/quantum-computing-central/commit/8cc4a1a75e4bf93dfd40f466569affa1068ceff4) |
 | P3 | L:30 | "Complex-conjugated" at the student level | [dad12674](https://github.com/alinademi/quantum-computing-central/commit/dad12674867d99b8a4c8233237284159ea3bcf2e) |
+| P2 | L:28 to 34 | The student level did not explain the RY gate of the lab, the purity, or why a pure A means a product | [35fc3d5f](https://github.com/alinademi/quantum-computing-central/commit/35fc3d5ffafe8a691d691d45be4031e01e0ff4f8) |
+| P2 | T | 1 change of the pair count in the readout was seen by no test | [c51cfff4](https://github.com/alinademi/quantum-computing-central/commit/c51cfff4a78b87bf5f458eb56846dccf9381c52e) |
 
-## Changed claims, 2026-12-25, revision 3f134647cfa90b514a832c4226ad0f14d7f859fb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The kid level starts with the photo and explains the lab words. The engineer level gives the rule for tracing out A, proves that the reduced state is the only one that fits, and says what a trine test is. The lab starts at 20% with no CNOT, says that a new pair clears the results, and marks rounded numbers.
+The kid level starts with the photo and explains the lab words. The engineer level gives the rule for tracing out A, proves that the reduced state is the only one that fits, and says what a trine test is. The lab starts at 20% with no CNOT, says that a new pair clears the results, and marks rounded numbers. The student level explains the RY gate, the purity and the product.
 
 ## Not checked
 

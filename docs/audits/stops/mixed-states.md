@@ -28,7 +28,7 @@ Checks ran in plain Python 3.12 with matrices written out by hand and the expone
 
 ## Source manifest
 
-All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages.
+All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages. Every cited page was opened again for the final check, and each one holds its claim. The printed page is the PDF page, but 6 lower in Watrous and 12 lower in de Wolf.
 
 | Key | URL | Version | SHA-256 | Places read |
 |---|---|---|---|---|
@@ -43,7 +43,9 @@ The arXiv pages were checked for later versions and withdrawal notes on 2026-12-
 
 All 101 settings of p were rebuilt: nine chances each, the readout, the three recipe texts and the slider text, with 0 differences after the fix. On the page, every button, a full box of shots, Clear and hostile slider values gave the right text. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding.
 
-The final run changed the lab file in 349 places, one at a time. The tests see 287 (220 before). The other 62 cannot change a result: `<` against `<=` at a limit that is never hit, conditions that hold at every p, conjugates of real numbers, and two descriptions of tests that never differ and so are never shown.
+Rounded amplitudes and odds now say "about". After that change all 101 readouts and recipe texts were compared again with own numbers in Python and on the page, 0 differences.
+
+The last run changed S in 368 places, one at a time; `mixed-states.test.ts` ran (only this file). The tests see 308 (220 before). Each of the other 60 was then run over all 101 values of p, with 0, 1, 10 and 100 shots. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): `<` against `<=` at a limit that is not reached, conditions that hold at every p, conjugates of real numbers, the other order of a product, and two descriptions of tests that are never shown.
 
 ## Findings
 
@@ -55,10 +57,14 @@ The final run changed the lab file in 349 places, one at a time. The tests see 2
 | P2 | L:30, 42 | "Pure state", ρ ≥ 0 and tr were used with no meaning on the page or in the Needs | [de4dfb88](https://github.com/alinademi/quantum-computing-central/commit/de4dfb88f1d4cc12b2229ef7f456f40ff654e7a8) |
 | P2 | docs/references.md | No source on the page for proper and improper mixtures; it replaces the de Wolf link, whose content the other two cover | [5d3bca58](https://github.com/alinademi/quantum-computing-central/commit/5d3bca58423e93430102110d973cc1584a295108) |
 | P3 | L:3, 60 | "Unlike a superposition, the picks"; "a pure pair" for an entangled one | [9ac7cf97](https://github.com/alinademi/quantum-computing-central/commit/9ac7cf9797194ad7aec8cb4ddc41783a9cad7c87) |
+| P2 | S:284 | The start of the lab showed 50%, the answer of the Guess. It now asks for the chance of + at 20% (90%) | [d41a1e15](https://github.com/alinademi/quantum-computing-central/commit/d41a1e15d0c2a94b4e395e81fb40163463c90379) |
+| P2 | L:16 to 24 | Kid level: pure state, mixed state, the names of the recipes and the gates of the lab were not explained; the third test was at no level below engineer | [d41a1e15](https://github.com/alinademi/quantum-computing-central/commit/d41a1e15d0c2a94b4e395e81fb40163463c90379) |
+| P2 | S:180 to 203 | Rounded amplitudes and odds were shown as exact | [d41a1e15](https://github.com/alinademi/quantum-computing-central/commit/d41a1e15d0c2a94b4e395e81fb40163463c90379) |
+| P2 | T; C:52 | 4 changes that alter a shown text were seen by no test; the note was in no test | [d41a1e15](https://github.com/alinademi/quantum-computing-central/commit/d41a1e15d0c2a94b4e395e81fb40163463c90379), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 
-## Changed claims, 2026-12-25, revision 08cfad5f1131fbc369ef333e8d1e76d365572deb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The student level says what a pure state is. The engineer level explains ρ ≥ 0 and tr, says that some books count pure states as mixed, and that many ensembles give the same mixed ρ. The lab says that the 0/1 and +i/−i odds are the same for all three recipes.
+The student level says what a pure state is. The engineer level explains ρ ≥ 0 and tr, says that some books count pure states as mixed, and that many ensembles give the same mixed ρ. The lab says that the 0/1 and +i/−i odds are the same for all three recipes. The kid level names pure and mixed states and explains the lab. The student level describes the third test. The engineer level says "general measurement (POVM)". The lab marks rounded numbers, and the Guess asks for 20%.
 
 ## Not checked
 

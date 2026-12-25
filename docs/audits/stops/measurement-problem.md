@@ -49,7 +49,7 @@ The arXiv listing pages were read on 2026-12-25: no withdrawal or erratum note. 
 
 The whole range of the lab was rebuilt from exact fractions, 0.9ⁿ = 9ⁿ/10ⁿ: 61 numbers of molecules and three tests. Before the fix, an exact 90.5% was shown as 91%, and rounded values such as 0.122, 86% and 0.0899% had no sign that they are rounded. The Guess named "Undo the record" and "the unitary story", and neither is on the page. After the fix: 0 differences. In the browser every control and hostile slider values (−4, "x") ran at 320 and 1280px without an error.
 
-The last run changed S in 255 places, one at a time; only T ran. It sees 236 (185 of 245 before). The other 19 cannot change what a visitor gets: the other order of a sum, product or limit, `<` against `<=` where the two sides are never equal, a branch for 0 molecules that gives the same 1, and story names that the type check would catch.
+The last run changed S in 255 places, one at a time; `measurement-problem.test.ts` and `notation-guesses.test.ts` ran (only these two). The tests see 236 (185 of 245 before). Each of the other 19 was then run over 0 to 60 molecules, three tests, 200 runs each, and canvases from 180 to 1100px in half pixels. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a sum, product or limit, `<` against `<=` at a limit that is not reached, a branch for 0 molecules that gives the same 1, and story names that the type check would catch.
 
 ## Findings
 
@@ -62,10 +62,11 @@ The last run changed S in 255 places, one at a time; only T ran. It sees 236 (18
 | P2 | S:283 | The Guess named controls that are not on the page | [7b98e92c](https://github.com/alinademi/quantum-computing-central/commit/7b98e92cba387869176f4316ccbc9c464ce5926b) |
 | P2 | T | 60 changes of the lab were seen by no test, most of them in texts | [7b98e92c](https://github.com/alinademi/quantum-computing-central/commit/7b98e92cba387869176f4316ccbc9c464ce5926b), [ef27f3d4](https://github.com/alinademi/quantum-computing-central/commit/ef27f3d429d6a9ea9a54cec29fba9b6043ac132d) |
 | P3 | C:23, 57; L:56 | "Overlap", "Born odds" and "coherent undo" were not explained | [7b98e92c](https://github.com/alinademi/quantum-computing-central/commit/7b98e92cba387869176f4316ccbc9c464ce5926b), [ebf3b88f](https://github.com/alinademi/quantum-computing-central/commit/ebf3b88f5e00d4ee04d90959e6af34fbd1302e88), [3f134647](https://github.com/alinademi/quantum-computing-central/commit/3f134647cfa90b514a832c4226ad0f14d7f859fb) |
+| P2 | L:20, 30 | Kid and student level did not say that the pointer of the lab stands in for the machine, and the kid level not what the CNOT does | [35fc3d5f](https://github.com/alinademi/quantum-computing-central/commit/35fc3d5ffafe8a691d691d45be4031e01e0ff4f8) |
 
-## Changed claims, 2026-12-25, revision 3f134647cfa90b514a832c4226ad0f14d7f859fb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The answer says that the superposition comes from the start of the qubit. All levels say that quantum mechanics describes atoms, not that a qubit is made of them. The engineer level states three claims that cannot all hold and which one each view gives up, says what Wigner's friend shows and what "improper mixture" means. The lab shows exact percents as they are and "about" beside rounded ones.
+The answer says that the superposition comes from the start of the qubit. All levels say that quantum mechanics describes atoms, not that a qubit is made of them. The engineer level states three claims that cannot all hold and which one each view gives up, says what Wigner's friend shows and what "improper mixture" means. The lab shows exact percents as they are and "about" beside rounded ones. Kid and student level say what the pointer of the lab stands for.
 
 ## Not checked
 

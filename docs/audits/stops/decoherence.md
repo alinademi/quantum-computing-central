@@ -51,7 +51,7 @@ The arXiv pages were read on 2026-12-25 for later versions and withdrawal notes:
 
 All 4,514 settings (0 to 60 particles, 37 strengths, undo on and off) with all 25 phases were rebuilt: 0 differences in the numbers before and after. Before the fix the percents were rounded without a word (45.3% as "45%", an exact 12.5% as "13%"), and the reason of the Guess named no control. After the fix: 0 differences in 22,570 texts, and the page gave the same texts at all 4,514 settings. Hostile slider values stay in range. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding. The controls work by keyboard, and the smallest is 44px.
 
-`t/mutall.mjs` changed the lab file in 247 places, one at a time (233 before). The tests see 215 (186 before). The 32 left cannot change a number, a verdict or an answer: another order of a product, sum, minimum or maximum, a limit that no setting hits exactly (the nearest value was computed), a second guard for the same zero, and the order in which the dots of a batch land.
+The last run changed S in 247 places, one at a time; `decoherence.test.ts` and `notation-guesses.test.ts` ran (only these two). The tests see 217 (186 of 233 before). Each of the other 30 was then run over 0 to 60 particles, 181 strengths, undo on and off, all 25 phases, and canvases from 180 to 1100px. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a product, sum, minimum or maximum, `<` against `<=` at a limit that is not reached, and a second guard for the same zero.
 
 ## Findings
 
@@ -62,10 +62,12 @@ All 4,514 settings (0 to 60 particles, 37 strengths, undo on and off) with all 2
 | P2 | T, C | 47 changes of the lab were seen by no test, and five notes on the page were in no test | [5e82d674](https://github.com/alinademi/quantum-computing-central/commit/5e82d674692112caf83c300a0ee81b3b6ed1548a), [0b1ea073](https://github.com/alinademi/quantum-computing-central/commit/0b1ea073a820ffc5339ec2250a72a3abcaf42f44) |
 | P3 | S:223 | The Guess reason named no control and used cos(π/8); "45°" stood beside the answer "about 45%", as if one were the other. It now asks for 20 particles (about 21%) | [5e82d674](https://github.com/alinademi/quantum-computing-central/commit/5e82d674692112caf83c300a0ee81b3b6ed1548a) |
 | P3 | L:56 | No link for the bound of dc-09 | [b3c0120d](https://github.com/alinademi/quantum-computing-central/commit/b3c0120dc934e81260e577ac4ebf26a433c63ac6) |
+| P3 | L:3, 30 | "Maximally mixed" and "completely mixed" now say "fully mixed" | [35fc3d5f](https://github.com/alinademi/quantum-computing-central/commit/35fc3d5ffafe8a691d691d45be4031e01e0ff4f8) |
+| P2 | T | 2 changes of the order in which the dots land were seen by no test | [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 
-## Changed claims, 2026-12-25, revision 5a9536604981b1ad3c00447f1161fb316fdfa3fb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The kid level says what the phase turn φ and the stripes are. The engineer level links the duality bound. The lab shows percents that are exact to one decimal in full and says "about" for the others. The Guess asks for 20 particles.
+The kid level says what the phase turn φ and the stripes are. The engineer level links the duality bound. The lab shows percents that are exact to one decimal in full and says "about" for the others. The Guess asks for 20 particles. The lesson says "fully mixed", like the others.
 
 ## Not checked
 

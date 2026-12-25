@@ -49,7 +49,7 @@ The arXiv pages were read on 2026-12-25 for later versions and withdrawal notes:
 
 All 2,424 settings (4 noises, 101 strengths, 6 start states) were rebuilt from the definitions: point, chance and every text. Numbers: 0 differences before and after. Text before the fix: exact half percents of depolarizing noise were rounded both ways (97.5% as "98%", 96.5% as "96%"), 99.5% was "over 99%", and rounded odds and points had no "about". The first readout showed 80%, the answer of the Guess under which it stands. After the fix: 0 differences in 12,120 texts, and the page itself gave the same texts at all 2,424 settings. Hostile slider values (−5, 999, text, empty, 20.7) stay in range. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding. The controls work by keyboard, and the smallest is 44px.
 
-`t/mutall.mjs` changed the lab file in 331 places, one at a time (315 before). The tests see 297 (258 before). The 34 left cannot change a number, a verdict or an answer: another order of a product or sum, a limit that no setting hits exactly (`<` against `<=`; the nearest value was computed), two axes with the same factor, float dust that the text hides, and the places of the faint dots that draw the sphere.
+The last run changed S in 331 places, one at a time; `noise-channels.test.ts` ran (only this file). The tests see 300 (258 of 315 before). Each of the other 31 was then run over all 2,424 settings, with batches of 0, 100 and a random number of kept copies, and 360 turns of the ball. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a product or sum, `<` against `<=` at a limit that is not reached, two axes with the same factor, and float dust that the text hides.
 
 ## Findings
 
@@ -61,10 +61,12 @@ All 2,424 settings (4 noises, 101 strengths, 6 start states) were rebuilt from t
 | P2 | L:48 | nc-09 | [4ac709de](https://github.com/alinademi/quantum-computing-central/commit/4ac709de202f8d13d6123c51102ea0a5ba547386) |
 | P2 | T, C | 57 changes of the lab were seen by no test, and the note under the picture was in no test | [1938614e](https://github.com/alinademi/quantum-computing-central/commit/1938614e130cab716a6c556c21b54a241758ae8a), [0b1ea073](https://github.com/alinademi/quantum-computing-central/commit/0b1ea073a820ffc5339ec2250a72a3abcaf42f44), [30c2a0a3](https://github.com/alinademi/quantum-computing-central/commit/30c2a0a37bdb0a0d89a65a4660730f6f4bb27014), [5a953660](https://github.com/alinademi/quantum-computing-central/commit/5a9536604981b1ad3c00447f1161fb316fdfa3fb) |
 | P3 | L:3, 41, 48 | nc-06; the ball becomes a line at p = ½, which is no "extreme"; no reason for nc-07; a hard sentence on complete positivity | [4ac709de](https://github.com/alinademi/quantum-computing-central/commit/4ac709de202f8d13d6123c51102ea0a5ba547386) |
+| P3 | L:20 | "No basis gives a definite result" now says "the same result every time" | [35fc3d5f](https://github.com/alinademi/quantum-computing-central/commit/35fc3d5ffafe8a691d691d45be4031e01e0ff4f8) |
+| P2 | T | 3 changes that alter a shown text or the drawn sphere were seen by no test | [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 
-## Changed claims, 2026-12-25, revision 5a9536604981b1ad3c00447f1161fb316fdfa3fb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The answer names the strengths. The kid level explains coherence, dephasing, basis and the fully mixed state. The engineer level says why three of the channels never raise purity, and that amplitude damping is loss to cold surroundings. The lab shows half percents in full and says "about" for rounded numbers. The Guess asks for p = 0.30 (70%).
+The answer names the strengths. The kid level explains coherence, dephasing, basis and the fully mixed state. The engineer level says why three of the channels never raise purity, and that amplitude damping is loss to cold surroundings. The lab shows half percents in full and says "about" for rounded numbers. The Guess asks for p = 0.30 (70%). The kid level says that with a shorter arrow no basis gives the same result every time.
 
 ## Not checked
 

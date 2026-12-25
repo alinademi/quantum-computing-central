@@ -33,7 +33,7 @@ Checks ran in plain Python 3.12 with matrices written out by hand and the expone
 
 ## Source manifest
 
-All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages.
+All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay outside git; fetch them again from the URL. Page numbers are PDF pages. Every cited page was opened again for the final check, and each one holds its claim. The printed page is the PDF page.
 
 | Key | URL | Version | SHA-256 | Places read |
 |---|---|---|---|---|
@@ -47,7 +47,9 @@ The arXiv pages were checked for later versions and withdrawal notes on 2026-12-
 
 All 145,524 settings (4 starts, 181 tilts, 201 times) were rebuilt: state, point, odds in both bases, energy, and the texts for H, the ket and the energy. The full readout was compared as text at 76,008 of them. One kind of wrong rounding was found, at 48 settings with tilts of 18°, 36°, 54° and so on: a coordinate of exactly 7/8 showed as 0.87 (start 0, tilt 18°, 0.70 T). After the fix: 0 differences. On the page, every control and hostile slider values gave the calculated text. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding.
 
-The final run changed the lab file in 364 places, one at a time. The tests see 331 (268 before). The other 33 cannot change a result: products and sums in another order, `<` against `<=` at a limit that is never hit, −0 against 0, and a second spelling of cos 45°.
+The texts for the energy and the chance to read 1 now say "≈" or "about" when they are rounded. After that change 60,604 texts were compared again with own numbers in Python, 0 differences, and the page gave the same text at 432 settings.
+
+The last run changed S in 381 places, one at a time; `time-evolution.test.ts` ran (only this file). The tests see 347 (268 before). Each of the other 34 was then run over 4 starts, 181 tilts, 201 times, both measurements, with shot counts at 15 of the tilts. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a sum, product or limit, `<` against `<=` at a limit that is not reached, a second route to the same cos 45°, and guards in the Guess.
 
 ## Findings
 
@@ -59,10 +61,13 @@ The final run changed the lab file in 364 places, one at a time. The tests see 3
 | P2 | S:274 | The Guess reason named "Z measurement", which is not a control | [7787cbbf](https://github.com/alinademi/quantum-computing-central/commit/7787cbbf1c7551ce64236a6257ce489aeec8aee3) |
 | P2 | T | 95 changes of the lab, most of them readout texts, were seen by no test | [7787cbbf](https://github.com/alinademi/quantum-computing-central/commit/7787cbbf1c7551ce64236a6257ce489aeec8aee3) |
 | P3 | S:164, 230, 231; C:62; L:60 | Rounding of an exact tie; "after one full turn" for a point that does not move; "non-scalar" in the note; P1 not named | [7787cbbf](https://github.com/alinademi/quantum-computing-central/commit/7787cbbf1c7551ce64236a6257ce489aeec8aee3) |
+| P2 | S:209, 233 | A rounded energy or chance was shown as exact | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5) |
+| P2 | L:16 to 22 | Kid level: eigenstate, relative phase, T, ħω, ⟨H⟩ and the X basis stand in the lab and were not explained | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5) |
+| P2 | T; C:62 | 8 changes that alter a shown text or a draw were seen by no test; the note was in no test | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 
-## Changed claims, 2026-12-25, revision 08cfad5f1131fbc369ef333e8d1e76d365572deb
+## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 
-The student level writes the phase factor of an eigenstate and says that, of the energies, only the gap matters. The engineer level says the same for a fixed measurement, defines n·σ, S and γ, explains the time-ordered product and says that the mean energy can change when H does.
+The student level writes the phase factor of an eigenstate and says that, of the energies, only the gap matters. The engineer level says the same for a fixed measurement, defines n·σ, S and γ, explains the time-ordered product and says that the mean energy can change when H does. The kid level explains the words of the lab. The lab marks rounded energies and chances.
 
 ## Not checked
 

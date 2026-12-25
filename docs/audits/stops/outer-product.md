@@ -17,7 +17,7 @@
 | op-07 | de Wolf, Appendix A.10, states completeness (L:57) | Source citation | FALSE | read all of A.10 (PDF p. 210): five points on notation, no completeness relation. It has the spectral form of a diagonalizable matrix "for some orthonormal set of eigenvectors", which is another statement | finding 1 |
 | op-08 | (1,i)/√2 and (i,1)/√2 give half of (uu† + vv†) = I (L:57) | Example | PROVEN | uu† = (1,-i; i,1), vv† = (1,i; -i,1) | direct |
 | op-09 | Without an orthonormal full basis the sum need not be I: diag(4,1); off-diagonal (1-i)/2; diag(1,0) (L:18, 37, 59) | Counterexamples | PROVEN | tried to break "not guaranteed" from the other side: (1,0), (0,1)/√2, (0,i)/√2 is not an orthonormal basis, yet it adds to I. The text says "not guaranteed" and "need not", so it holds | direct |
-| op-10 | Used for basis projectors and a change of basis (L:63) | Use | SOURCE-VERIFIED | none | Zwiebach Eq. 2.47-2.54 |
+| op-10 | Used for basis projectors and a change of basis (L:63) | Use | SOURCE-VERIFIED; change of basis PROVEN | none | Projectors: Zwiebach Eq. 2.47-2.54, pp. 6-7. Change of basis is not there: for orthonormal bases e_j and b_j, the sum of the outer products of b_j with e_j sends e_k to b_k |
 | op-11 | Lab rows (L:65, S:42-64), "No. The chosen columns are not an orthonormal basis" and Guess: -2i (S:66-73) | Exact calculation | PROVEN | see Lab | Lab; proof 3 |
 
 ## Proofs
@@ -38,6 +38,8 @@ A separate Python program with its own Gaussian-integer arithmetic and its own p
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 210, all of A.10; p. 206, A.3 (outer product). The whole text was also searched for a completeness relation: none in Appendix A |
 
 Retrieved 2026-12-25 without login. Title, author and version were read in each body. Working copies are outside Git; the URLs above re-fetch them.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: op-10. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Findings
 

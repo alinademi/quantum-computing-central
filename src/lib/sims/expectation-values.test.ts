@@ -459,6 +459,8 @@ test('two equal printed numbers never contradict the verdict, and a rounded erro
     if (!m[3]) assert.equal(m[2] === undefined, Math.abs(+m[4] - e) < 1e-9, m[0]);
   }
   assert.ok(out > 5 && inn > 5, `${out} ${inn}`);
+  // 983 of 1,000 gives 0.966, off by 0.00007.
+  assert.match(ev.describe(15, 'Z', { n: 1000, plus: 983 }), /\. Realized error here: under 0\.001, so this one is inside the band\. The run is full\.$/);
   assert.equal(ev.num(ev.average(197, 800), 3), '−0.508'); // −406/800 = −0.5075
   assert.equal(ev.errText(0.002), '0.002');
   assert.equal(ev.errText(0.0005), '0.001');

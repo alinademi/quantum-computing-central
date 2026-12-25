@@ -2190,7 +2190,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qft | cleve-1997-revisited | Section 4 and Figure 5, the circuit, pp. 8 and 9 | https://arxiv.org/pdf/quant-ph/9708016v1#page=8 |
 | phase-estimation | watrous-2025-understanding | Phase estimation and factoring: Phase estimation procedure | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure |
 | phase-estimation | dewolf-notes | Section 4.6, Application: phase estimation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=45 |
-| phase-estimation | cleve-1997-revisited | Section 5 and Appendix C, phase estimation | https://arxiv.org/abs/quant-ph/9708016 |
+| phase-estimation | cleve-1997-revisited | Section 5, pp. 10 and 11; tail bound in Appendix C, pp. 17 and 18 | https://arxiv.org/pdf/quant-ph/9708016v1#page=10 |
 | iterative-qpe | lin-2022-notes | Section 3.2, Quantum phase estimation (Kitaev's method) | https://arxiv.org/abs/2201.08309 |
 | iterative-qpe | dobsicek-2007-iterative | Full paper: iterative phase estimation | https://arxiv.org/abs/quant-ph/0610214 |
 | iterative-qpe | kitaev-1995-stabilizer | Section 3, single-ancilla eigenvalue measurement | https://arxiv.org/abs/quant-ph/9511026 |

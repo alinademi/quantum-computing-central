@@ -1,6 +1,6 @@
 ---
 description: "Encode a Boolean function as a reversible bit flip or a relative phase, then inspect its action on different inputs."
-answer: "A quantum oracle is an assumed black-box unitary that encodes a function, often by XOR into an output register or by changing phase."
+answer: "A quantum oracle is a gate that encodes a function f. The bit oracle XORs f(x) into extra qubits. The phase oracle multiplies the part of each x with f(x) = 1 by −1. Each use is one query. Counting queries does not count the gates needed to build the oracle."
 myth:
   claim: "An oracle can irreversibly overwrite its input with any function result."
   truth: "The standard quantum bit oracle preserves the input and XORs the output, so it is reversible even for many-to-one functions."
@@ -13,19 +13,66 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a sealed box which gives a yes-or-no answer to any question from a list. It must be possible to undo what the box does. Instead of replacing the question with the answer, let the box keep the question and flip a separate mark whenever the answer is yes. For example, if the box marks yes only when both keys are on, it flips a blank mark when both are on. Run it again and the mark returns to its old value. There is another useful way to encode the answer: change the sign of the wave contribution belonging to a yes question. The signs can later change how contributions combine. The box is only a picture; building the real operation may take many instructions, such as a two-key flip for an answer that requires both keys, and the wave can have contributions for many questions. One reading does not produce a list of every answer; the lab shows the answer table separately.
+Imagine a sealed box that knows a yes-or-no rule, such as "yes only if both keys are on". You give it a question and it gives the answer. Quantum steps must be steps that can be undone. So the box must not replace the question by the answer. It keeps the question and flips a separate mark if the answer is yes. If the mark was blank, it now shows the answer. Use the box again, and the mark is back at its old value.
+
+There is a second way to give the answer. Qubits can hold many questions at once, each with its own small wave. The box turns the wave of every "yes" question upside down and leaves the other waves alone. No mark shows the answer now. It is in the waves, and a later step can make waves add up or cancel.
+
+You can count how often the box is used. That is not the same as the work. Somebody has to build the box from simple steps, and for some rules this takes a huge number of them.
+
+In the lab, q0 and q1 are the two keys, and "Boolean function" is the rule. AND means "both are on", XOR means "exactly one is on", "copy x1" repeats the key q1, "NOT x1" says the opposite of q1, "zero" always says no and "one" always says yes. Input ++ holds all four questions at once, with equal waves. "Target 0" is a blank mark. "Target −" is a mark made of two opposite waves. When the box flips it, only its sign changes, and this gives the second way. Toffoli, CNOT, CZ, X and Z are the simple steps. "Matrix gap to direct oracle" compares the box you built with the rule: 0 means that they are the same. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because one reading gives you one question, not a list of all the answers. The lab shows the full list only because an ordinary computer worked it out.
 
 </Depth>
 
 <Depth level="student">
 
-A quantum oracle encodes a function in a reversible operation, treated as a black box when counting queries even if its [circuit](/learn/circuits/) is unavailable. A bit oracle preserves input x and XORs the Boolean answer f(x) into a target y. If y starts in 0, its output is f(x); if y is arbitrary, repeating the oracle restores y. A phase oracle instead changes the sign of the amplitude for each x with f(x)=1. The bit oracle implements that phase action when the target starts in |−⟩, by [phase kickback](/learn/phase-kickback/). For AND, one Toffoli flips the target only on 11: input |110⟩ becomes |111⟩. The phase version is CZ, which multiplies |11⟩ by −1 and leaves all other basis states unchanged. On an equal superposition of four inputs its amplitudes are +1/2, +1/2, +1/2, −1/2 in basis order. To compute XOR, use two CNOTs. If f is constantly 1 every contribution changes sign, an unobservable global phase on the input alone. Relative signs, not overall signs, matter.
+A function f takes input bits x and gives an answer f(x). If two inputs have the same answer, a gate cannot simply replace x by f(x), because a quantum gate must be [reversible](/learn/reversible/). An oracle is a gate that encodes f and can be undone. You may use it without knowing the [circuit](/learn/circuits/) inside. That is why it is called a black box.
+
+**Bit oracle.** It keeps x and XORs f(x) into a target y: |x, y⟩ becomes |x, y ⊕ f(x)⟩. If y starts at 0, it ends as f(x). A second use brings y back. If f(x) has several bits, y has as many, and XOR works bit by bit.
+
+**Phase oracle.** It has no target. It multiplies |x⟩ by −1 if f(x) = 1, and leaves it alone if f(x) = 0.
+
+Take AND of two bits. The bit oracle is one [Toffoli](/learn/toffoli/) gate: |110⟩ becomes |111⟩, and no other input flips the target. The phase oracle is one CZ gate. Four inputs with amplitude 1/2 each become
+
+- before: 1/2, 1/2, 1/2, 1/2
+- after: 1/2, 1/2, 1/2, −1/2, in the order 00, 01, 10, 11.
+
+**From bit to phase.** Start the target in |−⟩ = (|0⟩ − |1⟩)/√2. If f(x) = 1, the XOR swaps |0⟩ and |1⟩, and |−⟩ becomes −|−⟩. So x gets the sign and the target stays |−⟩. This is [phase kickback](/learn/phase-kickback/). With target |0⟩ there is no sign. Instead, each x is linked to its own f(x): if f is not constant on the inputs you put in, they are now [entangled](/learn/entanglement/) with the target.
+
+**From phase to bit.** The phase oracle alone is not enough. The function f and its opposite, with every answer flipped, give signs that differ by −1 on the whole state, and no measurement can show that. A phase oracle that is switched on by a control qubit can do it.
+
+**Queries are not gates.** One use of the oracle is one query. To build the oracle, compute f with Toffoli and CNOT gates and [helper qubits](/learn/ancillas/), XOR the answer into y, and run the computation backward, so that the helpers return to 0. For some functions this takes a huge number of gates. So "few queries" does not mean "fast".
+
+In the lab, "Matrix gap to direct oracle" is the largest difference between an entry of the circuit's matrix and the same entry of the matrix written down from the truth table.
 
 </Depth>
 
 <Depth level="engineer">
 
-The bit oracle is $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, hence $U_f^2=I$. A phase oracle is $O_f|x\rangle=(-1)^{f(x)}|x\rangle$. Since X has eigenvalue −1 on |−⟩, $U_f(|x\rangle|{-}\rangle)=(O_f|x\rangle)|{-}\rangle$. Compute classical AND into a clean helper using [Toffoli](/learn/toffoli/), and XOR using CNOTs. Build a reversible circuit for the function, XOR its answer into y, then reverse the computation to [uncompute](/learn/uncomputation/) the helpers. Otherwise garbage entangled with the input can spoil later interference. For the two-bit AND example the phase oracle is CZ. Oracle query counts treat the oracle as a primitive; actual construction can be expensive. For a fixed finite set of bounded-size gates and polynomially many wires, there are some n-input Boolean functions requiring exponentially many gates: there are $2^{2^n}$ truth tables, but only $L=\operatorname{poly}(n)$ possible placements of gates. Circuits with at most s gates number no more than $L^{s+1}$ for $L\ge 2$, so covering all truth tables requires a worst-case count $s=\Omega(2^n/\log n)$. A phase oracle alone cannot distinguish a function from its complement, since their maps differ by an unobservable global phase. Access to a controlled phase oracle with its phase fixed would change that conclusion.
+For $f:\{0,1\}^n\to\{0,1\}^m$ the bit oracle acts on $n+m$ qubits:
+
+$$
+U_f|x,y\rangle=|x,y\oplus f(x)\rangle .
+$$
+
+It permutes the basis states and $U_f^2=I$, for every $f$. For $m=1$ the phase oracle is $O_f|x\rangle=(-1)^{f(x)}|x\rangle$.
+
+**Bit to phase.** For $s\in\{0,1\}^m$ let $|\chi_s\rangle=2^{-m/2}\sum_y(-1)^{s\cdot y}|y\rangle$, where $s\cdot y$ is the sum of the products $s_jy_j$ modulo 2. Then
+
+$$
+U_f|x\rangle|\chi_s\rangle=(-1)^{s\cdot f(x)}|x\rangle|\chi_s\rangle .
+$$
+
+For $m=1$ the target is $|\chi_1\rangle=|-\rangle$, which gives $O_f$, or $|\chi_0\rangle=|+\rangle$, which gives nothing. For any target that is not $|+\rangle$ or $|-\rangle$ up to a phase, inputs with different $f(x)$ in superposition become entangled with it.
+
+**Phase to bit.** Let a control qubit $y$ switch $O_f$ on, so $|x,y\rangle\mapsto(-1)^{y f(x)}|x,y\rangle$. With H on $y$ before and after, this is $U_f$. Without a control it is impossible: $O_{1\oplus f}=-O_f$, so a circuit that uses only $O_f$ and gates that do not depend on $f$ gives the same odds for $f$ and for its complement. One use of $U_f$ tells them apart.
+
+**Building the oracle.** From a classical circuit with $t$ gates, compute $f$ into clean helpers with Toffolis and CNOTs, XOR the answer into $y$, and reverse the computation to [uncompute](/learn/uncomputation/) the helpers. This takes $O(t)$ gates ([Watrous](https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage)). Helpers that keep a trace of $x$ can spoil later interference.
+
+**Some oracles are expensive.** Fix a finite set of gates of bounded size and use $\operatorname{poly}(n)$ wires. Then there are only $L=\operatorname{poly}(n)$ ways to place one gate, and at most $L^{s+1}$ circuits with up to $s$ gates, for $L\ge2$. There are $2^{2^n}$ functions with one output bit, and a circuit builds at most one of them. So some $f$ needs $s+1\ge2^n/\log_2L$, which is $s=\Omega(2^n/\log n)$.
+
+**What a query count says.** It counts uses of $U_f$ as one step each and ignores all other gates. The run time is about the number of queries times the cost of the circuit for $f$, plus the gates in between. A lower bound on queries holds for algorithms that use $f$ only as a black box. If a circuit for $f$ is given, an algorithm may also look inside it, and the bound does not apply. So a gap in queries does not by itself give a gap in run time ([de Wolf, Section 2.4](https://arxiv.org/pdf/1907.09415v6#page=29)).
 
 </Depth>
 

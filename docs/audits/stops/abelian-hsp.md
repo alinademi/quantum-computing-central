@@ -47,7 +47,11 @@ Later work, searched on arXiv (newest first, `abs:dihedral AND abs:"hidden subgr
 
 A browser script read all 18 settings and both steps on the main build at http://127.0.0.1:4650 (390 px): 432 chances against my own sums (coset of size 12/d, Σ e^{2πixy/12} squared over 12·|coset|), 0 differences, both rows exact, no impossible shot in 100 shots per step, no console error. The controls are two menus.
 
-`t/mutall.mjs` with EXTRA hsp-factoring-audit, algorithms-round3-b1 on the new lab: 56 changes, 0 unseen. Every number literal ±1: 18 changes, 18 seen. The new test file fails on the old lab file (2 of 3 tests fail: the Guess and the empty input) and passes on the new one.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `abelian-hsp.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `abelian-hsp.test.ts`, `hsp-factoring-audit.test.ts`, `algorithms-round3-b1.test.ts`. 56 changes and 102 changes of numbers: 1 were seen by no test.
+
+A second script ran each of these 1 over all 18 settings of the lab: every step, text and number, the Guess, refused inputs, and 18108 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 18 settings and 18108 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 3 of 3 in `abelian-hsp.test.ts`, 1 of 4 in `hsp-factoring-audit.test.ts`.
 
 ## Findings
 
@@ -62,7 +66,7 @@ The strongest attack that failed: functions equal on several cosets, which break
 
 Earlier audit: batch 08 AH1 to AH7 agree with this audit. Nothing is reopened.
 
-## Changed claims, 2026-12-25, revision 0fabfe119f5731f9282c0316f8afa31a77264a72
+## Changed claims, 2026-12-25, revision ff29c3daa44d57b4eb822008723b63012e25212d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -71,6 +75,10 @@ Earlier audit: batch 08 AH1 to AH7 agree with this audit. Nothing is reopened.
 | ah-20 | Black box with unique encodings, operations, generators: Cheung and Mosca first find coordinates | SOURCE-VERIFIED | Childs PDF p. 35 (printed 27); Cheung and Mosca p. 1 |
 | ah-21 | Non-abelian: 4 log\|G\| + 2 calls, exponential processing, no efficient algorithm for all groups | SOURCE-VERIFIED | Ettinger, Høyer and Knill p. 2; open problem as on the non-abelian-hsp page |
 | ah-22 | Guess: step 4, offset 1 gives 0, 3, 6, 9 | PROVEN | y·4 ≡ 0 (mod 12) iff 3 \| y |
+| ah-23 | Student: element x is turned by xy/12; the four parts add up if 3y/12 is a whole number | PROVEN | Direct |
+| ah-24 | Engineer: characters of a product of ℤ_N, \|G\| of them; H is where every χ in H⊥ equals 1 | PROVEN | Proof 1. Second check with own sums: 910 chances for all subgroups with up to two generators of ℤ₁₂, ℤ₄×ℤ₆, ℤ₃×ℤ₃ and ℤ₂×ℤ₂×ℤ₄ |
+| ah-25 | Kid: one color at random, clues, a rhythm of 12 beads; the picture breaks at several directions | PROVEN as a picture | Proof 1 for ℤ₁₂ |
+| ah-26 | Lab texts and the myth say "equals 1 on H", not "trivial" | Wording | The page never defined the old word |
 
 ## Not checked
 

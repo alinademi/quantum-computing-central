@@ -52,7 +52,11 @@ Chailloux, Naya-Plasencia and Schrottenloher 2017 was not read: the copy in HAL 
 
 A separate script drove the page in Chromium: all 20 settings, 100 steps, 1600 outcomes, every amplitude, chance, row and 100 shots at each step. The expected values are exact fractions in Python. 0 differences and no console error, on the audited page and on the new one.
 
-One script changed each condition, comparison, + − × ÷, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file and `audit09-walks.test.ts`: 47 changes, 2 unseen. Another changed each number in it by +1 and by −1: 70 changes, 9 unseen. All 11 unseen ones are in the line that computes the Guess, and its answer, text and choices stay as they are. With the old lab file, 1 of these 7 tests fails.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `collision-finding.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `collision-finding.test.ts`, `audit09-walks.test.ts`, `algorithms-round3-b2.test.ts`. 47 changes and 70 changes of numbers: 11 were seen by no test.
+
+A second script ran each of these 11 over all 20 settings of the lab: every step, text and number, the Guess, refused inputs, and 50300 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 20 settings and 50300 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 1 of 3 in `collision-finding.test.ts`.
 
 ## Findings
 

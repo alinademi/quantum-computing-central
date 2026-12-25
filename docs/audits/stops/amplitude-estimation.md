@@ -55,7 +55,11 @@ A search of arXiv on 2026-12-25 for newer work on amplitude estimation found not
 
 A separate script drove the page in Chromium: all 72 settings with 2160 chances, bar heights, labels, the status text and one fresh measurement each. The expected values are direct Fourier sums of a 2 by 2 rotation in Python. 0 differences above 1e-6 and no console error, on the audited page and on the new one.
 
-One script changed each condition, comparison, + − × ÷, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file and `amplitude-audit.test.ts`: 80 changes, 1 unseen. Another changed each number in it by +1 and by −1: 114 changes, 8 unseen. All 9 unseen ones are in the two lines that compute the Guess and leave its answer, text and choices as they are. With the old lab file, 3 of these 8 tests fail.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `amplitude-estimation.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `amplitude-estimation.test.ts`, `amplitude-audit.test.ts`. 80 changes and 114 changes of numbers: 9 were seen by no test.
+
+A second script ran each of these 9 over all 72 settings of the lab: every step, text and number, the Guess, refused inputs, and 36216 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 72 settings and 36216 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 2 of 4 in `amplitude-estimation.test.ts`, 1 of 4 in `amplitude-audit.test.ts`.
 
 ## Findings
 

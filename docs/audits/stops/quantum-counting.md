@@ -13,7 +13,7 @@ L = `src/content/stops/quantum-counting.mdx`, S = `src/lib/sims/quantum-counting
 | qc-05 | O(1/ε) against Θ(1/ε²) samples (L32) | Worst case, fixed confidence | PROVEN | None found | Proof 5 |
 | qc-06 | "Exact count and rare-mark regimes have different costs" (L32) | Statement without content | PROVEN but empty: no cost is named | Read it as a learner | F1 |
 | qc-07 | Example with all items marked (L24) | Exact | PROVEN, but it is the special case with one phase, so the reader never sees two peaks or a rounded count | Worked it out | F1 |
-| qc-08 | Lab numbers, 18 settings (S) | Exact distribution | PROVEN; rounded counts had no "≈" | See Lab | F3 |
+| qc-08 | Lab numbers, 18 settings (S) | Exact distribution | PROVEN; nothing on the page said that the counts are rounded | See Lab | F3 |
 | qc-09 | Guess: all marked, 8 bins, y = 4 (S10) | Computed answer | PROVEN, but L24 gave the answer | Read the page first | F2 |
 
 ## Proofs
@@ -42,17 +42,21 @@ All opened logged out on 2026-12-25, HTTP 200. No copy is in Git, because no lic
 
 A separate script drove the pages in Chromium, on the audited site and on the new build. It compared all 18 settings: every chance, label and bar height, and one fresh measurement each with own numbers, not taken from the lab code. 0 differences above 1e-6 for chances (six digits shown) and 0.00051 for counts (three digits shown), no console error.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of S, one at a time, in a copy, and ran the lab's own test file and `amplitude-audit.test.ts`: 57 changes, 2 not seen, both the value of a wrong choice of the Guess. A second script raised each number by one step: the same two were not seen.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `quantum-counting.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `quantum-counting.test.ts`, `amplitude-audit.test.ts`. 54 changes and 98 changes of numbers: 6 were seen by no test.
 
-On the audited S the new test of the 18 settings fails (no "≈") and the new Guess test fails.
+A second script ran each of these 6 over all 18 settings of the lab: every step, text and number, the Guess, refused inputs, and 9054 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 18 settings and 9054 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 1 of 4 in `quantum-counting.test.ts`, 1 of 4 in `amplitude-audit.test.ts`.
+
+On the audited S the new Guess test fails, and the test of the 18 settings passes.
 
 ## Findings
 
 - F1, P2, L24, L30, L32: no reason for the two phases and for the error bound, qc-06, qc-07, two letters (B and K) for the grid, nothing on repeats, rounding, the sign of Q under a control, the lower bound, or methods without the Fourier transform. Fixed in 6c1bd735412f2a21759b2fb0a30765414b437b1f; a wide table became a list in b8daffed8d6e141461643a47f8061cdfe13f7b2c.
 - F2, P2, L24, S10: qc-09. New Guess: four of 16 marked, four phase bits. Fixed in 6c1bd735412f2a21759b2fb0a30765414b437b1f.
-- F3, P2, S: rounded counts looked exact. `amplitude-audit.test.ts` and `algorithms-round3-b5.test.ts` read the count from the label, so they now drop the "≈" first. Their tolerances are the same, and the first one now also checks where the "≈" stands. Fixed in 6c1bd735412f2a21759b2fb0a30765414b437b1f.
+- F3, P2, S: nothing said that the counts are rounded. First a "≈" went into each label (6c1bd735412f2a21759b2fb0a30765414b437b1f). The labels are plain numbers again since 32e6f945, and the text above the lab says "rounded to three decimal places". `algorithms-round3-b5.test.ts` is unchanged against main. `amplitude-audit.test.ts` keeps its tolerances and now also checks that each count has exactly three decimals.
 - F4, P3, `docs/references.md`: the 1998 link opens at the theorem, and the 2002 paper is a reader link too. Fixed in 5c71279d34a19f0b4dbc64480a3cc6ffcb9296b0.
-- Not fixed here, P3, P (shared by six lessons): rounded chances have no "≈", and its note speaks of Monte Carlo means and option values on this page too. The paragraph above the lab says that the chances are rounded to six digits.
+- Not fixed here, P3, P (shared by six lessons): rounded chances have no "≈", and its note speaks of Monte Carlo means and option values on this page too. The paragraph above the lab says that the chances are rounded to six digits. Ticket #662 changes P. Its test of the chance texts passes with this lab file (4 of 4, in a copy).
 
 The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 against exact sums. The smallest margin over the promised chance was 0.00099, at N = 7, M = 5, K = 64.
 
@@ -62,7 +66,7 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 - Journal versions. The free copies above were read.
 - The proofs of the lower bound of Nayak and Wu and of Theorem 1 of Aaronson and Rall were not checked step by step.
 
-## Changed claims, 2026-12-25, revision b8daffed8d6e141461643a47f8061cdfe13f7b2c
+## Changed claims, 2026-12-25, revision d2449a3c8292dd52663b29930d8aac217f099f0b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -75,3 +79,6 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 | qc-16 | Exact M: Θ(√((M+1)(N−M+1))) on average; classical Θ(N) | SOURCE-VERIFIED; PROVEN for the classical part | Theorem 17 and p. 25; Proof 7 |
 | qc-17 | The order of qc-15 without the Fourier transform and without controlled Q | SOURCE-VERIFIED | Aaronson and Rall, Theorem 1 |
 | qc-18 | Guess: about 4.9 | PROVEN | Bins 3 and 13 are the two most likely; test |
+| qc-19 | Labels are plain numbers with three decimals, and the text above the lab says so | PROVEN | Test, all labels. The next version of the phase grid prints the same note and reads the labels as numbers |
+| qc-20 | K here is the M of the phase estimation lesson | Notation | Both pages define it as 2^t |
+| qc-11 and the error bound | Second check with other code: N = 3, 6, 10, 16, 21, 64, all M, K = 3, 4, 8, 12, 16, 32 | PROVEN | Least chance inside the bound 0.8140, above 8/π² = 0.8106. −Q gives the chances of N − M marked items for every even K |

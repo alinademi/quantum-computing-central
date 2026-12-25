@@ -47,7 +47,11 @@ A slip in Brassard and others, Eq. (9), p. 9: the bound ½(1 − 1/(2M√a)) fai
 
 A separate script drove the pages in Chromium, on the audited site and on the new build. It compared all 42 settings of this lab: both amplitudes, every chance, the arrow and the plotted points with own numbers, not taken from the lab code. 0 differences above 6e-6 (the page shows five digits), no console error.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of S, one at a time, in a copy, and ran the lab's own test file and `amplitude-audit.test.ts`: 79 changes, 1 not seen (< to ≤ in the tolerance of the Guess). A second script raised each number by one step: two changes in S were not seen, 0/1 to 0/2 for p = 0, and the value of a wrong choice. The text file is in the ledger of `grover`.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `amplitude-amplification.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `amplitude-amplification.test.ts`, `amplitude-audit.test.ts`, `algorithms-round3-b1.test.ts`. 79 changes and 114 changes of numbers: 4 were seen by no test.
+
+A second script ran each of these 4 over all 42 settings of the lab: every step, text and number, the Guess, refused inputs, and 90540 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 42 settings and 90540 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 1 of 3 in `amplitude-amplification.test.ts`, 1 of 4 in `amplitude-audit.test.ts`.
 
 On the audited S the new Guess test fails and the test of the 42 settings passes.
 
@@ -66,7 +70,7 @@ The strongest attack that failed: random A with complex numbers and a good space
 - The proof of Theorem 1.4 of Tang and Wright was not checked step by step. The lesson calls it a preprint.
 - The optimal phases of Yoder, Low and Chuang were checked by numbers against their formula (difference at most 1.1e-14), not proved again.
 
-## Changed claims, 2026-12-25, revision 4938dc8ff3fd29e79f2fcfd786e3fbe00daaa578
+## Changed claims, 2026-12-25, revision d2449a3c8292dd52663b29930d8aac217f099f0b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -81,3 +85,5 @@ The strongest attack that failed: random A with complex numbers and a good space
 | aa-18 | Without A†: Ω(min(d, 1/p)) uses for some A | SOURCE-VERIFIED in a preprint | Theorem 1.4 |
 | aa-19 | p = 1/10: two rounds, about 92° and 99.9%. p = 1/100: seven rounds, 15 runs | PROVEN | 0.99856 and 0.99534; test |
 | aa-20 | Guess: about 80% | PROVEN | 0.7957; test |
+| aa-21 | Student: bad part to the right, good part up, sin²θ = p | PROVEN | Definition of θ |
+| aa-13, aa-15, aa-17 | Second check with other code | PROVEN | Extra qubit: 36 random circuits, chance 1 up to 5.2e-15. Phases of π/3: ε, ε³, ε⁹ on the same circuits. Oblivious version: 9 random cases, 1 to 4 rounds, gap 7.6e-15 |

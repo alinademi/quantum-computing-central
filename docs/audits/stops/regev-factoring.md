@@ -49,7 +49,11 @@ Search on 2026-12-25: arXiv API `abs:Regev AND abs:factoring`, newest first (new
 
 The lab is a classical grid (T). A browser script read all 27 settings on the main build at http://127.0.0.1:4650 (390 px): the status line, all rows and every cell value, against my own BigInt powers and gcds (cmpr.py): 27 settings, 0 differences, no console error. The menus admit no typed input; lab.run was given empty and off-menu strings directly.
 
-`t/mutall.mjs` with EXTRA batch08-group5, notation-guesses, algorithms-fourier on the new lab: 76 changes, 3 unseen: gcd(x − 1, N) to gcd(N, x − 1) (twice) and dropping `z.i===0` in the Guess lookup. With my probe over all 27 settings, `relationGrid` for every N, base pair and side 12, the Guess and draws: none changed anything. gcd is symmetric, and (0, 2) is the first grid entry with j = 2. Number literals ±1: 22 changes, 18 seen, 4 unseen, all in `relationGrid(35,2,13,4)` of the Guess (the first base and the side): the entry (0, 2) depends only on N = 35, the base 13 and a side of at least 3, so none changed the probe output. The new test file fails on the old lab file and passes on the new one.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `regev-factoring.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `regev-factoring.test.ts`, `batch08-group5.test.ts`, `notation-guesses.test.ts`. 76 changes and 152 changes of numbers: 7 were seen by no test.
+
+A second script ran each of these 7 over all 27 settings of the lab: every step, text and number, the Guess, refused inputs. The lab draws nothing at random. Over these 27 settings, none changed a text or number.
+
+With the lab file of `55a30b23`, these tests fail: 2 of 3 in `regev-factoring.test.ts`, 1 of 4 in `batch08-group5.test.ts`, 1 of 1 in `notation-guesses.test.ts`.
 
 T builds its status line itself; it is not in a test. My browser run covers it for all 27 settings.
 
@@ -66,7 +70,7 @@ The strongest attack that failed: whether "Regev's actual relation lattice is th
 
 Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for the concrete-cost qualifier at kid and student level; reopened here with Regev's own sentence and Ekerå and Gärtner as new evidence.
 
-## Changed claims, 2026-12-25, revision a9e498c07e1ba182dd75e4f85ce808e247b03df9
+## Changed claims, 2026-12-25, revision 0cdfcf715950b8e19bf5b262980611b50ba2adaa
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -77,6 +81,11 @@ Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for t
 | rf-23 | Kahanamoku-Meyer, Ragavan, Van Kirk (2026 revision): depth 193 for 4096 bits against 444 for Shor; Shor needs much less space, "likely remains the best candidate" | SOURCE-VERIFIED | KRV p. 1 |
 | rf-24 | Van Kirk and Gidney (October 2026 preprint): n + M(n) + O(√n), e.g. 4n + O(√n), above n/2 + εn for leading Shor variants | SOURCE-VERIFIED | VKG p. 1 |
 | rf-25 | Guess: 29 gives 7 and 5 | PROVEN | Proof 1 |
+| rf-26 | Engineer: L, L₀ and the useful points with b_i; the lab has d = 2 | PROVEN | Proof 1; Regev p. 2. Second check: N = 15, 21, 35, exponents from −6 to 6 |
+| rf-27 | Engineer: superposition of radius e^{O(√n)}, QFT, a point of the dual lattice with error about 1/R | SOURCE-VERIFIED | Regev p. 3 |
+| rf-28 | Engineer: about √n squarings of n-bit numbers, the other products start from small numbers, so Õ(n^{3/2}) gates | SOURCE-VERIFIED | Regev pp. 3 and 4 |
+| rf-29 | Ekerå and Gärtner: the version that saves no qubits may have an advantage per run, not overall, if idle quantum memory is cheap | SOURCE-VERIFIED | EG p. 1 and p. 19. The page left this out before |
+| rf-30 | Kid: "So far Shor's way still looks better in practice" | SOURCE-VERIFIED | EG p. 1; KRV p. 1 |
 
 ## Not checked
 

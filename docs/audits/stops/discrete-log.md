@@ -40,7 +40,7 @@ All fetched logged out on 2026-12-25 with User-Agent "quantum-lesson-check", HTT
 
 | Key | URL | Version | SHA-256 | Places checked (PDF page = printed page unless both given) |
 |---|---|---|---|---|
-| shor-1997-algorithms | https://arxiv.org/pdf/quant-ph/9508027v2 | arXiv v2 | `96ba03bbfa27ea6a9ab5f1795cb62166948a6de4d8da84f9f43044bb5ab58838` | p. 19 §6 begins, q a power of 2 with p < q < 2p; p. 22 the bound 1/480; p. 22 to 23 prime powers and constant t; p. 23 to 24 needs only the order and group operations |
+| shor-1997-algorithms | https://arxiv.org/pdf/quant-ph/9508027v2 | arXiv v2 | `96ba03bbfa27ea6a9ab5f1795cb62166948a6de4d8da84f9f43044bb5ab58838` | p. 19 §6 begins; p. 20 q a power of 2 with p < q < 2p; p. 22 the bound 1/480; p. 22 to 23 prime powers and constant t; p. 23 to 24 needs only the order and group operations |
 | roetteler-2017-ecc | https://arxiv.org/pdf/1706.06752v3 | arXiv v3 | `9d761d0a72c0fd395778487c29b667aecaa3505a898de98bf5a114a70328c941` | p. 4 Results: 2330 logical qubits, 1.26 · 10¹¹ Toffoli for P-256; p. 21 table row 256 |
 | haner-2026-ecdlog | https://arxiv.org/pdf/2609.05625v1 | arXiv v1, 4 September 2026 | `ba68b87dae0dfb645e7e74b9042191e6140a30f1ca20c0a561ad74565117984b` | p. 1 abstract; p. 4 item 2; p. 5 noise 10⁻⁴; p. 6 §II.B, §II.C; p. 7 40.7% and 63.3%; p. 8 Table I; p. 10 §IV.B; p. 21 Tables II and III |
 | boneh-2023-course | https://toc.cryptobook.us/book.pdf | Version 0.6, January 2023 | `67bc4507f7558c99f0ecc331651da224f0a73b2453fdd8ff5e67c8d4e56cc7dd` | PDF p. 706 (printed 690) §16.1.5 DL and CDH; PDF p. 707 (691) GNFS conjectured time; PDF p. 709 (693) Theorem 16.3; PDF p. 711 (695) the bound says nothing about specific groups |
@@ -52,7 +52,9 @@ Search on 2026-12-25: arXiv API query `abs:"elliptic curve discrete" AND abs:qua
 
 A browser script read all 9 settings of the lab on the main build at http://127.0.0.1:4650 (390 px): 249 chances against my own double sums (cmp.py, script below in words), 0 differences, no impossible shot in 100 shots per setting, no console error. The controls are two menus, so text input cannot be typed; the code was given empty, decimal and out-of-range strings directly.
 
-`t/mutall.mjs` with EXTRA hsp-factoring-audit, notation-guesses, algorithms-round3-b2 on the new lab: 53 changes, 0 unseen (first run, before the new tests: 19 unseen, the Guess and the texts). Every number literal ±1: 12 changes, 12 seen. The new test file fails on the old lab file (3 of 3 tests fail) and passes on the new one.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `discrete-log.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `discrete-log.test.ts`, `hsp-factoring-audit.test.ts`, `notation-guesses.test.ts`, `algorithms-round3-b2.test.ts`. 53 changes and 82 changes of numbers: 0 were seen by no test.
+
+With the lab file of `55a30b23`, these tests fail: 3 of 3 in `discrete-log.test.ts`, 1 of 4 in `hsp-factoring-audit.test.ts`, 1 of 1 in `notation-guesses.test.ts`.
 
 Check script (in words): for each setting, the coset {(sb mod r, b)}, the sum Σ e^{2πi(ua+vb)/r}, squared, divided by r³, compared with each shown percentage to ±0.5 points, and a shown 0% only where the chance is 0.
 
@@ -71,18 +73,22 @@ The strongest attack that failed: both sign conventions of F and of the transfor
 
 Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the character sum"; refuted here (dl-04). Nothing else is reopened.
 
-## Changed claims, 2026-12-25, revision 4be773b18507e9e23615e697bf02e48ce8a6d968
+## Changed claims, 2026-12-25, revision ff29c3daa44d57b4eb822008723b63012e25212d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | dl-22 | Student: the line (k + sb, b), the turn uk/r + b(su + v)/r, add up or cancel; example r = 5, s = 2, u = 1 gives v = 3 | PROVEN | Proof 1; −3 ≡ 2 (mod 5) |
 | dl-23 | Engineer: the amplitude formula, chance exactly 1/r for every k, same rule for the other sign | PROVEN | Proof 1 |
-| dl-24 | Shor §6 used power-of-2 transforms with p < q < 2p and rounding; a run is good with chance at least 1/480; constantly many good runs | SOURCE-VERIFIED | Shor pp. 19, 22, 23 |
+| dl-24 | Shor §6 used power-of-2 transforms with p < q < 2p and rounding; a run is good with chance at least 1/480; constantly many good runs | SOURCE-VERIFIED | Shor pp. 20, 22, 23 |
 | dl-25 | One sample works with chance φ(r)/r; two with ∏(1 − 1/p²) > 6/π² ≈ 0.61 | PROVEN | Proof 2 |
 | dl-26 | Baby-step giant-step O(√r); bound ((3T + 2)²/2 + 1)/r for T group operations on random labels | PROVEN and SOURCE-VERIFIED | Proof 3; B&S PDF p. 709 |
 | dl-27 | Index calculus faster "heuristically" | SOURCE-VERIFIED | B&S PDF p. 707 |
 | dl-28 | Häner et al. assume two-qubit gate noise 10⁻⁴ | SOURCE-VERIFIED | Häner p. 5 |
 | dl-29 | Lab: row "Chance that u is not 0" = (r − 1)/r; Guess answer 1 | PROVEN | 3 is invertible mod 7, v ≡ −2·3 ≡ 1 |
+| dl-30 | Engineer: with gcd(u₁, u₂, r) = 1 and cu₁ + du₂ ≡ 1 (mod r), s ≡ −(cv₁ + dv₂) | PROVEN | Proof 2. Second check with own sums: 6352 amplitudes for r = 2, 3, 5, 6, 7, 9, 12, and the chance ∏(1 − 1/p²) for all r below 400 (least value 0.6269) |
+| dl-31 | Engineer: baby-step giant-step written out, s = im + j | PROVEN | Proof 3 |
+| dl-32 | Engineer: for well-chosen elliptic curves no better way than about √r steps is known | SOURCE-VERIFIED | B&S PDF p. 631 and p. 636, with the exceptions named there |
+| dl-33 | Lab texts say "line" as the page does, not "kernel coset" | Wording | The page never defined the old words |
 
 ## Not checked
 

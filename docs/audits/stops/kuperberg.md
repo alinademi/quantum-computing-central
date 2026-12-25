@@ -41,7 +41,7 @@ All fetched logged out on 2026-12-25 with User-Agent "quantum-lesson-check", HTT
 | regev-2004-dihedral (new row) | https://arxiv.org/pdf/quant-ph/0406151v1 | arXiv v1 | `5bf9bc391e01dbbedb5be59b87ede9393e02746cc5a413f6d91582012191228a` | p. 1 abstract (polynomial space); p. 2 time 2^{O(√(log N log log N))} |
 | kuperberg-2011-another (new row) | https://arxiv.org/pdf/1112.3333v1 | arXiv v1 | `f1112a499386b876553846277397c33fccfd5ec3da5bf57300b49c9a9c3326bf` | p. 1 abstract: exp(O(√log N)) quantum time, exp(O(√log N)) classical space, O(log N) quantum space |
 | childs-2014-isogeny (as linked) | https://arxiv.org/pdf/1012.4019v3 | arXiv v3 | `5a3dc1dc9dec1aaa39fb0932325dd380b77e71fd845f8507cd6cab3d624895f0` | p. 1 abstract (GRH only); p. 11 Theorem 5.4 |
-| castryck-2018-csidh | https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf | author repository copy | `791ecb62db780df01bd7ec627a96f9e2316d2f6adf9079f299a0cdaad57e6d89` | p. 1 abstract (NIST category I); PDF p. 21 (printed 20) §7.2; PDF p. 22 (21) Kuperberg, Regev, Kuperberg 2011, hidden-shift view |
+| castryck-2018-csidh | https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf | author repository copy | `791ecb62db780df01bd7ec627a96f9e2316d2f6adf9079f299a0cdaad57e6d89` | PDF p. 1 is a cover page; PDF p. 2 (printed 1) abstract (NIST category I); PDF p. 21 (20) §7.2; PDF p. 22 (21) Kuperberg, Regev, Kuperberg 2011, hidden-shift view |
 | peikert-2020-csidh (new row) | https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf | version of 23 February 2020 | `d4785e2863eebe97eb3a2909e02d669d138b2080c6e96e42c70d8d4fd2e89675` | p. 1 abstract: about 2¹⁶ evaluations, 2⁴⁰ bits, "strongly invalidates"; p. 4 no implication for SIDH |
 
 Search on 2026-12-25 (arXiv API, newest first): `abs:dihedral AND abs:"hidden subgroup"` and `abs:CSIDH`; one web search. Newest relevant: a cyclotomic generalization of the sieve (September 2026, not about the dihedral case) and an ePrint concrete estimate of CSIDH-type attacks (2026/2215), which was not opened, because this audit sends no requests to eprint.iacr.org. Neither gives a polynomial algorithm.
@@ -50,11 +50,15 @@ Search on 2026-12-25 (arXiv API, newest first): `abs:dihedral AND abs:"hidden su
 
 A browser script read all 64 settings and all 5 steps on the main build at http://127.0.0.1:4650 (390 px): 896 numbers (amplitudes of steps 1 and 2, branch states, labels, chances) against my own state vectors (cmpk.py: the four amplitudes above, CNOT as a swap of the last two, branches renormalized), 0 differences, no console error.
 
-`t/mutall.mjs` with EXTRA batch08-group5 on the new lab: 78 changes, 5 unseen, all in the helper that counts zeros for the Guess (`x>0`, `>` to `>=`, and the two conditions of the answer). Each of the 5 was run with my probe over all 64 settings, every step, the Guess and draws 0, 1/2 and 1 − 2⁻⁵³: none changed a text, number, Guess or draw. They cannot change a result, because the Guess uses only the labels 10 and 4. Every number literal ±1: 36 changes, 26 seen, 10 unseen, all in the zero-counting helper and the answer index of the Guess (start of the count, the guard x > 0, the divisor 2 down to 1 only in a branch never reached, the constants 2 and 0 of branches not taken, slice(−2) to slice(−1)); the probe output was the same for all 10, because the Guess compares only 10 and 4. The new test file fails on the old lab file (2 of 3 tests fail: the Guess and the inputs) and passes on the new one.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `kuperberg.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `kuperberg.test.ts`, `batch08-group5.test.ts`. 78 changes and 122 changes of numbers: 18 were seen by no test, and 1 made the program run forever.
+
+A second script ran each of these 18 over all 64 settings of the lab: every step, text and number, the Guess, refused inputs, and 160960 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 64 settings and 160960 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 2 of 3 in `kuperberg.test.ts`, 1 of 4 in `batch08-group5.test.ts`.
 
 ## Findings
 
-- F1, P2, S: the Guess was answered by the student text. New Guess: labels 7 and 3; which result gives more zeros at the end; the sum 10 = 1010 has one, the difference 4 = 100 has two.
+- F1, P2, S: the Guess was answered by the student text. New Guess: labels 7 and 3; which result gives more zeros at the end; the sum 10 = 1010 has one, the difference 4 = 100 has two. This Guess was still answered by the texts ("equal last bits give more zeros"), so it now has the labels 7 and 5: the sum 12 = 1100 has two zeros, the difference 2 = 10 has one. Fixed in a541087a.
 - F2, P2, L31, L33: no sketch of why the sieve is subexponential, and "later variants trade time for space" without Regev 2004 (a curriculum source) or Kuperberg 2011. Engineer now gives the round count (about 8^m states, one in four kept per round, about 2^m left) and both later algorithms with their costs.
 - F3, P2, L33: CSIDH costs were not dated and the dispute not named. Added: the CSIDH authors (2018, NIST level 1 for CSIDH-512) against Peikert (2020).
 - F4, P3, S: inputs outside the menus are refused.
@@ -65,7 +69,7 @@ The strongest attack that failed: the sign and phase of the difference branch. R
 
 Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the page; this audit adds it as a curriculum source.
 
-## Changed claims, 2026-12-25, revision c25ac8c4cc6c3c67753404d61f1318089dc58fe0
+## Changed claims, 2026-12-25, revision a541087acd63d2874fc222d142ae8ac024c890a2
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -73,8 +77,13 @@ Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the
 | ku-19 | Regev 2004: polynomial space, time 2^{O(√(log N log log N))} | SOURCE-VERIFIED | Regev pp. 1 to 2 |
 | ku-20 | Kuperberg 2011: quantum time 2^{O(√log N)}, classical space 2^{O(√log N)}, O(log N) quantum space | SOURCE-VERIFIED | Kuperberg 2011 p. 1 |
 | ku-21 | No polynomial-time algorithm known, none ruled out | SOURCE-VERIFIED (open problem) | ku-11 |
-| ku-22 | CSIDH authors (2018): CSIDH-512 for NIST level 1; Peikert (2020): about 2¹⁶ evaluations, 2⁴⁰ bits, "strongly invalidates"; both depend on the cost of one evaluation | SOURCE-VERIFIED | CSIDH p. 1; Peikert p. 1 |
-| ku-23 | Guess: 7 + 3 = 10 = 1010₂ (one zero), 7 − 3 = 4 = 100₂ (two zeros) | PROVEN | Direct |
+| ku-22 | CSIDH authors (2018): CSIDH-512 for NIST level 1; Peikert (2020): about 2¹⁶ evaluations, 2⁴⁰ bits, "strongly invalidates"; both depend on the cost of one evaluation | SOURCE-VERIFIED | CSIDH PDF p. 2; Peikert p. 1 |
+| ku-23 | Guess with labels 7 and 3: the difference has more zeros at the end | FALSE as a test | The texts say that equal last bits give a difference with more zeros. Replaced by ku-24 |
+| ku-24 | Guess: 7 + 5 = 12 = 1100₂ (two zeros), 7 − 5 = 2 = 10₂ (one zero). For different odd labels the difference wins only if the last two bits agree | PROVEN | Test, all pairs of 1, 3, 5, 7 |
+| ku-25 | Engineer: the state after the CNOT; Hadamard and measurement read the last bit of s | PROVEN | Proof 1. Second check: all k, l, s for N = 16 and N = 12 |
+| ku-26 | Engineer: one state in four per round; 8^m leave about 2^m; about half have label N/2 | PROVEN (count) | Proof 3. Own simulation from 4 · 8^m labels: m = 2, 3, 4 left 15.0, 32.0 and 57.5 on average (4 · 2^m is 16, 32, 64), with a share of 0.49, 0.52 and 0.44 at N/2 |
+| ku-27 | Classical: no fewer than order √N queries on average | SOURCE-VERIFIED | Kuperberg PDF p. 2, Theorem 1.1 |
+| ku-28 | SIDH uses no commutative group action, so the attack says nothing about it | SOURCE-VERIFIED | Peikert p. 4, footnote 2 |
 
 ## Not checked
 

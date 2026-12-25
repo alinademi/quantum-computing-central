@@ -46,7 +46,13 @@ One step in the proof of Theorem 3 of Boyer and others, p. 4, is too short. The 
 
 A separate script drove the pages in Chromium, on the audited site and on the new build. It compared all 72 settings of this lab: both amplitudes, every chance, the arrow and the plotted points with own numbers, not taken from the lab code. 0 differences above 6e-6 (the page shows five digits), no console error.
 
-One script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of S and of the new text file, one at a time, in a copy, and ran the tests of both labs that use that file and, for S, `amplitude-audit.test.ts`. S: 28 changes, all seen. Text file: 60 changes, 5 not seen. Two swap the two arguments of a maximum. Three change a sign or rounding condition that no setting reaches. A second script raised each number by one step in its last digit. For S two changes were not seen (one more round after a certain success gives 25% again, and a wrong choice of the Guess). In the text file three were not seen (the tolerance 1e-12, and a divisor that is used only without unmarked items).
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `grover.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `grover.test.ts`, `batch08-group5.test.ts`. 28 changes and 60 changes of numbers: 4 were seen by no test.
+
+A second script ran each of these 4 over all 72 settings of the lab: every step, text and number, the Guess, refused inputs, and 217296 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 72 settings and 217296 draws, none changed a text, number or draw.
+
+With the lab file of `55a30b23`, these tests fail: 1 of 4 in `grover.test.ts`.
+
+The same two scripts ran on the text file `grover-rotation-text.ts` with the tests of both labs that use it: 60 changes and 40 changes of numbers. Two of them (the tolerance 1e-12 and the sign of zero) were seen by no test, so a test was added. The 8 that are left changed nothing over the 114 settings of both labs and 20011 other numbers. On `grover-checks.ts`, which only the tests use: 52 and 30 changes, 5 unseen, 1 runs forever. The 5 changed nothing over 152 pairs of N and M.
 
 On the audited S the new Guess test fails and the test of the 72 settings passes. The "≈" was not in the audited C.
 
@@ -67,7 +73,7 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 - Costs for a real cipher. The lesson links to `grover-symmetric` and gives no key-length numbers.
 - Zalka's section 4 was read, not proved again.
 
-## Changed claims, 2026-12-25, revision 8d18e37ac24d5649a03141d8d53c2a779cdd9f5c
+## Changed claims, 2026-12-25, revision d2449a3c8292dd52663b29930d8aac217f099f0b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -82,3 +88,5 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 | gr-19 | O(n) gates for D with enough helper qubits | PROVEN | Proof 7 |
 | gr-20 | A million items: 785 rounds are enough | PROVEN | Chance 0.99999996 |
 | gr-21 | Guess: 25% | PROVEN | sin² 150° = 1/4; test |
+| gr-22 | Lab paragraph: the bad amplitude is the part on the items without a mark | PROVEN | `grover-rotation-text.ts`; test |
+| gr-11, gr-14 | Second check with other code: full lists for all 0 < M < N ≤ 64 (2016 pairs) | PROVEN | P_k is never below 1 − M/N (gap 1e-16). The formula of the mean holds, and the least mean over 40 values of m from 1/sin 2θ up is 0.278 |

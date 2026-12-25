@@ -575,6 +575,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | brakerski-2021-quantumness | Brakerski et al. | 2021 | A Cryptographic Test of Quantumness and Certifiable Randomness from a Single Quantum Device | Journal of the ACM | Paper | Research | 10.1145/3441309 | arXiv:1804.00640 | https://arxiv.org/abs/1804.00640 | - |
 | brandao-2015-reversible | Brandão and Gour | 2015 | Reversible Framework for Quantum Resource Theories | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.070503 | arXiv:1502.03149 | - | arXiv title: "The general structure of quantum resource theories" |
 | branson-2003-quantum | Branson | 2003 | Quantum Physics (UCSD Physics 130) | University of California San Diego | Lecture notes | University | - | - | https://quantummechanics.ucsd.edu/ph130a/130_notes/130_notes.html | Notes dated April 2, 2003; chapter page updated 2013-04-22. |
+| brassard-1997-exact-simon | Brassard and Høyer | 1997 | An Exact Quantum Polynomial-Time Algorithm for Simon's Problem | arXiv | Paper | Research | - | arXiv:quant-ph/9704027 | https://arxiv.org/abs/quant-ph/9704027v1 | v1 read; p. 8 also states Simon's own classical bound |
 | brassard-1997-collision | Brassard, Hoyer and Tapp | 1997 | Quantum Algorithm for the Collision Problem | arXiv | Paper | Research | - | arXiv:quant-ph/9705002 | https://arxiv.org/abs/quant-ph/9705002 | - |
 | brassard-1998-counting | Brassard, Hoyer and Tapp | 1998 | Quantum Counting | arXiv | Paper | Research | - | arXiv:quant-ph/9805082 | https://arxiv.org/abs/quant-ph/9805082 | - |
 | brassard-2002-amplification | Brassard et al. | 2002 | Quantum amplitude amplification and estimation | Contemporary Mathematics | Paper | Research | 10.1090/conm/305/05215 | arXiv:quant-ph/0005055 | https://arxiv.org/abs/quant-ph/0005055 | - |
@@ -612,6 +613,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gavinsky-2008-smp | Gavinsky, Regev and de Wolf | 2008 | Simultaneous Communication Protocols with Quantum and Classical Messages | arXiv | Paper | Research | - | arXiv:0807.2758 | https://arxiv.org/abs/0807.2758v2 | Sections 1 to 3, PDF pp. 1-3 |
 | buhrman-2014-position | Buhrman et al. | 2014 | Position-Based Quantum Cryptography: Impossibility and Constructions | SIAM Journal on Computing | Paper | Research | 10.1137/130913687 | arXiv:1009.2490 | - | - |
 | burkard-2023-spin | Burkard et al. | 2023 | Semiconductor spin qubits | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.025003 | arXiv:2112.08863 | - | - |
+| cai-2016-simon | Cai and Qiu | 2016 | Optimal Separation in Exact Query Complexities for Simon's Problem | arXiv | Paper | Research | - | arXiv:1610.01920 | https://arxiv.org/abs/1610.01920v5 | v5 read, Section 4 |
 | cai-2023-mitigation | Cai et al. | 2023 | Quantum error mitigation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045005 | arXiv:2210.00921 | - | - |
 | ewert-2014-ancillas | Ewert and van Loock | 2014 | 3/4-efficient Bell measurement with passive linear optics and unentangled ancillae | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140403 | arXiv:1403.4841 | https://arxiv.org/abs/1403.4841v1 | arXiv v1 read |
 | bayerbach-2023-bsm | Bayerbach et al. | 2023 | Bell-state measurement exceeding 50% success probability with linear optics | Science Advances | Paper | Research | 10.1126/sciadv.adf4080 | arXiv:2208.02271 | https://arxiv.org/abs/2208.02271v1 | arXiv v1 read |
@@ -762,6 +764,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gottesman-2012-telescopes | Gottesman, Jennewein and Croke | 2012 | Longer-Baseline Telescopes Using Quantum Repeaters | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.070503 | arXiv:1107.2939 | - | - |
 | green-2013-quipper | Green et al. | 2013 | Quipper | Proceedings of the 34th ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/2491956.2462177 | arXiv:1304.3390 | - | - |
 | greenbaum-2015-gst | Greenbaum | 2015 | Introduction to Quantum Gate Set Tomography | arXiv | Review | Graduate | - | arXiv:1509.02921 | - | - |
+| griffiths-1996-semiclassical | Griffiths and Niu | 1996 | Semiclassical Fourier Transform for Quantum Computation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.3228 | arXiv:quant-ph/9511007 | https://arxiv.org/abs/quant-ph/9511007v1 | arXiv v1 of 1995 read; journal text not compared |
 | grosshans-2002-cvqkd | Grosshans and Grangier | 2002 | Continuous Variable Quantum Cryptography Using Coherent States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.057902 | arXiv:quant-ph/0109084 | - | - |
 | grosshans-2003-gaussian | Grosshans et al. | 2003 | Quantum key distribution using gaussian-modulated coherent states | Nature | Paper | Research | 10.1038/nature01289 | arXiv:quant-ph/0312016 | https://arxiv.org/abs/quant-ph/0312016v1 | Reverse reconciliation, individual Gaussian attacks |
 | grover-2002-superpositions | Grover and Rudolph | 2002 | Creating superpositions that correspond to efficiently integrable probability distributions | arXiv | Paper | Research | - | arXiv:quant-ph/0208112 | https://arxiv.org/abs/quant-ph/0208112 | - |
@@ -1464,8 +1467,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clifford-2017-boson | Clifford and Clifford | 2018 | The Classical Complexity of Boson Sampling | SODA 2018 | Paper | Research | 10.1137/1.9781611975031.10 | arXiv:1706.01260 | https://arxiv.org/abs/1706.01260 | First arXiv version 2017 |
 | lee-2020-thc | Lee et al. | 2020 | Even more efficient quantum computations of chemistry through tensor hypercontraction | arXiv | Paper | Research | - | arXiv:2011.03494 | https://arxiv.org/abs/2011.03494 | First arXiv version 2020 |
 | roetteler-2008-bent | Roetteler | 2008 | Quantum algorithms for highly non-linear Boolean functions | arXiv | Paper | Research | - | arXiv:0811.3208 | https://arxiv.org/abs/0811.3208 | First arXiv version 2008 |
+| childs-2013-boolean-shift | Childs, Kothari, Ozols and Roetteler | 2013 | Easy and hard functions for the Boolean hidden shift problem | arXiv | Paper | Research | - | arXiv:1304.4642 | https://arxiv.org/abs/1304.4642v1 | v1; Theorem 8 on p. 6 |
 | childs-2010-isogenies | Childs, Jao and Soukharev | 2010 | Constructing elliptic curve isogenies in quantum subexponential time | arXiv | Paper | Research | - | arXiv:1012.4019 | https://arxiv.org/abs/1012.4019 | First arXiv version 2010 |
 | mcardle-2018-imaginary | McArdle et al. | 2019 | Variational ansatz-based quantum simulation of imaginary time evolution | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0187-2 | arXiv:1804.03023 | https://arxiv.org/abs/1804.03023 | First arXiv version 2018 |
+| coppersmith-1994-aqft | Coppersmith | 1994 | An approximate Fourier transform useful in quantum factoring | arXiv | Paper | Research | - | arXiv:quant-ph/0201067 | https://arxiv.org/abs/quant-ph/0201067v1 | IBM Research Report RC19642 of 1994, on arXiv since 2002; gate count on PDF p. 7 |
+| cleve-2000-parallel | Cleve and Watrous | 2000 | Fast parallel circuits for the quantum Fourier transform | arXiv | Paper | Research | - | arXiv:quant-ph/0006004 | https://arxiv.org/abs/quant-ph/0006004v1 | v1; Theorems 1 and 2 on p. 3 |
 | cleve-1997-revisited | Cleve et al. | 1997 | Quantum Algorithms Revisited | arXiv | Paper | Research | - | arXiv:quant-ph/9708016 | https://arxiv.org/abs/quant-ph/9708016 | First arXiv version 1997 |
 | wang-2020-qudits | Wang et al. | 2020 | Qudits and high-dimensional quantum computing | arXiv | Paper | Research | - | arXiv:2008.00959 | https://arxiv.org/abs/2008.00959 | First arXiv version 2020 |
 | pilatte-2024-correctness | Pilatte | 2024 | Unconditional correctness of recent quantum algorithms for factoring and computing discrete logarithms | arXiv | Paper | Research | - | arXiv:2404.16450 | https://arxiv.org/abs/2404.16450 | First arXiv version 2024; journal version Forum of Mathematics, Pi 14 (2026), e5 |
@@ -1556,6 +1562,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 
 | jansen-2007-adiabatic | Jansen, Ruskai and Seiler | 2007 | Bounds for the adiabatic approximation with applications to quantum computation | Journal of Mathematical Physics | Paper | Research | 10.1063/1.2798382 | arXiv:quant-ph/0603175 | https://arxiv.org/abs/quant-ph/0603175 | Theorems 3–4 |
 | simon-1997-power | Simon | 1997 | On the Power of Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796298637 | - | - | No lawful free copy reached; not read from a lawful copy. Separation read from dewolf-notes, Chapter 3 |
+| koiran-2005-simon | Koiran, Nesme and Portier | 2005 | A quantum lower bound for the query complexity of Simon's problem | arXiv | Paper | Research | - | arXiv:quant-ph/0501060 | https://arxiv.org/abs/quant-ph/0501060v1 | v1 read, Theorem 1 |
 | shor-1997-algorithms | Shor | 1997 | Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293172 | arXiv:quant-ph/9508027 | https://arxiv.org/abs/quant-ph/9508027 | Sections 4–6; first arXiv version 1995 |
 | ettinger-1999-hsp | Ettinger, Høyer and Knill | 1999 | Hidden Subgroup States are Almost Orthogonal | arXiv | Preprint | Research | - | arXiv:quant-ph/9901034 | https://arxiv.org/abs/quant-ph/9901034 | Theorem 1, bounded-error query complexity |
 | hallgren-2007-pell | Hallgren | 2007 | Polynomial-Time Quantum Algorithms for Pell’s Equation and the Principal Ideal Problem | Journal of the ACM | Paper | Research | 10.1145/1206035.1206039 | - | https://www.cse.psu.edu/~sjh26/pell.pdf#page=12 | Theorems 1–3 and Corollary 5.1; author's copy |
@@ -2184,32 +2191,32 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/pdf/quant-ph/0109047v2#page=4 |
 | deutsch | watrous-2025-understanding | Quantum query algorithms: Deutsch's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm |
 | deutsch | aaronson-2018-qclec | Lecture 17.3, Deutsch's Algorithm | https://www.scottaaronson.com/qclec.pdf#page=138 |
-| deutsch | cleve-1997-revisited | Section 2, exact modern Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |
+| deutsch | cleve-1997-revisited | Section 2, Deutsch’s Problem: the circuit that never fails | https://arxiv.org/pdf/quant-ph/9708016v1#page=4 |
 | deutsch-jozsa | watrous-2025-understanding | Quantum query algorithms: The Deutsch-Jozsa problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-deutsch-jozsa-problem |
-| deutsch-jozsa | cleve-1997-revisited | Section 3, Deutsch–Jozsa | https://arxiv.org/abs/quant-ph/9708016 |
+| deutsch-jozsa | cleve-1997-revisited | Section 3, Generalisations of Deutsch’s Problem | https://arxiv.org/pdf/quant-ph/9708016v1#page=6 |
 | bernstein-vazirani | watrous-2025-understanding | Quantum query algorithms: The Bernstein-Vazirani problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-bernstein-vazirani-problem |
-| bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=31 |
+| bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://arxiv.org/pdf/1907.09415v6#page=31 |
 | bernstein-vazirani | bernstein-1997-complexity | Section 8.4, the parity problem and Fourier sampling | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |
 | simon | watrous-2025-understanding | Quantum query algorithms: Simon's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm |
-| simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
-| hidden-shift | vandam-2006-shift | Full paper: hidden shift problems | https://arxiv.org/abs/quant-ph/0211140 |
-| hidden-shift | roetteler-2008-bent | Theorem 6, bent hidden shifts | https://arxiv.org/abs/0811.3208 |
-| hidden-shift | childs-2010-isogenies | Sections 1.1 and 5, isogeny hidden shift under GRH | https://arxiv.org/abs/1012.4019 |
+| simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://arxiv.org/pdf/1907.09415v6#page=35 |
+| hidden-shift | vandam-2006-shift | Section 4 and Theorem 1, shifted Legendre symbol, pp. 5 and 6 | https://arxiv.org/pdf/quant-ph/0211140v1#page=5 |
+| hidden-shift | roetteler-2008-bent | Section 4, Theorems 6 to 9, bent functions, pp. 9 to 12 | https://arxiv.org/pdf/0811.3208v2#page=9 |
+| hidden-shift | childs-2010-isogenies | Section 5, from isogenies to a hidden shift, pp. 9 to 11 | https://arxiv.org/pdf/1012.4019v3#page=9 |
 | qft | watrous-2025-understanding | Phase estimation procedure: Quantum Fourier transform | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#quantum-fourier-transform |
 | qft | dewolf-notes | Section 4.4, The quantum Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=43 |
-| qft | cleve-1997-revisited | Section 4 and Figure 5, Fourier circuit | https://arxiv.org/abs/quant-ph/9708016 |
+| qft | cleve-1997-revisited | Section 4 and Figure 5, the circuit, pp. 8 and 9 | https://arxiv.org/pdf/quant-ph/9708016v1#page=8 |
 | phase-estimation | watrous-2025-understanding | Phase estimation and factoring: Phase estimation procedure | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure |
 | phase-estimation | dewolf-notes | Section 4.6, Application: phase estimation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=45 |
-| phase-estimation | cleve-1997-revisited | Section 5 and Appendix C, phase estimation | https://arxiv.org/abs/quant-ph/9708016 |
-| iterative-qpe | lin-2022-notes | Section 3.2, Quantum phase estimation (Kitaev's method) | https://arxiv.org/abs/2201.08309 |
-| iterative-qpe | dobsicek-2007-iterative | Full paper: iterative phase estimation | https://arxiv.org/abs/quant-ph/0610214 |
-| iterative-qpe | kitaev-1995-stabilizer | Section 3, single-ancilla eigenvalue measurement | https://arxiv.org/abs/quant-ph/9511026 |
+| phase-estimation | cleve-1997-revisited | Section 5, pp. 10 and 11; tail bound in Appendix C, pp. 17 and 18 | https://arxiv.org/pdf/quant-ph/9708016v1#page=10 |
+| iterative-qpe | lin-2022-notes | Section 3.2, Quantum phase estimation (Kitaev's method) | https://arxiv.org/pdf/2201.08309v1#page=42 |
+| iterative-qpe | dobsicek-2007-iterative | Iterative PEA: feedback angle, off-grid odds | https://arxiv.org/pdf/quant-ph/0610214v3#page=2 |
+| iterative-qpe | kitaev-1995-stabilizer | Section 3, Eqs. (16)-(17) and Lemmas 9 and 10 | https://arxiv.org/pdf/quant-ph/9511026v1#page=16 |
 | order-finding | watrous-2025-understanding | Shor's algorithm: Order finding through phase estimation | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#order-finding-through-phase-estimation |
 | order-finding | dewolf-notes | Section 5.3, Shor's period-finding algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=51 |
-| order-finding | shor-1997-algorithms | Sections 4–5, Fourier sampling and continued fractions | https://arxiv.org/abs/quant-ph/9508027 |
+| order-finding | shor-1997-algorithms | Section 5, order finding, chance per run and continued fractions | https://arxiv.org/pdf/quant-ph/9508027v2#page=16 |
 | shor | watrous-2025-understanding | Shor's algorithm: Factoring by order finding | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#factoring-by-order-finding |
 | shor | dewolf-notes | Section 5.2, Reduction from factoring to period-finding | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=49 |
-| shor | shor-1997-algorithms | Sections 4–5, original factoring algorithm | https://arxiv.org/abs/quant-ph/9508027 |
+| shor | shor-1997-algorithms | Section 5, Prime factorization: the reduction and its success chance | https://arxiv.org/pdf/quant-ph/9508027v2#page=15 |
 | discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm | https://arxiv.org/abs/quant-ph/9508027 |
 | discrete-log | roetteler-2017-ecc | Section 3 and resource estimates | https://arxiv.org/abs/1706.06752 |
 | discrete-log | haner-2026-ecdlog | Sections II.B–II.C and Tables I–III, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |

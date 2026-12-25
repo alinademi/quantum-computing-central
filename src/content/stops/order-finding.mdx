@@ -1,9 +1,9 @@
 ---
-description: "Find the modular order from phase-estimation samples and rational reconstruction."
-answer: "Order finding uses phase estimation on modular multiplication and continued fractions to recover the least positive r with a^r≡1 mod N when gcd(a,N)=1."
+description: "Find the order of a number modulo N with phase estimation and continued fractions."
+answer: "The order of a modulo N is the smallest r above 0 with aʳ ≡ 1 mod N. It exists when a and N share no factor. Phase estimation of the step \"multiply by a mod N\" gives a number close to s/r with a random whole number s. Continued fractions turn it into a reduced fraction whose denominator is r or a divisor of r. A few runs and a quick test find r with high probability."
 myth:
   claim: "One run of the circuit outputs r."
-  truth: "A peak may encode a reduced fraction s/r; repeat and verify candidate denominators."
+  truth: "One run gives a number near s/r with a random s. For r = 4 and s = 2 the reduced fraction is 1/2, and its denominator is not r. For s = 0 it says nothing. Test each candidate, and run again if it fails."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,29 +14,63 @@ import { guess } from '../../lib/sims/order-finding.ts';
 
 <Depth level="kid">
 
-Start with a number on a clock with fifteen positions. Each turn doubles the number and wraps it back into the clock. Starting at 1, the sequence reads 1, 2, 4, 8, and then 1 again. It takes four turns before the starting number returns. That is the order. Finding the return time of a huge clock by walking around it can take a very long time. A quantum method reads clues about the repetition using waves: related phases line up like beats in music. A phase estimate tells you part of a turn. A method called continued fractions finds a simple fraction from that estimate to guess the loop length. The picture breaks: the quantum method never walks the loop; it reads one wave clue. A single phase clue may not tell you the full loop length; test a guessed length by checking whether the number returns to 1.
+Take a clock with fifteen spots, numbered 0 to 14. Start at 1 and keep doubling, going around when you pass the end: 1, 2, 4, 8, and then 16 lands on 1 again. The loop has four steps. This number of steps is called the order. On a huge clock, walking the loop step by step could take longer than anyone can wait.
+
+A quantum computer reads a clue instead: a number close to a fraction such as 1/4 or 3/4. The bottom number is the length of the loop. Sometimes the clue is 2/4, which is the same as 1/2, and then the bottom number is too small. So you test each answer: do that many steps really lead back to 1? If not, you run again.
+
+The picture breaks here: nothing walks around the clock. Waves that add up or cancel give the clue.
 
 </Depth>
 
 <Depth level="student">
 
-For an integer modulus N≥2 and an integer a coprime to N, multiply by a modulo N starting at 1. The smallest positive r for which aʳ is 1 modulo N is the order. For a = 2 and N = 15, the cycle contains 1, 2, 4 and 8.
+Let N ≥ 2 and a share no factor. The order r is the smallest power above 0 with aʳ = 1 mod N. For a = 2 and N = 15 the powers are 1, 2, 4, 8, 1, so r = 4.
 
-Modular multiplication is reversible because a has a modular inverse; it defines a permutation on residues (leave unused basis labels unchanged). On the cycle of length r, its eigenvalues are the r equally spaced phases. The basis state 1 contains these eigenstates equally. [Phase estimation](/learn/phase-estimation/) samples one of those fractions, approximately s/r. Continued fractions can recover a candidate denominator from a sufficiently precise estimate. A common factor between s and r can hide the full r, so check candidates and repeat. This is the key ingredient of [Shor](/learn/shor/). The lab uses a small explicit cycle rather than compiled modular arithmetic.
+"Multiply by a mod N" can be undone, so it is a quantum gate. On the loop it has r eigenstates, with phases s/r of a turn for s = 0 to r − 1. The start state |1⟩ is an equal superposition of them. So [phase estimation](/learn/phase-estimation/) gives a number close to s/r, with s random. [Continued fractions](/learn/continued-fractions/) then find the reduced fraction.
+
+For r = 4, the fractions 1/4 and 3/4 show 4, but 2/4 shows 2 and 0/4 shows 1. So test each denominator d: is aᵈ = 1 mod N? If not, run again. [Shor](/learn/shor/) needs r to factor N.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r; eigenvalues are $e^{2\pi i s/r}$. Starting at 1 weights each phase by 1/r; explicitly $|u_s\rangle=r^{-1/2}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\bmod N\rangle$. The lab calculates the exact finite-register mixture of QPE distributions for small N, not an efficient modular arithmetic circuit. With ordinary absolute error below $1/(2r^2)$ around the rational representative s/r (also check the wrapped endpoint), the reduced phase fraction occurs among the continued-fraction convergents. Correct reduced denominators divide r. If the numerators s are independent uniform draws and all recovered fractions are correct, the least common multiple of sufficiently many denominators equals r with high probability. Incorrect convergents can introduce other factors; an arbitrary LCM is not guaranteed to work. Check candidate orders by modular exponentiation; an accepted multiple is not automatically minimal.
+Let $N\ge2$ and $\gcd(a,N)=1$, so the order r exists ([modular arithmetic](/learn/modular-arithmetic/)). It is less than N.
 
-For n-bit N, choose t=2n, so a nearest phase bin has error at most $1/(2\cdot 2^{2n})$, strictly below $1/(2N^2)$. Classically precompute the squared constants and use controlled reversible modular multiplication. Schoolbook arithmetic with work qubits gives O(n³) logical gates per circuit, with controlled phase rotations supplied; continued fractions and exponent tests cost polynomial classical time. For gcd(s,r)=1 and a nearest bin the exact order is recovered among the convergents. Taking the smallest accepted denominator over many runs gives r with high probability, not a guarantee after one run. Direct classical orbit enumeration can require order r, exponential in n; this is not a lower bound on all classical order algorithms.
+**The gate.** $U|x\rangle=|ax\bmod N\rangle$ for $0\le x<N$, and $U|x\rangle=|x\rangle$ for labels $x\ge N$ that do not stand for a remainder. This is a permutation, because a has an inverse mod N. For $s=0,1,\ldots,r-1$ put
 
-Prerequisites used by this method: [Continued fractions](/learn/continued-fractions/), [Modular arithmetic and gcd](/learn/modular-arithmetic/).
+$$|u_s\rangle=\frac1{\sqrt r}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\bmod N\rangle.$$
+
+U moves term k to term k+1, so $U|u_s\rangle=e^{2\pi is/r}|u_s\rangle$. Also $\frac1{\sqrt r}\sum_s|u_s\rangle=|1\rangle$, since the phases cancel for every $k\ne0$. So phase estimation on the start state $|1\rangle$ acts as if s were drawn at random, each with chance 1/r. Nobody has to prepare a $|u_s\rangle$.
+
+**Enough bits.** Let N have n bits. Use $t=2n$ control qubits (the lab calls them counting bits), so $Q=2^t>N^2$. Given s, the outcome y nearest to $Qs/r$ has chance at least $4/\pi^2$. Then
+
+$$\left|\frac yQ-\frac sr\right|\le\frac1{2Q}<\frac1{2r^2}.$$
+
+By Legendre's theorem (strict inequality, see [continued fractions](/learn/continued-fractions/)) the reduced form of s/r is a convergent of y/Q. It is the last convergent with a denominator below N: two different fractions with denominators below N are more than $1/N^2>1/Q$ apart, so only one can be this close, and later convergents are only closer.
+
+[Phase estimation](/learn/phase-estimation/) has a rule for more control qubits, which makes a large error rare. Here t = 2n has none of these extra qubits: a run that misses is noticed by the test below and repeated. To miss less often, ask that rule for 2n + 1 correct bits. The error is then again at most $1/2^{2n+1}<1/(2N^2)$.
+
+**From the fraction to r.** The reduced denominator is $r/\gcd(s,r)$. It always divides r and equals r when $\gcd(s,r)=1$. Let $\varphi(r)$ count the numbers from 1 to r that share no factor with r. One run then gives r with chance at least
+
+$$\frac4{\pi^2}\cdot\frac{\varphi(r)}r.$$
+
+For $r\ge3$, $\varphi(r)/r$ is at least a constant divided by $\ln\ln r$ ([Shor 1997, p. 19](https://arxiv.org/pdf/quant-ph/9508027v2#page=19)), so a number of runs that grows like $\log\log r$ is enough. Pairs of runs do better. If both fractions are right, the least common multiple of the two denominators is r with chance
+
+$$\prod_{p\mid r}\left(1-\frac1{p^2}\right)>\frac6{\pi^2}\approx0.61,$$
+
+over the primes p that divide r, because the full power of p is lost only if p divides both values of s.
+
+**The test.** A run can also miss the nearest y and give a wrong candidate. Keep a candidate d only if $a^d\equiv1\pmod N$. Then d is a multiple of r, not always r itself. The smallest d kept after several runs is r with high probability.
+
+**Cost.** The controlled power $U^{2^j}$ is not $2^j$ uses of U. It multiplies by the constant $a^{2^j}\bmod N$, which a classical computer finds first by repeated squaring. With schoolbook [arithmetic](/learn/quantum-arithmetic/) and clean helper qubits, each of the 2n controlled multiplications is $O(n)$ additions mod N with $O(n)$ gates each. So one run takes $O(n^3)$ gates, with the small phase rotations counted as one gate each. The classical steps take polynomial time too.
+
+Walking through the powers of a takes r steps, and r can be as large as N − 1, exponential in n. That is one classical method, not a proven limit. No polynomial-time classical method is known. One would also [factor N](/learn/shor/) in polynomial time.
 
 </Depth>
 
-<Lab title="Find a repeating remainder" intro="Select a coprime base, modulus and four, six or eight counting bits; see the classically enumerated orbit, ideal finite-register phase probabilities and convergents for the six highest-probability outcomes. The benchmark probability sums outcomes whose convergents include the known order; it is not a postprocessing success guarantee. Try N=35, a=2 with eight counting bits." model={["Classical demo", "Ideal probabilities"]} notShown="Modular exponentiation and controlled-QPE synthesis; the orbit is enumerated classically. The phase readout assumes access to controlled modular multiplication, not free arithmetic.">
+In the lab, "Modulus" is N, the number of spots on the clock, and "Base" is a, the factor of each step. "Counting bits" is t. "Successive residues" are the spots of the loop, and "Order" is its length. A "Phase" row gives the chance of one reading y/2ᵗ. "Convergents" are the simple fractions that continued fractions find near a reading. "Ideal probability that a convergent has benchmark order" is the chance that one of them has the right denominator.
+
+<Lab title="Find a repeating remainder" intro="Choose a modulus N, a base a and four, six or eight counting bits. See the loop of powers, the ideal chance of each outcome, and the convergents of up to six of the likeliest outcomes. The benchmark row adds the chances of all outcomes that have a convergent with the right denominator. The proof asks for 2n counting bits, and only N = 15 with eight bits has that many. Try N = 35 and a = 2 with four bits, then with eight." model={["Classical demo", "Ideal probabilities"]} notShown="The controlled multiplications and the inverse QFT as gates. The computer finds the loop by walking it, and the odds assume an ideal circuit. Choosing and testing a denominator is left to you.">
   <Guess {...guess} />
   <ModularOrbit mode="order-finding" />
 </Lab>

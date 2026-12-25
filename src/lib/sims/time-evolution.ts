@@ -161,7 +161,7 @@ const MINUS = '−';
 
 /** A real number to two decimals with a true minus sign, never "−0.00". */
 export function num(x: number): string {
-  const s = Math.abs(x).toFixed(2);
+  const s = (Math.abs(x) + DUST).toFixed(2); // the nudge undoes float error, so an exact 0.875 shows as 0.88
   return x < 0 && s !== '0.00' ? MINUS + s : s;
 }
 
@@ -205,8 +205,14 @@ export function hText(alpha: number): string {
   return `H ≈ ½ħω (${num(z)} Z + ${num(x)} X)`;
 }
 
-/** The energy ⟨H⟩ as text, in units of ħω/2: "0.71 × ħω/2". */
-export const energyText = (e: number): string => (Math.abs(e) < 0.005 ? '0' : `${num(e)} × ħω/2`);
+/** The energy ⟨H⟩ as text, in units of ħω/2: "≈ 0.71 × ħω/2", or "0.50 × ħω/2" when two decimals are exact. */
+export const energyText = (e: number): string => (Math.abs(e) < 0.005 ? '0' : `${Math.abs(Math.round(e * 100) - e * 100) > 1e-9 ? '≈ ' : ''}${num(e)} × ħω/2`);
+
+/** A chance as a percent, with "about" in front when it is rounded. */
+const chance = (p: number): string => {
+  const s = pct(p);
+  return /^\d/.test(s) && Math.abs(parseFloat(s) - p * 100) > 1e-9 ? `about ${s}` : s;
+};
 
 /** A Bloch point as text: "(0.00, −1.00, 0.00)". */
 export const pointText = (v: Vec3): string => `(${v.map(num).join(', ')})`;
@@ -227,13 +233,13 @@ export function describe(id: StartId, alpha: number, turns: number, basis: Basis
   } else {
     parts.push(`At t = ${timeText(turns)} the point has turned about ${turnedDeg(turns)}° around that axis, to approximately ${pointText(pointAt(id, alpha, turns))}.`);
   }
-  if (turns === 1) parts.push('After one full turn the state is −1 times the start state: a global phase, which no measurement can see.');
-  if (turns === 2) parts.push('After two full turns the state is exactly the start state again.');
+  if (turns === 1) parts.push('At t = T the state is −1 times the start state: a global phase, which no measurement can see.');
+  if (turns === 2) parts.push('At t = 2T the state is exactly the start state again.');
   const [p0, p1] = oddsAt(id, alpha, turns, basis), [lo, hi] = range(id, alpha, basis);
-  const now = p0 > 0 && p1 === 1 ? '>99.9%' : pct(p1);
+  const now = p0 > 0 && p1 === 1 ? '>99.9%' : chance(p1);
   parts.push(lo === hi
     ? `${basisWords(basis)}, the chance to read 1 is ${now} at every time.`
-    : `${basisWords(basis)}, the chance to read 1 is ${now} now, and over time it goes between ${pct(lo)} and ${pct(hi)}.`);
+    : `${basisWords(basis)}, the chance to read 1 is ${now} now, and over time it goes between ${chance(lo)} and ${chance(hi)}.`);
   if (lo === hi && basis === 'Z' && !isEigen(id, alpha)) parts.push('Only the relative phase turns. A Hadamard gate before the measurement shows it.');
   if (shots) {
     const n = shots.columns * COPIES, last = columnTurns(shots.columns - 1);
@@ -267,9 +273,11 @@ export const NAMED: readonly [string, Vec3][] = [
   ['|0⟩', [0, 0, 1]], ['|1⟩', [0, 0, -1]], ['|+⟩', [1, 0, 0]], ['|−⟩', [-1, 0, 0]], ['|+i⟩', [0, 1, 0]], ['|−i⟩', [0, -1, 0]],
 ];
 
+export const NOTE = `The sphere is a picture of the state, not something you can see. The vermilion line is the axis of H: its filled end is the eigenstate with energy +ħω/2, its open end the one with −ħω/2. The large blue dot is the state at time t, the small ring is where it started, and the dotted circle is its path. Time counts in periods T = h/ΔE, the time for one full turn, where ΔE = ħω is the gap between the two energies. This tool keeps the axis of H in the x-z plane and starts only from |0⟩, |1⟩, |+⟩ and |−⟩; any steady one-qubit H with two different energies turns the point about its own axis. If the two energies are equal, H has no axis and adds only a global phase. Displayed amplitudes, coordinates and coefficients are rounded to two decimal places. A chance with "about" is rounded to a whole percent, or to one decimal under 1% and over 99%. Units: t is counted in periods T, and ħ is kept as a symbol, not set to 1. In the strip, each column is ${COPIES} fresh copies run for that time and measured once, with Born rule odds: filled dots gave 1, open dots gave 0, and the dashed line is ${COPIES} × the chance of 1. In the X basis, 0 means |+⟩ and 1 means |−⟩. Each copy keeps its own random draw, so a change of setting flips dots instead of re-rolling them.`;
+
 export const guess = makeGuess({
-  question: 'Start as 0 with the Hamiltonian along X. At half a period, what is the chance to read 1 in Z?',
+  question: 'Start as 0 with the Hamiltonian along X. At half a period, what is the chance to read 1 in a 0/1 measurement?',
   choices: ['0%', '50%', '100%'],
   answer: [0, .5, 1].findIndex((p) => Math.abs(oddsAt('0', 90, .5, 'Z')[1] - p) < 1e-9),
-  why: 'Set H along X, Z measurement and t = 0.50 T: the state has turned to |1⟩ up to a global phase.',
+  why: 'Set Start state to |0⟩, Axis of H to X, Measure in to 0/1 and Time t to 0.50 T: the state has turned to |1⟩, up to a global phase.',
 });

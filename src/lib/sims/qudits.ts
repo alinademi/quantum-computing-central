@@ -231,16 +231,31 @@ export function likeliest(p: readonly number[]): number[] {
   return p.flatMap((x, k) => (top - x < DUST ? [k] : []));
 }
 
+/** A chance in words: "50%" when the percent is exact, "about 33%" or "under 0.1%" when it is rounded. */
+export function chance(p: number): string {
+  const t = pct(p);
+  if (t[0] === '<') return `under ${t.slice(1)}`;
+  if (t[0] === '>') return `over ${t.slice(1)}`;
+  return Math.abs(100 * p - Math.round(100 * p)) < 1e-9 ? t : `about ${t}`;
+}
+
 /** What the slider says to a screen reader as it moves. */
 export function valueText(d: number, deg: number, undo: boolean): string {
   const gate = gateName(d, deg), p = odds(d, deg, undo);
   const head = `${deg} ${deg === 1 ? 'degree' : 'degrees'}${gate ? `, ${gate}` : ''}.`;
-  if (!undo) return `${head} Measured right away: each result ${pct(1 / d)}.`;
+  if (!undo) return `${head} Measured right away: each result ${chance(1 / d)}.`;
   const m = certain(d, deg, undo);
   if (m !== null) return `${head} Gives ${m} every time.`;
   const top = likeliest(p);
-  return `${head} Most likely ${or(top)}, ${pct(p[top[0]])}${top.length > 1 ? ' each' : ''}.`;
+  return `${head} Most likely ${or(top)}, ${chance(p[top[0]])}${top.length > 1 ? ' each' : ''}.`;
 }
+
+/** The note under the picture. */
+export const KEY = 'Before the last gate, this is a picture of amplitudes, not something you can measure. Each ring belongs to one result, and the ring is size 1. '
+  + 'The thick blue arrow with a big dot at its tip is the amplitude for that result. After the inverse Fourier gate it is the sum of d thin contributions, drawn head to tail. '
+  + `Each dot in the piles below is one fresh copy, measured once, with Born-rule odds |amplitude|². Under each pile: the result, then how many copies gave it. The percents under the rings are rounded. `
+  + `The dashed line marks the Born-rule prediction for ${SHOTS} copies. Each copy keeps its own random draw, so a dot moves only when the odds change. `
+  + 'Before the inverse Fourier gate, this tool prepares only pure states with equal-size amplitudes and evenly stepped phases. A pure qudit state can have any d amplitudes whose |amplitude|² add to 1.';
 
 /** The circuit in words, for the circuit picture. */
 export const circuitText = (deg: number, undo: boolean): string =>
@@ -248,14 +263,14 @@ export const circuitText = (deg: number, undo: boolean): string =>
 
 /** The readout: start state, gates, Born rule odds and this batch's counts, in words. */
 export function readout(d: number, deg: number, undo: boolean, counts?: readonly number[]): string {
-  const gate = gateName(d, deg), p = odds(d, deg, undo), size = Math.sqrt(1 / d).toFixed(2);
+  const gate = gateName(d, deg), p = odds(d, deg, undo), size = d === 4 ? '1/2' : `about ${Math.sqrt(1 / d).toFixed(2)}`;
   const parts = [
     `A ${kind(d)}, d = ${d}.`,
-    `Started as 0, a Fourier gate gives ${d} equal amplitudes of size about ${size}${d === 2 ? ' (for a qubit, the Fourier gate and its inverse are both the Hadamard gate)' : ''}.`,
+    `Started as 0, a Fourier gate gives ${d} equal amplitudes of size ${size}${d === 2 ? ' (for a qubit, the Fourier gate and its inverse are both the Hadamard gate)' : ''}.`,
     `The phase step of ${deg}° turns the amplitude of level j by j × ${deg}°${gate ? `: ${gate}` : ''}.`,
   ];
   if (!undo) {
-    parts.push(`Measured right away, the ${d} amplitudes still have equal size, so ${d === 2 ? 'both results have' : `all ${d} results have`} the same chance, ${pct(1 / d)}, whatever the step.`);
+    parts.push(`Measured right away, the ${d} amplitudes still have equal size, so ${d === 2 ? 'both results have' : `all ${d} results have`} the same chance, 1/${d} (${chance(1 / d)}), whatever the step.`);
   } else {
     const m = certain(d, deg, undo);
     if (m !== null) {
@@ -263,11 +278,16 @@ export function readout(d: number, deg: number, undo: boolean, counts?: readonly
       parts.push(`Then the inverse Fourier gate gives ${m} every time: the ${d} contributions to the amplitude for ${m} line up.`);
       parts.push(`For ${list(rest)}, the ${d} contributions add head to tail back to 0 and cancel.`);
     } else {
-      parts.push(`Then the inverse Fourier gate gives ${p.map((x, k) => `${k} with chance ${pct(x)}`).join(', ')}. The contributions only partly line up.`);
+      parts.push(`Then the inverse Fourier gate gives ${p.map((x, k) => `${k} with chance ${chance(x)}`).join(', ')}. The contributions only partly line up.`);
     }
   }
   if (counts) parts.push(`This batch of ${counts.reduce((a, b) => a + b, 0)} copies: ${counts.map((x, k) => `${x} gave ${k}`).join(', ')}.`);
   return parts.join(' ');
 }
 
-export const guess = makeGuess({question:'For a qutrit, start at 0, use a Fourier gate, turn the phases by 120°, then apply the inverse Fourier gate. What will the measurement give?',choices:['0 every time','1 every time','2 every time','All three equally likely'],answer: certain(3,120,true) ?? 3,why:'Set d = 3, the phase step to 120°, and use the inverse Fourier gate. The three contributions add to 1 for result 1 and cancel for the other results.'});
+export const guess = makeGuess({
+  question: 'For a qutrit, start at 0, use a Fourier gate, take a phase step of 240°, then apply the inverse Fourier gate. What will the measurement give?',
+  choices: ['0 every time', '1 every time', '2 every time', 'All three equally likely'],
+  answer: certain(3, 240, true) ?? 3,
+  why: 'Under Levels pick d = 3, set Phase step to 240°, and under Before measuring pick Inverse Fourier gate. The three contributions line up for result 2 and cancel for 0 and 1.',
+});

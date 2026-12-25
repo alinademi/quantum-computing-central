@@ -1,9 +1,9 @@
 ---
 description: "Explore how a controlled operation can change the relative phase of its control without changing its target."
-answer: "A controlled unitary can turn its target eigenstate’s eigenvalue into a relative phase of the control, while leaving the target in its eigenstate."
+answer: "If the target is an eigenstate of U, a controlled U leaves the target as it is and puts the phase of its eigenvalue on the 1 part of the control. The phase can show only if the control is in a superposition."
 myth:
   claim: "A controlled gate never changes its control qubit."
-  truth: "With an eigenstate target, the eigenvalue becomes a relative phase on a superposed control."
+  truth: "The gate keeps the 0 and 1 odds of the control, but it can change its state. A CNOT with target |−⟩ turns a control in |+⟩ into |−⟩."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -15,25 +15,66 @@ import { findStep } from '../../lib/learn/phase-kickback.ts';
 
 <Depth level="kid">
 
-Imagine a device that splits a wave along two routes. One route leaves a second wave alone, while the other swaps the second wave’s two halves. Most shapes change, but if the halves are exact opposites, the swapped shape is just the original flipped upside down. That sign matters when the two routes join: their contributions can reinforce or cancel each other. The switch's wave has changed even though the second wave has kept its shape. This is the useful trick. To find a property of a secret yes-or-no rule, arrange the wave routes so their contributions agree or cancel according to the rule's answers. Real quantum controls are not switches with definite positions, and the waves in the picture stand for numbers, not water.
+Picture a wave that a machine splits along two routes. On route 0, a second wave is left alone. On route 1, the machine swaps the left and right halves of the second wave. For most shapes the swap gives a new shape. But if the two halves are exact opposites, the swapped wave is the old one turned upside down: the same shape with a minus sign. That minus sign belongs to route 1 only, so it counts as a change in the first wave. Join the two routes again, and parts that would add up now cancel. The first wave has changed and the second has kept its shape. This is phase kickback.
+
+It needs two things. The second wave must keep its shape. If the swap gives it a new shape, it holds a trace of the route, and the two routes no longer fully add or cancel. And the first wave must really be split. If it all takes route 1, the minus sign has nothing to be compared with, and no reading can show it.
+
+Two well-known methods use this. In Deutsch's method, a secret yes-or-no rule puts the signs on the routes. Joining them shows if its two answers are the same or different, but not what they are. In phase estimation, the second wave comes back shifted by a part of a full cycle, not only upside down. Joining the routes helps to find how big that shift is.
+
+In the lab, the first wave is the control, q0, and the second is the target, q1. X is the swap. The target − has opposite halves, and + has equal halves. P does not swap: it shifts the 1 half of the second wave by the angle you choose. H on the control joins the routes. "Target eigenstate? Yes" means that the second wave keeps its shape, and φ is then its shift in degrees: 180° is upside down. "Mixed" means that the control has no wave of its own, because it is linked to the target. The row that starts with "p(control = 1)" is the chance to read 1 on the control after the joining; its formula has one form if the second wave keeps its shape and another if not. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because a qubit does not travel along routes, and its waves stand for numbers, not water.
 
 </Depth>
 
 <Depth level="student">
 
-Start the control in |+⟩ and the target in |−⟩. The [CNOT](/learn/cnot/) applies X to the target only on the control's 1 component. X multiplies |−⟩ by −1, so the control becomes |−⟩ and the target remains |−⟩. With |+⟩ as target, the multiplier is +1 and the control stays |+⟩. A controlled phase gate with target |1⟩ similarly gives a relative phase to the control. Apply [H](/learn/hadamard/) then measure the control to turn these [phase](/learn/phase-gates/) differences into different odds. If the target is not an eigenstate, the qubits may become entangled. This trick underlies [Deutsch](/learn/deutsch/), [Deutsch-Jozsa](/learn/deutsch-jozsa/) and [phase estimation](/learn/phase-estimation/).
+A state is an eigenstate of a gate if the gate only multiplies it by a number. That number is the eigenvalue. X swaps |0⟩ and |1⟩, so it turns |−⟩ = (|0⟩ − |1⟩)/√2 into −|−⟩. So |−⟩ is an eigenstate of X with eigenvalue −1, and |+⟩ is one with eigenvalue +1.
+
+Start the control in |+⟩ and the target in |−⟩. A [CNOT](/learn/cnot/) applies X to the target only in the part where the control is 1:
+
+- before: (|0⟩|−⟩ + |1⟩|−⟩)/√2
+- after: (|0⟩|−⟩ − |1⟩|−⟩)/√2 = |−⟩|−⟩
+
+The minus sign came from the target, but it sits on the 1 part of the control. So it is a [relative phase](/learn/phase-gates/) of the control. The control went from |+⟩ to |−⟩, and the target did not change. Now [H](/learn/hadamard/) turns the control into |1⟩, and measuring it gives 1 every time. Without the CNOT it gives 0 every time.
+
+Other gates give other phases. P(φ) multiplies |1⟩ by e^(iφ). So a controlled P(φ) with target |1⟩ turns the control into (|0⟩ + e^(iφ)|1⟩)/√2. [Phase estimation](/learn/phase-estimation/) uses this to find an unknown φ. [Deutsch](/learn/deutsch/) uses the sign: with target |−⟩, one use of a function f puts (−1)^f(0) on the 0 part of the control and (−1)^f(1) on the 1 part. H then shows if f(0) and f(1) are equal.
+
+There are two conditions. First, the target must be an eigenstate. With target |0⟩, the CNOT gives (|00⟩ + |11⟩)/√2. The qubits are entangled, the control has no pure state of its own, and after H it gives 0 or 1 with equal chance. Second, the control needs both parts. If it starts in |1⟩, the minus sign multiplies the whole state. That is a global phase, and no measurement can show it.
+
+In the lab, q0 is the control and q1 the target. Compare the rows before and after H. The lab writes e^(iφ) as exp(iφ). For an eigenstate, the chance of 1 after H is sin²(φ/2). For any target u it is (1 − Re⟨u|U|u⟩)/2, where ⟨u|U|u⟩ is the overlap of the target with the target after U, and Re takes its real part.
 
 </Depth>
 
 <Depth level="engineer">
 
-Let U be unitary, and let the control and target kets be normalized. If $U|u\rangle=e^{i\phi}|u\rangle$, then $C(U)(a|0\rangle+b|1\rangle)|u\rangle=(a|0\rangle+be^{i\phi}|1\rangle)|u\rangle$. The angle $\phi$ is in radians, modulo $2\pi$. H on a control initially in |+⟩ gives $p(1)=\sin^2(\phi/2)$. If the target is not an eigenstate, the control may become entangled with it. Only the control’s 1 term receives the eigenvalue, so it is a relative phase, not a global phase of the joint state. For an arbitrary initial control $a|0\rangle+b|1\rangle$, its X expectation after the controlled gate is $2\operatorname{Re}(a^*b\langle u|U|u\rangle)$. For a control initially in $|+\rangle$, as in the lab, this reduces to $\operatorname{Re}\langle u|U|u\rangle$, even for a non-eigenstate target.
+Let $U$ be unitary and $|u\rangle$ a normalized eigenstate. A unitary keeps lengths, so the eigenvalue has size 1: $U|u\rangle=e^{i\phi}|u\rangle$, with $\phi$ in radians, modulo $2\pi$. With $C(U)=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes U$,
 
-The lab identifies an eigenstate when $\left|\left|\langle u|U|u\rangle\right|-1\right|<10^{-12}$; this numerical test is for the finite menu of inputs, not an exact criterion for arbitrary approximate states. For a Boolean function $f$ with output in $\{0,1\}$ and target bit $y$, an oracle $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, taking the target as |−⟩ gives $U_f|x,-\rangle=(-1)^{f(x)}|x,-\rangle$. The target remains separate while the input amplitudes acquire signs determined by f. Subsequent interference reveals properties of f without reading its individual values, as in [Cleve et al., Eq. (1.2) and §§2–5](https://arxiv.org/abs/quant-ph/9708016). In phase estimation, controlled powers of U similarly accumulate multiples of its eigenphase.
+$$
+C(U)(a|0\rangle+b|1\rangle)|u\rangle=(a|0\rangle+be^{i\phi}|1\rangle)|u\rangle.
+$$
+
+The target factor does not change. If $a$ and $b$ are both nonzero, $\phi$ is a relative phase of the control. If one of them is zero, the output is the input up to a global phase. In [Cleve et al., Eq. (1.2)](https://arxiv.org/pdf/quant-ph/9708016v1#page=3), the eigenvalue is "kicked back" in front of the $|1\rangle$ part. For a control in $|+\rangle$, H after $C(U)$ gives $p(1)=|1-e^{i\phi}|^2/4=\sin^2(\phi/2)$.
+
+For any normalized target $|u\rangle$ the output is $a|0\rangle|u\rangle+b|1\rangle U|u\rangle$. It is a product state exactly when $ab=0$ or $U|u\rangle$ is a multiple of $|u\rangle$. In every other case the qubits are entangled and the control alone is in a mixed state. X on the control swaps its two parts, so the X expectation $\langle X\rangle=p(+)-p(-)$ of the control is $a^*b\langle u|U|u\rangle$ plus its complex conjugate:
+
+$$
+\langle X\rangle=2\operatorname{Re}\bigl(a^*b\,\langle u|U|u\rangle\bigr).
+$$
+
+H turns $|-\rangle$ into $|1\rangle$, so after H $p(1)=(1-\langle X\rangle)/2$. For a control in $|+\rangle$ this is $(1-\operatorname{Re}\langle u|U|u\rangle)/2$, which the lab shows for a target that is not an eigenstate. The [Hadamard test](/learn/hadamard-test/) is built on it. The lab calls the target an eigenstate when $\bigl||\langle u|U|u\rangle|-1\bigr|<10^{-12}$. That is safe for its short list of inputs, but it is not an exact test for nearby states.
+
+For $f:\{0,1\}^n\to\{0,1\}$, the oracle $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$ applies $X^{f(x)}$ to the target bit. So with target $|-\rangle$,
+
+$$
+U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle.
+$$
+
+For $n=1$ and input $|+\rangle$, the first qubit becomes $(-1)^{f(0)}\bigl(|0\rangle+(-1)^{f(0)\oplus f(1)}|1\rangle\bigr)/\sqrt2$, and H turns it into $|f(0)\oplus f(1)\rangle$ up to a global phase. This is [Deutsch's problem](/learn/deutsch/) with one query and no error; a classical method that is always right needs two ([Cleve et al., §2](https://arxiv.org/pdf/quant-ph/9708016v1#page=4)). [Deutsch-Jozsa](/learn/deutsch-jozsa/) does the same with $n$ input qubits, for an $f$ that is promised to be constant or balanced. In [phase estimation](/learn/phase-estimation/), a controlled $U^{2^k}$ puts the phase $2^k\phi$ on its own control qubit, and an inverse quantum Fourier transform turns these phases into an estimate of $\phi$.
 
 </Depth>
 
-<Lab title="Kick a phase back" intro="Choose a controlled gate and target state. Look for relative phase on the control before and after H." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Kick a phase back" intro="Choose a controlled gate and a target state. Read the phase on the control before H, then the odds of its 0 and 1 after H." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="phase-kickback" lab={lab} />
 </Lab>

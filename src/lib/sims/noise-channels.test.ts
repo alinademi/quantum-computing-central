@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import {
-  guess, COPIES, STRENGTH, YAW, TILT, STARTS, CHANNELS,
+  guess, KEY, COPIES, STRENGTH, YAW, TILT, STARTS, CHANNELS,
   outer, rhoOf, blochOf, length, purity, kraus, applyKraus, after, affine, shape, ket, startPoint, keepChance, results, kept,
   num, vecText, lenText, percents, strength, shapeText, valueText, describe, camera, project, spherePoints, wrap,
   type Channel, type Vec,
@@ -321,6 +321,7 @@ test('known keep chances: bit flip |0> 1-p, phase flip |0> 1, phase flip |+> 1-p
 test('results: copy j gives the start state when its draw is below the chance; fixed draws flip one way as the chance grows', () => {
   const us = Array.from({ length: COPIES }, (_, j) => (j + 0.5) / COPIES);
   for (const k of [0, 0.2, 0.5, 0.83, 1]) assert.equal(kept(results(us, k)), Math.round(k * COPIES));
+  assert.deepEqual(results([0.5, 0.4999], 0.5), [false, true]); // a draw equal to the chance is not below it
   const r = q.rng(7), draws = Array.from({ length: COPIES }, r);
   let last = -1;
   for (const k of PS) { const n = kept(results(draws, k)); assert.ok(n >= last); last = n; }
@@ -346,7 +347,7 @@ test('num and vecText: two decimals, a true minus sign, never "−0.00"', () => 
 test('lenText never shows 1 for a mixed state or 0 for a state that is not fully mixed', () => {
   assert.equal(lenText([0, 0, 1]), '1'); assert.equal(lenText([0, 0, 0]), '0'); assert.equal(lenText([0.6, 0, 0]), '0.60');
   assert.equal(lenText(after('damp', 0.01, startPoint(2))), 'over 0.99');
-  assert.equal(lenText([0.003, 0, 0]), 'under 0.01');
+  assert.equal(lenText([0.003, 0, 0]), 'under 0.01'); assert.equal(lenText([0, 0.6, 0.6]), 'about 0.85'); assert.equal(lenText([0.005, 0, 0]), 'about 0.01'); assert.equal(lenText([0.995, 0, 0]), 'over 0.99');
   for (const ch of CH) for (const p of PS) for (let i = 0; i < 6; i++) {
     const w = after(ch, p, startPoint(i)), t = lenText(w);
     if (t === '1') assert.ok(pure(w)); if (t === '0') assert.ok(length(w) < 1e-9);
@@ -354,11 +355,14 @@ test('lenText never shows 1 for a mixed state or 0 for a state that is not fully
 });
 
 test('percents add to 100, and a real chance is never shown as 0% or 100%', () => {
-  assert.deepEqual(percents(0.8), ['80%', '20%']); assert.deepEqual(percents(1), ['100%', '0%']); assert.deepEqual(percents(0), ['0%', '100%']);
+  assert.deepEqual(percents(0.8), ['80%', '20%']); assert.deepEqual(percents(0.83), ['83%', '17%']);
+  // Halves are exact and shown in full: 1 - p/2 for depolarizing at p = 0.05, 0.07 and 0.01.
+  assert.deepEqual(percents(0.975), ['97.5%', '2.5%']); assert.deepEqual(percents(0.965), ['96.5%', '3.5%']); assert.deepEqual(percents(0.995), ['99.5%', '0.5%']); assert.deepEqual(percents(0.005), ['0.5%', '99.5%']);
+  assert.deepEqual(percents(0.9472), ['about 95%', 'about 5%']); assert.deepEqual(percents(0.994), ['about 99%', 'about 1%']); assert.deepEqual(percents(1), ['100%', '0%']); assert.deepEqual(percents(0), ['0%', '100%']);
   assert.deepEqual(percents(0.997), ['over 99%', 'under 1%']); assert.deepEqual(percents(0.003), ['under 1%', 'over 99%']);
   for (const ch of CH) for (const p of PS) for (let i = 0; i < 6; i++) {
     const k = keepChance(ch, p, i), [a, b] = percents(k);
-    if (a.endsWith('%') && b.endsWith('%') && !a.includes(' ')) assert.equal(parseInt(a) + parseInt(b), 100);
+    if (/^(about )?\d/.test(a)) assert.equal(parseFloat(a.replace('about ', '')) + parseFloat(b.replace('about ', '')), 100);
     if (k > 0 && k < 1) { assert.notEqual(a, '100%'); assert.notEqual(a, '0%'); }
   }
   assert.equal(strength(0.2), '0.20'); assert.equal(strength(1), '1.00');
@@ -375,7 +379,6 @@ test('shapeText names the shape at the ends and in between', () => {
   assert.match(shapeText('phase', 1), /Every copy gets a Z/);
   assert.match(shapeText('depol', 0.3), /radius 0\.70/);
   assert.match(shapeText('depol', 1), /center, the fully mixed state I\/2/);
-  assert.match(shapeText('damp', 0.2), /x and y shrink to 0\.89, z to 0\.80, and the center moves up to z = 0\.20/);
   assert.match(shapeText('damp', 1), /single point \|0⟩/);
 });
 
@@ -396,7 +399,7 @@ test('every readout names the start state and the noise, and its numbers come fr
   assert.match(describe('bit', 1, 0, 0), /length 1: the state \|1⟩\. In the 0\/1 basis, every ideal measurement gives \|1⟩\. Of 100 fresh copies, all 100 gave \|1⟩\./);
   assert.match(describe('damp', 0.5, 1), /length 0: the center, the fully mixed state I\/2/);
   assert.match(describe('depol', 0, 2, 100), /No noise: the ball is unchanged\. The point stays at \(1\.00, 0\.00, 0\.00\)\. In the/);
-  assert.match(valueText('damp', 0.2, 2), /^0\.20\. Started as \|\+⟩, a copy gives \|\+⟩ with chance 95%\.$/);
+  assert.match(valueText('damp', 0.2, 2), /^0\.20\. Started as \|\+⟩, a copy gives \|\+⟩ with chance about 95%\.$/);
 });
 
 test('every channel has a name, a slider label with its symbol, and a one-line meaning', () => {
@@ -437,5 +440,90 @@ test('spherePoints lie on the unit sphere and balance out', () => {
 });
 
 test('computed Guess gives the independent no-phase-flip probability', () => {
-  assert.equal(guess.choices[guess.answer], '80%'); // Z|+> = |->, so only the no-flip event returns +
+  assert.equal(guess.choices[guess.answer], '70%'); // Z|+> = |->, so only the no-flip event returns +
+  assert.equal(guess.question, 'Start at |+⟩, with a phase-flip chance of 0.30. What is the ideal chance of getting + in the +/− test?');
+  assert.equal(guess.why, 'Set The noise to Phase flip, Start state to |+⟩ and Flip chance p to 0.30. A Z gate sends |+⟩ to |−⟩, so + comes up when the gate does not hit: 70%.');
+  // The readout under the Guess, before anything is touched, does not give the answer.
+  const start = describe('bit', STRENGTH.start / 100, 0) + valueText('bit', STRENGTH.start / 100, 0);
+  assert.ok(!start.includes('70%') && !start.includes('0.70'), start);
+});
+
+test('every sentence about the ball, to its end', () => {
+  const T: [Channel, number, string][] = [
+    ['bit', 0.2, 'The ball is squeezed into a cigar along the x axis: y and z shrink to 0.60.'],
+    ['bit', 0.5, 'The ball is squashed onto the x axis: a line from |−⟩ to |+⟩.'],
+    ['bit', 0.8, 'The ball is squeezed into a cigar along the x axis and turned half a turn about it: y and z shrink to 0.60 and change sign, since most copies get an X.'],
+    ['bit', 1, 'Every copy gets an X, which is just a gate: the ball is turned half a turn about the x axis, not shrunk.'],
+    ['phase', 0.35, 'The ball is squeezed into a cigar along the z axis: x and y shrink to 0.30.'],
+    ['phase', 0.5, 'The ball is squashed onto the z axis: a line from |1⟩ to |0⟩.'],
+    ['phase', 0.51, 'The ball is squeezed into a cigar along the z axis and turned half a turn about it: x and y shrink to 0.02 and change sign, since most copies get a Z.'],
+    ['phase', 1, 'Every copy gets a Z, which is just a gate: the ball is turned half a turn about the z axis, not shrunk.'],
+    ['depol', 0.3, 'The ball shrinks evenly to a smaller ball of radius 0.70.'],
+    ['depol', 1, 'The ball shrinks to its center, the fully mixed state I/2.'],
+    // sqrt(0.8) = 0.894... is rounded, sqrt(0.64) = 0.8 is exact.
+    ['damp', 0.2, 'The ball shrinks and slides up toward |0⟩: x and y shrink to about 0.89, z to 0.80, and the center moves up to z = 0.20. The state |0⟩ stays put.'],
+    ['damp', 0.36, 'The ball shrinks and slides up toward |0⟩: x and y shrink to 0.80, z to 0.64, and the center moves up to z = 0.36. The state |0⟩ stays put.'],
+    ['damp', 1, 'The ball shrinks to the single point |0⟩: every state ends as |0⟩.'],
+  ];
+  for (const [ch, p, t] of T) assert.equal(shapeText(ch, p), t);
+});
+
+test('every readout to its end, one of each kind', () => {
+  assert.equal(describe('phase', 0.3, 0), 'Started as |0⟩, then a phase flip with p = 0.30. The ball is squeezed into a cigar along the z axis: x and y shrink to 0.40. The point stays at (0.00, 0.00, 1.00): this noise leaves |0⟩ alone. In the 0/1 basis, every ideal measurement gives |0⟩.');
+  assert.equal(describe('bit', 1, 0, 0), 'Started as |0⟩, then a bit flip with p = 1.00. Every copy gets an X, which is just a gate: the ball is turned half a turn about the x axis, not shrunk. The point moves from (0.00, 0.00, 1.00) to (0.00, 0.00, −1.00), length 1: the state |1⟩. In the 0/1 basis, every ideal measurement gives |1⟩. Of 100 fresh copies, all 100 gave |1⟩.');
+  assert.equal(describe('depol', 0.05, 5, 97), 'Started as |−i⟩, then depolarizing noise with p = 0.05. The ball shrinks evenly to a smaller ball of radius 0.95. The point moves from (0.00, −1.00, 0.00) to (0.00, −0.95, 0.00), length 0.95. In the +i/−i basis, the ideal odds are 97.5% for |−i⟩ and 2.5% for |+i⟩. Of 100 fresh copies, 97 gave |−i⟩ and 3 gave |+i⟩.');
+  assert.equal(describe('damp', 0.2, 3), 'Started as |−⟩, then amplitude damping with γ = 0.20. The ball shrinks and slides up toward |0⟩: x and y shrink to about 0.89, z to 0.80, and the center moves up to z = 0.20. The state |0⟩ stays put. The point moves from (−1.00, 0.00, 0.00) to about (−0.89, 0.00, 0.20), length about 0.92. In the +/− basis, the ideal odds are about 95% for |−⟩ and about 5% for |+⟩.');
+  assert.equal(describe('damp', 0.5, 1, 100), 'Started as |1⟩, then amplitude damping with γ = 0.50. The ball shrinks and slides up toward |0⟩: x and y shrink to about 0.71, z to 0.50, and the center moves up to z = 0.50. The state |0⟩ stays put. The point moves from (0.00, 0.00, −1.00) to (0.00, 0.00, 0.00), length 0: the center, the fully mixed state I/2. In the 0/1 basis, the ideal odds are 50% for |1⟩ and 50% for |0⟩. Of 100 fresh copies, all 100 gave |1⟩.');
+  assert.equal(describe('damp', 0.01, 4), 'Started as |+i⟩, then amplitude damping with γ = 0.01. The ball shrinks and slides up toward |0⟩: x and y shrink to about 0.99, z to 0.99, and the center moves up to z = 0.01. The state |0⟩ stays put. The point moves from (0.00, 1.00, 0.00) to about (0.00, 0.99, 0.01), length over 0.99. In the +i/−i basis, the ideal odds are over 99% for |+i⟩ and under 1% for |−i⟩.');
+  assert.equal(describe('depol', 0, 2, 100), 'Started as |+⟩, then depolarizing noise with p = 0.00. No noise: the ball is unchanged. The point stays at (1.00, 0.00, 0.00). In the +/− basis, every ideal measurement gives |+⟩. Of 100 fresh copies, all 100 gave |+⟩.');
+});
+
+test('"about" stands exactly in front of the rounded odds, at every setting', () => {
+  // Percent of the start state from the closed forms, in exact hundredths where they are rational.
+  for (let k = 0; k <= 100; k++) for (let i = 0; i < 6; i++) {
+    const axis = [2, 2, 0, 0, 1, 1][i], root = Math.round(Math.sqrt(100 - k)), square = root * root === 100 - k;
+    const exact: Record<Channel, number | null> = {
+      bit: axis === 0 ? 100 : 100 - k, phase: axis === 2 ? 100 : 100 - k, depol: 100 - k / 2,
+      damp: i === 0 ? 100 : i === 1 ? 100 - k : square ? 50 + 5 * root : null,
+    };
+    for (const ch of CH) {
+      const [a, b] = percents(keepChance(ch, k / 100, i)), x = exact[ch];
+      if (x !== null) assert.deepEqual([a, b], [`${x}%`, `${100 - x}%`], `${ch} ${k} ${i}`);
+      else {
+        const v = 50 + 50 * Math.sqrt(1 - k / 100);
+        assert.deepEqual([a, b], v > 99.5 ? ['over 99%', 'under 1%'] : [`about ${v.toFixed(0)}%`, `about ${100 - Number(v.toFixed(0))}%`], `${ch} ${k} ${i}`);
+      }
+    }
+  }
+});
+
+test('names, labels and notes, to their end', () => {
+  assert.deepEqual(CHANNELS, {
+    bit: { name: 'Bit flip', phrase: 'a bit flip', sym: 'p', slider: 'Flip chance p', what: 'With chance p, an X gate hits the qubit: 0 and 1 swap. States on the x axis stay put.' },
+    phase: { name: 'Phase flip', phrase: 'a phase flip', sym: 'p', slider: 'Flip chance p', what: 'With chance p, a Z gate hits the qubit: 0 and 1 stay, but the amplitude for 1 changes sign. Coherence fades up to p = 0.5 (complete dephasing), then grows again with the sign reversed; at p = 1 it always hits, a known Z gate. States on the z axis stay put.' },
+    depol: { name: 'Depolarizing', phrase: 'depolarizing noise', sym: 'p', slider: 'Replace chance p', what: 'With chance p, the qubit is swapped for the fully mixed state I/2, which gives plain 50/50 odds for any two opposite states you test.' },
+    damp: { name: 'Amplitude damping', phrase: 'amplitude damping', sym: 'γ', slider: 'Decay chance γ', what: 'Energy loss: with chance γ, the excited state 1 decays to 0. The state 0 stays put.' },
+  });
+  assert.equal(KEY, 'A picture of the Bloch ball, not a measurement. Faint dots draw its surface: every pure state. The larger dots show where the noise sends each of them, so they outline what is left of the ball. The ring is the start state; the large dot is where the noise leaves it, and the line from the center is its Bloch vector (length 1 for a pure state, 0 for the fully mixed state at the center). Each of the 100 dots below is one fresh copy: started in the start state, sent through the noise, measured once in the start state\'s basis. Filled gave the start state, open gave the opposite one. Each copy keeps its own random draw, so the slider flips dots instead of re-rolling them. These are ideal textbook channels; real devices can combine them and have other errors. You can start only from the six states at the ends of the axes. Drag the ball, or use Turn. Points are rounded to two decimals; other rounded numbers say "about", "over" or "under".');
+});
+
+test('a sure flip or a full decay gives the opposite state every time, for every start state it moves', () => {
+  for (const [ch, starts] of [['bit', [0, 1, 4, 5]], ['phase', [2, 3, 4, 5]], ['damp', [1]]] as const) for (const i of starts) {
+    assert.ok(describe(ch, 1, i).endsWith(`In the ${STARTS[i].basis} basis, every ideal measurement gives ${STARTS[i].other}.`), `${ch} ${i}`);
+  }
+});
+
+test('the Guess offers three chances, and the camera turns by degrees', () => {
+  assert.deepEqual(guess.choices, ['70%', '50%', '100%']);
+  closeV(camera(90, 0).toward, [0, 1, 0]); closeV(camera(90, 0).right, [-1, 0, 0]);
+  // By hand at yaw 90, tilt 30: right (-1, 0, 0), up (0, -1/2, h), toward (0, h, 1/2) with h = sqrt(3)/2.
+  const h = Math.sqrt(3) / 2, at = project([0.2, 0.4, 0.6], camera(90, 30));
+  closeV([at.x, at.y, at.depth], [-0.2, -0.2 + 0.6 * h, 0.4 * h + 0.3]);
+  closeV(camera(0, 30).toward, [Math.sqrt(3) / 2, 0, 0.5]); closeV(camera(0, 30).up, [-0.5, 0, Math.sqrt(3) / 2]);
+});
+
+test('a state the noise turns into |0⟩ is named, and the ball dots are spread by the golden angle', () => {
+  for (const [ch, i] of [['bit', 1], ['damp', 1], ['damp', 2]] as const) assert.match(describe(ch, 1, i), /\(0\.00, 0\.00, 1\.00\), length 1: the state \|0⟩\./);
+  const p = spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
+  assert.ok(Math.abs(((turned * 180) / Math.PI + 360) % 360 - 137.50776405003785) < 1e-9);
 });

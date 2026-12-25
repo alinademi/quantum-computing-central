@@ -139,6 +139,9 @@ export function num(x: number): string {
 /** A point as text: "(0.00, 0.00, 0.60)". */
 export const vecText = (v: Vec): string => `(${v.map(num).join(', ')})`;
 
+/** "about " in front of numbers that two decimals round, nothing when they are exact. */
+const about = (...xs: number[]): string => (xs.every((x) => Math.abs(100 * x - Math.round(100 * x)) < 1e-9) ? '' : 'about ');
+
 /** A length to two decimals that never shows 1.00 for a state that is not pure, or 0.00 for one that is not fully mixed. */
 export function lenText(v: Vec): string {
   const r = length(v);
@@ -146,17 +149,20 @@ export function lenText(v: Vec): string {
   if (r < 1e-9) return '0';
   if (r >= 0.995) return 'over 0.99';
   if (r < 0.005) return 'under 0.01';
-  return r.toFixed(2);
+  return about(r) + r.toFixed(2);
 }
 
-/** Whole-percent chances of the start state and the opposite one. They add to 100, and a real chance never shows as 0% or 100%. */
+/**
+ * Percent chances of the start state and the opposite one. Whole and half percents are exact and shown in full; any other
+ * chance is rounded and says so. They add to 100, and a real chance never shows as 0% or 100%.
+ */
 export function percents(p: number): [string, string] {
-  if (p >= 1) return ['100%', '0%'];
-  if (p <= 0) return ['0%', '100%'];
-  if (p >= 0.995) return ['over 99%', 'under 1%'];
+  const halves = Math.round(200 * p);
+  if (Math.abs(200 * p - halves) < 1e-9) return [`${halves / 2}%`, `${100 - halves / 2}%`];
+  if (p > 0.995) return ['over 99%', 'under 1%'];
   if (p < 0.005) return ['under 1%', 'over 99%'];
   const a = Math.round(p * 100);
-  return [`${a}%`, `${100 - a}%`];
+  return [`about ${a}%`, `about ${100 - a}%`];
 }
 
 /** The noise strength as text: "0.20". */
@@ -174,13 +180,20 @@ export const CHANNELS: Record<Channel, { name: string; phrase: string; sym: stri
   },
   depol: {
     name: 'Depolarizing', phrase: 'depolarizing noise', sym: 'p', slider: 'Replace chance p',
-    what: 'With chance p, the qubit is swapped for the fully mixed state I/2, which gives plain 50/50 odds in every orthonormal basis.',
+    what: 'With chance p, the qubit is swapped for the fully mixed state I/2, which gives plain 50/50 odds for any two opposite states you test.',
   },
   damp: {
     name: 'Amplitude damping', phrase: 'amplitude damping', sym: 'γ', slider: 'Decay chance γ',
     what: 'Energy loss: with chance γ, the excited state 1 decays to 0. The state 0 stays put.',
   },
 };
+
+/** The note under the picture. */
+export const KEY = 'A picture of the Bloch ball, not a measurement. Faint dots draw its surface: every pure state. The larger dots show where the noise sends each of them, so they outline what is left of the ball. '
+  + 'The ring is the start state; the large dot is where the noise leaves it, and the line from the center is its Bloch vector (length 1 for a pure state, 0 for the fully mixed state at the center). '
+  + `Each of the ${COPIES} dots below is one fresh copy: started in the start state, sent through the noise, measured once in the start state's basis. Filled gave the start state, open gave the opposite one. `
+  + 'Each copy keeps its own random draw, so the slider flips dots instead of re-rolling them. These are ideal textbook channels; real devices can combine them and have other errors. '
+  + 'You can start only from the six states at the ends of the axes. Drag the ball, or use Turn. Points are rounded to two decimals; other rounded numbers say "about", "over" or "under".';
 
 /** What the channel does to the whole ball, in words. */
 export function shapeText(ch: Channel, p: number): string {
@@ -199,7 +212,7 @@ export function shapeText(ch: Channel, p: number): string {
     return `The ball shrinks evenly to a smaller ball of radius ${num(s[0])}.`;
   }
   if (p === 1) return 'The ball shrinks to the single point |0⟩: every state ends as |0⟩.';
-  return `The ball shrinks and slides up toward |0⟩: x and y shrink to ${num(s[0])}, z to ${num(s[2])}, and the center moves up to z = ${num(shift[2])}. The state |0⟩ stays put.`;
+  return `The ball shrinks and slides up toward |0⟩: x and y shrink to ${about(s[0])}${num(s[0])}, z to ${num(s[2])}, and the center moves up to z = ${num(shift[2])}. The state |0⟩ stays put.`;
 }
 
 const same = (a: Vec, b: Vec) => a.every((x, k) => Math.abs(x - b[k]) < 1e-9);
@@ -222,7 +235,7 @@ export function describe(ch: Channel, p: number, i: number, got?: number, n = CO
   const head = `Started as ${s.name}, then ${C.phrase} with ${C.sym} = ${strength(p)}.`;
   const point = same(v, w)
     ? `The point stays at ${vecText(w)}${p === 0 ? '' : `: this noise leaves ${s.name} alone`}.`
-    : `The point moves from ${vecText(v)} to ${vecText(w)}, length ${lenText(w)}${named(w)}.`;
+    : `The point moves from ${vecText(v)} to ${about(...w)}${vecText(w)}, length ${lenText(w)}${named(w)}.`;
   const odds = keep === 1 ? `In the ${s.basis} basis, every ideal measurement gives ${s.name}.`
     : keep === 0 ? `In the ${s.basis} basis, every ideal measurement gives ${s.other}.`
     : `In the ${s.basis} basis, the ideal odds are ${a} for ${s.name} and ${b} for ${s.other}.`;
@@ -264,8 +277,8 @@ export function spherePoints(n: number): Vec[] {
 export const wrap = (deg: number): number => ((deg % 360) + 360) % 360;
 
 export const guess = makeGuess({
-  question: 'Start at |+⟩, with a phase-flip chance of 0.20. What is the ideal chance of getting + in the +/− test?',
-  choices: ['80%', '50%', '100%'],
-  answer: [0.8, 0.5, 1].findIndex((x) => Math.abs(x - keepChance('phase', 0.2, 2)) < 1e-12),
-  why: 'Choose Phase flip and |+⟩ at 0.20. A Z gate sends |+⟩ to |−⟩, so + comes up when the gate does not hit: 80%.',
+  question: 'Start at |+⟩, with a phase-flip chance of 0.30. What is the ideal chance of getting + in the +/− test?',
+  choices: ['70%', '50%', '100%'],
+  answer: [0.7, 0.5, 1].findIndex((x) => Math.abs(x - keepChance('phase', 0.3, 2)) < 1e-12),
+  why: 'Set The noise to Phase flip, Start state to |+⟩ and Flip chance p to 0.30. A Z gate sends |+⟩ to |−⟩, so + comes up when the gate does not hit: 70%.',
 });

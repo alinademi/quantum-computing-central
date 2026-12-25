@@ -40,7 +40,7 @@ test('every setting: all 16 images with signs, the matrix, the concurrence and t
  const letters:Record<string,string[][]>={I:[['1','0'],['0','1']],X:[['0','1'],['1','0']],Y:[['0','-1i'],['1i','0']],Z:[['1','0'],['0','-1']]};
  const k=(x:string)=>['1','1i','-1','-1i'].indexOf(x);
  const text=(s:string)=>{const [a,b]=s.replace('−','');return [0,1,2,3].map(r=>[0,1,2,3].map(c=>{const u=letters[a][r>>1][c>>1],v=letters[b][r&1][c&1];return u==='0'||v==='0'?'0':['1','1i','-1','-1i'][(k(u)+k(v)+(s.startsWith('−')?2:0))%4];}).join('  '));};
- assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.value).join(' ')]),[['Conjugate by','Bell preparation H S CNOT T'],['Start q0','0 +'],['Pauli input','XI IX IY IZ XX XY XZ YI YX YY YZ ZI ZX ZY ZZ']]);
+ assert.deepEqual(lab.controls.map(c=>[c.key,c.label,c.options.map(o=>o.value).join(' ')]),[['g','Conjugate by','Bell preparation H S CNOT T'],['start','Start q0','0 +'],['p','Pauli input','XI IX IY IZ XX XY XZ YI YX YY YZ ZI ZX ZY ZZ']]);
  for(const [name,want] of Object.entries(images))for(const start of ['0','+'])for(const p of order.slice(1)){
   const steps=lab.run({g:name,start,p}),n=name==='Bell preparation'?2:1,[state,one,all]=steps.slice(n);
   assert.equal(steps.length,n+3);

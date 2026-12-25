@@ -55,6 +55,7 @@ test('Gibbs state agrees with the reduced state of a thermal purification',()=>{
   const a=decayingAmplitude(beta*delta/2),norm=Math.hypot(1,a),purified=[1/norm,0,0,a/norm];
   const reduced=[purified[0]**2+purified[1]**2,purified[2]**2+purified[3]**2];
   const s=last('gibbs-sampling',{beta:String(beta),delta:String(delta)});
+  assert.match(s.start!,/chain rows start in the ground level/);
   reduced.forEach((p,k)=>close(p,s.distribution!.p[k]));
   close(value(s,'Partition function'),norm**2,1e-5);
   close(value(s,'Mean energy'),reduced[1]*delta,1e-5);

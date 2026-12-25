@@ -90,7 +90,7 @@ Errata: a web search on 2026-12-25 for a correction to Brakerski and others and 
 - How each browser fills getRandomValues. The page says its state is hidden.
 - The 2017 supplement of Bierhorst and others: the claim that uses it is unchanged and audited in batch-03.
 
-## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 9ab0f72ca12bda7f2e28768a8607c38fa7465529.
 

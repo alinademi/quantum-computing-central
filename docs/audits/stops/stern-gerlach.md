@@ -82,7 +82,7 @@ Line numbers refer to this revision.
 | sg-01b | Two traces, each with some width, apart in the middle (30); two blurry marks (18) | SOURCE-VERIFIED | Gerlach and Stern, Figs. 4, 5, results a, b, d |
 | sg-14b | If no atom arrives, the readout says so and claims no share; Classical guess gives each atom a random direction | PROVEN; tested | `report` and `shoot` tests; run in the browser with fixed draws, old and new page |
 
-## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 4324144bd0e9b3576297227b5539f4c99202df0c.
 

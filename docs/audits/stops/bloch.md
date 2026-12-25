@@ -74,7 +74,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. Copies are kept ou
 | bl-02b | Going around is called the relative phase, except at the poles; it matters when a gate comes before you measure, because then amplitudes can add up or cancel (21) | PROVEN | P1; [phase](phase.md), P2 |
 | bl-06b | phi can change results in other bases (36) | PROVEN | For the X basis P(+) = (1 + sin t cos phi)/2, by P3 |
 
-## Changed claims, 2026-12-25, revision b2f56222344f433241b74f8f9f569ce519df537d
+## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 736c6da7616807a9f459e9588a425db3749e3113.
 

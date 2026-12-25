@@ -491,3 +491,15 @@ test('the notes on the page, word for word', () => {
   assert.equal(d.HINT, "The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals, except an exact half such as 0.845; values within 10⁻¹² of 0 or ±1 show without decimals.");
   assert.equal(d.NOTE, "A simulation of ideal, noise-free qubits. Each result is drawn from your browser's random numbers with Born rule odds ⟨v|ρ|v⟩, and each copy is made with its own coin flip. A number with \"about\" in the sentence above is rounded. A recipe here mixes two pure states. With any angles and chances, not only the whole steps of these sliders, that reaches every point of the ball: every one-qubit state is some mix of two pure states.");
 });
+
+test('limits: a draw equal to the chance is the second result, a number rounded down says about, the picture keeps all three parts of a point', () => {
+  assert.deepEqual(d.results([0.2, 0.5, 0.8], 0.5), [0, 1, 1]);
+  // |+⟩ at 1%, else |−⟩: the point is 0.98 from the center, so the purity is (1 + 0.9604)/2 = 0.9802.
+  const minus = { ...d.RECIPES[2], p: 1 };
+  assert.match(d.describe(minus, 'x'), /The point is 0\.98 from the center, inside the ball: a mixed state, with purity about 0\.98\. /);
+  // By hand at yaw 90, tilt 30: right (−1, 0, 0), up (0, −1/2, h), toward (0, h, 1/2) with h = √3/2.
+  const h = Math.sqrt(3) / 2, at = d.project([0.2, 0.4, 0.6], d.camera(90, 30));
+  closeVec([at.x, at.y, at.depth], [-0.2, -0.2 + 0.6 * h, 0.4 * h + 0.3]);
+  const a30 = d.project([0.2, 0.4, 0.6], d.camera(0, 30)); // right (0, 1, 0), up (−1/2, 0, h), toward (h, 0, 1/2)
+  closeVec([a30.x, a30.y, a30.depth], [0.4, -0.1 + 0.6 * h, 0.2 * h + 0.3]);
+});

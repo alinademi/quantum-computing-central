@@ -521,3 +521,9 @@ test('the Guess offers three chances, and the camera turns by degrees', () => {
   closeV([at.x, at.y, at.depth], [-0.2, -0.2 + 0.6 * h, 0.4 * h + 0.3]);
   closeV(camera(0, 30).toward, [Math.sqrt(3) / 2, 0, 0.5]); closeV(camera(0, 30).up, [-0.5, 0, Math.sqrt(3) / 2]);
 });
+
+test('a state the noise turns into |0⟩ is named, and the ball dots are spread by the golden angle', () => {
+  for (const [ch, i] of [['bit', 1], ['damp', 1], ['damp', 2]] as const) assert.match(describe(ch, 1, i), /\(0\.00, 0\.00, 1\.00\), length 1: the state \|0⟩\./);
+  const p = spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
+  assert.ok(Math.abs(((turned * 180) / Math.PI + 360) % 360 - 137.50776405003785) < 1e-9);
+});

@@ -432,3 +432,10 @@ test('names, test descriptions and the Guess, word for word; 1% and 99% are show
 test('the notes on the page, word for word', () => {
   assert.equal(m.NOTE, "A simulation of ideal, noise-free qubits. Every shot makes a fresh qubit, with its own coin flip in a coin recipe. In a coin recipe the coin picks a state first, with plain odds, and then the test's result is a Born rule draw for that state. The boxes show only results, never the coin's picks. Amplitudes and odds with \"about\" are rounded. Every amplitude here is real, so the +i/−i test gives 50/50 for all three recipes; complex amplitudes could change that. For one qubit, the odds in these three tests fix the odds of every other test. Changing p clears the boxes.");
 });
+
+test('"about" stands before amplitudes when either is rounded', () => {
+  assert.equal(m.psiKet(0.01), 'about 0.99|0⟩ + 0.10|1⟩'); // √0.99 = 0.99499, √0.01 = 0.1
+  assert.equal(m.psiKet(0.19), 'about 0.90|0⟩ + 0.44|1⟩'); // √0.81 = 0.9, √0.19 = 0.4359
+  assert.equal(m.psiKet(0.81, -1), 'about 0.44|0⟩ − 0.90|1⟩'); assert.equal(m.psiKet(0.64), '0.60|0⟩ + 0.80|1⟩');
+  assert.equal(m.valueText(0.01), '1% chance of 1 in the 0/1 test'); assert.equal(m.valueText(0.99), '99% chance of 1 in the 0/1 test');
+});

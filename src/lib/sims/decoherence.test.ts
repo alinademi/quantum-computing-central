@@ -467,3 +467,9 @@ test('the slider text with nothing to undo, and the reduced state of an uneven c
   closeM(rho, [[q.c(0.35), q.c(0.47, -0.04)], [q.c(0.47, 0.04), q.c(0.65)]]);
   blochOf(rho).forEach((x, i) => close(x, [0.94, 0.08, -0.3][i]));
 });
+
+test('landing order is a full shuffle: each step picks from all pairs that are left, the current one included', () => {
+  const plain = PHASES.flatMap((_, c) => Array.from({ length: PER }, (_x, k) => [c, k]));
+  assert.deepEqual(order(() => 1 - 1e-12), plain); // the largest draw leaves every pair in place
+  assert.deepEqual(order(() => 0.5).at(-1), plain[SHOTS / 2]); // half of all pairs, counted from 0
+});

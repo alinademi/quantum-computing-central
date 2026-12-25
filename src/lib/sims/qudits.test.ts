@@ -449,3 +449,16 @@ test('layout worked by hand: one row, three rows of rings, and two rows of piles
   const two = s.layout(240, 5);
   near([two.h, two.piles.pitch, two.piles.cols, two.piles.rows, two.piles.base, ...two.piles.x, ...two.piles.dy], [770.5, 8.75, 8, 15, 553.25, 5, 85, 165, 45, 125, 0, 0, 0, 181.25, 181.25]);
 });
+
+test('layout limits: 50px per result keeps one row of piles, a pile may fill its box exactly, and dots never go under 3px', () => {
+  assert.deepEqual(s.layout(250, 5).piles.dy, [0, 0, 0, 0, 0]); assert.deepEqual(s.layout(200, 4).piles.dy, [0, 0, 0, 0]);
+  const under = s.layout(249, 5).piles.dy; // 3 piles, then 2 below them
+  assert.deepEqual(under.map((y) => y > 0), [false, false, false, true, true]);
+  // 28px holds 5 dots of 5.5px a row, 4 of any larger step. 120 dots in rows of 5 are 24 rows, and 24 × 5.5 = 132.
+  assert.deepEqual(s.pileGrid(28, 132, 120), { cols: 5, rows: 24, pitch: 5.5 });
+  assert.deepEqual(s.pileGrid(9, 10, 999), { cols: 3, rows: 333, pitch: 3 }); // nothing fits: the smallest step
+});
+
+test('pick scales a draw to the total of the odds', () => {
+  assert.equal(s.pick([1, 1], 0.4), 0); assert.equal(s.pick([1, 1], 0.5), 1); assert.equal(s.pick([3, 1], 0.7), 0); assert.equal(s.pick([3, 1], 0.8), 1);
+});

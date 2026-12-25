@@ -360,3 +360,9 @@ test('the notes on the page, word for word', () => {
   assert.equal(s.KEY, "On each sphere, faint dots only draw the sphere: up is |0⟩, right is |+i⟩, and |+⟩ points toward you. The blue arrow with a big filled dot is the state. The red line through the middle is the measurement axis: its ring marks the end for the first result (0, + or +i), and labels name both ends. The faint dark line is the drive axis. Small dots trace where the moving part has been since time 0. Below, blue dots (left pile) gave the first result and grey dots (right pile) gave the second. The dashed line on each pile is the Born rule prediction, the same in both pictures.");
   assert.equal(s.NOTE, "A simulation of an ideal qubit, started as 0, under a steady drive H = (ħω/2) n·σ, where n is the drive axis, so U = e^(−iHt/ħ). Time is shown as the turn angle ωt. Driven about x, the state only reaches one great circle, through |0⟩, |−i⟩, |1⟩ and |+i⟩. Driven about the tilted axis, it only reaches one smaller circle, through |0⟩ and |+⟩. The spheres and arrows are pictures of the math, not things you can measure. Kets show U|0⟩, global phase included. The displayed coefficients and odds are rounded to two decimal places. Each dot is one fresh copy measured once, with Born rule odds and your browser's random numbers. Both pictures give the same odds, so one batch serves both. Each copy keeps its own random draw, so a dot moves only when the odds pass it.");
 });
+
+test('limits: a part that rounds to 1.00 beside another part stays written out; a draw equal to the chance is the second result', () => {
+  assert.equal(s.opText(s.axisVec('x', 'Z', 85)), '1.00 Y + 0.09 Z'); // sin 85° = 0.9962, cos 85° = 0.0872
+  assert.equal(s.opText(s.axisVec('x', 'Z', 90)), 'Y');
+  assert.equal(s.plusCount([0.2, 0.5, 0.8], 0.5), 1);
+});

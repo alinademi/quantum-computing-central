@@ -396,3 +396,15 @@ test('rotate about a general axis, the fixed view, and evenly spread sphere poin
 test('the notes on the page, word for word', () => {
   assert.equal(te.NOTE, "The sphere is a picture of the state, not something you can see. The vermilion line is the axis of H: its filled end is the eigenstate with energy +ħω/2, its open end the one with −ħω/2. The large blue dot is the state at time t, the small ring is where it started, and the dotted circle is its path. Time counts in periods T = h/ΔE, the time for one full turn, where ΔE = ħω is the gap between the two energies. This tool keeps the axis of H in the x-z plane and starts only from |0⟩, |1⟩, |+⟩ and |−⟩; any steady one-qubit H with two different energies turns the point about its own axis. If the two energies are equal, H has no axis and adds only a global phase. Displayed amplitudes, coordinates and coefficients are rounded to two decimal places. A chance with \"about\" is rounded to a whole percent. Units: t is counted in periods T, and ħ is kept as a symbol, not set to 1. In the strip, each column is 12 fresh copies run for that time and measured once, with Born rule odds: filled dots gave 1, open dots gave 0, and the dashed line is 12 × the chance of 1. In the X basis, 0 means |+⟩ and 1 means |−⟩. Each copy keeps its own random draw, so a change of setting flips dots instead of re-rolling them.");
 });
+
+test('a rounded chance or energy says so, an exact one does not', () => {
+  const now = (id: te.StartId, tilt: number, t: number, b: te.Basis) => /the chance to read 1 is (.*?) now/.exec(te.describe(id, tilt, t, b))?.[1];
+  // Start 0, axis X: P(1) = sin²(πt). sin² 54° = 0.6545, rounded down; sin² 36° = 0.3455, rounded up; sin² 45° = 1/2.
+  assert.equal(now('0', 90, 0.3, 'Z'), 'about 65%'); assert.equal(now('0', 90, 0.2, 'Z'), 'about 35%'); assert.equal(now('0', 90, 0.25, 'Z'), '50%');
+  // One and a half turns about Z take |+⟩ to |−⟩ exactly.
+  assert.equal(now('+', 0, 1.5, 'X'), '100%');
+  // ⟨H⟩ is the cosine of the angle between the point and the axis: cos 60° = 1/2, cos 50° = 0.6428, cos 40° = 0.7660.
+  assert.equal(te.energyText(te.energy('0', 60)), '0.50 × ħω/2'); assert.equal(te.energyText(te.energy('0', 0)), '1.00 × ħω/2');
+  assert.equal(te.energyText(te.energy('0', 50)), '≈ 0.64 × ħω/2'); assert.equal(te.energyText(te.energy('0', 40)), '≈ 0.77 × ħω/2');
+  assert.equal(te.onesIn([0.2, 0.5, 0.8], 0.5), 1); // a draw equal to the chance gives 0
+});

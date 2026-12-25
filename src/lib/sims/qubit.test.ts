@@ -181,4 +181,12 @@ test('readout words match the odds', () => {
 });
 
 import { guess as auditGuess } from "./qubit.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Always 1"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.choices[auditGuess.answer], "Always 1");
+  assert.match(auditGuess.why, /The Qubit "Odds" read 0% for 0 and 100% for 1, because two half flips make one full flip, while the Bit "Odds" stay 50% for 0 and 50% for 1\./);
+});
+
+test('readout, word for word', () => {
+  assert.equal(s.describe([], 0, 0, 100), 'Both start at 0. Bit: all 100 read 0, odds of 1 are 0%. Qubit: all 100 read 0, odds of 1 are 0%. Nothing has happened yet, so every copy reads 0. Try a half flip.');
+  assert.equal(s.describe(['half', 'half'], 47, 100, 100), "Steps: half flip, half flip. Bit: 47 of 100 read 1, odds of 1 are 50%. Qubit: all 100 read 1, odds of 1 are 100%. Every two half flips make a full flip, so the qubit reads 1 every time. The bit's coin tosses stay random.");
+});

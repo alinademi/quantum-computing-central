@@ -188,7 +188,8 @@ export function verdict(a: Angles): string {
   if (e.dX === 0) return 'X is sharp here, so Z is fully spread: ΔZ = 1. No state makes both sharp.';
   if (e.bound === 0) return 'This state has ⟨Y⟩ = 0, so Robertson\'s bound is only 0 here. Still neither spread is 0: no qubit state makes both sharp.';
   if (meetsBound(e)) return 'The product equals the bound: for this state, Robertson\'s relation allows nothing smaller.';
-  return 'The product is above the bound. Robertson\'s relation only requires that the product is not below it.';
+  const near = fmt(e.product) === fmt(e.bound) ? ', by less than the rounded numbers show' : '';
+  return `The product is above the bound${near}. Robertson's relation only requires that the product is not below it.`;
 }
 
 /** A note when a batch lands visibly off the exact picture: product below the bound, or the pair inside the quarter circle.
@@ -205,7 +206,7 @@ export function noiseText(a: Angles, n: number, kZ: number, kX: number): string 
 /** The exact part of the readout: start state, both spreads, their product and the bound. */
 export function headText(a: Angles): string {
   const e = exact(a);
-  return `${startText(a)}. Ideal values (rounded): ΔZ = ${fmt(e.dZ)} and ΔX = ${fmt(e.dX)}, so ΔZ × ΔX = ${fmt(e.product)}, and Robertson's bound |⟨Y⟩| is ${fmt(e.bound)}.`;
+  return `${startText(a)}. Ideal values (rounded): ΔZ = ${fmt(e.dZ)} and ΔX = ${fmt(e.dX)}, so ΔZ × ΔX = ${fmt(e.product)}, and Robertson's bound |⟨Y⟩| is ${fmt(e.bound)}.`.replaceAll('= ≈', '≈ ');
 }
 
 /** The readout: what the pictures show, in words. Exact values come from the state; measured ones from the copies. */
@@ -214,6 +215,9 @@ export function readout(a: Angles, n: number, kZ: number, kX: number): string {
   const shots = `Of ${n} copies measured in Z, ${kZ} gave +1 and ${n - kZ} gave −1 (spread ${fmt(mz.spread)}). Of ${n} other copies measured in X, ${kX} gave +1 and ${n - kX} gave −1 (spread ${fmt(mx.spread)}).`;
   return `${headText(a)} ${shots} ${verdict(a)}${noiseText(a, n, kZ, kX)}`;
 }
+
+/** Caption of a result picture: how many copies gave each result so far. */
+export const capText = (o: Obs, n: number, k: number): string => `on ${n} ${o === 'X' ? 'other ' : ''}copies: ${k} gave +1, ${n - k} gave −1`;
 
 /** Slider text for screen readers: "60 degrees", plus the state's name when it has one. */
 export function sliderText(deg: number, a: Angles): string {
@@ -233,5 +237,5 @@ export const guess = makeGuess({
   question: 'At the state |0⟩, what are the ideal spreads of Z and X?',
   choices: ['Both zero', 'Z is zero, X is one', 'Z is one, X is zero'],
   answer: start.dZ === 0 && start.dX === 1 ? 1 : start.dZ === 1 && start.dX === 0 ? 2 : 0,
-  why: 'Select |0⟩. The exact Z spread is zero, while X is one. Repeated Z measurements on that eigenstate leave it unchanged.',
+  why: 'Press |0⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 0 and Spread ΔX is 1. Every copy gives +1 in Z, while X gives +1 or −1 with chance 1/2 each.',
 });

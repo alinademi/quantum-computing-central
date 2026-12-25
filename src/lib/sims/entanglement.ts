@@ -197,9 +197,9 @@ export function pairKet(p: number): string {
   return `${amp(a)}|00⟩ + ${amp(b)}|11⟩`;
 }
 
-/** The state line: "=" when the shown amplitudes are exact, "≈" when they are rounded. The coin pair has no one ket. */
+/** The state line: "=" when the shown amplitudes are exact, "≈" when they are rounded. A coin that can pick both has no one ket. */
 export function ketLine(src: Source, p: number): string {
-  if (src === 'coin') return '|00⟩ or |11⟩';
+  if (src === 'coin') return coinOdds(p).flatMap((q, i) => (q > 0 ? [i ? '|11⟩' : '|00⟩'] : [])).join(' or ');
   const [a, , , b] = pairState(p), ket = pairKet(p);
   return `|ψ⟩ ${ket.includes('√') || (shownExactly(a.re) && shownExactly(b.re)) ? '=' : '≈'} ${ket}`;
 }

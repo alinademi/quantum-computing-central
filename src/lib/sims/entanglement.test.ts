@@ -365,6 +365,9 @@ test('state line: "=" for exact amplitudes, "≈" for rounded ones', () => {
   assert.equal(e.ketLine('quantum', 0.36), '|ψ⟩ = 0.80|00⟩ + 0.60|11⟩'); // sqrt(0.64) = 0.8, sqrt(0.36) = 0.6
   assert.equal(e.ketLine('quantum', 0.25), '|ψ⟩ ≈ 0.87|00⟩ + 0.50|11⟩'); assert.equal(e.ketLine('quantum', 0.75), '|ψ⟩ ≈ 0.50|00⟩ + 0.87|11⟩');
   assert.equal(e.ketLine('coin', 0.5), '|00⟩ or |11⟩');
+  for (const p of [0.01, 0.99]) assert.equal(e.ketLine('coin', p), '|00⟩ or |11⟩');
+  assert.equal(e.ketLine('coin', 0), '|00⟩'); // the coin always picks 00
+  assert.equal(e.ketLine('coin', 1), '|11⟩'); // the coin always picks 11
 });
 
 test('source and split lines, whole, at the ends, at an exact split and at a rounded one', () => {

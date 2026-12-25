@@ -399,3 +399,12 @@ test('Text: a state past |−⟩ is not named |−⟩, and the full note follows
   assert.ok(po.shotsText(0, 0, 'none', new Array(po.CAP).fill(0)).endsWith('predicts about 400, 0, 0, 0. The plot is full. Press Clear to start again.'));
   assert.equal(po.guess.why, 'Press |+⟩ under “Qubit A” and |0⟩ under “Qubit B”, then pick this change: the total under “After change” reads 200%. This change adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate, and the results are not odds.');
 });
+
+test('the list of changes and their names; an amplitude and a count right at the limit of what is shown', () => {
+  assert.deepEqual(po.CHANGES, ['none', 'h', 'cnot', 'merge']);
+  assert.equal(po.changeName.none, 'no change');
+  assert.equal(po.amp(0.0005), '0.001'); // 0.05 × 0.01, both on the slider
+  assert.equal(po.amp(-0.0005), '−0.001');
+  assert.equal(po.about(20 * 0.05 ** 2), '0.1'); // 0.05, a tie, rounds up
+  assert.equal(po.about(0.0499), '<0.1');
+});

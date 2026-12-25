@@ -35,6 +35,8 @@ Its density matrix is a 4 by 4 grid: each entry is the amplitude of a row's ket 
 
 To get the first qubit A alone, trace out B. Cut the grid into four 2 by 2 blocks and add the two diagonal entries of each block. Top left: ½ + 0 = ½. Bottom right: 0 + ½ = ½. The other two give 0. So A's grid is I/2, the fully mixed state. A has a state, but not a pure one: a test of A alone in any basis gives 50/50. The two ½ entries that link 00 and 11 sit off the diagonals of their blocks, so the trace drops them.
 
+In the lab an RY gate takes the place of the Hadamard gate, so that A reads 1 with the chance p that you choose. The purity, tr ρ_A², is 1 for a pure state and ½ for a fully mixed qubit. Every pair in the lab is pure as a whole, so when A is pure, the pair is a product: one state for A and one for B.
+
 Without the CNOT, A is |+⟩ and B is 0. A's grid is ½ in all four entries, and the +/− test gives + every time.
 
 </Depth>

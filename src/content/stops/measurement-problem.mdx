@@ -19,6 +19,8 @@ Quantum physics has two rules like that. Gates change a qubit's amplitudes smoot
 
 The picture breaks here: in a game, players are not pieces. But a measuring machine is made of atoms, and quantum physics describes atoms too. A qubit started as 0, then a Hadamard gate: equal amplitudes for 0 and 1. Apply rule one to the machine too, and the math gives a superposition of "qubit 0, machine shows 0" and "qubit 1, machine shows 1". Yet we always see one answer.
 
+In the lab, one qubit called the pointer stands in for the machine. A CNOT gate, which flips the pointer when the qubit is 1, makes its record. The same gate again takes the record back.
+
 Air bumping the machine hides the clues of that superposition, but by itself picks no answer. What really happens is still open.
 
 </Depth>
@@ -27,7 +29,7 @@ Air bumping the machine hides the clues of that superposition, but by itself pic
 
 Standard quantum mechanics has two rules for change. Gates change amplitudes smoothly, with no randomness, and can be undone. An ideal measurement in the standard basis gives one result, with probability |amplitude|², and updates the state to that basis state. The outcome can be certain. This is the textbook projection rule, also called collapse. The textbook rules do not say which processes count.
 
-Start a qubit as 0, then a Hadamard gate: equal amplitudes, 1/√2 each, for 0 and 1. A meter is made of atoms, which quantum mechanics describes too. Let it record the qubit by the gate rule, and you get (|0, reads 0⟩ + |1, reads 1⟩)/√2, not one reading. Reading the meter gives 0 or 1 with 50% each, collapse or not. A test sensitive to interference between the readings can distinguish the two descriptions statistically, but cannot generally identify them with certainty in one run.
+Start a qubit as 0, then a Hadamard gate: equal amplitudes, 1/√2 each, for 0 and 1. A meter is made of atoms, which quantum mechanics describes too. (In the lab, one qubit called the pointer stands in for it.) Let it record the qubit by the gate rule, and you get (|0, reads 0⟩ + |1, reads 1⟩)/√2, not one reading. Reading the meter gives 0 or 1 with 50% each, collapse or not. A test sensitive to interference between the readings can distinguish the two descriptions statistically, but cannot generally identify them with certainty in one run.
 
 In this model, air molecules bump a meter, each keeping a tiny record: [decoherence](/learn/decoherence/). After many, tests on the qubit and meter alone can barely tell collapse from no collapse, yet the smooth rule alone picks no reading. Why we see one result is open; [interpretations](/learn/interpretations/) differ.
 

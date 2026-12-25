@@ -372,7 +372,7 @@ test('computed Guess and exact qutrit phase discrimination (orthogonal clock sta
   }
 });
 
-test('Given equal initial basis odds, a coherent pure qudit and a maximally mixed qudit interfere differently',()=>{
+test('Given equal initial basis odds, a coherent pure qudit and a fully mixed qudit interfere differently',()=>{
   for(const d of ALL){
     // Matrices independently constructed from their entries, not from the simulator's state preparation.
     const pure:q.Matrix=Array.from({length:d},()=>Array.from({length:d},()=>q.c(1/d)));

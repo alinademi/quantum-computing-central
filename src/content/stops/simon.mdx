@@ -9,42 +9,30 @@ import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab, guess } from '../../lib/sims/simon.ts';
+import { lab } from '../../lib/sims/simon.ts';
+import { guess } from '../../lib/sims/simon.ts';
 
 <Depth level="kid">
 
-Imagine a long wall of doors. Each door has a number written with 0s and 1s, and a label behind it. Every label is behind exactly two doors. One secret rule makes all the pairs: to get from a door to its partner, flip the digits at certain places. The secret is which places. If the secret is 101, flip the first and the third digit: the partner of 011 is 110.
+Imagine doors numbered with 0s and 1s. Each label is behind exactly two doors. One secret rule makes the pairs: flip the digits at certain places. With the secret 101, the partner of 011 is 110.
 
-With ordinary looking, you open doors at random until you see the same label twice. Then you compare the two numbers, and you have the secret. With a million doors, this takes about a thousand doors.
+Ordinarily you open doors at random until a label repeats. With a million doors, that takes about 1300 on average.
 
-The quantum way asks about all the doors in one wave. One use of the wall gives one clue, not the secret. A clue is also a row of 0s and 1s, and it always fits the secret in this way: the clue and the secret have a 1 in the same place an even number of times. So the clue 010 tells that the secret has a 0 in the middle. A clue with only zeros tells nothing, and some clues repeat what you know. For a million doors, about 21 uses are enough on average.
+One quantum use asks about all doors in one wave and gives one clue: a row of 0s and 1s that shares an even number of 1s with the secret. The clue 010 says that the middle digit of the secret is 0. Partners have the same label, so their parts of the wave meet, and for a wrong clue they cancel. Some clues repeat or say nothing. A million doors take about 21 uses on average.
 
-Why do only fitting clues come out? Two partners have the same label, so their two parts of the wave can meet. For a clue that does not fit, the two parts are opposites and cancel.
-
-In the lab there are 8 doors. "Nonzero hidden mask" is the secret. The first three wires, q0 to q2, hold the door number, and the last three hold the label. The label of a pair is the smaller of its two numbers. "Oracle U_f" is the wall, used once. "Allowed equations" lists the clues that can come out. "Rank needed" is how many clues you need that each tell something new. "Run shots" gives many clues, one for each use. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
-
-This idea of clues later helped Shor to find his method for factoring. The picture breaks because the quantum way does not open doors: it acts on all door numbers together as one wave, and each reading gives only one clue.
+This idea later led Shor to his factoring method. The picture breaks because no door is opened.
 
 </Depth>
 
 <Depth level="student">
 
-**The promise.** f takes n bits. There is a secret string s, not all zeros, such that f(x) = f(y) exactly when y = x or y = x ⊕ s. So each value belongs to exactly two inputs. For s = 101 the inputs 011 and 110 are a pair, because 011 ⊕ 101 = 110. The task is to find s.
+**Promise.** f(x)=f(y) exactly when y=x or y=x⊕s, for a secret n-bit s that is not zero. For s=101, the inputs 011 and 110 are a pair.
 
-**One run.**
+**One run.** Apply [H](/learn/hadamard/) to the inputs and call the [oracle](/learn/oracles/) once. A second register now holds f(x), a record of the pair, so only the partners interfere. After another H, their signs at a string y differ by (−1)^(s·y), where s·y is the parity of shared 1s. They cancel if s·y=1. So every y that you read has s·y=0.
 
-1. Start n input qubits and a second register in 0. Apply [H](/learn/hadamard/) to each input qubit, so that all inputs x have the same amplitude.
-2. Call the [oracle](/learn/oracles/) once. It writes f(x) into the second register.
-3. The second register now holds a record of the pair, so only the two partners can still interfere. If you measured it, the input would be left in (|x⟩ + |x ⊕ s⟩)/√2 for some x. You do not have to measure it: the chances for the input are the same.
-4. Apply H to each input qubit and measure them. You read a string y.
+**Solve.** Each y is one equation in [binary arithmetic](/learn/gf2/). The clues 010 and 101 give s=101. You need n−1 independent clues.
 
-**What y tells.** Write s·y for the parity of the positions where both s and y have a 1. H on all input qubits gives |x⟩ the sign (−1)^(x·y) at y, and |x ⊕ s⟩ the sign (−1)^(x·y) · (−1)^(s·y). If s·y = 1 the two signs are opposite and cancel. If s·y = 0 they are equal and add. So every y that you read has s·y = 0, and all such y are equally likely.
-
-**From clues to s.** Each y is one equation in [binary arithmetic](/learn/gf2/). For n = 3, the clue 010 says that the middle bit of s is 0. The clue 101 says that the first and the last bit are equal. Since s is not 000, it is 101. In general you need n − 1 independent clues: none is 000, and none is the XOR of others you have. Then only 000 and s fit.
-
-**How many runs.** Clues can be useless, so you need a few more than n − 1 runs, but fewer than n + 1 on average. A classical method needs about 2^(n/2) calls. The reason: you have to find two inputs with the same value. With k calls you have k(k − 1)/2 pairs of inputs, each pair fits just one secret, and there are 2ⁿ − 1 secrets. For n = 40 this is about 41 runs against about a million calls.
-
-**One limit.** This counts calls to a black box that keeps the promise. It does not say how long the run takes for a function that you can look into. The same idea, with another kind of period, is used in [Shor's algorithm](/learn/shor/).
+**Count.** Fewer than n+1 runs on average, against about 2^(n/2) classical calls, because k calls compare only k(k−1)/2 pairs. [Bernstein-Vazirani](/learn/bernstein-vazirani/) uses a similar circuit. [Shor](/learn/shor/) finds another kind of period.
 
 </Depth>
 
@@ -89,6 +77,8 @@ also for adaptive and randomized methods. For success 2/3 this needs $T$ of at l
 **History.** Simon published the problem in 1994, and as a journal paper in 1997. It gave the first proven exponential gap between quantum queries and classical queries with bounded error ([de Wolf, Section 3.3.2](https://arxiv.org/pdf/1907.09415v6#page=37)). Shor writes that Simon's algorithm inspired his work on factoring ([Shor, p. 4](https://arxiv.org/pdf/quant-ph/9508027v2#page=4)).
 
 </Depth>
+
+In the lab, "Nonzero hidden mask" is the secret s. The wires q0 to q2 hold the input x, and q3 to q5 hold f(x), which is the smaller number of the pair. "Allowed equations" lists the strings y that can come out. "Rank needed" is how many independent ones you need. Each shot is one run. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="Find the XOR constraints" intro="Choose a nonzero mask, follow the state of both registers, and see which strings y one run can give. Run shots to collect many of them." model={["Exact simulation", "Sampled from ideal model"]} notShown="Solving the equations for the mask, and the classical search. The comparison counts uses of an oracle that keeps the promise: fewer than n + 1 quantum queries on average, or about 2^(n/2) classical ones.">
   <Guess {...guess} />

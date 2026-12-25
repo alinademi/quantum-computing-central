@@ -49,7 +49,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 5,146 settings: all n/d with abs(n) ≤ 60 and d ≤ 40 with varied limits, 300 outcomes y/1024, 40-digit inputs, ties and zero. 0 differences. In a real browser at 320px, 14 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 3 of 7 at the audited commit went unnoticed by the tests; after the new tests 1 does, and it changes no result: when the closest fraction has the same denominator as a convergent, it is a convergent (P4 for k ≥ 1, where no tie is possible; for k = 0, if the integer above is closer then a_1 = 1 and it is the next convergent; a tie goes to the smaller).
+The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 5,146 settings: all n/d with abs(n) ≤ 60 and d ≤ 40 with varied limits, 300 outcomes y/1024, 40-digit inputs, ties and zero. 0 differences. In a real browser at 320px, 14 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 3 of 7 at the audited commit went unnoticed by the tests; after the first repair 1 did, and it changes no result: when the closest fraction has the same denominator as a convergent, it is a convergent (P4 for k ≥ 1, where no tie is possible; for k = 0, if the integer above is closer then a_1 = 1 and it is the next convergent; a tie goes to the smaller).
 
 ## Findings
 
@@ -74,6 +74,19 @@ P2: the student level said that a close convergent proposes the order, but not c
 |---|---|---|---|
 | cf-L1 | In order finding the measured fraction is likely to be close to s/r with r the unknown order (line 40) | SOURCE-VERIFIED | de Wolf 5.3: the measured b/q is not exactly c/r but within 1/(2q) of it with probability at least 4/π²; c is not known |
 | cf-L2 | Adding an integer to x and p/q keeps the error and the denominator (line 55) | PROVEN | (x + m) − (p + mq)/q = x − p/q, and gcd(p + mq, q) = gcd(p, q) |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [21fd6cf3](https://github.com/alinademi/quantum-computing-central/commit/21fd6cf3aa90d5e3a2aec76e51c41f8917e8ca74), [7a9d0191](https://github.com/alinademi/quantum-computing-central/commit/7a9d0191ea0d28c51e94ddfa6f250b2fed9777b8).
+
+P2: "floor" and its brackets had no meaning at student level (lines 3, 32). P3: the error bound stood before the condition that the expansion is the canonical one (line 55). P2: no test read a list with one term.
+
+The final run changed the lab file in 114 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 109. The 5 that no test sees change nothing a reader can get: four in the rule for ties, which never acts because denominators are tried from small to large and the smaller numerator first; and one that compares only denominators, which is harmless by P4 as said above. The run does not cover faults of other kinds, such as two changes at once.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| cf-M1 | The floor of x is the largest whole number not above x (lines 3, 32) | PROVEN consistent | Definition; −7/3 gives −3 as on the page |
+| cf-M2 | For the ending [a₀−1; 1] the first convergent has error exactly 1, so the strict bound 1/q² fails (line 55) | PROVEN | x = a₀ and q = 1: a₀ − (a₀ − 1) = 1 |
 
 ## Not checked
 

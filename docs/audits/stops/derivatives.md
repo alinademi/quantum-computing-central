@@ -37,7 +37,7 @@ All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay o
 
 ## Lab comparison
 
-2,160 settings: both curves, x from −12 to 12 and ±999999999, ten steps down to 1/999999999, four values of y. Every readout was rebuilt with exact fractions from the difference quotients: 0 differences. In a real browser at 320 and 1280px, 14 settings, hostile input included, gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 14 wrong results planted in the lab, the old tests missed 6; the new tests catch all.
+2,160 settings: both curves, x from −12 to 12 and ±999999999, ten steps down to 1/999999999, four values of y. Every readout was rebuilt with exact fractions from the difference quotients: 0 differences. In a real browser at 320 and 1280px, 14 settings, hostile input included, gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 14 wrong results planted in the lab, the old tests missed 6; the final run is below.
 
 ## Findings
 
@@ -63,6 +63,18 @@ P2: the kid definition let one side decide the slope, against the myth on the sa
 |---|---|---|---|
 | de-L1 | The slope exists when the steps to the right and to the left approach the same number (line 16) | PROVEN | Two-sided limit; \|x\| at 0 gives 1 and −1 |
 | de-L2 | Differentiable means that very close to the point the graph looks like a flat, possibly tilted, plane (line 36) | PROVEN consistent | F(a+v) = F(a) + g·v + R(v) with R(v)/‖v‖ → 0; said for two variables, the case on the page |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [b7359d4f](https://github.com/alinademi/quantum-computing-central/commit/b7359d4fc52106a80463776b10858f4791536ba8), [aef588cc](https://github.com/alinademi/quantum-computing-central/commit/aef588ccafd35bafb6860ec31b8454398045950d).
+
+P2: a step denominator that is not a number was told to be a "signed whole number", and a negative one was then refused; the message now says 1 to 999999999. P3: "quantum circuit" and "gates" at kid level (line 20).
+
+The final run changed the lab file in 86 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 84. The 2 that no test sees change nothing a reader can get: `<=` for `<` at 0, where |0| is 0 and the corner is handled first. The run does not cover faults of other kinds, such as two changes at once.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| de-M1 | Some gates have an angle that people can set, and tuning them can make a cost small (line 20) | PROVEN consistent | The numerical-optimization lesson, de Wolf 19.4.1 |
 
 ## Not checked
 

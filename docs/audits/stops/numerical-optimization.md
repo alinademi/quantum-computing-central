@@ -39,7 +39,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-960 settings in a real browser: both costs, 12 starting points from −1000 to 1000, 8 step sizes from 1/1000 to 1000, 5 slope errors. All 5,760 values agree with exact fractions (rounded ones within their 7 digits). Empty, letters, decimals, 1/0, 1001, 5000, −1001/2 and steps of zero or below are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 21 wrong labs were planted one at a time: 9 passed the tests at the audited commit, among them the sign of the slope, the sign of the slope error and a lab that always used x². With the new tests none passes.
+960 settings in a real browser: both costs, 12 starting points from −1000 to 1000, 8 step sizes from 1/1000 to 1000, 5 slope errors. All 5,760 values agree with exact fractions (rounded ones within their 7 digits). Empty, letters, decimals, 1/0, 1001, 5000, −1001/2 and steps of zero or below are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 21 wrong labs were planted one at a time: 9 passed the tests at the audited commit, among them the sign of the slope, the sign of the slope error and a lab that always used x². The final run is below.
 
 ## Findings
 
@@ -66,6 +66,18 @@ P2: the kid claim that a short step lowers the cost had no smoothness condition 
 | no-L1 | On a smooth path a short enough downhill step lowers the cost when the slope is not zero (line 18) | PROVEN | D(x − ηD'(x)) = D(x) − ηD'(x)² + o(η). Without smoothness it can fail to have a slope at all |
 | no-L2 | ⟨ψ|M|ψ⟩ is the average result of measuring a Hermitian M on the state (line 63) | PROVEN | Σ m‖P_mψ‖² = ⟨ψ|Σ mP_m|ψ⟩; same rule as the expectation-values lesson |
 | no-L3 | VQE looks for a low energy, QAOA for a good answer to a problem with many choices (line 36) | SOURCE-VERIFIED | de Wolf 19.4.1 |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [b85ea6e2](https://github.com/alinademi/quantum-computing-central/commit/b85ea6e249513e41d0cf11ba2eed44e1018f373e), [28072cf3](https://github.com/alinademi/quantum-computing-central/commit/28072cf35525a59ab22b6d9dfe403f451ae13b83), [8be8a117](https://github.com/alinademi/quantum-computing-central/commit/8be8a117f9d0f6e95dceb83ee3eecebfdc04dd2d), [4ac31034](https://github.com/alinademi/quantum-computing-central/commit/4ac3103432cc45fc5baa5f479189e36e0835399e).
+
+P2: a whole number of 10 or more digits was told to "enter a whole number"; it now gets the size limit. P2: no test had fractions in every place, so one wrong form of the sum and one of the cost verdict went unseen. P3: "quantum circuit" and "gate angles" at kid level (line 20).
+
+The final run changed the lab file in 140 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 136. The 4 that no test sees change nothing a reader can get: three swapped sums or products, and the plus sign of a power of ten, which is dropped in a second place too. The run does not cover faults of other kinds, such as two changes at once.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| no-M1 | A quantum circuit is a list of small steps called gates, and some gates have an angle that people can set (line 20) | PROVEN consistent | Wording of the site's circuit lessons; de Wolf 19.4.1 |
 
 ## Not checked
 

@@ -41,7 +41,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 4,416 settings: every N from 1 to 64, both operations, every residue a (some shifted below 0) with a varied b, and all 256 Pauli pairs against products of 2 by 2 matrices. 0 differences; a and b that are not coprime to N are refused as the text says. In a real browser at 320px, 12 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 8 of 13 at the audited commit went unnoticed by the tests; after the new tests none does.
+The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 4,416 settings: every N from 1 to 64, both operations, every residue a (some shifted below 0) with a varied b, and all 256 Pauli pairs against products of 2 by 2 matrices. 0 differences; a and b that are not coprime to N are refused as the text says. In a real browser at 320px, 12 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 8 of 13 at the audited commit went unnoticed by the tests; the final run is below.
 
 ## Findings
 
@@ -66,6 +66,16 @@ P2: the student level used the names X, Y and Z without showing the matrices, an
 |---|---|---|---|
 | gr-L1 | I, X, Y, Z with the factors 1, −1, i, −i are 16 operations that form a group; X after Y is iZ, Y after X is −iZ (lines 20, 32) | PROVEN | The two matrix products are diag(i, −i) and diag(−i, i); closure as in the engineer level |
 | gr-L2 | Counting matrices that differ only by such a factor as one element gives a group of four elements (line 63) | PROVEN | The factors commute with every matrix, so the product of two classes does not depend on the choice; 16/4 = 4 |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+No lesson text changed; the lab or its tests did.
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [7a9d0191](https://github.com/alinademi/quantum-computing-central/commit/7a9d0191ea0d28c51e94ddfa6f250b2fed9777b8).
+
+P3: no test read every row for addition. The tests now do, with every label and message.
+
+The final run changed the lab file in 181 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 170. The 11 that no test sees change nothing a reader can get: six swapped arguments where the group is commutative, the powers are of one element or gcd is symmetric; three changes in the inverse and cycle checks that could matter only for a rule that is not a group; and two that pick the other of two methods for the same subgroup. The run does not cover faults of other kinds, such as two changes at once.
 
 ## Not checked
 

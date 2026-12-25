@@ -42,7 +42,7 @@ Watrous calls the cost of the number field sieve exponential although it is belo
 
 ## Lab comparison
 
-All 128 settings were rebuilt by repeated adding and doubling and compared as text: 0 differences. In a real browser at 320 and 1280px, 15 inputs, hostile input included (empty, zero, negative, decimal, letters, commas, too long), gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 10 wrong results planted in the lab, the old tests missed 3; the new tests catch all, and one more in the digit counts.
+All 128 settings were rebuilt by repeated adding and doubling and compared as text: 0 differences. In a real browser at 320 and 1280px, 15 inputs, hostile input included (empty, zero, negative, decimal, letters, commas, too long), gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 10 wrong results planted in the lab, the old tests missed 3; the final run is below.
 
 ## Findings
 
@@ -65,6 +65,18 @@ P3: "oracle queries" had no meaning on the page (line 49). All three levels were
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | bo-L1 | A query is one use of a given function (line 49) | PROVEN consistent | Wording of the query model on this site |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [09188e05](https://github.com/alinademi/quantum-computing-central/commit/09188e05eaed52dfbc8472fc3845cfc07d93be54), [7a9d0191](https://github.com/alinademi/quantum-computing-central/commit/7a9d0191ea0d28c51e94ddfa6f250b2fed9777b8).
+
+P3: "gate" had no meaning (line 26).
+
+The final run changed the lab file in 50 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see all 50. The run does not cover faults of other kinds, such as two changes at once.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| bo-M1 | A gate is one basic step of a circuit (line 26) | PROVEN consistent | Wording of the site's circuit lessons |
 
 ## Not checked
 

@@ -43,7 +43,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-414 settings in a real browser: n = 1, 3, 10 with every k, n = 100 with k = 0, 40, 59, 60, 61, 100, six claimed chances (0, 1, 1/2, 1/3, 0.6, 0.12345678) and all three confidence levels. All 3,726 values agree with sums over binomial coefficients in exact fractions. Each interval end was tested as the exact last grid point. For k = 0, n = 100, p₀ = 0.12345678 the comparison script overflowed on the p-value (3 settings); by hand 2 × 0.87654322^100 = 0.0000038, shown as 0.000004. Empty, letters, percent signs, commas, 1/0, 2, −1/2, 501 and 1000 are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 26 wrong labs were planted one at a time: 10 passed the tests at the audited commit, among them a confidence level stuck at 95%, a plug-in error of always 0 and doubled rounded p-values. With the new tests none of 28 passes.
+414 settings in a real browser: n = 1, 3, 10 with every k, n = 100 with k = 0, 40, 59, 60, 61, 100, six claimed chances (0, 1, 1/2, 1/3, 0.6, 0.12345678) and all three confidence levels. All 3,726 values agree with sums over binomial coefficients in exact fractions. Each interval end was tested as the exact last grid point. For k = 0, n = 100, p₀ = 0.12345678 the comparison script overflowed on the p-value (3 settings); by hand 2 × 0.87654322^100 = 0.0000038, shown as 0.000004. Empty, letters, percent signs, commas, 1/0, 2, −1/2, 501 and 1000 are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 26 wrong labs were planted one at a time: 10 passed the tests at the audited commit, among them a confidence level stuck at 95%, a plug-in error of always 0 and doubled rounded p-values. The final run is below.
 
 ## Findings
 
@@ -72,6 +72,21 @@ P2: the 95% rule and the averages of quantum runs did not say "fresh tosses, one
 | st-L1 | With this p-value a true claim is rejected at the 5% level at most 5% of the time (line 32) | PROVEN | Rejecting means one tail below α/2; each side has chance below α/2 or never happens (P2) |
 | st-L2 | For independent shots the mean of (X_i − μ)(X_j − μ) is zero for i ≠ j (line 40) | PROVEN | The mean of a product of independent variables is the product of the means, 0·0 |
 | st-L3 | One fair bit copied ten times gives an observed fraction with mean 1/2 and standard error 1/2 (line 74) | PROVEN | The fraction is 0 or 1 with chance 1/2 each |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [343b77b3](https://github.com/alinademi/quantum-computing-central/commit/343b77b3f24dad970b347f85e08a5024ed7a7927), [f46a9115](https://github.com/alinademi/quantum-computing-central/commit/f46a91158ce1ab315ac2ac831e56f5cc99847636).
+
+P2: "binomial" (lines 30, 48), "point mass" (line 48) and "posterior probability" (line 64) had no meaning. P2: no test read a decision in full or the 0.000001 cut-off. P2: refused shot counts, counts of ones and long fractions were not told the real limits. P3: "only" for scores of 0 and 1 (line 34), "identically distributed" (line 40), and why the interval equations have a solution (line 58).
+
+The final run changed the lab file in 228 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 214. Of these, 4 make the lab run without end, so the test never finishes. The 14 that no test sees change nothing a reader can get: one swapped gcd; two fallbacks for an empty digit string, which counts as 0 anyway; a shortcut for p = 0 that the general sum repeats; two changes that only add a last update of a weight that is not used again; four forms of the k > 0 and k < n checks, because a tail that is always 1 leaves the ends at 0 and 1; and four `<=` for `<`: two at ties, where both branches give the same value, and two at a value of exactly 0.000001, where both forms name the same number or a short fraction is shown exactly. The run does not cover faults of other kinds, such as two changes at once.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| st-M1 | The formula with p(1−p) also gives the standard deviation for other pairs, such as scores 1 and 2, so "only" was wrong; the standard deviation of the scores is always right (line 34) | PROVEN | Adding 1 to every score does not change its spread |
+| st-M2 | For k > 0 the upper tail rises continuously and strictly from 0 to 1 as p goes from 0 to 1, for k < n the lower tail falls from 1 to 0, so each equation has exactly one solution (line 58) | PROVEN | Both tails are polynomials in p; values at 0 and 1 by the point masses; strictness is P2 |
+| st-M3 | At p = 0 the count is always 0 and at p = 1 always n (line 48) | PROVEN | Every shot is then the same with certainty |
+| st-M4 | A chance for p after seeing data is a posterior probability and needs a starting distribution for p (line 64) | PROVEN | Bayes' rule multiplies the likelihood by that distribution |
 
 ## Not checked
 

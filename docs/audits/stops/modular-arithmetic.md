@@ -46,7 +46,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 32,968 settings: every a from 0 to N−1 (some shifted below 0) for every N from 1 to 256 with a varied b, plus 40-digit, zero and signed inputs. 0 differences. In a real browser at 320px, 17 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 9 of 11 at the audited commit went unnoticed by the tests; after the new tests none does.
+The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 32,968 settings: every a from 0 to N−1 (some shifted below 0) for every N from 1 to 256 with a varied b, plus 40-digit, zero and signed inputs. 0 differences. In a real browser at 320px, 17 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 9 of 11 at the audited commit went unnoticed by the tests. The first repair of the tests did not read the row list for N = 1; the final run is below.
 
 ## Findings
 
@@ -73,6 +73,16 @@ P2: the student recipe said "repeat the division" without saying of what (line 3
 |---|---|---|---|
 | ma-L1 | One division step a = qb + r keeps every common divisor, so the gcd does not change (line 38) | PROVEN | d divides a and b exactly when it divides b and r, as r = a − qb |
 | ma-L2 | For N ≥ 1, powers of a return to 1 modulo N exactly when gcd(a, N) = 1 (lines 20, 28) | PROVEN | If a·a^(r−1) = 1 + mN, a common divisor divides 1. The other direction: the bound proof above |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+No lesson text changed; the lab or its tests did.
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [4dd1a0fe](https://github.com/alinademi/quantum-computing-central/commit/4dd1a0fe6d480f936a097d51aaa88efd93722fb5).
+
+P2: no test read the rows for N = 1. P2: a modulus with zeros in front, such as 45 zeros and then 21, was refused as if it were outside 1 to 256; the zeros are now dropped.
+
+The final run changed the lab file in 103 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 98. The 5 that no test sees change nothing a reader can get: four swapped arguments of gcd, and `a <= 0` for `a < 0` in the absolute value, where a = 0 gives 0 both ways. The run does not cover faults of other kinds, such as two changes at once.
 
 ## Not checked
 

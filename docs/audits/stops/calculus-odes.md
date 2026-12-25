@@ -42,7 +42,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-66 settings in a real browser: scalar times −999999999, −3, 0, 2, 7, 999999999 with eleven qubit times from −100 to 100, among them 0, ±1, ±100 and −0.0000001. All 726 values agree: scalars exactly, qubit numbers within 10⁻⁸ of cos t and sin t. Empty, decimal, too long, π/2, 101, −100.0000001 and 1e2 are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 23 wrong labs were planted one at a time. At the audited commit 9 passed the tests: 4 showed wrong numbers (t² for 2t, |t| for t in either control, small numbers cut to zero), 5 showed the same numbers as before. With the new tests only those 5 pass.
+66 settings in a real browser: scalar times −999999999, −3, 0, 2, 7, 999999999 with eleven qubit times from −100 to 100, among them 0, ±1, ±100 and −0.0000001. All 726 values agree: scalars exactly, qubit numbers within 10⁻⁸ of cos t and sin t. Empty, decimal, too long, π/2, 101, −100.0000001 and 1e2 are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 23 wrong labs were planted one at a time. At the audited commit 9 passed the tests: 4 showed wrong numbers (t² for 2t, |t| for t in either control, small numbers cut to zero), 5 showed the same numbers as before. The final run is below.
 
 ## Findings
 
@@ -72,6 +72,18 @@ P2: "fixed number k" stood after the claim it limits, the kid level did not say 
 | ode-L1 | A Hermitian table has a full set of perpendicular directions and scales along each by a real number (lines 22, 32) | PROVEN | Spectral theorem, as in P2 |
 | ode-L2 | The rate of e^(kt) is k e^(kt), also for complex k (lines 20, 30) | PROVEN | Chain rule for real k; for k = a + ib differentiate e^(at)(cos bt + i sin bt) |
 | ode-L3 | If the table changes with time the recipe need not work (line 22) | PROVEN | The page's own H(t) = tX, P3 |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [c8fdb0b8](https://github.com/alinademi/quantum-computing-central/commit/c8fdb0b87f77ba4a15d9a6767827bf6d16fd5183), [6f2de017](https://github.com/alinademi/quantum-computing-central/commit/6f2de017e5f6f84aa5fedc01e18bf43fb9be3c11), [8be8a117](https://github.com/alinademi/quantum-computing-central/commit/8be8a117f9d0f6e95dceb83ee3eecebfdc04dd2d).
+
+P2: ħ was never named (lines 3, 22, 32, 38, and the lab label). P2: no test read the 30-character limit.
+
+The final run changed the lab file in 77 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 72. The 5 that no test sees change nothing a reader can get: two swapped products, two `<=` for `<` (at an imaginary part of 0, which prints + both ways, and at exactly 5·10⁻⁹), and an absolute value that is used only to ask whether the number prints as 0. The run does not cover faults of other kinds, such as two changes at once.
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ode-M1 | ħ is the reduced Planck constant, a fixed number of nature, and the units are chosen so that it is 1 (lines 3, 22, 32, 38) | SOURCE-VERIFIED | Aaronson, qclec 25.1, PDF p. 209: the full equation has ħ, which converts between units of time and energy, and it can be set to 1. He calls ħ Planck's constant; ħ = h/2π is the reduced one |
 
 ## Not checked
 

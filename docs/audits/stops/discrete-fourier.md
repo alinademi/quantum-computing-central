@@ -40,7 +40,7 @@ All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay o
 
 ## Lab comparison
 
-A script rebuilt every readout with 50-digit arithmetic for 3,080 lists: for each length 1 to 16, all impulses, zero, the corner values 100+100i and −100+100i, the alternating list, and 180 random lists. After the fix the largest difference is 5e-9, the rounding of the last printed digit. Counts, lengths and rows for lengths that are not powers of two agree exactly. In a real browser at 320 and 1280px, 16 lists, hostile input included, gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 25 changes planted in the lab, the old tests missed 15. The new tests miss one, which changes nothing a reader can see: a list of 17 is refused by a second check.
+A script rebuilt every readout with 50-digit arithmetic for 3,080 lists: for each length 1 to 16, all impulses, zero, the corner values 100+100i and −100+100i, the alternating list, and 180 random lists. After the fix the largest difference is 5e-9, the rounding of the last printed digit. Counts, lengths and rows for lengths that are not powers of two agree exactly. In a real browser at 320 and 1280px, 16 lists, hostile input included, gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 25 changes planted in the lab, the old tests missed 15. The first repair did not read the length and normalization rows nor the full "Not used" text for a 3-entry list; the final run is below.
 
 The list −79,78,32,−41 followed by twelve zeros has a coefficient with real part −0.0000000483; it is now a test.
 
@@ -68,6 +68,16 @@ P2: the student level called the index the frequency while the engineer level ga
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | df-L1 | Wave k turns clockwise by k/N of a circle per entry; counted counterclockwise this is −k/N; whole turns change nothing (lines 36, 68) | PROVEN | The ratio of neighbouring entries of b_k is e^(−2πik/N), and e^(2πim) = 1 for integer m |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+No lesson text changed; the lab or its tests did.
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [7a9d0191](https://github.com/alinademi/quantum-computing-central/commit/7a9d0191ea0d28c51e94ddfa6f250b2fed9777b8), [8be8a117](https://github.com/alinademi/quantum-computing-central/commit/8be8a117f9d0f6e95dceb83ee3eecebfdc04dd2d).
+
+P2: no test read the length, normalization and full "Not used" rows for a length that is not a power of two. The tests also hold that rounding noise never prints as −0.
+
+The final run changed the lab file in 142 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 133. The 9 that no test sees change nothing a reader can get: eight swapped arguments of a sum, product or distance, and `<=` for `<` where the imaginary part is 0, which prints + 0i both ways. The run does not cover faults of other kinds, such as two changes at once.
 
 ## Not checked
 

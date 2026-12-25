@@ -43,7 +43,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 
 ## Lab comparison
 
-The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 6,536 settings: every system up to 3 by 3 and 1,500 random ones up to 12 by 12. Solutions were found by trying all strings, and the reduced matrix was rebuilt from the row space. 0 differences. In a real browser at 320px, 14 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 5 of 7 at the audited commit went unnoticed by the tests; after the new tests none does.
+The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 6,536 settings: every system up to 3 by 3 and 1,500 random ones up to 12 by 12. Solutions were found by trying all strings, and the reduced matrix was rebuilt from the row space. 0 differences. In a real browser at 320px, 14 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 5 of 7 at the audited commit went unnoticed by the tests. The first repair did not read "None" for the free columns nor the unique solution; the final run is below.
 
 ## Findings
 
@@ -70,6 +70,16 @@ P2: field, rank, pivot, kernel and independent rows were used without a meaning,
 | gf-L2 | Column by column elimination with one unused pivot row clears every other 1 in that column (line 48) | PROVEN | Every nonzero entry is 1, so one XOR clears it; used rows have 0 there or are cleared too, and the pivot row has 0 in earlier pivot columns |
 | gf-L3 | Rows over GF(2) are linearly independent exactly when none is zero or an XOR of others (line 58) | PROVEN | A nontrivial zero combination is an XOR of some rows equal to 0; move one row across |
 | gf-L4 | Each run of Simon's algorithm gives one equation about the hidden string (lines 38, 58) | SOURCE-VERIFIED | de Wolf 3.2: each run gives y with y·s = 0 |
+
+## Changed claims, 2026-12-25, revision be17daaf81e9a5b52f2b5d86759c6edf018f2f67
+
+No lesson text changed; the lab or its tests did.
+
+Repairs after the review of #648. Line numbers refer to this revision. Fixed in [fcc21e43](https://github.com/alinademi/quantum-computing-central/commit/fcc21e439f67b665e9761bf77e4da4c6e3e5a150).
+
+P2: no test read the rows of a unique solution. P2: `110;101;` was refused with "must contain only bits"; a semicolon after the last row now adds no row, and the message says "one or more bits".
+
+The final run changed the lab file in 143 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 139. Of these, 1 makes the lab run without end, so the test never finishes. The 4 that no test sees change nothing a reader can get: a check for zero rows that the check for zero columns repeats, two forms of a loop limit that only add a pass that finds no pivot, and a swapped XOR. The run does not cover faults of other kinds, such as two changes at once.
 
 ## Not checked
 

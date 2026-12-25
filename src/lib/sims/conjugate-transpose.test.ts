@@ -69,6 +69,51 @@ test('rational complex readouts reduce common factors without rounding', async()
   assert.equal(formatGOver(g(0n,-4n),2n),'-2i');
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '1-2i 3; i -4+i; 2 5i', b: '2+i -i 4; 3 1-i 0' }, [
+      ['A†', '[1+2i, -i, 2] [3, -4-i, -5i]'],
+      ['B†', '[2-i, 3] [i, 1+i] [4, 0]'],
+      ['AB', '[13-3i, 1-4i, 4-8i] [-13+5i, -2+5i, 4i] [4+17i, 5+3i, 8]'],
+      ['(AB)†', '[13+3i, -13-5i, 4-17i] [1+4i, -2-5i, 5-3i] [4+8i, -4i, 8]'],
+      ['B†A†', '[13+3i, -13-5i, 4-17i] [1+4i, -2-5i, 5-3i] [4+8i, -4i, 8]'],
+      ['Precision', 'Exact integer arithmetic'],
+    ]],
+    [{ a: '-i 1000', b: '-1000i; -1' }, [
+      ['A†', '[i] [1000]'],
+      ['B†', '[1000i, -1]'],
+      ['AB', '[-2000]'],
+      ['(AB)†', '[-2000]'],
+      ['B†A†', '[-2000]'],
+      ['Precision', 'Exact integer arithmetic'],
+    ]],
+    [{ a: '1                                                                                                                                                                                                      1', b: '1; 1' }, [
+      ['A†', '[1] [1]'],
+      ['B†', '[1, 1]'],
+      ['AB', '[2]'],
+      ['(AB)†', '[2]'],
+      ['B†A†', '[2]'],
+      ['Precision', 'Exact integer arithmetic'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: 'i 2', b: '1 2' }, 'A must have as many columns as B has rows for their product.'],
+    [{ a: '1 x', b: '3; i' }, 'Matrix A, row 1, column 2: enter whole-number coordinates such as 3, i or 3-2i (parts from -1000 to 1000).'],
+    [{ a: 'i 2', b: '1; x' }, 'Matrix B, row 2, column 1: enter whole-number coordinates such as 3, i or 3-2i (parts from -1000 to 1000).'],
+    [{ a: '1 2; 3', b: '3; i' }, 'Matrix A: use equal-length nonempty rows.'],
+    [{ a: 'i 2', b: '1;1;1;1' }, 'Matrix B: use at most 3 rows and 3 columns.'],
+    [{ a: '1                                                                                                                                                                                                        1', b: '3; i' }, 'Matrix A: use at most 200 characters.'],
+    [{ a: '1001 1', b: '3; i' }, 'Matrix A, row 1, column 1: use real and imaginary parts from -1000 to 1000.'],
+    [{ a: '1,2', b: '3; i' }, 'Matrix A: do not use a comma. Put a space between entries in a row and a semicolon between rows. Write a complex number as 1+2i.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[-5i]");
 });

@@ -83,6 +83,71 @@ test('calculator exercises all basis options, zero, rectangular and invalid inpu
   assert.throws(()=>outerProduct([],vec('1')),/at least one/);
 });
 
+test('Each basis option has its own name', () => {
+  assert.deepEqual(mathLab.controls[3].options, [
+    { value: 'standard', label: 'Standard unit basis' }, { value: 'complex', label: 'Complex orthonormal basis' },
+    { value: 'nonorthogonal', label: 'Two nonorthogonal unit columns' }, { value: 'unnormalized', label: 'Orthogonal but not unit columns' },
+  ]);
+});
+
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '1+i, 2', b: '3, -i, 1-2i', x: 'i, 2, 1+i', basis: 'standard' }, [
+      ['Bra ⟨b|', '[3, i, 1 + 2i]'],
+      ['Outer product |a⟩⟨b| (2 × 3)', '[3 + 3i, -1 + i, -1 + 3i] ; [6, 2i, 2 + 4i]'],
+      ['⟨b|x⟩', '-1 + 8i'],
+      ['Matrix times x', '[-9 + 7i, -2 + 16i]ᵀ'],
+      ['Columns for the identity check', '[1, 0]ᵀ; [0, 1]ᵀ'],
+      ['Sum of the two outer products', '[1, 0] ; [0, 1]'],
+      ['Sum is the identity?', 'Yes.'],
+      ['Arithmetic', 'Exact complex integers and fractions.'],
+    ]],
+    [{ a: '1+i, 2', b: '3, -i, 1-2i', x: 'i, 2, 1+i', basis: 'complex' }, [
+      ['Bra ⟨b|', '[3, i, 1 + 2i]'],
+      ['Outer product |a⟩⟨b| (2 × 3)', '[3 + 3i, -1 + i, -1 + 3i] ; [6, 2i, 2 + 4i]'],
+      ['⟨b|x⟩', '-1 + 8i'],
+      ['Matrix times x', '[-9 + 7i, -2 + 16i]ᵀ'],
+      ['Columns for the identity check', '[1, i]ᵀ / √2; [i, 1]ᵀ / √2'],
+      ['Sum of the two outer products', '[1, 0] ; [0, 1]'],
+      ['Sum is the identity?', 'Yes.'],
+      ['Arithmetic', 'Exact complex integers and fractions.'],
+    ]],
+    [{ a: '1+i, 2', b: '3, -i, 1-2i', x: 'i, 2, 1+i', basis: 'nonorthogonal' }, [
+      ['Bra ⟨b|', '[3, i, 1 + 2i]'],
+      ['Outer product |a⟩⟨b| (2 × 3)', '[3 + 3i, -1 + i, -1 + 3i] ; [6, 2i, 2 + 4i]'],
+      ['⟨b|x⟩', '-1 + 8i'],
+      ['Matrix times x', '[-9 + 7i, -2 + 16i]ᵀ'],
+      ['Columns for the identity check', '[1, 1]ᵀ / √2; [1, i]ᵀ / √2'],
+      ['Sum of the two outer products', '[1, (1 - i)/2] ; [(1 + i)/2, 1]'],
+      ['Sum is the identity?', 'No. The chosen columns are not an orthonormal basis.'],
+      ['Arithmetic', 'Exact complex integers and fractions.'],
+    ]],
+    [{ a: '1+i, 2', b: '3, -i, 1-2i', x: 'i, 2, 1+i', basis: 'unnormalized' }, [
+      ['Bra ⟨b|', '[3, i, 1 + 2i]'],
+      ['Outer product |a⟩⟨b| (2 × 3)', '[3 + 3i, -1 + i, -1 + 3i] ; [6, 2i, 2 + 4i]'],
+      ['⟨b|x⟩', '-1 + 8i'],
+      ['Matrix times x', '[-9 + 7i, -2 + 16i]ᵀ'],
+      ['Columns for the identity check', '[2, 0]ᵀ; [0, 1]ᵀ'],
+      ['Sum of the two outer products', '[4, 0] ; [0, 1]'],
+      ['Sum is the identity?', 'No. The chosen columns are not an orthonormal basis.'],
+      ['Arithmetic', 'Exact complex integers and fractions.'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: '1,x', b: 'i, 1', x: '1, -i', basis: 'complex' }, 'Ket a, entry 2: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ a: '1, i', b: 'x,1', x: '1, -i', basis: 'complex' }, 'Ket b, entry 1: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ a: '1, i', b: 'i, 1', x: 'x,1', basis: 'complex' }, 'Input ket x, entry 1: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ a: '1, i', b: 'i, 1', x: '1', basis: 'complex' }, 'Both vectors must have the same positive number of entries.'],
+    [{ a: '1, i', b: 'i, 1', x: '1, -i', basis: 'other' }, 'Choose a listed value for Basis for the identity check.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "−2i");
 });

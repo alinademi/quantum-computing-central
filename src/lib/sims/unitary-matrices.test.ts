@@ -96,6 +96,80 @@ test('unitary lab reduces common integer factors in matrices and vectors', () =>
   assert.equal(rows.find(r => r.label==='U†U')?.value,'[1, 0] [0, 1]');
   assert.equal(rows.find(r => r.label==='U†Ux')?.value,'[3] [4]');
 });
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '1+2i 2; 2 -1+2i', d: '3', x: '1-i; 2i', y: '3; 1+i' }, [
+      ['U = A/d', '([1+2i, 2] [2, -1+2i]) / 3'],
+      ['U†U', '[1, 0] [0, 1]'],
+      ['Unitary?', 'Yes: U†U is the identity.'],
+      ['Ux', '([3+5i] [-2-4i]) / 3'],
+      ['U†Ux', '[1-i] [2i]'],
+      ['Squared length of x', '6'],
+      ['Squared length after U', '6'],
+      ['Inner product ⟨x|y⟩', '5+i'],
+      ['Inner product ⟨Ux|Uy⟩', '5+i'],
+      ['Arithmetic', 'Exact integer and rational arithmetic.'],
+    ]],
+    [{ a: '2+i 4; 2 2-i', d: '2', x: '1-i; 3', y: '2; -1+4i' }, [
+      ['U = A/d', '([2+i, 4] [2, 2-i]) / 2'],
+      ['U†U', '([9, 12-6i] [12+6i, 21]) / 4'],
+      ['Unitary?', 'No: U†U is not the identity.'],
+      ['Ux', '([15-i] [8-5i]) / 2'],
+      ['U†Ux', '([45-27i] [81-6i]) / 4'],
+      ['Squared length of x', '11'],
+      ['Squared length after U', '315/4'],
+      ['Inner product ⟨x|y⟩', '-1+14i'],
+      ['Inner product ⟨Ux|Uy⟩', '(-15+372i)/4'],
+      ['Arithmetic', 'Exact integer and rational arithmetic.'],
+    ]],
+    [{ a: '1 2i 0; 3 1-i 1; 0 -1 2', d: '1000', x: '1; i; -2', y: '0; 1; 1+i' }, [
+      ['U = A/d', '([1, 2i, 0] [3, 1-i, 1] [0, -1, 2]) / 1000'],
+      ['U†U', '([10, 3-i, 3] [3+i, 7, -1+i] [3, -1-i, 5]) / 1000000'],
+      ['Unitary?', 'No: U†U is not the identity.'],
+      ['Ux', '([-1] [2+i] [-4-i]) / 1000'],
+      ['U†Ux', '([5+3i] [5+6i] [-6-i]) / 1000000'],
+      ['Squared length of x', '6'],
+      ['Squared length after U', '23/1000000'],
+      ['Inner product ⟨x|y⟩', '-2-3i'],
+      ['Inner product ⟨Ux|Uy⟩', '(-2-11i)/1000000'],
+      ['Arithmetic', 'Exact integer and rational arithmetic.'],
+    ]],
+    [{ a: '2i', d: '2', x: '3', y: '1-i' }, [
+      ['U = A/d', '[i]'],
+      ['U†U', '[1]'],
+      ['Unitary?', 'Yes: U†U is the identity.'],
+      ['Ux', '[3i]'],
+      ['U†Ux', '[3]'],
+      ['Squared length of x', '9'],
+      ['Squared length after U', '9'],
+      ['Inner product ⟨x|y⟩', '3-3i'],
+      ['Inner product ⟨Ux|Uy⟩', '3-3i'],
+      ['Arithmetic', 'Exact integer and rational arithmetic.'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: '3 -4; 4 3', d: '0', x: '3; 4', y: '1; 0' }, 'Enter a whole denominator from 1 to 1000.'],
+    [{ a: '3 -4; 4 3', d: '1001', x: '3; 4', y: '1; 0' }, 'Enter a whole denominator from 1 to 1000.'],
+    [{ a: '3 -4; 4 3', d: '-1', x: '3; 4', y: '1; 0' }, 'Enter a whole denominator from 1 to 1000.'],
+    [{ a: '3 -4; 4 3', d: '2.5', x: '3; 4', y: '1; 0' }, 'Enter a whole denominator from 1 to 1000.'],
+    [{ a: '3 -4; 4 3', d: '', x: '3; 4', y: '1; 0' }, 'Enter a whole denominator from 1 to 1000.'],
+    [{ a: '1 0', d: '5', x: '3; 4', y: '1; 0' }, 'Matrix U must be square.'],
+    [{ a: '1 0; x 1', d: '5', x: '3; 4', y: '1; 0' }, 'Numerator matrix A, row 2, column 1: enter whole-number coordinates such as 3, i or 3-2i (parts from -1000 to 1000).'],
+    [{ a: '3 -4; 4 3', d: '5', x: 'x; 1', y: '1; 0' }, 'Vector x, row 1, column 1: enter whole-number coordinates such as 3, i or 3-2i (parts from -1000 to 1000).'],
+    [{ a: '3 -4; 4 3', d: '5', x: '3; 4', y: '1; x' }, 'Vector y, row 2, column 1: enter whole-number coordinates such as 3, i or 3-2i (parts from -1000 to 1000).'],
+    [{ a: '3 -4; 4 3', d: '5', x: '1', y: '1; 0' }, 'Enter each vector as a column with the same number of rows as U.'],
+    [{ a: '3 -4; 4 3', d: '5', x: '1 2', y: '1; 0' }, 'Vector x: use at most 3 rows and 1 column.'],
+    [{ a: '3 -4; 4 3', d: '5', x: '3; 4', y: '1' }, 'Enter each vector as a column with the same number of rows as U.'],
+    [{ a: '3 -4; 4 3', d: '5', x: '3; 4', y: '1 2' }, 'Vector y: use at most 3 rows and 1 column.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "25");
 });

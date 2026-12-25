@@ -76,6 +76,80 @@ test('lab handles input and reports the exact Hermiticity and eigenvector data',
   assert.throws(()=>hermitianPairs([[g(0n,1n),g(1n)],[g(0n),g(0n)]]));
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '3 1-2i; 1+2i -1' }, [
+      ['H†', '[3, 1-2i] [1+2i, -1]'],
+      ['Hermitian?', 'Yes'],
+      ['Eigenvalue and vector 1', '4; (1-2i, 1)ᵀ'],
+      ['Eigenvalue and vector 2', '-2; (1-2i, -5)ᵀ'],
+      ['Inner product of listed vectors', '0'],
+      ['Eigenvalue type', 'Distinct real numbers'],
+      ['Precision', 'Exact; square roots are left symbolic'],
+    ]],
+    [{ a: '1 2-i; 2+i 2' }, [
+      ['H†', '[1, 2-i] [2+i, 2]'],
+      ['Hermitian?', 'Yes'],
+      ['Eigenvalue and vector 1', '(3+√21)/2; (2-i, (1+√21)/2)ᵀ'],
+      ['Eigenvalue and vector 2', '(3-√21)/2; (2-i, (1-√21)/2)ᵀ'],
+      ['Inner product of listed vectors', '0'],
+      ['Eigenvalue type', 'Distinct real numbers'],
+      ['Precision', 'Exact; square roots are left symbolic'],
+    ]],
+    [{ a: '4 0; 0 -1' }, [
+      ['H†', '[4, 0] [0, -1]'],
+      ['Hermitian?', 'Yes'],
+      ['Eigenvalue and vector 1', '4; (1, 0)ᵀ'],
+      ['Eigenvalue and vector 2', '-1; (0, 1)ᵀ'],
+      ['Inner product of listed vectors', '0'],
+      ['Eigenvalue type', 'Distinct real numbers'],
+      ['Precision', 'Exact; square roots are left symbolic'],
+    ]],
+    [{ a: '4 0; 0 4' }, [
+      ['H†', '[4, 0] [0, 4]'],
+      ['Hermitian?', 'Yes'],
+      ['Eigenvalue and vector 1', '4; (1, 0)ᵀ'],
+      ['Eigenvalue and vector 2', '4; (0, 1)ᵀ'],
+      ['Inner product of listed vectors', '0'],
+      ['Eigenvalue type', 'Repeated; every nonzero vector is an eigenvector'],
+      ['Precision', 'Exact; square roots are left symbolic'],
+    ]],
+    [{ a: '1 2+i; 3 i' }, [
+      ['H†', '[1, 3] [2-i, -i]'],
+      ['Hermitian?', 'No'],
+      ['Eigenvalue guarantee', 'Only Hermitian matrices are solved in this lab.'],
+    ]],
+    [{ a: '1 2+i; 5-i 2' }, [
+      ['H†', '[1, 5+i] [2-i, 2]'],
+      ['Hermitian?', 'No'],
+      ['Eigenvalue guarantee', 'Only Hermitian matrices are solved in this lab.'],
+    ]],
+    [{ a: '1 2+i; 2+i 2' }, [
+      ['H†', '[1, 2-i] [2-i, 2]'],
+      ['Hermitian?', 'No'],
+      ['Eigenvalue guarantee', 'Only Hermitian matrices are solved in this lab.'],
+    ]],
+    [{ a: 'i 0; 0 1' }, [
+      ['H†', '[-i, 0] [0, 1]'],
+      ['Hermitian?', 'No'],
+      ['Eigenvalue guarantee', 'Only Hermitian matrices are solved in this lab.'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: '1' }, 'Enter a matrix with two rows and two columns.'],
+    [{ a: '1 2' }, 'Enter a matrix with two rows and two columns.'],
+    [{ a: '1; 2' }, 'Enter a matrix with two rows and two columns.'],
+    [{ a: '1 x; 0 1' }, 'Complex matrix H, row 1, column 2: enter whole-number coordinates such as 3, i or 3-2i (parts from -1000 to 1000).'],
+    [{ a: '1 2 3; 1 2 3; 1 2 3' }, 'Complex matrix H: use at most 2 rows and 2 columns.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "0");
 });

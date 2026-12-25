@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, dagger, ket0, ket1, plus, norm2, inner } from '../quantum.ts';
 import { guess, bra, diracReadout, mathLab } from './dirac-notation.ts';
+import { runMathLab } from './math-lab.ts';
 import { type ZComplex } from './vectors.ts';
 
 test('basis kets and plus ket in text: exact symbolic normalization and independent reference amplitudes',()=>{
@@ -67,6 +68,61 @@ test('compound radical denotes a single denominator in both exact readouts',()=>
   assert.equal(rows.find(row=>row.label==='Squared length (exact)')?.value,'12');
   assert.equal(rows.find(row=>row.label==='Normalized ket |ψ⟩')?.value,'[1 + 3i, 1 + i]ᵀ / (2√3)');
   assert.equal(rows.find(row=>row.label==='Normalized bra ⟨ψ|')?.value,'[1 - 3i, 1 - i] / (2√3)');
+});
+
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '2-i', b: '-4i' }, [
+      ['Ket |v⟩ (column)', '[2 - i, -4i]ᵀ'],
+      ['Expansion in basis kets', '(2 - i)|0⟩ + (-4i)|1⟩'],
+      ['Bra ⟨v| (row)', '[2 + i, 4i]'],
+      ['Squared length (exact)', '21'],
+      ['Normalized ket |ψ⟩', '[2 - i, -4i]ᵀ / √21'],
+      ['Normalized bra ⟨ψ|', '[2 + i, 4i] / √21'],
+    ]],
+    [{ a: '2+4i', b: '6' }, [
+      ['Ket |v⟩ (column)', '[2 + 4i, 6]ᵀ'],
+      ['Expansion in basis kets', '(2 + 4i)|0⟩ + (6)|1⟩'],
+      ['Bra ⟨v| (row)', '[2 - 4i, 6]'],
+      ['Squared length (exact)', '56'],
+      ['Normalized ket |ψ⟩', '[1 + 2i, 3]ᵀ / √14'],
+      ['Normalized bra ⟨ψ|', '[1 - 2i, 3] / √14'],
+    ]],
+    [{ a: '0', b: '-3i' }, [
+      ['Ket |v⟩ (column)', '[0, -3i]ᵀ'],
+      ['Expansion in basis kets', '(0)|0⟩ + (-3i)|1⟩'],
+      ['Bra ⟨v| (row)', '[0, 3i]'],
+      ['Squared length (exact)', '9'],
+      ['Normalized ket |ψ⟩', '[0, -i]ᵀ'],
+      ['Normalized bra ⟨ψ|', '[0, i]'],
+    ]],
+    [{ a: '0', b: '0' }, [
+      ['Ket |v⟩ (column)', '[0, 0]ᵀ'],
+      ['Expansion in basis kets', '(0)|0⟩ + (0)|1⟩'],
+      ['Bra ⟨v| (row)', '[0, 0]'],
+      ['Squared length (exact)', '0'],
+      ['Normalized ket |ψ⟩', 'Undefined: the zero vector cannot be normalized.'],
+      ['Normalized bra ⟨ψ|', 'Undefined: there is no normalized ket.'],
+    ]],
+    [{ a: '1+3i', b: '1+i' }, [
+      ['Ket |v⟩ (column)', '[1 + 3i, 1 + i]ᵀ'],
+      ['Expansion in basis kets', '(1 + 3i)|0⟩ + (1 + i)|1⟩'],
+      ['Bra ⟨v| (row)', '[1 - 3i, 1 - i]'],
+      ['Squared length (exact)', '12'],
+      ['Normalized ket |ψ⟩', '[1 + 3i, 1 + i]ᵀ / (2√3)'],
+      ['Normalized bra ⟨ψ|', '[1 - 3i, 1 - i] / (2√3)'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: 'x', b: '1' }, 'Coefficient of |0⟩: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+    [{ a: '1', b: '1.5' }, 'Coefficient of |1⟩: enter whole-number coordinates such as 3, i or 3-2i (at most 9 digits per part).'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
 });
 
 test('guess agrees with the independently calculated starting example', () => {

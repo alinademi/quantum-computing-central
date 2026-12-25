@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lab, guess } from './grover.ts';
-import { points, chances, status, table } from './grover-rotation-text.ts';
+import { points, chances, shown, status, table } from './grover-rotation-text.ts';
 import { fiveDigits, rounds } from './grover-checks.ts';
 
 test('Grover lab, all 72 settings: arrow, chances and every text against whole-number rounds', () => {
@@ -37,6 +37,10 @@ test('numbers in the lesson: 25/32, 121/128, 169/512, and a quarter or a half ma
   const last = (v: Record<string, string>) => status('grover', v, lab.run(v));
   assert.equal(last({ n: '3', marked: '1', rounds: '2' }), 'Start: equal amplitudes for 8 items, 1 marked. After round 2: good amplitude ≈ 0.97227, bad amplitude ≈ −0.23385, success probability ≈ 0.94531.');
   assert.equal(last({ n: '3', marked: '1', rounds: '1' }), 'Start: equal amplitudes for 8 items, 1 marked. After round 1: good amplitude ≈ 0.88388, bad amplitude ≈ 0.46771, success probability 0.78125.');
+});
+
+test('a value within 1e-12 of a five-digit number is shown as that number, and zero has no sign', () => {
+  assert.deepEqual([-1e-13, .1 + 5e-13, .1 + 2e-12, .000005, -.25, -.000001].map(shown), ['0', '0.1', '≈ 0.1', '≈ 0.00001', '−0.25', '≈ 0']);
 });
 
 test('Grover guess: a quarter marked, the second round undoes the first', () => {

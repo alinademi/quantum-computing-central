@@ -66,8 +66,8 @@ The strongest attack that failed: phases between two grid values on 1 to 8 bits,
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | pe-11 | t = n + ⌈log₂(1/2 + 1/(2ε))⌉; 6 extra qubits for ε = 0.01 | PROVEN; SOURCE-VERIFIED | Proof 3; Appendix C, (C 9) |
-| pe-13 | φ = 0.7 with 2 bits: about 88% for 3 | PROVEN | Test |
-| pe-14 | O(2^n log(1/ε)) uses with repeats | PROVEN | Proof 6 |
-| pe-15 | Root mean square error of order 2^(−t/2) in the middle between two values | PROVEN | Proof 7 |
-| pe-16 | e^(iα)U moves the estimate by α/2π | PROVEN | Proof 5 |
-| pe-17 | Guess: 0 | PROVEN | 4 · 0.95 = 3.8, so d = −0.2 for y = 0 |
+| pe-12 | φ = 0.7 with 2 bits: about 88% for 3 | PROVEN | Test |
+| pe-13 | O(2^n log(1/ε)) uses with repeats | PROVEN | Proof 6 |
+| pe-14 | Root mean square error of order 2^(−t/2) in the middle between two values | PROVEN | Proof 7 |
+| pe-15 | e^(iα)U moves the estimate by α/2π | PROVEN | Proof 5 |
+| pe-16 | Guess: 0 | PROVEN | 4 · 0.95 = 3.8, so d = −0.2 for y = 0 |

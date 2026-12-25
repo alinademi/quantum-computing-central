@@ -29,7 +29,7 @@ The picture breaks because the arrow is only a drawing of a wave.
 
 [Grover](/learn/grover/) starts from equal amplitudes. Here the start state may come from any circuit A without measurements, if a test recognizes its good results.
 
-**Angle.** A gives a good result with chance p. Draw the state as an arrow at an angle θ above the bad axis, with sin²θ = p. One round flips the good part, then mirrors at the start state. The mirror needs A and its inverse. Together they turn the arrow by 2θ. After j rounds the chance is sin²((2j+1)θ).
+**Angle.** A gives a good result with chance p. Draw the good part up and the bad part right: an arrow at angle θ, with sin²θ = p. One round flips the good part, then mirrors at the start state. The mirror needs A and its inverse. Together they turn the arrow by 2θ. After j rounds the chance is sin²((2j+1)θ).
 
 **Example.** For p = 1/4, θ = 30°. One round gives 90°, a certain success. For p = 1/10, two rounds give about 92°, a chance of about 99.9%.
 
@@ -63,7 +63,9 @@ $$
 
 For $p=0$ the state does not change, and for $p=1$ only its sign does. The chance stays 0 or 1. [Grover's algorithm](/learn/grover/) is the case where $A$ prepares the uniform superposition and $p=M/N$.
 
-**Known p.** Take $k=\lfloor\pi/(4\theta)\rfloor$, an integer nearest to $\pi/(4\theta)-\frac12$. Then $(2k+1)\theta$ is at most $\theta$ away from $\pi/2$, so $P_k\ge1-p$. For $p>1/2$ this gives $k=0$ and $P_0=p$. So $P_k\ge\max(p,1-p)\ge\frac12$, with $2k+1\le\frac{\pi}{2\sqrt p}+1$ uses of $A$ and $A^\dagger$ ([Brassard et al. 2002, Theorem 2](https://arxiv.org/pdf/quant-ph/0005055v1#page=7)). If you check each result and start again after a bad one, $r$ tries all fail with probability at most $2^{-r}$, and the expected number of uses is $O(1/\sqrt p)$. Plain repetition needs $1/p$ runs on average. No method that uses only $A$, $A^\dagger$ and the test needs a smaller order than $1/\sqrt p$ for all such problems, because of the [search lower bound](/learn/bbbv/).
+**Known p.** Take $k=\lfloor\pi/(4\theta)\rfloor$, an integer nearest to $\pi/(4\theta)-\frac12$. Then $(2k+1)\theta$ is at most $\theta$ away from $\pi/2$, so $P_k\ge1-p$. For $p>1/2$ this gives $k=0$ and $P_0=p$. So $P_k\ge\max(p,1-p)\ge\frac12$, with $2k+1\le\frac{\pi}{2\sqrt p}+1$ uses of $A$ and $A^\dagger$ ([Brassard et al. 2002, Theorem 2](https://arxiv.org/pdf/quant-ph/0005055v1#page=7)).
+
+If you check each result and start again after a bad one, $r$ tries all fail with probability at most $2^{-r}$, and the expected number of uses is $O(1/\sqrt p)$. Plain repetition needs $1/p$ runs on average. No method that uses only $A$, $A^\dagger$ and the test needs a smaller order than $1/\sqrt p$ for all such problems, because of the [search lower bound](/learn/bbbv/).
 
 **Known p, with certainty.** Take $k=\lceil\pi/(4\theta)-\frac12\rceil$ and the angle $\theta'=\pi/(4k+2)\le\theta$. Add a qubit that is 1 with probability $\sin^2\theta'/\sin^2\theta$, and call a result good only if this qubit is 1 too. Now the start angle is $\theta'$, and $k$ rounds turn it to $(2k+1)\theta'=\pi/2$. This needs the exact value of $p$ ([Theorem 4](https://arxiv.org/pdf/quant-ph/0005055v1#page=11)).
 
@@ -73,11 +75,13 @@ For $p=0$ the state does not change, and for $p=1$ only its sign does. The chanc
 
 **Oblivious version.** Suppose $A|0\rangle|\varphi\rangle=\sin\theta\,|0\rangle V|\varphi\rangle+\cos\theta\,|\Phi^\perp\rangle$ for every input $|\varphi\rangle$, where $V$ is unitary, $\theta$ does not depend on $|\varphi\rangle$, and the helper qubits of $|\Phi^\perp\rangle$ are never all 0. Then the mirrors may act on the helper alone, and the input can stay unknown. $j$ rounds again give the angle $(2j+1)\theta$ ([Berry et al. 2013, Lemma 3.6](https://arxiv.org/pdf/1312.1414v2#page=9)). [Linear combinations of unitaries](/learn/lcu/) use this.
 
-**What you need.** The test must be a coherent reflection, and $A$ must run without measurements. A measurement whose result is used later can be replaced by gates and extra qubits. A classical random method can be made [reversible](/learn/reversible/) and used as $A$, at the cost of that circuit. The inverse matters: without $A^\dagger$ the gain is lost in general. A 2025 preprint by Tang and Wright proves that with $A$ alone, on a space of dimension $d$, making $|G\rangle$ takes $\Omega(\min(d,1/p))$ uses for some $A$ ([Theorem 1.4](https://arxiv.org/pdf/2507.23787v2#page=3)). All these numbers count uses, not gates or time.
+**What you need.** The test must be a coherent reflection, and $A$ must run without measurements. A measurement whose result is used later can be replaced by gates and extra qubits. A classical random method can be made [reversible](/learn/reversible/) and used as $A$, at the cost of that circuit.
+
+The inverse matters: without $A^\dagger$ the gain is lost in general. A 2025 preprint by Tang and Wright proves that with $A$ alone, on a space of dimension $d$, making $|G\rangle$ takes $\Omega(\min(d,1/p))$ uses for some $A$ ([Theorem 1.4](https://arxiv.org/pdf/2507.23787v2#page=3)). All these numbers count uses, not gates or time.
 
 </Depth>
 
-In the lab, "Initial good probability" is p. The first picture shows the state as an arrow. Its height is the good amplitude, and the square of the height is the success probability.
+In the lab, "Initial good probability" is p. The first picture shows the state as an arrow. Its height is the good amplitude, and the square of the height is the success probability. The bad amplitude is the part to the right.
 
 <Lab title="Choose the initial chance" intro="Choose the good probability at the start and the rounds. Follow the good and the bad amplitude, with their signs, and the ideal success probability after each round." model="Exact simulation" notShown="How the circuit A or the test is built. Each round uses A once, its inverse once and the test once. The start uses A once more.">
   <Guess {...guess} />

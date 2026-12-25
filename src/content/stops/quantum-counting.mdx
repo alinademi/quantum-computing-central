@@ -45,7 +45,7 @@ $$
 |g_\pm\rangle=\frac{|B\rangle\mp i|G\rangle}{\sqrt2},\qquad Q|g_\pm\rangle=e^{\pm2i\theta}|g_\pm\rangle,\qquad|\psi\rangle=\frac{e^{i\theta}|g_+\rangle+e^{-i\theta}|g_-\rangle}{\sqrt2}.
 $$
 
-So the phases are $\phi=\theta/\pi$ and $1-\theta/\pi$ in turns, each with weight $\frac12$. The eigenstates are orthogonal, so the two parts do not interfere. With $K=2^t$ grid values and $d=K\phi-y$, [phase estimation](/learn/phase-estimation/) reads $y$ with probability
+So the phases are $\phi=\theta/\pi$ and $1-\theta/\pi$ in turns, each with weight $\frac12$. The eigenstates are orthogonal, so the two parts do not interfere. Let $K=2^t$ be the number of grid values (the phase estimation lesson calls it $M$, but here $M$ is the number of marked items). With $d=K\phi-y$, [phase estimation](/learn/phase-estimation/) reads $y$ with probability
 
 $$
 p(y)=\frac12\left(p_{\theta/\pi}(y)+p_{1-\theta/\pi}(y)\right),\qquad p_\phi(y)=\frac{\sin^2(\pi d)}{K^2\sin^2(\pi d/K)},

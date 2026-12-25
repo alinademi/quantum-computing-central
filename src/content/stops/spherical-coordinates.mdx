@@ -66,13 +66,13 @@ x^2+y^2+z^2 &=R^2[\sin^2\theta(\cos^2\phi+\sin^2\phi)+\cos^2\theta]\\
 \end{aligned}
 $$
 
-For a normalized pure qubit, remove its global phase to write it as
+The link to a qubit uses [amplitudes](/learn/superposition/), the [complex conjugate](/learn/complex-numbers/) $\bar a$ and [Euler's formula](/learn/euler-formula/) $e^{i\phi}=\cos\phi+i\sin\phi$. For a normalized pure qubit, remove its global phase (a common factor $e^{i\gamma}$) to write it as
 
 $$
 |\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle.
 $$
 
-With amplitudes $a,b$, the Bloch vector has entries $2\operatorname{Re}(\bar a b)$, $2\operatorname{Im}(\bar a b)$ and $|a|^2-|b|^2$. The double-angle formulas turn these into $\sin\theta\cos\phi$, $\sin\theta\sin\phi$ and $\cos\theta$. Thus the Bloch map uses the same unit sphere, with half angles in the ket. At $\theta=0$ the azimuth vanishes from the ket, and at $\theta=\pi$ it contributes only a global phase.
+With amplitudes $a,b$, the [Bloch vector](/learn/bloch/) has entries $2\operatorname{Re}(\bar a b)$, $2\operatorname{Im}(\bar a b)$ and $|a|^2-|b|^2$. The double-angle formulas $\sin\theta=2\sin(\theta/2)\cos(\theta/2)$ and $\cos\theta=\cos^2(\theta/2)-\sin^2(\theta/2)$ turn these into $\sin\theta\cos\phi$, $\sin\theta\sin\phi$ and $\cos\theta$. Thus the Bloch map uses the same unit sphere, with half angles in the ket. At $\theta=0$ the azimuth vanishes from the ket, and at $\theta=\pi$ it contributes only a global phase.
 
 See OpenStax Calculus Volume 3, section 2.7 (the names of the two angle symbols there are swapped relative to our convention), and Watrous's General Formulation of Quantum Information, the section on qubit states as points on a sphere.
 

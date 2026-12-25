@@ -54,6 +54,38 @@ test('reject invalid symbols, mismatched lengths, empty and over-limit input; la
   assert.throws(() => runMathLab(mathLab, { a: '1', b: '01' }));
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '0110011', b: '1011010' }, [
+      ['A in base ten', '51'],
+      ['B in base ten', '90'],
+      ['Count one higher than A (binary)', '0110100'],
+      ['A XOR B (different bits)', '1101001'],
+      ['Bit-by-bit products (shared ones)', '0010010'],
+      ['A dot B mod 2 (parity of products)', '0'],
+    ]],
+    [{ a: '11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111', b: '01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101' }, [
+      ['A in base ten', '340282366920938463463374607431768211455'],
+      ['B in base ten', '113427455640312821154458202477256070485'],
+      ['Count one higher than A (binary)', '100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'],
+      ['A XOR B (different bits)', '10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010'],
+      ['Bit-by-bit products (shared ones)', '01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101'],
+      ['A dot B mod 2 (parity of products)', '0'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: '12', b: '10' }, 'Enter a bit string A of 1 to 128 digits, using only 0 and 1.'],
+    [{ a: '10', b: '111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111' }, 'Enter a bit string B of 1 to 128 digits, using only 0 and 1.'],
+    [{ a: '10', b: '101' }, 'Bit strings A and B must have the same length.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "011");
 });

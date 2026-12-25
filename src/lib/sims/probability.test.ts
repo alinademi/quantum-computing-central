@@ -102,6 +102,99 @@ test('standard deviation displays exact rational square roots', () => {
   assert.equal(runMathLab(mathLab,{w00:'1',w01:'1',w10:'0',w11:'0'}).at(-1)?.value,'1/2');
   assert.equal(runMathLab(mathLab,{w00:'9',w01:'0',w10:'0',w11:'16'}).at(-1)?.value,'24/25');
 });
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ w00: '2', w01: '3', w10: '5', w11: '7' }, [
+      ['Tickets in bag', '17'],
+      ['Chance of 00', '2/17'],
+      ['Chance of 01', '3/17'],
+      ['Chance of 10', '5/17'],
+      ['Chance of 11', '7/17'],
+      ['Chance of first bit 1 (A)', '12/17'],
+      ['Chance of second bit 1 (B)', '10/17'],
+      ['Chance of both A and B', '7/17'],
+      ['Chance of A given B', '7/10'],
+      ['Are A and B independent?', 'No'],
+      ['Average number of ones', '22/17'],
+      ['Variance of number of ones', '128/289'],
+      ['Standard deviation (exact)', '√(128/289)'],
+    ]],
+    [{ w00: '1', w01: '2', w10: '3', w11: '6' }, [
+      ['Tickets in bag', '12'],
+      ['Chance of 00', '1/12'],
+      ['Chance of 01', '1/6'],
+      ['Chance of 10', '1/4'],
+      ['Chance of 11', '1/2'],
+      ['Chance of first bit 1 (A)', '3/4'],
+      ['Chance of second bit 1 (B)', '2/3'],
+      ['Chance of both A and B', '1/2'],
+      ['Chance of A given B', '3/4'],
+      ['Are A and B independent?', 'Yes'],
+      ['Average number of ones', '17/12'],
+      ['Variance of number of ones', '59/144'],
+      ['Standard deviation (exact)', '√(59/144)'],
+    ]],
+    [{ w00: '3', w01: '0', w10: '5', w11: '0' }, [
+      ['Tickets in bag', '8'],
+      ['Chance of 00', '3/8'],
+      ['Chance of 01', '0'],
+      ['Chance of 10', '5/8'],
+      ['Chance of 11', '0'],
+      ['Chance of first bit 1 (A)', '5/8'],
+      ['Chance of second bit 1 (B)', '0'],
+      ['Chance of both A and B', '0'],
+      ['Chance of A given B', 'Undefined: B has zero chance.'],
+      ['Are A and B independent?', 'Yes'],
+      ['Average number of ones', '5/8'],
+      ['Variance of number of ones', '15/64'],
+      ['Standard deviation (exact)', '√(15/64)'],
+    ]],
+    [{ w00: '1000000', w01: '1', w10: '0', w11: '0' }, [
+      ['Tickets in bag', '1000001'],
+      ['Chance of 00', '1000000/1000001'],
+      ['Chance of 01', '1/1000001'],
+      ['Chance of 10', '0'],
+      ['Chance of 11', '0'],
+      ['Chance of first bit 1 (A)', '0'],
+      ['Chance of second bit 1 (B)', '1/1000001'],
+      ['Chance of both A and B', '0'],
+      ['Chance of A given B', '0'],
+      ['Are A and B independent?', 'Yes'],
+      ['Average number of ones', '1/1000001'],
+      ['Variance of number of ones', '1000000/1000002000001'],
+      ['Standard deviation (exact)', '1000/1000001'],
+    ]],
+    [{ w00: '0', w01: '0', w10: '1', w11: '3' }, [
+      ['Tickets in bag', '4'],
+      ['Chance of 00', '0'],
+      ['Chance of 01', '0'],
+      ['Chance of 10', '1/4'],
+      ['Chance of 11', '3/4'],
+      ['Chance of first bit 1 (A)', '1'],
+      ['Chance of second bit 1 (B)', '3/4'],
+      ['Chance of both A and B', '3/4'],
+      ['Chance of A given B', '1'],
+      ['Are A and B independent?', 'Yes'],
+      ['Average number of ones', '7/4'],
+      ['Variance of number of ones', '3/16'],
+      ['Standard deviation (exact)', '√(3/16)'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ w00: '1000001', w01: '1', w10: '1', w11: '1' }, 'Enter a whole number from 0 to 1000000 for 00.'],
+    [{ w00: '1', w01: '-1', w10: '1', w11: '1' }, 'Enter a whole number from 0 to 1000000 for 01.'],
+    [{ w00: '1', w01: '1', w10: '1.5', w11: '1' }, 'Enter a whole number from 0 to 1000000 for 10.'],
+    [{ w00: '1', w01: '1', w10: '1', w11: 'x' }, 'Enter a whole number from 0 to 1000000 for 11.'],
+    [{ w00: '0', w01: '0', w10: '0', w11: '0' }, 'Add at least one ticket so there is something to draw.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "1/4");
 });

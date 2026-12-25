@@ -106,6 +106,53 @@ test('A bad N or m gives the range of that field, not a digit count', () => {
   assert.equal(runMathLab(mathLab, { n: ' +4 ', m: '-0' })[4].value, '4');
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ n: '3', m: '5' }, [
+      ['Roots in order of k', '≈ [1 + 0i, -0.5 + 0.8660254038i, -0.5 - 0.8660254038i]'],
+      ['These roots raised to power m', '≈ [1 + 0i, -0.5 - 0.8660254038i, -0.5 + 0.8660254038i]'],
+      ['Numerical sum of powers', '≈ 0 + 0i'],
+      ['Does N divide m?', 'No'],
+      ['Exact sum from the theorem', '0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ n: '5', m: '-7' }, [
+      ['Roots in order of k', '≈ [1 + 0i, 0.3090169944 + 0.9510565163i, -0.8090169944 + 0.5877852523i, -0.8090169944 - 0.5877852523i, 0.3090169944 - 0.9510565163i]'],
+      ['These roots raised to power m', '≈ [1 + 0i, -0.8090169944 - 0.5877852523i, 0.3090169944 + 0.9510565163i, 0.3090169944 - 0.9510565163i, -0.8090169944 + 0.5877852523i]'],
+      ['Numerical sum of powers', '≈ 0 + 0i'],
+      ['Does N divide m?', 'No'],
+      ['Exact sum from the theorem', '0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ n: '4', m: '-8' }, [
+      ['Roots in order of k', '≈ [1 + 0i, 0 + 1i, -1 + 0i, 0 - 1i]'],
+      ['These roots raised to power m', '≈ [1 + 0i, 1 + 0i, 1 + 0i, 1 + 0i]'],
+      ['Numerical sum of powers', '≈ 4 + 0i'],
+      ['Does N divide m?', 'Yes'],
+      ['Exact sum from the theorem', '4'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ n: '6', m: '2' }, [
+      ['Roots in order of k', '≈ [1 + 0i, 0.5 + 0.8660254038i, -0.5 + 0.8660254038i, -1 + 0i, -0.5 - 0.8660254038i, 0.5 - 0.8660254038i]'],
+      ['These roots raised to power m', '≈ [1 + 0i, -0.5 + 0.8660254038i, -0.5 - 0.8660254038i, 1 + 0i, -0.5 + 0.8660254038i, -0.5 - 0.8660254038i]'],
+      ['Numerical sum of powers', '≈ 0 + 0i'],
+      ['Does N divide m?', 'No'],
+      ['Exact sum from the theorem', '0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ n: '7', m: '1000000' }, [
+      ['Roots in order of k', '≈ [1 + 0i, 0.6234898019 + 0.7818314825i, -0.222520934 + 0.9749279122i, -0.9009688679 + 0.4338837391i, -0.9009688679 - 0.4338837391i, -0.222520934 - 0.9749279122i, 0.6234898019 - 0.7818314825i]'],
+      ['These roots raised to power m', '≈ [1 + 0i, 0.6234898019 + 0.7818314825i, -0.222520934 + 0.9749279122i, -0.9009688679 + 0.4338837391i, -0.9009688679 - 0.4338837391i, -0.222520934 - 0.9749279122i, 0.6234898019 - 0.7818314825i]'],
+      ['Numerical sum of powers', '≈ 0 + 0i'],
+      ['Does N divide m?', 'No'],
+      ['Exact sum from the theorem', '0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "0");
 });

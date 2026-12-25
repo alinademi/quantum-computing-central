@@ -101,6 +101,100 @@ test('The product of the moduli is right to the tenth decimal', () => {
   assert.equal(shown('3+4i', '-100i'), '≈ 500');
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ z: '-3+4i', w: '2-5i' }, [
+      ['Modulus of z', '5'],
+      ['Principal angle of z', '≈ 2.2142974356 rad'],
+      ['Modulus of w', '√(29)'],
+      ['Principal angle of w', '≈ -1.1902899497 rad'],
+      ['Multiply the moduli', '≈ 26.9258240357'],
+      ['Add the angles', '≈ 1.0240074859 rad'],
+      ['Product modulus (exact)', '√(725)'],
+      ['Product principal angle', '≈ 1.0240074859 rad'],
+      ['Product from the polar formula', '≈ 14 + 23i'],
+      ['Product from exact arithmetic', '14 + 23i'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).'],
+    ]],
+    [{ z: '-1-2i', w: '3+i' }, [
+      ['Modulus of z', '√(5)'],
+      ['Principal angle of z', '≈ -2.0344439358 rad'],
+      ['Modulus of w', '√(10)'],
+      ['Principal angle of w', '≈ 0.3217505544 rad'],
+      ['Multiply the moduli', '≈ 7.0710678119'],
+      ['Add the angles', '≈ -1.7126933814 rad'],
+      ['Product modulus (exact)', '√(50)'],
+      ['Product principal angle', '≈ -1.7126933814 rad'],
+      ['Product from the polar formula', '≈ -1 - 7i'],
+      ['Product from exact arithmetic', '-1 - 7i'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).'],
+    ]],
+    [{ z: '-i', w: '-i' }, [
+      ['Modulus of z', '1'],
+      ['Principal angle of z', '≈ -1.5707963268 rad'],
+      ['Modulus of w', '1'],
+      ['Principal angle of w', '≈ -1.5707963268 rad'],
+      ['Multiply the moduli', '≈ 1'],
+      ['Add the angles', '≈ -3.1415926536 rad'],
+      ['Product modulus (exact)', '1'],
+      ['Product principal angle', '≈ 3.1415926536 rad'],
+      ['Product from the polar formula', '≈ -1 + 0i'],
+      ['Product from exact arithmetic', '-1'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).'],
+    ]],
+    [{ z: '0', w: '1-i' }, [
+      ['Modulus of z', '0'],
+      ['Principal angle of z', 'Undefined at zero'],
+      ['Modulus of w', '√(2)'],
+      ['Principal angle of w', '≈ -0.7853981634 rad'],
+      ['Multiply the moduli', '≈ 0'],
+      ['Add the angles', 'No sum: a factor is zero'],
+      ['Product modulus (exact)', '0'],
+      ['Product principal angle', 'Undefined at zero'],
+      ['Product from the polar formula', '≈ 0 + 0i'],
+      ['Product from exact arithmetic', '0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).'],
+    ]],
+    [{ z: '1,5', w: '-100' }, [
+      ['Modulus of z', '√(26)'],
+      ['Principal angle of z', '≈ 1.3734007669 rad'],
+      ['Modulus of w', '100'],
+      ['Principal angle of w', '≈ 3.1415926536 rad'],
+      ['Multiply the moduli', '≈ 509.9019513593'],
+      ['Add the angles', '≈ 4.5149934205 rad'],
+      ['Product modulus (exact)', '√(260000)'],
+      ['Product principal angle', '≈ -1.7681918866 rad'],
+      ['Product from the polar formula', '≈ -100 - 500i'],
+      ['Product from exact arithmetic', '-100 - 500i'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).'],
+    ]],
+    [{ z: '3-i', w: '0' }, [
+      ['Modulus of z', '√(10)'],
+      ['Principal angle of z', '≈ -0.3217505544 rad'],
+      ['Modulus of w', '0'],
+      ['Principal angle of w', 'Undefined at zero'],
+      ['Multiply the moduli', '≈ 0'],
+      ['Add the angles', 'No sum: a factor is zero'],
+      ['Product modulus (exact)', '0'],
+      ['Product principal angle', 'Undefined at zero'],
+      ['Product from the polar formula', '≈ 0 + 0i'],
+      ['Product from exact arithmetic', '0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ z: '101', w: '1' }, 'z: use real and imaginary parts from -100 to 100.'],
+    [{ z: '1-101i', w: '1' }, 'z: use real and imaginary parts from -100 to 100.'],
+    [{ z: '1', w: '-101' }, 'w: use real and imaginary parts from -100 to 100.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "-2");
 });

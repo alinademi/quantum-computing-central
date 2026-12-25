@@ -104,6 +104,49 @@ test('quantum amplitudes need not be probabilities: Hadamard preserves squared n
   assert.ok(Math.abs(complex.reduce((s,z)=>s+q.abs2(z),0)-1)<1e-15);
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ p: '2/5,3/5', m: '1/3,3/4;2/3,1/4', n: '1/2,1/5;1/2,4/5' }, [
+      ['Column sums of M', '1, 1'],
+      ['Row sums of M', '13/12, 11/12'],
+      ['Column sums of N', '1, 1'],
+      ['Initial probability vector p', '[2/5, 3/5]ᵀ'],
+      ['After M: Mp', '[7/12, 5/12]ᵀ'],
+      ['After M twice: M²p', '[73/144, 71/144]ᵀ'],
+      ['M then N: composite NM', '[[3/10, 17/40]; [7/10, 23/40]]'],
+      ['M then N: NMp', '[3/8, 5/8]ᵀ'],
+      ['N then M: MNp', '[37/60, 23/60]ᵀ'],
+      ['Sum of final probabilities', '1'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ p: '1/2,0.5', m: '3/4,1/2;1/4,1/2', n: '0,1;1,0' }, 'Initial probabilities p, entry 2: use fractions like 1/2, not decimals.'],
+    [{ p: '1/2/3,1', m: '3/4,1/2;1/4,1/2', n: '0,1;1,0' }, 'Initial probabilities p, entry 1: use an integer or a fraction like 3/4.'],
+    [{ p: '1,0', m: '1,1/0;0,1', n: '0,1;1,0' }, 'Matrix M row 1, column 2: fraction denominators must be positive.'],
+    [{ p: '1,0', m: '3/4,1/2;1/4,1/2', n: '1,0;1/-2,1' }, 'Matrix N row 2, column 1: fraction denominators must be positive.'],
+    [{ p: '1,0', m: '3/4,1/2;1/4,1/2', n: '1,0;x,1' }, 'Matrix N row 2, column 1 numerator must be an integer of at most 12 digits.'],
+    [{ p: '1,0', m: '1/1000000000000,0;0,1', n: '0,1;1,0' }, 'Matrix M row 1, column 1 denominator must be an integer of at most 12 digits.'],
+    [{ p: '1,0', m: '1,0', n: '0,1;1,0' }, 'Matrix M: use two rows with two entries each, like 3/4,1/2;1/4,1/2.'],
+    [{ p: '1,0', m: '1,0,0;0,1,0', n: '0,1;1,0' }, 'Matrix M: use two rows with two entries each, like 3/4,1/2;1/4,1/2.'],
+    [{ p: '1,0', m: '2,0;-1,1', n: '0,1;1,0' }, 'Matrix M needs nonnegative entries and each column must sum to 1.'],
+    [{ p: '1,0', m: '1/2,1/2;1/3,1/2', n: '0,1;1,0' }, 'Matrix M needs nonnegative entries and each column must sum to 1.'],
+    [{ p: '1,0', m: '3/4,1/2;1/4,1/2', n: '1,0' }, 'Matrix N: use two rows with two entries each, like 3/4,1/2;1/4,1/2.'],
+    [{ p: '1,0', m: '3/4,1/2;1/4,1/2', n: '1,0,0;0,1,0' }, 'Matrix N: use two rows with two entries each, like 3/4,1/2;1/4,1/2.'],
+    [{ p: '1,0', m: '3/4,1/2;1/4,1/2', n: '2,0;-1,1' }, 'Matrix N needs nonnegative entries and each column must sum to 1.'],
+    [{ p: '1,0', m: '3/4,1/2;1/4,1/2', n: '1/2,1/2;1/3,1/2' }, 'Matrix N needs nonnegative entries and each column must sum to 1.'],
+    [{ p: '2,-1', m: '3/4,1/2;1/4,1/2', n: '0,1;1,0' }, 'Enter two nonnegative input probabilities summing to 1.'],
+    [{ p: '1/2,1/4', m: '3/4,1/2;1/4,1/2', n: '0,1;1,0' }, 'Enter two nonnegative input probabilities summing to 1.'],
+    [{ p: '1/2,1/4,1/4', m: '3/4,1/2;1/4,1/2', n: '0,1;1,0' }, 'Enter two nonnegative input probabilities summing to 1.'],
+    [{ p: '1', m: '3/4,1/2;1/4,1/2', n: '0,1;1,0' }, 'Enter two nonnegative input probabilities summing to 1.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[3/4, 1/4]ᵀ");
 });

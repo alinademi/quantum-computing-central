@@ -115,6 +115,82 @@ test('Very small values show as plain decimals, not in e notation', () => {
   assert.equal(text('100')[0], '≈ 100°');
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ angle: '-75.5', unit: 'degrees' }, [
+      ['Angle in degrees', '≈ -75.5°'],
+      ['Angle in radians', '≈ -1.3177235853'],
+      ['Horizontal coordinate cos θ', '≈ 0.2503800041'],
+      ['Vertical coordinate sin θ', '≈ -0.9681476404'],
+      ['cos(θ/2)', '≈ 0.7906895737'],
+      ['sin(θ/2)', '≈ -0.61221728'],
+      ['cos²(θ/2) from (1 + cos θ)/2', '≈ 0.625190002'],
+      ['sin²(θ/2) from (1 − cos θ)/2', '≈ 0.374809998'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ angle: '-11π/7', unit: 'radians' }, [
+      ['Angle in degrees', '≈ -282.8571428571°'],
+      ['Angle in radians', '≈ -4.9367884556'],
+      ['Horizontal coordinate cos θ', '≈ 0.222520934'],
+      ['Vertical coordinate sin θ', '≈ 0.9749279122'],
+      ['cos(θ/2)', '≈ -0.7818314825'],
+      ['sin(θ/2)', '≈ -0.6234898019'],
+      ['cos²(θ/2) from (1 + cos θ)/2', '≈ 0.611260467'],
+      ['sin²(θ/2) from (1 − cos θ)/2', '≈ 0.388739533'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ angle: '2.75', unit: 'radians' }, [
+      ['Angle in degrees', '≈ 157.563393661°'],
+      ['Angle in radians', '≈ 2.75'],
+      ['Horizontal coordinate cos θ', '≈ -0.9243023786'],
+      ['Vertical coordinate sin θ', '≈ 0.3816609921'],
+      ['cos(θ/2)', '≈ 0.194547708'],
+      ['sin(θ/2)', '≈ 0.980893057'],
+      ['cos²(θ/2) from (1 + cos θ)/2', '≈ 0.0378488107'],
+      ['sin²(θ/2) from (1 − cos θ)/2', '≈ 0.9621511893'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ angle: '720', unit: 'degrees' }, [
+      ['Angle in degrees', '≈ 720°'],
+      ['Angle in radians', '≈ 12.5663706144'],
+      ['Horizontal coordinate cos θ', '≈ 1'],
+      ['Vertical coordinate sin θ', '≈ 0'],
+      ['cos(θ/2)', '≈ 1'],
+      ['sin(θ/2)', '≈ 0'],
+      ['cos²(θ/2) from (1 + cos θ)/2', '≈ 1'],
+      ['sin²(θ/2) from (1 − cos θ)/2', '≈ 0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+    [{ angle: '4pi', unit: 'radians' }, [
+      ['Angle in degrees', '≈ 720°'],
+      ['Angle in radians', '≈ 12.5663706144'],
+      ['Horizontal coordinate cos θ', '≈ 1'],
+      ['Vertical coordinate sin θ', '≈ 0'],
+      ['cos(θ/2)', '≈ 1'],
+      ['sin(θ/2)', '≈ 0'],
+      ['cos²(θ/2) from (1 + cos θ)/2', '≈ 1'],
+      ['sin²(θ/2) from (1 − cos θ)/2', '≈ 0'],
+      ['Numerical precision', 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ angle: '720.1', unit: 'degrees' }, 'Use an angle no larger than two full turns in either direction.'],
+    [{ angle: '-1000', unit: 'degrees' }, 'Use an angle no larger than two full turns in either direction.'],
+    [{ angle: '12.6', unit: 'radians' }, 'Use an angle no larger than two full turns in either direction.'],
+    [{ angle: '9π/2', unit: 'radians' }, 'Use an angle no larger than two full turns in either direction.'],
+    [{ angle: 'π/0', unit: 'radians' }, 'The denominator must be nonzero.'],
+    [{ angle: '1.5π', unit: 'radians' }, 'Enter a decimal angle with at most 16 decimal places, or a multiple of π like π/2.'],
+    [{ angle: 'π', unit: 'degrees' }, 'Enter a decimal angle with at most 16 decimal places.'],
+    [{ angle: '0.12345678901234567', unit: 'degrees' }, 'Enter a decimal angle with at most 16 decimal places.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ 0.5");
 });

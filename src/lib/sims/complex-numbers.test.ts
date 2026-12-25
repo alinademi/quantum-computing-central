@@ -71,6 +71,67 @@ test('Each readout row shows its own quantity, also for purely imaginary numbers
   ]);
 });
 
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ z: '-7+4i', w: '2-3i' }, [
+      ['z + w', '-5 + i'],
+      ['zw', '-2 + 29i'],
+      ['Conjugate of z', '-7 - 4i'],
+      ['Conjugate of w', '2 + 3i'],
+      ['Modulus of z', '√(65)'],
+      ['Modulus of w', '√(13)'],
+      ['Arithmetic', 'Exact; a square root left as √(n) is not rounded.'],
+    ]],
+    [{ z: '3', w: '-5' }, [
+      ['z + w', '-2'],
+      ['zw', '-15'],
+      ['Conjugate of z', '3'],
+      ['Conjugate of w', '-5'],
+      ['Modulus of z', '3'],
+      ['Modulus of w', '5'],
+      ['Arithmetic', 'Exact; a square root left as √(n) is not rounded.'],
+    ]],
+    [{ z: '-i', w: '4i' }, [
+      ['z + w', '3i'],
+      ['zw', '4'],
+      ['Conjugate of z', 'i'],
+      ['Conjugate of w', '-4i'],
+      ['Modulus of z', '1'],
+      ['Modulus of w', '4'],
+      ['Arithmetic', 'Exact; a square root left as √(n) is not rounded.'],
+    ]],
+    [{ z: '1,5', w: '2+i' }, [
+      ['z + w', '3 + 6i'],
+      ['zw', '-3 + 11i'],
+      ['Conjugate of z', '1 - 5i'],
+      ['Conjugate of w', '2 - i'],
+      ['Modulus of z', '√(26)'],
+      ['Modulus of w', '√(5)'],
+      ['Arithmetic', 'Exact; a square root left as √(n) is not rounded.'],
+    ]],
+    [{ z: '1+i', w: '0' }, [
+      ['z + w', '1 + i'],
+      ['zw', '0'],
+      ['Conjugate of z', '1 - i'],
+      ['Conjugate of w', '0'],
+      ['Modulus of z', '√(2)'],
+      ['Modulus of w', '0'],
+      ['Arithmetic', 'Exact; a square root left as √(n) is not rounded.'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ z: '1.5', w: '1' }, 'z: enter whole-number coordinates such as 3, i or 3-2i (at most 12 digits per part).'],
+    [{ z: '1', w: 'x' }, 'w: enter whole-number coordinates such as 3, i or 3-2i (at most 12 digits per part).'],
+    [{ z: '1', w: '1234567890123' }, 'w: enter whole-number coordinates such as 3, i or 3-2i (at most 12 digits per part).'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "-1 + 7i");
 });

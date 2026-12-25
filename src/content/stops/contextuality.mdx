@@ -16,9 +16,9 @@ Here is a puzzle. Fill a 3 by 3 grid with +1 and −1. Each row must multiply to
 
 Now take two qubits and nine measurements, one per square, each giving +1 or −1. Quantum theory says: measure a row's three together, and the results always multiply to +1. A column's always multiply to −1.
 
-So the qubits cannot carry a grid of answers, ready before you ask. If answers are set in advance and still obey the measured rules, at least one answer must depend on whether its row or its column is measured.
+So the qubits cannot carry a grid of answers, ready before you ask. If answers are set in advance and still obey the measured rules, at least one answer must depend on whether its row or its column is measured. This is called contextuality.
 
-In a game, one friend gets a row and fills it so it multiplies to +1. The other gets a column and fills it so it multiplies to −1. No talking. The referee picks each row and column at random, independently of each other and of the players’ shared plan or qubits, with equal odds. They win if they agree on the square they share. Any plan made in advance loses at least 1 round in 9 on average; with ideal qubits, friends sharing two entangled pairs win every round.
+In a game, one friend gets a row and fills it so it multiplies to +1. The other gets a column and fills it so it multiplies to −1. No talking. The referee picks each row and column at random, independently of each other and of the players’ shared plan or qubits, with equal odds. They win if they agree on the square they share. Any plan made in advance loses at least 1 round in 9 on average; with ideal qubits, ones with no errors, friends sharing two entangled pairs win every round.
 </Depth>
 
 <Depth level="student">
@@ -26,9 +26,9 @@ The puzzle: fill a 3×3 grid with +1 and −1 so each row multiplies to +1 and e
 
 Now put a two-qubit [observable](/learn/observables/) with results +1 or −1 in each square, like X⊗X: X on the first qubit, X on the second. A row's three can be measured together, and quantum theory says their results always multiply to +1, in any state. A column's always multiply to −1.
 
-Fixed results, one per square and the same in its row and its column, would solve the puzzle, so none exist. This is contextuality. The Kochen-Specker theorem finds measurements with no such fixed results in every quantum system of dimension 3 or more (one qubit has dimension 2). One system shows it; no distance is needed.
+Fixed results, one per square and the same in its row and its column, would solve the puzzle, so none exist. This is contextuality. The Kochen-Specker theorem finds measurements with no such fixed results in every quantum system of dimension 3 or more. The dimension is the number of states in a basis: 2 for one qubit, 4 for two. One system shows it; no distance is needed.
 
-In the game, Alice gets a row and Bob a column, each chosen independently of each other and of the shared plan or qubits, uniformly at random, with no talking. If players cannot communicate after receiving their questions, Alice's answer cannot depend on Bob's column. A fixed plan wins at most 8 rounds in 9 on average. Ideal players sharing two entangled pairs, each (|01⟩ − |10⟩)/√2, win every round: both hold one qubit of each pair and measure the three squares of their line on their own two qubits. In the square they share, they always get the same result.
+In the game, Alice gets a row and Bob a column, each chosen independently of each other and of the shared plan or qubits, uniformly at random, with no talking. If no signal can pass between the players once they have their questions, Alice's answer cannot depend on Bob's column. A fixed plan wins at most 8 rounds in 9 on average. Ideal players sharing two entangled pairs, each (|01⟩ − |10⟩)/√2, win every round: both hold one qubit of each pair and measure the three squares of their line on their own two qubits. In the square they share, they always get the same result.
 </Depth>
 
 <Depth level="engineer">

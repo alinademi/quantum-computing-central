@@ -40,7 +40,7 @@ test('every cyclic HSP coset: exact support from direct oracle and independent F
    sample(dist.p,1,()=>u).forEach((n,i)=>{if(n)assert.ok(dist.p[i]>0);});
   }
  }
- assert.equal(abelianGuess.answer,1);
+ assert.equal(abelianGuess.choices[abelianGuess.answer],'0, 3, 6, 9');
 });
 test('all four S3 subgroups: exact sign support, coset counts and independently known character-space weights',()=>{
  for(const H of ['Identity only','Reflection 0','Reflection 1','Reflection 2']){

@@ -11,22 +11,22 @@
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
 | qz-01 | Frequent projective checks slow a change; a qubit turning from 0 to 1 almost always reads 0 and stays near 0 (2, 3, 15 to 19, 25 to 29) | Theorem for a fixed total turn, n even steps, ideal 0 or 1 checks | PROVEN | Reset plus a small chance per check is not enough: a loss of 1 - e^(-c/n) per check survives with e^(-c) for every n. The result needs the square, which the page did not say | P1, P2 | F1 |
-| qz-02 | No observer is needed (6, 21, 50) | Interpretation-free: only the projection is used | PROVEN in the model, SOURCE-VERIFIED | Is a mind or a recorded result used anywhere in P1? No | P1; Itano 2006, sections 3 and 5 | F5 wording |
+| qz-02 | No observer is needed (6, 21, 50) | Interpretation-free: only the projection is used | PROVEN in the model, SOURCE-VERIFIED | Is a mind or a recorded result used anywhere in P1? No | P1; Itano 2006, section 1, PDF p. 1, section 3, PDF p. 3, and section 5, PDF p. 6 | F5 wording |
 | qz-03 | n checks, last at the end: each step turns 180/n degrees (27, 41) | Definition of the schedule | PROVEN | Off by one: with n = 1 the check is at the end and gives 1 | P1; Itano 1990 p. 2297, first pulse at T/n | none |
 | qz-04 | At n = 100: step 1.8 degrees, amplitude sin(0.9 degrees), about 0.016, chance about 0.00025 (27) | Worked numbers | PROVEN | Half angle or full angle; values 0.0157073 and 0.00024672 | P1 | none |
 | qz-05 | End at 1: all, half, about 20%, about 2.4% for n = 1, 2, 10, 100; 1, 1/2, 3/8, about 0.037 for n = 1, 2, 4, 64 (29, 48) | Worked numbers | PROVEN | Own density matrix, step by step: 1, 0.5, 0.19729, 0.02408; 0.375, 0.03712 | P1 | none |
 | qz-06 | The checks never stop the turn fully (29) | Finite n | PROVEN | sin^2(pi/2n) > 0 for every finite n | P1 | none |
 | qz-07 | "Other kinds of checks can even speed change up" (29) | Cause of anti-Zeno | FALSE as the cause | The source changes the system and the time between checks, not the kind of check; line 6 and line 52 say "in some systems" | Fischer 2001 pp. 1 to 3 | F4 |
 | qz-08 | R_Y(Omega t) on 0; a pi pulse ends in 1; survival cos^2, about 1 - (Omega tau/2)^2 (33 to 39) | Theorem, short time | PROVEN | Factor of 2 in the half angle | P1 | none |
-| qz-09 | S = 1 - (Delta H)^2 tau^2 / hbar^2 at short times (39) | Pure start state, finite energy variance, fixed Hamiltonian | PROVEN, SOURCE-VERIFIED | 300 random H and complex states, dimension 2 to 6: relative gap below 5e-6 at tau = 0.001 | P2; Itano 2006 eqs. (1) to (3) | none |
+| qz-09 | S = 1 - (Delta H)^2 tau^2 / hbar^2 at short times (39) | Pure start state, finite energy variance, fixed Hamiltonian | PROVEN, SOURCE-VERIFIED | 300 random H and complex states, dimension 2 to 6: relative gap below 5e-6 at tau = 0.001 | P2; Itano 2006 eqs. (1) to (3), PDF p. 3, with hbar = 1 | none |
 | qz-10 | Flip chance q = sin^2(pi/2n) from 0 or from 1 (41) | Theorem | PROVEN | Start in 1, a global phase on the kept state | P1 | none |
-| qz-11 | P(all 0) = cos^(2n)(pi/2n), P(end at 1) = (1 - cos^n(pi/n))/2 (43 to 46) | Theorem | PROVEN, SOURCE-VERIFIED | n = 1 to 300 against the density matrix: gap below 2e-14 | P1; Itano 2006 eq. (6) | none |
+| qz-11 | P(all 0) = cos^(2n)(pi/2n), P(end at 1) = (1 - cos^n(pi/n))/2 (43 to 46) | Theorem | PROVEN; SOURCE-VERIFIED for the second formula only | n = 1 to 300 against the density matrix: gap below 2e-14 | P1; Itano 2006 eq. (6), PDF p. 4 | none |
 | qz-12 | These are about 1 - pi^2/4n and pi^2/4n (45), with no range of n | Approximation | FALSE as written | n = 1 gives 2.47 and -1.47, not chances; n = 2 gives 1.23 against 0.5 | P1 | F2 |
 | qz-13 | Averaged over results, a check wipes x and y, and z "shrinks" by cos(pi/n) per step (48) | Theorem | PROVEN | n = 1: the factor is -1, so z turns over and does not shrink | P1 | F5 wording |
-| qz-14 | Misra and Sudarshan (1977), with the listed hypotheses; a rank-one projector freezes the state up to a phase (50) | Reported theorem | SOURCE-VERIFIED, last part PROVEN | Compared with Theorem 1 word by word: H self-adjoint and bounded on one side, antiunitary symmetry that keeps E, strong limit for t >= 0, limit E at 0. None dropped. The page takes "bounded below", one of the two cases | Misra p. 759, Theorem 1 and eq. (16); P3 | none |
-| qz-15 | Itano et al. (1990): the share that ends at 1 falls with n, close to the formula, closer with pulse length and optical pumping; beryllium ions, rf pi pulse, n = 1, 2, 4 to 64 (50) | Experiment | SOURCE-VERIFIED, but a needed fact was missing | Table I: observed 0.995, 0.500, 0.335, 0.194, 0.103, 0.013, -0.006, error about 0.02; formula 1 to 0.0371. The paper says part of the fall at large n is only less drive time: the pulses fill 60% of it at n = 64 | Itano 1990 pp. 2297 to 2299 | F3 |
-| qz-16 | No detector counted the light from the pulses (50) | Experiment | SOURCE-VERIFIED | The 1990 paper records only the photons after the rf pulse, and estimates far fewer than one detected photon per ion per pulse. "Not recorded" fits both papers | Itano 1990 pp. 2297, 2298; Itano 2006 section 5 | F5 wording |
-| qz-17 | In some decaying systems frequent checks speed decay; it depends on the system (6, 52) | Experiment and theory | SOURCE-VERIFIED | The same system did both, set by the time between checks | Fischer 2001 abstract, p. 1; Itano 2006 section 7 | F5 wording |
+| qz-14 | Misra and Sudarshan (1977), with the listed hypotheses; a rank-one projector freezes the state up to a phase (50) | Reported theorem | SOURCE-VERIFIED, last part PROVEN | Compared with Theorem 1 word by word: H self-adjoint and bounded on one side, antiunitary symmetry that keeps E, strong limit for t >= 0, limit E at 0. None dropped. The page takes "bounded below", one of the two cases | Misra p. 759 (PDF p. 4), Theorem 1 and eq. (16); P3 | none |
+| qz-15 | Itano et al. (1990): the share that ends at 1 falls with n, close to the formula, closer with pulse length and optical pumping; beryllium ions, rf pi pulse, n = 1, 2, 4 to 64 (50) | Experiment | SOURCE-VERIFIED, but a needed fact was missing | Table I: observed 0.995, 0.500, 0.335, 0.194, 0.103, 0.013, -0.006, error about 0.02; formula 1 to 0.0371. The paper says part of the fall at large n is only less drive time: the pulses fill 60% of it at n = 64 | Itano 1990 pp. 2297 to 2299 (PDF pp. 3 to 5) | F3 |
+| qz-16 | No detector counted the light from the pulses (50) | Experiment | SOURCE-VERIFIED | The 1990 paper records only the photons after the rf pulse, and estimates far fewer than one detected photon per ion per pulse. "Not recorded" fits both papers | Itano 1990 pp. 2297, 2298 (PDF pp. 3, 4); Itano 2006 section 5, PDF p. 6 | F5 wording |
+| qz-17 | In some decaying systems frequent checks speed decay; it depends on the system (6, 52) | Experiment and theory | SOURCE-VERIFIED | The same system did both, set by the time between checks | Fischer 2001 abstract, p. 1, and p. 3; Itano 2006 section 7, PDF p. 6, 7 | F5 wording |
 | qz-18 | Aaronson: "watched pot effect" for this freezing, Zeno for the turning basis (54) | Attribution; theorem for the twin | SOURCE-VERIFIED, PROVEN | True in section 4.3. Section 27.2 of the same notes uses "Zeno" for the freezing too | Notes p. 32 and p. 239; P1 with cos^(2n) | F5 wording |
 | qz-19 | Lab text, dots, numbers (57 to 60) | Samples of the ideal model | PROVEN; tested | See Lab | Lab | F6 |
 | qz-20 | Guess: "checked only once, at the end, what is the chance of 1?" | Key idea of the lab | FALSE as a question on the key idea | The answer, 100%, holds with no Zeno effect at all, and the "why" named no lab setting | Lab | F6 |
@@ -83,8 +83,8 @@ The Itano 2006 paper (sections 5 and 6) lists the objections to the 1990 test: t
 | qz-01c | With n checks in a time T that put the state back, the losses add up to about (Delta H)^2 T^2/(n hbar^2); a linear loss adds up to the same total for every n (engineer) | PROVEN | P2 |
 | qz-12b | The two approximations hold for large n | PROVEN | P1 |
 | qz-13b | Each step multiplies z by cos(pi/n) | PROVEN | P1 |
-| qz-15b | At n = 64 the pulses filled 60% of the drive time, so part of the fall is only less drive time; at n = 16 they filled 15% and the chance still fell by about 90%; the light was not recorded | SOURCE-VERIFIED | Itano 1990 p. 2299, left column, and p. 2297; 64 x 2.4 / 256 = 0.60, 16 x 2.4 / 256 = 0.15, observed 0.103 |
-| qz-07b | In some other systems frequent checks speed change up; it depends on the system and the time between checks | SOURCE-VERIFIED | Fischer 2001 p. 1 and Figs. 3 to 5 |
+| qz-15b | At n = 64 the pulses filled 60% of the drive time, so part of the fall is only less drive time; at n = 16 they filled 15% and the chance still fell by about 90%; the light was not recorded | SOURCE-VERIFIED | Itano 1990 p. 2299, left column, p. 2297, and Table I, p. 2298 (PDF pp. 5, 3, 4); not recorded: Itano 2006, PDF p. 6; 64 x 2.4 / 256 = 0.60, 16 x 2.4 / 256 = 0.15, observed 0.103 |
+| qz-07b | In some other systems frequent checks speed change up; it depends on the system and the time between checks | SOURCE-VERIFIED | Fischer 2001 p. 1, and Figs. 3 and 4, p. 3; "depends on the details of the system": Itano 2006 section 7, PDF p. 6 |
 | qz-18b | Section 4.3 of the notes uses the two names this way | SOURCE-VERIFIED | Notes p. 32 |
 | qz-20b | Guess: after 64 even checks about 4% end at 1 (3.7%); with one check at the end, all | PROVEN | P1: (1 - 0.92577)/2 = 0.03712 |
 
@@ -98,3 +98,15 @@ The lessons from interference to bell-test were read again as one set, at each l
 | qz-22 | These ideal checks, with no errors, leave the qubit in the state it just answered (kid) | PROVEN | The projection rule |
 
 Lab unchanged. Script: 103 changes, 10 not seen, the same as above, with and without `batch-03-regressions.test.ts`. A second script put a mark at the end of every text piece of the sim, one at a time. 38 pieces, all seen.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| qz-23 | What turns the arrow is called the drive (kid) | Definition | The lab uses the word |
+
+Lab unchanged. `mutall.mjs`, with `batch-03-regressions.test.ts`: 103 changes, 10 not seen. A new script then ran each unseen change for n = 1 to 100, with every possible count of qubits that end at 1, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: qz-11 (the paper holds only the second formula; cos^(2n) is ours), qz-15b (Table I is on p. 2298; "not recorded" is in Itano 2006), qz-07b ("depends on the system" is in Itano 2006, not in Fischer), and the pages of qz-02, qz-09, qz-14, qz-15, qz-16 and qz-17. Itano 2006 prints no page numbers. In the notes of Aaronson and in Fischer the printed page is the PDF page. The papers of 1977 and 1990 are scans; their pages were read as pictures.

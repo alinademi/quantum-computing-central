@@ -10,14 +10,14 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
-| mq-01 | A full pure-state vector of n qubits has 2^n amplitudes, one per bit string; each qubit doubles the count (2, 3, 6, 15, 17, 25, 33) | Theorem, pure states | PROVEN, SOURCE-VERIFIED | n = 1; "needs" 2^n numbers would be false for product states, and the page does not say it | P1; Watrous PDF p. 49 | none |
+| mq-01 | A full pure-state vector of n qubits has 2^n amplitudes, one per bit string; each qubit doubles the count (2, 3, 6, 15, 17, 25, 33) | Theorem, pure states | PROVEN; SOURCE-VERIFIED for one entry per string, the count 2^n is ours | n = 1; "needs" 2^n numbers would be false for product states, and the page does not say it | P1; Watrous pp. 43, 44 (PDF pp. 49, 50) | none |
 | mq-02 | Coins: 8 patterns for 3, 16 for 4 (15) | Counting | PROVEN | none broke | P1 | none |
-| mq-03 | A standard basis measurement of all qubits gives one string x with chance abs(amplitude)^2; the chances add up to 1 (3, 6, 17, 27, 39) | Born rule, ideal | PROVEN from the rule, SOURCE-VERIFIED | Complex amplitudes, zero amplitudes | P1; Watrous PDF p. 55 | none |
+| mq-03 | A standard basis measurement of all qubits gives one string x with chance abs(amplitude)^2; the chances add up to 1 (3, 6, 17, 27, 39) | Born rule, ideal | PROVEN from the rule, SOURCE-VERIFIED | Complex amplitudes, zero amplitudes | P1; Watrous p. 49 (PDF p. 55) | none |
 | mq-04 | 30 qubits: over a billion; 50 qubits: 2^50 slots but one string of 50 bits (6, 25) | Numbers | PROVEN | 1,073,741,824 and 1,125,899,906,842,624 | P1 | none |
-| mq-05 | A mixed state is not one such vector; it is a positive matrix of trace one, with rank above 1; a pure state has rank 1; the odds are the diagonal (3, 17, 27, 39) | Theorem | PROVEN, SOURCE-VERIFIED | A mix of equal states is pure; the page says "several" states and defines mixed by rank | P2; Watrous PDF pp. 262, 263 | none |
+| mq-05 | A mixed state is not one such vector; it is a positive matrix of trace one, with rank above 1; a pure state has rank 1; the odds are the diagonal (3, 17, 27, 39) | Theorem | PROVEN; SOURCE-VERIFIED for the matrix, rank 1 of a pure state and the diagonal | A mix of equal states is pure; the page says "several" states and defines mixed by rank | P2; Watrous pp. 257, 259, 261 (PDF pp. 263, 265, 267) | none |
 | mq-06 | H on each of two qubits from 00: all amplitudes 1/2; the equal mix has the same odds; H on each again gives 00 always for the pure state and leaves the mix uniform; ranks 1 and 4 (21, 27, 41) | Worked example | PROVEN | Own 4 by 4 matrices: (1, 0, 0, 0) and 1/4 four times | P2 | F1 is on the wording |
-| mq-07 | The list is in counting order; the string read as a binary number is its place, from 0; 10 is entry 2 (29, 43) | Theorem | PROVEN, SOURCE-VERIFIED | First or zeroth place: "counting from 0" is there | P3; Watrous PDF p. 35 | none |
-| mq-08 | This site: qubit 0 on the left, weight 2^(n-1-k). Qiskit: on the right, weight 2^k. The course in Learn more follows Qiskit (19, 29, 45) | Convention | SOURCE-VERIFIED | Course text for circuits and for tuples | Watrous PDF pp. 55, 74 | none |
+| mq-07 | The list is in counting order; the string read as a binary number is its place, from 0; 10 is entry 2 (29, 43) | Theorem | PROVEN, SOURCE-VERIFIED | First or zeroth place: "counting from 0" is there | P3; Watrous p. 29 (PDF p. 35) | none |
+| mq-08 | This site: qubit 0 on the left, weight 2^(n-1-k). Qiskit: on the right, weight 2^k. The course in Learn more follows Qiskit (19, 29, 45) | Convention | SOURCE-VERIFIED | Course text for circuits and for tuples | Watrous pp. 49, 68 (PDF pp. 55, 74) | none |
 | mq-09 | "Qubit 0 is 1, qubit 1 is 0" is 10 here and 01 in Qiskit; for n = 3 entries 4 and 1 (29, 45) | Worked example | PROVEN | none broke | P3 | none |
 | mq-10 | The two vectors differ by reversing the bits of every index; a gate on qubit k sits in slot k from the left or from the right; this is no SWAP of the qubits (45) | Theorem | PROVEN | 200 random complex product states and random gates, n up to 5, uneven inputs: gap below 1e-15 | P3 | none |
 | mq-11 | Independently prepared pure qubits: amplitudes multiply, alpha_x is the product of the factors (47 to 51) | Theorem | PROVEN | Complex phases, order of the factors | P4 | none |
@@ -79,3 +79,17 @@ The lessons from interference to bell-test were read again as one set, at each l
 | mq-14b | Guess reason: each additional qubit doubles the number of rows | PROVEN | 2^(n+1) = 2 × 2^n |
 
 Commits `bfdcd2a14c026082c772aa1b7a7c617394f2ddd8` and `8b6cdc4ee15a09cb7d2c3381c3036b4c0c652a6e`. Script: 178 changes, 18 not seen, the same as above, with and without `batch-03-regressions.test.ts`. A second script put a mark at the end of every text piece of the sim, one at a time. 46 pieces, 2 not seen at first: "are 0." is now tested whole; the other is the fixed key of the Guess.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`. Lab: "Both are 0.71" and "All 8 are 0.35" for 1/√2 and 1/√8 (P3), fixed in `d806d20711f8541a1d264f9651a5bf17f24ffd92`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| mq-20 | The full list is called a vector; product states, where each qubit is set on its own, have a shorter description; the row of qubits is a register (kid) | PROVEN | mq-01, mq-13 |
+| mq-21 | Lab: "Both are 0.71", "All 8 are 0.35" | FALSE | 1/√2 = 0.70711, 1/√8 = 0.35355 |
+| mq-21b | Lab: "about" before each rounded amplitude in a sentence | PROVEN | Tested whole |
+
+`mutall.mjs`, with `batch-03-regressions.test.ts`: 186 changes, 21 not seen. A new script then ran each unseen change at all 120 settings of 1 to 4 qubits, in both bit orders, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: mq-05 (the pages named held no word on rank or on the diagonal), mq-01 (one entry per string is on both pages; the count 2^n is ours), and printed pages for mq-03, mq-07 and mq-08. Watrous: the printed page is the PDF page minus 6. Aaronson: the same page.

@@ -13,16 +13,16 @@
 | mz-01 | Two matched splitters, right phase, coherent, no record: one detector dark, every photon at the other (3, 6, 18) | Lossless parts | PROVEN | With loss some photons reach no detector: "ideal" was missing in the answer | P1 | F2 |
 | mz-02 | Equal arms alone are not enough (3) | Splitter phases open | PROVEN | diag(1, i)H for the first splitter with H for the second: 50/50 at φ = 0 | P3 | none |
 | mz-03 | A particle in one arm, no wave, gives 50/50; a dark D1 excludes it (6, 59) | The second splitter treats it as when the other arm is closed | PROVEN under that model | A particle that reacts to the open arm escapes: that is the pilot wave, named in the text | ½·½ + ½·½ = ½ | none |
-| mz-04 | Pilot-wave theory: a path, guided by a wave in both arms, also a dark D1 (6, 59) | For a particle; same Born odds | SOURCE-VERIFIED in the earlier audit, unchanged | none broke | [batch-03](../batch-03.md), row MZ2 | none |
+| mz-04 | Pilot-wave theory: a path, guided by a wave in both arms, also a dark D1 (6, 59) | For a particle; same Born odds | SOURCE-VERIFIED for the theory; the dark D1 follows from its equal odds | none broke | Goldstein, Bohmian Mechanics, sections 6 and 13; [batch-03](../batch-03.md), row MZ2 | none |
 | mz-05 | A marker nobody reads: each door gets half (20, 34, 55) | Full record | PROVEN | 20,000 random marker states | P2 | none |
-| mz-06 | Amplitudes ½ + ½ = 1 and ½ − ½ = 0; 180° swaps (28-32) | Both splitters H | PROVEN; SOURCE-VERIFIED | none broke | P1; Zwiebach eq. 1.14, 1.15 | none |
+| mz-06 | Amplitudes ½ + ½ = 1 and ½ − ½ = 0; 180° swaps (28-32) | Both splitters H | PROVEN; SOURCE-VERIFIED for the matrix | none broke | P1; Zwiebach eq. 1.14, p. 3, and eq. 1.15, p. 4; his own interferometer has another first splitter, eq. 1.18 | none |
 | mz-07 | B = (I + iX)/√2 twice: D0 dark at 0° (28) | Exact | PROVEN | B² = iX | Direct. I and X are defined on no page this level needs | F1 |
 | mz-08 | Matched splitters: some phase darkens one port; R₂ = R₁, or R₂ = 1 − R₁ for the other port (28, 57) | Lossless | PROVEN, both directions | 3,000 random pairs of unitaries: least chance agrees to 2e-14 | P3 | none |
 | mz-09 | "A balanced beam splitter acts as H (Zwiebach, eq. 1.14)" (40) | One choice of phases | SOURCE-VERIFIED as a choice | Zwiebach gives a second form, eq. 1.17, and uses it for BS1 | PDF p. 3, 4 | F3 |
 | mz-10 | State after HPH, cos² and sin² (42-47) | Exact | PROVEN | All 361 degrees | P1 | none |
 | mz-11 | p(D₀) = ½(1 + Re(e^(iφ)⟨m₀\|m₁⟩)); visibility \|⟨m₀\|m₁⟩\| (49-55) | Unit marker states, any complex overlap | PROVEN | 20,000 random pairs | P2 | F4 (word not explained) |
 | mz-12 | Any balanced lossless splitter is H between phases; the fringe shifts by a constant (57) | Both splitters balanced | PROVEN | 3,000 random unitaries | P3 | none |
-| mz-13 | One arm blocked: ½ absorbed, ¼ at each detector (57) | Balanced | PROVEN; SOURCE-VERIFIED | none broke | Zwiebach eq. 1.23, PDF p. 6 | none |
+| mz-13 | One arm blocked: ½ absorbed, ¼ at each detector (57) | Balanced | PROVEN; SOURCE-VERIFIED | none broke | Zwiebach eq. 1.21 to 1.23, p. 5, 6 (PDF p. 5, 6) | none |
 | mz-14 | Lab: predictions, counts, sentences, drawing, Guess (63-66) | Sampled from the ideal model | PROVEN against own numbers | See Lab | Lab | F5, F6 |
 
 ## Proofs
@@ -82,3 +82,15 @@ The lessons from interference to bell-test were read again as one set, at each l
 | mz-06b | The arms are matched and coherent, and no light is lost (student) | Assumption, now stated | P1 |
 
 Lab unchanged. Script, with `batch-03-regressions.test.ts`: 202 changes, 29 not seen, the same as above. A second script put a mark at the end of every text piece of the sim, one at a time. 33 pieces, 1 not seen: an error text that the page never shows.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| mz-20 | Lab names: beam splitter, arms, detectors, phase shifter in the lower arm; the squared sizes of the amplitudes set the odds, the Born rule (kid) | PROVEN | P1; the mark and the shifter are drawn on the lower arm |
+
+`mutall.mjs`, with `batch-03-regressions.test.ts`: 202 changes, 24 not seen. A new script then ran each unseen change at all 361 phases, with and without the marker, for drawings 220 to 1,200 px wide, and compared all chances, texts, draws and dot places with those of the real lab. None differed. An exactly filled tray and the wide drawing at 600 px have tests now (`cedbfb387f152d04418fc69645631216d338e105`). One change makes the lab run without end; the test run stops there. So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: mz-04 pointed only to the earlier audit. Goldstein, Bohmian Mechanics, section 6: "each trajectory passes through only one slit, the wave passes through both"; section 13: the same observable results as standard quantum theory, in quantum equilibrium. From this the dark D1 follows; no source page says it for this device. mz-06: the notes hold the matrix, the two sums are ours. mz-13 needs PDF p. 5 too. In the notes of Zwiebach the printed page is the PDF page. The page of Goldstein was read on 2026-12-25 (https://plato.stanford.edu/entries/qm-bohm/, SHA-256 `f1465138a4fc510d93667132d5e58db8a06491ccd3b2fbcb9435a8ff43adb0a4`).

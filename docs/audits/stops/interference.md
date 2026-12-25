@@ -11,7 +11,7 @@
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
 | in-01 | Two ways to a result: amplitudes add and can cancel (2) | Stated with no condition | FALSE | Two ways with orthogonal records: chances add, 1/2 at every phase | P2 | F1 |
-| in-02 | Coherent, indistinguishable ways: amplitudes add, chance is the squared size of the sum, the phase decides (3, 6, 19, 31, 33) | Discrete outcome, no record, fixed phase | SOURCE-VERIFIED postulate; consequences PROVEN | Looked for a record or random phase that keeps the claim: none; the conditions are needed | Aaronson 3.3; Vazirani 0.1; P1, P2, P3 | F2 (terms) |
+| in-02 | Coherent, indistinguishable ways: amplitudes add, chance is the squared size of the sum, the phase decides (3, 6, 19, 31, 33) | Discrete outcome, no record, fixed phase | SOURCE-VERIFIED for the sum rule and the squared size; the conditions and the consequences PROVEN | Looked for a record or random phase that keeps the claim: none; the conditions are needed | Aaronson p. 23 (PDF p. 23); Vazirani 0.1, p. 2 (PDF p. 2); P1, P2, P3 | F2 (terms) |
 | in-03 | Two ways can make a result impossible though each alone gives it (6, 19) | φ = 180° for result 0 | PROVEN | Exact values 1/2 and −1/2; each alone 1/4 | P1 | none |
 | in-04 | Pond picture and its two breaks (17, 21) | Analogy | PROVEN for equal heights | A bump of 2 and a dip of 1 do not go flat | 2 − 1 = 1 | F5 |
 | in-05 | Amplitudes 0.71; each way 0.5; alone 25% with half lost; 50% if chances add (27, 29) | Blocked way: amplitude set to 0, not renormalized | PROVEN | Renormalizing would give 50%; the text says the qubit is lost | P1 | none |
@@ -89,3 +89,15 @@ The lessons from interference to bell-test were read again as one set, at each l
 | in-02d | Coherent means that the ways stay in step: the angle between them is the same in every run (student) | Definition | P3 shows why it is needed |
 
 Lab unchanged. Script, with `batch-03-regressions.test.ts`: 157 changes, 23 not seen, the same as above. A second script put a mark at the end of every text piece of the sim, one at a time. 50 pieces, all seen.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| in-20 | In the lab one Hadamard gate opens the two ways and a second one joins them; the turn of the way through 1 is the phase φ (kid) | PROVEN | in-09: HP(φ)H |
+
+`mutall.mjs`, with `batch-03-regressions.test.ts`: 157 changes, 22 not seen. A new script then ran each unseen change at all 361 phases and for boxes 60 to 600 px wide, and compared all chances, texts, draws and dot places with those of the real lab. None differed. The case where several column counts give dots of the same size has a test now (`cedbfb387f152d04418fc69645631216d338e105`). So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: in-02. The sources hold the sum of the amplitudes and the squared size, not the conditions "in step" and "no record", which P2 and P3 prove. In both notes the printed page is the PDF page.

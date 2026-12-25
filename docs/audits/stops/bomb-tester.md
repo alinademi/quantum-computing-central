@@ -12,14 +12,14 @@
 |---|---|---|---|---|---|---|
 | bo-01 | The bomb tester "puts a photon-triggered bomb on one arm" (3, 17, 27) | Read as a device that exists | FALSE as told | Zwiebach: "an imaginary situation"; Kwiat 1999: "gedanken experiment". Only the last line of the lab said so | Zwiebach PDF p. 6; Kwiat p. 1 | F1 |
 | bo-02 | A dark click proves the bomb is live and did not go off (3, 17, 29, 41) | Ideal, tuned, no false clicks | PROVEN | Kwiat p. 3 saw false signals in a real device: "ideal" is needed | P1 | F1 |
-| bo-03 | Live: ½ boom, ¼ bright, ¼ dark; dud never dark (6, 19, 27, 29, 33-39) | One photon, balanced | PROVEN; SOURCE-VERIFIED | none broke | P1; Elitzur and Vaidman eq. 5 and section 4 | none |
-| bo-04 | Resending finds Σ4⁻ⁿ = ⅓ (41) | Until boom or dark click | PROVEN; SOURCE-VERIFIED | Exact fractions | P2; Elitzur and Vaidman section 4 | none |
-| bo-05 | Split r: boom r, dark r(1−r), safe share (1−r)/(2−r) → ½ (41) | 0 < r ≤ 1, second splitter undoes the first | PROVEN; SOURCE-VERIFIED | r = 1/1000, 1/3, 1/2, 9/10, 1 in exact fractions; r = 0 is 0/0 | P2; eq. 9 to 12, with r = b² | none |
+| bo-03 | Live: ½ boom, ¼ bright, ¼ dark; dud never dark (6, 19, 27, 29, 33-39) | One photon, balanced | PROVEN; SOURCE-VERIFIED | none broke | P1; Elitzur and Vaidman eq. 3 (dud), p. 5, eq. 5, p. 6, and section 4, p. 9 | none |
+| bo-04 | Resending finds Σ4⁻ⁿ = ⅓ (41) | Until boom or dark click | PROVEN; SOURCE-VERIFIED | Exact fractions | P2; Elitzur and Vaidman section 4, p. 9, 10 | none |
+| bo-05 | Split r: boom r, dark r(1−r), safe share (1−r)/(2−r) → ½ (41) | 0 < r ≤ 1, second splitter undoes the first | PROVEN; SOURCE-VERIFIED for the odds and the limit | r = 1/1000, 1/3, 1/2, 9/10, 1 in exact fractions; r = 0 is 0/0 | P2; eq. 9 to 12, p. 10, with r = b², and "about a half", p. 11 | none |
 | bo-06 | "The expected number of photons is 1/[r(2−r)]" (41) | No bomb named | FALSE for duds | A dud never gives a boom or a dark click: the count has no end | P2 | F2 |
-| bo-07 | Zeno: safe share cos^(2N)(π/2N) ≥ 1 − π²/(4N); 0 for live, 1 for a dud (43-47) | Ideal | PROVEN; SOURCE-VERIFIED | N = 1 to 5,000 | P3; Kwiat p. 2 | none |
+| bo-07 | Zeno: safe share cos^(2N)(π/2N) ≥ 1 − π²/(4N); 0 for live, 1 for a dud (43-47) | Ideal | PROVEN; SOURCE-VERIFIED for the formula, which the paper follows with ≈, not ≥ | N = 1 to 5,000 | P3; Kwiat p. 2 | none |
 | bo-08 | Beats ½ from N = 4; ¼, 78%, 97.6% at 2, 10, 100; tends to 1, never reaches it (6, 29, 43, 49) | Ideal | PROVEN | N = 3 gives 27/64 = 0.42, N = 4 gives 0.531 | P3 | none |
-| bo-09 | Interaction-free: no boom, no photon absorbed (2, 3, 41) | Name of the method | SOURCE-VERIFIED as a name | The authors call the claim "an artifact of a certain interpretation"; Kwiat: "there is necessarily a coupling" | Elitzur and Vaidman p. 6; Kwiat p. 1 | F3, F4 |
-| bo-10 | The 1999 experiment: loss in each cycle lowered the efficiency (49) | η = safe/(safe + absorbed) | SOURCE-VERIFIED | Recomputed both corrections with their note 13: 53.1% from 74.4%, 62.9% from 72.3% | Kwiat p. 3, 4 | F5 (no number given) |
+| bo-09 | Interaction-free: no boom, no photon absorbed (2, 3, 41) | Name of the method | SOURCE-VERIFIED as a name | The authors call the claim "an artifact of a certain interpretation"; Kwiat: "there is necessarily a coupling" | Elitzur and Vaidman p. 5, 6; Kwiat p. 1 | F3, F4 |
+| bo-10 | The 1999 experiment: loss in each cycle lowered the efficiency (49) | η = safe/(safe + absorbed) | SOURCE-VERIFIED | Recomputed both corrections with their note 13: 53.1% from 74.4%, 62.9% from 72.3% | Kwiat p. 3 (loss, results), p. 4 (note 13) | F5 (no number given) |
 | bo-11 | Lab: chances, counts, sentences, both diagrams, Guess (52-55) | Sampled from the ideal model | PROVEN against own numbers | See Lab | Lab | F6, F7 |
 
 ## Proofs
@@ -54,12 +54,12 @@ A script then changed each condition, comparison, + - * /, index, real or imagin
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
-| bo-01b | It is a thought experiment; labs test the idea with light and something that soaks it up (3, 19, 27) | SOURCE-VERIFIED | Zwiebach PDF p. 6, 7: "experiments (without using bombs!)"; Kwiat p. 1 |
+| bo-01b | It is a thought experiment; labs test the idea with light and something that soaks it up (3, 19, 27) | SOURCE-VERIFIED | Zwiebach PDF p. 6, 7: "experiments (without using bombs!)"; Kwiat p. 1 ("gedanken experiment", tests with light), p. 2, 3 |
 | bo-03b | The last 1 in 4 gives no answer (19) | PROVEN | P1: bright click |
 | bo-06b | A live bomb takes 1/[r(2−r)] photons on average; a dud never gives a conclusive click, so many bright clicks only make a dud likely (41) | PROVEN | P2; a live bomb gives n bright clicks in a row with (1−r)^(2n) > 0 for r < 1 |
-| bo-09b | The bomb must be able to absorb the photon; Elitzur and Vaidman tie "without interacting" to one reading of quantum mechanics (41) | SOURCE-VERIFIED | Section 2, p. 6: "an artifact of a certain interpretation of quantum mechanics" |
+| bo-09b | The bomb must be able to absorb the photon; Elitzur and Vaidman tie "without interacting" to one reading of quantum mechanics (41) | SOURCE-VERIFIED | Kwiat p. 1: it is crucial that the possibility of an interaction exists. Elitzur and Vaidman, section 2, p. 6: "an artifact of a certain interpretation of quantum mechanics" |
 | bo-08b | Tilt a little, let the bomb check, repeat many times: close to 100%, not all the way (29) | PROVEN | P3 |
-| bo-10b | 1999, weak laser pulses, no bombs: 74.4 ± 1.2% observed, 53.1 ± 1.6% after detector and filter losses; filter out 72.3 ± 1.1%, 62.9 ± 1.3% corrected; loss in each round lowered the share (49) | SOURCE-VERIFIED | Kwiat p. 2 (0.1 to 0.3 photons per pulse), p. 3. Note 13: 0.744·0.39/(1 − 0.744·0.61) = 0.531 and 0.723·0.65/(1 − 0.723·0.35) = 0.629 |
+| bo-10b | 1999, weak laser pulses, no bombs: 74.4 ± 1.2% observed, 53.1 ± 1.6% after detector and filter losses; filter out 72.3 ± 1.1%, 62.9 ± 1.3% corrected; loss in each round lowered the share (49) | SOURCE-VERIFIED | Kwiat p. 2 (0.1 to 0.3 photons per pulse), p. 3. Note 13, p. 4: 0.744·0.39/(1 − 0.744·0.61) = 0.531 and 0.723·0.65/(1 − 0.723·0.35) = 0.629 |
 
 ## Source manifest
 
@@ -84,7 +84,20 @@ The lessons from interference to bell-test were read again as one set, at each l
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | bo-01c | In a perfect maze (kid), or an ideal, tuned interferometer (student), the dark detector never beeps without a live bomb | PROVEN | P1 |
-| bo-09c | A dark click with a live bomb is called an interaction-free measurement (kid) | SOURCE-VERIFIED as a name | bo-09 |
+| bo-09c | A dark click with a live bomb is called an interaction-free measurement (kid) | SOURCE-VERIFIED as a name | Elitzur and Vaidman p. 5 |
 | bo-11b | Lab: 90/N and 180/N degrees, with "about" when rounded | PROVEN | All 100 values of N checked in Chromium against own numbers |
 
 Lab commits `ab2715efb5360a244f9d4914620f0a04f155d2b8` and `8e16b140f3624347957f93c864295e8ed7c39890`. Script, with `batch-03-regressions.test.ts`: 221 changes, 23 not seen; the new one is `<` for `<=` at a rounding error of exactly 10⁻⁹. A second script put a mark at the end of every text piece of the sim, one at a time. 98 pieces, 4 not seen: two error texts the page never shows, one inner key where both ways give the same answer, and the fixed key of the Guess.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commits: `c98e8227a14ebf1a2e0037c11b768736c3bac69d` and `e4ba9eb3359f564047f492d4d2f90d2e663e1855`. The Guess question said "per incident photon"; it says "per photon sent in" now.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| bo-20 | Many small turns: the photon starts as 0 and each round turns it by the same step toward 1. A live bomb checks after each turn and goes off if it reads 1. A 0 at the end means a live bomb that did not go off; with a dud the turns add up to 1 (kid) | PROVEN | P3, ideal device |
+| bo-21 | On the Bloch sphere each turn looks twice as big (kid) | PROVEN | bo-11b: 180/N against 90/N |
+
+`mutall.mjs`, with `batch-03-regressions.test.ts`: 221 changes, 21 not seen. A new script then ran each unseen change for both methods, both bombs and N = 1 to 100, for boxes 40 to 400 px wide, and compared all chances, texts, draws and dot places with those of the real lab. One differed, only in the number of random draws: it skips a last draw whose result is always 0. An exactly filled pile and a splitter of reflectivity 0 have tests now (`cedbfb387f152d04418fc69645631216d338e105`). So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: bo-05 and bo-07 (the papers hold the odds, "about a half" and ≈; the closed form and the bound ≥ are ours), bo-09b (Elitzur and Vaidman hold the second half, Kwiat the first), and the pages of bo-03, bo-04, bo-09, bo-10, bo-01b, bo-10b and bo-09c. In all three sources the printed page is the PDF page.

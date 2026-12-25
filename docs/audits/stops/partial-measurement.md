@@ -10,21 +10,21 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
-| pm-01 | The chance of a result is the sum of abs(amplitude)^2 over the strings that match it (2, 3, 30, 38 to 42) | Theorem; ideal standard measurement, unit pure state | PROVEN, SOURCE-VERIFIED | 500 random complex states, n = 2 to 5, any qubit: gap below 1e-15 | P1; Watrous PDF p. 56; Aaronson p. 38 | none |
-| pm-02 | After it only those strings are left, divided by the square root of the chance (3, 6, 32, 44) | Ideal projective update, chance above 0 | PROVEN, SOURCE-VERIFIED | A result with chance 0: the page excludes it at the engineer level, and the answer says "possible result" | P1; Watrous PDF pp. 56, 57 | none |
+| pm-01 | The chance of a result is the sum of abs(amplitude)^2 over the strings that match it (2, 3, 30, 38 to 42) | Theorem; ideal standard measurement, unit pure state | PROVEN, SOURCE-VERIFIED | 500 random complex states, n = 2 to 5, any qubit: gap below 1e-15 | P1; Watrous p. 50 (PDF p. 56); Aaronson p. 38 | none |
+| pm-02 | After it only those strings are left, divided by the square root of the chance (3, 6, 32, 44) | Ideal projective update, chance above 0 | PROVEN, SOURCE-VERIFIED | A result with chance 0: the page excludes it at the engineer level, and the answer says "possible result" | P1; Watrous pp. 50, 51 (PDF pp. 56, 57) | none |
 | pm-03 | "Strings that do not match are dropped; the odds of the others grow"; "the strings left keep their amplitudes" (18, 22) | Same rule in plain words | FALSE together | The odds are the squared amplitudes: 0.36 becomes 0.6, not 0.36 | P1 | F1 |
 | pm-04 | Equal 00 and 11: 0 or 1 with equal chance; 0 leaves only 00 (20) | Worked example | PROVEN | none broke | P1 | none |
 | pm-05 | The other qubits can stay in superposition (6, 32) | Existence | PROVEN | "Can" is needed: with 00 and 11 the other qubit does end in one string | P1, pm-04 | none |
 | pm-06 | No string is picked until you measure, in standard quantum theory (22) | Interpretation, named as such | FALSE for a lone string | The state 000 always gives 000 | P1 | F3 |
 | pm-07 | 0.36, 0.48, 0.48, -0.64: q0 gives 0 with 36%, 1 with 64%; 0.6, 0.8 and 0.6, -0.8 are left (30, 32) | Worked example | PROVEN | Exact fractions: 9/25 and 16/25; the signs hold. The total 0.36 equals the first amplitude, so a reader with the wrong rule gets the right number | P1 | F3 |
 | pm-08 | Qubits set up on their own: the rest is left as it was, whatever q0 gives (32) | Product state | PROVEN | Complex phases, a certain qubit | P2 | none |
-| pm-09 | P_r is a projector on qubit k; the odds are the squared length of P_r psi; with qubit k first, the rest is left in phi_r over its length (38 to 44) | Theorem | PROVEN, SOURCE-VERIFIED | Middle qubit, not only the first | P1; Watrous PDF p. 56 | none |
-| pm-10 | The example with sqrt 3, -1, i, 1 over sqrt 6: 2/3 and 1/3, and the two states left (46) | Worked example | PROVEN, SOURCE-VERIFIED | Own complex numbers: 0.6667, (0.8660, -0.5) and 0.3333, (0.7071 i, 0.7071) | Watrous PDF p. 57 | none |
+| pm-09 | P_r is a projector on qubit k; the odds are the squared length of P_r psi; with qubit k first, the rest is left in phi_r over its length (38 to 44) | Theorem | PROVEN, SOURCE-VERIFIED | Middle qubit, not only the first | P1; Watrous p. 50 (PDF p. 56) for the state left, p. 82 (PDF p. 88) for the projector on one system | none |
+| pm-10 | The example with sqrt 3, -1, i, 1 over sqrt 6: 2/3 and 1/3, and the two states left (46) | Worked example | PROVEN, SOURCE-VERIFIED | Own complex numbers: 0.6667, (0.8660, -0.5) and 0.3333, (0.7071 i, 0.7071) | Watrous p. 51 (PDF p. 57) | none |
 | pm-11 | Relative phases survive (48) | Theorem | PROVEN | The factor is real and positive | P1 | none |
 | pm-12 | Qubit k first, then the rest, gives x with chance abs(alpha_x)^2 (49) | Theorem, chance of x_k above 0 | PROVEN | Zero branches; any order | P1 | none |
 | pm-13 | The rest is left the same for all possible results, up to a phase, exactly when the state is a product across the cut; else it is entangled (50) | Theorem, both directions | PROVEN | 500 states, 323 of them products, some with a certain qubit: no mismatch with the 2 by 2 minors | P2 | none |
 | pm-14 | Averaged over the result, any measurement on the rest has the same statistics; no message (51) | Theorem | PROVEN | Off-diagonal entries too, not only the odds: gap below 1e-15 | P3 | none |
-| pm-15 | An entangled part has no state vector of its own (52) | Theorem, pure whole | PROVEN, SOURCE-VERIFIED | A product part does have one; the page says "entangled" | P3; Watrous PDF p. 58 | none |
+| pm-15 | An entangled part has no state vector of its own (52) | Theorem, pure whole | PROVEN | A product part does have one; the page says "entangled" | P3; Watrous pp. 52, 53 (PDF pp. 58, 59) says only that state vectors give no general way to describe one part | none |
 | pm-16 | Lab text, cards, dots, Guess (56 to 59) | Samples of the ideal model | PROVEN; tested | See Lab | Lab | F2 |
 
 ## Proofs
@@ -82,3 +82,17 @@ The lessons from interference to bell-test were read again as one set, at each l
 | pm-17 | The other qubits can stay in a superposition of several strings; in the example, of 00 and 11 (myth, student) | PROVEN | 0.6 and 0.8 are both not 0 |
 
 Lab unchanged; one test now holds a whole text (`bfdcd2a14c026082c772aa1b7a7c617394f2ddd8`). Script: 247 changes, 29 not seen, the same as above. A second script put a mark at the end of every text piece of the sim, one at a time. 90 pieces, 2 not seen at first: the global phase text is now tested whole; "a phase" is for complex states, and the lab has only real ones.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `b209d91bba50982627c79101751e455771d0ba47`. "All scaled up by the same factor" was not true for a sure result, whose factor is 1 (P3).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| pm-20 | The strings left have amplitudes all scaled up by the same factor (kid) | FALSE | A result with chance 1 leaves them as they were |
+| pm-20b | They are all scaled by the same factor, the normalization factor (kid) | PROVEN | P1: 1/√(chance) |
+| pm-21 | Lab names: q0, q1 and q2 are the three qubits, \|ψ⟩ is the state of all three (kid) | Definition | The lab |
+
+Lab unchanged. `mutall.mjs`, with `batch-03-regressions.test.ts`: 247 changes, 29 not seen. A new script then ran each unseen change for each start state and each measured qubit, with up to 200 copies, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: pm-15 (the source says only that state vectors give no general way to describe one part; the theorem is P3, so the status is PROVEN), pm-09 (the projector is on printed p. 82), and printed pages for pm-01, pm-02 and pm-10. Watrous: the printed page is the PDF page minus 6. Aaronson: the same page.

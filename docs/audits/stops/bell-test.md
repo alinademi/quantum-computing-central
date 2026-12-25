@@ -43,9 +43,9 @@ L = `src/content/stops/bell-test.mdx`, S = `src/lib/sims/bell-test.ts`, C = `src
 | bt-09 | Every level says that about 85.4% is the quantum maximum (curriculum Scope: Tsirelson bound) | Scope | FALSE | Only the engineer level did. The student level also hid the best dials, so cos² 22.5° could not be followed, least of all for (1,1) | Finding F2 |
 | bt-10 | The local bound needs binary answers, local factorization and measurement independence (L62) | Assumptions | PROVEN | Each is used in Proof 1. "Realism" adds nothing: chance at each side can be put into λ | Proof 1; Myrvold et al. §2 |
 | bt-11 | Keeping only detected pairs lets a local model fake a violation (L62) | Theorem | PROVEN | The counterexample in Proof 4 gives S = 4 | Proof 4 |
-| bt-12 | Hensen et al. closed the detection and locality loopholes at once in 2015; Giustina et al. and Shalm et al. did later that year (L62) | History | SOURCE-VERIFIED | "the first Bell test that simultaneously addresses both the detection loophole and the locality loophole". The two photon papers use a CH type inequality, not CHSH; the page does not say otherwise | arXiv bodies; Myrvold et al. §5.3 |
+| bt-12 | Hensen et al. closed the detection and locality loopholes at once in 2015; Giustina et al. and Shalm et al. did later that year (L62) | History | SOURCE-VERIFIED | "the first Bell test that simultaneously addresses both the detection loophole and the locality loophole". The two photon papers use a CH type inequality, not CHSH; the page does not say otherwise | Hensen et al. PDF p. 6; Giustina et al. p. 1, 2, 4; Shalm et al. p. 1, 2; Myrvold et al. §5.3 |
 | bt-13 | A finite S can pass 2√2; a finite score is only evidence (L62) | Statistics | PROVEN | If every observed round is won, S = 4, and this has a chance above 0 | Direct |
-| bt-14 | No Bell test can rule out superdeterminism; Bohmian mechanics is nonlocal and predicts the same results in quantum equilibrium (L62) | Theorem and source | PROVEN, SOURCE-VERIFIED | If λ may depend on x and y it can hold the answers | N, bell-test-r05; Goldstein §9 and §13 |
+| bt-14 | No Bell test can rule out superdeterminism; Bohmian mechanics is nonlocal and predicts the same results in quantum equilibrium (L62) | Theorem and source | PROVEN, SOURCE-VERIFIED | If λ may depend on x and y it can hold the answers | N, bell-test-r05; Myrvold et al. §5.3 and §8.1.2; Goldstein §13 |
 | bt-15 | Lab prediction and its verdict | Lab text | FALSE | At dials 0°, 62.5°, 32.5°, 12.5° it said "75% (S = 2), above the classical limit". 144 slider settings with Alice's first dial at 0° do this | Finding F4 |
 | bt-16 | "The model predicts a fair local marginal for every remote setting"; "pooled zero shares" (C) | Terms | FALSE | "Marginal" and "pooled" are explained nowhere on the page | Finding F4 |
 | bt-17 | Name the reason: 5 lines, 5 reasons, 25 messages (N) | Theorem | PROVEN | Each counterexample checked again by hand | bell-test-r01 to r05 above |
@@ -76,7 +76,7 @@ Chromium, before and after the fixes: 47 dial settings, ends of the sliders incl
 
 The readout was built in C, where no test could see it. It is now built in S and compared with whole texts written by hand, on uneven dials and uneven counts.
 
-`mutall.mjs` changed one condition, sign, index, call, argument order or text of the lab file at a time, in a copy. Before: 43 of 173 changes went unseen. After: 40 of 245, and 36 with `batch-03-regressions.test.ts`, which holds the exact 0° and 90° cases. What is left cannot change a page: order in a symmetric function, two formulas for one number, `<` against `<=` at float limits, the dot layout of the picture, and words inside the Guess text.
+`mutall.mjs` changed one condition, sign, index, call, argument order or text of the lab file at a time, in a copy. Before: 43 of 173 changes went unseen. After: 40 of 245, and 36 with `batch-03-regressions.test.ts`, which holds the exact 0° and 90° cases. What is left was read, not tried: order in a symmetric function, two formulas for one number, `<` against `<=`, the dot layout of the picture, and words inside the Guess text. This was not good enough: one of these changes gives "S = −0" at S = 0, a setting that a visitor can reach. See the last section.
 
 ### Findings
 
@@ -93,9 +93,9 @@ The readout was built in C, where no test could see it. It is now built in S and
 | bt-18 | Every fixed plan loses on at least one of the four question pairs (kid) | PROVEN | Proof 1 |
 | bt-19 | About 85 in 100 is the most that quantum theory allows (kid, student) | PROVEN | Proof 3 |
 | bt-20 | At 0°, 45°, 22.5°, −22.5° the dials are 22.5° apart for three question pairs and 67.5° for (1,1); each is won with cos² 22.5° (student) | PROVEN | Proof 2 |
-| bt-21 | The most careful tests keep the sides too far apart for light, count every round that starts, and pick questions at random; that nothing links the questions to the pair is assumed (kid, student) | SOURCE-VERIFIED | Hensen et al., Giustina et al. and Shalm et al., places above |
+| bt-21 | The most careful tests keep the sides too far apart for light, count every round that starts, and pick questions at random; that nothing links the questions to the pair is assumed (kid, student) | SOURCE-VERIFIED | Hensen et al. PDF p. 1, 3, 4; Giustina et al. p. 1, 2; Shalm et al. p. 1, 2, which also has the part that is assumed |
 | bt-22 | The hidden arrow wins every question pair with chance 3/4 at those dials (engineer) | PROVEN | bt-06: 1 − 22.5/90 = 3/4, and 67.5/90 = 3/4 for (1,1) |
-| bt-23 | Hensen et al. found S = 2.42 ± 0.20 in 245 trials, p about 0.039 against local models (engineer) | SOURCE-VERIFIED | Abstract and Fig. 4; the exact chance of 196 or more wins in 245 at 3/4 is 0.0391 |
+| bt-23 | Hensen et al. found S = 2.42 ± 0.20 in 245 trials, p about 0.039 against local models (engineer) | SOURCE-VERIFIED | Abstract, PDF p. 1, and Fig. 4, PDF p. 6; the exact chance of 196 or more wins in 245 at 3/4 is 0.0391 |
 | bt-24 | Lab: a prediction above 75% that rounds to 75% reads "just over 75%", and S "just over 2" | PROVEN | Tested at every slider setting of that kind |
 
 ### Not checked
@@ -112,4 +112,21 @@ The lessons from interference to bell-test were read again as one set, at each l
 | bt-24b | Lab: "S ≈" when the shown number is rounded, "S =" when it is exact | PROVEN | 9 dial settings checked in Chromium against own numbers: 2√2 ≈ 2.83, 2, 1/2, 0 |
 | bt-25 | Guess reason: with "an entangled pair" and "Best angles" the readout predicts 85.4%; no fixed local plan can win more than 75% on average | PROVEN | Proofs 1 and 2 |
 
-Lab commit `e3723796d81e1c94d22b97827bd0fbb5c768e11e`. `mutall.mjs`: 252 changes, 39 not seen, and 35 with `batch-03-regressions.test.ts`, for the reasons above. A second script put a mark at the end of every text piece of the sim, one at a time. 49 pieces, 3 not seen at first: the Guess is now tested whole; the one left is an inner key where both ways give the same chance.
+Lab commit `e3723796d81e1c94d22b97827bd0fbb5c768e11e`. `mutall.mjs`: 252 changes, 39 not seen, and 35 with `batch-03-regressions.test.ts`; the "S = −0" change was still among them. A second script put a mark at the end of every text piece of the sim, one at a time. 49 pieces, 3 not seen at first: the Guess is now tested whole; the one left is an inner key where both ways give the same chance.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`. Lab: rounded chances were told as exact, and one missing test could have let "S = −0" through (P2), fixed in `3162a04179286ee9ae6d0a15472273f76ceef809`; 7/16 showed as 43.7% at some dials and 43.8% at others (P3), fixed in `a65c1bd553a1125b55e3a67aab1842eef8fde0e7`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| bt-26 | Lab names: the CHSH game; a plan is local when each answer comes only from the own question and what was shared before; the hidden plan is one, with a random arrow for each round; the win chance is 1/2 + S/8, so S = 2 means 75% (kid) | PROVEN | Proof 1 |
+| bt-27 | Lab: "exact chance: 58.3%", "predicted 33.3%" | FALSE | 7/12 = 0.58333..., 1/3 = 0.33333... |
+| bt-27b | Lab: "about" before each rounded percent, none before an exact one; the picture says "85.4% (S ≈ 2.83)" with "≈" too | PROVEN | Tested whole: 7/12, 1/3, 50%, 75% |
+| bt-28 | Lab: "75% (S ≈ 2), not above the classical limit" for 74.997% | FALSE | It is below the limit |
+| bt-28b | Lab: "just under 75% (S just under 2)" there | PROVEN | Tested; 75% and S = 2 stay for the exact limit |
+| bt-29 | Lab: at S = 0 both models say "50% (S = 0)" | PROVEN | Tested for 0 and for small S on both sides of 0 |
+
+`mutall.mjs`, with `batch-03-regressions.test.ts`: 269 changes, 33 not seen. A new script then ran each unseen change for both models with Alice's first dial at 0° and the other three in all steps of 5°, for each question pair at all steps of 2.5°, and after 250 and 1,000 rounds, and compared all chances, texts, draws and dot places with those of the real lab. None differed. Before the last repair one did: it was the 43.7% case. So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: bt-12, bt-21 and bt-23 named no page; bt-14 now names the section on superdeterminism (Myrvold et al. §8.1.2), and Goldstein §13 alone holds the equal results. In the papers of Giustina et al. and Shalm et al. the printed page is the PDF page. The PDF of Hensen et al. was cited by PDF page.

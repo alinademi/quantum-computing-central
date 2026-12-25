@@ -15,9 +15,9 @@
 | ba-03 | \|0⟩ and \|+⟩ can both give 0, "so one shot cannot tell them apart" (6) | Basis not named | FALSE | In Z, \|+⟩ gives 1 half the time and \|0⟩ never does. One shot that gives 1 tells them apart for sure | ⟨1\|0⟩ = 0, \|⟨1\|+⟩\|² = ½ | F1 |
 | ba-04 | Arrow picture; ask up or down, left or right; the arrow then points as it said; turn, ask, turn back (15-21) | Ideal | PROVEN | Turn back is needed: without it the qubit is left up or down | P1, P4 | F3 (third basis, any basis and plain words missing) |
 | ba-05 | Z, X and Y bases, places on the sphere (25, 37-43) | Definitions | PROVEN | All six Bloch vectors | P2 | F3 (states not written at this level) |
-| ba-06 | \|0⟩ = (\|+⟩ + \|−⟩)/√2, chance 1/2 each (27) | Exact | PROVEN; SOURCE-VERIFIED | none broke | Vazirani 0.7.1 | none |
+| ba-06 | \|0⟩ = (\|+⟩ + \|−⟩)/√2, chance 1/2 each (27) | Exact | PROVEN; SOURCE-VERIFIED | none broke | Vazirani 0.7 and 0.7.1, p. 5 (PDF p. 5) | none |
 | ba-07 | cos²(a/2) at angle a, for a surface state; p₀ = (1 + r·n)/2, also mixed; I/2 gives 1/2 (29, 45-51) | Unit n | PROVEN | 20,000 random states and axes, worst gap 7e-16. For \|r\| < 1 the cos² form fails; the text limits it | P2 | none |
-| ba-08 | Chance \|⟨b_k\|ψ⟩\|², qubit left in b_k (35) | Ideal projective, possible outcome | SOURCE-VERIFIED postulate | none broke | de Wolf 1.2.2; Watrous p. 81 (PDF p. 87) | none |
+| ba-08 | Chance \|⟨b_k\|ψ⟩\|², qubit left in b_k (35) | Ideal projective, possible outcome | SOURCE-VERIFIED postulate | none broke | de Wolf 1.2.2, p. 5 (PDF p. 17); Watrous p. 81 (PDF p. 87) | none |
 | ba-09 | A POVM need not be an axis or have two outcomes (45) | Existence | PROVEN | Effects I/3 three times | Direct | F4 ("instrument" not explained) |
 | ba-10 | \|+⟩ and \|−⟩: same in Z, told apart in X; global phase changes no p_k (51) | Exact | PROVEN | none broke | P2: r is ±x; ψψ† has no global phase | none |
 | ba-11 | U = \|0⟩⟨b₀\| + \|1⟩⟨b₁\| then Z; H for X, HS† for Y, R_Y(−θ)R_Z(−φ) for an axis; U† after (31, 53) | Up to phases of the rows | PROVEN | Order swapped, or S for S†: fails (S gives \|+i⟩ result 1) | P3 | F3 (S†, R_Y, R_Z not defined) |
@@ -85,3 +85,15 @@ The lessons from interference to bell-test were read again as one set, at each l
 | ba-12b | Guess reason: \|0⟩ = (\|+⟩ + \|−⟩)/√2, so the amplitude of \|+⟩ is 1/√2 and its chance is 1/2 | PROVEN | ba-06 |
 
 Lab: the spoken text of both sliders was checked in Chromium at 7 axes. Script, with `batch-03-regressions.test.ts`: 241 changes, 24 not seen, for the reasons above. A second script put a mark at the end of every text piece of the sim, one at a time. 63 pieces, all seen.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| ba-20 | Lab names: Z is up or down, with \|0⟩ up; X is front or back, with \|+⟩ in front; Y is left or right, with \|−i⟩ on the left; any other axis has b₀ and b₁; H, S†, RY and RZ turn the qubit first (kid) | PROVEN | P1, and the view of the lab: +x points to the viewer, +y to the right |
+
+Lab unchanged. `mutall.mjs`, with `batch-03-regressions.test.ts`: 241 changes, 24 not seen. A new script then ran each unseen change for all 6 start states at all 65,160 axes of the sliders, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: ba-06 and ba-08 named a section and no page. Printed pages: de Wolf, PDF page minus 12; Watrous, PDF page minus 6; Vazirani, the same.

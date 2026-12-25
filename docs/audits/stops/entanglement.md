@@ -42,7 +42,7 @@ Copies are not committed. Fetch them again from the URLs.
 
 A separate Python script built the pairs from 2×2 matrices and gave the chances. In Chromium, on the built site before and after the fixes: both sources at all 101 slider values. The three Born rule numbers and the verdict matched every time. 200 pairs fill both panels, and more presses add none. Both sources were run to full. No console errors.
 
-`mutall.mjs` changed one condition, sign, index, call, argument order or text of the lab file at a time, in a copy. Before: 113 of 356 changes went unseen. The new tests compare whole texts with texts written by hand. After: 69 of 371. What is left cannot change a page: float dust limits and `<` against `<=` at them, order of the factors in a product, complex branches that the real pairs never reach, rounding of a slider value that is already whole, the split of |00⟩ and |11⟩ where both qubits are the same, and words inside the Guess text.
+`mutall.mjs` changed one condition, sign, index, call, argument order or text of the lab file at a time, in a copy. Before: 113 of 356 changes went unseen. The new tests compare whole texts with texts written by hand. After: 69 of 371. What is left was judged by reading: float dust limits and `<` against `<=` at them, order of the factors in a product, complex branches that the real pairs never reach, rounding of a slider value that is already whole, the split of |00⟩ and |11⟩ where both qubits are the same, and words inside the Guess text.
 
 ## Findings
 
@@ -78,3 +78,17 @@ The lessons from interference to bell-test were read again as one set, at each l
 | en-22 | Lab: 1/2 + √(0.49 × 0.51) = 0.9999, so the score is "just under 200%"; "≈" for each sum that is not a whole percent | PROVEN | All 101 slider values and both sources checked in Chromium against own numbers |
 
 Lab commit `a62b3c62ab65466eb907ff7bb173cd9d37d37f16`. `mutall.mjs`: 392 changes, 69 not seen, for the reasons above. A second script put a mark at the end of every text piece of the sim, one at a time. 99 pieces, 8 not seen at first. Three texts and the Guess are now tested whole; what is left are inner keys where both ways give the same answer.
+
+## Changed claims, 2026-12-25, revision e4ba9eb3359f564047f492d4d2f90d2e663e1855
+
+Found: the lab, the Guess or their note used names that the kid text did not give (P2). Text commit: `c9b457b07fd373a5a1ea628d50b14004b089a66b`. The note under the lab said "locality" and "proper trial accounting"; it now says what they mean. Lab: a coin that always picks one state was shown as a mix of two (P3), fixed in `d3086fd638ff5aa90ba6013c6e181831247809c9`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| en-23 | Lab names: the 0/1 test and the +/− test, qubits A and B, a Hadamard gate on A then a CNOT, an RY gate for an uneven pair; the split test: a pair in one state splits exactly when the products of the outer and the inner amplitudes are equal (kid) | PROVEN | Proof 1 |
+| en-24 | Lab: at p = 0% and 100% the coin source shows two states | FALSE | It then always gives \|00⟩, or always \|11⟩ |
+| en-24b | There it shows the one state | PROVEN | Tested at 0, 1, 99 and 100% |
+
+`mutall.mjs`, with `batch-03-regressions.test.ts`: 399 changes, 66 not seen. A new script then ran each unseen change at all 101 slider values and for both sources, and compared all chances, texts, draws and dot places with those of the real lab. None differed. The plain "1%" and "99%" at the slider ends, and a draw of exactly 0, have tests now (`cedbfb387f152d04418fc69645631216d338e105`). So these changes were tried, not only read. The sentence above, that what is left cannot change a page, was written after reading the list, not after trying it: before this round it left out these cases.
+
+The cited page of every source row above was opened again on 2026-12-25. This ledger has no row with the status SOURCE-VERIFIED. The pages of the three reader links were opened again and hold what the manifest says.

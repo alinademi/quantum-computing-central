@@ -28,7 +28,7 @@ The page makes no claim about key distribution, so none was checked. The curricu
 
 ## Proofs
 
-**P1.** Let ρ_AB have rank 2 or more. Take two independent vectors in its range, seen as 2 by 2 matrices D and E. det(sD + tE) = 0 is a quadratic equation, so it has a solution with (s, t) ≠ 0, and that vector is a product state p. For a small ε > 0, ρ − ε|p⟩⟨p| is still positive, so ρ has a decomposition with a member of concurrence 0. All others have at most 1, so the average is below 1. So tangle 1 means a pure ρ_AB. If ρ_AB = |φ⟩⟨φ|, every vector at right angles to φ on AB has chance 0 in the whole state, so the whole state lives on φ ⊗ C and equals ρ_AB ⊗ ρ_C.
+**P1.** Let λ₁ ≥ … ≥ λ₄ be the square roots of the eigenvalues of ρρ̃ for ρ = ρ_AB. ρ̃ = (σ_y⊗σ_y)ρ*(σ_y⊗σ_y) has the same eigenvalues as ρ, so tr ρ̃² = tr ρ². By Cauchy and Schwarz Σλᵢ² = tr(ρρ̃) ≤ √(tr ρ² · tr ρ̃²) = tr ρ² ≤ 1. Tangle 1 means λ₁ − λ₂ − λ₃ − λ₄ = 1, so λ₁ ≥ 1 and tr ρ² = 1: ρ_AB is pure. (20,000 random mixed states of rank 1 to 4: tr(ρρ̃) never above tr ρ².) If ρ_AB = |φ⟩⟨φ|, every vector at right angles to φ on AB has chance 0 in the whole state, so the whole state lives on φ ⊗ C and equals ρ_AB ⊗ ρ_C.
 
 **P2.** H and CNOT give (000 + 110)/√2, the gate gives (000 + cos t 110 + sin t 101)/√2. In 0/1, Bob matches with chance (1 + cos² t)/2 and Carol with (1 + sin² t)/2. In +/−, the chances are (1 + cos t)/2 and (1 + sin t)/2, since XX on the pair has mean cos t or sin t. At 45°: 3/4 and 0.8536. For α100 + β010 + γ001 the pair AB is α10 + β01 mixed with 00. The vector 00 adds no concurrence and has no spin-flip overlap with the first, so the tangle is 4|αβ|². W: 4/9 each and 4 · (2/3)(1/3) = 8/9 in all, so 0 is left. GHZ: each pair is an even mix of 00 and 11, tangle 0; XXX leaves GHZ unchanged, so the number of − is even. E = h((1 + √(1 − 1/2))/2) = 0.600876.
 
@@ -56,6 +56,7 @@ All 91 angles and GHZ were compared with separate code: tangles, both match chan
 | M6 | P2 | `monogamy.test.ts` | The Guess texts and one readout ending could change unseen. | e0e828f333093a661c9e5ced0ce1cf0ceda8c820 |
 | M7 | P2 | Guess | The student text gives the 75% at 45° that the second Guess asked for. | 2bd7d69ba0c19a34bfc0e620c0ba5a6b9f346fba and 229d59a4c0de7eb62a56c033cba096c48d662f94 |
 | M8 | P2 | lines 2, 3, 33, 49 | "Convex roof" had no meaning; "fully entangled" and "maximally entangled" were not tied together. | 854c44a05b592e1fac4c1db5bc9e4cbe8612fbf4 |
+| M9 | P3 | line 49, new text | The engineer reason for "pure" used, without saying so, that the tangle is convex (Coffman et al., p. 6, footnote 2). The new proof does not need it. | ea9e4090968c55da04a1350d6f787a31b0beea1f |
 
 ## Source manifest
 
@@ -68,9 +69,9 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | ou-2006 (link in the text) | https://arxiv.org/abs/quant-ph/0612127v3 | v3 | `1a31931bb5fc6f5907199d2abe9b2ef4a413e85ac4559f0faf732ee782f2b5d4` | p. 2, state (10), result (14) |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=73 | as served 2026-12-25 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | PDF p. 73-74, 10.1.2 |
 
-## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
+## Changed claims, 2026-12-25, revision ea9e4090968c55da04a1350d6f787a31b0beea1f
 
-New: the reason why tangle 1 leaves no link of any kind (P1), at student and engineer level; the measure used for three-level systems (P5); the Guess and its reason: at 60° Carol matches with 1/2 + sin²60°/2 = 7/8 and Bob with 1/2 + cos²60°/2 = 5/8 (P2).
+New: the reason why tangle 1 leaves no link of any kind (P1; engineer level now has the direct proof), at student and engineer level; the measure used for three-level systems (P5); the Guess and its reason: at 60° Carol matches with 1/2 + sin²60°/2 = 7/8 and Bob with 1/2 + cos²60°/2 = 5/8 (P2).
 
 ## Not checked
 

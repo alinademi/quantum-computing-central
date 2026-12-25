@@ -67,8 +67,9 @@ No new source. The cited pages were opened a second time the same day. No page w
 | F6 | P3 | L16, L22, S, T | "Pure state" at kid level; one dial does not reach each basis; "0.00", "1.00" and rounded numbers without "about" | d972aa95; more tests in 19e58e8b and 08ac88bb |
 | F7 | P2 | S, Guess | The student text works out the same pair and gives the matching bases, so it answered the Guess | 2bd7d69b: the question is now the pair with the two turns swapped |
 | F8 | P3 | S | "about near 1"; an amplitude of 0.9998 shown as 1.00 | c513ffc8, d53f747f |
+| F9 | P3 | S, tests | No test fixed where "(very close)" starts | 78c84cec: with A at 0°, B at 39° (1.09%) has no such words, B at 40° (0.76%) has |
 
-## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
+## Changed claims, 2026-12-25, revision ea9e4090968c55da04a1350d6f787a31b0beea1f
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

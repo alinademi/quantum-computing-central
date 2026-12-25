@@ -1,6 +1,6 @@
 # tomography: adversarial re-audit (#656)
 
-[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/tomography.mdx`, S is `src/lib/sims/tomography.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. Result: FIX. No P1. Five P2, all fixed.
+[Issue #656](https://github.com/alinademi/quantum-computing-central/issues/656). Audited commit `45aae724e8f4cc2290464c0245f4e040373f11b5`, date 2026-12-25. The aim was to prove the lesson wrong, not only to look for errors. L is `src/content/stops/tomography.mdx`, S is `src/lib/sims/tomography.ts`, with line numbers at the audited commit. The earlier audit is [batch 05](../batch-05.md); it was opened only after the attacks below. Result: FIX. No P1. Six P2, all fixed.
 
 Checks ran with own code for complex matrices (double precision, Node 24). No lesson code produced an expected value.
 
@@ -42,7 +42,7 @@ Checks ran with own code for complex matrices (double precision, Node 24). No le
 
 100,000 random cases (state, bases, counts) against own numbers: point, length, eigenvalues, verdict, rounded point, distance. No number or verdict was wrong. The text was wrong as in F3. After the fix the same cases give none of these faults. The built page was opened with Playwright at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility problem. 346 browser readouts of the three labs of this ticket part agreed with the lab files. The route named in the Guess reason was followed in the page.
 
-Planted errors: a script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time (420 changes), and ran the lab's tests. 44 passed. Each of these was then run over the presets, 90 more states, all choices of bases and four batch sizes, and compared with the real lab. One gives another result: it mirrors the faint dots of the states that match the data, which is the same disc. The others change nothing a reader can see: a sum in the other order, a guard for input the sliders cannot give, or a tie that no count reaches. Not tried: changes in the component and in shared files.
+Planted errors: a script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time (420 changes), and ran the lab's tests. 42 passed. Each of the 42 was then run and compared with the real lab over 610,758 settings: the presets and 90 more states, with no, one and two bases unticked. With two unticked, each possible count was used for the preset states at 10, 20, 30, 100, 200, 1,000, 2,000 and 10,000 shots; elsewhere all counts at 10 shots and samples up to 10,000. Compared were the readout, each cell of the table, the typical error and the points that match the data. One of the 42 gives another result: it mirrors the faint dots of the states that match the data, which is the same disc. The other 41 gave the same output at every one of these settings. The `>=` in the eigenvalue words can matter only at exactly ±0.005; 498 further settings with that value, from 28 shot counts, never met it to the last bit. An earlier form of this paragraph was wrong: two unseen changes did change what a reader sees (F12). Not tried: changes in the component and in shared files.
 
 ## Findings
 
@@ -59,6 +59,8 @@ Planted errors: a script changed each condition, comparison, + − × ÷, index,
 | F9 | P2 | S:274, `src/components/tools/StateRebuild.astro` | The student text says that Z alone is not enough, so it answered the Guess. The new one asks how many shots halve the error; the key under the picture no longer gives that | 2bd7d69b, 38bfcbc3 |
 | F10 | P3 | S | A coordinate of 0.998 shown as 1.00 and one of 0.002 as 0.00 | c513ffc8, d53f747f |
 | F11 | P3 | L:20, S | "The edge" of an arrow without a meaning; "completely mixed" where the other lessons say "fully mixed" | 229d59a4, 2bd7d69b, 854c44a0 |
+| F12 | P2 | tests | No test had X unticked for the typical error: `n[k] > 0` changed to `n[0] > 0` showed 0.50 for 0.34 (tilted pure state, Y and Z, 100 shots) and passed. A distance of exactly 0.0005 (fully mixed, only Y, 5,005 of 10,000) had no test | 78c84cec |
+| F13 | P3 | L:56 | "Almost always lands just outside the ball": at 10 shots per basis about 6% of the runs from \|0⟩ do not leave it, and the distance is not always small. Now "usually lands outside the ball" | ea9e4090 |
 
 ## Source manifest
 
@@ -76,7 +78,7 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 - Screen readers: tracked in #587.
 - Text cuts and drawn pictures are not read by the tests; the pictures were looked at only through the page checks (load, overflow, contrast, keyboard names).
 
-## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
+## Changed claims, 2026-12-25, revision ea9e4090968c55da04a1350d6f787a31b0beea1f
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

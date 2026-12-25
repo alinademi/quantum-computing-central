@@ -19,7 +19,7 @@
 | lo-07 | 90/10 to a Bell pair: chance 0.2, and no better (32, 50) | Optimum over all LOCC | PROVEN; SOURCE-VERIFIED | Tried to beat it with random protocols: no gain in the average smallest weight | P4; Vidal, theorem p. 1, proof p. 1-2 | L4 |
 | lo-08 | Luck cannot raise the number of nonzero weights (50) | Theorem; pure states | PROVEN; SOURCE-VERIFIED | The old reason covered product states only | P4; Watrous TQI Theorem 6.23, PDF p. 337 (329) | L4 |
 | lo-09 | Teleportation: one Bell pair and two bits (52) | Protocol | SOURCE-VERIFIED | none found | Chitambar et al., p. 2 | none |
-| lo-10 | Many copies: E ebits per copy, both ways, error going to 0 (52) | Asymptotic theorem; pure known states | SOURCE-VERIFIED | Checked that the page does not claim it for one copy or for mixed states | Bennett et al. 1996, p. 4 (concentration), p. 14-18 (dilution) | none |
+| lo-10 | Many copies: E ebits per copy, both ways, error going to 0 (52) | Asymptotic theorem; pure known states | SOURCE-VERIFIED | Checked that the page does not claim it for one copy or for mixed states | Bennett et al. 1996, p. 4 (concentration), p. 15-16 (dilution) | none |
 | lo-11 | The ebit gauge, the weights, the water tank and where it breaks (18, 22, 28, 30) | Values, picture | PROVEN | Ebits 0.4690, 0.8113, 1, 1.5, 1.5219, 1.5850, 1.7219, 2 | P3 | L5 |
 | lo-12 | Lab: 81 verdicts, protocol, sampling; Guess (56-59) | Exact calculation, sampled | FALSE in part, PROVEN after the fix | See Lab | Lab | L2, L3 |
 
@@ -41,7 +41,7 @@ All 81 pairs were worked out with exact fractions apart from the lab: 9 same, 33
 
 Before the fix the text for a certain change always ended with "LOCC cannot take it back every time", also where the way back needs more nonzero weights and can never work. Losses were taken from rounded numbers (1.11 instead of 1.12 ebits). The Guess asked about the pair already on the start screen, with the verdict beside it. The new one asks about 40/40/10/10 to 50/25/25, a pair that the start screen and the lesson do not work out.
 
-`mutall` made 366 one-place changes; 84 go unseen (122 of 335 before). Each was run over all 81 pairs. One changes the output: a sign in the step size of the chain leads to another order of the same relabelings, with the same chances and the same target, so it is a second valid protocol. The others change nothing.
+`mutall` made 366 one-place changes; 84 go unseen (122 of 335 before). Each was run over all 81 pairs. One changes the output: a sign in the step size of the chain (`locc.ts:138`) gives another valid protocol with the same target; from 40/40/20 to 90/10 one printed chance changes at a rounding tie (0.125 as ≈12% or ≈13%). The others change nothing.
 
 ## Findings
 
@@ -54,6 +54,7 @@ Before the fix the text for a certain change always ended with "LOCC cannot take
 | L5 | P3 | lines 18, 20 | "Pure" was used at kid level without a meaning. | b4c3e32cf0b15979be14f18abed7c2c603158b3d |
 | L6 | P2 | `locc.test.ts` | The chances of most changes, the dot grid and the Guess texts could change unseen. | e0e828f333093a661c9e5ced0ce1cf0ceda8c820 |
 | L7 | P2 | line 48, `PairConverter.astro` | "Schur-concave" and the lab word "level" had no meaning; "ordinary" and "classical" messages were not tied together. | 854c44a05b592e1fac4c1db5bc9e4cbe8612fbf4 |
+| L8 | P3 | line 52, new text; this record | The argument with the smallest eigenvalue did not say that it is for a qubit pair. Two entries of this record were wrong: the pages on dilution and the words on the second protocol. | ea9e4090968c55da04a1350d6f787a31b0beea1f |
 
 ## Source manifest
 
@@ -65,11 +66,11 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | chitambar-2014-locc | https://arxiv.org/abs/1210.4583v2 | v2 | `e01407be6a176d4c02ce711737a79413f5f10d60e3d1e2cace7e48fccff9a670` | p. 2 teleportation and the average; p. 5-6 rounds; p. 7 classes |
 | nielsen-1999-conversion | https://arxiv.org/abs/quant-ph/9811053v2 | v2 | `1988b7495a4454eabba68dc012793693db50f0793913aab50f2e2f999546f21d` | p. 1 Theorem 1; p. 2 proof |
 | Vidal 1999 (evidence only) | https://arxiv.org/abs/quant-ph/9902033v2 | v2 | `ef104f644da018a687b4b26fbef5bd50e89e2662d8f3ca7d2a4531e94f98e473` | p. 1-2, best chance |
-| Bennett et al. 1996 (evidence only) | https://arxiv.org/abs/quant-ph/9511030v1 | v1 | `38e44b76c092507786e21ea312e53295109e844e7c8417a1369ddc7d5f0190c0` | p. 4 concentration; p. 14-18 dilution |
+| Bennett et al. 1996 (evidence only) | https://arxiv.org/abs/quant-ph/9511030v1 | v1 | `38e44b76c092507786e21ea312e53295109e844e7c8417a1369ddc7d5f0190c0` | p. 4 concentration; p. 15-16 dilution |
 
-## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
+## Changed claims, 2026-12-25, revision ea9e4090968c55da04a1350d6f787a31b0beea1f
 
-New: the student lines on LOCC, on nothing from nothing (P1) and on the average (P2); the lucky try with 0.2 (P4); both directions of Nielsen's theorem in words (P3); the reasons for the average, the 0.2 bound and the rank (P2, P4); in the lab "never, not even by luck" and "a lucky try can" (P4); the Guess (0.8 against 0.75, four weights to three); Schur-concave as "never rises when the list is replaced by one that majorizes it" (P3).
+New: the student lines on LOCC, on nothing from nothing (P1) and on the average (P2); the smallest-eigenvalue argument is now said for a qubit pair (P4); the lucky try with 0.2 (P4); both directions of Nielsen's theorem in words (P3); the reasons for the average, the 0.2 bound and the rank (P2, P4); in the lab "never, not even by luck" and "a lucky try can" (P4); the Guess (0.8 against 0.75, four weights to three); Schur-concave as "never rises when the list is replaced by one that majorizes it" (P3).
 
 ## Not checked
 

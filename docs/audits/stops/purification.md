@@ -67,8 +67,9 @@ S is also used by the bit-commitment lesson, so it did not change. The new texts
 | F5 | P2 | S, Guess | The student text gives the state after the 90° turn, so it answered the Guess; one choice was ruled out by the text | 2bd7d69b, 229d59a4: the question is now the 180° turn |
 | F6 | P2 | L2, L56, T | "Auxiliary system" beside "extra system"; "isometry" and the lab words "ρ" and "purity" without a meaning | 854c44a0 |
 | F7 | P3 | S | An amplitude of 0.99996 shown as 1.00 | c513ffc8 |
+| F8 | P3 | L32, new text | "As many levels as there are chances above zero": repeats and "that many is enough" were not said | ea9e4090 |
 
-## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
+## Changed claims, 2026-12-25, revision ea9e4090968c55da04a1350d6f787a31b0beea1f
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

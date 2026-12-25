@@ -67,14 +67,17 @@ About 17 other lessons use S, so it did not change. The new texts and the Guess 
 | F5 | P3 | L20, L30, S, T | "Pure state" at kid level; a chance of 0; "≈" before exact kets; the Guess reason did not name the controls | 1ea53a52, 19e58e8b, 08ac88bb |
 | F6 | P2 | S, Guess | The kid text gives 1 bit in any basis for a Bell pair, so it answered the Guess | 2bd7d69b: the question is now p at 90% against 10% |
 | F7 | P2 | L46, L58 | "POVM" and "Gibbs" without a meaning or a link | 854c44a0 |
+| F8 | P2 | L18 | Kid level did not say that either half gives the same count, which the curriculum asks for | ea9e4090 |
+| F9 | P3 | L32, new text | "Any basis (a test with two results)" holds only for a qubit | ea9e4090 |
 
-## Changed claims, 2026-12-25, revision d53f747f35692b8432b41b7c0daf78dfa0d39ef5
+## Changed claims, 2026-12-25, revision ea9e4090968c55da04a1350d6f787a31b0beea1f
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | ee-02b | It is above 0 because one half of an entangled pair has no pure state of its own, however exactly the pair is known | PROVEN | Proof 1: S = 0 only for one weight |
 | ee-04b | A chance of 0 adds nothing | PROVEN | Proof 1 |
 | ee-07b | n copies of a pure pair with entropy E: almost n × E Bell pairs with local actions and classical messages, and back from a little more; as n grows the error goes to zero and both rates go to E | SOURCE-VERIFIED | Wilde Theorem 19.4.1 and Remark 19.4.1, p. 541; Bennett et al. pp. 5 to 8, 15 and 16 |
+| ee-08b | Kid: either half gives the same count | PROVEN | Proof 1: S(ρ_A) = S(ρ_B) for a pure pair |
 | ee-13b | A value above E that rounds to the same number says so | PROVEN | Test over each setting |
 | ee-15b | Guess: p at 10% and at 90% have the same entropy, about 0.47 bits | PROVEN | h(p) = h(1 − p) = 0.4690 |
 

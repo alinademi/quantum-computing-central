@@ -571,6 +571,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | brakerski-2021-quantumness | Brakerski et al. | 2021 | A Cryptographic Test of Quantumness and Certifiable Randomness from a Single Quantum Device | Journal of the ACM | Paper | Research | 10.1145/3441309 | arXiv:1804.00640 | https://arxiv.org/abs/1804.00640 | - |
 | brandao-2015-reversible | Brandão and Gour | 2015 | Reversible Framework for Quantum Resource Theories | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.070503 | arXiv:1502.03149 | - | arXiv title: "The general structure of quantum resource theories" |
 | branson-2003-quantum | Branson | 2003 | Quantum Physics (UCSD Physics 130) | University of California San Diego | Lecture notes | University | - | - | https://quantummechanics.ucsd.edu/ph130a/130_notes/130_notes.html | Notes dated April 2, 2003; chapter page updated 2013-04-22. |
+| brassard-1997-exact-simon | Brassard and Høyer | 1997 | An Exact Quantum Polynomial-Time Algorithm for Simon's Problem | arXiv | Paper | Research | - | arXiv:quant-ph/9704027 | https://arxiv.org/abs/quant-ph/9704027v1 | v1 read; p. 8 also states Simon's own classical bound |
 | brassard-1997-collision | Brassard, Hoyer and Tapp | 1997 | Quantum Algorithm for the Collision Problem | arXiv | Paper | Research | - | arXiv:quant-ph/9705002 | https://arxiv.org/abs/quant-ph/9705002 | - |
 | brassard-1998-counting | Brassard, Hoyer and Tapp | 1998 | Quantum Counting | arXiv | Paper | Research | - | arXiv:quant-ph/9805082 | https://arxiv.org/abs/quant-ph/9805082 | - |
 | brassard-2002-amplification | Brassard et al. | 2002 | Quantum amplitude amplification and estimation | Contemporary Mathematics | Paper | Research | 10.1090/conm/305/05215 | arXiv:quant-ph/0005055 | https://arxiv.org/abs/quant-ph/0005055 | - |
@@ -608,6 +609,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gavinsky-2008-smp | Gavinsky, Regev and de Wolf | 2008 | Simultaneous Communication Protocols with Quantum and Classical Messages | arXiv | Paper | Research | - | arXiv:0807.2758 | https://arxiv.org/abs/0807.2758v2 | Sections 1 to 3, PDF pp. 1-3 |
 | buhrman-2014-position | Buhrman et al. | 2014 | Position-Based Quantum Cryptography: Impossibility and Constructions | SIAM Journal on Computing | Paper | Research | 10.1137/130913687 | arXiv:1009.2490 | - | - |
 | burkard-2023-spin | Burkard et al. | 2023 | Semiconductor spin qubits | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.025003 | arXiv:2112.08863 | - | - |
+| cai-2016-simon | Cai and Qiu | 2016 | Optimal Separation in Exact Query Complexities for Simon's Problem | arXiv | Paper | Research | - | arXiv:1610.01920 | https://arxiv.org/abs/1610.01920v5 | v5 read, Section 4 |
 | cai-2023-mitigation | Cai et al. | 2023 | Quantum error mitigation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045005 | arXiv:2210.00921 | - | - |
 | ewert-2014-ancillas | Ewert and van Loock | 2014 | 3/4-efficient Bell measurement with passive linear optics and unentangled ancillae | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140403 | arXiv:1403.4841 | https://arxiv.org/abs/1403.4841v1 | arXiv v1 read |
 | bayerbach-2023-bsm | Bayerbach et al. | 2023 | Bell-state measurement exceeding 50% success probability with linear optics | Science Advances | Paper | Research | 10.1126/sciadv.adf4080 | arXiv:2208.02271 | https://arxiv.org/abs/2208.02271v1 | arXiv v1 read |
@@ -1545,6 +1547,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 
 | jansen-2007-adiabatic | Jansen, Ruskai and Seiler | 2007 | Bounds for the adiabatic approximation with applications to quantum computation | Journal of Mathematical Physics | Paper | Research | 10.1063/1.2798382 | arXiv:quant-ph/0603175 | https://arxiv.org/abs/quant-ph/0603175 | Theorems 3–4 |
 | simon-1997-power | Simon | 1997 | On the Power of Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796298637 | - | - | No lawful free copy reached; not read from a lawful copy. Separation read from dewolf-notes, Chapter 3 |
+| koiran-2005-simon | Koiran, Nesme and Portier | 2005 | A quantum lower bound for the query complexity of Simon's problem | arXiv | Paper | Research | - | arXiv:quant-ph/0501060 | https://arxiv.org/abs/quant-ph/0501060v1 | v1 read, Theorem 1 |
 | shor-1997-algorithms | Shor | 1997 | Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293172 | arXiv:quant-ph/9508027 | https://arxiv.org/abs/quant-ph/9508027 | Sections 4–6; first arXiv version 1995 |
 | ettinger-1999-hsp | Ettinger, Høyer and Knill | 1999 | Hidden Subgroup States are Almost Orthogonal | arXiv | Preprint | Research | - | arXiv:quant-ph/9901034 | https://arxiv.org/abs/quant-ph/9901034 | Theorem 1, bounded-error query complexity |
 | hallgren-2007-pell | Hallgren | 2007 | Polynomial-Time Quantum Algorithms for Pell’s Equation and the Principal Ideal Problem | Journal of the ACM | Paper | Research | 10.1145/1206035.1206039 | - | https://www.cse.psu.edu/~sjh26/pell.pdf#page=12 | Theorems 1–3 and Corollary 5.1; author's copy |
@@ -2178,7 +2181,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://arxiv.org/pdf/1907.09415v6#page=31 |
 | bernstein-vazirani | bernstein-1997-complexity | Section 8.4, the parity problem and Fourier sampling | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |
 | simon | watrous-2025-understanding | Quantum query algorithms: Simon's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm |
-| simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
+| simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://arxiv.org/pdf/1907.09415v6#page=35 |
 | hidden-shift | vandam-2006-shift | Full paper: hidden shift problems | https://arxiv.org/abs/quant-ph/0211140 |
 | hidden-shift | roetteler-2008-bent | Theorem 6, bent hidden shifts | https://arxiv.org/abs/0811.3208 |
 | hidden-shift | childs-2010-isogenies | Sections 1.1 and 5, isogeny hidden shift under GRH | https://arxiv.org/abs/1012.4019 |

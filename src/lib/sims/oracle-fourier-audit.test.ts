@@ -78,7 +78,6 @@ test('Simon all 7 masks: independent pair labels, joint signs and exact equation
   const expected=list(8).map(y=>parity(y,s,3)?0:.25);checkDistribution(steps.at(-1)!.distribution!.p,expected);
   assert.equal(Number(steps.at(-1)!.rows!.find(r=>r.label==='Rank needed')!.value),2);
  }
- assert.equal(simonGuess.choices[simonGuess.answer],'4');
 });
 test('hidden shift all four masks: literal self-dual signs, every gate strict support',()=>{
  const signs=[1,1,1,-1];
@@ -129,4 +128,21 @@ test('Bernstein-Vazirani: menu, every text and row, and the Guess about a readin
  assert.equal(bvGuess.question,'The hidden string is 101. You read q0, q1 and q2 right after the oracle, before the last three H gates. How often do you get 101?');
  assert.deepEqual(bvGuess.choices,['Every time','In 1 of 8 runs on average','Never']);assert.equal(bvGuess.answer,1);
  assert.equal(bvGuess.why,'The oracle only changes signs, so each of the eight strings still has chance 1/8. The last H gates turn the pattern of signs into 101. In the lab, set "Hidden string" to 101 and compare the step "CNOT on q2, q3" with the last one. The lab rounds 1/8 to 13%.');
+});
+test('Simon: menu, every text and row, and the Guess',()=>{
+ // Typed by hand: the strings with an even number of 1s in common with the mask.
+ const allowed:Record<string,string>={'001':'000, 010, 100, 110','010':'000, 001, 100, 101','011':'000, 011, 100, 111','100':'000, 001, 010, 011','101':'000, 010, 101, 111','110':'000, 001, 110, 111','111':'000, 011, 101, 110'};
+ assert.deepEqual(menus(simon),[['secret','Nonzero hidden mask',Object.keys(allowed).sort()]]);
+ for(const [secret,strings] of Object.entries(allowed)){
+  const s=simon.run({secret}),end=s.at(-1)!;
+  assert.deepEqual(s.map(t=>t.title),['Start state','H on q0','H on q1','H on q2','Oracle U_f on q0, q1, q2, q3, q4, q5','H on q0','H on q1','H on q2','Sample an equation']);
+  assert.equal(s.at(-2)!.note,'Started as |0⟩ |0⟩ |0⟩ |0⟩ |0⟩ |0⟩, after H: Ignore the output label; keep input measurement outcomes.');
+  assert.equal(end.note,'Every nonzero-probability y satisfies y·s = 0. Multiple independent draws are required.');
+  assert.deepEqual(rowsOf(end),[['Allowed equations',strings],['Hidden mask',secret],['Rank needed','2']]);
+  assert.deepEqual(end.distribution!.labels,list(8).map(x=>x.toString(2).padStart(3,'0')));
+  assert.deepEqual(end.measuredWires,[0,1,2]);assert.deepEqual(s[0].diagram!.measureWires,[0,1,2]);
+ }
+ assert.equal(simonGuess.question,'The hidden mask is 110. How many of the eight strings y can one run give?');
+ assert.deepEqual(simonGuess.choices,['1','2','4','8']);assert.equal(simonGuess.answer,2);
+ assert.equal(simonGuess.why,'The first two bits of y must be equal, and the last bit is free: 000, 001, 110 and 111. The string 000 tells nothing. In the lab, set "Nonzero hidden mask" to 110 and read "Allowed equations" at the last step.');
 });

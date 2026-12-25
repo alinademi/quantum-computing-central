@@ -210,4 +210,13 @@ test('Text: a global phase changes no odds, even after a Hadamard gate', () => {
 });
 
 import { guess as auditGuess } from "./superposition.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.choices[auditGuess.answer], "50%");
+  assert.match(auditGuess.why, /at 90°, where it starts, "Words" reads 50% chance of 0, 50% chance of 1\. "Ket" shows two equal amplitudes, so their squares are equal and add to 1\.$/);
+});
+
+test('Verdict, word for word', () => {
+  assert.equal(s.verdict(500, 500), 'Right. You got exactly 500 zeros and 500 ones this time. Each shot is random, so most runs land a little off. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(500, 512), 'Right. You got 512 zeros and 488 ones, not exactly 500 each, because each shot is random. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(250, 503), 'Not quite. You got 503 zeros and 497 ones. Started as 0, a Hadamard gate gives a 50/50 split, so about 500 of each.');
+});

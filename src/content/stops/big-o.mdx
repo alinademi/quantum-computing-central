@@ -27,7 +27,7 @@ Let n be the number of input bits, and count a fixed kind of operation, such as 
 
 The counts n and n² grow as powers of n. When we double n, they double and quadruple, respectively. For 2ⁿ the count instead squares. At n = 4 those counts are 4, 16 and 16; at n = 8 they are 8, 64 and 256.
 
-A cost is polynomially bounded if it has a Big-O upper bound that is a fixed power of n. The count 2ⁿ eventually grows faster than every fixed power of n. A linear cost is also in $O(n^2)$, so Big-O is not necessarily tight. Comparing growth rates does not give an exact running time. We must count the same operations and use the same input-size definition for a fair comparison.
+A cost is polynomially bounded if it has a Big-O upper bound that is a fixed power of n. The count 2ⁿ has exponential growth: each added bit multiplies it by 2. It eventually grows faster than every fixed power of n. A linear cost is also in $O(n^2)$, so Big-O is not necessarily tight. Comparing growth rates does not give an exact running time. We must count the same operations and use the same input-size definition for a fair comparison.
 
 </Depth>
 
@@ -43,6 +43,8 @@ $$
 For instance $3n+5\in O(n)$ with $C=8$ and $n_0=1$. Because n ≤ n² for n ≥ 1, $n\in O(n^2)$ too. A polynomially bounded cost is in $O(n^k)$ for some fixed nonnegative integer k.
 
 In contrast, $2^n\notin O(n^k)$ for any fixed such k. For $r_n=2^n/n^k$, the ratio of consecutive terms is $r_{n+1}/r_n=2(n/(n+1))^k$, which tends to 2. It is eventually at least $3/2$, so the positive sequence grows without bound. The assumption that k is fixed matters; the power $n^n$ is at least $2^n$ for all $n\ge2$.
+
+Here growth is exponential when, for some fixed $c>1$, the count is at least $c^n$ for all large n. A count can be neither polynomially bounded nor exponential in this sense. Take $n^{\log_2 n}=2^{(\log_2 n)^2}$: it passes every fixed power of n, yet for each $c>1$ it falls below $c^n$, since $(\log_2 n)^2/n\to0$. Some texts use the word exponential more widely.
 
 Always say which resource is counted, for example elementary gates, oracle queries or time under a stated model. The size n of a fixed-width binary input is not the number of possible n-bit strings, $N=2^n$. A count linear in N is exponential in n. The lab compares mathematical count functions only, so it makes no speed or accuracy claim about any quantum algorithm.
 

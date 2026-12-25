@@ -328,9 +328,9 @@
       "id": "annealing-claims",
       "kind": "reviewed",
       "report": "docs/audits/stops/annealing-claims.md",
-      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
-      "fingerprint": "18a253dd2165ffc63739e3718228234e0420fa8292d7ec5c981c6363e9fb1dfb",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "3b1b14d4352a89da670f5a635e34715835964abff83e24d39c1747aeeaca5a2c",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "ansatz",
@@ -2273,9 +2273,9 @@
       "id": "network-milestones",
       "kind": "reviewed",
       "report": "docs/audits/stops/network-milestones.md",
-      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
-      "fingerprint": "6ea51414f79f3af71328b73096ed6011b0e640a74aa68ab530d205fa4622d6c7",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "d577f525ed1a109501a1ec3941a4fcb8d4b7a66b1aedc8d0c39575a39772e2d0",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "network-stack",
@@ -2443,8 +2443,8 @@
       "id": "open-systems-sim",
       "kind": "reviewed",
       "report": "docs/audits/stops/open-systems-sim.md",
-      "revision": "903df3c12d89bd63ee82127ca327087b9f380179",
-      "fingerprint": "5051880036c8ff40f24389385323202576aa36066591b000ff9657561f0d9fe7",
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "b1f3265500418b136db720a18254003677caa89cde5507c4f4638990adbd5d21",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -2884,24 +2884,24 @@
       "id": "qkd",
       "kind": "reviewed",
       "report": "docs/audits/stops/qkd.md",
-      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
-      "fingerprint": "1d0862e14adbab510c6fc3284f3b99c1504af553990d25d113329883202ab1a8",
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "ea70750ae1b5aa1b30111f49cc7b774094ad76ff38aa948db10515ad114d12a4",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "qkd-hacking",
       "kind": "reviewed",
       "report": "docs/audits/stops/qkd-hacking.md",
-      "revision": "d7efe3dad51b04f0feb0dff99a6b66e7d5f3e10b",
-      "fingerprint": "50a08a677a574e3d05d799a977e298843ba270a75188fd6bec0e3860a535eed2",
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "4df8cb1930570d8a997ec7ebd37031cadc50dc152162e97ed23a16cfeb6d8522",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "qkd-security-proofs",
       "kind": "reviewed",
       "report": "docs/audits/stops/qkd-security-proofs.md",
-      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
-      "fingerprint": "c182c744706016d0e4b1a1013bc893d5a5d300bd95c7c7013066a6093272489f",
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "1600d245578da3d6bd6fc1e31a920f01820f9600c629e6865dd8678f21ba3297",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3050,9 +3050,9 @@
       "id": "quantum-internet",
       "kind": "reviewed",
       "report": "docs/audits/stops/quantum-internet.md",
-      "revision": "3e55d3e3b109cff7a5b495e3d1a4b73175f8593f",
-      "fingerprint": "53fe94ee1c3fcd8de62c90fbb176a077b9bbda5d0fa55fb058ebac3f2fd4327d",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "f56181593d372450f711a4ed18c5fff5921d81f38a6c1b914150a7dc2f59128b",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "quantum-kernels",
@@ -3442,8 +3442,8 @@
       "id": "scaling",
       "kind": "reviewed",
       "report": "docs/audits/stops/scaling.md",
-      "revision": "f9b478944933e506c3166d766a0e23bc0fadaacc",
-      "fingerprint": "048a7ba9eb9d982e0cbd2652e38c14c9eee0880e280fc3cbc75740d182bac8bb",
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "4b77d26f4e1c678c08e012b317fde3163fd04635343659cd41e5662ef824f4f4",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3857,9 +3857,9 @@
       "id": "sycamore-2019",
       "kind": "reviewed",
       "report": "docs/audits/stops/sycamore-2019.md",
-      "revision": "95d9f887b2de1c10e576587ac6ab25415e42977e",
-      "fingerprint": "b57de254375e36c27c8135372fb3f2fde5a2b98b98a21348e5a2a504010598b2",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "7deb58daaeaeab41f822da0f1cc69cb9f57e764ee609cc4ee9ce66c14f47a818",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "syndrome",
@@ -4142,9 +4142,9 @@
       "id": "utility-2023",
       "kind": "reviewed",
       "report": "docs/audits/stops/utility-2023.md",
-      "revision": "714ab0eb3d89129cc996d93655fc44419c21e7bf",
-      "fingerprint": "69dc8f6940351cc488becdd73bc955954e41f911c876d139f92cd4066a37791f",
-      "layout_fingerprint": "9ed40fe6ebd85c7ec5214dfcf42774b3f67e44a06622d8bd816ea418bbaf2a57"
+      "revision": "6f8fbec7838e4b43432b2ee82b2ef97205d46959",
+      "fingerprint": "2534bdef4d7949fff3355386c0a267e729540fa58435d201f2b6b9081fa4db92",
+      "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
       "id": "variational",

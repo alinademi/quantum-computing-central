@@ -67,3 +67,13 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 PASS. The review is the `Review:` line for this revision on [#295](https://github.com/alinademi/quantum-computing-central/issues/295).
 
 Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Not run: full browser suite, screen reader (#587).
+
+## Changed claims, 2026-12-24, revision 6f8fbec7838e4b43432b2ee82b2ef97205d46959
+
+The review is the `Review:` line for this revision on [#642](https://github.com/alinademi/quantum-computing-central/issues/642).
+
+| ID | Claim or change (line) | Status | Proof or source |
+|---|---|---|---|
+| qkd-hacking-r01 | Added: Jain and others concluded that a sender protected only by an isolator could be breached with bright pulses around 1300 nm, far from the 1550 nm the part is designed for (54) | SOURCE-VERIFIED | [Jain and others](https://arxiv.org/pdf/1408.0492v2#page=8), PDF p. 8: isolators measured, about 30 dB in the spy's favor near 1300 nm; "could be breached" is their inference from component measurements, not an attack that was run. Same file as in the source manifest above. |
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. Not run: browser suite, screen reader (#587).

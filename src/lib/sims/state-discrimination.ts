@@ -312,6 +312,9 @@ export function describe(s: Strategy, gamma: number, counts: number[][] | null):
   return `${head} ${strategyText(s, gamma)} This batch of ${all} shots: ${n.right} right, ${n.wrong} wrong, ${n.unsure} not sure.`;
 }
 
+/** The count under each percent: "118 of 400 shots", empty before the first shot. */
+export const countText = (n: number, shown: number): string => (shown ? `${n} of ${shown} shots` : '');
+
 /** Slider value text: the angle and the overlap. */
 export const valueText = (gamma: number): string => `${gamma} ${gamma === 1 ? 'degree' : 'degrees'}, overlap ${num(overlap(gamma))}`;
 

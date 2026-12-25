@@ -334,6 +334,8 @@ test('kets: named presets, a true minus sign, amplitudes otherwise', () => {
   assert.deepEqual([0, 90, 45, -45, -90].map(o.ketText), ['|0⟩', '|1⟩', '|+⟩', '|−⟩', '−|1⟩']);
   assert.equal(o.ketText(30), '0.87|0⟩ + 0.50|1⟩');
   assert.equal(o.ketText(-60), '0.50|0⟩ − 0.87|1⟩');
+  assert.equal(o.ketText(1), '≈1|0⟩ + 0.02|1⟩'); // cos 1° = 0.9998
+  assert.equal(o.ketText(-89), '0.02|0⟩ − ≈1|1⟩');
   const [v0, v1] = o.spectrum(o.PRESETS[3].o).vectors;
   assert.equal(o.vecText(v0), '0.89|0⟩ + 0.45|1⟩');
   assert.equal(o.vecText(v1), '0.45|0⟩ − 0.89|1⟩');

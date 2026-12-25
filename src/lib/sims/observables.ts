@@ -178,12 +178,18 @@ export function num(x: number): string {
 /** An amplitude with exactly two decimals and a true minus sign: 0.89, −0.45. */
 export const amp = (x: number): string => (Math.abs(x) < 0.005 ? '0.00' : (x < 0 ? MINUS : '') + Math.abs(x).toFixed(2));
 
+/** An amplitude for the amplitude line and the kets: 0 and ±1 only when exact, "≈0" and "≈±1" when only close, else two decimals. */
+const ampText = (x: number): string => {
+  const v = clean(x), m = Math.abs(v), sign = v < 0 ? MINUS : '';
+  return m === 0 || m === 1 ? `${sign}${m}` : m < 0.005 ? '≈0' : m > 0.995 ? `≈${sign}1` : amp(v);
+};
+
 /** A real vector (x, y) as a ket: "|0⟩", "|1⟩", or "0.89|0⟩ − 0.45|1⟩". */
 export function vecText(v: State): string {
   const x = clean(v[0].re), y = clean(v[1].re);
   if (y === 0) return `${x < 0 ? MINUS : ''}|0⟩`;
   if (x === 0) return `${y < 0 ? MINUS : ''}|1⟩`;
-  return `${amp(x)}|0⟩ ${y < 0 ? MINUS : '+'} ${amp(Math.abs(y))}|1⟩`;
+  return `${ampText(x)}|0⟩ ${y < 0 ? MINUS : '+'} ${ampText(Math.abs(y))}|1⟩`;
 }
 
 /** The start state at angle t: its name when it has one (|0⟩, |1⟩, |+⟩, |−⟩), else its amplitudes. */
@@ -205,12 +211,6 @@ export function pctPair(p0: number): [string, string] {
   const a = Math.round(p * 100);
   return [`${a}%`, `${100 - a}%`];
 }
-
-/** An amplitude for the amplitude line: 0 and ±1 only when exact, "≈0" and "≈±1" when only close, else two decimals. */
-const ampText = (x: number): string => {
-  const v = clean(x), m = Math.abs(v), sign = v < 0 ? MINUS : '';
-  return m === 0 || m === 1 ? `${sign}${m}` : m < 0.005 ? '≈0' : m > 0.995 ? `≈${sign}1` : amp(v);
-};
 
 /** Shown under the picture when A has one eigenvalue. */
 export const EVERY = 'Every state is an eigenvector';

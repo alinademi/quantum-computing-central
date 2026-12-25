@@ -357,3 +357,8 @@ test('pile layout picks the biggest dots', () => {
   assert.deepEqual(nc.pileGrid(100, 200), { cols: 10, rows: 20, pitch: 10 });
   assert.deepEqual(nc.pileGrid(200, 100), { cols: 20, rows: 10, pitch: 10 });
 });
+
+test('the Guess, word for word', () => {
+  assert.deepEqual(nc.guess, { question: 'At the starting + input, with the 0/1 copier, can its output give 01 when read in the 0/1 basis?', choices: ['Yes', 'No'], answer: 1,
+    why: 'The starting copier gives only 00 and 11. Two independent + copies would also give 01 and 10.' });
+});

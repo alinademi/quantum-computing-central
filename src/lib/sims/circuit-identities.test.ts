@@ -29,5 +29,9 @@ test('complex phase counterexample, literal matrix serialization, and Guess',()=
  state(g.runOps(s,b),[q.c(Math.SQRT1_2),q.c(0),q.c(0,Math.SQRT1_2),q.c(0)]);
  const rows=last('circuit-identities',{identity:'Z vs I'}).rows!;
  assert.deepEqual(rows.filter(r=>r.label.startsWith('Left Matrix row ')).map(r=>r.value),['1  0  0  0','0  1  0  0','0  0  -1  0','0  0  0  -1']);
- assert.equal(guess.choices[guess.answer],'1 and 0');
+ // H(1, -i)/√2 = (1-i, 1+i)/2 and H(1, i)/√2 = (1+i, 1-i)/2: each outcome has weight 1/2. Overlap (1 + i·i)/2 = 0.
+ const at=(a:string)=>{const r=last('circuit-identities',{identity:'Z vs I',a,b:'0'}).rows!;return ['Left P(q0=1) after H','Right P(q0=1) after H','Selected input: fidelity |⟨ψ|φ⟩|²'].map(k=>r.find(x=>x.label===k)!.value);};
+ assert.deepEqual(at('+i'),['0.5','0.5','0']);
+ assert.deepEqual(at('+'),['1','0','0']);
+ assert.equal(guess.choices[guess.answer],'0.5 and 0.5');
 });

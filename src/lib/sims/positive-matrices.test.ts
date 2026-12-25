@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { defaults } from './math-lab.ts';
 import { g, gadd, gmul, adjoint, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { parseSpectralMatrix, spectralDecomposition, spectralTolerance, matrixGap, toNumeric, checkErrorText } from './spectral-theorem.ts';
 import { matMul, dagger } from '../quantum.ts';
@@ -154,4 +155,33 @@ test('each wrong input gets its own message, and the printed check is the comput
   const gap=matrixGap(matMul(dagger(s.u),matMul(toNumeric(a),s.u)),s.d);
   assert.ok(gap>0,'choose an input with a rounding error');
   assert.equal(mathLab.run({a:'2 i;-i 2',v:'1 0'}).find(r=>r.label==='max |U†AU − D|')!.value,checkErrorText(gap));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries; the eigenvalues are 5/2 ± √21/2.
+  assert.deepEqual(mathLab.run({a:'3 1-2i;1+2i 2',v:'1+i 2'}).slice(0,9).map(r=>[r.label,r.value]),[
+    ['Hermitian?','Yes'],
+    ['v†Av (exact)','10'],
+    ['Positive semidefinite?','Yes'],
+    ['Positive definite?','Yes'],
+    ['Diagonal entries (exact)','3, 2'],
+    ['Determinant (exact)','1'],
+    ['Eigenvalues (approx.)','4.791287847, 0.208712153'],
+    ['Density matrix A / trace(A)','[3, 1-2i] [1+2i, 2] / 5'],
+    ['Can A be one of two measurement effects?','No: A and I − A must both be positive semidefinite.'],
+  ]);
+  // By hand: the traces are 2 + 1 = 3, 1 + 0 = 1 and 0 + 1 = 1.
+  for(const [a,diagonal,density] of [['2 1;1 1','2, 1','[2, 1] [1, 1] / 3'],['1 0;0 0','1, 0','[1, 0] [0, 0] / 1'],['0 0;0 1','0, 1','[0, 0] [0, 1] / 1']]){
+    const shown=Object.fromEntries(mathLab.run({a,v:'1 0'}).map(r=>[r.label,r.value]));
+    assert.deepEqual([shown['Diagonal entries (exact)'],shown['Density matrix A / trace(A)']],[diagonal,density],a);
+  }
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('between -100 and 100'));
+  assert.ok(hint('v').includes('between -1000 and 1000'));
+  for(const input of [{a:'100 100i;-100i -100'},{v:'1000 -1000'},{v:'1000i -1000i'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{a:'101 0;0 0'},{a:'0 101i;-101i 0'},{v:'1001 0'},{v:'0 -1001i'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

@@ -43,7 +43,7 @@ A gate set is **exactly universal** if its gates can build every quantum gate on
 
 **Not every set works.** H, S and CNOT on n qubits reach only a finite number of gates, up to global phase, so they cannot come near all of them. They make the [Clifford group](/learn/clifford-group/). T is what is missing.
 
-**Errors add up slowly.** If a circuit has 1000 gates and each one is replaced by one with error at most 0.000001, the whole circuit has error at most 0.001. So each gate must be more exact if the circuit is longer. The [Solovay-Kitaev theorem](/learn/solovay-kitaev/) says that this is cheap: to make one gate more exact, the number of steps grows only like a power of log(1/error).
+**Errors only add up.** If a circuit has 1000 gates and each one is replaced by one with error at most 0.000001, the whole circuit has error at most 0.001. So each gate must be more exact if the circuit is longer. The [Solovay-Kitaev theorem](/learn/solovay-kitaev/) says that this is cheap: to make one gate more exact, the number of steps grows only like a power of log(1/error).
 
 **Universal does not mean short.** To build them exactly without extra qubits, almost all gates on n qubits need a number of steps that grows exponentially with n, even if turns by any angle are allowed.
 

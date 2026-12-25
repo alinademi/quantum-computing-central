@@ -1,6 +1,6 @@
 ---
 description: "Distinguish mixtures from superpositions, and learn why different ensembles can represent the same density matrix."
-answer: "A mixed state is a state that is not one pure state. One way to make it is plain odds over quantum states, like a coin that picks |0⟩ or |1⟩ for a qubit. Unlike a superposition, the picks never interfere, and different recipes can give the same odds in every measurement."
+answer: "A mixed state is a state that is not one pure state. One way to make it is plain odds over different quantum states, like a coin that picks |0⟩ or |1⟩ for a qubit. Unlike the parts of a superposition, the picks never interfere, and different recipes can give the same odds in every measurement."
 myth:
   claim: "If two batches of qubits are made in different ways, some test can tell them apart."
   truth: "Not always. If each qubit gets its own coin flip, a fair coin that picks |0⟩ or |1⟩ and a fair coin that picks |+⟩ or |−⟩ give the same odds in every test. A separate record correlated with the preparation could reveal the recipe; the qubits alone cannot."
@@ -57,7 +57,7 @@ $$
 
 so no measurement tells them apart. For $0<p<1$, the pure state $|\psi_+\rangle$ adds nonzero off-diagonal entries $\sqrt{p(1-p)}$, its coherence. The 0/1 test misses them; the +/− test gives $\Pr({+}) = \tfrac12 + \sqrt{p(1-p)}$ against $\tfrac12$.
 
-At $p = \tfrac12$ both mixes are $I/2$. So is either qubit of a Bell pair, tested on its own ([partial trace](/learn/partial-trace/)), though no coin picked its state. A coin recipe is a proper mixture: a real choice was made and its result is not available to the observer. The Bell qubit is an improper mixture: it is part of a pure pair. Both are the same $\rho$, and no test on that qubit alone tells them apart, so "the true ket is just unknown" is not justified in general.
+At $p = \tfrac12$ both mixes are $I/2$. So is either qubit of a Bell pair, tested on its own ([partial trace](/learn/partial-trace/)), though no coin picked its state. A coin recipe is a proper mixture: a real choice was made and its result is not available to the observer. The Bell qubit is an improper mixture: it is part of an entangled pure pair. Both are the same $\rho$, and no test on that qubit alone tells them apart, so "the true ket is just unknown" is not justified in general.
 
 </Depth>
 

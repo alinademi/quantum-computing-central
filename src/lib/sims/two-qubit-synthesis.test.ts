@@ -57,7 +57,7 @@ test('every family and angle: gates, notes, rows and menus, every word',async()=
  check({family:'Local only (0 CNOTs)',...old},['H on q0','T on q1'],'0','0','1',full);
  // Outside the menu: 90° steps are local, and 135° counts like 45°.
  assert.deepEqual([[90,-90,180],[90,0,135],[-45,0,0],[30,0,0],[30,90,45],[-15,45,60]].map(x=>fewest(...x)),[0,1,1,2,2,3]);
- assert.deepEqual(guess,{question:'Take the interaction with a = 25°, b = 15° and c = 0°. What is the smallest number of CNOTs that can build it, with free one-qubit gates?',choices:['1','2','3'],answer:1,why:'One angle is zero, so two CNOTs are enough. One is not: for one, two of the angles must be zero and the third 45°. In the lab, keep “General (a,b,c)”, set “General c (degrees)” to 0, go to the last step and read “Fewest CNOTs possible for this target”.'});
+ assert.deepEqual(guess,{question:'Take the interaction with a = 25°, b = 15° and c = 0°. What is the smallest number of CNOTs that can build it, with free one-qubit gates?',choices:['1','2','3'],answer:1,why:'One angle is zero, so two CNOTs are enough. One is not: for one, two of the angles must be zero and the third 45° (or these plus multiples of 90°). In the lab, keep “General (a,b,c)”, set “General c (degrees)” to 0, go to the last step and read “Fewest CNOTs possible for this target”.'});
 });
 test('the four fixed examples give the right state for every start',()=>{
  for(const [family,m] of [['SWAP (3 CNOTs)',g.SWAP],['ZZ rotation (2 CNOTs)',cartan(0,0,Math.PI/6)],['CNOT (1 CNOT)',g.control(q.X)]] as const)

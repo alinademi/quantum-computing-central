@@ -24,10 +24,10 @@ export const lab: Lab = {
 };
 
 const tReadout = probability(lab.run({ start: '+', gate: 'T', phi: '0' })[2].state!, 0);
-const guessOdds = [0, 15, 50, 100];
+const guessOdds = [15, 25, 50, 85];
 export const guess = makeGuess({
   question: 'Start in |+⟩. Apply T and then H. About what is the chance of measuring 1?',
-  choices: ['0%', '15%', '50%', '100%'],
+  choices: ['15%', '25%', '50%', '85%'],
   answer: guessOdds.indexOf(Math.round(tReadout * 100)),
   why: 'T adds a 45° relative phase, and H then gives P(1) = sin²(22.5°) = (2 − √2)/4, about 14.6%. To see it, keep Start state at +, set Phase gate to T and go to step 3.',
 });

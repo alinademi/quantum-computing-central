@@ -58,6 +58,7 @@ Planted changes by script: 178; before the fixes 77 were not seen. The lab now h
 | F6 | P2 | `zx-calculus.ts:42`, `zx-calculus.test.ts` | The text gave the Guess answer 135°. New Guess: 180° and 180° fuse to a plain wire. Tests did not see 77 of 178 planted changes | 520240b062736216c55465442f9183626c0b643a, 02d63a3fff8355d2c10a8d64881085d51f1ebe33 |
 | F7 | P3 | `zx-calculus.mdx:29` | Theorem 7.10 instead of 7.11 | 520240b062736216c55465442f9183626c0b643a |
 | F8 | P3 | `zx-calculus.mdx:17` | "their sum" at kid level did not say that a full turn counts as none | 520240b062736216c55465442f9183626c0b643a |
+| F9 | P3 | `zx-calculus.ts`, Guess | "Two Z spiders" without the number of wires; only spiders with one input and one output give a plain wire here | 0d87b8e837ebc52092a0b8ca466f015a9af54e45 |
 
 ## Source manifest
 
@@ -77,7 +78,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision 2b4d02d066a5daae988c6fb767f63ff1b1ecff68
+## Changed claims, 2026-12-25, revision 0d87b8e837ebc52092a0b8ca466f015a9af54e45
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -88,3 +89,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | zx-10b | Lab: differences below 10⁻¹² are called computer rounding; the text names both drawings | PROVEN; tested | 160 screens |
 | zx-12 | Finding a circuit of polynomial size for a general diagram of a unitary, or saying there is none, is #P-hard | SOURCE-VERIFIED | de Beaudrap et al., Theorem 3.1 |
 | zx-13 | Guess: 180° and 180° fuse to a plain wire | PROVEN; tested | P1, Z² = I |
+| zx-13b | Guess: each spider has one input and one output | PROVEN; tested | P1 |

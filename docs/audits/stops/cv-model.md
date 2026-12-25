@@ -66,13 +66,15 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F6 | P3 | line 28, references | Units of other texts; two reading links opened an abstract page | 2a52ffef5466f354d1297bf17df87dc87d9aecb5 |
 | F7 | P2 | `cv-model.ts`, Guess | The choice "It becomes smaller" was ruled out by the student text, which says that the product is never below 1/2. New choices: 1/2, about 1.9, about 3.7 (the long variance alone) | 29ea8c8ad7f99dfbe71e3ddac6e15e5099e28868 |
 | F8 | P3 | engineer level, CZ gate | "Kerr gate" and exp(i(π/2)n²) were not linked: n = (x² + p² − 1)/2 was missing, and why two photons get phase 1 | 52f34b2c3319247e0b1807a0a93964f2bd243abe |
+| F9 | P3 | answer line and student level | "Cubic phase" was explained only at engineer level | 0fbc5fc6dd07a731d2a5e9d6c9d2cfa8eadd2a02 |
 
-## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
+## Changed claims, 2026-12-25, revision 0fbc5fc6dd07a731d2a5e9d6c9d2cfa8eadd2a02
 
 - cv-05 names the theorem, its conditions and the exception. cv-07 gives the gate. cv-11, cv-12 and cv-13 are new.
 - cv-07: the text now says that exp(i(π/2)n²) with n = (x² + p² − 1)/2 is a Kerr gate up to a rotation, and that two photons leave the first beam splitter together. PROVEN: the CZ was built again on photon numbers 0 to 2: 00, 10, 01 get +1 and 11 gets −1.
 - cv-14: 2 bits at a mean of one photon. PROVEN: g(1) = 2, and 20000 random distributions with mean 1 stay below 1.96 bits.
 - Long paragraphs split at sentence ends.
+- A cubic phase is explained as a phase that grows like x³ (the gate e^(iγx³) of the engineer level).
 
 ## Against the earlier audit
 

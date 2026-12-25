@@ -16,11 +16,11 @@
 | to-04 | Ising braids "preserve encoded Pauli operators" (6) | Each Pauli operator | FALSE | Braid 1–2 sends X to Y. Only the set of signed Paulis is kept | P2 | F1 |
 | to-05 | On this qubit the braids give the 24 Clifford gates modulo phase; more σ do not help (22, 28) | Fixed total charge | PROVEN | Own closure found 24. For more anyons: P3 | P2, P3 | none |
 | to-06 | Some encodings leak (6, 22) | Qubits of four anyons each | PROVEN | none broke: a swap across two groups anticommutes with the charge of each group | P3 | none |
-| to-07 | Fibonacci braids alone are approximately universal (6, 22, 28) | Three or more τ on suitable spaces | PROVEN for one qubit; SOURCE-VERIFIED for more | Hexagon 2.5·10⁻¹⁶, 50 pentagon equations 1.1·10⁻¹⁶ (wrong sign 0.97), braid relation 1.6·10⁻¹⁶ | P4; Freedman, Larsen, Wang, Theorem 4.1, PDF p. 17 (printed 17) | F3 |
+| to-07 | Fibonacci braids alone are approximately universal (6, 22, 28) | Three or more τ on suitable spaces | PROVEN for one qubit; SOURCE-VERIFIED for more | Hexagon 2.5·10⁻¹⁶, 50 pentagon equations 1.1·10⁻¹⁶ (wrong sign 0.97), braid relation 1.6·10⁻¹⁶ | P4, P5; Freedman, Larsen, Wang, Theorem 4.1, PDF p. 17 (printed 17); Nayak et al., PDF p. 53 (printed 53) | F3, F11 |
 | to-08 | Local operators near one anyon act trivially (16, 22, 28) | Ideal, far apart, fixed fusion space | SOURCE-VERIFIED | True only in the ideal limit. The page named the limits but gave no size | Nayak et al., PDF p. 7 (splitting, slow and fast limits), pp. 59-60 (heat) | F4 |
 | to-09 | Kid: strings can be bent and the braid stays the same (16) | Picture | PROVEN | none broke; what the swaps do in time was not said | reading | F5 |
 | to-10 | Lab: rounded matrix entries and gaps shown with "=" style text (32-35) | Exact values | FALSE | 0.707 is not 1/√2 | Lab | F6 |
-| to-11 | New text: two prepared states are enough, with an error below 0.14 for the T state (four anyons) and below 0.38 for the CNOT state (eight anyons) (engineer) | Perfect braids and fusions; four anyons per qubit; error 1 − ⟨a\|ρ\|a⟩ | SOURCE-VERIFIED | The first new text said "errors up to about 14%" for all of them. These are limits for the prepared states, not for the braids, and they are enough for this method, not shown to be the best | Bravyi, PDF p. 2 (abstract on p. 1) | F8 |
+| to-11 | New text: two prepared states are enough, with an error below 0.14 for the T state (four anyons) and below 0.38 for the CNOT state (eight anyons) (engineer) | Perfect braids and fusions; four anyons per qubit; error 1 − ⟨a\|ρ\|a⟩; the noise obeys the superselection rule, so the prepared states lie only in the vacuum sector (total charge 1) | SOURCE-VERIFIED | The first new text said "errors up to about 14%" for all of them. These are limits for the prepared states, not for the braids, and they are enough for this method, not shown to be the best | Bravyi, PDF p. 2 (abstract on p. 1) | F8 |
 | to-12 | New text: a company says that it has built topological qubits, and whether its devices work that way is disputed, as read on 24 December 2026 (student) | Dated | SOURCE-VERIFIED | It rests only on the lesson about these devices and its record, which name the claims, the objections and their sources | [topological](topological.md), read of 24 December 2026 | F9 |
 
 ## Proofs
@@ -32,6 +32,8 @@
 **P3.** Give each σ an operator γ with γ² = 1; different ones anticommute. A swap of neighbours sends γa to −γb and γb to γa, and leaves the others. So a product of γ goes to a signed product: signed Paulis stay signed Paulis for any number of anyons. The charge of a group of four is the product of its four γ. A swap of one of them with an anyon of another group anticommutes with it, so it mixes the two charges. Both were checked with explicit matrices for eight γ.
 
 **P4.** F² = I because φ⁻² + φ⁻¹ = 1. Let A = R and B = FRF. The word AB⁻¹ has determinant 1 and trace (3−√5)/2 ≈ 0.381966. If its angle were a rational part of a turn, the trace and its conjugate (3+√5)/2 ≈ 2.618 would both be at most 2. So the powers fill a whole circle of turns. Conjugation by A gives a second circle about another axis, and two different axes give every one-qubit gate up to phase. Counting fusion paths gives F(n−1) and F(n) for total charge 1 and τ, checked for n = 1 to 10.
+
+**P5.** Theorem 4.1 is about the Jones representation of B₆ at q = e^(2πi/5), which belongs to spin 1/2 in SU(2)₃. Spin 3/2 has quantum dimension 1, and 3/2 × 1 = 1/2, so a spin 1/2 is a τ (spin 1) joined to an anyon with one-dimensional fusion spaces. That anyon gives each swap a number, the same for all swaps because they are conjugate. So both representations agree up to one phase per swap. Commutators do not see this phase, so the closure still contains SU(5) × SU(8). Check with own matrices for both, dimensions 5 and 8: the traces of 300 random words each agree within 10⁻¹⁴ with the phase −e^(−4πi/5) per swap; without it they differ by up to 7.7 and 9.5.
 
 ## Lab
 
@@ -67,13 +69,16 @@ Misprint in a source: Nayak et al. v2, PDF p. 55, has R for two τ fusing to τ 
 | F7 | P3 | `topological-model.ts:21`, references | The Guess reason did not name its control; both reading links opened page 1 | f69c23567dabb6ff19ba2a4850ee4a3d70c007cc, 5132d9954cebc63fbb055f79a210877e0c501eab |
 | F8 | P2 | engineer and student level | The 14% stood for both prepared states and without a definition of the error; the link opened the abstract; the student level named only the T gate as missing | 9543377877f82fd94406249e6bdcb131136e44a9, f00ca10921d7a795867f92e4d267625767c6db29 |
 | F9 | P3 | student level, last sentence; lab label | The sentence on devices spoke of all devices and gave no read date; "vacuum" stood in the lab menu and on no level | 9543377877f82fd94406249e6bdcb131136e44a9 |
+| F10 | P2 | engineer level | to-11: the condition on the total charge was missing | 1cd933df370a94946b2dfe8227101d6a38a0c8bb |
+| F11 | P3 | engineer level | Theorem 4.1 is about the Jones representation of six strands, and the page did not say why it holds for Fibonacci anyons | 1cd933df370a94946b2dfe8227101d6a38a0c8bb |
 
-## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
+## Changed claims, 2026-12-25, revision 1cd933df370a94946b2dfe8227101d6a38a0c8bb
 
 - to-04 corrected. to-07 and to-08 now carry their formulas and limits.
 - to-11 and to-12 are new.
 - to-11 now gives both limits with their conditions; to-12 rests on the lesson about devices.
 - Long paragraphs split at sentence ends; R and F stand on two lines.
+- to-11: the prepared states must keep total charge 1. to-07: the step from the theorem to Fibonacci anyons is on the page (P5).
 
 ## Against the earlier audit
 

@@ -48,6 +48,7 @@ Planted changes by script, after the fixes: 107; 5 not seen by the tests. They s
 | F4 | P3 | `qubit-routing.mdx:22, 32` | "Compare distances", and the list in "Straight [0,1,2,3]" was not explained | 03c4e7034c60a234ab36df62a86ae42718466743 |
 | F5 | P3 | `qubit-routing.mdx:28`, `docs/references.md` | The SABRE link gave no section; the IBM link was an old address that redirects | 03c4e7034c60a234ab36df62a86ae42718466743, c77c022705125fd88acc1c17a7466e82ac57fad8 |
 | F6 | P3 | student and engineer level | "Logical qubits" not explained at the student level; long paragraphs | 52f34b2c3319247e0b1807a0a93964f2bd243abe |
+| F7 | P3 | engineer level, `docs/references.md` | The link said "section IV" and opened PDF p. 7; the section starts on p. 4 | 0e883bddf9e097ee952d55052fde5d2404c59536 |
 
 ## Source manifest
 
@@ -55,7 +56,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
-| li-2019-sabre | https://arxiv.org/pdf/1809.02573v2 | v2, 13 pages | `c19502a06c680ceb4fa56bded6065596e4a49ec439c84aebfb3256e0490f9baa` | Section IV-B from PDF p. 5, Algorithm 1 on p. 6; reverse traversal p. 7 (IV-C2); cost function, extended set and decay p. 8 (IV-D) |
+| li-2019-sabre | https://arxiv.org/pdf/1809.02573v2 | v2, 13 pages | `c19502a06c680ceb4fa56bded6065596e4a49ec439c84aebfb3256e0490f9baa` | Section IV starts on PDF p. 4; IV-B from p. 5, Algorithm 1 on p. 6; reverse traversal p. 7 (IV-C2); cost function, extended set and decay p. 8 (IV-D) |
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages | web page | `519f583a67aee955dba7bbb0e58234f78fa6d919acef0abeb61ba622e346e752` | Section "Routing stage" |
 
 ## Not checked
@@ -64,7 +65,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
+## Changed claims, 2026-12-25, revision 0e883bddf9e097ee952d55052fde5d2404c59536
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -72,3 +73,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | qr-09b | Lab intro: the list says which logical qubit stands at sites 0 to 3 | PROVEN; tested | Page and code |
 | qr-11b | Guess: 0→2 with restoring costs 7 CNOTs | PROVEN; tested | P2: 2 × 3 + 1 |
 | wording | Logical qubits are "the ones in your circuit"; paragraphs split at sentence ends | none new | reading |
+| link | Text and link for SABRE: section IV, PDF pp. 4 to 8, opened at p. 4 | none new | PDF p. 4 read again: heading of section IV |

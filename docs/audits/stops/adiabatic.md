@@ -63,8 +63,9 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F6 | P2 | line 29 | Cost measure and locality of the equivalence missing | dbf4ac061451685231e7fcc0eeeff6732d8de14a |
 | F7 | P2 | line 17 | Unexplained words at the kid level | dbf4ac061451685231e7fcc0eeeff6732d8de14a |
 | F8 | P2 | `adiabatic.ts`, first Guess | The answer "4 times" follows at once from the formula 2/(minimum gap)² on the page and under the lab. New Guess: T = 12.5, gap 0.5, how likely is the ground state at the end | 29ea8c8ad7f99dfbe71e3ddac6e15e5099e28868 |
+| F9 | P3 | `adiabatic.test.ts` | A step check with 3 times in place of 2 times the steps was seen by no test | 0b94493775ff001455346c27cb3da982750234b7 |
 
-## Changed claims, 2026-12-25, revision f00ca10921d7a795867f92e4d267625767c6db29
+## Changed claims, 2026-12-25, revision 0b94493775ff001455346c27cb3da982750234b7
 
 - ad-01, ad-02, ad-06: conditions added at all levels; the bound and the counterexample are new.
 - ad-09: the lab writes "≈" with enough digits, never an exact 1 for a smaller value.
@@ -72,6 +73,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 - ad-13, new first Guess: at T = 12.5 the run ends at 0.99148954 for gap 1 and at 0.69223814 for gap 0.5. PROVEN by numbers: own Runge-Kutta, 60000 steps; the lab agrees within 10⁻⁶ and a test holds both values. No page text, start readout or compared run gives the second value.
 - Paragraphs split at sentence ends, no word changed.
 - The bound was read again on the page image: PDF p. 5 (printed 5), second line of A(s). With m = 1 it is the formula of the page, term by term.
+- The step check at T = 12.5 and gap 1 is tested to its last word: own integrator, 2000 and 4000 steps, difference 4.272·10⁻⁹. With 6000 steps it would be 5.064·10⁻⁹, and the test then fails (tried).
 
 ## Against the earlier audit
 

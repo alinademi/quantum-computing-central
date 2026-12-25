@@ -51,7 +51,7 @@ $$
 
 The squared length is $4$ before and after. Every input keeps its squared length, not just unit vectors: the normalized DFT is unitary. The inverse uses the same formula but with the negative exponent. For $N=1$ the transform is the identity.
 
-The fast Fourier transform computes the same coefficients. For a power-of-two length, its radix-two version splits the entries by even and odd indices and reuses the results. Counting complex arithmetic with the root factors supplied, the four-entry example uses 16 multiplications to form the direct sums, or four by the FFT. Both then scale each output by $1/2$. The math is the same; the number of operations is not.
+The fast Fourier transform computes the same coefficients. For a power-of-two length, its radix-two version splits the entries by even and odd indices and reuses the results. If the factors $e^{2\pi i jk/N}$ are given and we count complex arithmetic, the four-entry example uses 16 multiplications to form the direct sums, or four by the FFT. Both then scale each output by $1/2$. The math is the same; the number of operations is not.
 
 </Depth>
 

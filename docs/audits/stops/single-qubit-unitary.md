@@ -81,3 +81,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | su-11b | Row "Phase factor f in U = f × Euler" | PROVEN; tested at all 729 angle choices and 3 presets | P3 |
 | su-03b | Kid: the three angles are λ, θ and φ, in the order of the turns, and U is the same gate as one grid of numbers, a matrix; the Euler rows are the matrix of the three turns together, and f is the shared phase between the two | PROVEN up to the shared phase named in the sentence before | P3 |
 | su-10b | Each rotation matrix has determinant 1, so the Euler product has too and equals W as soon as the first columns agree (engineer) | PROVEN | det RZ = e^(−iα/2) e^(iα/2) = 1, det RY = cos² + sin² = 1; the first column and determinant 1 fix the second column |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found that the proof did not say that the Euler product has determinant 1 (F6), now repaired.

@@ -78,3 +78,7 @@ All are teaching texts used for standard results; every formula is also proved a
 | pa-10b | The averages of Y and Z after X are minus those before, the average of X stays (engineer) | PROVEN | P3 |
 | pa-11b | Guess: plus, Y, H gives 1 every time | PROVEN; tested | Y (1, 1) = (-i, i); H then gives 0 for 0 and -i for 1 |
 | pa-11c | In the readout "≈" stands before a rounded amplitude or coordinate, once per number; all others are exact | PROVEN; tested | All 72 settings read again on the page and compared with own numbers |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value.

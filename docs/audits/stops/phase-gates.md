@@ -81,3 +81,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | pg-13b | Kid: the starts plus, minus, plus i, minus i have two amplitudes of the same size that line up in four ways; 0 and 1 have one amplitude. Lab notes say the same in "0/1 odds" | PROVEN; tested | Relative phases 0°, 180°, 90°, −90°; P1 |
 | pg-14b | The Guess choices are 15%, 25%, 50% and 85% | PROVEN; tested | (2 − √2)/4 = 0.1464; 85% is the chance of 0 |
 | pg-11b | Lab rows "Chance of 1 after H alone" and "Chance of 1 after the phase gate, then H"; engineer: 0 with probability cos²(φ/2), 1 with probability sin²(φ/2) | PROVEN; tested | P2 |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found one name, "P(1)", used beside the gate P(φ) for another thing (F6), now repaired.

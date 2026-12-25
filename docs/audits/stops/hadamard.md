@@ -73,3 +73,7 @@ All are teaching texts used for standard results; every formula is also proved a
 | ha-07b | H sends (x, y, z) to (z, -y, x) because x, y, z are the averages of X, Y, Z and HXH = Z, HYH = -Y, HZH = X (engineer) | PROVEN | P3 |
 | ha-11b | "about" stands before each rounded percent and not before a whole one: at whole degrees only multiples of 30 give whole percents | PROVEN; tested | (1 + sin t)/2 or (1 + cos t)/2 is rational at a rational angle only if the sine or cosine is 0, 1/2 or 1 in size (Niven); checked at all 360 angles |
 | ha-11c | Guess: H sends the arrow halfway between 0 and minus to halfway between plus and 1 | PROVEN; tested | (cos 22.5°, -sin 22.5°) goes to (sin 22.5°, cos 22.5°), the angle 135° |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found that the source of ha-03 holds only a part of the claim; the row now says which part.

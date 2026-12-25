@@ -53,6 +53,11 @@ What checked the new display on the 79 lessons: (1) a run in node over 2,849 set
 | F4 | P3 | `gates.mdx:26, 32`, `gates.ts:10, 14 to 20` | No example of an operation that is not a gate; the start screen showed the Guess state with its odds; "Z odds" before the word is taught; the reason did not name the controls; no worked numbers at the student level | 5fd516a17b00e90f409ad0f708b33bd8e65b8cd6, bd094f172cad03186968a358d9cdc107160bbb47, 50ad34c9d285d16efcf9492b16b854c4cde2c26a |
 | F5 | P2 | `gate-lab-text.ts` | The note under the shared gate lab said that "≈" marks a rounded detail; short rounded values have no mark on other lessons, and amplitudes never have one | e9086a030e98aee78041bae8a0643a4fb96c920e |
 | F6 | P3 | `gates.test.ts`, `gate-lab-text.ts` | No test fixed the text of a real unitary error such as 0.000001; "≈" stood before a whole matrix row, exact entries included | 2f8bf1d151d84aa4bae108e4193ff5d83f27e9ad, e9086a030e98aee78041bae8a0643a4fb96c920e |
+| F7 | P3 | `gates.ts:10` | An error from 10⁻¹⁵ up to 10⁻¹² would show as a plain 0; no setting reaches it | open |
+| F8 | P3 | `gate-lab-text.ts:16` | The limit 1 − 10⁻¹⁵ in `chanceText` has no test | open |
+| F9 | P3 | `gate-lab-text.ts:14` | The split at two spaces also hits indented code lines; no page shows one | open |
+| F10 | P3 | `gate-lab-text.ts:34` | "A part smaller than 10⁻¹²" in the note should be "A number closer to 0 than 10⁻¹²" | open |
+| F11 | P3 | this ledger, ga-11 | The row did not say which share of the settings the run took | the row names it now |
 
 
 ## Source manifest
@@ -81,4 +86,8 @@ All are teaching texts used for standard results; every formula is also proved a
 | ga-07b | Reset, measurement and most noise are not unitary gates; reset sends every state to 0, and measuring plus or minus can leave 0, so no gate undoes them (student, engineer) | PROVEN | P3 |
 | ga-09b | Unitary check text; fidelity 1 means the same state | PROVEN; tested | Lab; fidelity 1 of unit vectors means equal up to a global phase (Cauchy-Schwarz) |
 | ga-10b | Guess with the word "measure" in place of "Z odds" | PROVEN; tested | P1 |
-| ga-11 | Lab note: a detail with "≈" was rounded, and any other number can be rounded too, even a 0 or a 1 | PROVEN; tested | Run over 57,136 detail rows of the 79 lessons with this lab |
+| ga-11 | Lab note: a detail with "≈" was rounded, and any other number can be rounded too, even a 0 or a 1 | PROVEN; tested | Run over 57,136 detail rows of the 79 lessons with this lab: all settings of 71 labs, and 209 of the 34,904 settings of the eight large ones |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found a wrong count of the unseen lab changes in this ledger, now repaired. It also ran the new display over all 37,544 settings of the 79 pages with the shared gate lab: no exact entry has "≈", and no rounded entry of a row with several entries lacks it.

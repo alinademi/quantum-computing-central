@@ -88,3 +88,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | sh-13 | p = sin²(θ/2); 0% at 0°, 50% at 90°, 100% at 180° | P4 |
 | sh-16 | Guess: at p = 0.5, one quarter of the typical error needs 16 times as many shots | P1; √(1/400) = 0.05, √(1/6400) = 0.0125 |
 | sh-04b | The lab calls the typical miss that the rule gives the predicted standard error, and the typical miss of the 64 batches it draws the RMS error (kid) | P1; the table of the lab |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found a Guess choice that the page rules out (F10), now repaired, and confirmed that 16 is the only right choice.

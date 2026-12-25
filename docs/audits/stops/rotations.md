@@ -84,3 +84,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal chance of 1. "≈" stands before a rounded amplitude or coordinate, once per number; all others are exact | PROVEN; tested at every whole degree | A sine or cosine at a whole or half degree is 0, 1/2 or 1 in size, or irrational (Niven) |
 | ro-12b | Guess: from 0, 120° about Y gives 1 with a chance of 75% | PROVEN; tested | sin² 60° = 3/4; also (1 − cos 120°)/2 |
 | ro-01b | RX, RY and RZ are the turns around X, Y and Z; RX(90°) is a quarter turn around X (kid) | PROVEN | Definition; 90° is a quarter of 360° |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found that the source of ro-05 holds only a part of the claim and that the kid level did not name RX, RY and RZ (F9); both are repaired.

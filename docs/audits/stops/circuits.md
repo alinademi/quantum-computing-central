@@ -87,3 +87,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | ci-13 | Guess: from 10, CNOT then H on q0 gives 01 or 11 | P1; 10 goes to 11, then to (01 − 11)/√2 |
 | ci-11b | Kid: RZ changes only how the parts of the wave line up; here the chances of 00, 01, 10 and 11 stay the same | P4 |
 | ci-10b | The order of Qiskit is cited as Watrous, printed page 68 | Watrous PDF p. 74, printed 68, opened again |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It checked the kid sentence on RZ for all four starts and opened the cited page of the Watrous course.

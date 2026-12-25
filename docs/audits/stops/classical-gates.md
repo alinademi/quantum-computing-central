@@ -76,3 +76,7 @@ All are teaching texts used for standard results; every formula is also proved a
 | cg-07b | AND cannot be a quantum gate as it stands (engineer) | PROVEN | P4 |
 | cg-09b | Lab start text for NOT names input A only; notes and Guess reason | tested | Lab |
 | cg-09c | Guess: OR and NAND agree for two of the four input pairs, 01 and 10 | PROVEN; tested | OR is 0 1 1 1 and NAND is 1 1 1 0 |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value. It found that the sources of cg-01 and cg-03 hold only a part of the claims; the rows now say which part.

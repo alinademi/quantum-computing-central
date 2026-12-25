@@ -79,3 +79,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | cx-03, cx-04 | The branches of the target 0, + and − cases | P1, P2 |
 | cx-10 | With target 0, only a control that is exactly 0 or 1 is copied; a superposition becomes entangled | P3; Aaronson p. 56 |
 | cx-12 | Guess: control plus and target 1, one CNOT: always opposite bits | P1; (01 + 11)/√2 goes to (01 + 10)/√2 |
+
+## Independent review, 2026-12-25, revision 41c0e0cfff46efe031c59fe388ec208bff5c9786
+
+PASS. The review is the `Review:` line for this revision on [#657](https://github.com/alinademi/quantum-computing-central/issues/657). The review worked out all settings of the lab again with separate code and found no wrong value.

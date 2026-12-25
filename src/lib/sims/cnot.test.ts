@@ -40,5 +40,24 @@ test('every CNOT input matches the analytic coefficient permutation and independ
  // Reversing wires on |10> must leave |10>, not produce |11>.
  const ten=[k[1],k[1],k[0],k[1]],eleven=[k[1],k[1],k[1],k[0]];
  state(g.apply(ten,g.cx(1,0)),ten);state(g.apply(ten,g.cx(0,1)),eleven);
- assert.equal(guess.choices[guess.answer],'1');
+ assert.equal(guess.choices[guess.answer],'One entangled pair');
+});
+
+import { concurrence } from './cnot.ts';
+test('concurrence of uneven complex states, against |⟨ψ|YY|ψ*⟩| worked out by hand',()=>{
+ // (0.6|0⟩ + 0.8|1⟩)(0.8|0⟩ + 0.6i|1⟩) after CNOT: C = 2·0.48·|0.64 + 0.36| = 0.96.
+ close(concurrence([q.c(.48),q.c(0,.36),q.c(0,.48),q.c(.64)]),.96);
+ // (0.6|0⟩ + 0.8|1⟩)(0.8|0⟩ + 0.6|1⟩) after CNOT: C = 2·0.48·(0.64 − 0.36) = 0.2688.
+ close(concurrence([q.c(.48),q.c(.36),q.c(.48),q.c(.64)]),.2688);
+ close(concurrence([q.c(0,.6),q.c(0),q.c(0),q.c(.8)]),.96);
+});
+test('CNOT lab texts and Guess, every word',()=>{
+ assert.deepEqual(cnotLab.controls.map(c=>c.label),['Control q0','Target q1']);
+ const steps=cnotLab.run({a:'+',b:'0'});
+ assert.deepEqual(steps.map(s=>s.title),['Start state','CNOT on q0, q1','CNOT on q0, q1']);
+ assert.deepEqual(steps.map(s=>s.note),['Started as |+⟩ |0⟩. Qubit 0 is on the left.','Started as |+⟩ |0⟩, after CNOT: the state below is before measurement.','Started as |+⟩ |0⟩, after CNOT: the second CNOT undid the first, and this is the start state again.']);
+ const label='Concurrence (0: not entangled, 1: as entangled as two qubits can be)';
+ assert.deepEqual(steps.map(s=>s.rows!.slice(-2)),['0','1','0'].map(c=>[{label:'Entangled?',value:c==='1'?'Yes':'No'},{label,value:c}]));
+ assert.deepEqual(guess,{question:'The control is |+⟩ and the target is |0⟩. What does one CNOT give?',choices:['Two separate copies of |+⟩','One entangled pair','The same state as before'],answer:1,
+  why:'Press Next once: “Entangled?” turns to Yes and only |00⟩ and |11⟩ are left. Two separate copies of |+⟩ would give all four results.'});
 });

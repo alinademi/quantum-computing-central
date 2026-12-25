@@ -170,3 +170,25 @@ test('each readout row shows its own quantity',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (1, 0, 0)");
 });
+
+test('each wrong input gets its own message',()=>{
+  const refuse=(run:()=>unknown,message:string)=>assert.throws(run,{name:'InputError',message});
+  const z:Point3=[0,0,1];
+  refuse(()=>normalizeAxis([0,1] as unknown as Point3),'Enter three finite axis coordinates.');
+  refuse(()=>normalizeAxis([0,NaN,1]),'Enter three finite axis coordinates.');
+  refuse(()=>normalizeAxis([0,0,0]),'The rotation axis needs a nonzero length.');
+  refuse(()=>su2Matrix(z,NaN),'The rotation angle must be finite.');
+  refuse(()=>rotateVector(z,NaN,z),'Angle and vector coordinates must be finite.');
+  refuse(()=>rotateVector(z,1,[0,NaN,1]),'Angle and vector coordinates must be finite.');
+  for(const [theta,phi,gamma] of [[NaN,0,0],[-0.1,0,0],[3.2,0,0],[1,NaN,0],[1,0,NaN]])
+    refuse(()=>rotationStudy(z,1,theta,phi,gamma),'The initial polar angle must be from 0 to pi; azimuth and phase must be finite.');
+  assert.ok(Math.abs(rotationStudy(z,1,0,0,0).r[2]-1)<1e-9&&Math.abs(rotationStudy(z,1,Math.PI,0,0).r[2]+1)<1e-9);
+  const start={axis:'0, 0, 1',alpha:'360',theta:'90',phi:'0',gamma:'0'};
+  for(const axis of ['1, 2','1, 2, 3, 4'])refuse(()=>mathLab.run({...start,axis}),'Enter exactly three axis coordinates separated by commas.');
+  refuse(()=>mathLab.run({...start,axis:'0, 0, 0'}),'The rotation axis needs a nonzero length.');
+  refuse(()=>mathLab.run({...start,axis:'0, 101, 0'}),'Axis coordinate 2 must be between −100 and 100.');
+  refuse(()=>mathLab.run({...start,alpha:'721'}),'Rotation angle must be between −720 and 720.');
+  refuse(()=>mathLab.run({...start,theta:'181'}),'Polar angle must be between 0 and 180.');
+  refuse(()=>mathLab.run({...start,phi:'721'}),'Azimuth must be between −720 and 720.');
+  refuse(()=>mathLab.run({...start,gamma:'721'}),'Global phase must be between −720 and 720.');
+});

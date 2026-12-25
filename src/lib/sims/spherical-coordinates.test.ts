@@ -85,6 +85,14 @@ test('subnormal inverse coordinates retain their angular direction',()=>{
   close(toSpherical([m,m,1]).phi!,Math.PI/4);
   close(toSpherical([m,m,Number.MAX_VALUE]).phi!,Math.PI/4);
 });
+test('Very small values show as plain decimals, not in e notation',()=>{
+  // Independent values: sin(0.00001 degrees) = 0.00000017453...
+  const row=(theta:string,j:number)=>runMathLab(mathLab,{r:'1',theta,phi:'90'})[j].value;
+  assert.equal(row('0.00001',0),'≈ (0, 0.0000001745, 1)');
+  assert.equal(row('0.000001',2),'≈ 0.000001°');
+  assert.equal(row('90',4),'≈ 1');
+  assert.equal(runMathLab(mathLab,{r:'100',theta:'180',phi:'-90'})[0].value,'≈ (0, 0, -100)');
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
 });

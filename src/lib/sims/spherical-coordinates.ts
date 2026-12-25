@@ -35,7 +35,8 @@ export function toSpherical([x, y, z]: Point3) {
 
 const degreesToRadians = (d: number) => d / 180 * Math.PI;
 const radiansToDegrees = (t: number) => t / Math.PI * 180;
-const fmt = (x: number) => Number(x.toFixed(10)).toString();
+// Plain decimals: toString would write small values as 1.745e-7.
+const fmt = (x: number) => x.toFixed(10).replace(/\.?0+$/, '').replace(/^-0$/, '0');
 const angle = (a: number | null, azimuth = false) => {
   if (a === null) return 'Undefined';
   const rounded = fmt(radiansToDegrees(a));

@@ -72,3 +72,9 @@ test('rational complex readouts reduce common factors without rounding', async()
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[-5i]");
 });
+
+test('the hint says how a comma is read, since other matrix labs use it between columns', () => {
+  const [row] = runMathLab(mathLab, { a: '1,2', b: '1' });
+  assert.equal(row.value, '[1-2i]');
+  assert.match(mathLab.controls[0].hint ?? '', /1,2 means 1\+2i/);
+});

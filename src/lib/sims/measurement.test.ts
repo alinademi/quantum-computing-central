@@ -90,7 +90,7 @@ test('born: amplitudes with total chance below 1 are refused too', () => {
 test('guess: measurement of independently prepared basis state |1> is certain even on fresh copies', () => {
   assert.deepEqual(born(q.ket1()), [0, 1]);
   assert.equal(guess.question, 'Pick the state |1⟩ and choose two fresh copies. What can the three measurements give?');
-  assert.match(guess.why, /^With \|1⟩, the chance of 1 is 100%, even for a fresh copy\./);
+  assert.equal(guess.why, 'With |1⟩, the chance of 1 is 100%, even for a fresh copy. Pick |1⟩, select two fresh copies and run 10 times.');
   assert.deepEqual(guess.choices, ['All three give 1, every time', 'All three give 0, every time', 'Both 0 and 1 can appear']);
   assert.equal(guess.choices[guess.answer], 'All three give 1, every time');
 });
@@ -213,8 +213,8 @@ test('lab text: the sentence for each mode and count', () => {
 });
 
 test('lab text: |0⟩ always repeats too, and a failed repeat would be shown', () => {
-  assert.match(readout(prepare(0), 'fresh', { runs: 1, zeros: 1, ones: 0, repeats: 2, matches: 2 }), /This state always gives the same result, so even fresh copies agree\.$/);
-  assert.match(readout(prepare(0), 'same', { runs: 10, zeros: 10, ones: 0, repeats: 20, matches: 19 }), / 19 of 20 repeats matched their first result\.$/);
+  assert.equal(readout(prepare(0), 'fresh', { runs: 1, zeros: 1, ones: 0, repeats: 2, matches: 2 }), '1 run. First results: 1 gave 0 and 0 gave 1. The Born rule odds predict about 1 and 0. Fresh copies matched the first result 2 of 2 times (100%); expected 100%. This state always gives the same result, so even fresh copies agree.');
+  assert.equal(readout(prepare(0), 'same', { runs: 10, zeros: 10, ones: 0, repeats: 20, matches: 19 }), '10 runs. First results: 10 gave 0 and 0 gave 1. The Born rule odds predict about 10 and 0. 19 of 20 repeats matched their first result.');
 });
 
 test('text at the edges: 1% and 99% are plain, "≈" when only the amplitude is exact, no minus on 0.000', () => {

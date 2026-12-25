@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import {
-  ghz, w, stateOf, turnTo, afterCarol, pairChances, sameChance, concurrence, link, run, abBasisFor, tally, local, tangle, pairMatrix,
+  ghz, w, stateOf, turnTo, afterCarol, pairChances, sameChance, concurrence, link, run, abBasisFor, tally, oddsLine, matchLine, local, tangle, pairMatrix,
   basisName, resultName, chanceText, ketText, lesson, carolOdds, readout, pairLine, MAX, STRIP, ALICE, BOB, CAROL,
   type Kind, type Basis, type Bit, type Run,
 } from './ghz-w.ts';
@@ -458,4 +458,40 @@ test('independent conditional distribution table, including all four outcomes fo
 test('Guess uses independently calculated Bell fraction 2/3', async () => {
   const { guess } = await import('./ghz-w.ts');
   assert.equal(guess.choices[guess.answer],'2 in 3');
+  assert.equal(guess.question, 'Carol measures a W state in 0/1. How often is Alice and Bob’s remaining pair a Bell pair?');
+  assert.deepEqual(guess.choices, ['1 in 3', '2 in 3', 'Every time']);
+  assert.equal(guess.why, 'Under “Alice, Bob and Carol share” pick W, and under “Carol measures her qubit in” pick 0/1. Carol gets 0 with chance 2 in 3, and then Alice and Bob share a Bell pair. If she gets 1, they share |00⟩.');
+});
+
+test('the lines in Carol\'s boxes: her chance, the runs, the matches and the exact chance', () => {
+  assert.equal(oddsLine(2 / 3, 0), 'Chance 2 in 3. 0 runs.');
+  assert.equal(oddsLine(1 / 3, 1), 'Chance 1 in 3. 1 run.');
+  assert.equal(oddsLine(0.5, 97), 'Chance 1 in 2. 97 runs.');
+  assert.equal(matchLine({ runs: 0, same: 0 }, 5 / 6), 'Expected to match 5 in 6.');
+  assert.equal(matchLine({ runs: 43, same: 36 }, 5 / 6), 'Matched 36 of 43, expected 5 in 6.');
+  assert.equal(matchLine({ runs: 72, same: 0 }, 0), 'Matched 0 of 72, expected never.');
+});
+
+test('the whole readout, word for word, for a state with unequal odds and for one with a different basis', () => {
+  const start = 'Started as W, (|001⟩ + |010⟩ + |100⟩)/√3. Carol measures in 0/1. ';
+  const end = 'If Carol gets 0, Alice and Bob are left with a Bell pair; if she gets 1, with no entanglement.';
+  assert.equal(readout('w', 'Z', []), start + 'Born rule: she gets 0 with chance 2 in 3, leaving Alice and Bob (|01⟩ + |10⟩)/√2 (a Bell pair, fully entangled), or 1 with chance 1 in 3, leaving Alice and Bob |00⟩ (not entangled). Press Run.');
+  const r = (carol: Bit, basis: Basis, alice: Bit, bob: Bit): Run => ({ carol, basis, alice, bob });
+  assert.equal(readout('w', 'Z', [r(1, 'Z', 0, 0)]), start + '1 run. Carol got 0 in 0 and 1 in 1 (Born rule: 2 in 3 and 1 in 3). After 1, Alice and Bob matched 1 of 1 times in 0/1 (expected always). ' + end);
+  const runs = [r(0, 'Z', 0, 1), r(0, 'X', 1, 1), r(0, 'Z', 1, 0), r(1, 'X', 0, 1), r(1, 'Z', 0, 0), r(0, 'X', 0, 0), r(0, 'Z', 0, 1)];
+  assert.equal(readout('w', 'Z', runs), start + '7 runs. Carol got 0 in 5 and 1 in 2 (Born rule: 2 in 3 and 1 in 3). ' +
+    'After 0, Alice and Bob matched 0 of 3 times in 0/1 (expected never) and 2 of 2 times in +/− (expected always). ' +
+    'After 1, Alice and Bob matched 1 of 1 times in 0/1 (expected always) and 0 of 1 times in +/− (expected 1 in 2). ' + end);
+  const full = readout('ghz', 'X', Array.from({ length: 200 }, () => r(1, 'X', 0, 1)));
+  assert.equal(full, 'Started as GHZ, (|000⟩ + |111⟩)/√2. Carol measures in +/−. 200 runs. Carol got + in 0 and − in 200 (Born rule: 1 in 2 each). ' +
+    'After −, Alice and Bob matched 0 of 200 times in +/− (expected never). Whatever Carol gets, Alice and Bob are left with a Bell pair. The boxes are full. Press Clear to start again.');
+  assert.equal(pairLine('w', 'X', 0), 'Alice and Bob now share (|00⟩ + |01⟩ + |10⟩)/√3: entangled, but less than a Bell pair.');
+  assert.equal(ketText(vec([s2, 0.5, 0.5, 0])), '0.71|00⟩ + 0.50|01⟩ + 0.50|10⟩');
+});
+
+test('the leftover pair keeps complex phases: (|000⟩ + i|010⟩ + |101⟩ + i|111⟩)/2', () => {
+  const v = Array.from({ length: 8 }, () => q.c(0));
+  v[0] = q.c(0.5); v[2] = q.c(0, 0.5); v[5] = q.c(0.5); v[7] = q.c(0, 0.5);
+  const m = pairMatrix(v), p = q.c(0.25), up = q.c(0, -0.25), dn = q.c(0, 0.25), o = q.c(0);
+  [[p, up, o, o], [dn, p, o, o], [o, o, p, up], [o, o, dn, p]].forEach((row, i) => row.forEach((x, j) => closeC(m[i][j], x)));
 });

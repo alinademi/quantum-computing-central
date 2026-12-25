@@ -120,7 +120,8 @@ export const grid = (count: number): [number, number] => GRIDS.find(([w, h]) => 
 
 /** A number with a true minus sign, rounded to d decimals, trailing zeros dropped, and never "−0". */
 export function num(x: number, d: number): string {
-  const t = Number(x.toFixed(d)), s = String(Math.abs(t));
+  // The 1e-9 keeps a tie such as 0.0375, just under it in binary, rounding away from 0.
+  const m = Math.round(Math.abs(x) * 10 ** d + 1e-9) / 10 ** d, t = x < 0 ? -m : m, s = String(m);
   return t < 0 ? `−${s}` : s;
 }
 /** True when the rounded text of x is x itself, so "=" is honest; else the text needs "≈" or "about". */
@@ -190,9 +191,17 @@ export function describe(deg: number, o: Obs, t: Tally): string {
   const counts = `${count(t.n)} shots: ${count(t.plus)} gave +1 and ${count(neg)} gave −1, so their average is ${val(avg, 3)}.`;
   const full = t.n >= CAP ? ' The run is full.' : '';
   if (sd === 0) return `${head} ${counts} ${sure}, so the average is exactly ${A}.${full}`;
-  const w = miss(sd, t.n), err = Math.abs(avg - e), inside = err <= w;
-  return `${head} ${counts} Typical error of an average of ${count(t.n)} shots: about ${num(w, 3)} (one standard deviation, the shaded band). Realized error here: ${errText(err)}, so this one is ${inside ? 'inside the band.' : 'outside the band. This can happen: the band is not a confidence guarantee.'}${full}`;
+  const w = miss(sd, t.n), err = Math.abs(avg - e), inside = err <= w + DUST;
+  // Two equal printed numbers must not seem to contradict the verdict.
+  const near = Math.abs(err - w) < DUST ? ', exactly on its edge' : num(err, 3) === num(w, 3) ? ', by less than the rounded numbers show' : '';
+  return `${head} ${counts} Typical error of an average of ${count(t.n)} shots: about ${num(w, 3)} (one standard deviation, the shaded band). Realized error here: ${err < 0.0005 || exact(err, 3) ? '' : 'about '}${errText(err)}, so this one is ${inside ? 'inside' : 'outside'} the band${near}.${inside ? '' : ' This can happen: the band is not a confidence guarantee.'}${full}`;
 }
+
+/** Labels in the pictures: "exact ⟨Z⟩ = 0.5", "average 0.54", "+1: 77" and "1,000 shots". */
+export const meanText = (o: Obs, e: number): string => `exact ⟨${o}⟩ ${exact(e, MEAN_D) ? '=' : '≈'} ${num(e, MEAN_D)}`;
+export const averageText = (avg: number): string => `average ${num(avg, 3)}`;
+export const pileText = (r: Result, k: number): string => `${r === 1 ? '+1' : '−1'}: ${k}`;
+export const axisText = (shots: number): string => `${count(shots)} shots`;
 
 /** The slider's spoken value: "60 degrees. Exact average of Z: 0.5". */
 export function sliderText(deg: number, o: Obs): string {
@@ -208,8 +217,8 @@ export function band(e: number, sd: number, n: number): [number, number] {
 
 
 export const guess = makeGuess({
-  question: 'Start as 0, then apply RY(60°). What is the ideal average of repeated Z results?',
-  choices: ['0', '0.5', '0.75'],
-  answer: [0, 0.5, 0.75].findIndex((v) => Math.abs(expectation(prepare(60), 'Z') - v) < 1e-9),
-  why: 'Set RY to 60° and measure Z: +1 has chance 3/4, −1 has chance 1/4, giving the mean 1/2.',
+  question: 'Keep the start, 0 turned by RY(60°), but measure X. About what is the ideal average of many results?',
+  choices: ['0', '0.5', '0.87'],
+  answer: [0, 0.5, 0.87].findIndex((v) => Math.abs(expectation(prepare(60), 'X') - v) < 0.005),
+  why: 'Pick Measure X under Observable: +1 has chance about 0.933 and −1 about 0.067, so the mean is √3/2, about 0.87. The same qubit has mean 0.5 for Z.',
 });

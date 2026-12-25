@@ -263,6 +263,9 @@ test('tidy removes float dust only', () => {
 
 test('Guess and exact Bell joint distribution table; impossible conditionals explicitly rejected', () => {
   assert.equal(ns.guess.choices[ns.guess.answer],'Still 50/50');
+  assert.equal(ns.guess.question, 'On a Bell pair, Alice changes from 0/1 to +/− while Bob measures 0/1. What happens to Bob’s own odds?');
+  assert.deepEqual(ns.guess.choices, ['Now mostly 0', 'Now mostly 1', 'Still 50/50']);
+  assert.equal(ns.guess.why, 'Under “Alice, with her half of each pair”, pick “does nothing”, “measures 0/1” and “measures +/−” in turn, and press “Send 100 pairs” each time. Bob’s ideal 0/1 odds stay 50/50 in every setting; his counts vary a little by chance.');
   const bell=ns.bellPair();
   for(const a of ['z','x'] as const) for(const b of ['z','x'] as const) {
     const expected=a===b?[[0.5,0],[0,0.5]]:[[0.25,0.25],[0.25,0.25]];
@@ -274,4 +277,40 @@ test('Guess and exact Bell joint distribution table; impossible conditionals exp
     }
   }
   assert.throws(()=>ns.sameGiven(q.basis(2,0),'z','z'),/impossible outcome/);
+});
+
+test('the readout: Bob\'s counts for each choice, the exact odds, the spread, and the phoned results', () => {
+  const mk = (alice: ns.Choice, rows: [ns.Bit | null, ns.Bit, number][]): ns.Shot[] => rows.flatMap(([a, b, n]) => Array.from({ length: n }, () => ({ alice, a, b })));
+  const none = { none: [], z: [], x: [] };
+  const head = (b: string) => `Each pair started as 00, then a Hadamard gate on Alice's qubit and a CNOT made a Bell pair. Bob measured ${b} on every pair. `;
+  const born = (b: string) => `Born rule: Bob reads ${b} with chance 50% in every case, so his results alone cannot tell him what Alice did.`;
+  assert.equal(ns.readout(none, 'x', false, 'none', false), head('+/−') + 'Alice did nothing: no pairs yet. Alice measured 0/1: no pairs yet. Alice measured +/−: no pairs yet. ' + born('−'));
+  assert.equal(ns.readout(none, 'z', true, 'none', false), head('0/1') + 'Alice did nothing: no pairs yet. Alice measured 0/1: no pairs yet. Alice measured +/−: no pairs yet. ' + born('1') + ' Alice has no results to phone yet: she has not measured.');
+  // Counts written by hand: 100 pairs with nothing done, 100 with 0/1 (always the same bit), 200 with +/− (no link to 0/1).
+  const g = {
+    none: mk('none', [[null, 0, 52], [null, 1, 48]]),
+    z: mk('z', [[0, 0, 55], [1, 1, 45]]),
+    x: mk('x', [[0, 0, 50], [0, 1, 46], [1, 0, 44], [1, 1, 60]]),
+  };
+  const counts = 'Alice did nothing: Bob read 1 on 48 of 100 pairs (48%). Alice measured 0/1: Bob read 1 on 45 of 100 pairs (45%). Alice measured +/−: Bob read 1 on 106 of 200 pairs (53%). ';
+  // √(100/4) = 5 and √(200/4) = 7.07.
+  assert.equal(ns.readout(g, 'z', false, 'z', false), head('0/1') + counts + born('1') + " Chance alone moves a count of 100 pairs by about 5 either way. Turn on the phone to sort Bob's results by Alice's.");
+  assert.equal(ns.readout(g, 'z', true, 'x', true), head('0/1') + counts + born('1') + " Chance alone moves a count of 200 pairs by about 7 either way. By phone, sorted by Alice's results:" +
+    ' Alice measured 0/1. When she read 0, Bob read 0 on 55 of 55; when she read 1, Bob read 1 on 45 of 45. Born rule: 100% and 100%.' +
+    ' Alice measured +/−. When she read +, Bob read 0 on 50 of 96; when she read −, Bob read 1 on 60 of 104. Born rule: 50% and 50%. This group is full.');
+  // Only the group with nothing done: there is nothing to sort.
+  assert.equal(ns.readout({ ...none, none: g.none }, 'z', false, 'none', false), head('0/1') + 'Alice did nothing: Bob read 1 on 48 of 100 pairs (48%). Alice measured 0/1: no pairs yet. Alice measured +/−: no pairs yet. ' + born('1') + ' Chance alone moves a count of 100 pairs by about 5 either way.');
+});
+
+test('no odds given a result Alice never gets, whichever of her two results that is', () => {
+  assert.throws(() => ns.sameGiven(q.basis(2, 2), 'z', 'z'), /^RangeError: sameGiven: cannot condition on an impossible outcome$/);
+});
+
+test('small boxes: the pitch goes down in steps of 0.25 and at least one dot fits across', () => {
+  assert.deepEqual(ns.pileGrid(5.3, 100, 1), { pitch: 5.25, cols: 1 });
+  assert.deepEqual(ns.pileGrid(100, 5.3, 1), { pitch: 5.25, cols: 19 });
+});
+
+test('the heading over each pile, and what the readout calls each choice', () => {
+  assert.deepEqual(ns.HEAD, { none: 'nothing', z: '0/1', x: '+/−' });
 });

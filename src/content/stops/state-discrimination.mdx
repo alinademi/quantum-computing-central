@@ -13,11 +13,11 @@ import TellApart from '../../components/tools/TellApart.astro';
 
 <Depth level="kid">
 
-Your friend flips a coin and, by the result, hides one of two arrows in a box. These arrows stand for real amplitudes, not Bloch arrows: a right angle here is half a turn on the Bloch sphere. You know what both arrows look like. You may ask the box one question, and then the game is over.
+Your friend flips a coin and, by the result, hides one of two arrows in a box. Each arrow stands for a state of a qubit, drawn by its two amplitudes: 0 points along one line, 1 at a right angle to it. (On the [Bloch sphere](/learn/bloch/), another picture, 0 and 1 point opposite ways.) You know what both arrows look like. You may ask the box one question, and then the game is over.
 
 If the two arrows point at right angles, there is a question that tells them apart every time.
 
-If they are not at right angles, the box can give the same answer for either arrow. Now you must choose. You can guess, and be right as often as anyone can, but sometimes be wrong. Or you can allow a third answer, “not sure”: then you are never wrong, but sometimes unsure.
+If they are not at right angles, the box can give the same answer for either arrow. Now you must choose. You can guess, and be right as often as anyone can, but sometimes be wrong. Or you can allow a third answer, “not sure”, and name an arrow only when you are certain: then you are never wrong, but sometimes unsure.
 
 Where the picture breaks: a real arrow can be checked again and again. We can measure a qubit again, but that need not reveal its original state; quantum theory says you cannot make fresh perfect copies of arbitrary unknown states.
 
@@ -27,11 +27,11 @@ Where the picture breaks: a real arrow can be checked again and again. We can me
 
 Orthogonal states, like |0⟩ and |1⟩, are easy: measure 0 or 1, and the result names the state every time.
 
-Now take |0⟩ and |+⟩. A qubit that started as |0⟩ gives 0 every time. One that started as |+⟩ has equal amplitudes for 0 and 1, so a measurement gives either with equal chance. A 0 can come from either state. Applying the same unitary gate to both cannot make them easier to tell apart: it keeps the overlap c = |⟨ψ₀|ψ₁⟩| the same. If c is above 0, every measurement has a result both states can give.
+Now take |0⟩ and |+⟩. A qubit that started as |0⟩ gives 0 every time. One that started as |+⟩ has equal amplitudes for 0 and 1, so a measurement gives either with equal chance. A 0 can come from either state. Applying the same unitary gate to both cannot make them easier to tell apart: it keeps the overlap c = |⟨ψ₀|ψ₁⟩| the same, here 1/√2, about 0.71. If c is above 0, every measurement has a result both states can give.
 
-Say a fair coin picks the state. The best guess (Helstrom) measures in a basis set evenly around both states. It is right with chance ½(1 + √(1 − c²)): about 85% here, against 75% for measuring 0 or 1.
+Say a fair coin picks the state. The best guess (Helstrom) measures in a basis set evenly around both states. If the states are at an angle γ, so that c = cos γ, each one is 45° − γ/2 away from its own basis direction. So the guess is right with chance cos²(45° − γ/2) = ½(1 + sin γ) = ½(1 + √(1 − c²)): about 85% here, against 75% for measuring 0 or 1.
 
-Or allow a third result, “not sure”, and never be wrong. Then you name the state with chance 1 − c at most: about 29% here.
+Or, with the same fair coin, allow a third result, “not sure”, and never be wrong. Then you name the state with chance 1 − c at most: about 29% here.
 
 </Depth>
 
@@ -43,9 +43,9 @@ $$
 P_{\text{best}} = \tfrac12 + \tfrac12\lVert p_0\rho_0 - p_1\rho_1\rVert_1
 $$
 
-The projector onto the positive eigenspace of $p_0\rho_0 - p_1\rho_1$ reaches it. More outcomes or helper qubits cannot beat it: any rule ending in a guess is itself a two-outcome POVM.
+To see why, put $E_1 = I - E_0$ and $\Gamma = p_0\rho_0 - p_1\rho_1$. The chance to be right is then $p_1 + \operatorname{tr}(E_0\Gamma)$. Since $0 \le E_0 \le I$, that trace is at most the sum of the positive eigenvalues of $\Gamma$, and the projector $E_0$ onto the positive eigenspace reaches it. All eigenvalues add up to $p_0 - p_1$ and their absolute values to $\lVert\Gamma\rVert_1$, so the positive ones add up to $\tfrac12(\lVert\Gamma\rVert_1 + p_0 - p_1)$, which gives the formula. More outcomes or helper qubits cannot beat it: any rule ending in a guess is itself a two-outcome POVM.
 
-For pure states with overlap $c = |\langle\psi_0|\psi_1\rangle|$,
+For pure states with overlap $c = |\langle\psi_0|\psi_1\rangle|$, look at a plane that holds both. There $\Gamma$ has two eigenvalues, with sum $p_0 - p_1$ and product $-p_0p_1(1 - c^2) \le 0$, so $\lVert\Gamma\rVert_1$ is their difference and
 
 $$
 P_{\text{best}} = \tfrac12\left(1 + \sqrt{1 - 4p_0p_1c^2}\right)
@@ -59,7 +59,7 @@ $$
 P_? = c, \qquad P_{\text{right}} = 1 - c
 $$
 
-This is the Ivanovic–Dieks–Peres limit. With $n$ independent copies of the same state, the joint overlap is $c^n$, so both optimal joint measurements improve when $0<c<1$; identical or orthogonal states stay at their respective limits ([hypothesis testing](/learn/hypothesis-testing/)).
+This is the Ivanovic–Dieks–Peres limit. With $n$ independent copies of the same state, the joint overlap is $c^n$, so for equal priors both optimal joint measurements improve when $0<c<1$; identical or orthogonal states stay at their respective limits ([hypothesis testing](/learn/hypothesis-testing/)).
 
 </Depth>
 

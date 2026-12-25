@@ -265,7 +265,11 @@ test('board layout: dots stay inside their cell, and a full cell still fits', ()
 });
 
 test('Guess and weighted-question counterexample to a distribution-free 8/9 bound', () => {
-  assert.equal(ms.guess.choices[ms.guess.answer], '8 wins in 9');
+  // By hand: row 3 becomes −1, −1, −1, product −1, so its three asks lose; the other six still win.
+  assert.deepEqual(ms.guess.choices, ['6', '8', '9']);
+  assert.equal(ms.guess.choices[ms.guess.answer], '6');
+  assert.equal(ms.guess.question, 'In the starting sheets only row 3, column 3 differs. Flip Alice’s sign there, so both sheets agree. How many of the nine asks then win?');
+  assert.equal(ms.guess.why, 'In Alice’s sheet, press row 3, column 3: 6 of the 9 asks win. Her row 3 now multiplies to −1, so she breaks her rule each time she is asked row 3. Signs that agree everywhere cannot keep all six rules.');
   const pairs = ms.pairWins(ms.BEST_ALICE, ms.BEST_BOB).flat();
   assert.equal(pairs.filter(Boolean).length, 8);
   // Concentrate all probability on a legal winning pair: the same fixed plan wins every round.
@@ -299,4 +303,43 @@ test('independent projector-overlap oracle: every consistent joint answer has ex
       assert.equal(r.alice[y],r.bob[x]);
     }
   }
+});
+
+test('the readouts after a press, a flip and the way back to the best plan', () => {
+  const start = 'Alice and Bob answer from sheets written before the game. ';
+  const win: ms.Round = { x: 1, y: 2, alice: [1, 1, 1], bob: [1, 1, -1], won: true };
+  const loss: ms.Round = { x: 2, y: 2, alice: [-1, -1, 1], bob: [1, 1, -1], won: false };
+  const one = start + 'Alice was asked row 2 and said +1, +1, +1 (product +1). Bob was asked column 3 and said +1, +1, −1 (product −1). In the shared cell, row 2, column 3, Alice said +1 and Bob said +1. Won.';
+  assert.equal(ms.playedWords('fixed', [win], [win], ms.BEST_ALICE, ms.BEST_BOB), one);
+  assert.equal(ms.playedWords('fixed', [win], [loss, loss, win], ms.BEST_ALICE, ms.BEST_BOB), one + ' On the board so far: 1 won of 3.');
+  assert.equal(ms.playedWords('fixed', [win, loss], [win, loss], ms.BEST_ALICE, ms.BEST_BOB), start + '2 rounds: 1 won, 1 lost. Every loss came when the referee asked row 3 with column 3. With these sheets 8 of the 9 asks win, so the exact win chance is 8/9 (about 89%).');
+  // By hand: Alice's first row now multiplies to −1, so its three asks lose, and row 3 with column 3 still loses: 5 of 9.
+  const a = ms.copy(ms.BEST_ALICE); a[0][1] = -1;
+  assert.equal(ms.flipWords('alice', 0, 1, a, ms.BEST_BOB), "Alice's sheet, row 1, column 2 is now −1. With these sheets 5 of the 9 asks win, so the exact win chance is 5/9 (about 56%). Board cleared: play to test them.");
+  assert.equal(ms.flipWords('bob', 0, 1, a, ms.BEST_BOB), "Bob's sheet, row 1, column 2 is now +1. With these sheets 5 of the 9 asks win, so the exact win chance is 5/9 (about 56%). Board cleared: play to test them.");
+  assert.equal(ms.bestWords(), 'Back to the best plan: the sheets differ only in row 3, column 3, so 8 of the 9 asks win, an exact win chance of 8/9 (about 89%). Board cleared.');
+});
+
+test('Y⊗Z sits in row 1, column 2, with Y on the first qubit', () => {
+  // Y = [[0, −i], [i, 0]] on the slow index, Z = diag(1, −1) on the fast one.
+  const want = [[0, 0, -1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, -1, 0, 0]];
+  ms.cellMatrix(0, 1).forEach((row, i) => row.forEach((x, j) => { close(x.re, 0); close(x.im, want[i][j]); }));
+});
+
+test('every reason for a loss, equal sheets, three cells that differ, one round, no losses', () => {
+  const said = (alice: ms.Sign[], bob: ms.Sign[]) => ms.roundWords('fixed', { x: 0, y: 1, alice, bob, won: false }).split(/(?=Lost)/)[1];
+  assert.equal(said([1, -1, 1], [-1, 1, 1]), "Lost: Alice's row does not multiply to +1.");
+  assert.equal(said([1, 1, 1], [1, 1, 1]), "Lost: Bob's column does not multiply to −1.");
+  assert.equal(said([1, 1, 1], [-1, 1, 1]), 'Lost: they disagree on the shared cell.');
+  assert.equal(said([1, -1, 1], [1, 1, 1]), "Lost: Alice's row does not multiply to +1, and Bob's column does not multiply to −1, and they disagree on the shared cell.");
+  const ones: ms.Sheet = [[1, 1, 1], [1, 1, 1], [1, 1, 1]], minus: ms.Sheet = [[1, 1, 1], [1, 1, 1], [-1, -1, -1]];
+  assert.equal(ms.sheetWords(ones, ones), "Alice's rows that multiply to +1: 3 of 3. Bob's columns that multiply to −1: 0 of 3. The two sheets are the same, so Alice and Bob always agree, but one grid always breaks at least one of the six rules. 0 of the 9 asks win, so the exact win chance is 0/9 (0%).");
+  assert.equal(ms.sheetWords(ones, minus), "Alice's rows that multiply to +1: 3 of 3. Bob's columns that multiply to −1: 3 of 3. The sheets differ in 3 cells: row 3, column 1; row 3, column 2 and row 3, column 3. 6 of the 9 asks win, so the exact win chance is 6/9 (about 67%).");
+  const r: ms.Round = { x: 0, y: 0, alice: [1, 1, 1], bob: [1, 1, -1], won: true };
+  assert.equal(ms.batchWords('fixed', [r], ones, minus), 'Alice and Bob answer from sheets written before the game. 1 round: 1 won, 0 lost. With these sheets 6 of the 9 asks win, so the exact win chance is 6/9 (about 67%).');
+  assert.match(ms.flipWords('bob', 2, 0, ones, minus), /^Bob's sheet, row 3, column 1 is now −1\. With these sheets 6 of the 9 asks win/);
+});
+
+test('dots fill a cell of side 12 with 4 across from the bottom left: dot 5 is second in the second row', () => {
+  assert.deepEqual(ms.dotIn(5, 12, 4), [4.5, 7.5]);
 });

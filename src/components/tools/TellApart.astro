@@ -2,7 +2,7 @@
 import { stableId } from '../../lib/uid.ts';
 // Sends fresh copies of one of two known qubit states and measures each once. Every chance is the Born rule <ψ|E_k|ψ>
 // of a valid measurement from sims/state-discrimination.ts, checked there against the Helstrom bound and the IDP limit.
-import { GAMMA, STRATEGIES, NAMES, BATCH, rates, oddsText, describe, recipeText, valueText, overlap, num } from '../../lib/sims/state-discrimination.ts';
+import { GAMMA, STRATEGIES, NAMES, BATCH, rates, oddsText, describe, recipeText, valueText, overlapText } from '../../lib/sims/state-discrimination.ts';
 const uid = stableId('ta-', Astro.url.pathname);
 const start = oddsText(rates('best', GAMMA.start));
 const presets = [
@@ -32,7 +32,7 @@ const kinds = [
     <div class="angle">
       <div class="row"><label for={`${uid}-g`}>Angle between the states</label><output for={`${uid}-g`}>{GAMMA.start}°</output></div>
       <input id={`${uid}-g`} type="range" min={GAMMA.min} max={GAMMA.max} step="1" value={GAMMA.start} aria-valuetext={valueText(GAMMA.start)} />
-      <p class="hint" data-overlap>Overlap |⟨ψ₀|ψ₁⟩| = {num(overlap(GAMMA.start))}</p>
+      <p class="hint" data-overlap>{overlapText(GAMMA.start)}</p>
       <div class="presets" role="group" aria-label="Set the angle">
         {presets.map(({ deg, said }) => (
           <button type="button" data-g={deg} aria-pressed={deg === GAMMA.start ? 'true' : 'false'}>{deg}°<span class="visually-hidden">, {said}</span></button>
@@ -58,7 +58,7 @@ const kinds = [
 </qce-tell-apart>
 
 <script>
-  import { BATCH, EACH, table, rates, oddsText, describe, recipeText, valueText, overlap, num, parts, batch, tally, totals, kind, grid, say as pick, type Strategy, type Shot, type Sent, type Said } from '../../lib/sims/state-discrimination.ts';
+  import { BATCH, EACH, countText, table, rates, oddsText, describe, recipeText, valueText, overlapText, overlap, parts, batch, tally, totals, kind, grid, say as pick, type Strategy, type Shot, type Sent, type Said } from '../../lib/sims/state-discrimination.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2, RAD = Math.PI / 180;
@@ -91,13 +91,13 @@ const kinds = [
         range.value = String(gamma);
         out.textContent = `${gamma}°`;
         range.setAttribute('aria-valuetext', valueText(gamma));
-        hint.textContent = `Overlap |⟨ψ₀|ψ₁⟩| = ${num(overlap(gamma))}`;
+        hint.textContent = overlapText(gamma);
         presets.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.g! === gamma)));
         recipe.textContent = recipeText(strat, gamma);
         const t = oddsText(rates(strat, gamma)), n = totals(counts());
         (['right', 'wrong', 'unsure'] as const).forEach((k) => {
           $(`[data-p="${k}"]`).textContent = t[k];
-          $(`[data-n="${k}"]`).textContent = shown ? `${n[k]} of ${shown} shots` : '';
+          $(`[data-n="${k}"]`).textContent = countText(n[k], shown);
         });
         draw();
       };

@@ -7,6 +7,7 @@
 // - No-signaling (no-communication theorem): every local CPTP map on Alice's qubit leaves Bob's reduced state unchanged
 //   rho_B = tr_A |psi><psi|, so it changes none of Bob's odds (Aaronson, Intro to QIS lecture notes, 6.1.3).
 import { makeGuess } from '../guess.ts';
+import { pct } from '../draw.ts';
 import { c, add, mul, conj, abs2, scale, inner, tensor, ket0, ket1, plus, minus, H, apply1, cnot, basis, draw, type State, type Matrix } from '../quantum.ts';
 
 export type Basis = 'z' | 'x';
@@ -124,6 +125,34 @@ export function tally(shots: readonly Shot[]): Tally {
 /** Standard deviation of a count with chance p over n independent tries (binomial): sqrt(n p (1 - p)). */
 export const spread = (n: number, p: number): number => Math.sqrt(n * p * (1 - p));
 
+// ---- Words for the readout
+
+export const HEAD: Record<Choice, string> = { none: 'nothing', z: '0/1', x: '+/−' };
+const DID: Record<Choice, string> = { none: 'Alice did nothing', z: 'Alice measured 0/1', x: 'Alice measured +/−' };
+
+/** What the readout says for Bell pairs already measured, one group per choice of Alice's. `last` is the group sent last;
+ *  `full` says that the group Alice has picked now can hold no more. */
+export function readout(groups: Record<Choice, readonly Shot[]>, bob: Basis, phone: boolean, last: Choice, full: boolean): string {
+  const pair = bellPair(), [B0, B1] = NAMES[bob], p1 = tidy(bobOdds(pair, 'none', bob)[1]);
+  const parts = CHOICES.map((ch) => {
+    const t = tally(groups[ch]);
+    return t.n ? `${DID[ch]}: Bob read ${B1} on ${t.bob[1]} of ${t.n} pairs (${pct(t.bob[1] / t.n)})` : `${DID[ch]}: no pairs yet`;
+  });
+  let txt = `Each pair started as 00, then a Hadamard gate on Alice's qubit and a CNOT made a Bell pair. Bob measured ${HEAD[bob]} on every pair. ${parts.join('. ')}. ` +
+    `Born rule: Bob reads ${B1} with chance ${pct(p1)} in every case, so his results alone cannot tell him what Alice did.`;
+  const n = groups[last].length;
+  if (n) txt += ` Chance alone moves a count of ${n} pairs by about ${Math.round(spread(n, p1))} either way.`;
+  const measured = (['z', 'x'] as const).filter((ch) => groups[ch].length);
+  if (phone) {
+    txt += measured.length ? ' By phone, sorted by Alice\'s results:' : ' Alice has no results to phone yet: she has not measured.';
+    for (const ch of measured) {
+      const t = tally(groups[ch]), [A0, A1] = NAMES[ch], [q0, q1] = sameGiven(pair, ch, bob).map(tidy);
+      txt += ` ${DID[ch]}. When she read ${A0}, Bob read ${B0} on ${t.same[0]} of ${t.seen[0]}; when she read ${A1}, Bob read ${B1} on ${t.same[1]} of ${t.seen[1]}. Born rule: ${pct(q0)} and ${pct(q1)}.`;
+    }
+  } else if (measured.length) txt += ' Turn on the phone to sort Bob\'s results by Alice\'s.';
+  return full ? txt + ' This group is full.' : txt;
+}
+
 /** Dots one pile is sized for: half a full group plus four standard deviations, so piles almost never outgrow it. */
 export const PILE_FIT = Math.ceil(CAP / 2 + 4 * spread(CAP, 0.5));
 
@@ -138,5 +167,5 @@ export const guess = makeGuess({
   question: 'On a Bell pair, Alice changes from 0/1 to +/− while Bob measures 0/1. What happens to Bob’s own odds?',
   choices: ['Now mostly 0', 'Now mostly 1', 'Still 50/50'],
   answer: [1, 0, 0.5].findIndex(p => Math.abs(bobOdds(bellPair(), 'x', 'z')[0] - p) < 1e-9),
-  why: 'Send pairs with Alice doing nothing, measuring 0/1, or measuring +/−. Bob’s ideal 0/1 odds stay 50/50 in every setting.',
+  why: 'Under “Alice, with her half of each pair”, pick “does nothing”, “measures 0/1” and “measures +/−” in turn, and press “Send 100 pairs” each time. Bob’s ideal 0/1 odds stay 50/50 in every setting; his counts vary a little by chance.',
 });

@@ -1,7 +1,7 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 // Runs two real copy machines (gate circuits) on an input you set, then reads both outputs with Born rule odds, beside the counts two true copies would give, so each machine's failure shows up in measured shots.
-import { PRESETS, OUTCOMES, predict, amp, degrees, inputText, idleText } from '../../lib/sims/no-cloning.ts';
+import { PRESETS, OUTCOMES, predict, amp, degrees, inputText, idleText, valueText } from '../../lib/sims/no-cloning.ts';
 import { pct } from '../../lib/draw.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
 
@@ -13,7 +13,7 @@ const said: Record<string, string> = { '|0⟩': 'zero', '|+⟩': 'plus', '|−�
 <qce-copy-machine class="tool">
   <div class="knob">
     <div class="row"><label for={`${uid}-deg`}>Turn the input</label><output for={`${uid}-deg`} class="doto">{degrees(START)}</output></div>
-    <input id={`${uid}-deg`} type="range" min="-180" max="180" step="1" value={START} aria-valuetext={`${degrees(START)}: input ${inputText(START)}`} />
+    <input id={`${uid}-deg`} type="range" min="-180" max="180" step="1" value={START} aria-valuetext={valueText(START)} />
     <p class="hint">The input starts as 0 and is turned by this angle with an RY gate. The machine is not told the angle.</p>
     <div class="picks" role="group" aria-label="Preset inputs">
       {PRESETS.map((x) => <button type="button" data-deg={x.deg} aria-pressed={x.deg === START ? 'true' : 'false'}>{x.name}<span class="visually-hidden">, {said[x.name]}, turned {degrees(x.deg)}</span></button>)}
@@ -87,7 +87,7 @@ const said: Record<string, string> = { '|0⟩': 'zero', '|+⟩': 'plus', '|−�
 </qce-copy-machine>
 
 <script>
-  import { CAP, predict, shot, expected, amp, degrees, inputText, idleText, reportText, pileGrid, slot, fillHeight, type Machine, type Check, type Prediction } from '../../lib/sims/no-cloning.ts';
+  import { CAP, FULL, valueText, predict, shot, expected, amp, degrees, inputText, idleText, reportText, pileGrid, slot, fillHeight, type Machine, type Check, type Prediction } from '../../lib/sims/no-cloning.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, pct } from '../../lib/draw.ts';
 
   class CopyMachine extends HTMLElement {
@@ -139,7 +139,7 @@ const said: Record<string, string> = { '|0⟩': 'zero', '|+⟩': 'plus', '|−�
       function say(full = false) {
         const N = total();
         let s = N ? reportText(deg, m, check, n) : idleText(deg, m);
-        if (full || N >= CAP) s += ' The piles are full. Press Clear to run again.';
+        if (full || N >= CAP) s += FULL;
         readout.textContent = s;
       }
 
@@ -147,7 +147,7 @@ const said: Record<string, string> = { '|0⟩': 'zero', '|+⟩': 'plus', '|−�
       function show() {
         P = predict(deg, m, check);
         out.textContent = degrees(deg);
-        slider.setAttribute('aria-valuetext', `${degrees(deg)}: input ${inputText(deg)}`);
+        slider.setAttribute('aria-valuetext', valueText(deg));
         text('[data-in]', inputText(deg));
         for (let i = 0; i < 4; i++) { text(`[data-o="${i}"]`, amp(P.out[i].re)); text(`[data-t="${i}"]`, amp(P.two[i].re)); }
         text('[data-match]', pct(P.match));

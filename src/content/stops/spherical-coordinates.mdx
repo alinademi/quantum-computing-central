@@ -2,7 +2,7 @@
 description: "Use two angles to place a point on a sphere, then convert between these angles and Cartesian coordinates."
 answer: "On the unit sphere, θ measures the angle down from the positive z axis and φ measures the angle around from the positive x axis toward positive y. The point is (sin θ cos φ, sin θ sin φ, cos θ). At either pole the angle φ is not defined by the point. These are the angles used for a pure qubit's Bloch vector."
 myth:
-  claim: "Two different azimuth angles must give two different points on a sphere."
+  claim: "Two different azimuth angles (angles around the z axis) must give two different points on a sphere."
   truth: "At the north pole θ = 0, the point is (0, 0, 1) for both φ = 0 and φ = π/2, and indeed for every azimuth."
 ---
 import Depth from '../../components/stop/Depth.astro';
@@ -17,7 +17,7 @@ Imagine a ball of radius one centered at the origin of a space grid. The positiv
 
 The first angle, theta ($\theta$), tells us how far down from the top a spot is. The second angle, phi ($\phi$), tells us how far around the equator its direction points. With both angles at $90^\circ$, we are on the equator at $(0,1,0)$, the end of the positive y axis.
 
-At the top or bottom, turning around the equator does not change the spot. So the second angle cannot be read from a pole. We use the same map to draw a qubit on the Bloch sphere, but the point on that map is not the location of a real qubit in space.
+At the top or bottom, turning around the equator does not change the spot. So the second angle cannot be read from a pole. A qubit is the quantum version of a bit. We use the same map, called the Bloch sphere, to draw its state as a spot on a ball, but the spot is not the location of a real qubit in space.
 
 </Depth>
 
@@ -36,7 +36,7 @@ $$
 
 For the unit sphere $R=1$. When $\theta=\pi/2$ and $\phi=\pi/2$, this gives $(0,1,0)$. When $\theta=\pi/3$ and $\phi=\pi/4$, it gives $(\sqrt6/4,\sqrt6/4,1/2)$. Both points are at distance one from the origin.
 
-At the north pole $\theta=0$ or the south pole $\theta=\pi$, any azimuth gives the same point. If $R=0$, the point is the origin and neither angle has a defined direction. The Bloch sphere uses $R=1$ for pure qubits.
+At the north pole $\theta=0$ or the south pole $\theta=\pi$, any azimuth gives the same point. If $R=0$, the point is the origin and neither angle has a defined direction. The [Bloch sphere](/learn/bloch/), the map of one-qubit states, uses $R=1$ for pure states.
 
 </Depth>
 

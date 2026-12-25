@@ -84,4 +84,12 @@ Lesson text: 03ced9b8b2debaf1975cafea977ea83e38ffd814.
 | spectral-theorem-r07 | Lab numbers are plain decimals with nine places, for tiny values too | PROVEN | Test "numbers show as plain decimals with nine places"; it failed before f87b7344 |
 
 - F3 is closed: the shared reader now takes the limits of each lab, and the message here says -100 to 100 and at most 2 rows and 2 columns.
-- A planted wrong value passed the old tests in 10 of 13 computed lab rows. All are caught now (18739ff1).
+- A planted wrong value passed the old tests in 10 of 13 computed lab rows. This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (127 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 41 of 127 changes passed. Found by this: no test read the answer for a matrix that is not normal, and the two printed checks could be a fixed 0 (F4, P2). Fixed in ec3d2914.
+- Now: 18 of 127 pass. Eight are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other ten cannot change a result: zero prints the same on both paths; the message about a zero gap cannot occur, because equal eigenvalues are handled before (two); for a normal matrix the two off-diagonal entries have equal size, so one of the four zero tests is enough (five); a zero imaginary part returns earlier (two).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

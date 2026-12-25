@@ -71,4 +71,12 @@ Lesson text: 4ddbe9fbd02c3492054d42e27fb52f45b42a0c89.
 | trace-r04 | Engineer: S⁻¹ = S† exactly when S is unitary; the tilt matrix is unitary only at t = 0 | PROVEN | Columns (1, 0) and (t, 1) have inner product t |
 
 - F1, F2 and F3 are closed by these rows.
-- A planted wrong value passed the old tests in 6 of 8 lab rows. All are caught now (18739ff1).
+- A planted wrong value passed the old tests in 6 of 8 lab rows. This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (45 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 23 of 45 changes passed. Found by this: no test read the text of the shape messages (F4, P2). Fixed in b201c1e1.
+- Now: 10 of 45 pass. All 10 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

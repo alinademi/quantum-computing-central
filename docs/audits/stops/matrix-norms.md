@@ -87,3 +87,11 @@ Lesson text: 0b293748eba5ff53b9a11945128ac46b596827a2.
 | mn-19 | Lab: a comma is refused, and the hint gives it no meaning. This replaces mn-16 and the fix of F1 | PROVEN | Test "a comma is refused"; the old hint was wrong from the day the shared reader changed, fixed in 851f390f |
 
 - The point under "Not checked" on the svd-polar comma is closed: the shared reader refuses it there too.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (32 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 12 of 32 changes passed. Found by this: no test read the labels of the rows that only a 2 by 2 matrix gets (P3). Fixed in 59cb90fe.
+- Now: 7 of 32 pass. All 7 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

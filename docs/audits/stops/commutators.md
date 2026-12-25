@@ -71,4 +71,12 @@ Lesson text: d2776a719f99d1188c7fff85d31adb3bd3baf4c2.
 
 - F1 is closed by the first row.
 - F2, P2, found and fixed here: the engineer level used "direct sum" and "ker", which no needed lesson explains.
-- A planted wrong value passed the old tests in 7 of 8 lab rows. All are caught now (18739ff1).
+- A planted wrong value passed the old tests in 7 of 8 lab rows. This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (80 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 32 of 80 changes passed. Found by this: showing "Yes, a common orthonormal eigenbasis exists." for I with N, the myth of this lesson, passed; so did testing v against A only (F3, P2). Fixed in ac6974e4.
+- Now: 9 of 80 pass. All 9 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

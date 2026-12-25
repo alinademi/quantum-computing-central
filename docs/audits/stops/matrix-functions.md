@@ -89,4 +89,12 @@ Lesson text: 4d07c40aa21f0c6aeede203c5eb3f901aa203340.
 - F2 and F3 are closed by these rows.
 - F4, P2, found and fixed here: with t = 0.0000001 the lab showed `1e-7i`; e notation is explained nowhere in this path (f87b7344).
 - F5, P2, found and fixed here: the engineer level named the Schrödinger equation but did not show it.
-- A planted wrong value passed the old tests in 1 of 8 computed lab rows. It is caught now (18739ff1).
+- A planted wrong value passed the old tests in 1 of 8 computed lab rows. This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (48 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 26 of 48 changes passed. Found by this: the squared and unitary checks could be a fixed 0 (F6, P2). Fixed in 0695b17a.
+- Now: 12 of 48 pass. Ten are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other two are in the row "max \|spectral exp − cosine-sine exp\|": it was exactly 0 for every time tried, so no test can tell the real check from a fixed 0. The two matrices themselves are tested against independent values.
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

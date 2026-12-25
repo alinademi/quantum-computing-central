@@ -78,4 +78,12 @@ Lesson text: 26d4989ee71597f14f0ff65100e1cafdd152884c.
 - The points on the hint for v, on the shared message and on E ⪯ I are closed.
 - S60 stays: the row is true.
 - F1, P2, found and fixed here: the page asked for E and I − E to be positive without the probability rule that needs it.
-- A planted wrong value passed the old tests in 8 of 10 computed lab rows. All are caught now (18739ff1).
+- A planted wrong value passed the old tests in 8 of 10 computed lab rows. This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (98 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 38 of 98 changes passed. Found by this: "Yes" for every semidefinite row passed, and so did leaving out each test of a diagonal entry or of the sign of an imaginary part (F2, P2). Fixed in 9ae37fcc.
+- Now: 14 of 98 pass. Nine are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other five cannot change a result: with a positive determinant, one positive diagonal entry forces the other (four), and the reader never gives v more than one row (one).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

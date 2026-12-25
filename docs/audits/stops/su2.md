@@ -99,3 +99,13 @@ Lesson text: 49e559d7a667988b17d06cfbace53e977db69f2d.
 
 - F7, P2, found and fixed here: the Scope asks why each one-qubit unitary turns the sphere, and only the engineer level said why.
 - The number format moved to one shared line in `plain-decimal.ts` (f87b7344, 7f6ca163); shown values are the same.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (116 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 48 of 116 changes passed. Found by this: no test read the messages, or saw that they appear at the right limit (F8, P2). Fixed in fed5df72.
+- Now: 17 of 116 pass. Sixteen are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other one cannot change a result: a zero imaginary part has the plus sign on both paths.
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+- Student (F9, P3): for the z axis the relative phase is the azimuth φ of the point, so the step from "the phase grows by α" to "the point goes around by α" has its reason; the engineer level proves it for every axis. PROVEN: Rodrigues' formula there, and φ in the Bloch sphere lesson. Lesson text: 4c079cfe.
+- Open: for a number with more than four digits before the point, such as `12345` or `00001`, the shared `parseDecimal` says "must be a decimal number with at most six decimal places", which is not the reason. 288 reviewed lessons track that file, so it goes to its own ticket.

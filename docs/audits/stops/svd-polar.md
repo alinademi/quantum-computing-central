@@ -84,4 +84,12 @@ Lesson text: 021cb049361a1d4cb5a2c27b6dbf0c2e92de75b8.
 
 - Both P3 points (shared reader, L57) are closed.
 - `parseSvdMatrix` keeps its limit of 3 rows and 3 columns, because the matrix-norms lab uses it and takes up to 3.
-- A planted wrong value passed the old tests in 6 of 9 computed lab rows. All are caught now (18739ff1).
+- A planted wrong value passed the old tests in 6 of 9 computed lab rows. This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (111 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 46 of 111 changes passed. Found by this: for `1 1; 0 0` or `1 i; 0 0`, whose columns have equal length, giving two equal singular values passed. So did the wrong product for 2 by 3 and 3 by 2 shapes (F4, P2). Fixed in fbe921ac.
+- Now: 21 of 111 pass. Eight are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). Six are three internal guards and their texts; a Gram matrix of this kind cannot reach them. Seven cannot change a result beyond the stated tolerance: a shape test that another part repeats, two shortcuts for zero and equal values, two ties, and the choice between two formulas for the same vector (two).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

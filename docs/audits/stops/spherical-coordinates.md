@@ -77,3 +77,12 @@ Lesson text: 11bbba8f25298ace793cb11d07219e7f3d49f5d3.
 | sc-14 | Azimuth angles are angles around the z axis | PROVEN | Definition at the student level |
 
 - The number format moved to one shared line in `plain-decimal.ts` (f87b7344, 7f6ca163); shown values are the same.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (94 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 35 of 94 changes passed. Found by this: no test read the messages, or saw that they appear at the right limit (F6, P2). Fixed in 72830b74.
+- Now: 16 of 94 pass. Twelve are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other four cannot change a result: an angle of 0 or no angle gives the same on both paths (three), and the polar angle never reaches 360° (one).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+- Open: for a number with more than four digits before the point, such as `12345` or `00001`, the shared `parseDecimal` says "must be a decimal number with at most six decimal places", which is not the reason. 288 reviewed lessons track that file, so it goes to its own ticket.

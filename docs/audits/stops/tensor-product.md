@@ -73,4 +73,12 @@ Lesson text: ca5ace1fc404fb7433aa9a713d46461374b5fd81.
 
 - The points on "1 rows", on the comma and on L51 are closed. The shared reader now refuses a comma.
 - S45 stays: the message is true.
-- A planted wrong value passed the old tests in the row "A ⊗ B". It is caught now (18739ff1).
+- A planted wrong value passed the old tests in the row "A ⊗ B". This was one starting input and wrong digits only; the tests of 18739ff1 catch those. It did not try the branches: see the last section.
+
+## Changed claims, 2026-12-25, revision fed5df72f61694160ce41443095cc24f3592d214
+
+Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (64 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
+
+- Before: 29 of 64 changes passed. Found by this: testing only the full size, or only A against u, passed. Then A = 1 by 2, B = 1 by 3, u with 3 entries and v with 2 would break in place of the message (F1, P2). Fixed in 03666c4e.
+- Now: 13 of 64 pass. All 13 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
+- Not tried: changes to the arithmetic other than + and −, and changes in the shared files.

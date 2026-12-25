@@ -15,7 +15,7 @@ import { lab, guess } from '../../lib/sims/classical-gates.ts';
 
 Picture two switches and a lamp. A rule decides when the lamp is on. AND: only when both switches are on. OR: when at least one is on. XOR: when exactly one is on. NAND: always, except when both are on. One more rule, NOT, looks at a single switch and gives the opposite. In the lab, 1 means on and 0 means off.
 
-NAND is special. Give it the same switch twice and it gives the opposite of that switch: that is NOT. Combine several copies and you can build all the other rules, and any rule for one or more switches. Why any rule? For each setting of the switches where the lamp should be on, build a small circuit that gives 1 for that setting only, from AND and NOT. Then join these circuits with OR.
+NAND is special. Give it the same switch twice and it gives the opposite of that switch: that is NOT. Combine several copies and you can build all the other rules, and any rule for one or more switches. Why any rule? For each setting of the switches where the lamp should be on, build a small circuit that gives 1 for that setting only, from AND and NOT. Then join these circuits with OR. For a lamp that is never on, use AND on a switch and its opposite.
 
 The picture breaks here: in a real circuit no hand moves a switch between two rules. The answer of one rule goes into the next one as a signal, and one signal can feed several rules.
 

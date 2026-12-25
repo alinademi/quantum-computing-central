@@ -3926,9 +3926,9 @@
       "id": "threshold",
       "kind": "reviewed",
       "report": "docs/audits/stops/threshold.md",
-      "revision": "9c540cc6b63d38e152c7361d39e58190f5e5ea63",
-      "fingerprint": "e6f990d0449d8b03084c932d5110cadafd9d541e6e75316d00f0cc3e9c528104",
-      "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
+      "revision": "3cd95583d91253026dd65e3f49b58e8f24db461d",
+      "fingerprint": "af866e012222ed551fdc8559af09f74f1bc47afb34e20cbfd3514b6df992fc1b",
+      "layout_fingerprint": "188ca30dfd5555d01289888acc0298b01e5b99cf484dc55b2f7da073d5ea4437"
     },
     {
       "id": "time-evolution",

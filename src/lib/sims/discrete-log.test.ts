@@ -9,9 +9,9 @@ test('Given each prime order and secret, when the lab runs, then the texts, rows
   const steps=lab.run({r:String(r),s:String(s)});
   assert.equal(steps.length,1);
   const [st]=steps;
-  assert.equal(st.title,'Fourier sample of kernel coset');
-  assert.equal(st.note,'For a nonzero u, invert u modulo the prime r and solve su+v≡0 (mod r). This toy uses the zero coset; other cosets have the same odds.');
-  assert.equal(st.start,'uniform superposition on the zero kernel coset of the selected prime-order group');
+  assert.equal(st.title,'Fourier sample of one line');
+  assert.equal(st.note,'Possible pairs have su + v ≡ 0 (mod r). For u not 0, divide by u modulo r to find s. The lab uses the line with k = 0. The other lines have the same chances.');
+  assert.equal(st.start,'equal amplitudes on the line with k = 0');
   assert.deepEqual(st.rows,[{label:'Group order',value:String(r)},{label:'Secret exponent',value:String(s)},{label:'Chance that u is not 0',value:(r-1)+'/'+r}]);
   const d=st.distribution!;
   assert.equal(d.labels.length,r*r);

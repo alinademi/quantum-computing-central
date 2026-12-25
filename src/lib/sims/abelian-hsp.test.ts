@@ -8,8 +8,8 @@ test('Given each subgroup step and offset, when the lab runs, then texts, rows a
   const steps=lab.run({d:String(d),a:String(a)});
   assert.equal(steps.length,2);
   const H=[...Array(12).keys()].filter(x=>x%d===0),coset=H.map(h=>(h+a)%12),ann=[...Array(12).keys()].filter(y=>y*d%12===0);
-  assert.equal(steps[0].title,'Coset input');assert.equal(steps[0].note,'The equal coset superposition is normalized.');
-  assert.equal(steps[1].title,'Fourier sample');assert.equal(steps[1].note,'Only characters trivial on H are possible.');
+  assert.equal(steps[0].title,'Coset input');assert.equal(steps[0].note,'Each element of the coset has the same chance.');
+  assert.equal(steps[1].title,'Fourier sample');assert.equal(steps[1].note,'Only outcomes y whose character equals 1 on all of H are possible.');
   for(const s of steps){assert.equal(s.start,'equal amplitudes on coset '+a+'+H, step '+d);assert.deepEqual(s.distribution!.labels,[...Array(12).keys()].map(String));}
   assert.deepEqual(steps[0].rows,[{label:'Subgroup size',value:String(H.length)}]);
   assert.deepEqual(steps[1].rows,[{label:'Annihilator',value:ann.join(', ')}]);

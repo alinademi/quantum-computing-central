@@ -50,5 +50,10 @@ test('cardinal rotations and fSim preserve mathematically exact support; Guess v
  state(s,[q.c(0),q.c(0),q.c(0,-1),q.c(0)]);
  const step=run('two-qubit-gates',{name:'RZZ',start:'++',theta:'90'})[1];
  q.probs(step.state!).forEach(v=>close(v,.25));close(value(step,'Concurrence (0 product, 1 maximal)'),1);
- assert.equal(guess.choices[guess.answer],'Entangles; equal probabilities');
+ // iSWAP|++⟩ = (1, i, i, 1)/2, so 2|ad - bc| = 2|1/4 + 1/4| = 1. SWAP keeps ++, and iSWAP|01⟩ = i|10⟩ is a product.
+ const swapped=run('two-qubit-gates',{name:'iSWAP',start:'++'})[1];
+ state(swapped.state!,[q.c(.5),q.c(0,.5),q.c(0,.5),q.c(.5)]);
+ for(const [name,start,want] of [['iSWAP','++','1'],['SWAP','++','0'],['iSWAP','01','0'],['√SWAP','01','1']] as const)
+  assert.equal(run('two-qubit-gates',{name,start})[1].rows!.find(r=>r.label==='Concurrence (0 product, 1 maximal)')!.value,want);
+ assert.equal(guess.choices[guess.answer],'It becomes maximally entangled');
 });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import {
   QUBITS, MIN_CHECKS, MAX_CHECKS, HALF_TURN, stepAngle, stepGate, flipChance, allZeroChance, oneChanceAt, endOneChance, largeN,
-  run, batch, tally, percent, degrees, checks, valueText, theory, summary, type Bit,
+  run, batch, tally, percent, degrees, checks, valueText, theory, running, summary, type Bit,
 } from './quantum-zeno.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -256,5 +256,27 @@ test('text: angles, counts and readouts', () => {
   assert.equal(summary(1, tally(batch(1, q.rng(1)))), `1 check, at the end: all ${QUBITS} qubits read 1. Theory: all read 1.`);
 });
 
+test('text: a tie rounds up, 99% is not "over 99%", the 1 check line and the running line', () => {
+  // 180° / 96 = 1.875° exactly.
+  assert.equal(degrees(stepAngle(96)), 'about 1.88°');
+  assert.equal(degrees(stepAngle(11)), 'about 16.36°');
+  assert.equal(percent(0.99), '99%');
+  assert.equal(theory(1), 'With 1 check, at the end, nothing interrupts the drive: it turns each qubit 180° on the Bloch sphere, from 0 to 1. Theory: every qubit reads 1.');
+  assert.equal(running(1), '1 check: running 50 new qubits…');
+  assert.equal(running(64), '64 checks: running 50 new qubits…');
+});
+
+test('steps and turns that make no sense are refused', () => {
+  for (const [n, total] of [[0, 1], [-1, 1], [1.5, 1], [NaN, 1], [4, NaN], [4, Infinity]]) assert.throws(() => stepAngle(n, total), /^RangeError: Invalid Zeno steps$/);
+});
+
 import { guess as auditGuess } from "./quantum-zeno.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "100%"));
+test("audit: prediction has an independent expected answer", () => {
+  // Bloch z part after 64 checks: cos(180°/64) to the power 64 = 0.92577, so (1 - 0.92577)/2 = 3.7% end at 1.
+  assert.equal(auditGuess.choices[auditGuess.answer], "About 4%");
+  assert.deepEqual(auditGuess, {
+    question: "A drive turns every qubit from 0 to 1. Now check each one 64 times, evenly spaced, the last at the end. How many end at 1?",
+    choices: ["About 4%", "About 50%", "All of them"], answer: 0,
+    why: "Press 64 in the lab: about 3.7% end at 1. Press 1, a single check at the end, and all of them do.",
+  });
+});

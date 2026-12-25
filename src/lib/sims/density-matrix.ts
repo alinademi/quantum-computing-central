@@ -192,14 +192,21 @@ export function amount(x: number): string {
   return s;
 }
 
-/** Whole-percent odds of the two outcomes, or an exact tie in full (84.5%). They add to 100, and a real chance is never shown as 0% or 100%. */
+/** "about " in front of a number that two decimals do not show exactly, nothing in front of an exact one or of words. */
+const about = (x: number): string => {
+  const s = amount(x);
+  return /^\d/.test(s) && Math.abs(Number(s) - x) > 1e-9 ? `about ${s}` : s;
+};
+
+/** Whole-percent odds of the two outcomes, with "about" when rounded, or an exact tie in full (84.5%). They add to 100, and a real chance is never shown as 0% or 100%. */
 export function percents(p0: number): [string, string] {
   if (p0 >= 1 - DUST) return ['100%', '0%'];
   if (p0 <= DUST) return ['0%', '100%'];
   if (p0 > 0.99 + DUST) return ['over 99%', 'under 1%'];
   if (p0 < 0.01 - DUST) return ['under 1%', 'over 99%'];
   const a = isTie(p0) ? Math.round(p0 * 1000) / 10 : Math.round(p0 * 100);
-  return [`${a}%`, `${100 - a}%`];
+  const near = Math.abs(a - p0 * 100) > 1e-9 ? 'about ' : '';
+  return [`${near}${a}%`, `${near}${100 - a}%`];
 }
 
 /** A pure state in words: its name, or its angles. */
@@ -218,10 +225,10 @@ export function recipeText(r: Recipe): string {
 export function whereText(rho: Matrix): string {
   const k = kindOf(rho), P = purity(rho);
   // A mixed state's purity is above ½, even when it rounds to 0.50.
-  const pur = num(P) === '0.50' ? 'just over 0.50' : amount(P);
+  const pur = num(P) === '0.50' ? 'just over 0.50' : about(P);
   if (k === 'pure') return 'The point is on the surface of the ball: a pure state, ρ = |ψ⟩⟨ψ|, with purity 1.';
-  if (k === 'center') return `The point is at the center: the completely mixed state I/2, with purity ${num(P)}. Every orthonormal basis gives 50/50 here.`;
-  return `The point is ${amount(len(blochOf(rho)))} from the center, inside the ball: a mixed state, with purity ${pur}.`;
+  if (k === 'center') return `The point is at the center: the fully mixed state I/2, with purity ${num(P)}. Every orthonormal basis gives 50/50 here.`;
+  return `The point is ${about(len(blochOf(rho)))} from the center, inside the ball: a mixed state, with purity ${pur}.`;
 }
 
 /** How one batch came out. */
@@ -282,9 +289,15 @@ export function spherePoints(n: number): Vec3[] {
 export const segment = (a: Vec3, b: Vec3, k: number): Vec3[] =>
   Array.from({ length: k + 1 }, (_, i) => [0, 1, 2].map((j) => a[j] + ((b[j] - a[j]) * i) / k) as Vec3);
 
+export const KEY = `The faint dots only draw the Bloch ball; they are not measurements. A and B are your two pure states, on the surface. The large dot, ρ, is the state the recipe makes: it sits on the straight line from A to B, nearer the state with the higher chance, and the line from the center to it is its Bloch vector. Under the ball, each of the ${COPIES} dots is a fresh copy measured once: filled gave the first result (0, + or +i), open gave the second. Each copy keeps its own random draw and compares it with the odds from ρ, so two recipes with the same ρ give the same dots. In a lab the dots would differ run to run; only their odds match. Drag the ball, or use Turn, to turn it.`;
+
+export const HINT = "The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals, except an exact half such as 0.845; values within 10⁻¹² of 0 or ±1 show without decimals.";
+
+export const NOTE = "A simulation of ideal, noise-free qubits. Each result is drawn from your browser's random numbers with Born rule odds ⟨v|ρ|v⟩, and each copy is made with its own coin flip. A number with \"about\" in the sentence above is rounded. A recipe here mixes two pure states. With any angles and chances, not only the whole steps of these sliders, that reaches every point of the ball: every one-qubit state is some mix of two pure states.";
+
 export const guess = makeGuess({
-  question: 'At 50% |0⟩ and 50% |+⟩, what is the chance of 0 in a 0/1 test?',
-  choices: ['75%', '50%', '25%'],
-  answer: [0.75, 0.5, 0.25].findIndex((x) => Math.abs(x - odds(rhoOf(START), 'z')[0]) < 1e-12),
-  why: 'Under Recipes to try, press |0⟩ or |+⟩ (one button). The two preparations give 0 with chances 1 and ½, so their average is ¾.',
+  question: 'Mix 20% |0⟩ and 80% |+⟩. What is the chance of 0 in a 0/1 measurement?',
+  choices: ['20%', '50%', '60%'],
+  answer: [0.2, 0.5, 0.6].findIndex((x) => Math.abs(x - odds(rhoOf({ ...START, p: 20 }), 'z')[0]) < 1e-12),
+  why: 'Under Recipes to try, press |0⟩ or |+⟩ (one button), then set Chance of A to 20%. |0⟩ gives 0 every time and |+⟩ gives it half the time, so the chance is 0.2 × 1 + 0.8 × ½ = 60%.',
 });

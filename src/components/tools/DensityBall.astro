@@ -1,7 +1,7 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 // Mixes two pure qubit states with chances you set, then shows the density matrix ρ, its point in the Bloch ball and Born-rule shots on fresh copies; every number and every shot comes from ρ.
-import { RECIPES, START, COPIES, BASES, rhoOf, blochOf, len, purity, eigenvalues, cnum, num, vecText, describe, stateText, presetAt, type Basis } from '../../lib/sims/density-matrix.ts';
+import { RECIPES, START, COPIES, BASES, rhoOf, blochOf, len, purity, eigenvalues, cnum, num, vecText, describe, stateText, presetAt, KEY, HINT, NOTE, type Basis } from '../../lib/sims/density-matrix.ts';
 const uid = stableId('db-', Astro.url.pathname);
 const r0 = START, rho0 = rhoOf(r0), v0 = blochOf(rho0), [e0, e1] = eigenvalues(rho0), YAW = 30;
 const ings = [{ k: 'a', name: 'A', s: r0.a }, { k: 'b', name: 'B', s: r0.b }] as const;
@@ -12,7 +12,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
     <div class="stage">
       <canvas aria-hidden="true"></canvas>
       <p class="tally" data-tally>Press Measure to test {COPIES} fresh copies.</p>
-      <p class="key">The faint dots only draw the Bloch ball; they are not measurements. A and B are your two pure states, on the surface. The large dot, ρ, is the state the recipe makes: it sits on the straight line from A to B, nearer the state with the higher chance, and the line from the center to it is its Bloch vector. Under the ball, each of the {COPIES} dots is a fresh copy measured once: filled gave the first result (0, + or +i), open gave the second. Each copy keeps its own random draw and compares it with the odds from ρ, so two recipes with the same ρ give the same dots. In a lab the dots would differ run to run; only their odds match. Drag the ball, or use Turn, to turn it.</p>
+      <p class="key">{KEY}</p>
     </div>
 
     <div class="tool-controls">
@@ -57,7 +57,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
             ))}
           </tbody>
         </table>
-        <p class="hint">The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals, except an exact half such as 0.845; values within 10⁻¹² of 0 or ±1 show without decimals.</p>
+        <p class="hint">{HINT}</p>
         <dl>
           <div><dt class="label">Point (x, y, z)</dt><dd data-v="vec">{vecText(v0)}</dd></div>
           <div><dt class="label">Length</dt><dd data-v="len">{num(len(v0))}</dd></div>
@@ -85,7 +85,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(r0, 'z')}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Each result is drawn from your browser's random numbers with Born rule odds ⟨v|ρ|v⟩, and each copy is made with its own coin flip. Most odds in the sentence above are rounded to a whole percent. A recipe here mixes two pure states. With any angles and chances, not only the whole steps of these sliders, that reaches every point of the ball: every one-qubit state is some mix of two pure states.</p>
+  <p class="note">{NOTE}</p>
 </qce-density-ball>
 
 <script>

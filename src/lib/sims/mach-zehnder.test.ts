@@ -403,5 +403,18 @@ test('layout: from a 320 px phone (240 px of tool) to desktop, everything fits, 
   }
 });
 
+test('uneven counts, the edges of the percent words, and a marker overlap that is no number', () => {
+  assert.equal(report(60, false, [151, 49]), 'No mark, phase 60°. Predicted: 75% at D0, 25% at D1. Got 151 at D0 and 49 at D1, out of 200 photons.');
+  assert.deepEqual(percents(0.005), ['1%', '99%']);
+  assert.deepEqual(percents(0.995), ['over 99%', 'under 1%']);
+  assert.throws(() => markTurn(NaN), RangeError);
+});
+
+test('Guess: question, choices and why as shown', () => {
+  assert.equal(auditGuess.question, 'With phase 0° and no path marker, what is the chance of D1?');
+  assert.deepEqual(auditGuess.choices, ['0%', '50%', '100%']);
+  assert.equal(auditGuess.why, 'Leave "Mark which path" off and press "0°": the two ways to D1 have amplitudes +1/2 and −1/2, so they cancel and D1 never clicks.');
+});
+
 import { guess as auditGuess } from "./mach-zehnder.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "0%"));

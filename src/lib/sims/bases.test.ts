@@ -334,5 +334,24 @@ test('Text: measure |0> in X, then in Z: the Z result is now 50/50', () => {
   }
 });
 
+test('readout: one copy that gave the first outcome names it; 99% and 1% are exact, not over or under', () => {
+  assert.ok(b.describe('0', b.NAMED.X, [1, 0]).endsWith(' 1 fresh copy gave |+⟩.'));
+  assert.deepEqual(b.oddsText(0.99), ['99%', '1%']);
+  assert.deepEqual(b.oddsText(0.01), ['1%', '99%']);
+});
+
+test('arc() on an uneven pair: 60 degrees apart, every step 15 degrees, in the plane of the two ends', () => {
+  const u: b.Vec3 = [0.6, 0, 0.8], v: b.Vec3 = [0, 1, 0], C = 0.5, D = Math.sqrt(3) / 2;
+  const at = (deg: number) => u.map((x, i) => x * Math.cos(deg * RAD) + v[i] * Math.sin(deg * RAD));
+  const w = u.map((x, i) => x * C + v[i] * D) as b.Vec3;
+  b.arc(u, w, 4).forEach((p, k) => p.forEach((x, i) => close(x, at(15 * k)[i])));
+});
+
+test('Guess: question, choices and why as shown', () => {
+  assert.equal(b.guess.question, 'Start in |0⟩ and measure in the X basis. What is the chance of the + result?');
+  assert.deepEqual(b.guess.choices, ['0%', '50%', '100%']);
+  assert.equal(b.guess.why, 'The squared overlap with |+⟩ is one half.');
+});
+
 import { guess as auditGuess } from "./bases.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));

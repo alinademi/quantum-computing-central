@@ -2126,7 +2126,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | transpilation | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages |
 | transpilation | li-2019-sabre | Section IV.B, Algorithm 1, routing heuristic | https://arxiv.org/abs/1809.02573 |
 | transpilation | sivarajah-2020-tket | Compiler architecture and passes | https://arxiv.org/abs/2003.10611 |
-| circuit-languages | cross-2022-openqasm | Sections 4–5, OpenQASM 3 language and control | https://arxiv.org/abs/2104.14722 |
+| circuit-languages | cross-2022-openqasm | Sections 4 and 5, OpenQASM 3 language, control and timing (PDF pp. 11 to 41) | https://arxiv.org/pdf/2104.14722v2#page=11 |
 | circuit-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | circuit-languages | cirq-docs | Circuits | https://quantumai.google/cirq/build/circuits |
 | classical-simulation | bravyi-2016-clifford | Section I, equations (2)–(4), simulation with T gates | https://arxiv.org/abs/1601.07601 |

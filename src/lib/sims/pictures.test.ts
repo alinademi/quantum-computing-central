@@ -288,7 +288,7 @@ test('every readout and slider text names the start state and gives the shared o
     const p = s.schrodingerP(d, m, deg), [up, down] = s.MEASURES[m].results;
     const t = s.readout(d, m, deg, 37);
     assert.ok(t.startsWith('Started as 0,'), t);
-    assert.ok(t.includes(`P(${up}) = ${s.percent(p)}`), t);
+    assert.ok(t.includes(`so P(${up}) is `) && t.includes(`${s.percent(p)}. `), t);
     assert.ok(t.includes(`37 gave ${up} and 63 gave ${down}`), t);
     assert.ok(!t.includes('−0.00'), t);
     assert.ok(s.valueText(d, m, deg).includes('Started as 0'));
@@ -306,4 +306,52 @@ test('every readout and slider text names the start state and gives the shared o
 // Independent answer: |cos(π/6)|² = 3/4.
 test('computed lab guess has the independently derived answer', () => {
   assert.equal(s.guess.choices[s.guess.answer], '75% in both');
+});
+
+// ---- Whole texts, to their last word. The numbers were worked out by hand, not taken from the sim.
+
+test('readouts, word for word: both drives, start, conserved, 180°, 360°, exact and rounded chances', () => {
+  // cos² 30° = 3/4; Z_H = cos 60° Z + sin 60° Y.
+  assert.equal(s.readout('x', 'Z', 60, 41),
+    'Started as 0, driven about the x axis for ωt = 60°, then Z is measured. Schrödinger picture: the Z axis stays put and the state turns 60° about the drive axis, to the point (0.00, −0.87, 0.50). Heisenberg picture: the state stays |0⟩ and the measurement turns 60° the other way, to approximately 0.87 Y + 0.50 Z. Both pictures put the state about 60° from the 0 end of the measurement axis, so P(0) is 75%. Of 100 fresh copies, 41 gave 0 and 59 gave 1.');
+  assert.equal(s.readout('x', 'Y', 0),
+    'Started as 0, driven about the x axis for ωt = 0°, then Y is measured. No time has passed, so both pictures show the state |0⟩ and the Y axis as they started. Both pictures put the state about 90° from the +i end of the measurement axis, so P(+i) is 50%.');
+  assert.equal(s.readout('x', 'X', 360),
+    'Started as 0, driven about the x axis for ωt = 360°, then X is measured. Schrödinger picture: the X axis stays put and the state turns 360° about the drive axis, to |0⟩. Heisenberg picture: the state stays |0⟩, and X stays X: it lies on the drive axis and commutes with the drive, so it is conserved. Both pictures put the state about 90° from the + end of the measurement axis, so P(+) is 50%. A full turn multiplies the state by −1, a global phase, so every result has its starting odds.');
+  assert.equal(s.readout('h', 'X', 180),
+    'Started as 0, driven about the axis halfway between x and z for ωt = 180°, then X is measured. Schrödinger picture: the X axis stays put and the state turns 180° about the drive axis, to |+⟩. Heisenberg picture: the state stays |0⟩ and the measurement turns 180° the other way, to approximately Z. Both pictures put the state about 0° from the + end of the measurement axis, so P(+) is 100%. At 180° this drive is a Hadamard gate times −i, a global phase that no measurement can see.');
+  // P(+i) = (1 − sin 90°/√2)/2 = 0.146; Y_H = Y cos 90° + (n × Y part): (1/√2)X − (1/√2)Z up to the turn, checked by Rodrigues above.
+  assert.equal(s.readout('h', 'Y', 90),
+    'Started as 0, driven about the axis halfway between x and z for ωt = 90°, then Y is measured. Schrödinger picture: the Y axis stays put and the state turns 90° about the drive axis, to the point (0.50, −0.71, 0.50). Heisenberg picture: the state stays |0⟩ and the measurement turns 90° the other way, to approximately 0.71 X − 0.71 Z. Both pictures put the state about 135° from the +i end of the measurement axis, so P(+i) is about 15%.');
+  // The two extra sentences belong to one setting each.
+  for (const [d, deg] of [['x', 180], ['h', 179], ['h', 360]] as const) assert.ok(!s.readout(d, 'Z', deg).includes('Hadamard'));
+  for (const deg of [0, 180, 359]) assert.ok(!s.readout('x', 'Z', deg).includes('full turn'));
+});
+
+test('a rounded chance says "about"; an exact one and a chance near 0 or 1 do not', () => {
+  assert.equal(s.valueText('x', 'Z', 60), '60 degrees. Started as 0: P(0) is 75% in both pictures.');
+  assert.equal(s.valueText('h', 'Z', 33), '33 degrees. Started as 0: P(0) is about 96% in both pictures.'); // (3 + cos 33°)/4 = 0.9597
+  assert.equal(s.valueText('x', 'Z', 1), '1 degree. Started as 0: P(0) is over 99% in both pictures.');
+  assert.equal(s.valueText('x', 'Z', 179), '179 degrees. Started as 0: P(0) is under 1% in both pictures.');
+  assert.equal(s.valueText('x', 'Z', 180), '180 degrees. Started as 0: P(0) is 0% in both pictures.');
+});
+
+test('names, labels and the Guess, word for word', () => {
+  assert.deepEqual([s.DRIVES.x.short, s.DRIVES.h.short], ['x', 'halfway between x and z']);
+  assert.deepEqual(MEAS.map((m) => s.MEASURES[m].results), [['0', '1'], ['+', '−'], ['+i', '−i']]);
+  assert.deepEqual(([[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0.6, 0, 0.8]] as Vec[]).map(s.nameOf), ['|0⟩', '|1⟩', '|+⟩', '|−⟩', '|+i⟩', '|−i⟩', null]);
+  assert.equal(s.vecText([0.5, -0.25, 1]), '(0.50, −0.25, 1.00)');
+  assert.equal(s.amp(q.c(0.25, 0.5)), '(0.25 + 0.50i)'); assert.equal(s.ketText([q.c(0, -0.6), q.c(0.8)]), '−0.60i|0⟩ + 0.80|1⟩');
+  assert.equal(s.opText([0.6, 0, 0]), '0.60 X'); assert.equal(s.opText([0.0999, 0, 0.995]), '0.10 X + 0.99 Z'); assert.equal(s.opText([-0.6, 0.8, 0]), '−0.60 X + 0.80 Y');
+  assert.equal(s.guess.question, 'With the x drive, Z measurement and a 60° turn, what is P(0) in the two pictures?');
+  assert.deepEqual(s.guess.choices, ['75% in both', '75% only in Schrödinger', '50% in both']);
+  assert.equal(s.guess.why, 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 60°: both pictures give P(0) = 3/4.');
+});
+
+test('the camera angles are degrees, and sphere points are spread by the golden angle', () => {
+  const v = s.view(30, 20), cs = (x: number) => Math.cos(rad(x)), sn = (x: number) => Math.sin(rad(x));
+  closeV(v.right, [-0.5, cs(30), 0]); closeV(v.up, [-sn(20) * cs(30), -sn(20) / 2, cs(20)]); closeV(v.toward, [cs(20) * cs(30), cs(20) / 2, sn(20)]);
+  const p = s.spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
+  close(((turned * 180) / Math.PI + 360) % 360, 137.50776405003785, 1e-9);
+  close(p[0][2], 0.9); close(p[9][2], -0.9);
 });

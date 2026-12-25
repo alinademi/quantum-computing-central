@@ -288,7 +288,7 @@ test('H, axis, time and energy text', () => {
   assert.equal(te.hText(45), 'H ≈ ½ħω (0.71 Z + 0.71 X)'); assert.equal(te.hText(120), 'H ≈ ½ħω (−0.50 Z + 0.87 X)');
   assert.equal(te.axisText(37), '37° from Z toward X');
   assert.equal(te.timeText(0.5), '0.50 T'); assert.equal(te.turnedDeg(1.37), 493);
-  assert.equal(te.energyText(te.energy('0', 45)), '0.71 × ħω/2'); assert.equal(te.energyText(te.energy('0', 90)), '0');
+  assert.equal(te.energyText(te.energy('0', 45)), '≈ 0.71 × ħω/2'); assert.equal(te.energyText(te.energy('0', 90)), '0');
 });
 
 test('readout: point, odds and shot counts match the sim', () => {
@@ -363,7 +363,7 @@ test('a chance near 1 is never shown as 100%, nor one near 0 as 0%; an exact tie
   assert.match(te.describe('0', 90, 0.5, 'Z'), /is 100% now/);
   // z = cos² 18° + sin² 18° cos 252° = 7/8 exactly, by the golden ratio.
   assert.match(te.describe('0', 18, 0.7, 'Z'), /to approximately \(0\.38, 0\.29, 0\.88\)\./);
-  assert.equal(te.energyText(te.energy('1', 45)), '−0.71 × ħω/2');
+  assert.equal(te.energyText(te.energy('1', 45)), '≈ −0.71 × ħω/2');
 });
 
 test('odds at 45° and 135° are exact: half a turn swaps the Z and X axes', () => {
@@ -391,4 +391,8 @@ test('rotate about a general axis, the fixed view, and evenly spread sphere poin
   const p = te.spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
   close(((turned * 180) / Math.PI + 360) % 360, 137.50776405003785, 1e-9); // the golden angle
   close(p[0][2], 0.9); close(p[9][2], -0.9);
+});
+
+test('the notes on the page, word for word', () => {
+  assert.equal(te.NOTE, "The sphere is a picture of the state, not something you can see. The vermilion line is the axis of H: its filled end is the eigenstate with energy +ħω/2, its open end the one with −ħω/2. The large blue dot is the state at time t, the small ring is where it started, and the dotted circle is its path. Time counts in periods T = h/ΔE, the time for one full turn, where ΔE = ħω is the gap between the two energies. This tool keeps the axis of H in the x-z plane and starts only from |0⟩, |1⟩, |+⟩ and |−⟩; any steady one-qubit H with two different energies turns the point about its own axis. If the two energies are equal, H has no axis and adds only a global phase. Displayed amplitudes, coordinates and coefficients are rounded to two decimal places. A chance with \"about\" is rounded to a whole percent. Units: t is counted in periods T, and ħ is kept as a symbol, not set to 1. In the strip, each column is 12 fresh copies run for that time and measured once, with Born rule odds: filled dots gave 1, open dots gave 0, and the dashed line is 12 × the chance of 1. In the X basis, 0 means |+⟩ and 1 means |−⟩. Each copy keeps its own random draw, so a change of setting flips dots instead of re-rolling them.");
 });

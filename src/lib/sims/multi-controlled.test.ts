@@ -21,7 +21,7 @@ test('ladder cost is 2k-3 Toffolis and no-scratch parity has 2^(k+1)-1 phases',(
 
 test('cost comparison counts both real circuits for the selected number of controls',()=>{for(const k of [2,3,4]){const rows=run('multi-controlled',{count:String(k)})[0].rows!,get=(label:string)=>Number(rows.find(r=>r.label===label)!.value),m=k+1;assert.equal(get('Shown phase ladder: CNOTs'),(m-2)*2**m+2);assert.equal(get('Shown phase ladder: phase gates'),2**m-1);assert.equal(get('Clean ladder: CNOTs at 6 per Toffoli'),6*(2*k-3));}});
 
-test('phase ladder includes the two local H gates in addition to phase and CNOT gates',()=>{const steps=run('multi-controlled',{count:'4',mode:'No scratch (phase ladder)'});const rows=steps.at(-1)!.rows!,get=(k:string)=>Number(rows.find(r=>r.label===k)!.value);assert.equal(steps.length-1,get('CNOT count')+get('Phase gates')+get('Hadamards'));assert.equal(get('Hadamards'),2);});
+test('phase ladder includes the two local H gates in addition to phase and CNOT gates',()=>{const steps=run('multi-controlled',{count:'4',mode:'No scratch (phase ladder)'});const rows=steps.at(-1)!.rows!,get=(k:string)=>Number(rows.find(r=>r.label===k)!.value);assert.equal(steps.length-1,get('CNOT count')+get('Phase gates')+get('H gates'));assert.equal(get('H gates'),2);});
 
 test('clean ladder matches literal Boolean map on every clean-input basis column, including complex reference',()=>{
  for(const k of [2,3,4]){
@@ -83,12 +83,12 @@ test('step 1 names the role of every wire, and the last step says what happened 
   assert.ok(steps[0].note.includes(' '+want+' Compare CNOT counts, not total hardware cost.'),steps[0].note);
   assert.equal(wires,+count+1+(mode==='Clean scratch'?+count-2:0));
   const end=steps.at(-1)!.note;
-  if(mode==='Clean scratch')assert.ok(end.endsWith(count==='2'?': Two controls need no helper.':': Every scratch wire returns to 0.'),end);
+  if(mode==='Clean scratch')assert.ok(end.endsWith(count==='2'?': Two controls need no helper.':': Every helper is back at 0.'),end);
  }
 });
 test('every control label, start state, step title, note and row of the lab, against literal values',()=>{
  const d=labs['multi-controlled'];
- assert.deepEqual(d.controls.map(c=>[c.key,c.label,c.options.map(o=>o.label)]),[['count','Number of controls',['3','2','4']],['mode','Implementation',['Clean scratch','No scratch (phase ladder)','Direct gate']],['pattern','Control preparation',['All 1','First 0','First +']],['target','Target',['0','1']]]);
+ assert.deepEqual(d.controls.map(c=>[c.key,c.label,c.options.map(o=>o.label)]),[['count','Number of controls',['3','2','4']],['mode','Implementation',['Clean ladder','Phase ladder','Direct gate']],['pattern','Control preparation',['All 1','First 0','First +']],['target','Target',['0','1']]]);
  const h=Math.SQRT1_2,cost:Record<string,string[]>={2:['0','1','6','0','10','7','2'],3:['1','3','18','0','34','15','2'],4:['2','5','30','0','98','31','2']};
  for(const count of ['2','3','4'])for(const [pattern,ket,firsts] of [['All 1','1',[1]],['First 0','0',[0]],['First +','+',[0,1]]] as const)for(const target of ['0','1'])for(const mode of ['Clean scratch','No scratch (phase ladder)','Direct gate']){
   const k=+count,steps=run('multi-controlled',{count,mode,pattern,target}),end=steps.at(-1)!,spare=mode==='Clean scratch'?k-2:0;
@@ -99,14 +99,15 @@ test('every control label, start state, step title, note and row of the lab, aga
   assert.deepEqual(steps[0].rows!.map(r=>r.value),cost[count]);
   const started='Started as |'+ket+'⟩ '+'|1⟩ '.repeat(k-1)+'|'+target+'⟩'+' |0⟩'.repeat(spare);
   assert.ok(steps[0].note.startsWith(started+'. Qubit 0 is on the left. Controls:'),steps[0].note);
-  assert.ok(steps[0].note.endsWith('Compare CNOT counts, not total hardware cost. The clean ladder also uses local gates within each Toffoli; other decompositions can cost less.'));
+  assert.ok(steps[0].note.endsWith('Compare CNOT counts, not total hardware cost. The clean ladder also uses one-qubit gates inside each Toffoli, and other circuits can cost less.'));
   if(mode==='Direct gate'){
    assert.equal(end.title,'Multi-controlled X on '+Array.from({length:k+1},(_,i)=>'q'+i).join(', '));
-   assert.ok(end.note.endsWith(': This is an abstract gate, not a native-gate cost.'));
-  }else if(mode==='Clean scratch')assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Clean scratch qubits',cost[count][0]],['Toffoli count',cost[count][1]],['CNOTs if each Toffoli uses 6',cost[count][2]]]);
+   assert.ok(end.note.endsWith(': This counts as one gate here. Its cost on a real machine is not shown.'));
+  }else if(mode==='Clean scratch')assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Helper qubits',cost[count][0]],['Toffoli count',cost[count][1]],['CNOTs if each Toffoli uses 6',cost[count][2]]]);
   else{
-   assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Scratch qubits','0'],['CNOT count',cost[count][4]],['Phase gates',cost[count][5]],['Hadamards','2']]);
-   assert.ok(end.note.endsWith(': The subset parity phases implement a multi-controlled Z, conjugated by H on the target. No extra wires are used.'));
+   assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Helper qubits','0'],['CNOT count',cost[count][4]],['Phase gates',cost[count][5]],['H gates','2']]);
+   assert.ok(end.note.endsWith(': The phase gates together multiply the part with all wires at 1 by −1. The two H gates on the target turn that sign into a flip. No helper is used.'));
+   assert.ok(steps.every(s=>!s.title.includes('†')));
    const turn={2:'0.25',3:'0.125',4:'0.0625'}[count]!;
    assert.deepEqual([...new Set(steps.filter(s=>s.title.startsWith('P(')).map(s=>s.title.split(' on ')[0]))].sort(),['P(-'+turn+'π)','P('+turn+'π)']);
   }

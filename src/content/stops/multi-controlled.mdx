@@ -1,6 +1,6 @@
 ---
 description: "Compare the gate costs of flipping a target only when several controls are on, with and without helper qubits."
-answer: "A multi-controlled gate activates only when all selected controls satisfy their conditions."
+answer: "A multi-controlled gate acts only when all its controls are 1. It is built from smaller gates, with or without spare qubits called helpers. For k controls, k at least 2, a common way takes k − 2 helpers and 2k − 3 Toffoli gates."
 myth:
   claim: "Adding a control is free: the gate still looks like one instruction."
   truth: "An abstract multi-controlled gate may require many simpler hardware operations; the cost depends on helpers and the available gate set."
@@ -13,7 +13,9 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a safe that needs four keys turned together. You could check two keys, record on a blank spare token whether both are turned, then use that token to check the next key. When the safe opens or stays shut, reverse the checks to clear the spare tokens. With fewer helpers, keys that are already checked can take turns as spare tokens. With three keys and one blank token, three two-key flips are enough. One no-helper circuit instead needs 34 one-key controlled flips, 15 wave phase turns and two mixing steps. This counts instructions, not the time a real machine takes.
+Imagine a safe that needs four keys turned together. You could check two keys, record on a blank spare token whether both are turned, then use that token to check the next key. When the safe opens or stays shut, reverse the checks to clear the spare tokens. With fewer helpers, keys that are already checked can take turns as spare tokens. With three keys and one blank token, three two-key flips are enough. One no-helper circuit instead needs 34 one-key flips, 15 steps that shift the timing of a wave, and two mixing steps. This counts instructions, not the time a real machine takes.
+
+In the lab, the keys are the controls, the lock is the target, and the blank spare tokens are helpers. A helper that starts at 0 and ends at 0 is called clean. A two-key flip is a Toffoli gate, a one-key flip is a CNOT, a timing shift is a P gate, and a mixing step is H. The clean ladder is the way with blank tokens, and the phase ladder is the way without them. The direct gate is the whole check as one instruction. "First +" puts the first key in a wave with equal parts for off and on. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 A quantum operation can do a similar all-keys check without reading the keys. Extra tokens can shorten the sequence if they are returned as promised. The picture breaks because quantum keys can be in a blend of on and off, held by waves; temporary records must be cleared by reversing the actual operations, not by throwing them away.
 
@@ -21,21 +23,25 @@ A quantum operation can do a similar all-keys check without reading the keys. Ex
 
 <Depth level="student">
 
-A multi-controlled X flips the target only if all k controls are 1. A clean helper is a spare (scratch) qubit that starts at 0 and is returned to 0. For three controls, use one: Toffoli computes the AND of the first two, another Toffoli uses the helper and last control to flip the target, and a third clears the helper. For integer k at least 2, this ladder uses k−2 clean helpers and 2k−3 Toffolis. With one control, use one CNOT; with no controls, use one X. Neither needs a helper.
+A multi-controlled X flips the target only if all k controls are 1. A helper is a spare qubit, also called an [ancilla](/learn/ancillas/). A clean helper starts at 0 and is returned to 0. For three controls, use one: Toffoli computes the AND of the first two, another Toffoli uses the helper and last control to flip the target, and a third clears the helper. For integer k at least 2, this ladder uses k−2 clean helpers and 2k−3 Toffolis. With one control, use one CNOT; with no controls, use one X. Neither needs a helper.
 
-A no-helper construction uses phase gates on parities of subsets of the k+1 wires. It is exact but contains exponentially many terms. Better no-helper circuits need a number of gates that grows only in proportion to k. Compare the two- to four-control examples. The phase ladder also needs two Hadamards; the clean ladder’s CNOT count excludes its local gates. One abstract symbol hides its implementation cost.
+The phase ladder uses no helper. H on the target before and after turns the job into another one: multiply only the part where all k+1 wires are 1 by −1. Phase gates do that. Take every group of wires. With CNOTs, make the parity of the group: it is 1 if an odd number of its wires are 1. If the parity is 1, a phase gate turns the phase by a fixed angle, forward for a group of odd size and back for a group of even size. Then undo the CNOTs.
+
+For two controls there are 3 wires, 7 groups, and the angle is 45°. For 111, the three single wires and the group of three have parity 1, and the pairs have parity 0: 4 × 45° = 180°, which is −1. For 110, two single wires add 90°, two of the pairs take 90° back, and the group of three has parity 0: the total is 0.
+
+This is exact, but the number of groups about doubles with each new control. Two controls take 10 CNOTs and 7 phase gates, and three take 34 and 15. Better circuits without helpers need a number of gates that grows only in proportion to k. In the lab, the CNOT count of the clean ladder takes 6 CNOTs for each Toffoli and leaves out the one-qubit gates inside it.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $k$ controls, $C^kX$ maps target $t$ to $t\oplus\prod_j a_j$. For integer $k\ge 2$, the shown clean-ancilla [Toffoli](/learn/toffoli/) ladder uses $k-2$ helpers, each starting and ending in $|0\rangle$, and $2k-3$ Toffolis: $6(2k-3)$ CNOTs with a standard six-CNOT exact Toffoli decomposition. For k=0 or k=1, use X or CNOT respectively, with zero helpers. For $k\ge3$ one clean helper is already enough for $2k-3$ Toffolis, because checked controls can serve as further helpers ([Khattar and Gidney (2025)](https://arxiv.org/pdf/2407.17966v2#page=9), Section 5.2).
+For $k$ controls, $C^kX$ maps target $t$ to $t\oplus\prod_j a_j$. For integer $k\ge 2$, the clean [Toffoli](/learn/toffoli/) ladder uses $k-2$ helpers, each starting and ending in $|0\rangle$, and $2k-3$ Toffolis: $6(2k-3)$ CNOTs with a standard six-CNOT exact Toffoli decomposition. For k=0 or k=1, use X or CNOT respectively, with zero helpers. For $k\ge3$ one clean helper is already enough for $2k-3$ Toffolis, because checked controls can serve as further helpers ([Khattar and Gidney (2025)](https://arxiv.org/pdf/2407.17966v2#page=9), Section 5.2).
 
 With $m=k+1$ wires, conjugate multi-controlled Z by H on the target. The identity $2^{m-1}\prod_j b_j=\sum_{S\ne\varnothing}(-1)^{|S|-1}\bigoplus_{j\in S}b_j$ expands the phase into subset parities. Compute each parity, apply a phase of $\pm\pi/2^{m-1}$ and undo it. This particular no-helper construction uses $2^m-1$ phase gates, $(m-2)2^m+2$ CNOTs and two H gates, since a parity of size s costs $2(s-1)$ CNOTs to compute and undo. Its size is exponential in k. The lab accumulates integer phase units before converting to numerical amplitudes, to preserve exact cancellation at these settings. [Barenco et al.](https://arxiv.org/abs/quant-ph/9503016), Cor. 7.6, give a no-extra-qubit construction for general multi-controlled U with an exact quadratic upper bound in arbitrary one-qubit gates and CNOTs, assuming unrestricted connectivity. For $C^kX$ itself the size can be linear: Gidney described an exact circuit without helpers of size $O(k)$ in 2015 ([Claudon et al. (2024)](https://arxiv.org/pdf/2312.13206v6#page=1), p. 1), and a 2024 preprint reaches size $O(k)$ and depth $O(\log^2 k)$ together ([Nie, Zi and Sun](https://arxiv.org/pdf/2402.05053v1#page=8), Theorem 6). No smaller order is possible: fewer than $k$ CNOTs cannot link all $k+1$ wires (Barenco et al., Lemma 7.7). Claudon et al. cut the depth, not the size: $O(\log^3 k)$, exactly, with one borrowed helper, which may start in any state and is returned to it (Proposition 1). These are gate counts and depths, not physical runtimes. See [controlled gates](/learn/controlled-gates/) for the open-control construction.
 
 </Depth>
 
-<Lab title="Add more controls" intro="Compare both ladder costs at the start, then step through the direct gate or either decomposition and inspect the scratch bits." model={["Exact simulation", "Resource model", "Sampled from ideal model"]} notShown="Hardware-native compilation and fault-tolerant cost. The comparison counts the specified logical decompositions with their stated helper assumptions.">
+<Lab title="Add more controls" intro="Compare both ladder costs at the start, then step through the direct gate or either ladder and watch the helper qubits." model={["Exact simulation", "Resource model", "Sampled from ideal model"]} notShown="Hardware-native compilation and fault-tolerant cost. The comparison counts the specified logical decompositions with their stated helper assumptions.">
   <Guess {...guess} />
   <GateLab id="multi-controlled" lab={lab} />
 </Lab>

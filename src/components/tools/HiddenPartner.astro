@@ -1,7 +1,8 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 // A qubit A with plain odds of 0 and 1 is half of a pure pair; a gate on the partner changes the pair but never A alone, and measuring the partner leaves A in one of two pure states that average back to A's own state. Every number comes from the exact two-qubit state, and every shot is a Born-rule draw from it.
-import { ODDS, TURN, PAIRS, fromPercent, turnRad, purify, turned, branches, reducedA, purity, describe, oddsValueText, turnValueText, stateText, rhoText, pairPurity, branchLine, fixed } from '../../lib/sims/purification.ts';
+import { ODDS, TURN, PAIRS, fromPercent, turnRad, turned, branches, reducedA, purity, oddsValueText, rhoText, pairPurity } from '../../lib/sims/purification.ts';
+import { describe, turnValueText, ket, branchLine, purityText } from '../../lib/sims/purification-words.ts';
 const uid = stableId('hp-', Astro.url.pathname);
 const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0, b1] = branches(psi0);
 ---
@@ -32,10 +33,10 @@ const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0,
       </div>
 
       <dl>
-        <div><dt class="label">The pair</dt><dd data-v="pair">{stateText(psi0)}</dd></div>
+        <div><dt class="label">The pair</dt><dd data-v="pair">{ket(psi0)}</dd></div>
         <div><dt class="label">A alone, <var>ρ</var></dt><dd data-v="rho">{rhoText(l0)}</dd></div>
-        <div><dt class="label">Purity of A alone</dt><dd data-v="pa">{fixed(purity(reducedA(psi0)))}</dd></div>
-        <div><dt class="label">Purity of the pair</dt><dd data-v="pp">{fixed(pairPurity(psi0))}</dd></div>
+        <div><dt class="label">Purity of A alone</dt><dd data-v="pa">{purityText(purity(reducedA(psi0)))}</dd></div>
+        <div><dt class="label">Purity of the pair</dt><dd data-v="pp">{purityText(pairPurity(psi0))}</dd></div>
         <div><dt class="label">Partner reads 0</dt><dd data-v="b0">{branchLine(b0)}</dd></div>
         <div><dt class="label">Partner reads 1</dt><dd data-v="b1">{branchLine(b1)}</dd></div>
       </dl>
@@ -45,15 +46,16 @@ const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0,
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(ODDS.start, TURN.start)}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. This tool keeps A's odds along 0/1 and turns the partner by real gates only, so every point is on one circle of the Bloch sphere: other gates on the partner, with phases, would also reach points off this slice. Amplitudes are rounded to two decimals and terms smaller than 0.005 are omitted only from the display. The calculations retain them. Each pair is measured once, A in the 0/1 test and the partner in 0/1 after the gate, with chances from the exact pair state and your browser's random numbers. A pair keeps its random draws when you move a slider, so A's row does not change when you turn the partner.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. This tool keeps A's odds along 0/1 and turns the partner by real gates only, so every point is on one circle of the Bloch sphere: other gates on the partner, with phases, would also reach points off this slice. Amplitudes are shown to two decimals and chances to one. The calculations keep the full numbers. Each pair is measured once, A in the 0/1 test and the partner in 0/1 after the gate, with chances from the exact pair state and your browser's random numbers. A pair keeps its random draws when you move a slider, so A's row does not change when you turn the partner.</p>
 </qce-hidden-partner>
 
 <script>
   import {
-    PAIRS, fromPercent, turnRad, turned, branches, reducedA, purity, shots, draws, tally, describe, batchText,
-    oddsValueText, turnValueText, stateText, rhoText, pairPurity, branchLine, fixed, rhoHeight, slice,
+    PAIRS, fromPercent, turnRad, turned, branches, reducedA, purity, shots, draws, tally,
+    oddsValueText, rhoText, pairPurity, rhoHeight, slice,
     type Draw, type Shot,
   } from '../../lib/sims/purification.ts';
+  import { describe, batchText, turnValueText, ket, branchLine, purityText } from '../../lib/sims/purification-words.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const REVEAL = 700; // ms for a new batch to fill in
@@ -144,10 +146,10 @@ const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0,
         oddsIn.setAttribute('aria-valuetext', oddsValueText(odds));
         turnIn.setAttribute('aria-valuetext', turnValueText(deg));
         const [b0, b1] = branches(psi);
-        v('pair').textContent = stateText(psi);
+        v('pair').textContent = ket(psi);
         v('rho').textContent = rhoText(l0);
-        v('pa').textContent = fixed(purity(reducedA(psi)));
-        v('pp').textContent = fixed(pairPurity(psi));
+        v('pa').textContent = purityText(purity(reducedA(psi)));
+        v('pp').textContent = purityText(pairPurity(psi));
         v('b0').textContent = branchLine(b0); v('b1').textContent = branchLine(b1);
         if (measured && shown === PAIRS) tallyEl.textContent = batchText(tally(made), odds, deg);
         draw();

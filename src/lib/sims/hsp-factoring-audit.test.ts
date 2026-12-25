@@ -24,7 +24,7 @@ test('every DLP prime menu: independent oracle-coset double sum, exact forbidden
    const counts=sample(dist.p,1,()=>u);counts.forEach((n,i)=>{if(n)assert.ok(dist.p[i]>0);});
   }
  }
- assert.equal(dlogGuess.answer,0);
+ assert.equal(dlogGuess.choices[dlogGuess.answer],'1');
 });
 test('every cyclic HSP coset: exact support from direct oracle and independent Fourier phases',()=>{
  for(const d of [1,2,3,4,6,12])for(const a of [0,1,5]){

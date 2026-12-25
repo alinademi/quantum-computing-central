@@ -28,3 +28,21 @@ test('circuit endpoints have separately derived amplitudes and Guess answer',()=
  }
  assert.equal(guess.choices[guess.answer],'50%');
 });
+
+import { lab } from './circuits.ts';
+test('circuits lab texts, whole-circuit numbers and Guess, every word',()=>{
+ assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.value)]),[['Input bits',['00','01','10','11']],['Circuit',['H then CNOT','CNOT then H','H then RZ then CNOT']]]);
+ const end=' this is the output before measuring. The columns of the whole-circuit matrix are for the starts 00, 01, 10 and 11.';
+ const r='0.707107',m='0.5 − 0.5i',p='0.5 + 0.5i',n='-0.5 − 0.5i';
+ for(const [order,after,rows] of [
+  ['H then CNOT','CNOT',[[r,0,r,0],[0,r,0,r],[0,r,0,'-'+r],[r,0,'-'+r,0]]],
+  ['CNOT then H','H',[[r,0,0,r],[0,r,r,0],[r,0,0,'-'+r],[0,r,'-'+r,0]]],
+  ['H then RZ then CNOT','CNOT',[[m,0,m,0],[0,m,0,m],[0,p,0,n],[p,0,n,0]]],
+ ] as const){
+  const s=last('circuits',{order});
+  assert.equal(s.note,'Started as |00⟩, after '+after+':'+end);
+  assert.deepEqual(s.rows!.slice(-4),rows.map((x,i)=>({label:'Whole circuit, row |'+['00','01','10','11'][i]+'⟩',value:x.join('  ')})));
+ }
+ assert.deepEqual(guess,{question:'From 00, what is the ideal chance of reading 11 after H then CNOT?',choices:['0%','50%','100%'],answer:1,
+  why:'H then CNOT on 00 makes equal amplitudes for 00 and 11. Step to the end with Circuit set to H then CNOT, then set it to CNOT then H: there 11 has chance 0%.'});
+});

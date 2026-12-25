@@ -3,6 +3,7 @@ import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
 import { parseInteger } from './vectors.ts';
+import { parseWithin } from './modular-arithmetic.ts';
 
 export const fractionText=({numerator:n,denominator:d}:Fraction):string=>d===1n?String(n):n+'/'+d;
 const magnitude=(n:bigint)=>n<0n?-n:n;
@@ -27,7 +28,7 @@ export const mathLab:MathLab={
     {key:'y',label:'Second coordinate y (for the gradient)',initial:'1',hint:'Whole number with at most nine digits.'},
   ],
   run:({curve,x,k,y})=>{
-    const a=parseInteger(x,'Position x'),b=parseInteger(y,'Coordinate y'),step=parseInteger(k,'Step denominator');
+    const a=parseInteger(x,'Position x'),b=parseInteger(y,'Coordinate y'),step=parseWithin(k,'Step denominator',1n,999_999_999n);
     const result=differenceRates(curve as Curve,a,step);
     return [
       {label:'Step h',value:fractionText(fraction(1n,step))},

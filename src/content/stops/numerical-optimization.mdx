@@ -15,9 +15,9 @@ import { mathLab, guess } from '../../lib/sims/numerical-optimization.ts';
 
 Picture a hilly path with two valleys. You want to reach the lowest spot. Feel which way the path slopes and take a step downhill. This is gradient descent, a way to search for a small cost.
 
-For the cost x², start at x = 2 with cost 4. The slope is 4, so taking a step one-fourth as large as the slope puts you at x = 1, with the lower cost 1. A short enough step in the true downhill direction lowers the cost whenever the slope is not zero. But a step can be too large and carry you past the bottom and up the far side.
+For the cost x², start at x = 2 with cost 4. The slope is 4, so taking a step one-fourth as large as the slope puts you at x = 1, with the lower cost 1. On a smooth path, a short enough step in the true downhill direction lowers the cost whenever the slope is not zero. But a step can be too large and carry you past the bottom and up the far side.
 
-You might also arrive at a small valley that is not the lowest valley. And if you guess the slope wrong from noisy cost readings, you can move uphill even near the bottom. The hill is just a picture of a cost number. For a quantum circuit, the ground can represent many gate angles at once, not a path you walk on.
+You might also arrive at a small valley that is not the lowest valley. And if you guess the slope wrong from noisy cost readings (they wobble from try to try), you can move uphill even near the bottom. The hill is just a picture of a cost number. A quantum circuit is a list of small steps called gates, and some gates have an angle that people can set. For such a circuit, a place on the ground can stand for many gate angles at once, and its height is worked out from average measurement results. A few measurements give only a noisy reading of that height.
 
 </Depth>
 
@@ -29,11 +29,11 @@ $$
 x_{\rm next}=x-\eta D'(x).
 $$
 
-For $D(x)=x^2$ and x = 2, the slope is 4. Choosing η = 1/4 gives x next = 1, and the cost drops from 4 to 1. Choosing η = 2 instead gives x next = -6, with cost 36. A larger step is not always better. With a nonzero true slope, a sufficiently small positive step downhill does lower the cost.
+For $D(x)=x^2$ and x = 2, the slope is 4. Choosing η = 1/4 gives $x_{\rm next}=1$, and the cost drops from 4 to 1. Choosing η = 2 instead gives $x_{\rm next}=-6$, with cost 36. A larger step is not always better. With a nonzero true slope, a sufficiently small positive step downhill does lower the cost.
 
 A local minimum has no smaller cost nearby, but a global minimum has no smaller cost anywhere in the domain. Different starting points can lead to different outcomes. In several variables use the [gradient](/learn/derivatives/) instead of a single slope.
 
-Cost readings can be noisy, for instance when estimated from a finite set of circuit measurements. The estimated slope can differ from the true slope. Even for $D(x)=x^2$ at x = 0, a slope estimate of 1 with η = 1/4 moves to x = -1/4 and raises the true cost from 0 to 1/16.
+[VQE](/learn/vqe/) looks for a low energy, and [QAOA](/learn/qaoa/) looks for a good answer to a problem with many choices. Both tune a quantum circuit: x is a list of gate angles, and the cost is computed from average measurement results. A finite set of measurements only estimates those averages, so cost readings are noisy. The estimated slope can differ from the true slope. Even for $D(x)=x^2$ at x = 0, a slope estimate of 1 with η = 1/4 moves to x = -1/4 and raises the true cost from 0 to 1/16.
 
 </Depth>
 
@@ -59,6 +59,8 @@ $$
 $$
 
 The first term need not be the exact derivative, and errors in the second term can be amplified as h shrinks. For $D=x^2$, x = 0 and h = 1, adding error 2 to the right cost alone makes the estimated slope 1 although the true slope is 0. The lab adds such a slope error directly; it does not simulate measurement noise.
+
+In VQE and QAOA the cost is $D(\theta)=\langle\psi(\theta)|M|\psi(\theta)\rangle$, where the circuit with gate angles θ prepares the state $|\psi(\theta)\rangle$ and M is a [Hermitian](/learn/hermitian-matrices/) matrix. This number is the [average result](/learn/expectation-values/) of measuring M on that state. M is the energy matrix in VQE, and minus the matrix of the score to be maximized in QAOA. An estimate from finitely many preparations and measurements carries an error ξ as above.
 
 See Strang and Herman, *Calculus*, volume 3 §4.7, and de Wolf, *Quantum Computing: Lecture Notes*, §19.4.1, for the use of approximate descent in variational quantum algorithms.
 

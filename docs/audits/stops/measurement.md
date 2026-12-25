@@ -45,14 +45,16 @@
 
 The page was driven in Chromium. All 201 slider values: ket, both squares, both percents and the spoken text agree with integer arithmetic on b = i/100 (no difference). Full runs of 100 in both modes at b = 0, 1, 0.8 and 0.02: certain states never gave the other result, the same qubit matched 200 of 200, fresh copies at 0.8 gave 109 of 200 on the first run and 105 on the rebuilt page (expected 107.8, deviation 7.3). The Guess accepts the right choice. No console error. After the change the same drive was run on the new build: no difference.
 
-Wrong labs were planted in the sim. Before the fix two passed all tests: the counts of 0 and 1 swapped, and a repeat compared with the result before it, not with the first. Taking out the check of the mode name also passed; the page can send only two names, so it is left. The checks of the state and of the tally input are tested in `batch-03-regressions.test.ts`. The sentence and the expected counts had no unit test, because they were written inside the component.
+Wrong labs were planted in the sim. Before the fix two passed all tests: the counts of 0 and 1 swapped, and a repeat compared with the result before it, not with the first. The sentence and the expected counts had no unit test, because they were written inside the component.
+
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 43 of 150 changes passed. Among them were false answers: |0⟩ on fresh copies told that each copy is a new random draw, "|0.710|² = 50%" with an equals sign, and "under 1%" shown for 1%. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. Now 17 of 147 pass, and none changes a number, a verdict or an answer: seven fixed texts (three error messages, the question, two wrong choices and the why); three branches of the Guess key that are not used; and seven changes with no effect (dividing by a total that is 1 within 1e-12, and comparisons that differ only at a value that is excluded or rounds the same).
 
 ## Findings
 
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
 | F1 | P2 | line 40 | ρ was used and not explained; no lesson in Needs defines it. | 11db674f01fe19dc0bfd9b3f42a810f7354ef733: "a mixed state with density matrix ρ", linked, and "a diagonal entry of ρ". |
-| F2 | P2 | `src/lib/sims/measurement.test.ts:174` (tally test), `MeasureAgain.astro` | Two wrong labs passed: the only tally test had as many zeros as ones, and both match rules gave 5. The sentence, expected counts and match note had no unit test. | 48729c4222b9efbecce3d2f5a3815c815526cfea: the texts moved to the sim without a change of meaning; new tests with hand values. Ten planted wrong versions now fail. |
+| F2 | P2 | `src/lib/sims/measurement.test.ts:174` (tally test), `MeasureAgain.astro` | Two wrong labs passed: the only tally test had as many zeros as ones, and both match rules gave 5. The sentence, expected counts and match note had no unit test. | 48729c4222b9efbecce3d2f5a3815c815526cfea: the texts moved to the sim without a change of meaning; new tests with hand values. Ten planted wrong versions now fail. b5410d534fd1e0d81350aa9aeed04f2495f06819: the gaps a script found, see Lab. |
 | F3 | P3 | line 18 | me-05. | 11db674f01fe19dc0bfd9b3f42a810f7354ef733: "When both answers have a chance, ...". |
 | F4 | P3 | line 48 | me-12. | Same commit: "a state of the measured basis". |
 | F5 | P3 | `MeasureAgain.astro` | Near-certain states showed "expected about over 99%", and certain ones "about 100%". | 48729c4222b9efbecce3d2f5a3815c815526cfea: "expected over 99%", "expected 100%". |

@@ -44,12 +44,14 @@ In Chromium: B out, and B at all 181 angles with 1,000 photons each. For every a
 
 Fourteen wrong sims were planted (cos for cos², half angle, sine for cosine, lamp passing 1, state not updated, and so on); the old tests caught all. The text under the lab and its percents had no test, neither unit nor browser.
 
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 16 of 85 changes passed; the exact quarter turns, the edge 0.1% and the size of the dot grid were not checked. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. Now 11 of 85 pass, and none changes a number, a verdict or an answer: four fixed texts of the Guess and the unused branch of its key; three branches for 0° and 90° where the general formula gives the same number; and three comparisons in the dot grid, which only sets the size of the dots.
+
 ## Findings
 
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
 | F1 | P2 | lines 54, 56 | R_Y and tr are used and explained nowhere in the page or its Needs. | ef7fc7a2e63a5b3b6c3b7af8e9d913b5e3a7ad8e: R_Y(t)\|0⟩ is written out, with a link; the trace is replaced by ⟨φ\|ρ\|φ⟩, and I is named. |
-| F2 | P2 | `ThreeFilters.astro` | A wrong prediction, formula or count in the text would pass every test. | a1b384c1d87c3d519a8916609f7fb24160ba5ce8: the text moved to the sim, word for word; tests with hand values. Nine planted wrong versions fail. |
+| F2 | P2 | `ThreeFilters.astro` | A wrong prediction, formula or count in the text would pass every test. | a1b384c1d87c3d519a8916609f7fb24160ba5ce8: the text moved to the sim, word for word; tests with hand values. Nine planted wrong versions fail. b5410d534fd1e0d81350aa9aeed04f2495f06819: the gaps a script found, see Lab. |
 | F3 | P3 | line 18 | po-04. | ef7fc7a2e63a5b3b6c3b7af8e9d913b5e3a7ad8e: "a real filter does not work like a fence". |
 | F4 | P3 | line 34 | po-08. | Same commit: "a share cos²θ of the light passes on average: Malus's law". |
 | F5 | P3 | line 54 | po-12. | Same commit: "relative phase factor i". |

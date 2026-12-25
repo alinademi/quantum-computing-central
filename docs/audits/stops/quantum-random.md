@@ -43,12 +43,14 @@ All 100 seeds at 32, 64, 96 and 128 bits were driven in Chromium: the count of o
 
 Nine wrong sims were planted; the old tests caught all nine. The sentences under the lab had no unit test.
 
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 11 of 36 changes passed. Among them: a seeded row that changed was still called "all the same", and the upper end of the usual range was not checked. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. Now 5 of 36 pass: four fixed texts of the Guess and the unused branch of its key.
+
 ## Findings
 
 | ID | Severity | Where | Why | Fix |
 |---|---|---|---|---|
 | F1 | P2 | line 55 | qr-12. The earlier audit's row for this line does not discuss other routes. | 50cb2bb8ba0d856611f7ef133633abd018493d02: "there are several routes", with two more, each linked at the page. |
-| F2 | P2 | `QuantumCoins.astro` | Rows swapped or matches counted as misses in the sentence would pass all unit tests. | 366841825c72581fac266c1c71540467516b4f8f: the sentences moved to the sim, word for word; tests with an exact list for seed 42. Seven planted wrong versions fail. |
+| F2 | P2 | `QuantumCoins.astro` | Rows swapped or matches counted as misses in the sentence would pass all unit tests. | 366841825c72581fac266c1c71540467516b4f8f: the sentences moved to the sim, word for word; tests with an exact list for seed 42. Seven planted wrong versions fail. b5410d534fd1e0d81350aa9aeed04f2495f06819: the gaps a script found, see Lab. |
 | F3 | P3 | line 23 | "Classical generators", "hidden state" and "exposed seed" are not explained at the kid level. | 8e894b0714e69fda48fe52a2678ad918bc0b68df: plain words. |
 | F4 | P3 | lines 21, 55 | qr-04. | f805e53ba684c4ebff2dbcc8da94234f87cc1941: the condition and a link. |
 | F5 | P3 | lines 17, 31 | qr-06; also "Its bits look fair" for every generator. | 8e894b0714e69fda48fe52a2678ad918bc0b68df |

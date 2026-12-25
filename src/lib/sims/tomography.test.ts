@@ -503,3 +503,49 @@ test('Z-only Guess: plus and minus have equal Born chances from independent H an
   for(const psi of [plus,minus]) close(q.abs2(q.inner(q.ket0(),psi)), 1/2, 1e-12);
   assert.match(t.describe(t.PRESETS[0].t,[false,false,false],t.emptyTally()), /whole ball is possible/);
 });
+
+// Expected numbers worked out by hand from α = (2·plus − shots)/shots, |α|, ½(1 − |α|), α/|α| and half the distance to the true point.
+test('whole readouts, to the end', () => {
+  const T = (theta: number, phi: number, r: number): Truth => ({ theta, phi, r });
+  const IN = 'That is a state, inside the ball or on its surface (numerical tolerance 10⁻¹²).';
+  const out = (eig: string, at: string) => `The length is above 1, so the rebuilt matrix is not a state: it has a negative eigenvalue (${eig}), a negative chance for some measurement. Rounded to the nearest state, on the surface at ${at}.`;
+  const err = (d: string, raw: string) => `Trace distance from the rounded state to the truth: ${d}. The raw matrix is not a state, so its error is a half trace-norm error: ${raw}.`;
+  const cases: [Truth, Chosen, t.Tally, string][] = [
+    [T(90, 0, 100), ALL, { plus: [100, 53, 45], total: [100, 100, 100] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 100 shots in each of X, Y and Z (300 copies in all). Rebuilt Bloch vector (1.00, 0.06, −0.10), length 1.01. ${out('just below 0', '(0.99, 0.06, −0.10)')} True Bloch vector (1.00, 0.00, 0.00). ${err('0.058', '0.058')}`],
+    [T(0, 0, 100), ALL, { plus: [501, 500, 1000], total: [1000, 1000, 1000] }, `Each fresh copy is made as |0⟩ (started as 0). 1000 shots in each of X, Y and Z (3000 copies in all). Rebuilt Bloch vector (0.00, 0.00, 1.00), length just above 1. ${out('just below 0', '(0.00, 0.00, 1.00)')} True Bloch vector (0.00, 0.00, 1.00). ${err('0.001', '0.001')}`],
+    [T(60, 40, 100), ALL, { plus: [8, 7, 7], total: [10, 10, 10] }, `Each fresh copy is made as Tilted pure state (started as 0, then an RY(60°) gate, then a phase gate P(40°)). 10 shots in each of X, Y and Z (30 copies in all). Rebuilt Bloch vector (0.60, 0.40, 0.40), length 0.82. ${IN} True Bloch vector (0.66, 0.56, 0.50). Trace distance from the rebuilt state to the truth: 0.098.`],
+    [T(0, 0, 60), ALL, { plus: [5, 5, 8], total: [10, 10, 10] }, `Each fresh copy is made as Mix, 80% 0 (a source that makes 0 with chance 80%, else 1). 10 shots in each of X, Y and Z (30 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.60), length 0.60. ${IN} True Bloch vector (0.00, 0.00, 0.60). Trace distance from the rebuilt state to the truth: 0.000.`],
+    [T(0, 0, 100), [true, false, true], { plus: [7, 0, 10], total: [10, 0, 10] }, `Each fresh copy is made as |0⟩ (started as 0). 10 shots in each of X and Z (20 copies in all). Rebuilt Bloch vector (0.40, 0.00, 1.00), length 1.08. ${out('−0.04', '(0.37, 0.00, 0.93)')} Y not measured. Even with the missing value at 0 the point is outside the ball, so no state matches these numbers exactly. True Bloch vector (0.00, 0.00, 1.00). ${err('0.19', '0.20')}`],
+    [T(90, 0, 100), [false, false, true], { plus: [0, 0, 6], total: [0, 0, 10] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 10 shots in Z (10 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.20), length 0.20. ${IN} X and Y not measured: counted as 0 here, but any value that stays in the ball matches the measured frequencies exactly (within numerical tolerance). True Bloch vector (1.00, 0.00, 0.00). Trace distance from the rebuilt state to the truth: 0.51.`],
+    [T(0, 50, 45), [true, false, true], t.emptyTally(), 'Each fresh copy is made as a mixed state with Bloch length 0.45, pointing at θ = 0°, φ = 50°. Press Run: every copy is measured once, in one of X and Z, and the counts rebuild the state.'],
+    [T(0, 0, 0), [false, false, false], t.emptyTally(), 'Each fresh copy is made as Fully mixed (a source that makes 0 or 1 with equal chance, the completely mixed state I/2). Pick at least one basis to measure in. With no data, the whole ball is possible.'],
+  ];
+  for (const [truth, chosen, tally, want] of cases) assert.equal(t.describe(truth, chosen, tally), want);
+  assert.equal(t.stateName(T(90, 90, 100)), '|+i⟩ (started as 0, then a Hadamard gate, then an S gate)');
+  assert.equal(t.stateName(T(180, 30, 100)), 'the pure state cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ with θ = 180°');
+});
+
+test('words at the edges: complex entries, and the whole Guess', () => {
+  assert.deepEqual([q.c(0.25, 0.5), q.c(-0.25, -0.01), q.c(0, 0.006), q.c(1, -0.004)].map(t.cnum), ['0.25 + 0.50i', '−0.25 − 0.01i', '0.00 + 0.01i', '1.00']);
+  assert.deepEqual(t.guess, {
+    question: 'Can measuring only in the Z basis tell apart the states |+⟩ and |−⟩, even with many copies?',
+    choices: ['No', 'Yes, with enough copies'], answer: 0,
+    why: 'Press |+⟩ and leave only “Z basis” checked, then turn φ to 180° for |−⟩. Both states give +1 with chance 50%, so Z shots cannot tell them apart.',
+  });
+  assert.deepEqual([-30, 360, 725].map(t.wrap), [330, 0, 5]);
+});
+
+test('drawing: the disc of matching states is even in area, one point sits in the middle, a segment runs from its own start', () => {
+  const disc = t.consistentSet([0, 0, 0], [false, false, true], 400);
+  // Even in area: the share of points within radius ρ is ρ².
+  for (const rho of [0.3, 0.5, 0.8]) assert.ok(Math.abs(disc.filter((p) => t.len(p) < rho).length / 400 - rho ** 2) < 0.01);
+  assert.deepEqual(t.consistentSet([0.6, 0, 0], [true, false, true], 1), [[0.6, 0, 0]]);
+  const edge = t.consistentSet([0.6, 0, 0.8], [true, false, true], 3);
+  assert.equal(edge.length, 3); // on the surface only Y = 0 is left
+  for (const p of edge) close(p[1], 0, 1e-7);
+  const s = t.segment([1, 2, 3], [2, 4, 7], 4);
+  closeVec(s[0], [1, 2, 3]); closeVec(s[1], [1.25, 2.5, 4]); closeVec(s[4], [2, 4, 7]);
+  // Even spiral: the mean of the points is the center.
+  const mean = [0, 1, 2].map((k) => t.spherePoints(500).reduce((a, p) => a + p[k], 0) / 500);
+  for (const m of mean) assert.ok(Math.abs(m) < 0.01);
+});

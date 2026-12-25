@@ -580,3 +580,56 @@ test('the exact witness never reads as zero digits unless it is 0: every whole p
     if (!zero) assert.equal(shown.startsWith('−'), w < 0, `${n} ${k}% ${b}°: ${shown}`);
   }
 });
+
+test('each setting shows its own product and basis', () => {
+  assert.deepEqual(s.BASES.map((b) => [b, s.SETTING[b].op, s.SETTING[b].test]), [['x', 'XX', '+/−'], ['y', 'YY', '+i/−i'], ['z', 'ZZ', '0/1']]);
+  assert.deepEqual(s.NOISES, ['white', 'coin']);
+});
+
+test('trace adds the real parts of the diagonal, not other entries', () => {
+  assert.equal(s.trace([[q.c(1, 5), q.c(7)], [q.c(9), q.c(3, 2)]]), 4);
+});
+
+test('a mixture weight outside 0 to 1 is refused', () => {
+  for (const x of [-0.1, 1.1, NaN]) assert.throws(() => s.recipe('white', x, 0), /invalid mixture weight/);
+});
+
+test('entry: minus one and values near it', () => {
+  assert.deepEqual([-1, 1, 0, -0.25, 0.004, -0.004, 0.005].map(s.entry), ['−1', '1', '0', '−0.25', '≈0', '≈0', '0.01']);
+});
+
+test('madeText, word for word, for both noises and all three gate texts', () => {
+  const start = 'Started as 00, then a Hadamard gate on A and a CNOT from A to B: the Bell pair (|00⟩ + |11⟩)/√2. The machine makes that pair with chance ';
+  assert.equal(s.madeText('white', 0.4, 0), start + '40%, and otherwise white noise (00, 01, 10 or 11 at random); no gate on B.');
+  assert.equal(s.madeText('coin', 0.25, 60), start + '25%, and otherwise coin noise (00 or 11 at random); then a gate RY(60°) on B alone.');
+  assert.equal(s.madeText('white', 1, 180), start + '100%, and otherwise white noise (00, 01, 10 or 11 at random); then a gate RY(180°) on B alone, which turns the Bell pair into the singlet (|01⟩ − |10⟩)/√2.');
+});
+
+test('measuredText before every setting has a pair, word for word', () => {
+  const r = s.rho('white', 0.4, 0), more = ' measured so far. The witness needs all three settings: measure more pairs.';
+  assert.equal(s.measuredText(r, { x: [], y: [], z: [] }), 'Measure pairs to estimate the witness from shots.');
+  assert.equal(s.measuredText(r, { x: [[0, 0]], y: [], z: [] }), '1 pair' + more);
+  assert.equal(s.measuredText(r, { x: [[0, 0]], y: [[0, 1]], z: [] }), '2 pairs' + more);
+});
+
+test('chances: tiny ones, and the extra tenths go to the largest remainders', () => {
+  assert.deepEqual([0, 0.0004, 0.001, 0.165, 1].map(s.chance), ['0%', '<0.1%', '0.1%', '16.5%', '100%']);
+  const pair = (w: number) => ({ w, a: q.ket0(), b: q.ket1(), aName: '|0⟩', bName: '|1⟩' });
+  // Tenths of a percent: 333.1, 333.8, 333.1. The one left over goes to the second.
+  assert.deepEqual(s.shownChances([0.3331, 0.3338, 0.3331].map(pair)), [33.3, 33.4, 33.3]);
+  // 500.1, 300.3, 199.6: the one left over goes to the smallest chance, which has the largest remainder.
+  assert.deepEqual(s.shownChances([0.5001, 0.3003, 0.1996].map(pair)), [50, 30, 20]);
+  // 499.6, 100.2, 399.7, 0.5: two left over, for the third and the first.
+  assert.deepEqual(s.recipeLines([0.4996, 0.1002, 0.3997, 0.0005].map(pair)), ['50%  |0⟩ ⊗ |1⟩', '10%  |0⟩ ⊗ |1⟩', '40%  |0⟩ ⊗ |1⟩', '<0.1%  |0⟩ ⊗ |1⟩']);
+});
+
+test('outcomeProbs keeps the order (A, B): the product |0>|1> gives 01, and so do |+>|−> and |+i>|−i> in their own bases', () => {
+  const r = s.outer(q.tensor(q.ket0(), q.ket1()));
+  closeList(s.outcomeProbs(r, 'z'), [0, 1, 0, 0]);
+  closeList(s.outcomeProbs(s.outer(q.tensor(q.plus(), q.minus())), 'x'), [0, 1, 0, 0]);
+  closeList(s.outcomeProbs(s.outer(q.tensor([q.c(S2), q.c(0, S2)], [q.c(S2), q.c(0, -S2)])), 'y'), [0, 1, 0, 0]);
+});
+
+test('val at the two limits of its decimals', () => {
+  assert.deepEqual([0.1, -0.1, 0.099, 0.0005, 0.0004].map(s.val), ['0.10', '−0.10', '0.099', '0.001', '0.00040']);
+});

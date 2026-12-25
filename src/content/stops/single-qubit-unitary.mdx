@@ -29,7 +29,7 @@ A compact gate called U(θ,φ,λ) in the convention used here produces the same 
 
 <Depth level="engineer">
 
-The convention in the 2022 OpenQASM 3 paper (eqs. 1–2) and Qiskit is $U(\theta,\phi,\lambda)=e^{i(\phi+\lambda)/2}R_Z(\phi)R_Y(\theta)R_Z(\lambda)$. Its first column is $(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^T$; its second is $(-e^{i\lambda}\sin(\theta/2),e^{i(\phi+\lambda)}\cos(\theta/2))^T$.
+The convention in the 2022 OpenQASM 3 paper (eqs. 1–2) and [Qiskit](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.UGate) is $U(\theta,\phi,\lambda)=e^{i(\phi+\lambda)/2}R_Z(\phi)R_Y(\theta)R_Z(\lambda)$. Its first column is $(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^T$; its second is $(-e^{i\lambda}\sin(\theta/2),e^{i(\phi+\lambda)}\cos(\theta/2))^T$.
 
 The 2017 OpenQASM 2 paper (eq. 2) uses the Euler product without the prefactor. The published OpenQASM 3 web specification has since defined its built-in U with another factor $e^{i\theta/2}$, so it is $2\pi$-periodic in all three parameters. The lab uses the 2022 paper/Qiskit matrix, not this later exact phase convention. Chronological order is rightmost matrix first.
 

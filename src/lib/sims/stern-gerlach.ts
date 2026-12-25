@@ -181,7 +181,7 @@ export function report(setup: Setup, deg: number, keep: Port, { fired, blocked, 
   const landed = ups + downs, result = landed ? `${ups} up, ${downs} down (${pct(ups / landed)} up)` : 'no atom arrived this time';
   const m1 = `Magnet 1 (Z) let ${fired - blocked[0]} of ${fired} atoms through, all up.`;
   const two = `magnet 2 (${turnName(deg)})`;
-  if (setup === 'classical') return `Classical guess, ${fired} atoms: if each atom were a tiny magnet of the size that makes the two spots, pointing any way, it would land anywhere on the line between the two spots, spread evenly. Real silver atoms never do this. Pick One magnet to see.`;
+  if (setup === 'classical') return `Classical guess, ${fired} atoms: if each atom were a tiny magnet of the size that makes the two spots, pointing any way, it would land anywhere on the line between the two spots, spread evenly. Real silver atoms do not do this. Pick One magnet to see.`;
   if (setup === 'one') return `One magnet (Z), ${fired} atoms: ${result}, and nothing in between.${theory}`;
   if (setup === 'two') return `${m1} At ${two}: ${result}.${theory}`;
   if (su === null) return `${m1} None got through the ${keep} beam of ${two}: for an atom that went up at magnet 1, that beam has a 0% chance.`;

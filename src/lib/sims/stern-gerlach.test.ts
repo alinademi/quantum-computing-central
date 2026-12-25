@@ -295,7 +295,7 @@ test('shoot: a spin lands on one of two spots, a classical magnet at its own hei
 });
 
 test('report: every number and beam name, for each setup', () => {
-  assert.match(sg.report('classical', 90, 'up', { fired: 400, blocked: [0], ups: 210, downs: 190 }), /^Classical guess, 400 atoms: .*anywhere on the line between the two spots, spread evenly\./);
+  assert.equal(sg.report('classical', 90, 'up', { fired: 400, blocked: [0], ups: 210, downs: 190 }), 'Classical guess, 400 atoms: if each atom were a tiny magnet of the size that makes the two spots, pointing any way, it would land anywhere on the line between the two spots, spread evenly. Real silver atoms do not do this. Pick One magnet to see.');
   assert.equal(sg.report('one', 90, 'up', { fired: 400, blocked: [0], ups: 180, downs: 220 }), 'One magnet (Z), 400 atoms: 180 up, 220 down (45% up), and nothing in between. Theory: 50% up.');
   assert.equal(sg.report('two', 60, 'up', { fired: 400, blocked: [190, 0], ups: 147, downs: 63 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. At magnet 2 (turned 60°): 147 up, 63 down (70% up). Theory: 75% up.');
   assert.equal(sg.report('three', 60, 'down', { fired: 400, blocked: [190, 150, 0], ups: 12, downs: 48 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. 60 got through the down beam of magnet 2 (turned 60°). At magnet 3 (Z): 12 up, 48 down (20% up). Theory: 25% up. Down atoms are back, though magnet 1 blocked them all.');
@@ -317,4 +317,4 @@ test('report: the theory share is the Born rule value at every setting', () => {
 });
 
 import { guess as auditGuess } from "./stern-gerlach.ts";
-test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["None", "Half", "All"]); assert.equal(auditGuess.answer, 1); assert.match(auditGuess.question, /^Keep the up beam at magnet 1 \(upright\) and the up beam at magnet 2 \(on its side\)\. Of the atoms that reach magnet 3 \(upright\), what share goes up\?$/); assert.match(auditGuess.why, /^Press "Three magnets" and leave "Turn magnet 2" at 90°: theory says 50% up\./); });
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["None", "Half", "All"]); assert.equal(auditGuess.answer, 1); assert.match(auditGuess.question, /^Keep the up beam at magnet 1 \(upright\) and the up beam at magnet 2 \(on its side\)\. Of the atoms that reach magnet 3 \(upright\), what share goes up\?$/); assert.equal(auditGuess.why, 'Press "Three magnets" and leave "Turn magnet 2" at 90°: theory says 50% up. After the sideways magnet, up and down at an upright magnet have equal odds again.'); });

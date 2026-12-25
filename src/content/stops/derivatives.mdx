@@ -13,11 +13,11 @@ import { mathLab, guess } from '../../lib/sims/derivatives.ts';
 
 <Depth level="kid">
 
-Picture a road going up a hill. If you move a little to the right, how much do you rise? Divide the rise by the distance you moved to the right. On a curved road that number can change as your step gets smaller. The number it approaches is the slope at that spot, called the derivative.
+Picture a road going up a hill. If you move a little to the right, how much do you rise? Divide the rise by the distance you moved to the right. On a curved road that number can change as your step gets smaller. If steps to the right and to the left approach the same number, that number is the slope at that spot, called the derivative.
 
 On the curve x², start at x = 2. A half-unit step to the right gives an average slope of 9/2. Using shorter steps makes these slopes approach 4. But at a sharp corner the slopes from the left and the right can disagree, so there is no single answer.
 
-On a hill, take two horizontal directions at right angles, such as east and north. Collect the slope along each direction into a list. That list is the gradient. It points uphill most steeply if the hill is smooth and the gradient is not zero. The hill picture is about a changing number, not always a real place. In circuit training the number can be the cost, and the positions can be gate angles.
+On a hill, take two horizontal directions at right angles, such as east and north. Collect the slope along each direction into a list. That list is the gradient. It points uphill most steeply if the hill is smooth and the gradient is not zero. The hill picture is about a changing number, not always a real place. When people tune a quantum circuit, the number can be a cost they want to make small, and the positions can be the angles set on its gates.
 
 </Depth>
 
@@ -33,7 +33,7 @@ if that limit exists as a finite number. The quotient is the average rate of cha
 
 For $f(x)=x^2$, the numerator is $2xh+h^2$, so the quotient is $2x+h$. Letting h tend to zero gives $f'(x)=2x$. At x = 2 the derivative is 4, but the right-hand step $h=1/2$ gives a quotient of $9/2$, not 4. For $f(x)=|x|$ at x = 0 the left and right limits are -1 and 1; continuity alone is not enough.
 
-For a real-valued function F of several real variables, each partial derivative changes only one variable and holds the others fixed. The gradient lists these partial derivatives. For $F(x,y)=x^2+2y^2$, a step h in x alone gives the quotient $2x+h$, and a step h in y alone gives $4y+2h$. So the gradient is $(2x,4y)$, which is (4,4) at (2,1). When F is differentiable and this gradient is nonzero, its direction is the steepest uphill direction per unit distance.
+For a real-valued function F of several real variables, each partial derivative changes only one variable and holds the others fixed. The gradient lists these partial derivatives. For $F(x,y)=x^2+2y^2$, a step h in x alone gives the quotient $2x+h$, and a step h in y alone gives $4y+2h$. So the gradient is $(2x,4y)$, which is (4,4) at (2,1). When F is differentiable (very close to the point it looks like a flat, possibly tilted, plane) and this gradient is nonzero, its direction is the steepest uphill direction per unit distance.
 
 </Depth>
 

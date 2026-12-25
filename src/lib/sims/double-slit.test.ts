@@ -306,10 +306,10 @@ test('rate: 6 photons a second at first, faster as dots land, capped at 9,600', 
 test('readout: no mark names the stripe gap from stripeGap; a mark says the stripes vanish', () => {
   assert.equal(mm(0.1, 2), '0.10 mm'); assert.equal(mm(stripeGap(0.07), 1), '7.1 mm');
   for (const d of spacings) {
-    const free = describe(d, false), marked = describe(d, true);
-    assert.ok(free.includes(`Slits ${d.toFixed(2)} mm apart`) && free.includes(`stripes about ${stripeGap(d).toFixed(1)} mm apart`), free);
-    assert.ok(free.includes('cancel') && !free.includes('vanish'));
-    assert.ok(marked.includes('stripes vanish') && marked.includes('one slit alone') && !marked.includes(' mm apart:'));
+    // wavelength x screen distance / spacing = 0.5 mm x mm / d; 1e-9 keeps a half from rounding down.
+    const gap = (0.5 / d + 1e-9).toFixed(1);
+    assert.equal(describe(d, false), `Slits ${d.toFixed(2)} mm apart, and nothing records which slit each photon takes. The amplitudes for the two paths add, so they build up in some places and cancel in others: bright stripes about ${gap} mm apart.`);
+    assert.equal(describe(d, true), `Slits ${d.toFixed(2)} mm apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band, with a faint band on each side.`);
   }
   assert.ok(describe(0.1, false, 5000).startsWith('5,000 simulated detections in window. '));
   assert.ok(describe(0.1, true, 1).startsWith('1 simulated detection in window. '));
@@ -323,7 +323,7 @@ test("audit: prediction has an independent expected answer", () => {
   // 500 nm = 0.0005 mm, 1 m = 1,000 mm; the reason must name the lab setting and the readout that shows the answer.
   assert.equal(SPACING_UM.start, 100);
   close(LAMBDA, 0.0005); close(SCREEN, 1000); close((0.0005 * 1000) / 0.1, 5, 1e-9);
-  assert.match(auditGuess.why, /^With "Slit spacing" at 0\.10 mm, where it starts, .* about 5\.0 mm apart\. That is wavelength times screen distance divided by slit spacing: 0\.0005 mm × 1,000 mm \/ 0\.10 mm = 5 mm\.$/);
+  assert.equal(auditGuess.why, 'With "Slit spacing" at 0.10 mm, where it starts, the text below it says the bright stripes are about 5.0 mm apart. That is wavelength times screen distance divided by slit spacing: 0.0005 mm × 1,000 mm / 0.10 mm = 5 mm.');
   assert.ok(describe(0.1, false).includes("bright stripes about 5.0 mm apart"));
 });
 

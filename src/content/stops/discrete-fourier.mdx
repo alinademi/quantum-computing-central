@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/discrete-fourier.ts';
 
 <Depth level="kid">
 
-Think of a row of numbers that might repeat a pattern. A Fourier transform changes the row into a list that tells us how much of each repeating wave we need to build it. A slow wave and a fast wave have different coefficients. A square grid of mixing numbers, called a matrix, tells how each input contributes to each output.
+Think of a row of numbers that might repeat a pattern. A Fourier transform changes the row into a list that tells us how much of each repeating wave we need to build it. Each wave, slow or fast, has its own coefficient. How fast a wave repeats is its frequency. A square grid of mixing numbers, called a matrix, tells how each input contributes to each output.
 
 For example, the row $(1,-1,1,-1)$ alternates at every step. Its Fourier coefficients are $(0,0,2,0)$ with the scaling used here. All the weight is at the index for that alternating wave.
 
@@ -32,6 +32,8 @@ y_k=\frac1{\sqrt N}\sum_{j=0}^{N-1}x_j e^{2\pi i jk/N},\qquad k=0,\ldots,N-1.
 $$
 
 We use a positive exponent, matching the quantum Fourier transform on this site. Some texts use a negative exponent for the forward transform instead. The coefficients $y_k$ here are the weights of the waves whose entries are $e^{-2\pi i jk/N}/\sqrt N$ as $j$ varies.
+
+The index $k$ is the frequency: from one entry to the next, wave $k$ turns clockwise by $k/N$ of a full circle. A turn by $k/N$ ends where a turn by $k/N-1$ does, so the largest index need not be the fastest wave. For $N=4$, index $1$ makes a quarter turn clockwise, index $3$ a quarter turn the other way, and index $2$ a half turn, the fastest.
 
 For $N=4$, the root $e^{2\pi i/4}=i$. The entries of each matrix row, before scaling by $1/2$, are successive powers of $i^k$. For an alternating input,
 
@@ -63,7 +65,7 @@ $$
 =\begin{cases}1&j=\ell,\\0&j\ne\ell.\end{cases}
 $$
 
-The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is [unitary](/learn/unitary-matrices/). This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. Its inverse basis columns are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$.
+The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is [unitary](/learn/unitary-matrices/). This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. Its inverse basis columns are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$. The wave $b_k$ has frequency $-k/N$ turns per entry, defined modulo $1$.
 
 The factor $1/\sqrt N$ matters. For $N=4$, the input $(1,0,0,0)^T$ has squared length one and maps to $(1/2,1/2,1/2,1/2)^T$. Without that factor it would map to $(1,1,1,1)^T$, of squared length four, so the unnormalized transform is not unitary.
 

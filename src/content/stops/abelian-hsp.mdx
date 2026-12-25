@@ -1,6 +1,6 @@
 ---
 description: "See how Fourier sampling identifies the annihilator of a hidden subgroup."
-answer: "The abelian hidden subgroup problem uses Fourier sampling to recover hidden symmetries of a function on a finite abelian group: the function is constant on each coset and distinct between cosets, and sufficiently many independent uniform samples generate its annihilator with high probability (the characters, or phase rules that turn group addition into multiplication, equal to one on the subgroup)."
+answer: "A function on a finite abelian group has the same value exactly on each shifted copy of a hidden subgroup. Each Fourier sample is a random character (a rule that gives every element a turn) that equals 1 on the subgroup, and about as many samples as the group size has bits are enough to find the subgroup with high probability."
 myth:
   claim: "Fourier sampling always outputs a generator of the hidden subgroup itself."
   truth: "It outputs characters trivial on the subgroup; classical algebra recovers the subgroup from enough samples."
@@ -14,29 +14,76 @@ import { guess } from '../../lib/sims/abelian-hsp.ts';
 
 <Depth level="kid">
 
-Imagine standing on a round necklace of beads. Bead colors repeat. You want to learn which moves around the necklace always keep the color unchanged. If the colors exactly match that rhythm, a quantum wave can reveal clues to the hidden moves. A wave with the right frequency adds up over matching beads; others cancel out. Reading these frequencies is Fourier sampling. Combine enough clues and you recover the hidden moves. This is the abelian hidden subgroup method. It unites Simon’s hidden bit mask, Shor’s factoring method, discrete logarithms (finding a hidden power), and Kitaev’s problem of finding moves that leave an object unchanged. Try different spacings in the lab. The peak spacing changes, and the starting point affects phases but not the peak locations. The necklace only shows moves around one circle; other groups of moves can have more than one independent direction.
+Imagine a ring of 12 beads. The colors repeat in a fixed rhythm, for example every three beads, and no color comes twice within one round of the rhythm. How long is the rhythm?
+
+A quantum computer can look at all beads in one wave. One color is picked at random, and only the beads of that color are left in the wave. A second step turns the wave into a number. For some numbers the parts of the wave add up. For all others they cancel. Each number that comes out is a clue, and a few clues tell the rhythm.
+
+Where the first bead of the color sits does not matter. Try this in the lab.
+
+Simon's secret mask, Shor's factoring and the discrete logarithm all hide such a rhythm.
+
+The picture breaks because other rhythms run in several directions at once, not around one ring.
 
 </Depth>
 
 <Depth level="student">
 
-An abelian group is a set of reversible moves that commute. The hidden subgroup promise says a function has the same value exactly on each coset (shift) of a subgroup H. Example: in $\mathbb Z_{12}$ (addition mod 12), $H=\{0,3,6,9\}$.
+**The promise.** In an abelian [group](/learn/groups/) the order of moves does not matter. A subgroup H is hidden. A function f gives two elements the same value exactly when they differ by an element of H. A shifted copy c + H is called a coset.
 
-A coherent query, with distinct function labels stored in orthogonal basis states, followed by measuring or ignoring the label prepares or mixes uniform coset states. A character χ gives each move a complex number of size 1, with $\chi(a+b)=\chi(a)\chi(b)$. The [QFT](/learn/qft/) yields frequencies whose characters equal 1 on H. Here $\chi_y(h)=e^{2\pi iyh/12}$ is 1 on all of H exactly for y = 0, 4, 8: the peaks, whatever the coset shift. Repeated samples reveal the subgroup through group arithmetic. [Simon](/learn/simon/), [Shor](/learn/shor/) (through order finding), [discrete logarithm](/learn/discrete-log/) and Kitaev’s abelian stabilizer problem fit this framework: they reveal moves preserving a function or object. Efficient group operations and a suitable oracle are assumed.
+**Example.** ℤ₁₂ is addition modulo 12, and H = {0, 3, 6, 9}.
+
+**One run.** With all elements prepared equally, compute f. One random coset is left. The [QFT](/learn/qft/) gives the outcome y, and turns the part of element x by xy/12 of a full turn. The four parts add up if 3y/12 is a whole number, so for y = 0, 4, 8. Otherwise they cancel. The shift c turns all parts together, so it changes no chance.
+
+**Solve.** Each y is one equation for H. A few runs are enough.
+
+**Cases.** [Simon](/learn/simon/), [Shor](/learn/shor/) through order finding, and the [discrete logarithm](/learn/discrete-log/).
 
 </Depth>
 
 <Depth level="engineer">
 
-With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally, the coset $c+H$ gives the character χ the amplitude $\sqrt{|H|/|G|}\,\chi(c)\,\frac1{|H|}\sum_{h\in H}\chi(h)$. If some $h_0\in H$ has $\chi(h_0)\ne1$, adding $h_0$ only reorders H, so the sum equals $\chi(h_0)$ times itself and is 0. If χ is 1 on H, the sum is $|H|$. So the Fourier sample is uniform on $H^\perp=\{\chi:\chi(h)=1\text{ for all }h\in H\}$, each with chance $|H|/|G|$, and $|H^\perp|=|G|/|H|$. If the samples so far generate a proper subgroup K of $H^\perp$, then $|K|\le|H^\perp|/2$, so the next sample lies outside K with probability at least 1/2, and then the generated group at least doubles. Taking O(log |G|) independent samples suffices with constant success probability to generate $H^\perp$; taking its annihilator recovers H. Requires an efficient group description and oracle.
+Let $G=\mathbb Z_{N_1}\times\cdots\times\mathbb Z_{N_m}$ be a finite abelian group, written with +, and let $f(x)=f(y)$ exactly when $x-y\in H$. A character is a map χ from G to the complex numbers of size 1 with $\chi(x+y)=\chi(x)\chi(y)$. For $\mathbb Z_N$ the characters are $\chi_y(x)=e^{2\pi ixy/N}$ with $y=0,\ldots,N-1$. For a product group, multiply one of them for each factor. In total there are $|G|$ characters.
 
-For finite abelian groups given in efficient cyclic-product coordinates, with efficiently computable coherent oracle, polynomially many group/oracle operations in log |G| and polynomial abelian postprocessing suffice using efficient QFTs. If G is only a black box with unique encodings, group operations and a generating set, the quantum algorithm of Cheung and Mosca (2001) first finds such coordinates ([Childs, Section 6.2](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=35)). For non-abelian G, [Ettinger, Høyer and Knill (1999), Theorem 1](https://arxiv.org/abs/quant-ph/9901034) need only 4 log |G| + 2 oracle calls, but their processing takes exponential time; no efficient algorithm is known for all such groups ([non-abelian HSP](/learn/non-abelian-hsp/)). Classical costs are problem-dependent: Simon's oracle has an exponential query separation, while integer factoring is compared to known classical methods rather than a proven time lower bound.
+**One run.** Prepare all of G equally and compute f in a second register. When its value is seen or ignored, the first register holds a random coset state
 
-Prerequisites used by this method: [Groups](/learn/groups/). Simon hides the two-element subgroup generated by s under XOR. Shor’s order finding hides the period subgroup rℤ (with a finite Fourier register approximating its frequencies). For a cyclic group generated by g, discrete log h = gˢ hides the kernel of (a,b) ↦ gᵃh⁻ᵇ. [Kitaev’s abelian stabilizer algorithm (1995)](https://arxiv.org/abs/quant-ph/9511026) likewise finds the subgroup of actions leaving an object fixed.
+$$
+|c+H\rangle=\frac1{\sqrt{|H|}}\sum_{h\in H}|c+h\rangle .
+$$
+
+The QFT of G maps $|x\rangle$ to $|G|^{-1/2}\sum_\chi\chi(x)|\chi\rangle$. So the outcome χ has the amplitude
+
+$$
+\sqrt{\frac{|H|}{|G|}}\;\chi(c)\;\frac1{|H|}\sum_{h\in H}\chi(h).
+$$
+
+**Why most outcomes are impossible.** Suppose some $h_0\in H$ has $\chi(h_0)\ne1$. Adding $h_0$ only reorders H, so the sum equals $\chi(h_0)$ times itself, and it is 0. If χ is 1 on all of H, the sum is $|H|$. So the outcome is uniform on
+
+$$
+H^\perp=\{\chi:\chi(h)=1\text{ for all }h\in H\},
+$$
+
+the annihilator of H. Each of its members has chance $|H|/|G|$, so $|H^\perp|=|G|/|H|$. The shift c gives only a phase. For $G=\mathbb Z_N$ and the multiples of d, with d dividing N, the outcomes are the multiples of $N/d$.
+
+**From samples to H.** Let the samples so far generate a group $K\ne H^\perp$. Then $|K|\le|H^\perp|/2$. So the next sample is outside K with chance at least 1/2, and then K at least doubles. Therefore $O(\log|G|)$ samples generate $H^\perp$ with constant success chance. H is the set of all x with $\chi(x)=1$ for every χ in $H^\perp$. This is a system of linear equations.
+
+**Cost.** If G is given as a product as above, and f as an efficient coherent circuit, everything takes polynomially many steps in $\log|G|$ ([Childs, Section 6.1](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=33)). G may also be a black box: one label for each element, circuits for the group operations, and a list of generators. Then a quantum algorithm of Cheung and Mosca (2001) first finds the product form ([Childs, Section 6.2](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=35)).
+
+**Known cases.**
+
+- **[Simon](/learn/simon/).** G is the bit strings under XOR, and H holds 0 and the mask s.
+- **Order finding in [Shor's algorithm](/learn/shor/).** G is all integers, and H is the multiples of the order r. G is infinite, so a finite register gives the frequencies only approximately.
+- **[Discrete logarithm](/learn/discrete-log/).** For $h=g^s$ of order r, G is the pairs modulo r, and H is the multiples of $(s,1)$. It is the set where $g^ah^{-b}=1$.
+- **Stabilizers.** [Kitaev (1995)](https://arxiv.org/pdf/quant-ph/9511026v1#page=3) finds the elements of an abelian group that leave a given object fixed.
+
+**Compared with classical methods.** This depends on the case. For Simon's problem the exponential gap in queries is proven. For factoring, the comparison is with the best known classical methods, not with a proven limit.
+
+**Groups where the order matters.** For every finite group, $4\log|G|+2$ calls of f contain enough information, but the known processing takes exponential time ([Ettinger, Høyer and Knill 1999, Theorem 1](https://arxiv.org/pdf/quant-ph/9901034v1#page=2)). No efficient method is known for all [non-abelian groups](/learn/non-abelian-hsp/).
 
 </Depth>
 
-<Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset. The model starts after coset selection and uses the exact character-sum support for ideal Fourier probabilities. Run shots to sample either distribution." model="Sampled from ideal model" notShown="Oracle evaluation, coset selection or subgroup reconstruction; the lab calculates ideal coset and Fourier odds in closed form, without implementing a QFT circuit. Counts group and oracle operations with an efficient QFT; Simon’s separation is in queries; factoring is compared with known classical algorithms, not a proven lower bound.">
+In the lab, the group is addition modulo 12. "Subgroup step d" sets H to the multiples of d, and "Coset offset" is the shift c. The first step shows the coset, the second the chance of each outcome y. "Annihilator" lists the outcomes that can occur.
+
+<Lab title="Read the annihilator" intro="Choose the step of the subgroup and the shift of its coset. See which Fourier outcomes are possible, and run shots to sample them." model="Sampled from ideal model" notShown="The function f, the random choice of the coset, the QFT as gates, and the way back from outcomes to H. The lab computes the ideal chances directly.">
   <Guess {...guess} />
   <GateLab id="abelian-hsp" lab={lab} />
 </Lab>

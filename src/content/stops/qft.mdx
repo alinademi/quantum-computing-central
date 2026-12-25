@@ -1,6 +1,6 @@
 ---
 description: "Turn the amplitudes of a few qubits into their Fourier transform, gate by gate, and see how a repeat in the input becomes peaks."
-answer: "The quantum Fourier transform is the discrete Fourier transform done on the amplitudes of n qubits, with about n² gates. It turns a pattern that repeats into peaks that a measurement can find. It does not print a list of Fourier coefficients."
+answer: "The quantum Fourier transform is the discrete Fourier transform done on the amplitudes of n qubits. The number of gates grows like n². It turns a pattern that repeats into peaks that a measurement can find. It does not print a list of Fourier coefficients."
 myth:
   claim: "The quantum Fourier transform prints all Fourier coefficients exponentially faster than the fast Fourier transform."
   truth: "The coefficients become amplitudes, which cannot be read out. One measurement gives one position, picked with a chance set by the size of its coefficient. Putting a general list of numbers into the amplitudes is also slow."

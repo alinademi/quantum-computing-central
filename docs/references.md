@@ -758,6 +758,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | gottesman-2012-telescopes | Gottesman, Jennewein and Croke | 2012 | Longer-Baseline Telescopes Using Quantum Repeaters | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.070503 | arXiv:1107.2939 | - | - |
 | green-2013-quipper | Green et al. | 2013 | Quipper | Proceedings of the 34th ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/2491956.2462177 | arXiv:1304.3390 | - | - |
 | greenbaum-2015-gst | Greenbaum | 2015 | Introduction to Quantum Gate Set Tomography | arXiv | Review | Graduate | - | arXiv:1509.02921 | - | - |
+| griffiths-1996-semiclassical | Griffiths and Niu | 1996 | Semiclassical Fourier Transform for Quantum Computation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.3228 | arXiv:quant-ph/9511007 | https://arxiv.org/abs/quant-ph/9511007v1 | arXiv v1 of 1995 read; journal text not compared |
 | grosshans-2002-cvqkd | Grosshans and Grangier | 2002 | Continuous Variable Quantum Cryptography Using Coherent States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.057902 | arXiv:quant-ph/0109084 | - | - |
 | grosshans-2003-gaussian | Grosshans et al. | 2003 | Quantum key distribution using gaussian-modulated coherent states | Nature | Paper | Research | 10.1038/nature01289 | arXiv:quant-ph/0312016 | https://arxiv.org/abs/quant-ph/0312016v1 | Reverse reconciliation, individual Gaussian attacks |
 | grover-2002-superpositions | Grover and Rudolph | 2002 | Creating superpositions that correspond to efficiently integrable probability distributions | arXiv | Paper | Research | - | arXiv:quant-ph/0208112 | https://arxiv.org/abs/quant-ph/0208112 | - |
@@ -2188,9 +2189,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | phase-estimation | watrous-2025-understanding | Phase estimation and factoring: Phase estimation procedure | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure |
 | phase-estimation | dewolf-notes | Section 4.6, Application: phase estimation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=45 |
 | phase-estimation | cleve-1997-revisited | Section 5 and Appendix C, phase estimation | https://arxiv.org/abs/quant-ph/9708016 |
-| iterative-qpe | lin-2022-notes | Section 3.2, Quantum phase estimation (Kitaev's method) | https://arxiv.org/abs/2201.08309 |
-| iterative-qpe | dobsicek-2007-iterative | Full paper: iterative phase estimation | https://arxiv.org/abs/quant-ph/0610214 |
-| iterative-qpe | kitaev-1995-stabilizer | Section 3, single-ancilla eigenvalue measurement | https://arxiv.org/abs/quant-ph/9511026 |
+| iterative-qpe | lin-2022-notes | Section 3.2, Quantum phase estimation (Kitaev's method) | https://arxiv.org/pdf/2201.08309v1#page=42 |
+| iterative-qpe | dobsicek-2007-iterative | Iterative PEA: feedback angle, off-grid odds | https://arxiv.org/pdf/quant-ph/0610214v3#page=2 |
+| iterative-qpe | kitaev-1995-stabilizer | Section 3, Eqs. (16)-(17) and Lemmas 9 and 10 | https://arxiv.org/pdf/quant-ph/9511026v1#page=16 |
 | order-finding | watrous-2025-understanding | Shor's algorithm: Order finding through phase estimation | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#order-finding-through-phase-estimation |
 | order-finding | dewolf-notes | Section 5.3, Shor's period-finding algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=51 |
 | order-finding | shor-1997-algorithms | Sections 4–5, Fourier sampling and continued fractions | https://arxiv.org/abs/quant-ph/9508027 |

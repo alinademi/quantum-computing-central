@@ -19,7 +19,7 @@ export function matrixNorms(a:GMatrix){
 const number=(x:number)=>formatApprox(c(x));
 export const mathLab:MathLab={
   controls:[
-    {key:'a',label:'Matrix A',initial:'3 0; 0 -4',hint:'Use one to three rows and columns, with at most two in the smaller dimension. Integers or complex integers (2-i); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
+    {key:'a',label:'Matrix A',initial:'3 0; 0 -4',hint:'Use one to three rows and columns, with at most two in the smaller dimension. Integers or complex integers (2-i); spaces between entries, semicolon between rows. A comma does not separate entries: 1,2 means 1+2i. Parts from -100 to 100.'},
   ],
   run:({a:text})=>{
     const a=parseSvdMatrix(text),n=matrixNorms(a), square=a.length===a[0].length;

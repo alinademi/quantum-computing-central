@@ -43,7 +43,8 @@ export function rotationStudy(axis: Point3, alpha: number, theta: number, phi: n
   return { n, v, u, start, r, transformedV, transformedU, rV, rU, rRot, unitaryError, rotationError };
 }
 
-const fmt = (x:number) => Number(x.toFixed(10)).toString();
+// Plain decimals: toString would write small values as 8.73e-8.
+const fmt = (x:number) => x.toFixed(10).replace(/\.?0+$/,'').replace(/^-0$/,'0');
 const ztext = (z:C) => fmt(z.re) + (z.im<0&&fmt(z.im)!=='0'?' - ':' + ') + fmt(Math.abs(z.im))+'i';
 const matrixText = (u:Matrix) => '≈ '+u.map(row=>'['+row.map(ztext).join(', ')+']').join(' ; ');
 const ketText = (s:C[]) => '≈ ['+s.map(ztext).join(', ')+']ᵀ';

@@ -85,6 +85,24 @@ test('subnormal inverse coordinates retain their angular direction',()=>{
   close(toSpherical([m,m,1]).phi!,Math.PI/4);
   close(toSpherical([m,m,Number.MAX_VALUE]).phi!,Math.PI/4);
 });
+test('Very small values show as plain decimals, not in e notation',()=>{
+  // Independent values: sin(0.00001 degrees) = 0.00000017453...
+  const row=(theta:string,j:number)=>runMathLab(mathLab,{r:'1',theta,phi:'90'})[j].value;
+  assert.equal(row('0.00001',0),'≈ (0, 0.0000001745, 1)');
+  assert.equal(row('0.000001',2),'≈ 0.000001°');
+  assert.equal(row('90',4),'≈ 1');
+  assert.equal(runMathLab(mathLab,{r:'100',theta:'180',phi:'-90'})[0].value,'≈ (0, 0, -100)');
+});
+test('Each readout row shows its own quantity',()=>{
+  // By hand: sin 60° = √3/2, so x = 2(√3/2)cos(−150°) = −3/2 and y = 2(√3/2)sin(−150°) = −√3/2.
+  assert.deepEqual(runMathLab(mathLab,{r:'2',theta:'60',phi:'-150'}).slice(0,5),[
+    {label:'Cartesian point (x, y, z)',value:'≈ (-1.5, -0.8660254038, 1)'},
+    {label:'Recovered radius',value:'≈ 2'},
+    {label:'Recovered polar angle θ',value:'≈ 60°'},
+    {label:'Recovered azimuth φ (modulo 360°)',value:'≈ 210°'},
+    {label:'Squared distance from origin',value:'≈ 4'},
+  ]);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
 });

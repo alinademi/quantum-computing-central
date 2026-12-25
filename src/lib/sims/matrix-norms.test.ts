@@ -184,3 +184,10 @@ test('each readout row shows its own quantity',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "4");
 });
+
+test('only a 2 by 2 matrix gets the two rows about a maximizing input',()=>{
+  const labels=(a:string)=>mathLab.run({a}).map(r=>r.label);
+  const common=['Singular values (approx.)','Operator norm (approx.)','Trace norm (approx.)','Ordinary trace (exact, if square)','Rank (exact)'];
+  assert.deepEqual(labels('3 0;0 -4'),[...common,'A maximizing unit input (approx.)','Length of A times that input (approx.)','Precision']);
+  for(const a of ['5','3 4','3;4','1 2 3;4 5 6','1 2;3 4;5 6'])assert.deepEqual(labels(a),[...common,'Precision'],a);
+});

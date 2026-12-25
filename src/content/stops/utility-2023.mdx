@@ -60,7 +60,7 @@ IBM said the job was too big for an ordinary computer to do by trying everything
 
 **Counting the reach.** Going backwards from the readout, the first gates met are the last $R_{ZZ}$ layer. It commutes with a $Z$ in the readout, so a $Z$ passes nothing to its neighbours there; $X$ and $Y$ do. Further back come $X$ rotations, which turn every reached qubit, so from then on every link passes the reach on. Circuit B ends with a rotation, so nothing is skipped there. Counting every gate gives 68 qubits for the 17-qubit product of Fig. 3c, the number the paper states in its section on classically verifiable values. Leaving the commuting gates out gives 59. For circuit B both counts give 68, the size of the reduced circuit in its section on values beyond exact verification. A count of qubits says nothing about how hard the best method finds the circuit.
 
-**The classical replies, by first posting (all 2023).**
+**The [classical replies](/learn/classical-pushback/), by first posting (all 2023).**
 
 - 26 June, [Tindall, Fishman, Stoudenmire and Sels](https://arxiv.org/pdf/2306.14887v3#page=3) (PRX Quantum 5, 010308). Run: tensor network with belief propagation on all 127 qubits, on a laptop. Compared with: exact values for A, and for B within $10^{-4}$ of exact; for C, no exact value, so an extrapolation checked against its own matrix product state runs.
 - 28 June, [Kechedzhi and others](https://arxiv.org/pdf/2306.15970v2#page=5), Google. Run: circuit C replaced by circuits on 25 to 31 qubits, under a second a point on one GPU. Compared with: the experiment, not an exact value.

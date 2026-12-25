@@ -75,3 +75,11 @@ Journal versions of the arXiv papers listed (only Gao's journal text was read); 
 ## Independent review, 2026-12-24, revision 95d9f887b2de1c10e576587ac6ab25415e42977e
 
 PASS. The review is the `Review:` line for this revision on [#168](https://github.com/alinademi/quantum-computing-central/issues/168).
+
+## Changed claims, 2026-12-24, revision 6f8fbec7838e4b43432b2ee82b2ef97205d46959
+
+The review is the `Review:` line for this revision on [#642](https://github.com/alinademi/quantum-computing-central/issues/642).
+
+Link only (line 44): "chain of replies" now links `/learn/classical-pushback/`. No claim changed. Status of the claims is as above.
+
+Each changed line read in full, page opened at 320, 390, 768 and 1280 px, light and dark. The rest of the lesson was not read again. Not run: browser suite, screen reader (#587).

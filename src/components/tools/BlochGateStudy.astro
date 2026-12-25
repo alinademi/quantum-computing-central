@@ -13,7 +13,7 @@ const { pauli = false } = Astro.props;
   </div>
   <canvas aria-hidden="true"></canvas>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">The spheres draw the Bloch arrows of the start state and the selected state; they are not measurements. The dots below the result are simulated 0/1 measurements of fresh copies, grouped by outcome. In the amplitudes and Bloch coordinates, 0, 1 and −1 are exact, and numbers with decimals may be rounded. The ideal chance of 1 is rounded. Global phase is not visible on a Bloch sphere.</p>
+  <p class="note">The spheres draw the Bloch arrows of the start state and the selected state; they are not measurements. The dots below the result are simulated 0/1 measurements of fresh copies, grouped by outcome. In the amplitudes and Bloch coordinates, “≈” marks a rounded number. The ideal chance of 1 is rounded. Global phase is not visible on a Bloch sphere.</p>
 </qce-bloch-gate-study>
 <script>
   import { lab as pauli } from '../../lib/sims/pauli.ts';

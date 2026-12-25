@@ -23,16 +23,16 @@ Both signs give the same arrow, because changing the overall sign of a state doe
 
 <Depth level="student">
 
-The group $U(2)$ consists of the complex $2\times2$ unitary matrices, with multiplication. The subgroup $SU(2)$ consists of those whose determinant is one. The determinant of any $U\in U(2)$ has magnitude one, so we can write it as $e^{2i\gamma}$ for some real $\gamma$. Then $V=e^{-i\gamma}U$ has determinant one, and $U=e^{i\gamma}V$. This extra phase has no effect on the Bloch vector.
+The group $U(2)$ consists of the complex $2\times2$ unitary matrices, with multiplication. A group here is a set of matrices that contains the identity, the product of any two members and the inverse of each member. The determinant of a matrix with rows $(a,b)$ and $(c,d)$ is $ad-bc$. The smaller group $SU(2)$ consists of the unitary matrices whose determinant is one. The determinant of any $U\in U(2)$ has magnitude one, so we can write it as $e^{2i\gamma}$ for some real $\gamma$. Multiplying a matrix by a number multiplies $ad-bc$ by the square of that number. So $V=e^{-i\gamma}U$ has determinant one, and $U=e^{i\gamma}V$. This extra phase has no effect on the Bloch vector.
 
-For a real unit axis $\hat n=(n_x,n_y,n_z)$, let $A=n_xX+n_yY+n_zZ$, using the three Pauli matrices. A right-handed rotation about this axis by a real angle $\alpha$ in radians uses the SU(2) matrix
+For a real unit axis $\hat n=(n_x,n_y,n_z)$, let $A=n_xX+n_yY+n_zZ$, using the three [Pauli matrices](/learn/pauli/). A right-handed rotation about this axis by a real angle $\alpha$ in radians uses the SU(2) matrix
 
 $$
 V(\hat n,\alpha)=e^{-i\alpha A/2}
 =\cos(\alpha/2)I-i\sin(\alpha/2)A.
 $$
 
-For example, turning about positive z uses $A=Z$. At $\alpha=\pi/2$, the state $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ becomes
+For example, turning about positive z uses $A=Z=\operatorname{diag}(1,-1)$. At $\alpha=\pi/2$, the state $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ becomes
 
 $$
 V(\hat z,\pi/2)|+\rangle
@@ -52,7 +52,7 @@ U(2)=\{U\in\mathbb C^{2\times2}:U^\dagger U=I\},\qquad
 SU(2)=\{V\in U(2):\det V=1\}.
 $$
 
-Both are groups under matrix multiplication. Since $|\det U|=1$ for unitary $U$, choosing either complex square root $e^{i\gamma}$ of $\det U$ gives $U=e^{i\gamma}V$ with $V\in SU(2)$. The choice changes $V$ by a sign.
+Both are groups under matrix multiplication. Determinants multiply, $\det(AB)=\det A\det B$, so $U^\dagger U=I$ gives $|\det U|^2=1$. For unitary $U$, choosing either complex square root $e^{i\gamma}$ of $\det U$ gives $U=e^{i\gamma}V$ with $V\in SU(2)$. The choice changes $V$ by a sign.
 
 The Pauli matrices are
 $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,

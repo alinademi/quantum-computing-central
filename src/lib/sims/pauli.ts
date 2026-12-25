@@ -8,8 +8,8 @@ export const lab: Lab = {
 
 const phaseReadout = probs(lab.run({ start: '+', axis: 'Z', follow: 'Hadamard' })[2].state!);
 export const guess = makeGuess({
-  question: 'Start in |+⟩. Apply Z and then H. What does a Z measurement give?',
+  question: 'Start in |+⟩. Apply Z and then H. What does a Z measurement (0 or 1) give?',
   choices: ['Always 0', 'Always 1', '50% for each'],
   answer: [phaseReadout[1] === 0, phaseReadout[0] === 0, Math.abs(phaseReadout[0] - .5) < 1e-12 && Math.abs(phaseReadout[1] - .5) < 1e-12].indexOf(true),
-  why: 'Z changes |+⟩ to |−⟩ without changing Z odds. H then converts |−⟩ to |1⟩.',
+  why: 'Z changes |+⟩ to |−⟩, which has the same odds of 0 and 1. H then turns |−⟩ into |1⟩. In the lab, set "Start state" to |+⟩, "Axis" to Z, "Second operation" to Hadamard and "Show state" to After second gate.',
 });

@@ -79,6 +79,8 @@ P2: no test read the length, normalization and full "Not used" rows for a length
 
 The final run changed the lab file in 142 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 133. The 9 that no test sees change nothing a reader can get: eight swapped arguments of a sum, product or distance, and `<=` for `<` where the imaginary part is 0, which prints + 0i both ways. The run does not cover faults of other kinds, such as two changes at once.
 
+Second repair, [428de3e0](https://github.com/alinademi/quantum-computing-central/commit/428de3e09f17947015ddf02e276ab8ba1d6b170c). P3: no test read the exact squared length for a list of five or more; `1,1,1,1,1` gives 5. The lab did not change.
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay; no source row or reader link changed. The 1e-8 tolerance is tested, not proven for every browser, as the lab says.

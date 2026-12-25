@@ -81,6 +81,8 @@ P2: no test read the rows of a unique solution. P2: `110;101;` was refused with 
 
 The final run changed the lab file in 143 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 139. Of these, 1 makes the lab run without end, so the test never finishes. The 4 that no test sees change nothing a reader can get: a check for zero rows that the check for zero columns repeats, two forms of a loop limit that only add a pass that finds no pivot, and a swapped XOR. The run does not cover faults of other kinds, such as two changes at once.
 
+Second repair, [428de3e0](https://github.com/alinademi/quantum-computing-central/commit/428de3e09f17947015ddf02e276ab8ba1d6b170c). P3: no test read two semicolons at the end or one at the start; both are refused. The lab did not change.
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed. Other lessons do not use a column line in a table; that was searched.

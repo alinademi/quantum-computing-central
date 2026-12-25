@@ -84,6 +84,8 @@ P2: no test read the rows for N = 1. P2: a modulus with zeros in front, such as 
 
 The final run changed the lab file in 103 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 98. The 5 that no test sees change nothing a reader can get: four swapped arguments of gcd, and `a <= 0` for `a < 0` in the absolute value, where a = 0 gives 0 both ways. The run does not cover faults of other kinds, such as two changes at once.
 
+Second repair, [428de3e0](https://github.com/alinademi/quantum-computing-central/commit/428de3e09f17947015ddf02e276ab8ba1d6b170c). P3: no test read a negative modulus with zeros in front; `-021` is refused with the range. The lab did not change.
+
 ## Not checked
 
 Screen readers (issue #587). The online metadata check and the full live link replay were not run; no source row or reader link in the registry changed.

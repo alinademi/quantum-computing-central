@@ -75,6 +75,8 @@ P2: a whole number of 10 or more digits was told to "enter a whole number"; it n
 
 The final run changed the lab file in 140 places, one at a time: conditions, comparisons, arithmetic, indexes, real against imaginary part, argument order and every text. The tests see 136. The 4 that no test sees change nothing a reader can get: three swapped sums or products, and the plus sign of a power of ten, which is dropped in a second place too. The run does not cover faults of other kinds, such as two changes at once.
 
+Second repair, [8a3d6793](https://github.com/alinademi/quantum-computing-central/commit/8a3d67930ba625f9823661da5af65d82711f6ab2). P3: a text of 20,000 zeros that ends in a letter kept the reader busy for over 4 seconds; it is now refused at once. The old and the new reader agree on 2,000,000 random texts. The tests now also read a number with a plus sign. The final run was done again on this code, with the same counts and the same changes left.
+
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | no-M1 | A quantum circuit is a list of small steps called gates, and some gates have an angle that people can set (line 20) | PROVEN consistent | Wording of the site's circuit lessons; de Wolf 19.4.1 |

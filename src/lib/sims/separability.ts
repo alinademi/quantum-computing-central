@@ -251,10 +251,11 @@ export function val(x: number): string {
   return (v < 0 ? '−' : '') + a.toFixed(a >= 0.1 ? 2 : a >= 0.0005 ? 3 : 5);
 }
 
-/** A matrix entry (all the tool's matrices are real): two decimals, exact 0 and 1 as "0" and "1". */
+/** A matrix entry (all the tool's matrices are real): two decimals, exact 0 and 1 as "0" and "1", a nonzero entry below 0.005 as "≈0". */
 export function entry(x: number): string {
   const v = tidy(x);
   if (v === 0 || Math.abs(v) === 1) return v < 0 ? '−1' : String(v);
+  if (Math.abs(v) < 0.005) return '≈0';
   return (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 }
 
@@ -281,10 +282,10 @@ export function pptText(r: Matrix): string {
     : `Partial transpose on B: the smallest eigenvalue of ρ^Γ is ${val(m)}, below 0. No mix of product pairs can make this state: it is entangled.`;
 }
 
-/** The witness's exact value and what it says, with the PPT verdict as the check. */
+/** The witness's ideal value and what it says, with the PPT verdict as the check. */
 export function witnessText(r: Matrix): string {
   const w = witness(r), detects = w < -DUST;
-  const t = `The witness W = I/2 − |Φ+⟩⟨Φ+| has the exact value ${val(w)} here (Born rule, no shot noise)`;
+  const t = `The witness W = I/2 − |Φ+⟩⟨Φ+| has the ideal value ${val(w)} here (Born rule, no shot noise, rounded)`;
   if (detects) return `${t}, below 0: it detects entanglement.`;
   return isPpt(r)
     ? `${t}, not below 0. The state is separable, so no witness can detect it.`

@@ -437,6 +437,13 @@ test('val and entry: signs, decimals, exact values', () => {
   assert.equal(s.entry(1), '1');
   assert.equal(s.entry(-0.25), '−0.25');
   assert.equal(s.entry(-1e-17), '0');
+  assert.equal(s.entry(-0.0043), '≈0');
+  assert.equal(s.entry(0.0051), '0.01');
+});
+
+test('entry: a nonzero entry of any lab state never reads as 0.00', () => {
+  for (const noise of ['white', 'coin'] as const) for (let x = 0; x <= 100; x++) for (let beta = 0; beta <= 180; beta++)
+    for (const cell of s.rho(noise, x / 100, beta).flat()) assert.doesNotMatch(s.entry(cell.re), /^−?0\.0+$/, noise + ' ' + x + ' ' + beta);
 });
 
 test('chance and recipeLines: one decimal at most, tiny chances as <0.1%', () => {
@@ -471,7 +478,7 @@ test('pptText: white noise at 33% passes (0.003, separable), at 34% fails (−0.
 });
 
 test('witnessText: detects at 60% and beta = 0 (−0.20); blind at beta = 120° though entangled; separable states cannot be detected', () => {
-  assert.match(s.witnessText(s.rho('white', 0.6, 0)), /exact value −0\.20.*detects entanglement/);
+  assert.match(s.witnessText(s.rho('white', 0.6, 0)), /ideal value −0\.20.*detects entanglement/);
   const blind = s.witnessText(s.rho('white', 1, 120));
   assert.match(blind, /not below 0: this witness says nothing, yet the state is entangled/);
   assert.match(s.witnessText(s.rho('white', 0.2, 0)), /separable, so no witness can detect it/);
@@ -526,7 +533,7 @@ test('report: starts with the start state, then PPT, witness and shots', () => {
   assert.match(t, /^Started as 00/);
   assert.match(t, /ρ has the eigenvalues 0\.10, 0\.10, 0\.10 and 0\.70/);
   assert.match(t, /smallest eigenvalue of ρ\^Γ is −0\.20/);
-  assert.match(t, /exact value −0\.20/);
+  assert.match(t, /ideal value −0\.20 here \(Born rule, no shot noise, rounded\)/);
   assert.match(t, /Measure pairs to estimate/);
   const twisted = s.report('white', 0.6, 120, none);
   assert.match(twisted, /RY\(120°\)/);

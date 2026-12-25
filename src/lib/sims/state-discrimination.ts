@@ -300,13 +300,14 @@ export function strategyText(s: Strategy, gamma: number): string {
   }
   if (k === 1) return `Plain 0 or 1: both states give 0 every time, so it always says |ψ₀⟩. Right ${t.right}, wrong ${t.wrong}.`;
   if (k === 0) return `Plain 0 or 1: here it is the best measurement. Right ${t.right}.`;
-  return `Plain 0 or 1: right ${t.right}, wrong ${t.wrong}. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right ${split(rates('best', gamma).right)[0]}.`;
+  const [b] = split(rates('best', gamma).right);
+  return `Plain 0 or 1: right ${t.right}, wrong ${t.wrong}. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right ${b}${b === t.right ? ', more often by less than the rounded numbers show' : ''}.`;
 }
 
 /** The readout: the start states, the odds, and the batch so far. */
 export function describe(s: Strategy, gamma: number, counts: number[][] | null): string {
   const k = overlap(gamma);
-  const head = `Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = ${psi1Text(gamma)}, each half the time. They are ${gamma}° apart, with overlap ${num(k)}.`;
+  const head = `Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ ${gamma === 0 || gamma === 90 ? '=' : '≈'} ${psi1Text(gamma)}, each half the time. They are ${gamma}° apart, with overlap ${num(k)}.`;
   if (!counts) return `${head} ${strategyText(s, gamma)}`;
   const n = totals(counts), all = n.right + n.wrong + n.unsure;
   return `${head} ${strategyText(s, gamma)} This batch of ${all} shots: ${n.right} right, ${n.wrong} wrong, ${n.unsure} not sure.`;
@@ -314,6 +315,12 @@ export function describe(s: Strategy, gamma: number, counts: number[][] | null):
 
 /** The count under each percent: "118 of 400 shots", empty before the first shot. */
 export const countText = (n: number, shown: number): string => (shown ? `${n} of ${shown} shots` : '');
+
+/** The line under the slider: "=" only when the shown overlap is exact. */
+export const overlapText = (gamma: number): string => {
+  const k = overlap(gamma), t = num(k);
+  return `Overlap |⟨ψ₀|ψ₁⟩| ${Math.abs(Number(t) - k) < DUST ? '=' : '≈'} ${t}`;
+};
 
 /** Slider value text: the angle and the overlap. */
 export const valueText = (gamma: number): string => `${gamma} ${gamma === 1 ? 'degree' : 'degrees'}, overlap ${num(overlap(gamma))}`;

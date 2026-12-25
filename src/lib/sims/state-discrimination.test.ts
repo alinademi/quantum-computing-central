@@ -378,7 +378,7 @@ test('words name both start states and match the numbers', () => {
   for (const g of INNER) { const t = sd.num(sd.overlap(g)); assert.ok(t !== '1' && t !== '1.00' && t !== '0' && t !== '0.00', `${g}: ${t}`); }
   for (const g of [0, 1, 30, 45, 89, 90]) for (const s of sd.STRATEGIES) for (const counts of [null, [[1, 2, 3], [4, 5, 6]]]) {
     const t = sd.describe(s, g, counts);
-    assert.ok(t.startsWith('Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = '), t);
+    assert.ok(t.startsWith(`Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ ${g === 0 || g === 90 ? '=' : '≈'} `), t);
     assert.ok(!t.includes('—'), 'no em dash');
     assert.ok(t.includes(`${g}° apart`));
   }
@@ -492,9 +492,16 @@ test('the picture: which way each part of the measurement points', () => {
   assert.deepEqual(at('plain', 40), [[0, 0], [1, 90]]);
 });
 
+test('"=" stands only before an exact overlap, and two equal percents do not contradict "best"', () => {
+  assert.deepEqual([0, 45, 60, 89, 90].map(sd.overlapText), ['1', '0.71', '0.50', '0.02', '0'].map((t, i) => `Overlap |⟨ψ₀|ψ₁⟩| ${[0, 2, 4].includes(i) ? '=' : '≈'} ${t}`));
+  // 89°: plain ½(1 + sin² 89°) = 0.99985, best ½(1 + sin 89°) = 0.99992: both read ">99.9%".
+  assert.equal(sd.strategyText('plain', 89), 'Plain 0 or 1: right >99.9%, wrong <0.1%. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right >99.9%, more often by less than the rounded numbers show.');
+  for (let g = 1; g < 90; g++) { const m = sd.strategyText('plain', g).match(/right ([^,]+), wrong.*is right (\S+%)(, more often)?/)!; assert.equal(m[1] === m[2], !!m[3], `${g}`); }
+});
+
 test('the readout after a batch, the names and the Guess, word for word', () => {
   assert.equal(sd.describe('sure', 60, [[90, 0, 110], [0, 104, 96]]),
-    'Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = 0.50|0⟩ + 0.87|1⟩, each half the time. They are 60° apart, with overlap 0.50. Never wrong: it names the state 50% of the time and says “not sure” 50% of the time, and it is never wrong. No never-wrong measurement names the state more often. This batch of 400 shots: 194 right, 0 wrong, 206 not sure.');
+    'Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ ≈ 0.50|0⟩ + 0.87|1⟩, each half the time. They are 60° apart, with overlap 0.50. Never wrong: it names the state 50% of the time and says “not sure” 50% of the time, and it is never wrong. No never-wrong measurement names the state more often. This batch of 400 shots: 194 right, 0 wrong, 206 not sure.');
   assert.deepEqual(sd.NAMES, { best: 'Best guess', sure: 'Never wrong', plain: 'Plain 0 or 1' });
   assert.deepEqual(sd.guess, { question: 'Keep the starting 45° angle, but pick “Never wrong” under “Measurement”. About how often does it name the right state?', choices: ['29%', '50%', '85%'], answer: 0,
     why: '“Never wrong” names the state with chance 1 − 1/√2, about 29%, and says “not sure” the rest of the time. “Best guess” is right about 85% of the time, but it is sometimes wrong.' });

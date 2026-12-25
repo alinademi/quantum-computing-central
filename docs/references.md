@@ -535,6 +535,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aws-braket-pulse | Amazon Web Services | - | Pulse control on Amazon Braket | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-pulse-control.html | Read 24 December 2026 |
 | bipm-si-constants | BIPM | - | SI defining constants | BIPM | Standard | University | - | - | https://www.bipm.org/en/measurement-units/si-defining-constants | Exact Boltzmann constant |
 | deutsch-1985-universal | Deutsch | 1985 | Quantum theory, the Church-Turing principle and the universal quantum computer | Proceedings of the Royal Society of London A | Paper | Research | 10.1098/rspa.1985.0070 | - | https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=5 | 1999 typeset copy of 1985 original, on the author's own site |
+| shende-2004-minimal | Shende, Markov and Bullock | 2004 | Minimal universal two-qubit controlled-NOT-based circuits | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.062321 | arXiv:quant-ph/0308033 | https://arxiv.org/abs/quant-ph/0308033v3 | arXiv title: "Minimal Universal Two-qubit Quantum Circuits"; v3 read, Proposition III.1, PDF p. 2 |
 | shende-2006-synthesis | Shende, Bullock and Markov | 2006 | Synthesis of quantum-logic circuits | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | Paper | Research | 10.1109/TCAD.2005.855930 | arXiv:quant-ph/0406176 | https://arxiv.org/abs/quant-ph/0406176 | - |
 | coecke-2011-zx | Coecke and Duncan | 2011 | Interacting quantum observables: categorical algebra and diagrammatics | New Journal of Physics | Paper | Research | 10.1088/1367-2630/13/4/043016 | arXiv:0906.4725 | https://arxiv.org/abs/0906.4725 | - |
 | benioff-1980-computer | Benioff | 1980 | The computer as a physical system: A microscopic quantum mechanical Hamiltonian model of computers as represented by Turing machines | Journal of Statistical Physics | Paper | Research | 10.1007/BF01011339 | - | - | No lawful free copy reached; not read from a lawful copy |
@@ -2133,8 +2134,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | classical-simulation | markov-2008-tensor | Theorem 4.6, bounded-arity circuit tensor contraction (PDF p. 12) | https://arxiv.org/pdf/quant-ph/0511069v7#page=12 |
 | classical-simulation | aaronson-2004-stabilizer | Section III, tableau algorithm (PDF p. 4) | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | decomposition | aaronson-2018-qclec | Section 16.1, Complexity of General Unitaries: Counting Argument | https://www.scottaaronson.com/qclec.pdf#page=124 |
-| decomposition | shende-2006-synthesis | Section 1 and appendix A, gate-count bounds | https://arxiv.org/abs/quant-ph/0406176 |
-| decomposition | barenco-1995-elementary | Section VIII, two-level unitary decomposition | https://arxiv.org/abs/quant-ph/9503016 |
+| decomposition | shende-2006-synthesis | Table 1, CNOT counts of several methods and the lower bound (PDF p. 14) | https://arxiv.org/pdf/quant-ph/0406176v5#page=14 |
+| decomposition | barenco-1995-elementary | Section 8, two-level unitary decomposition and Gray code (PDF pp. 27 and 28) | https://arxiv.org/pdf/quant-ph/9503016v1#page=27 |
 | two-qubit-synthesis | vatan-2004-optimal | Theorems 5–6 and Figs. 6–7 | https://arxiv.org/abs/quant-ph/0308006 |
 | two-qubit-synthesis | vidal-2004-universal | Theorems 1–2, three-CNOT synthesis | https://arxiv.org/abs/quant-ph/0307177 |
 | qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages#routing-stage |

@@ -43,24 +43,21 @@ const uid = stableId('ns-', Astro.url.pathname);
 
 <script>
   import {
-    bellPair, bobOdds, sameGiven, shot, tally, spread, pileGrid, tidy,
+    bellPair, readout, shot, pileGrid, HEAD,
     NAMES, CHOICES, BATCH, CAP, PILE_FIT, type Basis, type Choice, type Shot,
   } from '../../lib/sims/no-signaling.ts';
-  import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot, pct } from '../../lib/draw.ts';
+  import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   /** Pairs per ms while sending; ms a new dot stays enlarged. */
   const RATE = 0.08, POP = 300;
   const PAIR = bellPair();
-  const START = 'Each pair started as 00, then a Hadamard gate on Alice\'s qubit and a CNOT made a Bell pair.';
-  const HEAD: Record<Choice, string> = { none: 'nothing', z: '0/1', x: '+/−' };
-  const DID: Record<Choice, string> = { none: 'Alice did nothing', z: 'Alice measured 0/1', x: 'Alice measured +/−' };
   const num = (n: number) => n.toLocaleString('en');
   type Dot = Shot & { t: number };
 
   class NoSignal extends HTMLElement {
     connectedCallback() {
       const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
-      const canvas = $<HTMLCanvasElement>('canvas'), readout = $('.tool-readout');
+      const canvas = $<HTMLCanvasElement>('canvas'), out = $('.tool-readout');
       const send = $<HTMLButtonElement>('[data-send]'), phoneBox = $<HTMLInputElement>('[data-phone]');
       const aliceRadios = [...this.querySelectorAll<HTMLInputElement>('input[name$="-a"]')];
       const bobRadios = [...this.querySelectorAll<HTMLInputElement>('input[name$="-b"]')];
@@ -134,30 +131,8 @@ const uid = stableId('ns-', Astro.url.pathname);
       }
 
       function say() {
-        const [B0, B1] = NAMES[bob];
-        const odds = CHOICES.map((ch) => tidy(bobOdds(PAIR, ch, bob)[1]));
-        const parts = CHOICES.map((ch) => {
-          const t = tally(groups[ch]);
-          return t.n ? `${DID[ch]}: Bob read ${B1} on ${num(t.bob[1])} of ${num(t.n)} pairs (${pct(t.bob[1] / t.n)})` : `${DID[ch]}: no pairs yet`;
-        });
-        let txt = `${START} Bob measured ${HEAD[bob]} on every pair. ${parts.join('. ')}. `;
-        txt += odds.every((p) => p === odds[0])
-          ? `Born rule: Bob reads ${B1} with chance ${pct(odds[0])} in every case, so his results alone cannot tell him what Alice did.`
-          : `Born rule: ${odds.map(pct).join(', ')}.`;
-        const n = groups[lastSent].length;
-        if (n) txt += ` Chance alone moves a count of ${num(n)} pairs by about ${Math.round(spread(n, odds[0]))} either way.`;
-
-        const measured = (['z', 'x'] as const).filter((ch) => groups[ch].length);
-        if (phone) {
-          txt += measured.length ? ' By phone, sorted by Alice\'s results:' : ' Alice has no results to phone yet: she has not measured.';
-          for (const ch of measured) {
-            const t = tally(groups[ch]), [A0, A1] = NAMES[ch], [q0, q1] = sameGiven(PAIR, ch, bob).map(tidy);
-            txt += ` ${DID[ch]}. When she read ${A0}, Bob read ${B0} on ${num(t.same[0])} of ${num(t.seen[0])}; when she read ${A1}, Bob read ${B1} on ${num(t.same[1])} of ${num(t.seen[1])}. Born rule: ${pct(q0)} and ${pct(q1)}.`;
-          }
-        } else if (measured.length) txt += ' Turn on the phone to sort Bob\'s results by Alice\'s.';
-        if (room(alice) <= 0) txt += ' This group is full.';
-        readout.textContent = txt;
-        readout.setAttribute('aria-busy', 'false');
+        out.textContent = readout(groups, bob, phone, lastSent, room(alice) <= 0);
+        out.setAttribute('aria-busy', 'false');
       }
 
       const add = (ch: Choice, t: number) => groups[ch].push({ ...shot(PAIR, ch, bob, Math.random), t });
@@ -188,8 +163,8 @@ const uid = stableId('ns-', Astro.url.pathname);
         for (let i = 0; i < n; i++) pending.push(alice);
         lastSent = alice; setSend();
         if (reduceMotion()) { flush(); return; }
-        readout.setAttribute('aria-busy', 'true');
-        readout.textContent = 'Sending Bell pairs…';
+        out.setAttribute('aria-busy', 'true');
+        out.textContent = 'Sending Bell pairs…';
         kick();
       }
 
@@ -205,7 +180,7 @@ const uid = stableId('ns-', Astro.url.pathname);
       bobRadios.forEach((r) => r.addEventListener('change', () => {
         if (!r.checked) return;
         bob = r.value as Basis; clear(); say();
-        readout.textContent = `Bob now measures ${HEAD[bob]}, so the piles start over. ` + readout.textContent;
+        out.textContent = `Bob now measures ${HEAD[bob]}, so the piles start over. ` + out.textContent;
       }));
       phoneBox.addEventListener('change', () => {
         phone = phoneBox.checked;

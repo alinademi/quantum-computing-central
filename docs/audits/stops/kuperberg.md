@@ -69,7 +69,7 @@ The strongest attack that failed: the sign and phase of the difference branch. R
 
 Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the page; this audit adds it as a curriculum source.
 
-## Changed claims, 2026-12-25, revision a541087acd63d2874fc222d142ae8ac024c890a2
+## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -84,6 +84,7 @@ Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the
 | ku-26 | Engineer: one state in four per round; 8^m leave about 2^m; about half have label N/2 | PROVEN (count) | Proof 3. Own simulation from 4 · 8^m labels: m = 2, 3, 4 left 15.0, 32.0 and 57.5 on average (4 · 2^m is 16, 32, 64), with a share of 0.49, 0.52 and 0.44 at N/2 |
 | ku-27 | Classical: no fewer than order √N queries on average | SOURCE-VERIFIED | Kuperberg PDF p. 2, Theorem 1.1 |
 | ku-28 | SIDH uses no commutative group action, so the attack says nothing about it | SOURCE-VERIFIED | Peikert p. 4, footnote 2 |
+| ku-29 | Summary lines: 2 to a power of order √n for time and memory, n bits, ideal access | SOURCE-VERIFIED | ku-06 |
 
 ## Not checked
 

@@ -70,7 +70,7 @@ The strongest attack that failed: whether "Regev's actual relation lattice is th
 
 Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for the concrete-cost qualifier at kid and student level; reopened here with Regev's own sentence and Ekerå and Gärtner as new evidence.
 
-## Changed claims, 2026-12-25, revision 0cdfcf715950b8e19bf5b262980611b50ba2adaa
+## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -86,6 +86,7 @@ Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for t
 | rf-28 | Engineer: about √n squarings of n-bit numbers, the other products start from small numbers, so Õ(n^{3/2}) gates | SOURCE-VERIFIED | Regev pp. 3 and 4 |
 | rf-29 | Ekerå and Gärtner: the version that saves no qubits may have an advantage per run, not overall, if idle quantum memory is cheap | SOURCE-VERIFIED | EG p. 1 and p. 19. The page left this out before |
 | rf-30 | Kid: "So far Shor's way still looks better in practice" | SOURCE-VERIFIED | EG p. 1; KRV p. 1 |
+| rf-31 | Summary lines: gain per run, not in all runs together; cost counts so far favor Shor in total | SOURCE-VERIFIED | rf-06; EG p. 1; KRV p. 1 |
 
 ## Not checked
 

@@ -66,7 +66,7 @@ The strongest attack that failed: functions equal on several cosets, which break
 
 Earlier audit: batch 08 AH1 to AH7 agree with this audit. Nothing is reopened.
 
-## Changed claims, 2026-12-25, revision ff29c3daa44d57b4eb822008723b63012e25212d
+## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

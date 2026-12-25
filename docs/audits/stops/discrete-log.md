@@ -73,7 +73,7 @@ The strongest attack that failed: both sign conventions of F and of the transfor
 
 Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the character sum"; refuted here (dl-04). Nothing else is reopened.
 
-## Changed claims, 2026-12-25, revision ff29c3daa44d57b4eb822008723b63012e25212d
+## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -89,6 +89,7 @@ Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the c
 | dl-31 | Engineer: baby-step giant-step written out, s = im + j | PROVEN | Proof 3 |
 | dl-32 | Engineer: for well-chosen elliptic curves no better way than about √r steps is known | SOURCE-VERIFIED | B&S PDF p. 631 and p. 636, with the exceptions named there |
 | dl-33 | Lab texts say "line" as the page does, not "kernel coset" | Wording | The page never defined the old words |
+| dl-34 | Summary lines: time polynomial in the length of r; "a few runs are enough" | PROVEN | Proof 2; dl-07 |
 
 ## Not checked
 

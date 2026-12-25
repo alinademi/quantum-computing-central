@@ -42,7 +42,7 @@ test('Pauli lab independent Bloch-coordinate and probability oracle for every na
 });
 
 test('controls, titles, notes and Guess text of the Pauli lab', () => {
-  assert.deepEqual(lab.controls.map(c=>[c.key,c.options.map(o=>o.value).join(' | ')]), [['start','0 | 1 | + | − | +i | −i'],['axis','X | Y | Z'],['follow','Repeat Pauli | Hadamard']]);
+  assert.deepEqual(lab.controls.map(c=>[c.key,c.label,c.options.map(o=>o.value).join(' | ')]), [['start','Start state','0 | 1 | + | − | +i | −i'],['axis','Pauli gate','X | Y | Z'],['follow','Second operation','Repeat Pauli | Hadamard']]);
   for (const axis of ['X','Y','Z']) for (const [follow,name,end] of [
     ['Repeat Pauli',axis,'Two equal Pauli gates with no intervening measurement cancel.'],
     ['Hadamard','H','H combines the amplitudes: some phase changes alter the resulting Z odds.'],

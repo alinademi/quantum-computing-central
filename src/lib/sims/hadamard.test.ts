@@ -402,3 +402,9 @@ test('readout to its end, off and on the mirror line, and the Guess text', () =>
   assert.deepEqual(s.guess.choices, ['Always 0', 'Always 1', '0 or 1, half the time each']);
   assert.equal(s.guess.why, 'H turns |+⟩ into |0⟩. H swaps the Z and X odds: before the gate, an X measurement of |+⟩ always gave +, so after it a Z measurement always gives 0. In the lab, press "|+⟩" and look at the piles under "After one H, measure in Z: 0 or 1".');
 });
+test('words at the edges: one copy of each answer, a chance that rounds to 1, a slider value between two degrees', () => {
+  assert.ok(s.readout(0, { zBefore: 1, xBefore: 99, zAfter: 99, xAfter: 1 }).endsWith('Before: Z 1 zero and 99 ones, X 99 pluses and 1 minus. After: Z 99 zeros and 1 one, X 1 plus and 99 minuses.'));
+  assert.ok(s.readout(0, { zBefore: 99, xBefore: 1, zAfter: 1, xAfter: 99 }).endsWith('Before: Z 99 zeros and 1 one, X 1 plus and 99 minuses. After: Z 1 zero and 99 ones, X 99 pluses and 1 minus.'));
+  assert.equal(s.oddsText([1, 1e-20], '0', '1'), '0 with chance >99.9%, 1 with chance <0.1%');
+  assert.equal(s.wrapAngle(12.6), 13);
+});

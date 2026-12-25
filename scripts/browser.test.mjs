@@ -192,7 +192,7 @@ async function mathLab(page) {
 async function gateLab(page) {
   const tool = page.locator('qce-gate-lab');
   await page.waitForFunction(() => customElements.get('qce-gate-lab'));
-  const concurrence = () => tool.locator('[data-details] > div').filter({ hasText: 'Concurrence (0 product, 1 maximal)' }).locator('dd').innerText();
+  const concurrence = () => tool.locator('[data-details] > div').filter({ hasText: 'Concurrence (0:' }).locator('dd').innerText();
   assert.equal(Number(await concurrence()), 0);
   await tool.getByRole('button', { name: 'Next', exact: true }).press('Enter');
   assert.equal(Number(await concurrence()), 1); // Bell pair

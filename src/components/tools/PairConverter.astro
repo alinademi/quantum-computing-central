@@ -52,9 +52,9 @@ const options = STATES.map((s) => ({ id: s.id, label: `${s.name}: ${ebitText(ebi
   import { draw } from '../../lib/quantum.ts';
   import {
     MAXD, MAX_E, GAUGE_DOTS, stateById, compare, protocol, chances, shuffleText, describe, verdictText,
-    gaugeFilled, pileGrid, spread, sumsText, ebitText, type Named, type Branch,
+    gaugeFilled, pileGrid, spread, sumsText, ebitText, chanceText, type Named, type Branch,
   } from '../../lib/sims/locc.ts';
-  import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot, pct } from '../../lib/draw.ts';
+  import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   /** Runs per press. Runs per ms while running; ms a new dot stays enlarged. */
   const BATCH = 100, RATE = 0.08, POP = 300;
@@ -122,7 +122,7 @@ const options = STATES.map((s) => ({ id: s.id, label: `${s.name}: ${ebitText(ebi
       }
 
       // ---- The runs
-          function paintPile(now = performance.now()) {
+      function paintPile(now = performance.now()) {
         if (!qctx || !br) { qctx?.clearRect(0, 0, qw, qh); return; }
         const ctx = qctx, col = palette(), mono = token('--mono'), n = br.length;
         ctx.clearRect(0, 0, qw, qh);
@@ -134,7 +134,7 @@ const options = STATES.map((s) => ({ id: s.id, label: `${s.name}: ${ebitText(ebi
         const rad = grid.pitch * 0.38;
         piles.forEach((ds, k) => {
           const cx = x0 + (k + 0.5) * cw, left = cx - (grid.cols * grid.pitch) / 2;
-          ctx.fillStyle = col.ink2; ctx.fillText(pct(br![k].p), cx, 14);
+          ctx.fillStyle = col.ink2; ctx.fillText(chanceText(br![k].p), cx, 14);
           ds.forEach((d, i) => {
             const x = left + ((i % grid.cols) + 0.5) * grid.pitch, y = base - (Math.floor(i / grid.cols) + 0.5) * grid.pitch;
             const age = now - d.t;
@@ -158,11 +158,11 @@ const options = STATES.map((s) => ({ id: s.id, label: `${s.name}: ${ebitText(ebi
         const v = compare(from.w, to.w), lvl = Math.max(from.w.length, to.w.length);
         let t = `Start: ${describe(from)}. Target: ${describe(to)}. The k largest weights added up, for k = 1 to ${lvl}: start ${sumsText(from.w, lvl)}; target ${sumsText(to.w, lvl)}. ${verdictText(from, to)}`;
         if (br) {
-          const rules = br.map((b, k) => `outcome ${k + 1} (chance ${pct(b.p)}): ${shuffleText(b.perm)}`).join('; ');
+          const rules = br.map((b, k) => `outcome ${k + 1} (chance ${chanceText(b.p)}): ${shuffleText(b.perm)}`).join('; ');
           t += ` After Alice's message, both do: ${rules}.${br.length > 1 ? ' Bob uses her message to pick the relabeling.' : ''}`;
           if (got.length) {
             const n = got.length, ks = br.map((_, k) => got.filter((g) => g.k === k).length);
-            t += ` In ${n} runs: ${br.map((b, k) => `outcome ${k + 1} on ${ks[k]} (Born rule: ${pct(b.p)})`).join(', ')}. Every run ended with the target pair.`;
+            t += ` In ${n} runs: ${br.map((b, k) => `outcome ${k + 1} on ${ks[k]} (Born rule: ${chanceText(b.p)})`).join(', ')}. Every run ended with the target pair.`;
             const p = Math.max(...chances(br));
             if (br.length > 1) t += ` Chance alone moves a count of ${n} runs by about ${Math.round(spread(n, p))} either way.`;
           } else t += ' Press the button to run it.';

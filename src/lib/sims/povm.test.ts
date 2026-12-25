@@ -217,7 +217,7 @@ test('two isometries, same odds: the trine W is 3 x 2, the general V is 6 x 2, a
     pv.helperChances(V, psi, 3).forEach((x, k) => close(x, pv.chances('trine', g)[k]));
     pv.chances('bigger', g).forEach((x, k) => close(x, pv.chances('trine', g)[k]));
   }
-  assert.match(pv.partsText('bigger'), /the state left over can differ/);
+  assert.match(pv.partsText('bigger'), /The state left over can differ/);
 });
 
 test('same odds, different state left over: X after each √E_k gives the same helper chances but another state after outcome 0', () => {
@@ -339,7 +339,7 @@ test('state text names the start state', () => {
 
 test('chance texts never show a real chance as 0% or 100%, and show exact zero as 0%', () => {
   assert.deepEqual(pv.chanceTexts(pv.chances('trine', 90)), ['0%', '50%', '50%']);
-  assert.deepEqual(pv.chanceTexts(pv.chances('trine', 0)), ['67%', '17%', '17%']);
+  assert.deepEqual(pv.chanceTexts(pv.chances('trine', 0)), ['≈67%', '≈17%', '≈17%']);
   assert.deepEqual(pv.chanceTexts([0.9996, 0.0004, 0]), ['>99.9%', '<0.1%', '0%']);
   assert.deepEqual(pv.chanceTexts(pv.chances('standard', 0)), ['100%', '0%', '0%']);
 });
@@ -358,6 +358,11 @@ test('every readout names the start state and the measurement', () => {
   assert.ok(!pv.describe('trine', 45, null).includes('never happens'));
   assert.ok(pv.describe('bigger', 0, null).includes('(0.82, −0.41, −0.41)'));
   assert.ok(pv.describe('trine', 0, null).includes('2/3 (about 67%) is the most'));
+});
+
+test('amplitude labels: 0 bare, all others rounded and marked', () => {
+  assert.deepEqual(pv.qutritAmps(150).map(pv.ampText), ['≈−0.71', '≈0.71', '0']);
+  assert.deepEqual(pv.qutritAmps(0).map(pv.ampText), ['≈0.82', '≈−0.41', '≈−0.41']);
 });
 
 test('the batch line lists counts for the outcomes the mode has', () => {
@@ -386,8 +391,44 @@ test('zero effects have zero square roots and can appear anywhere in a Naimark d
   matClose(q.matMul(pv.sqrtPsd2(tiny), pv.sqrtPsd2(tiny)), tiny, 1e-23);
 });
 
-test('Guess: a 45° amplitude ray has equal standard probabilities', () => {
-  assert.equal(pv.guess.choices[pv.guess.answer], '50%');
+test('Guess: the trine gives A two times in three for |0>, and nothing on the start screen says so', () => {
+  assert.deepEqual(pv.guess.choices, ['1/3 of the time', '2/3 of the time', 'Every time']);
+  assert.equal(pv.guess.answer, 1); // E_A = (2/3)|0><0|, so <0|E_A|0> = 2/3
+  assert.equal(pv.guess.question, 'Set the state to |0⟩ (0°) and pick the trine. The arrow now lies exactly along the direction of outcome A. How often does A come up?');
+  assert.equal(pv.guess.why, 'Press "0°" and pick "Trine": A has chance 2/3. The three parts must add up to I, so each is only 2/3 of a projector, and no state makes a trine outcome certain.');
+  assert.ok(pv.guess.why.includes('"0°"') && pv.guess.why.includes(`"${pv.NAMES.trine}"`) && pv.guess.question.includes('0°'));
+  assert.ok(!/2\/3|1\/3|67|33|[Tt]rine/.test(pv.describe('standard', pv.ANGLE.start, [150, 150, 0]) + pv.partsText('standard') + pv.valueText(pv.ANGLE.start)));
+});
+
+test('every angle, every mode, word for word, with chances from cos² and ≈ exactly on the rounded ones', () => {
+  const two = (v: number) => (Math.abs(v) < 1e-12 ? '0' : `${v < 0 ? '−' : ''}${Math.abs(v) > 0.995 ? Math.abs(v).toFixed(4) : Math.abs(v).toFixed(2)}`);
+  const pc = (v: number) => {
+    const x = 100 * v, near = (y: number) => Math.abs(x - y) < 1e-9;
+    if (near(0)) return '0%'; if (near(100)) return '100%';
+    if (x < 0.05) return '<0.1%'; if (x >= 99.95) return '>99.9%';
+    const s = x < 1 || x > 99 ? x.toFixed(1) : String(Math.round(x));
+    return `${near(+s) ? '' : '≈'}${s}%`;
+  };
+  const names: Record<number, string> = { 0: '|0⟩', 45: '|+⟩ = (|0⟩ + |1⟩)/√2', 90: '|1⟩', 135: '(−|0⟩ + |1⟩)/√2, the same state as |−⟩', 180: '−|0⟩, the same state as |0⟩' };
+  const never: Record<number, string> = { 30: 'B', 90: 'A', 150: 'C' };
+  for (const g of ANGLES) {
+    const f = g * RAD, st = names[g] ?? `approximately ${two(Math.cos(f))}|0⟩ + ${two(Math.sin(f))}|1⟩`;
+    const a = [0, 120, 240].map((d) => Math.sqrt(2 / 3) * Math.cos(f - d * RAD)), [x, y, z] = a.map((v) => pc(v * v));
+    const tail = `${never[g] ? `Outcome ${never[g]} never happens for this state. ` : ''}No state makes an outcome certain: 2/3 (about 67%) is the most any outcome can reach.`;
+    assert.equal(pv.modeText('standard', g), `Each shot started as ${st}. Standard 0/1 measurement: outcome 0 with chance ${pc(Math.cos(f) ** 2)}, outcome 1 with chance ${pc(Math.sin(f) ** 2)}. It has two outcomes, because a qubit has room for only two directions at right angles.`);
+    assert.equal(pv.modeText('trine', g), `Each shot started as ${st}. Trine measurement, three outcomes on one qubit: A ${x}, B ${y}, C ${z}. ${tail}`);
+    assert.equal(pv.modeText('bigger', g), `Each shot started as ${st}. Built from a bigger system: the qubit sits inside a three-level system as three amplitudes for A, B and C, here approximately (${a.map(two).join(', ')}), whose unrounded values add to 0. A standard three-way measurement of that system gives A ${x}, B ${y}, C ${z}, the chance of each being |amplitude|². These are exactly the chances of the trine measurement. ${tail}`);
+    assert.equal(pv.valueText(g), `${g} ${g === 1 ? 'degree' : 'degrees'}, state ${st}`);
+  }
+});
+
+test('the picture: names, directions and weights of the parts, and the lines under it', () => {
+  assert.deepEqual(pv.parts('standard'), [{ name: '0', deg: 0, w: 1 }, { name: '1', deg: 90, w: 1 }]);
+  for (const m of ['trine', 'bigger'] as const) assert.deepEqual(pv.parts(m), ['A', 'B', 'C'].map((name, k) => ({ name, deg: 120 * k, w: 2 / 3 })));
+  assert.deepEqual(pv.NAMES, { standard: 'Standard 0/1', trine: 'Trine', bigger: 'Trine, from a bigger system' });
+  assert.equal(pv.partsText('standard'), 'Two parts, |0⟩⟨0| and |1⟩⟨1|. Each is a projector, and together they add up to I. When the arrow has length 1, the chance of an outcome is the squared length of its shadow on that line.');
+  assert.equal(pv.partsText('trine'), 'Three parts, each 2/3 of a projector onto one direction. None is a projector, and together they add up to I. When the arrow has length 1, the chance of an outcome is 2/3 times the squared length of its shadow on that line.');
+  assert.equal(pv.partsText('bigger'), "The same three parts, now the shadows of three directions at right angles in a bigger space. The amplitude is √(2/3) times the signed length of the arrow's shadow on each line (the bars), and the chance is the amplitude squared. These are the chances of the trine, so switching between the two moves no dot. The state left over can differ.");
 });
 
 test('a tiny real deviation from |0> or an orthogonal trine ray is not probability zero', () => {
@@ -404,4 +445,12 @@ test('empty POVM, non-Hermitian idempotent, rectangular isometry are rejected by
   assert.equal(pv.isPovm([]), false);
   assert.equal(pv.isProjector([[q.c(1),q.c(1)],[q.c(0),q.c(0)]]), false);
   assert.equal(pv.isUnitary([[q.c(1)],[q.c(0)]]), false);
+});
+
+test('the pile grid has the biggest pitch any number of columns allows, and the fewest columns for it', () => {
+  for (const [w, h] of [[60, 80], [110, 200], [30, 30], [300, 20], [47, 131], [600, 600]]) {
+    const pitch = (c: number) => Math.min(w / c, h / Math.ceil(pv.BATCH / c));
+    const all = Array.from({ length: pv.BATCH }, (_, i) => pitch(i + 1)), best = Math.max(...all), cols = all.indexOf(best) + 1;
+    assert.deepEqual(pv.grid(w, h, pv.BATCH), { pitch: Math.min(best, 9), cols, rows: Math.ceil(pv.BATCH / cols) });
+  }
 });

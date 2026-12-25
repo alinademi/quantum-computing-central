@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Two-by-two normal matrices with Gaussian integer entries. Normality is exact;
 // eigenvalues, projectors and normalized eigenvectors use bounded floating arithmetic.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, plainDecimal, type MathLab } from './math-lab.ts';
 import { adjoint, multiply, parseGaussianMatrix, formatMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, add, sub, mul, scale, conj, abs, matMul, dagger, I, type C, type Matrix } from '../quantum.ts';
 
@@ -83,12 +83,11 @@ export function spectralDecomposition(a:GMatrix):Spectrum|null {
 export function fromSpectrum(s:Spectrum):Matrix {
   return s.pieces.reduce((sum,p)=>matrixSum(sum,scaleMatrix(p.value,p.projector)),diag(c(0),c(0)));
 }
-const rounded=(x:number)=>Number(x.toFixed(9));
 export function formatApprox(z:C):string {
-  const re=rounded(z.re),im=rounded(z.im);
-  if(im===0)return String(re);
-  const tail=(Math.abs(im)===1?'':String(Math.abs(im)))+'i';
-  return re===0?(im<0?'-':'')+tail:re+(im<0?' - ':' + ')+tail;
+  const re=plainDecimal(z.re,9),im=plainDecimal(Math.abs(z.im),9);
+  if(im==='0')return re;
+  const tail=(im==='1'?'':im)+'i';
+  return re==='0'?(z.im<0?'-':'')+tail:re+(z.im<0?' - ':' + ')+tail;
 }
 export const formatApproxMatrix=(a:Matrix):string=>a.map(row=>'['+row.map(formatApprox).join(', ')+']').join(' ');
 

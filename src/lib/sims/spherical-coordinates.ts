@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
 // Spherical coordinates in the Bloch convention: theta polar, phi azimuth.
-import { defaults, runMathLab, InputError, parseDecimal, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseDecimal, plainDecimal, type MathLab } from './math-lab.ts';
 
 export type Point3 = [number, number, number];
 
@@ -35,8 +35,7 @@ export function toSpherical([x, y, z]: Point3) {
 
 const degreesToRadians = (d: number) => d / 180 * Math.PI;
 const radiansToDegrees = (t: number) => t / Math.PI * 180;
-// Plain decimals: toString would write small values as 1.745e-7.
-const fmt = (x: number) => x.toFixed(10).replace(/\.?0+$/, '').replace(/^-0$/, '0');
+const fmt = (x: number) => plainDecimal(x, 10);
 const angle = (a: number | null, azimuth = false) => {
   if (a === null) return 'Undefined';
   const rounded = fmt(radiansToDegrees(a));

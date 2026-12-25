@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, add, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, mathLab } from './spectral-theorem.ts';
+import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, formatApprox, mathLab } from './spectral-theorem.ts';
 
 // Independent coordinate oracles, not the spectral implementation's helpers.
 const gap=(a:Matrix,b:Matrix)=>{
@@ -130,4 +130,10 @@ test('numerical check reads zero exactly and uses compact scientific notation', 
 });
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 0] [0, -1]");
+});
+
+test('numbers show as plain decimals with nine places: tiny, zero, unit imaginary and signs',()=>{
+  const shown:[number,number,string][]=[[1e-7,-2e-9,'0.0000001 - 0.000000002i'],[-1e-7,0,'-0.0000001'],[-1e-10,1e-10,'0'],
+    [0,-1,'-i'],[2,1,'2 + i'],[0,-2.5e-7,'-0.00000025i'],[100,-1e-10,'100'],[-1.5,-3,'-1.5 - 3i'],[1e-10,-1.0000000001,'-i']];
+  for(const [re,im,text] of shown)assert.equal(formatApprox(c(re,im)),text);
 });

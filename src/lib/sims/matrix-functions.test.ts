@@ -3,6 +3,7 @@ import test from 'node:test';
 import { c, add, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
 import { g, type GMatrix } from './conjugate-transpose.ts';
 import { parseSpectralMatrix, toNumeric, spectralTolerance } from './spectral-theorem.ts';
+import { runMathLab } from './math-lab.ts';
 import { guess, matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
 
 const get=(a:string)=>parseSpectralMatrix(a);
@@ -133,4 +134,11 @@ test('lab uses independent power and exponential paths; rejects invalid inputs',
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 0] [0, 1]");
+});
+
+test('Given a tiny time, then small parts show as plain decimals, not in e notation',()=>{
+  // cos(1e-7) rounds to 1 and sin(1e-7) to 1e-7 at nine places; 99 times that is 0.0000099.
+  const value=(h:string,label:string)=>runMathLab(mathLab,{h,t:'0.0000001'}).find(r=>r.label.startsWith(label))!.value;
+  assert.equal(value('99 0; 0 -1','e^(−iHt)'),'[1 - 0.0000099i, 0] [0, 1 + 0.0000001i]');
+  assert.equal(value('0 1; 1 0','cos(t)I'),'[1, 0.0000001i] [0.0000001i, 1]');
 });

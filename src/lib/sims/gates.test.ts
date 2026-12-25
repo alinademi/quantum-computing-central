@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
-import { unitaryError, guess, lab } from './gates.ts';
+import { unitaryError, unitaryText, guess, lab } from './gates.ts';
 
 import { checkLabs, close, state, matrix, phase } from './gate-lab-checks.ts';
 const {run,last}=await checkLabs(['pauli', 'gates']);
@@ -63,7 +63,7 @@ test('every setting: titles, notes and rows of all three steps, with the matrice
   for (const start of ['0','1','+','−','+i','−i']) for (const gate of Object.keys(rows))
     assert.deepEqual(run('gates',{start,gate}).map(s=>[s.title,s.note,s.rows]), [
       ['Start state', `Started as |${start}⟩. Qubit 0 is on the left.`, [one]],
-      [`${gate} on q0`, `Started as |${start}⟩, after ${gate}: the state below is before measurement.`, [...matrixPart(rows[gate][0]), one, { label: 'Unitary check error: largest size of an entry of U†U − I (0 means the gate is unitary)', value: '0' }]],
+      [`${gate} on q0`, `Started as |${start}⟩, after ${gate}: the state below is before measurement.`, [...matrixPart(rows[gate][0]), one, { label: 'Unitary check: largest size of an entry of U†U − I (0 means the gate is unitary)', value: gate === 'H' || gate === 'T' ? '0, apart from computer rounding below 10⁻¹⁵' : '0' }]],
       [`${gate}† on q0`, `Started as |${start}⟩, after ${gate}†: This gate is the inverse of the first one. With no measurement in between, the start state is back.`, [...matrixPart(rows[gate][1]), one, { label: 'Fidelity with the start state, |⟨ψ|φ⟩|² (1 means the same state)', value: '1' }]],
     ]);
 });
@@ -76,9 +76,14 @@ test('the start screen does not show the state of the Guess, and the Guess names
 test('unitary check error is the largest entry size of U†U − I, also for complex and nonunitary matrices', () => {
   // [[1, i], [0, 1]]: U†U = [[1, i], [-i, 2]], so the entries of U†U − I have sizes 0, 1, 1, 1.
   close(unitaryError([[q.c(1),q.c(0,1)],[q.c(0),q.c(1)]]),1);
-  // [[1, 2i], [0, 1]]: U†U − I = [[0, 2i], [-2i, 4]]; UU† − I has the 4 in the other corner.
-  close(unitaryError([[q.c(1),q.c(0,2)],[q.c(0),q.c(1)]]),4);
+  // [[2, i], [0, 0]]: U†U − I = [[3, 2i], [-2i, 0]], but UU† − I = [[4, 0], [0, -1]].
+  close(unitaryError([[q.c(2),q.c(0,1)],[q.c(0),q.c(0)]]),3);
   // [[0, 1 + i], [0, 0]]: U†U = diag(0, 2).
   close(unitaryError([[q.c(0),q.c(1,1)],[q.c(0),q.c(0)]]),1);
   assert.throws(()=>unitaryError([]), { name: 'RangeError', message: 'unitaryError requires a nonempty square matrix' });
+});
+test('the text of the unitary check: exact 0, rounding, and a real error', () => {
+  assert.equal(unitaryText(0), '0');
+  assert.equal(unitaryText(9e-16), '0, apart from computer rounding below 10⁻¹⁵');
+  assert.equal(unitaryText(0.25), '0.25');
 });

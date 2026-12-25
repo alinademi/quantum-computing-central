@@ -177,6 +177,12 @@ test('Text: a second Hadamard gate sends |+> to 0 every time; the two amplitudes
   close(viaZero.re, 0.5); close(viaOne.re, -0.5); close(q.add(viaZero, viaOne).re, 0);
 });
 
+test('Text: |0> is itself a superposition of |+> and |->, with amplitudes 1/sqrt2 and 1/sqrt2', () => {
+  close(q.inner(q.plus(), q.ket0()).re, Math.SQRT1_2); close(q.inner(q.minus(), q.ket0()).re, Math.SQRT1_2);
+  const sum = q.plus().map((a, i) => q.scale(q.add(a, q.minus()[i]), Math.SQRT1_2));
+  close(sum[0].re, 1); close(q.abs(sum[1]), 0);
+});
+
 test('Text: |+> and |-> give the same 50/50 odds, yet a Hadamard gate tells them apart', () => {
   q.probs(q.plus()).forEach((p, i) => close(p, q.probs(q.minus())[i]));
   close(q.probs(q.matVec(q.H, q.plus()))[0], 1);

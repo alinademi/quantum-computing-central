@@ -36,7 +36,8 @@ export function angleDetails(value: string, unit: string) {
   return { theta, degrees, cos, sin, halfCos, halfSin, cosSquared: (1 + cos) / 2, sinSquared: (1 - cos) / 2 };
 }
 
-const approx = (x: number) => '≈ ' + (Number(x.toFixed(10))).toString();
+// Plain decimals: toString would write small values as 1.745e-7.
+const approx = (x: number) => '≈ ' + x.toFixed(10).replace(/\.?0+$/, '').replace(/^-0$/, '0');
 
 export const mathLab: MathLab = {
   controls: [

@@ -104,6 +104,17 @@ test('Each readout row shows its own quantity, with the sign of the half angle',
   ]);
 });
 
+test('Very small values show as plain decimals, not in e notation', () => {
+  // Independent 60-digit series, rounded to 10 places.
+  const text = (angle: string) => runMathLab(mathLab, { angle, unit: 'degrees' }).slice(0, 8).map(row => row.value);
+  assert.deepEqual(text('89.99999'), ['≈ 89.99999°', '≈ 1.5707961523', '≈ 0.0000001745', '≈ 1',
+    '≈ 0.7071068429', '≈ 0.7071067195', '≈ 0.5000000873', '≈ 0.4999999127']);
+  assert.deepEqual(text('-0.00001'), ['≈ -0.00001°', '≈ -0.0000001745', '≈ 1', '≈ -0.0000001745',
+    '≈ 1', '≈ -0.0000000873', '≈ 1', '≈ 0']);
+  assert.equal(text('-0.000000001')[3], '≈ 0');
+  assert.equal(text('100')[0], '≈ 100°');
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ 0.5");
 });

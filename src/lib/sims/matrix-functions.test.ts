@@ -3,7 +3,7 @@ import test from 'node:test';
 import { c, add, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
 import { g, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { parseSpectralMatrix, toNumeric, matrixGap, checkErrorText, spectralTolerance } from './spectral-theorem.ts';
-import { runMathLab } from './math-lab.ts';
+import { defaults, runMathLab } from './math-lab.ts';
 import { guess, matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
 
 const get=(a:string)=>parseSpectralMatrix(a);
@@ -170,4 +170,24 @@ test('each wrong input gets its own message',()=>{
   assert.throws(()=>mathLab.run({h:'5',t:'1'}),{name:'InputError',message:'Hermitian matrix H: enter a 2 by 2 matrix.'});
   assert.throws(()=>mathLab.run({h:'0 1;1 0',t:'11'}),{name:'InputError',message:'Time: enter a decimal between -10 and 10.'});
   assert.throws(()=>mathLab.run({h:'0 1;1 0',t:'x'}),{name:'InputError',message:'Time: enter a decimal number of at most 24 characters.'});
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from H = I/2 + K, K² = 17/4 I, so e^(−iKt) = cos(wt)I − i sin(wt)K/w with w = √17/2.
+  assert.deepEqual(mathLab.run({h:'2 1-i;1+i -1',t:'0.7'}).slice(0,5).map(r=>[r.label,r.value]),[
+    ['H² via eigenvalues (approx.)','[6, 1 - i] [1 + i, 3]'],
+    ['H² via matrix multiplication (exact)','[6, 1-i] [1+i, 3]'],
+    ['e^(−iHt) via eigenvalues (approx.)','[-0.127822127 - 0.72160015i, -0.616927204 - 0.28697657i] [0.28697657 - 0.616927204i, 0.367103824 + 0.634255512i]'],
+    ['e^(itX) via eigenvalues (approx.)','[0.764842187, 0.644217687i] [0.644217687i, 0.764842187]'],
+    ['cos(t)I + i sin(t)X (approx.)','[0.764842187, 0.644217687i] [0.644217687i, 0.764842187]'],
+  ]);
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('h').includes('between -100 and 100'));
+  assert.ok(hint('t').includes('between -10 and 10 (up to 24 characters)'));
+  for(const input of [{h:'100 100i;-100i -100'},{t:'10'},{t:'-10'},{t:'1.'+'0'.repeat(22)}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{h:'101 0;0 0'},{h:'0 101i;-101i 0'},{t:'10.1'},{t:'-10.1'},{t:'1.'+'0'.repeat(23)}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

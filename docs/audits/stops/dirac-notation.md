@@ -32,7 +32,7 @@ A separate Python program with its own Gaussian-integer arithmetic and its own p
 
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=10 | v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF p. 10 (Dirac notation is introduced here), p. 12 (standard basis kets), p. 80, Eq. 3.1 and 3.2 (bra is the conjugate transpose) |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=10 | v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF p. 10 (Dirac notation is introduced here), PDF p. 12 (standard basis kets), PDF p. 80, Eq. 3.1 and 3.2 (bra is the conjugate transpose) |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=19 | PDF made 21 September 2020 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | Section 3.1, PDF pp. 19-21: unit vector, ket, bra, plus state |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 210, A.10: ket is v, bra is its conjugate transpose; Section 1.2 (norm 1, global phase has no physical meaning) |
 

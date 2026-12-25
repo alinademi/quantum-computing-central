@@ -8,8 +8,8 @@ Checks ran in Python 3.12 with exact Gaussian integers, or complex floats where 
 
 | ID | Claim (file:line) | Type and hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| tr-01 | The trace is the sum of the diagonal of a square matrix; it can be complex, as for diag(i,1) (L:3, 16, 26, 43) | Definition; finite n ≥ 1 | PROVEN | Sum over j from 0 to n−1 checked for n = 1 | Definition; de Wolf p. 209; Watrous p. 263 |
-| tr-02 | tr(AB) = tr(BA) when A is m×n and B is n×m (L:3, 35, 43-48) | Theorem | PROVEN | Rectangular, complex and zero cases tried. No break | P1; de Wolf p. 209 |
+| tr-01 | The trace is the sum of the diagonal of a square matrix; it can be complex, as for diag(i,1) (L:3, 16, 26, 43) | Definition; finite n ≥ 1 | PROVEN | Sum over j from 0 to n−1 checked for n = 1 | Definition; de Wolf PDF p. 209 (printed 197); Watrous PDF p. 263 (printed 257) |
+| tr-02 | tr(AB) = tr(BA) when A is m×n and B is n×m (L:3, 35, 43-48) | Theorem | PROVEN | Rectangular, complex and zero cases tried. No break | P1; de Wolf PDF p. 209 (printed 197) |
 | tr-03 | tr(AB) = tr(A)tr(B) is false: A = B = I gives 2 and 4 (L:5-6) | Counterexample | PROVEN | Exact | 2 ≠ 4 |
 | tr-04 | Worked A and B: AB, BA, diagonals 0, 3 and 3, 0 (L:18, 26-35) | Worked example | PROVEN | Recomputed exactly | P3 |
 | tr-05 | tr(S⁻¹AS) = tr(A) for invertible S (L:3, 20, 37, 52) | Theorem | PROVEN | Tilts 0, ±1, 7 and ±999999999 with complex A. No break | P2; Zwiebach 3, pp. 9-11, eqs. 2.33, 2.46-2.47 |
@@ -17,7 +17,7 @@ Checks ran in Python 3.12 with exact Gaussian integers, or complex floats where 
 | tr-07 | S must be invertible to be a basis change; a random edit can change the trace (L:20, 37, 52) | Fact | PROVEN | Adding 1 to a diagonal entry changes the trace | Columns form a basis exactly when S is invertible |
 | tr-08 | Longer products may be rotated, not reordered: E₁₂E₂₁E₁₁ has trace 1 and E₁₂E₁₁E₂₁ has trace 0 (L:50) | Theorem and counterexample | PROVEN | Recomputed exactly | P1, with BC as one factor |
 | tr-09 | S† in place of S⁻¹ is not valid in general; the two are equal for unitary S (L:52) | Fact | PROVEN | The default tilt gives tr(S†AS) = 11, not 5 | P3 |
-| tr-10 | Density matrices have trace one; expectation values use the trace with no chosen basis (L:56) | Use | PROVEN | tr(ρA) keeps its value under a basis change by tr-05 | P2; Watrous p. 263 |
+| tr-10 | Density matrices have trace one; expectation values use the trace with no chosen basis (L:56) | Use | PROVEN | tr(ρA) keeps its value under a basis change by tr-05 | P2; Watrous PDF p. 263 (printed 257) |
 | tr-11 | Lab text, readouts and Guess (L:58-61; S:22-54) | Exact model output, 2 by 2, parts from −1000 to 1000 | PROVEN | 5400 inputs and hostile text | Lab comparison; T |
 
 ## Proofs

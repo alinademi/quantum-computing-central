@@ -28,7 +28,7 @@
 | sp-18 | Lab, after shots: "the witness reads 0 [...] That is below 0" (sim `measuredText`) | Readout | FALSE, fixed | 3, 0 and 7 agreements out of 10: (1 + 0.4 - 1 - 0.4)/4 = 0, but the floats gave -3e-17 | 05f9c605 |
 | sp-19 | Lab: "has the exact value -0.000 here, below 0" (sim `val`; white noise, x = 36%, 27 degrees) | Readout | FALSE, fixed | The value is -0.00038. 34 settings showed only zero digits for a value that is not 0 | 9e10917b |
 | sp-20 | Guess: only PPT | Model output | PROVEN | -0.05 and 0.35 | S5, S8 |
-| sp-21 | Reading links: Horodecki Theorem 3 p. 8, Peres eqs. 1-7 pp. 2-3, TQI Section 6.2.3 p. 360 | Links | SOURCE-VERIFIED | Opened at each place | manifest |
+| sp-21 | Reading links: Horodecki Theorem 3 p. 8, Peres eqs. 1-7 pp. 2-3, TQI Section 6.2.3 PDF p. 360 (printed 352) | Links | SOURCE-VERIFIED | Opened at each place | manifest |
 
 ## Proofs
 

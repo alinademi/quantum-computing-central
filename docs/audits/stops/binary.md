@@ -14,7 +14,7 @@
 | bin-04 | 10 means two, not ten (5-6) | Example | PROVEN | none broke it | P1 |
 | bin-05 | Leading zeros keep the value and change the length; 00101 and 101 (24, 32) | Example | PROVEN | none broke it | P1 |
 | bin-06 | XOR marks the places that differ; it is addition mod 2 with no carry; 101 XOR 110 = 011 (3, 18, 26, 34) | Definition; equal lengths | PROVEN | All four bit pairs; unequal lengths are excluded in the text | P3 |
-| bin-07 | The dot product is the parity of shared ones; 101 . 110 = 1; no shared one or an even count gives 0 (3, 18, 26, 34) | Definition; equal lengths | PROVEN | Zero vector, all-ones vectors of even and odd length | P3; Watrous p. 142 |
+| bin-07 | The dot product is the parity of shared ones; 101 . 110 = 1; no shared one or an even count gives 0 (3, 18, 26, 34) | Definition; equal lengths | PROVEN | Zero vector, all-ones vectors of even and odd length | P3; Watrous printed p. 142 (PDF 148) |
 | bin-08 | Real (1,1).(1,1) = 2 but 11 . 11 = 0; not a complex inner product (26, 34) | Counterexample | PROVEN | none broke it | P3 |
 | bin-09 | Equal-length strings are vectors over F_2 (34) | Definition | PROVEN | none broke it | P3 |
 | bin-10 | The leftmost bit is q0 (32) | Site convention | PROVEN (consistent with science-rules) | Watrous labels the right bit x_0; the dot product does not depend on the labels | science-rules, Conventions |

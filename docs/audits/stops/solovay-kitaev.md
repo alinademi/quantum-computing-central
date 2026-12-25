@@ -28,13 +28,13 @@
 | s2-16 | Squared distance is 4 − 2\|Tr(U†V)\| for 2 by 2 unitaries (34) | Identity | PROVEN | All 56 lab words recomputed with it: largest gap 8.9e-14 | P2 |
 | s2-17 | Search: rounded key, first word kept, 1e-12 rule, "not an exact optimality certificate" (26, 34; `ApproximationSearch.astro`) | Method | PROVEN | Tried to catch the rounded key merging two different gates, or missing a better word. It does neither up to 28 gates | P4 |
 | s2-18 | Lab errors, words, lengths, figure, Guess (38 to 41; `solovay-kitaev.ts`) | Numerical result | PROVEN | All 56 settings in the page against an exact search | P4, Lab check |
-| s2-19 | Learn more: Childs chapter 2, Kuperberg Theorem 1.1, Dawson and Nielsen Sections 3 to 5 | Links | SOURCE-VERIFIED | Opened at the exact place. Childs p. 15 is the start of chapter 2 | Manifest |
+| s2-19 | Learn more: Childs chapter 2, Kuperberg Theorem 1.1, Dawson and Nielsen Sections 3 to 5 | Links | SOURCE-VERIFIED | Opened at the exact place. Childs PDF p. 15 (printed 7) is the start of chapter 2 | Manifest |
 
 ## Changed claims, 2026-12-25, revision 94b100b31caf0fdb137e7172712d47968f5258f1
 
 | ID | New claim (32) | Status | Evidence |
 |---|---|---|---|
-| s2-20 | "In a preprint, Kuperberg ... improves the exponent to 1.44042…+δ for any fixed d and any fixed positive δ. For one qubit, a July 2026 preprint by Yehuda (Corollary 7.1) lowers it to 1.13746…+δ. These bounds hold for every such alphabet." | PROVEN, SOURCE-VERIFIED | P5. Yehuda v1, Corollary 7.1, p. 11: A = A⁻¹ in SU(2), finite, dense; exponent above log 2/log x0 = 1.137466951…, x0³ = x0² + x0 + 1. Bouland, Shyaka and Zhang (2 October 2026), p. 2, name the same two results as the best for sets with inverses |
+| s2-20 | "In a preprint, Kuperberg ... improves the exponent to 1.44042…+δ for any fixed d and any fixed positive δ. For one qubit, a July 2026 preprint by Yehuda (Corollary 7.1) lowers it to 1.13746…+δ. These bounds hold for every such alphabet." | PROVEN, SOURCE-VERIFIED | P5. Yehuda v1, Corollary 7.1, p. 11: A = A⁻¹ in SU(2), finite, dense; exponent above log 2/log x0 = 1.137466951…, x0³ = x0² + x0 + 1. Bouland, Shyaka and Zhang (2 October 2026), PDF p. 2 (printed 1), name the same two results as the best for sets with inverses |
 | s2-21 | "for Clifford and T, number-theoretic methods find sequences of length O(log(1/ε)), with running times that rest on unproven number-theory assumptions" | SOURCE-VERIFIED | Kuperberg v2, Section 2.2, p. 3: "For certain special gate sets and G = SU(2)", length O(n) for n bits, "randomized polynomial time modulo heuristic hypotheses in number theory". Its references there include Ross and Selinger, Clifford+T. Agrees with gate-synthesis, row gs-16 |
 
 Registry row added: `yehuda-2026-almost-laws`.
@@ -84,7 +84,7 @@ Fetched 2026-12-25 with `curl`, logged out, all HTTP 200, kept outside Git. No l
 | kuperberg-2023-solovay | https://arxiv.org/pdf/2306.13158 (v2, 8 October 2025) | `29fee6b50a28ca27f4a7204fbad9bb5a98d2dbdf8cc50fcb0339bfa26bf2cee1` | Theorems 1.1, 1.2 and 1.4, Sections 1.1, 2.1 and 2.2 (pp. 1 to 4) |
 | yehuda-2026-almost-laws | https://arxiv.org/pdf/2607.15811 (v1, 17 July 2026) | `b2414a7652b3254735059321ff59a91512e2abeb5b9db8050e6977b0eaf38e04` | All 11 pages |
 | childs-notes | https://www.cs.umd.edu/~amchilds/qa/qa.pdf | `6e3a32f0aede35e954d665c909fec41f716b955f041957e723e2724ae3efabd1` | Chapter 2, PDF pp. 15 to 17 |
-| not in the registry | https://arxiv.org/pdf/2610.03655 (v1, 2 October 2026; Bouland, Shyaka, Zhang) | `f6dc8a67db27b29d5f3a4eb9f34f5b43375e44282d489bf0f297555b47056d7b` | pp. 1 to 3 |
+| not in the registry | https://arxiv.org/pdf/2610.03655 (v1, 2 October 2026; Bouland, Shyaka, Zhang) | `f6dc8a67db27b29d5f3a4eb9f34f5b43375e44282d489bf0f297555b47056d7b` | PDF pp. 1 to 3 (cover, printed 1 and 2) |
 
 Currency search, 2026-12-25: two web searches for later exponents, plus the paper of October 2026 above. Nothing lower than Yehuda's was found for a general one-qubit alphabet with inverses. This does not show that none exists.
 

@@ -8,12 +8,12 @@
 
 | ID | Claim (lines) | Type, hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| sm-01 | Probability vector: entries >= 0 with sum 1 (3, 18, 26, 45) | Definition | SOURCE-VERIFIED | none broke it | Watrous printed p. 5 (PDF 11): entries nonnegative with sum 1, any number of states. Aaronson (2.5), p. 15, has only the case of two states |
-| sm-02 | Column-stochastic: entries >= 0, each column sums to 1; M_ij is the chance of i given j (3, 5-6, 20, 28, 45) | Definition; column vectors | SOURCE-VERIFIED | Row convention, below | Watrous p. 10; Aaronson (2.7), p. 16 |
-| sm-03 | Such M sends probability vectors to probability vectors, and only such M does (45-53) | Equivalence; real m x n, m, n >= 1 | PROVEN | Rectangular, 1 x n, negative entries, zero columns | P1; Watrous pp. 10-11 |
+| sm-01 | Probability vector: entries >= 0 with sum 1 (3, 18, 26, 45) | Definition | SOURCE-VERIFIED | none broke it | Watrous printed p. 5 (PDF 11): entries nonnegative with sum 1, any number of states; printed p. 6 (PDF 12): the name, "probability vectors". Aaronson (2.5), p. 15, has only the case of two states |
+| sm-02 | Column-stochastic: entries >= 0, each column sums to 1; M_ij is the chance of i given j (3, 5-6, 20, 28, 45) | Definition; column vectors | SOURCE-VERIFIED | Row convention, below | Watrous printed p. 10 (PDF 16); Aaronson (2.7), p. 16 |
+| sm-03 | Such M sends probability vectors to probability vectors, and only such M does (45-53) | Equivalence; real m x n, m, n >= 1 | PROVEN | Rectangular, 1 x n, negative entries, zero columns | P1; Watrous printed pp. 10-11 (PDF 16-17) |
 | sm-04 | Coin rule: Mp = (3/4, 1/4), M^2 p = (11/16, 5/16); row sums 5/4 and 3/4 (6, 16-18, 28-37) | Computation | PROVEN | none broke it | P2 |
 | sm-05 | All entries 1/2 always gives (1/2, 1/2) (37) | Theorem | PROVEN | p = (1,0), (0,1) | Each output is (p0+p1)/2 |
-| sm-06 | NMp = (1/4, 3/4) but MNp = (1/2, 1/2); the rightmost matrix acts first (39, 57) | Computation | PROVEN | none broke it | P2; Watrous p. 11 |
+| sm-06 | NMp = (1/4, 3/4) but MNp = (1/2, 1/2); the rightmost matrix acts first (39, 57) | Computation | PROVEN | none broke it | P2; Watrous printed p. 11 (PDF 17) |
 | sm-07 | Columns that sum to 1 are not enough: (2,0;-1,1) sends (1,0) to (2,-1) (55) | Counterexample | PROVEN | none broke it | Direct product |
 | sm-08 | Row-stochastic (1,0;1/2,1/2) on the column (1,0) has sum 3/2; its transpose is column-stochastic (55) | Counterexample | PROVEN | none broke it | Output (1, 1/2) |
 | sm-09 | A product of stochastic maps is stochastic; M^k is k steps when the same rule holds and only the current state matters (3, 57) | Theorem under a stated assumption | PROVEN | A rule with memory breaks M^k; the text states this limit | P3 |
@@ -48,7 +48,7 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git; fetch t
 
 | Key | URL | Version, license | SHA-256 | Checked |
 |---|---|---|---|---|
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=16 | v1, the only version on this date; CC BY-SA 4.0 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | Printed p. 5 (PDF 11): probability vector; printed p. 17 (PDF 23): the chances of a standard basis measurement; printed pp. 10-12 (PDF 16-18): both rules, the equivalence, order of products, quantum state vectors |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=16 | v1, the only version on this date; CC BY-SA 4.0 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | Printed p. 5 (PDF 11): the two properties; printed p. 6 (PDF 12): the name "probability vectors"; printed p. 17 (PDF 23): the chances of a standard basis measurement; printed pp. 10-12 (PDF 16-18): both rules, the equivalence, order of products, quantum state vectors |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=15 | Fall 2018 notes; no license seen on PDF pp. 1-4 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | Section 2.1, pp. 15-16: (2.5), (2.7), both rules; p. 18: squared amplitudes |
 
 The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: sm-01 and sm-10. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
@@ -61,7 +61,7 @@ Screen readers (#587).
 
 | ID | New text (line 28) | Status | Evidence |
 |---|---|---|---|
-| sm-12b | No entry is negative, and every column sums to 1, because some output always happens. Such a matrix is called stochastic | PROVEN; name SOURCE-VERIFIED | For a fixed input j the entries M_ij are the chances of all outputs, so they are >= 0 and sum to 1; Watrous p. 10 |
+| sm-12b | No entry is negative, and every column sums to 1, because some output always happens. Such a matrix is called stochastic | PROVEN; name SOURCE-VERIFIED | For a fixed input j the entries M_ij are the chances of all outputs, so they are >= 0 and sum to 1; Watrous printed p. 10 (PDF 16) |
 
 ## Changed claims, 2026-12-25, revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9
 
@@ -73,7 +73,7 @@ Repairs after the review of #645. Line numbers refer to this revision.
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | sm-12c | Every column sums to 1, because exactly one output happens | PROVEN | For a fixed input the outputs exclude each other and cover every case, so their chances add up to 1 |
-| sm-10b | There is one amplitude for each outcome of a measurement, and its squared size gives the chance of that outcome (pure state) | SOURCE-VERIFIED | Watrous p. 12; same rule as sm-10 |
+| sm-10b | There is one amplitude for each outcome of a measurement, and its squared size gives the chance of that outcome (pure state) | SOURCE-VERIFIED | Watrous printed p. 12 (PDF 18): entries and norm; printed p. 17 (PDF 23): the chances; same rule as sm-10 |
 
 ## Changed claims, 2026-12-25, revision a014618cf4477b571b6179dc36a98b10e10cd241
 
@@ -82,9 +82,9 @@ P2 found by the second review, fixed in 99db83daab5fd85b60ae6b920e72f36a1ffdfa68
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | sm-10b | "There is one amplitude for each outcome of a measurement, and its squared size gives the chance of that outcome" (revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9, line 20; replaced) | FALSE | The amplitudes (1/√2, 1/√2) belong to the results 0 and 1. Measured in the plus/minus basis this state gives chances 1 and 0, not 1/2 and 1/2. The line did not tie the list to the measurement |
-| sm-10c | Write the state as a list with one amplitude for each result of a chosen measurement. The squared size of each amplitude then gives the chance of that result (pure state) | SOURCE-VERIFIED | Watrous p. 17 (PDF 23), "Measuring quantum states": the rule for a standard basis measurement; p. 12 (PDF 18): entries and norm. For another orthonormal basis, a unitary takes it to the standard basis and the list to the amplitudes in that basis. For the state above the plus/minus list is (1, 0), with chances 1 and 0 |
+| sm-10c | Write the state as a list with one amplitude for each result of a chosen measurement. The squared size of each amplitude then gives the chance of that result (pure state) | SOURCE-VERIFIED | Watrous printed p. 17 (PDF 23), "Measuring quantum states": the rule for a standard basis measurement; printed p. 12 (PDF 18): entries and norm. For another orthonormal basis, a unitary takes it to the standard basis and the list to the amplitudes in that basis. For the state above the plus/minus list is (1, 0), with chances 1 and 0 |
 
-Citation correction: row sm-10 and the source table name p. 12 for this rule. That page gives the state vectors and their norm only; the rule for the chances is on p. 17 (PDF 23), read 2026-12-25 in the same file.
+Citation correction: row sm-10 and the source table name printed p. 12 (PDF 18) for this rule. That page gives the state vectors and their norm only; the rule for the chances is on printed p. 17 (PDF 23), read 2026-12-25 in the same file.
 
 ## Independent review, 2026-12-25, revision 07fb5203b76258f51f490cea7dad39ca56c2a7e0
 

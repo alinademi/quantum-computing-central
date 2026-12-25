@@ -35,7 +35,7 @@ A separate Python program with its own Gaussian-integer arithmetic and its own p
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 | PDF made 7 October 2013 | 200 | 4007226073cb08b8bfec8fac67f37b20c65778531ef2e135c13327ab374bc49a | p. 5, Eq. 2.36-2.37; Section 2.1, pp. 6-7, Eq. 2.47-2.55 (completeness relation) |
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 210, all of A.10; p. 206, A.3 (outer product). The whole text was also searched for a completeness relation: none in Appendix A |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 210, all of A.10; PDF p. 206, A.3 (outer product). The whole text was also searched for a completeness relation: none in Appendix A |
 
 Retrieved 2026-12-25 without login. Title, author and version were read in each body. Working copies are outside Git; the URLs above re-fetch them.
 

@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|
 | mn-01 | Operator norm = largest singular value = greatest output length for a unit input; trace norm = sum of singular values = tr sqrt(A†A) (2-3, 16, 26, 36-43) | Definition and theorem; finite complex m by n, m, n >= 1 | PROVEN; SOURCE-VERIFIED | Rectangular, rank one, zero and repeated singular values; 4,000 random matrices up to 4 by 4: no unit input beats s1 | P1; Watrous 1.1.3 (1.165)-(1.167), (1.181); Wilde Prop. 9.1.1 | none |
 | mn-02 | diag(3, -4): norms 4 and 7, trace -1; zero: both 0; row (3, 4): both 5, trace undefined (5-6, 18, 28) | Examples | PROVEN | Tried abs(trace) = trace norm: 1 against 7 | P2 | none |
-| mn-03 | Both are norms: positive, zero only at A = 0, scaling by abs(c), triangle inequality (45) | Theorem, same shape, complex c | PROVEN; SOURCE-VERIFIED | Triangle inequality for the trace norm on non-square, non-normal pairs: no failure | P3; Watrous 1.1.3, p. 31 (PDF 39) for the three rules and p. 32 (PDF 40), which calls this family norms; Wilde Properties 9.1.1 to 9.1.3 | none |
+| mn-03 | Both are norms: positive, zero only at A = 0, scaling by abs(c), triangle inequality (45) | Theorem, same shape, complex c | PROVEN; SOURCE-VERIFIED | Triangle inequality for the trace norm on non-square, non-normal pairs: no failure | P3; Watrous 1.1.3, printed p. 31 (PDF 39) for the three rules and printed p. 32 (PDF 40), which calls this family norms; Wilde Properties 9.1.1 to 9.1.3 | none |
 | mn-04 | operator norm <= trace norm <= rank times operator norm (47-49) | Theorem | PROVEN; SOURCE-VERIFIED | Rank 0 (0 <= 0 <= 0), rank 1 and equal singular values (equality): holds | P1; Watrous (1.168), (1.169) | none |
 | mn-05 | Hermitian: trace norm = sum of abs(eigenvalues); false in general, N = [[0,2],[0,0]] has eigenvalues 0 and trace norm 2 (51) | Theorem and counterexample | PROVEN | Non-normal matrices break it, as the text says | P2 | none |
 | mn-06 | Length of (U-V)v is at most the operator norm of U-V, and the bound is reached (20, 30, 53) | Theorem, unit v | PROVEN | none broke | P1 | none |
@@ -49,7 +49,7 @@ In the browser: 13 inputs, among them empty, text, markup, 300 digits, 101 and a
 | F2 | P2 | `src/lib/sims/matrix-norms.test.ts` | Five planted wrong labs passed all tests: singular values in reverse order, rank shown as the number of rows, the second singular vector, the conjugate vector, the squared length. | e8917c5c53a4d85dc71eded5746f90a5a09daa56 (all now fail) |
 | F3 | P2 | line 62-68 | The formula tr(E(ρ-σ)) needs the rule that outcome E has probability tr(Eρ), and says "effect" before it says what E is. Neither was on the page. | 0d9ffc9f60f54256d3b4a99d66ac07cc9b4d9c7f |
 | F4 | P3 | line 53 | "Quantum channel" is in no lesson this one builds on. The equation says it all. | 2e9c77578bf395e673acf8a7090b719eecbd2dbd |
-| F5 | P3 | line 53 | The two cited books call the trace norm of ρ-σ, without the half, the trace distance (Wilde Definition 9.1.2, Watrous p. 34). A reader who follows the link sees 2 where the page says 1. The page's own definition was clear, as batch-02 noted. | 2e9c77578bf395e673acf8a7090b719eecbd2dbd, 335c8f4e3589fc749cc9dab70929e23c2e1f67cb |
+| F5 | P3 | line 53 | The two cited books call the trace norm of ρ-σ, without the half, the trace distance (Wilde Definition 9.1.2, Watrous printed p. 34, PDF 42). A reader who follows the link sees 2 where the page says 1. The page's own definition was clear, as batch-02 noted. | 2e9c77578bf395e673acf8a7090b719eecbd2dbd, 335c8f4e3589fc749cc9dab70929e23c2e1f67cb |
 
 ## Source manifest
 
@@ -57,7 +57,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
-| watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=39 | author's copy of the 2018 book | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | pp. 31-34 (PDF 39-42): axioms, (1.165)-(1.169), (1.176), (1.181), use of the name trace distance |
+| watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=39 | author's copy of the 2018 book | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | printed pp. 31-34 (PDF 39-42): axioms, (1.165)-(1.169), (1.176), (1.181), use of the name trace distance |
 | wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=250 and #page=254 | v8, 14 July 2019, still the newest version | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | 9.1.1: Definition and Proposition 9.1.1, Properties 9.1.1 to 9.1.3; Definition 9.1.2; 9.1.3: Lemma 9.1.1 with its proof |
 
 Errata: the 15 entries of Watrous's list (21 June 2021, https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf, SHA-256 `53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054`) do not touch Section 1.1.3. No separate errata list for Wilde was searched.
@@ -70,7 +70,7 @@ The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-
 |---|---|---|---|
 | mn-13 | "An outcome of a measurement is described by an effect E with 0 ⪯ E ⪯ I. In state ρ it has probability tr(Eρ)." | SOURCE-VERIFIED (postulate) | Definition as in positive-matrices, a lesson this one builds on; Wilde Lemma 9.1.1 uses the same set and rule |
 | mn-14 | "each leaves every density matrix unchanged, (-I)ρ(-I)† = ρ, when no other system controls it" | PROVEN | The two signs cancel; with a control the sign is a relative phase |
-| mn-15 | "Watrous (Section 1.1.3) and Wilde (Definition 9.1.2) use the name for the trace norm of ρ-σ, without the half, so their values are twice ours." | SOURCE-VERIFIED | Watrous p. 34, item 3; Wilde (9.21), (9.22) with range 0 to 2 |
+| mn-15 | "Watrous (Section 1.1.3) and Wilde (Definition 9.1.2) use the name for the trace norm of ρ-σ, without the half, so their values are twice ours." | SOURCE-VERIFIED | Watrous printed p. 34 (PDF 42), item 3; Wilde (9.21), (9.22) with range 0 to 2 |
 | mn-16 | Lab hint: "A comma does not separate entries: 1,2 means 1+2i." | PROVEN | Test of the parsed values |
 
 ## Not checked

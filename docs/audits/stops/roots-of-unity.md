@@ -44,7 +44,7 @@ The output of the sim was compared with a separate Python program. It gets cosin
 
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 41, section 4.1: ω_N, F_N, column orthogonality; p. 211, Appendix B.1 is cited there for the geometric sum |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 41, section 4.1: ω_N, F_N, column orthogonality; PDF p. 211, Appendix B.1 is cited there for the geometric sum |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=159 | copy served on 2026-12-25 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | PDF pp. 159-160, section 20.1, eq. 20.1 |
 
 Retrieved 2026-12-25 without login. Title and author pages match the registry. Working copies are outside Git; the URLs above re-fetch them.

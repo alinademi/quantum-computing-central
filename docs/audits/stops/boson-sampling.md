@@ -65,7 +65,7 @@ A note on F1: the wider range may well be true. The relative entropy of a trunca
 |---|---|---|---|
 | bs-c1 | Approximate hardness for Haar networks assumes average-case Gaussian permanent hardness and anticoncentration | SOURCE-VERIFIED | Aaronson-Arkhipov Theorems 3 and 7, Conjectures 5 and 6, Fig. 2 |
 | bs-c2 | The 2013 proof takes m of order n⁵ log² n at fixed error; the authors expect order n² to be enough | SOURCE-VERIFIED | Proof of Theorem 3 (section 5.2), remark after Theorem 35, "Number of modes m" in section 6 |
-| bs-c3 | Koehler and Leung (July 2026 preprint) give a proof of anticoncentration; average-case hardness is still a conjecture | PROVEN (first part), SOURCE-VERIFIED (second) | P4; for the open part arXiv:2411.04566v2, p. 6 ("This still falls short of proving PGC", the permanent-of-Gaussians conjecture), and arXiv:2612.40968v1, p. 6 (hardness of the multiplicative estimate remains a conjecture) |
+| bs-c3 | Koehler and Leung (July 2026 preprint) give a proof of anticoncentration; average-case hardness is still a conjecture | PROVEN (first part), SOURCE-VERIFIED (second) | P4; for the open part arXiv:2411.04566v2, PDF p. 6 (printed 4) ("This still falls short of proving PGC", the permanent-of-Gaussians conjecture), and arXiv:2612.40968v1, p. 6 (hardness of the multiplicative estimate remains a conjecture) |
 
 ## Source manifest
 

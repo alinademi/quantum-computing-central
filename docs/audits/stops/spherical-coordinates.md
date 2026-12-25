@@ -16,7 +16,7 @@
 | sc-04 | Poles: every azimuth gives the same point; R = 0: no angle is defined (3, 5-6, 20, 39, 51) | Degenerate cases | PROVEN | Looked for a pole reached at h > 0: impossible | sin θ = 0 exactly at 0 and π in [0, π] | none |
 | sc-05 | θ = atan2(h, z), φ = atan2(y, x) mod 2π; arctan(y/x) loses the quadrant and fails at x = 0 (45-51) | Theorem, R > 0 (θ), h > 0 (φ) | PROVEN | 200,000 random points, with zero and tiny coordinates and R from 1e-6 to 1e6: the inverse returns every point | P2 | F2 |
 | sc-06 | The forward map has length R (60-67) | Theorem | PROVEN | none broke | cos² + sin² = 1, twice | none |
-| sc-07 | A pure qubit is cos(θ/2) and e^(iφ) sin(θ/2); its Bloch vector is the same unit-sphere point; pole behavior (3, 20, 39, 69-75) | Theorem, normalized pure state, up to global phase | PROVEN; SOURCE-VERIFIED | Sign of the y entry (conjugate on a, not b), half angles: both right | P3; Watrous Lesson 9.3, pp. 269-271 | F3 |
+| sc-07 | A pure qubit is cos(θ/2) and e^(iφ) sin(θ/2); its Bloch vector is the same unit-sphere point; pole behavior (3, 20, 39, 69-75) | Theorem, normalized pure state, up to global phase | PROVEN; SOURCE-VERIFIED | Sign of the y entry (conjugate on a, not b), half angles: both right | P3; Watrous Lesson 9.3, printed pp. 269-271 (PDF 275-277) | F3 |
 | sc-08 | OpenStax swaps the two names; Watrous section on qubit states as points on a sphere (77) | Source note | SOURCE-VERIFIED | Checked both pages | OpenStax: θ is the azimuth, φ in [0, π] is the angle from +z | none |
 | sc-09 | Lab text, hints, rows, precision (83-86); Guess: (0, 1, 0) | Math calculation | PROVEN for the special cases; tested for the rest | See Lab | Lab | F4, F5 |
 
@@ -51,7 +51,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates | page as served on 2026-12-25; its bytes can change when rebuilt | `e8a6b5d34379158b4635d65373bd78d9cfcc9b6fcedde31c81606e90c326caa8` | definition of the spherical coordinate system; Theorem 2.16; Example 2.63 |
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=275 | v1, 15 July 2025, still the only version | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | Unit III, Lesson 9, 9.3 Bloch sphere, pp. 269-271 (PDF 275-277): ket, ranges, poles, vector, Fig. 9.1 |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=275 | v1, 15 July 2025, still the only version | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | Unit III, Lesson 9, 9.3 Bloch sphere, printed pp. 269-271 (PDF 275-277): ket, ranges, poles, vector, Fig. 9.1 |
 
 Errata: the OpenStax list for this book (https://openstax.org/apps/cms/api/errata/?book_title=Calculus%20Volume%203, 1,532 entries, read 2026-12-25) was filtered for section 2.7. The entries concern figures, exercise answers and a mislabeled conversion box, all marked completed. None changes a formula used here.
 

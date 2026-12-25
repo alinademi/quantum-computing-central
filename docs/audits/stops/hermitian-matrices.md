@@ -19,7 +19,7 @@ Ticket #629. Added "Break the claim": `src/components/tools/BreakClaim.astro`, `
 
 This is evidence for the choice of the tool, not a claim in the lesson.
 
-Komatsu, Sakamaki 2014, [PME 38, vol. 4, pp. 17-24](https://files.eric.ed.gov/fulltext/ED599910.pdf) (pp. 17-20 read): counterexample tasks in one class. It measures no learning gain. Body read on 2026-12-24, SHA-256 `7458917ffef3fdd581da5b0b0e1c47b4cd8e5c65dce049a147565aff2dfb9c7c`, not committed.
+Komatsu, Sakamaki 2014, [PME 38, vol. 4, printed pp. 17-24](https://files.eric.ed.gov/fulltext/ED599910.pdf) (printed pp. 17-20, PDF 1-4, read): counterexample tasks in one class. It measures no learning gain. Body read on 2026-12-24, SHA-256 `7458917ffef3fdd581da5b0b0e1c47b4cd8e5c65dce049a147565aff2dfb9c7c`, not committed.
 
 The evidence for this tool is weak. It is kept as a trial.
 

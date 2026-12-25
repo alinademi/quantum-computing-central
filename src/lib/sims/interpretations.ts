@@ -355,7 +355,7 @@ export function describe(
   const pred = brightShare(strength(story, 10 ** k), shares);
   const where = last ? ` The last dot landed ${bright(last.landing.x) ? 'in a bright band' : 'between bright bands'}, ${side(last.landing.x)} of the middle.` : '';
   const tally = counts.shots
-    ? ` ${counts.shots.toLocaleString('en')} dots so far: ${percent(counts.inBright / counts.shots)} in the bright bands; this story predicts ${percent(pred)}. With no stripes it would be ${NO_STRIPES}.`
+    ? ` ${counts.shots.toLocaleString('en')} ${counts.shots === 1 ? 'dot' : 'dots'} so far: ${percent(counts.inBright / counts.shots)} in the bright bands; this story predicts ${percent(pred)}. With no stripes it would be ${NO_STRIPES}.`
     : ` This story predicts ${percent(pred)} of the dots in the bright bands (with no stripes: ${NO_STRIPES}). Fire some shots.`;
   return `${startText(k)} ${storyText(story, last)}${where}${tally} ${sizeVerdict(story, k)}`;
 }

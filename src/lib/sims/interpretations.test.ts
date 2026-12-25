@@ -474,6 +474,7 @@ test('every readout names the start state, uses the right numbers and avoids ban
   // The tally: the dots so far, and what fraction is in bright bands.
   assert.ok(describe('rule', 0, { shots: 200, inBright: 160 }, sh).includes('200 dots so far: 80% in the bright bands'));
   assert.ok(describe('rule', 0, { shots: 1000, inBright: 800 }, sh).includes('1,000 dots so far'));
+  assert.ok(describe('rule', 0, { shots: 1, inBright: 1 }, sh).includes(' 1 dot so far: 100% in the bright bands'));
 });
 
 test('stories keep their facts straight', () => {

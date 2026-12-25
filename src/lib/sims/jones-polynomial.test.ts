@@ -9,3 +9,10 @@ test('Given the drawn crossing, When both strands run the same way along the bra
   const [ox, oy] = down(crossing.over), [ux, uy] = down(crossing.under);
   assert.ok(ox * uy - oy * ux > 0, 'over strand turned counterclockwise must reach the under strand');
 });
+
+test('Given a two-component link, When A turns by 90 degrees, Then t is the same but the root and the value change sign', () => {
+  const read = (phi: string) => Object.fromEntries(lab.run({ n: '2', phi }).flatMap(s => s.rows ?? []).map(r => [r.label, r.value]));
+  const a = read('0'), b = read('90');
+  assert.deepEqual([a['t = A⁻⁴'], a['√t used = A⁻²'], a['Jones value']], ['1', '1', '-2']);
+  assert.deepEqual([b['t = A⁻⁴'], b['√t used = A⁻²'], b['Jones value']], ['1', '-1', '2']);
+});

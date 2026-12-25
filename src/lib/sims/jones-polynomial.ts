@@ -5,7 +5,7 @@ export function bracket(n:number,phi:number){const A=expi(phi),Ai=expi(-phi),del
 // One drawn crossing, [x1,y1,x2,y2] with y growing down. The top strand runs from lower left to upper right: positive.
 export const crossing={under:[65,0,115,32],over:[115,0,65,32]} as const;
 export const lab:Lab={controls:[choice('n','Positive braid crossings',['1','2','3','4','5']),choice('phi','Argument of A (degrees)',['0','15','30','45','60','72','90'])],run:v=>{
- const n=+v.n,phi=deg(v.phi),r=bracket(n,phi);return [details('Braid algebra','Compute the two coefficients in the basis I and e.',[row('Coefficient of I',complex(r.u)),row('Coefficient of e',complex(r.v)),row('Loop factor',-2*Math.cos(2*phi))]),details('Trace closure','Classical bracket evaluation followed by writhe normalization.',[row('Closure type',n%2?'knot':'two-component link'),row('Bracket',complex(r.b)),row('t = A⁻⁴',complex(expi(-4*phi))),row('Jones value',complex(r.jones)),row('Magnitude',abs(r.jones))])];
+ const n=+v.n,phi=deg(v.phi),r=bracket(n,phi);return [details('Braid algebra','Compute the two coefficients in the basis I and e.',[row('Coefficient of I',complex(r.u)),row('Coefficient of e',complex(r.v)),row('Loop factor',-2*Math.cos(2*phi))]),details('Trace closure','Classical bracket evaluation followed by writhe normalization.',[row('Closure type',n%2?'knot':'two-component link'),row('Bracket',complex(r.b)),row('t = A⁻⁴',complex(expi(-4*phi))),row('√t used = A⁻²',complex(expi(-2*phi))),row('Jones value',complex(r.jones)),row('Magnitude',abs(r.jones))])];
 }};
 
 const one = bracket(1,deg('15')).jones;

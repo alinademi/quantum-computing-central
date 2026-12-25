@@ -38,13 +38,13 @@ A QTM has configurations $|q,h,t\rangle$ of state, head position and tape. In st
 
 - each vector $\delta(p,a)$ has norm 1;
 - the vectors for different pairs $(p,a)$ are orthogonal;
-- for all $p,a,b$ and $p',a',b'$: $\sum_q\overline{\delta(p,a)[q,b,-1]}\;\delta(p',a')[q,b',+1]=0$, so heads that arrive from two sides do not add up.
+- for all $p,a,b$ and $p',a',b'$: $\sum_q\delta(p,a)[q,b,-1]^*\;\delta(p',a')[q,b',+1]=0$, where * is the complex conjugate. So heads that arrive from two sides do not add up.
 
 Norm 1 alone is not enough. The rule "write 0, move right, keep the state" has norm 1 for each symbol, but it sends a 0 and a 1 under the head to the same configuration.
 
 [Deutsch (1985), section 2](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=5) defined the model and a universal QTM, and noted that Benioff's earlier quantum model can be simulated perfectly by a classical Turing machine. A QTM must not be observed before the computation has ended, since this would in general change its state ([p. 7](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=7)). So fix the number of steps T in advance.
 
-**QTM to circuit.** In T steps the head reaches only O(T) cells beyond the input. Encode state, head and tape in qubits and apply the local rule on this region. Yao (1993) proved that T steps on an input of length $n\le T$ need uniform circuits of size quadratic in T ([Molina and Watrous, pp. 1–2](https://arxiv.org/pdf/1808.01701v1#page=1)). The amplitudes must have rational approximations that are easy to compute, or hard problems could hide in them ([p. 8](https://arxiv.org/pdf/1808.01701v1#page=8)).
+**QTM to circuit.** In T steps the head reaches only O(T) cells beyond the input. Encode state, head and tape in qubits and apply the local rule on this region. Yao (1993) proved that T steps on an input of length $n\le T$ can be simulated by uniform circuits of size quadratic in T ([Molina and Watrous, pp. 1–2](https://arxiv.org/pdf/1808.01701v1#page=1)). The amplitudes must have rational approximations that are easy to compute, or hard problems could hide in them ([p. 8](https://arxiv.org/pdf/1808.01701v1#page=8)).
 
 **Circuit to QTM.** One polynomial-time universal QTM simulates every polynomial-size uniform circuit family to any wanted accuracy. With entries computable in polynomial time and bounded error, both models solve the same decision problems in polynomial time ([Nishimura and Ozawa, Theorem 5.2 and Remark 1](https://arxiv.org/pdf/quant-ph/9906095v3#page=25)).
 

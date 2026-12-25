@@ -1,7 +1,8 @@
 import { makeGuess } from '../guess.ts';
 // Two-by-two normal matrices with Gaussian integer entries. Normality is exact;
 // eigenvalues, projectors and normalized eigenvectors use bounded floating arithmetic.
-import { defaults, runMathLab, InputError, plainDecimal, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { plainDecimal } from './plain-decimal.ts';
 import { adjoint, multiply, parseGaussianMatrix, formatMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, add, sub, mul, scale, conj, abs, matMul, dagger, I, type C, type Matrix } from '../quantum.ts';
 

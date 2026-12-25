@@ -7,9 +7,6 @@ export class InputError extends RangeError {
 // Accept the minus sign printed in lesson hints as well as ASCII minus.
 export const numericInput = (text: string): string => text.trim().replaceAll('−', '-');
 
-/** Rounded plain decimal without trailing zeros: toString would write small values as 1e-7. */
-export const plainDecimal = (x: number, places: number): string => x.toFixed(places).replace(/\.?0+$/, '').replace(/^-0$/, '0');
-
 /** For integer bounds, compare the entered decimal exactly before converting it to Number. */
 export function parseBoundedDecimal(text: string, label: string, low: number, high: number, maxLength: number): number {
   const s = numericInput(text);

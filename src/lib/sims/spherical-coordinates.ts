@@ -1,6 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Spherical coordinates in the Bloch convention: theta polar, phi azimuth.
-import { defaults, runMathLab, InputError, parseDecimal, plainDecimal, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseDecimal, type MathLab } from './math-lab.ts';
+import { plainDecimal } from './plain-decimal.ts';
 
 export type Point3 = [number, number, number];
 

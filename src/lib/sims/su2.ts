@@ -1,6 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Axis-angle SU(2) matrices and the corresponding 3D rotations.
-import { defaults, runMathLab, InputError, parseDecimal, plainDecimal, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseDecimal, type MathLab } from './math-lab.ts';
+import { plainDecimal } from './plain-decimal.ts';
 import { c, mul, sub, expi, abs, matMul, dagger, matVec, fromBloch, bloch, type Matrix, type C } from '../quantum.ts';
 import type { Point3 } from './spherical-coordinates.ts';
 

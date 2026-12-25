@@ -12,28 +12,66 @@ import { guess } from '../../lib/sims/regev-factoring.ts';
 import LatticeRelations from '../../components/tools/LatticeRelations.astro';
 
 <Depth level="kid">
-Instead of walking around one number clock, imagine several knobs that multiply the clock value in different ways. Each knob position is a number of turns. Some combinations bring the value back to one. Draw the knob positions on squared paper: the combinations that return to one form a repeating pattern of points. Regev's idea learns about that pattern with quantum runs, then a classical calculation finds a useful point and splits the original number. For very large numbers each run needs fewer steps than Shor's, and the number of runs grows only like the square root of the number's length in digits. Later versions use less memory or avoid an unproved guess. In the lab, see which knob turns give special numbers. The picture breaks because the quantum samples are not an ordinary drawing of those points.
+
+Shor's way to split a number uses one knob. Each notch multiplies the value on a number clock. After enough notches the value is back at one.
+
+Regev uses several knobs, each with its own multiplier. Take two knobs and squared paper. Mark each pair of knob turns that brings the value back to one. The marks form a repeating pattern of points. Quantum runs give rough clues about this pattern. An ordinary computer joins the clues, finds a point near the start, and uses it to split the number.
+
+With several knobs, small turns are enough. So for very large numbers one run needs fewer steps than Shor's. But it takes many runs, and more memory. So far Shor's way still looks better in practice.
+
+The picture breaks because the real pattern has many more directions than paper has.
+
 </Depth>
 
 <Depth level="student">
 
-In [Shor](/learn/shor/), one invertible base gives a one-dimensional period. Regev uses several invertible bases modulo N. Their exponent vectors form a relation lattice when the product equals residue 1.
+**Many bases.** [Shor](/learn/shor/) uses powers of one base modulo N ([order finding](/learn/order-finding/)). Regev uses several bases at once. The exponent lists with product 1 modulo N form a regular point pattern, a lattice.
 
-Quantum Fourier samples describe the relation lattice; classical lattice reduction seeks useful relations. If a product x has x² ≡ 1 (mod N) but is neither 1 nor minus one, the gcds of x ± 1 with N give a split. For example, with N=15 and bases 2 and 11, pair (2,0) gives 4, whose square is 1 modulo 15; the gcds of 3 and 5 with 15 give the factors. The lab enumerates two-base relations x² ≡ 1 (mod N), not quantum sampling or lattice reduction. See [order finding](/learn/order-finding/). For large n each run uses fewer gates than Shor's, and about √n runs suffice for n-bit N under an unproved assumption. Later variants save qubits or remove the assumption.
+**The runs.** Each quantum run gives a rough Fourier sample of the lattice. A classical method, lattice reduction, finds short points.
+
+**The split.** Look for a product x with x² ≡ 1 (mod N), but x not 1 or N − 1. Then the gcds of x − 1 and x + 1 with N are factors. For N = 15 with bases 2 and 11, the exponents (2, 0) give x = 4, and the factors are 3 and 5.
+
+**The cost.** For large n-bit N, one run needs about n^1.5 gates, not n², up to log factors. About √n runs are needed. The first proof uses an unproved assumption, and a later version needs none.
 
 </Depth>
 
 <Depth level="engineer">
 
-For invertible bases $a_i$, $L=\{z\in\mathbb Z^d:\prod_i a_i^{z_i}\equiv1\pmod N\}$ is a full-rank lattice. The lab marks nonzero z with $2z\in L$ (a squared-residue relation), not only z in L. If a squared-residue relation is found with $x=\prod_i a_i^{z_i}$ a nontrivial square root of 1, gcd(x±1,N) gives factors. Regev uses squared bases $a_i=b_i^2$ for small units $b_i$, so its actual relation lattice is the toy’s squared-residue kernel. Regev's algorithm uses short quantum circuits and multiple samples, with number-theoretic assumptions in its analysis; this exact toy lattice enumeration does not implement the quantum sampling or lattice reduction.
+Let N have n bits, odd and not a prime power. $\widetilde O$ leaves out powers of $\log n$.
 
-[Regev's construction, Theorem 1.1](https://arxiv.org/abs/2308.06572v3) uses O(√n) independent quantum runs of Õ(n^(3/2)) gates each for n-bit N, followed by polynomial classical postprocessing (assuming a factoring relation of norm exp(O(√n)) exists in the lattice and outside the trivial-root sublattice, with bounded error). The original uses O(n^(3/2)) qubits, versus linear space for standard Shor variants; per-run gate savings are not the same as total runtime savings: the gate sum is Õ(n²). Fast classical number-field sieve remains a heuristic subexponential comparison. Fast multiplication gives Shor Õ(n²) gates per run; [Ragavan–Vaikuntanathan (2025 revision), Table 1](https://arxiv.org/abs/2310.00899v5) reduce Regev’s space to O(n log n) qubits with the same asymptotic gate count (linear space with quantum Toom–Cook multiplication, at gate cost $O_\eta(n^{3/2+\eta})$ for fixed η>0). [Pilatte (2026), Theorem 3.18 and Section 4](https://arxiv.org/abs/2404.16450) proves an unconditional short-basis theorem for modified randomized base choices, yielding an unconditional factoring algorithm (Theorem 1.1): O(n^(3/2) log³ n) gates and O(n log³ n) qubits per circuit, O(√n) calls and constant success probability, with polynomial classical processing. The special safe-prime RSA case is Proposition 2.2; the general theorem removes that restriction. The original fixed-small-prime assumption is not thereby proved. Ragavan and Vaikuntanathan also show that the classical step still works when a constant fraction of the runs are corrupted; Regev's analysis needed every run to succeed.
+**The lattice.** Take $d\approx\sqrt n$ small numbers $b_1,\ldots,b_d$, for example the first primes, that share no factor with N. Put $a_i=b_i^2$ and
 
-These are asymptotic counts. Regev wrote that it is not clear whether the algorithm helps in practice. [Ekerå and Gärtner (2024), Section 5](https://arxiv.org/pdf/2405.14381v1#page=19), with a cost count deliberately biased toward Regev, found no advantage of the space-saving version over the best Shor variants for numbers of cryptographic size, per run or overall. [Kahanamoku-Meyer, Ragavan and Van Kirk (2026 revision)](https://arxiv.org/abs/2510.08432v3) cut the multiplication depth for 4096-bit N to 193, against 444 for Shor in Ekerå and Gärtner's count, but Shor needs much less space and "likely remains the best candidate" for the first large factorization. A preprint by [Van Kirk and Gidney (October 2026)](https://arxiv.org/abs/2610.06733v1) lowers Regev's space to $n+M(n)+O(\sqrt n)$ qubits, where M(n) is the space of an in-place multiplier, for example $4n+O(\sqrt n)$, still above the $n/2+\epsilon n$ of the leading Shor variants.
+$$
+L=\Bigl\{z\in\mathbb Z^d:\prod_ia_i^{z_i}\equiv1\pmod N\Bigr\}.
+$$
+
+For z in L, the product $x=\prod_ib_i^{z_i}$ has $x^2\equiv1\pmod N$. If $x\not\equiv\pm1$, then $\gcd(x-1,N)$ and $\gcd(x+1,N)$ are factors of N, as in [Shor's algorithm](/learn/shor/). The points of L with $x\equiv\pm1$ are useless. They form a smaller lattice $L_0$. In the lab, d is 2 and the bases are $b_1$ and $b_2$.
+
+**The quantum run.** Prepare a superposition of the points z in a ball of radius $R=e^{O(\sqrt n)}$ with smooth weights, compute $\prod_ia_i^{z_i}\bmod N$, and apply the QFT in each direction. The outcome is a random point, with an error of about $1/R$, of the dual lattice: the vectors whose inner products with all z in L are integers.
+
+**Why a run is cheaper.** The exponents have only about $\sqrt n$ bits, so there are only about $\sqrt n$ squarings of n-bit numbers. All other products are of small numbers. With fast multiplication this is $\widetilde O(n^{3/2})$ gates. Shor's circuit needs order n multiplications of n-bit numbers, $\widetilde O(n^2)$ gates.
+
+**The theorem.** [Regev, Theorem 1.1](https://arxiv.org/pdf/2308.06572v3#page=3): assume that L has a point outside $L_0$ of length $e^{O(\sqrt n)}$. Then $\sqrt n+4$ runs with $O(n^{3/2}\log n)$ gates each, and polynomial classical time, give a factor. All runs together again have $\widetilde O(n^2)$ gates. So the gain is per run, not in the total. The circuit uses $O(n^{3/2})$ qubits, and Shor's needs only $O(n)$.
+
+**Later versions.**
+
+- **Fewer qubits.** Ragavan and Vaikuntanathan need $O(n\log n)$ qubits with the same order of gates ([Table 1](https://arxiv.org/pdf/2310.00899v5#page=6)). With another multiplication circuit it is $O(n)$ qubits and $O(n^{3/2+\eta})$ gates, for any fixed $\eta>0$.
+- **Failed runs.** Regev's analysis needs every run to be right. Theirs allows a constant fraction of wrong runs ([p. 1](https://arxiv.org/pdf/2310.00899v5#page=1)).
+- **No assumption.** Pilatte chooses the numbers $b_i$ at random from a much larger range of primes, and proves that short points outside $L_0$ exist then ([Theorem 3.18](https://arxiv.org/pdf/2404.16450v3#page=19)). This gives $O(\sqrt n)$ runs with $O(n^{3/2}\log^3n)$ gates and $O(n\log^3n)$ qubits, and constant success chance ([Theorem 1.1](https://arxiv.org/pdf/2404.16450v3#page=2)). Regev's assumption for the first small primes stays unproved.
+
+**In practice.** All this is about very large n. Regev wrote that it is not clear whether the algorithm helps in practice.
+
+- [Ekerå and Gärtner (2024), Section 5](https://arxiv.org/pdf/2405.14381v1#page=19) counted costs for numbers of cryptographic size, in a way that favors Regev. The version with fewer qubits has no advantage over the best Shor variants, per run or overall. The original version may have one per run, if idle quantum memory is cheap, but not overall.
+- [Kahanamoku-Meyer, Ragavan and Van Kirk (preprint, 2026 revision)](https://arxiv.org/pdf/2510.08432v3#page=1) need 193 multiplications one after another for a 4096-bit N, against 444 for Shor in the count above. Shor needs much less space and "likely remains the best candidate" for the first large factorization.
+- [Van Kirk and Gidney (October 2026 preprint)](https://arxiv.org/pdf/2610.06733v1#page=1) need $4n+O(\sqrt n)$ qubits, for example. The leading Shor variants need about $n/2$.
+
+The best known classical method, the number field sieve, has a heuristic running time that grows faster than any power of n.
 
 </Depth>
 
-<Lab title="Inspect a relation grid" intro="Choose an odd composite and two small coprime bases; inspect relations and their nontrivial square roots." model="Classical demo" notShown="Quantum arithmetic, lattice postprocessing or complete factoring. The classical relation grid is not execution of the algorithm; gate estimates assume reversible arithmetic and include separate runs, versus known classical factoring methods.">
+The lab shows the pattern for two bases, not a quantum run. "Odd composite" is N. "Exponent bases" are two numbers a and b, and "Grid side" is how many exponents of each are tried, from 0 up. The cell in row i and column j holds x, which is aⁱ bʲ modulo N. A solid outline marks a cell with x² ≡ 1 (mod N), other than the start (0, 0). "Squared-residue relations" counts these cells. A double outline marks a useful one, where x is not 1 or N − 1.
+
+<Lab title="Inspect a relation grid" intro="Choose N, two bases and the size of the grid. Look for outlined cells, and for the factors that the useful ones give." model="Classical demo" notShown="The quantum runs and the lattice reduction. The computer finds the pattern by trying every cell, which is only possible because N is tiny.">
   <Guess {...guess} />
   <LatticeRelations />
 </Lab>

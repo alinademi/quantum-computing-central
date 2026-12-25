@@ -77,3 +77,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | to-06b | On, off becomes on, on, then off, on (kid) | PROVEN | P1 |
 | to-08b | Guess: 111 gives 110; the target holds AND only if it starts at 0, and from 1 it ends as NAND | PROVEN; tested | P1, P2: 1⊕ab |
 | to-09 | In the lab, q0 and q1 are the controls and q2 the target; SWAP uses only q0 and q1 (kid) | PROVEN; tested | The gate list of the lab |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 16 settings of the lab again with separate code and found no wrong value. It opened Shi, Theorem 1, and Aharonov, Theorem 2, and compared them with the page.

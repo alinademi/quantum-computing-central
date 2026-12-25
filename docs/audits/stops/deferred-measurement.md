@@ -68,3 +68,7 @@ The strongest attack that failed: a second measurement that depends on the first
 | dm-15 | Later measurements that depend on m, and classical processing, are covered | PROVEN | Proof 2 |
 | dm-16 | The joint odds are the chances of every combination of results; the largest gap between the two ways is 0 (answer, kid, student) | PROVEN; tested | Proof 1 |
 | dm-17 | + is equal parts of 0 and 1, and − has the 1 part upside down (kid) | PROVEN | Definition |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 24 settings of the lab again with separate code and found no wrong value. It checked the isometry built from the Kraus operators by hand.

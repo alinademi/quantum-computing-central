@@ -89,3 +89,9 @@ A rounded concurrence, for example 0.707107, has no "≈" on this branch. The di
 
 - Screen reader (#587).
 - Which gates machines other than IBM's use today. The page dates each use and makes no such claim.
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 1,792 settings of the lab again with separate code and found no wrong value. It found sentences on hardware use without a date, and opened the IBM pages on 2026-12-25. The sentences were repaired before this revision.
+
+Open, small (P3): `two-qubit-gates.mdx:30` says that the MS gate was proposed in 1999. That is the year of print; the first version is from October 1998. Also, until the display file of #657 is on main, rounded rows have no "≈", for example 0.707107.

@@ -81,3 +81,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | cg-09b | Guess: CZ on \|+⟩\|1⟩, then H on the control: 100% | PROVEN; tested | P3 |
 | cg-10 | A matrix is the table of numbers that describes a gate; the direct one is written from the rule, the built one comes from the steps, and they agree (kid) | PROVEN; tested | P2, P4; Lab |
 | cg-11 | The construction is Barenco et al., Lemmas 4.3, 5.1 and 5.2 and Corollary 5.3 (engineer) | SOURCE-VERIFIED | PDF pp. 9 to 11 |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 5,184 settings of the lab again with separate code and found no wrong value. It checked the recipe with A, B and C and the phase on the control by hand.

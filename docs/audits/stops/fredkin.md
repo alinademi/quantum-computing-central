@@ -77,3 +77,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | fr-10b | Guess: + and 10 give 010 and 101 | PROVEN; tested | P3 |
 | fr-11 | The three smaller steps are a CNOT, a Toffoli and a CNOT (kid) | PROVEN; tested | P2 |
 | fr-08b | Eq. (6.44) of Preskill is the gate of this lesson, with the swap on 1 (reading link) | SOURCE-VERIFIED, PROVEN | Bit table of the 8 inputs |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 24 settings of the lab again with separate code and found no wrong value. It found that the page cited an equation for a swap on 0 that swaps on 1. This was repaired before this revision.

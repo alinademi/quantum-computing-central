@@ -70,3 +70,7 @@ The strongest attack that failed: a joint state whose other part changes on aver
 | mc-15 | Teleportation ends with two results that choose the last gates | PROVEN in the lesson teleportation | [Its ledger](teleportation.md) |
 | mc-16 | The branch probability is the chance of the result named in that step (kid) | PROVEN | Born rule; tested |
 | mc-17 | + is equal parts of 0 and 1, and − has the 1 part upside down (kid) | PROVEN | Definition |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 12 settings of the lab again with separate code and found no wrong value. It opened Córcoles et al. at p. 4 and p. 8 and compared the numbers.

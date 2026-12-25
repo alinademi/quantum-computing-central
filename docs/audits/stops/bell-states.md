@@ -75,3 +75,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | be-07b | Every result of measuring each qubit on its own fits at least two Bell states (kid, student, engineer) | PROVEN | P4 |
 | be-10b | Guess: label 01 (Ψ+) agrees in X with chance 100% | PROVEN; tested | P3 with a = 0 |
 | be-11 | A matrix row is one row of the table of numbers that describes a gate (kid) | PROVEN | Definition |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 16 settings of the lab again with separate code and found no wrong value. It checked the ZZ and XX signs of the four states and the bound "at least two Bell states" by hand.

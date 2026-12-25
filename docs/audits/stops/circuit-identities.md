@@ -69,3 +69,9 @@ A rounded difference, 1.41421, has no "≈" on this branch. The display file of 
 
 - Screen reader (#587).
 - Moving Paulis through a CNOT and the commuting rules of CNOTs are not on this page and not in its Scope.
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 80 settings of the lab again with separate code and found no wrong value. It opened the cited exercises.
+
+Open, small (P3): until the display file of #657 is on main, the rounded row 1.41421 has no "≈".

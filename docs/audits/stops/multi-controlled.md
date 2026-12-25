@@ -93,3 +93,9 @@ On the joined build every step of all 54 settings (1,332 steps) was opened in Ch
 
 - Screen reader (#587).
 - The best constant for each helper count. The page claims none.
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 54 settings of the lab again with separate code and found no wrong value. It built the linear-size circuit without helpers from the gate list in Proof 3: exact on every basis input for 2 to 14 wires, and the counts 274,623 and 551,891 were confirmed. It also built the circuit with one helper for 3 to 14 controls.
+
+Open, small (P3): in `multi-controlled.ts:38`, + against − before the last remainder moves a draw at exactly 1/2 to the other of two outcomes with equal chance. No shown value changes, and no test covers it.

@@ -98,3 +98,7 @@ The strongest attack that failed: a target that is not an eigenstate but still l
 | pk-21 | The chance of 1 after H is sin²(φ/2) for an eigenstate and (1 − Re⟨u\|U\|u⟩)/2 for any normalized target (student, as the lab prints it) | PROVEN | Proofs 1 and 3 |
 | pk-22 | φ = 180° is the shape upside down; "Mixed" means that the control is linked to the target and has no pure state of its own (kid) | PROVEN | Proofs 1 and 2 |
 | pk-23 | The row "p(control = 1)" is the chance to read 1 on the control after H; its formula has two forms (kid) | PROVEN; tested | Proofs 1 and 3 |
+
+## Independent review, 2026-12-25, revision 0021d6c266ca9e886835b742b90136a42121c074
+
+PASS. The review is the `Review:` line for this revision on [#658](https://github.com/alinademi/quantum-computing-central/issues/658). The review worked out all 32 settings of the lab again with separate code and found no wrong value. It checked the formula (1 − Re⟨u|U|u⟩)/2 by hand.

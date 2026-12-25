@@ -1,6 +1,6 @@
 ---
 description: "Translate arbitrary one-qubit gates and CNOT into alternative example hardware gate bases and verify their matrices."
-answer: "Native gates are the operations a device offers directly. Every other gate must be translated into them. RZ turns and the SX gate make any one-qubit gate, and one two-qubit gate, such as CZ or ECR, then makes CNOT. Two qubits that are not linked on the device need extra steps."
+answer: "Native gates are the operations a device offers directly. Every other gate must be translated into them. RZ turns and the SX gate make any one-qubit gate up to a global phase, and one two-qubit gate, such as CZ or ECR, then makes CNOT. Two qubits that are not linked on the device need extra steps."
 myth:
   claim: "Every device supports the same native gates and each takes the same time."
   truth: "IBM's Eagle chips, now retired, used ECR as their two-qubit gate. On 25 December 2026 IBM's pages give CZ for its Heron and Nighthawk chips. Its RZ is done in software, while SX takes a pulse."
@@ -27,7 +27,7 @@ A device can run only its own set of native gates. All other gates must be writt
 
 **One qubit.** SX is a square root of X: two SX gates make X. RZ(90°), SX, RZ(90°) make H, up to a global phase, which is one common factor that no measurement can see. The pattern RZ, SX, RZ, SX, RZ makes every one-qubit gate up to a global phase, if you choose the three angles well. It is not always the shortest way: a gate that only changes the phase of 1 needs a single RZ.
 
-**Two qubits.** H on the target before and after CZ makes [CNOT](/learn/cnot/). If the device has [ECR](/learn/two-qubit-gates/) instead, X on the first qubit before it, and an RZ and an SX after it, make the same CNOT. So with either basis you can build every gate on any number of qubits ([universal gate sets](/learn/universal/)).
+**Two qubits.** H on the target before and after CZ makes [CNOT](/learn/cnot/). If the device has [ECR](/learn/two-qubit-gates/) instead, X on the first qubit before it, and an RZ and an SX after it, make the same CNOT. So with either basis you can build every gate on any number of qubits, up to a global phase ([universal gate sets](/learn/universal/)).
 
 **Which pairs.** A native two-qubit gate works only on linked pairs of qubits, and sometimes in only one direction. H on both qubits before and after a CNOT turns its direction around. If two qubits are not linked, the compiler must first [move their states together](/learn/transpilation/).
 

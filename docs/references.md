@@ -46,6 +46,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bland-2025-transmon | Bland et al. | 2025 | Millisecond lifetimes and coherence times in 2D transmon qubits | Nature | Paper | Research | 10.1038/s41586-025-09687-4 | arXiv:2503.14798 | https://arxiv.org/abs/2503.14798v1 | arXiv title: "2D transmons with lifetimes and coherence times exceeding 1 millisecond" |
 | boto-2018-wearable | Boto et al. | 2018 | Moving magnetoencephalography towards real-world applications with a wearable system | Nature | Paper | Research | 10.1038/nature26147 | - | https://pure-oai.bham.ac.uk/ws/portalfiles/portal/48029002/Complete_submission.pdf | University of Birmingham repository, peer reviewed version; read 24 December 2026 |
 | boeing-2025-flight | Boeing | 2025 | Beyond GPS | Boeing Innovation Quarterly | Vendor release | Intro | - | - | https://www.boeing.com/innovation/innovation-quarterly/2025/03/beyond-gps-quantum-navigation-flight-test | Company claim, 11 March 2025; read 24 December 2026 |
+| braunstein-2012-side-channel | Braunstein and Pirandola | 2012 | Side-Channel-Free Quantum Key Distribution | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.108.130502 | arXiv:1109.2330 | - | v3 p. 1; v1 September 2011 |
 | brida-2010-subshot | Brida et al. | 2010 | Experimental realization of sub-shot-noise quantum imaging | Nature Photonics | Paper | Research | 10.1038/nphoton.2010.29 | arXiv:1004.1274 | https://arxiv.org/abs/1004.1274v1 | - |
 | brock-2024-qudits | Brock et al. | 2024 | Quantum Error Correction of Qudits Beyond Break-even | arXiv | Preprint | Research | - | arXiv:2409.15065 | https://arxiv.org/abs/2409.15065v2 | v2; read 24 December 2026 |
 | bros-2026-falcon-keygen | Bros et al. | 2026 | Black-box validation of Falcon key generation under numerical instability | NIST publication record | Report | Research | - | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961306 | Read 24 December 2026 |
@@ -54,6 +55,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | cardoso-2018-classical | Cardoso et al. | 2018 | Classical imaging with undetected light | Physical Review A | Paper | Research | 10.1103/PhysRevA.97.033827 | arXiv:1801.09101 | https://arxiv.org/abs/1801.09101v1 | journal text not read |
 | bowles-2024-benchmark | Bowles, Ahmed and Schuld | 2024 | Better than classical? The subtle art of benchmarking quantum machine learning models | arXiv | Preprint | Research | - | arXiv:2403.07059 | https://arxiv.org/abs/2403.07059v2 | - |
 | caldwell-2025-nvqlink | Caldwell et al. | 2025 | Platform Architecture for Tight Coupling of High-Performance Computing with Quantum Processors | arXiv | Preprint | Research | - | arXiv:2510.25213 | https://arxiv.org/abs/2510.25213v1 | v1; authors at NVIDIA and other sites |
+| nvidia-2025-nvqlink-release | NVIDIA | 2025 | NVIDIA Introduces NVQLink | Press release | Docs | Intro | - | - | https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing | Read 24 December 2026 |
+| cuda-q-docs-0-17 | NVIDIA | - | CUDA-Q 0.17.0 documentation | Official docs | Docs | Intro | - | - | https://nvidia.github.io/cuda-quantum/0.17.0/ | Read 24 December 2026 |
 | canada-2021-budget-innovation | Department of Finance Canada | 2021 | Budget 2021: Building an Innovation Economy of the Future | Canada.ca | Report | University | - | - | https://www.canada.ca/en/department-finance/news/2021/04/budget-2021-building-an-innovation-economy-of-the-future.html | - |
 | canada-2023-quantum-strategy | Innovation, Science and Economic Development Canada | 2023 | Government of Canada launches National Quantum Strategy | Canada.ca | Report | University | - | - | https://www.canada.ca/en/innovation-science-economic-development/news/2023/01/government-of-canada-launches-national-quantum-strategy-to-create-jobs-and-advance-quantum-technologies.html | - |
 | caune-2024-realtime | Caune et al. | 2024 | Demonstrating real-time and low-latency quantum error correction with superconducting qubits | arXiv | Preprint | Research | - | arXiv:2410.05202 | https://arxiv.org/pdf/2410.05202v1 | Preprint of 8 October 2024; read 24 December 2026 |
@@ -284,6 +287,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | rodriguez-2026-spinwave | Rodríguez-Moldes et al. | 2026 | Long-lived telecom-heralded single-photon storage in an absorptive spin-rephased quantum memory | arXiv | Preprint | Research | - | arXiv:2609.02579 | https://arxiv.org/abs/2609.02579v1 | v1 read |
 | roussy-2023-eedm | Roussy et al. | 2023 | An improved bound on the electron's electric dipole moment | Science | Paper | Research | 10.1126/science.adg4084 | arXiv:2212.11841 | - | arXiv title: "A new bound on the electron's electric dipole moment"; v3 pp. 1, 5 |
 | rower-2024-fluxonium | Rower et al. | 2024 | Suppressing Counter-Rotating Errors for Fast Single-Qubit Gates with Fluxonium | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.040342 | arXiv:2406.08295 | - | - |
+| rubenok-2013-mdi | Rubenok et al. | 2013 | Real-World Two-Photon Interference and Proof-of-Principle Quantum Key Distribution Immune to Detector Attacks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.130501 | arXiv:1304.2463 | - | v1 pp. 1, 3-4 |
 | samantaray-2017-microscope | Samantaray et al. | 2017 | Realisation of the first sub shot noise wide field microscope | Light: Science & Applications | Paper | Research | 10.1038/lsa.2017.5 | arXiv:1612.06169 | https://arxiv.org/abs/1612.06169v1 | journal text not read |
 | sanders-2020-heuristics | Sanders et al. | 2020 | Compilation of Fault-Tolerant Quantum Heuristics for Combinatorial Optimization | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.1.020312 | arXiv:2007.07391 | https://arxiv.org/abs/2007.07391 | - |
 | schack-1999-nmr | Schack and Caves | 1999 | Classical model for bulk-ensemble NMR quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.4354 | arXiv:quant-ph/9903101 | - | - |
@@ -429,6 +433,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | wurtz-2023-aquila | Wurtz et al. | 2023 | Aquila: QuEra's 256-qubit neutral-atom quantum computer | arXiv | Preprint | Research | - | arXiv:2306.11727 | https://arxiv.org/abs/2306.11727v1 | read 24 December 2026 |
 | xue-2022-threshold | Xue et al. | 2022 | Quantum logic with spin qubits crossing the surface code threshold | Nature | Paper | Research | 10.1038/s41586-021-04273-w | arXiv:2107.00628 | - | arXiv title: "Computing with spin qubits at the surface code error threshold" |
 | yan-2025-dressed | Yan et al. | 2025 | Multi-dressed-state engineered Rydberg electrometry | arXiv | Preprint | Research | - | arXiv:2506.10541 | https://arxiv.org/abs/2506.10541v6 | v6, 3 June 2026 |
+| yin-2016-mdi | Yin et al. | 2016 | Measurement-Device-Independent Quantum Key Distribution Over a 404 km Optical Fiber | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.190501 | arXiv:1606.06821 | - | v1 pp. 2, 6 |
 | yoshioka-2024-crossover | Yoshioka et al. | 2024 | Hunting for quantum-classical crossover in condensed matter problems | npj Quantum Information | Paper | Research | 10.1038/s41534-024-00839-4 | arXiv:2210.14109 | https://arxiv.org/abs/2210.14109 | - |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
@@ -669,6 +674,10 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aws-braket-devices | Amazon Web Services | - | Amazon Braket supported devices and simulators | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html | Read 24 December 2026 |
 | aws-braket-quotas | Amazon Web Services | - | Amazon Braket quotas | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html | Read 24 December 2026 |
 | aws-braket-results | Amazon Web Services | - | Result types | Amazon Braket Developer Guide | Documentation | University | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-result-types.html | Read 24 December 2026 |
+| braket-simulator-1-43-4 | Amazon Web Services | - | Amazon Braket default simulator 1.43.4 | GitHub | Docs | University | - | - | https://github.com/amazon-braket/amazon-braket-default-simulator-python/tree/v1.43.4 | Read 24 December 2026 |
+| braket-sdk-1-129-0 | Amazon Web Services | - | Amazon Braket Python SDK 1.129.0 | GitHub | Docs | University | - | - | https://github.com/amazon-braket/amazon-braket-sdk-python/tree/v1.129.0 | Read 24 December 2026 |
+| aws-braket-local | Amazon Web Services | - | Testing a quantum task with the local simulator | Official docs | Docs | Intro | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html | Read 24 December 2026 |
+| aws-braket-ahs | Amazon Web Services | - | Hello AHS: Run your first Analog Hamiltonian Simulation | Official docs | Docs | Intro | - | - | https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-hello-ahs.html | Read 24 December 2026 |
 | azure-quantum-providers | Microsoft | 2026 | List of quantum computing providers on Azure Quantum | Microsoft Learn | Docs | University | - | - | https://learn.microsoft.com/en-us/azure/quantum/qc-target-list | Page dated 23 April 2026; read 24 December 2026 |
 | ibm-fair-share | IBM Quantum | - | Fair-share scheduler | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/fair-share-scheduler | Read 24 December 2026 |
 | ibm-qpu-information | IBM Quantum | - | QPU information | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information | Read 24 December 2026 |
@@ -1072,10 +1081,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | proctor-2018-networked | Proctor, Knott and Dunningham | 2018 | Multiparameter Estimation in Networked Quantum Sensors | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.120.080501 | arXiv:1702.04271 | - | arXiv title: "Networked quantum sensing" |
 | proctor-2024-benchmarking | Proctor et al. | 2024 | Benchmarking quantum computers | arXiv | Review | Research | - | arXiv:2407.08828 | - | - |
 | qdk-docs | Microsoft | - | Azure Quantum and Quantum Development Kit documentation | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/azure/quantum/ | - |
+| powershell-environment-variables | Microsoft | - | about_Environment_Variables | Official docs | Docs | Intro | - | - | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables | Read 24 December 2026 |
+| qdk-source-1-35-0 | Microsoft | - | Microsoft Quantum Development Kit 1.35.0 source code | GitHub | Docs | University | - | - | https://github.com/microsoft/qdk/tree/v1.35.0 | Read 24 December 2026 |
+| svore-2018-qsharp | Svore et al. | 2018 | Q#: Enabling scalable quantum computing and development with a high-level domain-specific language | arXiv | Docs | University | - | - | https://arxiv.org/pdf/1803.00652v1 | Read 24 December 2026 |
 | qiskit-docs | IBM Quantum | - | Qiskit documentation | Official docs | Docs | Intro | - | - | https://quantum.cloud.ibm.com/docs | - |
 | cuquantum-docs | NVIDIA | - | cuQuantum documentation | Official docs | Docs | University | - | - | https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html | read 2026-12-24, version 26.12.0 |
 | qiskit-source-2-6-3 | Qiskit developers | - | Qiskit 2.6.3 source code | GitHub | Docs | University | - | - | https://github.com/Qiskit/qiskit/tree/2.6.3 | Public source code; read 24 December 2026 |
 | qsim-docs | Google Quantum AI | - | qsim documentation | Official docs | Docs | University | - | - | https://quantumai.google/qsim | - |
+| pennylane-source-0-45-1 | PennyLane developers | - | PennyLane 0.45.1 source code | GitHub | Docs | University | - | - | https://github.com/PennyLaneAI/pennylane/tree/v0.45.1 | Read 24 December 2026 |
 | qualtran-docs | Google Quantum AI | - | Qualtran documentation | Official docs | Docs | University | - | - | https://quantumai.google/qualtran | - |
 | quek-2024-limits | Quek et al. | 2024 | Exponentially tighter bounds on limitations of quantum error mitigation | Nature Physics | Paper | Research | 10.1038/s41567-024-02536-7 | arXiv:2210.11505 | - | - |
 | quetschlich-2023-mqtbench | Quetschlich, Burgholzer and Wille | 2023 | MQT Bench: Benchmarking Software and Design Automation Tools for Quantum Computing | Quantum | Paper | Research | 10.22331/q-2023-07-20-1062 | arXiv:2204.13719 | - | - |
@@ -1160,6 +1173,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | slussarenko-2019-photonic | Slussarenko and Pryde | 2019 | Photonic quantum information processing: A concise review | Applied Physics Reviews | Review | University | 10.1063/1.5115814 | arXiv:1907.06331 | - | - |
 | smith-2008-superactivation | Smith and Yard | 2008 | Quantum Communication with Zero-Capacity Channels | Science | Paper | Research | 10.1126/science.1162242 | arXiv:0807.4935 | - | - |
 | smith-2016-quil | Smith, Curtis and Zeng | 2016 | A Practical Quantum Instruction Set Architecture | arXiv | Paper | University | - | arXiv:1608.03355 | - | - |
+| qrisp-readme | Eclipse Qrisp developers | - | Qrisp README | GitHub | Docs | Intro | - | - | https://github.com/eclipse-qrisp/Qrisp | Read 24 December 2026 |
+| pyquil-docs | Rigetti | - | pyQuil documentation | Official docs | Docs | Intro | - | - | https://pyquil-docs.rigetti.com/en/stable/ | Read 24 December 2026 |
 | somma-2008-annealing | Somma et al. | 2008 | Quantum Simulations of Classical Annealing Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.101.130504 | arXiv:0712.1008 | https://arxiv.org/abs/0712.1008 | arXiv title: "Quantum Simulated Annealing" |
 | somoroff-2023-coherence | Somoroff et al. | 2023 | Millisecond Coherence in a Superconducting Qubit | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.267001 | arXiv:2103.08578 | - | - |
 | sorensen-1999-ions | Sørensen and Mølmer | 1999 | Quantum computation with ions in thermal motion | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.1971 | arXiv:quant-ph/9810039 | - | - |
@@ -1182,6 +1197,11 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | king-2025-comment | King et al. | 2025 | Comment on: "Dynamics of disordered quantum systems with two- and three-dimensional tensor networks" | arXiv | Preprint | Research | - | arXiv:2504.06283 | https://arxiv.org/abs/2504.06283v1 | v1, 25 March 2025; D-Wave coauthors |
 | nocera-2025-evaluating | Nocera et al. | 2025 | Evaluating classical simulations with a quantum processor | arXiv | Preprint | Research | - | arXiv:2508.15759 | https://arxiv.org/abs/2508.15759v1 | v1, 21 August 2025; D-Wave coauthors |
 | dwave-2026-statement | D-Wave | 2026 | D-Wave's quantum supremacy result stands | D-Wave press release | Vendor claim | Research | - | - | https://www.dwavequantum.com/company/newsroom/press-release/d-wave-s-quantum-supremacy-result-stands/ | 26 May 2026; read 24 December 2026 |
+| dwave-qubo-docs | D-Wave | - | QUBOs and Ising models | Official docs | Docs | Intro | - | - | https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html | Read 24 December 2026 |
+| pypi-release-data | Python Package Index | - | Release data of the five kits | Official docs | Docs | Intro | - | - | https://pypi.org/pypi/pyquil/json | Read 24 December 2026 |
+| strawberryfields-repository | Xanadu | - | Strawberry Fields repository | GitHub | Docs | Intro | - | - | https://github.com/XanaduAI/strawberryfields | Read 24 December 2026 |
+| dwave-ocean-docs | D-Wave | - | Ocean SDK | Official docs | Docs | Intro | - | - | https://docs.dwavequantum.com/en/latest/ocean/index.html | Read 24 December 2026 |
+| classiq-qmod-docs | Classiq | - | Qmod - the Quantum Modeling Language | Official docs | Docs | Intro | - | - | https://docs.classiq.io/qmod-reference | Read 24 December 2026 |
 | sels-2026-wigner | Sels | 2026 | Truncated Wigner dynamics of biclique quantum spin glasses | arXiv | Preprint | Research | - | arXiv:2606.20187 | https://arxiv.org/abs/2606.20187v1 | v1, 18 June 2026 |
 | wiersema-2026-tvmc | Wiersema | 2026 | Numerical simulation of D-Wave's quantum advantage experiment with time-dependent variational Monte Carlo | arXiv | Preprint | Research | - | arXiv:2609.01719 | https://arxiv.org/abs/2609.01719v1 | v1, 1 September 2026 |
 | tomamichel-2016-finite | Tomamichel | 2016 | Quantum Information Processing with Finite Resources | SpringerBriefs in Mathematical Physics | Textbook (free) | Graduate | 10.1007/978-3-319-21891-5 | arXiv:1504.00233 | - | - |
@@ -2592,9 +2612,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | decoy-states | lo-2005-decoy | The decoy idea and why it works | https://arxiv.org/pdf/quant-ph/0411004v4#page=2 |
 | decoy-states | ma-2005-practical | Section 3.4, vacuum plus weak decoy | https://arxiv.org/pdf/quant-ph/0503005v5#page=12 |
 | decoy-states | xu-2020-realistic | Section V.A, Decoy-state method | https://arxiv.org/pdf/1903.09051v3#page=31 |
-| mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/abs/1903.09051v3 |
-| mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/abs/1906.01645v1 |
-| mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/abs/1109.1473v2 |
+| mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/pdf/1903.09051v3#page=36 |
+| mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/pdf/1906.01645v1#page=22 |
+| mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/pdf/1109.1473v2#page=1 |
 | twin-field | pirandola-2020-advances | Section IV.H, Twin-field QKD | https://arxiv.org/abs/1906.01645v1 |
 | twin-field | lucamarini-2018-twinfield | Full paper: twin-field QKD | https://arxiv.org/abs/1811.06826v1 |
 | twin-field | liu-2023-twinfield | Full paper: twin-field QKD over 1002 km | https://arxiv.org/abs/2303.15795v1 |
@@ -3053,29 +3073,37 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | hello-quantum | ibm-course-useqc | Build and run your first quantum program | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/build-and-run-your-first-quantum-program#create-and-run-a-quantum-program-using-qiskit |
 | hello-quantum | qiskit-docs | Run your first circuit on hardware | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/hello-world |
 | hello-quantum | cirq-docs | Hello Qubit | https://quantumai.google/cirq/start/start |
-| qiskit | javadiabhari-2024-qiskit | Full paper: Qiskit design and layers | https://arxiv.org/abs/2405.08810 |
 | qiskit | qiskit-docs | Introduction to primitives | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives |
+| qiskit | javadiabhari-2024-qiskit | Figure 1, the software stack | https://arxiv.org/pdf/2405.08810v3#page=2 |
 | qiskit | qiskit-docs | Qiskit SDK 2.0 release notes | https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0 |
-| cirq | cirq-docs | Cirq basics | https://quantumai.google/cirq/start/basics |
+| cirq | cirq-docs | Circuits and moments | https://quantumai.google/cirq/build/circuits |
+| cirq | cirq-docs | Hardware devices | https://quantumai.google/cirq/hardware/devices |
 | cirq | qsim-docs | qsim overview | https://quantumai.google/qsim/overview |
-| pennylane | pennylane-docs | Quantum circuits | https://docs.pennylane.ai/en/stable/introduction/circuits.html |
+| pennylane | pennylane-source-0-45-1 | The parameter-shift option of a QNode | https://github.com/PennyLaneAI/pennylane/blob/v0.45.1/pennylane/workflow/qnode.py#L254 |
 | pennylane | pennylane-docs | Gradients and training | https://docs.pennylane.ai/en/stable/introduction/interfaces.html |
-| pennylane | bergholm-2018-pennylane | Full paper: PennyLane | https://arxiv.org/abs/1811.04968 |
+| pennylane | bergholm-2018-pennylane | The paper: what PennyLane is for | https://arxiv.org/pdf/1811.04968v4#page=1 |
 | qsharp | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
+| qsharp | svore-2018-qsharp | The paper on the design of Q# | https://arxiv.org/pdf/1803.00652v1#page=1 |
 | qsharp | azure-estimator-docs | Introduction to the resource estimator | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation |
 | tket | sivarajah-2020-tket | Full paper: tket compiler | https://arxiv.org/abs/2003.10611 |
 | tket | tket-docs | User guide: Compilation | https://docs.quantinuum.com/tket/user-guide/manual/manual_compiler.html#compilation |
-| sdk-zoo | killoran-2019-strawberry | Full paper: Strawberry Fields | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/ |
-| sdk-zoo | smith-2016-quil | Full paper: Quil and pyQuil | https://arxiv.org/abs/1608.03355 |
+| sdk-zoo | killoran-2019-strawberry | Section 1, what Strawberry Fields is | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/#page=1 |
+| sdk-zoo | dwave-qubo-docs | QUBOs and Ising models | https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html |
+| sdk-zoo | smith-2016-quil | The paper that introduces Quil | https://arxiv.org/pdf/1608.03355v2#page=1 |
 | quantum-languages | green-2013-quipper | Full paper: Quipper | https://arxiv.org/abs/1304.3390 |
 | quantum-languages | bichsel-2020-silq | Sections 1 and 2: why automatic uncomputation | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf#page=1 |
 | quantum-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
+| cuda-q | cuda-q-docs-0-17 | What is a CUDA-Q kernel? | https://nvidia.github.io/cuda-quantum/0.17.0/using/basics/kernel_intro.html |
+| cuda-q | cuda-q-docs-0-17 | Backends | https://nvidia.github.io/cuda-quantum/0.17.0/using/backends/backends.html |
 | openqasm | cross-2022-openqasm | Section 3, comparison to OpenQASM 2 (PDF p. 8) | https://arxiv.org/pdf/2104.14722v2#page=8 |
 | openqasm | openqasm-31-spec | Gates: applying, defining and the built-in gates | https://openqasm.com/versions/3.1/language/gates.html |
 | openqasm | cross-2017-openqasm | Section 3, example programs in OpenQASM 2 (PDF p. 10) | https://arxiv.org/pdf/1707.03429v2#page=10 |
 | qir | qdk-docs | Quantum Intermediate Representation | https://learn.microsoft.com/en-us/azure/quantum/concepts-qir |
 | qir | mccaskey-2021-mlir | Full paper: MLIR dialect for quantum | https://arxiv.org/abs/2101.11365 |
 | qir | qir-spec | Base Profile, at the commit this lesson was read against | https://github.com/qir-alliance/qir-spec/blob/b1dd5bef0c4e0a6b987c86e67291ca9848b2ae7c/specification/profiles/Base_Profile.md |
+| braket | aws-braket-ahs | Hello AHS: the neutral-atom simulator | https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-hello-ahs.html |
+| braket | aws-braket-local | Local simulators | https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html |
+| braket | aws-braket-devices | Supported devices | https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html |
 | simulators | ibm-course-business | How to become quantum ready: Simulators | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/how-to-become-quantum-ready#simulators |
 | simulators | preskill-nisq | Section 4.1, The 50-qubit barrier | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4 |
 | simulators | deraedt-2019-simulator | Full paper: massively parallel simulator | https://arxiv.org/abs/1805.04708 |

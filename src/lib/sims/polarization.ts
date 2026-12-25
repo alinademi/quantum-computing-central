@@ -120,4 +120,4 @@ export function pileGrid(w: number, h: number, n: number, max = 6): { pitch: num
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "How many incident unpolarized photons pass ideal filters at 0°, 45°, 90° on average?", choices: ["None", "1 in 8", "1 in 2"], answer: Math.round(fates([0,45,90]).at(-1)!*8)===1 ? 1 : 0, why: "Each of the three filters passes half of its incident photons."});
+export const guess = makeGuess({question: "How many incident unpolarized photons pass ideal filters at 0°, 45°, 90° on average?", choices: ["None", "1 in 8", "1 in 2"], answer: Math.round(fates([0,45,90]).at(-1)!*8)===1 ? 1 : 0, why: 'Tick "Add filter B" and leave "Angle of filter B" at 45°: the readout predicts about 12.5%, which is 1 in 8. Each of the three filters passes half of the photons that reach it.'});

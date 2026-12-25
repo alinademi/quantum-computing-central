@@ -271,6 +271,7 @@ test('pick: result k takes a share p(k) of the draws u, and never a result with 
     n.forEach((x, k) => { assert.ok(Math.abs(x - N * p[k]) <= 1, `d ${d} step ${deg} result ${k}: ${x} vs ${N * p[k]}`); if (p[k] === 0) assert.equal(x, 0); });
   }
   assert.equal(s.pick([0, 1, 0], 0.9999999999999999), 1);
+  assert.equal(s.pick([0.5, 0.5], 0.5), 1); assert.equal(s.pick([0.5, 0.5], 0.4999), 0); // a draw equal to a running total goes to the next result
   assert.equal(s.pick([0.5, 0.5 - 1e-13, 0], 0.9999999999999999), 1); // float dust can not reach a zero-chance result
 });
 

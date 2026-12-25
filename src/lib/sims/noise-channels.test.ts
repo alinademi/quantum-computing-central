@@ -321,6 +321,7 @@ test('known keep chances: bit flip |0> 1-p, phase flip |0> 1, phase flip |+> 1-p
 test('results: copy j gives the start state when its draw is below the chance; fixed draws flip one way as the chance grows', () => {
   const us = Array.from({ length: COPIES }, (_, j) => (j + 0.5) / COPIES);
   for (const k of [0, 0.2, 0.5, 0.83, 1]) assert.equal(kept(results(us, k)), Math.round(k * COPIES));
+  assert.deepEqual(results([0.5, 0.4999], 0.5), [false, true]); // a draw equal to the chance is not below it
   const r = q.rng(7), draws = Array.from({ length: COPIES }, r);
   let last = -1;
   for (const k of PS) { const n = kept(results(draws, k)); assert.ok(n >= last); last = n; }

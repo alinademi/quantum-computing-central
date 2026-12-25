@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { guess, prepare, turn, born, run, matchChance, tally, binomial, amp, ket, percent, chance, about, type Bit, type Mode } from './measurement.ts';
+import { guess, prepare, turn, born, run, matchChance, tally, binomial, expected, readout, amp, ket, percent, chance, about, type Bit, type Mode } from './measurement.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 const B = [-1, -0.8, -Math.SQRT1_2, -0.5, -0.01, 0, 0.01, 0.3, 0.5, Math.SQRT1_2, 0.8, 0.99, 1];
@@ -77,8 +77,21 @@ test('certain states: |0> always gives 0 and |1> always gives 1, in both modes',
   }
 });
 
+test('chance: "≈" also when a shown number was rounded up (b = 0.1 and b = 0.76 on the slider)', () => {
+  // sqrt(0.99) = 0.99498..., shown as 0.995. 0.76 squared = 0.5776, shown as 58%.
+  assert.equal(chance(Math.sqrt(0.99), 0.99), '|0.995|² ≈ 99%');
+  assert.equal(chance(0.76, 0.5776), '|0.760|² ≈ 58%');
+});
+
+test('born: amplitudes with total chance below 1 are refused too', () => {
+  assert.throws(() => born([{ re: 0.6, im: 0 }, { re: 0.6, im: 0 }]), RangeError);
+});
+
 test('guess: measurement of independently prepared basis state |1> is certain even on fresh copies', () => {
   assert.deepEqual(born(q.ket1()), [0, 1]);
+  assert.equal(guess.question, 'Pick the state |1⟩ and choose two fresh copies. What can the three measurements give?');
+  assert.equal(guess.why, 'With |1⟩, the chance of 1 is 100%, even for a fresh copy. Pick |1⟩, select two fresh copies and run 10 times.');
+  assert.deepEqual(guess.choices, ['All three give 1, every time', 'All three give 0, every time', 'Both 0 and 1 can appear']);
   assert.equal(guess.choices[guess.answer], 'All three give 1, every time');
 });
 
@@ -175,6 +188,49 @@ test('tally counts first results and matching repeats', () => {
   const t = tally([[0, 0, 0], [1, 1, 1], [0, 1, 0], [1, 0, 0]]);
   assert.deepEqual(t, { runs: 4, zeros: 2, ones: 2, repeats: 8, matches: 5 });
   assert.deepEqual(tally([]), { runs: 0, zeros: 0, ones: 0, repeats: 0, matches: 0 });
+});
+
+test('tally tells 0 from 1, and compares each repeat with the first result, not with the one before', () => {
+  assert.deepEqual(tally([[0, 0, 0], [0, 1, 1], [1, 1, 0]]), { runs: 3, zeros: 2, ones: 1, repeats: 6, matches: 3 });
+  assert.deepEqual(tally([[1, 0, 0]]), { runs: 1, zeros: 0, ones: 1, repeats: 2, matches: 0 });
+});
+
+// 0.8|0> + 0.6|1>: chances 0.64 and 0.36 by hand; a fresh copy agrees with chance 0.64^2 + 0.36^2 = 0.5392.
+test('lab text: the notes under the tallies', () => {
+  assert.deepEqual(expected(prepare(0.6), 'same', 25), { zeros: 'expected about 16', ones: 'expected about 9', matches: 'expected all' });
+  assert.deepEqual(expected(prepare(0.6), 'fresh', 25), { zeros: 'expected about 16', ones: 'expected about 9', matches: 'expected about 54%' });
+  assert.equal(expected(prepare(0.02), 'fresh', 10).matches, 'expected over 99%');
+  assert.equal(expected(prepare(1), 'fresh', 10).matches, 'expected 100%');
+});
+
+test('lab text: the sentence for each mode and count', () => {
+  const s = prepare(-0.6), t = (zeros: number, ones: number, matches: number) => ({ runs: zeros + ones, zeros, ones, repeats: 2 * (zeros + ones), matches });
+  assert.equal(readout(s, 'same', t(0, 0, 0)), 'The qubit is 0.800|0⟩ − 0.600|1⟩. Born rule: 0 with chance 64%, 1 with chance 36%. Press Run to measure.');
+  assert.equal(readout(s, 'same', t(0, 1, 2)), "1 run. First results: 0 gave 0 and 1 gave 1. The Born rule odds predict about 0.6 and 0.4. Both repeats matched their first result: once measured, the qubit's state is just that result.");
+  assert.equal(readout(s, 'same', t(7, 3, 20)), "10 runs. First results: 7 gave 0 and 3 gave 1. The Born rule odds predict about 6.4 and 3.6. All 20 repeats matched their first result: once measured, the qubit's state is just that result.");
+  assert.equal(readout(s, 'fresh', t(7, 3, 12)), '10 runs. First results: 7 gave 0 and 3 gave 1. The Born rule odds predict about 6.4 and 3.6. Fresh copies matched the first result 12 of 20 times (60%); expected about 54%. Each fresh copy is a new random draw.');
+  assert.equal(readout(prepare(1), 'fresh', t(0, 10, 20)), '10 runs. First results: 0 gave 0 and 10 gave 1. The Born rule odds predict about 0 and 10. Fresh copies matched the first result 20 of 20 times (100%); expected 100%. This state always gives the same result, so even fresh copies agree.');
+});
+
+test('lab text: |0⟩ always repeats too, and a failed repeat would be shown', () => {
+  assert.equal(readout(prepare(0), 'fresh', { runs: 1, zeros: 1, ones: 0, repeats: 2, matches: 2 }), '1 run. First results: 1 gave 0 and 0 gave 1. The Born rule odds predict about 1 and 0. Fresh copies matched the first result 2 of 2 times (100%); expected 100%. This state always gives the same result, so even fresh copies agree.');
+  assert.equal(readout(prepare(0), 'same', { runs: 10, zeros: 10, ones: 0, repeats: 20, matches: 19 }), '10 runs. First results: 10 gave 0 and 0 gave 1. The Born rule odds predict about 10 and 0. 19 of 20 repeats matched their first result.');
+});
+
+test('text at the edges: 1% and 99% are plain, "≈" when only the amplitude is exact, no minus on 0.000', () => {
+  assert.equal(percent(0.01), '1%');
+  assert.equal(percent(0.99), '99%');
+  assert.equal(chance(0.71, 0.5041), '|0.710|² ≈ 50%');
+  assert.equal(chance(Math.sqrt(0.9975), 0.9975), '|0.999|² is over 99%');
+  assert.equal(ket(prepare(-0.0001)), '1.000|0⟩ + 0.000|1⟩');
+});
+
+test('bad input is refused: states, modes, counts and results', () => {
+  for (const s of [[q.c(1), q.c(1)], [q.c(0.6), q.c(0.8), q.c(0)], [q.c(NaN), q.c(0)]]) assert.throws(() => born(s), RangeError);
+  for (const [mode, times] of [['other', 3], ['same', 0], ['fresh', 1.5]] as [Mode, number][]) assert.throws(() => run(prepare(0), mode, () => 0.5, times), RangeError);
+  assert.deepEqual(run(prepare(0), 'same', () => 0.5, 1), [0]);
+  assert.throws(() => tally([[]]), RangeError);
+  assert.throws(() => tally([[0, 2 as Bit]]), RangeError);
 });
 
 test('binomial mean and spread', () => {

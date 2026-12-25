@@ -10,6 +10,7 @@
 // - Oven atoms are unpolarized (density matrix I/2), passed as null: any axis gives up or down with chance 1/2.
 // - The screen is seen looking along the beam: x to the right, z up.
 import { c, abs2, inner, draw, type State } from '../quantum.ts';
+import { pct } from '../draw.ts';
 
 export type Vec3 = [number, number, number];
 export type Port = 'up' | 'down';
@@ -148,6 +149,18 @@ export const onScreen = (o: number, tilt: number): [number, number] => {
 
 export const portOffset = (p: Port): number => (p === 'up' ? 1 : -1);
 
+/** One atom for the lab: its path, and where it lands along the last magnet's axis (used only if it reaches the screen).
+ *  The classical guess has one magnet and no Born rule draw: the spot comes from a random direction. */
+export function shoot(setup: Setup, stages: Stage[], rand: () => number): { fate: Fate; off: number } {
+  const last = stages[stages.length - 1].tilt;
+  if (setup === 'classical') {
+    const off = classicalOffset(randomDirection(rand), last);
+    return { fate: { ports: [off > 0 ? 'up' : 'down'], blockedAt: -1 }, off };
+  }
+  const fate = fire(stages, rand);
+  return { fate, off: portOffset(fate.ports[fate.ports.length - 1]) };
+}
+
 /** Short label for a magnet on the drawing: Z, X, or the angle. */
 export const shortName = (deg: number): string => (deg === 0 ? 'Z' : deg === 90 ? 'X' : `${deg}°`);
 
@@ -159,5 +172,22 @@ export function turnName(deg: number): string {
   return `turned ${deg}°`;
 }
 
+/** The atoms of one run so far: fired from the oven, blocked at each magnet, and up or down on the screen. */
+export type Counts = { fired: number; blocked: number[]; ups: number; downs: number };
+
+/** The readout under the lab, in words. */
+export function report(setup: Setup, deg: number, keep: Port, { fired, blocked, ups, downs }: Counts): string {
+  const su = screenUp(predict(chain(setup, rad(deg), keep))), theory = su === null ? '' : ` Theory: ${pct(su)} up.`;
+  const landed = ups + downs, result = landed ? `${ups} up, ${downs} down (${pct(ups / landed)} up)` : 'no atom arrived this time';
+  const m1 = `Magnet 1 (Z) let ${fired - blocked[0]} of ${fired} atoms through, all up.`;
+  const two = `magnet 2 (${turnName(deg)})`;
+  if (setup === 'classical') return `Classical guess, ${fired} atoms: if each atom were a tiny magnet of the size that makes the two spots, pointing any way, it would land anywhere on the line between the two spots, spread evenly. Real silver atoms do not do this. Pick One magnet to see.`;
+  if (setup === 'one') return `One magnet (Z), ${fired} atoms: ${result}, and nothing in between.${theory}`;
+  if (setup === 'two') return `${m1} At ${two}: ${result}.${theory}`;
+  if (su === null) return `${m1} None got through the ${keep} beam of ${two}: for an atom that went up at magnet 1, that beam has a 0% chance.`;
+  const back = downs > 0 ? ' Down atoms are back, though magnet 1 blocked them all.' : '';
+  return `${m1} ${fired - blocked[0] - blocked[1]} got through the ${keep} beam of ${two}. At magnet 3 (Z): ${result}.${theory}${back}`;
+}
+
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "Keep up at the first Z magnet and up at a sideways X magnet. Of atoms reaching a final Z screen, what fraction land up?", choices: ["None", "Half", "All"], answer: Math.abs(predict(chain("three",Math.PI/2,"up")).up/(predict(chain("three",Math.PI/2,"up")).up+predict(chain("three",Math.PI/2,"up")).down)-0.5)<1e-12 ? 1 : 0, why: "The surviving X eigenstate has equal Z probabilities."});
+export const guess = makeGuess({question: "Keep the up beam at magnet 1 (upright) and the up beam at magnet 2 (on its side). Of the atoms that reach magnet 3 (upright), what share goes up?", choices: ["None", "Half", "All"], answer: [0, 0.5, 1].findIndex((x) => Math.abs(screenUp(predict(chain("three", Math.PI / 2, "up")))! - x) < 1e-12), why: 'Press "Three magnets" and leave "Turn magnet 2" at 90°: theory says 50% up. After the sideways magnet, up and down at an upright magnet have equal odds again.'});

@@ -106,9 +106,9 @@ export const mm = (x: number, digits: number): string => `${x.toFixed(digits)} m
 export function describe(d: number, marked: boolean, landed?: number): string {
   const count = landed === undefined ? '' : `${landed.toLocaleString('en')} simulated detection${landed === 1 ? '' : 's'} in window. `;
   return count + (marked
-    ? `Slits ${mm(d, 2)} apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band.`
+    ? `Slits ${mm(d, 2)} apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band, with a faint band on each side.`
     : `Slits ${mm(d, 2)} apart, and nothing records which slit each photon takes. The amplitudes for the two paths add, so they build up in some places and cancel in others: bright stripes about ${mm(stripeGap(d), 1)} apart.`);
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "With slit spacing 0.10 mm, what is the nominal fringe spacing?", choices: ["2.5 mm", "5 mm", "10 mm"], answer: Math.round(stripeGap(0.1))===5 ? 1 : 0, why: "The spacing is wavelength times screen distance divided by slit spacing."});
+export const guess = makeGuess({question: "With slits 0.10 mm apart, about how far apart are the bright stripes?", choices: ["2.5 mm", "5 mm", "10 mm"], answer: Math.round(stripeGap(0.1))===5 ? 1 : 0, why: 'With "Slit spacing" at 0.10 mm, where it starts, the text below it says the bright stripes are about 5.0 mm apart. That is wavelength times screen distance divided by slit spacing: 0.0005 mm × 1,000 mm / 0.10 mm = 5 mm.'});

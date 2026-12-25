@@ -3,7 +3,7 @@ description: "What is a qubit? A quantum system described by a two-dimensional s
 answer: "A qubit is a system described by a two-dimensional quantum state space, which can be encoded in two levels of a larger device. A standard-basis measurement gives 0 or 1; other measurements can have other outcomes. A pure state has two amplitudes."
 myth:
   claim: "A qubit can store endless information, because its state can be anything between 0 and 1."
-  truth: "Its state can take endless values, but a standard reading gives one bit, 0 or 1. Holevo's theorem says that from one qubit, with no entanglement shared beforehand, with no other preparation-dependent side information, any measurement gives at most one bit of mutual information on average about how it was set."
+  truth: "Its state can take endless values, but a standard reading gives one bit, 0 or 1. Holevo's theorem says that from one qubit, with no entanglement shared beforehand and no other side information that depends on how it was set, any measurement gives at most one bit of information on average (mutual information) about how it was set."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -16,27 +16,29 @@ import QubitVsBit from '../../components/tools/QubitVsBit.astro';
 
 A bit is like a light switch: off or on, 0 or 1. Check it as often as you like, and it stays the same.
 
-A qubit uses two basis states, which we call 0 and 1, and can also be in superpositions of them. It could be an atom in a low or a high energy state. Read a qubit the usual way, and you also get just 0 or 1.
+A qubit has a 0 and a 1 too. But it can also be in other states, called superpositions of 0 and 1, that are neither plain 0 nor plain 1. A qubit could be an atom with a low and a high energy state. Read a qubit the usual way, and you also get just 0 or 1.
 
-Here is the twist. A qubit can take a half flip. Start at 0 and do it once: the reading is 0 or 1 at random, like a coin toss. Do it twice on an ideal qubit, with no reading in between: you get 1 every time. A coin tossed twice is still random. So the coin picture breaks here: a qubit is more than a coin hiding 0 or 1.
+Here is the twist. An ideal qubit, one with no errors, can take a half flip. Start at 0 and do it once: the reading is 0 or 1 at random, like a coin toss. Do it twice, with no reading in between: you get 1 every time. A coin tossed twice is still random. So the coin picture breaks here: a qubit is more than a coin hiding 0 or 1.
 
 </Depth>
 
 <Depth level="student">
 
-A bit is 0 or 1. A qubit uses a two-dimensional state space with basis states |0⟩ and |1⟩ (say "ket 0" and "ket 1"). It can be an electron's spin, up or down, a photon's polarization, or two energy levels of an atom.
+A bit is 0 or 1. A qubit has two basis states, |0⟩ and |1⟩ (say "ket 0" and "ket 1"), that stand for 0 and 1. It can be an electron's spin, up or down, a photon's polarization, or two energy levels of an atom.
 
 A qubit in |0⟩ reads 0 every time, and one in |1⟩ reads 1. A flip (the NOT gate) swaps them. So far, just like a bit.
 
-But a pure qubit state is set by two amplitudes, one for 0 and one for 1. The chance of reading 0 is |amplitude for 0|². A standard reading still gives one bit.
+But a qubit in a pure state, its simplest kind, is set by two amplitudes, one for 0 and one for 1. That is why its state space is called two-dimensional. When neither amplitude is 0, the qubit is in a superposition of 0 and 1. The chance of reading 0 is |amplitude for 0|², the size of that amplitude times itself, and the same rule holds for 1. A standard reading still gives one bit. An amplitude can be a complex number $x + yi$, where $x$ and $y$ are ordinary numbers and $i^2 = -1$. Then $|x + yi|^2 = x^2 + y^2$.
 
-Amplitudes allow a half flip. On an ideal qubit started as 0, one half flip gives 0 or 1 with 50% each; two in a row, with no reading between, give 1 every time. On a memoryless classical bit, the only step with 50/50 odds from both 0 and 1 is a coin toss, and two tosses still give 50/50. More at [Superposition](/learn/superposition/).
+Amplitudes allow a half flip. It turns 0 into amplitude $\tfrac12 + \tfrac12 i$ for 0 and $\tfrac12 - \tfrac12 i$ for 1, and it turns 1 into the same two, swapped. So on an ideal qubit started as 0, one half flip gives 0 or 1 with $\tfrac14 + \tfrac14 = 50\%$ each. Two in a row, with no reading between, give 1 every time: the two parts of the amplitude for 0, one by way of 0 and one by way of 1, are $(\tfrac12 + \tfrac12 i)^2 = \tfrac12 i$ and $(\tfrac12 - \tfrac12 i)^2 = -\tfrac12 i$, and they cancel.
+
+On a memoryless classical bit, whose next value depends only on its value now, the only step with 50/50 odds from both 0 and 1 is a coin toss, and two tosses still give 50/50. More at [Superposition](/learn/superposition/).
 
 </Depth>
 
 <Depth level="engineer">
 
-A qubit is described by a two-dimensional Hilbert space, possibly a subspace of a larger physical system. A pure qubit state is a unit vector in $\mathbb{C}^2$, up to a global phase (mixed states are [density matrices](/learn/density-matrix/)):
+A qubit is described by a two-dimensional Hilbert space (a complex vector space with an inner product), possibly a part (subspace) of the space of a larger physical system. A pure qubit state is a unit vector in $\mathbb{C}^2$, up to a global phase: one factor $e^{i\gamma}$ of size 1 on both amplitudes, which no measurement can see (mixed states, plain odds over states, are [density matrices](/learn/density-matrix/)):
 
 $$
 |\psi\rangle = \alpha|0\rangle + \beta|1\rangle = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}, \qquad |\alpha|^2 + |\beta|^2 = 1
@@ -44,9 +46,13 @@ $$
 
 The basis states $|0\rangle = (1, 0)^\mathsf{T}$ and $|1\rangle = (0, 1)^\mathsf{T}$ stand for the bit values.
 
-A random bit is a probability vector $(p_0, p_1)$, and its steps are stochastic matrices. A qubit has complex amplitudes instead, and its closed-system steps are unitary matrices (noisy steps need not be: [noise channels](/learn/noise-channels/)). An ideal measurement in the standard basis gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$ (Born rule). A general measurement ([POVM](/learn/povm/)) can have more than two outcomes, but no measurement of one qubit yields more than one bit of mutual information on average about its classical preparation label ([Holevo bound](/learn/holevo-bound/)), if there is no shared entanglement or other preparation-dependent side information; with a shared Bell pair, one sent qubit carries two bits ([superdense coding](/learn/superdense/)). A global phase, $|\psi\rangle \to e^{i\gamma}|\psi\rangle$, cannot be seen; the relative phase of $\alpha$ and $\beta$ can.
+A random bit is a probability vector $(p_0, p_1)$, and its memoryless steps are stochastic matrices (no negative entry, each column adds up to 1). A qubit has complex amplitudes instead, and its closed-system steps are [unitary matrices](/learn/unitary-matrices/), which keep $|\alpha|^2 + |\beta|^2 = 1$ (noisy steps need not be: [noise channels](/learn/noise-channels/)). An ideal measurement in the standard basis gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$ (Born rule). A general measurement ([POVM](/learn/povm/)) can have more than two outcomes. But with no shared entanglement or other preparation-dependent side information, no measurement of one qubit yields more than one bit of mutual information on average about its classical preparation label, that is, about which state was prepared ([Holevo bound](/learn/holevo-bound/)). With a shared Bell pair (two entangled qubits, one on each side), one sent qubit carries two bits ([superdense coding](/learn/superdense/)). The relative phase, the angle from $\alpha$ to $\beta$ when neither is 0, can be seen: it changes the odds after some gates.
 
-The gap shows in a square root of NOT, often written $\sqrt{X}$ ($H$ the Hadamard gate, $S = \mathrm{diag}(1, i)$):
+The gap shows in a square root of NOT, often written $\sqrt{X}$. Take the NOT gate $X$, the Hadamard gate $H$ and the gate $S$:
+
+$$
+X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad H = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}
+$$
 
 $$
 R = HSH = \frac{1}{2}\begin{pmatrix} 1+i & 1-i \\ 1-i & 1+i \end{pmatrix}, \qquad R^2 = X

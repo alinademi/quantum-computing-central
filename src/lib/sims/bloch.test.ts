@@ -265,7 +265,7 @@ test('describe: where the point is, the odds from its height, and the counts', (
   assert.equal(b.describe(180, 10, 0),
     'The point is at the bottom: the state |1⟩. Here φ only adds a global phase, which no measurement can see. Its height is z = −1.00, so the odds are 0% for 0 and 100% for 1. Of 100 fresh copies, each measured once, all 100 gave 1.');
   assert.equal(b.describe(150, 0),
-    'The point is 150° down from |0⟩ and 0° around from |+⟩, on the bottom half. Its height is z = −0.87, so the odds are 7% for 0 and 93% for 1.');
+    'The point is 150° down from |0⟩ and 0° around from |+⟩, on the bottom half. Its height is z ≈ −0.87, so the odds are 7% for 0 and 93% for 1.');
 });
 
 // ---- Gliding between presets
@@ -323,7 +323,18 @@ test('spherePoints: n points on the unit sphere, spread with no lean to one side
 });
 
 import { guess as auditGuess } from "./bloch.ts";
-test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]); assert.equal(auditGuess.answer, 1); assert.equal(auditGuess.question, "What is the chance of 0 for a pure state on the equator?"); assert.match(auditGuess.why, /^Press "\|\+⟩" under "Named states": .* z = 0\.00 and the odds are 50% for 0 and 50% for 1\./); });
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]); assert.equal(auditGuess.answer, 1); assert.equal(auditGuess.question, "What is the chance of 0 for a pure state on the equator?"); assert.equal(auditGuess.why, 'Press "|+⟩" under "Named states": the readout says the point is on the equator, so its height is z = 0.00 and the odds are 50% for 0 and 50% for 1. Then move "φ, around from |+⟩ toward |+i⟩": the odds stay 50%.'); });
+
+test('describe: the height has "=" only when two decimals are exact, else "≈"', () => {
+  // Niven's theorem: for whole degrees the cosine is a fraction only at multiples of 60 and 90 degrees.
+  const exact: Record<number, string> = { 0: '1.00', 60: '0.50', 90: '0.00', 120: '−0.50', 180: '−1.00' };
+  for (let t = 0; t <= 180; t++) for (const phi of [0, 45, 359]) {
+    const c = Math.cos(t * Math.PI / 180), shown = (c < 0 && t !== 90 ? '−' : '') + Math.abs(c).toFixed(2);
+    const want = exact[t] ? `z = ${exact[t]}` : `z ≈ ${shown}`;
+    assert.ok(b.describe(t, phi).includes(` Its height is ${want}, so the odds are `), `${t}: ${b.describe(t, phi)}`);
+  }
+  assert.ok(b.describe(5, 0).includes('z ≈ 1.00') && b.describe(175, 0).includes('z ≈ −1.00'));
+});
 
 test("a turn on its way shows whole degrees", () => {
   // From 10° to 80° around, a third of the way: 10 + 70 / 3 = 33.33.

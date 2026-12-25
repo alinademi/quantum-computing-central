@@ -81,3 +81,9 @@ All opened logged out on 2026-12-25, HTTP 200. Copies are kept outside Git.
 | ng-09 | A phase counts under control: native H leaves T† on the control | P5 |
 | New | H on both qubits before and after turns CNOT around | Own matrices, gap about 1e−16 |
 | ng-11 | New Guess: the ECR basis | Lab |
+
+## Changed claims, 2026-12-25, revision 8475078866515c501a1deb4b01d58909cb138de1
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| ng-02, ng-06: "up to a global phase" also in the answer and in the student text on both bases (P3) | PROVEN | P2: the RZ, SX pattern gives U times e^(−i(π+φ+λ)/2). The words are needed: RZ has determinant 1 and SX has determinant i, so a one-qubit chain has determinant 1, i, −1 or −i, and T (determinant e^(iπ/4)) cannot be made with its exact phase |

@@ -15,7 +15,7 @@
 | cc-03 | Depth equals the total gate count (5, myth) | Any circuit | FALSE | H on each of two wires: 2 gates, depth 1 | Count | F4 |
 | cc-04 | A serial schedule may have more layers; width and gate count stay (22, 28) | Same list | PROVEN | Lab circuits: 5, 4, 5 serial layers against depth 3, 4, 3 | Hand count | none |
 | cc-05 | A rewrite can change depth (28) | Same unitary | PROVEN | CNOT twice: depth 2, or nothing | CNOT is its own inverse | none |
-| cc-06 | T count and T depth measure expensive magic-state resources "in many fault-tolerant architectures" (28) | Error-corrected machine | SOURCE-VERIFIED for a dated model only | The gap is not fixed: a 2024 preprint estimates T states at about the gate cost of one CNOT | Amy et al. p. 7; Gidney et al. p. 1 | F3 |
+| cc-06 | T count and T depth measure expensive magic-state resources "in many fault-tolerant architectures" (28) | Error-corrected machine | SOURCE-VERIFIED for a dated model only | The gap is not fixed: a 2024 preprint estimates a T state at roughly the physical gate count of one lattice surgery CNOT of equivalent reliability, down to logical error rates of 2 · 10⁻⁹ at 10⁻³ uniform depolarizing circuit noise and 4 · 10⁻¹¹ at 5 · 10⁻⁴ | Amy et al. p. 7; Gidney et al. p. 1 | F3 |
 | cc-07 | Earliest layers need not give the fewest T layers (28) | Fixed list | PROVEN | T on q0; H, T on q1: greedy 2 T layers, delayed 1, depth 2 both ways | P2 | F2: no example |
 | cc-08 | Fewer layers do not always mean less time (16, 22) | Gates with different times | PROVEN | Two CNOTs of 10 units: depth 2, time 20. Five T of 1 unit: depth 5, time 5 | Arithmetic | F5 |
 | cc-09 | Lab: width, depth, layers, gate, CNOT, T counts, T layers | 3 circuits, 2 schedules | PROVEN against hand values | All 6 settings match | Lab | F1, F7, F8 |
@@ -79,3 +79,9 @@ Made when the ten lessons of #660 were joined, after a read of all ten as a new 
 |---|---|---|
 | T depth is the number of layers with T or T† in the chosen schedule. It was called the smallest such number, against clifford-t | SOURCE-VERIFIED | Dalzell et al. 2310.03011v2, PDF p. 354 (printed the same): T depth 2, "since only 2 of the 6 layers contain T gates" |
 | The greedy schedule does not always have the smallest T depth | PROVEN | P2 |
+
+## Changed claims, 2026-12-25, revision 8f108c3f3a9cb796ddaf41ccb6998d34064e68f0
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| cc-06: the 2024 estimate compares with one error-corrected (lattice surgery) CNOT of the same reliability, and holds down to a logical error of about 2 · 10⁻⁹ at noise 10⁻³ and 4 · 10⁻¹¹ at 5 · 10⁻⁴. The first wording, "about as many physical gates as one CNOT", dropped these conditions (P2) | SOURCE-VERIFIED | Gidney, Shutty and Jones v1, PDF p. 1, abstract. It agrees with the magic-states lesson |

@@ -408,7 +408,7 @@ test('Text: a ±1 result spreads at most 1, reached exactly when both results ha
 });
 
 test('Guess matches independently known Z and X eigenstate spreads', () => {
-  assert.equal(u.guess.choices[u.guess.answer], 'Z is zero, X is one');
+  assert.equal(u.guess.choices[u.guess.answer], 'Both one');
   const result = q.measureQubit(q.ket0(), 0, () => 0.5);
   assert.deepEqual(result.state, q.ket0());
   assert.equal(result.result, 0);
@@ -461,8 +461,8 @@ test('captions of the result pictures, and the slider text', () => {
 });
 
 test('the Guess: three choices, and a reason that names what to press and read', () => {
-  assert.deepEqual(u.guess.choices, ['Both zero', 'Z is zero, X is one', 'Z is one, X is zero']);
-  assert.equal(u.guess.why, 'Press |0⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 0 and Spread ΔX is 1. Every copy gives +1 in Z, while X gives +1 or −1 with chance 1/2 each.');
+  assert.deepEqual(u.guess.choices, ['Both zero', 'Z is zero, X is one', 'Both one']);
+  assert.equal(u.guess.why, 'Press |+i⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 1 and Spread ΔX is 1. In this state both Z and X give +1 or −1 with chance 1/2 each.');
 });
 
 test('covariance of an observable with itself is its variance; list statistics beyond ±1', () => {
@@ -474,5 +474,5 @@ test('covariance of an observable with itself is its variance; list statistics b
 test('pile shapes for each choice of copies, and no bound curve above 1', () => {
   assert.deepEqual(u.COPIES.map(u.pileShape), [{ cols: 5, rows: 2 }, { cols: 10, rows: 10 }, { cols: 20, rows: 20 }]);
   assert.deepEqual(u.boundCurve(1.5, 4), []);
-  assert.equal(u.guess.question, 'At the state |0⟩, what are the ideal spreads of Z and X?');
+  assert.equal(u.guess.question, 'At the state |+i⟩, what are the ideal spreads of Z and X?');
 });

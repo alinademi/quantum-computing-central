@@ -232,10 +232,10 @@ export const PRESETS: readonly { label: string; angles: Angles }[] = [
   { label: '|+i⟩', angles: { tilt: 90, turn: 90 } },
 ];
 
-const start = exact({ tilt: 0, turn: 0 });
+const plusI = exact(PRESETS[2].angles);
 export const guess = makeGuess({
-  question: 'At the state |0⟩, what are the ideal spreads of Z and X?',
-  choices: ['Both zero', 'Z is zero, X is one', 'Z is one, X is zero'],
-  answer: start.dZ === 0 && start.dX === 1 ? 1 : start.dZ === 1 && start.dX === 0 ? 2 : 0,
-  why: 'Press |0⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 0 and Spread ΔX is 1. Every copy gives +1 in Z, while X gives +1 or −1 with chance 1/2 each.',
+  question: 'At the state |+i⟩, what are the ideal spreads of Z and X?',
+  choices: ['Both zero', 'Z is zero, X is one', 'Both one'],
+  answer: [[0, 0], [0, 1], [1, 1]].findIndex(([z, x]) => Math.abs(plusI.dZ - z) < 1e-9 && Math.abs(plusI.dX - x) < 1e-9),
+  why: 'Press |+i⟩ under State and read the Ideal (rounded) column: Spread ΔZ is 1 and Spread ΔX is 1. In this state both Z and X give +1 or −1 with chance 1/2 each.',
 });

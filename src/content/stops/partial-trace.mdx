@@ -13,13 +13,17 @@ import HalfPair from '../../components/tools/HalfPair.astro';
 
 <Depth level="kid">
 
+Tear a photo in half and give each half to a friend. Each half still shows something exact. Two linked qubits can be different: we can know the pair exactly, and still one half alone gives plain coin flips.
+
 Start two qubits as 0. A Hadamard gate on the first, then a CNOT, makes a Bell pair: an entangled pair whose 0/1 results always match, 00 or 11.
 
 Now ignore the second qubit and test only the first. Pick any basis to measure it in: the two results come up with equal chance. A qubit in a pure state always has a basis that gives the same result every time. This one has none. We call it fully mixed: plain odds, and nothing is more unknown for a qubit.
 
-The rule for ignoring a qubit is the partial trace. It turns the description of the pair into a description of one part.
+The rule for ignoring a qubit is the partial trace. It turns the grid of numbers for the pair (its density matrix) into a smaller grid for one part.
 
-Where the picture breaks: cut a photo in half and each half still shows something exact. Here the pair is known exactly, yet each half has a known state with equal odds in every orthonormal basis.
+Where the picture breaks: a torn photo loses its other half. Here nothing is torn. One qubit alone still has a state. It is known exactly, and it says: equal odds, whichever basis you pick.
+
+In the lab, A is the first qubit and B the second. RY is a gate that sets how often A reads 1. ρ_A is the grid for A alone, and the Born rule turns a grid into odds. Purity is 1 for a pure state and ½ for a fully mixed qubit.
 
 </Depth>
 
@@ -27,9 +31,11 @@ Where the picture breaks: cut a photo in half and each half still shows somethin
 
 Start two qubits as 0. A Hadamard gate on the first, then a CNOT, makes the Bell pair (|00⟩ + |11⟩)/√2.
 
-Its density matrix is a 4 by 4 grid: each entry is the amplitude of a row's ket times that of a column's ket (in general the column's amplitude is complex-conjugated). Four entries are ½, for rows and columns 00 and 11. The rest are 0.
+Its density matrix is a 4 by 4 grid: each entry is the amplitude of a row's ket times that of a column's ket. (For complex amplitudes, first flip the sign of the i part of the column's amplitude.) Four entries are ½, for rows and columns 00 and 11. The rest are 0.
 
 To get the first qubit A alone, trace out B. Cut the grid into four 2 by 2 blocks and add the two diagonal entries of each block. Top left: ½ + 0 = ½. Bottom right: 0 + ½ = ½. The other two give 0. So A's grid is I/2, the fully mixed state. A has a state, but not a pure one: a test of A alone in any basis gives 50/50. The two ½ entries that link 00 and 11 sit off the diagonals of their blocks, so the trace drops them.
+
+In the lab an RY gate takes the place of the Hadamard gate, so that A reads 1 with the chance p that you choose. The purity, tr ρ_A², is 1 for a pure state and ½ for a fully mixed qubit. Every pair in the lab is pure as a whole, so when A is pure, the pair is a product: one state for A and one for B.
 
 Without the CNOT, A is |+⟩ and B is 0. A's grid is ½ in all four entries, and the +/− test gives + every time.
 
@@ -43,7 +49,7 @@ $$
 \operatorname{tr}_B(M \otimes N) = \operatorname{tr}(N)\, M.
 $$
 
-In the basis $|ab\rangle$, $(\rho_A)_{aa'} = \sum_b \langle ab|\rho_{AB}|a'b\rangle$: cut $\rho_{AB}$ into blocks of size $d_B \times d_B$, one per $(a, a')$, and take each block's trace. It is the one operator with $\operatorname{tr}[(M \otimes I)\rho_{AB}] = \operatorname{tr}(M\rho_A)$ for every $M$, so $\rho_A$ holds the odds of every measurement on $A$ alone. It is also what $A$ is left with if $B$ is measured in any orthonormal basis and the result is ignored: $\rho_A = \sum_b (I \otimes \langle b|)\,\rho_{AB}\,(I \otimes |b\rangle)$. A trace-preserving quantum operation on $B$ alone leaves $\rho_A$ unchanged, provided all runs are retained and there is no interaction with $A$ ([no-signaling](/learn/no-signaling/)). Sorted by $B$'s 0/1 result, $A$ of $|\Phi^+\rangle$ is $|0\rangle$ or $|1\rangle$; averaged over $B$'s results it is still $\rho_A$.
+In the basis $|ab\rangle$, $(\rho_A)_{aa'} = \sum_b \langle ab|\rho_{AB}|a'b\rangle$: cut $\rho_{AB}$ into blocks of size $d_B \times d_B$, one per $(a, a')$, and take each block's trace. The order matters: to trace out $A$, use $\operatorname{tr}_A(M \otimes N) = \operatorname{tr}(M)\,N$, which adds the diagonal blocks. $\rho_A$ is the one operator with $\operatorname{tr}[(M \otimes I)\rho_{AB}] = \operatorname{tr}(M\rho_A)$ for every $M$, so it holds the odds of every measurement on $A$ alone. It is the only one: if $X$ also fits, take $M = (X - \rho_A)^\dagger$, and $\operatorname{tr}[(X-\rho_A)^\dagger(X-\rho_A)] = 0$ gives $X = \rho_A$. It is also what $A$ is left with if $B$ is measured in any orthonormal basis and the result is ignored: $\rho_A = \sum_b (I \otimes \langle b|)\,\rho_{AB}\,(I \otimes |b\rangle)$. A trace-preserving quantum operation on $B$ alone leaves $\rho_A$ unchanged, provided all runs are retained and there is no interaction with $A$ ([no-signaling](/learn/no-signaling/)). Sorted by $B$'s 0/1 result, $A$ of $|\Phi^+\rangle$ is $|0\rangle$ or $|1\rangle$; averaged over $B$'s results it is still $\rho_A$.
 
 Take $|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt2$. Since $\operatorname{tr}_B(|ab\rangle\langle a'b'|) = \delta_{bb'}\,|a\rangle\langle a'|$, the cross terms $|00\rangle\langle 11|$ and $|11\rangle\langle 00|$ vanish and
 
@@ -51,7 +57,7 @@ $$
 \rho_A = \tfrac12\big(|0\rangle\langle 0| + |1\rangle\langle 1|\big) = I/2.
 $$
 
-This is a state of $A$, but not a pure one. Every orthonormal-basis measurement of $A$ gives 50/50, while a three-outcome trine test gives $\tfrac13$ each and a one-outcome test gives 1. The purity is $\operatorname{tr}\rho_A^2 = \tfrac12$, while the pair has purity 1. The pair's state fixes the joint odds for every pair of tests on $A$ and $B$; for $|\Phi^+\rangle$ the 0/1 results always match, but not every pair of tests does.
+This is a state of $A$, but not a pure one. Every orthonormal-basis measurement of $A$ gives 50/50, but other tests need not. A trine test has three outcomes with operators $\tfrac23|v_k\rangle\langle v_k|$, the three $|v_k\rangle$ at 120° from each other on a great circle of the Bloch sphere. It gives $\tfrac13$ each. The purity is $\operatorname{tr}\rho_A^2 = \tfrac12$, while the pair has purity 1. The pair's state fixes the joint odds for every pair of tests on $A$ and $B$; for $|\Phi^+\rangle$ the 0/1 results always match, but not every pair of tests does.
 
 The tool's pair, started as $|00\rangle$, then $R_Y$ on $A$ with $0 \le \theta \le \pi$ and $\sin^2(\theta/2) = p$, then a CNOT, is $\sqrt{1-p}\,|00\rangle + \sqrt p\,|11\rangle$. It gives $\rho_A = \mathrm{diag}(1-p,\, p)$, pure only at $p = 0$ or $1$. Without the CNOT, $\rho_A$ is pure.
 
@@ -59,7 +65,7 @@ For a pure pair, $\rho_A$ is pure exactly when the pair is a product, and $\rho_
 
 </Depth>
 
-<Lab title="Trace out B" intro="Make a pair and watch the trace turn its 4 by 4 matrix into A's 2 by 2 one. Then test A alone. Compare a pair made with the CNOT and one without. Ideal odds are tested to a tolerance of 10⁻⁹; displayed matrix entries are rounded." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Trace out B" intro="Make a pair and watch the trace turn its 4 by 4 matrix into A's 2 by 2 one. Then test A alone. Compare a pair made with the CNOT and one without." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <HalfPair />
 </Lab>

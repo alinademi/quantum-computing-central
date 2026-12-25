@@ -1502,6 +1502,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clarke-2001-idp | Clarke, Chefles, Barnett and Riis | 2001 | Experimental demonstration of optimal unambiguous state discrimination | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.040305 | arXiv:quant-ph/0007063 | https://arxiv.org/abs/quant-ph/0007063v1 | Equations 1–2, experiment |
 | schwindt-1999-duality | Schwindt, Kwiat and Englert | 1999 | Quantitative wave-particle duality and non-erasing quantum erasure | Physical Review A | Paper | Research | - | arXiv:quant-ph/9908072 | https://arxiv.org/abs/quant-ph/9908072v1 | Equation 1 and experimental test |
 | schlosshauer-2005-measurement | Schlosshauer | 2005 | Decoherence, the measurement problem, and interpretations of quantum mechanics | Reviews of Modern Physics | Review | Research | - | arXiv:quant-ph/0312059 | https://arxiv.org/abs/quant-ph/0312059 | Measurement model and interpretation |
+| passon-2006-bohmian | Passon | 2006 | What you always wanted to know about Bohmian mechanics but were afraid to ask | arXiv | Review | Graduate | - | arXiv:quant-ph/0611032 | https://arxiv.org/pdf/quant-ph/0611032v1#page=10 | Section 3.3 (p. 10) quotes the three claims of Maudlin 1995, p. 7; read 25 December 2026 |
+| xenon-2026-collapse | Aprile et al. | 2026 | Challenging Spontaneous Quantum Collapse with the XENONnT Dark Matter Detector | Physical Review Letters | Paper | Research | 10.1103/2jm3-4976 | arXiv:2506.05507 | https://arxiv.org/pdf/2506.05507v2#page=4 | arXiv title: "Challenging Spontaneous Quantum Collapse with XENONnT"; v2 p. 4: limit on the CSL rate, GRW values excluded; read 25 December 2026 |
 | kochen-1967-problem | Kochen and Specker | 1967 | The problem of hidden variables in quantum mechanics | Journal of Mathematics and Mechanics | Paper | Research | - | - | https://www.iumj.indiana.edu/IUMJ/FTDLOAD/1968/17/17004/pdf#page=11 | Theorem 1, pp. 69–70 (original scan) |
 | mermin-1990-simple | Mermin | 1990 | Simple unified form for the major no-hidden-variables theorems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.65.3373 | - | - | No lawful free copy reached; not read from a lawful copy. Magic square read from dewolf-notes, Section 17.3 |
 | durr-2004-observables | Dürr, Goldstein and Zanghì | 2004 | Quantum equilibrium and the role of operators as observables in quantum theory | Journal of Statistical Physics | Paper | Research | - | arXiv:quant-ph/0308038 | https://arxiv.org/abs/quant-ph/0308038v2 | Sections 2.6 and 8.3 |
@@ -1973,7 +1975,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pictures | gottesman-1998-heisenberg | Section 8, classical simulation (PDF p. 17) | https://arxiv.org/abs/quant-ph/9807006 |
 | mixed-states | aaronson-2018-qclec | Section 6.1, Mixed States | https://www.scottaaronson.com/qclec.pdf#page=43 |
 | mixed-states | watrous-2025-understanding | Probabilistic selections of density matrices | https://arxiv.org/pdf/2507.11536v1#page=268 |
-| mixed-states | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| mixed-states | schlosshauer-2019-decoherence | Section 2, proper and improper mixtures (PDF p. 9) | https://arxiv.org/pdf/1911.06282v1#page=9 |
 | density-matrix | watrous-2025-understanding | Density matrix basics | https://arxiv.org/pdf/2507.11536v1#page=262 |
 | density-matrix | watrous-2025-understanding | Convex combinations of points | https://arxiv.org/pdf/2507.11536v1#page=280 |
 | density-matrix | aaronson-2018-qclec | Section 6.1.1, Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=44 |
@@ -1988,7 +1990,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qudits | lanyon-2009-qudits | Figure 1, qudit circuit (PDF p. 2) | https://arxiv.org/abs/0804.0272v1 |
 | measurement-problem | myrvold-2022-issues | Section 4.1, The measurement problem formulated | https://plato.stanford.edu/entries/qt-issues/#MeasProbForm |
 | measurement-problem | bacciagaluppi-2025-decoherence | Section 2.1, Solving the measurement problem? | https://plato.stanford.edu/entries/qm-decoherence/#SolMeaPro |
-| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF p. 58) | https://arxiv.org/abs/1911.06282v1 |
+| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF pp. 57 and 58) | https://arxiv.org/abs/1911.06282v1 |
 | interpretations | aaronson-2018-qclec | Lecture 12, Interpretations of Quantum Mechanics | https://www.scottaaronson.com/qclec.pdf#page=83 |
 | interpretations | myrvold-2022-issues | Section 4.2, Approaches to the measurement problem | https://plato.stanford.edu/entries/qt-issues/#ApprMeasProb |
 | interpretations | bassi-2003-dynamical | Section 6, GRW localization (PDF pp. 41–52) | https://arxiv.org/abs/quant-ph/0302164v2 |
@@ -2003,22 +2005,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | purification | watrous-2025-understanding | Hughston–Jozsa–Wootters theorem | https://arxiv.org/pdf/2507.11536v1#page=366 |
 | entanglement-entropy | aaronson-2018-qclec | Section 11.2.1, Entanglement Entropy | https://www.scottaaronson.com/qclec.pdf#page=79 |
 | entanglement-entropy | wilde-qit | Section 11.2.1, Marginal Entropies of a Pure Bipartite State | https://arxiv.org/pdf/1106.1445v8#page=325 |
-| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 14–16) | https://arxiv.org/abs/quant-ph/9511030v1 |
+| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 15–16) | https://arxiv.org/pdf/quant-ph/9511030v1#page=5 |
 | separability | horodecki-1996-ppt | Theorem 3, low-dimensional PPT criterion (p. 8) | https://arxiv.org/abs/quant-ph/9605038v2 |
 | separability | peres-1996-separability | Equations 1–7, partial transpose and example (pp. 2–3) | https://arxiv.org/abs/quant-ph/9604005 |
 | separability | watrous-tqi | Section 6.2.3, Bound entanglement and partial transposition | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360 |
 | monogamy | aaronson-2018-qclec | Section 10.1.2, The GHZ State and Monogamy of Entanglement | https://www.scottaaronson.com/qclec.pdf#page=73 |
-| monogamy | coffman-2000-distributed | Three-qubit inequality and residual tangle (PDF p. 2) | https://arxiv.org/abs/quant-ph/9907047v2 |
-| monogamy | osborne-2006-monogamy | Proof of N-qubit squared-concurrence inequality (PDF p. 2) | https://arxiv.org/abs/quant-ph/0502176v5 |
+| monogamy | coffman-2000-distributed | The tangle (PDF p. 3), the three-qubit inequality (p. 5), mixed states (p. 6) and the three-way tangle (pp. 8-10) | https://arxiv.org/abs/quant-ph/9907047v2 |
+| monogamy | osborne-2006-monogamy | The inequality for any number of qubits, Eq. (1) (PDF p. 1), and its proof (pp. 2-3) | https://arxiv.org/abs/quant-ph/0502176v5 |
 | locc | watrous-tqi | Section 6.1.2, Separable maps and the LOCC paradigm | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=332 |
-| locc | chitambar-2014-locc | LOCC instruments and communication rounds (PDF p. 4) | https://arxiv.org/abs/1210.4583v2 |
+| locc | chitambar-2014-locc | What LOCC allows, round by round (Section 2.2, PDF pp. 5-6) | https://arxiv.org/abs/1210.4583v2 |
 | locc | nielsen-1999-conversion | Theorem 1, deterministic pure-state transformation (PDF p. 1) | https://arxiv.org/abs/quant-ph/9811053v2 |
 | povm | watrous-2025-understanding | General measurement definition | https://arxiv.org/pdf/2507.11536v1#page=330 |
 | povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=340 |
-| povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| povm | dewolf-notes | Section 15.1, projective measurements and POVMs on mixed states (printed p. 128) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
 | channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
 | channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
-| channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/pdf/1106.1445v8#page=147 |
+| channels | wilde-qit | Theorem 4.4.1, Choi-Kraus, and Choi's test | https://arxiv.org/pdf/1106.1445v8#page=151 |
 | channel-representations | watrous-2025-understanding | Stinespring representations | https://arxiv.org/pdf/2507.11536v1#page=303 |
 | channel-representations | watrous-2025-understanding | Choi matrix definition | https://arxiv.org/pdf/2507.11536v1#page=314 |
 | channel-representations | watrous-tqi | Section 2.2.2, Representations and characterizations of channels | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=85 |

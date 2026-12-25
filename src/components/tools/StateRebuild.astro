@@ -14,7 +14,7 @@ const BATCHES = [10, 100, 1000];
       <canvas class="ball" aria-hidden="true"></canvas>
       <p class="key">The faint dots only draw the Bloch ball; they are not measurements. The open ring is the true state of the source. You set it, so you can check the rebuild; a real experiment has no answer key. The large dot is the rebuilt state from your counts, with a line from the center to it. It is blue inside the ball or on its surface and red outside (length tolerance 10⁻¹²). The square is the rebuild rounded to a state, drawn when it had to move. When only some bases are measured, the small faint dots are states that match your observed averages (within numerical tolerance). Other states may also have produced the data by chance. If the measured numbers alone are already outside the ball, no state matches and there are no such dots. Under the ball, each row shows the latest {SHOWN} shots in one basis: a filled dot gave +1, an open dot gave −1. Drag the ball, or use Turn, to turn it.</p>
       <canvas class="chart" aria-hidden="true"></canvas>
-      <p class="key">Each press of Run adds one pair of marks. The filled dot is the trace distance from the rounded rebuild (a state) to the true state. The open ring is the half trace-norm error of the raw rebuild matrix, which may not be a state; then it is not a true trace distance; the two sit together when no rounding was needed. The dotted line is the typical error of the raw rebuild for this state, ½√E|α − r|². Both scales are logarithmic. With all three bases, the dotted line is straight: 100 times the shots, a 10 times smaller root mean square error.</p>
+      <p class="key">Each press of Run adds one pair of marks. The filled dot is the trace distance from the rounded rebuild (a state) to the true state. The open ring is the half trace-norm error of the raw rebuild matrix, which may not be a state; then it is not a true trace distance; the two sit together when no rounding was needed. The dotted line is the typical error of the raw rebuild for this state, ½√E|α − r|². Both scales are logarithmic. With all three bases, the dotted line is straight.</p>
     </div>
 
     <div class="tool-controls">
@@ -65,7 +65,7 @@ const BATCHES = [10, 100, 1000];
         <button type="button" class="btn btn-sm run">Run 100 shots in each chosen basis</button>
         <button type="button" class="btn btn-sm btn-line again">Start over</button>
       </div>
-      <p class="hint" data-cap hidden>That is the most this tool runs: {MAX_SHOTS} shots per basis. Press Start over to try again.</p>
+      <p class="hint" data-cap hidden>One more press would pass the most this tool runs, {MAX_SHOTS} shots per basis. Press Start over to try again.</p>
 
       <div class="views">
         <ScrollTable><table>
@@ -77,7 +77,7 @@ const BATCHES = [10, 100, 1000];
             ))}
           </tbody>
         </table></ScrollTable>
-        <p class="hint">ρ̃ = ½(I + αx X + αy Y + αz Z), with each α the average result in its basis. Numbers are rounded to two decimals.</p>
+        <p class="hint">ρ̃ = ½(I + αx X + αy Y + αz Z), with each α the average result in its basis. Numbers are rounded, most of them to two decimals.</p>
         <dl>
           <div><dt class="label">Copies measured</dt><dd data-v="copies">none yet</dd></div>
           <div><dt class="label">Rebuilt point (x, y, z)</dt><dd data-v="vec">none yet</dd></div>
@@ -104,7 +104,7 @@ const BATCHES = [10, 100, 1000];
 <script>
   import {
     AXES, SHOWN, MAX_SHOTS, PRESETS, presetAt, truthVec, rhoOfVec, estimate, eigenvalues, isState, roundVec, traceDistance,
-    rmsError, sameShots, consistentSet, emptyTally, addShots, shoot, describe, vecText, num, eigText, cnum, dist, len,
+    rmsError, sameShots, consistentSet, emptyTally, addShots, shoot, describe, vecText, num, lenText, eigText, cnum, dist, len,
     camera, project, spherePoints, segment, wrap, type Truth, type Chosen, type Tally, type Shot, type Vec3,
   } from '../../lib/sims/tomography.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
@@ -297,7 +297,7 @@ const BATCHES = [10, 100, 1000];
         output('theta').textContent = `${truth.theta}°`; output('phi').textContent = `${truth.phi}°`; output('r').textContent = (truth.r / 100).toFixed(2);
         sliders.theta.setAttribute('aria-valuetext', `${truth.theta} degrees${center ? '. At length 0 the direction does not change the state.' : ''}`);
         sliders.phi.setAttribute('aria-valuetext', `${truth.phi} degrees${center ? '. At length 0 the direction does not change the state.' : pole ? '. At a pole, φ does not change the state.' : ''}`);
-        sliders.r.setAttribute('aria-valuetext', `${(truth.r / 100).toFixed(2)}${truth.r === 100 ? ', pure' : truth.r === 0 ? ', completely mixed' : ', mixed'}`);
+        sliders.r.setAttribute('aria-valuetext', `${(truth.r / 100).toFixed(2)}${truth.r === 100 ? ', pure' : truth.r === 0 ? ', fully mixed' : ', mixed'}`);
         const name = presetAt(truth);
         presets.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === name)));
         const have = tally.total.some((n) => n > 0), a = estimate(tally);
@@ -308,7 +308,7 @@ const BATCHES = [10, 100, 1000];
         if (have) {
           const [hi, lo] = eigenvalues(a), ok = isState(a), rounded = roundVec(a);
           cell('vec').textContent = vecText(a);
-          cell('len').textContent = `${num(len(a))}, ${ok ? 'in the ball (including surface)' : 'outside the ball'}`;
+          cell('len').textContent = `${lenText(len(a))}, ${ok ? 'in the ball (including surface)' : 'outside the ball'}`;
           cell('eig').textContent = `${num(hi)} and ${eigText(lo)}${ok ? '' : ' (negative: not a state)'}`;
           cell('round').textContent = ok ? 'same, no rounding needed' : vecText(rounded);
           cell('dist').textContent = dist(traceDistance(rounded, v));
@@ -325,7 +325,7 @@ const BATCHES = [10, 100, 1000];
 
       /** The live sentence: spoken on release of a slider, on choices and on button presses only. */
       const say = () => {
-        readout.textContent = describe(truth, chosen, tally) + (chosen.some(Boolean) && tally.total.some((n) => n > 0) && capped() ? ` That is the most this tool runs per basis, ${MAX_SHOTS}. Press Start over to try again.` : '');
+        readout.textContent = describe(truth, chosen, tally) + (chosen.some(Boolean) && tally.total.some((n) => n > 0) && capped() ? ` One more press would pass the most this tool runs, ${MAX_SHOTS} shots per basis. Press Start over to try again.` : '');
       };
 
       const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };

@@ -2,7 +2,7 @@
 import { stableId } from '../../lib/uid.ts';
 // Four common noise channels on one qubit: the image of the Bloch sphere under each channel's Kraus operators, where it sends
 // one start state, and 100 fresh copies measured in that start state's basis with Born-rule odds. Ideal channels, exact math.
-import { CHANNELS, STARTS, COPIES, STRENGTH, YAW, describe, valueText, vecText, startPoint, after, lenText, keepChance, percents, strength, type Channel } from '../../lib/sims/noise-channels.ts';
+import { CHANNELS, KEY, STARTS, COPIES, STRENGTH, YAW, describe, valueText, vecText, startPoint, after, lenText, keepChance, percents, strength, type Channel } from '../../lib/sims/noise-channels.ts';
 const uid = stableId('nc-', Astro.url.pathname);
 const CH0: Channel = 'bit', S0 = 0, P0 = STRENGTH.start / 100;
 const v0 = startPoint(S0), w0 = after(CH0, P0, v0);
@@ -10,7 +10,7 @@ const v0 = startPoint(S0), w0 = after(CH0, P0, v0);
 <qce-noise-channels class="tool">
   <div class="cols">
     <canvas aria-hidden="true"></canvas>
-    <p class="key">A picture of the Bloch ball, not a measurement. Faint dots draw its surface: every pure state. The larger dots show where the noise sends each of them, so they outline what is left of the ball. The ring is the start state; the large dot is where the noise leaves it, and the line from the center is its Bloch vector (length 1 for a pure state, 0 for the fully mixed state at the center). Each of the {COPIES} dots below is one fresh copy: started in the start state, sent through the noise, measured once in the start state's basis. Filled gave the start state, open gave the opposite one. Each copy keeps its own random draw, so the slider flips dots instead of re-rolling them. These are ideal textbook channels; real devices can combine them and have other errors. You can start only from the six states at the ends of the axes. Drag the ball, or use Turn. Numbers are rounded.</p>
+    <p class="key">{KEY}</p>
 
     <div class="tool-controls">
       <fieldset>

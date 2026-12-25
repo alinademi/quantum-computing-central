@@ -209,24 +209,29 @@ export const PRESETS: Preset[] = [
   { name: '|+i⟩', said: 'started as 0, then a Hadamard gate, then an S gate', t: { theta: 90, phi: 90, r: 100 } },
   { name: 'Tilted pure state', said: 'started as 0, then an RY(60°) gate, then a phase gate P(40°)', t: { theta: 60, phi: 40, r: 100 } },
   { name: 'Mix, 80% 0', said: 'a source that makes 0 with chance 80%, else 1', t: { theta: 0, phi: 0, r: 60 } },
-  { name: 'Fully mixed', said: 'a source that makes 0 or 1 with equal chance, the completely mixed state I/2', t: { theta: 0, phi: 0, r: 0 } },
+  { name: 'Fully mixed', said: 'a source that makes 0 or 1 with equal chance, the fully mixed state I/2', t: { theta: 0, phi: 0, r: 0 } },
 ];
 
 const sameTruth = (a: Truth, b: Truth) => a.r === b.r && (a.r === 0 || (a.theta === b.theta && (a.theta % 180 === 0 || a.phi === b.phi)));
 /** The name of the preset these settings match, or null. At the center θ and φ do not matter; at a pole φ does not. */
 export const presetAt = (t: Truth): string | null => PRESETS.find((p) => sameTruth(p.t, t))?.name ?? null;
 
-/** Minus sign U+2212, two decimals, never "-0.00". */
+/** Minus sign U+2212, two decimals, never "-0.00". More decimals when two would show 0 or 1 for a value that is not. */
 export const num = (x: number): string => {
-  const s = Math.abs(x).toFixed(2);
-  return (x < 0 && s !== '0.00' ? '−' : '') + s;
+  const a = Math.abs(x), near = Math.round(a);
+  if (Math.abs(a - near) <= 1e-9) return (x < 0 && near ? '−' : '') + near.toFixed(2);
+  let d = 2;
+  while (Number(a.toFixed(d)) === near) d++;
+  return (x < 0 ? '−' : '') + a.toFixed(d);
 };
 /** A complex number to two decimals, like "0.25 − 0.13i". */
-export const cnum = (z: C): string => (Math.abs(z.im) < 0.005 ? num(z.re) : `${num(z.re)} ${z.im < 0 ? '−' : '+'} ${Math.abs(z.im).toFixed(2)}i`);
-/** A distance: three decimals when small, so a shrinking error stays visible. */
-export const dist = (x: number): string => (x < 0.1 ? x.toFixed(3) : x.toFixed(2));
-/** An eigenvalue to two decimals; a negative one too small to show says "just below 0" so it never reads as "0.00" or "−0.00". */
-export const eigText = (x: number): string => (x < 0 && x > -0.005 ? 'just below 0' : num(x));
+export const cnum = (z: C): string => (Math.abs(z.im) <= 1e-9 ? num(z.re) : `${num(z.re)} ${z.im < 0 ? '−' : '+'} ${num(Math.abs(z.im))}i`);
+/** A distance: three decimals when small, so a shrinking error stays visible; a real one never shows as 0. */
+export const dist = (x: number): string => (x > DUST && x < 0.0005 ? 'under 0.001' : x < 0.1 ? x.toFixed(3) : x.toFixed(2));
+/** The length of the rebuilt vector: one that rounds to 1.00 but is not 1 says on which side it lies. */
+export const lenText = (l: number): string => (l.toFixed(2) !== '1.00' || Math.abs(l - 1) <= DUST ? num(l) : l > 1 ? 'just above 1' : 'just under 1');
+/** An eigenvalue to two decimals; one too small to show says "just below 0" or "just above 0". Within the 1e-12 tolerance it is 0. */
+export const eigText = (x: number): string => (Math.abs(x) <= DUST || Math.abs(x) >= 0.005 ? num(x) : x < 0 ? 'just below 0' : 'just above 0');
 /** "(0.50, −0.12, 0.00)" */
 export const vecText = (v: Vec3): string => `(${v.map(num).join(', ')})`;
 
@@ -252,9 +257,9 @@ export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   const name = stateName(t), shots = tally.total.reduce((a, b) => a + b, 0);
   const made = `Each fresh copy is made as ${name}.`;
   if (!chosen.some(Boolean)) return `${made} Pick at least one basis to measure in. With no data, the whole ball is possible.`;
-  if (shots === 0) return `${made} Press Run: every copy is measured once, in one of ${chosenText(chosen)}, and the counts rebuild the state.`;
+  if (shots === 0) return `${made} Press Run: every copy is measured once, in ${chosen.filter(Boolean).length > 1 ? 'one of ' : ''}${chosenText(chosen)}, and the counts rebuild the state.`;
   const v = truthVec(t), a = estimate(tally), l = len(a), n = Math.max(...tally.total);
-  const parts = [`${made} ${n} shots in ${chosen.filter(Boolean).length > 1 ? 'each of ' : ''}${chosenText(chosen)} (${shots} copies in all).`, `Rebuilt Bloch vector ${vecText(a)}, length ${num(l)}.`];
+  const parts = [`${made} ${n} shots in ${chosen.filter(Boolean).length > 1 ? 'each of ' : ''}${chosenText(chosen)} (${shots} copies in all).`, `Rebuilt Bloch vector ${vecText(a)}, length ${lenText(l)}.`];
   if (isState(a)) parts.push('That is a state, inside the ball or on its surface (numerical tolerance 10⁻¹²).');
   else parts.push(`The length is above 1, so the rebuilt matrix is not a state: it has a negative eigenvalue (${eigText(eigenvalues(a)[1])}), a negative chance for some measurement. Rounded to the nearest state, on the surface at ${vecText(roundVec(a))}.`);
   const missing = AXES.filter((_, k) => !chosen[k]);
@@ -271,9 +276,10 @@ export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   return parts.join(' ');
 }
 
+const typical = (n: number) => rmsError(truthVec(PRESETS[3].t), sameShots(n), [true, true, true]);
 export const guess = makeGuess({
-  question: 'Can measuring only in the Z basis tell apart the states |+⟩ and |−⟩, even with many copies?',
-  choices: ['No', 'Yes, with enough copies'],
-  answer: Number(Math.abs(chancePlus(truthVec(PRESETS[1].t), 2) - chancePlus(truthVec({theta: 90, phi: 180, r: 100}), 2)) > 1e-12),
-  why: 'Choose |+⟩ and leave only Z checked. Both |+⟩ and |−⟩ have the same ideal Z odds (50% each) so those shots cannot tell the two states apart.',
+  question: 'You want the typical error half as big. How many times as many shots do you need in each basis?',
+  choices: ['2 times as many', '4 times as many', '10 times as many'],
+  answer: [2, 4, 10].findIndex((k) => Math.abs(typical(100 * k) / typical(100) - 0.5) < 1e-12),
+  why: 'With “100” picked, press Run once, then three more times, and read “Typical raw error (half trace-norm), from theory”: for the start state it falls from about 0.071 to about 0.035. The error falls like 1/√n, so 4 times the shots halve it.',
 });

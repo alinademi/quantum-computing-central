@@ -351,7 +351,7 @@ test('percents add to 100 and show a real chance as neither 0% nor 100%', () => 
     else if (k === 1000) assert.deepEqual([a, b], ['100%', '0%']);
     else {
       assert.ok(a !== '0%' && a !== '100%' && b !== '0%' && b !== '100%', `${p}: ${a} ${b}`);
-      if (a.endsWith('%') && b.endsWith('%') && !a.includes(' ') && !b.includes(' ')) assert.equal(parseInt(a) + parseInt(b), 100);
+      if (!a.includes(' ') && !b.includes(' ')) assert.equal(parseFloat(a) + parseFloat(b), 100);
     }
   }
   assert.deepEqual(d.percents(0.75), ['75%', '25%']);
@@ -368,10 +368,10 @@ test('recipeText names the recipe, its chance and both states', () => {
 
 test('describe: the start recipe, where its point is, the odds in the basis, and the batch', () => {
   assert.equal(d.describe(d.START, 'z'),
-    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is 0.71 from the center, inside the ball: a mixed state, with purity 0.75. In the 0/1 basis, the ideal odds are 75% for 0 and 25% for 1, the diagonal of ρ.');
+    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is about 0.71 from the center, inside the ball: a mixed state, with purity 0.75. In the 0/1 basis, the ideal odds are 75% for 0 and 25% for 1, the diagonal of ρ.');
   assert.equal(d.describe(d.START, 'x', 70),
-    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is 0.71 from the center, inside the ball: a mixed state, with purity 0.75. In the +/− basis, the ideal odds are 75% for + and 25% for −. Of 100 fresh copies, each measured once, 70 gave + and 30 gave −.');
-  assert.match(d.describe(preset('|+⟩ or |−⟩'), 'y', 100), /^Recipe: \|\+⟩ with chance 50%, else \|−⟩\. The point is at the center: the completely mixed state I\/2, with purity 0\.50\. Every orthonormal basis gives 50\/50 here\..* all 100 gave \+i\.$/);
+    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is about 0.71 from the center, inside the ball: a mixed state, with purity 0.75. In the +/− basis, the ideal odds are 75% for + and 25% for −. Of 100 fresh copies, each measured once, 70 gave + and 30 gave −.');
+  assert.match(d.describe(preset('|+⟩ or |−⟩'), 'y', 100), /^Recipe: \|\+⟩ with chance 50%, else \|−⟩\. The point is at the center: the fully mixed state I\/2, with purity 0\.50\. Every orthonormal basis gives 50\/50 here\..* all 100 gave \+i\.$/);
   assert.match(d.describe(preset('Just |+⟩'), 'x', 100), /on the surface of the ball: a pure state.*100% for \+ and 0% for −\..*all 100 gave \+\.$/);
   assert.match(d.describe({ a: { theta: 1, phi: 0 }, b: { theta: 1, phi: 1 }, p: 1 }, 'z'), /just under 1 from the center.*purity just under 1/);
   assert.match(d.describe({ a: { theta: 20, phi: 0 }, b: { theta: 160, phi: 180 }, p: 49 }, 'z'), /0\.02 from the center.*purity just over 0\.50\./);
@@ -421,7 +421,7 @@ test('same rho on one qubit, different joint state on two: independent coins giv
 });
 
 test('computed Guess uses the independent coin-weighted 0 chance', () => {
-  assert.equal(d.guess.choices[d.guess.answer], '75%'); // (1 + 1/2)/2
+  assert.equal(d.guess.choices[d.guess.answer], '60%'); // 0.2 * 1 + 0.8 * 1/2
 });
 test('smallest angular separation near a pole still produces a genuinely mixed and noncentral state', () => {
   const r = {a: {theta: 1, phi: 0}, b: {theta: 1, phi: 1}, p: 1};
@@ -430,4 +430,76 @@ test('smallest angular separation near a pole still produces a genuinely mixed a
   const determinant = 0.01 * 0.99 * Math.sin(Math.PI / 180) ** 2 * Math.sin(Math.PI / 360) ** 2;
   assert.ok(determinant > 1e-12);
   close(d.eigenvalues(d.rhoOf(r))[1], determinant, 1e-12);
+});
+
+// ---- Whole texts and exact limits. The numbers were worked out by hand, not taken from the sim.
+
+test('a chance of exactly 1% or 99% is not shown as "under 1%" or "over 99%", in any basis', () => {
+  // A in the first outcome's state, B in the second's: the chance of the first is p percent exactly.
+  for (const [i, j, k] of [[0, 1, 'z'], [2, 3, 'x'], [4, 5, 'y']] as const) for (let p = 0; p <= 100; p++) {
+    assert.deepEqual(d.percents(d.odds(d.rhoOf({ a: d.NAMED[i], b: d.NAMED[j], p }), k)[0]), [`${p}%`, `${100 - p}%`], `${k} ${p}`);
+    assert.deepEqual(d.percents(d.odds(d.rhoOf({ a: d.NAMED[j], b: d.NAMED[i], p }), k)[0]), [`${100 - p}%`, `${p}%`], `${k} ${p}`);
+  }
+  assert.deepEqual(d.percents(0.991), ['over 99%', 'under 1%']); assert.deepEqual(d.percents(0.009), ['under 1%', 'over 99%']);
+});
+
+test('an exact half is shown in full, so the matrix and the odds never round it two ways', () => {
+  // Chance p of |0⟩, else |+⟩: ρ₀₀ = (100 + p)/200, ρ₁₁ = ρ₀₁ = (100 − p)/200.
+  for (let p = 1; p < 100; p += 2) {
+    const rho = d.rhoOf({ ...d.START, p }), [a, b] = d.percents(d.odds(rho, 'z')[0]);
+    assert.equal(d.num(rho[0][0].re), `0.${500 + 5 * p}`, `p = ${p}`);
+    assert.equal(d.num(rho[1][1].re), `0.${String(500 - 5 * p).padStart(3, '0')}`);
+    assert.equal(d.num(rho[0][1].re), d.num(rho[1][1].re));
+    if (p < 98) assert.deepEqual([a, b], [`${50 + (p - 1) / 2}.5%`, `${49 - (p - 1) / 2}.5%`]);
+  }
+  assert.equal(d.num(-0.125), '−0.125'); assert.equal(d.num(0.8451), '0.85');
+  assert.deepEqual(d.percents(Math.cos(Math.PI / 8) ** 2), ['about 85%', 'about 15%']); // 0.8536: rounded, not a tie
+  assert.equal(d.cnum(q.c(0.375, -0.125)), '0.375 − 0.125i');
+});
+
+test('describe, word for word: a pure state, the center, and chances near 0 and 1', () => {
+  assert.equal(d.describe(preset('Just |+⟩'), 'x'),
+    'Recipe: |+⟩ every time. The point is on the surface of the ball: a pure state, ρ = |ψ⟩⟨ψ|, with purity 1. In the +/− basis, the ideal odds are 100% for + and 0% for −.');
+  assert.equal(d.describe(preset('|0⟩ or |1⟩'), 'y', 48),
+    'Recipe: |0⟩ with chance 50%, else |1⟩. The point is at the center: the fully mixed state I/2, with purity 0.50. Every orthonormal basis gives 50/50 here. In the +i/−i basis, the ideal odds are 50% for +i and 50% for −i. Of 100 fresh copies, each measured once, 48 gave +i and 52 gave −i.');
+  // z = cos 1° = 0.99985 for both states, so the chance of 0 is 0.99992.
+  assert.match(d.describe({ a: { theta: 1, phi: 0 }, b: { theta: 1, phi: 90 }, p: 50 }, 'z'), /the ideal odds are over 99% for 0 and under 1% for 1, the diagonal of ρ\.$/);
+  assert.match(d.describe({ a: { theta: 179, phi: 0 }, b: { theta: 179, phi: 90 }, p: 50 }, 'z'), /the ideal odds are under 1% for 0 and over 99% for 1, the diagonal of ρ\.$/);
+});
+
+test('recipes, their spoken names, presets and the Guess, word for word', () => {
+  assert.deepEqual(d.RECIPES.map((r) => [r.name, r.said]), [['Just |+⟩', '|+⟩ every time'], ['|0⟩ or |1⟩', 'half |0⟩, half |1⟩'], ['|+⟩ or |−⟩', 'half |+⟩, half |−⟩'], ['|0⟩ or |+⟩', 'half |0⟩, half |+⟩'], ['|0⟩ or |+i⟩', 'half |0⟩, half |+i⟩']]);
+  for (const r of d.RECIPES) {
+    const moved = [{ ...r, a: { ...r.a, theta: r.a.theta + 1 } }, { ...r, a: { ...r.a, phi: r.a.phi + 1 } }, { ...r, b: { ...r.b, theta: r.b.theta + 1 } }, { ...r, b: { ...r.b, phi: r.b.phi + 1 } }];
+    for (const x of moved) assert.equal(d.presetAt(x), null);
+  }
+  assert.equal(d.guess.question, 'Mix 20% |0⟩ and 80% |+⟩. What is the chance of 0 in a 0/1 measurement?');
+  assert.deepEqual(d.guess.choices, ['20%', '50%', '60%']);
+  assert.equal(d.guess.why, 'Under Recipes to try, press |0⟩ or |+⟩ (one button), then set Chance of A to 20%. |0⟩ gives 0 every time and |+⟩ gives it half the time, so the chance is 0.2 × 1 + 0.8 × ½ = 60%.');
+});
+
+test('the camera angles are degrees, and sphere points are spread by the golden angle', () => {
+  const cs = (x: number) => Math.cos((x * Math.PI) / 180), sn = (x: number) => Math.sin((x * Math.PI) / 180), v = d.camera(30, 20);
+  closeVec(v.right, [-0.5, cs(30), 0]); closeVec(v.up, [-sn(20) * cs(30), -sn(20) / 2, cs(20)]); closeVec(v.toward, [cs(20) * cs(30), cs(20) / 2, sn(20)]);
+  const p = d.spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
+  close(((turned * 180) / Math.PI + 360) % 360, 137.50776405003785, 1e-9);
+  close(p[0][2], 0.9); close(p[9][2], -0.9);
+});
+
+test('the notes on the page, word for word', () => {
+  assert.equal(d.KEY, "The faint dots only draw the Bloch ball; they are not measurements. A and B are your two pure states, on the surface. The large dot, ρ, is the state the recipe makes: it sits on the straight line from A to B, nearer the state with the higher chance, and the line from the center to it is its Bloch vector. Under the ball, each of the 100 dots is a fresh copy measured once: filled gave the first result (0, + or +i), open gave the second. Each copy keeps its own random draw and compares it with the odds from ρ, so two recipes with the same ρ give the same dots. In a lab the dots would differ run to run; only their odds match. Drag the ball, or use Turn, to turn it.");
+  assert.equal(d.HINT, "The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals, except an exact half such as 0.845; values within 10⁻¹² of 0 or ±1 show without decimals.");
+  assert.equal(d.NOTE, "A simulation of ideal, noise-free qubits. Each result is drawn from your browser's random numbers with Born rule odds ⟨v|ρ|v⟩, and each copy is made with its own coin flip. A number with \"about\" in the sentence above is rounded. A recipe here mixes two pure states. With any angles and chances, not only the whole steps of these sliders, that reaches every point of the ball: every one-qubit state is some mix of two pure states.");
+});
+
+test('limits: a draw equal to the chance is the second result, a number rounded down says about, the picture keeps all three parts of a point', () => {
+  assert.deepEqual(d.results([0.2, 0.5, 0.8], 0.5), [0, 1, 1]);
+  // |+⟩ at 1%, else |−⟩: the point is 0.98 from the center, so the purity is (1 + 0.9604)/2 = 0.9802.
+  const minus = { ...d.RECIPES[2], p: 1 };
+  assert.match(d.describe(minus, 'x'), /The point is 0\.98 from the center, inside the ball: a mixed state, with purity about 0\.98\. /);
+  // By hand at yaw 90, tilt 30: right (−1, 0, 0), up (0, −1/2, h), toward (0, h, 1/2) with h = √3/2.
+  const h = Math.sqrt(3) / 2, at = d.project([0.2, 0.4, 0.6], d.camera(90, 30));
+  closeVec([at.x, at.y, at.depth], [-0.2, -0.2 + 0.6 * h, 0.4 * h + 0.3]);
+  const a30 = d.project([0.2, 0.4, 0.6], d.camera(0, 30)); // right (0, 1, 0), up (−1/2, 0, h), toward (h, 0, 1/2)
+  closeVec([a30.x, a30.y, a30.depth], [0.4, -0.1 + 0.6 * h, 0.2 * h + 0.3]);
 });

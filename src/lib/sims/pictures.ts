@@ -213,15 +213,19 @@ export function percent(p: number): string {
   return `${Math.round(p * 100)}%`;
 }
 
+/** The same chance after "P(0)": "is 75%" when the percent is exact, "is about 93%" when it is rounded. */
+const isPercent = (p: number): string =>
+  `is ${/^\d/.test(percent(p)) && Math.abs(p * 100 - Math.round(p * 100)) > 1e-9 ? 'about ' : ''}${percent(p)}`;
+
 /** A chance to two decimals, for the formula lines. */
 export const fixed = (p: number): string => p.toFixed(2);
 
 /** Where the state is, in words. */
-const where = (v: Vec): string => nameOf(v) ?? `the point ${vecText(v)}`;
+const where = (v: Vec): string => nameOf(v) ?? `approximately ${vecText(v)}`;
 
 /** What the time slider says to a screen reader. */
 export function valueText(d: Drive, m: Meas, deg: number): string {
-  return `${deg} degrees. Started as 0: P(${MEASURES[m].results[0]}) is ${percent(schrodingerP(d, m, deg))} in both pictures.`;
+  return `${deg} degree${deg === 1 ? '' : 's'}. Started as 0: P(${MEASURES[m].results[0]}) ${isPercent(schrodingerP(d, m, deg))} in both pictures.`;
 }
 
 /** Counts in words: "all 100 gave 0" or "52 gave 0 and 48 gave 1". */
@@ -240,17 +244,20 @@ export function readout(d: Drive, m: Meas, deg: number, plus?: number, n = COPIE
       ? `Heisenberg picture: the state stays |0⟩, and ${m} stays ${m}: it lies on the drive axis and commutes with the drive, so it is conserved.`
       : `Heisenberg picture: the state stays |0⟩ and the measurement turns ${deg}° the other way, to approximately ${opText(axisVec(d, m, deg))}.`);
   }
-  parts.push(`Both pictures put the state about ${gap}° from the ${up} end of the measurement axis, so P(${up}) = ${percent(p)}.`);
+  parts.push(`Both pictures put the state about ${gap}° from the ${up} end of the measurement axis, so P(${up}) ${isPercent(p)}.`);
   if (d === 'h' && deg === 180) parts.push('At 180° this drive is a Hadamard gate times −i, a global phase that no measurement can see.');
   if (deg === 360) parts.push('A full turn multiplies the state by −1, a global phase, so every result has its starting odds.');
   if (plus !== undefined) parts.push(`Of ${n} fresh copies, ${tally(plus, n, up, down)}.`);
   return parts.join(' ');
 }
 
+export const KEY = "On each sphere, faint dots only draw the sphere: up is |0⟩, right is |+i⟩, and |+⟩ points toward you. The blue arrow with a big filled dot is the state. The red line through the middle is the measurement axis: its ring marks the end for the first result (0, + or +i), and labels name both ends. The faint dark line is the drive axis. Small dots trace where the moving part has been since time 0. Below, blue dots (left pile) gave the first result and grey dots (right pile) gave the second. The dashed line on each pile is the Born rule prediction, the same in both pictures.";
+
+export const NOTE = "A simulation of an ideal qubit, started as 0, under a steady drive H = (ħω/2) n·σ, where n is the drive axis, so U = e^(−iHt/ħ). Time is shown as the turn angle ωt. Driven about x, the state only reaches one great circle, through |0⟩, |−i⟩, |1⟩ and |+i⟩. Driven about the tilted axis, it only reaches one smaller circle, through |0⟩ and |+⟩. The spheres and arrows are pictures of the math, not things you can measure. Kets show U|0⟩, global phase included. The displayed coefficients and odds are rounded to two decimal places. Each dot is one fresh copy measured once, with Born rule odds and your browser's random numbers. Both pictures give the same odds, so one batch serves both. Each copy keeps its own random draw, so a dot moves only when the odds pass it.";
+
 export const guess = makeGuess({
-  question: 'With the x drive, Z measurement and a 60° turn, what is P(0) in the two pictures?',
-  choices: ['75% in both', '75% only in Schrödinger', '50% in both'],
-  answer: Math.abs(schrodingerP('x', 'Z', 60) - .75) < 1e-9
-    ? Math.abs(heisenbergP('x', 'Z', 60) - .75) < 1e-9 ? 0 : 1 : 2,
-  why: 'Choose the x drive, Z measurement and 60°: both pictures compute P(0) = 3/4.',
+  question: 'With the x drive, Z measurement and a 120° turn, what is P(0), the chance of 0, in both pictures?',
+  choices: ['25%', '50%', '75%'],
+  answer: [.25, .5, .75].findIndex((p) => [schrodingerP, heisenbergP].every((f) => Math.abs(f('x', 'Z', 120) - p) < 1e-9)),
+  why: 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 120°. In both pictures the state is then 120° from the 0 end, so P(0) = cos²(60°) = 1/4.',
 });

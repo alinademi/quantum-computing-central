@@ -582,6 +582,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | grinko-2021-iterative | Grinko et al. | 2021 | Iterative Quantum Amplitude Estimation | npj Quantum Information | Paper | Research | 10.1038/s41534-021-00379-1 | arXiv:1912.05559 | https://arxiv.org/abs/1912.05559v3 | v3; Theorem 1 on pp. 3 and 4 |
 | giurgica-tiron-2020-lowdepth | Giurgica-Tiron et al. | 2020 | Low depth algorithms for quantum amplitude estimation | arXiv | Paper | Research | - | arXiv:2012.03348 | https://arxiv.org/abs/2012.03348v1 | v1; p. 4 |
 | gilliam-2021-adaptive | Gilliam, Woerner and Gonciulea | 2021 | Grover Adaptive Search for Constrained Polynomial Binary Optimization | Quantum | Paper | Research | 10.22331/q-2021-04-08-428 | arXiv:1912.04088 | https://arxiv.org/abs/1912.04088v3 | v3; Algorithm 1 on p. 2 |
+| zhandry-2013-collision | Zhandry | 2013 | A Note on the Quantum Collision and Set Equality Problems | arXiv | Paper | Research | - | arXiv:1312.1027 | https://arxiv.org/abs/1312.1027v3 | v3; Theorem 1.1 on p. 3 |
+| bonnetain-2022-reusable | Bonnetain et al. | 2022 | Finding many Collisions via Reusable Quantum Walks | arXiv | Preprint | Research | - | arXiv:2205.14023 | https://arxiv.org/abs/2205.14023v1 | v1; p. 6 on collisions without qRAM |
+| magniez-2026-collision | Magniez and Zur | 2026 | Tight Time-Space Lower Bounds for Collision Finding and Element Distinctness under Label Symmetry | arXiv | Preprint | Research | - | arXiv:2609.10808 | https://arxiv.org/abs/2609.10808v2 | Preprint, v2; pp. 2 and 3, PDF pp. 4 and 5 |
 | brassard-2004-telepathy | Brassard, Broadbent and Tapp | 2004 | Quantum Pseudo-Telepathy | arXiv | Review | Graduate | - | arXiv:quant-ph/0407221 | - | - |
 | braunstein-2005-cv | Braunstein and van Loock | 2005 | Quantum information with continuous variables | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.77.513 | arXiv:quant-ph/0410100 | - | - |
 | bravyi-1998-lattice | Bravyi and Kitaev | 1998 | Quantum codes on a lattice with boundary | arXiv | Paper | Research | - | arXiv:quant-ph/9811052 | https://arxiv.org/abs/quant-ph/9811052 | - |
@@ -1574,7 +1577,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | aharonov-1993-walk | Aharonov, Davidovich and Zagury | 1993 | Quantum random walks | Physical Review A | Paper | Research | 10.1103/PhysRevA.48.1687 | - | https://ldavid.if.ufrj.br/wp-content/uploads/Aharonov.pdf#page=1 | Original scanned article |
 | szegedy-2004-walk | Szegedy | 2004 | Spectra of Quantized Walks and a $\sqrt{δε}$ rule | arXiv | Paper | Research | - | arXiv:quant-ph/0401053 | https://arxiv.org/abs/quant-ph/0401053 | Spectral theorem for two reflections |
 | shi-2001-collision | Shi | 2001 | Quantum lower bounds for the collision and the element distinctness problems | arXiv | Preprint | Research | - | arXiv:quant-ph/0112086 | https://arxiv.org/abs/quant-ph/0112086 | Section 4; conference 2002 |
-| kutin-2005-collision | Kutin | 2005 | Quantum Lower Bound for the Collision Problem with Small Range | Theory of Computing | Paper | Research | 10.4086/toc.2005.v001a002 | - | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=4 | Theorem 1.1 and Section 3 |
+| kutin-2005-collision | Kutin | 2005 | Quantum Lower Bound for the Collision Problem with Small Range | Theory of Computing | Paper | Research | 10.4086/toc.2005.v001a002 | - | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=2 | Theorem 1.1 on PDF p. 2; Section 3 from PDF p. 5 |
 | carette-2016-triangle | Carette, Laurière and Magniez | 2016 | Extended Learning Graphs for Triangle Finding | arXiv | Paper | Research | - | arXiv:1609.07786 | https://arxiv.org/abs/1609.07786 | Journal version 2020; dense bound O(n^(5/4)) |
 | kintali-2026-triangle | Kintali | 2026 | Quantum Triangle Finding via Triangle-Free Templates and Density-Sensitive Search | Author preprint | Preprint | Research | - | - | https://shivakintali.github.io/papers/Quantum-Triangle.pdf#page=2 | 20 September 2026; subpolynomial improvement, query model |
 | berry-2015-taylor | Berry et al. | 2015 | Simulating Hamiltonian dynamics with a truncated Taylor series | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.114.090502 | arXiv:1412.4687 | https://arxiv.org/abs/1412.4687 | Equations 1–15, truncated Taylor series and robust amplitude amplification |
@@ -2236,8 +2239,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | amplitude-estimation | brassard-2002-amplification | Section 4, Theorems 11 and 12, pp. 17 to 19 | https://arxiv.org/pdf/quant-ph/0005055v1#page=17 |
 | minimum-finding | durr-1996-minimum | Theorem 1 and the algorithm, p. 1; proof, p. 2 | https://arxiv.org/pdf/quant-ph/9607014v2#page=1 |
 | minimum-finding | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (minimum finding), PDF p. 75 | https://arxiv.org/pdf/2310.03011v2#page=75 |
-| collision-finding | brassard-1997-collision | Section 2, collision algorithm | https://arxiv.org/abs/quant-ph/9705002 |
-| collision-finding | shi-2001-collision | Section 4, collision lower bound | https://arxiv.org/abs/quant-ph/0112086 |
+| collision-finding | brassard-1997-collision | Section 2, collision algorithm, pp. 3 to 6 | https://arxiv.org/pdf/quant-ph/9705002v1#page=3 |
+| collision-finding | shi-2001-collision | Section 4, collision lower bound, p. 7 | https://arxiv.org/pdf/quant-ph/0112086v1#page=7 |
 | collision-finding | kutin-2005-collision | Section 3, small range proof | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=5 |
 | backtracking | montanaro-2015-backtracking | Theorems 1–2, detection and finding | https://arxiv.org/abs/1509.02374 |
 | backtracking | montanaro-2020-branch-bound | Theorem 1, branch and bound | https://arxiv.org/abs/1906.10375 |

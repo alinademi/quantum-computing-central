@@ -5,7 +5,7 @@ import {
   KINDS, SHOTS, THETA, CHANNELS,
   trace, traceC, outer, gap, num, pointText, startKet, startPoint, startText, shrinkWeights, krausOps, completeness, keepsTrace, applyMap,
   pointOf, output, circleImage, jumps, lostChance, pick, batch, tally, pairOutput, hermitianEigenvalues, pairEigenvalues, pairVerdict,
-  valueText, valueShort, describe, guess, type Kind,
+  valueText, valueShort, describe, guess, exact, chanceText, lowestShrink, type Kind,
 } from './channels.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -540,7 +540,7 @@ test('readouts: a channel says the chances add to 1, a non-channel says it is no
   assert.match(describe('drop', 50, 90), /rescaled to trace 1/);
   assert.match(describe('drop', 50, 90), /completely positive, but they add to .* not 1/);
   assert.doesNotMatch(describe('flip', 25, 0), /kept branch|not a channel/);
-  assert.match(describe('drop', 50, 90), /ideal survival probability is 0\.\d\d/);
+  assert.match(describe('drop', 50, 90), /ideal chance to survive is 75%/);
   const bad = describe('shrink', -100, 90);
   assert.match(bad, /No set of operators/); assert.match(bad, /not completely positive/); assert.match(bad, /negative probability/);
   assert.doesNotMatch(describe('shrink', 0, 90), /negative probability/);
@@ -592,8 +592,43 @@ test('a shot is never lost to rounding when the operators keep trace', () => {
   }
 });
 
-test('Guess: a bit flip with p=1/4 on |0> gives |1> with probability 1/4', () => {
-  assert.equal(guess.choices[guess.answer], '25%');
+test('Guess: on the slider the pair test passes down to −0.33 and fails at −0.34, from the eigenvalue (1 + 3λ)/4', () => {
+  assert.equal(guess.choices[guess.answer], 'Down to −1/3');
+  assert.equal(lowestShrink(), -33);
+  assert.ok(1 + 3 * -0.33 > 0 && 1 + 3 * -0.34 < 0);
+  assert.match(guess.why, /At −0\.33 the lowest eigenvalue is 0\.0025, at −0\.34 it is −0\.005\./);
+  // Nothing the page shows at the start names the answer.
+  assert.doesNotMatch(describe('flip', CHANNELS.flip.start, THETA.start) + CHANNELS.flip.what, /λ|1\/3|0\.33/);
+});
+
+// Expected numbers worked out by hand from x → √(1 − γ)x, z → γ + (1 − γ)z, z → (1 − 2p)z and (1 + 3λ)/4, (1 − λ)/4.
+test('whole readouts, to the end: "=" only before exact numbers, no real chance or eigenvalue shown as 0 or 1', () => {
+  const PAIR = 'Half of the pair (|00⟩ + |11⟩)/√2 through the same map gives eigenvalues ';
+  const KEEP = 'The sum of K†K is I, so the chances of the operators add to 1 for every start state. ';
+  const at = (t: number) => `Started as 0, then an RY turn of ${t}°, the qubit is cos(θ/2)|0⟩ + sin(θ/2)|1⟩ with θ = ${t}°. `;
+  const kept = (a: string, b: string) => `The sum of K†K is diag(1.00, ${a}), not I, so this is not a channel: it is one kept branch, and shots can be lost. ${b}`;
+  const low = (x: string) => `None is negative, so the map is completely positive, but they add to ${x}, not 1: the trace is not kept.`;
+  const cases: [Kind, number, number, string][] = [
+    ['flip', 25, 0, `Started as 0 with no gate, the qubit is |0⟩. Bit flip, p = 25%. 2 operators: K₀ = √0.75 · I, K₁ = √0.25 · X. ${KEEP}Out comes the point (x, z) = (0.00, 0.50), at distance 0.50 from the center. ${PAIR}0.75, 0.25, 0, 0. None is negative: a state.`],
+    ['flip', 1, 60, `${at(60)}Bit flip, p = 1%. 2 operators: K₀ = √0.99 · I, K₁ = √0.01 · X. ${KEEP}Out comes the point (x, z) ≈ (0.87, 0.49), at distance just under 1 from the center: not quite pure. ${PAIR}0.99, 0.01, 0, 0. None is negative: a state.`],
+    ['damp', 36, 90, `Started as 0, then an RY turn of 90°, the qubit is |+⟩. Amplitude damping, γ = 36%. 2 operators: K₀ = diag(1, √0.64), K₁ = √0.36 · |0⟩⟨1|. ${KEEP}Out comes the point (x, z) = (0.80, 0.36), at distance about 0.88 from the center. ${PAIR}0.82, 0.18, 0, 0. None is negative: a state.`],
+    ['drop', 100, 175, `${at(175)}Damping, drop left out, γ = 100%. One operator: K₀ = diag(1, √0). ${kept('0.00', 'The ideal chance to survive is 0.19%, and the survivors, rescaled to trace 1, sit at (x, z) = (0.00, 1.00). ')}${PAIR}0.5, 0, 0, 0. ${low('0.5')}`],
+    ['drop', 1, 5, `${at(5)}Damping, drop left out, γ = 1%. One operator: K₀ = diag(1, √0.99). ${kept('0.99', 'The ideal chance to survive is >99.99%, and the survivors, rescaled to trace 1, sit at (x, z) ≈ (0.09, 1.00). ')}${PAIR}0.995, 0, 0, 0. ${low('0.995')}`],
+    ['drop', 100, 180, `Started as 0, then an RY turn of 180°, the qubit is |1⟩. Damping, drop left out, γ = 100%. One operator: K₀ = diag(1, √0). ${kept('0.00', 'Nothing survives this map for this start state. ')}${PAIR}0.5, 0, 0, 0. ${low('0.5')}`],
+    ['shrink', -33, 0, `Started as 0 with no gate, the qubit is |0⟩. Shrink the ball, λ = −0.33. 4 operators: K₀ = √0.0025 · I, K₁ = √0.3325 · X, K₂ = √0.3325 · Y, K₃ = √0.3325 · Z. ${KEEP}Out comes the point (x, z) = (0.00, −0.33), at distance 0.33 from the center. ${PAIR}0.3325, 0.3325, 0.3325, 0.0025. None is negative: a state.`],
+    ['shrink', -34, 270, `Started as 0, then an RY turn of 270°, the qubit is |−⟩. Shrink the ball, λ = −0.34. No set of operators in Kraus form gives this map, because it is not completely positive: the weight on "do nothing" would be −0.005, below 0. Out comes the point (x, z) = (0.34, 0.00), at distance 0.34 from the center. ${PAIR}0.335, 0.335, 0.335, −0.005. The lowest is negative, so the pair would predict an impossible negative probability. No physical process does this, even though one qubit alone comes out as a state.`],
+    ['gate', 30, 45, `${at(45)}A gate, angle = 30°. One operator: K₀ = RY(30°). ${KEEP}Out comes the point (x, z) ≈ (0.97, 0.26), at distance 1 from the center: still a pure state. ${PAIR}1, 0, 0, 0. None is negative: a state.`],
+  ];
+  for (const [k, v, t, want] of cases) assert.equal(describe(k, v, t), want);
+  const grid = Array.from({ length: SHOTS }, (_, i) => (i + 0.5) / SHOTS), js = jumps('drop', 75, 180);
+  assert.ok(describe('drop', 75, 180, tally(js, batch(js, grid))).endsWith(' the trace is not kept. 200 shots: 50 fired an operator, 150 were lost. Average of the dots: (x, z) = (0.00, −1.00).'));
+  const j2 = jumps('flip', 25, 60);
+  assert.ok(describe('flip', 25, 60, tally(j2, batch(j2, grid))).endsWith(' None is negative: a state. 200 shots: 200 fired an operator. Average of the dots: (x, z) ≈ (0.87, 0.25).'));
+});
+
+test('chances: two decimals, exact for the Pauli weights, never a false 0% or 100%', () => {
+  assert.deepEqual([0, 0.0000190, 0.125, 0.3325, 0.99998, 1 - 2e-16, 1].map(chanceText), ['0%', '<0.01%', '12.5%', '33.25%', '>99.99%', '100%', '100%']);
+  assert.deepEqual([0.0025, -0.005, 0.995, 0].map(exact), ['0.0025', '−0.005', '0.995', '0']);
 });
 
 test('pair spectrum agrees with a separately diagonalized Choi matrix for the full UI parameter ranges', () => {

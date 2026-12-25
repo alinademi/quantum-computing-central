@@ -36,6 +36,8 @@ L = `src/content/stops/linear-maps.mdx`, S = `src/lib/sims/linear-maps.ts`.
 
 Not committed (OCW license is non-commercial). Fetch it again from the URL. The OCW lecture notes page lists no errata, and one web search for errata of these notes found none.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab
 
 A separate Python script with exact fractions solved each system by Cramer's rule, one column at a time, and did not import the sim's math. It compared all ten rows with the printed text of 23,119 legal inputs, with entries up to ±999,999,999. All were equal. 13,405 inputs with singular P or Q were refused, and the message named the right basis. The small-entry part took every seventh A, every P and every fifth Q with entries −1, 0, 1.

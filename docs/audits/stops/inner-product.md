@@ -44,6 +44,8 @@ A separate Python program with its own Gaussian-integer arithmetic and its own p
 
 Retrieved 2026-12-25 without login. Title, author and version were read in each body. Working copies are outside Git; the URLs above re-fetch them.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 None of severity P1 or P2. The strongest attacks were the equality case with zero vectors (ip-11) and Gram-Schmidt on dependent lists (ip-08). Both hold.

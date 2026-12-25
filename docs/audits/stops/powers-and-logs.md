@@ -44,9 +44,11 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git because 
 |---|---|---|---|---|
 | abramson-2021-precalc | https://openstax.org/books/precalculus-2e/pages/4-3-logarithmic-functions | Publication date Dec 21, 2021; CC BY-NC-SA 4.0 | 5afc01f1affc344e2502da99c0048387a60b40b2d96b112bcfafd58d7fb7b912 | Definition, inverse, no log of zero or a negative number |
 | abramson-2021-precalc | https://openstax.org/books/precalculus-2e/pages/4-5-logarithmic-properties | Same book | c0abb4e6000ad881ddbffde0aa79c96b7fdfc589d239c34ba3e79450cbdff22f | Inverse property |
-| lehman-2015-mcs | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=561 | Revised 18 May 2015; CC BY-NC-SA 3.0 | a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a | Printed p. 553: Rule 14.2.1; 14.2.2 gives 2^n strings |
+| lehman-2015-mcs | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=561 | Revised 18 May 2015; CC BY-NC-SA 3.0 | a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a | Printed p. 553 (PDF 562): Rule 14.2.1; 14.2.2 gives 2^n strings |
 
 Corrections: the public OpenStax errata list was read for these sections on 2026-12-25. The entries concern exercises, examples and wording, none a fact used here.
+
+No row of this ledger has the status SOURCE-VERIFIED, so the check of cited pages on 2026-12-25 opened none.
 
 ## Not checked
 

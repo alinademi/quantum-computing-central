@@ -28,7 +28,7 @@
 | sp-18 | Lab, after shots: "the witness reads 0 [...] That is below 0" (sim `measuredText`) | Readout | FALSE, fixed | 3, 0 and 7 agreements out of 10: (1 + 0.4 - 1 - 0.4)/4 = 0, but the floats gave -3e-17 | 05f9c605 |
 | sp-19 | Lab: "has the exact value -0.000 here, below 0" (sim `val`; white noise, x = 36%, 27 degrees) | Readout | FALSE, fixed | The value is -0.00038. 34 settings showed only zero digits for a value that is not 0 | 9e10917b |
 | sp-20 | Guess: only PPT | Model output | PROVEN | -0.05 and 0.35 | S5, S8 |
-| sp-21 | Reading links: Horodecki Theorem 3 p. 8, Peres eqs. 1-7 pp. 2-3, TQI Section 6.2.3 p. 360 | Links | SOURCE-VERIFIED | Opened at each place | manifest |
+| sp-21 | Reading links: Horodecki Theorem 3 p. 8, Peres eqs. 1-7 pp. 2-3, TQI Section 6.2.3 PDF p. 360 (printed 352) | Links | SOURCE-VERIFIED | Opened at each place | manifest |
 
 ## Proofs
 
@@ -89,6 +89,8 @@ Retrieved 2026-12-25, logged out, HTTP 200. Copies are kept outside Git; fetch t
 | TQI errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf, 21 June 2021 | 53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054 | whole; no entry for Section 6.2.3 |
 
 One web search for an erratum to the 1996 theorem found none.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
 
 ## Changed claims, 2026-12-25, revision 02e52968ab58b9e98c2999a47c5e7980668b6329
 

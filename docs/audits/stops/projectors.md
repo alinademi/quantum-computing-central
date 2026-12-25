@@ -52,6 +52,8 @@ Line numbers are for `src/content/stops/projectors.mdx` at the audited commit un
 
 Retrieved 2026-12-25 without a login. Titles and authors match the registry. Copies are kept outside Git; no right to redistribute was checked. Fetch them again from the URLs above.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 | Severity | Where | Problem | Fix |

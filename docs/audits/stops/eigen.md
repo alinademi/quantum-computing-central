@@ -38,6 +38,8 @@ L = `src/content/stops/eigen.mdx`, S = `src/lib/sims/eigen.ts`.
 
 Not committed. Fetch them again from the URLs. The OCW lecture notes page lists no errata, and one web search for errata of the Zwiebach notes found none.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab
 
 A separate Python script read the printed text back as p + q√m or p + qi√m with exact fractions. For each input it checked the trace, determinant and discriminant, that m has no square factor, that Av = λv holds exactly, that v is not zero, that the number of roots is right and that the last line names the right case. 58,642 inputs passed: all entries from −6 to 6, 30,000 random ones up to ±1000, and all entries from −1000, 0, 1000. By kind: 40,698 with two real roots (9,336 rational, 31,362 irrational), 17,373 complex, 554 defective, 17 scalar.

@@ -6,17 +6,17 @@ L = `src/content/stops/positive-matrices.mdx`, S = `src/lib/sims/positive-matric
 
 | ID | Exact claim and place | Type, hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| pm-01 | PSD means Hermitian with every eigenvalue ≥ 0 (L3, L16, L26, L36) | Definition; finite square complex, n ≥ 1 | PROVEN | Dropped Hermitian: (0 1; 0 0) has only eigenvalue 0 and fails, so the word is needed, and it is there | Watrous TQI p. 28, item 3 |
-| pm-02 | The same as: v†Av is real and ≥ 0 for every complex v (L3, L30, L36) | Theorem, both directions | PROVEN | 1,250 integer matrices, Hermitian or not, against 2,401 vectors and then the exact bad direction; no mismatch | Proof 1; TQI p. 28, item 4 |
+| pm-01 | PSD means Hermitian with every eigenvalue ≥ 0 (L3, L16, L26, L36) | Definition; finite square complex, n ≥ 1 | PROVEN | Dropped Hermitian: (0 1; 0 0) has only eigenvalue 0 and fails, so the word is needed, and it is there | Watrous TQI PDF p. 28 (printed 20), item 3 |
+| pm-02 | The same as: v†Av is real and ≥ 0 for every complex v (L3, L30, L36) | Theorem, both directions | PROVEN | 1,250 integer matrices, Hermitian or not, against 2,401 vectors and then the exact bad direction; no mismatch | Proof 1; TQI PDF p. 28 (printed 20), item 4 |
 | pm-03 | The same as: A = B†B with B n by n (L36) | Theorem, both directions | PROVEN | Zero and singular A give a singular B, still n by n | Proof 2; TQI eq. 1.95 |
 | pm-04 | K = (A−A†)/(2i) is Hermitian; real forms force K = 0 (L36) | Proof step | PROVEN | Checked the sign: v†Kv is the imaginary part of v†Av | Proof 1 |
 | pm-05 | (1 −1; −1 1) has eigenvalues 2 and 0: PSD, not positive definite (L6, L18, L28) | Example | PROVEN | (1,1) to 0, (1,−1) to (2,−2) | Direct |
 | pm-06 | (1 2; 2 1) has eigenvalues 3 and −1; the form is −2 on (1,−1) (L18, L28, L30) | Example | PROVEN | (1,1) to (3,3), (1,−1) to (−1,1); 1 − 2 − 2 + 1 | Direct |
-| pm-07 | Positive definite means every eigenvalue > 0; zero is PSD but not that (L26, L36) | Definition | PROVEN | n = 0 would break it; n ≥ 1 is stated | TQI p. 29 |
+| pm-07 | Positive definite means every eigenvalue > 0; zero is PSD but not that (L26, L36) | Definition | PROVEN | n = 0 would break it; n ≥ 1 is stated | TQI PDF p. 29 (printed 21) |
 | pm-08 | Hermitian 2 by 2: PSD if and only if a, b ≥ 0 and ab − ∣z∣² ≥ 0 (L38 to L46) | Theorem; 2 by 2 only | PROVEN | Dropped a, b ≥ 0: −I has determinant 1. 6,425 Hermitian inputs against eigenvalues at 60 digits | Proof 3 |
 | pm-09 | Real vectors are not enough: (1 1; −1 1) gives x1² + x2², yet 2+2i on (1,i) (L46) | Counterexample | PROVEN | Redone by hand: (1+i) + (−i)(−1+i) | Direct |
 | pm-10 | (0 1; 0 0) gives i on (1,i) (L46) | Counterexample | PROVEN | 1·i | Direct |
-| pm-11 | A state is PSD with trace 1; a nonzero PSD matrix over its trace is one (L20, L30, L48) | Definition; theorem | PROVEN | Zero trace needs all eigenvalues 0, so A = 0, which is excluded | Proof 4; Watrous p. 263; TQI eq. 1.97 |
+| pm-11 | A state is PSD with trace 1; a nonzero PSD matrix over its trace is one (L20, L30, L48) | Definition; theorem | PROVEN | Zero trace needs all eigenvalues 0, so A = 0, which is excluded | Proof 4; Watrous PDF p. 263 (printed 257); TQI eq. 1.97 |
 | pm-12 | Effects are PSD and add to I, so E ≤ I and I − E is PSD (L20, L30, L48) | Definition; theorem | PROVEN | The reverse holds too: E and I − E make a measurement | Proof 4; TQI Def. 2.34 |
 | pm-13 | 2I gives tr(ρ 2I) = 2, so PSD alone is not enough (L48) | Counterexample | PROVEN | 2 tr ρ | Direct |
 | pm-14 | Kid picture: perpendicular directions that only scale; the picture breaks for complex numbers (L16 to L20) | Analogy | PROVEN | Real symmetric grids do have such directions | Spectral theorem |
@@ -37,11 +37,13 @@ The spectral theorem for Hermitian matrices is the one imported result. It is th
 |---|---|---|---|---|---|---|
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv:2507.11536v1, 15 Jul 2025; v1 is the only version listed | 2026-12-25 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | 200 | PDF pp. 263 and 264: density matrix, trace, and the two other forms of PSD; reader link `#page=263` |
 | watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | Author's free copy of the 2018 book | 2026-12-25 | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | 200 | PDF pp. 25 and 26 (eqs. 1.95 to 1.97), 28 and 29 (lists of equal conditions), 109 (Definition 2.34); reader link `#page=25` |
-| watrous-tqi errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf | 21 Jun 2021 | 2026-12-25 | `53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054` | 200 | All 15 items; the first is for page 107, so none touches Section 1.1 |
+| watrous-tqi errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf | 21 Jun 2021 | 2026-12-25 | `53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054` | 200 | All 15 items; the first is for printed page 107, so none touches Section 1.1 |
 
 Title and author on each body match the registry. Not committed: no license to redistribute was checked. Fetch them again from the URLs.
 
-Section 1.1.3 starts on PDF p. 32, so the lesson's "Section 1.1.2" covers p. 28 too.
+Section 1.1.3 starts on PDF p. 32, so the lesson's "Section 1.1.2" covers PDF p. 28 too.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
 
 ## Lab
 

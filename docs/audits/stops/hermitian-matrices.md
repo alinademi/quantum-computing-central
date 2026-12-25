@@ -19,7 +19,7 @@ Ticket #629. Added "Break the claim": `src/components/tools/BreakClaim.astro`, `
 
 This is evidence for the choice of the tool, not a claim in the lesson.
 
-Komatsu, Sakamaki 2014, [PME 38, vol. 4, pp. 17-24](https://files.eric.ed.gov/fulltext/ED599910.pdf) (pp. 17-20 read): counterexample tasks in one class. It measures no learning gain. Body read on 2026-12-24, SHA-256 `7458917ffef3fdd581da5b0b0e1c47b4cd8e5c65dce049a147565aff2dfb9c7c`, not committed.
+Komatsu, Sakamaki 2014, [PME 38, vol. 4, printed pp. 17-24](https://files.eric.ed.gov/fulltext/ED599910.pdf) (printed pp. 17-20, PDF 1-4, read): counterexample tasks in one class. It measures no learning gain. Body read on 2026-12-24, SHA-256 `7458917ffef3fdd581da5b0b0e1c47b4cd8e5c65dce049a147565aff2dfb9c7c`, not committed.
 
 The evidence for this tool is weak. It is kept as a trial.
 
@@ -47,7 +47,7 @@ Line numbers are for `src/content/stops/hermitian-matrices.mdx` at the audited c
 | hm-08 | [[2,i],[-i,2]]: 3 and 1, (i,1) and (i,-1), inner product 0 (65) | Worked example | PROVEN | Conjugating the wrong factor gives the same 0 here, so the general check in hm-07 used complex b | (3i,3), (i,-1); conj(i)·i - 1 = 0 |
 | hm-09 | [[i,1],[0,0]]: eigenvalues i and 0, vectors (1,0) and (1,-i), inner product 1; both conclusions fail (67) | Counterexample | PROVEN | Eigenspaces found by elimination agree | (i,0) and (i-i,0) |
 | hm-10 | An ordinary mirror cannot switch imaginary signs (22) | Limit of the picture | PROVEN | Transpose alone keeps i as i | hm-01 |
-| hm-11 | A Hermitian observable has real possible outcomes; Hermitian matrices describe observables and Hamiltonians (34, 73) | Physical model | SOURCE-VERIFIED | Only the ideal model is claimed | Watrous, "Hermitian matrix observables", PDF pp. 410-411: the outcomes are the distinct eigenvalues of A, which are real |
+| hm-11 | A Hermitian observable has real possible outcomes; Hermitian matrices describe observables and Hamiltonians (34, 73) | Physical model | SOURCE-VERIFIED | Only the ideal model is claimed | Watrous, "Hermitian matrix observables", PDF pp. 410-411: the outcomes are the distinct eigenvalues of A, which are real. Hamiltonians are not there: Aaronson notes, PDF p. 209, "Hamiltonians are described by Hermitian matrices" |
 | hm-12 | Lab: every row, the Guess (0), "exact" (75-78; sim 46-70) | Lab output | PROVEN (exact comparison) | 11,062 inputs per seed, two seeds, 0 mismatches; 15 inputs in the browser | Lab section |
 | hm-13 | Break the claim: the three verdicts and each message (80; `src/lib/learn/hermitian-matrices.ts`) | Exercise | PROVEN | All 79 picks made in the browser against separately computed products and sums: 16 of 36 pairs break claim 1, only T breaks claim 2, none breaks claim 3 | r01 and the other records above |
 
@@ -74,6 +74,10 @@ No claim is UNRESOLVED.
 | watrous-2025-understanding (proof source, not a link on the page) | https://arxiv.org/pdf/2507.11536v1#page=410 | arXiv v1, the only version | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | 200 | "Hermitian matrix observables", PDF pp. 410-411 |
 
 Retrieved 2026-12-25 without a login. Titles and authors match the registry. Copies are kept outside Git; no right to redistribute was checked. Fetch them again from the URLs above.
+
+For hm-11, not cited in the lesson: https://www.scottaaronson.com/qclec.pdf, section 25.2, PDF p. 209, SHA-256 `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f`.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: hm-11. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Findings
 

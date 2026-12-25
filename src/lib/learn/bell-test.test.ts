@@ -38,6 +38,7 @@ test('Given each of the 25 picks, then its message says what that reason does an
     nameReason.messages[i].forEach((message, j) => {
       assert.equal(message.startsWith('Right.'), j === line.answer, `line ${i + 1}, reason ${j + 1}`);
       assert.ok(message.endsWith('\n' + nameReason.without[j]), 'the counterexample follows every pick');
+      assert.doesNotMatch(message, /\bbound\b/, 'plain word: limit');
     });
   });
   assert.equal(new Set(nameReason.messages.flat()).size, 25);

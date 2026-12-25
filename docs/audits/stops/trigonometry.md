@@ -67,6 +67,7 @@ OpenStax pages: Precalculus 2e, content version 789b540, archive 20260604.144757
 
 Errata: all 273 entries of the OpenStax errata list for Precalculus 2e (58 current, 215 archived; read 2026-12-25 through https://openstax.org/apps/cms/api/errata/) were filtered for sections 3.1, 5.1, 5.2, 7.3 and 8.5. They concern exercises, figure labels, answer keys and wording ("subtend", the name "imaginary part"). None changes a definition or formula used here.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
 
 ## Not checked
 

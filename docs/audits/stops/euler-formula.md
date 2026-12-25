@@ -18,7 +18,7 @@
 | eu-06 | The sum need not be the principal angle: -1 times -1 is 1, with pi + pi = 2 pi against 0 (5-6, 47, 71) | Counterexample | PROVEN | Recomputed | P3 | none |
 | eu-07 | At zero there is no argument, and 0 times e^(i theta) is 0 for every theta (16, 22, 47, 71) | Theorem | PROVEN | Lab shows "Undefined at zero" | P2 | none |
 | eu-08 | Worked numbers: 2i times i = -2, both angles pi/2, sum pi; e is about 2.718 (18-20, 43-47) | Example | PROVEN | 1 + 1 + 1/2 + 1/6 + ... = 2.71828... | P3 | none |
-| eu-09 | Phase gives the direction of an amplitude; the Fourier transform uses numbers on the unit circle (77) | Model statement | SOURCE-VERIFIED | none broke | Aaronson 3.3.1, p. 23; 20.1, p. 160 | none |
+| eu-09 | Phase gives the direction of an amplitude; the Fourier transform uses numbers on the unit circle (77) | Model statement | SOURCE-VERIFIED | none broke | de Wolf notes, Appendix B.1, PDF p. 211 (printed 199): magnitude, and the angle with the positive horizontal axis; the lesson calls this angle the phase; Aaronson 20.1, p. 160: the Fourier transform. Aaronson 3.3.1, p. 23, has only the global phase | none |
 | eu-10 | Lab: integer parts from -100 to 100, exact product against polar form, wrapped angles (79-81) | Math calculation | Tested within 1e-8 | See Lab | Lab | F1 |
 | eu-11 | Guess: 2i times i is -2 (80) | Example | PROVEN | none broke | P3 | none |
 
@@ -60,6 +60,10 @@ OpenStax pages: Precalculus 2e, content version 789b540, archive 20260604.144757
 Errata: all 273 entries of the OpenStax errata list for Precalculus 2e (58 current, 215 archived; read 2026-12-25 through https://openstax.org/apps/cms/api/errata/) were filtered for sections 3.1, 5.1, 5.2, 7.3 and 8.5. They concern exercises, figure labels, answer keys and wording ("subtend", the name "imaginary part"). None changes a definition or formula used here.
 
 The text of the Aaronson notes has no correction list; the site was not searched for one.
+
+For eu-09, not cited in the lesson: https://homepages.cwi.nl/~rdewolf/qcnotes.pdf, PDF p. 211, SHA-256 `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1`.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: eu-09. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Not checked
 

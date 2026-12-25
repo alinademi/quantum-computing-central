@@ -60,6 +60,8 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | author copy, file date 2020-09-21, 260 pages | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | 209-210: Section 25.2, eqs. 25.1-25.3 and 25.6 |
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/79a8091ef4f18d8e3ff76a097e8db33c_MIT8_05F13_Chap_06.pdf | MIT OCW, Lecture Notes 6, file date 2014-03-13 | `4de0ffc54c76fec10402fbf95df7eefa11a821acd7e1b7b5c4d5cea3aa7448bc` | 15-17: Section 2.3, eqs. 2.36-2.52 |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: matrix-functions-r03. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
+
 ## Not checked
 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.
@@ -79,7 +81,7 @@ Lesson text: 4d07c40aa21f0c6aeede203c5eb3f901aa203340.
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
-| matrix-functions-r03 | Answer: H is the Hamiltonian (energy matrix) of an isolated system | SOURCE-VERIFIED (postulate) | Zwiebach, Lecture Notes 6, PDF pp. 14 to 17 |
+| matrix-functions-r03 | Answer: H is the Hamiltonian (energy matrix) of an isolated system | SOURCE-VERIFIED (postulate) | Zwiebach, Lecture Notes 6, PDF pp. 14 to 17: the Hamiltonian; Aaronson, PDF p. 209: the energy, and "isolated", which the Zwiebach pages do not say |
 | matrix-functions-r04 | The Schrödinger equation i d/dt ψ = Hψ is solved by U(t)ψ(0), since d/dt U = −iHU and U(0) = I | PROVEN; the equation itself SOURCE-VERIFIED | Zwiebach, Lecture Notes 6, PDF p. 14. The series can be differentiated term by term in finite dimension |
 | matrix-functions-r05 | The projectors are orthogonal and add to I, so U†U = I | PROVEN | U†U = Σ \|e^(−iλt)\|² P_λ = Σ P_λ = I |
 | matrix-functions-r06 | Principal logarithm: ln\|z\| + i arg z with −π < arg z < π, without zero and the negative real numbers | PROVEN | This is the definition used on the page; the cut leaves out exactly arg z = π |

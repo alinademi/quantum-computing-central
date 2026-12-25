@@ -106,3 +106,11 @@ The first finding reopens a row of batch-10 ("O(d) calls with controlled phase/r
 ## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). Definition 15, Corollaries 18 and 69 and Lemma 19 were read, and the lab's polynomial was derived by hand. Small open points are listed above.
+
+## Changed claims, 2026-12-25, revision f5566ecc5eb8a785a037bb31315d2a575997ab96
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `qsvt.test.ts` and, because they use the same code, `algorithms-simulation.test.ts`, `spectral-audit.test.ts`, `hamiltonian-contracts.test.ts`, `gate-lab-contracts.test.ts`. A script changed the lab code in 102 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 50 changes passed (this lab had no test file of its own, so only the others ran), now 23 do. Of those left, 19 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 4 swap two arguments whose order does not matter. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

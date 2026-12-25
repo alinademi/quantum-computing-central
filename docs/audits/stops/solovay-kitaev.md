@@ -116,3 +116,11 @@ Outside this ticket: `gate-synthesis.mdx`, line 54, gives Kuperberg's exponent f
 ## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The proof of the exponent 1.13746, which is in a preprint, was checked by hand and with a 600-digit run (orders 2, 5, 8, 15, 28, 51); the lesson was sent back once for a kid sentence, then passed. Small open points are listed above.
+
+## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `solovay-kitaev.test.ts` and, because they use the same code, `gate-lab-models.test.ts`, `gate-lab-contracts.test.ts`. A script changed the lab code in 209 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 79 changes passed, now 75 do. 2 more make the lab run without end (the word search), so the test run hangs. Of those left, 12 are fixed texts that no input changes (labels, hints, the question and its answers) or messages that only a direct call can reach; 12 swap two arguments whose order does not matter; 51 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over all 56 targets and budgets: the numbers, verdicts and texts stayed the same, but for one tie: for RY(17°) at 12 gates one change shows another word with the same length and the same error, which is also right. The targets have determinant 1 and no X part, so the changes to those parts give the same numbers. Expected values come from a separate calculation: an exact search in whole numbers over all 441,292 different gates of up to 28 letters gives the best error and the fewest letters for each of the 56 points. |

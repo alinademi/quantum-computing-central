@@ -4059,9 +4059,10 @@
     },
     {
       "id": "twin-field",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/310",
-      "fingerprint": "470f161b10d6868591f8170e2d91ec9968cb367b56129f69c5b6a3beba5b5869",
+      "kind": "reviewed",
+      "report": "docs/audits/stops/twin-field.md",
+      "revision": "ca671cf5264ff6627b45efe38fc461de8eece40e",
+      "fingerprint": "74d2f0b7ca81cfe45545b0fbc3ccb6877f44bc3f1ad47579edec696801091feb",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {

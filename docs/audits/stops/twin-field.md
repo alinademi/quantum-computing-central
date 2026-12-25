@@ -54,3 +54,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** the journal versions; the security proofs; the Pirandola chain theorem (audited with repeaterless-bound); no real device; screen readers (#587).
 
 **Join:** Needs mdi-qkd, repeaterless-bound and interference (all on main). qkd and repeaterless-bound could link `/learn/twin-field/` (not edited here). Built as the complete candidate: counts, a queued coverage record and the audit log are in this commit.
+
+## Independent review, 2026-12-24, revision ca671cf5264ff6627b45efe38fc461de8eece40e
+
+PASS. The review is the `Review:` line for this revision on [#310](https://github.com/alinademi/quantum-computing-central/issues/310#issuecomment-8051938290).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1932 of 1932. Large-text sweeps: 8 of 8. Not run: screen reader (#587).

@@ -1,9 +1,9 @@
 ---
-description: "Compare Ising-anyon braid orders and relations, and see why braiding alone gives only Clifford gates."
-answer: "Topological quantum computation encodes information in collective degrees of freedom and can implement gates by braiding suitable non-Abelian anyons."
+description: "How swaps of anyons can act as quantum gates, what the ideal model protects, and why the braids of Ising anyons give only Clifford gates."
+answer: "Topological quantum computation stores quantum information in what a group of anyons can merge into, which no single anyon shows. Anyons are particle-like patterns in flat systems. Swapping non-Abelian anyons, called braiding, then acts as a gate that depends only on the braid. In the ideal model small local disturbances cannot change the information. In real devices errors become rarer, but not zero."
 myth:
   claim: "Braiding Majorana or Ising anyons is enough for universal quantum computing."
-  truth: "Standard Ising-anyon braids preserve encoded Pauli operators (and can leak from some code spaces); Fibonacci anyons can approximate arbitrary gates by braiding."
+  truth: "Ising braids turn every Pauli operator into a Pauli operator, so they give only Clifford gates. At least one other gate is needed. Fibonacci anyons are different: their braids alone can come as near as you like to every gate."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -13,23 +13,55 @@ import { lab, guess } from '../../lib/sims/topological-model.ts';
 
 <Depth level="kid">
 
-Imagine braiding several strings. Pull them gently into different shapes without passing one through another and the braid remains the same. In a quantum model, special particles can carry information in how they belong together, rather than in any single particle. In the ideal model, widely separated particles hide their shared information from operations near just one particle that stay within the protected states. Exchanging the particles in different orders can perform different operations. Some types of particles can get as close as needed to any operation with braids alone, while others need an extra resource. The string picture breaks because the information is a quantum state of the particles together, and actual devices can still suffer errors.
+Let three strings hang side by side. Swap two neighbours, then two others, and so on. You get a braid. You can bend the strings a little, and it is still the same braid. Only the swaps and their order matter.
+
+In theory, some flat systems hold special particle-like spots. A group of them can store information together, and no single one holds it. So a small disturbance near one of them cannot read the information or change it.
+
+Now swap the spots slowly. Their paths in time make a braid, and the braid changes the stored information. So the braid is a step of a computation, and a small wobble on the way does no harm.
+
+There are different kinds of these spots. With one kind, braids alone can come as close as you like to every step a quantum computer needs. With another kind, braids give only a short list of steps, and one more tool is needed.
+
+The picture breaks here: strings are ordinary things, but the stored information is a quantum state. And no real device is perfect. The spots are never infinitely far apart, and heat can make extra ones that spoil the braid.
 
 </Depth>
 
 <Depth level="student">
 
-Non-Abelian anyons encode information in their joint fusion channel: which total type the particles can combine into. In the ideal topological limit, local operators confined near one separated anyon act trivially on the fixed fusion space; ideal adiabatic braid operations depend on exchange topology rather than precise paths, up to common phase. The lab represents a two-dimensional fusion space of Ising anyons. Two adjacent exchanges act like 90° Z and X rotations up to global phase; their order matters, while specific three-exchange words agree. Ising braids alone preserve the signed Pauli group in the fixed-parity model (some encodings can leak) and need an extra resource such as a magic state. Fibonacci anyon braids alone are approximately [universal](/learn/universal/). For example, from fusion state 0 the word 1–2–1 gives equal ideal chances of 0 and 1. Actual protection depends on separation, gaps and physical errors.
+**Where the information is.** [Anyons](/learn/anyons/) are particle-like patterns in flat systems. Bring two of them together, and they merge into one particle or into nothing. This is called **fusion**. For **non-Abelian** anyons the result is not fixed, even if you know both of them. The possible results are the basis states of a quantum state space, the **fusion space**.
+
+The lab uses four **Ising anyons** that together fuse to nothing. If the first pair fuses to nothing, the state is |0⟩. If it fuses to a particle called ψ, the state is |1⟩. That is one qubit.
+
+**What is protected.** In the ideal model the anyons are far apart. Then something that acts near only one of them cannot tell |0⟩ from |1⟩ and cannot change them. At a finite distance a small effect is left. It falls exponentially with the distance. Heat can also make extra anyons. So errors become rare, not impossible.
+
+**Gates.** Swap two neighbours slowly. Up to a global phase, the gate depends only on the braid, not on the exact path. In the lab, braid 1–2 is a turn by 90° about z, and braid 2–3 is a turn by 90° about x. The order matters. Start in |+⟩: the word "1 then 2" gives |0⟩ for sure, but "2 then 1" gives 0 and 1 with equal chances. As with strings, 1–2–1 and 2–1–2 are the same braid, so they are the same gate.
+
+**Not every gate.** With 90° turns about z and x you can make only 24 different one-qubit gates, up to a global phase. These are the one-qubit [Clifford gates](/learn/clifford-group/). They turn each of X, Y and Z into one of ±X, ±Y and ±Z. So Ising braids need extra help, for example a T gate. It can come from a [magic state](/learn/magic-states/), made without this protection and then cleaned. Another kind, the **Fibonacci anyons**, needs no extra gate. Their braids alone are approximately [universal](/learn/universal/).
+
+As of December 2026 it is still disputed whether any device holds a topological qubit. The lesson [Topological qubits and Majoranas](/learn/topological/) gives the claims and the objections.
 
 </Depth>
 
 <Depth level="engineer">
 
-For four Ising anyons with fixed total vacuum charge, the fusion basis has dimension two: |0⟩ labels first-pair charge 1 (vacuum), and |1⟩ labels ψ. In one convention $R=\operatorname{diag}(e^{-i\pi/8},e^{3i\pi/8})$ and $F=H$. Removing the common braid phase gives generators $B_1=R_Z(\pi/2)$ and $B_2=R_X(\pi/2)$. They obey $B_1B_2B_1=B_2B_1B_2$ but do not commute. The information is stored nonlocally in fusion channels. In the ideal topological model, projection of an operator supported near at most one isolated anyon onto the fixed fusion space is a scalar; ideal adiabatic braid topology determines the gate up to common phase. Leakage, finite separation, nonadiabatic motion and other practical errors remain possible. On this logical qubit Ising braids generate the 24-element Clifford [group](/learn/groups/) modulo phases and require a non-Clifford resource for universality. Fibonacci braids alone are dense on suitable encoded spaces (Freedman, Larsen and Wang). See [Nayak et al.](https://arxiv.org/abs/0707.1889) for the Ising fusion basis and [Freedman, Larsen and Wang](https://arxiv.org/abs/quant-ph/0001108) for density. This lab models ideal fusion matrices, not particle dynamics or noise.
+**Ising fusion space.** The types are 1 (vacuum), σ and ψ, with σ×σ = 1+ψ, σ×ψ = σ and ψ×ψ = 1 ([Nayak et al., equation 7](https://arxiv.org/pdf/0707.1889v2#page=5)). For $2n$ σ anyons with a fixed total charge 1 or ψ, the dimension is $2^{n-1}$: each of the n pairs gives 1 or ψ, and the total fixes the last pair. Four anyons with total charge 1 give one qubit: |0⟩ if the first pair has charge 1, |1⟩ if it has charge ψ.
+
+**Braid matrices.** In one convention $R=\operatorname{diag}(e^{-i\pi/8},e^{3i\pi/8})$ and $F=H$. R swaps the first pair. F changes to the basis in which the second and third anyon have a definite charge, so the swap 2–3 is $FRF$. Without the common phase $e^{i\pi/8}$ the generators are $B_1=R_Z(\pi/2)$ and $B_2=R_X(\pi/2)$. They obey $B_1B_2B_1=B_2B_1B_2$ and do not commute.
+
+**Only Clifford gates.** $B_1$ maps X→Y, Y→−X, Z→Z, and $B_2$ maps X→X, Y→Z, Z→−Y. So every word maps signed Paulis to signed Paulis. On this qubit the braids generate all 24 Clifford gates modulo phase. More σ anyons do not help: with the total charge fixed, braids still give only Clifford gates. If each qubit has its own four anyons, a braid between two qubits can also leak out of the code space. So the braids stay inside the Clifford [group](/learn/groups/), and a universal set needs operations from outside it. [Bravyi (2006)](https://arxiv.org/pdf/quant-ph/0511178v1#page=1) showed that these may be very noisy, with errors up to about 14%, if the braids and fusions are perfect.
+
+**Fibonacci anyons.** There is one nontrivial type, with τ×τ = 1+τ. For n anyons τ with total charge 1 the dimension is the Fibonacci number $F_{n-1}$, and with total charge τ it is $F_n$ ($F_1=F_2=1$). So three τ with total charge τ give one qubit. With $\varphi=(1+\sqrt5)/2$, one convention is
+
+$$
+R=\begin{pmatrix}e^{-4\pi i/5}&0\\0&e^{3\pi i/5}\end{pmatrix},\qquad F=\begin{pmatrix}\varphi^{-1}&\varphi^{-1/2}\\\varphi^{-1/2}&-\varphi^{-1}\end{pmatrix}.
+$$
+
+The braids of $R$ and $FRF$ are dense in the one-qubit gates, up to phase. For six anyons, [Freedman, Larsen and Wang (2002), Theorem 4.1](https://arxiv.org/pdf/quant-ph/0001108v2#page=17) prove density on the spaces of dimension 5 and 8, and from this they build a universal computer.
+
+**What is protected.** Let P project on the fusion space of anyons that are far apart, and let O act near at most one of them. Ideally $POP=c\,P$ with a number c, so O can neither read nor change the state. In a real system the fusion states split in energy by an amount that falls exponentially with distance. A swap must be slow compared with the inverse gap $1/\Delta$, but fast compared with the inverse of this splitting ([p. 7](https://arxiv.org/pdf/0707.1889v2#page=7)). Stray thermal anyons are rare, about $e^{-\Delta/2T}$ with $k_B=1$, but not absent ([p. 60](https://arxiv.org/pdf/0707.1889v2#page=60)). Disorder and swaps that are too fast also cause errors.
 
 </Depth>
 
-<Lab title="Compare braid words" intro="Change the braid word and input; inspect its action on the Pauli gates, the braid relation and the reverse-order gap." model={["Exact simulation", "Sampled from ideal model"]} notShown="Physical anyon creation, readout or protection; the braid matrices model Ising anyons, not universal braiding or robust hardware.">
+<Lab title="Compare braid words" intro="Choose a braid word and a start state. At the last step, see what the word does to X, Y and Z, and what changes if you swap the order." model={["Exact simulation", "Sampled from ideal model"]} notShown="How anyons are made, moved or read out, noise, and protection against it. These are Ising braids only, so no universal gate set.">
   <Guess {...guess} />
   <GateLab id="topological-model" lab={lab} />
 </Lab>

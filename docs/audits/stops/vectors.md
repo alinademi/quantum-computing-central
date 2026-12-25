@@ -69,3 +69,11 @@ Repairs after the review of #645. Line numbers refer to this revision.
 |---|---|---|---|
 | ve-01b | A real vector takes real scalars; a complex vector takes real or complex ones (line 28) | PROVEN | Real times real is real, and complex times real or complex is complex, in each entry; i times (1, 0) leaves the real columns |
 | ve-02b | The arrow picture breaks for longer lists and for complex entries, each made of two ordinary numbers (line 20) | PROVEN | x + iy is fixed by the real pair (x, y) |
+
+## Changed claims, 2026-12-25, revision a014618cf4477b571b6179dc36a98b10e10cd241
+
+P3 found by the second review, fixed in a014618cf4477b571b6179dc36a98b10e10cd241 (line 28). "A real vector takes real scalars" (ve-01b) clashed with the lab, which accepts the scalar i on (3, 4).
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ve-01c | A real scalar keeps a real vector real; a complex scalar can make its entries complex | PROVEN | Real times real is real; i(3, 4) = (3i, 4i). "Can", because i times the zero vector is still real |

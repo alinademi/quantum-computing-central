@@ -72,3 +72,14 @@ Repairs after the review of #645. Line numbers refer to this revision.
 |---|---|---|---|
 | sm-12c | Every column sums to 1, because exactly one output happens | PROVEN | For a fixed input the outputs exclude each other and cover every case, so their chances add up to 1 |
 | sm-10b | There is one amplitude for each outcome of a measurement, and its squared size gives the chance of that outcome (pure state) | SOURCE-VERIFIED | Watrous p. 12; same rule as sm-10 |
+
+## Changed claims, 2026-12-25, revision a014618cf4477b571b6179dc36a98b10e10cd241
+
+P2 found by the second review, fixed in 99db83daab5fd85b60ae6b920e72f36a1ffdfa68 (line 20). The repair above had dropped the condition "in that basis".
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| sm-10b | "There is one amplitude for each outcome of a measurement, and its squared size gives the chance of that outcome" (revision 847d8f241c5d83a0b1ad3663638e8a21f15047a9, line 20; replaced) | FALSE | The amplitudes (1/√2, 1/√2) belong to the results 0 and 1. Measured in the plus/minus basis this state gives chances 1 and 0, not 1/2 and 1/2. The line did not tie the list to the measurement |
+| sm-10c | Write the state as a list with one amplitude for each result of a chosen measurement. The squared size of each amplitude then gives the chance of that result (pure state) | SOURCE-VERIFIED | Watrous p. 17 (PDF 23), "Measuring quantum states": the rule for a standard basis measurement; p. 12 (PDF 18): entries and norm. For another orthonormal basis, a unitary takes it to the standard basis and the list to the amplitudes in that basis. For the state above the plus/minus list is (1, 0), with chances 1 and 0 |
+
+Citation correction: row sm-10 and the source table name p. 12 for this rule. That page gives the state vectors and their norm only; the rule for the chances is on p. 17 (PDF 23), read 2026-12-25 in the same file.

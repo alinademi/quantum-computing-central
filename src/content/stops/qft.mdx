@@ -72,7 +72,7 @@ with the limit $L/N$ where $ry/N$ is an integer. The peaks are near the multiple
 
 </Depth>
 
-In the lab, "Basis 1" is a list with one entry, at place 1. "Even positions" has an entry at every second place, and so on. "Uniform" has the same entry at every place. H mixes two waves. CP turns a wave by the angle in its name if both of its qubits are 1. SWAP trades two qubits. A small † marks a step done backward. "Peak spacing N/r" is the number of places divided by the length of the repeat. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+In the lab, "Basis 1" is a list with one entry, at place 1. "Even positions" has an entry at every second place, and so on. "Uniform" has the same entry at every place. H mixes two waves. CP turns a wave by the angle in its name if both of its qubits are 1. SWAP trades two qubits. The inverse QFT is the QFT done backward, and a small † marks a step done backward. "Peak spacing N/r" is the number of places divided by the length of the repeat. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="See the frequency peaks" intro="Choose the number of qubits and an input pattern, then follow the QFT or its inverse gate by gate." model={["Exact simulation", "Sampled from ideal model"]} notShown="Loading a general list, reading out all coefficients, and building the small phase gates from a finite gate set. The gate counts take a controlled phase of any angle as one gate. The fast Fourier transform prints all coefficients, which is another task than sampling one reading.">
   <Guess {...guess} />

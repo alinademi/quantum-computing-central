@@ -62,7 +62,7 @@ The gap of 1 against $2^{n-1}+1$ queries therefore exists only if no error at al
 
 </Depth>
 
-In the lab, "Function" says which inputs give 1. "Parity" gives 1 for an odd number of 1s. "Threshold half" gives 1 if the first bit is 1. "Only zero marked" gives 1 only if all bits are 0, so it breaks the promise. The last wire is the target. "Number of ones" counts the inputs that give 1, and "Ideal zero-string probability" is the chance to read only zeros.
+In the lab, "Function" says which inputs give 1. "Parity" gives 1 for an odd number of 1s. "Threshold half" gives 1 if the first bit is 1. "Only zero marked" gives 1 only if all bits are 0, so it breaks the promise. The last wire is the target. "Readout" shows the input alone, or, with "Hypothetical all-wire readout", every qubit. "Number of ones" counts the inputs that give 1, and "Ideal zero-string probability" is the chance to read only zeros.
 
 <Lab title="Make the zero result disappear" intro="Choose 2 to 4 input bits and a function. Follow the circuit with one query, compare the ideal chance of the string with only zeros, and run shots. One function breaks the promise." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built, and the classical methods. The comparison counts uses of the oracle under the promise: one quantum query, 2^(n−1) + 1 classical queries for an answer that is always right, or a few random ones if a small error is allowed.">
   <Guess {...guess} />

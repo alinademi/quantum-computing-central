@@ -78,7 +78,7 @@ also for adaptive and randomized methods. For success 2/3 this needs $T$ of at l
 
 </Depth>
 
-In the lab, "Nonzero hidden mask" is the secret s. The wires q0 to q2 hold the input x, and q3 to q5 hold f(x), which is the smaller number of the pair. "Allowed equations" lists the strings y that can come out. "Rank needed" is how many independent ones you need. Each shot is one run. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+In the lab, "Nonzero hidden mask" is the secret s. The wires q0 to q2 hold the input x, and q3 to q5 hold f(x), which is the smaller number of the pair. "Allowed equations" lists the strings y that can come out. "Rank needed" is how many independent ones you need. Each shot is one run. "Readout" shows the input alone, or, with "Hypothetical all-wire readout", every qubit. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="Find the XOR constraints" intro="Choose a nonzero mask, follow the state of both registers, and see which strings y one run can give. Run shots to collect many of them." model={["Exact simulation", "Sampled from ideal model"]} notShown="Solving the equations for the mask, and the classical search. The comparison counts uses of an oracle that keeps the promise: fewer than n + 1 quantum queries on average, or about 2^(n/2) classical ones.">
   <Guess {...guess} />

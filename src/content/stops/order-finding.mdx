@@ -42,11 +42,13 @@ $$|u_s\rangle=\frac1{\sqrt r}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\bmod N\rangle.$
 
 U moves term k to term k+1, so $U|u_s\rangle=e^{2\pi is/r}|u_s\rangle$. Also $\frac1{\sqrt r}\sum_s|u_s\rangle=|1\rangle$, since the phases cancel for every $k\ne0$. So phase estimation on the start state $|1\rangle$ acts as if s were drawn at random, each with chance 1/r. Nobody has to prepare a $|u_s\rangle$.
 
-**Enough bits.** Let N have n bits. Use $t=2n$ counting bits, so $Q=2^t>N^2$. Given s, the outcome y nearest to $Qs/r$ has chance at least $4/\pi^2$. Then
+**Enough bits.** Let N have n bits. Use $t=2n$ control qubits (the lab calls them counting bits), so $Q=2^t>N^2$. Given s, the outcome y nearest to $Qs/r$ has chance at least $4/\pi^2$. Then
 
 $$\left|\frac yQ-\frac sr\right|\le\frac1{2Q}<\frac1{2r^2}.$$
 
 By Legendre's theorem (strict inequality, see [continued fractions](/learn/continued-fractions/)) the reduced form of s/r is a convergent of y/Q. It is the last convergent with a denominator below N: two different fractions with denominators below N are more than $1/N^2>1/Q$ apart, so only one can be this close, and later convergents are only closer.
+
+[Phase estimation](/learn/phase-estimation/) has a rule for more control qubits, which makes a large error rare. Here t = 2n has none of these extra qubits: a run that misses is noticed by the test below and repeated. To miss less often, ask that rule for 2n + 1 correct bits. The error is then again at most $1/2^{2n+1}<1/(2N^2)$.
 
 **From the fraction to r.** The reduced denominator is $r/\gcd(s,r)$. It always divides r and equals r when $\gcd(s,r)=1$. Let $\varphi(r)$ count the numbers from 1 to r that share no factor with r. One run then gives r with chance at least
 
@@ -60,9 +62,13 @@ over the primes p that divide r, because the full power of p is lost only if p d
 
 **The test.** A run can also miss the nearest y and give a wrong candidate. Keep a candidate d only if $a^d\equiv1\pmod N$. Then d is a multiple of r, not always r itself. The smallest d kept after several runs is r with high probability.
 
-**Cost.** The controlled power $U^{2^j}$ is not $2^j$ uses of U. It multiplies by the constant $a^{2^j}\bmod N$, which a classical computer finds first by repeated squaring. The 2n controlled multiplications take $O(n^2)$ gates each with schoolbook [arithmetic](/learn/quantum-arithmetic/) and clean helper qubits, so one run takes $O(n^3)$ gates, with the small phase rotations counted as one gate each. The classical steps take polynomial time too. Walking through the powers of a takes r steps, and r can be as large as N − 1, exponential in n. That is one classical method, not a proven limit. No polynomial-time classical method is known. One would also [factor N](/learn/shor/) in polynomial time.
+**Cost.** The controlled power $U^{2^j}$ is not $2^j$ uses of U. It multiplies by the constant $a^{2^j}\bmod N$, which a classical computer finds first by repeated squaring. With schoolbook [arithmetic](/learn/quantum-arithmetic/) and clean helper qubits, each of the 2n controlled multiplications is $O(n)$ additions mod N with $O(n)$ gates each. So one run takes $O(n^3)$ gates, with the small phase rotations counted as one gate each. The classical steps take polynomial time too.
+
+Walking through the powers of a takes r steps, and r can be as large as N − 1, exponential in n. That is one classical method, not a proven limit. No polynomial-time classical method is known. One would also [factor N](/learn/shor/) in polynomial time.
 
 </Depth>
+
+In the lab, "Modulus" is N, the number of spots on the clock, and "Base" is a, the factor of each step. "Counting bits" is t. "Successive residues" are the spots of the loop, and "Order" is its length. A "Phase" row gives the chance of one reading y/2ᵗ. "Convergents" are the simple fractions that continued fractions find near a reading. "Ideal probability that a convergent has benchmark order" is the chance that one of them has the right denominator.
 
 <Lab title="Find a repeating remainder" intro="Choose a modulus N, a base a and four, six or eight counting bits. See the loop of powers, the ideal chance of each outcome, and the convergents of up to six of the likeliest outcomes. The benchmark row adds the chances of all outcomes that have a convergent with the right denominator. The proof asks for 2n counting bits, and only N = 15 with eight bits has that many. Try N = 35 and a = 2 with four bits, then with eight." model={["Classical demo", "Ideal probabilities"]} notShown="The controlled multiplications and the inverse QFT as gates. The computer finds the loop by walking it, and the odds assume an ideal circuit. Choosing and testing a denominator is left to you.">
   <Guess {...guess} />

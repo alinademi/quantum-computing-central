@@ -62,6 +62,8 @@ because $\prod_j(1+z^{2^j})=\sum_kz^k$ with $z=e^{2\pi i\delta}$. This is exactl
 
 </Depth>
 
+In the lab, "Eigenphase" is the hidden part of a turn, and "Output bits" is the number of digits that you ask for. "Controlled power used" says how many times U acts in this round. "Turned back before the last H" is the correction from the digits already read. "Output resolution" is the distance between two neighboring results.
+
 <Lab title="Recycle a probe" intro="Choose an eigenphase and two to five output bits. Each step adds one round and shows the ideal odds of the digits read so far. The last step gives the odds of the whole result." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="How the controlled powers of U are built, and the time that reset, readout and feedback take on a device. Kitaev's method with repeats is not in this lab.">
   <Guess {...guess} />
   <GateLab id="iterative-qpe" lab={lab} />

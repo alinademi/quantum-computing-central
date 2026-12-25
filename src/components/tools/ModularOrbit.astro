@@ -13,7 +13,8 @@ const {mode}=Astro.props;
  <div class="algorithm-scroll" role="region" aria-label="Orbit and result" tabindex="0"><dl class="algorithm-data"></dl></div>
 </qce-modular-orbit>
 <script>
- import {lab as order,odds} from '../../lib/sims/order-finding.ts';
+ import {lab as order} from '../../lib/sims/order-finding.ts';
+ import {chance} from '../../lib/sims/chance-text.ts';
  import {lab as shor} from '../../lib/sims/shor.ts';
  import {orbit,gcd} from '../../lib/sims/algorithm-fourier.ts';
  import {connect,select,put,textAt,ink,rule,signal,hot,paper,rows} from '../../lib/algorithm-ui.ts';
@@ -30,7 +31,7 @@ const {mode}=Astro.props;
    points.forEach((p,i)=>{const mid=isShor&&n%2===0&&i===n/2;put(s,'circle',{cx:p.x,cy:p.y,r:n>16?8:13,fill:i===0?signal:mid?hot:paper,stroke:ink});put(s,'text',{x:p.x,y:p.y+4,'font-size':n>16?9:11,'text-anchor':'middle',fill:i===0||mid?'var(--on-signal)':ink},String(r[i]));});
    textAt(s,cx,cy-3,'× '+a+' mod '+N);textAt(s,cx,cy+14,n+' steps to return');
    select(this,'.algorithm-status').textContent='N = '+N+', a = '+a+', start residue 1. Orbit: '+r.join(' → ')+' → 1. Order '+n+'.'+(isShor?' '+steps.at(-1)!.title+'. '+steps.at(-1)!.note:'');
-   const info=steps.flatMap(x=>x.rows??[]);if(!isShor){const dist=steps.at(-1)!.distribution!;info.push(...dist.labels.map((l,i)=>row('Phase '+l+' probability',odds(dist.p[i]))));}
+   const info=steps.flatMap(x=>x.rows??[]);if(!isShor){const dist=steps.at(-1)!.distribution!;info.push(...dist.labels.map((l,i)=>row('Phase '+l+' probability',chance(dist.p[i]))));}
    rows(select(this,'dl'),info.map(x=>row(x.label,approx(x.value))));
   });
  }}

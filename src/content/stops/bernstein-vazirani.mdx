@@ -62,7 +62,7 @@ where $N=2^n$ and $d_t$ is the number of inputs with $f(x)\ne t\cdot x$. These s
 
 </Depth>
 
-In the lab, "Hidden string" is the secret s: 101 means that the first and the third bit count. The last wire, q3, is the target. Each CNOT is there for one 1 in s, and all the CNOTs together are one use of the oracle. For 000 there is no CNOT, because this oracle does nothing. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+In the lab, "Hidden string" is the secret s: 101 means that the first and the third bit count. The last wire, q3, is the target. Each CNOT is there for one 1 in s, and all the CNOTs together are one use of the oracle. For 000 there is no CNOT, because this oracle does nothing. "Readout" shows the input alone, or, with "Hypothetical all-wire readout", every qubit. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="Decode a secret string" intro="Pick a hidden string and follow the gates of the oracle to the final reading." model={["Exact simulation", "Sampled from ideal model"]} notShown="The classical method, and oracles for other functions. The comparison counts uses of the oracle: one quantum query, or n classical queries. One query is not one gate.">
   <Guess {...guess} />

@@ -28,7 +28,7 @@ The picture breaks because an ordinary box cannot do this. The quantum box takes
 
 There are four functions f of one bit. f is constant if f(0)=f(1) (00, 11), and balanced if not (01, 10). Which is it?
 
-**Classical.** After one call the other value is still open, so a sure answer takes two calls.
+**Classical.** After one call (query) the other value is open, so a sure answer takes two.
 
 **Quantum.** Start the input in |0⟩, the target in |1⟩, and apply [H](/learn/hadamard/) to both. This makes the target |−⟩=(|0⟩−|1⟩)/√2. One [oracle](/learn/oracles/) call XORs f(x) into it. If f(x)=1, this swaps |0⟩ and |1⟩, so x gets a minus sign ([phase kickback](/learn/phase-kickback/)). A last H makes the two inputs [interfere](/learn/interference/).
 
@@ -56,7 +56,7 @@ After H the amplitude of $|z\rangle$ is $\frac12\bigl[(-1)^{f(0)}+(-1)^{f(1)+z}\
 
 </Depth>
 
-In the lab, "Truth table f(0) f(1)" lists the two values, for example 01. The input is q0 and the target is q1. "Oracle U_f" is the box, used once. "f(0) XOR f(1)" is 0 for equal values and 1 for different ones. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+In the lab, "Truth table f(0) f(1)" lists the two values, for example 01. The input is q0 and the target is q1. "Oracle U_f" is the box, used once. "f(0) XOR f(1)" is 0 for equal values and 1 for different ones. "Readout" shows the input alone, or, with "Hypothetical all-wire readout", every qubit. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="Test one hidden rule" intro="Choose any of the four truth tables. Follow the H gates, one oracle call and the last H, then compare the ideal chances of the input or run shots." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built. The comparison counts uses of the oracle: one quantum query, or two classical queries for an answer that is always right.">
   <Guess {...guess} />

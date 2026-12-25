@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lab, guess, odds as chance } from './order-finding.ts';
+import { lab, guess } from './order-finding.ts';
+import { chance } from './chance-text.ts';
 import { sample } from '../quantum.ts';
 import { approx } from './gate-lab-text.ts';
 
@@ -83,11 +84,11 @@ test('Given edge draws, then a shot never gives an outcome that cannot happen', 
   }
 });
 
-test('Guess: 64/256 is 1/4 although the order of 2 mod 35 is 12, and the named row is on the page', () => {
+test('Guess: 85/256 is close to 4/12 = 1/3 although the order of 2 mod 35 is 12, and the named row is on the page', () => {
   assert.equal(loop(2, 35).length, 12);
-  assert.deepEqual([64 * 4, 256 % 64], [256, 0]);
-  assert.equal(rows({ N: '35', a: '2', t: '8' }).find(r => r.label === 'Outcome 64/256 convergents')!.value, '0/1, 1/4');
+  assert.ok(Math.abs(85 / 256 - 4 / 12) < 1 / 512);
+  assert.equal(rows({ N: '35', a: '2', t: '8' }).find(r => r.label === 'Outcome 85/256 convergents')!.value, '0/1, 1/3, 85/256');
   assert.deepEqual([guess.question, guess.choices, guess.answer, guess.why], [
-    'For N = 35 and a = 2 the order is 12. With eight counting bits a run reads 64, which stands for 64/256. Which denominator does the reduced fraction have?', ['12', '4', '256'], 1,
-    '64/256 = 3/12 = 1/4. The 3 and the 12 share the factor 3, so the denominator is 4 and not the order. Set Modulus to 35, Base to 2 and Counting bits to 8, and find the row "Outcome 64/256 convergents".']);
+    'For N = 35 and a = 2 the order is 12. With eight counting bits a run reads 85, and 85/256 is close to 4/12. Which denominator do the continued fractions give?', ['12', '3', '256'], 1,
+    '4/12 = 1/3. The 4 and the 12 share the factor 4, so the denominator is 3 and not the order. Set Modulus to 35, Base to 2 and Counting bits to 8, and find the row "Outcome 85/256 convergents". The last fraction there with a denominator below 35 is 1/3.']);
 });

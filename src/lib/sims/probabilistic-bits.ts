@@ -48,6 +48,9 @@ export const pair = (v: PVec): string => `(${fmt(v[0])}, ${fmt(v[1])})`;
 /** A rough number for readouts: whole above 10, one decimal below ("4.3", "0.1", "250"). */
 export const approx = (x: number): string => (x >= 10 ? Math.round(x).toLocaleString('en') : String(Math.round(x * 10) / 10));
 
+/** A rough count with its word: "about" values like "75 zeros" or "1 one". */
+export const some = (x: number, word: string): string => `${approx(x)} ${word}${approx(x) === '1' ? '' : 's'}`;
+
 /** Full rectangle of exactly cap dots for one pile in a w by h box, with dots as big as possible. */
 export function pileGrid(w: number, h: number, cap = CAP): { cols: number; rows: number; pitch: number } {
   let best = { cols: 1, rows: cap, pitch: 0 };

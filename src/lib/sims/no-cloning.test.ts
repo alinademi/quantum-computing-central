@@ -253,6 +253,8 @@ test('text: amplitudes, kets, angles and rough counts', () => {
   assert.equal(nc.amp(-0), '0');
   assert.equal(nc.amp(0.0001), '0.0001');
   assert.equal(nc.amp(-0.00008), '−0.00008');
+  assert.equal(nc.amp(Math.cos(Math.PI / 360)), '0.99996'); // the input at 1°: close to 1, not 1
+  assert.equal(nc.amp(-1), '−1.000');
   assert.equal(nc.ket(q.plus()), '0.707|0⟩ + 0.707|1⟩');
   assert.equal(nc.ket(q.minus()), '0.707|0⟩ − 0.707|1⟩');
   assert.equal(nc.ket(q.ket0()), '|0⟩');

@@ -129,10 +129,15 @@ export const fillHeight = (count: number, cols: number, pitch: number): number =
 
 // ---- Text. Real amplitudes only.
 
-/** An amplitude with 3 decimals and a true minus sign. Exact 0 is "0"; a tiny nonzero one keeps one digit ("0.00008"), never "0.000". */
+/** a to d decimals, or with more when that would read 1 and a is not 1. */
+const nearOne = (a: number, d: number): string =>
+  Number(a.toFixed(d)) === 1 && Math.abs(a - 1) > DUST ? nearOne(a, d + 1) : a.toFixed(d);
+
+/** An amplitude with 3 decimals and a true minus sign. Exact 0 is "0"; a tiny nonzero one keeps one digit ("0.00008"), never "0.000",
+ *  and one only close to 1 keeps enough digits not to read 1 ("0.99996"). */
 export function amp(x: number): string {
   if (x === 0) return '0';
-  const a = Math.abs(x), s = a < 0.0005 ? a.toPrecision(1) : a.toFixed(3);
+  const a = Math.abs(x), s = a < 0.0005 ? a.toPrecision(1) : nearOne(a, 3);
   return x < 0 ? `−${s}` : s;
 }
 

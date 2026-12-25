@@ -112,6 +112,9 @@ export function amp(x: number): string {
   return x < 0 ? `−${s}` : s;
 }
 
+/** The same amplitude for sentences, with "about" when it is rounded: "about 0.71", "0.50". */
+const aboutAmp = (x: number): string => `${Math.abs(Math.abs(x) - Number(Math.abs(x).toFixed(2))) < 1e-9 ? '' : 'about '}${amp(x)}`;
+
 /** A chance as "1 in N" when it is exactly 1/N (every chance in this tool is), else a whole percent. */
 export function chance(p: number): string {
   const n = 1 / p;
@@ -151,9 +154,9 @@ export function readout(settings: readonly Setting[], order: Order, shotCounts: 
   const out = [`${n} ${n === 1 ? 'qubit' : 'qubits'}, pure-state vector: ${N} amplitudes.`];
 
   if (on.length === 1) out.push(`Only the amplitude on ${ket(on[0])} is not zero: it is 1.`);
-  else if (on.length === N) out.push(`${N === 2 ? 'Both are' : `All ${N} are`} ${amp(s[0].re)}, so each string has a ${chance(p[0])} chance.`);
-  else if (on.length <= 4) out.push(`Not zero: ${list(on.map((i) => `${amp(s[i].re)} on ${ket(i)}`))}, a ${chance(p[on[0]])} chance each.`);
-  else out.push(`${on.length} are ${amp(s[on[0]].re)}, so each of those strings has a ${chance(p[on[0]])} chance. The other ${N - on.length} are 0.`);
+  else if (on.length === N) out.push(`${N === 2 ? 'Both are' : `All ${N} are`} ${aboutAmp(s[0].re)}, so each string has a ${chance(p[0])} chance.`);
+  else if (on.length <= 4) out.push(`Not zero: ${list(on.map((i) => `${aboutAmp(s[i].re)} on ${ket(i)}`))}, a ${chance(p[on[0]])} chance each.`);
+  else out.push(`${on.length} are ${aboutAmp(s[on[0]].re)}, so each of those strings has a ${chance(p[on[0]])} chance. The other ${N - on.length} are 0.`);
 
   out.push(n === 1 ? 'With one qubit, both orders are the same.' : `Qubit 0 is the ${order === 'left' ? 'leftmost' : 'rightmost'} bit, worth ${weight(0, n, order)} in the entry number.`);
 

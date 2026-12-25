@@ -269,10 +269,10 @@ test('readout: known sentences for the default register in both orders', () => {
   const s: Setting[] = ['1', '0', '+'];
   const L = [0, 0, 0, 0, 47, 53, 0, 0], R = [0, 47, 0, 0, 0, 53, 0, 0];
   assert.equal(m.readout(s, 'left', L),
-    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.71 on |100⟩ (entry 4) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: about 0.71 on |100⟩ (entry 4) and about 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
     'Qubit 0 is the leftmost bit, worth 4 in the entry number. Of 100 shots, 47 gave 100 and 53 gave 101. None gave a string with amplitude 0.');
   assert.equal(m.readout(s, 'right', R),
-    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.71 on |001⟩ (entry 1) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: about 0.71 on |001⟩ (entry 1) and about 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
     'Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 47 gave 001 and 53 gave 101. None gave a string with amplitude 0.');
 });
 
@@ -286,12 +286,13 @@ test('readout: one string, all strings, one qubit, and many strings', () => {
     '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.50 on |000⟩ (entry 0), 0.50 on |001⟩ (entry 1), 0.50 on |100⟩ (entry 4) and 0.50 on |101⟩ (entry 5), a 1 in 4 chance each. ' +
     'Qubit 0 is the leftmost bit, worth 4 in the entry number. Of 100 shots, 30 gave 000, 21 gave 001, 27 gave 100 and 22 gave 101. None gave a string with amplitude 0.');
   assert.equal(m.readout(['+'], 'left', [52, 48]),
-    '1 qubit, pure-state vector: 2 amplitudes. Both are 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
+    '1 qubit, pure-state vector: 2 amplitudes. Both are about 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
   const many = [7, 5, 6, 8, 4, 9, 6, 5, 11, 2, 7, 6, 8, 5, 6, 5];
   assert.equal(m.readout(['+', '+', '+', '+'], 'left', many),
     '4 qubits, pure-state vector: 16 amplitudes. All 16 are 0.25, so each string has a 1 in 16 chance. Qubit 0 is the leftmost bit, worth 8 in the entry number. Of 100 shots, each of these 16 strings got between 2 and 11.');
+  assert.match(m.readout(['+', '+', '+'], 'left', [13, 12, 13, 12, 13, 12, 13, 12]), / 8 amplitudes\. All 8 are about 0\.35, so each string has a 1 in 8 chance\. /);
   const some = new Array(16).fill(0); [0, 1, 2, 3, 8, 9, 10, 11].forEach((i, j) => { some[i] = 10 + j; });
-  assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /8 are 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\. Qubit 0 is the leftmost bit, worth 8 in the entry number\. Of 108 shots, each of these 8 strings got between 10 and 17\. None gave a string with amplitude 0\.$/);
+  assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /amplitudes\. 8 are about 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\. Qubit 0 is the leftmost bit, worth 8 in the entry number\. Of 108 shots, each of these 8 strings got between 10 and 17\. None gave a string with amplitude 0\.$/);
 });
 
 test('readout always states the right number of amplitudes, and says "None gave" only when some amplitude is 0', () => {

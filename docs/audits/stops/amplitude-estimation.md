@@ -65,7 +65,7 @@ With the lab file of `55a30b23`, these tests fail: 2 of 4 in `amplitude-estimati
 
 - F1, P2, L16, L22, L24, L30: Scope items without what a reader needs: the reason for the phases and the bound, larger k, repeats and the median, a count of uses, the lower bound, relative error, means, methods without a Fourier transform and which of them have a proof, the need for A† and depth. "Controlled preparation, inversion" was wrong. The kid text used "coherent circuit" with no picture. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb.
 - F2, P2, L24 and S lines 11 to 13: ae-06, ae-12. New Guess: which true probability is always estimated exactly. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb.
-- F3, P3, S line 9: a rounded chance in the status line now carries "≈", and the text above the lab says how the estimates and chances in the list are rounded. The labels stay plain numbers. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb and fc70c0768bf9d8fef956d5d41669dc73ad0f8180.
+- F3, P3, S line 9: a rounded chance in the status line now carries "≈", and in the list too since ticket #662 changed the shared phase grid. The labels stay plain numbers, and the note in the lab says that they are rounded to four decimal places. The text above the lab no longer says it too. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb and 129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9. Checked again in Chromium, all 72 settings, 2160 chances: "≈" stands exactly where the shown chance differs from the exact one.
 - F4, P3, `docs/references.md`: three links open at the page. Fixed in 2899a6db8f746cf0748d34a458f41bb1ccf4a7c3.
 
 The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from 1 to 128, to find an error above the bound more often than Theorem 12 allows.
@@ -75,7 +75,7 @@ The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from
 - Screen reader (#587). Browsers other than Chromium.
 - The proof of the lower bounds of Nayak and Wu and of Tang and Wright, and the proofs of the QFT-free methods, were not redone; the statements were read at the source.
 
-## Changed claims, 2026-12-25, revision fc70c0768bf9d8fef956d5d41669dc73ad0f8180
+## Changed claims, 2026-12-25, revision 129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

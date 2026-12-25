@@ -54,9 +54,9 @@ On the audited S the new Guess test fails, and the test of the 18 settings passe
 
 - F1, P2, L24, L30, L32: no reason for the two phases and for the error bound, qc-06, qc-07, two letters (B and K) for the grid, nothing on repeats, rounding, the sign of Q under a control, the lower bound, or methods without the Fourier transform. Fixed in 6c1bd735412f2a21759b2fb0a30765414b437b1f; a wide table became a list in b8daffed8d6e141461643a47f8061cdfe13f7b2c.
 - F2, P2, L24, S10: qc-09. New Guess: four of 16 marked, four phase bits. Fixed in 6c1bd735412f2a21759b2fb0a30765414b437b1f.
-- F3, P2, S: nothing said that the counts are rounded. First a "≈" went into each label (6c1bd735412f2a21759b2fb0a30765414b437b1f). The labels are plain numbers again since 32e6f945, and the text above the lab says "rounded to three decimal places". `algorithms-round3-b5.test.ts` is unchanged against main. `amplitude-audit.test.ts` keeps its tolerances and now also checks that each count has exactly three decimals.
+- F3, P2, S: nothing said that the counts are rounded. First a "≈" went into each label (6c1bd735412f2a21759b2fb0a30765414b437b1f). The labels are plain numbers again since 32e6f945, and the note in the lab says that they are rounded to three decimal places. `algorithms-round3-b5.test.ts` is unchanged against main. `amplitude-audit.test.ts` keeps its tolerances and now also checks that each count has exactly three decimals.
 - F4, P3, `docs/references.md`: the 1998 link opens at the theorem, and the 2002 paper is a reader link too. Fixed in 5c71279d34a19f0b4dbc64480a3cc6ffcb9296b0.
-- Not fixed here, P3, P (shared by six lessons): rounded chances have no "≈", and its note speaks of Monte Carlo means and option values on this page too. The paragraph above the lab says that the chances are rounded to six digits. Ticket #662 changes P. Its test of the chance texts passes with this lab file (4 of 4, in a copy).
+- F5, P3, P (shared by six lessons): rounded chances had no "≈", and the note spoke of Monte Carlo means and option values on this page too. Fixed in P by ticket #662. Its note now says the rounding, so the paragraph above the lab no longer says it too (129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9). Checked again in Chromium, all 18 settings, 336 chances: "≈" stands exactly where the shown chance differs from the exact one, and each count is right to three decimals.
 
 The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 against exact sums. The smallest margin over the promised chance was 0.00099, at N = 7, M = 5, K = 64.
 
@@ -66,7 +66,7 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 - Journal versions. The free copies above were read.
 - The proofs of the lower bound of Nayak and Wu and of Theorem 1 of Aaronson and Rall were not checked step by step.
 
-## Changed claims, 2026-12-25, revision d2449a3c8292dd52663b29930d8aac217f099f0b
+## Changed claims, 2026-12-25, revision 129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -79,6 +79,6 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 | qc-16 | Exact M: Θ(√((M+1)(N−M+1))) on average; classical Θ(N) | SOURCE-VERIFIED; PROVEN for the classical part | Theorem 17 and p. 25; Proof 7 |
 | qc-17 | The order of qc-15 without the Fourier transform and without controlled Q | SOURCE-VERIFIED | Aaronson and Rall, Theorem 1 |
 | qc-18 | Guess: about 4.9 | PROVEN | Bins 3 and 13 are the two most likely; test |
-| qc-19 | Labels are plain numbers with three decimals, and the text above the lab says so | PROVEN | Test, all labels. The next version of the phase grid prints the same note and reads the labels as numbers |
+| qc-19 | Labels are plain numbers with three decimals, and the note in the lab says so | PROVEN | Test, all labels |
 | qc-20 | K here is the M of the phase estimation lesson | Notation | Both pages define it as 2^t |
 | qc-11 and the error bound | Second check with other code: N = 3, 6, 10, 16, 21, 64, all M, K = 3, 4, 8, 12, 16, 32 | PROVEN | Least chance inside the bound 0.8140, above 8/π² = 0.8106. −Q gives the chances of N − M marked items for every even K |

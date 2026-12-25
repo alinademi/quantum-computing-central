@@ -14,7 +14,13 @@ import { guess } from '../../lib/sims/zx-calculus.ts';
 
 <Depth level="kid">
 
-Imagine replacing a long circuit drawing with dots and connecting lines. Each dot has a type and an angle written beside it. Two dots of the same type joined by an ordinary wire (without a change of coordinates) fuse into a single dot whose angle is their sum; a full turn counts as no turn. A certain change of coordinates switches one type of dot to the other. Dots can also connect several wires; two such dots joined in a particular way describe a controlled flip. These rules make it possible to simplify a drawing without changing the calculation. The loose line ends are the inputs and outputs, and a rewrite must leave them as they are. Some rewrites also change a plain number that multiplies the whole drawing, so that number must be kept to get the right chances. The picture breaks because these are not ordinary diagrams: each dot represents a mathematical map, and only valid rewrite rules preserve that map.
+Imagine replacing a long circuit drawing with dots and connecting lines. Each dot has a type and an angle written beside it. Two dots of the same type joined by an ordinary wire (without a change of coordinates) fuse into a single dot whose angle is their sum; a full turn counts as no turn. A certain change of coordinates switches one type of dot to the other.
+
+Dots can also connect several wires; two such dots joined in a particular way describe a controlled flip. These rules make it possible to simplify a drawing without changing the calculation.
+
+The loose line ends are the inputs and outputs, and a rewrite must leave them as they are. Some rewrites also change a plain number that multiplies the whole drawing, so that number must be kept to get the right chances.
+
+The picture breaks because these are not ordinary diagrams: each dot represents a mathematical map, and only valid rewrite rules preserve that map.
 
 </Depth>
 
@@ -36,7 +42,11 @@ With these [rewrite rules](/learn/circuit-identities/) you can simplify circuits
 
 <Depth level="engineer">
 
-In the unnormalized convention a Z spider with m inputs and n outputs is $|0\rangle^{\otimes n}\langle0|^{\otimes m}+e^{i\alpha}|1\rangle^{\otimes n}\langle1|^{\otimes m}$. X spiders use |+⟩ and |−⟩ instead. Below, $Z_m^n(\alpha)$ and $X_m^n(\alpha)$ are these maps, and no angle means 0. Same-type spiders joined by ordinary wires fuse by summing phases modulo $2\pi$: the contracted basis index must match on both nodes, so the phase factors multiply. Hadamard edges require separate rules. H on every leg changes color. Joining a 1-to-2 Z spider on the control with a 2-to-1 X spider on the target gives CNOT divided by √2; multiplying by √2 restores its exact matrix. Scalar-free diagrams commonly omit that scalar, but quantitative probabilities require normalization. Since the control label is copied, $P(\beta)_0\,CX\,P(\alpha)_0= P(\alpha+\beta)_0\,CX$. This is spider fusion through a multi-leg Z spider, not just an isolated one-wire identity.
+In the unnormalized convention a Z spider with m inputs and n outputs is $|0\rangle^{\otimes n}\langle0|^{\otimes m}+e^{i\alpha}|1\rangle^{\otimes n}\langle1|^{\otimes m}$. X spiders use |+⟩ and |−⟩ instead. Below, $Z_m^n(\alpha)$ and $X_m^n(\alpha)$ are these maps, and no angle means 0. Same-type spiders joined by ordinary wires fuse by summing phases modulo $2\pi$: the contracted basis index must match on both nodes, so the phase factors multiply.
+
+Hadamard edges require separate rules. H on every leg changes color. Joining a 1-to-2 Z spider on the control with a 2-to-1 X spider on the target gives CNOT divided by √2; multiplying by √2 restores its exact matrix. Scalar-free diagrams commonly omit that scalar, but quantitative probabilities require normalization.
+
+Since the control label is copied, $P(\beta)_0\,CX\,P(\alpha)_0= P(\alpha+\beta)_0\,CX$. This is spider fusion through a multi-leg Z spider, not just an isolated one-wire identity.
 
 Three more rules, with their exact scalars:
 

@@ -13,7 +13,11 @@ import { lab, guess } from '../../lib/sims/mbqc.ts';
 
 <Depth level="kid">
 
-Imagine preparing a big group of linked quantum pieces before the calculation starts. You then ask each piece a carefully chosen question and discard the piece that you have measured. The stored quantum information moves through the group and changes along the way. The answers are random, but you can adjust the next question using the earlier answers so the desired change still happens. You can often keep track of the remaining corrections instead of doing them physically. A line of pieces can carry and change one stored state; a flat grid can also connect stored states, and that is enough for every calculation. The picture breaks because the links are quantum entanglement, not ordinary wires.
+Imagine preparing a big group of linked quantum pieces before the calculation starts. You then ask each piece a carefully chosen question and discard the piece that you have measured. The stored quantum information moves through the group and changes along the way.
+
+The answers are random, but you can adjust the next question using the earlier answers so the desired change still happens. You can often keep track of the remaining corrections instead of doing them physically.
+
+A line of pieces can carry and change one stored state; a flat grid can also connect stored states, and that is enough for every calculation. The picture breaks because the links are quantum entanglement, not ordinary wires.
 
 </Depth>
 
@@ -33,9 +37,15 @@ For example, take input |0⟩, α = 0°, β = 45° and first result 1. If you us
 
 <Depth level="engineer">
 
-For $|\pm_\alpha\rangle=(|0\rangle\pm e^{i\alpha}|1\rangle)/\sqrt2$, measuring one site of a CZ-joined pair yields $X^m H R_Z(-\alpha)|\psi\rangle$ up to global phase, with equiprobable m. Implement measurement by $R_Z(-\alpha)$, H and Z readout. In a two-step chain with intended angles α and β, choose the second angle $(-1)^m\beta$; then the output is $X^{m_2}Z^m H R_Z(-\beta)H R_Z(-\alpha)|\psi\rangle$ up to phase. Keep these known Pauli byproducts in a classical frame and adjust later measurement angles or final interpretation. The lab removes the tracked Pauli factors mathematically to compare the resulting state with the target; physical correction is not necessary. Without adaptation at general angles the remaining operation can differ from the target by a non-Pauli rotation, which the nominal frame does not repair. At Clifford angles, the multiples of $\pi/2$, a wrong sign contributes only a known Pauli, which can also be tracked, so these measurements can all be done at once. In a longer chain the rule is the same at each step: an X in the frame reverses the sign of the next angle, and a Z in the frame flips the next result.
+For $|\pm_\alpha\rangle=(|0\rangle\pm e^{i\alpha}|1\rangle)/\sqrt2$, measuring one site of a CZ-joined pair yields $X^m H R_Z(-\alpha)|\psi\rangle$ up to global phase, with equiprobable m. Implement measurement by $R_Z(-\alpha)$, H and Z readout. In a two-step chain with intended angles α and β, choose the second angle $(-1)^m\beta$; then the output is $X^{m_2}Z^m H R_Z(-\beta)H R_Z(-\alpha)|\psi\rangle$ up to phase.
 
-Four steps with angles α, β, γ and 0 give $R_Z(-\gamma)R_X(-\beta)R_Z(-\alpha)$, because $HR_Z(\theta)H=R_X(\theta)$. These Euler angles reach every one-qubit gate up to phase. A chain has only one logical qubit, so universal cluster computation uses a two-dimensional resource with entangling patterns, as in [Raussendorf and Briegel, Fig. 2](https://arxiv.org/pdf/quant-ph/0010033v1#page=2). Entanglement alone is not enough: one-dimensional cluster states, GHZ states and W states cannot prepare every output state this way, so they are not universal resources in this sense ([Briegel et al., p. 10](https://arxiv.org/pdf/0910.1116v2#page=10)).
+Keep these known Pauli byproducts in a classical frame and adjust later measurement angles or final interpretation. The lab removes the tracked Pauli factors mathematically to compare the resulting state with the target; physical correction is not necessary.
+
+Without adaptation at general angles the remaining operation can differ from the target by a non-Pauli rotation, which the nominal frame does not repair. At Clifford angles, the multiples of $\pi/2$, a wrong sign contributes only a known Pauli, which can also be tracked, so these measurements can all be done at once. In a longer chain the rule is the same at each step: an X in the frame reverses the sign of the next angle, and a Z in the frame flips the next result.
+
+Four steps with angles α, β, γ and 0 give $R_Z(-\gamma)R_X(-\beta)R_Z(-\alpha)$, because $HR_Z(\theta)H=R_X(\theta)$. These Euler angles reach every one-qubit gate up to phase.
+
+A chain has only one logical qubit, so universal cluster computation uses a two-dimensional resource with entangling patterns, as in [Raussendorf and Briegel, Fig. 2](https://arxiv.org/pdf/quant-ph/0010033v1#page=2). Entanglement alone is not enough: one-dimensional cluster states, GHZ states and W states cannot prepare every output state this way, so they are not universal resources in this sense ([Briegel et al., p. 10](https://arxiv.org/pdf/0910.1116v2#page=10)).
 
 The resource uses [entanglement](/learn/entanglement/) from CZ bonds, equivalent to a [CNOT](/learn/cnot/) conjugated by H on its target. Each equatorial [measurement](/learn/measurement/) in the chain removes a site while transferring logical information to its neighbor; a computational-basis measurement generally does not transfer an arbitrary input.
 

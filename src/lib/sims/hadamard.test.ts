@@ -408,3 +408,10 @@ test('words at the edges: one copy of each answer, a chance that rounds to 1, a 
   assert.equal(s.oddsText([1, 1e-20], '0', '1'), '0 with chance >99.9%, 1 with chance <0.1%');
   assert.equal(s.wrapAngle(12.6), 13);
 });
+test('pile grid on box sizes of the page, worked out by hand', () => {
+  // 120 x 126: sqrt(120 * 126 / 100) = 12.3, capped at 12, and 10 x 10 dots fit at once.
+  assert.deepEqual(s.pileGrid(120, 126, 100), { cols: 10, rows: 10, pitch: 12 });
+  // 62 x 126: from sqrt(78.12) = 8.839, three steps of 2% until 7 columns of 15 fit.
+  const g = s.pileGrid(62, 126, 100);
+  assert.deepEqual([g.cols, g.rows, g.pitch.toFixed(3)], [7, 15, '8.319']);
+});

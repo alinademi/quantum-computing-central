@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { c, abs, sub, inner, norm2, rng, matVec, type C } from '../quantum.ts';
-import { guess, directDFT, radixTwoFFT, isPowerOfTwo, mathLab } from './discrete-fourier.ts';
+import { guess, directDFT, radixTwoFFT, isPowerOfTwo, maxDifference, mathLab } from './discrete-fourier.ts';
 import { runMathLab, defaults } from './math-lab.ts';
 import { zadd, zmul, type ZComplex } from './vectors.ts';
 import { qftOps } from './algorithm-fourier.ts';
@@ -174,4 +174,39 @@ test('every readout matches values worked out by hand for lists with no symmetry
   assert.equal(one['Direct DFT coefficients (positive exponent)'], '≈ [5 - 3i]');
   assert.equal(one['FFT complex multiplications'], '0');
   assert.equal(one['FFT complex additions or subtractions'], '0');
+});
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('every row for a length that is not a power of two, every label, and every message', () => {
+  assert.deepEqual(table({ x: '0,1,0' }), {
+    'Transform length N': '3',
+    'Direct DFT coefficients (positive exponent)': '≈ [0.57735027 + 0i, -0.28867513 + 0.5i, -0.28867513 - 0.5i]',
+    'Inverse DFT of the coefficients (recovers input)': '≈ [0 + 0i, 1 + 0i, 0 + 0i]',
+    'Input squared length (exact)': '1', 'DFT squared length': '≈ 1', 'Largest inverse reconstruction error': '≈ 0',
+    'Direct DFT complex multiplications': '9', 'Direct DFT complex additions': '6',
+    'Radix-two FFT': 'Not used: this length is not a power of two. No zero padding.',
+    'Scalar normalization multiplications per transform': '3',
+    'Numerical precision': 'Rounded to 8 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).',
+  });
+  assert.equal(maxDifference([c(1), c(0, 3), c(2)], [c(1), c(4), c(1)]), 5);
+  assert.deepEqual(controls(), [['Input list', '1, -1, 1, -1', '1 to 16 comma-separated entries such as 3 or 1-2i. Whole-number real and imaginary parts between −100 and 100.']]);
+  assert.equal(table({ x: Array(16).fill('0').join(',') })['Transform length N'], '16');
+  assert.equal(refusal({ x: Array(17).fill('0').join(',') }), 'Enter at most 16 entries separated by commas.');
+  assert.equal(refusal({ x: '100-100i,-100+100i' }), 'no error');
+  for (const x of ['1,101', '1,-101', '1,101i', '1,-101i']) assert.equal(refusal({ x }), 'Entry 2: use real and imaginary parts from -100 to 100.');
+  assert.equal(refusal({ x: '' }), 'Entry 1: enter whole-number coordinates such as 3, i or 3-2i (parts from -100 to 100).');
+  for (const f of [directDFT, radixTwoFFT]) {
+    for (const n of [0, 17]) assert.equal(failure(() => f(Array(n).fill(c(0)))), 'The list must have from 1 to 16 entries.');
+    for (const z of [c(NaN), c(0, NaN)]) assert.equal(failure(() => f([z])), 'All parts must be finite numbers.');
+    for (const big of [c(1e308), c(0, 1e308)]) assert.equal(failure(() => f([big, big])), 'The transform exceeded the numerical range.');
+  }
+  assert.equal(failure(() => radixTwoFFT([c(1), c(2), c(3)])), 'The radix-two FFT needs a power-of-two length.');
+  for (const n of [0, -4, 1.5]) assert.equal(isPowerOfTwo(n), false);
+  assert.deepEqual(guess, { question: 'What is the sum of squared magnitudes of the unitary DFT of (1, −1, 1, −1)?', choices: ['≈ 16', '≈ 1', '≈ 4'], answer: 2,
+    why: 'With the starting alternating input, the unitary DFT preserves squared length 1 + 1 + 1 + 1.' });
 });

@@ -70,3 +70,22 @@ test('every readout for every size matches counts built by adding and doubling',
   }
   assert.equal(runMathLab(mathLab,{n:'50'})[3].value,'1125899906842624 (16 digits); 1267650600228229401496703205376 (31 digits)');
 });
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('every label and every message',()=>{
+  assert.deepEqual(table({}),{'Input size n; then 2n':'8; 16','Linear n; then 2n':'8; 16','Quadratic n²; then (2n)²':'64; 256','Exponential 2ⁿ; then 2²ⁿ':'256; 65536',
+    'Linear with factor 100n; then 200n':'800; 1600','Precision':'Exact counts, not measured time or a prediction for a real algorithm.'});
+  assert.deepEqual(controls(),[['Input size n (bits)','8','Whole number from 1 to 128 (up to three digits).']]);
+  for(const n of ['0','129'])assert.equal(refusal({n}),'Enter a whole number of bits from 1 to 128.');
+  for(const n of ['','-1','2.5','0128'])assert.equal(refusal({n}),'Enter a whole number of bits from 1 to 128 (up to three digits).');
+  assert.equal(refusal({n:' 128 '}),'no error');
+  for(const n of [0n,257n])assert.equal(failure(()=>counts(n)),'Input size must be from 1 to 256 bits.');
+  // 2^49 has 15 digits and is shown alone; 2^50 has 16.
+  assert.match(table({n:'49'})['Exponential 2ⁿ; then 2²ⁿ'],/^562949953421312; /);
+  assert.deepEqual(guess,{question:'At n = 8, what are the exact quadratic counts n² and (2n)²?',choices:['8; 16','64; 256','64; 128'],answer:1,why:'With the starting n = 8, doubling n multiplies its square by four.'});
+});

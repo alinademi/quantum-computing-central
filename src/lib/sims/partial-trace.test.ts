@@ -374,6 +374,8 @@ test('counts: an even sweep of the random number gives exactly n times the Born 
   const k2 = pt.counts(pt.pair(0.25, true), shots);
   assert.deepEqual(k2.z, [750, 250]);
   assert.equal(k2.z[0] + k2.z[1], n);
+  // No CNOT at p = 0.25: the +/- test gives + with chance 1/2 + sqrt(3)/4 = 0.93301.
+  assert.deepEqual(pt.counts(pt.pair(0.25, false), shots), { z: [750, 250], x: [933, 67], y: [500, 500] });
   assert.equal(k2.x[0] + k2.x[1], n);
 });
 
@@ -422,6 +424,7 @@ test('words: num, degrees, ketText', () => {
   assert.equal(pt.ketText(pt.pair(0, true)), '|00⟩');
   assert.equal(pt.ketText(pt.pair(1, false)), '|10⟩');
   assert.equal(pt.ketText(q.minus()), '0.71|0⟩ − 0.71|1⟩');
+  assert.equal(pt.ketText([q.c(-0.6), q.c(0.8)]), '−0.60|0⟩ + 0.80|1⟩');
 });
 
 test('made and pairText name the start state and the gates', () => {

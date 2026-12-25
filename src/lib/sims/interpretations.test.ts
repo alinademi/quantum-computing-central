@@ -189,6 +189,13 @@ test('cdf tables: rise from 0 to 1, never fall, and quantile undoes the CDF', ()
   assert.ok(quantile(screen, 0) >= screen.lo && quantile(screen, 1 - 1e-12) <= screen.hi);
 });
 
+test('cdfTable scales a density of any size to end at 1; only the last row of rowTables is the screen table', () => {
+  const flat = cdfTable(() => 3, 0, 2, 4);
+  close(flat.total, 6); assert.deepEqual([...flat.F], [0, 0.25, 0.5, 0.75, 1]); close(quantile(flat, 0.375), 0.75);
+  const rows = rowTables(200, screen);
+  assert.equal(rows[ROWS], screen); close(quantile(rows[0], 0.25), LEFT, 0.05); assert.ok(rows[ROWS - 1] !== screen);
+});
+
 test('the standard bell curve table gives the known quantiles', () => {
   close(quantile(NORMAL, 0.5), 0, 1e-9);
   close(quantile(NORMAL, 0.8413447460685429), 1, 1e-4);
@@ -446,7 +453,7 @@ test('collapse landings over every shot number: a share e^{-N lambda} of the dot
 
 test('tenTo, sizeText and percent', () => {
   assert.equal(tenTo(0), '1'); assert.equal(tenTo(3), '1,000'); assert.equal(tenTo(4), '10⁴'); assert.equal(tenTo(16), '10¹⁶'); assert.equal(tenTo(20), '10²⁰');
-  assert.equal(sizeText(0), '1 particle'); assert.equal(sizeText(2), '100 particles'); assert.equal(sizeText(16), '10 to the power 16 particles');
+  assert.equal(sizeText(0), '1 particle'); assert.equal(sizeText(2), '100 particles'); assert.equal(sizeText(3), '1,000 particles'); assert.equal(sizeText(4), '10 to the power 4 particles'); assert.equal(sizeText(16), '10 to the power 16 particles');
   assert.equal(percent(0), '0%'); assert.equal(percent(1), '100%'); assert.equal(percent(0.5), '50%'); assert.equal(percent(0.8007), 'about 80.1%');
   assert.equal(percent(1e-16), '<0.1%'); assert.equal(percent(1 - 1e-16), '>99.9%'); assert.equal(percent(0, true), '<0.1%'); assert.equal(percent(1, true), '>99.9%');
   assert.equal(percent(0.3679), 'about 36.8%');

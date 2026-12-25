@@ -76,7 +76,7 @@ The earlier record (PB08) has the right result for pb-12. It did not catch the w
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 2adf8b046206305fb8078bfc0e67b7410e8af64d.
 
@@ -89,3 +89,13 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 |---|---|---|---|
 | pb-08c | An amplitude can be a complex number x + yi with i² = -1 and squared size x² + y²; the chance is the size of the amplitude times itself (student); amplitudes set the chances (kid) | SOURCE-VERIFIED | Watrous PDF pp. 18-19; definition of the size |
 | pb-10b | Stochastic matrices keep the entries at least 0 with sum 1; unitary matrices keep the 2-norm (engineer) | PROVEN | each column is a probability vector, so a weighted mean of columns is one too; \|Uv\|² = v†U†Uv = \|v\|² |
+
+Read once more. Fixed in fafb12db0ba634ffe0522be62c2bc939782e04c4.
+
+| Severity | Old text | Status | Why |
+|---|---|---|---|
+| P3 | "A measurement gives 0 with probability \|α\|²" | FALSE in another basis | For \|+⟩ a measurement in the basis \|+⟩, \|−⟩ gives + every time, while \|α\|² = 1/2. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| pb-08d | A measurement in the standard basis gives 0 with probability \|α\|² and 1 with probability \|β\|² (engineer) | SOURCE-VERIFIED | Watrous PDF pp. 18-19 |

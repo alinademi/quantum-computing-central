@@ -42,7 +42,7 @@
 
 744 pairs of angles were set in Chromium, on the old page and again on the new build: point, ket, odds and counts were compared with values from the check script. No difference above the rounding shown. The six named buttons, the view, the drag picture (0 on top, plus to the front left, plus i to the right: right-handed) and the fold were used too.
 
-Planted errors: 26 by hand, all seen by the tests. The change-by-change script made 155 changes; 18 were not seen at first. Two of these could give a wrong result: a draw of exactly 0 when the chance of 0 is 0, and the angle function giving a phi to the state 0 with a global phase (the page does not call that function). These and six text or edge gaps are now closed. In the final run of the script (now also index, function call, order of two arguments) 14 of 206 changes are not seen. One that could show was closed in f5bc3bff07e6314181277ddbf76f6f2ae3c90604: degrees with a long decimal part while the point moves. The last 14 cannot change a number: five swaps where the order cannot matter; three edges where both sides give the same value; the special case at 180 degrees (the general formula gives the same); a half turn added or taken away; two in the pattern of the faint dots; and two parts of the Guess key, where both chances are 50%.
+Planted errors: 26 by hand, all seen by the tests. The change-by-change script made 155 changes; 18 were not seen at first. Two of these could give a wrong result: a draw of exactly 0 when the chance of 0 is 0, and the angle function giving a phi to the state 0 with a global phase (the page does not call that function). These and six text or edge gaps are now closed. In the final run of the script (now also index, function call, order of two arguments) 15 of 216 changes are not seen. One that could show was closed in f5bc3bff07e6314181277ddbf76f6f2ae3c90604: degrees with a long decimal part while the point moves. The last 15 cannot change what a reader sees: five swaps where the order cannot matter; three edges where both sides give the same value; the edge of the tolerance that decides between "=" and "≈", which no angle of the slider meets; the special case at 180 degrees (the general formula gives the same); a half turn added or taken away; two in the pattern of the faint dots; and two parts of the Guess key, where both chances are 50%.
 
 ## Findings
 
@@ -71,10 +71,10 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. Copies are kept ou
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | bl-04b | The height is cos t: 1 at the top, 0 on the equator, -1 at the bottom; at 60 degrees it is 0.5 and the chance of 0 is 1.5/2 = 75% (36) | PROVEN | P2, cos 60 degrees = 1/2 |
-| bl-02b | Going around is called the relative phase, except at the poles; it matters when a gate comes before you measure, because then amplitudes can add up or cancel (21) | PROVEN | P1; [phase](phase.md), P2 |
+| bl-02b | Going around is called the relative phase, except at the poles; it can matter when a gate comes before you measure, because then amplitudes can add up or cancel (21) | PROVEN | P1; [phase](phase.md), P2. After H the chance of 0 is (1 + sin t cos phi)/2, which depends on phi; after Z or S it stays (1 + cos t)/2, and after X it is (1 - cos t)/2, with no phi |
 | bl-06b | phi can change results in other bases (36) | PROVEN | For the X basis P(+) = (1 + sin t cos phi)/2, by P3 |
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 736c6da7616807a9f459e9588a425db3749e3113.
 
@@ -87,3 +87,15 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | bl-01b | Every pure state is one spot on the surface: 0, 1, and every superposition of 0 and 1 (kid) | PROVEN | P1 |
 | bl-02c | Draw x + yi as an arrow to the point (x, y): it has a length and an angle (student) | Definition | direct |
 | bl-03b | The matrices X, Y, Z; x, y, z are the average results, +1 or -1 each time, of measuring them (engineer) | PROVEN | for ψ = (α, β): ⟨X⟩ = ᾱβ + β̄α = 2Re ᾱβ; ⟨Y⟩ = -iᾱβ + iβ̄α = 2Im ᾱβ; ⟨Z⟩ = \|α\|² - \|β\|² |
+
+Read once more. Fixed in d2d8db37d6740951c2736b5457a841308d6fdf6b.
+
+| Severity | Old text | Status | Why |
+|---|---|---|---|
+| P2 | "It matters when a gate comes before you measure" | FALSE as written | X, Z and S are gates, and after them phi still changes no chance of 0 or 1 (bl-02b). |
+| P3 | "only θ, the height" | FALSE as written | θ is an angle; the height is cos θ. |
+| P3 | Readout "z = 1.00" at 5° | FALSE as written | cos 5° = 0.9962, so 1.00 is rounded. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| bl-04c | The readout writes "z =" only where two decimals are exact (0°, 60°, 90°, 120°, 180°), else "z ≈" | PROVEN; tested | all 181 angles of the slider, with the cosine worked out in the test |

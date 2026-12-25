@@ -90,7 +90,7 @@ Errata: a web search on 2026-12-25 for a correction to Brakerski and others and 
 - How each browser fills getRandomValues. The page says its state is hidden.
 - The 2017 supplement of Bierhorst and others: the claim that uses it is unchanged and audited in batch-03.
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 9ab0f72ca12bda7f2e28768a8607c38fa7465529.
 
@@ -104,3 +104,13 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | qr-01b | The state after the gate is \|+⟩; by the Born rule 0 and 1 have equal chances on an ideal qubit (kid, student) | PROVEN | \|1/√2\|² = 1/2 |
 | qr-12c | Entropy: how unpredictable the raw bits are. Extraction: a step that turns them into fewer, nearly uniform bits (engineer) | SOURCE-VERIFIED | the sources of qr-12 and qr-14; the lesson randomness-extraction |
 | qr-15b | Conditional no-signaling: given the side information, the setting of one device does not change the odds of the answer of the other (engineer) | Definition | the lesson di-randomness |
+
+Read once more. Fixed in bcef12eaebe92fa5a1f2e2146534b7c772a58ecb.
+
+| Severity | Old text | Status | Why |
+|---|---|---|---|
+| P3 | Guess: "the readout says all 32 bits of the weak LCG match last time" | FALSE after more bits are added | The readout names the number of bits in the row, which can be more than 32. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| qr-18b | Guess: the readout says all the bits of the weak LCG match last time | PROVEN; tested | the same seed gives the same list, whatever its length |

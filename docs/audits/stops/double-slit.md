@@ -86,7 +86,7 @@ There is no P1. P3, left: at the smallest spacing the readout says "about 12.5 m
 
 The movie files of the papers, other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 5c03090b383fa685a8b4e7d8ad5606b1a9a29bd2 and b2f56222344f433241b74f8f9f569ce519df537d.
 

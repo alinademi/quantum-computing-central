@@ -70,7 +70,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for both. Copies are kept o
 | ph-01b | phi = arg b - arg a, up to whole turns of 2 pi (53) | PROVEN | P1: arg is fixed only up to 2 pi |
 | ph-09b | A measurement that asks plus i or minus i tells 90 from 270 degrees every time (readout) | PROVEN; tested | P3 |
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 583e0a56619e439bed191808134a7dfd3283bd0c.
 
@@ -83,3 +83,13 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 |---|---|---|---|
 | ph-04b | A Hadamard gate, then the usual measurement, measures in the basis plus, minus (kid: another basis; student) | PROVEN | ⟨0\|H = ⟨+\| and ⟨1\|H = ⟨-\| |
 | ph-09c | Before the second H, the state gives +i in the Y basis with probability (1 + sin φ)/2 (engineer) | PROVEN | \|(1 - i e^(iφ))/2\|² = (2 + 2 sin φ)/4. After the second H the state is a phase times (cos φ/2, -i sin φ/2), which gives (1 - sin φ)/2 |
+
+Read once more. Fixed in 6424cf088b7d5ca00232d3c88b41edfb55cce1cc.
+
+| Severity | Old text | Status | Why |
+|---|---|---|---|
+| P3 | "no gate U removes the factor" | FALSE as written | The gate U = e^(-iγ)I gives back the vector without the factor. The state is the same all along. |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ph-02b | The factor passes through every gate unchanged: U e^(iγ)\|ψ⟩ = e^(iγ) U\|ψ⟩ (engineer) | PROVEN | U is linear |

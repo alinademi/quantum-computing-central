@@ -47,7 +47,7 @@ The page was driven in Chromium. All 201 slider values: ket, both squares, both 
 
 Wrong labs were planted in the sim. Before the fix two passed all tests: the counts of 0 and 1 swapped, and a repeat compared with the result before it, not with the first. The sentence and the expected counts had no unit test, because they were written inside the component.
 
-A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 43 of 150 changes passed. Among them were false answers: |0⟩ on fresh copies told that each copy is a new random draw, "|0.710|² = 50%" with an equals sign, and "under 1%" shown for 1%. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. The wider script (also index, real or imaginary part, function call, order of two arguments) found two more false answers on the page: "|0.995|² = 99%" and "|0.760|² = 58%" with an equals sign. Tests for them are in 3a9cec6c2054f8bc51f93b9326360b1315e9911c and f5bc3bff07e6314181277ddbf76f6f2ae3c90604. In the final run 17 of 172 changes pass, and none changes a number, a verdict or an answer: three error texts that the page cannot cause; three swaps in a minimum or maximum; a limit edge and two divisions by a total that is 1 within 1e-12; four parts of the Guess key that are not used; and four comparisons that differ only at a value that is excluded or rounds the same.
+A script then changed each condition, comparison, + - * / and text of the sim, one at a time, and ran the unit tests. After the first repair 43 of 150 changes passed. Among them were false answers: |0⟩ on fresh copies told that each copy is a new random draw, "|0.710|² = 50%" with an equals sign, and "under 1%" shown for 1%. New tests are in b5410d534fd1e0d81350aa9aeed04f2495f06819, with values worked out by hand. The wider script (also index, real or imaginary part, function call, order of two arguments) found two more false texts that no test would have caught: "|0.995|² = 99%" and "|0.760|² = 58%" with an equals sign. The page never showed them; it writes "≈" there. Tests for them are in 3a9cec6c2054f8bc51f93b9326360b1315e9911c and f5bc3bff07e6314181277ddbf76f6f2ae3c90604. In the final run 17 of 172 changes pass, and none changes a number, a verdict or an answer: three error texts that the page cannot cause; three swaps in a minimum or maximum; a limit edge and two divisions by a total that is 1 within 1e-12; four parts of the Guess key that are not used; and four comparisons that differ only at a value that is excluded or rounds the same.
 
 ## Findings
 
@@ -85,7 +85,7 @@ The three Learn more links open at these places. No separate errata search: the 
 - The quality of `Math.random` in each browser. The page says the draws come from it.
 - Nielsen and Chuang 2.2.3, named in the curriculum: no lawful free copy opened.
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 2441802bd30ba3fea4f5abb9f3132f26a600dcf1.
 
@@ -100,3 +100,13 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | me-01b | In a pure state the chance of an answer is the size of its amplitude times itself, called the Born rule (kid) | SOURCE-VERIFIED | Watrous p. 23; de Wolf 1.2.2 |
 | me-02b | In an ideal measurement, one with no errors, the state jumps to the answer it gave (kid) | PROVEN from the postulate | P1 |
 | me-11b | P_j keeps only the ket j part, and dividing by the length gives a unit vector again (engineer) | PROVEN | P1 |
+
+Read once more. Fixed in 1883dd1f70dfab6c6b66c74267ce0409e9396928.
+
+| Severity | Old text | Status | Why |
+|---|---|---|---|
+| P3 | "the error falls like 1/√n" with no limit on p | FALSE at p = 0 and p = 1 | There the deviation √(p(1−p)/n) is 0 for every n (me-14). |
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| me-14b | For 0 < p < 1 the error of k/n falls like 1/√n (engineer) | PROVEN | P5: √(p(1−p)) is a positive number that does not depend on n |

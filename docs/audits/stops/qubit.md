@@ -77,7 +77,7 @@ There is no P1.
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 98b20c4c68e587fa2b859ed7a43a001549754337 and 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21.
 

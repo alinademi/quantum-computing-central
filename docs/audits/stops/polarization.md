@@ -26,7 +26,7 @@
 | po-14 | n equal steps to 90°: cos^(2n)(90°/n), which goes to 1 (62) | n ≥ 1 | PROVEN | n = 1 gives 0, n = 2 gives 1/4, n = 10000 gives 0.99975 | P4 | none |
 | po-15 | Myth: another filter can only block more light (5, 6) | Counterexample | PROVEN | It would be true for filters that only sort | po-05 | none |
 | po-16 | Lab counts, prediction, formula, labels (66-69) | Sampled from the ideal model | PROVEN against own numbers | See Lab | Lab | F2 |
-| po-17 | Guess: 1 in 8; each of the three filters passes half (67) | 0°, 45°, 90° | PROVEN | none broke | P2 | none |
+| po-17 | Guess: 1 in 8; with "Add filter B" ticked and "Angle of filter B" at 45° the readout predicts about 12.5%; each of the three filters passes half of the photons that reach it (67) | 0°, 45°, 90° | PROVEN; tested | the reason named no control | P2; 1/2 × 1/2 × 1/2 = 12.5% | see Changed claims |
 
 ## Proofs
 
@@ -86,7 +86,7 @@ The two Learn more links open at these places. No separate errata search: the fa
 - Feynman Lectures III 11-4, named in the curriculum: the site refuses scripts (403). The lesson does not link it, and no claim rests on it.
 - Real filters: loss, leakage and colour. The page says "ideal" for every number.
 
-## Changed claims, 2026-12-25, revision 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21
+## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 363f327ac51b28aa611df14e20ca4b31658e5631.
 
@@ -97,5 +97,12 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
-| po-02b | An ideal filter asks: along my axis, or across it? The pair of answers is a basis, and a turned filter measures in another basis (kid, student) | PROVEN | P1: the two outcomes are the states at φ and φ + 90°, which are orthogonal. A turn by 90° or 180° gives the same pair of lines; at 90° the two answers change places |
+| po-02b | An ideal filter asks: along my axis, or across it? The pair of answers is a basis, and a filter turned a little measures in another basis (kid, student) | PROVEN | P1: the two outcomes are the states at φ and φ + 90°, which are orthogonal. A turn by 90° or 180° gives the same pair of lines; at 90° the two answers change places |
 | po-01b | One fixed direction and beam shape (spatial mode); two basis states across the direction of travel (answer, student) | SOURCE-VERIFIED | the source of po-01 |
+
+Read once more. Fixed in 161aea62c52165ce643577e901d3e0f879973627.
+
+| Severity | Old text | Status | Why |
+|---|---|---|---|
+| P2 | Guess: "Each of the three filters passes half of its incident photons." | Incomplete | A reason must name the setting where the reader can see the answer. |
+| P3 | "Turn the filter, and you measure in another basis." | FALSE as written | A turn by 90° or 180° gives the same pair of lines (po-02b). |

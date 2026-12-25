@@ -13,7 +13,7 @@ import { guess } from '../../lib/sims/locc.ts';
 
 <Depth level="kid">
 
-Alice and Bob live far apart. Each holds one half of an entangled pair. They can each do anything they like with their own half. They can also phone each other. Together this is called LOCC: local actions and classical messages. What they cannot do is bring the two halves together.
+Alice and Bob live far apart. Each holds one half of an entangled pair. They can each do anything they like with their own half. They can also phone each other. Together this is called LOCC: local actions and ordinary (classical) messages. What they cannot do is bring the two halves together.
 
 When the joint state of a pair is fully known, as here, we count its entanglement in ebits. A Bell pair, the strongest link two qubits can have, is one ebit.
 
@@ -47,7 +47,7 @@ $$
 \sum_{i \le k} \lambda_i(\psi) \le \sum_{i \le k} \lambda_i(\varphi) \quad \text{for every } k.
 $$
 
-One message from Alice to Bob is enough. Since $E$ is Schur-concave, such a conversion never raises $E$. A product state, $\lambda = (1, 0, \dots)$, is majorized only by itself. More generally, a local operator $A\otimes B$ sends a product state to a product state. A separable state is a mixture of product states, so LOCC keeps it separable. The uniform $\lambda$ over $d$ levels is majorized by every $\lambda$ with at most $d$ nonzero entries. "$E$ falls" is not enough: $(0.4, 0.4, 0.2)$ has $E \approx 1.52$ and $(0.5, 0.25, 0.25)$ has $E = 1.5$, yet the $k=2$ sums are 0.8 and 0.75, and the $k=1$ sums run the other way, so neither converts to the other.
+One message from Alice to Bob is enough. Since $E$ is Schur-concave (it never rises when $\lambda$ is replaced by a list that majorizes it), such a conversion never raises $E$. A product state, $\lambda = (1, 0, \dots)$, is majorized only by itself. More generally, a local operator $A\otimes B$ sends a product state to a product state. A separable state is a mixture of product states, so LOCC keeps it separable. The uniform $\lambda$ over $d$ levels is majorized by every $\lambda$ with at most $d$ nonzero entries. "$E$ falls" is not enough: $(0.4, 0.4, 0.2)$ has $E \approx 1.52$ and $(0.5, 0.25, 0.25)$ has $E = 1.5$, yet the $k=2$ sums are 0.8 and 0.75, and the $k=1$ sums run the other way, so neither converts to the other.
 
 Without certainty, a lucky outcome can gain; the average cannot. From $\lambda = (0.9, 0.1)$, Alice measures her half with $M_0 = \mathrm{diag}(\tfrac13, 1)$ and $M_1 = \mathrm{diag}(\tfrac{\sqrt8}{3}, 0)$. Outcome 0, chance 0.2, leaves a Bell pair. Outcome 1 leaves a product state. The average is 0.2 ebits, below 0.47. From a pure state, with every result kept, the expected $E$ never rises under LOCC: a measurement by Alice does not change Bob's state on average, and entropy is concave, so the average entropy of Bob's states after it is at most his entropy before. For the same reason Bob's smallest eigenvalue, here 0.1, cannot rise on average. A Bell pair needs 0.5, so 0.2 is the best possible chance. Luck cannot raise the number of nonzero weights (the Schmidt rank) at all: a local operator never raises the rank of the matrix of amplitudes.
 

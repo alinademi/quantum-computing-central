@@ -297,7 +297,7 @@ const BATCHES = [10, 100, 1000];
         output('theta').textContent = `${truth.theta}°`; output('phi').textContent = `${truth.phi}°`; output('r').textContent = (truth.r / 100).toFixed(2);
         sliders.theta.setAttribute('aria-valuetext', `${truth.theta} degrees${center ? '. At length 0 the direction does not change the state.' : ''}`);
         sliders.phi.setAttribute('aria-valuetext', `${truth.phi} degrees${center ? '. At length 0 the direction does not change the state.' : pole ? '. At a pole, φ does not change the state.' : ''}`);
-        sliders.r.setAttribute('aria-valuetext', `${(truth.r / 100).toFixed(2)}${truth.r === 100 ? ', pure' : truth.r === 0 ? ', completely mixed' : ', mixed'}`);
+        sliders.r.setAttribute('aria-valuetext', `${(truth.r / 100).toFixed(2)}${truth.r === 100 ? ', pure' : truth.r === 0 ? ', fully mixed' : ', mixed'}`);
         const name = presetAt(truth);
         presets.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === name)));
         const have = tally.total.some((n) => n > 0), a = estimate(tally);

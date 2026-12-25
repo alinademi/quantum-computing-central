@@ -45,7 +45,7 @@ const options = STATES.map((s) => ({ id: s.id, label: `${s.name}: ${ebitText(ebi
   </figure>
 
   <p class="tool-readout" aria-live="polite">Pick a start and a target.</p>
-  <p class="note">A simulation of ideal pure states of two parties, with up to four levels each. The weights are the squares of the Schmidt coefficients. Alice and Bob know which state they share. The tool shows one protocol that works (the construction in Nielsen's theorem); a protocol with more rounds cannot do more than the test allows. Mixed states need other tools. Each run's outcome is drawn from your browser's random numbers with the Born rule chances.</p>
+  <p class="note">A simulation of ideal pure states of two parties, with up to four levels each: a level is one of the states |0⟩, |1⟩, |2⟩, |3⟩. The weights are the chances of the matching results 00, 11, 22, 33, the squares of the Schmidt coefficients. Alice and Bob know which state they share. The tool shows one protocol that works (the construction in Nielsen's theorem); a protocol with more rounds cannot do more than the test allows. Mixed states need other tools. Each run's outcome is drawn from your browser's random numbers with the Born rule chances.</p>
 </qce-pair-converter>
 
 <script>

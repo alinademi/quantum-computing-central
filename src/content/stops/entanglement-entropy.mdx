@@ -43,7 +43,7 @@ A finite-dimensional pure state has Schmidt form $|\psi\rangle = \sum_i \lambda_
 
 $$E(\psi) = S(\rho_A) = S(\rho_B) = -\sum_i p_i \log_2 p_i,$$
 
-while $S(\rho_{AB}) = 0$ (Wilde, Theorem 11.2.1). Here $S(\rho)=-\operatorname{tr}(\rho\log_2\rho)$ is the von Neumann entropy in bits, using $0\log_2 0=0$. For a Gibbs equilibrium state, the thermodynamic entropy is $k_B\ln 2$ times $S$. $E = 0$ exactly for products. $E \le \log_2 \min(d_A, d_B)$, with equality exactly when there are $\min(d_A, d_B)$ weights, all equal. $U_A \otimes U_B$ keeps $E$, and $E(\psi_{AB} \otimes \phi_{A'B'}) = E(\psi) + E(\phi)$ across the cut $AA'|BB'$.
+while $S(\rho_{AB}) = 0$ (Wilde, Theorem 11.2.1). Here $S(\rho)=-\operatorname{tr}(\rho\log_2\rho)$ is the von Neumann entropy in bits, using $0\log_2 0=0$. For a system in thermal equilibrium (a Gibbs state), the thermodynamic entropy is $k_B\ln 2$ times $S$. $E = 0$ exactly for products. $E \le \log_2 \min(d_A, d_B)$, with equality exactly when there are $\min(d_A, d_B)$ weights, all equal. $U_A \otimes U_B$ keeps $E$, and $E(\psi_{AB} \otimes \phi_{A'B'}) = E(\psi) + E(\phi)$ across the cut $AA'|BB'$.
 
 For two qubits, $\det \rho_A = |\psi_{00}\psi_{11} - \psi_{01}\psi_{10}|^2$, the quantity from [entanglement](/learn/entanglement/). With $C = 2\,|\psi_{00}\psi_{11} - \psi_{01}\psi_{10}|$,
 
@@ -55,7 +55,7 @@ $$
 E = h(p) = -p\log_2 p - (1-p)\log_2(1-p)
 $$
 
-Also $S(\rho) = \min_U H(\operatorname{diag} U\rho U^\dagger)$ (Aaronson, eq. 11.6): measuring A in any orthonormal basis gives results with Shannon entropy at least $E$, equal in the eigenbasis of $\rho_A$. Every rank-one POVM also gives at least $E$; a general higher-rank POVM can go lower, such as the one-outcome test $\{I\}$, with entropy 0.
+Also $S(\rho) = \min_U H(\operatorname{diag} U\rho U^\dagger)$ (Aaronson, eq. 11.6): measuring A in any orthonormal basis gives results with Shannon entropy at least $E$, equal in the eigenbasis of $\rho_A$. Every [general measurement (POVM)](/learn/povm/) whose parts all have rank one also gives at least $E$; one with parts of higher rank can go lower, such as the one-outcome test $\{I\}$, with entropy 0.
 
 For independent copies of a fixed finite-dimensional pure pair, the optimal asymptotic concentration and dilution rate under local operations and classical communication is $E$ ebits per copy, with error tending to zero. For any $\delta>0$, concentration yields $\lfloor n(E-\delta)\rfloor$ Bell pairs if $E>\delta$, and dilution uses $\lceil n(E+\delta)\rceil$ Bell pairs ([Wilde, Theorem 19.4.1](https://arxiv.org/pdf/1106.1445v8#page=541)). This is not an exact single-copy conversion.
 

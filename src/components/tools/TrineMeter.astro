@@ -53,7 +53,7 @@ const presets = [
   <p class="tool-readout" aria-live="polite">{describe('standard', ANGLE.start, null)}</p>
   <p class="note" data-parts>{partsText('standard')}</p>
   <p class="note">Each dot is one shot: a fresh qubit that started in the state you set, measured once, its outcome drawn at random by the Born rule. A batch is 300 shots. Each dot keeps its own random draw, so changing the state or the measurement moves dots between piles instead of re-rolling them. The picture does not show the state left after a measurement. The dashed line on each pile marks shots × chance. Percents marked ≈ are rounded.</p>
-  <p class="note">In the picture, the solid arrow is the state and the dotted lines are the directions of the parts, with a ring where the arrow's shadow falls on each line. These are real amplitude arrows, not Bloch arrows: a 90° angle between states here corresponds to 180° on the Bloch sphere. The tool reaches only real amplitudes, corresponding to one great circle of the Bloch sphere. The parts and the chances work for every qubit state, only this picture is limited. Ideal qubits, no noise.</p>
+  <p class="note">A projector is the matrix |s⟩⟨s| of one direction: it gives the shadow of an arrow on that line. In the picture, the solid arrow is the state and the dotted lines are the directions of the parts, with a ring where the arrow's shadow falls on each line. These are real amplitude arrows, not Bloch arrows: a 90° angle between states here corresponds to 180° on the Bloch sphere. The tool reaches only real amplitudes, corresponding to one great circle of the Bloch sphere. The parts and the chances work for every qubit state, only this picture is limited. Ideal qubits, no noise.</p>
 </qce-trine-meter>
 
 <script>

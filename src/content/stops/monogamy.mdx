@@ -28,7 +28,7 @@ The pizza picture breaks here: the qubit is not cut into pieces. What is limited
 
 Start three qubits as 000. A Hadamard gate on Alice, then a CNOT from Alice to Bob, gives them the [Bell pair](/learn/entanglement/) (|00⟩ + |11⟩)/√2, Carol still 0. If all three measure 0/1, or all three measure +/− (a Hadamard gate, then 0/1), Bob matches Alice every time in both tests. Carol matches only half the time, in both tests. Her qubit is still 0, whatever Alice gets.
 
-This holds for any two qubits that are maximally entangled: the pair is in a definite joint state of its own, so neither qubit has a link of any kind to a third, not even a shared list.
+This holds for any two qubits that are fully (maximally) entangled: the pair is in a definite joint state of its own, so neither qubit has a link of any kind to a third, not even a shared list.
 
 Add a gate on Bob and Carol only, moving Bob's 1 toward Carol. At the halfway angle, 45°, each matches Alice 75% of the time in 0/1 and about 85% in +/−.
 
@@ -48,7 +48,7 @@ $$
 \tau_{AB}+\tau_{AC}+\tau_{ABC} = 4\det\rho_A \le 1,
 $$
 
-with $\rho_A$ the reduced state of A alone and $\tau_{ABC}\ge 0$ the three-way tangle, the same for any qubit as focus. So $\tau_{AB}+\tau_{AC}\le 1$. For a mixed state, their Eq. 14 gives $\tau_{AB}+\tau_{AC}\le\tau^{\min}_{A(BC)}\le 1$, where the right-hand tangle is the minimum ensemble average of $4\det\rho_A$ over pure-state decompositions of the whole state. The three-way tangle identity above is stated for pure states; the mixed-state bound uses the convex roof. If $\tau_{AB}=1$, then $\rho_{AB}$ is pure: any two independent two-qubit states have a product state among their combinations, so a mixture can always be written with a product state in it, and its tangle is below 1. Whatever the rest of the world holds, a pure pair is a separate factor, so $\rho_{ABC}=\rho_{AB}\otimes\rho_C$: Carol shares no correlation of any kind with Alice.
+with $\rho_A$ the reduced state of A alone and $\tau_{ABC}\ge 0$ the three-way tangle, the same for any qubit as focus. So $\tau_{AB}+\tau_{AC}\le 1$. For a mixed state, their Eq. 14 gives $\tau_{AB}+\tau_{AC}\le\tau^{\min}_{A(BC)}\le 1$, where the right-hand tangle is the minimum ensemble average of $4\det\rho_A$ over pure-state decompositions of the whole state. The three-way tangle identity above is stated for pure states; the mixed-state bound uses that minimum average. If $\tau_{AB}=1$, then $\rho_{AB}$ is pure: any two independent two-qubit states have a product state among their combinations, so a mixture can always be written with a product state in it, and its tangle is below 1. Whatever the rest of the world holds, a pure pair is a separate factor, so $\rho_{ABC}=\rho_{AB}\otimes\rho_C$: Carol shares no correlation of any kind with Alice.
 
 The tool starts as $|000\rangle$, then $H$ on A, a CNOT from A to B, and a rotation by $t$ on B and C that turns $|10\rangle$ into $\cos t\,|10\rangle+\sin t\,|01\rangle$:
 

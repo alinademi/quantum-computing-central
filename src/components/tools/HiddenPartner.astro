@@ -34,9 +34,9 @@ const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0,
 
       <dl>
         <div><dt class="label">The pair</dt><dd data-v="pair">{ket(psi0)}</dd></div>
-        <div><dt class="label">A alone, <var>ρ</var></dt><dd data-v="rho">{rhoText(l0)}</dd></div>
-        <div><dt class="label">Purity of A alone</dt><dd data-v="pa">{purityText(purity(reducedA(psi0)))}</dd></div>
-        <div><dt class="label">Purity of the pair</dt><dd data-v="pp">{purityText(pairPurity(psi0))}</dd></div>
+        <div><dt class="label">A alone, <var>ρ</var> (chances of 0 and 1)</dt><dd data-v="rho">{rhoText(l0)}</dd></div>
+        <div><dt class="label">Purity of A alone (1 pure, 0.5 fully mixed)</dt><dd data-v="pa">{purityText(purity(reducedA(psi0)))}</dd></div>
+        <div><dt class="label">Purity of the pair (1 pure)</dt><dd data-v="pp">{purityText(pairPurity(psi0))}</dd></div>
         <div><dt class="label">Partner reads 0</dt><dd data-v="b0">{branchLine(b0)}</dd></div>
         <div><dt class="label">Partner reads 1</dt><dd data-v="b1">{branchLine(b1)}</dd></div>
       </dl>

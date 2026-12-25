@@ -1,5 +1,5 @@
 ---
-description: "A mixed qubit can be part of a pure joint state. Two purifications of the same state on the same auxiliary system differ by a unitary on that system alone."
+description: "A mixed qubit can be part of a pure joint state. Two purifications of the same state on the same extra system differ by a unitary on that system alone."
 answer: "A purification of a mixed state is a pure state of a bigger system that leaves the mixed state when you ignore the extra part. Every finite-dimensional mixed state has one if the extra system is large enough, and any two purifications of the same state that use the same extra system differ by a unitary gate on that part alone."
 myth:
   claim: "A mixed qubit is really in one exact state, we just do not know which."
@@ -57,7 +57,7 @@ $$
 |\Psi'\rangle = (I \otimes U)|\Psi\rangle.
 $$
 
-If the purifying systems differ in size, an isometry $V$ from the smaller into the larger gives $|\Psi_{\text{larger}}\rangle = (I \otimes V)\,|\Psi_{\text{smaller}}\rangle$.
+If the purifying systems differ in size, an isometry $V$ (a map with $V^\dagger V = I$) from the smaller into the larger gives $|\Psi_{\text{larger}}\rangle = (I \otimes V)\,|\Psi_{\text{smaller}}\rangle$.
 
 A gate on $R$ cannot change $\rho_A$. Measure $R$ in an orthonormal basis $\{|b_k\rangle\}$: result $k$ has chance $q_k = \|(I_A\otimes\langle b_k|)|\Psi\rangle\|^2$. If $q_k>0$, it leaves $A$ in $|\phi_k\rangle = (I_A\otimes\langle b_k|)|\Psi\rangle/\sqrt{q_k}$, and $\sum_k q_k |\phi_k\rangle\langle\phi_k| = \rho_A$. Conversely (Hughston, Jozsa and Wootters): from any purification, every finite pure-state ensemble of $\rho_A$ comes from some [general measurement](/learn/povm/) on $R$; a basis measurement is not always enough.
 

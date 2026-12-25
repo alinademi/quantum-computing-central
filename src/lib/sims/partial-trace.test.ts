@@ -415,7 +415,9 @@ test('words: num, degrees, ketText', () => {
   assert.equal(pt.degrees(0.5), '90°');
   assert.equal(pt.degrees(0), '0°');
   assert.equal(pt.degrees(1), '180°');
-  assert.equal(pt.degrees(0.3), '66.4°');
+  assert.equal(pt.degrees(0.3), 'about 66.4°');
+  // The purity of p = 5% is 0.905: an exact half goes up.
+  assert.equal(pt.num(0.905), '0.91'); assert.equal(pt.num(0.745), '0.75');
   assert.equal(pt.ketText(pt.pair(0.5, true)), '0.71|00⟩ + 0.71|11⟩');
   assert.equal(pt.ketText(pt.pair(0, true)), '|00⟩');
   assert.equal(pt.ketText(pt.pair(1, false)), '|10⟩');
@@ -433,7 +435,7 @@ test('sumText and sumsText show the sum each entry of rho_A is made from', () =>
   assert.equal(pt.sumText(rho, 0, 0), '0.50 + 0');
   assert.equal(pt.sumText(rho, 0, 1), '0 + 0');
   assert.equal(pt.sumText(rho, 1, 1), '0 + 0.50');
-  assert.equal(pt.sumsText(rho), 'top left block: 0.50 + 0 = 0.50; top right block: 0 + 0 = 0; bottom left block: 0 + 0 = 0; bottom right block: 0 + 0.50 = 0.50');
+  assert.equal(pt.sumsText(rho), 'top left block: 0.50 + 0 = 0.50; top right block: 0 + 0 = 0; bottom left block: 0 + 0 = 0; bottom right block: 0 + 0.50 = 0.50.');
   const prod = pt.density(pt.pair(0.5, false));
   assert.equal(pt.sumText(prod, 0, 1), '0.50 + 0');
 });
@@ -557,4 +559,88 @@ test('literal complex pair independently checks conjugation and trace index orde
   const h=Math.SQRT1_2, rho=pt.density([q.c(h),q.c(0),q.c(0,h),q.c(0)]);
   closeM(pt.traceB(rho), [[q.c(0.5),q.c(0,-0.5)],[q.c(0,0.5),q.c(0.5)]]);
   closeM(pt.traceA(rho), [[q.c(1),q.c(0)],[q.c(0),q.c(0)]]);
+});
+
+// ---- Every word a visitor reads, from whole-number arithmetic. p = k percent, so sqrt(p(1-p)) is sqrt(k(100-k)) hundredths.
+
+/** sqrt(m) hundredths, for a whole number m: the text, and whether it is exact. */
+function root(m: number): { text: string; exact: boolean } {
+  let r = 0;
+  while ((r + 1) * (r + 1) <= m) r++;
+  const exact = r * r === m, h = m > r * r + r ? r + 1 : r;
+  return { text: h === 0 ? '0' : h === 100 ? '1' : `0.${String(h).padStart(2, '0')}`, exact };
+}
+const cents = (k: number) => root(k * k).text;
+const ket = (terms: [number, string][]) => {
+  const on = terms.filter(([m]) => m > 0), r = on.map(([m]) => root(m));
+  return `${r.every((x) => x.exact) ? '=' : '≈'} ${on.map(([, name], i) => `${r[i].text === '1' ? '' : r[i].text}${name}`).join(' + ')}`;
+};
+const angle = (k: number) => ({ 0: '0°', 25: '60°', 50: '90°', 75: '120°', 100: '180°' } as Record<number, string>)[k]
+  ?? `about ${Number(((Math.acos(1 - k / 50) * 180) / Math.PI).toFixed(1))}°`;
+
+test('state, sums, matrix and verdict in words, for every setting', () => {
+  for (let k = 0; k <= 100; k++) for (const linked of [true, false]) {
+    const p = pt.fromPercent(k), off = linked ? 0 : k * (100 - k), o = root(off), a = cents(100 - k), b = cents(k);
+    const how = `Started as 00, then RY(${angle(k)}) on A${k === 50 ? ' (on 0 it acts like a Hadamard gate)' : ''}, ${linked ? 'then a CNOT from A to B' : 'and no CNOT'}`;
+    assert.equal(pt.pairText(p, linked), `${how}: |ψ⟩ ${ket([[100 * (100 - k), '|00⟩'], [100 * k, linked ? '|11⟩' : '|10⟩']])}.`);
+    const last = linked ? `0 + ${b}` : `${b} + 0`;
+    assert.equal(pt.sumsText(pt.density(pt.pair(p, linked))),
+      `top left block: ${a} + 0 = ${a}; top right block: ${o.text} + 0 = ${o.text}; bottom left block: ${o.text} + 0 = ${o.text}; bottom right block: ${last} = ${b}.${o.exact ? '' : ` Here ${o.text} is rounded.`}`);
+    // Purity of diag(1-p, p) in ten-thousandths.
+    const q = 10000 - 200 * k + 2 * k * k, h = Math.floor((q + 50) / 100);
+    const sure = k === 0 ? ' The 0/1 test gives 0 every time.' : k === 100 ? ' The 0/1 test gives 1 every time.' : k === 50 ? ' The +/− test gives + every time.' : '';
+    const says = linked && k === 50 ? 'That is I/2, the fully mixed state: a state of A, but not a pure one. A alone gives 50/50 in every basis. Purity tr(ρ_A²) = 0.5, the least a qubit can have.'
+      : linked && k > 0 && k < 100 ? `That is a mixed state: no basis test of A alone is sure. Purity tr(ρ_A²) ${q % 100 ? '≈' : '='} 0.${h}, below 1.`
+      : `That is a pure state: A has a state vector of its own, |φ⟩ ${ket([[100 * (100 - k), '|0⟩'], [100 * k, '|1⟩']])}, and the pair is a product. Purity tr(ρ_A²) = 1.${sure}`;
+    assert.equal(pt.rhoText(p, linked), `Tracing out B leaves ρ_A, with ${a} and ${b} on the diagonal and ${o.exact ? '' : 'about '}${o.text} off it. ${says}`);
+    assert.equal(pt.valueText(p), `${k}% chance of 1 on A in the 0/1 test: RY(${angle(k)})`);
+  }
+});
+
+test('percent: every count of 100, 200 and 300 pairs, tenths exact with halves up', () => {
+  for (const n of [100, 200, 300]) for (let m = 0; m <= n; m++) {
+    const exactTenth = (1000 * m) % n === 0, v = (100 * m) / n;
+    const want = exactTenth ? `${(1000 * m) / n / 10}%` : v < 1 || v > 99 ? `about ${v.toFixed(1)}%` : `about ${Math.floor((200 * m + n) / (2 * n))}%`;
+    assert.equal(pt.percent(m / n), want, `${m} of ${n}`);
+  }
+  assert.equal(pt.percent(57 / 200), '28.5%'); assert.equal(pt.percent(0.0004), '<0.1%'); assert.equal(pt.percent(0.9996), '>99.9%');
+  assert.equal(pt.percent(0.0005), 'about 0.1%'); assert.equal(pt.percent(0.9994), 'about 99.9%'); assert.equal(pt.percent(0.9995), '>99.9%');
+  // No false 1.0% or 99.0%: 1/2 + sqrt(p(1-p)) at p = 40% and 41%.
+  assert.equal(pt.percent(0.5 + Math.sqrt(0.24)), 'about 99%'); assert.equal(pt.percent(0.5 + Math.sqrt(0.2419)), 'about 99.2%');
+});
+
+test('the whole readout, with the Born rule odds for every setting', () => {
+  const shots: pt.Shot[] = [{ test: 'z', u: 0 }, { test: 'x', u: 0 }, { test: 'x', u: 0 }, { test: 'y', u: 0.75 }];
+  for (let k = 0; k <= 100; k++) for (const linked of [true, false]) {
+    const p = pt.fromPercent(k), head = `${pt.pairText(p, linked)} ${pt.rhoText(p, linked)}`;
+    assert.equal(pt.report(p, linked, []), `${head} Measure A on fresh pairs to test this.`);
+    const m = linked ? 0 : k * (100 - k), v = 50 + Math.sqrt(m);
+    const x = Number.isInteger(Math.sqrt(m)) ? `= ${v}%` : v >= 99.95 ? '> 99.9%' : v > 99 ? `≈ ${v.toFixed(1)}%` : `≈ ${Math.round(v)}%`;
+    assert.equal(pt.report(p, linked, shots), `${head} A alone, measured on fresh pairs: 0/1 test, 0 on ${k === 100 ? 0 : 1} of 1 (${k === 100 ? 0 : 100}%); +/− test, + on 2 of 2 (100%); +i/−i test, +i on 0 of 1 (0%). The Born rule from ρ_A gives P(0) = ${100 - k}%, P(+) ${x}, P(+i) = 50%. With up to 2 pairs a test, a typical chance wobble in a count is at most about 1.`);
+  }
+});
+
+test('fixed words of the tool, and a start that does not show the Guess answer', () => {
+  assert.equal(pt.START, 20); assert.doesNotMatch(pt.report(pt.fromPercent(pt.START), false, []), /50/);
+  assert.equal(pt.P_LABEL, 'p, the chance A reads 1 in the 0/1 test'); assert.equal(pt.CNOT_LABEL, 'A CNOT from A to B');
+  assert.deepEqual(pt.TESTS.map(pt.testLabel), ['0/1 test, 100 pairs', '+/− test, 100 pairs', '+i/−i test, 100 pairs']);
+  assert.equal(pt.MATRIX_CAPTION, "The trace cuts the pair's matrix into four 2 by 2 blocks and adds each block's two diagonal entries: that sum is one entry of A's matrix, ρ_A. A filled dot is an entry the trace adds. A ring is an entry it skips: B's bit differs between the row and the column. Dot area follows the entry's size. Here each entry is the amplitude of the row's ket times that of the column's ket. Entries in the picture show two decimals.");
+  assert.equal(pt.PILES_HINT, "Each pair is fresh. A is measured and B is left alone. The dots are results: a solid dot is the first result of the test, a ring is the second. The two percents above each test are the Born rule odds from A's 2 by 2 matrix. Changing the pair clears the results. Most pairs a test holds: 300.");
+  assert.equal(pt.NOTE, 'A simulation of ideal qubits. The tool reaches one family of pairs: started as 00, a gate RY on A, then a CNOT or not. All amplitudes are real, so the +i/−i test of A is always 50/50 here. Every result is drawn with the Born rule odds for the whole pair.');
+  assert.deepEqual(pt.guess.choices, ['0%', '50%', '100%']);
+  assert.equal(pt.guess.question, 'Set "p, the chance A reads 1 in the 0/1 test" to 50% and choose "A CNOT from A to B". That is a Bell pair. In "+/− test, 100 pairs", what is the chance that A gives +?');
+  assert.equal(pt.guess.why, 'At 50% with "A CNOT from A to B", A alone is fully mixed: its matrix is I/2. So every basis test of A gives its two results with equal chance. Press "+/− test, 100 pairs" to see it.');
+});
+
+test('pileGrid: the exact pitch for a few boxes', () => {
+  // 36 by 150 for 300 dots: 4.25 gives 8 x 35 = 280, 4 gives 9 x 37 = 333.
+  assert.deepEqual(pt.pileGrid(36, 150, 300), { pitch: 4, cols: 9 });
+  // 84 by 190: 7.25 gives 11 x 26 = 286, 7 gives 12 x 27 = 324.
+  assert.deepEqual(pt.pileGrid(84, 190, 300), { pitch: 7, cols: 12 });
+  // Exactly full is enough: 20 by 20 at pitch 5 holds 16.
+  assert.deepEqual(pt.pileGrid(20, 20, 16), { pitch: 5, cols: 4 });
+  // Too small for every dot: stops at 1, never 0.
+  assert.deepEqual(pt.pileGrid(10, 10, 300), { pitch: 1, cols: 10 });
+  assert.deepEqual(pt.pileGrid(0.5, 10, 1), { pitch: 1, cols: 1 });
+  assert.equal(pt.pileGrid(200, 200, 5, 6).pitch, 6);
 });

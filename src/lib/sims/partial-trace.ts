@@ -18,13 +18,12 @@ import { makeGuess } from '../guess.ts';
 //     'z': |0>, |1>.   'x': |+>, |->.   'y': |+i>, |-i>, with |±i> = (|0> ± i|1>)/sqrt2.
 //   P(first result) = (1 + r_t)/2 for the Bloch vector r of rho_A, so the three tests together fix rho_A.
 import { c, add, mul, conj, abs2, inner, tensor, basis, ket0, ket1, plus, minus, apply1, cnot, RY, draw, type State, type Matrix } from '../quantum.ts';
-import { pct } from '../draw.ts';
 
 export type Test = 'z' | 'x' | 'y';
 export type Bit = 0 | 1;
 export type Vec3 = [number, number, number];
 export type Kind = 'pure' | 'mixed' | 'fully';
-/** One fresh pair, with A measured in one test. u is the pair's own uniform random number: a new setting reuses it for a new hypothetical preparation, not the same physical pair. */
+/** One fresh pair, with A measured in one test. u is the pair's own uniform random number. */
 export type Shot = { test: Test; u: number };
 
 export const TESTS: readonly Test[] = ['z', 'x', 'y'];
@@ -152,15 +151,32 @@ export function pileGrid(w: number, h: number, n: number, max = 9): { pitch: num
 
 // ---- Words and numbers for the page
 
-/** A real matrix entry, two decimals; exact 0 and 1 as "0" and "1", a minus sign as "−". */
+/** A real matrix entry, two decimals, an exact half up; exact 0 and 1 as "0" and "1", a minus sign as "−". */
 export function num(x: number): string {
   const v = tidy(x);
   if (v === 0 || Math.abs(v) === 1) return v < 0 ? '−1' : String(v);
-  return (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+  return (v < 0 ? '−' : '') + (Math.abs(v) + 1e-9).toFixed(2);
+}
+/** True when two decimals say x exactly. */
+const exact = (x: number): boolean => Math.abs(Math.round(x * 100) - x * 100) < DUST;
+/** "= 0.68" for an exact value, "≈ 0.58" for a rounded one. */
+const eqNum = (x: number): string => `${exact(x) ? '=' : '≈'} ${num(x)}`;
+const allExact = (s: State): boolean => s.every((a) => exact(a.re));
+
+/** A chance as a percent: exact to one decimal ("28.5%") or a rounded one with "about" in front. Never 0% or 100% for a chance that is only close. */
+export function percent(p: number): string {
+  const v = p * 100, tenth = Math.round(v * 10 + DUST) / 10;
+  if (Math.abs(tenth - v) < DUST) return `${tenth}%`;
+  if (v < 0.05) return '<0.1%';
+  if (v >= 99.95) return '>99.9%';
+  return `about ${v < 1 || v > 99 ? tenth : Math.round(v)}%`;
 }
 
-/** A gate angle in degrees, at most one decimal: 90, 66.4. */
-export const degrees = (p: number): string => `${tidy(Math.round((gateAngle(p) * 1800) / Math.PI) / 10)}°`;
+/** A gate angle in degrees, at most one decimal, "about" in front when rounded: "90°", "about 66.4°". */
+export function degrees(p: number): string {
+  const d = (gateAngle(p) * 180) / Math.PI, tenth = Math.round(d * 10) / 10;
+  return `${Math.abs(tenth - d) < DUST ? '' : 'about '}${tenth}°`;
+}
 
 /** A ket with real amplitudes, two decimals, zero terms left out: "0.71|00⟩ + 0.71|11⟩", "|00⟩". */
 export function ketText(s: State): string {
@@ -181,35 +197,38 @@ export function made(p: number, linked: boolean): string {
 }
 
 /** The pair's state and how it was made, in one line. */
-export const pairText = (p: number, linked: boolean): string => `${made(p, linked)}: |ψ⟩ ${p === 0 || p === 1 ? "=" : "≈"} ${ketText(pair(p, linked))}.`;
+export const pairText = (p: number, linked: boolean): string => `${made(p, linked)}: |ψ⟩ ${allExact(pair(p, linked)) ? '=' : '≈'} ${ketText(pair(p, linked))}.`;
 
 /** Entry (a, a') of rho_A as the sum the trace makes: "0.50 + 0". */
 export const sumText = (rho: Matrix, a: Bit, a2: Bit): string => `${num(rho[2 * a][2 * a2].re)} + ${num(rho[2 * a + 1][2 * a2 + 1].re)}`;
 
 const SPOT = [['top left', 'top right'], ['bottom left', 'bottom right']];
-/** The four sums the trace makes, for a caption: "top left 0.50 + 0 = 0.50; top right 0 + 0 = 0; ...". */
+/** The four sums the trace makes, for a caption: "top left block: 0.50 + 0 = 0.50; ...", with a note on any rounded entry. */
 export function sumsText(rho: Matrix): string {
   const r = traceB(rho);
-  return ([0, 1] as const).flatMap((a) => ([0, 1] as const).map((a2) => `${SPOT[a][a2]} block: ${sumText(rho, a, a2)} = ${num(r[a][a2].re)}`)).join('; ');
+  // On this family only one size of entry, sqrt(p(1-p)), can need rounding.
+  const cut = r.flat().find((x) => !exact(x.re));
+  return ([0, 1] as const).flatMap((a) => ([0, 1] as const).map((a2) => `${SPOT[a][a2]} block: ${sumText(rho, a, a2)} = ${num(r[a][a2].re)}`)).join('; ') + (cut ? `. Here ${num(cut.re)} is rounded.` : '.');
 }
 
 /** What rho_A is, in words. */
 export function verdict(rhoA: Matrix): string {
-  const q = num(purity(rhoA)), k = kind(rhoA);
-  if (k === 'fully') return `That is I/2, the fully mixed state: a state of A, but not a pure one. A alone gives 50/50 in every basis. Purity tr(ρ_A²) = ${q}, the least a qubit can have.`;
+  const q = purity(rhoA), k = kind(rhoA);
+  if (k === 'fully') return `That is I/2, the fully mixed state: a state of A, but not a pure one. A alone gives 50/50 in every basis. Purity tr(ρ_A²) = 0.5, the least a qubit can have.`;
   if (k === 'pure') {
     // A pure qubit has at most one sure test among these three (the Bloch vector points along at most one axis).
     const sure = TESTS.find((t) => oddsA(rhoA, t).some((p) => Math.abs(p - 1) < DUST));
     const then = sure ? ` The ${TEST_NAMES[sure]} test gives ${NAMES[sure][oddsA(rhoA, sure)[0] > 0.5 ? 0 : 1]} every time.` : '';
-    return `That is a pure state: A has a state vector of its own (rounded amplitudes), ${ketText(ownKet(rhoA))}, and the pair is a product. Purity tr(ρ_A²) = 1.${then}`;
+    const phi = ownKet(rhoA);
+    return `That is a pure state: A has a state vector of its own, |φ⟩ ${allExact(phi) ? '=' : '≈'} ${ketText(phi)}, and the pair is a product. Purity tr(ρ_A²) = 1.${then}`;
   }
-  return `That is a mixed state: no basis test of A alone is sure. Purity tr(ρ_A²) ≈ ${q}, below 1.`;
+  return `That is a mixed state: no basis test of A alone is sure. Purity tr(ρ_A²) ${eqNum(q)}, below 1.`;
 }
 
 /** A's reduced state in one sentence: its diagonal, its off-diagonal entry and the verdict. */
 export function rhoText(p: number, linked: boolean): string {
   const r = reducedA(pair(p, linked));
-  return `Tracing out B leaves ρ_A with the following entries, rounded to two decimal places: ${num(r[0][0].re)} and ${num(r[1][1].re)} on the diagonal and ${num(r[0][1].re)} off it. ${verdict(r)}`;
+  return `Tracing out B leaves ρ_A, with ${num(r[0][0].re)} and ${num(r[1][1].re)} on the diagonal and ${exact(r[0][1].re) ? '' : 'about '}${num(r[0][1].re)} off it. ${verdict(r)}`;
 }
 
 /** The readout: the pair, A's reduced state, and the shots so far against the Born rule odds from rho_A. */
@@ -220,9 +239,12 @@ export function report(p: number, linked: boolean, shots: readonly Shot[]): stri
   if (!done.length) return `${t} Measure A on fresh pairs to test this.`;
   const parts = done.map((x) => {
     const n = k[x][0] + k[x][1];
-    return `${TEST_NAMES[x]} test, ${NAMES[x][0]} on ${k[x][0]} of ${n} (${pct(k[x][0] / n)})`;
+    return `${TEST_NAMES[x]} test, ${NAMES[x][0]} on ${k[x][0]} of ${n} (${percent(k[x][0] / n)})`;
   });
-  const born = TESTS.map((x) => `P(${NAMES[x][0]}) = ${pct(tidy(oddsA(rA, x)[0]))}`);
+  const born = TESTS.map((x) => {
+    const o = percent(oddsA(rA, x)[0]);
+    return `P(${NAMES[x][0]}) ${o.startsWith('about ') ? `≈ ${o.slice(6)}` : /^[<>]/.test(o) ? `${o[0]} ${o.slice(1)}` : `= ${o}`}`;
+  });
   t += ` A alone, measured on fresh pairs: ${parts.join('; ')}. The Born rule from ρ_A gives ${born.join(', ')}.`;
   // sqrt(n p (1 - p)) is largest at p = 1/2, so sqrt(n)/2 bounds the typical wobble of every count.
   const n = Math.max(...done.map((x) => k[x][0] + k[x][1]));
@@ -230,4 +252,22 @@ export function report(p: number, linked: boolean, shots: readonly Shot[]): stri
   return t;
 }
 
-export const guess = makeGuess({question:'Make a Bell pair with p = 50% and CNOT on. What is the chance that A alone measured in the +/− basis gives +?',choices:['0%','50%','100%'],answer:Math.round(2*oddsA(reducedA(pair(0.5,true)),'x')[0]),why:'At p = 50% with CNOT on, the partial trace gives I/2. Measure A on fresh pairs in the +/− test: the ideal odds are 50/50.'});
+// ---- Fixed words of the tool
+
+/** Where the slider starts, in percent. With "No CNOT", so the Guess answer is not on the page yet. */
+export const START = 20;
+export const P_LABEL = 'p, the chance A reads 1 in the 0/1 test';
+export const CNOT_LABEL = 'A CNOT from A to B';
+export const testLabel = (t: Test): string => `${TEST_NAMES[t]} test, ${BATCH} pairs`;
+/** The slider's value in words. */
+export const valueText = (p: number): string => `${percent(p)} chance of 1 on A in the 0/1 test: RY(${degrees(p)})`;
+export const MATRIX_CAPTION = "The trace cuts the pair's matrix into four 2 by 2 blocks and adds each block's two diagonal entries: that sum is one entry of A's matrix, ρ_A. A filled dot is an entry the trace adds. A ring is an entry it skips: B's bit differs between the row and the column. Dot area follows the entry's size. Here each entry is the amplitude of the row's ket times that of the column's ket. Entries in the picture show two decimals.";
+export const PILES_HINT = `Each pair is fresh. A is measured and B is left alone. The dots are results: a solid dot is the first result of the test, a ring is the second. The two percents above each test are the Born rule odds from A's 2 by 2 matrix. Changing the pair clears the results. Most pairs a test holds: ${CAP}.`;
+export const NOTE = "A simulation of ideal qubits. The tool reaches one family of pairs: started as 00, a gate RY on A, then a CNOT or not. All amplitudes are real, so the +i/−i test of A is always 50/50 here. Every result is drawn with the Born rule odds for the whole pair.";
+
+export const guess = makeGuess({
+  question: `Set "${P_LABEL}" to 50% and choose "${CNOT_LABEL}". That is a Bell pair. In "${testLabel('x')}", what is the chance that A gives +?`,
+  choices: ['0%', '50%', '100%'],
+  answer: Math.round(2 * oddsA(reducedA(pair(0.5, true)), 'x')[0]),
+  why: `At 50% with "${CNOT_LABEL}", A alone is fully mixed: its matrix is I/2. So every basis test of A gives its two results with equal chance. Press "${testLabel('x')}" to see it.`,
+});

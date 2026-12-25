@@ -1820,7 +1820,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | unitary-matrices | watrous-2025-understanding | Unitary operations | https://arxiv.org/pdf/2507.11536v1#page=24 |
 | unitary-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
 | hermitian-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
-| hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
+| hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values: Hermitian matrices | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=208 |
 | projectors | watrous-2025-understanding | Projection matrices | https://arxiv.org/pdf/2507.11536v1#page=85 |
 | projectors | zwiebach-2013-805 | Linear Algebra notes, Section 5, Orthonormal basis and orthogonal projectors | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=18 |
 | projectors | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |

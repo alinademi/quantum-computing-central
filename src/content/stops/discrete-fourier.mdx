@@ -33,7 +33,7 @@ $$
 
 We use a positive exponent, matching the quantum Fourier transform on this site. Some texts use a negative exponent for the forward transform instead. The coefficients $y_k$ here are the weights of the waves whose entries are $e^{-2\pi i jk/N}/\sqrt N$ as $j$ varies.
 
-The index $k$ is the frequency: from one entry to the next, wave $k$ turns clockwise by $k/N$ of a full circle. A turn by $k/N$ ends where a turn by $k/N-1$ does, so the largest index need not be the fastest wave. For $N=4$, index $1$ makes a quarter turn clockwise, index $3$ a quarter turn the other way, and index $2$ a half turn, the fastest.
+The frequency of a wave is how far it turns from one entry to the next. Wave $k$ turns clockwise by $k/N$ of a full circle. A turn by $k/N$ ends where a turn by $k/N-1$ does, so the largest index need not be the fastest wave. For $N=4$, index $1$ makes a quarter turn clockwise, index $3$ a quarter turn the other way, and index $2$ a half turn, the fastest.
 
 For $N=4$, the root $e^{2\pi i/4}=i$. The entries of each matrix row, before scaling by $1/2$, are successive powers of $i^k$. For an alternating input,
 
@@ -65,7 +65,7 @@ $$
 =\begin{cases}1&j=\ell,\\0&j\ne\ell.\end{cases}
 $$
 
-The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is [unitary](/learn/unitary-matrices/). This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. Its inverse basis columns are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$. The wave $b_k$ has frequency $-k/N$ turns per entry, defined modulo $1$.
+The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is [unitary](/learn/unitary-matrices/). This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. The columns of the inverse are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$. From one entry to the next, $b_k$ is multiplied by $\omega^{-k}$: a clockwise turn by $k/N$ of a circle. Counted counterclockwise, its frequency is $-k/N$ turns per entry. Whole turns change nothing, so frequencies that differ by an integer are the same.
 
 The factor $1/\sqrt N$ matters. For $N=4$, the input $(1,0,0,0)^T$ has squared length one and maps to $(1/2,1/2,1/2,1/2)^T$. Without that factor it would map to $(1,1,1,1)^T$, of squared length four, so the unnormalized transform is not unitary.
 
@@ -80,7 +80,7 @@ $$
 
 The recursion stops at length one and the final result is scaled by $1/\sqrt N$. The negative-exponent transform follows by using $\omega^{-1}$ in place of $\omega$ throughout.
 
-In a unit-cost complex arithmetic model with the root factors supplied, direct summation uses $N^2$ complex multiplications and $N(N-1)$ complex additions before normalization. The radix-two recurrence uses one multiplication and two additions or subtractions per pair of outputs at each of $p=\log_2 N$ levels, or $(N/2)\log_2 N$ multiplications and $N\log_2 N$ additions or subtractions. Both methods then use $N$ scalar multiplications to normalize. Thus direct summation takes $O(N^2)$ arithmetic operations while the FFT takes $O(N\log N)$ for powers of two as $N$ grows. These are arithmetic counts, not timings or bit costs. Other FFT algorithms exist for other lengths; padding an input with zeros changes the transform length and is not the same DFT.
+In a unit-cost complex arithmetic model with the root factors supplied, direct summation uses $N^2$ complex multiplications and $N(N-1)$ complex additions before normalization. The radix-two recurrence uses one multiplication and two additions or subtractions per pair of outputs at each of $p=\log_2 N$ levels, or $(N/2)\log_2 N$ multiplications and $N\log_2 N$ additions or subtractions. Both methods then use $N$ scalar multiplications to normalize. Thus direct summation takes $O(N^2)$ arithmetic operations while the FFT takes $O(N\log N)$ for powers of two as $N$ grows, where [O](/learn/big-o/) means at most a fixed multiple for all large $N$. These are arithmetic counts, not timings or bit costs. Other FFT algorithms exist for other lengths; padding an input with zeros changes the transform length and is not the same DFT.
 
 See de Wolf's Quantum Computing lecture notes, sections 4.1 and 4.2, and Aaronson's Introduction to Quantum Information Science lecture notes, section 20.1.
 

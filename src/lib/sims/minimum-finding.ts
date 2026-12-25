@@ -7,5 +7,6 @@ export const lab:Lab={controls:[choice('i','Current candidate index',values.map(
  const steps=searchSteps(8,values.flatMap((x,k)=>x<values[i]?[k]:[]),+v.j);
  steps[0].rows!.push(row('Values by index',values.join(', ')),row('Current threshold',values[i]));return steps;}};
 
-const marked=lab.run({i:'5',j:'1'})[0].rows!.find(r=>r.label==='Marked indices')!.value;
-export const guess=makeGuess({question:'The current candidate is index 5, value 3. Which indices are marked as better?',choices:['3, 6','3, 5, 6','Only 3'],answer:['3, 6','3, 5, 6','Only 3'].indexOf(marked),why:'Choose index 5. Indices 3 and 6 have value 1, strictly below 3. Both minima are marked.'});
+// Chance of a lower value after j rounds, from the lab's own last step.
+const sure=(j:string)=>lab.run({i:'5',j}).at(-1)!.rows!.find(r=>r.label==='Marked probability')!.value==='1';
+export const guess=makeGuess({question:'The current candidate is index 5 with value 3. How many Grover rounds make it certain to measure a lower value?',choices:['1','2','3'],answer:['1','2','3'].findIndex(sure),why:'Choose Current candidate index 5. Two of the eight values are below 3, so sin²θ = 1/4 and θ = 30°. With Grover rounds 1, the angle 3θ is 90° and the chance is 1. With 2 or 3 rounds it is only 1/4.'});

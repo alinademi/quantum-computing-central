@@ -91,5 +91,5 @@ test('minimum threshold exact prefix support, independent rational matrix with s
    near(norm2(s),1);
   }
  }
- assert.equal(minGuess.choices[minGuess.answer],'3, 6');assert.throws(()=>min.run({i:'8',j:'1'}));assert.throws(()=>min.run({i:'3',j:'-1'}));
+ assert.equal(minGuess.choices[minGuess.answer],'1');assert.throws(()=>min.run({i:'8',j:'1'}));assert.throws(()=>min.run({i:'3',j:'-1'}));
 });

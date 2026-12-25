@@ -380,3 +380,25 @@ test('small plotting areas still contain the declared dot grid',()=>{
     assert.ok(g.pitch>0&&g.cols*g.pitch<=w+1e-12&&g.rows*g.pitch<=h+1e-12&&g.cols*g.rows>=100);
   }
 });
+
+test('odds in words: a rounded percent says "about", a whole percent does not', () => {
+  assert.equal(s.oddsText(s.view(45).odds.zBefore, '0', '1'), '0 with chance about 85%, 1 with chance about 15%'); // (2 + sqrt2)/4 = 0.8535...
+  assert.equal(s.oddsText(s.view(60).odds.zBefore, '0', '1'), '0 with chance 75%, 1 with chance 25%'); // (1 + 1/2)/2
+  assert.equal(s.oddsText(s.view(1).odds.zBefore, '0', '1'), '0 with chance >99.9%, 1 with chance <0.1%');
+  assert.equal(s.oddsText(s.view(10).odds.zBefore, '0', '1'), '0 with chance about 99.2%, 1 with chance about 0.8%'); // cos^2(5 degrees) = 0.99240...
+  for (const t of angles) for (const cell of s.CELLS) {
+    // cos and sin of a whole degree are rational only at multiples of 30 or 90 degrees (Niven), so only there a percent is whole.
+    const angle = cell === 'zBefore' || cell === 'xAfter' ? t : 90 - t, whole = angle % 90 === 0 || Math.abs(angle) % 180 === 60 || Math.abs(angle) % 180 === 120;
+    const text = s.oddsText(s.view(t).odds[cell], 'a', 'b');
+    assert.equal(/about|[<>]/.test(text), !whole, `${t} ${cell}: ${text}`);
+  }
+});
+test('readout to its end, off and on the mirror line, and the Guess text', () => {
+  const counts = { zBefore: 99, xBefore: 60, zAfter: 58, xAfter: 100 };
+  const tail = 'A second H, without an intervening measurement, takes the qubit back to the start state. This simulated batch, 100 copies in each pile. Before: Z 99 zeros and 1 one, X 60 pluses and 40 minuses. After: Z 58 zeros and 42 ones, X 100 pluses and 0 minuses.';
+  assert.equal(s.readout(10, counts), 'Start state approximately 1.00|0⟩ + 0.09|1⟩, a state with real amplitudes. Ideal odds before the gate: Z measurement, 0 with chance about 99.2%, 1 with chance about 0.8%. X measurement, + with chance about 59%, − with chance about 41%. Ideal odds after one H: Z measurement, 0 with chance about 59%, 1 with chance about 41%. X measurement, + with chance about 99.2%, − with chance about 0.8%. H swapped the odds of the two measurements. ' + tail);
+  assert.equal(s.readout(-135, counts), 'Start state approximately 0.38|0⟩ − 0.92|1⟩, a state with real amplitudes. Ideal odds before the gate: Z measurement, 0 with chance about 15%, 1 with chance about 85%. X measurement, + with chance about 15%, − with chance about 85%. Ideal odds after one H: Z measurement, 0 with chance about 15%, 1 with chance about 85%. X measurement, + with chance about 15%, − with chance about 85%. This state sits on the mirror line, so H leaves it as it is, up to a global sign. The two measurements already give the same odds. ' + tail);
+  assert.equal(s.guess.question, 'Start in |+⟩ and apply one H. What does a Z measurement give?');
+  assert.deepEqual(s.guess.choices, ['Always 0', 'Always 1', '0 or 1, half the time each']);
+  assert.equal(s.guess.why, 'H turns |+⟩ into |0⟩. H swaps the Z and X odds: before the gate, an X measurement of |+⟩ always gave +, so after it a Z measurement always gives 0. In the lab, press "|+⟩" and look at the piles under "After one H, measure in Z: 0 or 1".');
+});

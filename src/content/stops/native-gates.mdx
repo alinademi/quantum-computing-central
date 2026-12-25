@@ -57,7 +57,7 @@ $$
 R_Z(\phi+\pi)\,SX\,R_Z(\theta+\pi)\,SX\,R_Z(\lambda)=e^{-i(\pi+\phi+\lambda)/2}\,U(\theta,\phi,\lambda).
 $$
 
-This holds for all angles, also for diagonal gates. [McKay and others (2017), Eq. (19)](https://arxiv.org/pdf/1612.00858v2#page=3), give the same pattern with other signs of the angles. With RZ and SX only, take θ from 0 to π. A product with no SX has a top left entry of size 1, and with one SX that size is $1/\sqrt2$. So one RZ is enough for $\theta=0$, one SX between two RZ is enough for $\theta=\pi/2$, and every other θ needs two SX. The lab always uses the full pattern for U.
+This holds for all angles, also for diagonal gates. [McKay and others (2017), Eq. (19)](https://arxiv.org/pdf/1612.00858v2#page=3), use the same RZ, SX, RZ, SX, RZ pattern. Their U has an extra −i on the two off-diagonal entries, so their angles differ. With RZ and SX only, take θ from 0 to π. A product with no SX has a top left entry of size 1, and with one SX that size is $1/\sqrt2$. So one RZ is enough for $\theta=0$, one SX between two RZ is enough for $\theta=\pi/2$, and every other θ needs two SX. The lab always uses the full pattern for U.
 
 **CNOT.** $(I\otimes H)\,CZ\,(I\otimes H)=CX$. Each native H carries $e^{-i\pi/4}$, so the native CX carries $e^{-i\pi/2}$. With $ECR=(XI-YX)/\sqrt2$, q0 on the left, CX is X on q0, then ECR, then $R_Z(\pi/2)$ on q0 and SX on q1, with no extra phase. One-qubit gates and CNOT together make every unitary on n qubits up to a global phase ([universal](/learn/universal/)), so each basis does too.
 

@@ -300,7 +300,7 @@ export function readout(k: Kind, deg: number, runs: readonly Run[]): string {
 
 export const guess = makeGuess({
   question: "Set Bob and Carol's gate to 60°. When all three measure 0/1, how often will Carol match Alice?",
-  choices: ['About 63%', '75%', 'About 88%'],
-  answer: [0.625, 0.75, 0.875].findIndex((x) => Math.abs(x - matchChance('pass', 60, 'Z', CAROL)) < 1e-12),
-  why: 'Set "Bob and Carol\'s gate" to 60° and read Carol\'s line "All three measure 0/1": ≈88%. Bob\'s falls to ≈63%. What Carol gains, Bob loses.',
+  choices: ['75%', 'About 83%', 'About 88%'],
+  answer: [0.75, 5 / 6, 0.875].findIndex((x) => Math.abs(x - matchChance('pass', 60, 'Z', CAROL)) < 1e-12),
+  why: 'Set "Bob and Carol\'s gate" to 60° and read Carol\'s line "All three measure 0/1": ≈88%. Bob\'s falls to ≈63%. The change is not in step with the angle.',
 });

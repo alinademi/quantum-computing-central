@@ -595,7 +595,7 @@ test('a shot is never lost to rounding when the operators keep trace', () => {
 test('Guess: diag(1, 0) on |+> leaves |0> with chance 1/2; the pair test on the slider passes down to −0.33 and fails at −0.34', () => {
   assert.deepEqual(guess, {
     question: 'Pick “Damping, drop left out”, set γ to 100% and start as |+⟩ (an RY turn of 90°). What share of the shots is lost, in the ideal model?',
-    choices: ['None', 'Half', 'All'], answer: 1,
+    choices: ['A quarter', 'Half', 'All'], answer: 1,
     why: 'Set “Chance γ that a 1 drops to 0” to 100% and “Start state: RY turn from 0” to 90°. The one operator kept keeps the 0 part of |+⟩ and removes the 1 part, so the ideal chance to survive is 50%. Every survivor is |0⟩.',
   });
   assert.match(describe('drop', 100, 90), /The ideal chance to survive is 50%, and the survivors, rescaled to trace 1, sit at \(x, z\) = \(0\.00, 1\.00\)\./);

@@ -64,7 +64,7 @@ test('Guess: with sqrt(.8)|00> + sqrt(.2)|11>, the partner turned by 180 and rea
   // R_Y(180) sends |0> to |1> and |1> to -|0>: sqrt(.8)|01> - sqrt(.2)|10>. Partner 0 leaves |1>, chance .2.
   assert.deepEqual(guess, {
     question: 'Keep A at 80% for 0 and turn the partner by 180°. The partner then reads 0. What state is A left in?',
-    choices: ['|0⟩, as with no gate', '|1⟩', 'Still the 80/20 mix of |0⟩ and |1⟩'], answer: 1,
+    choices: ['|0⟩, as with no gate', '|1⟩', 'About 0.89|0⟩ + 0.45|1⟩'], answer: 1,
     why: "Set “Gate on the partner: turn” to 180° and read the line “Partner reads 0”. The gate swaps the partner's results, so its 0 now goes with A's |1⟩, with chance 20%. A alone does not change.",
   });
   assert.match(describe(80, 180), /The partner reads 0 with chance 20%, and then A is −?\|1⟩\./);

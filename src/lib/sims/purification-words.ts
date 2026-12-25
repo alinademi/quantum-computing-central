@@ -58,7 +58,7 @@ export function describe(odds: number, deg: number, t?: Tally): string {
 const left = branches(turned(fromPercent(ODDS.start), turnRad(180)))[0].state!;
 export const guess = makeGuess({
   question: 'Keep A at 80% for 0 and turn the partner by 180°. The partner then reads 0. What state is A left in?',
-  choices: ['|0⟩, as with no gate', '|1⟩', 'Still the 80/20 mix of |0⟩ and |1⟩'],
+  choices: ['|0⟩, as with no gate', '|1⟩', 'About 0.89|0⟩ + 0.45|1⟩'],
   answer: left.findIndex((a) => Math.abs(Math.hypot(a.re, a.im) - 1) < 1e-12),
   why: "Set “Gate on the partner: turn” to 180° and read the line “Partner reads 0”. The gate swaps the partner's results, so its 0 now goes with A's |1⟩, with chance 20%. A alone does not change.",
 });

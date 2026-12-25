@@ -325,7 +325,7 @@ export function chanceText(p: number): string {
 
 export const guess = makeGuess({
   question: 'Pick “Damping, drop left out”, set γ to 100% and start as |+⟩ (an RY turn of 90°). What share of the shots is lost, in the ideal model?',
-  choices: ['None', 'Half', 'All'],
-  answer: [0, 0.5, 1].findIndex((x) => Math.abs(1 - x - output('drop', 100, 90).trace) < 1e-12),
+  choices: ['A quarter', 'Half', 'All'],
+  answer: [0.25, 0.5, 1].findIndex((x) => Math.abs(1 - x - output('drop', 100, 90).trace) < 1e-12),
   why: 'Set “Chance γ that a 1 drops to 0” to 100% and “Start state: RY turn from 0” to 90°. The one operator kept keeps the 0 part of |+⟩ and removes the 1 part, so the ideal chance to survive is 50%. Every survivor is |0⟩.',
 });

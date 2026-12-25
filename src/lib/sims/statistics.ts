@@ -3,7 +3,7 @@ import { makeGuess } from '../guess.ts';
 // All tail comparisons, including the decision threshold, use BigInt.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { formatFraction, type Rational } from './probability.ts';
-import { gcd, parseInteger } from './modular-arithmetic.ts';
+import { gcd, parseWithin } from './modular-arithmetic.ts';
 
 export const GRID = 1_000_000n;
 const MAX_SHOTS = 500;
@@ -27,7 +27,7 @@ export function parseProbability(text:string):Rational {
   else if(d&&s!==''){
     const decimals=d[2]??'',den=10n**BigInt(decimals.length);
     p=fraction(BigInt(d[1]||'0')*den+BigInt(decimals||'0'),den);
-  }else throw new InputError('Enter a probability as a fraction, such as 1/2, or a decimal with up to 8 places.');
+  }else throw new InputError('Enter a probability from 0 to 1 as a fraction with up to 8 digits per part, such as 1/2, or a decimal with up to 8 places.');
   checkProbability(p);return p;
 }
 
@@ -123,7 +123,7 @@ export const mathLab:MathLab={
     {key:'confidence',label:'Confidence level',initial:'95',options:[{value:'90',label:'90%'},{value:'95',label:'95%'},{value:'99',label:'99%'}]},
   ],
   run:values=>{
-    const n=Number(parseInteger(values.n,'Number of shots',9)),k=Number(parseInteger(values.k,'Count of ones',9));
+    const n=Number(parseWithin(values.n,'Number of shots n',1n,BigInt(MAX_SHOTS))),k=Number(parseWithin(values.k,'Count of ones k',0n,BigInt(n)));
     const p0=parseProbability(values.p0),alpha=fraction(100n-BigInt(values.confidence),100n);
     const phat=estimate(n,k),p=equalTailPValue(n,k,p0),interval=confidenceInterval(n,k,alpha);
     return [

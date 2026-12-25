@@ -12,7 +12,7 @@ import { guess } from '../../lib/sims/ghz-w.ts';
 import GhzW from '../../components/tools/GhzW.astro';
 
 <Depth level="kid">
-Alice, Bob and Carol each hold one qubit. For pure states entangled across all three qubits, there are two kinds: GHZ and W.
+Alice, Bob and Carol each hold one qubit. When all three are entangled together and nothing about their shared state is unknown (a pure state), there are two kinds: GHZ and W.
 
 GHZ is like three linked rings: cut any one and the other two fall apart. Measure all three in 0/1 and they always agree: all 0 or all 1. Lose Carol's qubit, and Alice and Bob keep no entanglement.
 
@@ -20,7 +20,7 @@ W is like three friends in a circle, each holding both others' hands. Measure al
 
 The surprise: working on each qubit alone, even while talking (without extra shared entanglement), nobody can turn one GHZ into one W, or back, not even with luck.
 
-The pictures break. Nothing ties real qubits: the link lives in their amplitudes. And Carol can measure her GHZ qubit in a way that leaves Alice and Bob fully entangled, if she tells them her result. No cut ring could do that.
+The pictures break. Nothing ties real qubits: the link is in the state they share. And Carol can measure her GHZ qubit in a way that leaves Alice and Bob fully entangled, if she tells them her result. No cut ring could do that.
 </Depth>
 
 <Depth level="student">

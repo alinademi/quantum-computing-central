@@ -18,7 +18,7 @@ const menu = [
   },
   {
     name: 'An average is never above the largest value',
-    gives: 'carries a bound for each plan over to any mix of plans',
+    gives: 'carries a limit for each plan over to any mix of plans',
     without: `It is plain arithmetic, with nothing to drop: a plan wins ${counts.join(' or ')} of the 4 pairs, so a mix of plans wins between ${counts[0]}/4 and ${counts.at(-1)}/4.`,
   },
   {

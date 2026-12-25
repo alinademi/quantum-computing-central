@@ -25,7 +25,7 @@ function checkShape(a:GMatrix,label="Matrix A"):void {
     throw new InputError(label+': keep each real and imaginary part between -100 and 100.');
 }
 export function parseSpectralMatrix(text:string,label="Matrix A"):GMatrix {
-  const a=parseGaussianMatrix(text,label);
+  const a=parseGaussianMatrix(text,label,100n,2);
   checkShape(a,label);
   return a;
 }

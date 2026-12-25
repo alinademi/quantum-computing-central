@@ -40,7 +40,7 @@ export const mathLab: MathLab = {
     {key:'v',label:'Candidate eigenvector v (column)',initial:'1; 0',hint:'One entry per row, separated by semicolons. Must be nonzero.'},
   ],
   run: ({a,b,v}) => {
-    const A = parseGaussianMatrix(a, "Matrix A"), B = parseGaussianMatrix(b, "Matrix B"), V = parseGaussianMatrix(v, "Vector v");
+    const A = parseGaussianMatrix(a, "Matrix A"), B = parseGaussianMatrix(b, "Matrix B"), V = parseGaussianMatrix(v, "Vector v", 1000n, 3, 1);
     const r = commutators(A,B);
     const common = isEigenvector(A,V) && isEigenvector(B,V);
     return [

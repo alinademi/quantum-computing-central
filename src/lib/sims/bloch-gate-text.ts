@@ -8,7 +8,7 @@ export const degrees = (angle: string | number) => minus(String(Number(angle))) 
 /** Three decimals; a fourth if three would round to 1. Whole-degree turns need no more. */
 export function coordinate(x: number): string {
   const whole = Math.round(x);
-  if (Math.abs(x - whole) < 1e-10) return minus(String(whole || 0));
+  if (Math.abs(x - whole) < 1e-10) return minus(String(whole));
   const s = x.toFixed(3);
   return minus(Math.abs(Number(s)) === 1 ? x.toFixed(4) : s);
 }

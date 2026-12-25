@@ -52,7 +52,13 @@ GHZ is $|000\rangle$, then $H$ on A, then CNOT A→B and B→C.
 
 For pure states of three labeled qubits, call two states the same kind if local operations and classical communication (LOCC), without extra shared entanglement, turn each into the other with nonzero probability (SLOCC), from a single copy. Dür, Vidal and Cirac showed this holds exactly when $|\phi\rangle \propto (A\otimes B\otimes C)|\psi\rangle$ with invertible $A, B, C$. For two qubits every entangled pure state is one kind, the Bell pair's. Pure states of three labeled qubits split into six classes: product, three with one qubit apart, and two with genuine three-way entanglement, GHZ and W.
 
-Two things keep them apart. Invertible local operators keep the fewest product terms: 2 for GHZ, 3 for W. The 3-tangle $\tau$ of Coffman, Kundu and Wootters is 1 for GHZ, nonzero on its whole class and 0 on the W class, and it never grows on average over pure-state local measurement branches under LOCC. Nonzero rank-deficient local steps, such as a rank-one projective measurement on a qubit, separate that qubit and can only move to lower classes.
+Two things keep them apart. Invertible local operators keep the fewest product terms: 2 for GHZ, 3 for W. The other is the 3-tangle of Coffman, Kundu and Wootters:
+
+$$
+\tau = 4\det\rho_A - C_{AB}^2 - C_{AC}^2
+$$
+
+Here $\rho_A$ is the state of A alone and $C_{AB}$ is the concurrence of A and B when C is lost. For a pure pair $a|00\rangle + b|01\rangle + c|10\rangle + d|11\rangle$ the concurrence is $2|ad - bc|$; for a mixed pair it is the smallest average of that over all ways to mix pure pairs. It is 0 exactly when the pair is separable, and 1 for a Bell pair. So $\tau = 1 - 0 - 0 = 1$ for GHZ and $\tau = \tfrac89 - \tfrac49 - \tfrac49 = 0$ for W. It is nonzero on the whole GHZ class and 0 on the W class, and it never grows on average over pure-state local measurement branches under LOCC. Nonzero rank-deficient local steps, such as a rank-one projective measurement on a qubit, separate that qubit and can only move to lower classes.
 
 Losing C shows the difference:
 

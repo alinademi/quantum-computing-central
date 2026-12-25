@@ -1966,7 +1966,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pictures | gottesman-1998-heisenberg | Section 8, classical simulation (PDF p. 17) | https://arxiv.org/abs/quant-ph/9807006 |
 | mixed-states | aaronson-2018-qclec | Section 6.1, Mixed States | https://www.scottaaronson.com/qclec.pdf#page=43 |
 | mixed-states | watrous-2025-understanding | Probabilistic selections of density matrices | https://arxiv.org/pdf/2507.11536v1#page=268 |
-| mixed-states | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| mixed-states | schlosshauer-2019-decoherence | Section 2, proper and improper mixtures (PDF p. 9) | https://arxiv.org/pdf/1911.06282v1#page=9 |
 | density-matrix | watrous-2025-understanding | Density matrix basics | https://arxiv.org/pdf/2507.11536v1#page=262 |
 | density-matrix | watrous-2025-understanding | Convex combinations of points | https://arxiv.org/pdf/2507.11536v1#page=280 |
 | density-matrix | aaronson-2018-qclec | Section 6.1.1, Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=44 |

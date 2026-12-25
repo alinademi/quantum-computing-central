@@ -179,14 +179,14 @@ test('share() reads chances in words and never shows a real chance as 0% or 100%
 test('turnDeg labels the turn as 90/N degrees', () => {
   assert.equal(bt.turnDeg(1), '90°');
   assert.equal(bt.turnDeg(10), '9°');
-  assert.equal(bt.turnDeg(7), '12.9°');
+  assert.equal(bt.turnDeg(7), 'about 12.9°');
   assert.equal(bt.turnDeg(100), '0.9°');
 });
 
 test('blochDeg is twice the turn: R_eps is RY(2 eps), so the Bloch vector turns by 180/N degrees', () => {
   assert.equal(bt.blochDeg(1), '180°');
   assert.equal(bt.blochDeg(10), '18°');
-  assert.equal(bt.blochDeg(7), '25.7°');
+  assert.equal(bt.blochDeg(7), 'about 25.7°');
   for (const n of [1, 2, 10, 45]) {
     const [x, , z] = q.bloch(q.matVec(bt.turn(n), q.ket0()));
     close(Math.atan2(x, z) * 180 / Math.PI, 180 / n, 1e-9);
@@ -211,5 +211,71 @@ test('dot piles: up to CAP dots always fit inside the box', () => {
   }
 });
 
+// Every text the page shows, with numbers worked out by hand: sin²45° = 1/2, sin²30° = 1/4, (3/4)³ = 27/64 = 42%.
+test('readout, one pass: the counts go to the right words, and the exact chances follow', () => {
+  const live = 'Model chances (rounded): 50% boom, 25% dark click (proof the bomb is live, and it did not go off), 25% bright click (no answer).';
+  const dud = 'A dud changes nothing, so the two amplitudes at the dark detector cancel and it never clicks. Model chances (rounded): 0% boom, 0% dark click, 100% bright click.';
+  assert.equal(bt.describe('basic', 'live', 10, [0, 0, 0]), live);
+  assert.equal(bt.describe('basic', 'live', 10, [51, 26, 23]), `100 live bombs tested, one photon each: 51 went off, 26 gave a dark click, 23 gave a bright click. ${live}`);
+  assert.equal(bt.describe('basic', 'live', 10, [0, 1, 0]), `1 live bomb tested, one photon each: 0 went off, 1 gave a dark click, 0 gave a bright click. ${live}`);
+  assert.equal(bt.describe('basic', 'dud', 10, [0, 0, 0]), dud);
+  assert.equal(bt.describe('basic', 'dud', 10, [0, 0, 100]), `100 duds tested, one photon each: 0 went off, 0 gave a dark click, 100 gave a bright click. ${dud}`);
+  assert.equal(bt.describe('basic', 'dud', 10, [0, 0, 1]), `1 dud tested, one photon each: 0 went off, 0 gave a dark click, 1 gave a bright click. ${dud}`);
+});
+
+test('readout, many small turns: risk per check, safe share and boom at N = 1, 2, 3 and 100', () => {
+  const proof = 'ends as 0 (proof it is live, and it did not go off)';
+  assert.equal(bt.describe('zeno', 'live', 1, [0, 0, 0]), `Each check sets a live bomb off with chance 100%. Model chances (rounded): 0% it passes the check and ${proof}, 100% boom.`);
+  assert.equal(bt.describe('zeno', 'live', 2, [74, 26, 0]),
+    `100 live bombs tested, each by one photon making 2 rounds with a turn of 45° (90° on the Bloch sphere): 74 went off, 26 ended as 0, 0 ended as 1. Each check sets a live bomb off with chance 50%. Model chances (rounded): 25% it passes all 2 checks and ${proof}, 75% boom.`);
+  assert.equal(bt.describe('zeno', 'live', 3, [0, 0, 0]), `Each check sets a live bomb off with chance 25%. Model chances (rounded): 42% it passes all 3 checks and ${proof}, 58% boom.`);
+  assert.equal(bt.describe('zeno', 'live', 100, [0, 0, 0]), `Each check sets a live bomb off with chance 0.025%. Model chances (rounded): 97.6% it passes all 100 checks and ${proof}, 2.4% boom.`);
+  const dud = (turns: string) => `With a dud the ${turns} 90°, so the photon always ends as 1. 90° here is the angle in the amplitudes, 180° on the Bloch sphere. Model chances (rounded): 0% boom, 0% ends as 0, 100% ends as 1.`;
+  assert.equal(bt.describe('zeno', 'dud', 1, [0, 0, 1]), `1 dud tested, each by one photon making 1 round with a turn of 90° (180° on the Bloch sphere): 0 went off, 0 ended as 0, 1 ended as 1. ${dud('turn is')}`);
+  assert.equal(bt.describe('zeno', 'dud', 10, [0, 0, 0]), dud('10 turns add up to'));
+});
+
+test('pile names, button, slider and diagram texts', () => {
+  assert.deepEqual(bt.NAMES, { basic: ['Boom', 'Dark click: live, no boom', 'Bright click: no answer'], zeno: ['Boom', 'Ends as 0: live, no boom', 'Ends as 1: dud'] });
+  assert.deepEqual([0, 100, 900, 1000].map(bt.runText), ['Test 100 bombs', 'Test 100 more bombs', 'Test 100 more bombs', 'Start over']);
+  assert.equal(bt.turnNote(10), 'Turn per round: 9° (18° on the Bloch sphere)');
+  assert.equal(bt.turnNote(16), 'Turn per round: about 5.6° (about 11.3° on the Bloch sphere)'); // 5.625, 11.25
+  assert.equal(bt.turnNote(8), 'Turn per round: about 11.3° (22.5° on the Bloch sphere)'); // 11.25
+  assert.equal(bt.turnLabel(7), 'turn 12.9°'); assert.equal(bt.turnLabel(10), 'turn 9°');
+  assert.equal(bt.valueText(1), '1 round, each a turn of 90°, 180° on the Bloch sphere. A live bomb passes with chance 0%.');
+  assert.equal(bt.valueText(2), '2 rounds, each a turn of 45°, 90° on the Bloch sphere. A live bomb passes with chance 25%.');
+  const mz = 'Diagram: a photon enters a Mach-Zehnder interferometer: a beam splitter, two mirrors, a second beam splitter, then a bright detector and a dark detector. A ';
+  assert.equal(bt.diagramText('basic', 'live', 10), mz + 'live bomb sits on the lower arm.');
+  assert.equal(bt.diagramText('basic', 'dud', 10), mz + 'dud sits on the lower arm.');
+  assert.equal(bt.diagramText('zeno', 'live', 10), 'Diagram: the photon starts as 0. Each round turns it by 9°, then the live bomb checks it. 10 rounds, then a final measurement.');
+  assert.equal(bt.diagramText('zeno', 'dud', 1), 'Diagram: the photon starts as 0. Each round turns it by 90°, then it passes the dud. 1 round, then a final measurement.');
+});
+
+test('refused inputs, the simple bound and the smallest shown chance', () => {
+  for (const r of [-0.1, 1.1, NaN]) assert.throws(() => bt.splitters(r), RangeError);
+  assert.throws(() => bt.resendSafe([0, 1, 0]), RangeError);
+  close(bt.zenoBound(10), 0.7532598899727658); // 1 - 9.869604401.../40
+  assert.equal(bt.share(0.0001), '0.01%');
+});
+
+test('dots sit one pitch apart, row by row from the bottom', () => {
+  const g = { pitch: 8, cols: 3, x0: 5 };
+  assert.deepEqual([0, 1, 2, 3, 7].map((k) => bt.dotAt(k, g, 100)), [[9, 96], [17, 96], [25, 96], [9, 88], [17, 80]]);
+});
+
+test('Guess: question, choices and why as shown', () => {
+  assert.equal(bt.guess.question, 'For a live bomb and two balanced splitters, what is the chance of a safe dark click per photon sent in?');
+  assert.deepEqual(bt.guess.choices, ['0%', '25%', '50%']);
+  assert.equal(bt.guess.why, 'With "Live" and "One pass" chosen, half of the bombs go off. In the other half nothing cancels, so half of those photons reach the dark detector: 1/2 × 1/2 = 1/4.');
+});
+
 import { guess as auditGuess } from "./bomb-tester.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "25%"));
+
+test('a pile that the dots fill exactly keeps the largest dots', () => {
+  assert.deepEqual(bt.pile(80, 80, 100, 8), { pitch: 8, cols: 10, x0: 0 });
+});
+
+test('splitters with reflectivity 0 send all light straight on', () => {
+  for (const m of bt.splitters(0)) m.forEach((row, i) => row.forEach((x, j) => { close(x.re, i === j ? 1 : 0); close(x.im, 0); }));
+});

@@ -1,9 +1,9 @@
 ---
-description: "Learn how to sum squared amplitudes for a partial measurement and renormalize the state conditioned on the result."
-answer: "An ideal standard-basis projective measurement of some qubits of a normalized pure register leaves the other qubits unmeasured. A possible result's chance is the sum of |amplitude|² over every string that matches it; afterwards only those strings are left, their amplitudes divided by the square root of that chance so the chances add up to 1 again."
+description: "Measure one qubit of many: add squared amplitudes to get the odds, then rescale the amplitudes that fit the result."
+answer: "An ideal 0 or 1 measurement of some qubits of a group in a pure state leaves the other qubits unmeasured. A possible result's chance is the sum of |amplitude|² over every string that matches it; afterwards only those strings are left, their amplitudes divided by the square root of that chance so the chances add up to 1 again."
 myth:
   claim: "Measuring one qubit collapses all the others too."
-  truth: "In this pure-state ideal measurement model, only the strings that disagree with the result are dropped. The strings that agree keep their amplitudes, rescaled, so the other qubits can stay in superposition."
+  truth: "In this pure-state ideal measurement model, only the strings that disagree with the result are dropped. The strings that agree keep their amplitudes, rescaled, so the other qubits can stay in a superposition of several strings."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -17,19 +17,19 @@ In Guess Who, you ask one question, like "glasses?", and flip down every face th
 
 Measuring one qubit of a group is like that. The group has an amplitude for each string of bits, like 011. Measure the first qubit and you get 0 or 1. Strings that do not match are dropped; the odds of the others grow to add up to 100%.
 
-Take two qubits with equal amplitudes for 00 and 11, and none for 01 or 10. Measure the first: it gives 0 or 1 with equal chance. If it gives 0, only 00 is left, so the second gives 0 too.
+Take two qubits with equal amplitudes for 00 and 11, and none for 01 or 10. Measure the first: it gives 0 or 1 with equal chance. If it gives 0, only 00 is left, so the second gives 0 too. In the lab there are three qubits, q0, q1 and q2, and |ψ⟩ is the state of all three.
 
-The game is only a picture. The strings left keep their amplitudes, and more gates can still make those add up or cancel out. Faces never do that. And in Guess Who the secret face was picked before you asked. In standard quantum theory, no string is picked until you measure.
+The game is only a picture. The strings left still have amplitudes, all divided by the same number (the normalization factor), and more gates can still make those add up or cancel out. Faces never do that. And in Guess Who the secret face was picked before you asked. In standard quantum theory, when several strings have an amplitude, none is picked until you measure.
 
 </Depth>
 
 <Depth level="student">
 
-Three qubits have 8 amplitudes, one per string from 000 to 111. Measure only q0, the leftmost bit.
+Three qubits have 8 amplitudes, one per string from 000 to 111. Make an ideal 0 or 1 measurement of only q0, the leftmost bit.
 
-The chance that q0 gives 0 is the sum of |amplitude|² over the strings that start with 0. Take 0.36|000⟩ + 0.48|011⟩ + 0.48|101⟩ − 0.64|110⟩. Those are 000 and 011, so the chance is |0.36|² + |0.48|² = 0.1296 + 0.2304 = 0.36, so 36%. q0 gives 1 with chance 64%.
+The chance that q0 gives 0 is the sum of |amplitude|² over the strings that start with 0. Take 0.36|000⟩ + 0.48|011⟩ + 0.48|101⟩ − 0.64|110⟩. Those are 000 and 011, so the chance is |0.36|² + |0.48|² = 0.1296 + 0.2304 = 0.36, so 36%. (It is only by chance that this total equals the first amplitude.) q0 gives 1 with chance 64%.
 
-Say q0 gives 0. Drop the strings that start with 1. Divide the amplitudes left by √0.36 = 0.6, so the chances add up to 100% again. You get 0.6|000⟩ + 0.8|011⟩: q1 q2 are left in 0.6|00⟩ + 0.8|11⟩, still a superposition. Had q0 given 1, they would be left in 0.6|01⟩ − 0.8|10⟩, with the minus sign kept. If the qubits were each set up on their own, the others are left as they were, whatever q0 gives.
+Say q0 gives 0. Drop the strings that start with 1. Divide the amplitudes left by √0.36 = 0.6, so the chances add up to 100% again. You get 0.6|000⟩ + 0.8|011⟩: q1 q2 are left in 0.6|00⟩ + 0.8|11⟩, still a superposition of 00 and 11. Had q0 given 1, they would be left in 0.6|01⟩ − 0.8|10⟩, with the minus sign kept. If the qubits were each set up on their own, the others are left as they were, whatever q0 gives.
 
 </Depth>
 
@@ -41,7 +41,7 @@ $$
 \Pr(r) = \sum_{x:\, x_k = r} |\alpha_x|^2,
 $$
 
-and, for a positive-probability outcome, leaves the state $P_r|\psi\rangle / \sqrt{\Pr(r)}$. With qubit $k$ written first, $|\psi\rangle = |0\rangle|\phi_0\rangle + |1\rangle|\phi_1\rangle$, so $\Pr(r) = \lVert \phi_r \rVert^2$ and the rest is left in $|\phi_r\rangle / \lVert \phi_r \rVert$.
+and, for a positive-probability outcome, leaves the state $P_r|\psi\rangle / \sqrt{\Pr(r)}$. With qubit $k$ written first, $|\psi\rangle = |0\rangle|\phi_0\rangle + |1\rangle|\phi_1\rangle$, so $\Pr(r) = \lVert \phi_r \rVert^2$ and the rest is left in $|\phi_r\rangle / \lVert \phi_r \rVert$. For several measured qubits the rule is the same: keep the strings that match all the results.
 
 Example (Watrous): $\tfrac{1}{\sqrt6}(\sqrt3|00\rangle - |01\rangle + i|10\rangle + |11\rangle)$. The first qubit gives 0 with probability $\tfrac12 + \tfrac16 = \tfrac23$, leaving the second in $\tfrac{\sqrt3}{2}|0\rangle - \tfrac12|1\rangle$, and 1 with probability $\tfrac13$, leaving $\tfrac{1}{\sqrt2}(i|0\rangle + |1\rangle)$.
 

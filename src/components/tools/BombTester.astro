@@ -1,20 +1,15 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 // Tests imaginary bombs one photon at a time: each dot is one bomb, each result a Born-rule draw from the exact amplitudes in sims/bomb-tester.ts.
-import { BATCH, N_MIN, N_MAX, odds, share, turnDeg, blochDeg } from '../../lib/sims/bomb-tester.ts';
+import { N_MIN, N_MAX, NAMES, describe, diagramText, rounds, runText, turnLabel, turnNote } from '../../lib/sims/bomb-tester.ts';
 const uid = stableId('bt-', Astro.url.pathname);
 const N0 = 10;
-const [b0, s0, o0] = odds('basic', 'live', N0);
-const cols = [
-  { k: 'boom', name: 'Boom' },
-  { k: 'safe', name: 'Dark click: live, no boom' },
-  { k: 'other', name: 'Bright click: no answer' },
-];
+const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: NAMES.basic[i] }));
 ---
 <qce-bomb-tester class="tool" data-n={N0}>
   <div class="setup">
     <div data-show="basic">
-      <svg class="mz" viewBox="0 0 300 200" role="img" aria-label="Diagram: a photon enters a Mach-Zehnder interferometer: a beam splitter, two mirrors, a second beam splitter, then a bright detector and a dark detector. A live bomb sits on the lower arm.">
+      <svg class="mz" viewBox="0 0 300 200" role="img" aria-label={diagramText('basic', 'live', N0)}>
         <path class="beam" d="M14 40H220V140M70 40V140H262M220 140V176" />
         <path class="split" d="M59 29l22 22M209 129l22 22" />
         <path class="mirror" d="M209 29l22 22M59 129l22 22" />
@@ -31,12 +26,12 @@ const cols = [
       </svg>
     </div>
     <div data-show="zeno" hidden>
-      <svg class="zn" viewBox="0 0 300 104" role="img" aria-label={`Diagram: the photon starts as 0. Each round turns it by 9°, then the live bomb checks it. ${N0} rounds, then a final measurement.`}>
-        <text x="119" y="12" text-anchor="middle" data-rounds>{N0} rounds</text>
+      <svg class="zn" viewBox="0 0 300 104" role="img" aria-label={diagramText('zeno', 'live', N0)}>
+        <text x="119" y="12" text-anchor="middle" data-rounds>{rounds(N0)}</text>
         <rect class="loop" x="36" y="20" width="166" height="54" rx="8" />
         <path class="beam" d="M32 47H232" />
         <rect class="box" x="44" y="29" width="98" height="36" rx="5" />
-        <text x="93" y="52" text-anchor="middle" data-turn>turn 9°</text>
+        <text x="93" y="52" text-anchor="middle" data-turn>{turnLabel(N0)}</text>
         <g class="bomb" data-bomb-icon>
           <path d="M180 37q6-8 12-6" />
           <circle cx="172" cy="47" r="12" />
@@ -69,10 +64,10 @@ const cols = [
       <output for={`${uid}-n`} class="doto">{N0}</output>
     </div>
     <input id={`${uid}-n`} type="range" min={N_MIN} max={N_MAX} step="1" value={N0} />
-    <p class="turn-note" data-turn-note>Turn per round: {turnDeg(N0)} ({blochDeg(N0)} on the Bloch sphere)</p>
+    <p class="turn-note" data-turn-note>{turnNote(N0)}</p>
   </div>
 
-  <p><button class="btn btn-sm" type="button" data-run>Test {BATCH} bombs</button></p>
+  <p><button class="btn btn-sm" type="button" data-run>{runText(0)}</button></p>
 
   <div class="piles">
     {cols.map((c) => (
@@ -83,21 +78,16 @@ const cols = [
     ))}
   </div>
 
-  <p class="tool-readout" aria-live="polite">Model chances (rounded) for a live bomb and one photon: {share(b0)} boom, {share(s0)} dark click, {share(o0)} bright click.</p>
+  <p class="tool-readout" aria-live="polite">{describe('basic', 'live', N0, [0, 0, 0])}</p>
 
   <p class="note">Each dot is one bomb, tested by one photon. Every result is a random draw that follows the Born rule. The dashed line is where the exact chance says each pile should reach. Ideal parts: no photon is lost. No real bombs: labs test the idea with photons and no bombs.</p>
 </qce-bomb-tester>
 
 <script>
-  import { BATCH, CAP, odds, shot, checkRisk, share, turnDeg, blochDeg, pile, dotAt, type Bomb, type Method } from '../../lib/sims/bomb-tester.ts';
+  import { BATCH, CAP, NAMES, odds, shot, describe, diagramText, rounds, runText, turnLabel, turnNote, valueText, pile, dotAt, type Bomb, type Method } from '../../lib/sims/bomb-tester.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
-  const NAMES: Record<Method, string[]> = {
-    basic: ['Boom', 'Dark click: live, no boom', 'Bright click: no answer'],
-    zeno: ['Boom', 'Ends as 0: live, no boom', 'Ends as 1: dud'],
-  };
   const COLOR = ['hot', 'signal', 'ink2'] as const;
-  const rounds = (n: number) => `${n} ${n === 1 ? 'round' : 'rounds'}`;
 
   class BombTester extends HTMLElement {
     connectedCallback() {
@@ -145,23 +135,9 @@ const cols = [
         });
       };
 
-      const say = () => {
-        const [pb, ps, po] = odds(method, bomb, n), [b, s, o] = counts(), t = shown;
-        const what = bomb === 'live' ? `live ${t === 1 ? 'bomb' : 'bombs'}` : `${t === 1 ? 'dud' : 'duds'}`;
-        if (method === 'basic') {
-          const head = t ? `${t} ${what} tested, one photon each: ${b} went off, ${s} gave a dark click, ${o} gave a bright click. ` : '';
-          readout.textContent = head + (bomb === 'live'
-            ? `Model chances (rounded): ${share(pb)} boom, ${share(ps)} dark click (proof the bomb is live, and it did not go off), ${share(po)} bright click (no answer).`
-            : `A dud changes nothing, so the two amplitudes at the dark detector cancel and it never clicks. Model chances (rounded): ${share(pb)} boom, ${share(ps)} dark click, ${share(po)} bright click.`);
-        } else {
-          const head = t ? `${t} ${what} tested, each by one photon making ${rounds(n)} with a turn of ${turnDeg(n)} (${blochDeg(n)} on the Bloch sphere): ${b} went off, ${s} ended as 0, ${o} ended as 1. ` : '';
-          readout.textContent = head + (bomb === 'live'
-            ? `Each check sets a live bomb off with chance ${share(checkRisk(n))}. Model chances (rounded): ${share(ps)} it passes ${n === 1 ? 'the check' : `all ${n} checks`} and ends as 0 (proof it is live, and it did not go off), ${share(pb)} boom.`
-            : `With a dud the ${n === 1 ? 'turn is' : `${n} turns add up to`} 90°, so the photon always ends as 1. 90° here is the photon's polarization turn, 180° on the Bloch sphere. Model chances (rounded): ${share(pb)} boom, ${share(ps)} ends as 0, ${share(po)} ends as 1.`);
-        }
-      };
+      const say = () => { readout.textContent = describe(method, bomb, n, counts()); };
 
-      const label = () => { run.textContent = made >= CAP ? 'Start over' : made ? `Test ${BATCH} more bombs` : `Test ${BATCH} bombs`; };
+      const label = () => { run.textContent = runText(made); };
 
       const step = () => {
         raf = 0;
@@ -181,18 +157,17 @@ const cols = [
       };
 
       const setup = () => {
-        const live = bomb === 'live', deg = turnDeg(n);
+        const live = bomb === 'live';
         $$<HTMLElement>('[data-show]').forEach((el) => { el.hidden = el.dataset.show !== method; });
         $$<SVGGElement>('[data-bomb-icon]').forEach((g) => g.classList.toggle('dud', !live));
         $$<SVGTextElement>('[data-bomb-label]').forEach((t) => { t.textContent = live ? 'live bomb' : 'dud'; });
-        $('[data-turn]').textContent = `turn ${deg}`;
-        $('[data-turn-note]').textContent = `Turn per round: ${deg} (${blochDeg(n)} on the Bloch sphere)`;
+        $('[data-turn]').textContent = turnLabel(n);
+        $('[data-turn-note]').textContent = turnNote(n);
         $('[data-rounds]').textContent = rounds(n);
-        $('svg.mz').setAttribute('aria-label', `Diagram: a photon enters a Mach-Zehnder interferometer: a beam splitter, two mirrors, a second beam splitter, then a bright detector and a dark detector. A ${live ? 'live bomb' : 'dud'} sits on the lower arm.`);
-        $('svg.zn').setAttribute('aria-label', `Diagram: the photon starts as 0. Each round turns it by ${deg}, then ${live ? 'the live bomb checks it' : 'it passes the dud'}. ${rounds(n)}, then a final measurement.`);
+        $('svg.mz').setAttribute('aria-label', diagramText('basic', bomb, n));
+        $('svg.zn').setAttribute('aria-label', diagramText('zeno', bomb, n));
         out.textContent = String(n);
-        const ps = odds('zeno', 'live', n)[1];
-        range.setAttribute('aria-valuetext', `${rounds(n)}, each a turn of ${deg}, ${blochDeg(n)} on the Bloch sphere. A live bomb passes with chance ${share(ps)}.`);
+        range.setAttribute('aria-valuetext', valueText(n));
         figs.forEach((f, i) => { f.name.textContent = NAMES[method][i]; });
       };
 

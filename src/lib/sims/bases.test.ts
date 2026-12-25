@@ -238,11 +238,12 @@ test('odds text: adds to 100, never a false 0% or 100%', () => {
   assert.deepEqual(b.oddsText(1 - 1e-16), ['over 99%', 'under 1%']);
   assert.deepEqual(b.oddsText(0.995), ['over 99%', 'under 1%']);
   assert.deepEqual(b.oddsText(0.004), ['under 1%', 'over 99%']);
-  assert.deepEqual(b.oddsText(0.125), ['13%', '87%']);
+  assert.deepEqual(b.oddsText(0.125), ['about 13%', 'about 87%']);
   for (let k = 1; k < 10000; k++) {
     const [x, y] = b.oddsText(k / 10000);
     for (const t of [x, y]) { assert.notEqual(t, '0%'); assert.notEqual(t, '100%'); }
-    if (/^\d+%$/.test(x)) assert.equal(parseInt(x) + parseInt(y), 100);
+    const [m, l] = [x, y].map(t => /^(about )?(\d+)%$/.exec(t));
+    if (m && l) { assert.equal(+m[2] + +l[2], 100); assert.deepEqual([!m[1], !l[1]], [k % 100 === 0, k % 100 === 0]); }
   }
 });
 
@@ -334,5 +335,40 @@ test('Text: measure |0> in X, then in Z: the Z result is now 50/50', () => {
   }
 });
 
+test('readout: one copy that gave the first outcome names it; 99% and 1% are exact, not over or under', () => {
+  assert.ok(b.describe('0', b.NAMED.X, [1, 0]).endsWith(' 1 fresh copy gave |+⟩.'));
+  assert.deepEqual(b.oddsText(0.99), ['99%', '1%']);
+  assert.deepEqual(b.oddsText(0.01), ['1%', '99%']);
+});
+
+test('arc() on an uneven pair: 60 degrees apart, every step 15 degrees, in the plane of the two ends', () => {
+  const u: b.Vec3 = [0.6, 0, 0.8], v: b.Vec3 = [0, 1, 0], C = 0.5, D = Math.sqrt(3) / 2;
+  const at = (deg: number) => u.map((x, i) => x * Math.cos(deg * RAD) + v[i] * Math.sin(deg * RAD));
+  const w = u.map((x, i) => x * C + v[i] * D) as b.Vec3;
+  b.arc(u, w, 4).forEach((p, k) => p.forEach((x, i) => close(x, at(15 * k)[i])));
+});
+
+test('spoken slider values name the basis only on a named axis', () => {
+  assert.equal(b.axisText({ tilt: 0, turn: 0 }, 'tilt'), '0 degrees, the Z basis');
+  assert.equal(b.axisText({ tilt: 90, turn: 0 }, 'tilt'), '90 degrees, the X basis');
+  assert.equal(b.axisText({ tilt: 90, turn: 90 }, 'turn'), '90 degrees, the Y basis');
+  assert.equal(b.axisText({ tilt: 37, turn: 211 }, 'tilt'), '37 degrees');
+  assert.equal(b.axisText({ tilt: 37, turn: 211 }, 'turn'), '211 degrees');
+});
+
+test('Guess: question, choices and why as shown', () => {
+  assert.equal(b.guess.question, 'Start in |0⟩ and measure in the X basis. What is the chance of the + result?');
+  assert.deepEqual(b.guess.choices, ['0%', '50%', '100%']);
+  assert.equal(b.guess.why, 'Keep the start state |0⟩ and press "X basis". |0⟩ = (|+⟩ + |−⟩)/√2, so the amplitude of |+⟩ is 1/√2 and its chance is 1/2.');
+});
+
 import { guess as auditGuess } from "./bases.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+
+test('an exact half rounds one way: 62.5% is "about 63%" and "about 37%" at every axis that gives it', () => {
+  // cos² of half the angle: |+⟩ with sin(tilt) cos(turn) = 1/4 gives 5/8; with −1/4, 3/8; with ±3/4, 7/8 and 1/8.
+  for (const [tilt, turn] of [[15, 15], [30, 60], [75, 285], [105, 285], [126, 72]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 63% b₀, about 37% b₁\./);
+  for (const [tilt, turn] of [[15, 165], [30, 120], [126, 252], [105, 105]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 38% b₀, about 62% b₁\./);
+  for (const [tilt, turn] of [[60, 30], [60, 330], [120, 330]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 88% b₀, about 12% b₁\./);
+  for (const [tilt, turn] of [[60, 150], [120, 150], [120, 210]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 13% b₀, about 87% b₁\./);
+});

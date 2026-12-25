@@ -1,9 +1,9 @@
 ---
 description: "Measure a slowly turning qubit often and it barely changes. That is the quantum Zeno effect. Run 50 simulated qubits and count."
-answer: "The quantum Zeno effect is the slowing of a quantum change by frequent projective measurement. A qubit that slowly turns from 0 to 1, checked often with 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
+answer: "The quantum Zeno effect is the slowing of a quantum change by frequent measurement. A qubit that slowly turns from 0 to 1, checked often with ideal 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
 myth:
   claim: "A qubit freezes because someone is watching it."
-  truth: "No eyes or minds are needed: frequent ideal projective checks that leave the measured state in its outcome do it for this fixed drive. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
+  truth: "No eyes or minds are needed: for this fixed drive, frequent ideal 0 or 1 checks do it, each one leaving the qubit in the state it just read. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -12,21 +12,23 @@ import Lab from '../../components/stop/Lab.astro';
 import ZenoFreeze from '../../components/tools/ZenoFreeze.astro';
 
 <Depth level="kid">
-Picture an arrow that slowly turns from pointing up to pointing down. Up is 0, down is 1. Left alone, it points down by the end.
+Picture an arrow that slowly turns from pointing up to pointing down. What turns it is called the drive. Up is 0, down is 1. Left alone, it points down by the end.
 
-Now check it again and again. A check can only answer "up" or "down", nothing in between. Between two quick checks the arrow has barely moved, so the answer is almost always "up". And that answer snaps it back to up, so its turning starts over.
+Now check it again and again. A check can only answer "up" or "down", nothing in between. Between two quick checks the arrow has barely moved, so the answer is almost always "up". And that answer snaps it back to up, so its turning starts over. Twice as many checks means half the turn each time. For small turns, that makes "down" about four times less likely at each check, not just two. So more checks, but less chance of "down" in all.
 
 Check often enough and it almost never gets to down. This is the quantum Zeno effect: checking a slowly changing qubit often, this way, almost always keeps it where it started.
 
-The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its amplitudes. And no eyes are needed: these ideal checks leave the qubit in the state corresponding to the answer.
+The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its amplitudes. And no eyes are needed: these ideal checks, with no errors, leave the qubit in the state it just answered.
 </Depth>
 
 <Depth level="student">
 A qubit starts as 0. A steady drive turns it on the [Bloch sphere](/learn/bloch/), and by the end of the run it would be 1: a 180° turn.
 
-Now [measure](/learn/measurement/) it at n checks along the way, evenly spaced, the last at the end. Between two checks it turns only 180°/n. A small turn gives a small amplitude of 1, and the chance of reading 1 is |amplitude|², far smaller still. With 100 checks, each turn is 1.8° on the Bloch sphere, and the amplitude of 1 is sin(0.9°), half that angle: about 0.016 and the chance about 0.00025. A check that reads 0 puts the qubit back at 0, so the turn starts over.
+Now [measure](/learn/measurement/) it at n ideal checks along the way, evenly spaced, the last at the end. Between two checks it turns only 180°/n. A small turn gives a small amplitude of 1, and the chance of reading 1 is |amplitude|², far smaller still. With 100 checks, each turn is 1.8° on the Bloch sphere, and the amplitude of 1 is sin(0.9°), half that angle: about 0.016 and the chance about 0.00025. A check that reads 0 puts the qubit back at 0, so the turn starts over.
 
-The share of qubits that end at 1 is all of them with 1 check (at the end), half with 2, about 20% with 10, and about 2.4% with 100. These evenly spaced 0 or 1 checks slow this turn a lot, but never stop it fully. Other kinds of checks can even speed change up.
+Why do more checks help? For small turns, twice as many checks make the chance of reading 1 about four times smaller at each check, so about half as big in all. If that chance only halved, the total would stay about the same.
+
+The share of qubits that end at 1 is all of them with 1 check (at the end), half with 2, about 20% with 10, and about 2.4% with 100. These evenly spaced 0 or 1 checks slow this turn a lot, but never stop it fully. In some other systems, frequent checks speed change up instead.
 </Depth>
 
 <Depth level="engineer">
@@ -36,22 +38,22 @@ $$
 |\psi(t)\rangle = \cos\tfrac{\Omega t}{2}\,|0\rangle + \sin\tfrac{\Omega t}{2}\,|1\rangle .
 $$
 
-A π pulse, $\Omega T = \pi$, ends in $|1\rangle$. After a short time $\tau$ the chance to still read 0 is $\cos^2(\Omega\tau/2) \approx 1 - (\Omega\tau/2)^2$. It falls quadratically, with no linear term. For a pure initial state with finite energy variance evolving under a time-independent Hamiltonian, the chance to stay in the start state is $S(\tau) \approx 1 - (\Delta H)^2\tau^2/\hbar^2$ at short times, where $\Delta H$ is the state's energy spread. That is the root of the effect.
+A π pulse, $\Omega T = \pi$, ends in $|1\rangle$. After a short time $\tau$ the chance to still read 0 is $\cos^2(\Omega\tau/2) \approx 1 - (\Omega\tau/2)^2$. It falls quadratically, with no linear term. For a pure initial state with finite energy variance evolving under a time-independent Hamiltonian $H$, the chance to stay in the start state is $S(\tau) \approx 1 - (\Delta H)^2\tau^2/\hbar^2$ at short times, where $\Delta H$ is the state's energy spread (the standard deviation of $H$). That is the root of the effect: if $n$ checks in a time $T$ each put the state back, the losses add up to about $(\Delta H)^2T^2/(n\hbar^2)$, which falls with $n$. A loss linear in $\tau$ would add up to the same total for every $n$.
 
-Now make $n$ ideal measurements in the standard basis at $T/n, 2T/n, \dots, T$. Each step turns the state by $\pi/n$ on the Bloch sphere, so each measurement flips the last result with probability $q = \sin^2(\pi/2n)$, from 0 or from 1. Then
+Now make $n$ ideal measurements in the standard basis at $T/n, 2T/n, \dots, T$. Each step turns the state by $\pi/n$ on the Bloch sphere, so each measurement flips the last result with probability $q = \sin^2(\pi/2n)$, from 0 or from 1. Then, with the approximations for large $n$,
 
 $$
 \Pr(\text{all } 0) = \cos^{2n}\tfrac{\pi}{2n} \approx 1 - \tfrac{\pi^2}{4n}, \qquad
 \Pr(\text{end at } 1) = \tfrac12\bigl[1 - \cos^{n}\tfrac{\pi}{n}\bigr] \approx \tfrac{\pi^2}{4n}.
 $$
 
-For the second: averaged over results, each projection wipes the Bloch vector's $x$ and $y$ parts, so its $z$ part shrinks by a factor $\cos(\pi/n)$ per step. This gives $1, \tfrac12, \tfrac38$ for $n = 1, 2, 4$, and about $0.037$ at $n = 64$.
+For the second: averaged over results, each projection wipes the Bloch vector's $x$ and $y$ parts, so each step multiplies its $z$ part by $\cos(\pi/n)$. This gives $1, \tfrac12, \tfrac38$ for $n = 1, 2, 4$, and about $0.037$ at $n = 64$.
 
-Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal measurements, evolution can be confined to the repeatedly measured subspace under their theorem’s hypotheses: a self-adjoint Hamiltonian bounded below, an antiunitary time-reversal symmetry preserving the measured subspace, and a strong limit of the repeated-projection products for every nonnegative time, tending strongly to the projector at time zero. For a rank-one projector this freezes the initial pure state up to phase. Itano, Heinzen, Bollinger and Wineland (1990) saw $\Pr(\text{end at } 1)$ fall with $n$, close to the formula (closer still once finite pulse duration and optical pumping are included), using trapped beryllium ions, an rf π pulse, and $n = 1, 2, 4, \dots, 64$ short laser pulses as the measurements. No detector counted the light from those pulses; what matters is that each acts like a projection.
+Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal measurements, evolution can be confined to the repeatedly measured subspace under their theorem’s hypotheses: a self-adjoint Hamiltonian bounded below, an antiunitary time-reversal symmetry preserving the measured subspace, and a strong limit of the repeated-projection products for every nonnegative time, tending strongly to the projector at time zero. For a rank-one projector this freezes the initial pure state up to phase. Itano, Heinzen, Bollinger and Wineland (1990) saw $\Pr(\text{end at } 1)$ fall with $n$, close to the formula (closer still once finite pulse duration and optical pumping are included), using trapped beryllium ions, an rf π pulse, and $n = 1, 2, 4, \dots, 64$ short laser pulses as the measurements. At $n = 64$ the pulses filled 60% of the drive time, so part of that fall is only less time for the drive. At $n = 16$ they filled 15%, and the chance still fell by about 90%. The light from those pulses was not recorded; what matters is that each acts like a projection.
 
-Freezing holds for these repeated projective checks and this drive, not for every system: in some decaying systems, frequent checks speed decay instead (the anti-Zeno effect, which depends on the system's details).
+Freezing holds for these repeated projective checks and this drive, not for every system: in some decaying systems, frequent checks speed decay instead (the anti-Zeno effect, which depends on the system's details and on the time between checks).
 
-Aaronson's notes call this freezing the "watched pot effect", and use the Zeno name for its twin: measuring in a basis that turns a little each time drags the qubit along.
+Section 4.3 of Aaronson's notes calls this freezing the "watched pot effect", and uses the Zeno name for its twin: measuring in a basis that turns a little each time drags the qubit along.
 </Depth>
 
 <Lab title="Freeze a turning qubit" intro="Each qubit starts as 0 and turns toward 1. Set how many times each one is measured on the way, then count how many still read 0 at the end." model="Sampled from ideal model">

@@ -39,7 +39,7 @@ const presets = [1, 4, 16, 64];
 </qce-zeno-freeze>
 
 <script>
-  import { QUBITS, batch, tally, theory, summary, valueText, checks, type Bit } from '../../lib/sims/quantum-zeno.ts';
+  import { QUBITS, batch, tally, theory, running, summary, valueText, type Bit } from '../../lib/sims/quantum-zeno.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen } from '../../lib/draw.ts';
 
   /** ms for one sweep from the start of the turn to its end; ms of quiet on the slider before the readout speaks. */
@@ -128,7 +128,7 @@ const presets = [1, 4, 16, 64];
       function run() {
         clearTimeout(timer);
         rows = batch(n, Math.random);
-        if (seen && !reduceMotion()) readout.textContent = `${checks(n)}: running ${QUBITS} new qubits…`;
+        if (seen && !reduceMotion()) readout.textContent = running(n);
         sweep();
       }
 

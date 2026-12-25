@@ -42,3 +42,8 @@ test('Given each of the 25 picks, then its message says what that reason does an
   });
   assert.equal(new Set(nameReason.messages.flat()).size, 25);
 });
+
+test('Given the task text, then it explains every sign that the lines and reasons use', () => {
+  for (const said of ['a ⊕ b is 0 when the two answers are equal and 1 when they differ.', 'x AND y is 1 only when both questions are 1.', 'p(λ) is the chance of that plan.',
+    'a(x, λ) is Alice’s answer, set by her question x and the plan; b(y, λ) is Bob’s.', 'Parity means even or odd. Mod 2 keeps only that: 0 for even, 1 for odd.']) assert.ok(nameReason.task.includes(said), said);
+});

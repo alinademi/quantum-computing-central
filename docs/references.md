@@ -1226,6 +1226,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ursin-2007-144km | Ursin et al. | 2007 | Entanglement-based quantum communication over 144 km | Nature Physics | Paper | Research | 10.1038/nphys629 | arXiv:quant-ph/0607182 | - | arXiv title: "Free-Space distribution of entanglement and single photons over 144 km" |
 | vanapeldoorn-2020-sdp | van Apeldoorn et al. | 2020 | Quantum SDP-Solvers: Better upper and lower bounds | Quantum | Paper | Research | 10.22331/q-2020-02-14-230 | arXiv:1705.01843 | https://quantum-journal.org/papers/q-2020-02-14-230/ | - |
 | van-apeldoorn-2019-improved-sdp | van Apeldoorn and Gilyén | 2019 | Improvements in Quantum SDP-Solving with Applications | ICALP | Paper | Research | 10.4230/LIPIcs.ICALP.2019.99 | arXiv:1804.05058 | https://arxiv.org/abs/1804.05058 | - |
+| vandam-1998-interrogation | van Dam | 1998 | Quantum oracle interrogation: getting all information for almost half the price | Proceedings of the 39th Annual Symposium on Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1998.743486 | arXiv:quant-ph/9805006 | https://arxiv.org/abs/quant-ph/9805006v3 | v3 read 25 December 2026 |
 | vandam-2006-shift | van Dam, Hallgren and Ip | 2006 | Quantum Algorithms for Some Hidden Shift Problems | SIAM Journal on Computing | Paper | Research | 10.1137/S009753970343141X | arXiv:quant-ph/0211140 | https://arxiv.org/abs/quant-ph/0211140 | - |
 | vandenberg-2023-pec | van den Berg et al. | 2023 | Probabilistic error cancellation with sparse Pauli–Lindblad models on noisy quantum processors | Nature Physics | Paper | Research | 10.1038/s41567-023-02042-2 | arXiv:2201.09866 | - | - |
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
@@ -2086,12 +2087,12 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | reversible | preskill-1998-ph229-ch6 | Section 6.1.5: compute, copy the output, run backward | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17 |
 | oracles | watrous-2025-understanding | The query model of computation: Query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/query-model-of-computation#query-gates |
 | oracles | watrous-2025-understanding | Description of Grover's algorithm: Phase query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description#phase-query-gates |
-| oracles | cleve-1997-revisited | Section 3, Eq. (3.4), phase kickback | https://arxiv.org/abs/quant-ph/9708016 |
+| oracles | cleve-1997-revisited | Section 3, Eq. (3.5), phase kickback for n input bits | https://arxiv.org/pdf/quant-ph/9708016v1#page=7 |
 | quantum-parallelism | dewolf-notes | Section 2.3, Quantum parallelism | https://arxiv.org/pdf/1907.09415v6#page=28 |
 | quantum-parallelism | dewolf-notes | Section 15.2, Holevo's theorem: quantum encodings and their limits | https://arxiv.org/pdf/1907.09415v6#page=140 |
-| quantum-parallelism | cleve-1997-revisited | Section 2, exact Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |
+| quantum-parallelism | cleve-1997-revisited | Section 2, exact Deutsch circuit | https://arxiv.org/pdf/quant-ph/9708016v1#page=5 |
 | ancillas | childs-notes | Section 1.3, Universal gate sets (ancilla qubits) | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |
-| ancillas | aaronson-2018-qclec | Section 4.2, Quantum Circuit Notation (ancilla qubits) | https://www.scottaaronson.com/qclec.pdf#page=29 |
+| ancillas | barenco-1995-elementary | Lemma 7.2 and the note after its proof, borrowed qubits in any start state | https://arxiv.org/pdf/quant-ph/9503016v1#page=18 |
 | ancillas | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | aaronson-2018-qclec | Section 17.2, Quantum Garbage Collection | https://www.scottaaronson.com/qclec.pdf#page=135 |

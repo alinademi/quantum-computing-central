@@ -323,16 +323,9 @@ export function chanceText(p: number): string {
   return p > 0 && t === 0 ? '<0.01%' : t === 100 ? '>99.99%' : `${t}%`;
 }
 
-/** The lowest slider value of "Shrink the ball" whose pair test still gives a state. */
-export const lowestShrink = (): number => {
-  let v = CHANNELS.shrink.max;
-  while (v > CHANNELS.shrink.min && pairVerdict('shrink', v - 1).state) v--;
-  return v;
-};
-
 export const guess = makeGuess({
-  question: 'In “Shrink the ball”, a scale factor λ below 0 also flips every arrow. How low can λ go before half of an entangled pair comes out with a negative eigenvalue?',
-  choices: ['Only down to 0: no flip is allowed', 'Down to −1/3', 'Down to −1, the full flip'],
-  answer: [0, -33, -100].indexOf(lowestShrink()),
-  why: 'Choose “Shrink the ball” and move “Scale factor λ”. At −0.33 the lowest eigenvalue is 0.0025, at −0.34 it is −0.005. One qubit alone still comes out as a state all the way down to −1.',
+  question: 'Pick “Damping, drop left out”, set γ to 100% and start as |+⟩ (an RY turn of 90°). What share of the shots is lost, in the ideal model?',
+  choices: ['None', 'Half', 'All'],
+  answer: [0, 0.5, 1].findIndex((x) => Math.abs(1 - x - output('drop', 100, 90).trace) < 1e-12),
+  why: 'Set “Chance γ that a 1 drops to 0” to 100% and “Start state: RY turn from 0” to 90°. The one operator kept keeps the 0 part of |+⟩ and removes the 1 part, so the ideal chance to survive is 50%. Every survivor is |0⟩.',
 });

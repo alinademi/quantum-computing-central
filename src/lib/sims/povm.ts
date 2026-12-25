@@ -266,8 +266,8 @@ export function partsText(mode: Mode): string {
 export const valueText = (deg: number): string => `${deg} ${deg === 1 ? 'degree' : 'degrees'}, state ${stateText(deg)}`;
 
 export const guess = makeGuess({
-  question: 'Set the state to |0⟩ (0°) and pick the trine. The arrow now lies exactly along the direction of outcome A. How often does A come up?',
-  choices: ['1/3 of the time', '2/3 of the time', 'Every time'],
-  answer: [1 / 3, 2 / 3, 1].findIndex((x) => Math.abs(x - chances('trine', 0)[0]) < DUST),
-  why: 'Press "0°" and pick "Trine": A has chance 2/3. The three parts must add up to I, so each is only 2/3 of a projector, and no state makes a trine outcome certain.',
+  question: 'Set the state to |1⟩ (90°) and pick the trine. How often does B come up?',
+  choices: ['1/6 of the time', '1/3 of the time', '1/2 of the time'],
+  answer: [1 / 6, 1 / 3, 1 / 2].findIndex((x) => Math.abs(x - chances('trine', 90)[1]) < DUST),
+  why: 'Press "90°" and pick "Trine": the arrow is at right angles to A\'s line, so A never happens. The lines of B and C lie at equal angles to the arrow, so each has chance 1/2.',
 });

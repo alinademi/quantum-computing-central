@@ -5,7 +5,7 @@ import {
   KINDS, SHOTS, THETA, CHANNELS,
   trace, traceC, outer, gap, num, pointText, startKet, startPoint, startText, shrinkWeights, krausOps, completeness, keepsTrace, applyMap,
   pointOf, output, circleImage, jumps, lostChance, pick, batch, tally, pairOutput, hermitianEigenvalues, pairEigenvalues, pairVerdict,
-  valueText, valueShort, describe, guess, exact, chanceText, lowestShrink, type Kind,
+  valueText, valueShort, describe, guess, exact, chanceText, type Kind,
 } from './channels.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -592,13 +592,15 @@ test('a shot is never lost to rounding when the operators keep trace', () => {
   }
 });
 
-test('Guess: on the slider the pair test passes down to −0.33 and fails at −0.34, from the eigenvalue (1 + 3λ)/4', () => {
-  assert.equal(guess.choices[guess.answer], 'Down to −1/3');
-  assert.equal(lowestShrink(), -33);
-  assert.ok(1 + 3 * -0.33 > 0 && 1 + 3 * -0.34 < 0);
-  assert.match(guess.why, /At −0\.33 the lowest eigenvalue is 0\.0025, at −0\.34 it is −0\.005\./);
-  // Nothing the page shows at the start names the answer.
-  assert.doesNotMatch(describe('flip', CHANNELS.flip.start, THETA.start) + CHANNELS.flip.what, /λ|1\/3|0\.33/);
+test('Guess: diag(1, 0) on |+> leaves |0> with chance 1/2; the pair test on the slider passes down to −0.33 and fails at −0.34', () => {
+  assert.deepEqual(guess, {
+    question: 'Pick “Damping, drop left out”, set γ to 100% and start as |+⟩ (an RY turn of 90°). What share of the shots is lost, in the ideal model?',
+    choices: ['None', 'Half', 'All'], answer: 1,
+    why: 'Set “Chance γ that a 1 drops to 0” to 100% and “Start state: RY turn from 0” to 90°. The one operator kept keeps the 0 part of |+⟩ and removes the 1 part, so the ideal chance to survive is 50%. Every survivor is |0⟩.',
+  });
+  assert.match(describe('drop', 100, 90), /The ideal chance to survive is 50%, and the survivors, rescaled to trace 1, sit at \(x, z\) = \(0\.00, 1\.00\)\./);
+  assert.doesNotMatch(describe('flip', CHANNELS.flip.start, THETA.start) + CHANNELS.flip.what, /lost|surviv/);
+  assert.equal(pairVerdict('shrink', -33).state, true); assert.equal(pairVerdict('shrink', -34).state, false);
 });
 
 // Expected numbers worked out by hand from x → √(1 − γ)x, z → γ + (1 − γ)z, z → (1 − 2p)z and (1 + 3λ)/4, (1 − λ)/4.
@@ -658,18 +660,13 @@ test('tiny but nonzero survival, jump probability and complete positivity violat
   assert.throws(() => pick(js, 1), RangeError);
 });
 
-test('the words of the table and of the Guess, whole', () => {
+test('the words of the table, whole', () => {
   assert.deepEqual(CHANNELS, {
     gate: { name: 'A gate', slider: 'Turn (RY angle)', min: 0, max: 355, step: 5, start: 90, what: 'One operator: a turn of the state. A gate is a channel with a single operator.' },
     flip: { name: 'Bit flip', slider: 'Chance p of a flip', min: 0, max: 100, step: 1, start: 25, what: 'Two operators: do nothing, or swap 0 and 1 (an X gate). The chances are 1 − p and p.' },
     damp: { name: 'Amplitude damping', slider: 'Chance γ that a 1 drops to 0', min: 0, max: 100, step: 1, start: 50, what: 'Two operators: no drop, and drop. A 1 can fall to 0, but a 0 never rises.' },
     shrink: { name: 'Shrink the ball', slider: 'Scale factor λ', min: -100, max: 100, step: 1, start: 50, what: 'Every arrow from the center is scaled by λ. At 1 nothing changes, at 0 every state becomes the center, below 0 the arrow also flips.' },
     drop: { name: 'Damping, drop left out', slider: 'Chance γ that a 1 drops to 0', min: 0, max: 100, step: 1, start: 50, what: 'The damping operators with the drop operator removed. Only "no drop" is kept: one result of a measurement. For γ above 0 the chances can add to less than 1, so this is not a channel.' },
-  });
-  assert.deepEqual(guess, {
-    question: 'In “Shrink the ball”, a scale factor λ below 0 also flips every arrow. How low can λ go before half of an entangled pair comes out with a negative eigenvalue?',
-    choices: ['Only down to 0: no flip is allowed', 'Down to −1/3', 'Down to −1, the full flip'], answer: 1,
-    why: 'Choose “Shrink the ball” and move “Scale factor λ”. At −0.33 the lowest eigenvalue is 0.0025, at −0.34 it is −0.005. One qubit alone still comes out as a state all the way down to −1.',
   });
 });
 

@@ -563,14 +563,14 @@ test('mixing Bell pairs of Alice and Bob with Alice and Carol keeps the tangle s
   }
 });
 
-test('Guess: at 45 degrees Bob and Carol each match Alice 75% in 0/1, and the start screen gives none of the choices away', () => {
-  // By hand: |000>/√2 + (|110> + |101>)/2 matches in 000 (1/2) and in one of the other two strings (1/4).
-  assert.equal(guess.choices[guess.answer], 'Each 75%');
-  assert.deepEqual(guess.choices, ['Each 50%', 'Each 75%', 'Each 100%']);
-  assert.equal(guess.question, "Set Bob and Carol's gate to 45°, halfway. When all three measure 0/1, how often will Bob match Alice, and how often will Carol?");
-  assert.equal(guess.why, 'Press "45° split" and read the lines "All three measure 0/1": 75% for both. Each tangle with Alice is then 0.5. What Carol gains, Bob loses.');
-  assert.ok(guess.why.includes('"45° split"') && guess.why.includes('"All three measure 0/1"') && guess.why.includes('0.5'));
-  assert.ok(!/75|45/.test(readout('pass', 0, [])));
+test('Guess: at 60 degrees Carol matches Alice 7 times in 8 in 0/1', () => {
+  // By hand: |000>/√2 + cos 60|110>/√2 + sin 60|101>/√2, so 1/2 + 3/8 for Carol and 1/2 + 1/8 for Bob.
+  assert.deepEqual(guess, {
+    question: "Set Bob and Carol's gate to 60°. When all three measure 0/1, how often will Carol match Alice?",
+    choices: ['About 63%', '75%', 'About 88%'], answer: 2,
+    why: 'Set "Bob and Carol\'s gate" to 60° and read Carol\'s line "All three measure 0/1": ≈88%. Bob\'s falls to ≈63%. What Carol gains, Bob loses.',
+  });
+  assert.ok(!/75|88|63|60/.test(readout('pass', 0, [])));
 });
 
 test('every angle, every text to its end: numbers from cos² t and sin² t, ≈ exactly when the printed number is rounded', () => {

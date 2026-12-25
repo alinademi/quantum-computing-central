@@ -55,12 +55,10 @@ export function describe(odds: number, deg: number, t?: Tally): string {
   return parts.join(' ');
 }
 
-const l0 = fromPercent(ODDS.start), left = branches(turned(l0, turnRad(90)))[0].state!;
-/** The states behind the first two choices; the third is no pure state. */
-const options = [[1, 0], [Math.sqrt(l0), -Math.sqrt(1 - l0)]];
+const left = branches(turned(fromPercent(ODDS.start), turnRad(180)))[0].state!;
 export const guess = makeGuess({
-  question: 'Keep A at 80% for 0 and turn the partner by 90°. The partner then reads 0. What state is A left in?',
-  choices: ['|0⟩, as with no gate', 'About 0.89|0⟩ − 0.45|1⟩, a superposition', 'Still the 80/20 mix of |0⟩ and |1⟩'],
-  answer: options.findIndex(([a, b]) => Math.abs(Math.abs(a * left[0].re + b * left[1].re) - 1) < 1e-12),
-  why: 'Set “Gate on the partner: turn” to 90° and read the line “Partner reads 0”. Without the partner\'s result, A alone is still the 80/20 mix: “A alone, ρ” does not change.',
+  question: 'Keep A at 80% for 0 and turn the partner by 180°. The partner then reads 0. What state is A left in?',
+  choices: ['|0⟩, as with no gate', '|1⟩', 'Still the 80/20 mix of |0⟩ and |1⟩'],
+  answer: left.findIndex((a) => Math.abs(Math.hypot(a.re, a.im) - 1) < 1e-12),
+  why: "Set “Gate on the partner: turn” to 180° and read the line “Partner reads 0”. The gate swaps the partner's results, so its 0 now goes with A's |1⟩, with chance 20%. A alone does not change.",
 });

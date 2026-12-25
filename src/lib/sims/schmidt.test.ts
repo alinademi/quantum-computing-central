@@ -570,15 +570,15 @@ test('audit: almost-degenerate non-diagonal state retains orthogonality and reco
   assert.ok(Math.abs(q.inner(got.a[0], q.plus()).re) > 0.999);
 });
 
-test('audit: Guess independently follows 0.8|0+> + 0.6|1->, and no choice is the start setting, which the readout already rules out', () => {
-  assert.deepEqual(s.guess.choices, ['A: 45°, B: 0°', 'A: 0°, B: 45°', 'A: 45°, B: 45°']);
-  assert.equal(s.guess.choices[s.guess.answer], 'A: 0°, B: 45°');
-  assert.equal(s.guess.question, 'For the lopsided pair, which choices give the same result on A and B every time, in the ideal model?');
-  assert.equal(s.guess.why, 'Set “Turn A\'s basis” to 0° and “Turn B\'s basis” to 45°: the two matched pairs have ideal chances 64% and 36%, and the other two have 0%. With 45° on A and 0° on B, the results still differ on 2% of pairs.');
+test('audit: Guess: turns 45° and 0° on 0.8|0+> + 0.6|1-> agree with chance 0.98, by hand', () => {
+  assert.deepEqual(s.guess, {
+    question: "The lopsided pair agrees on every try with A's basis at 0° and B's at 45°. Swap the turns: A at 45°, B at 0°. How often do A and B agree now, in the ideal model?",
+    choices: ['Every time again', '98% of the time', 'Half of the time'], answer: 1,
+    why: "Set “Turn A's basis” to 45° and “Turn B's basis” to 0°: the two cells where they agree have ideal chances 49% and 49%, the other two 1% and 1%. Each side has its own Schmidt basis, so swapping the turns does not give a perfect match.",
+  });
   // At 45, 0 the amplitudes are (0.8 + 0.6)/2 = 0.7 and (0.8 - 0.6)/2 = 0.1: 0.49, 0.01, 0.01, 0.49.
   [0.49, 0.01, 0.01, 0.49].forEach((p, i) => close(s.jointChances(s.lopsidedState(), s.turnedBasis(45), s.turnedBasis(0))[i], p));
-  // At 45, 45: rows (1, 1)/sqrt2 and (-1, 1)/sqrt2 on both sides give half the pairs different.
-  close(s.differ(s.jointChances(s.lopsidedState(), s.turnedBasis(45), s.turnedBasis(45))), 0.5);
+  assert.ok(!/98|49%/.test(s.readout('lopsided', s.lopsidedState(), 0, 0, [0, 0, 0, 0])));
 });
 
 test('audit: whole readouts, to the last word', () => {

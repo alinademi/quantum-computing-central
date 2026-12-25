@@ -209,7 +209,7 @@ export const PRESETS: Preset[] = [
   { name: '|+i⟩', said: 'started as 0, then a Hadamard gate, then an S gate', t: { theta: 90, phi: 90, r: 100 } },
   { name: 'Tilted pure state', said: 'started as 0, then an RY(60°) gate, then a phase gate P(40°)', t: { theta: 60, phi: 40, r: 100 } },
   { name: 'Mix, 80% 0', said: 'a source that makes 0 with chance 80%, else 1', t: { theta: 0, phi: 0, r: 60 } },
-  { name: 'Fully mixed', said: 'a source that makes 0 or 1 with equal chance, the completely mixed state I/2', t: { theta: 0, phi: 0, r: 0 } },
+  { name: 'Fully mixed', said: 'a source that makes 0 or 1 with equal chance, the fully mixed state I/2', t: { theta: 0, phi: 0, r: 0 } },
 ];
 
 const sameTruth = (a: Truth, b: Truth) => a.r === b.r && (a.r === 0 || (a.theta === b.theta && (a.theta % 180 === 0 || a.phi === b.phi)));
@@ -273,9 +273,10 @@ export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   return parts.join(' ');
 }
 
+const typical = (n: number) => rmsError(truthVec(PRESETS[3].t), sameShots(n), [true, true, true]);
 export const guess = makeGuess({
-  question: 'Can measuring only in the Z basis tell apart the states |+⟩ and |−⟩, even with many copies?',
-  choices: ['No', 'Yes, with enough copies'],
-  answer: Number(Math.abs(chancePlus(truthVec(PRESETS[1].t), 2) - chancePlus(truthVec({theta: 90, phi: 180, r: 100}), 2)) > 1e-12),
-  why: 'Press |+⟩ and leave only “Z basis” checked, then turn φ to 180° for |−⟩. Both states give +1 with chance 50%, so Z shots cannot tell them apart.',
+  question: 'You want the typical error half as big. How many times as many shots do you need in each basis?',
+  choices: ['2 times as many', '4 times as many', '10 times as many'],
+  answer: [2, 4, 10].findIndex((k) => Math.abs(typical(100 * k) / typical(100) - 0.5) < 1e-12),
+  why: 'With “100” picked, press Run once, then three more times, and read “Typical raw error (half trace-norm), from theory”: for the start state it falls from about 0.071 to about 0.035. The error falls like 1/√n, so 4 times the shots halve it.',
 });

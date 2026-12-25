@@ -299,8 +299,8 @@ export function readout(k: Kind, deg: number, runs: readonly Run[]): string {
 }
 
 export const guess = makeGuess({
-  question: "Set Bob and Carol's gate to 45°, halfway. When all three measure 0/1, how often will Bob match Alice, and how often will Carol?",
-  choices: ['Each 50%', 'Each 75%', 'Each 100%'],
-  answer: ['Each 50%', 'Each 75%', 'Each 100%'].indexOf(`Each ${percent(matchChance('pass', 45, 'Z', CAROL))}`),
-  why: 'Press "45° split" and read the lines "All three measure 0/1": 75% for both. Each tangle with Alice is then 0.5. What Carol gains, Bob loses.'
+  question: "Set Bob and Carol's gate to 60°. When all three measure 0/1, how often will Carol match Alice?",
+  choices: ['About 63%', '75%', 'About 88%'],
+  answer: [0.625, 0.75, 0.875].findIndex((x) => Math.abs(x - matchChance('pass', 60, 'Z', CAROL)) < 1e-12),
+  why: 'Set "Bob and Carol\'s gate" to 60° and read Carol\'s line "All three measure 0/1": ≈88%. Bob\'s falls to ≈63%. What Carol gains, Bob loses.',
 });

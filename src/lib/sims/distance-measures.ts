@@ -14,7 +14,7 @@ import { c, add, sub, mul, scale, matMul, dagger, type C, type Matrix } from '..
 
 export type Vec3 = [number, number, number];
 /** A state in the x-z plane: angle in whole degrees from the |0⟩ direction toward the |+⟩ direction, length in whole percent
- *  of the Bloch ball's radius (100 is a pure state, 0 is the center, the completely mixed state I/2). */
+ *  of the Bloch ball's radius (100 is a pure state, 0 is the center, the fully mixed state I/2). */
 export type St = { angle: number; len: number };
 
 export const ANGLE = { min: 0, max: 359, step: 1 };
@@ -217,7 +217,7 @@ const KETS: Record<number, string> = { 0: '|0⟩', 90: '|+⟩', 180: '|1⟩', 27
 
 /** A name for the start state, so every readout says what A and B are. */
 export function nameOf(s: St): string {
-  if (s.len === 0) return 'the center I/2 (completely mixed)';
+  if (s.len === 0) return 'the center I/2 (fully mixed)';
   if (s.len === 100) return KETS[s.angle] ?? `the pure state at ${s.angle}°`;
   return `a mix at ${s.angle}°, length ${s.len}%`;
 }
@@ -237,7 +237,7 @@ export const START = { a: PRESETS[0].a, b: PRESETS[0].b };
 /** Spoken value for the angle and length sliders. */
 export const angleText = (deg: number): string => `${deg} degrees`;
 export const lenText = (len: number): string =>
-  len === 100 ? '100 percent, a pure state' : len === 0 ? '0 percent, the completely mixed state' : `${len} percent, a mix`;
+  len === 100 ? '100 percent, a pure state' : len === 0 ? '0 percent, the fully mixed state' : `${len} percent, a mix`;
 
 /** What the tool says once the reader lets go: the start states, both numbers, the bounds and what a measurement does. */
 export function describe(a: St, b: St, mu: number, best: boolean, right?: number): string {
@@ -265,10 +265,9 @@ export function describe(a: St, b: St, mu: number, best: boolean, right?: number
   return `${head} T ${rel(t)}, F ${rel(f)}. ${bound} Along ${axis}, A gives + with chance ${sayPct(pa)} and B with chance ${sayPct(pb)}, a gap of ${sayNum(g)}. ${verdict}${shots}`;
 }
 
-const COIN = [0.5, 0.75, 1];
 export const guess = makeGuess({
-  question: 'A is |0⟩. B is the center of the ball, the completely mixed state. A fair coin picks one of them and you measure it once. How often can your best guess be right?',
-  choices: ['50%: the mixed state is pure noise', '75%', '100%: the two states are different'],
-  answer: COIN.findIndex((x) => Math.abs(x - bestGuess(stateMetrics(PRESETS[3].a, PRESETS[3].b).t)) < 1e-10),
-  why: 'Press “Pure state and the center”. The trace distance is 0.500, so the best guess is right with chance ½ + ½T = 75%. Measure 0 or 1: A always gives 0, B gives 0 half the time.',
+  question: 'A is |0⟩. B is a mix: |0⟩ with chance 75%, else |1⟩. A fair coin picks A or B and you measure it once. How often can your best guess be right?',
+  choices: ['50%: both mostly give 0', '62.5%', '75%'],
+  answer: [0.5, 0.625, 0.75].findIndex((x) => Math.abs(x - bestGuess(stateMetrics(PRESETS[4].a, PRESETS[4].b).t)) < 1e-10),
+  why: 'Press “|0⟩ and a mix”. The trace distance is 0.250, so the best guess is right with chance ½ + ½T = 62.5%, shown as about 63%. Measure 0 or 1: A always gives 0, B gives 0 in 75% of tries. So a 1 means B, and a 0 is more likely A.',
 });

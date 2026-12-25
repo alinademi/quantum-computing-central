@@ -55,16 +55,17 @@ export const surpriseNote = (H: number, E: number): string => (H - E < DUST ? 'b
 export function readout(p: number, alpha: number, phi: number, n0: number, n1: number): string {
   const s = pairState(p, alpha), E = entropyA(s), H = spread(reducedA(s), phi), [w1, w2] = schmidtWeights(s), at = `At ${Math.round(deg(phi))}° A's results give`;
   const here = w1 - w2 < DUST
-    ? `${at} 1 bit of average surprise per shot, as at every angle: A alone is the mixed state I/2, a fair coin in every basis.`
+    ? `${at} 1 bit of average surprise per shot, as at every angle: A alone is in the fully mixed state I/2, a fair coin in every basis.`
     : H - E < DUST
       ? `${at} ${bitsWord(H)} of average surprise per shot, equal to the entanglement entropy: this is the basis of A's Schmidt terms.`
       : `${at} ${bitsWord(H)} of average surprise per shot, above the entanglement entropy${above(H, E)}. No angle goes below it.`;
   return `${startText(p, alpha)} ${weightsText(s)} B alone has the same entropy, and the pair as a whole, a pure state, has 0. ${here} ${shotsText(n0, n1)}`;
 }
 
+const change = entropyA(pairState(fromPercent(90))) - entropyA(pairState(fromPercent(10)));
 export const guess = makeGuess({
-  question: 'Set p to 50% to make a Bell pair. What is the least ideal average surprise when measuring A alone?',
-  choices: ['0 bits', '0.5 bits', '1 bit'],
-  answer: [0, 0.5, 1].findIndex((x) => Math.abs(x - entropyA(pairState(fromPercent(50)))) < DUST),
-  why: 'Set “p, the weight on 11 before the turn” to 50% and move “Measure A at angle”: the average surprise stays at 1 bit. A alone is fully mixed, so every basis gives a fair coin.',
+  question: 'The lab starts with p at 10%. Set p to 90%. What happens to the entanglement entropy?',
+  choices: ['It goes up', 'It stays the same', 'It goes down'],
+  answer: Math.abs(change) < DUST ? 1 : change > 0 ? 0 : 2,
+  why: 'Set “p, the weight on 11 before the turn” to 90%: the weights are again 90% and 10%, now with the larger one on 11. The order makes no difference, so the entropy is again about 0.47 bits.',
 });

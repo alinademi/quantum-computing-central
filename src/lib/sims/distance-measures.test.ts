@@ -415,7 +415,7 @@ test('whole readouts, to the end: "=" only before exact numbers, "about" for rou
   const pure = 'Both are pure, so T is at the top of its range.', none = 'No axis does better.';
   assert.equal(d.describe(P[0].a, P[0].b, 315, true, 86), `A started as |0⟩, B as |+⟩. T ≈ 0.707, F = 0.500. ${pure} Along the best axis (315°), A gives + with chance about 85% and B with chance about 15%, a gap of about 0.707. ${none} Say A on +: right with chance about 85%. In the 100 copies shown, 86 guesses were right.`);
   assert.equal(d.describe(P[1].a, P[1].b, 0, true), `A started as |0⟩, B as |1⟩. T = 1, F = 0. ${pure} Along the best axis (0°), A gives + with chance 100% and B with chance 0%, a gap of 1. ${none} Say A on +: right with chance 100%.`);
-  assert.equal(d.describe(P[3].a, P[3].b, 0, true), `A started as |0⟩, B as the center I/2 (completely mixed). T = 0.500, F = 0.500. By Fuchs-van de Graaf, this F allows T from 1 − √F ≈ 0.293 to √(1 − F) ≈ 0.707. Along the best axis (0°), A gives + with chance 100% and B with chance 50%, a gap of 0.500. ${none} Say A on +: right with chance 75%.`);
+  assert.equal(d.describe(P[3].a, P[3].b, 0, true), `A started as |0⟩, B as the center I/2 (fully mixed). T = 0.500, F = 0.500. By Fuchs-van de Graaf, this F allows T from 1 − √F ≈ 0.293 to √(1 − F) ≈ 0.707. Along the best axis (0°), A gives + with chance 100% and B with chance 50%, a gap of 0.500. ${none} Say A on +: right with chance 75%.`);
   // cos² 22.5° for both: no gap at 45°, and rounding dust does not show as a tiny gap.
   assert.ok(d.describe(P[0].a, P[0].b, 45, false).endsWith('Along your axis (45°), A gives + with chance about 85% and B with chance about 85%, a gap of 0. That is below T. Say A on +: right with chance 50%, where the best axis gives about 85%.'));
   // Two different chances that round to the same percent: 71.6% and 72.2%.
@@ -430,12 +430,16 @@ test('whole readouts, to the end: "=" only before exact numbers, "about" for rou
   assert.equal(d.describe(P[0].a, P[0].a, 0, true, 34), 'A started as |0⟩, B as |0⟩. They are the same state: T = 0, F = 1. No measurement tells A from B, and the ideal chance of a right guess is 50%. In the 100 copies shown, 34 guesses were right.');
 });
 
-test('distance Guess: |0⟩ against the center, from diag(1, 0) − I/2 with eigenvalues ±1/2', () => {
-  assert.equal(d.guess.choices[d.guess.answer], '75%');
-  close(1 / 2 + (1 / 2) * ((1 / 2 + 1 / 2) / 2), 0.75); // ½ + ½T with T = half the sum of |±½|
-  close((1 + 1 / 2) / 2, 0.75); // say A on 0: right every time for A, half the time for B
-  assert.doesNotMatch(d.describe(d.START.a, d.START.b, 315, true), /75%/);
-  assert.match(d.guess.why, new RegExp(d.PRESETS[3].name));
+test('distance Guess: diag(1, 0) − diag(3/4, 1/4) has eigenvalues ±1/4', () => {
+  assert.deepEqual(d.guess, {
+    question: 'A is |0⟩. B is a mix: |0⟩ with chance 75%, else |1⟩. A fair coin picks A or B and you measure it once. How often can your best guess be right?',
+    choices: ['50%: both mostly give 0', '62.5%', '75%'], answer: 1,
+    why: 'Press “|0⟩ and a mix”. The trace distance is 0.250, so the best guess is right with chance ½ + ½T = 62.5%, shown as about 63%. Measure 0 or 1: A always gives 0, B gives 0 in 75% of tries. So a 1 means B, and a 0 is more likely A.',
+  });
+  close((1 + 1 / 4) / 2, 0.625); // say A on 0: right every time for A, a quarter of the time for B
+  close(d.vecOf(d.PRESETS[4].b)[2], 0.75 - 0.25);
+  assert.doesNotMatch(d.describe(d.START.a, d.START.b, 315, true), /75%|62|63|50%/);
+  assert.match(d.guess.why, /“\|0⟩ and a mix”/); assert.equal(d.PRESETS[4].name, '|0⟩ and a mix');
 });
 
 test('the start pair: T is √(−det) of |0⟩⟨0| − H|0⟩⟨0|H, not a sampled count', () => {
@@ -501,18 +505,12 @@ test('a grid of settings, center and opposite states included: T, F, best axis, 
   assert.ok(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 180, false).endsWith('Along your axis (180°), A gives + with chance 0% and B with chance 50%, a gap of 0.500. No axis does better. Say A on −: right with chance 75%.'));
 });
 
-test('percent and slider words, preset names, and the whole Guess', () => {
+test('percent and slider words, and preset names', () => {
   assert.deepEqual([0, 0.0004, 0.0005, 0.004, 0.0099, 0.01, 0.6, 0.99, 0.991, 0.9994, 0.9995, 0.9999, 1].map(d.pct),
     ['0%', '<0.1%', '0.1%', '0.4%', '1.0%', '1%', '60%', '99%', '99.1%', '99.9%', '>99.9%', '>99.9%', '100%']);
   assert.deepEqual([0, 0.0004, 0.25, 0.707106781, 0.9996, 1].map(d.rel), ['= 0', '< 0.001', '= 0.250', '≈ 0.707', '> 0.999', '= 1']);
-  assert.deepEqual([0, 40, 100].map(d.lenText), ['0 percent, the completely mixed state', '40 percent, a mix', '100 percent, a pure state']);
+  assert.deepEqual([0, 40, 100].map(d.lenText), ['0 percent, the fully mixed state', '40 percent, a mix', '100 percent, a pure state']);
   assert.deepEqual(d.PRESETS.map((p) => p.name), ['|0⟩ and |+⟩', '|0⟩ and |1⟩', 'Two pure states 60° apart', 'Pure state and the center', '|0⟩ and a mix']);
-  assert.deepEqual(d.guess, {
-    question: 'A is |0⟩. B is the center of the ball, the completely mixed state. A fair coin picks one of them and you measure it once. How often can your best guess be right?',
-    choices: ['50%: the mixed state is pure noise', '75%', '100%: the two states are different'],
-    answer: 1,
-    why: 'Press “Pure state and the center”. The trace distance is 0.500, so the best guess is right with chance ½ + ½T = 75%. Measure 0 or 1: A always gives 0, B gives 0 half the time.',
-  });
   assert.deepEqual([-360, -1, 0, 720, 361].map(d.wrap), [0, 359, 0, 0, 1]);
 });
 

@@ -274,8 +274,8 @@ export function readout(kind: Kind, state: State, degA: number, degB: number, sh
 
 
 export const guess = makeGuess({
-  question: 'For the lopsided pair, which choices give the same result on A and B every time, in the ideal model?',
-  choices: ['A: 45°, B: 0°', 'A: 0°, B: 45°', 'A: 45°, B: 45°'],
-  answer: [[45, 0], [0, 45], [45, 45]].findIndex(([a, b]) => differ(jointChances(lopsidedState(), turnedBasis(a), turnedBasis(b))) === 0),
-  why: 'Set “Turn A\'s basis” to 0° and “Turn B\'s basis” to 45°: the two matched pairs have ideal chances 64% and 36%, and the other two have 0%. With 45° on A and 0° on B, the results still differ on 2% of pairs.',
+  question: "The lopsided pair agrees on every try with A's basis at 0° and B's at 45°. Swap the turns: A at 45°, B at 0°. How often do A and B agree now, in the ideal model?",
+  choices: ['Every time again', '98% of the time', 'Half of the time'],
+  answer: [1, 0.98, 0.5].findIndex((x) => Math.abs(x - 1 + differ(jointChances(lopsidedState(), turnedBasis(45), turnedBasis(0)))) < 1e-12),
+  why: "Set “Turn A's basis” to 45° and “Turn B's basis” to 0°: the two cells where they agree have ideal chances 49% and 49%, the other two 1% and 1%. Each side has its own Schmidt basis, so swapping the turns does not give a perfect match.",
 });

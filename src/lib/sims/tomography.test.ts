@@ -497,11 +497,14 @@ test('no shots give the zero estimate, and its squared error is the squared sour
   close(t.expectedSqError([.3,.4,0], [0,0,0], ALL), .25);
 });
 
-test('Z-only Guess: plus and minus have equal Born chances from independent H and ZH preparation', () => {
-  assert.equal(t.guess.choices[t.guess.answer], 'No');
-  const plus=q.matVec(q.H,q.ket0()), minus=q.matVec(q.Z,plus);
-  for(const psi of [plus,minus]) close(q.abs2(q.inner(q.ket0(),psi)), 1/2, 1e-12);
-  assert.match(t.describe(t.PRESETS[0].t,[false,false,false],t.emptyTally()), /whole ball is possible/);
+test('Guess: √((3 − 1)/n)/2 for a pure state halves when n is 4 times as large', () => {
+  assert.deepEqual(t.guess, {
+    question: 'You want the typical error half as big. How many times as many shots do you need in each basis?',
+    choices: ['2 times as many', '4 times as many', '10 times as many'], answer: 1,
+    why: 'With “100” picked, press Run once, then three more times, and read “Typical raw error (half trace-norm), from theory”: for the start state it falls from about 0.071 to about 0.035. The error falls like 1/√n, so 4 times the shots halve it.',
+  });
+  assert.equal(t.dist(Math.sqrt(2 / 100) / 2), '0.071'); assert.equal(t.dist(Math.sqrt(2 / 400) / 2), '0.035');
+  for (const [n, e] of [[100, 0.0707106781], [400, 0.0353553391]]) close(t.rmsError(t.truthVec(t.PRESETS[3].t), t.sameShots(n), ALL), e, 1e-9);
 });
 
 // Expected numbers worked out by hand from α = (2·plus − shots)/shots, |α|, ½(1 − |α|), α/|α| and half the distance to the true point.
@@ -519,20 +522,15 @@ test('whole readouts, to the end', () => {
     [T(90, 0, 100), [false, false, true], { plus: [0, 0, 6], total: [0, 0, 10] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 10 shots in Z (10 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.20), length 0.20. ${IN} X and Y not measured: counted as 0 here, but any value that stays in the ball matches the measured frequencies exactly (within numerical tolerance). True Bloch vector (1.00, 0.00, 0.00). Trace distance from the rebuilt state to the truth: 0.51.`],
     [T(0, 50, 45), [true, false, true], t.emptyTally(), 'Each fresh copy is made as a mixed state with Bloch length 0.45, pointing at θ = 0°, φ = 50°. Press Run: every copy is measured once, in one of X and Z, and the counts rebuild the state.'],
     [T(90, 180, 100), [false, false, true], t.emptyTally(), 'Each fresh copy is made as the pure state cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ with θ = 90°, φ = 180°. Press Run: every copy is measured once, in Z, and the counts rebuild the state.'],
-    [T(0, 0, 0), [false, false, false], t.emptyTally(), 'Each fresh copy is made as Fully mixed (a source that makes 0 or 1 with equal chance, the completely mixed state I/2). Pick at least one basis to measure in. With no data, the whole ball is possible.'],
+    [T(0, 0, 0), [false, false, false], t.emptyTally(), 'Each fresh copy is made as Fully mixed (a source that makes 0 or 1 with equal chance, the fully mixed state I/2). Pick at least one basis to measure in. With no data, the whole ball is possible.'],
   ];
   for (const [truth, chosen, tally, want] of cases) assert.equal(t.describe(truth, chosen, tally), want);
   assert.equal(t.stateName(T(90, 90, 100)), '|+i⟩ (started as 0, then a Hadamard gate, then an S gate)');
   assert.equal(t.stateName(T(180, 30, 100)), 'the pure state cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ with θ = 180°');
 });
 
-test('words at the edges: complex entries, and the whole Guess', () => {
+test('words at the edges: complex entries', () => {
   assert.deepEqual([q.c(0.25, 0.5), q.c(-0.25, -0.01), q.c(0, 0.006), q.c(1, -0.004)].map(t.cnum), ['0.25 + 0.50i', '−0.25 − 0.01i', '0.00 + 0.01i', '1.00']);
-  assert.deepEqual(t.guess, {
-    question: 'Can measuring only in the Z basis tell apart the states |+⟩ and |−⟩, even with many copies?',
-    choices: ['No', 'Yes, with enough copies'], answer: 0,
-    why: 'Press |+⟩ and leave only “Z basis” checked, then turn φ to 180° for |−⟩. Both states give +1 with chance 50%, so Z shots cannot tell them apart.',
-  });
   assert.deepEqual([-30, 360, 725].map(t.wrap), [330, 0, 5]);
 });
 

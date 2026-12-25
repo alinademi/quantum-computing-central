@@ -60,10 +60,12 @@ test('one batch: counts and the two ideal chances', () => {
   assert.equal(batchText({ n: 40, a0: 21, r0: 7 }, 60, 45), 'Of 40 new pairs, A alone read 0 in 21 (ideal chance 60%) and the partner read 0 in 7 (ideal chance about 57.1%).');
 });
 
-test('Guess: with sqrt(.8)|00> + sqrt(.2)|11>, the partner turned by 90 and read as 0 leaves sqrt(.8)|0> - sqrt(.2)|1>', () => {
-  // <0|R_Y(90) = (<0| - <1|)/sqrt 2, so A is left with sqrt(.8), -sqrt(.2): 0.894, -0.447.
-  assert.equal(guess.choices[guess.answer], 'About 0.89|0⟩ − 0.45|1⟩, a superposition');
-  assert.deepEqual(guess.choices, ['|0⟩, as with no gate', 'About 0.89|0⟩ − 0.45|1⟩, a superposition', 'Still the 80/20 mix of |0⟩ and |1⟩']);
-  assert.equal(guess.question, 'Keep A at 80% for 0 and turn the partner by 90°. The partner then reads 0. What state is A left in?');
-  assert.equal(guess.why, 'Set “Gate on the partner: turn” to 90° and read the line “Partner reads 0”. Without the partner\'s result, A alone is still the 80/20 mix: “A alone, ρ” does not change.');
+test('Guess: with sqrt(.8)|00> + sqrt(.2)|11>, the partner turned by 180 and read as 0 leaves |1>', () => {
+  // R_Y(180) sends |0> to |1> and |1> to -|0>: sqrt(.8)|01> - sqrt(.2)|10>. Partner 0 leaves |1>, chance .2.
+  assert.deepEqual(guess, {
+    question: 'Keep A at 80% for 0 and turn the partner by 180°. The partner then reads 0. What state is A left in?',
+    choices: ['|0⟩, as with no gate', '|1⟩', 'Still the 80/20 mix of |0⟩ and |1⟩'], answer: 1,
+    why: "Set “Gate on the partner: turn” to 180° and read the line “Partner reads 0”. The gate swaps the partner's results, so its 0 now goes with A's |1⟩, with chance 20%. A alone does not change.",
+  });
+  assert.match(describe(80, 180), /The partner reads 0 with chance 20%, and then A is −?\|1⟩\./);
 });

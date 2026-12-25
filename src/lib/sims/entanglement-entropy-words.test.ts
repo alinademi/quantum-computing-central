@@ -33,7 +33,7 @@ test('whole readouts, to the last word', () => {
   assert.equal(readout(0.64, 0, 0, 3, 4), `Started as 00, a gate on A and a CNOT make a pair with weight 36% on 00 and 64% on 11. The two Schmidt weights are 64% and 36%, so the entanglement entropy is about 0.94 bits. ${both} At 0° A's results give about 0.94 bits of average surprise per shot, equal to the entanglement entropy: this is the basis of A's Schmidt terms. 7 shots on A: 3 gave the first result and 4 the second.`);
   // p = 5%, 5 degrees off: h(.05) = 0.2864, chance (1 + 0.9 cos 5)/2 = 0.94829, h = 0.2937.
   assert.equal(readout(0.05, 0, rad(5), 0, 0), `Started as 00, a gate on A and a CNOT make a pair with weight 95% on 00 and 5% on 11. The two Schmidt weights are 95% and 5%, so the entanglement entropy is about 0.29 bits. ${both} At 5° A's results give about 0.29 bits of average surprise per shot, above the entanglement entropy by less than the rounded numbers show. No angle goes below it. No shots yet.`);
-  assert.equal(readout(0.5, rad(35), rad(20), 0, 0), `Started as 00, a gate on A and a CNOT make a pair with weight 50% on 00 and 50% on 11, then A alone turned by 35°. The two weights are 50% and 50%, so the entanglement entropy is 1 bit, one ebit, the most that two qubits can have. ${both} At 20° A's results give 1 bit of average surprise per shot, as at every angle: A alone is the mixed state I/2, a fair coin in every basis. No shots yet.`);
+  assert.equal(readout(0.5, rad(35), rad(20), 0, 0), `Started as 00, a gate on A and a CNOT make a pair with weight 50% on 00 and 50% on 11, then A alone turned by 35°. The two weights are 50% and 50%, so the entanglement entropy is 1 bit, one ebit, the most that two qubits can have. ${both} At 20° A's results give 1 bit of average surprise per shot, as at every angle: A alone is in the fully mixed state I/2, a fair coin in every basis. No shots yet.`);
   assert.equal(readout(0, 0, rad(180), 0, 0), `Started as 00, a gate on A and a CNOT make a pair with weight 100% on 00 and 0% on 11. One weight is 100%, so the pair is a product: A is in a pure state, and the entanglement entropy is 0. ${both} At 180° A's results give 0 bits of average surprise per shot, equal to the entanglement entropy: this is the basis of A's Schmidt terms. No shots yet.`);
 });
 
@@ -53,8 +53,11 @@ test('equal counts still show as shots', () => {
   assert.ok(readout(0.1, 0, 0, 5, 5).endsWith(' 10 shots on A: 5 gave the first result and 5 the second.'));
 });
 
-test('Guess: half a Bell pair is I/2, so each angle gives h(1/2) = 1 bit', () => {
-  assert.equal(guess.choices[guess.answer], '1 bit'); assert.deepEqual(guess.choices, ['0 bits', '0.5 bits', '1 bit']);
-  assert.equal(guess.question, 'Set p to 50% to make a Bell pair. What is the least ideal average surprise when measuring A alone?');
-  assert.equal(guess.why, 'Set “p, the weight on 11 before the turn” to 50% and move “Measure A at angle”: the average surprise stays at 1 bit. A alone is fully mixed, so every basis gives a fair coin.');
+test('Guess: h(0.9) = h(0.1), the same two weights in the other order', () => {
+  assert.deepEqual(guess, {
+    question: 'The lab starts with p at 10%. Set p to 90%. What happens to the entanglement entropy?',
+    choices: ['It goes up', 'It stays the same', 'It goes down'], answer: 1,
+    why: 'Set “p, the weight on 11 before the turn” to 90%: the weights are again 90% and 10%, now with the larger one on 11. The order makes no difference, so the entropy is again about 0.47 bits.',
+  });
+  assert.match(readout(0.9, 0, 0, 0, 0), /The two Schmidt weights are 90% and 10%, so the entanglement entropy is about 0\.47 bits\./);
 });

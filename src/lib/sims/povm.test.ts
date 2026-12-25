@@ -391,13 +391,14 @@ test('zero effects have zero square roots and can appear anywhere in a Naimark d
   matClose(q.matMul(pv.sqrtPsd2(tiny), pv.sqrtPsd2(tiny)), tiny, 1e-23);
 });
 
-test('Guess: the trine gives A two times in three for |0>, and nothing on the start screen says so', () => {
-  assert.deepEqual(pv.guess.choices, ['1/3 of the time', '2/3 of the time', 'Every time']);
-  assert.equal(pv.guess.answer, 1); // E_A = (2/3)|0><0|, so <0|E_A|0> = 2/3
-  assert.equal(pv.guess.question, 'Set the state to |0⟩ (0°) and pick the trine. The arrow now lies exactly along the direction of outcome A. How often does A come up?');
-  assert.equal(pv.guess.why, 'Press "0°" and pick "Trine": A has chance 2/3. The three parts must add up to I, so each is only 2/3 of a projector, and no state makes a trine outcome certain.');
-  assert.ok(pv.guess.why.includes('"0°"') && pv.guess.why.includes(`"${pv.NAMES.trine}"`) && pv.guess.question.includes('0°'));
-  assert.ok(!/2\/3|1\/3|67|33|[Tt]rine/.test(pv.describe('standard', pv.ANGLE.start, [150, 150, 0]) + pv.partsText('standard') + pv.valueText(pv.ANGLE.start)));
+test('Guess: the trine gives B half of the time for |1>, by hand (2/3) sin²(120°)', () => {
+  assert.deepEqual(pv.guess, {
+    question: 'Set the state to |1⟩ (90°) and pick the trine. How often does B come up?',
+    choices: ['1/6 of the time', '1/3 of the time', '1/2 of the time'], answer: 2,
+    why: 'Press "90°" and pick "Trine": the arrow is at right angles to A\'s line, so A never happens. The lines of B and C lie at equal angles to the arrow, so each has chance 1/2.',
+  });
+  close(pv.chances('trine', 90)[1], (2 / 3) * Math.sin((2 * Math.PI) / 3) ** 2);
+  assert.ok(!/1\/6|1\/3|1\/2|[Tt]rine/.test(pv.describe('standard', pv.ANGLE.start, [150, 150, 0]) + pv.partsText('standard') + pv.valueText(pv.ANGLE.start)));
 });
 
 test('every angle, every mode, word for word, with chances from cos² and ≈ exactly on the rounded ones', () => {

@@ -43,7 +43,7 @@ const sides = [
 <script>
   import {
     BEST, SAME, PAIRS, TSIRELSON, CLASSICAL_MAX, between, winChance, player, emptyTally, record, deg, report,
-    percent, pileGrid, pileRoom, type Dials, type Model, type Round, type Tally,
+    shown, pileGrid, pileRoom, type Dials, type Model, type Round, type Tally,
   } from '../../lib/sims/bell-test.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
@@ -106,12 +106,12 @@ const sides = [
           ctx.textAlign = 'left'; ctx.fillText(text, Math.max(2, Math.min(x - tw, w - 2 - tw)), ty);
         };
         tag('local mean max 75% (S = 2)', X(CLASSICAL_MAX), y + 18);
-        tag('quantum mean max 85.4% (S = 2.83)', X(TSIRELSON), y + 33);
+        tag('quantum mean max ≈ 85.4% (S ≈ 2.83)', X(TSIRELSON), y + 33);
         // The prediction as a ring, the share won so far as a dot.
         const p = winChance(model, d);
         ctx.strokeStyle = col.signal; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(p), y, 7, 0, Math.PI * 2); ctx.stroke();
         if (tally.n) {
-          const f = tally.won / tally.n, text = `won ${percent(f)}`, tw = ctx.measureText(text).width;
+          const f = tally.won / tally.n, text = `won ${shown(f)}`, tw = ctx.measureText(text).width;
           dot(ctx, X(f), y, 4.5, col.signal);
           ctx.fillStyle = col.ink; ctx.textAlign = 'left';
           ctx.fillText(text, Math.max(2, Math.min(X(f) - tw / 2, w - 2 - tw)), y - 14);

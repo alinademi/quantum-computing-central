@@ -202,6 +202,12 @@ export function percent(p: number): string {
   return `${v}%`;
 }
 
+/** The same percent for sentences and labels, with "about" when it is rounded: 7/12 -> "about 58.3%". */
+export function shown(p: number): string {
+  const t = percent(p);
+  return Math.abs(p * 1000 - Math.round(p * 1000)) < 1e-9 || /^[<>]/.test(t) ? t : `about ${t}`;
+}
+
 const num = (n: number) => n.toLocaleString('en');
 /** A dial angle as text: "22.5°", "−22.5°". */
 export const deg = (t: number): string => `${t < 0 ? '−' : ''}${Math.abs(t)}°`;
@@ -211,10 +217,11 @@ const sval = (s: number) => { const v = +s.toFixed(2); return `${v < 0 ? '−' :
 
 /** What the readout says: the start, the dials, the rounds so far, the exact prediction and the classical limit. */
 export function report(model: Model, d: Dials, tally: Tally): string {
-  const n = tally.n, p = winChance(model, d), over = p > CLASSICAL_MAX + 1e-9;
-  // A prediction just over the classical limit must not round to the limit itself.
-  const chance = over && percent(p) === '75%' ? 'just over 75%' : percent(p);
-  const s = over && sval(chsh(model, d)) === '2' ? 'S just over 2' : sText(chsh(model, d));
+  const n = tally.n, p = winChance(model, d), over = p > CLASSICAL_MAX + 1e-9, under = p < CLASSICAL_MAX - 1e-9;
+  // A prediction just over or just under the classical limit must not round to the limit itself.
+  const side = over ? 'just over' : under ? 'just under' : '';
+  const chance = side && percent(p) === '75%' ? `${side} 75%` : shown(p);
+  const s = side && sval(chsh(model, d)) === '2' ? `S ${side} 2` : sText(chsh(model, d));
   const who = model === 'quantum'
     ? 'Entangled pair: both qubits started as 0, then a Hadamard gate and a CNOT made (|00⟩ + |11⟩)/√2.'
     : 'Hidden plan: each pair carries a hidden arrow, and each side answers 0 if its dial is within 45° of it, else 1.';
@@ -223,12 +230,12 @@ export function report(model: Model, d: Dials, tally: Tally): string {
     ? `Born rule prediction: ${chance} (${s})${Math.abs(p - TSIRELSON) < 1e-9 ? ', the most any quantum strategy can reach' : over ? ', above the classical limit' : ', not above the classical limit. Try the best angles'}.`
     : `This model's exact chance: ${chance} (${s}).`;
   if (!n) return `${who} ${dials} ${pred} ${LIMIT_NOTE} Press Play to run rounds.`;
-  const won = `Won ${num(tally.won)} of ${num(n)} rounds (${percent(tally.won / n)}).`;
+  const won = `Won ${num(tally.won)} of ${num(n)} rounds (${shown(tally.won / n)}).`;
   const each = PAIRS.map(([x, y]) => pairWin(model, d, x, y)), even = each.every((v) => Math.abs(v - each[0]) < 1e-9);
-  const pairs = `Won by question pair${even ? `, each predicted ${percent(each[0])}` : ''}: ` + PAIRS.map(([x, y], i) =>
-    `${x},${y}: ${num(tally.pairs[i].won)} of ${num(tally.pairs[i].n)}${even ? '' : ` (predicted ${percent(each[i])})`}`).join('; ') + '.';
+  const pairs = `Won by question pair${even ? `, each predicted ${shown(each[0])}` : ''}: ` + PAIRS.map(([x, y], i) =>
+    `${x},${y}: ${num(tally.pairs[i].won)} of ${num(tally.pairs[i].n)}${even ? '' : ` (predicted ${shown(each[i])})`}`).join('; ') + '.';
   const alone = model === 'quantum'
-    ? ` In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes. In these rounds Alice answered 0 in ${percent(tally.aZero / n)} and Bob in ${percent(tally.bZero / n)}; these shares alone do not prove that no message passes.`
+    ? ` In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes. In these rounds Alice answered 0 in ${shown(tally.aZero / n)} and Bob in ${shown(tally.bZero / n)}; these shares alone do not prove that no message passes.`
     : '';
   return `${who} ${dials} ${won} ${pred} ${LIMIT_NOTE} ${pairs}${alone}`;
 }
@@ -245,4 +252,4 @@ export function pileGrid(w: number, h: number, n: number, max = 7): { pitch: num
  *  plus four standard deviations (sqrt(n * 3/16)) so a pile rarely outgrows it. */
 export const pileRoom = (n: number): number => Math.ceil(n / 4 + 4 * Math.sqrt((3 * n) / 16)) + 4;
 
-export const guess=makeGuess({question:'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?',choices:['Yes','No'],answer:winChance('quantum',BEST)>CLASSICAL_MAX?0:1,why:'Choose "an entangled pair" and press "Best angles", the starting dials: the readout predicts 85.4%. No fixed local plan can win more than 75% on average, though a small batch may differ by luck.'});
+export const guess=makeGuess({question:'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?',choices:['Yes','No'],answer:winChance('quantum',BEST)>CLASSICAL_MAX?0:1,why:'Choose "an entangled pair" and press "Best angles", the starting dials: the readout predicts about 85.4%. No fixed local plan can win more than 75% on average, though a small batch may differ by luck.'});

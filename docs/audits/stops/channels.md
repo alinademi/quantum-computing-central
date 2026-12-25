@@ -82,3 +82,7 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 | ch-r03 | Engineer: a linear map with input dimension n is completely positive exactly when its result on half of (1/√n)Σ\|jj⟩ is positive semidefinite | PROVEN | P1; Watrous TQI Theorem 2.22 |
 | ch-r04 | Guess: "Damping, drop left out" at γ = 100% loses half of the shots that start as \|+⟩; every survivor is \|0⟩ | PROVEN | K₀ = diag(1, 0): ⟨+\|K₀†K₀\|+⟩ = ½ |
 | ch-r05 | Lab: "=" only before exact numbers; no real chance or eigenvalue shows as 0 or 1 | PROVEN | All weights and eigenvalues are multiples of 1/400, so four decimals are exact |
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code at 41,472 settings, with 0 wrong. The bound λ ≥ −1/3 and the transpose example were derived again.

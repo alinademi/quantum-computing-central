@@ -75,3 +75,7 @@ New: the student lines on LOCC, on nothing from nothing (P1) and on the average 
 ## Not checked
 
 The many-copy rate was read in the paper, not proved here. The journal texts of the papers. Native screen-reader checks: not run, see #587.
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). All 81 pairs of the lab were worked out again with separate code, with 0 wrong. The best chance of 0.2 from 90/10 to a Bell pair was checked in two ways.

@@ -76,3 +76,7 @@ New: the reason why tangle 1 leaves no link of any kind (P1; engineer level now 
 ## Not checked
 
 The proof of the bound for any number of qubits was read in the paper, not worked out again here; batch-05 has its own version, which was not checked again. The journal texts of the papers. Native screen-reader checks: not run, see #587.
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code at all 91 angles and for GHZ, with 0 wrong. The review tried to break the new proof with 80,000 random states of rank 1 to 4: the largest tangle of a mixed state was 0.995.

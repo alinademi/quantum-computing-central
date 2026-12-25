@@ -85,3 +85,7 @@ S is also used by the bit-commitment lesson, so it did not change. The new texts
 - Screen readers (#587).
 - The online link check for all references (weekly job).
 - The heavy browser suites for the whole site. Only this lesson's pages and tests ran.
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code at all 9,231 settings, with 0 wrong. The review found that one sentence drew the least partner size from a construction that only shows what is enough; it was repaired before this revision.

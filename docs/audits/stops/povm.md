@@ -74,3 +74,7 @@ New: a part is a matrix and gives the chance ⟨ψ|E|ψ⟩; projectors that add 
 ## Not checked
 
 Native screen-reader checks: not run, see #587.
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code at all 181 angles in its three measurements, with 0 wrong. The two bounds, 2/3 and about 62.2%, were derived again.

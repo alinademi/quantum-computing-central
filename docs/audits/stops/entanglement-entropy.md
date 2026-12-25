@@ -86,3 +86,7 @@ About 17 other lessons use S, so it did not change. The new texts and the Guess 
 - Screen readers (#587).
 - The online link check for all references (weekly job).
 - The heavy browser suites for the whole site. Only this lesson's pages and tests ran.
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code at 138,269 settings, with 0 wrong. The review found that the kid level did not say that either half gives the same count; it was added before this revision.

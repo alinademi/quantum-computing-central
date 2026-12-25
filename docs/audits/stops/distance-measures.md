@@ -75,3 +75,7 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 | dm-r02 | A quantum channel is a physical change of the state with no result picked out | SOURCE-VERIFIED | Same words as the channels lesson; Wilde PDF 150 |
 | dm-r03 | Guess: \|0⟩ against the mix 75% \|0⟩, 25% \|1⟩, equal odds, one copy: right with 62.5% | PROVEN | T = ¼, so ½ + ⅛; measuring 0 or 1 reaches it: (1 + ¼)/2 |
 | dm-r04 | Lab: "=" for exact, "≈" or "about" for rounded, "<" and ">" near 0 and 1; 0° in place of 360°; equal rounded percents say "a little less" | PROVEN | Grid test with own formulas |
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code for 312,600 cases, with 0 wrong. The Fuchs-van de Graaf inequalities and Uhlmann's theorem were checked in the squared convention.

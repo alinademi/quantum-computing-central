@@ -87,3 +87,9 @@ Fetched on 2026-12-25 with `curl`, logged out; all answered HTTP 200. Copies are
 | to-r03 | Maximum likelihood looks among density matrices for one that makes the data most likely, so its estimate is a state | SOURCE-VERIFIED | James et al., PDF p. 8 |
 | to-r04 | Lab: "just above 1", "just under 1", "just above 0", "under 0.001" where rounding would show 1, 0 or 0.000 | PROVEN | Edge cases in the tests |
 | to-r05 | Guess: 4 times the shots halve the typical error; for the start state about 0.071 at 100 shots per basis and about 0.035 at 400 | PROVEN | ½√(2/n) |
+
+## Independent review, 2026-12-25, revision 233bb0517fb4ea165abebae7543750f94e90484d
+
+PASS. The review is the `Review:` line for this revision on [#656](https://github.com/alinademi/quantum-computing-central/issues/656). The lab was worked out again with separate code for 40,000 tallies, with 0 wrong. The review found that no test had a basis without shots; after the repair the 42 unseen changes were compared over 694,326 settings, and one changes the faint dots only.
+
+Open, small (P3): a comment in `src/lib/sims/tomography.test.ts`:559 says 0.440116; the right number is 0.440118.

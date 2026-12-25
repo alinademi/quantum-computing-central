@@ -29,13 +29,13 @@ export function amp(x: number): string {
   return minus + (t === '0.00' || t === '1.00' ? a.toFixed(3) : t);
 }
 
-/** The pair as a line: "|ψ⟩ = |00⟩", "|ψ⟩ = (|00⟩ + |11⟩)/√2" or "|ψ⟩ ≈ 0.95|00⟩ + 0.32|11⟩". */
+/** The pair as a line: "|ψ⟩ = |00⟩", "|ψ⟩ = (|00⟩ + |11⟩)/√2", "|ψ⟩ = 0.60|00⟩ + 0.80|11⟩" or "|ψ⟩ ≈ 0.95|00⟩ + 0.32|11⟩". */
 export function ketLine(p: number, alpha: number): string {
   const parts = pairState(p, alpha).map((a, i) => ({ x: a.re, n: `|${i >> 1}${i & 1}⟩` })).filter((t) => Math.abs(t.x) > DUST);
   const sum = (one: (x: number) => string) => parts.map((t, i) => `${i ? (t.x < 0 ? ' − ' : ' + ') : t.x < 0 ? '−' : ''}${one(Math.abs(t.x))}${t.n}`).join('');
   if (parts.length === 1) return `|ψ⟩ = ${sum(() => '')}`;
   if (parts.length === 2 && parts.every((t) => Math.abs(Math.abs(t.x) - Math.SQRT1_2) < DUST)) return `|ψ⟩ = (${sum(() => '')})/√2`;
-  return `|ψ⟩ ≈ ${sum(amp)}`;
+  return `|ψ⟩ ${parts.every((t) => Math.abs(t.x * 100 - Math.round(t.x * 100)) < DUST) ? '=' : '≈'} ${sum(amp)}`;
 }
 
 /** What the two weights say about A alone. */

@@ -19,6 +19,8 @@ test('the pair as a line: = for an exact ket, ≈ for a rounded one', () => {
   assert.equal(ketLine(0, 0), '|ψ⟩ = |00⟩'); assert.equal(ketLine(1, 0), '|ψ⟩ = |11⟩'); assert.equal(ketLine(1, Math.PI), '|ψ⟩ = −|01⟩');
   assert.equal(ketLine(0.5, 0), '|ψ⟩ = (|00⟩ + |11⟩)/√2'); assert.equal(ketLine(0, rad(90)), '|ψ⟩ = (|00⟩ + |10⟩)/√2');
   assert.equal(ketLine(0.5, Math.PI), '|ψ⟩ = (−|01⟩ + |10⟩)/√2');
+  assert.equal(ketLine(0.64, 0), '|ψ⟩ = 0.60|00⟩ + 0.80|11⟩'); assert.equal(ketLine(0.36, Math.PI), '|ψ⟩ = −0.60|01⟩ + 0.80|10⟩');
+  assert.equal(ketLine(0.1, 0), '|ψ⟩ ≈ 0.95|00⟩ + 0.32|11⟩');
   // cos 17.5 = 0.95372, sin 17.5 = 0.30071; times sqrt .9 = 0.94868 and sqrt .1 = 0.31623.
   assert.equal(ketLine(0.1, rad(35)), '|ψ⟩ ≈ 0.90|00⟩ − 0.10|01⟩ + 0.29|10⟩ + 0.30|11⟩');
   assert.equal(ketLine(0.01, rad(5)), '|ψ⟩ ≈ 0.99|00⟩ − 0.004|01⟩ + 0.04|10⟩ + 0.10|11⟩');

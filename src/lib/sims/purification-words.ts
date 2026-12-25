@@ -61,6 +61,6 @@ const options = [[1, 0], [Math.sqrt(l0), -Math.sqrt(1 - l0)]];
 export const guess = makeGuess({
   question: 'Keep A at 80% for 0 and turn the partner by 90°. The partner then reads 0. What state is A left in?',
   choices: ['|0⟩, as with no gate', 'About 0.89|0⟩ − 0.45|1⟩, a superposition', 'Still the 80/20 mix of |0⟩ and |1⟩'],
-  answer: options.findIndex(([a, b]) => Math.abs(a * left[0].re + b * left[1].re) > 1 - 1e-12),
+  answer: options.findIndex(([a, b]) => Math.abs(Math.abs(a * left[0].re + b * left[1].re) - 1) < 1e-12),
   why: 'Set “Gate on the partner: turn” to 90° and read the line “Partner reads 0”. Without the partner\'s result, A alone is still the 80/20 mix: “A alone, ρ” does not change.',
 });

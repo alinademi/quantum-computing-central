@@ -395,7 +395,13 @@ test('presets: unit vectors with real amplitudes, made from 00 by the gates the 
   // Lopsided: 0.8|00> + 0.6|11> after the CNOT, then a Hadamard gate on B gives 0.8|0>|+> + 0.6|1>|->.
   const direct = q.tensor(q.ket0(), q.plus()).map((a, i) => q.add(q.scale(a, 0.8), q.scale(q.tensor(q.ket1(), q.minus())[i], 0.6)));
   closeS(s.lopsidedState(), direct);
-  assert.deepEqual(s.makeState('bell'), s.bellState());
+  assert.deepEqual(s.makeState('bell'), s.bellState()); assert.deepEqual(s.KINDS, ['lopsided', 'bell', 'product', 'random']);
+  closeS(s.makeState('lopsided'), [q.c(0.8 * S2), q.c(0.8 * S2), q.c(0.6 * S2), q.c(-0.6 * S2)]);
+  closeS(s.makeState('product'), [q.c(S2), q.c(S2), q.c(0), q.c(0)]);
+  // cos 30 |00> + sin 30 |11> at turns 0, and without hidden settings the same state.
+  closeS(s.makeState('random', { phi: 30, ta: 0, tb: 0 }), [q.c(Math.sqrt(3) / 2), q.c(0), q.c(0), q.c(0.5)]);
+  closeS(s.makeState('random'), [q.c(Math.sqrt(3) / 2), q.c(0), q.c(0), q.c(0.5)]);
+  assert.throws(() => s.schmidt([q.c(1), q.c(0)]), /expected two qubits/);
 });
 
 test('random states: hidden settings are the Schmidt angle and the Schmidt turns', () => {
@@ -452,6 +458,7 @@ test('ketText and basisText', () => {
   assert.equal(s.ketText(s.turnedBasis(30)[1]), '−0.50|0⟩ + 0.87|1⟩');
   assert.equal(s.ketText(s.turnedBasis(135)[0]), '−0.71|0⟩ + 0.71|1⟩');
   assert.equal(s.ketText(s.turnedBasis(90)[1]), '−|0⟩');
+  assert.equal(s.basisText(120), 'Result 0 is about −0.50|0⟩ + 0.87|1⟩. Result 1 is about −0.87|0⟩ − 0.50|1⟩.');
   assert.equal(s.basisText(0), 'Result 0 is |0⟩. Result 1 is |1⟩.');
   assert.equal(s.basisText(30), 'Result 0 is about 0.87|0⟩ + 0.50|1⟩. Result 1 is about −0.50|0⟩ + 0.87|1⟩.');
 });

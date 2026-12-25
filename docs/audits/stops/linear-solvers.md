@@ -81,6 +81,6 @@ Searched on 2026-12-25 for errata of S1 and S2 and for later optimal solvers: no
 - The discrete adiabatic theorem and variable-time amplification were not proved again; see batch-10.
 - The journal texts, the Harrow and Kothari note (unpublished), and screen readers (#587).
 
-## Changed claims, 2026-12-25, revision eabb6d6d31c2b574729cde18b9e6e453c8019b49
+## Changed claims, 2026-12-25, revision 430a8b7381382dfff9113b62374d34ce0504892e
 
 L10 replaces L9 on lines 16 and 24. Line 38 now has Õ(κ²/ε) for HHL (L11) and says what Õ hides. No source was added to the registry.

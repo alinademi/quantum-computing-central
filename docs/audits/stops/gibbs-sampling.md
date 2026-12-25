@@ -43,7 +43,7 @@ All 90 settings: every row was compared with 80-digit decimals (own code, no imp
 
 ## Findings
 
-- **F1, P2, fixed in `fb5e2c020d46b489f1fdff47eabaed3b72e90637`.** Lines 25 and 35 called the Metropolis proposals energy-based.
+- **F1, P2, fixed in `fb5e2c020d46b489f1fdff47eabaed3b72e90637` and `430a8b7381382dfff9113b62374d34ce0504892e`.** Lines 25 and 35 called the Metropolis proposals energy-based.
 - **F2, P2, fixed in `d83e89b1b71f785f458ef8eea22624855f0ee570`.** The lab showed distance 0 for a chain that has not reached the target. That contradicts the page's own point that finite time is not exact. Cause: subtraction of two near-equal floats, then rounding below 1e-12 to 0. The older test compared with an absolute tolerance of 5e-6, so it could not see it. A new test failed first ('0' against '2.19461e-16') and now passes.
 - P3, not changed: G6 needs 0⁰ = 1 at β = 0, s = 0. G10 does not name its complexity assumption. The lab writes "Start: two-level Gibbs mixture" while two rows are for a chain that starts in the ground level (the row label says so).
 
@@ -66,6 +66,6 @@ Both reader links and the pinned v2 abstract page answered 200. Searched for a j
 - The Metropolis-style weight of S2 was not run in Check 4; only the Gaussian weight was.
 - The journal text of S1, and screen readers (#587).
 
-## Changed claims, 2026-12-25, revision eabb6d6d31c2b574729cde18b9e6e453c8019b49
+## Changed claims, 2026-12-25, revision 430a8b7381382dfff9113b62374d34ce0504892e
 
 G8 replaces G7 on lines 25 and 35. The lab distance row (G15) now shows pλ^s with six digits. No source was added.

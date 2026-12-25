@@ -98,6 +98,21 @@ test('the share of 1s closes in like 1 over the square root of n: 4 times the fl
   for (const n of [10, 100, 1000]) close(b.spread(v, n) / n / (b.spread(v, 4 * n) / (4 * n)), 2, 1e-9);
 });
 
+test('more flips: the count strays further from its dashed line on average, only the share closes in', () => {
+  // Exact mean of |count - n p| from the binomial odds, built one flip at a time; no sim code.
+  const stray = (n: number, p: number) => {
+    let odds = [1];
+    for (let i = 0; i < n; i++) odds = Array.from({ length: i + 2 }, (_, k) => (odds[k] ?? 0) * (1 - p) + (odds[k - 1] ?? 0) * p);
+    return odds.reduce((t, w, k) => t + w * Math.abs(k - n * p), 0);
+  };
+  close(stray(100, 0.25), 3.44, 0.005); close(stray(1000, 0.25), 10.92, 0.005);
+  for (const p of [0.1, 0.25, 0.5]) for (const n of [100, 200, 500]) {
+    assert.ok(stray(2 * n, p) > stray(n, p));
+    assert.ok(stray(2 * n, p) / (2 * n) < stray(n, p) / n);
+    assert.ok(b.spread([1 - p, p], 2 * n) > b.spread([1 - p, p], n));
+  }
+});
+
 test('simulated batches match the predicted mean and spread', () => {
   const v = b.fromPercent(30), n = 100, runs = 4000, r = q.rng(42);
   const counts = Array.from({ length: runs }, () => { let ones = 0; for (let i = 0; i < n; i++) ones += b.flip(v, r); return ones; });

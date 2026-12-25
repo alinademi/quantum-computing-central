@@ -30,7 +30,7 @@ A bit is 0 or 1. A random bit is one you know only by its chances. Its probabili
 
 The sure bits are $(1, 0)$ and $(0, 1)$, written $|0\rangle$ and $|1\rangle$. Every random bit is a weighted sum of them: $(0.75, 0.25) = 0.75|0\rangle + 0.25|1\rangle$.
 
-Look and you see 0 or 1, never the vector. Your vector then becomes $|0\rangle$ or $|1\rangle$: the bit did not change, but what you know did. The vector shows only in the counts over many flips.
+Look and you see 0 or 1, never the vector. Your vector then becomes $|0\rangle$ or $|1\rangle$: the bit did not change, but what you know did. The vector shows only over many flips: the share of 1s settles near the chance of 1.
 
 A pure [qubit](/learn/qubit/) state keeps the vector, but each entry is an amplitude. The chance of a result is $|\text{amplitude}|^2$. Amplitudes can be negative or complex, so they can cancel; chances cannot.
 
@@ -46,7 +46,7 @@ $$
 
 with $p_0, p_1 \ge 0$ and $p_0 + p_1 = 1$. Here $|0\rangle = (1, 0)^{\mathsf T}$ and $|1\rangle = (0, 1)^{\mathsf T}$ are the standard basis vectors. All probability vectors of a bit fill the line segment from $|0\rangle$ to $|1\rangle$, whose two ends are the only deterministic states.
 
-A nondestructive observation gives $a$ with probability $p_a$, and the description becomes $|a\rangle$: what you know changes, not the bit. In general a single outcome does not identify an unknown $p$. Over $N$ independent flips the count of 1s is binomial, with mean $Np_1$ and standard deviation $\sqrt{Np_0p_1}$, so the standard deviation of the observed share is $\sqrt{p_0p_1/N}$. It shrinks as $1/\sqrt{N}$ for nontrivial odds; individual runs need not improve monotonically.
+A nondestructive observation gives $a$ with probability $p_a$, and the description becomes $|a\rangle$: what you know changes, not the bit. In general a single outcome does not identify an unknown $p$. Over $N$ independent flips the count of 1s is binomial, with mean $Np_1$ and standard deviation $\sqrt{Np_0p_1}$, so the standard deviation of the observed share is $\sqrt{p_0p_1/N}$. For $0 < p_1 < 1$ it shrinks as $1/\sqrt{N}$, while the standard deviation of the count grows as $\sqrt{N}$: the share closes in on $p_1$, but the count does not close in on $Np_1$. A single run need not get closer at every step.
 
 A pure [qubit](/learn/qubit/) state keeps the vector and the basis but changes the entries and the norm:
 
@@ -62,7 +62,7 @@ Now let a fair coin flip set the qubit to $|0\rangle$ or $|1\rangle$. One Hadama
 
 </Depth>
 
-<Lab title="Flip a random bit" intro="Set the chance of 1 and flip once to see your vector change when you look, then flip hundreds and watch the counts close in on the dashed lines." model={["Classical demo", "Sampled from ideal model"]}>
+<Lab title="Flip a random bit" intro="Set the chance of 1 and flip once to see your vector change when you look, then flip hundreds and compare each count with its dashed line." model={["Classical demo", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <TrySteps steps={[
     'Press "Flip once". In "Last flip, after you look", one chance is now 1 and the other is 0.',

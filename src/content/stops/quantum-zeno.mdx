@@ -3,7 +3,7 @@ description: "Measure a slowly turning qubit often and it barely changes. That i
 answer: "The quantum Zeno effect is the slowing of a quantum change by frequent projective measurement. A qubit that slowly turns from 0 to 1, checked often with 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
 myth:
   claim: "A qubit freezes because someone is watching it."
-  truth: "No eyes or minds are needed: frequent ideal projective checks that leave the measured state in its outcome do it for this fixed drive. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
+  truth: "No eyes or minds are needed: for this fixed drive, frequent ideal 0 or 1 checks do it, each one leaving the qubit in the state it just read. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -51,9 +51,9 @@ For the second: averaged over results, each projection wipes the Bloch vector's 
 
 Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal measurements, evolution can be confined to the repeatedly measured subspace under their theorem’s hypotheses: a self-adjoint Hamiltonian bounded below, an antiunitary time-reversal symmetry preserving the measured subspace, and a strong limit of the repeated-projection products for every nonnegative time, tending strongly to the projector at time zero. For a rank-one projector this freezes the initial pure state up to phase. Itano, Heinzen, Bollinger and Wineland (1990) saw $\Pr(\text{end at } 1)$ fall with $n$, close to the formula (closer still once finite pulse duration and optical pumping are included), using trapped beryllium ions, an rf π pulse, and $n = 1, 2, 4, \dots, 64$ short laser pulses as the measurements. At $n = 64$ the pulses filled 60% of the drive time, so part of that fall is only less time for the drive. At $n = 16$ they filled 15%, and the chance still fell by about 90%. The light from those pulses was not recorded; what matters is that each acts like a projection.
 
-Freezing holds for these repeated projective checks and this drive, not for every system: in some decaying systems, frequent checks speed decay instead (the anti-Zeno effect, which depends on the system's details).
+Freezing holds for these repeated projective checks and this drive, not for every system: in some decaying systems, frequent checks speed decay instead (the anti-Zeno effect, which depends on the system's details and on the time between checks).
 
-Aaronson's notes call this freezing the "watched pot effect", and use the Zeno name for its twin: measuring in a basis that turns a little each time drags the qubit along.
+Section 4.3 of Aaronson's notes calls this freezing the "watched pot effect", and uses the Zeno name for its twin: measuring in a basis that turns a little each time drags the qubit along.
 </Depth>
 
 <Lab title="Freeze a turning qubit" intro="Each qubit starts as 0 and turns toward 1. Set how many times each one is measured on the way, then count how many still read 0 at the end." model="Sampled from ideal model">

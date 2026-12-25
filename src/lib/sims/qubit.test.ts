@@ -47,6 +47,15 @@ test('known states: R|0> = ((1+i)/2, (1-i)/2), RR|0> = |1>, and from 1 two half 
   closeC(d[0], q.c(1)); closeC(d[1], q.c(0));
 });
 
+test('student level: the two parts of the amplitude for 0 after two half flips are i/2 and -i/2, and they cancel', () => {
+  // By hand: (1/2 + i/2)^2 = i/2 and (1/2 - i/2)^2 = -i/2.
+  const a = s.qubitState(['half']), viaZero = q.mul(s.HALF[0][0], a[0]), viaOne = q.mul(s.HALF[0][1], a[1]);
+  closeC(viaZero, q.c(0, 0.5)); closeC(viaOne, q.c(0, -0.5));
+  closeC(q.add(viaZero, viaOne), q.c(0));
+  closeC(s.HALF[0][1], q.c(0.5, -0.5)); closeC(s.HALF[1][1], q.c(0.5, 0.5)); // 1 gives the same two amplitudes, swapped
+  close(q.abs2(q.c(0.5, 0.5)), 0.25 + 0.25);
+});
+
 test('Born rule: qubit odds are |amplitude|^2 and sum to 1 on every sequence', () => {
   for (const k of SEQS) {
     const st = s.qubitState(k), [p0, p1] = s.qubitOdds(k);

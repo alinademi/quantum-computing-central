@@ -2012,7 +2012,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | locc | nielsen-1999-conversion | Theorem 1, deterministic pure-state transformation (PDF p. 1) | https://arxiv.org/abs/quant-ph/9811053v2 |
 | povm | watrous-2025-understanding | General measurement definition | https://arxiv.org/pdf/2507.11536v1#page=330 |
 | povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=340 |
-| povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| povm | dewolf-notes | Section 15.1, projective measurements and POVMs on mixed states (printed p. 128) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
 | channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
 | channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
 | channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/pdf/1106.1445v8#page=147 |

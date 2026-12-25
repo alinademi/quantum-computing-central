@@ -220,8 +220,11 @@ export function stateText(deg: number): string {
   return deg === 45 ? '|+⟩ = (|0⟩ + |1⟩)/√2' : deg === 135 ? '(−|0⟩ + |1⟩)/√2, the same state as |−⟩' : t;
 }
 
-/** Chances as percents, in outcome order. Never shows a real chance as 0% or 100%. */
-export const chanceTexts = (p: number[]): string[] => p.map((x) => pct(Math.max(0, Math.min(1, x))));
+/** Chances as percents, in outcome order, with "≈" when rounded. Never shows a real chance as 0% or 100%. */
+export const chanceTexts = (p: number[]): string[] => p.map((x) => {
+  const t = pct(Math.max(0, Math.min(1, x)));
+  return /[<>]/.test(t) || Math.abs(parseFloat(t) - x * 100) < 1e-9 ? t : `≈${t}`;
+});
 
 const list = (names: string[], vals: string[], sep = ' ') => names.map((n, i) => `${n}${sep}${vals[i]}`).join(', ');
 
@@ -230,7 +233,7 @@ export function modeText(mode: Mode, deg: number): string {
   const names = OUTCOMES[mode], p = chances(mode, deg).slice(0, names.length), t = chanceTexts(p);
   const head = `Each shot started as ${stateText(deg)}.`;
   if (mode === 'standard') {
-    return `${head} Standard 0/1 measurement: outcome 0 with chance ${t[0]}, outcome 1 with chance ${t[1]}. It has two nonzero projective outcomes, because a qubit has room for only two directions at right angles.`;
+    return `${head} Standard 0/1 measurement: outcome 0 with chance ${t[0]}, outcome 1 with chance ${t[1]}. It has two outcomes, because a qubit has room for only two directions at right angles.`;
   }
   const never = names.filter((_, i) => p[i] === 0);
   const tail = `${never.length ? `Outcome ${never.join(' and ')} never happens for this state. ` : ''}No state makes an outcome certain: 2/3 (about ${pct(MAX_CHANCE)}) is the most any outcome can reach.`;
@@ -251,17 +254,17 @@ export function describe(mode: Mode, deg: number, counts: number[] | null): stri
 
 /** One line under the picture on what the measurement is made of. */
 export function partsText(mode: Mode): string {
-  if (mode === 'standard') return 'Two parts, |0⟩⟨0| and |1⟩⟨1|. Each is a projector, and together they add up to I.';
-  if (mode === 'trine') return 'Three parts, each 2/3 of a projector onto one direction. None is a projector, and together they add up to I.';
-  return 'The same three parts, now the shadows of three directions at right angles in a bigger space. A standard measurement there gives the same chances; the state left over can differ.';
+  if (mode === 'standard') return 'Two parts, |0⟩⟨0| and |1⟩⟨1|. Each is a projector, and together they add up to I. When the arrow has length 1, the chance of an outcome is the squared length of its shadow on that line.';
+  if (mode === 'trine') return 'Three parts, each 2/3 of a projector onto one direction. None is a projector, and together they add up to I. When the arrow has length 1, the chance of an outcome is 2/3 times the squared length of its shadow on that line.';
+  return 'The same three parts, now the shadows of three directions at right angles in a bigger space. The amplitude is √(2/3) times the signed length of the arrow\'s shadow on each line (the bars), and the chance is the amplitude squared. These are the chances of the trine, so switching between the two moves no dot. The state left over can differ.';
 }
 
 /** Slider value text: the angle and the state. */
 export const valueText = (deg: number): string => `${deg} ${deg === 1 ? 'degree' : 'degrees'}, state ${stateText(deg)}`;
 
 export const guess = makeGuess({
-  question: 'At the starting angle, what is the chance of outcome 0 in the standard measurement?',
-  choices: ['0%', '50%', '100%'],
-  answer: ['0%', '50%', '100%'].indexOf(pct(chances('standard', ANGLE.start)[0])),
-  why: 'At 45°, the two amplitudes have equal magnitudes. Squaring either gives 1/2.'
+  question: 'Set the state to |0⟩ (0°) and pick the trine. The arrow now lies exactly along the direction of outcome A. How often does A come up?',
+  choices: ['1/3 of the time', '2/3 of the time', 'Every time'],
+  answer: [1 / 3, 2 / 3, 1].findIndex((x) => Math.abs(x - chances('trine', 0)[0]) < DUST),
+  why: 'Press "0°" and pick "Trine": A has chance 2/3. The three parts must add up to I, so each is only 2/3 of a projector, and no state makes a trine outcome certain.',
 });

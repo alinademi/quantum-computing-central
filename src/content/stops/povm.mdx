@@ -1,6 +1,6 @@
 ---
 description: "Explore general measurements described by positive operators summing to I, including a three-outcome qubit measurement."
-answer: "A finite-outcome general measurement, or POVM, is a list of positive semidefinite matrices that add up to the identity. Outcome k has chance tr(Eₖρ). Even a qubit can have three outcomes, because a gate on the qubit plus a helper, then a standard measurement of the helper, can give those odds (Naimark's theorem)."
+answer: "A finite-outcome general measurement, or POVM, is a list of positive semidefinite matrices Eₖ, one per outcome, that add up to the identity. Outcome k has chance tr(Eₖρ). Even a qubit can have three outcomes, because a gate on the qubit plus a helper, then a standard measurement of the helper, can give those odds (Naimark's theorem)."
 myth:
   claim: "A qubit has only two outcomes, 0 and 1, so no measurement of it can have three."
   truth: "A standard measurement of a qubit has two. A general measurement (POVM) can have three or more: a gate on the qubit plus a helper, then a standard measurement of the helper, can give its odds."
@@ -14,9 +14,9 @@ import { guess } from '../../lib/sims/povm.ts';
 
 <Depth level="kid">
 
-A qubit with real amplitudes is like an arrow on a flat sheet of paper. This is an amplitude arrow, not a Bloch arrow: a right angle here is half a turn on the Bloch sphere. An ordinary measurement asks it a two-way question, like “is it nearer 0 or nearer 1?” Two answers, 0 or 1; the arrow sets the odds.
+Think of the state of a qubit as an arrow on a flat sheet of paper. (Some states do not fit on a flat sheet, and this is not the arrow of the Bloch sphere picture.) An ordinary measurement asks it a two-way question, like “is it nearer 0 or nearer 1?” Two answers, 0 or 1; the arrow sets the odds.
 
-A general measurement can have three. Put three lamps around the sheet, like the points of a three-pointed star. One lamp lights each time. A lamp is likelier to light when the arrow lies along its line, pointing at it or straight away (an arrow and its reverse are the same state). At right angles to its line, that lamp never lights. The three chances add up to 100%.
+A general measurement can have three. Put three lamps around the sheet, like the points of a three-pointed star. One lamp lights each time. A lamp is likelier to light when the arrow lies along its line, pointing at it or straight away (an arrow and its reverse are the same state). At right angles to its line, that lamp never lights. Wherever the arrow points, the three chances add up to 100%.
 
 How can a two-way thing give three answers? Slip the sheet into a bigger box, tilted just right between three rods at right angles. Do the ordinary three-way measurement on the box. The sheet only gets the shadows of the rods, and those shadows make the star.
 
@@ -26,13 +26,13 @@ Where the picture breaks: you can read a paper arrow. A qubit gives one lamp per
 
 <Depth level="student">
 
-A standard (projective) [measurement](/learn/measurement/) of a qubit has at most two nonzero outcomes, like 0 and 1, for directions at right angles. A general measurement (a POVM) is a list of parts, one per outcome. The parts must be positive, so no chance is negative, and add up to the identity, so the chances add up to 100%.
+A standard (projective) [measurement](/learn/measurement/) of a qubit has at most two outcomes, like 0 and 1: one for each of two directions at right angles. A general measurement (a POVM) is a list of matrices, called parts here, one per outcome. For a pure state |ψ⟩, the chance of the outcome with part E is ⟨ψ|E|ψ⟩. The parts must be [positive](/learn/positive-matrices/), so no chance is negative, and add up to the identity, so the chances add up to 100%.
 
-The trine has three parts: three directions in a plane, 120° apart, each with weight 2/3. For a pure state, the chance of an outcome is 2/3 × |amplitude of the state along its direction|². A qubit that started as |0⟩ gives A with chance 2/3, and B and C with 1/6 each. For any normalized pure state, the three |amplitude|² values add up to 3/2, and 2/3 × 3/2 = 1.
+The trine has three parts: 2/3 of the projector onto each of three directions in a plane, 120° apart. For a pure state, the chance of an outcome is 2/3 × |amplitude of the state along its direction|². A qubit that started as |0⟩ gives A with chance 2/3, and B and C with 1/6 each. For any normalized pure state, the three |amplitude|² values add up to 3/2, and 2/3 × 3/2 = 1.
 
-Any general measurement's odds can be made by a gate on the qubit plus a helper, then a standard measurement of the helper. Different builds can leave different states. For the trine, a three-level system is enough: the qubit's state is carried into it, with amplitudes that add to 0. Amplitude k is √(2/3) × the amplitude along direction k. Started as |0⟩: approximately (0.82, −0.41, −0.41), so the chances are 2/3, 1/6, 1/6.
+Any general measurement's odds can be made by a gate on the qubit plus a helper, then a standard measurement of the helper (Naimark's theorem). Different builds can leave different states. For the trine, a three-level system is enough: the qubit's state is carried into it, with amplitudes that add to 0. Amplitude k is √(2/3) × the amplitude along direction k. Started as |0⟩: approximately (0.82, −0.41, −0.41), so the chances are 2/3, 1/6, 1/6.
 
-A third outcome can also mean “not sure”: telling |0⟩ from |+⟩ with no errors and a nonzero chance of identifying either input needs one.
+A third outcome can also mean “not sure”: telling |0⟩ from |+⟩ with no errors and a nonzero chance of identifying either input needs one. Two outcomes, each sure, would need two states at right angles.
 
 </Depth>
 
@@ -44,13 +44,13 @@ $$
 \Pr(k) = \operatorname{tr}(E_k\rho)
 $$
 
-A [projective](/learn/projectors/) measurement is the case $E_k^2 = E_k$, so it has at most $d$ nonzero parts. A POVM fixes the chances only, not the state left over: that depends on how it is built.
+A [projective](/learn/projectors/) measurement is the case $E_k^2 = E_k$. Projectors that add up to $I$ are at right angles to each other, so it has at most $d$ nonzero parts. A POVM fixes the chances only, not the state left over: that depends on how it is built.
 
 The trine on a qubit has $E_k = \tfrac23|s_k\rangle\langle s_k|$ with $|s_k\rangle = \cos\theta_k|0\rangle + \sin\theta_k|1\rangle$ and $\theta_k = 0^\circ, 120^\circ, 240^\circ$. Since $\sum_k |s_k\rangle\langle s_k| = \tfrac32 I$, the parts sum to $I$. A state with Bloch vector $\vec r$ gives $\Pr(k) = \tfrac13(1 + \vec r\cdot\vec n_k)$, where $\vec n_k = (\sin 2\theta_k, 0, \cos 2\theta_k)$ are unit vectors 120° apart on a great circle. Started as $|0\rangle$, the chances are $2/3, 1/6, 1/6$. Each $E_k$ has eigenvalues $2/3$ and $0$: no part is a projector, and no outcome is ever certain.
 
-Naimark's theorem: every POVM has the same chances as a gate on the system plus a helper, then a standard measurement of the helper. Let $V = \sum_k |k\rangle\otimes\sqrt{E_k}$. Then $V^\dagger V = I$, so its action on the subspace with the helper initially in $|0\rangle$ extends to a unitary $U$ with $U(|0\rangle\otimes|\psi\rangle) = V|\psi\rangle$. Measuring the helper gives $k$ with chance $\lVert\sqrt{E_k}\,|\psi\rangle\rVert^2 = \langle\psi|E_k|\psi\rangle$: the same odds, not necessarily the same state left over. For the trine, a smaller isometry $W$ into a three-level system does it: $W|\psi\rangle = \sum_k \sqrt{2/3}\,\langle s_k|\psi\rangle\,|k\rangle$, with amplitudes that add to 0. Built on two qubits (four levels), the fourth outcome never occurs.
+Naimark's theorem: every POVM has the same chances as a gate on the system plus a helper, then a standard measurement of the helper. Let $V = \sum_k |k\rangle\otimes\sqrt{E_k}$. Then $V^\dagger V = I$, so its action on the subspace with the helper initially in $|0\rangle$ extends to a unitary $U$ with $U(|0\rangle\otimes|\psi\rangle) = V|\psi\rangle$. Measuring the helper is a projective measurement on the larger space, with projectors $|k\rangle\langle k|\otimes I$. It gives $k$ with chance $\lVert\sqrt{E_k}\,|\psi\rangle\rVert^2 = \langle\psi|E_k|\psi\rangle$: the same odds, not necessarily the same state left over. For the trine, a smaller isometry $W$ into a three-level system does it: $W|\psi\rangle = \sum_k \sqrt{2/3}\,\langle s_k|\psi\rangle\,|k\rangle$, with amplitudes that add to 0. Built on two qubits (four levels), the fourth outcome never occurs.
 
-A suitable four-outcome informationally complete POVM can also rebuild a qubit state from statistics collected over many identically prepared fresh copies ([tomography](/learn/tomography/)). Why more outcomes help ([telling states apart](/learn/state-discrimination/)): telling $|0\rangle$ from $|+\rangle$ with no errors and a nonzero chance of identifying each input needs a third outcome, “not sure”. Given one copy of one of the three trine states, each equally likely, the trine is optimal for minimum-error identification, naming it right $2/3$ of the time. No two-outcome measurement on that copy beats $(1+\sqrt3/2)/3 \approx 62\%$.
+A suitable four-outcome informationally complete POVM can also rebuild a qubit state from statistics collected over many identically prepared fresh copies ([tomography](/learn/tomography/)). Why more outcomes help ([telling states apart](/learn/state-discrimination/)): telling $|0\rangle$ from $|+\rangle$ with no errors and a nonzero chance of identifying each input needs a third outcome, “not sure”. Given one copy of one of the three trine states, each equally likely, the trine is optimal for minimum-error identification, naming it right $2/3$ of the time: any measurement is right with chance $\tfrac13\sum_k\langle s_k|E_k|s_k\rangle \le \tfrac13\sum_k\operatorname{tr}E_k = \tfrac23$. A two-outcome measurement can name only two of the three states. Their overlap is $\tfrac12$ in size, so it is right with chance at most $\tfrac13\big(1+\sqrt{1-\tfrac14}\big) = (1+\sqrt3/2)/3 \approx 62\%$.
 
 </Depth>
 

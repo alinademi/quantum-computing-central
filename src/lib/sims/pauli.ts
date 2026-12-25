@@ -6,10 +6,10 @@ export const lab: Lab = {
   run:v=>sequence(ket(v.start),[gate(v.axis),gate(v.follow==='Hadamard'?'H':v.axis)],v.follow==='Hadamard'?'H combines the amplitudes: some phase changes alter the resulting Z odds.':'Two equal Pauli gates with no intervening measurement cancel.').map(s=>({...s,rows:[...(s.rows??[]),...bloch(s.state!).map((x,i)=>row(['Bloch x','Bloch y','Bloch z'][i],x))]}))
 };
 
-const phaseReadout = probs(lab.run({ start: '+', axis: 'Z', follow: 'Hadamard' })[2].state!);
+const phaseReadout = probs(lab.run({ start: '+', axis: 'Y', follow: 'Hadamard' })[2].state!);
 export const guess = makeGuess({
-  question: 'Start in |+⟩. Apply Z and then H. What does a Z measurement give?',
+  question: 'Start in |+⟩. Apply Y and then H. What does a Z measurement (0 or 1) give?',
   choices: ['Always 0', 'Always 1', '50% for each'],
   answer: [phaseReadout[1] === 0, phaseReadout[0] === 0, Math.abs(phaseReadout[0] - .5) < 1e-12 && Math.abs(phaseReadout[1] - .5) < 1e-12].indexOf(true),
-  why: 'Z changes |+⟩ to |−⟩ without changing Z odds. H then converts |−⟩ to |1⟩.',
+  why: 'Y turns the arrow of |+⟩ to the opposite side, to |−⟩. H then turns |−⟩ into |1⟩. In the lab, set "Start state" to |+⟩, "Axis" to Y, "Second operation" to Hadamard and "Show state" to After second gate.',
 });

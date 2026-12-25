@@ -182,7 +182,7 @@ const rows = [
       const set = (v: number) => {
         t = v;
         input.value = String(v);
-        output.textContent = `${v}°`;
+        output.textContent = `${v < 0 ? '−' : ''}${Math.abs(v)}°`;
         input.setAttribute('aria-valuetext', sliderText(v));
         presets.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.set! === v)));
         update();

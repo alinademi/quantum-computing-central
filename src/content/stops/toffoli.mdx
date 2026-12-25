@@ -1,9 +1,9 @@
 ---
 description: "Try reversible AND with Toffoli and exchange two qubits using three controlled flips."
-answer: "The Toffoli gate flips a target if both controls are 1. It is a reversible three-qubit gate."
+answer: "The Toffoli gate flips a target qubit exactly when both controls are 1. With the target started at 0 it is a reversible AND. Three CNOT gates swap two qubits."
 myth:
   claim: "Toffoli alone is universal for arbitrary quantum computation."
-  truth: "Toffoli implements reversible classical computation with initialized constant bits and workspace, but cannot create superpositions from basis states by itself. With Hadamard and an appropriate real-amplitude encoding, it can approximate general quantum computation."
+  truth: "Toffoli implements reversible classical computation with initialized constant bits and workspace, but cannot create superpositions from basis states by itself. With the Hadamard gate added, it can simulate any quantum circuit to any chosen error."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,31 +13,45 @@ import { lab, guess } from '../../lib/sims/toffoli.ts';
 
 <Depth level="kid">
 
-Imagine a locked box with two keys. It flips a token only if both keys are turned. The two keys are still there afterward, and turning the box mechanism again restores the token. Start the token at zero and it stores whether both keys were on.
+Imagine a machine with two keys and a token. It flips the token only if both keys are turned. The two keys are still there afterwards, and running the machine again flips the token back. Start the token at 0, and it ends at 1 only if both keys were on. That is the AND rule, done in a way you can undo. This is the Toffoli gate: the keys are its two controls, and the token is its target.
 
-There is another useful reversible trick. To exchange two switches without a spare switch, flip the second according to the first, the first according to the second, then the second according to the first. Their values have swapped. These pictures break because quantum switches can carry complex amplitudes; the real gates act on their joint state without reading the switches.
+There is another useful trick that you can undo. To swap two switches without a spare one, flip the second if the first is on, then flip the first if the second is on, then flip the second if the first is on. Try it with on, off: it becomes on, on, then off, on, and stays off, on. The two values have swapped. Each of the three steps is a CNOT gate, and together they make the SWAP gate.
+
+In the lab, the three input bits are q0, q1 and q2. For Toffoli, q0 and q1 are the keys and q2 is the token. SWAP uses only q0 and q1. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+These pictures break because each switch is on or off, while qubits can be in one shared wave over all the settings. The real gates act on every part of that wave, and nobody reads the switches.
 
 </Depth>
 
 <Depth level="student">
 
-Toffoli (CCNOT) maps three bits (a,b,t) to (a,b,t XOR (a AND b)). A target started at 0 stores the AND while the inputs remain. With an arbitrary target it still works reversibly; repeating Toffoli undoes the change.
+Toffoli (also called CCNOT) maps three bits (a, b, t) to (a, b, t XOR (a AND b)). XOR gives 1 when its two bits differ, so the target t flips exactly when a and b are both 1. Start the target at 0 and it ends as a AND b. For example 010 stays 010, because only one control is 1. The bits a and b are still there, so nothing is lost. An ordinary AND gate keeps only one bit, and from an output of 0 you cannot tell which of the three inputs it had. Toffoli works for any target, and a second Toffoli undoes the first.
 
-SWAP exchanges two qubits. Three [CNOTs](/learn/cnot/) make it: first control a onto b, then b onto a, then a onto b. For example 10 becomes 11, then 01, then stays 01. The same maps hold on amplitudes by linearity, not just on definite bits. The third wire in the SWAP example remains untouched. Neither operation measures its inputs.
+SWAP exchanges two qubits. Three [CNOTs](/learn/cnot/) make it: control a and target b, then control b and target a, then control a and target b. For example 10 becomes 11, then 01, and stays 01. In the lab the third wire is not used by SWAP and does not change.
+
+On a superposition, each gate acts on every basis state in it and keeps the amplitudes. So SWAP works for any two states, also for an entangled pair. Neither gate measures its inputs. But if the controls of a Toffoli are in a superposition, writing their AND into the target can entangle the three qubits.
 
 </Depth>
 
 <Depth level="engineer">
 
-Toffoli acts as $|a,b,t\rangle\mapsto |a,b,t\oplus ab\rangle$. It is a self-inverse permutation matrix. With target 0 it embeds AND; with target 1 it embeds NAND. It can perform reversible classical computation with constant |1⟩ controls, initialized workspace, and an inverse step to clear temporary work. With one control fixed at 1 it gives CNOT; with both fixed at 1 it gives NOT. NAND and copying basis labels then suffice for classical computation. Toffoli alone cannot prepare a superposition from a basis state. Together with Hadamard, it can approximate universal quantum computation using a real-amplitude encoding with an extra qubit ([Shi 2003, Section 3](https://www.rintonpress.com/xqic3/qic-3-1/084-092.pdf#page=5); [Aharonov 2003, Theorem 2](https://arxiv.org/abs/quant-ph/0301040)). This is not strict universality on the unencoded complex register.
+Toffoli acts as $|a,b,t\rangle\mapsto|a,b,t\oplus ab\rangle$. It permutes the basis states, so it is unitary, and it is its own inverse since $t\oplus ab\oplus ab=t$. With target 0 it computes AND; with target 1 it computes NAND, $1\oplus ab$. With one control fixed at 1 it is a CNOT, which copies a bit into a target 0. With both controls fixed at 1 it is a NOT.
 
-The SWAP decomposition on two wires is
-$(a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a)$,
-so $CX_{01}CX_{10}CX_{01}=SWAP$. These identities on all basis inputs establish equality of linear operators, including on entangled inputs. SWAP sends $|a,b\rangle$ to $|b,a\rangle$ and is its own inverse.
+NAND and copying are enough for every Boolean function. So Toffoli gates, with extra bits started at 0 or 1, can do any classical computation reversibly. Temporary results are cleared by running their gates in reverse order after the output is copied.
+
+Toffoli alone is not universal for quantum computation: a permutation maps a basis state to a basis state, never to a superposition. Adding Hadamard is enough. Shi proved that Toffoli and any one-qubit real gate that does not preserve the computational basis are universal for quantum computing ([Shi 2003, Theorem 1](https://www.rintonpress.com/xqic3/qic-3-1/084-092.pdf#page=2)). In the version of [Aharonov (2003 preprint, Theorem 2)](https://arxiv.org/pdf/quant-ph/0301040v1#page=3), take a circuit on $n$ qubits with $t$ gates from a set that can approximate every unitary. Toffoli and Hadamard can simulate it to within any error $\epsilon>0$, with an overhead that is only polylogarithmic in $n$, $t$ and $1/\epsilon$. Both gates have real matrices, so they cannot approximate a complex gate such as $S$ directly. One extra qubit takes care of this: it marks the real and the imaginary parts of the amplitudes.
+
+SWAP sends $|a,b\rangle$ to $|b,a\rangle$ and is its own inverse. On basis states the three CNOTs give
+
+$$
+(a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a),
+$$
+
+because $a\oplus(a\oplus b)=b$ and $(a\oplus b)\oplus b=a$. So $CX_{01}CX_{10}CX_{01}=\mathrm{SWAP}$, where $CX_{jk}$ has control $j$ and target $k$. Two linear maps that agree on a basis are equal, so this holds for every input, entangled ones included.
 
 </Depth>
 
-<Lab title="Compute a reversible AND" intro="Try every input, apply Toffoli twice, and compare the three-CNOT SWAP example." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Compute a reversible AND" intro="Choose the input bits. With target 0, one Toffoli writes the AND of the first two bits into the third, and a second Toffoli undoes it. Then watch three CNOTs swap the first two bits." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="toffoli" lab={lab} />
 </Lab>

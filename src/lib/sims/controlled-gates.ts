@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
-import { P, X, Y, Z, RY, RZ, c, scale } from '../quantum.ts';
-import { choice, product, cx, gate, op, control, deg, sequence, fullMatrix, matrixGap, matrixRows, apply, probability, row, type Lab, type Op, type Step, type Values } from './gate-lab.ts';
+import { P, X, Y, Z, RY, RZ, c, scale, type State } from '../quantum.ts';
+import { choice, product, cx, gate, op, control, deg, sequence, fullMatrix, matrixGap, matrixRows, apply, probability, row, num, type Lab, type Op, type Step, type Values } from './gate-lab.ts';
 import { u as singleU } from './single-qubit-unitary.ts';
 // For U=e^{i gamma} RZ(phi) RY(theta) RZ(lambda). B and A appear in time order.
 const phaseGate=(t:number,w:number)=>op('P('+ +(t*180/Math.PI).toFixed(9)+'°)',P(t),w);
@@ -64,11 +64,14 @@ function exactEulerSupport(steps:Step[],v:Values):void{
   });
  }
 }
+// The two matrices are equal; what is left is binary rounding, and a real difference is printed as a number.
+export const gapText=(gap:number)=>gap===0?'0':gap<1e-12?'0, apart from computer rounding below 10⁻¹²':num(gap);
+export const chanceText=(p:number)=>{const v=p*100,shown=+v.toFixed(1);return (Math.abs(v-shown)<1e-9?'':'about ')+shown+'%';};
+const controlOdds=(s:State)=>probability(apply(s,gate('H',0)),0);
 export const lab:Lab={
- controls:[choice('a','Control',['+','0','1']),choice('b','Target',['0','1','+','−']),choice('name','Controlled gate',['CX','CY','CZ','CP','C(−X)','C(U)']),choice('angle','CP angle or U theta (degrees)',['90','45','180','0'],v=>v.name==='CP'||v.name==='C(U)'),choice('phi','U phi (degrees)',['45','0','90'],v=>v.name==='C(U)'),choice('lambda','U lambda (degrees)',['60','0','180'],v=>v.name==='C(U)'),choice('on','Activate on',['1','0'])],
- run:v=>{const t=deg(v.angle),phi=deg(v.phi),lambda=deg(v.lambda),on=+v.on,u=({CX:X,CY:Y,CZ:Z,CP:P(t),'C(−X)':X.map(r=>r.map(z=>scale(z,-1))),'C(U)':singleU(t,phi,lambda)})[v.name]!;const ops=implementation(v.name,t,on,phi,lambda);const s=sequence(product(v.a,v.b),ops,'Decomposed controlled gate. The final row predicts the control odds if H is applied before measurement.');exactEulerSupport(s,v);s.at(-1)!.rows=[row('Direct vs decomposition matrix gap',matrixGap(fullMatrix(2,ops),control(u,1,on))),...matrixRows(control(u,1,on)).map(r=>({...r,label:'Direct '+r.label.toLowerCase()})),...matrixRows(fullMatrix(2,ops)).map(r=>({...r,label:'Built '+r.label.toLowerCase()})),row('Control P(1) if H then measurement',probability(apply(s.at(-1)!.state!,gate('H',0)),0))];return s;}
+ controls:[choice('a','Control',['+','0','1']),choice('b','Target',['0','1','+','−']),choice('name','Controlled gate',['CX','CY','CZ','CP','C(−X)','C(U)']),choice('angle','φ of CP, or θ of U (degrees)',['90','45','180','0'],v=>v.name==='CP'||v.name==='C(U)'),choice('phi','φ of U (degrees)',['45','0','90'],v=>v.name==='C(U)'),choice('lambda','λ of U (degrees)',['60','0','180'],v=>v.name==='C(U)'),choice('on','Activate on',['1','0'])],
+ run:v=>{const t=deg(v.angle),phi=deg(v.phi),lambda=deg(v.lambda),on=+v.on,u=({CX:X,CY:Y,CZ:Z,CP:P(t),'C(−X)':X.map(r=>r.map(z=>scale(z,-1))),'C(U)':singleU(t,phi,lambda)})[v.name]!;const ops=implementation(v.name,t,on,phi,lambda);const s=sequence(product(v.a,v.b),ops,'The construction is complete. The direct matrix comes from the definition, the built matrix from the gates above. The last row is for one more H on the control and then a measurement of it.');exactEulerSupport(s,v);s.at(-1)!.rows=[row('Largest difference between the direct and the built matrix',gapText(matrixGap(fullMatrix(2,ops),control(u,1,on)))),...matrixRows(control(u,1,on)).map(r=>({...r,label:'Direct '+r.label.toLowerCase()})),...matrixRows(fullMatrix(2,ops)).map(r=>({...r,label:'Built '+r.label.toLowerCase()})),row('Chance of 1 on the control after one more H on it',chanceText(controlOdds(s.at(-1)!.state!)))];return s;}
 };
 
-const minusX=lab.run({a:'+',b:'+',name:'C(−X)',angle:'90',phi:'45',lambda:'60',on:'1'}).at(-1)!;
-const controlAfterH=probability(apply(minusX.state!,gate('H',0)),0);
-export const guess=makeGuess({question:'Start both wires in +, apply C(−X), then H on the control. What is the ideal chance of reading 1 on the control?',choices:['0%','50%','100%'],answer:Math.round(2*controlAfterH),why:'Unlike CX on this input, C(−X) changes the relative sign of the control branches. The final H sends the control to 1.'});
+const kicked=lab.run({a:'+',b:'1',name:'CZ',angle:'90',phi:'45',lambda:'60',on:'1'}).at(-1)!;
+export const guess=makeGuess({question:'Start the control in |+⟩ and the target in |1⟩. Apply CZ, then H on the control, and measure the control. What is the ideal chance of reading 1?',choices:['0%','50%','100%'],answer:Math.round(2*controlOdds(kicked.state!)),why:'CZ gives a minus sign only to the part where both qubits are 1, so the control turns from |+⟩ into |−⟩, and H turns |−⟩ into 1. In the lab, set "Control" to +, "Target" to 1 and "Controlled gate" to CZ, go to the last step and read the last row.'});

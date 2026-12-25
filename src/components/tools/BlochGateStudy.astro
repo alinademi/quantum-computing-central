@@ -13,14 +13,14 @@ const { pauli = false } = Astro.props;
   </div>
   <canvas aria-hidden="true"></canvas>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">The spheres are diagrams of the starting and selected Bloch vectors, not measurements. The dots below the result are simulated standard-basis measurements of fresh copies, grouped by outcome. The displayed amplitudes, Bloch coordinates and ideal Z odds are rounded. Global phase is not visible on a Bloch sphere.</p>
+  <p class="note">The spheres draw the Bloch arrows of the start state and the selected state; they are not measurements. The dots below the result are simulated 0/1 measurements of fresh copies, grouped by outcome. In the amplitudes and Bloch coordinates, “≈” marks a rounded number. The ideal chance of 1 is rounded. Global phase is not visible on a Bloch sphere.</p>
 </qce-bloch-gate-study>
 <script>
   import { lab as pauli } from '../../lib/sims/pauli.ts';
   import { lab as rotations } from '../../lib/sims/rotations.ts';
-  import { complex } from '../../lib/sims/gate-lab.ts';
+  import { blochReadout, degrees } from '../../lib/sims/bloch-gate-text.ts';
   import { bloch, probs, sample } from '../../lib/quantum.ts';
-  import { fit, palette, dot, onResize, onTheme, onSeen, pct } from '../../lib/draw.ts';
+  import { fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
   import { camera, project, spherePoints, type Vec } from '../../lib/sims/bloch.ts';
 
   const sphere=spherePoints(360),cam=camera(32,20);
@@ -54,12 +54,16 @@ const { pauli = false } = Astro.props;
         counts.forEach((n,i)=>{for(let j=0;j<n;j++)dot(ctx,half*i+(half-cols*pitch)/2+(j%cols+.5)*pitch,base-(Math.floor(j/cols)+.5)*pitch,pitch*.35,i?p.signal:p.ink2);ctx.fillStyle=p.ink;ctx.textAlign='center';ctx.fillText(i+': '+n,half*(i+.5),h-4);});
       };
       const update=(announce:boolean)=>{
-        steps=data();counts=sample(probs(steps[+step.value].state!),100,Math.random);if(angle)this.querySelector('[data-degrees]')!.textContent=angle.value+'°';
-        if(announce){const current=steps[+step.value].state!,[x,y,z]=bloch(current).map(n=>Math.abs(n)<1e-10?'0':n.toFixed(3));const odds=probs(current),first=isPauli?axis.value+' (half turn)':'R'+axis.value+'('+angle!.value+'°)',action=step.value==='1'?first:first+' then '+(isPauli?(follow!.value==='Hadamard'?'H':axis.value):'R'+axis.value+'('+(-Number(angle!.value))+'°)');$('.tool-readout').textContent='Started as |'+start.value+'⟩, after '+action+': amplitudes ('+current.map(complex).join(', ')+'), Bloch ('+x+', '+y+', '+z+'). Ideal Z odds of 1 (rounded): '+pct(odds[1])+'. 100 simulated shots: '+counts[0]+' zeros, '+counts[1]+' ones.';}
+        steps=data();counts=sample(probs(steps[+step.value].state!),100,Math.random);if(angle)$('[data-degrees]').textContent=degrees(angle.value);
+        if(announce){
+          const turn=(sign:number)=>'R'+axis.value+'('+degrees(sign*Number(angle!.value))+')',first=isPauli?axis.value+' (half turn)':turn(1);
+          const action=step.value==='1'?first:first+' then '+(isPauli?(follow!.value==='Hadamard'?'H':axis.value):turn(-1));
+          $('.tool-readout').textContent=blochReadout(start.value,action,steps[+step.value].state!)+' 100 simulated shots: '+counts[0]+' zeros, '+counts[1]+' ones.';
+        }
         draw();
       };
       for(const el of [start,axis,angle,follow,step])el?.addEventListener('change',()=>update(true));
-      angle?.addEventListener('input',()=>{this.querySelector('[data-degrees]')!.textContent=angle.value+'°';});
+      angle?.addEventListener('input',()=>{$('[data-degrees]').textContent=degrees(angle.value);});
       $('[data-run]').addEventListener('click',()=>update(true));
       onResize(this,draw);onTheme(draw);onSeen(this,v=>{seen=v;if(v)draw();});update(true);
     }

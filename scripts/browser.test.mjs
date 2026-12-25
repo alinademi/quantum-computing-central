@@ -159,18 +159,18 @@ async function checkLevels(page, width, lesson) {
 }
 
 async function checkGuess(page) {
-  // Independent expected answer: H applied to |+> yields |0>, never |1>.
+  // Independent expected answer: H swaps |0> with |+> and |-> with |1>, so between |0> and |-> goes to between |+> and |1>.
   const guess = page.locator('qce-guess');
-  await guess.getByRole('radio', { name: 'Always 1', exact: true }).focus();
+  await guess.getByRole('radio', { name: 'Halfway between |−⟩ and |1⟩', exact: true }).focus();
   await page.keyboard.press('Space');
   await guess.getByRole('button', { name: 'Check my guess' }).press('Enter');
   assert.match(await guess.getByRole('status').innerText(), /^Not quite\./);
   await guess.locator('details[open]').waitFor();
-  await guess.getByRole('radio', { name: 'Always 0', exact: true }).focus();
+  await guess.getByRole('radio', { name: 'Halfway between |+⟩ and |1⟩', exact: true }).focus();
   await page.keyboard.press('Space');
   await guess.getByRole('button', { name: 'Check my guess' }).press('Enter');
   assert.match(await guess.getByRole('status').innerText(), /^Right\./);
-  assert.match(await guess.locator('details').innerText(), /Answer: Always 0/);
+  assert.match(await guess.locator('details').innerText(), /Answer: Halfway between \|\+⟩ and \|1⟩/);
 }
 
 async function mathLab(page) {
@@ -192,7 +192,7 @@ async function mathLab(page) {
 async function gateLab(page) {
   const tool = page.locator('qce-gate-lab');
   await page.waitForFunction(() => customElements.get('qce-gate-lab'));
-  const concurrence = () => tool.locator('[data-details] > div').filter({ hasText: 'Concurrence (0 product, 1 maximal)' }).locator('dd').innerText();
+  const concurrence = () => tool.locator('[data-details] > div').filter({ hasText: 'Concurrence (0:' }).locator('dd').innerText();
   assert.equal(Number(await concurrence()), 0);
   await tool.getByRole('button', { name: 'Next', exact: true }).press('Enter');
   assert.equal(Number(await concurrence()), 1); // Bell pair

@@ -384,18 +384,23 @@ test('presets make the states they say, and the controls find them again', () =>
   assert.equal(t.presetAt({ theta: 90, phi: 0, r: 99 }), null);
 });
 
-test('numbers: two decimals, a real minus sign, never −0.00', () => {
-  assert.equal(t.num(-0.004), '0.00');
+test('numbers: two decimals, a real minus sign, never −0.00, and 0 or 1 only for 0 and 1', () => {
+  assert.deepEqual([-0.004, -1e-12, -1, 1 + 1e-12, 0.998, -0.99996, 0.0051, 0.994, 1.2].map(t.num), ['−0.004', '0.00', '−1.00', '1.00', '0.998', '−0.99996', '0.01', '0.99', '1.20']);
   assert.equal(t.num(-0.5), '−0.50');
   assert.equal(t.num(1), '1.00');
   assert.equal(t.cnum(q.c(0.25, -0.125)), '0.25 − 0.13i');
-  assert.equal(t.cnum(q.c(0.25, 0.001)), '0.25');
+  assert.equal(t.cnum(q.c(0.25, 0.001)), '0.25 + 0.001i'); assert.equal(t.cnum(q.c(0.25, 1e-12)), '0.25');
   assert.equal(t.dist(0.0456), '0.046');
   assert.equal(t.dist(0.456), '0.46');
-  assert.equal(t.vecText([1, -0.001, 0.5]), '(1.00, 0.00, 0.50)');
+  assert.equal(t.vecText([1, -0.001, 0.5]), '(1.00, −0.001, 0.50)');
   assert.equal(t.eigText(-0.0004), 'just below 0');
   assert.equal(t.eigText(-0.05), '−0.05');
-  assert.equal(t.eigText(0.0004), '0.00');
+  assert.equal(t.eigText(0.0004), 'just above 0');
+  assert.deepEqual([0, -5e-13, 0.0051, 0.9999].map(t.eigText), ['0.00', '0.00', '0.01', '0.9999']);
+  assert.deepEqual([0, 0.0004, 0.0005, 0.0006, 0.0999, 0.1].map(t.dist), ['0.000', 'under 0.001', '0.001', '0.001', '0.100', '0.10']);
+  // The fully mixed state, only Y, 5,005 of 10,000: α = 0.001, distance 0.0005.
+  assert.match(t.describe(t.PRESETS[5].t, [false, true, false], { plus: [0, 5005, 0], total: [0, 10000, 0] }), / Trace distance from the rebuilt state to the truth: 0\.001\.$/);
+  assert.deepEqual([1, 1 + 1e-13, 1.004, 0.996, 1.006, 0.6].map(t.lenText), ['1.00', '1.00', 'just above 1', 'just under 1', '1.01', '0.60']);
   assert.equal(t.chosenText([true, true, true]), 'X, Y and Z');
   assert.equal(t.chosenText([true, false, true]), 'X and Z');
   assert.equal(t.chosenText([false, true, false]), 'Y');
@@ -494,9 +499,68 @@ test('no shots give the zero estimate, and its squared error is the squared sour
   close(t.expectedSqError([.3,.4,0], [0,0,0], ALL), .25);
 });
 
-test('Z-only Guess: plus and minus have equal Born chances from independent H and ZH preparation', () => {
-  assert.equal(t.guess.choices[t.guess.answer], 'No');
-  const plus=q.matVec(q.H,q.ket0()), minus=q.matVec(q.Z,plus);
-  for(const psi of [plus,minus]) close(q.abs2(q.inner(q.ket0(),psi)), 1/2, 1e-12);
-  assert.match(t.describe(t.PRESETS[0].t,[false,false,false],t.emptyTally()), /whole ball is possible/);
+test('Guess: √((3 − 1)/n)/2 for a pure state halves when n is 4 times as large', () => {
+  assert.deepEqual(t.guess, {
+    question: 'You want the typical error half as big. How many times as many shots do you need in each basis?',
+    choices: ['2 times as many', '4 times as many', '10 times as many'], answer: 1,
+    why: 'With “100” picked, press Run once, then three more times, and read “Typical raw error (half trace-norm), from theory”: for the start state it falls from about 0.071 to about 0.035. The error falls like 1/√n, so 4 times the shots halve it.',
+  });
+  assert.equal(t.dist(Math.sqrt(2 / 100) / 2), '0.071'); assert.equal(t.dist(Math.sqrt(2 / 400) / 2), '0.035');
+  for (const [n, e] of [[100, 0.0707106781], [400, 0.0353553391]]) close(t.rmsError(t.truthVec(t.PRESETS[3].t), t.sameShots(n), ALL), e, 1e-9);
+});
+
+// Expected numbers worked out by hand from α = (2·plus − shots)/shots, |α|, ½(1 − |α|), α/|α| and half the distance to the true point.
+test('whole readouts, to the end', () => {
+  const T = (theta: number, phi: number, r: number): Truth => ({ theta, phi, r });
+  const IN = 'That is a state, inside the ball or on its surface (numerical tolerance 10⁻¹²).';
+  const out = (eig: string, at: string) => `The length is above 1, so the rebuilt matrix is not a state: it has a negative eigenvalue (${eig}), a negative chance for some measurement. Rounded to the nearest state, on the surface at ${at}.`;
+  const err = (d: string, raw: string) => `Trace distance from the rounded state to the truth: ${d}. The raw matrix is not a state, so its error is a half trace-norm error: ${raw}.`;
+  const cases: [Truth, Chosen, t.Tally, string][] = [
+    [T(90, 0, 100), ALL, { plus: [100, 53, 45], total: [100, 100, 100] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 100 shots in each of X, Y and Z (300 copies in all). Rebuilt Bloch vector (1.00, 0.06, −0.10), length 1.01. ${out('just below 0', '(0.99, 0.06, −0.10)')} True Bloch vector (1.00, 0.00, 0.00). ${err('0.058', '0.058')}`],
+    [T(0, 0, 100), ALL, { plus: [501, 500, 1000], total: [1000, 1000, 1000] }, `Each fresh copy is made as |0⟩ (started as 0). 1000 shots in each of X, Y and Z (3000 copies in all). Rebuilt Bloch vector (0.002, 0.00, 1.00), length just above 1. ${out('just below 0', '(0.002, 0.00, 0.999998)')} True Bloch vector (0.00, 0.00, 1.00). ${err('0.001', '0.001')}`],
+    [T(60, 40, 100), ALL, { plus: [8, 7, 7], total: [10, 10, 10] }, `Each fresh copy is made as Tilted pure state (started as 0, then an RY(60°) gate, then a phase gate P(40°)). 10 shots in each of X, Y and Z (30 copies in all). Rebuilt Bloch vector (0.60, 0.40, 0.40), length 0.82. ${IN} True Bloch vector (0.66, 0.56, 0.50). Trace distance from the rebuilt state to the truth: 0.098.`],
+    [T(0, 0, 60), ALL, { plus: [5, 5, 8], total: [10, 10, 10] }, `Each fresh copy is made as Mix, 80% 0 (a source that makes 0 with chance 80%, else 1). 10 shots in each of X, Y and Z (30 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.60), length 0.60. ${IN} True Bloch vector (0.00, 0.00, 0.60). Trace distance from the rebuilt state to the truth: 0.000.`],
+    [T(0, 0, 100), [true, false, true], { plus: [7, 0, 10], total: [10, 0, 10] }, `Each fresh copy is made as |0⟩ (started as 0). 10 shots in each of X and Z (20 copies in all). Rebuilt Bloch vector (0.40, 0.00, 1.00), length 1.08. ${out('−0.04', '(0.37, 0.00, 0.93)')} Y not measured. Even with the missing value at 0 the point is outside the ball, so no state matches these numbers exactly. True Bloch vector (0.00, 0.00, 1.00). ${err('0.19', '0.20')}`],
+    [T(90, 0, 100), [false, false, true], { plus: [0, 0, 6], total: [0, 0, 10] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 10 shots in Z (10 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.20), length 0.20. ${IN} X and Y not measured: counted as 0 here, but any value that stays in the ball matches the measured frequencies exactly (within numerical tolerance). True Bloch vector (1.00, 0.00, 0.00). Trace distance from the rebuilt state to the truth: 0.51.`],
+    [T(0, 50, 45), [true, false, true], t.emptyTally(), 'Each fresh copy is made as a mixed state with Bloch length 0.45, pointing at θ = 0°, φ = 50°. Press Run: every copy is measured once, in one of X and Z, and the counts rebuild the state.'],
+    [T(90, 180, 100), [false, false, true], t.emptyTally(), 'Each fresh copy is made as the pure state cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ with θ = 90°, φ = 180°. Press Run: every copy is measured once, in Z, and the counts rebuild the state.'],
+    [T(0, 0, 0), [false, false, false], t.emptyTally(), 'Each fresh copy is made as Fully mixed (a source that makes 0 or 1 with equal chance, the fully mixed state I/2). Pick at least one basis to measure in. With no data, the whole ball is possible.'],
+  ];
+  for (const [truth, chosen, tally, want] of cases) assert.equal(t.describe(truth, chosen, tally), want);
+  assert.equal(t.stateName(T(90, 90, 100)), '|+i⟩ (started as 0, then a Hadamard gate, then an S gate)');
+  assert.equal(t.stateName(T(180, 30, 100)), 'the pure state cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ with θ = 180°');
+});
+
+test('words at the edges: complex entries', () => {
+  assert.deepEqual([q.c(0.25, 0.5), q.c(-0.25, -0.01), q.c(0, 0.006), q.c(1, -0.004)].map(t.cnum), ['0.25 + 0.50i', '−0.25 − 0.01i', '0.00 + 0.01i', '1.00 − 0.004i']);
+  assert.deepEqual([-30, 360, 725].map(t.wrap), [330, 0, 5]);
+});
+
+test('drawing: the disc of matching states is even in area, one point sits in the middle, a segment runs from its own start', () => {
+  const disc = t.consistentSet([0, 0, 0], [false, false, true], 400);
+  // Even in area: the share of points within radius ρ is ρ².
+  for (const rho of [0.3, 0.5, 0.8]) assert.ok(Math.abs(disc.filter((p) => t.len(p) < rho).length / 400 - rho ** 2) < 0.01);
+  assert.deepEqual(t.consistentSet([0.6, 0, 0], [true, false, true], 1), [[0.6, 0, 0]]);
+  const edge = t.consistentSet([0.6, 0, 0.8], [true, false, true], 3);
+  assert.equal(edge.length, 3); // on the surface only Y = 0 is left
+  for (const p of edge) close(p[1], 0, 1e-7);
+  const s = t.segment([1, 2, 3], [2, 4, 7], 4);
+  closeVec(s[0], [1, 2, 3]); closeVec(s[1], [1.25, 2.5, 4]); closeVec(s[4], [2, 4, 7]);
+  // Even spiral: the mean of the points is the center.
+  const mean = [0, 1, 2].map((k) => t.spherePoints(500).reduce((a, p) => a + p[k], 0) / 500);
+  for (const m of mean) assert.ok(Math.abs(m) < 0.01);
+});
+
+test('typical raw error with uneven shots and coordinates: √(0.64/10 + 0.91/20 + 1/40)/2 for r = (0.6, 0.3, 0)', () => {
+  close(t.rmsError([0.6, 0.3, 0], [10, 20, 40], ALL), Math.sqrt(0.64 / 10 + 0.91 / 20 + 1 / 40) / 2);
+  close(t.rmsError([0.6, 0.3, 0.2], [10, 0, 40], [true, false, true]), Math.sqrt(0.64 / 10 + 0.09 + 0.96 / 40) / 2);
+  // X never measured: its 0.6² stays, Y and Z still count with their own shots.
+  close(t.rmsError([0.6, 0.3, 0.2], [0, 20, 40], [false, true, true]), Math.sqrt(0.36 + 0.91 / 20 + 0.96 / 40) / 2);
+  // Tilted pure state (sin 60° cos 40°, sin 60° sin 40°, ½), only Y and Z ticked, 100 shots each: ½√(0.440116 + 0.006901 + 0.0075) = 0.337.
+  assert.equal(t.dist(t.rmsError(t.truthVec(t.PRESETS[3].t), [0, 100, 100], [false, true, true])), '0.34');
+});
+test('drawing: no two points of the disc or the ball fall together', () => {
+  const near = (ps: Vec3[]) => Math.min(...ps.flatMap((p, i) => ps.slice(i + 1).map((r) => 2 * t.traceDistance(p, r))));
+  assert.ok(near(t.consistentSet([0, 0, 0], [false, false, true], 200)) > 0.08);
+  assert.ok(near(t.spherePoints(200)) > 0.15);
 });

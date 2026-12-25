@@ -143,15 +143,16 @@ export const rate = (landed: number): number => Math.min(400, 6 + 3 * landed);
 
 // ---- Words the tool shows. Every number comes from here.
 
-/** A chance as a percent. Whole from 1% to 99%, one decimal near the ends. Never a false 0% or 100%. */
+/** A chance as a percent. Exact to one decimal: shown in full. Otherwise "about", whole from 1% to 99% and one decimal near the ends. Never a false 0% or 100%. */
 export function percent(p: number): string {
   if (p <= 0) return '0%';
   if (p >= 1) return '100%';
   const x = p * 100;
   if (x < 0.05) return 'under 0.1%';
   if (x >= 99.95) return 'over 99.9%';
-  if (x < 0.95 || x >= 99.5) return `${x.toFixed(1)}%`;
-  return `${Math.round(x)}%`;
+  const tenths = Math.round(10 * x);
+  if (Math.abs(10 * x - tenths) < 1e-9) return `${tenths / 10}%`;
+  return `about ${x < 0.95 || x >= 99.5 ? x.toFixed(1) : Math.round(x)}%`;
 }
 
 /** "no particles", "1 particle", "12 particles". */
@@ -199,6 +200,15 @@ export const strengthValueText = (deg: number): string =>
   deg >= 180 ? '180 degrees. One bump leaves a full record.' : deg === 0 ? '0 degrees. A bump leaves no record.'
     : `${deg} degrees. Each bump keeps ${percent(perBump(deg))} of the stripes.`;
 
+/** The fixed notes around the picture and the controls. */
+export const NOTES = {
+  picture: `Each column is ${PER} shots at one phase φ, from 0° to 360°. Each shot is a fresh qubit: started as 0, then a Hadamard gate, the bumps, the phase φ and a second Hadamard, then measured. Dots that read 0 stack up from the bottom; rings that read 1 hang down from the top. The up and down of the dots as φ turns are the stripes. The dashed line is what a plain coin flip gives: on average, half read 0.`,
+  particles: 'Each particle, such as an air molecule or a bit of light, bumps the qubit once, between the two Hadamard gates.',
+  strength: 'How far a bump turns its particle if the qubit is 1. If the qubit is 0, the particle is left alone. At 180°, one bump leaves a full record.',
+  undo: 'Undo runs each bump backwards, last first. That needs full control of every particle, which is hopeless in practice for real surroundings. It works here because the model is ideal.',
+  model: "A simulation of ideal qubits in a toy model. Each particle starts as 0, and a bump is a controlled turn of that particle, with the qubit in control. Real surroundings bump in many other ways, and can also flip the qubit or take its energy; these bumps only record 0 versus 1, so the qubit's own odds of 0 and 1 stay even. Each shot is a Born-rule draw from your browser's random numbers. A shot keeps its draw when you move a slider, so dots flip instead of re-rolling.",
+} as const;
+
 // ---- Picture layout, in CSS pixels
 
 /** Room for the left axis labels, the inner margin, the top margin, and the bottom labels. */
@@ -220,4 +230,9 @@ export const xOf = (L: Layout, phiDeg: number): number => L.x0 + (phiDeg / 15 + 
 export const ySlot = (L: Layout, k: number): number => L.base - (k + 0.5) * L.pitch;
 export const yCount = (L: Layout, count: number): number => L.base - count * L.pitch;
 
-export const guess=makeGuess({question:'With the bump strength at 45° and ten bumps, how much of the initial interference remains?',choices:['About 45%','100%','0%'],answer:[0.45,1,0].findIndex(x=>Math.abs(x-overlap(10,45))<0.01),why:'Set ten bumps at 45°. Each multiplies the interference by cos(π/8), so the remaining stripes are about 45%.'});
+export const guess = makeGuess({
+  question: 'Set the bump strength to 45° and let 20 particles bump the qubit. How much of the stripes is left?',
+  choices: ['100%', 'About 92%', 'About 21%', '0%'],
+  answer: [1, 0.92, 0.21, 0].findIndex((x) => Math.abs(x - overlap(20, 45)) < 0.01),
+  why: 'Set Particles that bump the qubit to 20 and Bump strength to 45°. Each bump keeps about 92% of the stripes that are left, so 20 bumps keep about 21%.',
+});

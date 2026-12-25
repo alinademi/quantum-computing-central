@@ -122,11 +122,12 @@ export const sliderText = (t: number): string => {
   return name ? `${t} degrees, the state ${name}` : `${t} degrees, the state approximately ${ketText(t)}`;
 };
 
-/** Odds in words: "always 0", or "0 with chance 50%, 1 with chance 50%". */
+/** Odds in words: "always 0", "0 with chance 50%, 1 with chance 50%", or "0 with chance about 85%, 1 with chance about 15%". */
 export function oddsText(p: number[], a: string, b: string): string {
   if (p[1] === 0) return `always ${a}`;
   if (p[0] === 0) return `always ${b}`;
-  const percent = (x: number) => x >= 1 ? '>99.9%' : pct(x);
+  // A rounded percent says so; whole percents (up to floating-point noise) stand alone.
+  const percent = (x: number) => x >= 1 ? '>99.9%' : (Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 || !/^\d/.test(pct(x)) ? '' : 'about ') + pct(x);
   return `${a} with chance ${percent(p[0])}, ${b} with chance ${percent(p[1])}`;
 }
 
@@ -155,12 +156,10 @@ export function readout(t: number, counts: Record<Cell, number>, n = SHOTS): str
   return parts.join(' ');
 }
 
-/** Guess then run. Start in |+>, apply one H, measure Z. The answer index is read from the sim's own odds. */
-const plusAfterZ = oddsZ(hadamard(startState(90)));
-const guessChoices = ['Always 0', 'Always 1', '0 or 1, half the time each'] as const;
+/** Guess then run. The arrow at -45 degrees, between |0> and |->: where does H send it? The answer index is read from the sim's own mirror. */
 export const guess = makeGuess({
-  question: 'Start in |+⟩ and apply one H. What does a Z measurement give?',
-  choices: guessChoices,
-  answer: plusAfterZ[0] === 1 ? 0 : plusAfterZ[1] === 1 ? 1 : 2,
-  why: 'H turns |+⟩ into |0⟩. H swaps the Z and X odds: before the gate, an X measurement of |+⟩ always gave +, so after it a Z measurement always gives 0. Pick |+⟩ in the lab to see the piles.',
+  question: 'The arrow points halfway between |0⟩ and |−⟩. Where does it point after one H?',
+  choices: ['Halfway between |+⟩ and |1⟩', 'Halfway between |−⟩ and |1⟩', 'The same way as before'],
+  answer: [135, -135, -45].indexOf(mirrorAngle(-45)),
+  why: 'H swaps |0⟩ with |+⟩ and |−⟩ with |1⟩, so the arrow between |0⟩ and |−⟩ lands between |+⟩ and |1⟩. In the lab, set "Start state: angle on the circle" to −45° and find the point “after one H” on the circle.',
 });

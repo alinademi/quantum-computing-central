@@ -388,13 +388,13 @@ test('tally counts every run once per partner and splits them by test', () => {
 
 test('num: exact 0 and 1, two decimals, never 0.00 or 1.00 for a value that is not exact', () => {
   assert.equal(num(0), '0'); assert.equal(num(1), '1'); assert.equal(num(1 + 1e-15), '1'); assert.equal(num(1e-15), '<0.01');
-  assert.equal(num(0.5), '0.5'); assert.equal(num(0.75), '0.75'); assert.equal(num(0.1), '0.1'); assert.equal(num(4 / 9), '0.44');
+  assert.equal(num(0.5), '0.5'); assert.equal(num(0.75), '0.75'); assert.equal(num(0.1), '0.1'); assert.equal(num(4 / 9), '≈0.44'); assert.equal(num(0.996), '>0.99'); assert.equal(num(0.004), '<0.01');
   assert.equal(num(0.001), '<0.01'); assert.equal(num(0.999), '>0.99');
 });
 
 test('percent: whole numbers, one decimal near the ends, never 0% or 100% for a chance that is not exact', () => {
   assert.equal(percent(0.5), '50%'); assert.equal(percent(1), '100%'); assert.equal(percent(0), '0%');
-  assert.equal(percent(0.75), '75%'); assert.equal(percent((1 + S2) / 2), '85%');
+  assert.equal(percent(0.75), '75%'); assert.equal(percent((1 + S2) / 2), '≈85%'); assert.equal(percent(0.625), '≈63%');
   assert.equal(percent(0.0002), '<0.1%'); assert.equal(percent(0.9998), '>99.9%'); assert.equal(percent(0.995), '99.5%');
   assert.equal(percent(1 - 1e-15), '>99.9%');
 });
@@ -458,6 +458,8 @@ test('sliderText speaks the angle and both tangles', () => {
   assert.equal(sliderText(0), '0 degrees. Tangle with Bob 1, with Carol 0.');
   assert.equal(sliderText(45), '45 degrees. Tangle with Bob 0.5, with Carol 0.5.');
   assert.equal(sliderText(90), '90 degrees. Tangle with Bob 0, with Carol 1.');
+  assert.equal(sliderText(1), '1 degree. Tangle with Bob above 0.99, with Carol below 0.01.');
+  assert.equal(sliderText(31), '31 degrees. Tangle with Bob about 0.73, with Carol about 0.27.');
 });
 
 test('countText: counts so far against the Born rule chance', () => {
@@ -481,6 +483,7 @@ test('readout says when the panels are full', () => {
   const runs = Array.from({ length: MAX }, (_, n) => newRun(n, () => 0.5));
   assert.ok(readout('ghz', 0, runs).endsWith('The panels are full. Press Clear to start again.'));
   assert.ok(!readout('ghz', 0, runs.slice(0, MAX - 1)).includes('panels are full'));
+  assert.ok(readout('pass', 45, runs).endsWith(' The panels are full. Press Clear to start again.'));
 });
 
 test('a full set of runs fills each strip exactly', () => {
@@ -560,9 +563,45 @@ test('mixing Bell pairs of Alice and Bob with Alice and Carol keeps the tangle s
   }
 });
 
-test('Guess: Carol is |0> while Alice is maximally mixed, so match chance is 1/2', () => {
-  assert.equal(guess.choices[guess.answer], '50%');
+test('Guess: at 60 degrees Carol matches Alice 7 times in 8 in 0/1', () => {
+  // By hand: |000>/√2 + cos 60|110>/√2 + sin 60|101>/√2, so 1/2 + 3/8 for Carol and 1/2 + 1/8 for Bob.
+  assert.deepEqual(guess, {
+    question: "Set Bob and Carol's gate to 60°. When all three measure 0/1, how often will Carol match Alice?",
+    choices: ['75%', 'About 83%', 'About 88%'], answer: 2,
+    why: 'Set "Bob and Carol\'s gate" to 60° and read Carol\'s line "All three measure 0/1": ≈88%. Bob\'s falls to ≈63%. The change is not in step with the angle.',
+  });
+  assert.ok(!/75|83|88|60/.test(readout('pass', 0, [])));
 });
+
+test('every angle, every text to its end: numbers from cos² t and sin² t, ≈ exactly when the printed number is rounded', () => {
+  // A printed value is at most half a unit away; exact at 0, 30, 45, 60, 90 only (Niven: rational squares of cos at whole degrees).
+  const twoPlaces = (v: number) => (v < 0.005 ? '<0.01' : v >= 0.995 ? '>0.99' : `≈${v.toFixed(2).replace(/0$/, '')}`);
+  const known: Record<number, [string, string]> = { 0: ['1', '0'], 30: ['0.75', '0.25'], 45: ['0.5', '0.5'], 60: ['0.25', '0.75'], 90: ['0', '1'] };
+  const pct = (v: number) => (v > 99.95 ? '>99.9%' : v > 99 ? `≈${v.toFixed(1)}%` : `≈${Math.round(v)}%`);
+  const matchKnown: Record<string, string> = {
+    '0Z1': '100%', '0Z2': '50%', '0X1': '100%', '0X2': '50%', '30X2': '75%', '45Z1': '75%', '45Z2': '75%', '60X1': '75%',
+    '90Z1': '50%', '90Z2': '100%', '90X1': '50%', '90X2': '100%', '30Z1': '≈88%', '30Z2': '≈63%', '60Z1': '≈63%', '60Z2': '≈88%',
+  };
+  for (let d = 0; d <= 90; d++) {
+    const t = (d * Math.PI) / 180, [bob, carol] = known[d] ?? [twoPlaces(Math.cos(t) ** 2), twoPlaces(Math.sin(t) ** 2)];
+    const tail = d === 0 ? ' Alice and Bob are a Bell pair, so nothing is left for Carol.' : d === 90 ? ' Alice and Carol are a Bell pair, so nothing is left for Bob.' : '';
+    assert.equal(budgetText('pass', d), `Tangle: Alice and Bob ${bob}, Alice and Carol ${carol}. The two add up to 1, Alice's limit.${tail}`);
+    for (const [b, c, s] of [['Z', Math.cos(t) ** 2, Math.sin(t) ** 2], ['X', Math.cos(t), Math.sin(t)]] as [Basis, number, number][])
+      for (const who of [BOB, CAROL] as const)
+        assert.equal(percent(matchChance('pass', d, b, who)), matchKnown[`${d}${b}${who}`] ?? pct(50 + 50 * (who === BOB ? c : s)), `${d} ${b} ${who}`);
+    assert.equal(readout('pass', d, []), `${madeText('pass', d)} ${budgetText('pass', d)} Press Run to measure copies.`);
+  }
+  assert.equal(budgetText('ghz', 0), "Tangle: Alice and Bob 0, Alice and Carol 0, yet Alice's tangle with Bob and Carol together is 1. All of it is three-way: it needs all three qubits.");
+});
+
+test('take-home sentences and the full readout, word for word', () => {
+  assert.equal(lesson('pass', 0), 'Bob matches Alice every time in both tests, so Carol matches only half the time, like coin flips.');
+  assert.equal(lesson('pass', 90), 'Carol matches Alice every time in both tests, so Bob matches only half the time, like coin flips.');
+  for (const d of [1, 45, 89]) assert.equal(lesson('pass', d), 'Neither matches Alice every time in both tests. What Carol gains, Bob loses.');
+  assert.equal(lesson('ghz', 0), 'In 0/1, Bob and Carol both match Alice every time: a plain shared record, which any number can hold. In +/−, each matches only half the time, like a coin flip. Yet the three +/− results always hold an even number of −: GHZ is entangled, but only all three together.');
+  assert.equal(readout('ghz', 0, [{ u: 0.1, basis: 'Z' }]), `${madeText('ghz', 0)} ${budgetText('ghz', 0)} 1 run. Bob matched Alice 1 of 1 in 0/1 (expected 100%). Carol matched Alice 1 of 1 in 0/1 (expected 100%). ${lesson('ghz', 0)}`);
+});
+
 test('tiny true tangle and entropy are positive, not erased as numerical dust', () => {
   const t = 2**-24, a = Math.sqrt(1-t*t);
   // (a|000>+t|110>) is a pure AB Schmidt state, tensored with C=|0>.

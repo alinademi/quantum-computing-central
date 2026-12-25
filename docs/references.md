@@ -134,6 +134,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ibm-cloud-setup | IBM Quantum | - | Set up your IBM Cloud account | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/cloud-setup | Read 24 December 2026 |
 | ibm-estimator-noise | IBM Quantum | 2026 | Configure noise management with Estimator | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-noise-management | Read 24 December 2026 |
 | ibm-estimator-options | IBM Quantum | 2026 | Specify Estimator options | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimator-options | Read 24 December 2026 |
+| ibm-feedforward | IBM Quantum | 2026 | Classical feedforward and control flow (dynamic circuits) | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/qiskit/classical-feedforward-and-control-flow | Read 25 December 2026 |
 | ibm-learning-basics | IBM Quantum | 2026 | Basics of quantum information | IBM Quantum Learning | Course | University | - | - | https://quantum.cloud.ibm.com/learning/courses/basics-of-quantum-information | Read 24 December 2026 |
 | ibm-manage-cost | IBM Quantum | - | Manage cost on the Pay-As-You-Go Plan | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/manage-cost | Read 24 December 2026 |
 | ibm-mitigation-overview | IBM Quantum | 2026 | Overview of noise management techniques | IBM Quantum documentation | Docs | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques | Read 24 December 2026 |
@@ -516,15 +517,18 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bacciagaluppi-2025-decoherence | Bacciagaluppi | 2025 | The Role of Decoherence in Quantum Mechanics | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qm-decoherence/ | - |
 | backes-2021-axions | Backes et al. | 2021 | A quantum enhanced search for dark matter axions | Nature | Paper | Research | 10.1038/s41586-021-03226-7 | arXiv:2008.01853 | - | - |
 | bacon-2006-subsystem | Bacon | 2006 | Operator quantum error-correcting subsystems for self-correcting quantum memories | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.012340 | arXiv:quant-ph/0506023 | - | - |
-| fredkin-1982-conservative | Fredkin and Toffoli | 1982 | Conservative Logic | International Journal of Theoretical Physics | Paper | Research | 10.1007/BF01857727 | - | - | No lawful free copy reached; not read from a lawful copy. preskill-1998-ph229-ch6, p. 16, calls a control-on-zero gate the Fredkin gate |
+| fredkin-1982-conservative | Fredkin and Toffoli | 1982 | Conservative Logic | International Journal of Theoretical Physics | Paper | Research | 10.1007/BF01857727 | - | - | No lawful free copy reached; not read from a lawful copy. preskill-1998-ph229-ch6, p. 16, Eq. (6.44), has the swap on control one |
 | bennett-1973-reversibility | Bennett | 1973 | Logical Reversibility of Computation | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.176.0525 | - | - | No lawful free copy reached; not read from a lawful copy. Construction read from preskill-1998-ph229-ch6, p. 17; credit from li-1996-reversibility, p. 5 |
 | preskill-1998-ph229-ch6 | Preskill | 1998 | Quantum Computation (Physics 229 lecture notes, chapter 6) | Author's course page | Lecture notes | University | - | - | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf | Older chapter file, still linked on the course page, which dates chapters 1–6 to 1997–98 |
 | li-1996-reversibility | Li and Vitányi | 1996 | Reversibility and adiabatic computation: trading time and space for energy | Proceedings of the Royal Society A | Paper | Research | 10.1098/rspa.1996.0039 | arXiv:quant-ph/9703022 | https://arxiv.org/pdf/quant-ph/9703022v1#page=5 | arXiv v1 read, p. 5 credits Bennett 1973; journal version not read |
 | shi-2003-universality | Shi | 2003 | Both Toffoli and controlled-NOT need little help to do universal quantum computation | Quantum Information and Computation | Paper | Research | - | arXiv:quant-ph/0205115 | https://arxiv.org/abs/quant-ph/0205115 | 2002 preprint; journal 2003 |
 | claudon-2024-mcx | Claudon et al. | 2024 | Polylogarithmic-depth controlled-NOT gates without ancilla qubits | Nature Communications | Paper | Research | 10.1038/s41467-024-50065-x | arXiv:2312.13206 | https://arxiv.org/abs/2312.13206 | - |
+| khattar-2025-conditionally-clean | Khattar and Gidney | 2025 | Rise of conditionally clean ancillae for efficient quantum circuit constructions | Quantum | Paper | Research | 10.22331/q-2025-05-21-1752 | arXiv:2407.17966 | https://arxiv.org/pdf/2407.17966v2#page=9 | v2 read, Section 5.2 |
+| nie-2024-toffoli | Nie, Zi and Sun | 2024 | Quantum circuit for multi-qubit Toffoli gate with optimal resource | arXiv | Preprint | Research | - | arXiv:2402.05053 | https://arxiv.org/pdf/2402.05053v1#page=8 | v1 read, Theorem 6 |
 | kirchmair-2009-ion-entanglement | Kirchmair et al. | 2009 | Deterministic entanglement of ions in thermal states of motion | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/2/023002 | arXiv:0810.0670 | https://arxiv.org/abs/0810.0670 | Sections 2–4 |
 | sheldon-2016-cr | Sheldon et al. | 2016 | Procedure for systematically tuning up cross-talk in the cross-resonance gate | Physical Review A | Paper | Research | 10.1103/PhysRevA.93.060302 | arXiv:1603.04821 | https://arxiv.org/abs/1603.04821 | Fig. 1 |
 | ibm-ecr-convention | IBM | - | ECRGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | Matrix convention only |
+| ibm-u-convention | IBM | - | UGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.UGate | Matrix and phase convention; read 25 December 2026 |
 | ibm-2024-fractional-gates | Garcia Almeida et al. | 2024 | New fractional gates reduce circuit depth for utility-scale workloads | IBM Quantum blog | Blog | Intro | - | - | https://www.ibm.com/quantum/blog/fractional-gates | 7 November 2024; read 24 December 2026 |
 | ibm-2025-qiskit2 | Qiskit Team | 2025 | Qiskit SDK 2.0 release summary | IBM Quantum blog | Blog | Intro | - | - | https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary | 3 April 2025; read 24 December 2026 |
 | ibm-pulse-migration | IBM | - | Migrate from Qiskit Pulse to fractional gates | IBM Quantum Documentation | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration | Read 24 December 2026 |
@@ -1499,6 +1503,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | clarke-2001-idp | Clarke, Chefles, Barnett and Riis | 2001 | Experimental demonstration of optimal unambiguous state discrimination | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.040305 | arXiv:quant-ph/0007063 | https://arxiv.org/abs/quant-ph/0007063v1 | Equations 1–2, experiment |
 | schwindt-1999-duality | Schwindt, Kwiat and Englert | 1999 | Quantitative wave-particle duality and non-erasing quantum erasure | Physical Review A | Paper | Research | - | arXiv:quant-ph/9908072 | https://arxiv.org/abs/quant-ph/9908072v1 | Equation 1 and experimental test |
 | schlosshauer-2005-measurement | Schlosshauer | 2005 | Decoherence, the measurement problem, and interpretations of quantum mechanics | Reviews of Modern Physics | Review | Research | - | arXiv:quant-ph/0312059 | https://arxiv.org/abs/quant-ph/0312059 | Measurement model and interpretation |
+| passon-2006-bohmian | Passon | 2006 | What you always wanted to know about Bohmian mechanics but were afraid to ask | arXiv | Review | Graduate | - | arXiv:quant-ph/0611032 | https://arxiv.org/pdf/quant-ph/0611032v1#page=10 | Section 3.3 (p. 10) quotes the three claims of Maudlin 1995, p. 7; read 25 December 2026 |
+| xenon-2026-collapse | Aprile et al. | 2026 | Challenging Spontaneous Quantum Collapse with the XENONnT Dark Matter Detector | Physical Review Letters | Paper | Research | 10.1103/2jm3-4976 | arXiv:2506.05507 | https://arxiv.org/pdf/2506.05507v2#page=4 | arXiv title: "Challenging Spontaneous Quantum Collapse with XENONnT"; v2 p. 4: limit on the CSL rate, GRW values excluded; read 25 December 2026 |
 | kochen-1967-problem | Kochen and Specker | 1967 | The problem of hidden variables in quantum mechanics | Journal of Mathematics and Mechanics | Paper | Research | - | - | https://www.iumj.indiana.edu/IUMJ/FTDLOAD/1968/17/17004/pdf#page=11 | Theorem 1, pp. 69–70 (original scan) |
 | mermin-1990-simple | Mermin | 1990 | Simple unified form for the major no-hidden-variables theorems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.65.3373 | - | - | No lawful free copy reached; not read from a lawful copy. Magic square read from dewolf-notes, Section 17.3 |
 | durr-2004-observables | Dürr, Goldstein and Zanghì | 2004 | Quantum equilibrium and the role of operators as observables in quantum theory | Journal of Statistical Physics | Paper | Research | - | arXiv:quant-ph/0308038 | https://arxiv.org/abs/quant-ph/0308038v2 | Sections 2.6 and 8.3 |
@@ -1970,7 +1976,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | pictures | gottesman-1998-heisenberg | Section 8, classical simulation (PDF p. 17) | https://arxiv.org/abs/quant-ph/9807006 |
 | mixed-states | aaronson-2018-qclec | Section 6.1, Mixed States | https://www.scottaaronson.com/qclec.pdf#page=43 |
 | mixed-states | watrous-2025-understanding | Probabilistic selections of density matrices | https://arxiv.org/pdf/2507.11536v1#page=268 |
-| mixed-states | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| mixed-states | schlosshauer-2019-decoherence | Section 2, proper and improper mixtures (PDF p. 9) | https://arxiv.org/pdf/1911.06282v1#page=9 |
 | density-matrix | watrous-2025-understanding | Density matrix basics | https://arxiv.org/pdf/2507.11536v1#page=262 |
 | density-matrix | watrous-2025-understanding | Convex combinations of points | https://arxiv.org/pdf/2507.11536v1#page=280 |
 | density-matrix | aaronson-2018-qclec | Section 6.1.1, Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=44 |
@@ -1985,7 +1991,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | qudits | lanyon-2009-qudits | Figure 1, qudit circuit (PDF p. 2) | https://arxiv.org/abs/0804.0272v1 |
 | measurement-problem | myrvold-2022-issues | Section 4.1, The measurement problem formulated | https://plato.stanford.edu/entries/qt-issues/#MeasProbForm |
 | measurement-problem | bacciagaluppi-2025-decoherence | Section 2.1, Solving the measurement problem? | https://plato.stanford.edu/entries/qm-decoherence/#SolMeaPro |
-| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF p. 58) | https://arxiv.org/abs/1911.06282v1 |
+| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF pp. 57 and 58) | https://arxiv.org/abs/1911.06282v1 |
 | interpretations | aaronson-2018-qclec | Lecture 12, Interpretations of Quantum Mechanics | https://www.scottaaronson.com/qclec.pdf#page=83 |
 | interpretations | myrvold-2022-issues | Section 4.2, Approaches to the measurement problem | https://plato.stanford.edu/entries/qt-issues/#ApprMeasProb |
 | interpretations | bassi-2003-dynamical | Section 6, GRW localization (PDF pp. 41–52) | https://arxiv.org/abs/quant-ph/0302164v2 |
@@ -2000,22 +2006,22 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | purification | watrous-2025-understanding | Hughston–Jozsa–Wootters theorem | https://arxiv.org/pdf/2507.11536v1#page=366 |
 | entanglement-entropy | aaronson-2018-qclec | Section 11.2.1, Entanglement Entropy | https://www.scottaaronson.com/qclec.pdf#page=79 |
 | entanglement-entropy | wilde-qit | Section 11.2.1, Marginal Entropies of a Pure Bipartite State | https://arxiv.org/pdf/1106.1445v8#page=325 |
-| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 14–16) | https://arxiv.org/abs/quant-ph/9511030v1 |
+| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 15–16) | https://arxiv.org/pdf/quant-ph/9511030v1#page=5 |
 | separability | horodecki-1996-ppt | Theorem 3, low-dimensional PPT criterion (p. 8) | https://arxiv.org/abs/quant-ph/9605038v2 |
 | separability | peres-1996-separability | Equations 1–7, partial transpose and example (pp. 2–3) | https://arxiv.org/abs/quant-ph/9604005 |
 | separability | watrous-tqi | Section 6.2.3, Bound entanglement and partial transposition | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360 |
 | monogamy | aaronson-2018-qclec | Section 10.1.2, The GHZ State and Monogamy of Entanglement | https://www.scottaaronson.com/qclec.pdf#page=73 |
-| monogamy | coffman-2000-distributed | Three-qubit inequality and residual tangle (PDF p. 2) | https://arxiv.org/abs/quant-ph/9907047v2 |
-| monogamy | osborne-2006-monogamy | Proof of N-qubit squared-concurrence inequality (PDF p. 2) | https://arxiv.org/abs/quant-ph/0502176v5 |
+| monogamy | coffman-2000-distributed | The tangle (PDF p. 3), the three-qubit inequality (p. 5), mixed states (p. 6) and the three-way tangle (pp. 8-10) | https://arxiv.org/abs/quant-ph/9907047v2 |
+| monogamy | osborne-2006-monogamy | The inequality for any number of qubits, Eq. (1) (PDF p. 1), and its proof (pp. 2-3) | https://arxiv.org/abs/quant-ph/0502176v5 |
 | locc | watrous-tqi | Section 6.1.2, Separable maps and the LOCC paradigm | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=332 |
-| locc | chitambar-2014-locc | LOCC instruments and communication rounds (PDF p. 4) | https://arxiv.org/abs/1210.4583v2 |
+| locc | chitambar-2014-locc | What LOCC allows, round by round (Section 2.2, PDF pp. 5-6) | https://arxiv.org/abs/1210.4583v2 |
 | locc | nielsen-1999-conversion | Theorem 1, deterministic pure-state transformation (PDF p. 1) | https://arxiv.org/abs/quant-ph/9811053v2 |
 | povm | watrous-2025-understanding | General measurement definition | https://arxiv.org/pdf/2507.11536v1#page=330 |
 | povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=340 |
-| povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
+| povm | dewolf-notes | Section 15.1, projective measurements and POVMs on mixed states (printed p. 128) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
 | channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
 | channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
-| channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/pdf/1106.1445v8#page=147 |
+| channels | wilde-qit | Theorem 4.4.1, Choi-Kraus, and Choi's test | https://arxiv.org/pdf/1106.1445v8#page=151 |
 | channel-representations | watrous-2025-understanding | Stinespring representations | https://arxiv.org/pdf/2507.11536v1#page=303 |
 | channel-representations | watrous-2025-understanding | Choi matrix definition | https://arxiv.org/pdf/2507.11536v1#page=314 |
 | channel-representations | watrous-tqi | Section 2.2.2, Representations and characterizations of channels | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=85 |
@@ -2055,24 +2061,25 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bell-states | zwiebach-2013-805 | Tensor product notes, Section 3, Bell basis states | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=9 |
 | controlled-gates | watrous-2025-understanding | Multiple systems: Controlled-unitary operations | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#controlled-unitary-operations |
 | controlled-gates | wilde-qit | Section 3.5.3, Controlled Gates | https://arxiv.org/abs/1106.1445 |
-| controlled-gates | barenco-1995-elementary | Lemmas 4.3 and 5.1–5.2, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
+| controlled-gates | barenco-1995-elementary | Lemmas 4.3, 5.1 and 5.2 and Corollary 5.3, pp. 9 to 11, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
 | toffoli | watrous-2025-understanding | Classical computations on quantum computers: Toffoli gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#toffoli-gates |
 | toffoli | watrous-2025-understanding | Multiple systems: The swap operation | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#the-swap-operation |
-| toffoli | shi-2003-universality | Section 3, Theorem 1.1; universality | https://arxiv.org/abs/quant-ph/0205115 |
+| toffoli | shi-2003-universality | Theorem 1.1 (journal: Theorem 1), Toffoli and any basis-changing one-qubit real gate are universal; proof in Section 3 | https://arxiv.org/abs/quant-ph/0205115 |
 | fredkin | aaronson-2018-qclec | Section 16.2.1, the Fredkin gate (controlled-SWAP) swaps the second and third bits when the first bit is 1 | https://www.scottaaronson.com/qclec.pdf#page=128 |
-| fredkin | preskill-1998-ph229-ch6 | Section 6.1.4: the Fredkin gate, Eq. (6.44), swaps on control zero | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=16 |
+| fredkin | preskill-1998-ph229-ch6 | Section 6.1.4: the Fredkin gate, Eq. (6.44), swaps y and z when x = 1; the sentence under it says x = 0, which does not fit the equation | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=16 |
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |
 | multi-controlled | claudon-2024-mcx | Results, Propositions 1–3; distinct cost models | https://arxiv.org/abs/2312.13206 |
+| multi-controlled | khattar-2025-conditionally-clean | Section 5.2, 2n-3 Toffolis with one clean helper | https://arxiv.org/pdf/2407.17966v2#page=9 |
 | two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
 | two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
 | two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |
-| circuit-identities | dewolf-notes | Section 20.2, Clifford circuits | https://arxiv.org/pdf/1907.09415v6#page=186 |
+| circuit-identities | dewolf-notes | Chapter 1, Exercises 3 and 4: HXH = Z, and Hadamards that turn a CNOT around | https://arxiv.org/pdf/1907.09415v6#page=23 |
 | circuit-identities | wilde-qit | Section 3.3.4, Hadamard Gate | https://markwilde.com/qit-notes.pdf#page=80 |
 | phase-kickback | watrous-2025-understanding | Deutsch's algorithm: Further remarks on the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm#further-remarks-on-the-phase-kickback |
 | phase-kickback | watrous-2025-understanding | Phase estimation procedure: Using the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#using-the-phase-kickback |
-| phase-kickback | cleve-1997-revisited | Section 1 Eq. (1.2), sections 2–5 | https://arxiv.org/abs/quant-ph/9708016 |
-| mid-circuit | watrous-2025-understanding | Measuring computational cost: The principle of deferred measurement | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#the-principle-of-deferred-measurement |
-| mid-circuit | corcoles-2021-dynamic | Figs. 1–4, dynamic circuits on superconducting qubits | https://arxiv.org/abs/2102.01682 |
+| phase-kickback | cleve-1997-revisited | Section 1, Eq. (1.2), the eigenvalue is kicked back; then section 2, Deutsch’s problem | https://arxiv.org/pdf/quant-ph/9708016v1#page=3 |
+| mid-circuit | ibm-feedforward | if statement: measure a qubit, apply X if the result is 1, and measure again | https://quantum.cloud.ibm.com/docs/en/qiskit/classical-feedforward-and-control-flow#if-statement |
+| mid-circuit | corcoles-2021-dynamic | Fig. 3, time of measuring and resetting a qubit inside a running circuit | https://arxiv.org/pdf/2102.01682v1#page=4 |
 | deferred-measurement | watrous-2025-understanding | Measuring computational cost: The principle of deferred measurement | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#the-principle-of-deferred-measurement |
 | deferred-measurement | vazirani-2009-cs294 | Lecture 2, Section 2, The Principle of Safe Storage | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture2.pdf#page=2 |
 | parity-measurement | watrous-2025-understanding | Repetition code revisited: Pauli observables for the repetition code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code |

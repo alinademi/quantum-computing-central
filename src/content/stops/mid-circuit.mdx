@@ -1,6 +1,6 @@
 ---
 description: "Measure a qubit during a circuit, then use the recorded result to reset a wire or choose a later gate."
-answer: "Mid-circuit measurement produces a classical outcome during a circuit, which can determine the next operation."
+answer: "A mid-circuit measurement gives a classical result while the circuit still runs. The result can choose a later gate, or reset the measured qubit so that it can be used again."
 myth:
   claim: "You can only measure at the end of a quantum circuit."
   truth: "A dynamic circuit can measure during execution and use the result to choose a later gate or reset a qubit."
@@ -13,23 +13,53 @@ import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a recipe that tells you to open an envelope halfway through and use the number inside to choose the next instruction. You can continue the recipe without knowing in advance which instruction you will follow. A quantum experiment can also record an answer partway through and respond to it. The answer may come out differently on different runs. It can even tell you how to put the measured part back into a known starting state. There is an important difference from the envelope picture: reading the quantum part changes its state, and resetting it does not recover the original wave.
+Imagine a recipe that tells you to open an envelope halfway through. The number inside chooses the next step. A quantum circuit can do this too. It reads one qubit while the others wait, and the answer, 0 or 1, chooses what happens next. The answer can differ from run to run, so the steps can differ too.
+
+One use is a reset. Read a qubit, flip it if the answer was 1, and leave it if the answer was 0. Now it is 0 for sure, and it can be used again like a fresh one. Another use is to let the answer choose a step for a different qubit. That choice must be quick, because waiting qubits slowly lose their state.
+
+In the lab, q0 and q1 are two qubits. A start of + is a wave with equal parts for 0 and 1, and − is the same blend with the 1 part upside down. First a linking step flips q1 only in the part of the wave where q0 is 1. This step is called CNOT. Then q0 is read, and you choose what a 1 does: X, which is a flip, on q1, a reset of q0, or nothing. The branch probability is the chance of the answer named in that step.
+
+The picture breaks here. Opening an envelope does not change the number inside. Reading a qubit usually changes its wave: only the part that fits the answer stays, also for a linked partner. And a reset gives a plain 0. It does not bring the old wave back.
 
 </Depth>
 
 <Depth level="student">
 
-[Measurement](/learn/measurement/) need not be the last operation of a [circuit](/learn/circuits/). Prepare |+⟩ on q0 and |0⟩ on q1, then CNOT. Measuring q0 gives 0 or 1 with equal probability and changes the joint state to 00 or 11 respectively. If the result is 1, X on q1 makes q1 zero in either case; instead X on q0 resets q0 to zero. Neither action restores the earlier superposition. Circuits that measure during execution and use a classical outcome to select later operations are called dynamic circuits. The lab lists the conditional states and the averaged outcome distribution.
+[Measurement](/learn/measurement/) does not have to be the last step of a [circuit](/learn/circuits/). A circuit that measures partway and uses the result to choose later gates is a dynamic circuit. Sending the result to a later gate is called feed-forward.
+
+Prepare q0 in |+⟩ and q1 in |0⟩, then apply a CNOT from q0 to q1. The pair is (|00⟩ + |11⟩)/√2. Now measure q0. The result is 0 or 1, each with chance 1/2. After a 0 the pair is |00⟩, and after a 1 it is |11⟩. So the result also tells you the state of q1. In the ideal case, measuring q0 again at once gives the same result.
+
+To reset q0, apply X to it only if the result was 1. Now q0 is |0⟩ in both cases and can be used again, so a circuit may need fewer qubits. q1 is still |0⟩ or |1⟩, the same as the result. Feed-forward can also send the X to another qubit: in the lab you can send it to q1. [Teleportation](/learn/teleportation/) ends this way, with two results that choose the last gates. In this example, neither the reset nor the X on q1 brings back the superposition.
+
+There is a limit on time. The result must be read, sent and used before the waiting qubits lose their state.
+
+The lab shows the state after each possible result, before the chosen action, and then the odds after the action, averaged over the results.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a complete set of mutually orthogonal projectors $P_m$ and a normalized pure input $|\psi\rangle$, branch probability is $p_m=\langle\psi|P_m|\psi\rangle$ and conditional state is $P_m|\psi\rangle/\sqrt{p_m}$ for $p_m>0$. For ideal projective measurement that preserves coherence within each outcome subspace, outcome-dependent unitary gates $U_m$ produce the unconditioned state from a normalized density matrix $\rho$: $\sum_m U_mP_m\rho P_mU_m^\dagger$. Dynamic circuits process m in real time so the controller can apply $U_m$ with delay short enough relative to the coherence times of the quantum data that must survive. For a hardware example, [Córcoles et al. (2021), Figs. 1–3](https://arxiv.org/abs/2102.01682) demonstrated real-time feedback and feed-forward in adaptive phase estimation on superconducting qubits. Reset is the non-unitary channel $\rho\mapsto|0\rangle\langle0|$ on a single normalized density matrix, independent of its input. Its linear extension on arbitrary matrices is $A\mapsto\operatorname{tr}(A)|0\rangle\langle0|$. Resetting just one part of a joint state leaves the other part's reduced state unchanged, but removes its correlations with the reset qubit. Conditional X after a Z measurement implements that reset, not recovery of the original superposition.
+Take orthogonal projectors $P_m$ with $\sum_mP_m=I$ and a normalized state $|\psi\rangle$. An ideal measurement gives $m$ with probability $p_m=\langle\psi|P_m|\psi\rangle$ and leaves $P_m|\psi\rangle/\sqrt{p_m}$ when $p_m>0$. Since $P_mP_m=P_m$, the same measurement repeated at once gives $m$ again. If a unitary $U_m$ follows result $m$, the state averaged over the results is, for a [density matrix](/learn/density-matrix/) $\rho$,
+
+$$
+\rho\mapsto\sum_mU_mP_m\rho P_mU_m^\dagger.
+$$
+
+Reset is the case $P_m=|m\rangle\langle m|$, $U_m=X^m$ on one qubit. Since $X^m|m\rangle=|0\rangle$, the sum is $\sum_m\langle m|\rho|m\rangle\,|0\rangle\langle0|=|0\rangle\langle0|$ for every normalized $\rho$. All inputs go to the same output, so reset is not unitary and cannot be undone. On one qubit of a joint state, the same sum gives
+
+$$
+\rho_{AB}\mapsto|0\rangle\langle0|\otimes\rho_B,\qquad\rho_B=\operatorname{tr}_A\rho_{AB}.
+$$
+
+So averaged over the result, the other part keeps its reduced state (the [partial trace](/learn/partial-trace/) over the reset qubit) and loses its correlations with the reset qubit. If you keep the result $m$, the other part is in the state that goes with $m$: for the Bell state $(|00\rangle+|11\rangle)/\sqrt2$ that is $|m\rangle$.
+
+On hardware, the classical electronics must read the result and act on it within the coherence times of the qubits that wait. [Córcoles et al. (2021), Fig. 3](https://arxiv.org/pdf/2102.01682v1#page=4) did this on two superconducting qubits, in an adaptive phase estimation. One qubit was measured, reset and used again for each bit of the phase, and earlier bits set the angle of later gates. Measuring and resetting, done twice in a row, took 1.4 μs and left a reset error of 0.01. The median echo coherence times of the two qubits were about 60 and 42 μs ([supplement](https://arxiv.org/pdf/2102.01682v1#page=8)).
+
+[Deferred measurement](/learn/deferred-measurement/) gives the same final results without a mid-circuit measurement, but it can need extra qubits.
 
 </Depth>
 
-<Lab title="Measure and feed forward" intro="Change the initial state and conditional action. Compare the weighted branches with the final averaged outcomes." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Measure and feed forward" intro="Choose the start of q0 and what to do after a result of 1. Step through the state after each result, then read the final odds, averaged over the results." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="mid-circuit" lab={lab} />
 </Lab>

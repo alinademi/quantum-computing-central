@@ -3,7 +3,7 @@ description: "Read wire diagrams in order, change the gate sequence, and see the
 answer: "A quantum circuit is an ordered sequence of operations on labeled wires, with measurements where the diagram shows them."
 myth:
   claim: "The order of gates does not matter."
-  truth: "Gates on the same wires need not commute; changing the order can change the result."
+  truth: "Gates that share a wire can give another result in another order. From 00, H on the first qubit then CNOT makes an entangled pair. CNOT then H does not."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -15,15 +15,19 @@ import { lab, guess } from '../../lib/sims/circuits.ts';
 
 Imagine a set of tracks with instructions printed from left to right. An object on a track passes each instruction in order. Some instructions act on a single track; others link two tracks. A meter gives a recorded answer, either at the end or along the way. If two instructions use the same track, changing their order can change the answer, just as folding a piece of paper and then cutting it is different from cutting and then folding.
 
-On two tracks, try an instruction that creates a balanced wave on the first track, then an instruction that flips the second according to the first. From 00 this makes a linked pair whose recorded answers agree. Reverse the order and the second track stays 0. Write each instruction as a table for both tracks, leaving an untouched track unchanged. Multiply those tables with the first instruction on the right to get the table for the whole circuit. Quantum circuits draw qubits as tracks. The picture breaks because no little object is physically travelling along the printed wire. The wire shows which part of a joint quantum state each instruction acts on.
+On two tracks, try an instruction that creates a balanced wave on the first track, called H, then one that flips the second according to the first, called CNOT. From 00 this makes a linked pair whose recorded answers agree. Reverse the order and the second track stays 0. One circuit in the lab puts RZ between H and CNOT. RZ changes only how the parts of the wave line up, so here the chances of 00, 01, 10 and 11 stay the same. You can write what the whole circuit does as one table, with a column for each start: 00, 01, 10 and 11. To fill a column, follow that start through the instructions in order and write down the numbers that come out, one for each of 00, 01, 10 and 11. The lab shows this table, which is called the matrix of the circuit.
+
+Quantum circuits draw qubits as tracks. The picture breaks because no little object is physically travelling along the printed wire. The wire shows which part of a joint quantum state each instruction acts on.
 
 </Depth>
 
 <Depth level="student">
 
-Read a quantum circuit from left to right. Each wire is a qubit. A box represents a gate applied to that wire, and a connected control dot and target plus sign represent [CNOT](/learn/cnot/). A meter marks a measurement, whether at the end or during the circuit.
+Read a quantum circuit from left to right: that is the order in time. Each single horizontal line, called a wire, is a qubit. A double line carries a classical bit, such as a measurement result. A box represents a gate applied to that wire, and a connected control dot and target plus sign represent [CNOT](/learn/cnot/). A meter marks a measurement, whether at the end or during the circuit.
 
-Start with 00. H on q0 then CNOT makes a Bell pair; reversing the order leaves |+⟩|0⟩. In matrix notation the rightmost operation acts first: H then CNOT is CNOT·(H⊗I). The lab shows the matrix on a gate’s own wires and the full two-wire circuit matrix separately. A one-wire matrix is padded with identity on the untouched wire. Gates on disjoint wires commute and can often be executed in the same layer.
+Start with 00. H on q0 then CNOT makes a Bell pair; reversing the order leaves |+⟩|0⟩. In matrix notation the rightmost operation acts first: H then CNOT is CNOT·(H⊗I). Here H⊗I is the 4 by 4 matrix for H on q0 and nothing (the identity I) on q1. The columns of the product show what each start becomes. The column for 00 is (1, 0, 0, 1)/√2, in the order 00, 01, 10, 11: the Bell pair. The lab shows the matrix on a gate’s own wires and the full two-wire circuit matrix separately.
+
+Gates that share no wire can swap places without changing the result, and can often run at the same time. One circuit in the lab adds RZ(90°), a [rotation](/learn/rotations/) that changes only the phases of the amplitudes; here it leaves the chances of 00, 01, 10 and 11 as they were.
 
 </Depth>
 
@@ -31,11 +35,17 @@ Start with 00. H on q0 then CNOT makes a Bell pair; reversing the order leaves |
 
 The diagram runs left to right; the matrix product runs right to left. With column vectors, chronological gates $U_1,\ldots,U_m$ give $U_m\cdots U_1|\psi\rangle$. Operations on disjoint subsystems commute, but overlapping ones need not. The lab uses the convention $|q_0q_1\rangle$, with q0 the most significant displayed bit. Measurement and classical control require more than a single unitary matrix.
 
-For example the whole-circuit matrix for [Hadamard](/learn/hadamard/) on q0 followed by CNOT is $CX_{01}(H\otimes I)$. A meter signifies a computational-basis measurement after that matrix acts; its outcomes obey the Born rule.
+For example the whole-circuit matrix for [Hadamard](/learn/hadamard/) on q0 followed by CNOT is
+
+$$
+CX_{01}(H\otimes I)=\frac{1}{\sqrt2}\begin{pmatrix}1&0&1&0\\0&1&0&1\\0&1&0&-1\\1&0&-1&0\end{pmatrix},
+$$
+
+with rows and columns in the order 00, 01, 10, 11. Another [bit order](/learn/multi-qubit/) gives another matrix for the same drawing. Qiskit ([Watrous, printed page 68](https://arxiv.org/pdf/2507.11536v1#page=74)) and the Watrous course in Learn more put the top qubit q0 rightmost, so their matrix for this circuit has its rows and columns reordered: 01 and 10 trade places. A meter signifies a computational-basis measurement after that matrix acts; its outcomes obey the Born rule.
 
 </Depth>
 
-<Lab title="Follow the circuit" intro="Change gate order and input bits, then inspect each step and the complete resulting unitary." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Follow the circuit" intro="Change the gate order and the input bits. Follow each step, then read the matrix of the whole circuit at the last step." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="circuits" lab={lab} />
 </Lab>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import {
-  guess, BUMPS, STRENGTH, PHASES, PER, SHOTS, AXIS, PAD, TOP, BOTTOM,
+  guess, NOTES, BUMPS, STRENGTH, PHASES, PER, SHOTS, AXIS, PAD, TOP, BOTTOM,
   turn, perBump, overlap, bumpsPerE, shownOverlap, particleStates, joint, atEnd, zeroChance, reduced, reducedFormula,
   blochOf, purity, eigen, chance0, distinguish, bestGuess, bestGuessError, draws, result, zeros, order, rate,
   percent, particles, stripesText, recordText, setup, verdict, report, bumpsValueText, strengthValueText,
@@ -328,13 +328,13 @@ test('landing rate: starts slow, never falls, caps at 400 per second, and a batc
 
 test('percent: whole from 1% to 99%, one decimal near the ends, never a false 0% or 100%', () => {
   assert.equal(percent(0), '0%'); assert.equal(percent(1), '100%');
-  assert.equal(percent(0.5), '50%'); assert.equal(percent(0.4531), '45%'); assert.equal(percent(0.0191), '2%');
-  assert.equal(percent(0.0087), '0.9%'); assert.equal(percent(0.0001), 'under 0.1%');
+  assert.equal(percent(0.5), '50%'); assert.equal(percent(0.4531), 'about 45%'); assert.equal(percent(0.0191), 'about 2%');
+  assert.equal(percent(0.0087), 'about 0.9%'); assert.equal(percent(0.125), '12.5%'); assert.equal(percent(0.5625), 'about 56%'); assert.equal(percent(0.004), '0.4%'); assert.equal(percent(0.00949), 'about 0.9%'); assert.equal(percent(0.00951), 'about 1%'); assert.equal(percent(0.99512), 'about 99.5%'); assert.equal(percent(0.9949), 'about 99%'); assert.equal(percent(0.0004), 'under 0.1%'); assert.equal(percent(0.0001), 'under 0.1%');
   assert.equal(percent(0.996), '99.6%'); assert.equal(percent(0.99999), 'over 99.9%');
-  assert.equal(percent(0.9239), '92%');
+  assert.equal(percent(0.9239), 'about 92%');
   for (let k = 1; k < 10000; k++) {
     const s = percent(k / 10000);
-    assert.notEqual(s, '0%'); assert.notEqual(s, '100%'); assert.notEqual(s, '0.0%'); assert.notEqual(s, '100.0%');
+    assert.ok(!/^(about )?(0|0\.0|100|100\.0)%$/.test(s), s);
   }
 });
 
@@ -354,7 +354,7 @@ test('readouts name the start state and the setup, and say the right verdict', (
   // Undoing is possible in the ideal model; real surroundings make it hopeless in practice, not impossible in principle.
   assert.ok(verdict(10, 45, true).includes('hopeless in practice')); assert.ok(!verdict(10, 45, true).includes('never allow'));
   assert.ok(verdict(3, 180, false).includes('exactly like a plain coin flip'));
-  assert.ok(verdict(10, 45, false).startsWith('Stripes left: 45%.'));
+  assert.ok(verdict(10, 45, false).startsWith('Stripes left: about 45%.'));
   assert.ok(verdict(10, 45, false).includes(`${percent(bestGuess(overlap(10, 45)))} of the time`));
   assert.ok(verdict(60, 45, false).includes('almost exactly like a plain coin flip'));
   assert.ok(!verdict(30, 45, false).includes('coin flip'));
@@ -373,12 +373,12 @@ test('readout verdicts match the physics they claim', () => {
 
 test('stats and slider texts', () => {
   assert.equal(particles(0), 'no particles'); assert.equal(particles(1), '1 particle'); assert.equal(particles(12), '12 particles');
-  assert.equal(stripesText(1), '100%'); assert.equal(stripesText(overlap(10, 45)), '45%');
+  assert.equal(stripesText(1), '100%'); assert.equal(stripesText(overlap(10, 45)), 'about 45%');
   assert.equal(recordText(1), 'none (a blind guess, 50%)'); assert.equal(recordText(0), 'best guess right 100%');
   assert.equal(recordText(overlap(10, 45)), `best guess right ${percent(bestGuess(overlap(10, 45)))}`);
-  assert.equal(bumpsValueText(10, 45, false), '10 particles. Stripes left: 45%.');
+  assert.equal(bumpsValueText(10, 45, false), '10 particles. Stripes left: about 45%.');
   assert.equal(bumpsValueText(10, 45, true), '10 particles. Stripes left: 100%, bumps undone.');
-  assert.equal(strengthValueText(45), '45 degrees. Each bump keeps 92% of the stripes.');
+  assert.equal(strengthValueText(45), '45 degrees. Each bump keeps about 92% of the stripes.');
   assert.equal(strengthValueText(180), '180 degrees. One bump leaves a full record.');
   assert.equal(strengthValueText(0), '0 degrees. A bump leaves no record.');
 });
@@ -410,8 +410,70 @@ test('positive overlap is never advertised as a full which-path record, even at 
   assert.match(verdict(60, 175, false), /over 99\.9% of the time/);
 });
 
-test('computed Guess agrees with independent half-angle identity', () => {
-  const r = ((2 + Math.SQRT2) / 4) ** 5; // cos^10(pi/8)
-  assert.ok(r > 0.44 && r < 0.46);
-  assert.equal(guess.choices[guess.answer], 'About 45%');
+test('computed Guess agrees with independent half-angle identity, and the start readout does not give it away', () => {
+  const r = ((2 + Math.SQRT2) / 4) ** 10; // cos^20(pi/8), since cos^2(pi/8) = (2 + sqrt 2)/4
+  assert.ok(r > 0.205 && r < 0.206);
+  assert.equal(guess.choices[guess.answer], 'About 21%');
+  assert.deepEqual(guess.choices, ['100%', 'About 92%', 'About 21%', '0%']);
+  assert.equal(guess.question, 'Set the bump strength to 45° and let 20 particles bump the qubit. How much of the stripes is left?');
+  assert.equal(guess.why, 'Set Particles that bump the qubit to 20 and Bump strength to 45°. Each bump keeps about 92% of the stripes that are left, so 20 bumps keep about 21%.');
+  assert.ok(!report(BUMPS.start, STRENGTH.start, false).includes('21%'));
+});
+
+test('every readout to its end, one of each kind', () => {
+  const S = 'Started as 0, then a Hadamard gate, ', E = ', then a phase φ and a second Hadamard. ';
+  const M = ' a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard';
+  assert.equal(report(0, 45, false), S + 'no bumps' + E + 'Nothing holds a record, so the stripes are full: at φ = 0° the two contributions to the amplitude for 1 cancel, and every shot reads 0.');
+  assert.equal(report(0, 45, true), report(0, 45, false));
+  assert.equal(report(1, 0, false), S + 'one bump of strength 0°' + E + 'Bumps of strength 0° leave no record, so the stripes are full: every shot reads 0 at φ = 0°.');
+  assert.equal(report(7, 45, true, [20, 0]), S + '7 bumps of strength 45°, then every bump undone' + E + 'Running every bump backwards erases the record, and the full stripes return: every shot reads 0 at φ = 0°. This works because the qubit and the particles stayed in one quantum state. It needs every particle back, which is hopeless in practice for real surroundings. This batch: at φ = 0°, 20 of 20 shots read 0; at φ = 180°, 0 of 20.');
+  assert.equal(report(3, 180, false), S + '3 bumps of strength 180°' + E + 'The particles hold a full record: a guess made from them alone always matches' + M + '. No stripes are left: at every phase the qubit gives 0 or 1 with equal chance, exactly like a plain coin flip.');
+  // cos^10(22.5°) = 0.4531, (1 + sqrt(1 - 0.4531²))/2 = 0.9457. One 120° bump: exactly 1/2 left, guess (1 + sqrt(3)/2)/2 = 0.9330.
+  assert.equal(report(10, 45, false), S + '10 bumps of strength 45°' + E + 'Stripes left: about 45%. A best guess of 0 or 1 made from the particles alone would match' + M + ', about 95% of the time.');
+  assert.equal(report(1, 120, false), S + 'one bump of strength 120°' + E + 'Stripes left: 50%. A best guess of 0 or 1 made from the particles alone would match' + M + ', about 93% of the time.');
+  assert.equal(report(60, 45, false), S + '60 bumps of strength 45°' + E + 'Stripes left: about 0.9%. A best guess of 0 or 1 made from the particles alone would match' + M + ', over 99.9% of the time. The qubit alone now looks almost exactly like a plain coin flip.');
+  assert.equal(recordText(0.8), 'best guess right 80%'); // 3-4-5: D = 0.6
+  assert.equal(recordText(overlap(1, 5)), 'best guess right about 52%'); // D = sin 2.5° = 0.0436
+});
+
+test('at every setting the shown percents are the right ones, and "about" is there exactly when they are rounded', () => {
+  for (let n = 1; n <= 60; n++) for (let d = 5; d < 180; d += 5) {
+    // log form, not the lab's power; half-angle identity for the exact cases 60°, 90° and 120°.
+    const x = 100 * Math.exp((n / 2) * Math.log((1 + Math.cos(d * RAD)) / 2)), t = stripesText(overlap(n, d));
+    const exact = Math.abs(10 * x - Math.round(10 * x)) < 1e-9;
+    if (x < 0.05) assert.equal(t, 'under 0.1%');
+    else {
+      assert.equal(t.startsWith('about '), !exact, `${n} ${d} ${t}`);
+      assert.ok(Math.abs(parseFloat(t.replace('about ', '')) - x) <= (exact ? 1e-9 : x < 0.95 || x >= 99.5 ? 0.05 : 0.5) + 1e-9, `${n} ${d} ${t} ${x}`);
+    }
+  }
+});
+
+test('the notes on the page, to their end', () => {
+  assert.deepEqual(NOTES, {
+    picture: 'Each column is 20 shots at one phase φ, from 0° to 360°. Each shot is a fresh qubit: started as 0, then a Hadamard gate, the bumps, the phase φ and a second Hadamard, then measured. Dots that read 0 stack up from the bottom; rings that read 1 hang down from the top. The up and down of the dots as φ turns are the stripes. The dashed line is what a plain coin flip gives: on average, half read 0.',
+    particles: 'Each particle, such as an air molecule or a bit of light, bumps the qubit once, between the two Hadamard gates.',
+    strength: 'How far a bump turns its particle if the qubit is 1. If the qubit is 0, the particle is left alone. At 180°, one bump leaves a full record.',
+    undo: 'Undo runs each bump backwards, last first. That needs full control of every particle, which is hopeless in practice for real surroundings. It works here because the model is ideal.',
+    model: "A simulation of ideal qubits in a toy model. Each particle starts as 0, and a bump is a controlled turn of that particle, with the qubit in control. Real surroundings bump in many other ways, and can also flip the qubit or take its energy; these bumps only record 0 versus 1, so the qubit's own odds of 0 and 1 stay even. Each shot is a Born-rule draw from your browser's random numbers. A shot keeps its draw when you move a slider, so dots flip instead of re-rolling.",
+  });
+});
+
+test('the slider text with nothing to undo, and the reduced state of an uneven complex state', () => {
+  assert.equal(bumpsValueText(0, 45, true), 'no particles. Stripes left: 100%.');
+  assert.equal(bumpsValueText(1, 45, true), '1 particle. Stripes left: 100%, bumps undone.');
+  // (0.1 + 0.3i, 0.5, 0.4i, 0.7): rho00 = 0.35, rho11 = 0.65, rho10 = 0.4i(0.1 - 0.3i) + 0.7*0.5 = 0.47 + 0.04i.
+  const rho = reduced([q.c(0.1, 0.3), q.c(0.5), q.c(0, 0.4), q.c(0.7)]);
+  closeM(rho, [[q.c(0.35), q.c(0.47, -0.04)], [q.c(0.47, 0.04), q.c(0.65)]]);
+  blochOf(rho).forEach((x, i) => close(x, [0.94, 0.08, -0.3][i]));
+});
+
+test('landing order is a full shuffle: each step picks from all pairs that are left, the current one included', () => {
+  const plain = PHASES.flatMap((_, c) => Array.from({ length: PER }, (_x, k) => [c, k]));
+  assert.deepEqual(order(() => 1 - 1e-12), plain); // the largest draw leaves every pair in place
+  assert.deepEqual(order(() => 0.5).at(-1), plain[SHOTS / 2]); // half of all pairs, counted from 0
+});
+
+test('a best guess close to certain keeps one decimal', () => {
+  assert.equal(recordText(overlap(25, 45)), 'best guess right about 99.5%'); // r = cos(22.5°)²⁵, ½(1 + √(1 − r²)) = 99.520%
 });

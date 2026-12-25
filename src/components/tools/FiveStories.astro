@@ -3,7 +3,9 @@ import { stableId } from '../../lib/uid.ts';
 // One two-slit run, told five ways. Every dot is one Born-rule shot of the same wave (model units, hbar = m = 1). The four stories that
 // keep the standard rules read each shot's random number the same way, so they put every dot in the same place; only the collapse story
 // (GRW, real units) changes the odds, and only for large objects. All numbers come from interpretations.ts, which is tested.
-import { STORIES, SIZES, FAR_APART, CAP, BATCH, screenTable, brightShares, brightShare, strength, describe, sizeText, percent } from '../../lib/sims/interpretations.ts';
+import {
+  STORIES, SIZES, BATCH, CAPTION, SIZE_LABEL, SIZE_HINT, NOTE, screenTable, brightShares, brightShare, strength, describe, sizeText, percent,
+} from '../../lib/sims/interpretations.ts';
 const uid = stableId('fs-', Astro.url.pathname);
 const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = strength(story0, 10 ** SIZES.start);
 ---
@@ -24,7 +26,7 @@ const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = streng
         <span class="kw">the wave: bigger dot, more of the odds</span><span class="kc">odds this story predicts</span><span class="kb">bright bands</span>
       </span>
       <span data-extra></span>
-      <span>Top: the wall with two slits. Below it, the wave on its way to the screen, drawn as dots; each row is scaled to its own biggest dot. Bottom: the screen, one dot for each shot. The picture is a model, not to scale, with slits as two starting packets.</span>
+      <span>{CAPTION}</span>
     </figcaption>
   </figure>
 
@@ -32,17 +34,17 @@ const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = streng
     <div><dt>Dots so far</dt><dd data-count>0</dd></div>
     <div><dt>In the bright bands</dt><dd data-got>none yet</dd></div>
     <div><dt>This story predicts</dt><dd data-pred>{percent(brightShare(v0, shares0))}</dd></div>
-    <div><dt>Coherence multiplier</dt><dd data-keep>{percent(v0)}</dd></div>
+    <div><dt>Strength the stripes keep (coherence multiplier)</dt><dd data-keep>{percent(v0)}</dd></div>
   </dl>
 
   <div class="control">
     <div class="row">
-      <label for={`${uid}-size`}>Size of the object</label>
+      <label for={`${uid}-size`}>{SIZE_LABEL}</label>
       <output for={`${uid}-size`} aria-live="off" data-size-out>{sizeText(SIZES.start)}</output>
     </div>
     <input id={`${uid}-size`} data-size type="range" min={SIZES.min} max={SIZES.max} step={SIZES.step} value={SIZES.start}
       aria-valuetext={sizeText(SIZES.start)} aria-describedby={`${uid}-size-hint`} />
-    <p class="hint" id={`${uid}-size-hint`}>In this prepared model, standard quantum mechanics preserves coherence at any size if no path record remains. The collapse model predicts that the stripes fade as the object gets bigger. The slider changes the numbers only for the collapse story. {FAR_APART}</p>
+    <p class="hint" id={`${uid}-size-hint`}>{SIZE_HINT}</p>
   </div>
 
   <div class="tool-controls">
@@ -52,12 +54,12 @@ const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = streng
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(story0, SIZES.start, { shots: 0, inBright: 0 }, shares0)}</p>
-  <p class="note">A simulation. Each shot sends one object at two slits with equal amplitudes for the two. The picture is in model units: two starting packets at the slits, spreading freely, with the wave drawn as dots and the screen's odds approximated numerically from its Born-rule density. The collapse numbers are in real units: GRW's original rate, one hit per particle about every 10¹⁶ seconds, and hit width 10⁻⁷ m, with the thought experiment that the two paths stay far more than that apart for 1 second, the far-apart approximation in which a hit leaves effectively one path. With no hit the whole wave reaches the screen. Each shot has one random number for where it lands. The stories that keep the standard rules read it the same way, so switching between them never moves a dot: that shows they agree on the odds, not that a hidden number sits behind a Copenhagen-style dot. In the pilot-wave story the number is the starting place. The picture holds {CAP.toLocaleString('en')} dots. The view stops at the edge; a dot past it is counted but not drawn (fewer than 1 in 1,000). Dots are drawn by your browser's random numbers. The model is one dimension across the screen, and the pilot-wave paths are a sketch of that model, not of a real wall.</p>
+  <p class="note">{NOTE}</p>
 </qce-five-stories>
 
 <script>
   import {
-    VIEW, T, ROWS, LEFT, RIGHT, APART, APART_PICTURE, CAP, newShot, land, startOf, branches, screenTable, rowTables,
+    VIEW, T, ROWS, LEFT, RIGHT, APART, APART_PICTURE, CAP, KEYS, newShot, land, startOf, branches, screenTable, rowTables,
     path, pattern, brightBands, brightShares, bright, strength, describe, sizeText, percent, cdfAt, brightShare,
     type Story, type Shot, type Landing, type Table,
   } from '../../lib/sims/interpretations.ts';
@@ -68,15 +70,6 @@ const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = streng
   /** Every STEP-th row of the tables is a row of the wave picture. */
   const STEP = 3;
   type Rec = { shot: Shot; x0: number; landing: Landing; t: number; path?: number[] };
-
-  const KEYS: Record<Story, string> = {
-    rule: '',
-    collapse: 'Squares: dots from objects that got a hit. Red ring: where the last hit came. The red bracket is the 1 second the thought experiment keeps the paths apart (drawn on the first stretch of the flight; picture only).',
-    copenhagen: '',
-    'many-worlds': 'Filled dot: this branch. Rings: a few of the other branches, drawn as equal slices of the weight.',
-    'pilot-wave': 'Blue lines: the paths of the last shots. Each starts at a slit and ends at its dot.',
-    qbism: '',
-  };
 
   class FiveStories extends HTMLElement {
     connectedCallback() {

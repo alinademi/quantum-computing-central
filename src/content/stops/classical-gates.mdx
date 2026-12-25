@@ -1,6 +1,6 @@
 ---
-description: "Try five logic gates with two input bits, then rebuild them using NAND alone."
-answer: "A classical logic gate computes an output bit from one or more input bits using a truth table."
+description: "Try the logic gates NOT, AND, OR, XOR and NAND, then rebuild each one from NAND gates alone."
+answer: "A classical logic gate turns one or more input bits into an output bit by a fixed rule, which a truth table lists. Copies of a single gate, NAND, are enough to build every such rule."
 myth:
   claim: "Every logic gate can be run backward."
   truth: "AND, OR, XOR and NAND lose input information if only their output is kept; NOT is reversible."
@@ -13,9 +13,11 @@ import { lab, guess } from '../../lib/sims/classical-gates.ts';
 
 <Depth level="kid">
 
-Picture two switches and a lamp. One rule lights the lamp only when both switches are on. Another lights it when at least one is on. A third lights it when the two switches disagree. You can also make a rule that flips a single switch's answer, and one that lights the lamp unless both switches are on.
+Picture two switches and a lamp. A rule decides when the lamp is on. AND: only when both switches are on. OR: when at least one is on. XOR: when exactly one is on. NAND: always, except when both are on. One more rule, NOT, looks at a single switch and gives the opposite. In the lab, 1 means on and 0 means off.
 
-The last rule is special. Give it the same switch twice and it flips the answer. Combine several copies and you can build all the other rules, and any rule with at least one input bit. The picture breaks because the same bit may be fed into more than one gate without needing two physical switches. Real circuits use signals to carry those bits.
+NAND is special. Give it the same switch twice and it gives the opposite of that switch: that is NOT. Combine several copies and you can build all the other rules, and any rule for one or more switches. Why any rule? For each setting of the switches where the lamp should be on, build a small circuit that gives 1 for that setting only, from AND and NOT. Then join these circuits with OR. For a lamp that is never on, use AND on a switch and its opposite.
+
+The picture breaks here: in a real circuit no hand moves a switch between two rules. The answer of one rule goes into the next one as a signal, and one signal can feed several rules.
 
 </Depth>
 
@@ -23,19 +25,31 @@ The last rule is special. Give it the same switch twice and it flips the answer.
 
 A [bit](/learn/binary/) is 0 or 1. NOT flips a bit. AND gives 1 only for 11. OR gives 1 for 01, 10 or 11. XOR gives 1 for 01 or 10. NAND is the opposite of AND, so it gives 0 only for 11.
 
-NAND alone can build every Boolean function of one or more input bits, with wires allowed to feed more than one gate. NOT(a) is NAND(a,a). AND(a,b) is NOT(NAND(a,b)). OR(a,b) is NAND(NOT(a),NOT(b)). Since NOT and AND can build every Boolean function, so can NAND. One common XOR construction uses four NAND gates. Try the truth table, then follow the NAND steps for the same input.
+NAND alone can build every Boolean function (a fixed rule from input bits to an output bit) of one or more input bits, with wires allowed to feed more than one gate. NOT(a) is NAND(a,a). AND(a,b) is NOT(NAND(a,b)). OR(a,b) is NAND(NOT(a),NOT(b)). These three build any truth table. For each row with output 1, take the AND of all inputs, with a NOT on each input that is 0 in that row: it gives 1 for that row only. Then join these parts with OR. If no row has output 1, use AND(a,NOT(a)), which is always 0.
+
+For XOR, the rows 01 and 10 have output 1, so XOR(a,b) is OR(AND(NOT(a),b),AND(a,NOT(b))). A shorter circuit uses four NAND gates: first t = NAND(a,b), then NAND(NAND(a,t),NAND(b,t)). For a = 1 and b = 0, t is 1, the next two gates give 0 and 1, and the last gives 1. The row-by-row recipe always works, but it can be long: a table for n inputs has 2ⁿ rows. Try the truth table, then follow the NAND steps for the same input.
 
 </Depth>
 
 <Depth level="engineer">
 
-For bits $a,b$, AND is $ab$, OR is $a+b-ab$, XOR is $(a+b)\bmod2$, and NAND is $1-ab$. NOT is $1-a$. NAND is functionally complete: NOT and AND can be expressed with NAND, and any truth table on one or more input bits can be expressed as an OR of ANDs of literals (using NOT for negated inputs). Constant 0 is $a\land\neg a$ and constant 1 is its negation; zero-input functions require a source of constants. By De Morgan's law OR can be built from NOT and AND.
+For bits $a,b$, NOT is $\neg a=1-a$, AND is $a\land b=ab$, OR is $a\lor b=a+b-ab$, XOR is $a\oplus b=(a+b)\bmod2$, and NAND is $1-ab$. NAND is functionally complete: circuits of NAND gates, where a wire may feed more than one gate, compute every $f:\{0,1\}^n\to\{0,1\}$ with $n\ge1$.
 
-AND, OR, XOR and NAND map more than one input pair to the same output. They discard information if only their output is kept. NOT is a bijection. An ideal quantum gate must be a unitary map on its full input space, so irreversible Boolean operations need a reversible embedding. For any Boolean function $f$, the map $(a,b,t)\mapsto(a,b,t\oplus f(a,b))$ is its own inverse, since applying the same XOR twice restores $t$, as in [Toffoli](/learn/toffoli/) for AND.
+Proof. NAND gives NOT, AND and OR, the last by De Morgan's law:
+
+$$
+\neg a=\mathrm{NAND}(a,a),\quad a\land b=\neg\,\mathrm{NAND}(a,b),\quad a\lor b=\mathrm{NAND}(\neg a,\neg b).
+$$
+
+Write the input as $x=x_1\dots x_n$. For each $s$ with $f(s)=1$, take the AND of $x_j$ for every $j$ with $s_j=1$ and $\neg x_j$ for every $j$ with $s_j=0$. It is 1 only at $x=s$, so the OR of these terms, at most $2^n$ of them, is $f$. If there are none, $f$ is the constant 0, which is $x_1\land\neg x_1$. A function with several output bits is built one output at a time. With no input at all ($n=0$), a constant needs its own source.
+
+For XOR, let $t=\mathrm{NAND}(a,b)$. Then $\mathrm{NAND}(a,t)=1-a(1-b)$ and $\mathrm{NAND}(b,t)=1-b(1-a)$, and the NAND of these two is 1 exactly when $a\ne b$: four gates.
+
+AND, OR, XOR and NAND map more than one input pair to the same output, so they lose information if only their output is kept. NOT is reversible. An ideal quantum gate is a unitary matrix, so it is reversible too, and AND cannot be such a gate as it stands. A larger map that keeps the inputs can. For any Boolean function $f$ of two bits, the map $(a,b,t)\mapsto(a,b,t\oplus f(a,b))$ is its own inverse, since applying the same XOR twice restores $t$, as in [Toffoli](/learn/toffoli/) for AND.
 
 </Depth>
 
-<Lab title="Build a truth table" intro="Change the input bits and verify the same output using only NAND." model="Classical demo">
+<Lab title="Build a truth table" intro="Pick a gate and its input bits, then go through the steps to see NAND gates alone give the same output." model="Classical demo">
   <Guess {...guess} />
   <GateLab id="classical-gates" lab={lab} />
 </Lab>

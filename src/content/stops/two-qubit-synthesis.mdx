@@ -13,23 +13,48 @@ import { lab, guess } from '../../lib/sims/two-qubit-synthesis.ts';
 
 <Depth level="kid">
 
-Imagine a machine that changes two pieces together. Even if the change seems very complicated, you can split it into turns of the separate pieces, a small connecting section, then more separate turns. Surprisingly, the connecting section needs at most three uses of a particular two-piece instruction. Some changes need fewer: turning the two pieces separately needs none, a conditional flip needs one, a typical joint phase change needs two, and exchanging them needs three, and no fewer will do. Change the three adjustable angles in the connecting section and you get different joint transformations. The picture breaks because quantum operations act on complex amplitudes and the separate turns before and after can be arbitrary, not just ordinary mechanical rotations.
+Imagine a machine that changes two pieces together. Even if the change seems very complicated, you can split it into turns of the separate pieces, a small connecting section, then more separate turns. Surprisingly, the connecting section needs at most three uses of a particular two-piece instruction, and no extra pieces. Some changes need fewer: turning the two pieces separately needs none, a conditional flip needs one, a typical joint phase change needs two, and exchanging them needs three, and no fewer will do. Change the three adjustable angles in the connecting section and you get different joint transformations. The picture breaks because the two quantum pieces share one wave: a joint change can link them, and then neither piece has a state of its own.
 
 </Depth>
 
 <Depth level="student">
 
-Any two-qubit unitary can be written as local one-qubit gates, a central interaction, then more local gates, up to global phase. The central interaction has three angles associated with XX, YY and ZZ and has a circuit using at most three CNOTs. The lab lets you set those angles and compares the whole circuit with the three combined interactions. Some gates need fewer: local H and T need zero, CNOT needs one, a generic ZZ rotation needs two, and SWAP needs three. This special two-qubit construction can use fewer CNOTs than the general [decomposition](/learn/decomposition/) route, and it helps compilers translate [two-qubit gates](/learn/two-qubit-gates/).
+Any two-qubit unitary can be written as local one-qubit gates, a central interaction, then more local gates, up to global phase. The central interaction has three angles associated with XX, YY and ZZ and has a circuit using at most three CNOTs. No extra qubits are needed, but the one-qubit gates must be free to turn by any angle. The lab lets you set the three angles and compares the whole circuit with the three combined interactions.
+
+Some gates need fewer: local H and T need zero, CNOT needs one, a generic ZZ rotation needs two. SWAP needs all three. Follow 10 through its circuit: a CNOT from q0 gives 11, a CNOT from q1 gives 01, and a CNOT from q0 leaves 01. The two bits have changed places.
+
+This special two-qubit construction can use fewer CNOTs than the general [decomposition](/learn/decomposition/) route, and it helps compilers translate [two-qubit gates](/learn/two-qubit-gates/).
 
 </Depth>
 
 <Depth level="engineer">
 
-Up to global phase, any two-qubit U has the KAK form $(u_1\otimes u_2)A(v_1\otimes v_2)$, where $A=e^{-i(aXX+bYY+cZZ)}$. The three Pauli products commute. For a ZZ interaction with coefficient c, a local gate suffices if c is a multiple of π/2; one CNOT suffices if c is an odd multiple of π/4; all other c need two. The general example implements A using three CNOTs and local rotations, accounting for a global phase of $e^{-i\pi/4}$. Surrounding it by arbitrary local unitaries does not add CNOTs. Some gates need three CNOTs, including SWAP; its canonical exponential at $(\pi/4,\pi/4,\pi/4)$ equals $e^{-i\pi/4}$ times SWAP. The lab accepts independently chosen interaction coefficients (not restricted to an ordered Weyl chamber) and compares complete matrices; it does not extract the KAK factors from arbitrary input matrices.
+Up to global phase, any two-qubit U has the KAK form $(u_1\otimes u_2)A(v_1\otimes v_2)$, where $A=e^{-i(aXX+bYY+cZZ)}$ and XX is short for $X\otimes X$. The letters in the name stand for a local part K, a core A and another local part K. The three Pauli products commute.
+
+**Why every U has this form.** Scale U to determinant 1 and write it in the magic basis: $|00\rangle+|11\rangle$, $i(|00\rangle-|11\rangle)$, $i(|01\rangle+|10\rangle)$ and $|01\rangle-|10\rangle$, each over $\sqrt2$. In this basis XX, YY and ZZ are diagonal, and the gates $u_1\otimes u_2$ with determinant-1 factors are exactly the real rotation matrices. The matrix $M=U^TU$ is symmetric and unitary, so its real and imaginary parts are real symmetric matrices that commute. One real rotation O diagonalizes both: $M=O^TD^2O$, with D diagonal, unitary and of determinant 1. Then $K=UO^TD^{-1}$ is unitary with $K^TK=I$ and determinant 1, so it is a real rotation too. This gives $U=KDO$. K and O are local, and D is A for some a, b and c.
+
+**Three CNOTs are enough.** Write $C_{01}$ for the CNOT with control q0 and target q1. The rightmost factor acts first:
+
+$$
+A=e^{-i\pi/4}\,\bigl(R_Z(-\tfrac{\pi}{2})\otimes I\bigr)\,C_{10}\,\bigl(I\otimes R_Y(\tfrac{\pi}{2}-2b)\bigr)\,C_{01}\,\bigl(R_Z(2c-\tfrac{\pi}{2})\otimes R_Y(2a-\tfrac{\pi}{2})\bigr)\,C_{10}\,\bigl(I\otimes R_Z(\tfrac{\pi}{2})\bigr).
+$$
+
+This works because $C_{10}C_{01}C_{10}$ is SWAP. Moved to the left past the CNOTs, the rotations turn into rotations about XX, YY and ZZ. SWAP is itself such a core: at $a=b=c=\pi/4$, A equals $e^{-i\pi/4}$ times SWAP. Surrounding A by arbitrary local unitaries does not add CNOTs.
+
+**When fewer are enough.** Adding π/2 to an angle changes A only by a local gate, since $e^{-i\pi XX/2}=-iXX$. So only the angles that are not multiples of π/2 count:
+
+- None: a local gate, no CNOT.
+- Exactly one, and it is an odd multiple of π/4: one CNOT.
+- One with any other value, or two: two CNOTs. For example, $e^{-i(aXX+cZZ)}$ is $C_{01}\,(R_X(2a)\otimes R_Z(2c))\,C_{01}$.
+- All three: three CNOTs ([Vidal and Dawson](https://arxiv.org/pdf/quant-ph/0307177v2#page=2), Theorem 2).
+
+**Why SWAP needs three.** $C_{01}=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes X$ is a sum of two product terms, and local gates never change the smallest number of such terms. $C_{10}$ is $C_{01}$ between local H gates. If two CNOTs made SWAP, you could move one CNOT and its local gates to the other side: a local gate passes through SWAP and only changes wires. Then $\mathrm{SWAP}\,C_{01}$ would equal one CNOT between local gates. But $\mathrm{SWAP}\,C_{01}$ sends $|a,b\rangle$ to $|a\oplus b,a\rangle$, so it is the sum over a and b of $|a\oplus b\rangle\langle a|\otimes|a\rangle\langle b|$. These four terms are linearly independent on each wire, so two product terms cannot make it. SWAP is $\sum|b\rangle\langle a|\otimes|a\rangle\langle b|$, also four terms, so one CNOT is not enough either.
+
+The lab accepts any of its listed angles for a, b and c and compares complete matrices. It does not find the local gates and the angles of a matrix that you give it.
 
 </Depth>
 
-<Lab title="Compare CNOT costs" intro="Select representative gates requiring different numbers of CNOTs and inspect phase-adjusted matrix agreement." model={["Exact simulation", "Sampled from ideal model"]} notShown="Synthesis of arbitrary one-qubit gates into a fixed native alphabet or physical scheduling. Exact logical counts assume two wires, no ancillas, CNOT and arbitrary one-qubit gates; the general presets build only the canonical core, not arbitrary local factors.">
+<Lab title="Compare CNOT costs" intro="Select representative gates requiring different numbers of CNOTs and inspect phase-adjusted matrix agreement." model={["Exact simulation", "Sampled from ideal model"]} notShown="Synthesis of arbitrary one-qubit gates into a fixed native alphabet or physical scheduling. Exact logical counts assume two wires, no ancillas, CNOT and arbitrary one-qubit gates; the general presets build only the core A, not arbitrary local factors.">
   <Guess {...guess} />
   <GateLab id="two-qubit-synthesis" lab={lab} />
 </Lab>

@@ -140,6 +140,13 @@ test('negative angle range errors use the same Unicode minus as the hints',()=>{
   for(const key of ['alpha','phi','gamma'])
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:'-721'}),/between −720 and 720/);
 });
+test('very small values show as plain decimals, not in e notation',()=>{
+  // Independent values: half of 0.00001 degrees is 0.0000000872... radians.
+  const rows=runMathLab(mathLab,{...defaults(mathLab),alpha:'0.00001'}).map(row=>row.value);
+  assert.equal(rows[1],'≈ [1 - 0.0000000873i, 0 + 0i] ; [0 + 0i, 1 + 0.0000000873i]');
+  assert.equal(rows[6],'≈ [0.7071067812 - 0.0000000617i, 0.7071067812 + 0.0000000617i]ᵀ');
+  assert.equal(rows[9],'≈ (1, 0.0000001745, 0)');
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (1, 0, 0)");
 });

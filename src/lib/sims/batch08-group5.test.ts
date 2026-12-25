@@ -52,7 +52,7 @@ test('Regev every grid coordinate and gcd against independent exact arithmetic',
   assert.equal(Number(steps[0].rows![2].value),expected.filter(x=>x.relation).length);
   assert.equal(steps[1].rows!.length,expected.filter(x=>x.useful).length);
  }
- assert.equal(rg.answer,2);
+ assert.equal(rg.choices[rg.answer],'7 and 5');
 });
 test('Grover all legal settings, every signed amplitude and analytic exact support',()=>{
  for(const N of [8,16,32])for(const M of [0,1,2,4,N])for(let J=0;J<=5;J++){

@@ -254,7 +254,7 @@ export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   const name = stateName(t), shots = tally.total.reduce((a, b) => a + b, 0);
   const made = `Each fresh copy is made as ${name}.`;
   if (!chosen.some(Boolean)) return `${made} Pick at least one basis to measure in. With no data, the whole ball is possible.`;
-  if (shots === 0) return `${made} Press Run: every copy is measured once, in one of ${chosenText(chosen)}, and the counts rebuild the state.`;
+  if (shots === 0) return `${made} Press Run: every copy is measured once, in ${chosen.filter(Boolean).length > 1 ? 'one of ' : ''}${chosenText(chosen)}, and the counts rebuild the state.`;
   const v = truthVec(t), a = estimate(tally), l = len(a), n = Math.max(...tally.total);
   const parts = [`${made} ${n} shots in ${chosen.filter(Boolean).length > 1 ? 'each of ' : ''}${chosenText(chosen)} (${shots} copies in all).`, `Rebuilt Bloch vector ${vecText(a)}, length ${lenText(l)}.`];
   if (isState(a)) parts.push('That is a state, inside the ball or on its surface (numerical tolerance 10⁻¹²).');

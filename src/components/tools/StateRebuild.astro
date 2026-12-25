@@ -65,7 +65,7 @@ const BATCHES = [10, 100, 1000];
         <button type="button" class="btn btn-sm run">Run 100 shots in each chosen basis</button>
         <button type="button" class="btn btn-sm btn-line again">Start over</button>
       </div>
-      <p class="hint" data-cap hidden>That is the most this tool runs: {MAX_SHOTS} shots per basis. Press Start over to try again.</p>
+      <p class="hint" data-cap hidden>One more press would pass the most this tool runs, {MAX_SHOTS} shots per basis. Press Start over to try again.</p>
 
       <div class="views">
         <ScrollTable><table>
@@ -325,7 +325,7 @@ const BATCHES = [10, 100, 1000];
 
       /** The live sentence: spoken on release of a slider, on choices and on button presses only. */
       const say = () => {
-        readout.textContent = describe(truth, chosen, tally) + (chosen.some(Boolean) && tally.total.some((n) => n > 0) && capped() ? ` That is the most this tool runs per basis, ${MAX_SHOTS}. Press Start over to try again.` : '');
+        readout.textContent = describe(truth, chosen, tally) + (chosen.some(Boolean) && tally.total.some((n) => n > 0) && capped() ? ` One more press would pass the most this tool runs, ${MAX_SHOTS} shots per basis. Press Start over to try again.` : '');
       };
 
       const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };

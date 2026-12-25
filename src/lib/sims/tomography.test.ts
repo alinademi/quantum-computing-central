@@ -518,6 +518,7 @@ test('whole readouts, to the end', () => {
     [T(0, 0, 100), [true, false, true], { plus: [7, 0, 10], total: [10, 0, 10] }, `Each fresh copy is made as |0⟩ (started as 0). 10 shots in each of X and Z (20 copies in all). Rebuilt Bloch vector (0.40, 0.00, 1.00), length 1.08. ${out('−0.04', '(0.37, 0.00, 0.93)')} Y not measured. Even with the missing value at 0 the point is outside the ball, so no state matches these numbers exactly. True Bloch vector (0.00, 0.00, 1.00). ${err('0.19', '0.20')}`],
     [T(90, 0, 100), [false, false, true], { plus: [0, 0, 6], total: [0, 0, 10] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 10 shots in Z (10 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.20), length 0.20. ${IN} X and Y not measured: counted as 0 here, but any value that stays in the ball matches the measured frequencies exactly (within numerical tolerance). True Bloch vector (1.00, 0.00, 0.00). Trace distance from the rebuilt state to the truth: 0.51.`],
     [T(0, 50, 45), [true, false, true], t.emptyTally(), 'Each fresh copy is made as a mixed state with Bloch length 0.45, pointing at θ = 0°, φ = 50°. Press Run: every copy is measured once, in one of X and Z, and the counts rebuild the state.'],
+    [T(90, 180, 100), [false, false, true], t.emptyTally(), 'Each fresh copy is made as the pure state cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ with θ = 90°, φ = 180°. Press Run: every copy is measured once, in Z, and the counts rebuild the state.'],
     [T(0, 0, 0), [false, false, false], t.emptyTally(), 'Each fresh copy is made as Fully mixed (a source that makes 0 or 1 with equal chance, the completely mixed state I/2). Pick at least one basis to measure in. With no data, the whole ball is possible.'],
   ];
   for (const [truth, chosen, tally, want] of cases) assert.equal(t.describe(truth, chosen, tally), want);
@@ -548,4 +549,14 @@ test('drawing: the disc of matching states is even in area, one point sits in th
   // Even spiral: the mean of the points is the center.
   const mean = [0, 1, 2].map((k) => t.spherePoints(500).reduce((a, p) => a + p[k], 0) / 500);
   for (const m of mean) assert.ok(Math.abs(m) < 0.01);
+});
+
+test('typical raw error with uneven shots and coordinates: √(0.64/10 + 0.91/20 + 1/40)/2 for r = (0.6, 0.3, 0)', () => {
+  close(t.rmsError([0.6, 0.3, 0], [10, 20, 40], ALL), Math.sqrt(0.64 / 10 + 0.91 / 20 + 1 / 40) / 2);
+  close(t.rmsError([0.6, 0.3, 0.2], [10, 0, 40], [true, false, true]), Math.sqrt(0.64 / 10 + 0.09 + 0.96 / 40) / 2);
+});
+test('drawing: no two points of the disc or the ball fall together', () => {
+  const near = (ps: Vec3[]) => Math.min(...ps.flatMap((p, i) => ps.slice(i + 1).map((r) => 2 * t.traceDistance(p, r))));
+  assert.ok(near(t.consistentSet([0, 0, 0], [false, false, true], 200)) > 0.08);
+  assert.ok(near(t.spherePoints(200)) > 0.15);
 });

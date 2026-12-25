@@ -515,3 +515,16 @@ test('percent and slider words, preset names, and the whole Guess', () => {
   });
   assert.deepEqual([-360, -1, 0, 720, 361].map(d.wrap), [0, 359, 0, 0, 1]);
 });
+
+test('best axis: exact on one line through the center, and the readout never offers a better one', () => {
+  for (let angle = 0; angle < 360; angle++) for (const [la, lb] of [[1, 2], [37, 100], [50, 13]]) {
+    const a = { angle, len: la }, b = { angle, len: lb }, mu = d.bestStateAxis(a, b);
+    assert.equal(mu, la > lb ? angle : (angle + 180) % 360);
+    if (lb === 100) assert.equal(d.stateChance(b, mu), 0);
+  }
+  assert.equal(d.bestAxis([0, 0, -0.5], [0, 0, 0.5]), 180);
+  for (let i = 0; i < 360; i += 7) for (const len of [1, 60, 100]) {
+    const a = { angle: i, len }, b = { angle: (i * 5 + 40) % 360, len: 101 - len };
+    if (d.stateMetrics(a, b).t > 0) assert.match(d.describe(a, b, d.bestStateAxis(a, b), true), /No axis does better\./);
+  }
+});

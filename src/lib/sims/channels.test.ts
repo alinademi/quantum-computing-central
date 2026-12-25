@@ -672,3 +672,21 @@ test('the words of the table and of the Guess, whole', () => {
     why: 'Choose “Shrink the ball” and move “Scale factor λ”. At −0.33 the lowest eigenvalue is 0.0025, at −0.34 it is −0.005. One qubit alone still comes out as a state all the way down to −1.',
   });
 });
+
+test('a draw just under 1 is never a lost shot for a channel, and is one when shots can be lost', () => {
+  const top = 1 - 2 ** -53;
+  for (const kind of KINDS) for (let v = CHANNELS[kind].min; v <= CHANNELS[kind].max; v++) for (let t = 0; t < 360; t += 5) {
+    const js = jumps(kind, v, t);
+    if (js.length && kind !== 'drop') assert.ok(pick(js, top) >= 0, `${kind} ${v} ${t}`);
+    if (kind === 'drop' && v > 0 && t !== 0) assert.equal(pick(js, top), -1, `${v} ${t}`);
+  }
+  // Edges between operators: a draw equal to the first chance belongs to the next operator.
+  const half = jumps('flip', 50, 0);
+  assert.deepEqual([0, 0.4999, 0.5001].map((u) => pick(half, u)), [0, 0, 1]);
+  const none = jumps('drop', 100, 180);
+  assert.ok(describe('drop', 100, 180, tally(none, batch(none, [0, 0.5, top]))).endsWith(' the trace is not kept. 3 shots: 0 fired an operator, 3 were lost.'));
+});
+test('the drawn image of the start circle: one point per start angle, none where nothing survives', () => {
+  assert.equal(circleImage('drop', 100, 24).length, 23);
+  circleImage('gate', 0, 24).forEach(([x, z], i) => { close(x, Math.sin((i * 15 * Math.PI) / 180)); close(z, Math.cos((i * 15 * Math.PI) / 180)); });
+});

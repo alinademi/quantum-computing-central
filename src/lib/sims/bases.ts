@@ -159,6 +159,9 @@ export function basisText(a: Axis): string {
   return n ? `in the ${n} basis: ${o0} or ${o1}` : `along your own axis (tilt ${a.tilt}°, turn ${a.turn}°): ${o0} or ${o1}`;
 }
 
+/** The spoken value of the tilt or turn slider. */
+export const axisText = (a: Axis, slider: 'tilt' | 'turn'): string => `${a[slider]} degrees${named(a) ? `, the ${named(a)} basis` : ''}`;
+
 /** The readout: what the canvas shows, in words. Odds and angle are exact math; counts are the shots so far. */
 export function describe(id: StateId, a: Axis, counts: [number, number]): string {
   const s = startState(id), [p0] = odds(s, a), [o0, o1] = outcomes(a), [t0, t1] = oddsText(p0);
@@ -195,4 +198,4 @@ export function arc(u: Vec3, w: Vec3, k: number): Vec3[] {
 export const point = (id: StateId): Vec3 => bloch(startState(id));
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "Start in |0⟩ and measure in the X basis. What is the chance of the + result?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(startState("0"),NAMED.X)[0]*100)===50 ? 1 : 0, why: "The squared overlap with |+⟩ is one half."});
+export const guess = makeGuess({question: "Start in |0⟩ and measure in the X basis. What is the chance of the + result?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(startState("0"),NAMED.X)[0]*100)===50 ? 1 : 0, why: 'Keep the start state |0⟩ and press "X basis". |0⟩ = (|+⟩ + |−⟩)/√2, so the amplitude of |+⟩ is 1/√2 and its chance is 1/2.'});

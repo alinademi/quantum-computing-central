@@ -347,10 +347,18 @@ test('arc() on an uneven pair: 60 degrees apart, every step 15 degrees, in the p
   b.arc(u, w, 4).forEach((p, k) => p.forEach((x, i) => close(x, at(15 * k)[i])));
 });
 
+test('spoken slider values name the basis only on a named axis', () => {
+  assert.equal(b.axisText({ tilt: 0, turn: 0 }, 'tilt'), '0 degrees, the Z basis');
+  assert.equal(b.axisText({ tilt: 90, turn: 0 }, 'tilt'), '90 degrees, the X basis');
+  assert.equal(b.axisText({ tilt: 90, turn: 90 }, 'turn'), '90 degrees, the Y basis');
+  assert.equal(b.axisText({ tilt: 37, turn: 211 }, 'tilt'), '37 degrees');
+  assert.equal(b.axisText({ tilt: 37, turn: 211 }, 'turn'), '211 degrees');
+});
+
 test('Guess: question, choices and why as shown', () => {
   assert.equal(b.guess.question, 'Start in |0⟩ and measure in the X basis. What is the chance of the + result?');
   assert.deepEqual(b.guess.choices, ['0%', '50%', '100%']);
-  assert.equal(b.guess.why, 'The squared overlap with |+⟩ is one half.');
+  assert.equal(b.guess.why, 'Keep the start state |0⟩ and press "X basis". |0⟩ = (|+⟩ + |−⟩)/√2, so the amplitude of |+⟩ is 1/√2 and its chance is 1/2.');
 });
 
 import { guess as auditGuess } from "./bases.ts";

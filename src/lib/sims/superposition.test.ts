@@ -71,6 +71,8 @@ test('Words: odds add to 100% at every angle, mirror at 180 - d, and never claim
   assert.deepEqual(s.odds(0.125), ['13%', '87%']);
   assert.deepEqual(s.odds(0.99), ['99%', '1%']);
   assert.deepEqual(s.odds(0.995), ['over 99%', 'under 1%']);
+  assert.deepEqual(s.odds(0.01), ['1%', '99%']);
+  assert.deepEqual(s.odds(1), ['100%', '0%']); assert.deepEqual(s.odds(0), ['0%', '100%']);
 });
 
 test('Ket and vector text: two decimals, true minus sign, never -0.00', () => {
@@ -140,12 +142,10 @@ test('Guess: only "About 500" is right for 1,000 shots at 50/50', () => {
 });
 
 test('Verdict: judged on the guess, says the counts, and never says "not exactly 500" when it was 500', () => {
-  assert.match(s.verdict(500, 512), /^Right\. You got 512 zeros and 488 ones, not exactly 500 each, because each shot is random\./);
-  assert.match(s.verdict(500, 487), /^Right\./);
-  const exact = s.verdict(500, 500);
-  assert.match(exact, /^Right\. You got exactly 500 zeros and 500 ones this time\./);
-  assert.doesNotMatch(exact, /not exactly/);
-  for (const g of [0, 250, 1000]) assert.match(s.verdict(g, 503), /^Not quite\. You got 503 zeros and 497 ones\..*about 500 of each\.$/);
+  assert.equal(s.verdict(500, 512), 'Right. You got 512 zeros and 488 ones, not exactly 500 each, because each shot is random. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(500, 487), 'Right. You got 487 zeros and 513 ones, not exactly 500 each, because each shot is random. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(500, 500), 'Right. You got exactly 500 zeros and 500 ones this time. Each shot is random, so most runs land a little off. Started as 0, a Hadamard gate gives a 50/50 split.');
+  for (const g of [0, 250, 1000]) assert.equal(s.verdict(g, 503), 'Not quite. You got 503 zeros and 497 ones. Started as 0, a Hadamard gate gives a 50/50 split, so about 500 of each.');
   for (const g of s.GUESSES) assert.doesNotMatch(s.verdict(g, 503), /square the amplitude|both at once/i);
 });
 
@@ -177,6 +177,12 @@ test('Text: a second Hadamard gate sends |+> to 0 every time; the two amplitudes
   close(viaZero.re, 0.5); close(viaOne.re, -0.5); close(q.add(viaZero, viaOne).re, 0);
 });
 
+test('Text: |0> is itself a superposition of |+> and |->, with amplitudes 1/sqrt2 and 1/sqrt2', () => {
+  close(q.inner(q.plus(), q.ket0()).re, Math.SQRT1_2); close(q.inner(q.minus(), q.ket0()).re, Math.SQRT1_2);
+  const sum = q.plus().map((a, i) => q.scale(q.add(a, q.minus()[i]), Math.SQRT1_2));
+  close(sum[0].re, 1); close(q.abs(sum[1]), 0);
+});
+
 test('Text: |+> and |-> give the same 50/50 odds, yet a Hadamard gate tells them apart', () => {
   q.probs(q.plus()).forEach((p, i) => close(p, q.probs(q.minus())[i]));
   close(q.probs(q.matVec(q.H, q.plus()))[0], 1);
@@ -204,4 +210,15 @@ test('Text: a global phase changes no odds, even after a Hadamard gate', () => {
 });
 
 import { guess as auditGuess } from "./superposition.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "After a 90° rotation from 0, what is the chance of 0?");
+  assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "50%");
+  assert.match(auditGuess.why, /^With "Rotate the qubit" at 90°, where it starts, "Words" reads 50% chance of 0, 50% chance of 1\. "Ket" shows two equal amplitudes, so their squares are equal and add to 1\.$/);
+});
+
+test('Verdict, word for word', () => {
+  assert.equal(s.verdict(500, 500), 'Right. You got exactly 500 zeros and 500 ones this time. Each shot is random, so most runs land a little off. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(500, 512), 'Right. You got 512 zeros and 488 ones, not exactly 500 each, because each shot is random. Started as 0, a Hadamard gate gives a 50/50 split.');
+  assert.equal(s.verdict(250, 503), 'Not quite. You got 503 zeros and 497 ones. Started as 0, a Hadamard gate gives a 50/50 split, so about 500 of each.');
+});

@@ -47,6 +47,15 @@ test('known states: R|0> = ((1+i)/2, (1-i)/2), RR|0> = |1>, and from 1 two half 
   closeC(d[0], q.c(1)); closeC(d[1], q.c(0));
 });
 
+test('student level: the two parts of the amplitude for 0 after two half flips are i/2 and -i/2, and they cancel', () => {
+  // By hand: (1/2 + i/2)^2 = i/2 and (1/2 - i/2)^2 = -i/2.
+  const a = s.qubitState(['half']), viaZero = q.mul(s.HALF[0][0], a[0]), viaOne = q.mul(s.HALF[0][1], a[1]);
+  closeC(viaZero, q.c(0, 0.5)); closeC(viaOne, q.c(0, -0.5));
+  closeC(q.add(viaZero, viaOne), q.c(0));
+  closeC(s.HALF[0][1], q.c(0.5, -0.5)); closeC(s.HALF[1][1], q.c(0.5, 0.5)); // 1 gives the same two amplitudes, swapped
+  close(q.abs2(q.c(0.5, 0.5)), 0.25 + 0.25);
+});
+
 test('Born rule: qubit odds are |amplitude|^2 and sum to 1 on every sequence', () => {
   for (const k of SEQS) {
     const st = s.qubitState(k), [p0, p1] = s.qubitOdds(k);
@@ -160,16 +169,31 @@ test('readout: a sure bit always means a sure qubit, so the words never contradi
 });
 
 test('readout words match the odds', () => {
-  assert.match(s.describe([], 0, 0, 100), /^Both start at 0\. Bit: all 100 read 0, odds of 1 are 0%\. Qubit: all 100 read 0, odds of 1 are 0%\./);
-  const two = s.describe(['half', 'half'], 47, 100, 100);
-  assert.match(two, /Bit: 47 of 100 read 1, odds of 1 are 50%/);
-  assert.match(two, /Qubit: all 100 read 1, odds of 1 are 100%/);
-  assert.match(two, /reads 1 every time/);
-  assert.match(s.describe(['half', 'half', 'half', 'half'], 52, 0, 100), /reads 0 every time/);
-  assert.match(s.describe(['flip'], 100, 100, 100), /acts just like the bit/);
-  assert.match(s.describe(['half'], 51, 49, 100), /Same odds/);
-  assert.match(s.describe(['half', 'flip'], 51, 49, 100), /Steps: half flip, flip\./);
+  assert.equal(s.describe([], 0, 0, 100), 'Both start at 0. Bit: all 100 read 0, odds of 1 are 0%. Qubit: all 100 read 0, odds of 1 are 0%. Nothing has happened yet, so every copy reads 0. Try a half flip.');
+  assert.equal(s.describe(['half', 'half'], 47, 100, 100), 'Steps: half flip, half flip. Bit: 47 of 100 read 1, odds of 1 are 50%. Qubit: all 100 read 1, odds of 1 are 100%. Every two half flips make a full flip, so the qubit reads 1 every time. The bit\'s coin tosses stay random.');
+  assert.equal(s.describe(['half', 'half', 'half', 'half'], 52, 0, 100), 'Steps: half flip, half flip, half flip, half flip. Bit: 52 of 100 read 1, odds of 1 are 50%. Qubit: all 100 read 0, odds of 1 are 0%. Every two half flips make a full flip, so the qubit reads 0 every time. The bit\'s coin tosses stay random.');
+  assert.equal(s.describe(['flip'], 100, 100, 100), 'Steps: flip. Bit: all 100 read 1, odds of 1 are 100%. Qubit: all 100 read 1, odds of 1 are 100%. With full flips only, the qubit acts just like the bit.');
+  assert.equal(s.describe(['half'], 51, 49, 100), 'Steps: half flip. Bit: 51 of 100 read 1, odds of 1 are 50%. Qubit: 49 of 100 read 1, odds of 1 are 50%. Same odds, so they look the same. Try one more half flip.');
+  assert.equal(s.describe(['half', 'flip'], 51, 49, 100), 'Steps: half flip, flip. Bit: 51 of 100 read 1, odds of 1 are 50%. Qubit: 49 of 100 read 1, odds of 1 are 50%. Same odds, so they look the same. Try one more half flip.');
 });
 
 import { guess as auditGuess } from "./qubit.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Always 1"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "On the ideal qubit, what do two half flips from 0 give, with no measurement between?");
+  assert.deepEqual(auditGuess.choices, ["Always 0", "Always 1", "50/50"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "Always 1");
+  assert.equal(auditGuess.why, 'Press "Half flip" twice. The Qubit "Odds" read 0% for 0 and 100% for 1, because two half flips make one full flip, while the Bit "Odds" stay 50% for 0 and 50% for 1.');
+});
+
+test('readout, word for word', () => {
+  assert.equal(s.describe([], 0, 0, 100), 'Both start at 0. Bit: all 100 read 0, odds of 1 are 0%. Qubit: all 100 read 0, odds of 1 are 0%. Nothing has happened yet, so every copy reads 0. Try a half flip.');
+  assert.equal(s.describe(['half', 'half'], 47, 100, 100), "Steps: half flip, half flip. Bit: 47 of 100 read 1, odds of 1 are 50%. Qubit: all 100 read 1, odds of 1 are 100%. Every two half flips make a full flip, so the qubit reads 1 every time. The bit's coin tosses stay random.");
+  assert.equal(s.describe(['flip'], 100, 100, 100), 'Steps: flip. Bit: all 100 read 1, odds of 1 are 100%. Qubit: all 100 read 1, odds of 1 are 100%. With full flips only, the qubit acts just like the bit.');
+  assert.equal(s.describe(['flip', 'half'], 51, 49, 100), 'Steps: flip, half flip. Bit: 51 of 100 read 1, odds of 1 are 50%. Qubit: 49 of 100 read 1, odds of 1 are 50%. Same odds, so they look the same. Try one more half flip.');
+  assert.equal(s.stepsText([]), 'none yet');
+});
+
+test('a coin toss flips for exactly half of the draws: below 1/2 yes, at 1/2 no', () => {
+  assert.deepEqual(s.readBits(['half'], 1, () => 0.5 - 2 ** -32), [1]);
+  assert.deepEqual(s.readBits(['half'], 1, () => 0.5), [0]);
+});

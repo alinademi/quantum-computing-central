@@ -124,7 +124,8 @@ const tally = (zeros: number, n: number): string =>
 /** The readout: where the point is, the odds its height gives, and the counts from one measured batch. */
 export function describe(theta: number, phi: number, zeros?: number, n = COPIES): string {
   const [p0, p1] = percents(odds(theta, phi)[0]);
-  let s = `${place(theta, phi)} Its height is z = ${num(pointOf(theta, phi)[2])}, so the odds are ${p0} for 0 and ${p1} for 1.`;
+  const z = pointOf(theta, phi)[2], sign = Math.abs(z * 100 - Math.round(z * 100)) < 1e-9 ? '=' : '≈';
+  let s = `${place(theta, phi)} Its height is z ${sign} ${num(z)}, so the odds are ${p0} for 0 and ${p1} for 1.`;
   if (zeros !== undefined) s += ` Of ${n} fresh copies, each measured once, ${tally(zeros, n)}.`;
   return s;
 }

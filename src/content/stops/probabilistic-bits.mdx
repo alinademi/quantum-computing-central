@@ -18,9 +18,9 @@ Flip a coin and cover it with your hand. It has already landed, heads or tails, 
 
 A computer bit is 0 or 1. Call heads 0 and tails 1, and the covered coin is a random bit: a bit you know only by its chances. We write the two chances as a pair, the chance of 0 first. A fair coin is ½ and ½. A trick coin that lands heads three times out of four is ¾ and ¼. The chances are never below zero, and they add up to 1.
 
-Lift your hand and you see one side, never the chances. To see them, flip many times and count.
+Lift your hand and you see one side, never the chances. To get close to them, flip many times and count.
 
-A qubit grows out of this picture, but here the coin picture breaks. A pure qubit state has amplitudes, not chances, and amplitudes can cancel out. Chances never do.
+A qubit grows out of this picture, but here the coin picture breaks. A qubit in a pure state, its simplest kind, has a number called an amplitude for each result, and the amplitudes set the chances. Amplitudes can be negative, so they can cancel out. Chances never do.
 
 </Depth>
 
@@ -30,9 +30,9 @@ A bit is 0 or 1. A random bit is one you know only by its chances. Its probabili
 
 The sure bits are $(1, 0)$ and $(0, 1)$, written $|0\rangle$ and $|1\rangle$. Every random bit is a weighted sum of them: $(0.75, 0.25) = 0.75|0\rangle + 0.25|1\rangle$.
 
-Look and you see 0 or 1, never the vector. Your vector then becomes $|0\rangle$ or $|1\rangle$: the bit did not change, but what you know did. The vector shows only in the counts over many flips.
+Look and you see 0 or 1, never the vector. Your vector then becomes $|0\rangle$ or $|1\rangle$: the bit did not change, but what you know did. The vector shows only over many flips: the share of 1s settles near the chance of 1.
 
-A pure [qubit](/learn/qubit/) state keeps the vector, but each entry is an amplitude. The chance of a result is $|\text{amplitude}|^2$. Amplitudes can be negative or complex, so they can cancel; chances cannot.
+A [qubit](/learn/qubit/) in a pure state, its simplest kind, also has a vector, but each entry is an amplitude. The chance of a result is $|\text{amplitude}|^2$, the amplitude's size times itself. An amplitude can be negative, or a complex number $x + yi$, where $i^2 = -1$ and $|x + yi|^2 = x^2 + y^2$. So amplitudes can cancel; chances cannot.
 
 </Depth>
 
@@ -44,9 +44,9 @@ $$
 p = (p_0, p_1)^{\mathsf T} = p_0|0\rangle + p_1|1\rangle,
 $$
 
-with $p_0, p_1 \ge 0$ and $p_0 + p_1 = 1$. Here $|0\rangle = (1, 0)^{\mathsf T}$ and $|1\rangle = (0, 1)^{\mathsf T}$ are the standard basis vectors. All probability vectors of a bit fill the line segment from $|0\rangle$ to $|1\rangle$, whose two ends are the only deterministic states.
+with $p_0, p_1 \ge 0$ and $p_0 + p_1 = 1$ ($\mathsf T$ turns the row into a column). Here $|0\rangle = (1, 0)^{\mathsf T}$ and $|1\rangle = (0, 1)^{\mathsf T}$ are the standard basis vectors. All probability vectors of a bit fill the line segment from $|0\rangle$ to $|1\rangle$, whose two ends are the only deterministic states.
 
-A nondestructive observation gives $a$ with probability $p_a$, and the description becomes $|a\rangle$: what you know changes, not the bit. In general a single outcome does not identify an unknown $p$. Over $N$ independent flips the count of 1s is binomial, with mean $Np_1$ and standard deviation $\sqrt{Np_0p_1}$, so the standard deviation of the observed share is $\sqrt{p_0p_1/N}$. It shrinks as $1/\sqrt{N}$ for nontrivial odds; individual runs need not improve monotonically.
+A nondestructive observation gives $a$ with probability $p_a$, and the description becomes $|a\rangle$: what you know changes, not the bit. In general a single outcome does not identify an unknown $p$. Over $N$ independent flips the count of 1s is binomial, with mean $Np_1$ and standard deviation $\sqrt{Np_0p_1}$, so the standard deviation of the observed share is $\sqrt{p_0p_1/N}$. For $0 < p_1 < 1$ it shrinks as $1/\sqrt{N}$, while the standard deviation of the count grows as $\sqrt{N}$: the share closes in on $p_1$, but the count does not close in on $Np_1$. A single run need not get closer at every step.
 
 A pure [qubit](/learn/qubit/) state keeps the vector and the basis but changes the entries and the norm:
 
@@ -54,13 +54,15 @@ $$
 |\psi\rangle = \alpha|0\rangle + \beta|1\rangle,
 $$
 
-with complex $\alpha, \beta$ and $|\alpha|^2 + |\beta|^2 = 1.$ A measurement gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$ (the Born rule). "Entries add up to 1" (1-norm equal to 1) becomes "squared magnitudes add up to 1" (2-norm equal to 1). Fixed memoryless classical transitions change probability vectors by [stochastic matrices](/learn/stochastic-matrices/), closed-system qubit states by unitary matrices; open-system evolution can be noisy.
+with complex $\alpha, \beta$ and $|\alpha|^2 + |\beta|^2 = 1.$ A measurement in the standard basis gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$ (the Born rule). "Entries add up to 1" (1-norm equal to 1) becomes "squared magnitudes add up to 1" (2-norm equal to 1). Fixed memoryless classical steps change probability vectors by [stochastic matrices](/learn/stochastic-matrices/), which keep the entries at least 0 with sum 1. A closed qubit, with no noise, changes by [unitary matrices](/learn/unitary-matrices/), which keep the 2-norm. An open system can be noisy.
 
-Same odds do not mean same state. Started as $|0\rangle$, a Hadamard gate gives $|+\rangle = (|0\rangle + |1\rangle)/\sqrt{2}$, which reads 0 or 1 at 50/50, like a fair coin. A second Hadamard gives $|0\rangle$ every time, because the two contributions to the amplitude of 1 cancel. A qubit set to $|0\rangle$ or $|1\rangle$ by a fair coin flip gives 50/50 after one Hadamard or two: each case alone gives 50/50, so nothing cancels. More at [Superposition](/learn/superposition/).
+Same odds do not mean same state. An ideal Hadamard gate sends $|0\rangle$ to $|{+}\rangle = (|0\rangle + |1\rangle)/\sqrt{2}$ and $|1\rangle$ to $|{-}\rangle = (|0\rangle - |1\rangle)/\sqrt{2}$. Started as $|0\rangle$, one Hadamard gives 0 or 1 at 50/50, like a fair coin. A second one gives $|0\rangle$ every time, because the two contributions to the amplitude of 1, $+\tfrac12$ and $-\tfrac12$, cancel.
+
+Now let a fair coin flip set the qubit to $|0\rangle$ or $|1\rangle$. One Hadamard gives 50/50 in each case, so 50/50 overall. Two Hadamards undo each other, so the qubit is back where the coin put it, and the odds are again 50/50. The chances of the two cases add; they never cancel. More at [Superposition](/learn/superposition/).
 
 </Depth>
 
-<Lab title="Flip a random bit" intro="Set the chance of 1 and flip once to see your vector change when you look, then flip hundreds and watch the counts close in on the dashed lines." model={["Classical demo", "Sampled from ideal model"]}>
+<Lab title="Flip a random bit" intro="Set the chance of 1 and flip once to see your vector change when you look, then flip hundreds and compare each count with its dashed line." model={["Classical demo", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <TrySteps steps={[
     'Press "Flip once". In "Last flip, after you look", one chance is now 1 and the other is 0.',

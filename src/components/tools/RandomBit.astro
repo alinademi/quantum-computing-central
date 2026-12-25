@@ -68,7 +68,7 @@ const presets = [
 </qce-random-bit>
 
 <script>
-  import { CAP, fromPercent, flip, seen, expected, spread, fmt, ket, pair, approx, pileGrid, slot, fillHeight } from '../../lib/sims/probabilistic-bits.ts';
+  import { CAP, fromPercent, flip, seen, expected, spread, fmt, ket, pair, approx, some, pileGrid, slot, fillHeight } from '../../lib/sims/probabilistic-bits.ts';
   import type { Bit, PVec } from '../../lib/sims/probabilistic-bits.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, pct } from '../../lib/draw.ts';
 
@@ -119,7 +119,7 @@ const presets = [
       function predict(N: number): string {
         if (v[0] === 0 || v[1] === 0) return `The vector ${pair(v)} says every flip gives ${v[1] ? 1 : 0}.`;
         const [e0, e1] = expected(v, N);
-        return `The vector predicts about ${approx(e0)} zeros and ${approx(e1)} ones, give or take ${approx(spread(v, N))} each.`;
+        return `The vector predicts about ${some(e0, 'zero')} and ${some(e1, 'one')}, give or take ${approx(spread(v, N))} each.`;
       }
 
       function say() {

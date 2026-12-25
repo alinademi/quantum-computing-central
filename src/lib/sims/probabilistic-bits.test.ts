@@ -24,6 +24,7 @@ test('probability vector rules: entries never negative, entries add up to 1', ()
   for (const v of [[3 / 4, 1 / 4], [1, 0], [0, 1], [0.5, 0.5], [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6]]) assert.ok(b.isProbVec(v), String(v));
   assert.equal(b.isProbVec([-0.1, 1.1]), false, 'negative entry');
   assert.equal(b.isProbVec([0.5, 0.6]), false, 'sum is not 1');
+  assert.equal(b.isProbVec([0.2, 0.3]), false, 'sum is below 1');
   assert.equal(b.isProbVec([NaN, 1]), false);
   assert.equal(b.isProbVec([]), false);
   // Amplitude vectors of qubits are not probability vectors: |+> sums to sqrt 2, |-> has a negative entry.
@@ -98,6 +99,21 @@ test('the share of 1s closes in like 1 over the square root of n: 4 times the fl
   for (const n of [10, 100, 1000]) close(b.spread(v, n) / n / (b.spread(v, 4 * n) / (4 * n)), 2, 1e-9);
 });
 
+test('more flips: the count strays further from its dashed line on average, only the share closes in', () => {
+  // Exact mean of |count - n p| from the binomial odds, built one flip at a time; no sim code.
+  const stray = (n: number, p: number) => {
+    let odds = [1];
+    for (let i = 0; i < n; i++) odds = Array.from({ length: i + 2 }, (_, k) => (odds[k] ?? 0) * (1 - p) + (odds[k - 1] ?? 0) * p);
+    return odds.reduce((t, w, k) => t + w * Math.abs(k - n * p), 0);
+  };
+  close(stray(100, 0.25), 3.44, 0.005); close(stray(1000, 0.25), 10.92, 0.005);
+  for (const p of [0.1, 0.25, 0.5]) for (const n of [100, 200, 500]) {
+    assert.ok(stray(2 * n, p) > stray(n, p));
+    assert.ok(stray(2 * n, p) / (2 * n) < stray(n, p) / n);
+    assert.ok(b.spread([1 - p, p], 2 * n) > b.spread([1 - p, p], n));
+  }
+});
+
 test('simulated batches match the predicted mean and spread', () => {
   const v = b.fromPercent(30), n = 100, runs = 4000, r = q.rng(42);
   const counts = Array.from({ length: runs }, () => { let ones = 0; for (let i = 0; i < n; i++) ones += b.flip(v, r); return ones; });
@@ -127,6 +143,9 @@ test('display text: entries, kets, pairs and rough numbers', () => {
   assert.equal(b.approx(4.33), '4.3');
   assert.equal(b.approx(0.1), '0.1');
   assert.equal(b.approx(0), '0');
+  assert.equal(b.some(75, 'zero'), '75 zeros');
+  assert.equal(b.some(1.01, 'one'), '1 one');
+  assert.equal(b.some(0.5, 'one'), '0.5 ones');
 });
 
 test('pile grid holds exactly CAP dots and fits its box', () => {
@@ -182,7 +201,15 @@ test('a qubit set to |0> or |1> by a fair coin flip gives 0 half the time after 
   close(q.probs(q.matVec(q.H, q.plus()))[0], 1);
   // After one Hadamard each case alone gives 50/50, so the coin-picked qubit does too.
   for (const s of [q.ket0(), q.ket1()]) close(q.probs(q.matVec(q.H, s))[0], 0.5);
+  // After two, each case alone is sure again (not 50/50): the qubit is back where the coin put it.
+  close(q.probs(HH(q.ket0()))[0], 1); close(q.probs(HH(q.ket1()))[1], 1);
 });
 
 import { guess as auditGuess } from "./probabilistic-bits.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "25"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "If the chance of 1 is 25%, what is the expected count of 1s in 100 independent flips?");
+  assert.deepEqual(auditGuess.choices, ["25", "50", "75"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "25");
+  // The reason names the right pile and the right product.
+  assert.equal(auditGuess.why, 'With "Chance of 1" at 25%, press "Flip 100". The dashed line in the "Gave 1" pile marks the expected count, 100 times 0.25 = 25; your count is random, so it lands near the line but is not promised to touch it.');
+});

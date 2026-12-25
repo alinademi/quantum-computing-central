@@ -60,5 +60,23 @@ export function usualRange(n: number): { lo: number; hi: number } {
   return { lo: Math.max(0, Math.ceil(half - spread)), hi: Math.min(n, Math.floor(half + spread)) };
 }
 
+/** What the reader did last: added bits, ran both rows again (with the rows before), or moved the seed. */
+export type Act = { kind: 'flip' | 'seed' } | { kind: 'again'; prevQ: Bit[]; prevP: Bit[] };
+
+/** The sentence under the lab: q is the browser row, p the row of the weak LCG from this seed. */
+export function readout(act: Act, seed: number, q: Bit[], p: Bit[]): string {
+  const n = q.length, kq = ones(q), kp = ones(p), { lo, hi } = usualRange(n);
+  if (act.kind === 'again') {
+    const mq = matches(act.prevQ, q), mp = matches(act.prevP, p);
+    return `Generate again, ${n} bits. Weak LCG, seed ${seed}: ${mp === n ? `all ${n}` : `${mp} of ${n}`} bits are the same as last time, because the seed fixes them. ` +
+      `Browser crypto: ${mq} of ${n} match last time. Its hidden state was not reset. Independent fair bits typically match ${lo} to ${hi} times.`;
+  }
+  if (act.kind === 'seed') return `Seed ${seed}: ${kp} ones in ${n}. Each seed fixes its own list of bits. Go back to an earlier seed and you get its bits again.`;
+  const usual = [kq, kp].every((k) => k >= lo && k <= hi);
+  return `${n} bits in each row. Browser crypto: ${kq} ones. Weak LCG, seed ${seed}: ${kp} ones. Fair coins usually give ${lo} to ${hi} ones in ${n}` +
+    (usual ? ', and both rows do, so counting alone cannot tell them apart.' : '. A count outside that happens now and then.') +
+    (n >= MAX_BITS ? ' The rows are full. Press Generate again, or change the seed.' : '');
+}
+
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "Generate 32 bits twice with the same exposed seed. How many match?", choices: ["None", "About 16", "All 32"], answer: matches(lcgBits(1,32),lcgBits(1,32))===32 ? 2 : 1, why: 'Press "Generate again": the readout says all 32 bits of the weak LCG match last time, because the seed in "Exposed LCG seed" fixes them. The browser crypto bits have no exposed seed, so only about half match.'});
+export const guess = makeGuess({question: "Generate 32 bits twice with the same exposed seed. How many match?", choices: ["None", "About 16", "All 32"], answer: matches(lcgBits(1,32),lcgBits(1,32))===32 ? 2 : 1, why: 'Press "Generate again": the readout says all the bits of the weak LCG match last time, because the seed in "Exposed LCG seed" fixes them. The browser crypto bits have no exposed seed, so only about half match.'});

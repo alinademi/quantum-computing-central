@@ -2419,6 +2419,83 @@ for (const [id, lab] of Object.entries(labs591)) if (lab.fold.length) test(`/lea
   assert.equal(await fold.evaluate(el => el.open), false, 'Space closes it');
 }));
 
+// First physics labs (#649): the parts of one readout must agree with each other and with the setting, so a swapped or unwired lab fails.
+const setRange = (tool, value) => tool.locator('input[type="range"]').evaluate((el, v) => {
+  el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+}, String(value));
+const texts = (tool, ...parts) => Promise.all(parts.map(p => tool.locator(p).innerText()));
+
+test('Bits and coins: vector, last flip, piles and words agree (#649)', { timeout: 180_000 }, () => visit(390, '/learn/probabilistic-bits/', async page => {
+  const tool = await readyLab(page, { tag: 'qce-random-bit' });
+  const once = tool.getByRole('button', { name: 'Flip once' }), hundred = tool.getByRole('button', { name: 'Flip 100' }), clear = tool.getByRole('button', { name: 'Clear' });
+  for (const [k, sure] of [[0, 0], [100, 1]]) {
+    await setRange(tool, k);
+    await once.press('Enter');
+    assert.deepEqual(await texts(tool, '[data-b0]', '[data-b1]', '[data-a0]', '[data-a1]', '[data-aket]', '[data-n0]', '[data-n1]'),
+      sure ? ['0', '1', '0', '1', '|1⟩: it gave 1', '0', '1'] : ['1', '0', '1', '0', '|0⟩: it gave 0', '1', '0']);
+  }
+  await setRange(tool, 1);
+  assert.deepEqual(await texts(tool, '[data-b0]', '[data-b1]', '[data-bket]'), ['0.99', '0.01', '0.99|0⟩ + 0.01|1⟩']);
+  await hundred.press('Enter');
+  assert.match(await tool.locator('.tool-readout').innerText(), /predicts about 99 zeros and 1 one, give or take 1 each\.$/);
+  await clear.press('Enter');
+  for (let i = 0; i < 10; i++) await hundred.press('Enter');
+  const [n0, n1, words] = await texts(tool, '[data-n0]', '[data-n1]', '.tool-readout');
+  assert(words.includes(`1,000 flips so far: ${n0} zero`) && words.includes(` and ${n1} one`), words);
+  assert(Number(n1) < 60, 'At a 1% chance of 1, about 10 of 1,000 flips give 1 (60 is over 15 standard deviations away)');
+}));
+
+test('Double slit: the marker and the spacing change the detections, not only the words (#649)', { timeout: 180_000 }, () => visit(1280, '/learn/double-slit/', async page => {
+  const tool = await readyLab(page, { tag: 'qce-double-slit' });
+  await tool.locator('canvas').scrollIntoViewIfNeeded();
+  // Share of painted pixels in a thin column of the dot plate, y mm from the center.
+  const ink = y => tool.locator('canvas').evaluate((el, mm) => {
+    const x = Math.round(((mm + 50) / 100) * el.width), h = Math.round(el.height * 0.6), w = Math.max(3, Math.round(el.width * 0.004));
+    const d = el.getContext('2d').getImageData(x - (w >> 1), 0, w, h).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++;
+    return n / (w * h);
+  }, y);
+  const landed = () => page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '5,000');
+  await landed();
+  assert(await ink(2.5) < 0.2 * await ink(0), 'No mark, 0.10 mm: dark at 2.5 mm');
+  await setRange(tool, 200);
+  await landed();
+  assert(await ink(2.5) > 0.5 * await ink(0), 'No mark, 0.20 mm: bright at 2.5 mm');
+  await setRange(tool, 100);
+  await tool.getByRole('switch', { name: 'Mark which slit' }).press('Space');
+  await landed();
+  assert(await ink(2.5) > 0.5 * await ink(0), 'Marked: no dark stripe at 2.5 mm');
+  assert.match(await tool.locator('.tool-readout').innerText(), /a marker records which slit .* the stripes vanish\./);
+}));
+
+test('Qubit: amplitudes, odds, counts and words agree (#649)', { timeout: 180_000 }, () => visit(390, '/learn/qubit/', async page => {
+  const tool = await readyLab(page, { tag: 'qce-qubit-vs-bit' });
+  const half = tool.getByRole('button', { name: 'Half flip', exact: true }), flip = tool.getByRole('button', { name: 'Flip', exact: true });
+  await flip.press('Enter');
+  assert.deepEqual(await texts(tool, '[data-amps]', '[data-lane="bit"] [data-odds]', '[data-lane="qubit"] [data-odds]'), ['0 for 0, 1 for 1', '0% for 0, 100% for 1', '0% for 0, 100% for 1']);
+  assert.deepEqual(await tool.locator('[data-n]').allInnerTexts(), ['0', '100', '0', '100']);
+  await half.press('Enter');
+  assert.equal(await tool.locator('[data-amps]').innerText(), '0.5−0.5i for 0, 0.5+0.5i for 1');
+  const [bit0, bit1, qubit0, qubit1] = await tool.locator('[data-n]').allInnerTexts();
+  assert.deepEqual([Number(bit0) + Number(bit1), Number(qubit0) + Number(qubit1)], [100, 100]);
+  assert((await tool.locator('.tool-readout').innerText()).startsWith(`Steps: flip, half flip. Bit: ${bit1} of 100 read 1, odds of 1 are 50%. Qubit: ${qubit1} of 100 read 1, odds of 1 are 50%.`));
+}));
+
+test('Superposition: the four views agree away from the middle, and the run counts match the words (#649)', { timeout: 180_000 }, () => visit(390, '/learn/superposition/', async page => {
+  const tool = await readyLab(page, { tag: 'qce-four-ways' });
+  await setRange(tool, 120);
+  assert.deepEqual(await texts(tool, '[data-words]', '[data-ket]', '[data-a]', '[data-b]'), ['25% chance of 0, 75% chance of 1.', '|ψ⟩ ≈ 0.50|0⟩ + 0.87|1⟩', '0.50', '0.87']);
+  assert.equal(await tool.locator('[data-gate]').textContent(), 'RY 120°');
+  assert.equal(await tool.locator('.dots i.z').count(), Number(await tool.locator('[data-z]').innerText()));
+  const run = await readyLab(page, { tag: 'qce-guess-run' });
+  await run.getByRole('radio', { name: 'About 500' }).press('Space');
+  await run.getByRole('button', { name: 'Run 1,000 shots' }).press('Enter');
+  const [zeros, ones, words] = await texts(run, '[data-n="0"]', '[data-n="1"]', '.tool-readout');
+  assert.equal(Number(zeros) + Number(ones), 1000);
+  assert(words.startsWith('Right.') && words.includes(`${zeros} zeros and ${ones} ones`), words);
+}));
+
 test('a stop not in the beginner labs has no Try this and no fold (#591)', { timeout: 180_000 }, () => visit(390, '/learn/bases/', async page => {
   assert.equal(await tryList(page).count(), 0);
   assert.equal(await page.locator('summary', { hasText: 'More controls' }).count(), 0);

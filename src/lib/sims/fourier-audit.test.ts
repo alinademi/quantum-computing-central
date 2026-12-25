@@ -44,8 +44,8 @@ function pathReference(n:number,den:number,start:(number|null)[],inverse:boolean
  return results;
 }
 test('all QFT and phase-estimation menu prefixes agree in exact support and amplitude with CRT path oracle',()=>{
- for(const n of [2,3,4])for(const input of ['Basis 1','Even positions','Every fourth position','Uniform'])for(const reverse of [false,true]){
-  const start=values(2**n).map(i=>input==='Basis 1'?(i===1?0:null):i%(input==='Even positions'?2:input==='Every fourth position'?4:1)===0?0:null);
+ for(const n of [2,3,4])for(const input of ['Basis 1','Even positions','Every third position','Every fourth position','Uniform'])for(const reverse of [false,true]){
+  const start=values(2**n).map(i=>input==='Basis 1'?(i===1?0:null):i%(input==='Even positions'?2:input==='Every third position'?3:input==='Every fourth position'?4:1)===0?0:null);
   const refs=pathReference(n,1,start,reverse),steps=qft.run({n:String(n),input,inverse:reverse?'Inverse QFT':'QFT'});
   assert.equal(steps.length,refs.length);
   steps.forEach((s,k)=>s.state!.forEach((z,i)=>{assert.equal(z.re!==0||z.im!==0,refs[k].support[i]);close(z.re,refs[k].re[i]);close(z.im,refs[k].im[i]);}));

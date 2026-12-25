@@ -199,6 +199,27 @@ test('lab text: the sentence for each mode and count', () => {
   assert.equal(readout(prepare(1), 'fresh', t(0, 10, 20)), '10 runs. First results: 0 gave 0 and 10 gave 1. The Born rule odds predict about 0 and 10. Fresh copies matched the first result 20 of 20 times (100%); expected 100%. This state always gives the same result, so even fresh copies agree.');
 });
 
+test('lab text: |0⟩ always repeats too, and a failed repeat would be shown', () => {
+  assert.match(readout(prepare(0), 'fresh', { runs: 1, zeros: 1, ones: 0, repeats: 2, matches: 2 }), /This state always gives the same result, so even fresh copies agree\.$/);
+  assert.match(readout(prepare(0), 'same', { runs: 10, zeros: 10, ones: 0, repeats: 20, matches: 19 }), / 19 of 20 repeats matched their first result\.$/);
+});
+
+test('text at the edges: 1% and 99% are plain, "≈" when only the amplitude is exact, no minus on 0.000', () => {
+  assert.equal(percent(0.01), '1%');
+  assert.equal(percent(0.99), '99%');
+  assert.equal(chance(0.71, 0.5041), '|0.710|² ≈ 50%');
+  assert.equal(chance(Math.sqrt(0.9975), 0.9975), '|0.999|² is over 99%');
+  assert.equal(ket(prepare(-0.0001)), '1.000|0⟩ + 0.000|1⟩');
+});
+
+test('bad input is refused: states, modes, counts and results', () => {
+  for (const s of [[q.c(1), q.c(1)], [q.c(0.6), q.c(0.8), q.c(0)], [q.c(NaN), q.c(0)]]) assert.throws(() => born(s), RangeError);
+  for (const [mode, times] of [['other', 3], ['same', 0], ['fresh', 1.5]] as [Mode, number][]) assert.throws(() => run(prepare(0), mode, () => 0.5, times), RangeError);
+  assert.deepEqual(run(prepare(0), 'same', () => 0.5, 1), [0]);
+  assert.throws(() => tally([[]]), RangeError);
+  assert.throws(() => tally([[0, 2 as Bit]]), RangeError);
+});
+
 test('binomial mean and spread', () => {
   const e = binomial(100, 0.25);
   close(e.mean, 25); close(e.sd, Math.sqrt(18.75));

@@ -114,8 +114,8 @@ export function chance(x: number, p: number): string {
   return `${head} ${exact ? '=' : '≈'} ${txt}`;
 }
 
-/** An expected percent: "about 54%". "over 99%", "under 1%" and the exact 0% and 100% take no "about". */
-const aboutPercent = (p: number): string => { const x = percent(p); return p <= 0 || p >= 1 || !/^\d/.test(x) ? x : `about ${x}`; };
+/** An expected percent: "about 54%". "over 99%" and the exact 100% take no "about". A match chance is never under 1/2. */
+const aboutPercent = (p: number): string => { const x = percent(p); return p >= 1 || !/^\d/.test(x) ? x : `about ${x}`; };
 
 /** The notes under the three tallies, after `runs` runs. */
 export function expected(s: State, mode: Mode, runs: number): { zeros: string; ones: string; matches: string } {

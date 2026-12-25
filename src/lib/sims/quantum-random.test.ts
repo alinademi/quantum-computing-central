@@ -206,3 +206,12 @@ test('lab text: ones, matches, usual range and seed', () => {
   assert.match(readout({ kind: 'seed' }, 42, q, p), /^Seed 42: 16 ones in 32\./);
   assert.match(readout({ kind: 'flip' }, 42, lcgBits(1, MAX_BITS), lcgBits(42, MAX_BITS)), /The rows are full\./);
 });
+
+test('lab text: the usual range 11 to 21 includes both ends, for each row, and a changed row is not called the same', () => {
+  const k = (n: number) => bitsOf('1'.repeat(n) + '0'.repeat(32 - n));
+  const inside = ', and both rows do, so counting alone cannot tell them apart.', outside = '. A count outside that happens now and then.';
+  for (const [a, b, end] of [[11, 21, inside], [21, 11, inside], [22, 16, outside], [16, 22, outside], [10, 16, outside], [16, 10, outside]] as const)
+    assert.equal(readout({ kind: 'flip' }, 7, k(a), k(b)), `32 bits in each row. Browser crypto: ${a} ones. Weak LCG, seed 7: ${b} ones. Fair coins usually give 11 to 21 ones in 32${end}`);
+  assert.match(readout({ kind: 'again', prevQ: k(5), prevP: k(9) }, 7, k(5), k(10)), /seed 7: 31 of 32 bits are the same .* Browser crypto: 32 of 32 match/);
+  assert.ok(readout({ kind: 'flip' }, 7, lcgBits(1, MAX_BITS), lcgBits(7, MAX_BITS)).endsWith('. The rows are full. Press Generate again, or change the seed.'));
+});

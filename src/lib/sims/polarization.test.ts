@@ -36,6 +36,10 @@ test('linear(theta) is RY(2 theta)|0>, so its Bloch vector is (sin 2theta, 0, co
   }
 });
 
+test('whole quarter turns are exact, with no rounding dust', () => {
+  assert.deepEqual([0, 90, 180, 270, -90].map((a) => pol.linear(a).map((x) => x.re + 0)), [[1, 0], [0, 1], [-1, 0], [0, -1], [0, -1]]);
+});
+
 test('orthogonal polarizations are 90 degrees apart, not 180', () => {
   for (const a of angles) close(q.abs(q.inner(pol.linear(a), pol.linear(a + 90))), 0);
 });
@@ -179,6 +183,10 @@ test('passes draws with the right chance, including for unpolarized photons', ()
   }
 });
 
+test('pileGrid keeps the largest pitch when it just fits: 10 by 10 dots of 6 px in 60 by 60', () => {
+  assert.deepEqual(pol.pileGrid(60, 60, 100), { pitch: 6, cols: 10, rows: 10 });
+});
+
 test('pileGrid fits n dots in the box', () => {
   for (const w of [30, 46, 80, 140]) for (const h of [60, 120, 200]) for (const n of [0, 1, 50, 300, 620, 1820]) {
     const g = pol.pileGrid(w, h, n);
@@ -192,7 +200,7 @@ import { guess as auditGuess } from "./polarization.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8"));
 
 test('lab text: percents keep tiny chances apart from zero', () => {
-  assert.deepEqual([0, 0.0003, 0.125, 0.09375, 1].map(pol.pct1), ['0%', 'under 0.1%', 'about 12.5%', 'about 9.4%', '100%']);
+  assert.deepEqual([0, 0.0003, 0.001, 0.125, 0.09375, 1].map(pol.pct1), ['0%', 'under 0.1%', 'about 0.1%', 'about 12.5%', 'about 9.4%', '100%']);
 });
 
 // By hand: 1/2 x cos^2(30) x cos^2(60) = 1/2 x 3/4 x 1/4 = 3/32 = 9.375%.

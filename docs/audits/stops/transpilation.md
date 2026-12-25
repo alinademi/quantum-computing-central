@@ -14,7 +14,7 @@
 | tr-02 | A far CNOT is SWAP, CNOT, SWAP (22) | Line of three | PROVEN | As "the needed route" it would be FALSE: four CNOTs and no SWAP also work | P2 | F3 |
 | tr-03 | A SWAP is three CNOTs (missing) | Alternating direction | PROVEN; SOURCE-VERIFIED | All 4 basis states | P2; Li p. 4; Qiskit stages | F3 |
 | tr-04 | Real tools may keep a final permutation (22, 28) | No restore | PROVEN | Reading results without the record gives the wrong qubit | P1 | F6 |
-| tr-05 | "Searching every layout and route is generally impractical" (28) | Not stated | UNRESOLVED as written; replaced | Exact statement proved: "a placement without SWAP exists" is NP-complete | P3; also Li pp. 1, 4; Sivarajah p. 21; Qiskit stages | F4 |
+| tr-05 | "Searching every layout and route is generally impractical" (28) | Not stated | UNRESOLVED as written; replaced | Exact statement proved: "a placement without SWAP exists" is NP-complete | P3, with the undirected step proved there. Directed Hamiltonian cycle: proved in Erickson, Section 12.11, PDF pp. 20 to 22; the undirected case is only stated on PDF p. 24. Also stated, citing others: Li pp. 1, 4; Sivarajah p. 21; Qiskit stages | F4 |
 | tr-06 | A transpiler finds the globally best circuit (5, myth) | Any input | FALSE | SABRE and SabreSwap are heuristic, the latter random | Li p. 5; Qiskit stages | F8 |
 | tr-07 | Stages (28) | Qiskit on 2026-12-25 | SOURCE-VERIFIED | Qiskit order: init, layout, routing, translation, optimization, scheduling. The lab cancels first and does not optimize after translation | Qiskit stages | F5 |
 | tr-08 | Passes cancel inverses, merge turns, rebuild blocks (28) | Typical | SOURCE-VERIFIED | none broke | Qiskit stages; Sivarajah p. 13 | none |
@@ -27,7 +27,11 @@
 
 **P2.** (a, b) → (a, a⊕b) → (b, a⊕b) → (b, a). For the far CNOT with sites 0, 1, 2: (a,b,c) → (a,a⊕b,c) → (a,a⊕b,a⊕b⊕c) → (a,b,a⊕b⊕c) → (a,b,a⊕c). Both hold for all bits, so for all states by linearity.
 
-**P3.** In NP: a placement is checked gate by gate. Hard: for a graph G with n ≥ 3 sites, links in both directions, take the circuit CNOT(0,1), …, CNOT(n−1,0) on n qubits. A placement puts one qubit on each site. No SWAP is needed exactly if each neighboring pair of the ring sits on a link, that is, if the ring is a closed tour through all sites of G. That is the undirected Hamiltonian cycle problem, NP-hard by Erickson, Section 12.11. A method for the fewest SWAPs would tell if zero is enough, so it is NP-hard. Attack: all 1,096 labeled graphs on 3, 4 and 5 sites, a placement search against a separate path search for the tour: they agree on every graph.
+**P3.** In NP: a placement is checked gate by gate. Hard: for a graph G with n ≥ 3 sites, links in both directions, take the circuit CNOT(0,1), …, CNOT(n−1,0) on n qubits. A placement puts one qubit on each site. No SWAP is needed exactly if each neighboring pair of the ring sits on a link, that is, if the ring is a closed tour through all sites of G. That is the undirected Hamiltonian cycle problem, NP-hard by P4. A method for the fewest SWAPs would tell if zero is enough, so it is NP-hard. Attack: all 1,096 labeled graphs on 3, 4 and 5 sites, a placement search against a separate path search for the tour: they agree on every graph.
+
+**P4.** The undirected Hamiltonian cycle problem is NP-hard. Erickson, Section 12.11 (PDF pp. 20 to 22), proves this for directed graphs. Take a directed graph D with at least two vertices and no arc from a vertex to itself. Build an undirected graph H: each vertex v becomes a path v_in, v_mid, v_out with two edges, and each arc u→v becomes the edge between u_out and v_in. H has 3 times as many vertices, so building it is fast.
+A tour of D gives a tour of H: replace each v by v_in, v_mid, v_out, and each arc by its edge. Now take a tour of H. v_mid has only two neighbors, v_in and v_out, so the tour passes the three in a row. Walk the tour so that one vertex is passed as in, mid, out. From v_out the walk cannot go back to v_mid, and the only other neighbors of v_out are vertices w_in, with an arc v→w. At w_in one tour neighbor is v_out and the other must be w_mid, so the walk goes on to w_mid and w_out. So every vertex is passed as in, mid, out, and the arcs used, in this order, are a tour of D. So D has a tour exactly if H has one.
+Attack: all 4,164 directed graphs on 2, 3 and 4 labeled vertices, a search over orders in D against a path search in H with 6, 9 and 12 vertices. They agree on every graph; 1,210 have a tour.
 
 ## Lab comparison
 
@@ -51,7 +55,7 @@ All opened logged out on 2026-12-25, HTTP 200. Copies are kept outside Git.
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages | 519f583a67aee955dba7bbb0e58234f78fa6d919acef0abeb61ba622e346e752 | All six stages |
 | li-2019-sabre | https://arxiv.org/pdf/1809.02573v2 | c19502a06c680ceb4fa56bded6065596e4a49ec439c84aebfb3256e0490f9baa | PDF pp. 1, 4, 5, 6; Section IV.B, Algorithm 1 |
 | sivarajah-2020-tket | https://arxiv.org/pdf/2003.10611v2 | 15bc29ac7b92d87c8252884252d18c53555fd19ae214d0fab402f61de83f753c | PDF pp. 13, 19, 21; Sections 5 and 7 |
-| erickson-2019-algorithms (inline link) | https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf, 1st edition, June 2019, CC BY 4.0 | bda16393fa1bde29351dd1d483b496bf76fd39bedf3349431456cd1999f14925 | PDF pp. 20 to 24, printed 398 to 402, Section 12.11. The step from directed to undirected graphs is stated there and left as an exercise |
+| erickson-2019-algorithms (inline link) | https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf, 1st edition, June 2019, CC BY 4.0 | bda16393fa1bde29351dd1d483b496bf76fd39bedf3349431456cd1999f14925 | PDF pp. 20 to 24, printed 398 to 402, Section 12.11. PDF pp. 20 to 22: proof for directed graphs. PDF p. 24: the undirected case is stated and its reduction is left to the reader; P4 proves it |
 
 ## Findings
 
@@ -84,3 +88,10 @@ All opened logged out on 2026-12-25, HTTP 200. Copies are kept outside Git.
 | tr-06 | Rules of thumb; Qiskit's router makes random choices | Qiskit stages; Li p. 5 |
 | tr-07 | Qiskit's stage order as of 25 December 2026, tket's typical flow | Qiskit stages; Sivarajah p. 13 |
 | tr-10 | New Guess, answer 7 | P2 |
+
+## Changed claims, 2026-12-25, revision dc61d07cc1d8ae0f6b48865bdb66213a8ee27bea
+
+| New or changed claim | Status | Evidence |
+|---|---|---|
+| Engineer: a universal native set makes translation possible for every gate, up to a global phase (P3) | PROVEN | The universal lesson; ledger of native-gates, ng-06 |
+| tr-05: the step from directed to undirected graphs was called proved by the source, which only states it (P2). The page text did not change | PROVEN | P4 |

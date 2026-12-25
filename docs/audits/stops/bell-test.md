@@ -130,3 +130,14 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 `mutall.mjs`, with `batch-03-regressions.test.ts`: 269 changes, 33 not seen. A new script then ran each unseen change for both models with Alice's first dial at 0° and the other three in all steps of 5°, for each question pair at all steps of 2.5°, and after 250 and 1,000 rounds, and compared all chances, texts, draws and dot places with those of the real lab. None differed. Before the last repair one did: it was the 43.7% case. So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: bt-12, bt-21 and bt-23 named no page; bt-14 now names the section on superdeterminism (Myrvold et al. §8.1.2), and Goldstein §13 alone holds the equal results. In the papers of Giustina et al. and Shalm et al. the printed page is the PDF page. The PDF of Hensen et al. was cited by PDF page.
+
+## Changed claims, 2026-12-25, revision 9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf
+
+Found: the practice block below the lab used ⊕, "mod 2", AND, "Parity", a(x, λ) and p(λ), and no text for kids or students gave their meaning (P2). Fixed in `b765544c6f716622c853046cbcf5803623d49f80`. The lab called a rounded chance "exact" (P3). Fixed in `e565799ba797c85d6069bef2166490752a9f8738`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| bt-30 | Practice: a ⊕ b is 0 when the answers are equal and 1 when they differ; x AND y is 1 only when both questions are 1; so the players win when a ⊕ b = x AND y | PROVEN | All 16 cases of a, b, x, y against the rule of the game: equal answers, except for (1,1) |
+| bt-31 | Practice: a(x, λ) is the answer of Alice, set by her question and the plan; b(y, λ) is that of Bob; p(λ) is the chance of the plan; parity means even or odd, and mod 2 keeps only that | Definition | As in Proof 1. The text stands in the block, so every reading level shows it |
+| bt-32 | Practice: no plan made in advance wins with a chance above 3/4 | PROVEN | Proof 1. Before: "wins more than 3/4 of the time", which a short run can do |
+| bt-33 | Lab: "This model's exact chance: about 58.3%" | FALSE | 7/12 is exact, 58.3% is rounded. It says "chance" now |

@@ -96,3 +96,11 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 Lab unchanged. `mutall.mjs`, with `batch-03-regressions.test.ts`: 247 changes, 29 not seen. A new script then ran each unseen change for each start state and each measured qubit, with up to 200 copies, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: pm-15 (the source says only that state vectors give no general way to describe one part; the theorem is P3, so the status is PROVEN), pm-09 (the projector is on printed p. 82), and printed pages for pm-01, pm-02 and pm-10. Watrous: the printed page is the PDF page minus 6. Aaronson: the same page.
+
+## Changed claims, 2026-12-25, revision 9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf
+
+Fixed in `9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| pm-20c | The strings left are all divided by the same number, the normalization factor (kid) | PROVEN | P1: the number is √(chance), as the lab shows it, for example √0.36 = 0.6. pm-20b gave the inverse, 1/√(chance), which the lab does not show |

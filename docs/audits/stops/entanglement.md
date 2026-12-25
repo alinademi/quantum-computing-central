@@ -92,3 +92,11 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 `mutall.mjs`, with `batch-03-regressions.test.ts`: 399 changes, 66 not seen. A new script then ran each unseen change at all 101 slider values and for both sources, and compared all chances, texts, draws and dot places with those of the real lab. None differed. The plain "1%" and "99%" at the slider ends, and a draw of exactly 0, have tests now (`cedbfb387f152d04418fc69645631216d338e105`). So these changes were tried, not only read. The sentence above, that what is left cannot change a page, was written after reading the list, not after trying it: before this round it left out these cases.
 
 The cited page of every source row above was opened again on 2026-12-25. This ledger has no row with the status SOURCE-VERIFIED. The pages of the three reader links were opened again and hold what the manifest says.
+
+## Changed claims, 2026-12-25, revision 9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf
+
+Fixed in `9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| en-25 | At p = 0% the lab uses no gates, and the pair stays 00 (kid) | PROVEN | √(1−0) = 1 and √0 = 0; the lab says "Started as 00, with no gates" there |

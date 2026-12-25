@@ -97,3 +97,15 @@ Found: the lab, the Guess or their note used names that the kid text did not giv
 Lab unchanged. `mutall.mjs`, with `batch-03-regressions.test.ts`: 241 changes, 24 not seen. A new script then ran each unseen change for all 6 start states at all 65,160 axes of the sliders, and compared all chances, texts, draws and dot places with those of the real lab. None differed. So these changes were tried, not only read.
 
 The cited page of every source row above was opened again on 2026-12-25. Corrected: ba-06 and ba-08 named a section and no page. Printed pages: de Wolf, PDF page minus 12; Watrous, PDF page minus 6; Vazirani, the same.
+
+## Changed claims, 2026-12-25, revision 9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf
+
+Found: an exact 62.5% read "63% and 37%" on most axes and "62% and 38%" on a few, and rounded odds had no "about" (P3). Fixed in `a30188359b10da69fcb077cc42ba9a097537c187`. "Any other setting of the line" was not right (P3). Fixed in `9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| ba-21 | Lab: rounded odds say "about", exact ones do not; an exact half rounds up for the first answer; the two still add to 100 | PROVEN | Tested at 15 axes with 1/8, 3/8, 5/8 and 7/8, and for all p = k/10,000. At all 65,160 axes and 6 starts, each of the 192 exact halves reads one way |
+| ba-20b | With any other setting of the line the answers are b₀ and b₁ (kid) | FALSE | Tilt 180° is the same line as tilt 0°, and its ends are called b₀ and b₁ |
+| ba-20c | With any other setting of the sliders the answers are b₀ and b₁ (kid) | PROVEN | The lab names only tilt 0°, and tilt 90° with turn 0° or 90° |
+
+BB84 tracks this sim. Its lab output did not change: see [bb84](bb84.md).

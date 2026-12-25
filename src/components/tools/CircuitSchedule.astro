@@ -9,7 +9,7 @@ import { recipes } from '../../lib/sims/circuit-cost.ts';
   <canvas aria-hidden="true"></canvas>
   <dl data-counts></dl>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">This is a logical schedule diagram, not a measurement experiment. Each column is one layer of the selected schedule. Circuit depth is the earliest-layer depth for the fixed order, not the length of a deliberately serial schedule. The same gate on two wires occupies both rows. Hardware constraints can change the schedule.</p>
+  <p class="note">This is a logical schedule diagram, not a measurement experiment. Each column is one layer of the selected schedule. Circuit depth is the earliest-layer depth for the fixed order, not the length of a deliberately serial schedule. A CNOT occupies both of its rows: C is its control and X its target. Hardware constraints can change the schedule.</p>
 </qce-circuit-schedule>
 <script>
   import { recipes,layers,lab } from '../../lib/sims/circuit-cost.ts';
@@ -23,7 +23,7 @@ import { recipes } from '../../lib/sims/circuit-cost.ts';
         const left=25,sw=(w-left-6)/depth,sh=(h-38)/3,x=(l:number)=>left+(l-.5)*sw,y=(wire:number)=>28+(wire+.5)*sh;
         ctx.font='11px monospace';ctx.textAlign='center';ctx.fillStyle=p.ink;
         for(let l=1;l<=depth;l++)ctx.fillText(String(l),x(l),15);
-        for(let i=0;i<3;i++){ctx.fillText('q'+i,13,y(i)+4);for(let j=0;j<depth*12;j++)dot(ctx,left+(j+.5)*sw/12,y(i),.7,p.rule);}
+        for(let i=0;i<3;i++){ctx.fillStyle=p.ink;ctx.fillText('q'+i,13,y(i)+4);for(let j=0;j<depth*12;j++)dot(ctx,left+(j+.5)*sw/12,y(i),.7,p.rule);}
         ops.forEach((o,i)=>{const l=ls[i],cx=x(l);if(o.wires.length===2){const [a,b]=o.wires;for(let j=0;j<=20;j++)dot(ctx,cx,y(a)+(y(b)-y(a))*j/20,1,p.signal);}
           o.wires.forEach((wire,j)=>{const cy=y(wire),bw=Math.min(32,sw-5);ctx.fillStyle=p.paper;ctx.fillRect(cx-bw/2,cy-12,bw,24);ctx.strokeStyle=p.ink;ctx.strokeRect(cx-bw/2,cy-12,bw,24);ctx.fillStyle=p.ink;ctx.font='12px monospace';ctx.fillText(o.name==='CNOT'?(j===0?'C':'X'):o.name,cx,cy+4);});
         });
@@ -40,7 +40,7 @@ import { recipes } from '../../lib/sims/circuit-cost.ts';
 <style>
   qce-circuit-schedule{display:grid;gap:var(--s3)}
   .controls{display:flex;flex-wrap:wrap;gap:var(--s2)}
-  label{display:grid;gap:var(--s1);min-width:0;flex:1 1 8rem}
+  label{display:grid;gap:var(--s1);min-width:0;flex:1 1 14rem}
   select{width:100%;max-width:100%;min-width:0;min-height:2.75rem;font:inherit;color:var(--ink);background:var(--paper)}
   canvas{width:100%;height:11rem}
   dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}

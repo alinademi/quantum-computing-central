@@ -26,7 +26,9 @@ The referee picks one of four questions, each with chance 1/4 independently of t
 
 A plan fixes what each player answers when asked 0 and when asked 1. Add the four answer sums: each planned answer counts twice, so the total is even. The rule wants even, odd, odd, odd: an odd total. So every plan loses at least one question: the best wins 3 of 4. Picking a plan at random does no better.
 
-The quantum team shares three qubits that started as 000; a Hadamard gate and two CNOTs made the [GHZ state](/learn/ghz-w/) (|000⟩ + |111⟩)/√2. Asked 0, a player measures in the X basis; asked 1, in the Y basis. Each answer alone is random, yet with ideal qubits the sum always fits the rule.
+The quantum team shares three qubits that started as 000; a Hadamard gate and two CNOTs made the [GHZ state](/learn/ghz-w/) (|000⟩ + |111⟩)/√2. Asked 0, a player measures in the X basis, |±⟩ = (|0⟩ ± |1⟩)/√2; asked 1, in the Y basis, (|0⟩ ± i|1⟩)/√2. The + result means answer 0, the − result answer 1.
+
+Take question 000. Written in the X basis, the GHZ state is (|+++⟩ + |+−−⟩ + |−+−⟩ + |−−+⟩)/2. Each term has an even number of minuses, so the answers always add up to an even number. For 011, use the Y basis for Bob and Charlie: only ++−, +−+, −++ and −−− are left, always an odd sum. 101 and 110 work the same way. Each answer alone is random, yet with ideal qubits the sum always fits the rule.
 </Depth>
 
 <Depth level="engineer">

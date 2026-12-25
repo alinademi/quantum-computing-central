@@ -36,6 +36,8 @@ All 24 inputs and all three steps were driven in Chromium. States, chances, "Ent
 
 A script changed each condition, comparison, + - * /, index, call and text of `cnot.ts`, one at a time. Before: 12 of 41 changes passed the tests. After: 6 of 42. Each of the 6 was run over all 24 settings: no difference in any text or number.
 
+The browser test looked for the old concurrence label and failed; it follows the new one since b33c4400ca5fbb3526bd076fb752941d03272119.
+
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation.
 
 ## Source manifest

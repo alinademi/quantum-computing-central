@@ -29,7 +29,7 @@ Prepare helper qubits in |+⟩. Join the input qubit to the first helper, and ea
 
 **Two steps.** Call the second intended angle β. An X that is still there reverses the next angle, so use β if m = 0 and −β if m = 1. At the end there can be an X and a Z left. Track them in a classical record: you need not apply them, but you must take them into account when you read the output. This [feed-forward](/learn/mid-circuit/) is needed for general angles. For multiples of 90° it is not: there a wrong sign only gives another known byproduct.
 
-For example, take input |0⟩, α = 0°, β = 45° and first result 1. If you use +45° anyway, the squared fidelity |⟨ψ|φ⟩|² to the wanted state is 1/2, even after the record is used. With −45° it is 1.
+For example, take input |+⟩, α = 45°, β = 45° and first result 1. If you use +45° anyway, the squared fidelity |⟨ψ|φ⟩|² to the wanted state is 3/4 after the record is used, for both second results, and no other choice of X and Z gives more. With −45° it is 1.
 
 **Shape matters.** A line of qubits can do every one-qubit gate, but it cannot connect two stored qubits. A two-dimensional cluster can, and it is enough for every quantum computation. Not every entangled state is.
 

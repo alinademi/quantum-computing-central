@@ -120,6 +120,18 @@ test('four steps with angles α, β, γ, 0 give RZ(−γ) RX(−β) RZ(−α); X
  }
 });
 
+// The example on the page. Own numbers for I, X, Z, XZ on the raw output: 0, 1/2, 3/4, 3/4 and 1/2, 0, 3/4, 3/4.
+test('input |+⟩, 45°, 45°, first result 1: with +45° no X or Z gives more than 3/4, with −45° the record gives 1',async()=>{
+ const {lab}=await import('./mbqc.ts'),target=q.matVec(q.H,q.matVec(q.RZ(-Math.PI/4),q.matVec(q.H,q.matVec(q.RZ(-Math.PI/4),g.ket('+')))));
+ const F=(m:q.Matrix,s:q.State)=>q.abs2(q.inner(target,q.matVec(m,s)));
+ const want=[[0,.5,.75,.75],[.5,0,.75,.75]];
+ for(const k of [0,1]){
+  const raw=chain(g.ket('+'),Math.PI/4,Math.PI/4,false).find(b=>b.m===1&&b.k===k)!.raw;
+  [q.I,q.X,q.Z,q.matMul(q.X,q.Z)].forEach((p,i)=>close(F(p,raw),want[k][i]));
+  for(const [adapt,f] of [['No',.75],['Yes',1]] as const)close(value(lab.run({input:'+',angle:'45',correct:'Yes',mode:'Two edges',beta:'45',adapt})[3+k],'Fidelity after removing tracked Pauli factors |⟨ψ|φ⟩|²'),f,1e-6);
+ }
+});
+
 // H|+⟩ = |0⟩ and X|0⟩ = |1⟩, orthogonal to the wanted state.
 test('Guess: an ignored X byproduct ruins |0⟩',async()=>{
  const {guess}=await import('./mbqc.ts');

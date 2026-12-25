@@ -53,7 +53,8 @@ test('Given each setting, then every title, note, start, label and row reads as 
  const names=['+','0','1','−'];
  assert.deepEqual(lab.controls.map(c=>[c.label,...c.options.map(o=>o.value)]),[['Data q0',...names],['Data q1',...names],['Data readout after the helper','Z basis','X basis']]);
  for(const a of names)for(const b of names)for(const readout of ['Z basis','X basis']){
-  const steps=run('parity-measurement',{a,b,readout}),at=a+b+readout,basis='01'.includes(a)&&'01'.includes(b),start='|'+a+'⟩ |'+b+'⟩ |0⟩';
+  // The settings go in by the key of each control, as on the page.
+  const steps=run('parity-measurement',Object.fromEntries(lab.controls.map((c,i)=>[c.key,[a,b,readout][i]]))),at=a+b+readout,basis='01'.includes(a)&&'01'.includes(b),start='|'+a+'⟩ |'+b+'⟩ |0⟩';
   const results=basis?[a===b?0:1]:[0,1],name=(i:number)=>i?'odd':'even';
   assert.deepEqual(steps.map(s=>s.start),steps.map(()=>start),at);
   assert.deepEqual(steps.map(s=>s.title),['Start state','CNOT on q0, q2','CNOT on q1, q2','Measure helper',...results.map(i=>'State after the result '+name(i))],at);

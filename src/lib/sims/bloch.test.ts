@@ -104,6 +104,13 @@ test('angles() reads back the slider angles, except phi at the poles, which is 0
   }
 });
 
+test('angles() gives phi 0 at both poles, whatever the global phase', () => {
+  for (const g of [0.7, 2, -1.1]) {
+    assert.deepEqual(b.angles([q.expi(g), q.c(0)]), { theta: 0, phi: 0 });
+    assert.deepEqual(b.angles([q.c(0), q.expi(g)]), { theta: 180, phi: 0 });
+  }
+});
+
 test('at the poles phi changes nothing: at the top the state is exactly |0⟩, at the bottom e^{iφ}|1⟩, the same up to a global phase', () => {
   for (let p = 0; p < 360; p += 5) {
     assert.deepEqual(b.stateAt(0, p), q.ket0());
@@ -169,6 +176,7 @@ test('each copy gives 0 exactly when its draw is below P(0); p0 = 1 gives all 0,
   }
   assert.equal(b.zerosIn(b.results(us, 1)), b.COPIES);
   assert.equal(b.zerosIn(b.results(us, 0)), 0);
+  assert.deepEqual(b.results([0, 0.5], 0), [1, 1], 'a draw of exactly 0 still gives 1 when P(0) is 0');
 });
 
 test('fixed draws: raising P(0) only turns 1s into 0s, never back', () => {
@@ -229,6 +237,7 @@ test('percents: known values, they add to 100, and a real chance never shows as 
   assert.deepEqual(b.percents(0), ['0%', '100%']);
   assert.deepEqual(b.percents(0.5), ['50%', '50%']);
   assert.deepEqual(b.percents(0.75), ['75%', '25%']);
+  assert.deepEqual([b.percents(0.99), b.percents(0.01)], [['99%', '1%'], ['1%', '99%']]);
   assert.deepEqual(b.percents(b.odds(1, 0)[0]), ['over 99%', 'under 1%']);
   assert.deepEqual(b.percents(b.odds(179, 0)[0]), ['under 1%', 'over 99%']);
   for (let t = 1; t < 180; t++) {
@@ -253,8 +262,10 @@ test('describe: where the point is, the odds from its height, and the counts', (
     'The point is 90° down from |0⟩ and 90° around from |+⟩, on the equator: the state |+i⟩. Its height is z = 0.00, so the odds are 50% for 0 and 50% for 1.');
   assert.equal(b.describe(0, 45, 100),
     'The point is at the top: the state |0⟩. Here φ does not appear in the state at all. Its height is z = 1.00, so the odds are 100% for 0 and 0% for 1. Of 100 fresh copies, each measured once, all 100 gave 0.');
-  assert.match(b.describe(180, 10, 0), /global phase.*z = −1\.00.*0% for 0 and 100% for 1.*all 100 gave 1\./);
-  assert.match(b.describe(150, 0), /on the bottom half/);
+  assert.equal(b.describe(180, 10, 0),
+    'The point is at the bottom: the state |1⟩. Here φ only adds a global phase, which no measurement can see. Its height is z = −1.00, so the odds are 0% for 0 and 100% for 1. Of 100 fresh copies, each measured once, all 100 gave 1.');
+  assert.equal(b.describe(150, 0),
+    'The point is 150° down from |0⟩ and 0° around from |+⟩, on the bottom half. Its height is z = −0.87, so the odds are 7% for 0 and 93% for 1.');
 });
 
 // ---- Gliding between presets
@@ -312,4 +323,4 @@ test('spherePoints: n points on the unit sphere, spread with no lean to one side
 });
 
 import { guess as auditGuess } from "./bloch.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]); assert.equal(auditGuess.answer, 1); });

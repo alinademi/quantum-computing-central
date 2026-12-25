@@ -1790,6 +1790,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | complex-numbers | abramson-2021-precalc | Section 3.1, Complex Numbers | https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers |
 | complex-numbers | abramson-2021-precalc | Section 8.5, Polar Form of Complex Numbers | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers |
 | euler-formula | abramson-2021-precalc | Section 8.5, Polar Form of Complex Numbers | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers |
+| euler-formula | abramson-2021-precalc | Section 7.2, Sum and Difference Identities | https://openstax.org/books/precalculus-2e/pages/7-2-sum-and-difference-identities |
 | euler-formula | aaronson-2018-qclec | Section 3.2, Equation (3.4) (Euler's equation) | https://www.scottaaronson.com/qclec.pdf#page=22 |
 | roots-of-unity | dewolf-notes | Section 4.1, The classical discrete Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 |
 | roots-of-unity | aaronson-2018-qclec | Section 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |

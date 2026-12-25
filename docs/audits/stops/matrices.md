@@ -61,3 +61,7 @@ P3, fixed in `08b2590f953b5acc77865c0a2bf4ca1f5769749e`: L:32 and L:40 spoke of 
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay. No search for errata of the texts beyond the served versions; each used statement is proved above.
+
+## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
+
+PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; about 90 edge inputs over the ten labs of #646 included singular matrices.

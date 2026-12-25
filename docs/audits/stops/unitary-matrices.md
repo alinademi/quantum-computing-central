@@ -66,3 +66,7 @@ Retrieved 2026-12-25 without a login. Titles and authors match the registry. Cop
 ## Not checked
 
 Screen readers (#587). Physical gates on hardware: the lesson claims only the ideal model.
+
+## Independent review, 2026-12-25, revision 98ebe9be3184162c132cbedd7b7c08433c26c560
+
+PASS. The review is the `Review:` line for this revision on [#646](https://github.com/alinademi/quantum-computing-central/issues/646). The whole lesson was read at every level before this ledger, every worked number was redone by hand, and the proofs here were read step by step; the lesson was sent back once, for a comma message that was wrong for columns, and then passed.

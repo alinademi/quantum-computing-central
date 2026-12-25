@@ -15,7 +15,7 @@ export const mulGaussian = (z: Gaussian, w: Gaussian): Gaussian =>
 export const conjGaussian = (z: Gaussian): Gaussian => ({ re: z.re, im: -z.im });
 export const modulusSquared = (z: Gaussian): bigint => z.re * z.re + z.im * z.im;
 
-function integerSqrt(n: bigint): bigint {
+export function integerSqrt(n: bigint): bigint {
   if (n < 2n) return n;
   let x = n, next = (x + 1n) / 2n;
   while (next < x) {
@@ -39,7 +39,7 @@ export function formatGaussian(z: Gaussian): string {
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'z', label: 'Complex number z', initial: '3+4i', hint: 'Enter a complex integer such as 3+4i or -i.' },
+    { key: 'z', label: 'Complex number z', initial: '3+4i', hint: 'Enter a complex integer such as 3+4i or -i. In both fields a comma splits the parts: 1,5 means 1+5i.' },
     { key: 'w', label: 'Complex number w', initial: '1+i', hint: 'Enter a complex integer such as 1+i.' },
   ],
   run: values => {

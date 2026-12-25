@@ -1,6 +1,6 @@
 ---
 description: "Learn complex vector spaces, how vectors span a space, and how independence gives a basis and its dimension."
-answer: "A basis is a linearly independent set of vectors that spans a vector space. Every vector has unique coordinates in that basis, and every basis of a finite-dimensional space has the same size, its dimension."
+answer: "A basis is a linearly independent list of vectors that spans a vector space. Every vector has unique coordinates in that basis, and every basis of a finite-dimensional space has the same size, its dimension."
 myth:
   claim: "Two different nonzero vectors always form a basis of a space of dimension two."
   truth: "In the space of columns with two complex entries, (1, i)ᵀ and (2, 2i)ᵀ are different, but the second is twice the first. Their span has dimension one, not two."
@@ -42,17 +42,17 @@ $$
 =\left\{\sum_{j=1}^m a_jv_j:a_j\in\mathbb C\right\}.
 $$
 
-They are linearly independent exactly when $\sum_j a_jv_j=0$ implies all $a_j=0$. A basis is a list that is both independent and spanning. Every finite-dimensional vector space has a basis and all its bases have the same number of vectors, $\dim W$ (de Wolf, Appendix A.1). In any ordered basis the coefficients for a vector exist by spanning and are unique by independence: subtract two putative representations and use the zero-combination criterion. The empty list is the basis of the zero space.
+They are linearly independent exactly when $\sum_j a_jv_j=0$ implies all $a_j=0$. A basis is a list that is both independent and spanning. Every finite-dimensional vector space has a basis and all its bases have the same number of vectors, $\dim W$ (Zwiebach, MIT 8.05 linear algebra notes, Section 1). In any ordered basis the coefficients for a vector exist by spanning and are unique by independence: subtract two putative representations and use the zero-combination criterion. The empty list is the basis of the zero space.
 
 For the example $u=(1,i)^T$ and $v=(0,1)^T$, every $(x,y)^T$ is uniquely $xu+(y-ix)v$. The pair $u,2u$ fails independence since $2u-1(2u)=0$ with nonzero weights, so its span has dimension one. Independence is relative to the field: $(1,0)^T$ and $(i,0)^T$ are dependent over $\mathbb C$, even though real weights alone cannot make a nontrivial zero sum.
 
-For two columns in $\mathbb C^2$ the calculator checks whether their determinant $u_1v_2-u_2v_1$ is zero. If it is nonzero, the matrix with those columns is invertible, so the pair is a basis. If it is zero, the span has dimension one unless both columns are zero, in which case it has dimension zero. In the example the determinant is $1$.
+For two columns in $\mathbb C^2$ the calculator checks whether their determinant $u_1v_2-u_2v_1$ is zero. If it is nonzero, the weights for any column can be solved for in exactly one way, so the pair is a basis. If it is zero, the span has dimension one unless both columns are zero, in which case it has dimension zero. In the example the determinant is $1$.
 
 </Depth>
 
 Used in [measuring in other bases](/learn/bases/) and [superposition](/learn/superposition/), where a qubit is expressed as a combination of basis states.
 
-<Lab title="Build a span" intro="Enter two complex columns and weights. Calculate their weighted sum and see whether the columns span the full space." model="Math calculation">
+<Lab title="Build a span" intro="Enter two complex columns and weights. Calculate their weighted sum and see whether the columns span the full space. Their determinant, u₁v₂ − u₂v₁, is zero exactly when they do not." model="Math calculation">
   <Guess {...guess} />
   <MathLab id="vector-spaces" lab={mathLab} />
 </Lab>

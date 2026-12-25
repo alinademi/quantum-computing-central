@@ -31,12 +31,17 @@ $$
 z=r(\cos\theta+i\sin\theta)=re^{i\theta}.
 $$
 
-Adding a full turn changes the angle but not the number. Multiplying the unit arrows and using $i^2=-1$ and the sine and cosine addition formulas gives
+Adding a full turn changes the angle but not the number. Multiply two unit arrows and use $i^2=-1$:
 
 $$
-(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)
-=\cos(\theta+\phi)+i\sin(\theta+\phi).
+\begin{aligned}
+&(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)\\
+&\quad=(\cos\theta\cos\phi-\sin\theta\sin\phi)\\
+&\qquad+i(\sin\theta\cos\phi+\cos\theta\sin\phi).
+\end{aligned}
 $$
+
+These two brackets are the addition formulas for cosine and sine: the first is $\cos(\theta+\phi)$ and the second is $\sin(\theta+\phi)$. So the product is the unit arrow at angle $\theta+\phi$. This is why the angles add.
 
 The real sizes multiply too. For example:
 
@@ -62,7 +67,7 @@ $$
 z=re^{i\theta},\qquad x=r\cos\theta,\qquad y=r\sin\theta.
 $$
 
-The argument $\theta$ is determined up to integer multiples of $2\pi$; a common principal choice is $\operatorname{Arg}(z)\in(-\pi,\pi]$. This choice jumps at the negative real axis. If $r,s$ are positive reals and $\theta,\phi$ real angles, multiplying and applying the sine and cosine addition formulas gives
+The argument $\theta$ is determined up to integer multiples of $2\pi$; a common principal choice is $\operatorname{Arg}(z)\in(-\pi,\pi]$. This choice jumps at the negative real axis. If $r,s$ are positive reals and $\theta,\phi$ real angles, use the addition formulas $\cos(\theta+\phi)=\cos\theta\cos\phi-\sin\theta\sin\phi$ and $\sin(\theta+\phi)=\sin\theta\cos\phi+\cos\theta\sin\phi$. The right sides are the real and imaginary parts of $e^{i\theta}e^{i\phi}$, so
 
 $$
 (re^{i\theta})(se^{i\phi})=rs e^{i(\theta+\phi)}.
@@ -70,7 +75,7 @@ $$
 
 Thus the moduli multiply and the arguments add modulo $2\pi$. The sum need not be the principal argument: both factors $-1$ have principal argument $\pi$, but their product $1$ has principal argument $0$. If a modulus is zero then the product is zero and its argument is undefined. The exponential expression still equals zero for every choice of angle when multiplied by zero.
 
-See OpenStax Precalculus 2e, section 8.5, and Aaronson's Introduction to Quantum Information Science lecture notes, section 3.2, equation (3.4).
+See OpenStax Precalculus 2e, sections 7.2 (addition formulas) and 8.5, and Aaronson's Introduction to Quantum Information Science lecture notes, section 3.2, equation (3.4).
 
 </Depth>
 

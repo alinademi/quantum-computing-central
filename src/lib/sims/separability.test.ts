@@ -437,6 +437,13 @@ test('val and entry: signs, decimals, exact values', () => {
   assert.equal(s.entry(1), '1');
   assert.equal(s.entry(-0.25), '−0.25');
   assert.equal(s.entry(-1e-17), '0');
+  assert.equal(s.entry(-0.0043), '≈0');
+  assert.equal(s.entry(0.0051), '0.01');
+});
+
+test('entry: a nonzero entry of any lab state never reads as 0.00', () => {
+  for (const noise of ['white', 'coin'] as const) for (let x = 0; x <= 100; x++) for (let beta = 0; beta <= 180; beta++)
+    for (const cell of s.rho(noise, x / 100, beta).flat()) assert.doesNotMatch(s.entry(cell.re), /^−?0\.0+$/, noise + ' ' + x + ' ' + beta);
 });
 
 test('chance and recipeLines: one decimal at most, tiny chances as <0.1%', () => {
@@ -471,7 +478,7 @@ test('pptText: white noise at 33% passes (0.003, separable), at 34% fails (−0.
 });
 
 test('witnessText: detects at 60% and beta = 0 (−0.20); blind at beta = 120° though entangled; separable states cannot be detected', () => {
-  assert.match(s.witnessText(s.rho('white', 0.6, 0)), /exact value −0\.20.*detects entanglement/);
+  assert.match(s.witnessText(s.rho('white', 0.6, 0)), /ideal value −0\.20.*detects entanglement/);
   const blind = s.witnessText(s.rho('white', 1, 120));
   assert.match(blind, /not below 0: this witness says nothing, yet the state is entangled/);
   assert.match(s.witnessText(s.rho('white', 0.2, 0)), /separable, so no witness can detect it/);
@@ -526,7 +533,7 @@ test('report: starts with the start state, then PPT, witness and shots', () => {
   assert.match(t, /^Started as 00/);
   assert.match(t, /ρ has the eigenvalues 0\.10, 0\.10, 0\.10 and 0\.70/);
   assert.match(t, /smallest eigenvalue of ρ\^Γ is −0\.20/);
-  assert.match(t, /exact value −0\.20/);
+  assert.match(t, /ideal value −0\.20 here \(Born rule, no shot noise, rounded\)/);
   assert.match(t, /Measure pairs to estimate/);
   const twisted = s.report('white', 0.6, 120, none);
   assert.match(twisted, /RY\(120°\)/);
@@ -550,4 +557,26 @@ test('audit: Guess independent from eigenvalue -0.05 and singlet orthogonality',
   assert.equal(s.guess.choices[s.guess.answer], 'Only PPT');
   close(s.smallestPpt(s.rho('white',0.4,180)),-0.05);
   close(s.witness(s.rho('white',0.4,180)),0.35);
+});
+
+test('shots whose correlations make the witness exactly 0 are not called below 0, for every tally of 10 pairs per setting', () => {
+  const r = s.rho('white', 0.4, 0), pairs = (agree: number): s.Pair[] => Array.from({ length: 10 }, (_, i) => (i < agree ? [0, 0] : [0, 1]));
+  for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) for (let z = 0; z <= 10; z++) {
+    // 40 times the witness, in whole numbers: (1 - <XX> + <YY> - <ZZ>)/4 with <..> = (2 agree - 10)/10.
+    const w40 = 10 - (2 * x - 10) + (2 * y - 10) - (2 * z - 10);
+    const said = s.measuredText(r, { x: pairs(x), y: pairs(y), z: pairs(z) });
+    assert.equal(/That is not below 0/.test(said), w40 >= 0, `${x} ${y} ${z}: ${said}`);
+  }
+});
+
+test('the exact witness never reads as zero digits unless it is 0: every whole percent and whole degree', () => {
+  for (const n of NOISES) for (let k = 0; k <= 100; k++) for (let b = 0; b <= 180; b++) {
+    // Closed form. It is exactly 0 only at the four settings listed here.
+    const x = k / 100, rad = (b * Math.PI) / 180;
+    const w = n === 'white' ? (1 - x * (1 + 2 * Math.cos(rad))) / 4 : 0.5 - ((1 + x) * Math.cos(rad / 2) ** 2) / 2;
+    const zero = n === 'white' ? (k === 50 && b === 60) || (k === 100 && b === 90) : (k === 0 && b === 0) || (k === 100 && b === 90);
+    const shown = s.val(s.witness(s.rho(n, x, b)));
+    assert.equal(!/[1-9]/.test(shown), zero, `${n} ${k}% ${b}°: ${shown}`);
+    if (!zero) assert.equal(shown.startsWith('−'), w < 0, `${n} ${k}% ${b}°: ${shown}`);
+  }
 });

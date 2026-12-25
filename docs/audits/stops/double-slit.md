@@ -9,7 +9,7 @@
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence |
 |---|---|---|---|---|---|
 | ds-01 | Particles such as photons or electrons, one at a time, land as single dots; many dots build stripes (L:3, 18, 28) | Experiment | SOURCE-VERIFIED | asked for a real case of each particle. Photons: 272, then 2240, then 19773 single counts build the fringes. Electrons: the same in steps up to 6235 | Jacques et al. Fig. 4 and its text (a biprism, not slits); Walborn et al. Fig. 2 (photons, real double slit); Bach et al. Fig. 3 |
-| ds-02 | No path record and coherent light: the amplitudes add; chance = size of the sum, squared (L:3, 28, 48) | Postulate, Born rule | SOURCE-VERIFIED | light without a steady phase gives no stripes: excluded by "coherent" | Aaronson PDF p. 15; Walborn eq. (1) |
+| ds-02 | No path record and coherent light: the amplitudes add; chance = size of the sum, squared (L:3, 28, 48) | Postulate, Born rule | SOURCE-VERIFIED | light without a steady phase gives no stripes: excluded by "coherent" | Aaronson PDF pp. 14 (the rule, eqs. 2.1 to 2.3), 15 (an example); Walborn eq. (1) and the line after it |
 | ds-03 | A full record removes the stripes, also when nobody reads it; a partial record fades them (L:2, 3, 6, 20, 32, 54, 60) | Theorem, ideal marker, all detections counted | PROVEN | sorting the detections by a later reading of the marker can bring stripes back in each group; the sum of the groups still has none, which is what the page says | proof 3; Walborn eq. (2) and Fig. 3 |
 | ds-04 | Pond picture: high and high rise, high and low cancel (L:16) | Picture | PROVEN | a deep part and a small high part do not cancel fully. The kid text now says "equally deep" | sum of heights |
 | ds-05 | "coherent" can be understood from the page (L:18, 28) | Term | FALSE | the word is explained nowhere on the page, and the lesson has no Needs | finding 1 |
@@ -57,7 +57,7 @@ Two wrong versions of the page tool (marker not used for the dots, spacing not u
 | bach-2013-double | https://iopscience.iop.org/1367-2630/15/3/033018/pdf/1367-2630_15_3_033018.pdf | journal version, CC BY 3.0 | 200 | a5dd6acbdf28190e4def4c5dd620fa8983fed73d753ae36545e1f53e932b0719 | introduction, Figs. 1-3 and their text, refs. 3 and 4 |
 | walborn-2002-eraser | https://arxiv.org/pdf/quant-ph/0106078v1 | arXiv v1; journal text not read | 200 | 33bb3bd7f17d8ad7fdb24c5ad2ad6e34e3dd8fd4a7bdb01468696061ee554ce5 | eqs. (1) and (2), section IV, captions of Figs. 2 to 5 |
 | jacques-2005-single | https://arxiv.org/pdf/2011.12664v1 | arXiv v1; journal text not read | 200 | 69bad8fcc50f5bae6d54643190b7727660e4a2e496e3d7476c77c3e0ce7da48e | section I; section IV, Fig. 4 caption and text |
-| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=15 | file served on 2026-12-25 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | PDF p. 15 |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=15 | file served on 2026-12-25 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | PDF pp. 14, 15 |
 
 Retrieved 2026-12-25 without login. The hash of the Bach file is of one download: the publisher stamps each copy. Working copies are outside Git; the URLs re-fetch them. The Crossref records of the Bach, Walborn and Jacques papers list no correction. The last two photon papers support ds-01 and ds-03 here; the page does not cite them. Tonomura et al. (1989) itself was not read: no lawful free copy was reached.
 
@@ -86,7 +86,7 @@ There is no P1. P3, left: at the smallest spacing the readout says "about 12.5 m
 
 The movie files of the papers, other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 5c03090b383fa685a8b4e7d8ad5606b1a9a29bd2 and b2f56222344f433241b74f8f9f569ce519df537d.
 
@@ -100,3 +100,5 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | ds-02b | When the two paths stay in step (coherent) and nothing records which slit, their amplitudes add, and in places cancel (answer) | PROVEN | ds-02 and ds-10 |
 | ds-13b | \|ψ₁ + ψ₂\|² is \|ψ₁\|² + \|ψ₂\|² plus the cross term 2Re(ψ₁*ψ₂); the overlap is 1 for equal marker states and 0 if one reading always tells them apart; visibility 1 means stripes down to zero, 0 means none (engineer) | PROVEN | proof 3; with equal \|ψ₁\| and \|ψ₂\| the pattern runs between 1 - \|c\| and 1 + \|c\| times the band |
 | ds-16b | The biprism is a thin filament between two plates, with one path on each side (engineer) | SOURCE-VERIFIED | Hitachi page: "two parallel plates and a fine filament at the center" |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: ds-02. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

@@ -82,7 +82,7 @@ Line numbers refer to this revision.
 | sg-01b | Two traces, each with some width, apart in the middle (30); two blurry marks (18) | SOURCE-VERIFIED | Gerlach and Stern, Figs. 4, 5, results a, b, d |
 | sg-14b | If no atom arrives, the readout says so and claims no share; Classical guess gives each atom a random direction | PROVEN; tested | `report` and `shoot` tests; run in the browser with fixed draws, old and new page |
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 4324144bd0e9b3576297227b5539f4c99202df0c.
 
@@ -93,7 +93,7 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
-| sg-04b | A silver atom in its lowest energy state has one electron without a partner, whose spin makes the atom a tiny magnet, if we leave out the small effect of the nucleus (student) | SOURCE-VERIFIED | same claim as before in plain words; the engineer level keeps the exact terms |
+| sg-04b | A silver atom in its lowest energy state has one electron without a partner, whose spin makes the atom a tiny magnet, if we leave out the small effect of the nucleus (student) | SOURCE-VERIFIED | Zwiebach p. 3: 46 electrons fill levels, the last one is a 5s electron, and the nucleus "can be ignored"; same claim as sg-04 in plain words |
 | sg-07b | n·σ = sin t σ_x + cos t σ_z = [[cos t, sin t],[sin t, -cos t]], with +1 for up and -1 for down (engineer) | PROVEN | times (cos t/2, sin t/2): cos t cos t/2 + sin t sin t/2 = cos t/2, and sin t cos t/2 - cos t sin t/2 = sin t/2; the trace is 0, so the other value is -1 |
 | sg-11b | The commutator σ_z σ_x - σ_x σ_z = 2iσ_y would send a common eigenvector to zero, but σ_y is invertible (engineer) | PROVEN | for σ_z v = av and σ_x v = bv the commutator gives (ab - ba)v = 0; σ_y² = I |
 | sg-09c | Each result sets the odds at the next magnet (student) | PROVEN | P4 |
@@ -108,3 +108,5 @@ Read once more. Fixed in e499855e9058761a26dc92743f93480095d311cf.
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | sg-12b | Turning a magnet by less than 180° is measuring in another basis (engineer) | PROVEN | for 0° < t < 180°, cos²(t/2) is not 0 or 1, so the up state of the turned magnet is neither up nor down |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: sg-04b. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

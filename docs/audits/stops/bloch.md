@@ -74,7 +74,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. Copies are kept ou
 | bl-02b | Going around is called the relative phase, except at the poles; it can matter when a gate comes before you measure, because then amplitudes can add up or cancel (21) | PROVEN | P1; [phase](phase.md), P2. After H the chance of 0 is (1 + sin t cos phi)/2, which depends on phi; after Z or S it stays (1 + cos t)/2, and after X it is (1 - cos t)/2, with no phi |
 | bl-06b | phi can change results in other bases (36) | PROVEN | For the X basis P(+) = (1 + sin t cos phi)/2, by P3 |
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 736c6da7616807a9f459e9588a425db3749e3113.
 
@@ -99,3 +99,5 @@ Read once more. Fixed in d2d8db37d6740951c2736b5457a841308d6fdf6b.
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | bl-04c | The readout writes "z =" only where two decimals are exact (0°, 60°, 90°, 120°, 180°), else "z ≈" | PROVEN; tested | all 181 angles of the slider, with the cosine worked out in the test |
+
+The cited page of every source row above was opened again on 2026-12-25. No row needed a correction.

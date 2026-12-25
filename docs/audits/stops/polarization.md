@@ -10,7 +10,7 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
-| po-01 | For a fixed spatial mode and direction, one photon's two transverse polarizations form a qubit; not a definite classical field (2, 3, 28, 40) | Model | SOURCE-VERIFIED | Two directions or two modes would add dimensions; the text fixes them | Vazirani 0.7 | none |
+| po-01 | For a fixed spatial mode and direction, one photon's two transverse polarizations form a qubit; not a definite classical field (2, 3, 28, 40) | Model | SOURCE-VERIFIED for one direction and the qubit; PROVEN for the mode and the field | Two directions or two modes would add dimensions; the text fixes them | Vazirani 0.7. Two modes give 2 × 2 = 4 dimensions. For one photon in a mode, with E = a + a† in units, ⟨1\|E\|1⟩ = 0 but ⟨1\|E²\|1⟩ = 3, so the field has no definite value | none |
 | po-02 | Amplitudes cos θ for H and sin θ for V; pass probability cos² of the angle to the axis; it leaves along the axis (3, 28, 30, 40-52) | Ideal filter, linear polarization, Born rule | PROVEN; SOURCE-VERIFIED | 20,000 random angle pairs; half and double angle tried: 45° would give 0.85 or 0 | P1; Vazirani 0.7 | none |
 | po-03 | A photon passes whole or not at all; a fence lets part of a rope wave through (20, 34) | One photon, ideal absorbing filter | PROVEN from the model | Two outcomes only | P1 | none |
 | po-04 | "The slits stand for the filter's pass direction; real filters are not slits" (18) | Real film | Loose | The real film is a row of long molecules, but the light that passes swings across them, not along: the fence works the other way | OpenStax 1.7, Figure 1.39 | F3 |
@@ -86,7 +86,7 @@ The two Learn more links open at these places. No separate errata search: the fa
 - Feynman Lectures III 11-4, named in the curriculum: the site refuses scripts (403). The lesson does not link it, and no claim rests on it.
 - Real filters: loss, leakage and colour. The page says "ideal" for every number.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 363f327ac51b28aa611df14e20ca4b31658e5631.
 
@@ -98,7 +98,7 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | po-02b | An ideal filter asks: along my axis, or across it? The pair of answers is a basis, and a filter turned a little measures in another basis (kid, student) | PROVEN | P1: the two outcomes are the states at φ and φ + 90°, which are orthogonal. A turn by 90° or 180° gives the same pair of lines; at 90° the two answers change places |
-| po-01b | One fixed direction and beam shape (spatial mode); two basis states across the direction of travel (answer, student) | SOURCE-VERIFIED | the source of po-01 |
+| po-01b | One fixed direction and beam shape (spatial mode); two basis states across the direction of travel (answer, student) | as po-01 | Vazirani 0.7 for one direction and the two basis states; the mode as in po-01 |
 
 Read once more. Fixed in 161aea62c52165ce643577e901d3e0f879973627.
 
@@ -106,3 +106,5 @@ Read once more. Fixed in 161aea62c52165ce643577e901d3e0f879973627.
 |---|---|---|---|
 | P2 | Guess: "Each of the three filters passes half of its incident photons." | Incomplete | A reason must name the setting where the reader can see the answer. |
 | P3 | "Turn the filter, and you measure in another basis." | FALSE as written | A turn by 90° or 180° gives the same pair of lines (po-02b). |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: po-01 and po-01b. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

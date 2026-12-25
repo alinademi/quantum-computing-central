@@ -8,10 +8,10 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence |
 |---|---|---|---|---|---|
-| qb-01 | A qubit is a system with a two-dimensional state space, possibly inside a larger device (L:2, 3, 27, 39) | Definition | SOURCE-VERIFIED | a three-level atom: covered by "two levels of a larger device" | Watrous PDF pp. 18-19; de Wolf PDF p. 15 |
-| qb-02 | A pure state has two amplitudes with squared sizes adding up to 1, up to a global phase; mixed states are something else (L:3, 31, 39-45) | Postulate | SOURCE-VERIFIED | a mixed state: excluded by "pure" | Watrous PDF pp. 18-19; de Wolf PDF pp. 15-16 |
-| qb-03 | A standard reading gives 0 or 1 with chances \|α\|² and \|β\|²; other measurements can have more outcomes (L:3, 19, 31, 47) | Postulate; example | SOURCE-VERIFIED, PROVEN | a three-outcome measurement of one qubit exists | Watrous PDF p. 19; proof 4 |
-| qb-04 | Holevo: one qubit, with no shared entanglement and no side information that depends on the preparation, gives at most one bit of mutual information on average (L:6, 47) | Theorem | SOURCE-VERIFIED | side information K independent of the preparation X does not break it: I(X:YK) = I(X:Y given K), at most 1 | de Wolf PDF p. 140, Theorem 3; Watrous PDF p. 111 |
+| qb-01 | A qubit is a system with a two-dimensional state space, possibly inside a larger device (L:2, 3, 27, 39) | Definition | SOURCE-VERIFIED | a three-level atom: covered by "two levels of a larger device" | Watrous PDF pp. 18-19; de Wolf PDF p. 19 (section 1.3); two levels of an atom: Vazirani PDF p. 4 (section 0.6) |
+| qb-02 | A pure state has two amplitudes with squared sizes adding up to 1, up to a global phase; mixed states are something else (L:3, 31, 39-45) | Postulate | SOURCE-VERIFIED | a mixed state: excluded by "pure" | Watrous PDF pp. 18-19; de Wolf PDF pp. 15-16, 139 (mixed states) |
+| qb-03 | A standard reading gives 0 or 1 with chances \|α\|² and \|β\|²; other measurements can have more outcomes (L:3, 19, 31, 47) | Postulate; example | SOURCE-VERIFIED, PROVEN | a three-outcome measurement of one qubit exists | Watrous PDF p. 23 (Born rule); de Wolf PDF pp. 16, 18 (three outcomes); proof 4 |
+| qb-04 | Holevo: one qubit, with no shared entanglement and no side information that depends on the preparation, gives at most one bit of mutual information on average (L:6, 47) | Theorem | SOURCE-VERIFIED | side information K independent of the preparation X does not break it: I(X:YK) = I(X:Y given K), at most 1 | de Wolf PDF pp. 140-141, Theorem 3; Watrous PDF p. 111 |
 | qb-05 | A shared Bell pair and one sent qubit carry two bits (L:47) | Theorem | SOURCE-VERIFIED | does it break qb-04: no, entanglement is excluded there | Watrous PDF p. 111 |
 | qb-06 | X swaps ket 0 and ket 1, like a bit flip (L:29) | Theorem | PROVEN | direct | proof 1 |
 | qb-07 | One half flip from 0 gives 50/50; two with no reading between give 1 every time (L:21, 33, 55) | Theorem, ideal qubit | PROVEN | all 511 step lists of 0 to 8 steps, with own code | proof 1 |
@@ -49,8 +49,9 @@ Two wrong versions of the page tool (swapped amplitudes, swapped lanes in the wo
 
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=15 | file served on 2026-12-25 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF pp. 15-16 (states, measuring, global phase), 19 (gates), 140 (Theorem 3, printed p. 128) |
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 18-20, 91-94, 111; printed pp. 22-23 (square root of NOT) |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=15 | file served on 2026-12-25 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF pp. 15-16 (states, measuring, global phase), 18 (a measurement with three outcomes), 19 (gates, qubits), 139 (mixed states), 140-141 (Theorem 3, printed pp. 128-129) |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 18-20, 23 (Born rule), 91-94, 111; printed pp. 22-23 (square root of NOT) |
+| vazirani-2009-cs294 | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf | file served on 2026-12-25 | 200 | 7aad17d5a269dd498197df26ded513d59126afcf50348fd45d01f232bfa555e8 | PDF p. 4, section 0.6 |
 
 Retrieved 2026-12-25 without login. Working copies are outside Git; the URLs re-fetch them.
 
@@ -71,13 +72,13 @@ There is no P1.
 | qb-14b | For x + yi with ordinary x, y and i² = -1 the squared size is x² + y² (student) | Definition | direct |
 | qb-14c | The half flip turns 0 into 1/2 + i/2 for 0 and 1/2 - i/2 for 1, and 1 into the same two, swapped; each chance is 1/4 + 1/4; after two, the parts for 0 are i/2 and -i/2 (student) | PROVEN | proof 1 |
 | qb-14d | The matrices of X, H and S (engineer) | Definition | proof 1 uses them |
-| qb-04b | "no other side information that depends on how it was set" (myth) | SOURCE-VERIFIED | same condition as qb-04 |
+| qb-04b | "no other side information that depends on how it was set" (myth) | PROVEN from qb-04 | for each value k of independent side information the theorem gives at most 1 bit, so the mean over k is at most 1; the source itself names only entanglement |
 
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 98b20c4c68e587fa2b859ed7a43a001549754337 and 16fb857f2c9c1fa6c39cfaadc0fb8e856e39ce21.
 
@@ -93,3 +94,5 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | qb-01b | A pure state is set by two amplitudes, and that is why the state space is called two-dimensional (student) | PROVEN | ket 0 and ket 1 are a basis with two members |
 | qb-07b | An ideal qubit, one with no errors, can take a half flip (kid); the two parts of the amplitude for 0 go by way of 0 and by way of 1 (student) | PROVEN | proof 1: p·p and q·q |
 | qb-11b | Global phase: one factor of size 1 on both amplitudes, which no measurement sees; relative phase: the angle from α to β when neither is 0, which changes the odds after some gates (engineer) | PROVEN | proof 3 |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: qb-01, qb-02, qb-03, qb-04 and qb-04b. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

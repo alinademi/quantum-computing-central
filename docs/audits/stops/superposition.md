@@ -8,8 +8,8 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence |
 |---|---|---|---|---|---|
-| sp-01 | A pure state is a\|0⟩ + b\|1⟩; squared sizes are the chances and add up to 1 (L:2, 3, 28, 38-44) | Postulate | SOURCE-VERIFIED | mixed state: excluded by "pure" | Watrous PDF pp. 18-19; de Wolf PDF p. 15 |
-| sp-02 | A measurement gives one answer (L:3, 6, 20, 30, 44) | Postulate | SOURCE-VERIFIED | - | Watrous PDF p. 19 |
+| sp-01 | A pure state is a\|0⟩ + b\|1⟩; squared sizes are the chances and add up to 1 (L:2, 3, 28, 38-44) | Postulate | SOURCE-VERIFIED | mixed state: excluded by "pure" | Watrous PDF pp. 18-19, 23 (Born rule); de Wolf PDF pp. 15-16 |
+| sp-02 | A measurement gives one answer (L:3, 6, 20, 30, 44) | Postulate | SOURCE-VERIFIED | - | Watrous PDF p. 23; de Wolf PDF p. 16 |
 | sp-03 | Myth: not two bits at once, and not a plain mix (L:5, 6) | Counterexample | PROVEN | one measurement cannot tell plus from a fair mix; H and then a measurement can | proof 1 |
 | sp-04 | H on 0 gives 1/√2 and 1/√2, so 50/50; 0.71² ≈ 0.5 (L:20, 30, 46) | Theorem, ideal gate | PROVEN | 0.71² = 0.5041: "≈" is right | proof 1 |
 | sp-05 | A second H gives 0 every time; the parts for 1 are +1/2 and -1/2 (L:22, 32, 46) | Theorem | PROVEN | own code | proof 1 |
@@ -52,8 +52,8 @@ Two wrong versions of the page tools (chance shown as amplitude, zeros and ones 
 
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=15 | file served on 2026-12-25 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 15 (section 1.2.1), p. 19 (section 1.3) |
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 18-20 (state vectors, superposition as a linear combination, plus and minus), 91-92 (global phase), 187 (interference in algorithms) |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=15 | file served on 2026-12-25 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 15 (section 1.2.1), p. 16 (section 1.2.2), p. 19 (section 1.3) |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 18-20 (state vectors, superposition as a linear combination, plus and minus), 23 (measuring, Born rule), 91-92 (global phase), 187 (interference in algorithms) |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | file served on 2026-12-25 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | PDF pp. 19-20 (section 3.1), 123 (interference in quantum computing) |
 
 Retrieved 2026-12-25 without login. Working copies are outside Git; the URLs re-fetch them.
@@ -83,7 +83,7 @@ There is no P1.
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in cb9d6572925453bcf5e543719d01b4d60a0db46a.
 
@@ -97,3 +97,5 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | sp-13e | A pure superposition of 0 and 1 has two amplitudes, neither of them zero (answer); "in a superposition of 0 and 1" at every level | SOURCE-VERIFIED | Watrous PDF pp. 18-20 |
 | sp-07b | An equal mix is 0 half the time and 1 half the time; after the gate it still gives half and half (kid, student) | PROVEN | proof 1 |
 | sp-11b | Global phase: both amplitudes turned by the same angle. Relative phase: the angle between the two (engineer) | PROVEN | proof 3 |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: sp-01 and sp-02. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

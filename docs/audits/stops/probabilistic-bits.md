@@ -15,9 +15,9 @@
 | pb-05 | In general one outcome does not identify an unknown p (L:49) | Theorem | PROVEN | p promised to be 0 or 1: covered by "in general" | outcome a has a nonzero chance for every p with p_a > 0 |
 | pb-06 | Count of 1s in N independent flips: binomial, mean Np₁, standard deviation √(Np₀p₁); share: √(p₀p₁/N), shrinking as 1/√N (L:49) | Theorem, independent flips | PROVEN | N = 0 and sure bits; all 101 settings with N = 0 to 1000 | proof 2 |
 | pb-07 | "flip hundreds and watch the counts close in on the dashed lines" (L:63) | Claim about counts | FALSE | exact mean distance of the count from the line at 25%: 3.44 after 100 flips, 7.72 after 500, 10.92 after 1000. It grows | proof 3; finding 2 |
-| pb-08 | Pure qubit: complex amplitudes, squared sizes add up to 1, Born rule (L:35, 51-57) | Postulate | SOURCE-VERIFIED | mixed state: excluded by "pure" | Watrous PDF pp. 18-19 |
+| pb-08 | Pure qubit: complex amplitudes, squared sizes add up to 1, Born rule (L:35, 51-57) | Postulate | SOURCE-VERIFIED | mixed state: excluded by "pure" | Watrous PDF pp. 18-19 (state vectors), 23 (Born rule) |
 | pb-09 | Amplitudes can cancel, chances cannot (L:6, 23, 35) | Theorem | PROVEN | sums of nonnegative numbers | a sum of numbers at least 0 is 0 only if each is 0; 1/2 - 1/2 = 0 |
-| pb-10 | Memoryless classical steps: stochastic matrices; closed qubit steps: unitary; open steps can be noisy (L:57) | Model | SOURCE-VERIFIED | steps with memory, and noise: both excluded | Watrous PDF pp. 16-17, 24 |
+| pb-10 | Memoryless classical steps: stochastic matrices; closed qubit steps: unitary; open steps can be noisy (L:57) | Model | SOURCE-VERIFIED | steps with memory, and noise: both excluded | Watrous PDF pp. 16-17, 24 (unitary matrices), 293 (channels, with noise) |
 | pb-11 | H on ket 0 gives 50/50; a second H gives ket 0 every time (L:59) | Theorem, ideal gates | PROVEN | recomputed with own code | proof 4 |
 | pb-12 | A coin-set qubit gives 50/50 after one H or two (L:59) | Theorem | PROVEN | each case computed alone | proof 4 |
 | pb-13 | The reason given: "each case alone gives 50/50, so nothing cancels" (L:59) | Reason for pb-12 | FALSE | after two H, start 0 gives 0 with chance 1 and start 1 gives 1 with chance 1. Neither case is 50/50, and inside each case amplitudes do cancel | proof 4; finding 1 |
@@ -50,7 +50,8 @@ Two wrong versions of the page tool (swapped vector after a flip, swapped piles)
 
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=10 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 10-12 (probability vectors, measuring), 16-17 (stochastic matrices), 18-20 (state vectors, plus and minus), 24 (unitary matrices) |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=10 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 10-12 (probability vectors, measuring), 16-17 (stochastic matrices), 18-20 (state vectors, plus and minus), 23 (measuring quantum states, Born rule), 24 (unitary matrices), 293 (channels, noise) |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | file served on 2026-12-25 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | PDF p. 14 (amplitudes, Born rule) |
 
 Retrieved 2026-12-25 without login. The working copy is outside Git; the URL re-fetches it.
 
@@ -70,13 +71,13 @@ The earlier record (PB08) has the right result for pb-12. It did not catch the w
 | pb-13b | One H gives 50/50 in each case. Two H undo each other, so the qubit is back where the coin put it and the odds are again 50/50; the chances of the two cases add (engineer) | PROVEN | proof 4 |
 | pb-13c | H sends ket 1 to (ket 0 - ket 1)/√2; the two parts for 1 are +1/2 and -1/2 (engineer) | PROVEN | proof 4 |
 | pb-07b | For 0 < p₁ < 1 the standard deviation of the share shrinks as 1/√N and that of the count grows as √N; the share closes in, the count does not (student, engineer, lab intro) | PROVEN | proofs 2 and 3 |
-| pb-08b | What an amplitude is, and that it can be negative (kid) | SOURCE-VERIFIED | Watrous PDF p. 18 |
+| pb-08b | What an amplitude is, and that it can be negative (kid) | SOURCE-VERIFIED | Aaronson PDF p. 14; Watrous PDF p. 18 (the entries, without the word amplitude) |
 
 ## Not checked
 
 Other browsers than Chromium, screen readers (#587) and the full online link replay.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 2adf8b046206305fb8078bfc0e67b7410e8af64d.
 
@@ -87,7 +88,7 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
-| pb-08c | An amplitude can be a complex number x + yi with i² = -1 and squared size x² + y²; the chance is the size of the amplitude times itself (student); amplitudes set the chances (kid) | SOURCE-VERIFIED | Watrous PDF pp. 18-19; definition of the size |
+| pb-08c | An amplitude can be a complex number x + yi with i² = -1 and squared size x² + y²; the chance is the size of the amplitude times itself (student); amplitudes set the chances (kid) | SOURCE-VERIFIED | Watrous PDF pp. 18-19, 23 (Born rule); Aaronson PDF p. 14; definition of the size |
 | pb-10b | Stochastic matrices keep the entries at least 0 with sum 1; unitary matrices keep the 2-norm (engineer) | PROVEN | each column is a probability vector, so a weighted mean of columns is one too; \|Uv\|² = v†U†Uv = \|v\|² |
 
 Read once more. Fixed in fafb12db0ba634ffe0522be62c2bc939782e04c4.
@@ -98,4 +99,6 @@ Read once more. Fixed in fafb12db0ba634ffe0522be62c2bc939782e04c4.
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
-| pb-08d | A measurement in the standard basis gives 0 with probability \|α\|² and 1 with probability \|β\|² (engineer) | SOURCE-VERIFIED | Watrous PDF pp. 18-19 |
+| pb-08d | A measurement in the standard basis gives 0 with probability \|α\|² and 1 with probability \|β\|² (engineer) | SOURCE-VERIFIED | Watrous PDF p. 23 |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: pb-08, pb-08b, pb-08c, pb-08d and pb-10. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

@@ -70,7 +70,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for both. Copies are kept o
 | ph-01b | phi = arg b - arg a, up to whole turns of 2 pi (53) | PROVEN | P1: arg is fixed only up to 2 pi |
 | ph-09b | A measurement that asks plus i or minus i tells 90 from 270 degrees every time (readout) | PROVEN; tested | P3 |
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 583e0a56619e439bed191808134a7dfd3283bd0c.
 
@@ -89,7 +89,11 @@ Read once more. Fixed in 6424cf088b7d5ca00232d3c88b41edfb55cce1cc.
 | Severity | Old text | Status | Why |
 |---|---|---|---|
 | P3 | "no gate U removes the factor" | FALSE as written | The gate U = e^(-iγ)I gives back the vector without the factor. The state is the same all along. |
+| P3 | Kid: "A gate first, then the measurement: that is a way to measure in another basis" | FALSE as written | A Z gate first changes no odds of 0 and 1, so the measurement still asks 0 or 1. Fixed in 8c0fa567c609776d69e0084fe08da3d7ab55406a. |
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | ph-02b | The factor passes through every gate unchanged: U e^(iγ)\|ψ⟩ = e^(iγ) U\|ψ⟩ (engineer) | PROVEN | U is linear |
+| ph-04c | The right gate first, then the measurement, is a way to measure in another basis (kid) | PROVEN | for a basis a, b take U with U a = 0 and U b = 1; H is this gate for plus, minus |
+
+The cited page of every source row above was opened again on 2026-12-25. No row needed a correction.

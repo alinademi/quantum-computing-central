@@ -85,7 +85,7 @@ The three Learn more links open at these places. No separate errata search: the 
 - The quality of `Math.random` in each browser. The page says the draws come from it.
 - Nielsen and Chuang 2.2.3, named in the curriculum: no lawful free copy opened.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 2441802bd30ba3fea4f5abb9f3132f26a600dcf1.
 
@@ -110,3 +110,5 @@ Read once more. Fixed in 1883dd1f70dfab6c6b66c74267ce0409e9396928.
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | me-14b | For 0 < p < 1 the error of k/n falls like 1/√n (engineer) | PROVEN | P5: √(p(1−p)) is a positive number that does not depend on n |
+
+The cited page of every source row above was opened again on 2026-12-25. No row needed a correction.

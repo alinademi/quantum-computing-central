@@ -74,7 +74,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 |---|---|---|---|
 | jennewein-2000-random | https://arxiv.org/pdf/quant-ph/9912118 (v1) | `f52ea94663b473a91f9aa56aafbd51a12cf8fbe6ed580e42e78aa8a5d3e90997` | sections I to IV |
 | bierhorst-2018-random | https://arxiv.org/pdf/1803.06219 (v1) | `b6511a41a6b35b53eba6581a9bb0ce5a64b170681d056081e2666e03b232033e` | p. 1 to 3: assumptions and result |
-| herrero-2017-qrng | https://arxiv.org/pdf/1604.03304v2 | `003837ec1ea7c5f4981df75d0ee5736213aa05259bd4932a151fef1abdb9778a` | p. 15, 16 (path branching), 33 (bounded dimension) |
+| herrero-2017-qrng | https://arxiv.org/pdf/1604.03304v2 | `003837ec1ea7c5f4981df75d0ee5736213aa05259bd4932a151fef1abdb9778a` | p. 8, 9 (extraction, entropy), 15, 16 (path branching), 33 (bounded dimension) |
 | brakerski-2021-quantumness | https://arxiv.org/pdf/1804.00640v4 | `435aaf145f97bb2ad588c4219ddff39124c4d77857de74817c29088625db0124` | p. 1, 3 |
 | ma-2016-qrng | https://arxiv.org/pdf/1510.08957 (v2) | `9a30e9621d463512b139302928cdd163ae6759ebac181046eb571b2a4dee6963` | p. 1, 2: three categories; no test of outputs is enough |
 | wg14-2011-n1570 | https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf | `208969fec021e4f4ce87a1873765298c73e7bbb5209b1c5868967c7adfc8492e` | PDF p. 365, section 7.22.2.2, paragraph 5 |
@@ -90,7 +90,7 @@ Errata: a web search on 2026-12-25 for a correction to Brakerski and others and 
 - How each browser fills getRandomValues. The page says its state is hidden.
 - The 2017 supplement of Bierhorst and others: the claim that uses it is unchanged and audited in batch-03.
 
-## Changed claims, 2026-12-25, revision fafb12db0ba634ffe0522be62c2bc939782e04c4
+## Changed claims, 2026-12-25, revision 8c0fa567c609776d69e0084fe08da3d7ab55406a
 
 Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows only this page and its Needs, and beside the other nine physics lessons of this ticket. Fixed in 9ab0f72ca12bda7f2e28768a8607c38fa7465529.
 
@@ -102,7 +102,7 @@ Read again at 7df6790b741932b1b20fa5dd7c6ed87eec815ba4 as a learner who knows on
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | qr-01b | The state after the gate is \|+⟩; by the Born rule 0 and 1 have equal chances on an ideal qubit (kid, student) | PROVEN | \|1/√2\|² = 1/2 |
-| qr-12c | Entropy: how unpredictable the raw bits are. Extraction: a step that turns them into fewer, nearly uniform bits (engineer) | SOURCE-VERIFIED | the sources of qr-12 and qr-14; the lesson randomness-extraction |
+| qr-12c | Entropy: how unpredictable the raw bits are. Extraction: a step that turns them into fewer, nearly uniform bits (engineer) | SOURCE-VERIFIED | Herrero-Collantes p. 8 and Fig. 1 (extraction gives a shorter, uniform sequence), p. 9 (entropy measures how unexpected a value is) |
 | qr-15b | Conditional no-signaling: given the side information, the setting of one device does not change the odds of the answer of the other (engineer) | Definition | the lesson di-randomness |
 
 Read once more. Fixed in bcef12eaebe92fa5a1f2e2146534b7c772a58ecb.
@@ -114,3 +114,5 @@ Read once more. Fixed in bcef12eaebe92fa5a1f2e2146534b7c772a58ecb.
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | qr-18b | Guess: the readout says all the bits of the weak LCG match last time | PROVEN; tested | the same seed gives the same list, whatever its length |
+
+The cited page of every source row above was opened again on 2026-12-25. Corrected: qr-12c. The cited place did not hold the whole claim, or no page was named; the claim itself stands.

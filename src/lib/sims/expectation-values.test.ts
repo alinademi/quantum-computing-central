@@ -426,9 +426,9 @@ test('shots needed: round up; a standard-error target is not a guarantee, and Ho
   }
 });
 
-// Independent answer: 3/4 - 1/4 = 1/2.
+// Independent answer: ⟨X⟩ = 2ab with a = cos 30°, b = sin 30°, so √3/2 = 0.866...
 test('computed lab guess has the independently derived answer', () => {
-  assert.equal(ev.guess.choices[ev.guess.answer], '0.5');
+  assert.equal(ev.guess.choices[ev.guess.answer], (Math.sqrt(3) / 2).toFixed(2));
 });
 
 test('inside or outside the band, checked in whole numbers where ⟨A⟩ is 0, 1/2 or −1/2, up to the full run', () => {
@@ -477,10 +477,10 @@ test('picture texts: the exact average, the shot average, the piles and the shot
   assert.equal(ev.axisText(1000), '1,000 shots');
 });
 
-test('the Guess: 1/2 from chances 3/4 and 1/4, with the controls named as on the page', () => {
-  assert.deepEqual(ev.guess.choices, ['0', '0.5', '0.75']);
-  assert.equal(ev.guess.choices[ev.guess.answer], '0.5');
-  assert.equal(ev.guess.why, 'Move the slider "Started as 0, then RY" to 60° and pick Measure Z: +1 has chance 3/4 and −1 has chance 1/4, so the mean is 3/4 − 1/4 = 1/2.');
+test('the Guess: √3/2 for X at 60°, with the controls named as on the page', () => {
+  assert.deepEqual(ev.guess.choices, ['0', '0.5', '0.87']);
+  assert.equal(ev.guess.choices[ev.guess.answer], '0.87');
+  assert.equal(ev.guess.why, 'Pick Measure X under Observable: +1 has chance about 0.933 and −1 about 0.067, so the mean is √3/2, about 0.87. The same qubit has mean 0.5 for Z.');
 });
 
 test('the pile grid is the smallest that holds the bigger pile', () => {
@@ -496,5 +496,5 @@ test('"=" and "≈" at every setting: the averages 0, ±1/2 and ±1 and their od
   }
   assert.equal(ev.ketText(120), '|ψ⟩ ≈ 0.5|0⟩ + 0.866|1⟩');
   assert.equal(ev.keepTerms(ev.sumText(60, 'Z')), '⟨Z⟩ =\u00a0(+1)\u2060(0.75) +\u00a0(−1)\u2060(0.25) =\u00a00.5');
-  assert.equal(ev.guess.question, 'Start as 0, then apply RY(60°). What is the ideal average of repeated Z results?');
+  assert.equal(ev.guess.question, 'Keep the start, 0 turned by RY(60°), but measure X. About what is the ideal average of many results?');
 });

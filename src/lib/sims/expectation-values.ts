@@ -215,8 +215,8 @@ export function band(e: number, sd: number, n: number): [number, number] {
 
 
 export const guess = makeGuess({
-  question: 'Start as 0, then apply RY(60°). What is the ideal average of repeated Z results?',
-  choices: ['0', '0.5', '0.75'],
-  answer: [0, 0.5, 0.75].findIndex((v) => Math.abs(expectation(prepare(60), 'Z') - v) < 1e-9),
-  why: 'Move the slider "Started as 0, then RY" to 60° and pick Measure Z: +1 has chance 3/4 and −1 has chance 1/4, so the mean is 3/4 − 1/4 = 1/2.',
+  question: 'Keep the start, 0 turned by RY(60°), but measure X. About what is the ideal average of many results?',
+  choices: ['0', '0.5', '0.87'],
+  answer: [0, 0.5, 0.87].findIndex((v) => Math.abs(expectation(prepare(60), 'X') - v) < 0.005),
+  why: 'Pick Measure X under Observable: +1 has chance about 0.933 and −1 about 0.067, so the mean is √3/2, about 0.87. The same qubit has mean 0.5 for Z.',
 });

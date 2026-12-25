@@ -65,7 +65,6 @@ test('Bernstein-Vazirani all 8 masks: physical CNOT actions, strict support at e
   for(let i=0;i<3;i++)H(t,4,i);
   inspect(bv.run({secret}),t,8);
  }
- assert.equal(bvGuess.choices[bvGuess.answer],'101');
 });
 test('Simon all 7 masks: independent pair labels, joint signs and exact equation support',()=>{
  for(let s=1;s<8;s++){
@@ -112,4 +111,22 @@ test('Deutsch-Jozsa: menus, every text and row, and the Guess',()=>{
  assert.equal(djGuess.question,'There are three input bits, and f is 1 only for 000. What is the ideal chance to read 000 at the end?');
  assert.deepEqual(djGuess.choices,['0','1/8','9/16','1']);assert.equal(djGuess.answer,2);
  assert.equal(djGuess.why,'Seven plus signs and one minus sign give the amplitude (7 − 1)/8 = 3/4 for 000, and its square is 9/16. This f breaks the promise. In the lab, set "Input bits" to 3 and "Function" to "Only zero marked", and read "Ideal zero-string probability" at the last step.');
+});
+test('Bernstein-Vazirani: menu, every text and row, and the Guess about a reading before the last H gates',()=>{
+ const all=list(8).map(x=>x.toString(2).padStart(3,'0')),cnots=['0','1','1','2','1','2','2','3'];
+ assert.deepEqual(menus(bv),[['secret','Hidden string',all]]);
+ all.forEach((secret,i)=>{
+  const s=bv.run({secret}),end=s.at(-1)!;
+  assert.deepEqual(s.map(t=>t.title),['Start state',...list(4).map(w=>'H on q'+w),...[...secret].flatMap((b,w)=>b==='1'?['CNOT on q'+w+', q3']:[]),...list(3).map(w=>'H on q'+w),'Read hidden string']);
+  assert.equal(s.at(-2)!.note,'Started as |0⟩ |0⟩ |0⟩ |1⟩, after H: Read the input bits; the target remains |−⟩.');
+  assert.equal(end.note,'The CNOTs together implement one logical oracle query. For the all-zero secret, that query acts as the identity (no CNOTs).');
+  assert.deepEqual(rowsOf(end),[['Hidden string',secret],['Oracle CNOT count',cnots[i]],['Oracle queries','1']]);
+  assert.deepEqual(end.distribution!.labels,all);
+  assert.deepEqual(end.measuredWires,[0,1,2]);assert.deepEqual(s[0].diagram!.measureWires,[0,1,2]);
+  // Right after the oracle every string has chance 1/8: the signs do not show.
+  checkDistribution(stepDistribution(s[4+Number(cnots[i])])!.p,Array(8).fill(1/8));
+ });
+ assert.equal(bvGuess.question,'The hidden string is 101. You read q0, q1 and q2 right after the oracle, before the last three H gates. How often do you get 101?');
+ assert.deepEqual(bvGuess.choices,['Every time','In 1 of 8 runs on average','Never']);assert.equal(bvGuess.answer,1);
+ assert.equal(bvGuess.why,'The oracle only changes signs, so each of the eight strings still has chance 1/8. The last H gates turn the pattern of signs into 101. In the lab, set "Hidden string" to 101 and compare the step "CNOT on q2, q3" with the last one. The lab rounds 1/8 to 13%.');
 });

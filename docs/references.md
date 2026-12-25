@@ -2175,7 +2175,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | deutsch-jozsa | watrous-2025-understanding | Quantum query algorithms: The Deutsch-Jozsa problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-deutsch-jozsa-problem |
 | deutsch-jozsa | cleve-1997-revisited | Section 3, Generalisations of Deutsch’s Problem | https://arxiv.org/pdf/quant-ph/9708016v1#page=6 |
 | bernstein-vazirani | watrous-2025-understanding | Quantum query algorithms: The Bernstein-Vazirani problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-bernstein-vazirani-problem |
-| bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=31 |
+| bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://arxiv.org/pdf/1907.09415v6#page=31 |
 | bernstein-vazirani | bernstein-1997-complexity | Section 8.4, the parity problem and Fourier sampling | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |
 | simon | watrous-2025-understanding | Quantum query algorithms: Simon's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm |
 | simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |

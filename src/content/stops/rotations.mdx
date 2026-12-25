@@ -13,25 +13,27 @@ import BlochGateStudy from '../../components/tools/BlochGateStudy.astro';
 
 <Depth level="kid">
 
-Imagine an arrow fixed to a ball. You can spin the ball about a left-right line, a front-back line, or a vertical line. Choose how far you turn it. A quarter turn is different from a half turn. You can also turn backwards by exactly the same amount and put the arrow back where it started.
+Imagine an arrow fixed to a ball. You can spin the ball about a left-right line, a front-back line, or a vertical line. Choose how far you turn it. A quarter turn (90°) is different from a half turn (180°). You can also turn backwards by exactly the same amount and put the arrow back where it started.
 
-If the arrow starts on the vertical line, spinning around that line does not move it. A quarter turn around either horizontal line does move it. The picture breaks because an ideal qubit is described by complex amplitudes; a full turn of the picture returns its arrow but multiplies all amplitudes by −1. For a turn applied to the whole state, that common sign makes no measurement difference. Two full turns restore the amplitudes.
+If the arrow starts on the vertical line, spinning around that line does not move it. A quarter turn around either horizontal line does move it. In the lab, Z is the vertical line, and X and Y are the two horizontal lines. The picture breaks because an ideal qubit is described by complex amplitudes; a full turn of the picture returns its arrow but multiplies all amplitudes by −1. For a turn applied to the whole state, that common sign makes no measurement difference. Two full turns restore the amplitudes.
 
 </Depth>
 
 <Depth level="student">
 
-A rotation gate turns the [Bloch arrow](/learn/bloch/) by θ around a chosen axis. RX uses x, RY uses y, and RZ uses z. Use any angle, positive or negative, with the right-hand rule for positive angles. A rotation by 180° has the same Bloch effect as the corresponding [Pauli](/learn/pauli/) gate.
+A rotation gate turns the [Bloch arrow](/learn/bloch/) by θ around a chosen axis. RX uses x, RY uses y, and RZ uses z. Use any angle, positive or negative. Positive angles follow the right-hand rule: point your right thumb along the axis, and your curled fingers show the way the arrow turns. A rotation by 180° has the same Bloch effect as the corresponding [Pauli](/learn/pauli/) gate.
 
-Start in |0⟩. A 90° rotation about X gives (|0⟩ − i|1⟩)/√2, while about Y it gives (|0⟩ + |1⟩)/√2. Both give equal odds in a 0/1 measurement, although the relative phases and Bloch arrows differ. A Z rotation on |0⟩ changes only global phase. The negative angle undoes the gate. A 360° turn returns the arrow but gives −I on amplitudes; 720° gives I.
+Start in |0⟩. A 90° rotation about X gives (|0⟩ − i|1⟩)/√2, while about Y it gives (|0⟩ + |1⟩)/√2. Both give equal odds in a 0/1 measurement, although the relative phases and Bloch arrows differ. A Z rotation on |0⟩ changes only global phase. The negative angle undoes the gate.
+
+The amplitudes use half the angle: RY(θ) takes |0⟩ to cos(θ/2)|0⟩ + sin(θ/2)|1⟩. So a 360° turn returns the arrow but multiplies both amplitudes by cos 180° = −1: the matrix is −I, not the identity I. A 720° turn gives I.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a Pauli $P$, $R_P(\theta)=e^{-i\theta P/2}$, so $R_P(\theta)=\cos(\theta/2)I-i\sin(\theta/2)P$ as $P^2=I$. These are right-handed active rotations of the Bloch vector. The inverse is $R_P(-\theta)$. At $\theta=\pi$, $R_P(\pi)=-iP$; $R_P(2\pi)=-I$ and $R_P(4\pi)=I$. A global phase is unobservable in an unconditional gate, but may matter in a controlled gate.
+For a Pauli $P$ ($X$, $Y$ or $Z$) and a real angle $\theta$, $R_P(\theta)=e^{-i\theta P/2}$, so $R_P(\theta)=\cos(\theta/2)I-i\sin(\theta/2)P$ as $P^2=I$. These are right-handed active rotations of the Bloch vector. The inverse is $R_P(-\theta)$. At $\theta=\pi$, $R_P(\pi)=-iP$; $R_P(2\pi)=-I$ and $R_P(4\pi)=I$. A global phase is unobservable in an unconditional gate, but may matter in a controlled gate.
 
-For example $R_Y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$. The 1 odds are therefore $\sin^2(\theta/2)$. Writing $\rho=(I+\mathbf r\cdot\boldsymbol\sigma)/2$ and $P=\mathbf n\cdot\boldsymbol\sigma$ for a coordinate unit vector, multiplication using $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\varepsilon_{jkl}\sigma_l$ yields the right-handed rotation
+For example $R_Y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$. The 1 odds are therefore $\sin^2(\theta/2)$. Let $\boldsymbol\sigma=(X,Y,Z)$. Write the state $|\psi\rangle$ with Bloch vector $\mathbf r$ as $\rho=|\psi\rangle\langle\psi|=(I+\mathbf r\cdot\boldsymbol\sigma)/2$, and $P=\mathbf n\cdot\boldsymbol\sigma$ with $\mathbf n$ the unit vector along the chosen axis. The gate sends $\rho$ to $R_P(\theta)\rho R_P(\theta)^\dagger$. Expand this product with $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\varepsilon_{jkl}\sigma_l$. Here $\delta_{jk}$ is 1 if $j=k$ and 0 if not. $\varepsilon_{jkl}$ is 1 for the orders $xyz$, $yzx$ and $zxy$, $-1$ for the other three orders of $x,y,z$, and 0 if a letter repeats. The new Bloch vector is the right-handed rotation
 $$
 \mathbf r'=\cos\theta\,\mathbf r+\sin\theta\,(\mathbf n\times\mathbf r)+(1-\cos\theta)\mathbf n(\mathbf n\cdot\mathbf r).
 $$

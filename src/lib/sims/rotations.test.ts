@@ -26,6 +26,12 @@ test('all 25,938 combinations on the degree slider match a real-space rotation a
   state(steps[2].state!,steps[0].state!);
   // The displayed odds must match half of 1 minus the independent z coordinate.
   close(q.probs(steps[1].state!)[1],(1-expected[2])/2,3e-12);
+  if(angle%30===0)for(const [k,v3] of [[0,[x,y,z]],[1,expected],[2,[x,y,z]]] as const){
+   const rows=steps[k].rows!.slice(-3);
+   assert.deepEqual(rows.map(r=>r.label),['Bloch x','Bloch y','Bloch z']);
+   rows.forEach((r,i)=>close(Number(r.value),v3[i],1e-6));
+  }
  }
- assert.equal(guess.choices[guess.answer],'+X');
+ assert.match(lab.run({start:'0',axis:'Y',angle:'90'})[2].note,/: The inverse turn returns the state\.$/);
+ assert.deepEqual({...guess},{question:'Start in |0⟩ and rotate around Y by +90°. Where does the Bloch arrow point?',choices:['+X','−X','+Z'],answer:0,why:'A positive Y rotation carries the +Z arrow toward +X, and 90° takes it all the way. To see it, keep Start state at |0⟩ and Angle (degrees) at 90°, and set Axis to Y.'});
 });

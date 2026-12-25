@@ -7,4 +7,4 @@ export const lab: Lab = {
 };
 
 const yQuarterTurn=bloch(lab.run({start:'0',axis:'Y',angle:'90'})[1].state!);
-export const guess=makeGuess({question:'Start in |0⟩ and rotate around Y by +90°. Where does the Bloch arrow point?',choices:['+X','−X','+Z'],answer:yQuarterTurn[0]>.9?0:yQuarterTurn[0]<-.9?1:2,why:'A positive Y rotation carries the +Z arrow toward +X.'});
+export const guess=makeGuess({question:'Start in |0⟩ and rotate around Y by +90°. Where does the Bloch arrow point?',choices:['+X','−X','+Z'],answer:yQuarterTurn[0]>.9?0:yQuarterTurn[0]<-.9?1:2,why:'A positive Y rotation carries the +Z arrow toward +X, and 90° takes it all the way. To see it, keep Start state at |0⟩ and Angle (degrees) at 90°, and set Axis to Y.'});

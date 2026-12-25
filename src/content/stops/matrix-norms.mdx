@@ -50,7 +50,7 @@ $$
 
 For Hermitian $A$, the trace norm is the sum of the absolute values of its real eigenvalues. This is not true for arbitrary square matrices: $N=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ has both eigenvalues zero but trace norm 2.
 
-For equally sized ideal and implemented gate matrices $U,V$, and unit input $v$, $\|(U-V)v\|_2\le\|U-V\|_\infty$. This compares actual vectors, including global phase: $I$ and $-I$ differ by operator norm 2 but implement the same quantum channel when applied unconditionally. For density matrices on the same finite-dimensional system, the trace distance is $T=\frac12\|\rho-\sigma\|_1$. The difference of the two orthogonal basis-state density matrices has diagonal entries 1 and -1, so their trace distance is 1.
+For equally sized ideal and implemented gate matrices $U,V$, and unit input $v$, $\|(U-V)v\|_2\le\|U-V\|_\infty$. This compares actual vectors, including global phase: $I$ and $-I$ differ by operator norm 2, but each leaves every density matrix unchanged, $(-I)\rho(-I)^\dagger=\rho$, when no other system controls it. For density matrices on the same finite-dimensional system, the trace distance is $T=\frac12\|\rho-\sigma\|_1$. Watrous and Wilde use the name for $\|\rho-\sigma\|_1$, without the half, so their values are twice ours. The difference of the two orthogonal basis-state density matrices has diagonal entries 1 and -1, so their trace distance is 1.
 
 For compatible matrices, $\|AB\|_\infty\le\|A\|_\infty\|B\|_\infty$ by applying the stretch bound twice. For unitary gates $U_1,U_2,V_1,V_2$ of the same size, split the difference into $(U_2-V_2)U_1+V_2(U_1-V_1)$. Since unitary matrices have norm one,
 

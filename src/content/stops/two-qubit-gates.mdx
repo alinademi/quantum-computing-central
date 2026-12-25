@@ -1,6 +1,6 @@
 ---
-description: "Try exchange and interaction gates that real quantum processors have used, and undo their ideal actions."
-answer: "Real quantum processors have used different two-qubit gates. iSWAP, √SWAP and fSim exchange the states 01 and 10, fully or in part. XX, ZZ and Mølmer-Sørensen gates rotate the pair by an angle that you choose. ECR is an echo of two opposite microwave pulses and a flip."
+description: "Try exchange and interaction gates that real quantum hardware has used, and undo their ideal actions."
+answer: "Real quantum hardware has used different two-qubit gates. iSWAP, √SWAP and fSim exchange the states 01 and 10, fully or in part. XX, ZZ and Mølmer-Sørensen gates rotate the pair by an angle that you choose. ECR is an echo of two opposite microwave pulses and a flip."
 myth:
   claim: "A gate that changes only computational-basis phases cannot create entanglement."
   truth: "RZZ at 90° turns |++⟩ into an entangled state without changing any 0/1 measurement probability."
@@ -27,7 +27,7 @@ The picture breaks because the two instruments have ordinary waves. The waves of
 
 There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP: it turns |01⟩ into (1+i)/2 |01⟩ + (1−i)/2 |10⟩, so each label then has chance 1/2. RXX and RZZ are Ising (XX and ZZ) interaction rotations. RXX(θ) turns |00⟩ into cos(θ/2)|00⟩ − i sin(θ/2)|11⟩. RZZ(θ) multiplies 00 and 11 by e^(−iθ/2), and 01 and 10 by e^(iθ/2). It changes only phases, but it can entangle a |++⟩ input. fSim(θ, φ) turns |01⟩ into cos θ|01⟩ − i sin θ|10⟩, and multiplies 11 by e^(−iφ). Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with a maximally entangling operation at 90° for a suitable input, such as 00. It does not entangle every input. ECR is an echoed cross-resonance gate: one qubit is driven at the frequency of the other. On 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
 
-Different hardware makes different interactions natural. The MS gate was proposed for trapped ions in 1999, and a 2009 experiment ran it on two calcium ions. IBM's Eagle processors used ECR; IBM listed them as retired in December 2026. A 2020 experiment made fSim gates with superconducting qubits and a tunable coupler, which switches the link between two qubits on and off. The lab models ideal matrices, not actual pulse errors. For amplitudes a, b, c, d of 00, 01, 10 and 11, it shows the concurrence 2|ad − bc|. This is 0 for a product state, where each qubit has a state of its own, and 1 for a maximally entangled one. A † marks the inverse of a gate.
+Different hardware makes different interactions natural. The MS gate was proposed for trapped ions in 1999, and a 2009 experiment ran it on two calcium ions. IBM's Eagle processors used ECR; by December 2026 they were on IBM's list of retired processor families. A 2020 experiment made fSim gates with superconducting qubits and a tunable coupler, which switches the link between two qubits on and off. The lab models ideal matrices, not actual pulse errors. For amplitudes a, b, c, d of 00, 01, 10 and 11, it shows the concurrence 2|ad − bc|. This is 0 for a product state, where each qubit has a state of its own, and 1 for a maximally entangled one. A † marks the inverse of a gate.
 
 </Depth>
 

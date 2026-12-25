@@ -2068,7 +2068,6 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | multi-controlled | claudon-2024-mcx | Results, Propositions 1–3; distinct cost models | https://arxiv.org/abs/2312.13206 |
 | multi-controlled | khattar-2025-conditionally-clean | Section 5.2, 2n-3 Toffolis with one clean helper | https://arxiv.org/pdf/2407.17966v2#page=9 |
 | two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
-| two-qubit-gates | qiskit-docs | QPU information: 2Q error, ECR for Eagle, CZ for Heron and Nighthawk | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information#2q-error |
 | two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
 | two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |
 | circuit-identities | dewolf-notes | Chapter 1, Exercises 3 and 4: HXH = Z, and Hadamards that turn a CNOT around | https://arxiv.org/pdf/1907.09415v6#page=23 |

@@ -243,12 +243,12 @@ export const mixture = (rec: readonly Product[]): Matrix => combine(rec.map((p) 
 
 // ---- Words and numbers for the page
 
-/** An eigenvalue or a witness value: two decimals, three below 0.1; exact 0 as "0", a minus sign as "−". */
+/** An eigenvalue or a witness value: two decimals, three below 0.1, five below 0.0005; exact 0 as "0", a minus sign as "−". */
 export function val(x: number): string {
   const v = tidy(x);
   if (v === 0) return '0';
   const a = Math.abs(v);
-  return (v < 0 ? '−' : '') + (a >= 0.1 ? a.toFixed(2) : a.toFixed(3));
+  return (v < 0 ? '−' : '') + a.toFixed(a >= 0.1 ? 2 : a >= 0.0005 ? 3 : 5);
 }
 
 /** A matrix entry (all the tool's matrices are real): two decimals, exact 0 and 1 as "0" and "1". */

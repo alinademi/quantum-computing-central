@@ -561,3 +561,15 @@ test('shots whose correlations make the witness exactly 0 are not called below 0
     assert.equal(/That is not below 0/.test(said), w40 >= 0, `${x} ${y} ${z}: ${said}`);
   }
 });
+
+test('the exact witness never reads as zero digits unless it is 0: every whole percent and whole degree', () => {
+  for (const n of NOISES) for (let k = 0; k <= 100; k++) for (let b = 0; b <= 180; b++) {
+    // Closed form. It is exactly 0 only at the four settings listed here.
+    const x = k / 100, rad = (b * Math.PI) / 180;
+    const w = n === 'white' ? (1 - x * (1 + 2 * Math.cos(rad))) / 4 : 0.5 - ((1 + x) * Math.cos(rad / 2) ** 2) / 2;
+    const zero = n === 'white' ? (k === 50 && b === 60) || (k === 100 && b === 90) : (k === 0 && b === 0) || (k === 100 && b === 90);
+    const shown = s.val(s.witness(s.rho(n, x, b)));
+    assert.equal(!/[1-9]/.test(shown), zero, `${n} ${k}% ${b}°: ${shown}`);
+    if (!zero) assert.equal(shown.startsWith('−'), w < 0, `${n} ${k}% ${b}°: ${shown}`);
+  }
+});

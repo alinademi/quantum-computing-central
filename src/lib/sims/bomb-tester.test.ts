@@ -179,14 +179,14 @@ test('share() reads chances in words and never shows a real chance as 0% or 100%
 test('turnDeg labels the turn as 90/N degrees', () => {
   assert.equal(bt.turnDeg(1), '90°');
   assert.equal(bt.turnDeg(10), '9°');
-  assert.equal(bt.turnDeg(7), '12.9°');
+  assert.equal(bt.turnDeg(7), 'about 12.9°');
   assert.equal(bt.turnDeg(100), '0.9°');
 });
 
 test('blochDeg is twice the turn: R_eps is RY(2 eps), so the Bloch vector turns by 180/N degrees', () => {
   assert.equal(bt.blochDeg(1), '180°');
   assert.equal(bt.blochDeg(10), '18°');
-  assert.equal(bt.blochDeg(7), '25.7°');
+  assert.equal(bt.blochDeg(7), 'about 25.7°');
   for (const n of [1, 2, 10, 45]) {
     const [x, , z] = q.bloch(q.matVec(bt.turn(n), q.ket0()));
     close(Math.atan2(x, z) * 180 / Math.PI, 180 / n, 1e-9);
@@ -239,6 +239,9 @@ test('pile names, button, slider and diagram texts', () => {
   assert.deepEqual(bt.NAMES, { basic: ['Boom', 'Dark click: live, no boom', 'Bright click: no answer'], zeno: ['Boom', 'Ends as 0: live, no boom', 'Ends as 1: dud'] });
   assert.deepEqual([0, 100, 900, 1000].map(bt.runText), ['Test 100 bombs', 'Test 100 more bombs', 'Test 100 more bombs', 'Start over']);
   assert.equal(bt.turnNote(10), 'Turn per round: 9° (18° on the Bloch sphere)');
+  assert.equal(bt.turnNote(16), 'Turn per round: about 5.6° (about 11.3° on the Bloch sphere)'); // 5.625, 11.25
+  assert.equal(bt.turnNote(8), 'Turn per round: about 11.3° (22.5° on the Bloch sphere)'); // 11.25
+  assert.equal(bt.turnLabel(7), 'turn ≈ 12.9°'); assert.equal(bt.turnLabel(10), 'turn 9°');
   assert.equal(bt.valueText(1), '1 round, each a turn of 90°, 180° on the Bloch sphere. A live bomb passes with chance 0%.');
   assert.equal(bt.valueText(2), '2 rounds, each a turn of 45°, 90° on the Bloch sphere. A live bomb passes with chance 25%.');
   const mz = 'Diagram: a photon enters a Mach-Zehnder interferometer: a beam splitter, two mirrors, a second beam splitter, then a bright detector and a dark detector. A ';

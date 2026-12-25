@@ -1,7 +1,7 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 // Tests imaginary bombs one photon at a time: each dot is one bomb, each result a Born-rule draw from the exact amplitudes in sims/bomb-tester.ts.
-import { N_MIN, N_MAX, NAMES, describe, diagramText, rounds, runText, turnDeg, turnNote } from '../../lib/sims/bomb-tester.ts';
+import { N_MIN, N_MAX, NAMES, describe, diagramText, rounds, runText, turnLabel, turnNote } from '../../lib/sims/bomb-tester.ts';
 const uid = stableId('bt-', Astro.url.pathname);
 const N0 = 10;
 const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: NAMES.basic[i] }));
@@ -31,7 +31,7 @@ const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: NAMES.basic[i] 
         <rect class="loop" x="36" y="20" width="166" height="54" rx="8" />
         <path class="beam" d="M32 47H232" />
         <rect class="box" x="44" y="29" width="98" height="36" rx="5" />
-        <text x="93" y="52" text-anchor="middle" data-turn>turn {turnDeg(N0)}</text>
+        <text x="93" y="52" text-anchor="middle" data-turn>{turnLabel(N0)}</text>
         <g class="bomb" data-bomb-icon>
           <path d="M180 37q6-8 12-6" />
           <circle cx="172" cy="47" r="12" />
@@ -84,7 +84,7 @@ const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: NAMES.basic[i] 
 </qce-bomb-tester>
 
 <script>
-  import { BATCH, CAP, NAMES, odds, shot, describe, diagramText, rounds, runText, turnDeg, turnNote, valueText, pile, dotAt, type Bomb, type Method } from '../../lib/sims/bomb-tester.ts';
+  import { BATCH, CAP, NAMES, odds, shot, describe, diagramText, rounds, runText, turnLabel, turnNote, valueText, pile, dotAt, type Bomb, type Method } from '../../lib/sims/bomb-tester.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const COLOR = ['hot', 'signal', 'ink2'] as const;
@@ -161,7 +161,7 @@ const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: NAMES.basic[i] 
         $$<HTMLElement>('[data-show]').forEach((el) => { el.hidden = el.dataset.show !== method; });
         $$<SVGGElement>('[data-bomb-icon]').forEach((g) => g.classList.toggle('dud', !live));
         $$<SVGTextElement>('[data-bomb-label]').forEach((t) => { t.textContent = live ? 'live bomb' : 'dud'; });
-        $('[data-turn]').textContent = `turn ${turnDeg(n)}`;
+        $('[data-turn]').textContent = turnLabel(n);
         $('[data-turn-note]').textContent = turnNote(n);
         $('[data-rounds]').textContent = rounds(n);
         $('svg.mz').setAttribute('aria-label', diagramText('basic', bomb, n));

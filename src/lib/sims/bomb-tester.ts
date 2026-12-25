@@ -146,11 +146,17 @@ export function share(p: number): string {
   return `${Math.round(v)}%`;
 }
 
-/** The turn per round in degrees, for labels: 90 / N to one decimal. This is the angle eps in the amplitudes. */
-export const turnDeg = (n: number): string => `${Number((90 / n).toFixed(1))}°`;
+/** Degrees to one decimal, with "about" when rounded. */
+const degText = (d: number): string => `${Math.abs(d * 10 - Math.round(d * 10)) < 1e-9 ? '' : 'about '}${Number(d.toFixed(1))}°`;
 
-/** The same turn on the Bloch sphere, where angles double: 180 / N to one decimal. */
-export const blochDeg = (n: number): string => `${Number((180 / n).toFixed(1))}°`;
+/** The turn per round in degrees, for labels: 90 / N. This is the angle eps in the amplitudes. */
+export const turnDeg = (n: number): string => degText(90 / n);
+
+/** The same turn on the Bloch sphere, where angles double: 180 / N. */
+export const blochDeg = (n: number): string => degText(180 / n);
+
+/** The turn as the short label in the drawing. */
+export const turnLabel = (n: number): string => `turn ${turnDeg(n).replace('about', '≈')}`;
 
 /** "1 round" or "N rounds". */
 export const rounds = (n: number): string => `${n} ${n === 1 ? 'round' : 'rounds'}`;

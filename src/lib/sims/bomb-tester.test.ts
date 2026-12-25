@@ -241,7 +241,7 @@ test('pile names, button, slider and diagram texts', () => {
   assert.equal(bt.turnNote(10), 'Turn per round: 9° (18° on the Bloch sphere)');
   assert.equal(bt.turnNote(16), 'Turn per round: about 5.6° (about 11.3° on the Bloch sphere)'); // 5.625, 11.25
   assert.equal(bt.turnNote(8), 'Turn per round: about 11.3° (22.5° on the Bloch sphere)'); // 11.25
-  assert.equal(bt.turnLabel(7), 'turn ≈ 12.9°'); assert.equal(bt.turnLabel(10), 'turn 9°');
+  assert.equal(bt.turnLabel(7), 'turn 12.9°'); assert.equal(bt.turnLabel(10), 'turn 9°');
   assert.equal(bt.valueText(1), '1 round, each a turn of 90°, 180° on the Bloch sphere. A live bomb passes with chance 0%.');
   assert.equal(bt.valueText(2), '2 rounds, each a turn of 45°, 90° on the Bloch sphere. A live bomb passes with chance 25%.');
   const mz = 'Diagram: a photon enters a Mach-Zehnder interferometer: a beam splitter, two mirrors, a second beam splitter, then a bright detector and a dark detector. A ';

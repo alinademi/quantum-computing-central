@@ -155,8 +155,8 @@ export const turnDeg = (n: number): string => degText(90 / n);
 /** The same turn on the Bloch sphere, where angles double: 180 / N. */
 export const blochDeg = (n: number): string => degText(180 / n);
 
-/** The turn as the short label in the drawing. */
-export const turnLabel = (n: number): string => `turn ${turnDeg(n).replace('about', '≈')}`;
+/** The turn as the short label in the drawing, rounded; the line under the slider says "about". */
+export const turnLabel = (n: number): string => `turn ${turnDeg(n).replace('about ', '')}`;
 
 /** "1 round" or "N rounds". */
 export const rounds = (n: number): string => `${n} ${n === 1 ? 'round' : 'rounds'}`;

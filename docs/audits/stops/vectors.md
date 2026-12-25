@@ -42,6 +42,8 @@ A separate Python program with integer arithmetic checked 20000 random settings 
 
 Retrieved 2026-12-25 without login. OpenStax states CC BY-NC-SA 4.0. Working copies are outside Git; the URLs above re-fetch them. License of dewolf-notes: arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 1. **P2, fixed in 6ebf586a14e4d965f65fb8a1d575bd1780d4144d.** L:6, 30, 44 use i and the magnitude of a complex number, and the lab takes entries such as 3-2i. The lesson has no Needs and did not define them. The student level now says it and works out (1, i).

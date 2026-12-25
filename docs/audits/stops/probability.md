@@ -57,6 +57,8 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git because 
 
 Corrections: the public OpenStax errata list was read for these sections on 2026-12-25. The entries concern exercises, examples and wording, none a fact used here.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Not checked
 
 Screen readers (#587).

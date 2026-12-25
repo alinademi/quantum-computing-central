@@ -8,7 +8,7 @@
 
 | ID | Claim (lines) | Type, hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| sm-01 | Probability vector: entries >= 0 with sum 1 (3, 18, 26, 45) | Definition | SOURCE-VERIFIED | none broke it | Aaronson (2.5) |
+| sm-01 | Probability vector: entries >= 0 with sum 1 (3, 18, 26, 45) | Definition | SOURCE-VERIFIED | none broke it | Watrous printed p. 5 (PDF 11): entries nonnegative with sum 1, any number of states. Aaronson (2.5), p. 15, has only the case of two states |
 | sm-02 | Column-stochastic: entries >= 0, each column sums to 1; M_ij is the chance of i given j (3, 5-6, 20, 28, 45) | Definition; column vectors | SOURCE-VERIFIED | Row convention, below | Watrous p. 10; Aaronson (2.7), p. 16 |
 | sm-03 | Such M sends probability vectors to probability vectors, and only such M does (45-53) | Equivalence; real m x n, m, n >= 1 | PROVEN | Rectangular, 1 x n, negative entries, zero columns | P1; Watrous pp. 10-11 |
 | sm-04 | Coin rule: Mp = (3/4, 1/4), M^2 p = (11/16, 5/16); row sums 5/4 and 3/4 (6, 16-18, 28-37) | Computation | PROVEN | none broke it | P2 |
@@ -17,7 +17,7 @@
 | sm-07 | Columns that sum to 1 are not enough: (2,0;-1,1) sends (1,0) to (2,-1) (55) | Counterexample | PROVEN | none broke it | Direct product |
 | sm-08 | Row-stochastic (1,0;1/2,1/2) on the column (1,0) has sum 3/2; its transpose is column-stochastic (55) | Counterexample | PROVEN | none broke it | Output (1, 1/2) |
 | sm-09 | A product of stochastic maps is stochastic; M^k is k steps when the same rule holds and only the current state matters (3, 57) | Theorem under a stated assumption | PROVEN | A rule with memory breaks M^k; the text states this limit | P3 |
-| sm-10 | Pure states hold amplitudes: squared sizes sum to 1 and give the chances in that basis; a unitary keeps the squared norm (20, 39, 59) | Postulate and theorem | SOURCE-VERIFIED; norm part PROVEN | Negative and complex entries | Watrous p. 12; P4 |
+| sm-10 | Pure states hold amplitudes: squared sizes sum to 1 and give the chances in that basis; a unitary keeps the squared norm (20, 39, 59) | Postulate and theorem | SOURCE-VERIFIED; norm part PROVEN | Negative and complex entries | Watrous printed p. 12 (PDF 18): entries and norm; printed p. 17 (PDF 23): the chances; P4 |
 | sm-11 | Lab rows, guess and its reason (65-68) | Computation; 2 x 2, up to 12 digits per integer | PROVEN | 6,640 inputs, 514 of them invalid | Lab section |
 | sm-12 | Scope: stochastic matrices at the student level | Scope | FALSE (missing) | The student text never named a stochastic matrix or gave its two rules in general | Finding F1 |
 
@@ -48,8 +48,10 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git; fetch t
 
 | Key | URL | Version, license | SHA-256 | Checked |
 |---|---|---|---|---|
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=16 | v1, the only version on this date; CC BY-SA 4.0 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | Printed pp. 10-12 (PDF 16-18): both rules, the equivalence, order of products, quantum state vectors |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=16 | v1, the only version on this date; CC BY-SA 4.0 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | Printed p. 5 (PDF 11): probability vector; printed p. 17 (PDF 23): the chances of a standard basis measurement; printed pp. 10-12 (PDF 16-18): both rules, the equivalence, order of products, quantum state vectors |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=15 | Fall 2018 notes; no license seen on PDF pp. 1-4 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | Section 2.1, pp. 15-16: (2.5), (2.7), both rules; p. 18: squared amplitudes |
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: sm-01 and sm-10. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Not checked
 

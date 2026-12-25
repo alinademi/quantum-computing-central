@@ -48,6 +48,8 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git because 
 
 Corrections: the public OpenStax errata list was read for these sections on 2026-12-25. The entries concern exercises, examples and wording, none a fact used here.
 
+No row of this ledger has the status SOURCE-VERIFIED, so the check of cited pages on 2026-12-25 opened none.
+
 ## Not checked
 
 Screen readers (#587). No errata list was looked for on the MCS text.

@@ -18,7 +18,7 @@
 | bin-08 | Real (1,1).(1,1) = 2 but 11 . 11 = 0; not a complex inner product (26, 34) | Counterexample | PROVEN | none broke it | P3 |
 | bin-09 | Equal-length strings are vectors over F_2 (34) | Definition | PROVEN | none broke it | P3 |
 | bin-10 | The leftmost bit is q0 (32) | Site convention | PROVEN (consistent with science-rules) | Watrous labels the right bit x_0; the dot product does not depend on the labels | science-rules, Conventions |
-| bin-11 | Parity decides wave signs in Bernstein-Vazirani (38) | Pointer | SOURCE-VERIFIED | none broke it | Watrous p. 143: factor (-1)^(x.y) |
+| bin-11 | Parity decides wave signs in Bernstein-Vazirani (38) | Pointer | SOURCE-VERIFIED | none broke it | Watrous printed p. 143 (PDF 149): factor (-1)^(x.y) |
 | bin-12 | Lab rows, guess 011 and its reason (40-43) | Computation; 1 to 128 bits | PROVEN | 23,858 inputs, 12 of them invalid | Lab section |
 | bin-13 | Scope: counting in base 2 at the engineer level | Scope | FALSE (missing) | The engineer text had no rule for the next number | Finding F1 |
 
@@ -50,6 +50,8 @@ Retrieved 2026-12-25, HTTP 200, logged out. Copies are kept outside Git because 
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=148 | v1, the only version on this date; CC BY-SA 4.0 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | Printed pp. 142-143 (PDF 148-149): binary dot product, sign factor |
 
 Corrections: the public OpenStax errata list was read for these sections on 2026-12-25. The entries concern exercises, examples and wording, none a fact used here.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: bin-11 (the page named was the printed one). The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Not checked
 

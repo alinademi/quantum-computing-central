@@ -51,6 +51,8 @@ Retrieved 2026-12-25 without login. Title and author pages match the registry. W
 
 Licenses: dewolf-notes, arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute; aaronson-2018-qclec, no license stated, not free to redistribute.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 No P1 or P2. P3, fixed later:

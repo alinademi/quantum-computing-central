@@ -44,6 +44,8 @@ A separate Python program checked 20625 settings: 20000 random ones, many forced
 
 Retrieved 2026-12-25 without login. Working copies are outside Git; the URLs above re-fetch them. Licenses: zwiebach-2013-805, CC BY-NC-SA 4.0 (MIT OpenCourseWare course page); dewolf-notes, arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 1. **P2, fixed in 0d22c0d647818f4bc923ba1df34159cd5a6cb061.** L:45 rests two facts on de Wolf A.1, which states only one. The mathematics was right. The lesson now names Zwiebach, Section 1, which states both. That source is already in the registry and in this lesson's reading list.

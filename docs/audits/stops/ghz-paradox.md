@@ -54,7 +54,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | brassard-2004-ghz | https://arxiv.org/abs/quant-ph/0408052v1 | v1, the pinned one; v2 of 16 June 2005 has the same Theorems 1 to 4 | `fbb3acaa6707938cf23dadecb269eb6246ebe8e6525d7195c706d8ed655ed11b` (v2: `e4721d7361341ea38a5c410ea7676dba6aae118965ec13742d16f242dc50c00b`) | Sec. 2-4, PDF p. 3-7: game, Theorem 1, Theorem 2 (1/2 + 2^(−⌈n/2⌉) = 3/4 for n = 3) |
 | brassard-2004-telepathy | https://arxiv.org/abs/quant-ph/0407221 | v3, 22 November 2004, the newest | `f71404b54c85b279c3cdde2e1ac41eedd6cd89f347ef3b4a24759e5a23e3c9c2` | Sec. 3, Parity Games |
 
-## Changed claims, 2026-12-25, revision 552d26e212ee229a9d46345a94e3a64b65e10afa
+## Changed claims, 2026-12-25, revision 83d8dd71daeff4bf1f3707b3d627fbd0f68b3f66
 
 New: the two bases, the results that stand for 0 and 1, the X-basis form of GHZ and the odd list for 011 (P2), and what X and Y do (P2). The rest is unchanged.
 

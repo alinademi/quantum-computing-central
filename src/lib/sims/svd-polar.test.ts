@@ -113,3 +113,26 @@ test('lab shows the hand-worked factors of 0 2;1 0, and the shown U, Σ and V†
   assert.deepEqual(matMul(matMul(u,m('Σ (approx.)')),vd).map(r=>r.map(z=>z.re+0)),[[0,2],[1,0]]);
   assert.ok(matrixGap(matMul(dagger(u),u),I)<svdTolerance&&matrixGap(matMul(vd,dagger(vd)),I)<svdTolerance);
 });
+
+test('columns of equal length are not taken for equal singular values, and wide and tall shapes use the right products',()=>{
+  // Both columns have length 1, but the second is 1 or i times the first: the values are √2 and 0, not 1 and 1.
+  for(const text of ['1 1;0 0','1 i;0 0']){
+    const a=parseSvdMatrix(text),s=svd2(a);
+    assert.ok(Math.abs(s.values[0]-Math.SQRT2)<svdTolerance);assert.equal(s.values[1],0);assert.equal(s.rank,1);
+    assert.ok(matrixGap(matMul(s.u,matMul(s.sigma,dagger(s.v))),toNumeric(a))<svdTolerance,text);
+  }
+  for(const text of ['1 0 1;0 2 0','1 0;0 2;1 0']){
+    const [first,second]=singularValues(parseSvdMatrix(text));
+    assert.ok(Math.abs(first-2)<svdTolerance&&Math.abs(second-Math.SQRT2)<svdTolerance,text);
+  }
+});
+
+test('each wrong input gets its own message',()=>{
+  const shape={name:'InputError',message:'Use one to three rows and columns, with at most two in the smaller dimension.'},one=g(1n);
+  const matrix=(m:number,n:number)=>Array.from({length:m},()=>Array<ReturnType<typeof g>>(n).fill(one));
+  for(const bad of [[],[[]],matrix(4,1),matrix(1,4),matrix(3,3),[[one],[one,one]]])assert.throws(()=>singularValues(bad),shape);
+  for(const part of [101n,-101n])for(const z of [g(part),g(0n,part)])
+    assert.throws(()=>singularValues([[z]]),{name:'InputError',message:'Keep each real and imaginary part between -100 and 100.'});
+  for(const part of [100n,-100n])for(const z of [g(part),g(0n,part)])assert.deepEqual(singularValues([[z]]),[100]);
+  assert.throws(()=>parseSvdMatrix('x'),/^InputError: Matrix A, row 1/);
+});

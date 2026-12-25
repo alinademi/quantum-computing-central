@@ -170,8 +170,12 @@ export function scoreText(x: number): string {
   const r = Math.round(x * 100 + 1e-9);
   if (r === 150 && x > UNENTANGLED_MAX + DUST) return 'just over 150%';
   if (r === 150 && x < UNENTANGLED_MAX - DUST) return 'just under 150%';
+  if (r === 200 && x < 2 - DUST) return 'just under 200%';
   return `${r}%`;
 }
+
+/** "≈" before a sum shown rounded to a whole percent, else "=". */
+const sumSign = (x: number, shown: string) => (shown.startsWith('just') || Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 ? '=' : '≈');
 
 /** Measured agreement as a whole percent of the pairs, or a dash before any pair. */
 export const measured = (t: Tally): string => (t.pairs ? `${Math.round((100 * t.agreed) / t.pairs)}%` : '–');
@@ -191,6 +195,13 @@ export function pairKet(p: number): string {
   if (a < DUST) return '|11⟩';
   if (Math.abs(a - b) < DUST) return '(|00⟩ + |11⟩)/√2';
   return `${amp(a)}|00⟩ + ${amp(b)}|11⟩`;
+}
+
+/** The state line: "=" when the shown amplitudes are exact, "≈" when they are rounded. A coin that can pick both has no one ket. */
+export function ketLine(src: Source, p: number): string {
+  if (src === 'coin') return coinOdds(p).flatMap((q, i) => (q > 0 ? [i ? '|11⟩' : '|00⟩'] : [])).join(' or ');
+  const [a, , , b] = pairState(p), ket = pairKet(p);
+  return `|ψ⟩ ${ket.includes('√') || (shownExactly(a.re) && shownExactly(b.re)) ? '=' : '≈'} ${ket}`;
 }
 
 /** RY angle in degrees that turns A, started as 0, so that a CNOT then makes pairState(p): 2 asin(sqrt p). */
@@ -240,7 +251,7 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
   const title = src === 'coin' ? 'Coin pair' : pairKet(p) === '(|00⟩ + |11⟩)/√2' ? 'Bell pair' : `Quantum pair ${pairKet(p)}`;
   const who = `${title}. ${startText(src, p)}`;
   const e01 = agreeChance(src, p, '01'), epm = agreeChance(src, p, 'pm'), e = score(src, p);
-  const born = `Born rule: ${percent(e01)} + ${percent(epm)} = ${scoreText(e)}`;
+  const born = `Born rule: ${percent(e01)} + ${percent(epm)} ${sumSign(e, scoreText(e))} ${scoreText(e)}`;
   const verdict = e > UNENTANGLED_MAX + DUST
     ? 'Over 150%, which no unentangled pair can reach: this pair is entangled.'
     : 'Not over 150%, the most any unentangled pair can reach.';
@@ -249,7 +260,7 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
   let txt = `${who}. ${part('01', t01)}. ${part('pm', tpm)}.`;
   if (t01.pairs && tpm.pairs) {
     const m = t01.agreed / t01.pairs + tpm.agreed / tpm.pairs;
-    txt += ` Measured score: ${measured(t01)} + ${measured(tpm)} = ${Math.round(m * 100)}%. ${born}. ${verdict}`;
+    txt += ` Measured score: ${measured(t01)} + ${measured(tpm)} ${sumSign(m, '')} ${Math.round(m * 100)}%. ${born}. ${verdict}`;
     if (e <= UNENTANGLED_MAX + DUST && m > UNENTANGLED_MAX + DUST) txt += ' Going over 150% here is luck in a small batch; with independent repetitions the sample score tends toward the Born rule value.';
   } else txt += ` ${born}.`;
   if (t01.pairs >= CAP && tpm.pairs >= CAP) txt += ' Both panels are full. Press Clear to start again.';
@@ -257,4 +268,4 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?", choices: ["0%", "50%", "100%"], answer: Math.round(100*agreeChance("coin",0.5,"pm"))===50 ? 1 : 2, why: "Conditioned on either prepared product state, two independent X outcomes are fair."});
+export const guess = makeGuess({question: "For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?", choices: ["0%", "50%", "100%"], answer: Math.round(100*agreeChance("coin",0.5,"pm"))===50 ? 1 : 2, why: "Whichever state the coin picks, the +/− test then gives two separate 50/50 results, so they match half the time. In the lab, choose the coin pair at p = 50%."});

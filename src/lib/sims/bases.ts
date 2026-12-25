@@ -136,15 +136,16 @@ export const room = (total: number, want: number): number => Math.max(0, Math.mi
 /** Expected count of an outcome with chance p over n shots: n p. The tool marks it on each pile. */
 export const expected = (n: number, p: number): number => n * p;
 
-/** Whole-percent odds of b0 and b1. They add to 100, and never show a false 0% or 100%. */
+/** Whole-percent odds of b0 and b1, with "about" when they are rounded. They add to 100, and never show a false 0% or 100%. */
 export function oddsText(p0: number): [string, string] {
   const p = p0;
   if (p === 1) return ['100%', '0%'];
   if (p === 0) return ['0%', '100%'];
   if (p > 0.99) return ['over 99%', 'under 1%'];
   if (p < 0.01) return ['under 1%', 'over 99%'];
-  const a = Math.round(p * 100);
-  return [`${a}%`, `${100 - a}%`];
+  // The nudge undoes float error, so an exact half always rounds up for b0: 62.5% shows as about 63% and 37%.
+  const a = Math.round(p * 100 + 1e-9), about = Math.abs(p * 100 - a) < 1e-9 ? '' : 'about ';
+  return [`${about}${a}%`, `${about}${100 - a}%`];
 }
 
 /** Degrees as text: "90°", or "about 55°" when not a whole number. */
@@ -158,6 +159,9 @@ export function basisText(a: Axis): string {
   const n = named(a), [o0, o1] = outcomes(a);
   return n ? `in the ${n} basis: ${o0} or ${o1}` : `along your own axis (tilt ${a.tilt}°, turn ${a.turn}°): ${o0} or ${o1}`;
 }
+
+/** The spoken value of the tilt or turn slider. */
+export const axisText = (a: Axis, slider: 'tilt' | 'turn'): string => `${a[slider]} degrees${named(a) ? `, the ${named(a)} basis` : ''}`;
 
 /** The readout: what the canvas shows, in words. Odds and angle are exact math; counts are the shots so far. */
 export function describe(id: StateId, a: Axis, counts: [number, number]): string {
@@ -195,4 +199,4 @@ export function arc(u: Vec3, w: Vec3, k: number): Vec3[] {
 export const point = (id: StateId): Vec3 => bloch(startState(id));
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "Start in |0⟩ and measure in the X basis. What is the chance of the + result?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(startState("0"),NAMED.X)[0]*100)===50 ? 1 : 0, why: "The squared overlap with |+⟩ is one half."});
+export const guess = makeGuess({question: "Start in |0⟩ and measure in the X basis. What is the chance of the + result?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(startState("0"),NAMED.X)[0]*100)===50 ? 1 : 0, why: 'Keep the start state |0⟩ and press "X basis". |0⟩ = (|+⟩ + |−⟩)/√2, so the amplitude of |+⟩ is 1/√2 and its chance is 1/2.'});

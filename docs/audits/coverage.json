@@ -412,9 +412,9 @@
       "id": "bb84",
       "kind": "reviewed",
       "report": "docs/audits/stops/bb84.md",
-      "revision": "841060763b5740dffc2a935d344359bbbd7feb42",
-      "fingerprint": "f525af899fb41df2a3b31b7429176255436f44ca68645851e9891124c23a6dbc",
-      "layout_fingerprint": "42c30f0d0066972238b5c42cf9405ed440a1108dacda10874fd8930e10fa05bd"
+      "revision": "9c1efdcf72dbddb7f1bf2c5404d13b54964ff7cf",
+      "fingerprint": "fd5fe524bb061ac4ce5c9e875d59c7cf3f848741d6ca59ca27abc8b5509719f9",
+      "layout_fingerprint": "188ca30dfd5555d01289888acc0298b01e5b99cf484dc55b2f7da073d5ea4437"
     },
     {
       "id": "bbbv",

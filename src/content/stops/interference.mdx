@@ -1,9 +1,9 @@
 ---
-description: "What is interference? When a result can happen two ways, their amplitudes add, and they can cancel. Turn a phase and see a result vanish."
-answer: "When indistinguishable, coherent alternatives reach the same outcome, their amplitudes add. The phase decides whether the cross term raises, lowers or leaves the probability. The probability is the squared magnitude of the sum."
+description: "What is interference? When two ways to a result stay in step and nothing tells them apart, their amplitudes add, and can cancel."
+answer: "When a result can be reached in several ways that stay in step (coherent), and nothing records which way it was, the amplitudes of the ways add. The chance is the squared size of the sum. So the phases between the ways decide whether that chance is above, below or equal to the sum of the separate chances."
 myth:
   claim: "Two ways to reach a result make it more likely than one."
-  truth: "Not always in quantum physics. When coherent alternatives are indistinguishable, each way adds an amplitude, not a chance, and amplitudes can cancel. With two ways open and unrecorded, a result can become impossible, even though either way alone would give it some of the time."
+  truth: "Not always in quantum physics. When the ways stay in step and nothing records which one it was, each way adds an amplitude, not a chance, and amplitudes can cancel. Then, with two ways open, a result can become impossible, even though either way alone would give it some of the time."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,9 +14,11 @@ import TwoWays from '../../components/tools/TwoWays.astro';
 
 <Depth level="kid">
 
-Drop two pebbles in a pond. Where a bump from one meets a bump from the other, the water rises higher. Where a bump meets a dip, the water goes flat.
+Drop two pebbles in a pond. Where a bump from one meets a bump from the other, the water rises higher. Where a bump meets an equally deep dip, the water goes flat.
 
-A qubit does something like this. Start a qubit as 0. There can be two ways for it to end up as 1, and each way has a number called an amplitude. If the two ways stay coherent and indistinguishable, the two amplitudes add, like the bumps and dips. When they line up, the result 1 shows up more. When one is a bump and the other a dip, they cancel, and 1 never shows up, even though either way alone would give it now and then.
+A qubit does something like this. Start an ideal qubit, one with no errors, as 0. There can be two ways for it to end up as 1, and each way has a number called an amplitude. If the two ways stay in step (coherent), and nothing records which way it was, the two amplitudes add, like the bumps and dips. When they line up, the result 1 shows up more. When one is a bump and the other an equally deep dip, they cancel, and 1 never shows up, even though either way alone would give it now and then.
+
+In the lab, one Hadamard gate (H) opens the two ways and a second one joins them. You turn the arrow of the way through 1. How far you turn it is the phase φ.
 
 The pond picture breaks in two places. You never see the amplitudes: each run gives just one result, one dot, and only a pile of many dots shows where the ways added up or cancelled. And there is one qubit, not two pebbles: its two ways cancel each other.
 
@@ -24,11 +26,11 @@ The pond picture breaks in two places. You never see the amplitudes: each run gi
 
 <Depth level="student">
 
-Start a qubit as 0 and apply a Hadamard gate: the amplitudes for 0 and for 1 are each about 0.71. A phase gate turns the angle of the 1 amplitude by φ (phi). A second Hadamard gate leads each part on to both results.
+Start an ideal qubit as 0 and apply a Hadamard gate: the amplitudes for 0 and for 1 are each about 0.71. A phase gate turns the angle of the 1 amplitude by φ (phi). A second Hadamard gate leads each part on to both results.
 
 So each result has two ways in: through 0 in the middle, or through 1. Each way has amplitude 0.71 × 0.71 ≈ 0.5 in size, so alone, with the other way blocked (the qubit is lost there half the time), it would give chance 0.5² = 25%. If chances added, each result would get 50%.
 
-But when the two ways stay coherent and indistinguishable, amplitudes add, like arrows with a length and an angle. At φ = 0, both arrows for result 0 point the same way: 0.5 + 0.5 = 1, so you always get 0. For result 1, the second Hadamard puts a minus sign on the way through 1: 0.5 − 0.5 = 0, so 1 never shows up. At φ = 180° the results swap.
+But amplitudes add, like arrows with a length and an angle, when two things hold. The ways are **indistinguishable**: nothing anywhere records which one it was. And they are **coherent**, which means they stay in step: the angle between them is the same in every run. At φ = 0, both arrows for result 0 point the same way: 0.5 + 0.5 = 1, so you always get 0. For result 1, the second Hadamard puts a minus sign on the way through 1: 0.5 − 0.5 = 0, so 1 never shows up. At φ = 180° the results swap.
 
 If something kept a perfect record distinguishing the way, chances would add: 50% for each result, at every φ. With full coherence and no record, only the angle between the ways, the relative phase, matters. Turn every arrow by the same angle, a global phase, and nothing changes.
 
@@ -50,9 +52,9 @@ $$
 
 so $P(0) = \cos^2(\varphi/2)$ and $P(1) = \sin^2(\varphi/2)$. For two paths with amplitudes $a$ and $b$, $|a + b|^2 = |a|^2 + |b|^2 + 2\,\mathrm{Re}(\bar{a} b)$. The last term is the interference term. Adding probabilities, as for classical alternatives, drops it and gives $\tfrac{1}{2}$ for every $\varphi$. The circuit is unitary, so $P(0) + P(1) = 1$: the two interference terms are equal and opposite, and what cancels at one result builds up at the other.
 
-Only the relative phase $\varphi$ between the paths enters. A global phase multiplies every path alike and drops out of $|\cdot|^2$. In fact $H P(\varphi) H = e^{i\varphi/2} R_X(\varphi)$, so the final state is $\cos(\varphi/2)|0\rangle - i\sin(\varphi/2)|1\rangle$ up to a global phase.
+Only the relative phase $\varphi$ between the paths enters. A global phase multiplies every path alike and drops out of $|\cdot|^2$. In fact $H P(\varphi) H = e^{i\varphi/2} R_X(\varphi)$, where $R_X(\varphi) = \cos\tfrac{\varphi}{2}\, I - i\sin\tfrac{\varphi}{2}\, X$ and $X$ swaps $|0\rangle$ and $|1\rangle$. So the final state is $\cos(\varphi/2)|0\rangle - i\sin(\varphi/2)|1\rangle$ up to a global phase.
 
-Adding amplitudes needs coherent ways with no record of which one. If something keeps a full, orthogonal record of the middle value, the paths can be told apart, the interference term vanishes, and the chances add: $\tfrac{1}{2}$. Partial distinguishability reduces the interference instead. Lack of a readable record alone does not guarantee coherence. Nobody has to read the record. See [Mach-Zehnder interferometer](/learn/mach-zehnder/), [Double slit](/learn/double-slit/) and [decoherence](/learn/decoherence/).
+Adding amplitudes needs coherent ways with no record of which one. If something keeps a full, orthogonal record of the middle value, the paths can be told apart, the interference term vanishes, and the chances add: $\tfrac{1}{2}$. Nobody has to read the record. A partial record, left in state $|r_0\rangle$ or $|r_1\rangle$ by the two paths, keeps an interference term of size at most $\tfrac{1}{2}|\langle r_0|r_1\rangle|$. Having no record is not enough: if $\varphi$ is random from run to run, spread evenly over all angles, the term averages to zero too. See [Mach-Zehnder interferometer](/learn/mach-zehnder/), [Double slit](/learn/double-slit/) and [decoherence](/learn/decoherence/).
 
 </Depth>
 

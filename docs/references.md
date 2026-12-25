@@ -1915,7 +1915,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | phase | watrous-2025-understanding | Irrelevance of global phases | https://arxiv.org/pdf/2507.11536v1#page=91 |
 | phase | aaronson-2018-qclec | Section 3.3.1, Global and Relative Phase | https://www.scottaaronson.com/qclec.pdf#page=23 |
 | interference | aaronson-2018-qclec | Section 3.3, Quantum Interference | https://www.scottaaronson.com/qclec.pdf#page=22 |
-| interference | vazirani-2009-cs294 | Lecture 1, Section 0.3, The superposition principle | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=2 |
+| interference | vazirani-2009-cs294 | Lecture 1, Section 0.1, Young's double-slit experiment | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=1 |
 | bases | vazirani-2009-cs294 | Lecture 1, Section 0.7.1, Measurement example I | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=5 |
 | bases | dewolf-notes | Section 1.2.2, Measurement | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=16 |
 | bases | watrous-2025-understanding | Projective measurements | https://arxiv.org/pdf/2507.11536v1#page=87 |

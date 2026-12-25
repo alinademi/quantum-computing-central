@@ -3,7 +3,7 @@ description: "Play CHSH with independent fair questions and no communication. Lo
 answer: "A Bell test checks whether the linked results of two far-apart measurements could come from a local plan fixed in advance: no talking, and a uniformly random question pair picked independently of the plan. In the CHSH game, every such plan wins at most 75% on average, but players sharing an entangled pair can win about 85.4% with ideal qubits, and experiments agree with quantum theory."
 myth:
   claim: "Entangled particles just carry matching answers, like a pair of socks."
-  truth: "Answers set when the pair is made are a shared plan, used with no talking. With uniform independent questions unrelated to it, no such plan wins the CHSH game more than 75% of the time. Ideal entangled pairs win about 85%."
+  truth: "Answers set when the pair is made are a shared plan, used with no talking. With uniform independent questions unrelated to it, no such plan wins the CHSH game more than 75% of the time on average. Ideal entangled pairs win about 85%."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -15,13 +15,15 @@ import { nameReason } from '../../lib/learn/bell-test.ts';
 
 <Depth level="kid">
 
-Alice and Bob play a team game in two far-apart rooms, with no talking. Each round, a referee independently picks a fair random question for each player, unrelated to their plan: 0 or 1. Each answers 0 or 1. They win if their answers match, except when both are asked 1: then the answers must differ.
+Alice and Bob play a team game, the CHSH game, in two far-apart rooms, with no talking. Each round, a referee independently picks a fair random question for each player, unrelated to their plan: 0 or 1. Each answers 0 or 1. They win if their answers match, except when both are asked 1: then the answers must differ.
 
-They can agree on a plan first, like matching socks: see one sock, and you know the other. But no plan wins every round. The best win 3 rounds in 4 on average.
+They can agree on a plan first, like matching socks: see one sock, and you know the other. But every fixed plan loses on at least one of the four question pairs. So the best plans win 3 rounds in 4 on average.
 
-Now give each player one qubit of an entangled pair. Each turns a dial set by the question, then measures. They win about 85 rounds in 100! Here the socks picture breaks: no local plan made in advance can achieve that average. Yet no message passes: each player's own answers look like coin flips.
+Now give each player one qubit of an entangled pair. Each turns a dial set by the question, then measures. With perfect devices and the best dials, they win about 85 rounds in 100 on average! Quantum theory allows no more than that. Here the socks picture breaks: no local plan made in advance can achieve that average. Yet no message passes: each player's own answers look like coin flips, whatever the other is asked.
 
-Real tests check that the rooms cannot signal, every round that starts is counted, and the questions are picked at random, with nothing linking them to the pair.
+A plan is local when each answer comes only from the player's own question and what was shared before. The hidden plan in the lab is one, with a random arrow for each round. S is another way to write the win chance, which is 1/2 + S/8. So S = 2 means 75%.
+
+The most careful tests keep the rooms so far apart that no signal, not even light, can pass between them in time, count every round that starts, and pick the questions at random. No test can prove that nothing secretly links the questions to the pair. That part is assumed.
 
 </Depth>
 
@@ -31,9 +33,9 @@ In the CHSH game, a simple Bell test, Alice and Bob each get an independent fair
 
 A plan fixes all four answers. Winning (0,0), (0,1) and (1,0) makes the two answers to 1 match, which loses (1,1). So a plan wins at most 75%, and mixing plans only averages them.
 
-Both qubits started as 0; a Hadamard gate and a CNOT made the pair $(|00\rangle + |11\rangle)/\sqrt2$. Each player measures along a dial angle set by the question. The answers match with probability cos² of the angle between the dials. With the best dials, every pair is won with probability cos²22.5° ≈ 85.4%. Alone, each side's answers look like coin flips: no message passes.
+Both qubits started as 0; a Hadamard gate and a CNOT made the pair $(|00\rangle + |11\rangle)/\sqrt2$. Each player measures along a dial angle set by the question. The answers match with probability cos² of the angle between the dials. The best dials are 0° or 45° for Alice and 22.5° or −22.5° for Bob, for questions 0 or 1. The dials are then 22.5° apart for the first three question pairs and 67.5° apart for (1,1), where the answers must differ. So each question pair is won with probability cos²22.5° ≈ 85.4%, the most that quantum theory allows ([Tsirelson's bound](/learn/tsirelson/)). Alone, each side's answers look like coin flips, whatever the other dial: no message passes.
 
-Real tests decide in advance what counts as a round and count every one, keep the sides too far apart for light-speed signals, and pick questions that nothing links to the pair.
+The most careful tests decide in advance what counts as a round and count every one, keep the sides so far apart that no signal, even at light speed, can pass between them in time, and pick the questions at random. That nothing links the questions to the pair stays an assumption: no test can prove it.
 
 </Depth>
 
@@ -57,9 +59,9 @@ $$
 
 With $\alpha_0 = 0^\circ$, $\alpha_1 = 45^\circ$, $\beta_0 = 22.5^\circ$ and $\beta_1 = -22.5^\circ$, $S = 2\sqrt2$ and $P_{\text{win}} = \cos^2 22.5^\circ = (2 + \sqrt2)/4 \approx 0.854$. By [Tsirelson's bound](/learn/tsirelson/), no quantum strategy beats this, whatever the state. Each side's reduced state is $I/2$, so its answers are fair coin flips whatever the other dial: [no signaling](/learn/no-signaling/).
 
-The tool's hidden plan is one local model: an arrow $\lambda$ uniform on $[0^\circ, 180^\circ)$, and answer 0 when the dial is within $45^\circ$ of it. Then $P(a = b) = 1 - \Delta/90^\circ$ for dials $\Delta \in [0^\circ, 90^\circ]$ apart: exactly $\tfrac34$ at the dials above.
+The tool's hidden plan is one local model: an arrow $\lambda$ uniform on $[0^\circ, 180^\circ)$, and answer 0 when the dial is within $45^\circ$ of it. Then $P(a = b) = 1 - \Delta/90^\circ$ for dials $\Delta \in [0^\circ, 90^\circ]$ apart. At the dials above it wins every question pair with probability exactly $\tfrac34$.
 
-The local bound assumes recorded binary answers, local factorization conditional on the shared variables, and measurement independence; the 75% game bound also needs jointly uniform questions. Tests must declare their trials in advance, close the detection loophole (keeping only detected pairs lets a local model fake a violation) and the locality loophole (each side's setting and result spacelike separated from the other's). Hensen et al. (Nature, 2015, [arXiv:1508.05949](https://arxiv.org/abs/1508.05949)) closed both at once, and two photon tests did the same later that year (Giustina et al., Shalm et al., Physical Review Letters 2015). Imperfections often reduce the expected quantum score; finite observed scores may exceed even $2\sqrt2$ by statistical fluctuation. A finite score above $\tfrac34$ is only evidence: a test needs a statistical bound fixed before the run. No Bell test can rule out superdeterminism, which denies measurement independence. Bohmian mechanics is not a loophole: it is a nonlocal hidden-variable theory that in quantum equilibrium predicts the same results as standard quantum theory, so it breaks the inequality too, and Bell tests cannot tell it apart.
+The local bound assumes recorded binary answers, local factorization conditional on the shared variables, and measurement independence; the 75% game bound also needs jointly uniform questions. Tests must declare their trials in advance, close the detection loophole (keeping only detected pairs lets a local model fake a violation) and the locality loophole (each side's setting and result spacelike separated from the other's). Hensen et al. (Nature, 2015, [arXiv:1508.05949](https://arxiv.org/abs/1508.05949)) closed both at once and found $S = 2.42 \pm 0.20$ in 245 trials ($p \approx 0.039$ against local models), and two photon tests did the same later that year (Giustina et al., Shalm et al., Physical Review Letters 2015). Imperfections often reduce the expected quantum score; a finite observed $S$ may exceed even $2\sqrt2$ by statistical fluctuation. A finite win rate above $\tfrac34$ is only evidence: a test needs a statistical bound fixed before the run. No Bell test can rule out superdeterminism, which denies measurement independence. Bohmian mechanics is not a loophole: it is a nonlocal hidden-variable theory that in quantum equilibrium predicts the same results as standard quantum theory, so it breaks the inequality too, and Bell tests cannot tell it apart.
 
 </Depth>
 

@@ -44,7 +44,7 @@ test('all size settings exact, bounded and validated',()=>{
   for(let n=1;n<=128;n++){
     const out=runMathLab(mathLab,{n:String(n)});
     assert.equal(out[0].value,n+'; '+2*n);
-    assert.equal(out[3].value,(1n<<BigInt(n))+'; '+(1n<<BigInt(2*n)));
+    assert.equal(out[3].value.replace(/ \(\d+ digits\)/g,''),(1n<<BigInt(n))+'; '+(1n<<BigInt(2*n)));
   }
   assert.equal(runMathLab(mathLab,defaults(mathLab))[3].value,'256; 65536');
   assert.equal(parseSize('128'),128n);
@@ -54,4 +54,19 @@ test('all size settings exact, bounded and validated',()=>{
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "64; 256");
+});
+
+test('every readout for every size matches counts built by adding and doubling',()=>{
+  const digits=(x:bigint)=>{const s=String(x);return s.length>15?s+' ('+s.length+' digits)':s;};
+  for(let n=1;n<=128;n++){
+    let square=0,squareTwice=0,strings=1n,stringsTwice=1n;
+    for(let odd=1;odd<2*n;odd+=2)square+=odd;       // the first n odd numbers sum to n²
+    for(let odd=1;odd<4*n;odd+=2)squareTwice+=odd;
+    for(let bit=0;bit<n;bit++)strings+=strings;
+    for(let bit=0;bit<2*n;bit++)stringsTwice+=stringsTwice;
+    assert.deepEqual(runMathLab(mathLab,{n:String(n)}).slice(0,5).map(row=>row.value),[
+      n+'; '+(n+n), n+'; '+(n+n), square+'; '+squareTwice, digits(strings)+'; '+digits(stringsTwice), n+'00; '+(n+n)+'00',
+    ]);
+  }
+  assert.equal(runMathLab(mathLab,{n:'50'})[3].value,'1125899906842624 (16 digits); 1267650600228229401496703205376 (31 digits)');
 });

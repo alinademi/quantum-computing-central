@@ -357,11 +357,11 @@ test('verdicts: each named case gets the right words', () => {
 
 test('readout: known values, in words, naming the start state', () => {
   assert.equal(u.readout({ tilt: 0, turn: 0 }, 100, 100, 52),
-    'Started as |0⟩. Ideal values (rounded): ΔZ = 0 and ΔX = 1, so ΔZ × ΔX = 0, and Robertson\'s bound |⟨Y⟩| is 0. ' +
+    'Started as |0⟩. Ideal values: ΔZ = 0 and ΔX = 1, so ΔZ × ΔX = 0, and Robertson\'s bound |⟨Y⟩| = 0. ' +
     'Of 100 copies measured in Z, 100 gave +1 and 0 gave −1 (spread 0). Of 100 other copies measured in X, 52 gave +1 and 48 gave −1 (spread ≈1). ' +
     'Z is sharp here, so X is fully spread: ΔX = 1. No state makes both sharp.');
   assert.equal(u.readout({ tilt: 90, turn: 90 }, 10, 7, 5),
-    'Started as |+i⟩. Ideal values (rounded): ΔZ = 1 and ΔX = 1, so ΔZ × ΔX = 1, and Robertson\'s bound |⟨Y⟩| is 1. ' +
+    'Started as |+i⟩. Ideal values: ΔZ = 1 and ΔX = 1, so ΔZ × ΔX = 1, and Robertson\'s bound |⟨Y⟩| = 1. ' +
     'Of 10 copies measured in Z, 7 gave +1 and 3 gave −1 (spread 0.92). Of 10 other copies measured in X, 5 gave +1 and 5 gave −1 (spread 1). ' +
     'The product equals the bound: for this state, Robertson\'s relation allows nothing smaller. ' +
     'Here the product from these 10 copies is below the bound: a batch only estimates the spreads, and larger independent batches tend to estimate the exact ones more closely. ' +
@@ -434,8 +434,27 @@ test('verdict: above the bound, but the same rounded numbers, says so; every who
 });
 
 test('head text: a number that is only close to 0 or 1 reads "≈ 1", never "= ≈1"', () => {
-  assert.equal(u.headText({ tilt: 1, turn: 60 }), 'Started as 0, then turned to tilt 1°, turn 60°. Ideal values (rounded): ΔZ = 0.02 and ΔX ≈ 1, so ΔZ × ΔX = 0.02, and Robertson\'s bound |⟨Y⟩| is 0.02.');
-  assert.equal(u.headText({ tilt: 89, turn: 89 }), 'Started as 0, then turned to tilt 89°, turn 89°. Ideal values (rounded): ΔZ ≈ 1 and ΔX ≈ 1, so ΔZ × ΔX ≈ 1, and Robertson\'s bound |⟨Y⟩| is ≈1.');
+  assert.equal(u.headText({ tilt: 1, turn: 60 }), 'Started as 0, then turned to tilt 1°, turn 60°. Ideal values: ΔZ ≈ 0.02 and ΔX ≈ 1, so ΔZ × ΔX ≈ 0.02, and Robertson\'s bound |⟨Y⟩| ≈ 0.02.');
+  assert.equal(u.headText({ tilt: 89, turn: 89 }), 'Started as 0, then turned to tilt 89°, turn 89°. Ideal values: ΔZ ≈ 1 and ΔX ≈ 1, so ΔZ × ΔX ≈ 1, and Robertson\'s bound |⟨Y⟩| ≈ 1.');
+  assert.equal(u.headText({ tilt: 1, turn: 1 }), 'Started as 0, then turned to tilt 1°, turn 1°. Ideal values: ΔZ ≈ 0.02 and ΔX ≈ 1, so ΔZ × ΔX ≈ 0.02, and Robertson\'s bound |⟨Y⟩| ≈ 0.');
+  assert.equal(u.headText({ tilt: 30, turn: 90 }), 'Started as 0, then turned to tilt 30°, turn 90°. Ideal values: ΔZ = 0.50 and ΔX = 1, so ΔZ × ΔX = 0.50, and Robertson\'s bound |⟨Y⟩| = 0.50.');
+  // "=" only in front of an exact number, over every state: sin and cos of whole degrees, worked out here.
+  const D = Math.PI / 180;
+  for (let t = 0; t <= 180; t++) for (let p = 0; p < 360; p++) {
+    const x = Math.sin(t * D) * Math.cos(p * D), dz = Math.sin(t * D), dx = Math.sqrt(Math.max(0, 1 - x * x)), want = [dz, dx, dz * dx, Math.abs(Math.sin(t * D) * Math.sin(p * D))];
+    const got = [...u.headText({ tilt: t, turn: p }).matchAll(/([=≈]) (\d(?:\.\d+)?)(?=[ ,.])/g)];
+    assert.equal(got.length, 4);
+    got.forEach((m, i) => { const off = Math.abs(+m[2] - want[i]); assert.equal(m[1] === '=', off < 1e-9, `${t} ${p} ${m[0]}`); assert.ok(off <= 0.005 + 1e-9); });
+  }
+});
+
+test('averages of 400 copies: 0.005 and 0.995 are reached, and ties round away from 0', () => {
+  assert.equal(u.fmt(u.countStats(201, 400).mean), '0.01'); // (402 − 400)/400 = 0.005
+  assert.equal(u.fmt(u.countStats(199, 400).mean), '−0.01');
+  assert.equal(u.fmt(u.countStats(399, 400).mean), '≈1'); // 0.995
+  assert.equal(u.fmt(u.countStats(203, 400).mean), '0.02'); // 0.015
+  assert.equal(u.fmt(0.0049), '≈0');
+  assert.equal(u.fmt(0.9949), '0.99');
 });
 
 test('note on a noisy batch: each case to the end, and its limits', () => {

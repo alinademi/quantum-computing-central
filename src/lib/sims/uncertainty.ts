@@ -176,10 +176,18 @@ export function fmt(v: number): string {
   const x = clean(v), m = Math.abs(x), sign = x < 0 ? '−' : '';
   if (m === 0) return '0';
   if (m === 1) return `${sign}1`;
-  if (m < 0.005) return '≈0';
-  if (m > 0.995) return `≈${sign}1`;
-  return sign + m.toFixed(2);
+  // The 1e-9 keeps a tie such as 0.995 or 0.015, just under it in binary, rounding away from 0.
+  const r = Math.round(m * 100 + 1e-9) / 100;
+  if (r === 0) return '≈0';
+  if (r === 1) return `≈${sign}1`;
+  return sign + r.toFixed(2);
 }
+
+/** The same number after its sign: "= 0.50" when that text is exact, "≈ 0.02", "≈ 0" or "≈ 1" when it is rounded. */
+export const rel = (v: number): string => {
+  const t = fmt(v);
+  return t[0] !== '≈' && Math.abs(Number(t.replace('−', '-')) - v) < DUST ? `= ${t}` : `≈ ${t.replace('≈', '')}`;
+};
 
 /** What the exact numbers say about this state, in one or two sentences. */
 export function verdict(a: Angles): string {
@@ -206,7 +214,7 @@ export function noiseText(a: Angles, n: number, kZ: number, kX: number): string 
 /** The exact part of the readout: start state, both spreads, their product and the bound. */
 export function headText(a: Angles): string {
   const e = exact(a);
-  return `${startText(a)}. Ideal values (rounded): ΔZ = ${fmt(e.dZ)} and ΔX = ${fmt(e.dX)}, so ΔZ × ΔX = ${fmt(e.product)}, and Robertson's bound |⟨Y⟩| is ${fmt(e.bound)}.`.replaceAll('= ≈', '≈ ');
+  return `${startText(a)}. Ideal values: ΔZ ${rel(e.dZ)} and ΔX ${rel(e.dX)}, so ΔZ × ΔX ${rel(e.product)}, and Robertson's bound |⟨Y⟩| ${rel(e.bound)}.`;
 }
 
 /** The readout: what the pictures show, in words. Exact values come from the state; measured ones from the copies. */

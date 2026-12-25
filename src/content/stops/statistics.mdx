@@ -17,7 +17,7 @@ Toss a coin ten times and count the heads. The fraction of heads is your guess o
 
 What if all ten are heads? You can calculate a range of possible chances with a careful rule. A 95% rule makes ranges that include the true chance at least 95% of the time in repeated sets of tosses. It does not say this particular range is guaranteed to be right. Ten heads is not proof that the coin must always give heads.
 
-You can also check a claim that the coin is fair. Ten heads or ten tails is rare if the claim is true, so ten heads gives evidence against fairness. But it is still possible. Quantum experiments use repeated measurements instead of coin tosses. If we copy one toss ten times instead of tossing afresh, the guesses do not get steadier and the rules for fresh tosses no longer apply.
+You can also check a claim that the coin is fair. Ten heads or ten tails is rare if the claim is true, so ten heads gives evidence against fairness. But it is still possible. Quantum experiments use repeated measurements instead of coin tosses. Their counts, and test scores averaged from them, wobble in the same way. If we copy one toss ten times instead of tossing afresh, the guesses do not get steadier and the rules for fresh tosses no longer apply.
 
 </Depth>
 
@@ -27,9 +27,11 @@ In a binary experiment, record each independent shot as 1 for success or 0 for f
 
 Suppose we see ten ones out of ten shots. The observed proportion is 1, and the plug-in estimate of the standard error is zero. That does not establish that the true chance is 1. If the true chance were one half, ten ones would have probability $(1/2)^{10}=1/1024$.
 
-A confidence interval uses the observed count to give a range for the unknown chance. Here we use the exact Clopper-Pearson method, which obtains its endpoints from binomial probabilities rather than a normal approximation. A 95% confidence level means the method covers the fixed true chance at least 95% of the time in independent repetitions with the same shot count and chance. For ten ones, the lower endpoint is about 0.6915 (rounded to four decimal places) and the upper endpoint is 1. Repeated all-one results do not justify a zero-width interval.
+A confidence interval uses the observed count to give a range for the unknown chance. Here we use the exact Clopper-Pearson method, which obtains its endpoints from binomial probabilities rather than a bell-curve (normal) approximation. A 95% confidence level means the method covers the fixed true chance at least 95% of the time in independent repetitions with the same shot count and chance. For ten ones, the lower endpoint is about 0.6915 (rounded to four decimal places): if the chance were exactly that endpoint, ten ones would happen 2.5% of the time, half of the 5% left over. The upper endpoint is 1. Repeated all-one results do not justify a zero-width interval.
 
-To test the claim $p=1/2$ against $p\ne1/2$, calculate how unusual the count is under that claim. We use the two-sided equal-tailed p-value: double the smaller of the probabilities of getting at least the observed count or at most the observed count, capping the result at 1. With ten ones the result is $2/1024=1/512$, below 5%, so we reject the claim at the 5% significance level. This is not the probability that the claim is true. A large p-value means insufficient evidence against it, not proof for it. These formulas depend on independent shots with a shared probability. If every shot copies the first shot, making ten records does not give ten independent observations.
+To test the claim $p=1/2$ against $p\ne1/2$, calculate how unusual the count is under that claim. We use the two-sided equal-tailed p-value: double the smaller of the probabilities of getting at least the observed count or at most the observed count, capping the result at 1. Choose the cut-off, called the significance level, before looking at the data; here it is 5%. With ten ones the result is $2/1024=1/512$, below 5%, so we reject the claim at the 5% significance level. This is not the probability that the claim is true. A large p-value means insufficient evidence against it, not proof for it. These formulas depend on independent shots with a shared probability. If every shot copies the first shot, making ten records does not give ten independent observations.
+
+A benchmark score is often an average over shots too, but of numbers other than 0 and 1; [XEB](/learn/xeb/) is one example. For independent shots under the same conditions, its standard error is the standard deviation of one shot's score divided by $\sqrt n$. The formula with $p(1-p)$ is only for shots recorded as 0 or 1.
 
 </Depth>
 
@@ -45,7 +47,7 @@ $$
 
 Here $j$ is an integer and the distribution at $p=0$ or 1 is a point mass at 0 or $n$, respectively. Thus $\mathbb E[\widehat P]=p$ and $\operatorname{SE}(\widehat P)=\sqrt{p(1-p)/n}$. Its observed value is $\hat p=k/n$; the signed sampling error $\hat p-p$ is unknown without $p$. The plug-in estimate $\sqrt{\hat p(1-\hat p)/n}$ need not equal the true standard error, and is not in general unbiased for it: with one shot the plug-in estimate is always zero, even when the true chance is one half. Section 8.3 of OpenStax describes proportions and a normal approximation; that approximation is not used for the interval below.
 
-For significance $\alpha\in(0,1)$, the Clopper-Pearson confidence interval $[L(k),U(k)]$ is defined by the binomial tail equations (Brown, Cai and DasGupta, Section 4.2.1):
+For a significance level $\alpha\in(0,1)$ fixed before seeing the data, the Clopper-Pearson confidence interval $[L(k),U(k)]$ is defined by the binomial tail equations (Brown, Cai and DasGupta, Section 4.2.1):
 
 $$
 P_{L(k)}(K\ge k)=\alpha/2\quad(k>0),
@@ -59,9 +61,9 @@ $$
 P_p\{L(K)\le p\le U(K)\}\ge1-\alpha .
 $$
 
-The coverage is generally conservative, not identically $1-\alpha$, because counts are discrete. This is a repeated-sample property of the interval procedure, not a posterior probability assigned to the fixed parameter after seeing data.
+The coverage is generally conservative, not identically $1-\alpha$, because counts are discrete. For n = 10, p = 1/2 and α = 1/20 the interval misses p only when K is 0, 1, 9 or 10, which has chance $22/1024$, so the coverage is $1002/1024\approx97.9\%$. Brown, Cai and DasGupta note that this interval is wider than needed unless the guarantee itself is required. This is a repeated-sample property of the interval procedure, not a posterior probability assigned to the fixed parameter after seeing data.
 
-For the two-sided test $H_0:p=p_0$ against $H_1:p\ne p_0$, with fixed $p_0\in[0,1]$, use the equal-tailed p-value
+For the two-sided test $H_0:p=p_0$ against $H_1:p\ne p_0$, with $p_0\in[0,1]$ also fixed before seeing the data, use the equal-tailed p-value
 
 $$
 v(k;p_0)=\min\{1,2\min[P_{p_0}(K\le k),P_{p_0}(K\ge k)]\}.

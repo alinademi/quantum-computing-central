@@ -19,7 +19,7 @@ function shape(matrix: GMatrix): [number, number] {
 /** Each lab passes its own largest part and largest size, so the messages name the limits it has. */
 export function parseGaussianMatrix(text: string, label = 'Matrix', bound = 1000n, maxRows = 3, maxColumns = maxRows): GMatrix {
   if (text.length > 200) throw new InputError(label + ': use at most 200 characters.');
-  if (text.includes(',')) throw new InputError(label + ': put a space, not a comma, between entries. Write a complex number as 1+2i.');
+  if (text.includes(',')) throw new InputError(label + ': do not use a comma. Put a space between entries in a row and a semicolon between rows. Write a complex number as 1+2i.');
   const rows = text.trim().split(';').map((row, i) => row.trim().split(/\s+/).map((entry, j) => {
     const [re, im] = parseComplexParts(entry, label + ', row ' + (i + 1) + ', column ' + (j + 1), 200, false, bound);
     return g(re, im);

@@ -1,6 +1,6 @@
 ---
 description: "Flip and conjugate a complex matrix, then see why taking the dagger of a product reverses the order."
-answer: "The dagger of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. In orthonormal bases it is the matrix of the adjoint, the map that moves A to the other side of an inner product. For compatible products, (AB)† = B†A†."
+answer: "The dagger of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. In orthonormal bases it is the matrix of the adjoint, the map that moves the matrix to the other side of an inner product. For compatible products, (AB)† = B†A†."
 myth:
   claim: "Taking the dagger always undoes a matrix."
   truth: "The dagger of [2] is [2], not the inverse [1/2]. Being equal to the inverse is a special property of unitary matrices."
@@ -17,7 +17,7 @@ Picture a table of numbers. Make its rows into columns. Some numbers have an ima
 
 Take the row (i, 2). Its dagger is the column with -i above 2. Take another table, the column with 3 above i. Multiplying the first table by the second gives 5i. Taking the dagger gives -5i. You get the same answer if you dagger each table and multiply in the **opposite** order.
 
-The dagger also has a meaning. Take two arrows and find how much they overlap after a table changes the second one. You get the same overlap if the dagger changes the first arrow instead. The rule that does this job is called the adjoint. The dagger table does it when your step arrows have length one and are at right angles to each other.
+The dagger also has a meaning. Take two arrows and find how much they overlap after a table changes the second one. You can get the same overlap by changing the first arrow instead, with another table. The rule that does this job is called the adjoint. Its table is the dagger when your step arrows have length one and are at right angles to each other.
 
 This is a picture of the arrangement of the numbers, not an ordinary mirror. The sign switch matters for complex numbers. A dagger does not always undo the action of a table.
 

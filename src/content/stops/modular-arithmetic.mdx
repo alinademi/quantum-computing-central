@@ -17,7 +17,7 @@ Imagine a clock with five spots, marked 0 through 4. Start at zero. Counting for
 
 Now cut two ribbons of lengths 48 and 18 into equal whole-number pieces, with no waste. What is the longest piece that works for both? Cut twice 18 from 48 and you have 12 left. Cut 12 from 18 and you have 6 left. We can divide 12 exactly into two pieces of 6. The longest piece is 6. Each time, keep the shorter length and what remains of the longer one. This works because a piece that fits both ribbons exactly also fits the leftover, and a piece that fits the shorter ribbon and the leftover also fits the longer ribbon. So the longest shared piece never changes, and the last nonzero length is that piece.
 
-Instead of stepping forward, try doubling a clock number again and again, keeping only its remainder. With 21 spots, start at 1. You will visit 2, 4, 8, 16, 11 and finally 1: six doublings. The first return to 1 gives the length of this cycle. This is not like taking ordinary steps around a clock. On a four-spot clock, doubling 1 gives 2, then 0, then 0 forever. There is a repeat, but no return to 1. Repeated multiplying comes back to 1 exactly when the multiplier and the number of spots share no divisor bigger than 1. Here 2 and 4 share the divisor 2.
+Instead of stepping forward, try doubling a clock number again and again, keeping only its remainder. With 21 spots, start at 1. You will visit 2, 4, 8, 16, 11 and finally 1: six doublings. The first return to 1 gives the length of this cycle. This is not like taking ordinary steps around a clock. On a four-spot clock, doubling 1 gives 2, then 0, then 0 forever. There is a repeat, but no return to 1. If you start at 1 and keep multiplying by one fixed whole number, you come back to 1 exactly when that number and the number of spots share no divisor bigger than 1. Here 2 and 4 share the divisor 2.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Instead of stepping forward, try doubling a clock number again and again, keepin
 
 For an integer $a$ and a positive integer $N$, $a\bmod N$ is its single residue from 0 through $N-1$. For example, $-2\bmod 5=3$. Two integers are congruent modulo $N$, written $a\equiv b\pmod N$, if their difference is a multiple of $N$. They have the same residue. Reducing numbers before adding or multiplying them gives the same final residue as reducing afterward.
 
-The greatest common divisor, $\gcd(a,b)$, is the largest positive integer dividing both integers, unless both are zero (we use $\gcd(0,0)=0$ by convention). Use absolute values, then repeat the division until the remainder is zero. Euclid's algorithm for 48 and 18 is:
+The greatest common divisor, $\gcd(a,b)$, is the largest positive integer dividing both integers, unless both are zero (we use $\gcd(0,0)=0$ by convention). Use absolute values and divide the first by the second. Then divide the old divisor by the remainder, and repeat until the remainder is zero. Each step keeps the same common divisors, so the gcd does not change. Euclid's algorithm for 48 and 18 is:
 
 $$
 48=2\cdot18+12,\qquad
@@ -35,7 +35,7 @@ $$
 
 The last nonzero divisor, 6, is the gcd. If one integer is zero, the gcd is the absolute value of the other. Two integers whose gcd is 1 are called coprime.
 
-When $\gcd(a,N)=1$, $a$ has a multiplicative order modulo $N$: the least positive integer $r$ with $a^r\equiv1\pmod N$. For $a=2$ and $N=21$ the residues of powers from exponent 0 are $1,2,4,8,16,11,1$. The order is exactly 6 because 1 did not return any earlier. Coprime bases have this return; other bases do not. For example, $2^2\bmod 4=0$, and all later powers of 2 modulo 4 are zero.
+When $\gcd(a,N)=1$, $a$ has a multiplicative order modulo $N$: the least positive integer $r$ with $a^r\equiv1\pmod N$. For $a=2$ and $N=21$ the residues of powers from exponent 0 are $1,2,4,8,16,11,1$. The order is exactly 6 because 1 did not return any earlier. Every $a$ coprime to $N$ has such a return; no other $a$ has one. For example, $2^2\bmod 4=0$, and all later powers of 2 modulo 4 are zero.
 
 </Depth>
 

@@ -9,48 +9,32 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab, guess } from '../../lib/sims/qft.ts';
+import { lab } from '../../lib/sims/qft.ts';
+import { guess } from '../../lib/sims/qft.ts';
 
 <Depth level="kid">
 
-Listen to a chord on a piano. You hear one sound, but it is made of a few notes. A Fourier transform finds the notes: it changes a list of moments into a list of rhythms, and says how strong each rhythm is.
+Listen to a chord on a piano. You hear one sound, but it is made of a few notes. A Fourier transform finds them: it turns a list of moments into a list of rhythms.
 
-A few qubits hold a list too. Every reading, such as 000 or 011, has its own small wave. The quantum Fourier transform mixes these waves. At the end, waves that are in step add up, and waves that are out of step cancel.
+A few qubits hold a list too, as many small waves. The quantum Fourier transform mixes these waves. If a pattern repeats in the list, most waves cancel, and only a few readings are left. These peaks are evenly spaced, and the space between them tells how often the pattern repeats. If the pattern does not fit exactly into the list, the peaks are a little wide.
 
-If the list has a pattern that repeats again and again, most waves cancel. Only a few readings are left. They are called peaks, and they are evenly spaced. From the space between the peaks you can work out how often the pattern repeats. This is how a quantum computer finds a hidden repeat. If the pattern does not fit a whole number of times into the list, the peaks are a little wide.
+With twice as many qubits, about four times as many steps are enough, although the list gets enormously longer.
 
-If the list has only one entry, there is nothing to cancel. Then every reading is equally likely, and the entry shows only in how the waves are turned.
-
-It needs few steps. With twice as many qubits, about four times as many steps are enough, but the list gets enormously longer.
-
-In the lab, "Basis 1" is the list with one entry, at place 1. "Even positions" has an entry at every second place, and so on. "Uniform" has the same entry at every place. H mixes two waves. CP turns a wave by the angle in its name if both of its qubits are 1. SWAP trades two qubits. A small † marks a step done backward. "Peak spacing N/r" is the number of places divided by the length of the repeat. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
-
-The picture breaks at the end. Your ear hears all the notes at once. Reading the qubits gives only one of the peaks, picked by chance.
+The picture breaks at the end. Your ear hears all the notes at once, but reading the qubits gives only one peak, picked by chance. So you repeat.
 
 </Depth>
 
 <Depth level="student">
 
-The [Fourier transform](/learn/discrete-fourier/) turns a list of N numbers into a list of N frequencies. The quantum Fourier transform (QFT) does this to the amplitudes of n qubits, with N = 2ⁿ. The qubits are read as a number from 0 to N − 1.
+The quantum Fourier transform (QFT) does the [Fourier transform](/learn/discrete-fourier/) on the N = 2ⁿ amplitudes of n qubits. An input |x⟩ becomes an equal superposition of all |y⟩, each turned by x · y · 360°/N.
 
-**On one input.** The QFT turns |x⟩ into an equal superposition of all |y⟩, where the part |y⟩ is turned by the angle x · y · 360°/N. So every reading y has the chance 1/N, and x is only in the angles. One input does not give one peak.
+**Example.** N = 4, input (|0⟩ + |2⟩)/√2. The two parts turn |y⟩ by 0° and by y · 180°. For y = 0 and 2 they add up, for 1 and 3 they cancel ([interference](/learn/interference/)). You read 0 or 2, each with chance 1/2.
 
-**A repeat gives peaks.** Take two qubits, N = 4, and the input (|0⟩ + |2⟩)/√2. As bits this is (|00⟩ + |10⟩)/√2. For each y, the two inputs turn y by 0° and by 2 · y · 90°:
+**Rule.** If the amplitudes repeat every r places and r divides N, only multiples of N/r can come out. Otherwise the peaks are near them. One reading gives one random peak, so repeat to find r ([order finding](/learn/order-finding/)).
 
-- y = 0: 0° and 0°, they add up.
-- y = 1: 0° and 180°, they cancel.
-- y = 2: 0° and 360°, they add up.
-- y = 3: 0° and 540°, they cancel.
+**Circuit.** [Hadamards](/learn/hadamard/), [controlled](/learn/controlled-gates/) [phase gates](/learn/phase-gates/) and swaps (three [CNOTs](/learn/cnot/) each). Their number grows like n².
 
-This is [interference](/learn/interference/). The readings are 0 or 2, each with chance 1/2.
-
-The rule: if the amplitudes repeat every r places and r divides N, only multiples of N/r can come out. The place where the pattern starts does not matter for the chances. It changes only the angles. If r does not divide N, the peaks are near the multiples of N/r. For N = 16 and an entry at every third place, 16/3 ≈ 5.33, and the readings 0, 5 and 11 (in the lab 0000, 0101 and 1011) together have about 84% of the chance.
-
-**Finding r.** One reading y tells you that y/N is equal or close to k/r for some whole number k, but not which k. If y = 0, you learn nothing. So you repeat, and combine the readings. [Order finding](/learn/order-finding/) does this.
-
-**The circuit.** For each qubit, use one [Hadamard](/learn/hadamard/) gate and then [controlled](/learn/controlled-gates/) [phase gates](/learn/phase-gates/), one from each later qubit, with angles 90°, 45°, 22.5° and so on. At the end, swaps, which trade two qubits, reverse the order of the qubits. One swap is three [CNOTs](/learn/cnot/). For four qubits this makes 4 Hadamards, 6 controlled phases and 2 swaps. For n qubits the number of gates grows like n². The inverse QFT is the same circuit backward, with opposite angles. [Phase estimation](/learn/phase-estimation/) uses it.
-
-**One limit.** The new numbers are amplitudes, not a printed list. One measurement gives one y. To put a list of N general numbers into the amplitudes, or to read out all N results, takes far more steps than the QFT itself.
+**Limit.** The results are amplitudes, not a printed list, and loading a general list is slow.
 
 </Depth>
 
@@ -62,7 +46,7 @@ $$
 F_N|x\rangle=\frac1{\sqrt N}\sum_{y=0}^{N-1}e^{2\pi ixy/N}|y\rangle .
 $$
 
-It is [unitary](/learn/discrete-fourier/), and its inverse has the opposite sign in the exponent. Some texts swap the two names. The circuit below is for $N=2^n$. Other $N$ need other circuits.
+It is [unitary](/learn/discrete-fourier/), and its inverse has the opposite sign in the exponent. Some texts swap the two names. [Phase estimation](/learn/phase-estimation/) uses the inverse. The circuit below is for $N=2^n$. Other $N$ need other circuits.
 
 **Circuit.** Write $x=x_0x_1\ldots x_{n-1}$ in bits, with $x_0$ on the leftmost wire q0. Since $y/2^n=\sum_jy_j2^{-(j+1)}$, the sum factors:
 
@@ -82,11 +66,13 @@ $$
 p(y)=\frac1{NL}\left(\frac{\sin(\pi Lry/N)}{\sin(\pi ry/N)}\right)^2
 $$
 
-with the limit $L/N$ where $ry/N$ is an integer. The peaks are near the multiples of $N/r$ and about one place wide, because $L$ is close to $N/r$. The start $x_0$ drops out. Every reading that is not 0 on an exact grid gives a fraction $y/N=k/r$, and $k$ may share a factor with $r$. More samples, or [continued fractions](/learn/continued-fractions/) for inexact peaks, then give $r$.
+with the limit $L/N$ where $ry/N$ is an integer. The peaks are near the multiples of $N/r$ and about one place wide, because $L$ is close to $N/r$. The start $x_0$ drops out. For $N=16$ and every third place, the readings 0, 5 and 11 (in the lab 0000, 0101 and 1011) together have about 84% of the chance. Every reading that is not 0 on an exact grid gives a fraction $y/N=k/r$, and $k$ may share a factor with $r$. More samples, or [continued fractions](/learn/continued-fractions/) for inexact peaks, then give $r$.
 
 **Compared with the FFT.** The [fast Fourier transform](/learn/discrete-fourier/) uses $O(N\log N)=O(2^nn)$ arithmetic operations and gives all $N$ coefficients as numbers. The QFT uses exponentially fewer steps, but does another task. One measurement gives one $y$ with probability $|\hat v_y|^2$, and no phase. General input amplitudes are $2^{n+1}-2$ free real parameters, and a gate on two qubits brings at most 16. So loading almost every list exactly takes $\Omega(2^n)$ such gates. The QFT helps when a small circuit makes the input state and a few samples answer the question, as in period finding.
 
 </Depth>
+
+In the lab, "Basis 1" is a list with one entry, at place 1. "Even positions" has an entry at every second place, and so on. "Uniform" has the same entry at every place. H mixes two waves. CP turns a wave by the angle in its name if both of its qubits are 1. SWAP trades two qubits. A small † marks a step done backward. "Peak spacing N/r" is the number of places divided by the length of the repeat. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="See the frequency peaks" intro="Choose the number of qubits and an input pattern, then follow the QFT or its inverse gate by gate." model={["Exact simulation", "Sampled from ideal model"]} notShown="Loading a general list, reading out all coefficients, and building the small phase gates from a finite gate set. The gate counts take a controlled phase of any angle as one gate. The fast Fourier transform prints all coefficients, which is another task than sampling one reading.">
   <Guess {...guess} />

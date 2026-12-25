@@ -372,7 +372,7 @@ test('zero-success filter cannot normalize an impossible branch', () => {
   assert.deepEqual(f.post,[[0,0],[1,0]]);
 });
 
-test('chances of all 32 changes that work every time, from a table of exact fractions computed apart from this code, one outcome per shuffle', () => {
+test('chances of all 33 changes that work every time, from a table of exact fractions computed apart from this code, one outcome per shuffle', () => {
   const T: Record<string, string> = {
     'p90 product': '9/10 1/10',
     'p75 product': '3/4 1/4',

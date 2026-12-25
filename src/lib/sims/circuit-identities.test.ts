@@ -48,3 +48,8 @@ test('every control label, step title, note and comparison row of the lab, again
   assert.deepEqual(rows[6],differs?['Counterexample difference','2']:['Maximum entry difference','0']);
  }
 });
+test('Guess words',()=>{
+ assert.equal(guess.question,'Z vs I starts with q0 in |+i⟩ = (|0⟩ + i|1⟩)/√2. Put H on q0 after each side. What are the left and right probabilities of 1 on q0?');
+ assert.deepEqual(guess.choices,['1 and 0','0.5 and 0.5','0 and 1']);
+ assert.equal(guess.why,'Set Identity to Z vs I and q0 to +i, then go to the last step, Compare all inputs. Both probabilities are 0.5, yet the fidelity is 0: the two states are completely different. One test with equal odds does not make two circuits equal.');
+});

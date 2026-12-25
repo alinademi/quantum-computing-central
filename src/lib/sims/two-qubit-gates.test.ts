@@ -75,3 +75,8 @@ test('every control label, gate name and note of the lab, against literal values
   }
  }
 });
+test('Guess words',()=>{
+ assert.equal(guess.question,'iSWAP turns 01 into 10 times i, which is still a product state. What does iSWAP do to |++⟩?');
+ assert.deepEqual(guess.choices,['It stays a product state','It becomes partly entangled','It becomes maximally entangled']);
+ assert.equal(guess.why,'Set Gate family to iSWAP and Start state to ++, then go to step 2: the concurrence is 1. Plain SWAP leaves ++ as it is; the factor i on 01 and 10 makes the entanglement.');
+});

@@ -118,3 +118,9 @@ test('wrong sizes and wires are refused',()=>{
  for(const [controls,target] of [[[0,1],1],[[0,1],3],[[0,3],2],[[0,.5],2],[[-1,0],1]] as [number[],number][])assert.throws(()=>noScratch(controls,target),{message:'invalid wires'});
  assert.throws(()=>phaseSequence(q.basis(2,0),[0,1],2),{message:'invalid phase-ladder state'});
 });
+test('Guess words, and the setting values that the lab compares with',()=>{
+ assert.deepEqual(labs['multi-controlled'].controls[1].options.map(o=>o.value),['Clean scratch','No scratch (phase ladder)','Direct gate']);
+ assert.equal(guess.question,'Go from three controls to four. The clean ladder needs 12 more CNOTs. The shown phase ladder has 34 CNOTs with three controls. How many more does it need?');
+ assert.deepEqual(guess.choices,['12 more, like the clean ladder','34 more: twice as many','64 more: almost three times as many','102 more: four times as many']);
+ assert.equal(guess.why,'Set Number of controls to 3 and then 4, and read the row Shown phase ladder: CNOTs in step 1. It goes from 34 to 98. A fourth control takes the phase gates from 15 to 31, and longer parities need more CNOTs each.');
+});

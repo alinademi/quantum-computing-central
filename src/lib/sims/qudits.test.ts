@@ -272,7 +272,7 @@ test('pick: result k takes a share p(k) of the draws u, and never a result with 
   }
   assert.equal(s.pick([0, 1, 0], 0.9999999999999999), 1);
   assert.equal(s.pick([0.5, 0.5], 0.5), 1); assert.equal(s.pick([0.5, 0.5], 0.4999), 0); // a draw equal to a running total goes to the next result
-  assert.equal(s.pick([0.5, 0.5 - 1e-13, 0], 0.9999999999999999), 1); // float dust can not reach a zero-chance result
+  assert.equal(s.pick([0.5, 0.5 - 1e-13, 0], 0.9999999999999999), 1); // the odds add to 1 − 10⁻¹³: the draw is scaled to that total, so it still ends on result 1
 });
 
 test('tally: counts add to n, and a copy moves only when the odds pass its draw', () => {
@@ -461,4 +461,9 @@ test('layout limits: 50px per result keeps one row of piles, a pile may fill its
 
 test('pick scales a draw to the total of the odds', () => {
   assert.equal(s.pick([1, 1], 0.4), 0); assert.equal(s.pick([1, 1], 0.5), 1); assert.equal(s.pick([3, 1], 0.7), 0); assert.equal(s.pick([3, 1], 0.8), 1);
+});
+
+test('the largest draw gives the last possible result, never one past the end', () => {
+  // d = 2, step 92°: P(0) = cos² 46° = 0.4826, so a draw just under 1 gives 1.
+  assert.equal(s.pick(s.odds(2, 92, true), 1 - 2 ** -53), 1);
 });

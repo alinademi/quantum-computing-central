@@ -14,23 +14,53 @@ import { guess } from '../../lib/sims/zx-calculus.ts';
 
 <Depth level="kid">
 
-Imagine replacing a long circuit drawing with dots and connecting lines. Each dot has a type and an angle written beside it. Two dots of the same type joined by an ordinary wire (without a change of coordinates) fuse into a single dot whose angle is their sum. A certain change of coordinates switches one type of dot to the other. Dots can also connect several wires; two such dots joined in a particular way describe a controlled flip. These rules make it possible to simplify a drawing without changing the calculation. The loose line ends are the inputs and outputs, and a rewrite must leave them as they are. Some rewrites also change a plain number that multiplies the whole drawing, so that number must be kept to get the right chances. The picture breaks because these are not ordinary diagrams: each dot represents a mathematical map, and only valid rewrite rules preserve that map.
+Imagine replacing a long circuit drawing with dots and connecting lines. Each dot has a type and an angle written beside it. Two dots of the same type joined by an ordinary wire (without a change of coordinates) fuse into a single dot whose angle is their sum; a full turn counts as no turn. A certain change of coordinates switches one type of dot to the other.
+
+Dots can also connect several wires; two such dots joined in a particular way describe a controlled flip. These rules make it possible to simplify a drawing without changing the calculation.
+
+The loose line ends are the inputs and outputs, and a rewrite must leave them as they are. Some rewrites also change a plain number that multiplies the whole drawing, so that number must be kept to get the right chances.
+
+The picture breaks because these are not ordinary diagrams: each dot represents a mathematical map, and only valid rewrite rules preserve that map.
 
 </Depth>
 
 <Depth level="student">
 
-ZX diagrams use two kinds of spiders: Z and X. A one-input one-output Z spider is the phase gate P(α); an X spider is its version in the X basis. Same-type spiders joined by at least one ordinary wire fuse by adding their angles modulo 360°, retaining the external wires. For example, 45° and 90° fuse to 135°. The lab checks finitely many matrix identities, not a general diagram proof engine. Applying H on all legs changes a spider's type. A multi-leg Z spider with zero angle copies standard-basis labels, and a multi-leg X spider similarly uses the X basis. Connect a Z copy to an X merge to obtain CNOT, with a normalization scalar. A phase on a CNOT control fuses with its Z spider, so two phases on either side can become one. These [rewrite rules](/learn/circuit-identities/) preserve the represented maps when their scalar conventions are respected, so they can simplify circuits, including [Clifford](/learn/clifford-group/) circuits.
+ZX diagrams use two kinds of spiders: Z and X. Papers usually draw Z green and X red; this page uses the letters. A one-input one-output Z spider is the [phase gate](/learn/phase-gates/) P(α), which multiplies |1⟩ by e^(iα). An X spider does the same in the X basis: it multiplies |−⟩ and leaves |+⟩ alone. At angle 0 both are a plain wire.
+
+**Fusion.** Same-type spiders joined by at least one ordinary wire fuse. Their angles add modulo 360°, and all other wires stay in place. For example, 45° and 90° fuse to 135°.
+
+**Color change.** Putting [H](/learn/hadamard/) on every leg turns a Z spider into an X spider with the same angle, and back.
+
+**CNOT.** A Z spider with one input, two outputs and angle 0 copies the labels: |0⟩ to |00⟩ and |1⟩ to |11⟩. An X spider with two inputs and one output merges labels: it gives their XOR, times 1/√2. Copy the control and merge one copy into the target: that is CNOT/√2. So the drawing needs the number √2 in front to be CNOT exactly. A phase on the control fuses with the Z spider, so a phase before the CNOT and one after it become one.
+
+The rules keep the meaning only if you respect two things. The open wire ends, the inputs and outputs, must stay the same and in the same order. And the plain number in front, the scalar, must be kept. Many papers drop scalars that are not zero. Then "=" means equal up to such a number, and you need it back to get the right chances.
+
+With these [rewrite rules](/learn/circuit-identities/) you can simplify circuits, including [Clifford](/learn/clifford-group/) circuits. The lab checks a finite list of matrix identities; it is not a general diagram proof engine.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the unnormalized convention a Z spider with m inputs and n outputs is $|0\rangle^{\otimes n}\langle0|^{\otimes m}+e^{i\alpha}|1\rangle^{\otimes n}\langle1|^{\otimes m}$. X spiders use |+⟩ and |−⟩ instead. Same-type spiders joined by ordinary wires fuse by summing phases modulo $2\pi$: the contracted basis index must match on both nodes, so the phase factors multiply. Hadamard edges require separate rules. H on every leg changes color. Joining a 1-to-2 Z spider on the control with a 2-to-1 X spider on the target gives CNOT divided by √2; multiplying by √2 restores its exact matrix. Scalar-free diagrams commonly omit that scalar, but quantitative probabilities require normalization. Since the control label is copied, $P(\beta)_0\,CX\,P(\alpha)_0= P(\alpha+\beta)_0\,CX$. This is spider fusion through a multi-leg Z spider, not just an isolated one-wire identity. Other standard rules include π-copy, bialgebra and Hopf; they simplify networks of interacting Z and X spiders when their scalar conventions are respected. See [Coecke and Duncan, Theorem 7.10](https://arxiv.org/abs/0906.4725) and [van de Wetering's review](https://arxiv.org/abs/2012.13966).
+In the unnormalized convention a Z spider with m inputs and n outputs is $|0\rangle^{\otimes n}\langle0|^{\otimes m}+e^{i\alpha}|1\rangle^{\otimes n}\langle1|^{\otimes m}$. X spiders use |+⟩ and |−⟩ instead. Below, $Z_m^n(\alpha)$ and $X_m^n(\alpha)$ are these maps, and no angle means 0. Same-type spiders joined by ordinary wires fuse by summing phases modulo $2\pi$: the contracted basis index must match on both nodes, so the phase factors multiply.
+
+Hadamard edges require separate rules. H on every leg changes color. Joining a 1-to-2 Z spider on the control with a 2-to-1 X spider on the target gives CNOT divided by √2; multiplying by √2 restores its exact matrix. Scalar-free diagrams commonly omit that scalar, but quantitative probabilities require normalization.
+
+Since the control label is copied, $P(\beta)_0\,CX\,P(\alpha)_0= P(\alpha+\beta)_0\,CX$. This is spider fusion through a multi-leg Z spider, not just an isolated one-wire identity.
+
+Three more rules, with their exact scalars:
+
+- **π rule:** $X_1^1(\pi)^{\otimes n}\,Z_m^n(\alpha)=e^{i\alpha}\,Z_m^n(-\alpha)\,X_1^1(\pi)^{\otimes m}$. $X_1^1(\pi)$ is the X gate. Moving it through a Z spider flips the sign of the angle.
+- **Bialgebra:** $Z_1^2X_2^1=\sqrt2\,(X_2^1\otimes X_2^1)(I\otimes\mathrm{SWAP}\otimes I)(Z_1^2\otimes Z_1^2)$. Merging and then copying is the same as copying both and then merging in pairs.
+- **Hopf:** $X_2^1Z_1^2=\tfrac12\,X_0^1Z_1^0$. Two wires between a Z and an X spider cancel. Together with fusion this shows that two CNOTs in a row do nothing.
+
+A leg can be bent with $Z_0^2=|00\rangle+|11\rangle$, which turns an input into an output. So the place of a spider does not matter, only which legs are joined and the order of the open ends. The fusion rule with phases is [Coecke and Duncan, Theorem 7.11](https://arxiv.org/pdf/0906.4725v3#page=51). [Van de Wetering's review, Figure 1](https://arxiv.org/pdf/2012.13966v1#page=27) collects the rules, up to nonzero scalars.
+
+A simplified diagram need not look like a circuit. Given a general diagram of a unitary, finding a circuit of polynomial size, or saying that there is none, is #P-hard in the worst case: at least as hard as counting all solutions of a Boolean formula ([de Beaudrap, Kissinger and van de Wetering 2022, Theorem 3.1](https://arxiv.org/pdf/2202.09194v1#page=9)).
 
 </Depth>
 
-<Lab title="Check a diagram rewrite" intro="Choose angles and a rewrite, then toggle the diagram and check the difference between the complete matrices." model="Classical demo" notShown="Physical operations or a general rewriting engine; the matrix check uses only the displayed identities including scalars.">
+<Lab title="Check a diagram rewrite" intro="Choose angles and a rewrite, then toggle the diagram and check the difference between the complete matrices." model="Math calculation" notShown="Physical operations or a general rewriting engine. The matrix check covers only the displayed identities, with their scalars. Entries that differ by less than 10⁻¹² count as equal.">
   <Guess {...guess} />
   <SpiderRewrite />
 </Lab>

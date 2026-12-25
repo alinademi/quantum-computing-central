@@ -1,9 +1,9 @@
 ---
 description: "Add two small numbers or compare them using reversible carry and flag operations."
-answer: "Quantum arithmetic implements operations such as addition and comparison as reversible maps on quantum registers."
+answer: "Quantum arithmetic does addition and comparison with steps that can be undone. An adder keeps one number and turns the other into the sum. A comparator keeps both and flips a flag if the first is smaller. All helper qubits are returned to 0."
 myth:
   claim: "An adder can overwrite both input numbers with their sum and remain unitary."
-  truth: "The output must retain enough information to invert the computation, for example by preserving one addend."
+  truth: "3 + 1 and 2 + 2 have the same sum, so the sum alone does not tell which numbers went in. A quantum gate must keep enough to find the input again, for example one of the two numbers."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,27 +13,76 @@ import { lab, guess } from '../../lib/sims/quantum-arithmetic.ts';
 
 <Depth level="kid">
 
-Imagine a calculator that has to be able to undo every instruction. If it changes two numbers into only their sum, you cannot tell which two numbers you started with. Instead keep one number and add it into the other, so subtraction can reverse the step. To compare numbers, keep both and flip a separate mark when the first is smaller. When adding, carries move from smaller places to larger places; temporary notes about carries can be cleared by reversing their instructions. Another method adds by turning wave patterns rather than carrying marks. The picture breaks because the actual device must preserve the full wave describing possible inputs, not just the numbers written down.
+You know how to add on paper: start at the right, write a digit, and carry a 1 to the next place when the digits get too big. A quantum computer can add the same way, but there is one extra rule. Every step must be one that can be undone.
+
+So you cannot replace two numbers by their sum. If you only see 4, was it 3 + 1 or 2 + 2? Instead, keep the first number and turn the second one into the sum. If you see "3, and the sum is 4", you know that the second number was 1. Taking 3 away again brings it back.
+
+The carries are small notes on the way. When the sum is ready, they must be cleaned by doing their steps backward. A good method needs just one spare note, however long the numbers are. The sum also needs room: 3 + 3 does not fit in two places, so there is one more place at the front.
+
+To compare two numbers, keep both, and flip a separate mark, called a flag, if the first is smaller. If they are equal, the flag stays as it was.
+
+There is also a way to add with no carry notes at all. Think of a clock hand. The number is written as how far the hand is turned. To add, turn it further. A quantum computer uses many small hands of this kind.
+
+In the lab, A and B are written with zeros and ones: 00 is 0, 01 is 1, 10 is 2 and 11 is 3. The sum has three places: 100 is 4. A "+" in A means that this place is 0 and 1 at once, so two numbers are there, each with an equal wave. "Add with Cuccaro" is the method with one spare note, q4, called the helper. "Add with carry" uses larger steps that check several marks at once. "Add with QFT" is the method with the turning hands. "Arithmetic prediction" is what an ordinary computer says, and "Output probability gap" is the largest difference: 0 is right. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+
+The picture breaks because a quantum adder can work on many numbers at once, but you cannot read all the sums. One run gives you one of them.
 
 </Depth>
 
 <Depth level="student">
 
-A reversible adder keeps A and changes B into B+A, so subtracting A undoes it. Our lab adds two-bit numbers using controlled flips including [Toffoli](/learn/toffoli/) for the carries. A comparator preserves both numbers and XORs a flag with the answer to A < B, like a Boolean [oracle](/learn/oracles/). Ripple-carry adders propagate carries from low to high bits, then use [uncomputation](/learn/uncomputation/) to clear intermediate work. Cuccaro's adder uses a forward and backward carry sweep with one carry helper; Fourier adders instead encode shifts as relative phases and can avoid separate carry helpers. Select +1 for A and 01 for B: the sum is 010 in the A=01 branch and 100 in the A=11 branch, correlated with A.
+A quantum adder keeps the number a and turns b into the sum: |a, b⟩ becomes |a, a + b⟩. It can be undone by subtracting a. If the register for the sum has m bits, the result is a + b modulo 2ᵐ: when the sum is 2ᵐ or more, 2ᵐ is taken away. Two numbers of n bits need n + 1 bits for a sum that always fits.
+
+**Ripple carry.** Add as on paper, from the lowest bit up. Call the bits aᵢ and bᵢ and the carry into place i cᵢ, with c₀ = 0. Then
+
+- the sum bit is sᵢ = aᵢ ⊕ bᵢ ⊕ cᵢ,
+- the next carry cᵢ₊₁ is the majority of aᵢ, bᵢ and cᵢ: it is 1 if at least two of them are 1.
+
+Take 3 + 1, so a = 11 and b = 01. Place 0: the bits 1, 1 and carry 0 give the sum bit 0 and carry 1. Place 1: the bits 1, 0 and carry 1 give the sum bit 0 and carry 1. The last carry is the top bit: 100, which is 4.
+
+The carries are leftover records at the end, so they need [uncomputation](/learn/uncomputation/). An early quantum adder keeps them all in [helper qubits](/learn/ancillas/) and then runs the carry steps backward. **Cuccaro's adder** saves these helpers. It writes each new carry over the bit aᵢ, going up. Then it goes down again, brings aᵢ back and writes sᵢ in the place of bᵢ. One helper, for c₀, is enough for any length. For n bits it takes 2n [Toffoli](/learn/toffoli/) gates in its simple form, and this is the one in the lab.
+
+**Comparing.** A comparator keeps a and b and flips a flag if a < b, like a Boolean [oracle](/learn/oracles/). For equal numbers the flag does not change. In the lab, a < b if the high bits are 0 and 1, or if the high bits are equal and the low bits are 0 and 1. For longer numbers there is a trick. Flip every bit of a. This gives 2ⁿ − 1 − a. Now add b, and look only at the last carry: it is 1 if 2ⁿ − 1 − a + b is at least 2ⁿ, and that means b > a. Then undo everything but the flag.
+
+**Adding with phases.** The [quantum Fourier transform](/learn/qft/) (QFT) turns a number into angles. After it, the part |y⟩ of the register has the angle b · y · 360°/2ᵐ. To add a, turn each part by a · y · 360°/2ᵐ more. The inverse QFT then gives a + b. With one bit this is easy to see. H turns b into a sign: |0⟩ + |1⟩ for 0, and |0⟩ − |1⟩ for 1, both divided by √2. Z changes the sign, and H turns it back into a bit. So H, Z, H adds 1 modulo 2. No carries are written, so no carry helpers are needed. The price is many small turns that must be exact.
+
+**Superpositions.** The adder works on each part of a superposition. Let A be 01 and 11 with equal amplitudes, and B = 01. The result has two parts: A = 01 with sum 010, and A = 11 with sum 100. The sum is now linked to A. If you measure, you get one of the two, not both.
 
 </Depth>
 
 <Depth level="engineer">
 
-Reversible addition can implement $|a,b\rangle\mapsto|a,(b+a)\bmod 2^m\rangle$, whose inverse subtracts a. The direct and Fourier examples use a three-bit accumulator, so two-bit A plus B never overflows it. The five-wire comparison is $|a,b,t\rangle\mapsto|a,b,t\oplus[a<b]\rangle$. The comparator XORs three mutually exclusive conditions: high bits 0,1; high bits both 0 and low bits 0,1; high bits both 1 and low bits 0,1. X gates turn control-on-zero into control-on-one. Both operations extend linearly to superpositions. With A in $(|01\rangle+|11\rangle)/\sqrt2$ and B=01, the output correlates A=01 with sum 010, and A=11 with sum 100; their amplitudes are each $1/\sqrt2$. Larger arithmetic circuits include ripple-carry adders such as [Cuccaro et al.](https://arxiv.org/abs/quant-ph/0410184), which uses majority (MAJ) gates to propagate carry and unmajority-and-add (UMA) gates to sum and undo it with one carry ancilla. The [Vedral, Barenco and Ekert ripple-carry adder](https://arxiv.org/abs/quant-ph/9511018), section II.A, uses a linear number of carry helpers. A [QFT-based adder](https://arxiv.org/abs/quant-ph/0008033) applies the positive-sign Fourier transform F to the accumulator. For a positive integer m,
+Let $a=\sum_i a_i2^i$ have $n$ bits. An in-place adder on an $m$-bit register is the permutation $|a,b\rangle\mapsto|a,(a+b)\bmod2^m\rangle$. Its inverse subtracts $a$. The two registers must be different: $x\mapsto2x\bmod2^m$ on one register sends both 0 and $2^{m-1}$ to 0, so it is not reversible. The same circuit adds signed numbers in two's complement if both are written with $m$ bits, because then they are also numbers modulo $2^m$. If $a$ is shorter, first repeat its sign bit, the highest one, until it has $m$ bits. For example, −2 is 10 with two bits and 110 with three.
 
-$$F|b\rangle=2^{-m/2}\sum_{y=0}^{2^m-1} e^{2\pi i b y/2^m}|y\rangle.$$
+**Carries.** With $c_0=0$,
 
-The adder applies controlled phases $e^{2\pi iay/2^m}$ on Fourier index y, then $F^\dagger$. With exact ideal rotations, this gives $|a,b+a\bmod2^m\rangle$ without separate carry helpers. The lab implements both exact QFT addition and Cuccaro MAJ/UMA; in the latter, the carry-out is q5 and the carry helper q4 is restored. The multi-controlled gates here are logical gates; [multi-controlled gates](/learn/multi-controlled/) describes their decompositions.
+$$s_i=a_i\oplus b_i\oplus c_i,\qquad c_{i+1}=\operatorname{MAJ}(a_i,b_i,c_i)=a_ib_i\oplus a_ic_i\oplus b_ic_i,\qquad s_n=c_n.$$
+
+[Vedral, Barenco and Ekert (1996)](https://arxiv.org/pdf/quant-ph/9511018v1#page=3), section III.A, keep the carries in $n-1$ clean helpers and undo them on the way back. This takes about $4n$ Toffolis.
+
+**[Cuccaro et al. (2004)](https://arxiv.org/pdf/quant-ph/0410184v1#page=2), section 2.** The gate MAJ works in place on the wires $(c_i,b_i,a_i)$: CNOT from $a_i$ to $b_i$, CNOT from $a_i$ to $c_i$, then a Toffoli on $a_i$:
+
+$$(c_i,b_i,a_i)\to(c_i\oplus a_i,\;b_i\oplus a_i,\;c_{i+1}).$$
+
+It works because $a_i\oplus(c_i\oplus a_i)(b_i\oplus a_i)$ flips $a_i$ only if both other bits differ from it, and then they are the majority. The wire of $a_i$ now holds $c_{i+1}$ for the next MAJ. After the last MAJ, a CNOT copies $c_n$ to the output $z$. Then the gates UMA (unmajority and add) run from the top down. UMA repeats the Toffoli, which brings back $a_i$, then applies CNOT from $a_i$ to the wire of $c_i$, which brings back $c_i$, and CNOT from there to the wire of $b_i$, which leaves $b_i\oplus a_i\oplus c_i=s_i$. In total
+
+$$|a,b,0,z\rangle\mapsto|a,(a+b)\bmod2^n,0,z\oplus c_n\rangle$$
+
+with $2n$ Toffolis, $4n+1$ CNOTs and one clean helper. This is the lab circuit with $n=2$. The [improved form](https://arxiv.org/pdf/quant-ph/0410184v1#page=5) has $2n-1$ Toffolis, $5n-3$ CNOTs, $2n-4$ X gates and depth $2n+4$, for $n\ge4$. All these are logical gates.
+
+**Comparator.** $|a,b,t\rangle\mapsto|a,b,t\oplus[a<b]\rangle$. Let $\bar a=2^n-1-a$, which is $a$ with every bit flipped. Then $\bar a+b\ge2^n$ exactly when $a<b$, so $[a<b]$ is the last carry of $\bar a+b$. Apply X to the bits of $a$ and the MAJ gates, copy the last carry to $t$, and undo the MAJ and X gates. This costs $2n$ Toffolis and one helper. The lab uses a direct form for $n=2$. It flips $t$ in three cases that exclude each other: $(a_1,b_1)=(0,1)$; $a_1=b_1=0$ and $(a_0,b_0)=(0,1)$; $a_1=b_1=1$ and $(a_0,b_0)=(0,1)$. X gates turn "if 0" into "if 1".
+
+**Fourier adder ([Draper 2000](https://arxiv.org/pdf/quant-ph/0008033v1#page=6), section 5).** For $m\ge1$ let
+
+$$F|b\rangle=2^{-m/2}\sum_{y=0}^{2^m-1}e^{2\pi iby/2^m}|y\rangle.$$
+
+Multiply $|y\rangle$ by $e^{2\pi iay/2^m}$. The result is $F|(a+b)\bmod2^m\rangle$, because the phase has period $2^m$ in $a+b$. Then apply $F^\dagger$. The phase splits into one controlled phase $2\pi a_iy_j2^{i+j}/2^m$ for each pair of bits, and pairs with $i+j\ge m$ give full turns. For $n\le m$ this leaves $nm-n(n-1)/2$ controlled phases, which is $n(n+1)/2$ for $n=m$. Each of $F$ and $F^\dagger$ takes $m$ Hadamards and $m(m-1)/2$ controlled phases, plus swaps if the bit order must stay. In the lab $n=2$ and $m=3$: 5 phases between the transforms and 3 in each. There are no carry helpers, but the smallest angle is $2\pi/2^m$. A finite gate set can only approximate such angles in general, so the count of Toffolis above and the count of phases here do not compare directly. If $a$ is a known constant, no register for $a$ is needed, and at most $m$ one-qubit phases replace the controlled ones.
+
+**Coherence.** All these maps are linear. For A in $(|01\rangle+|11\rangle)/\sqrt2$ and B = 01 the output is $(|01\rangle|010\rangle+|11\rangle|100\rangle)/\sqrt2$, which is entangled. The helper must end at 0 for every input. Otherwise it keeps a record and later interference is lost.
 
 </Depth>
 
-<Lab title="Add or compare two numbers" intro="Choose two numbers or a superposition for A. Compare carry and Fourier addition, and check the actual result probabilities or flag." model={["Exact simulation", "Sampled from ideal model"]} notShown="A fault-tolerant modular-arithmetic implementation, including ancilla initialization, cleanup and hardware gate costs.">
+<Lab title="Add or compare two numbers" intro="Choose two numbers, or a superposition for A, and one of three adders or the comparator. The last step compares the chances of each result with ordinary arithmetic." model={["Exact simulation", "Sampled from ideal model"]} notShown="Numbers longer than two bits, modular arithmetic for a general modulus, and the cost of each gate on real or error-corrected hardware.">
   <Guess {...guess} />
   <GateLab id="quantum-arithmetic" lab={lab} />
 </Lab>

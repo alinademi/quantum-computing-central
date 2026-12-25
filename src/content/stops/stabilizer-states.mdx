@@ -13,23 +13,41 @@ import { lab, guess } from '../../lib/sims/stabilizer-states.ts';
 
 <Depth level="kid">
 
-Imagine a puzzle with a huge list of possible patterns, but a few rules specify exactly one answer. Instead of writing the whole list, you write just the rules. Some quantum states can be described this way too. The rules are tests whose answers are certain even though other questions about the state have unpredictable answers. A three-qubit stabilizer state, even a linked one, needs just three such independent rules instead of eight wave amplitudes. The picture breaks because these rules are mathematical operations acting on the state, not ordinary clues about hidden values. They can describe linked states that cannot be described piece by piece.
+Imagine a puzzle with a huge list of possible patterns, but a few rules specify exactly one answer. Instead of writing the whole list, you write just the rules. Some quantum states can be described this way too.
+
+The rules are tests whose answers are certain even though other questions about the state have unpredictable answers. A three-qubit stabilizer state, even a linked one, needs just three such independent rules instead of eight wave amplitudes.
+
+Each rule is one line with a plus or minus sign and one mark for each qubit. So 50 qubits need 50 lines of 50 marks: a small square page, not an endless list.
+
+The picture breaks because these rules are mathematical operations acting on the state, not ordinary clues about hidden values. They can describe linked states that cannot be described piece by piece.
 
 </Depth>
 
 <Depth level="student">
 
-A pure stabilizer state is specified by n independent commuting Hermitian signed [Pauli strings](/learn/pauli-strings/) that each leave the state unchanged and whose products cannot include −I: Z|0⟩ = |0⟩ and −Z|1⟩ = |1⟩. For |+⟩ the rule is +X. The Bell pair (|00⟩ + |11⟩)/√2 has rules XX and ZZ, so stabilizer states need not be product states. As [Clifford gates](/learn/clifford-group/) act, conjugate each rule to get the new rules. Since we only need n generators, three qubits need three rules rather than eight amplitudes, and 50 need 50 rather than 2⁵⁰. See [eigenvectors](/learn/eigen/) and [stabilizers](/learn/stabilizers/) for the links between these rules and certainty. Not every quantum state has this representation.
+A pure stabilizer state is specified by n independent commuting Hermitian signed [Pauli strings](/learn/pauli-strings/) that each leave the state unchanged and whose products cannot include −I: Z|0⟩ = |0⟩ and −Z|1⟩ = |1⟩. For |+⟩ the rule is +X.
+
+The Bell pair (|00⟩ + |11⟩)/√2 has rules XX and ZZ, so stabilizer states need not be product states.
+
+As [Clifford gates](/learn/clifford-group/) act, conjugate each rule to get the new rules: a gate U turns the rule g into UgU†, which is again a signed Pauli string. Independent rules that give all others as products are called generators. We need only n of them, so three qubits need three rules rather than eight amplitudes, and 50 need 50 rather than 2⁵⁰.
+
+A rule takes two bits for each qubit (I, X, Y or Z) and one bit for the sign. So 50 rules take 50 × 101 = 5050 bits, and the size grows like n², not like 2ⁿ. See [eigenvectors](/learn/eigen/) and [stabilizers](/learn/stabilizers/) for the links between these rules and certainty.
+
+Not every quantum state has such rules. For one qubit the only possible rules are ±X, ±Y and ±Z, so just six states have one, up to global phase.
 
 </Depth>
 
 <Depth level="engineer">
 
-A stabilizer group S is an abelian Pauli subgroup not containing −I. With n independent generators it has size $2^n$ and defines a one-dimensional common +1 eigenspace. $|\psi\rangle\langle\psi|=2^{-n}\sum_{g\in S}g$. If a Clifford U is applied, generators update as $g\mapsto UgU^\dagger$. The signs matter: −Z stabilizes |1⟩, whereas +Z does not. The projector follows by multiplying the commuting projectors (I + g)/2: only identity has nonzero trace, so the product has trace one and rank one. Store each generator using two binary coordinates per qubit for its X and Z factors, plus a sign. The n-generator description takes $O(n^2)$ bits rather than storing $2^n$ complex amplitude slots (not a bit-for-bit precision comparison). Independence means no nonempty subset of generators has product identity.
+A stabilizer group S is an abelian Pauli subgroup not containing −I. With n independent generators it has size $2^n$ and defines a one-dimensional common +1 eigenspace. $|\psi\rangle\langle\psi|=2^{-n}\sum_{g\in S}g$.
+
+If a Clifford U is applied, generators update as $g\mapsto UgU^\dagger$. The signs matter: −Z stabilizes |1⟩, whereas +Z does not. The projector follows by multiplying the commuting projectors (I + g)/2: only identity has nonzero trace, so the product has trace one and rank one.
+
+Store each generator using two binary coordinates per qubit for its X and Z factors, plus a sign. The n-generator description takes $n(2n+1)$ bits, which is $O(n^2)$, rather than storing $2^n$ complex amplitude slots (not a bit-for-bit precision comparison). Independence means no nonempty subset of generators has product identity.
 
 </Depth>
 
-<Lab title="Track stabilizer generators" intro="Choose the qubit count and prepare a product, GHZ or signed state. Inspect generators at each step; above six qubits only the rules are computed, not a dense state vector." model={["Exact simulation", "Sampled from ideal model", "Classical demo"]} notShown="Dense simulation above six qubits or generic non-Clifford gates; larger examples evolve generators instead.">
+<Lab title="Track stabilizer generators" intro="Choose the qubit count and prepare a GHZ state, a product of |+⟩ states, or a state that has a rule with a minus sign. Inspect generators at each step; above six qubits only the rules are computed, not a dense state vector." model={["Exact simulation", "Sampled from ideal model", "Classical demo"]} notShown="Dense simulation above six qubits or generic non-Clifford gates; larger examples evolve generators instead.">
   <Guess {...guess} />
   <GateLab id="stabilizer-states" lab={lab} />
 </Lab>

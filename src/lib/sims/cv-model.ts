@@ -17,5 +17,11 @@ export function quadratureShots(mean:number,variance:number,n:number,rand:()=>nu
  const unit=()=>{const u=rand();if(!Number.isFinite(u)||u<0||u>=1)throw Error('RNG must return a value in [0,1)');return u;};
  return Array.from({length:n},()=>mean+Math.sqrt(variance)*Math.sqrt(-2*Math.log1p(-unit()))*Math.cos(2*Math.PI*unit()));
 }
-const squeezed=gaussian(.7,0,0);
-export const guess=makeGuess({question:'With squeezing r = 0.7 and zero rotation, which quadrature has the smaller variance?',choices:['x','p','Equal'],answer:squeezed.vx<squeezed.vp?0:squeezed.vp<squeezed.vx?1:2,why:'Select r = 0.7 and rotation 0°. Squeezing narrows the x distribution and broadens p.'});
+// Three decimals; "=" only when the value is exactly that decimal.
+const val=(x:number)=>{const t=+x.toFixed(3);return (Math.abs(x-t)<1e-12?'= '+t:'≈ '+x.toFixed(3)).replace('-','−');};
+export function quadratureText(r:number,degrees:number,d:number){
+ const g=gaussian(r,deg(degrees),d),db=20*r*Math.LOG10E;
+ return 'Started as vacuum, then squeezed, displaced and rotated. Ideal means: x '+val(g.x)+', p '+val(g.p)+'. Ideal variances: x '+val(g.vx)+', p '+val(g.vp)+'. Covariance '+val(g.cov)+', determinant of the covariance matrix '+val(g.vx*g.vp-g.cov*g.cov)+'. Uncertainty product Δx·Δp '+val(Math.sqrt(g.vx*g.vp))+'. Squeezing '+(r?'≈ '+db.toFixed(1):'= 0')+' dB. Dots: 400 measurements of x and 400 of p, each on a fresh copy.';
+}
+const turned=gaussian(1,deg(45),0),product=Math.sqrt(turned.vx*turned.vp);
+export const guess=makeGuess({question:'Squeeze vacuum with r = 1, then rotate by 45°. What happens to the uncertainty product Δx·Δp? For vacuum it is 1/2.',choices:['It stays 1/2','It becomes about 1.9','It becomes about 3.7'],answer:[.5,1.9,3.7].findIndex(x=>Math.abs(product-x)<.05),why:'Set "Squeezing r" to 1 and "Rotation (degrees)" to 45: the product is about 1.881. The long side of the ellipse now widens both x and p: each variance is the average of e⁻²/2 and e²/2. Without squeezing, or with rotation 0 or 90, the product is 1/2.'});

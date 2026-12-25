@@ -1,6 +1,5 @@
 import { makeGuess } from '../guess.ts';
-import { c } from '../quantum.ts';
-import { Z } from '../quantum.ts';
+import { c, probs, Z } from '../quantum.ts';
 import { choice, product, permutation, eye, op, sequence, row, gate, cx, ccx, control, fullMatrix, matrixGap, type Op, type Lab } from './gate-lab.ts';
 export const funcs=['zero','one','copy x1','NOT x1','AND','XOR'] as const;
 type OracleName=typeof funcs[number];
@@ -45,12 +44,13 @@ export const lab:Lab={
   const bit=v.type!=='Phase flip',kickback=bit&&v.type.includes('−'),phase=!bit||kickback;
   const ops=oracleOps(v.f,bit),start=product(...v.input,...(bit?[kickback?'−':'0']:[]));
   const definite=!v.input.includes('+'),value=definite?f(v.f,parseInt(v.input,2)):null;
-  const note=phase?(v.f==='zero'?'The phase is unchanged.':v.f==='one'?'All amplitudes gain the same minus sign, an unobservable global phase.':definite?'f(x) = '+value+'; the factor '+(value?'−1':'+1')+' is a global phase on this definite input.':'The marked inputs gain a minus sign relative to unmarked inputs. A later interference gate and measurement can reveal that difference.'):'The logical gates XOR the function into the target, preserving the input.';
+  const note=phase?(v.f==='one'?'All amplitudes gain the same minus sign, an unobservable global phase.':definite?'f(x) = '+value+'; the factor '+(value?'−1':'+1')+' is a global phase on this definite input.':'The marked inputs gain a minus sign relative to unmarked inputs. A later interference gate and measurement can reveal that difference.'):definite?'f(x) = '+value+' is XORed into the target 0, so the target is now '+value+'. The input has not changed.':v.f==='one'?'Every input part now has target 1. The target is not linked to the input.':'Each input part now has its own f(x) in the target. The input qubits and the target are entangled.';
   const s=sequence(start,ops,note),last=s.at(-1)!;
   if(!ops.length)last.note='Started as '+last.start+'. The zero function is the identity: no gate is required and all amplitudes are unchanged.';
   last.rows=[...(last.rows??[]),row('Logical gate instances',ops.length),...['00','01','10','11'].map((x,i)=>row('f('+x+') (classical truth table)',f(v.f,i))),row('Matrix gap to direct oracle',matrixGap(fullMatrix(bit?3:2,ops),bit?bitOracle(v.f):phaseOracle(v.f)))];
   return s;
  }
 };
-const guessLabels=['00','10','11'];
-export const guess=makeGuess({question:'Which amplitude changes sign for the AND phase oracle on input ++?',choices:guessLabels,answer:guessLabels.indexOf(lab.run({f:'AND',input:'++',type:'Phase flip'}).at(-1)!.state!.findIndex(z=>z.re<0).toString(2).padStart(2,'0')),why:'AND marks only input 11, so CZ changes only that amplitude’s sign. The truth table shown is computed separately.'});
+const guessChances=[0,.25,.5,1];
+const marked=probs(lab.run({f:'AND',input:'++',type:'Phase flip'}).at(-1)!.state!)[3];
+export const guess=makeGuess({question:'Four inputs start with equal waves (++). You use the phase oracle for AND once and read both qubits right away. What is the chance to read 11?',choices:['0%','25%','50%','100%'],answer:guessChances.findIndex(p=>Math.abs(p-marked)<1e-12),why:'The oracle turns 1/2 into −1/2 for 11. The chance is the square of the size, so it stays 1/4. The sign needs a later gate, such as H, to change a chance. In the lab, set "Boolean function" to AND, "Input" to ++ and "Oracle" to Phase flip, and compare the two steps.'});

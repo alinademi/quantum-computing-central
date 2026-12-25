@@ -9,4 +9,4 @@ export const lab:Lab={
 };
 
 const p1=lab.run({target:'Hadamard',a:'0',b:'0'}).at(-1)!.state!.slice(2).reduce((p,z)=>p+abs2(z),0);
-export const guess=makeGuess({question:'Build Hadamard on |00⟩. What is the chance of measuring q0 as 1?',choices:['0%','50%','100%'],answer:Math.round(2*p1),why:'The two rotations produce an equal superposition on q0, up to a global phase.'});
+export const guess=makeGuess({question:'Build Hadamard on |00⟩. What is the chance of reading 1 on q0?',choices:['0%','50%','100%'],answer:Math.round(2*p1),why:'The two rotations make H up to a global phase, and H turns |0⟩ into equal amplitudes for 0 and 1. In the lab, set "Build gate" to Hadamard and "q0" to 0, and go to the last step.'});

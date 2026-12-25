@@ -1,6 +1,6 @@
 ---
 description: "Inject a T gate from a prepared magic state and compare the conditional output with and without correction."
-answer: "Gate teleportation uses a prepared resource state, entangling operations, measurement and a classical correction to implement a desired gate."
+answer: "Gate teleportation applies a hard gate, such as T, by using up a helper state prepared ahead: entangle it with the data, measure it, and let the result choose an easier correction gate."
 myth:
   claim: "Fault-tolerant chips apply T directly, just like H."
   truth: "In many codes T uses a prepared magic state and measurement-dependent correction, unlike cheaper Clifford gates such as H."
@@ -13,19 +13,37 @@ import { lab, guess } from '../../lib/sims/gate-teleportation.ts';
 
 <Depth level="kid">
 
-Imagine a machine that struggles to perform one special instruction on your data. Instead, prepare a special helper ahead of time, connect it to the data and read the helper's answer. That answer tells you whether the desired change happened or whether an easier correction is needed. Either way, with the right correction the data receives the intended change. The expensive helper can be prepared and checked away from the main calculation, but it is used up by the process. The picture breaks because the helper is a quantum state whose amplitudes matter, not a classical instruction card, and its measured outcome is genuinely random.
+Imagine a machine that struggles to perform one special instruction on your data. Instead, prepare a special helper ahead of time, connect it to the data and read the helper's answer. That answer tells you whether the desired change happened or whether an easier correction is needed.
+
+Either way, with the right correction the data receives the intended change. The expensive helper can be prepared and checked away from the main calculation, but it is used up by the process.
+
+The picture breaks because the helper is a quantum state whose amplitudes matter, not a classical instruction card, and its measured outcome is genuinely random.
 
 </Depth>
 
 <Depth level="student">
 
-In many error-correcting architectures, [Clifford gates](/learn/clifford-group/) are relatively cheap while T is expensive. Prepare the magic state T|+⟩ offline, often purifying noisy copies by magic-state distillation. Apply CNOT from the data to this helper and measure the helper. Outcome 0 leaves T on the data; outcome 1 leaves T† up to global phase, so apply S to correct it. Both occur with probability 1/2. This is a form of [teleportation](/learn/teleportation/), transferring a desired operation using a resource state and classical feed-forward. It supplies a non-Clifford operation for [universality](/learn/universal/), but does not remove the cost of preparing the resource. For example, input |+⟩ and result 1 without S give squared fidelity 1/2 to T|+⟩; with S the fidelity is 1. The lab assumes perfect input and helper states and does not model distillation or hardware noise.
+In many error-correcting architectures, [Clifford gates](/learn/clifford-group/) are relatively cheap while T is expensive. Prepare the magic state T|+⟩ = (|0⟩ + e^(iπ/4)|1⟩)/√2 offline. Real copies are noisy, so they are often purified first by [magic-state distillation](/learn/magic-states/).
+
+Apply CNOT from the data to this helper and measure the helper. The results 0 and 1 have probability 1/2 each, whatever the data is. Result 0 leaves T on the data. Result 1 leaves T†, up to global phase. Then apply S: T† turns the phase of |1⟩ by −45° and S by +90°, together +45°, which is T.
+
+For example, take input |+⟩ and result 1. The squared fidelity |⟨ψ|φ⟩|² to T|+⟩ is 1 if the states are the same up to global phase. Without S it is 1/2; with S it is 1.
+
+This is a form of [teleportation](/learn/teleportation/): an operation moves onto the data with the help of a resource state and a gate chosen by a measured result. It adds the non-Clifford gate that [universality](/learn/universal/) needs, but it is not free. Each T uses up one magic state, and the next T needs a new one. The lab assumes perfect input and helper states and does not model distillation or hardware noise.
 
 </Depth>
 
 <Depth level="engineer">
 
-Write $|\psi\rangle=a|0\rangle+b|1\rangle$ and $\omega=e^{i\pi/4}$. After CNOT, projecting the magic qubit onto 0 gives $(a|0\rangle+\omega b|1\rangle)/\sqrt2$; outcome 1 gives $(\omega a|0\rangle+b|1\rangle)/\sqrt2$. Each has probability 1/2. Since $ST^\dagger=T$, feed-forward yields the target T gate in both branches, up to phase. Starting from stabilizer states, Clifford gates alone cannot create this resource: its Bloch vector (1/√2, 1/√2, 0) is not a pure stabilizer direction. In architectures where logical Clifford operations are relatively cheap, T injection moves the non-Clifford cost into offline preparation and magic-state distillation, when distillation is used, as in [Bravyi and Kitaev](https://arxiv.org/abs/quant-ph/0403025). See the broader gate-teleportation construction of [Gottesman and Chuang](https://arxiv.org/abs/quant-ph/9908010).
+Write $|\psi\rangle=a|0\rangle+b|1\rangle$ and $\omega=e^{i\pi/4}$. After CNOT, projecting the magic qubit onto 0 leaves the unnormalized state $(a|0\rangle+\omega b|1\rangle)/\sqrt2$; outcome 1 leaves $(\omega a|0\rangle+b|1\rangle)/\sqrt2$. So the maps on the data are
+
+$$K_0=\tfrac1{\sqrt2}T,\qquad K_1=\tfrac{\omega}{\sqrt2}T^\dagger.$$
+
+Since $K_m^\dagger K_m=I/2$, each outcome has probability 1/2 for every input, also when the data qubit is entangled with others. Since $ST^\dagger=T$, S after outcome 1 yields T in both branches, up to phase. The correction is needed: without it, the average over outcomes is not T. It keeps the diagonal of a [density matrix](/learn/density-matrix/) and multiplies the off-diagonal entries by $1/\sqrt2$, which is dephasing. Each T gate consumes one magic state.
+
+The general rule of [Gottesman and Chuang, equations 2 to 4](https://arxiv.org/pdf/quant-ph/9908010v1#page=3) works for each n-qubit gate U for which $UPU^\dagger$ is Clifford for every Pauli string P. Prepare n Bell pairs with U applied to one half, then teleport the data through them. The usual Pauli correction P becomes $UPU^\dagger$, an easier Clifford gate. T qualifies: $TXT^\dagger=e^{-i\pi/4}SX$ and $TZT^\dagger=Z$. The one-qubit circuit above is a smaller version for T.
+
+Starting from stabilizer states, Clifford gates alone cannot create this resource: its Bloch vector (1/√2, 1/√2, 0) is not a pure stabilizer direction. In architectures where logical Clifford operations are relatively cheap, T injection moves the non-Clifford cost into offline preparation and magic-state distillation, when distillation is used, as in Bravyi and Kitaev ([injection, section III](https://arxiv.org/pdf/quant-ph/0403025v2#page=4); [distillation, section VI](https://arxiv.org/pdf/quant-ph/0403025v2#page=9)).
 
 </Depth>
 

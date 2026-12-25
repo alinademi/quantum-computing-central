@@ -1,6 +1,6 @@
 ---
 description: "Learn why some entangled quantum circuits can be simulated using a short list of rules instead of a vast state vector."
-answer: "The Gottesman–Knill theorem provides efficient classical simulation of stabilizer circuits built using stabilizer preparations, Clifford gates, Pauli measurements and polynomial-time classical feed-forward, in time polynomial in qubits and circuit length."
+answer: "The Gottesman–Knill theorem says that an ordinary computer can sample the results of any stabilizer circuit in time polynomial in qubits and circuit length. Such a circuit uses only stabilizer preparations, Clifford gates, Pauli measurements and polynomial-time classical feed-forward."
 myth:
   claim: "Any circuit that creates entanglement is hard for a classical computer to simulate."
   truth: "Clifford circuits can create extensive entanglement while retaining an efficient stabilizer description."
@@ -17,13 +17,19 @@ import { lab, guess } from '../../lib/sims/gottesman-knill.ts';
 
 Imagine a long row of light switches. Instead of writing down every possible row, you write rules like "this light and that light always agree". A small list of rules can tell you a great deal about a very large row. Now suppose you can rearrange the switches in ways that turn each rule into another rule of the same kind. You never need the giant list.
 
-Some quantum experiments work like that. A normal computer can sample their answers quickly (not know individual random results in advance) even when the qubits are linked. The picture breaks because the real rules describe quantum measurements, not hidden values of every switch. Some allowed measurements change the rules, and their results can guide the next operation. Other quantum operations can break the useful pattern.
+Some quantum experiments work like that. The start, every change and every question must be of the special kind that keeps the rules simple. A normal computer can sample their answers quickly (not know individual random results in advance) even when the qubits are linked. The picture breaks because the real rules describe quantum measurements, not hidden values of every switch. Some allowed measurements change the rules, and their results can guide the next operation. Other quantum operations can break the useful pattern.
 
 </Depth>
 
 <Depth level="student">
 
-A circuit made of Clifford gates and Pauli measurements, starting in a pure [stabilizer state](/learn/stabilizer-states/), can be sampled efficiently on a normal computer, with polynomial-time classical feed-forward. This is the Gottesman–Knill theorem. Update the short list of signed Pauli rules after each gate. To measure a Hermitian Pauli string Q, check whether +Q or −Q is a rule obtained by multiplying the rules together. The respective expectations are +1 and −1: the answer is certain. Otherwise the expectation is zero, giving each sign with equal chance. This rule is specific to Pauli strings: on |0⟩ the non-Pauli observable (X + Z)/√2 has expectation 1/√2, not zero.
+A circuit made of Clifford gates and Pauli measurements, starting in a pure [stabilizer state](/learn/stabilizer-states/), can be sampled efficiently on a normal computer, with polynomial-time classical feed-forward. This is the Gottesman–Knill theorem.
+
+Update the short list of signed Pauli rules after each gate.
+
+To measure a Hermitian Pauli string Q, check whether +Q or −Q is a rule obtained by multiplying the rules together. The respective expectations are +1 and −1: the answer is certain. Otherwise the expectation is zero, giving each sign with equal chance. This rule is specific to Pauli strings: on |0⟩ the non-Pauli observable (X + Z)/√2 has expectation 1/√2, not zero.
+
+A certain result changes no rule. A random result does. Take the Bell pair (|00⟩ + |11⟩)/√2 with rules XX and ZZ, and measure Z on the first qubit, the string ZI. Neither +ZI nor −ZI is a product of the rules, so a coin flip gives the result. Say it is −1. The new rule −ZI replaces XX, because XX does not commute with ZI. ZZ stays, and −ZI times ZZ is −IZ: now the second qubit surely gives −1 too. The computer can use such results to choose the next gate.
 
 For 64 qubits, store 64 rules of 128 bits each plus signs rather than 2⁶⁴ complex amplitudes. Adding T to the full Clifford gate set (including entangling gates) supplies an approximately universal set, and the theorem no longer guarantees efficient simulation.
 
@@ -31,7 +37,15 @@ For 64 qubits, store 64 rules of 128 bits each plus signs rather than 2⁶⁴ co
 
 <Depth level="engineer">
 
-A pure stabilizer state has $n$ independent signed Pauli generators, whose products form $S$, excluding −I. Represent them by binary X and Z components and signs. Clifford conjugation updates these in polynomial time, and Pauli measurements update the generators and can feed classical results forward. For Hermitian Pauli Q, the expectation is $+1$ if $Q\in S$, $-1$ if $-Q\in S$, and zero otherwise. The odds of $+1$ and $-1$ are $(1+E)/2$ and $(1-E)/2$. If the result is random, choose one generator that anticommutes with Q, multiply other anticommuting generators by it, then replace the chosen generator by the observed signed Q. The new rules specify the conditional state; a deterministic result leaves them unchanged.
+A pure stabilizer state has $n$ independent signed Pauli generators, whose products form $S$, excluding −I. Represent them by binary X and Z components and signs. Clifford conjugation and Pauli measurements only change these generators, and earlier results can choose later gates.
+
+For Hermitian Pauli Q, the expectation is $+1$ if $Q\in S$, $-1$ if $-Q\in S$, and zero otherwise. The odds of $+1$ and $-1$ are $(1+E)/2$ and $(1-E)/2$. If the result is random, choose one generator that anticommutes with Q, multiply other anticommuting generators by it, then replace the chosen generator by the observed signed Q. The new rules specify the conditional state; a deterministic result leaves them unchanged.
+
+Count the elementary steps on bits. A gate on one or two qubits changes at most two letters and the sign of each generator: $O(n)$. A random measurement multiplies fewer than n generators of length n: $O(n^2)$. For a certain result you must find which product gives ±Q. Elimination does that in $O(n^3)$, and the [Aaronson–Gottesman method](https://arxiv.org/pdf/quant-ph/0406196v5#page=4) needs only $O(n^2)$, because it also stores n more Pauli strings, called destabilizers. With polynomially many gates and measurements, and feed-forward rules that take polynomial time, the total is polynomial.
+
+The theorem is about drawing results with the right odds. The chance of one full list of results is easy too: each measurement multiplies it by 1, 0 or 1/2.
+
+But with feed-forward, the exact chance of one late result, summed over all earlier results, can be much harder. Measure n qubits in |+⟩ to get random bits r, and flip one more qubit from |0⟩ when $f(r)=1$, for a function f that is fast to compute. That qubit then gives 1 with chance $|\{r:f(r)=1\}|/2^n$, so the exact chance counts all solutions of f. That is a #P-hard problem, at least as hard as every NP problem ([Jozsa and Van den Nest, 2013](https://arxiv.org/pdf/1305.6190v1#page=10), Theorem 2).
 
 The lab uses binary elimination with sign tracking to test group membership before a single selected measurement. It illustrates the [classical simulation](/learn/classical-simulation/) of stabilizer circuits, not a full dynamic simulator. Adding T to [Clifford gates](/learn/clifford-group/) gives an approximately [universal set](/learn/universal/); Gottesman–Knill no longer covers arbitrary such circuits (some remain easy). See [binary arithmetic](/learn/gf2/) and [Aaronson and Gottesman](https://arxiv.org/abs/quant-ph/0406196).
 

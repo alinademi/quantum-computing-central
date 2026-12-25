@@ -13,7 +13,7 @@ import TellApart from '../../components/tools/TellApart.astro';
 
 <Depth level="kid">
 
-Your friend flips a coin and, by the result, hides one of two arrows in a box. These arrows stand for real amplitudes, not Bloch arrows: a right angle here is half a turn on the Bloch sphere. You know what both arrows look like. You may ask the box one question, and then the game is over.
+Your friend flips a coin and, by the result, hides one of two arrows in a box. Each arrow stands for a state of a qubit, drawn by its two amplitudes: 0 points along one line, 1 at a right angle to it. (On the [Bloch sphere](/learn/bloch/), another picture, 0 and 1 point opposite ways.) You know what both arrows look like. You may ask the box one question, and then the game is over.
 
 If the two arrows point at right angles, there is a question that tells them apart every time.
 
@@ -29,9 +29,9 @@ Orthogonal states, like |0⟩ and |1⟩, are easy: measure 0 or 1, and the resul
 
 Now take |0⟩ and |+⟩. A qubit that started as |0⟩ gives 0 every time. One that started as |+⟩ has equal amplitudes for 0 and 1, so a measurement gives either with equal chance. A 0 can come from either state. Applying the same unitary gate to both cannot make them easier to tell apart: it keeps the overlap c = |⟨ψ₀|ψ₁⟩| the same, here 1/√2, about 0.71. If c is above 0, every measurement has a result both states can give.
 
-Say a fair coin picks the state. The best guess (Helstrom) measures in a basis set evenly around both states. It is right with chance ½(1 + √(1 − c²)): about 85% here, against 75% for measuring 0 or 1.
+Say a fair coin picks the state. The best guess (Helstrom) measures in a basis set evenly around both states. If the states are at an angle γ, so that c = cos γ, each one is 45° − γ/2 away from its own basis direction. So the guess is right with chance cos²(45° − γ/2) = ½(1 + sin γ) = ½(1 + √(1 − c²)): about 85% here, against 75% for measuring 0 or 1.
 
-Or allow a third result, “not sure”, and never be wrong. Then you name the state with chance 1 − c at most: about 29% here.
+Or, with the same fair coin, allow a third result, “not sure”, and never be wrong. Then you name the state with chance 1 − c at most: about 29% here.
 
 </Depth>
 

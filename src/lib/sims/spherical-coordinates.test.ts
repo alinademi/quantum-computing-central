@@ -118,3 +118,19 @@ test('each wrong input gets its own message',()=>{
   refuse(()=>mathLab.run({r:'1',theta:'181',phi:'0'}),'Polar angle must be between 0 and 180.');
   refuse(()=>mathLab.run({r:'1',theta:'0',phi:'-721'}),'Azimuth must be between −720 and 720.');
 });
+
+test('coordinates that are negative or zero give the right radius',()=>{
+  for(const p of [[-2,0,0],[0,-2,0],[0,0,-2],[-1,-1,0]] as Point3[])
+    assert.ok(Math.abs(toSpherical(p).r-Math.sqrt(p[0]**2+p[1]**2+p[2]**2))<1e-12,p.join());
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('r').includes('From 0 to 100'));
+  assert.ok(hint('theta').includes('From 0°'));
+  assert.ok(hint('theta').includes('to 180°'));
+  assert.ok(hint('phi').includes('From −720° to 720°'));
+  for(const input of [{r:'0'},{r:'100'},{theta:'0'},{theta:'180'},{phi:'−720'},{phi:'720'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{r:'-0.1'},{r:'100.1'},{theta:'-0.1'},{theta:'180.1'},{phi:'−720.1'},{phi:'720.1'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
+});

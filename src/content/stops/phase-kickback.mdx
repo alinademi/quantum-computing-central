@@ -21,7 +21,7 @@ It needs two things. The second wave must keep its shape. If the swap gives it a
 
 Two well-known methods use this. In Deutsch's method, a secret yes-or-no rule puts the signs on the routes. Joining them shows if its two answers are the same or different, but not what they are. In phase estimation, the second wave comes back shifted by a part of a full cycle, not only upside down. Joining the routes helps to find how big that shift is.
 
-In the lab, the first wave is the control, q0, and the second is the target, q1. X is the swap. The target − has opposite halves, and + has equal halves. P does not swap: it shifts the 1 half of the second wave by the angle you choose. H on the control joins the routes.
+In the lab, the first wave is the control, q0, and the second is the target, q1. X is the swap. The target − has opposite halves, and + has equal halves. P does not swap: it shifts the 1 half of the second wave by the angle you choose. H on the control joins the routes. "Target eigenstate? Yes" means that the second wave keeps its shape, and φ is then its shift in degrees: 180° is upside down. "Mixed" means that the control has no wave of its own, because it is linked to the target. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 The picture breaks because a qubit does not travel along routes, and its waves stand for numbers, not water.
 
@@ -42,7 +42,7 @@ Other gates give other phases. P(φ) multiplies |1⟩ by e^(iφ). So a controlle
 
 There are two conditions. First, the target must be an eigenstate. With target |0⟩, the CNOT gives (|00⟩ + |11⟩)/√2. The qubits are entangled, the control has no pure state of its own, and after H it gives 0 or 1 with equal chance. Second, the control needs both parts. If it starts in |1⟩, the minus sign multiplies the whole state. That is a global phase, and no measurement can show it.
 
-In the lab, q0 is the control and q1 the target. Compare the rows before and after H.
+In the lab, q0 is the control and q1 the target. Compare the rows before and after H. The lab writes e^(iφ) as exp(iφ). For an eigenstate, the chance of 1 after H is sin²(φ/2). For any target u it is (1 − Re⟨u|U|u⟩)/2, where ⟨u|U|u⟩ is the overlap of the target with the target after U, and Re takes its real part.
 
 </Depth>
 

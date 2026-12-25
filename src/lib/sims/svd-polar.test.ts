@@ -89,9 +89,11 @@ test('invalid inputs; lab returns the actual matrix products',()=>{
   for(const text of ['','1 2 3;4 5 6;7 8 9','101 0;0 1','1.5 0;0 1'])assert.throws(()=>parseSvdMatrix(text));
   assert.throws(()=>svd2(get('3 4')),/2 by 2/);
   // The lab takes 2 by 2 only, so no shape error may offer another shape.
-  for(const text of ['5','3 4','1 2 3;4 5 6','1 2;3 4;5 6','1 2 3;4 5 6;7 8 9'])
+  for(const text of ['5','3 4','3;4'])
     assert.throws(()=>mathLab.run({a:text}),{name:'InputError',message:'This decomposition calculator needs a 2 by 2 matrix.'});
-  assert.throws(()=>mathLab.run({a:'101 0;0 1'}),/between -100 and 100/);
+  for(const text of ['1 2 3;4 5 6','1 2;3 4;5 6','1 2 3;4 5 6;7 8 9'])
+    assert.throws(()=>mathLab.run({a:text}),{name:'InputError',message:'Matrix A: use at most 2 rows and 2 columns.'});
+  for(const text of ['101 0;0 1','x 0;0 1'])assert.throws(()=>mathLab.run({a:text}),/parts from -100 to 100/);
   const rows=mathLab.run({a:'0 2;0 0'});
   assert.equal(rows.find(x=>x.label.startsWith('Rank'))!.value,'1');
   assert.equal(rows.find(x=>x.label==='UΣV† (approx.)')!.value,'[0, 2] [0, 0]');

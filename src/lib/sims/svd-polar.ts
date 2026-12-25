@@ -93,7 +93,7 @@ export const mathLab:MathLab={
     {key:'a',label:'Matrix A',initial:'0 2; 0 0',hint:'Enter 2 by 2 integers or complex integers (2-i); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
   ],
   run:({a:text})=>{
-    const a=parseGaussianMatrix(text, "Matrix A"),s=svd2(a),vh=dagger(s.v);
+    const a=parseGaussianMatrix(text, "Matrix A", 100n, 2),s=svd2(a),vh=dagger(s.v);
     return [
       {label:'Singular values (approx.)',value:numbers(s.values)},
       {label:'Rank (exact)',value:String(s.rank)},

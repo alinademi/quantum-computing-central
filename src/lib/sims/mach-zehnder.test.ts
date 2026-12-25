@@ -403,5 +403,35 @@ test('layout: from a 320 px phone (240 px of tool) to desktop, everything fits, 
   }
 });
 
+test('uneven counts, the edges of the percent words, and a marker overlap that is no number', () => {
+  assert.equal(report(60, false, [151, 49]), 'No mark, phase 60°. Predicted: 75% at D0, 25% at D1. Got 151 at D0 and 49 at D1, out of 200 photons.');
+  assert.deepEqual(percents(0.005), ['1%', '99%']);
+  assert.deepEqual(percents(0.995), ['over 99%', 'under 1%']);
+  assert.throws(() => markTurn(NaN), RangeError);
+});
+
+test('Guess: question, choices and why as shown', () => {
+  assert.equal(auditGuess.question, 'With phase 0° and no path marker, what is the chance of D1?');
+  assert.deepEqual(auditGuess.choices, ['0%', '50%', '100%']);
+  assert.equal(auditGuess.why, 'Leave "Mark which path" off and press "0°": the two ways to D1 have amplitudes +1/2 and −1/2, so they cancel and D1 never clicks.');
+});
+
 import { guess as auditGuess } from "./mach-zehnder.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "0%"));
+
+test('a tray that the dots fill exactly keeps the largest dots', () => {
+  assert.deepEqual(trayGrid(90, 200, 180), { rows: 20, cols: 10, pitch: 9 });
+});
+
+test('the wide drawing at 600 px: unit, trays and height worked out by hand', () => {
+  // 576 px inside. The drawing takes half: 288 / 4.7 per unit. Six rows of 8 px dots fit beside each detector.
+  const L = layout(600), u = 288 / 4.7;
+  close(L.u, u, 1e-9);
+  close(L.ox, 156, 1e-9);
+  close(L.h, 24 + 3 * u, 1e-9);
+  close(L.trays[0].x, 156 + 2.5 * u, 1e-9);
+  close(L.trays[0].w, 432 - 2.5 * u, 1e-9);
+  close(L.trays[0].y, L.oy - u - 33, 1e-9);
+  close(L.trays[1].y, L.oy + u - 33, 1e-9);
+  for (const t of L.trays) assert.deepEqual([t.rows, t.cols, t.pitch], [6, 34, 8]);
+});

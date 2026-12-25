@@ -489,3 +489,51 @@ test('the two ideal odds in the readout add to 100% and are within 0.05% of the 
   }
   assert.match(describe('depol', 0.13, 0, 0), /chance 93\.5% and \|1⟩ with chance 6\.5%/);
 });
+
+test('the six start states, their orthogonal partners and their names, written out', () => {
+  const h = S2, z = (re: number, im = 0) => q.c(re, im);
+  const want: [string, string, string, q.State, q.State][] = [
+    ['|0⟩', '|1⟩', '0/1', [z(1), z(0)], [z(0), z(1)]],
+    ['|1⟩', '|0⟩', '0/1', [z(0), z(1)], [z(-1), z(0)]],
+    ['|+⟩', '|−⟩', '+/−', [z(h), z(h)], [z(-h), z(h)]],
+    ['|−⟩', '|+⟩', '+/−', [z(h), z(-h)], [z(h), z(h)]],
+    ['|+i⟩', '|−i⟩', '+i/−i', [z(h), z(0, h)], [z(0, h), z(h)]],
+    ['|−i⟩', '|+i⟩', '+i/−i', [z(h), z(0, -h)], [z(0, -h), z(h)]],
+  ];
+  want.forEach(([name, other, basis, psi, orth], i) => {
+    assert.deepEqual([STARTS[i].name, STARTS[i].other, STARTS[i].basis], [name, other, basis]);
+    closeM([ket(i)], [psi]);
+    closeM([perp(psi)], [orth]);
+    closeM(rhoOf(i), outer(psi));
+  });
+  // A state with a complex first entry: perp must conjugate both entries.
+  const s = [z(0, 0.6), z(0.8)];
+  closeM([perp(s)], [[z(-0.8), z(0, -0.6)]]);
+});
+
+test('each channel shows its own name, phrase, sign and slider label', () => {
+  assert.deepEqual(CH.map((k) => [CHANNELS[k].name, CHANNELS[k].phrase, CHANNELS[k].sym, CHANNELS[k].slider]), [
+    ['Bit flip', 'a bit flip', 'p', 'Flip chance p'],
+    ['Phase flip', 'a phase flip', 'p', 'Flip chance p'],
+    ['Depolarizing', 'depolarizing noise', 'p', 'Replace chance p'],
+    ['Amplitude damping', 'amplitude damping', 'γ', 'Decay chance γ'],
+  ]);
+});
+
+test('the whole readout, word for word, for each channel (chances by hand)', () => {
+  const circuitText = (w: string) => ` The circuit adds a workspace of ${w} that starts as 0, applies a unitary to workspace and qubit together, then drops the workspace.`;
+  const agree = ' The Choi matrix, read block by block, gives the same chance.';
+  const still = ' The workspace is not turned: the Kraus operators are the standard ones.';
+  const moved = (a: number, rest = '') => ` The workspace is turned by ${a}°: the Kraus operators changed, and the Choi matrix did not change. After the turn, A'0 = cos ${a}° A0 + sin ${a}° A1 and A'1 = −sin ${a}° A0 + cos ${a}° A1${rest}.`;
+  const need = (n: number) => ` The numerical minimum number of workspace levels is ${n}, the rank of its Choi matrix at tolerance 10⁻⁹.`;
+  // Phase flip on |+i>: gives |+i> unless Z acts, so 1 - 0.3.
+  assert.equal(describe('phase', 0.3, 4, 0), 'Started as |+i⟩, then a phase flip with p = 0.30.' + circuitText('a qubit') + ' Ideal odds in the +i/−i basis: a shot gives |+i⟩ with chance 70% and |−i⟩ with chance 30%.' + agree + still + need(2));
+  // Depolarizing: 1 - p/2 for every start state.
+  assert.equal(describe('depol', 0.4, 3, 30, 77), 'Started as |−⟩, then depolarizing noise with p = 0.40.' + circuitText('two qubits') + ' Ideal odds in the +/− basis: a shot gives |−⟩ with chance 80% and |+⟩ with chance 20%.' + agree + moved(30, ', and the same turn mixes A2 with A3') + need(4) + ' This batch of 100 shots gave |−⟩ 77 times. Each column groups the shots by the workspace result, a label that depends on how the workspace is measured.');
+  // Damping on |−i>: (1 + √(1 - 0.36))/2 = 0.9.
+  assert.equal(describe('damp', 0.36, 5, 17), 'Started as |−i⟩, then amplitude damping with γ = 0.36.' + circuitText('a qubit') + ' Ideal odds in the +i/−i basis: a shot gives |−i⟩ with chance 90% and |+i⟩ with chance 10%.' + agree + moved(17) + need(2));
+  // A sure flip: one Kraus operator is zero, so the rank is 1.
+  assert.equal(describe('bit', 1, 1, 0), 'Started as |1⟩, then a bit flip with p = 1.00.' + circuitText('a qubit') + ' Ideal odds in the 0/1 basis: every shot gives |0⟩.' + agree + still + need(1));
+  assert.equal(describe('damp', 0.2, 0, 90), 'Started as |0⟩, then amplitude damping with γ = 0.20.' + circuitText('a qubit') + ' Ideal odds in the 0/1 basis: every shot gives |0⟩.' + agree + moved(90) + need(2));
+  assert.equal(valueText('damp', 0.36, 5), '0.36. Started as |−i⟩, a shot gives |−i⟩ with chance 90%.');
+});

@@ -3,7 +3,7 @@ description: "Follow the 1935 EPR argument: linked particles far apart led Einst
 answer: "The EPR paradox is a 1935 argument by Einstein, Podolsky and Rosen that quantum theory is incomplete. For two ideally linked particles far apart, measuring one lets you predict the other's position, or its momentum, for sure; since the far particle is not disturbed, they argued, both values must be real, yet no quantum state gives both."
 myth:
   claim: "Einstein, Podolsky and Rosen showed that quantum theory is wrong."
-  truth: "They did not dispute its predictions; their argument is built on them. They argued it is incomplete: by their test some values are real, yet no quantum state includes them."
+  truth: "They did not dispute its predictions; their argument is built on them. They argued it is incomplete: by their test two values are real at once, yet no quantum state includes both."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -15,11 +15,13 @@ import EprPairs from '../../components/tools/EprPairs.astro';
 
 Put a pair of gloves in two boxes and send them far apart. Open yours and find a left glove: you know the far one is right, without touching it.
 
-Tiny particles can be paired like that. You can ask each one either of two questions: "up or down?" or "east or west?". Ask both the same question, and the answers always come out opposite. (Their 1935 paper asked a particle's position and momentum, which includes the direction of its motion. This up-or-down version came later, from David Bohm in 1951.)
+Tiny particles can be paired like that. You can ask each one either of two questions: "up or down?" or "east or west?". Ask both the same question, and in the ideal case, with no errors, the answers always come out opposite. (Their 1935 paper asked a particle's position and momentum, which includes the direction of its motion. This up-or-down version, about a particle's spin, came later, from David Bohm in 1951.)
 
-In 1935 Einstein, Podolsky and Rosen argued: if you can know the far answer for sure without touching that particle, it was real all along. They assumed your choice of question cannot change what is real at the far particle, so by their argument both answers are real at once. Yet quantum theory never gives a particle sure answers to both. So, they said, the theory leaves something out.
+In the lab, a quantum pair starts in one entangled state, the singlet. A pair with hidden answers starts with a card of set answers instead. "Up or down?" is called Z, and "east or west?" is called X. The lab writes the answers to X as up and down too: up is along the detector's arrow, here east.
 
-The glove picture breaks here: a glove is left or right all along. Standard quantum theory does not give both answers definite values. Later Bell tests with more questions showed that local preassigned answers cannot explain all the correlations when the question choices are independent of those answers.
+In 1935 Einstein, Podolsky and Rosen argued: if you can know the far answer for sure without touching that particle, it was real all along. They assumed your choice of question cannot change what is real at the far particle, so by their argument both answers are real at once. Yet quantum theory never gives a particle sure answers to both. So, they said, the theory leaves something out. One idea for the missing part, which their paper does not give: each particle carries hidden answers to both questions, called hidden variables.
+
+The glove picture breaks here: a glove is left or right all along. Standard quantum theory does not give both answers definite values. Later [Bell tests](/learn/bell-test/), with other questions, showed that such hidden answers cannot explain all the results, if no signal can pass between the two sides and the questions are picked independently of the answers.
 
 </Depth>
 
@@ -27,11 +29,13 @@ The glove picture breaks here: a glove is left or right all along. Standard quan
 
 EPR used position and momentum. Bohm's 1951 version uses spin, a qubit.
 
-A source sends pairs in the singlet, an [entangled](/learn/entanglement/) state: one particle to Alice, one to Bob, far apart. Each measures spin along Z (upright) or X (on its side). Alone, each result is up or down at random, half the time each. Along the same axis, the two results are always opposite.
+A source sends pairs in the singlet, an [entangled](/learn/entanglement/) state: one particle to Alice, one to Bob, far apart. Each measures spin along Z (upright) or X (on its side). Alone, each result is up or down at random, half the time each. Along the same axis, the two results are always opposite in the ideal case.
 
 So Alice can measure Z and predict Bob's Z result for sure, or measure X and predict his X result. EPR's criterion: a value you can predict for sure, without disturbing the system, is an "element of reality". They also assumed Alice's choice cannot change what is real at Bob. So, by EPR's argument, his Z and X values are both real at once.
 
-No qubit state gives sure results for both. So, EPR concluded, quantum theory is incomplete. One proposed completion would add hidden variables; EPR did not construct such a model.
+But no qubit state gives sure results for both: if his Z result is sure, his X result is up or down with chance half each. So, EPR concluded, quantum theory is incomplete.
+
+One proposed way to complete it adds hidden variables: values that the pair carries and the quantum state leaves out. EPR gave no such model. For Z and X alone, a pair with hidden answers can copy the quantum results. The [Bell test](/learn/bell-test/) uses other axes to rule out such models, if no signal can pass between the two sides and the axes are picked independently of the hidden variables.
 
 </Depth>
 

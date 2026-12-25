@@ -95,3 +95,11 @@ Earlier audit (batch 08, NH1-NH8): I agree with all of its rows. It did not cons
 ## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The Fourier chances were worked out by hand, and both cited theorems were read. Small open points are listed above.
+
+## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+
+Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `non-abelian-hsp.test.ts` and, because they use the same code, `algorithms-fourier.test.ts`, `algorithms-round3-b4.test.ts`, `gate-lab-contracts.test.ts`, `hsp-factoring-audit.test.ts`. A script changed the lab code in 47 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 18 changes passed (this lab had no test file of its own, so only the others ran), now 8 do. Of those left, 7 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 1 drops a rounding in the guess, where the number is already whole. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

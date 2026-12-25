@@ -566,6 +566,8 @@ test('shots whose correlations make the witness exactly 0 are not called below 0
     const w40 = 10 - (2 * x - 10) + (2 * y - 10) - (2 * z - 10);
     const said = s.measuredText(r, { x: pairs(x), y: pairs(y), z: pairs(z) });
     assert.equal(/That is not below 0/.test(said), w40 >= 0, `${x} ${y} ${z}: ${said}`);
+    // The true correlations are 0.4, −0.4 and 0.4, so the error bar squared is 3(1 − 0.16)/160 = 25.2/1600: two bars are passed when w40² > 100.8.
+    assert.equal(/by more than two error bars/.test(said), w40 < 0 && w40 * w40 > 100.8, `${x} ${y} ${z}: ${said}`);
   }
 });
 
@@ -579,4 +581,68 @@ test('the exact witness never reads as zero digits unless it is 0: every whole p
     assert.equal(!/[1-9]/.test(shown), zero, `${n} ${k}% ${b}°: ${shown}`);
     if (!zero) assert.equal(shown.startsWith('−'), w < 0, `${n} ${k}% ${b}°: ${shown}`);
   }
+});
+
+test('each setting shows its own product and basis', () => {
+  assert.deepEqual(s.BASES.map((b) => [b, s.SETTING[b].op, s.SETTING[b].test]), [['x', 'XX', '+/−'], ['y', 'YY', '+i/−i'], ['z', 'ZZ', '0/1']]);
+  assert.deepEqual(s.NOISES, ['white', 'coin']);
+});
+
+test('trace adds the real parts of the diagonal, not other entries', () => {
+  assert.equal(s.trace([[q.c(1, 5), q.c(7)], [q.c(9), q.c(3, 2)]]), 4);
+});
+
+test('a mixture weight outside 0 to 1 is refused', () => {
+  for (const x of [-0.1, 1.1, NaN]) assert.throws(() => s.recipe('white', x, 0), /invalid mixture weight/);
+});
+
+test('entry: minus one and values near it', () => {
+  assert.deepEqual([-1, 1, 0, -0.25, 0.004, -0.004, 0.005].map(s.entry), ['−1', '1', '0', '−0.25', '≈0', '≈0', '0.01']);
+});
+
+test('madeText, word for word, for both noises and all three gate texts', () => {
+  const start = 'Started as 00, then a Hadamard gate on A and a CNOT from A to B: the Bell pair (|00⟩ + |11⟩)/√2. The machine makes that pair with chance ';
+  assert.equal(s.madeText('white', 0.4, 0), start + '40%, and otherwise white noise (00, 01, 10 or 11 at random); no gate on B.');
+  assert.equal(s.madeText('coin', 0.25, 60), start + '25%, and otherwise coin noise (00 or 11 at random); then a gate RY(60°) on B alone.');
+  assert.equal(s.madeText('white', 1, 180), start + '100%, and otherwise white noise (00, 01, 10 or 11 at random); then a gate RY(180°) on B alone, which turns the Bell pair into the singlet (|01⟩ − |10⟩)/√2.');
+});
+
+test('madeText names the singlet at 180° only', () => {
+  for (let b = 0; b <= 180; b++) assert.equal(/singlet/.test(s.madeText('white', 0.5, b)), b === 180, `${b}°`);
+});
+
+test('measuredText: −0.20 with a bar of 0.11 is below 0 by one bar but not by two', () => {
+  // White noise, 60%, 10 pairs a setting: 8, 2 and 8 agree, so W = (1 − 0.6 − 0.6 − 0.6)/4 = −0.2 and the bar is √(3 · 0.64/10)/4 = 0.1095.
+  const pairs = (agree: number): s.Pair[] => Array.from({ length: 10 }, (_, i) => (i < agree ? [0, 0] : [0, 1]));
+  const t = s.measuredText(s.rho('white', 0.6, 0), { x: pairs(8), y: pairs(2), z: pairs(8) });
+  assert.match(t, /reads −0\.20, with an approximate error bar of about 0\.11 .*below 0 by at most two error bars/);
+});
+
+test('measuredText before every setting has a pair, word for word', () => {
+  const r = s.rho('white', 0.4, 0), more = ' measured so far. The witness needs all three settings: measure more pairs.';
+  assert.equal(s.measuredText(r, { x: [], y: [], z: [] }), 'Measure pairs to estimate the witness from shots.');
+  assert.equal(s.measuredText(r, { x: [[0, 0]], y: [], z: [] }), '1 pair' + more);
+  assert.equal(s.measuredText(r, { x: [[0, 0]], y: [[0, 1]], z: [] }), '2 pairs' + more);
+});
+
+test('chances: tiny ones, and the extra tenths go to the largest remainders', () => {
+  assert.deepEqual([0, 0.0004, 0.001, 0.165, 1].map(s.chance), ['0%', '<0.1%', '0.1%', '16.5%', '100%']);
+  const pair = (w: number) => ({ w, a: q.ket0(), b: q.ket1(), aName: '|0⟩', bName: '|1⟩' });
+  // Tenths of a percent: 333.1, 333.8, 333.1. The one left over goes to the second.
+  assert.deepEqual(s.shownChances([0.3331, 0.3338, 0.3331].map(pair)), [33.3, 33.4, 33.3]);
+  // 500.1, 300.3, 199.6: the one left over goes to the smallest chance, which has the largest remainder.
+  assert.deepEqual(s.shownChances([0.5001, 0.3003, 0.1996].map(pair)), [50, 30, 20]);
+  // 499.6, 100.2, 399.7, 0.5: two left over, for the third and the first.
+  assert.deepEqual(s.recipeLines([0.4996, 0.1002, 0.3997, 0.0005].map(pair)), ['50%  |0⟩ ⊗ |1⟩', '10%  |0⟩ ⊗ |1⟩', '40%  |0⟩ ⊗ |1⟩', '<0.1%  |0⟩ ⊗ |1⟩']);
+});
+
+test('outcomeProbs keeps the order (A, B): the product |0>|1> gives 01, and so do |+>|−> and |+i>|−i> in their own bases', () => {
+  const r = s.outer(q.tensor(q.ket0(), q.ket1()));
+  closeList(s.outcomeProbs(r, 'z'), [0, 1, 0, 0]);
+  closeList(s.outcomeProbs(s.outer(q.tensor(q.plus(), q.minus())), 'x'), [0, 1, 0, 0]);
+  closeList(s.outcomeProbs(s.outer(q.tensor([q.c(S2), q.c(0, S2)], [q.c(S2), q.c(0, -S2)])), 'y'), [0, 1, 0, 0]);
+});
+
+test('val at the two limits of its decimals', () => {
+  assert.deepEqual([0.1, -0.1, 0.099, 0.0005, 0.0004].map(s.val), ['0.10', '−0.10', '0.099', '0.001', '0.00040']);
 });

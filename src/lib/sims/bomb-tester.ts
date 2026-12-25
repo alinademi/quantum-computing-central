@@ -146,11 +146,56 @@ export function share(p: number): string {
   return `${Math.round(v)}%`;
 }
 
-/** The turn per round in degrees, for labels: 90 / N to one decimal. This is the amplitude (polarization) angle eps. */
-export const turnDeg = (n: number): string => `${Number((90 / n).toFixed(1))}°`;
+/** Degrees to one decimal, with "about" when rounded. */
+const degText = (d: number): string => `${Math.abs(d * 10 - Math.round(d * 10)) < 1e-9 ? '' : 'about '}${Number(d.toFixed(1))}°`;
 
-/** The same turn on the Bloch sphere, where angles double: 180 / N to one decimal. */
-export const blochDeg = (n: number): string => `${Number((180 / n).toFixed(1))}°`;
+/** The turn per round in degrees, for labels: 90 / N. This is the angle eps in the amplitudes. */
+export const turnDeg = (n: number): string => degText(90 / n);
+
+/** The same turn on the Bloch sphere, where angles double: 180 / N. */
+export const blochDeg = (n: number): string => degText(180 / n);
+
+/** The turn as the short label in the drawing, rounded; the line under the slider says "about". */
+export const turnLabel = (n: number): string => `turn ${turnDeg(n).replace('about ', '')}`;
+
+/** "1 round" or "N rounds". */
+export const rounds = (n: number): string => `${n} ${n === 1 ? 'round' : 'rounds'}`;
+
+/** Names of the three piles: boom, safe proof, other. */
+export const NAMES: Record<Method, readonly string[]> = {
+  basic: ['Boom', 'Dark click: live, no boom', 'Bright click: no answer'],
+  zeno: ['Boom', 'Ends as 0: live, no boom', 'Ends as 1: dud'],
+};
+
+/** The readout: the counts so far, [boom, safe proof, other], then the exact chances in words. */
+export function describe(method: Method, bomb: Bomb, n: number, [b, s, o]: readonly number[]): string {
+  const [pb, ps, po] = odds(method, bomb, n), t = b + s + o;
+  const what = bomb === 'live' ? `live ${t === 1 ? 'bomb' : 'bombs'}` : `${t === 1 ? 'dud' : 'duds'}`;
+  if (method === 'basic') {
+    const head = t ? `${t} ${what} tested, one photon each: ${b} went off, ${s} gave a dark click, ${o} gave a bright click. ` : '';
+    return head + (bomb === 'live'
+      ? `Model chances (rounded): ${share(pb)} boom, ${share(ps)} dark click (proof the bomb is live, and it did not go off), ${share(po)} bright click (no answer).`
+      : `A dud changes nothing, so the two amplitudes at the dark detector cancel and it never clicks. Model chances (rounded): ${share(pb)} boom, ${share(ps)} dark click, ${share(po)} bright click.`);
+  }
+  const head = t ? `${t} ${what} tested, each by one photon making ${rounds(n)} with a turn of ${turnDeg(n)} (${blochDeg(n)} on the Bloch sphere): ${b} went off, ${s} ended as 0, ${o} ended as 1. ` : '';
+  return head + (bomb === 'live'
+    ? `Each check sets a live bomb off with chance ${share(checkRisk(n))}. Model chances (rounded): ${share(ps)} it passes ${n === 1 ? 'the check' : `all ${n} checks`} and ends as 0 (proof it is live, and it did not go off), ${share(pb)} boom.`
+    : `With a dud the ${n === 1 ? 'turn is' : `${n} turns add up to`} 90°, so the photon always ends as 1. 90° here is the angle in the amplitudes, 180° on the Bloch sphere. Model chances (rounded): ${share(pb)} boom, ${share(ps)} ends as 0, ${share(po)} ends as 1.`);
+}
+
+/** The run button, by bombs tested so far. */
+export const runText = (made: number): string => made >= CAP ? 'Start over' : made ? `Test ${BATCH} more bombs` : `Test ${BATCH} bombs`;
+
+/** The line under the rounds slider. */
+export const turnNote = (n: number): string => `Turn per round: ${turnDeg(n)} (${blochDeg(n)} on the Bloch sphere)`;
+
+/** The slider's spoken value. */
+export const valueText = (n: number): string => `${rounds(n)}, each a turn of ${turnDeg(n)}, ${blochDeg(n)} on the Bloch sphere. A live bomb passes with chance ${share(odds('zeno', 'live', n)[1])}.`;
+
+/** What each diagram shows, for a screen reader. */
+export const diagramText = (method: Method, bomb: Bomb, n: number): string => method === 'basic'
+  ? `Diagram: a photon enters a Mach-Zehnder interferometer: a beam splitter, two mirrors, a second beam splitter, then a bright detector and a dark detector. A ${bomb === 'live' ? 'live bomb' : 'dud'} sits on the lower arm.`
+  : `Diagram: the photon starts as 0. Each round turns it by ${turnDeg(n)}, then ${bomb === 'live' ? 'the live bomb checks it' : 'it passes the dud'}. ${rounds(n)}, then a final measurement.`;
 
 // ---- Dot piles
 
@@ -169,4 +214,4 @@ export const dotAt = (k: number, g: { pitch: number; cols: number; x0: number },
   [g.x0 + ((k % g.cols) + 0.5) * g.pitch, h - (Math.floor(k / g.cols) + 0.5) * g.pitch];
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "For a live bomb and two balanced splitters, what is the chance of a safe dark click per incident photon?", choices: ["0%", "25%", "50%"], answer: Math.round(mzOdds("live")[2]*100)===25 ? 1 : 0, why: "Half survive the bomb and half of those reach the dark port."});
+export const guess = makeGuess({question: "For a live bomb and two balanced splitters, what is the chance of a safe dark click per photon sent in?", choices: ["0%", "25%", "50%"], answer: Math.round(mzOdds("live")[2]*100)===25 ? 1 : 0, why: 'With "Live" and "One pass" chosen, half of the bombs go off. In the other half nothing cancels, so half of those photons reach the dark detector: 1/2 × 1/2 = 1/4.'});

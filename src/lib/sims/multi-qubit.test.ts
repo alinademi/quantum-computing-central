@@ -155,6 +155,16 @@ test('Born rule: the chance a shot lands on entry x is |alpha_x|^2, in both orde
   });
 });
 
+test('a draw equal to the chance reads 0: 1 comes up only below P(1)', () => {
+  assert.deepEqual(m.measureAll([[0, 0, 0], [0.5, 0.5, 0.5], [0.4999, 0.4999, 0.4999], [0.9999, 0.9999, 0.9999]], ['0', '1', '+']),
+    [[0, 1, 1], [0, 1, 0], [0, 1, 1], [0, 1, 0]]);
+});
+
+test('isZero looks at the size of both parts, not at their signs', () => {
+  assert.equal(m.isZero(q.c(0, 0)), true); assert.equal(m.isZero(q.c(1e-17, -1e-17)), true);
+  for (const a of [q.c(1, 0), q.c(-1, 0), q.c(0, 1), q.c(0, -1)]) assert.equal(m.isZero(a), false);
+});
+
 test('shots: counts add to the batch size, and no shot lands on an amplitude of 0', () => {
   const rand = q.rng(7);
   for (let rep = 0; rep < 5; rep++) {
@@ -232,6 +242,8 @@ test('chance: exact 1 in N for 1/N, else a whole percent', () => {
   assert.equal(m.chance(1 / 8), '1 in 8');
   assert.equal(m.chance(1 / 16), '1 in 16');
   assert.equal(m.chance(0.3), '30%');
+  // 1/0.4 = 2.5 and 1/0.38 = 2.63 are below the next whole number, so not 1 in 3.
+  assert.equal(m.chance(0.4), '40%'); assert.equal(m.chance(0.3819), '38%');
 });
 
 test('order line: |q0 q1 q2> on the left, |q2 q1 q0> on the right', () => {
@@ -257,10 +269,10 @@ test('readout: known sentences for the default register in both orders', () => {
   const s: Setting[] = ['1', '0', '+'];
   const L = [0, 0, 0, 0, 47, 53, 0, 0], R = [0, 47, 0, 0, 0, 53, 0, 0];
   assert.equal(m.readout(s, 'left', L),
-    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.71 on |100⟩ (entry 4) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: about 0.71 on |100⟩ (entry 4) and about 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
     'Qubit 0 is the leftmost bit, worth 4 in the entry number. Of 100 shots, 47 gave 100 and 53 gave 101. None gave a string with amplitude 0.');
   assert.equal(m.readout(s, 'right', R),
-    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.71 on |001⟩ (entry 1) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: about 0.71 on |001⟩ (entry 1) and about 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
     'Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 47 gave 001 and 53 gave 101. None gave a string with amplitude 0.');
 });
 
@@ -270,13 +282,17 @@ test('readout: one string, all strings, one qubit, and many strings', () => {
     '3 qubits, pure-state vector: 8 amplitudes. Only the amplitude on |100⟩ (entry 4) is not zero: it is 1. Qubit 0 is the leftmost bit, worth 4 in the entry number. All 100 shots gave the string 100. None gave a string with amplitude 0.');
   assert.equal(m.readout(['+', '+'], 'right', [23, 27, 24, 26]),
     '2 qubits, pure-state vector: 4 amplitudes. All 4 are 0.50, so each string has a 1 in 4 chance. Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 23 gave 00, 27 gave 01, 24 gave 10 and 26 gave 11.');
+  assert.equal(m.readout(['+', '0', '+'], 'left', [30, 21, 0, 0, 27, 22, 0, 0]),
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.50 on |000⟩ (entry 0), 0.50 on |001⟩ (entry 1), 0.50 on |100⟩ (entry 4) and 0.50 on |101⟩ (entry 5), a 1 in 4 chance each. ' +
+    'Qubit 0 is the leftmost bit, worth 4 in the entry number. Of 100 shots, 30 gave 000, 21 gave 001, 27 gave 100 and 22 gave 101. None gave a string with amplitude 0.');
   assert.equal(m.readout(['+'], 'left', [52, 48]),
-    '1 qubit, pure-state vector: 2 amplitudes. Both are 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
+    '1 qubit, pure-state vector: 2 amplitudes. Both are about 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
   const many = [7, 5, 6, 8, 4, 9, 6, 5, 11, 2, 7, 6, 8, 5, 6, 5];
   assert.equal(m.readout(['+', '+', '+', '+'], 'left', many),
     '4 qubits, pure-state vector: 16 amplitudes. All 16 are 0.25, so each string has a 1 in 16 chance. Qubit 0 is the leftmost bit, worth 8 in the entry number. Of 100 shots, each of these 16 strings got between 2 and 11.');
+  assert.match(m.readout(['+', '+', '+'], 'left', [13, 12, 13, 12, 13, 12, 13, 12]), / 8 amplitudes\. All 8 are about 0\.35, so each string has a 1 in 8 chance\. /);
   const some = new Array(16).fill(0); [0, 1, 2, 3, 8, 9, 10, 11].forEach((i, j) => { some[i] = 10 + j; });
-  assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /8 are 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\..*between 10 and 17\. None gave a string with amplitude 0\.$/);
+  assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /amplitudes\. 8 are about 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\. Qubit 0 is the leftmost bit, worth 8 in the entry number\. Of 108 shots, each of these 8 strings got between 10 and 17\. None gave a string with amplitude 0\.$/);
 });
 
 test('readout always states the right number of amplitudes, and says "None gave" only when some amplitude is 0', () => {
@@ -290,7 +306,10 @@ test('readout always states the right number of amplitudes, and says "None gave"
 });
 
 import { guess as auditGuess } from "./multi-qubit.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "8"));
+test("audit: prediction has an independent expected answer", () => assert.deepEqual(auditGuess, {
+  question: "How many amplitude slots are in the full vector of a pure three-qubit state?", choices: ["3", "6", "8"], answer: 2,
+  why: "Set the lab to 3 qubits: the pure-state vector has 8 rows. Each additional qubit doubles the number of rows.",
+}));
 
 // Independent Walsh-Hadamard oracle: uniform pure amplitudes do not describe a uniform mixture.
 test('uniform pure vector and maximally mixed density have equal basis odds but different Hadamard outcomes', () => {

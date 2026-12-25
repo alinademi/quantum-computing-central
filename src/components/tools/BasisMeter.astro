@@ -1,7 +1,7 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 // Measures fresh copies of one qubit along any axis of the Bloch sphere. Every shot is a Born-rule draw with odds |<b_k|ψ>|², from sims/bases.ts.
-import { STATE_IDS, ketText, NAMED, describe, recipeText, BATCH } from '../../lib/sims/bases.ts';
+import { STATE_IDS, ketText, NAMED, describe, recipeText, axisText, BATCH } from '../../lib/sims/bases.ts';
 const uid = stableId('bm-', Astro.url.pathname);
 const bases = ['Z', 'X', 'Y'] as const;
 ---
@@ -27,12 +27,12 @@ const bases = ['Z', 'X', 'Y'] as const;
         <label for={`${uid}-tilt`}>Tilt the axis from |0⟩</label>
         <output for={`${uid}-tilt`} data-out="tilt">0°</output>
       </div>
-      <input id={`${uid}-tilt`} data-axis="tilt" type="range" min="0" max="180" step="1" value="0" aria-valuetext="0 degrees, the Z basis" />
+      <input id={`${uid}-tilt`} data-axis="tilt" type="range" min="0" max="180" step="1" value="0" aria-valuetext={axisText(NAMED.Z, 'tilt')} />
       <div class="row">
         <label for={`${uid}-turn`}>Turn the axis around Z</label>
         <output for={`${uid}-turn`} data-out="turn">0°</output>
       </div>
-      <input id={`${uid}-turn`} data-axis="turn" type="range" min="0" max="359" step="1" value="0" aria-valuetext="0 degrees" />
+      <input id={`${uid}-turn`} data-axis="turn" type="range" min="0" max="359" step="1" value="0" aria-valuetext={axisText(NAMED.Z, 'turn')} />
     </fieldset>
 
     <div class="tool-controls">
@@ -48,7 +48,7 @@ const bases = ['Z', 'X', 'Y'] as const;
 </qce-basis-meter>
 
 <script>
-  import { CARDINAL, startState, ketText, named, direction, odds, angle, outcomes, describe, recipeText, shoot, room, expected, view, arc, point, NAMED, CAP, COLS, ROWS, type Axis, type BasisName, type Bit, type StateId, type Vec3 } from '../../lib/sims/bases.ts';
+  import { CARDINAL, startState, ketText, named, direction, odds, angle, outcomes, describe, recipeText, axisText, shoot, room, expected, view, arc, point, NAMED, CAP, COLS, ROWS, type Axis, type BasisName, type Bit, type StateId, type Vec3 } from '../../lib/sims/bases.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2;
@@ -86,8 +86,8 @@ const bases = ['Z', 'X', 'Y'] as const;
         $('[data-out="tilt"]').textContent = `${axis.tilt}°`;
         $('[data-out="turn"]').textContent = `${axis.turn}°`;
         const n = named(axis);
-        tilt.setAttribute('aria-valuetext', `${axis.tilt} degrees${n ? `, the ${n} basis` : ''}`);
-        turn.setAttribute('aria-valuetext', `${axis.turn} degrees${n ? `, the ${n} basis` : ''}`);
+        tilt.setAttribute('aria-valuetext', axisText(axis, 'tilt'));
+        turn.setAttribute('aria-valuetext', axisText(axis, 'turn'));
         basisButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.basis === n)));
         put(recipe, recipeText(axis));
         const full = shots.length >= CAP, lost = full && shotButtons.some((b) => b === document.activeElement);

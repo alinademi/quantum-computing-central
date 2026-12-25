@@ -4,7 +4,7 @@ import * as q from '../quantum.ts';
 import {
   PRESETS, QUBITS, MAX_COPIES, preset, bitAt, bits, dropBit, insertBit, restNames, branchChance, odds, collapse, leftover,
   sameLeftover, firstResult, drawIndex, measureCopy, chainChance, columns, tally, roomFor, amp, ketText, percent, dec,
-  rootText, about, branch, intro, report, type Bit, type Copy,
+  rootText, about, branch, sumLine, keepLine, gaveText, legend, FULL, intro, report, type Bit, type Copy,
 } from './partial-measurement.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -41,6 +41,11 @@ test('presets: unit vectors, real amplitudes, and the exact states the page name
   closeS(preset('signed').state, real([0.36, 0, 0, 0.48, 0, 0.48, -0.64, 0]));
   assert.equal(ketText(preset('signed').state), '0.36|000⟩ + 0.48|011⟩ + 0.48|101⟩ − 0.64|110⟩');
   assert.equal(preset('nope' as never).id, PRESETS[0].id);
+  assert.deepEqual(PRESETS.map((p) => [p.name, p.about]), [
+    ['Three separate qubits', 'Each qubit is set on its own. q0 and q2 are |+⟩ (started as 0, then a Hadamard gate); q1 is 0.6|0⟩ + 0.8|1⟩.'],
+    ['All three agree', 'Equal amplitudes, 1/√2 ≈ 0.71, for 000 and 111, and none for the other six strings.'],
+    ['Uneven, with a minus sign', 'Four strings with uneven amplitudes, one of them negative.'],
+  ]);
 });
 
 test('bit order matches quantum.ts: qubit 0 is the leftmost bit', () => {
@@ -159,7 +164,10 @@ test('sameLeftover is true exactly for states that split across the cut (product
   assert.equal(sameLeftover(minus, 1), true);
   closeS(leftover(minus, 1, 1), leftover(minus, 1, 0).map((a) => q.scale(a, -1)));
   // A basis state: one result is impossible, only one leftover exists.
-  assert.equal(sameLeftover(q.basis(3, 5), 0), true);
+  assert.equal(sameLeftover(q.basis(3, 5), 0), true); assert.equal(sameLeftover(q.basis(3, 5), 1), true);
+  // The impossible result leaves nothing to rescale, and its strings have chance 0.
+  assert.throws(() => collapse(q.basis(3, 5), 1, 1), /^Error: qubit 1 cannot give 1: its chance is 0$/);
+  for (let x = 0; x < 8; x++) for (const k of [0, 1, 2]) assert.equal(chainChance(q.basis(3, 5), k, x), x === 5 ? 1 : 0);
   for (const id of ['agree', 'signed'] as const) for (let k = 0; k < 3; k++) assert.equal(sameLeftover(preset(id).state, k), false);
 });
 
@@ -267,6 +275,7 @@ test('firstResult: 1 exactly when u < P(1), as in quantum.ts; a result with chan
   assert.equal(firstResult(0.36, 0.64, 1 - 1e-16), 0);
   for (const u of [0, 0.5, 1 - 1e-16]) { assert.equal(firstResult(1, 0, u), 0); assert.equal(firstResult(0, 1, u), 1); }
   // Float dust in the odds is normalized away: the threshold is P(1) / (P(0) + P(1)).
+  assert.equal(firstResult(1, 3, 0.74), 1); assert.equal(firstResult(1, 3, 0.76), 0);
   assert.equal(firstResult(0.5000000000000001, 0.5000000000000001, 0.5 - 1e-12), 1);
 });
 
@@ -283,7 +292,8 @@ test('drawIndex: index i owns an interval of length p[i] / total, and never an i
   assert.equal(drawIndex(p, 1 - 1e-16), 6); // the last index with a chance, not index 7
   for (let u = 0; u < 1; u += 1 / 997) assert.ok(p[drawIndex(p, u)] > 0);
   assert.equal(drawIndex([0, 2, 0, 6], 0.24), 1); assert.equal(drawIndex([0, 2, 0, 6], 0.25), 3); // unnormalized input
-  assert.throws(() => drawIndex([0, 0], 0.5));
+  assert.throws(() => drawIndex([0, 0], 0.5), /^Error: no outcome has a chance above 0$/);
+  assert.equal(drawIndex([0.5], 1), 0); assert.equal(drawIndex([0.5, 0.5, 0], 1), 1); // rounding past the end falls back to the last possible index
 });
 
 test('measureCopy: the string agrees with the first result and always has an amplitude that is not 0', () => {
@@ -335,8 +345,9 @@ test('text: amplitudes, kets, percents, decimals and square roots', () => {
   assert.equal(ketText(real([-0.6, 0, 0, 0.8])), '−0.60|00⟩ + 0.80|11⟩');
   assert.equal(ketText(real([1, 0, 0, 0])), '|00⟩');
   assert.equal(ketText(real([0, 0, 0, -1])), '−|11⟩');
-  assert.throws(() => ketText([q.c(0, 1), q.c(0)]));
+  for (const im of [1, -1]) assert.throws(() => ketText([q.c(0, im), q.c(0)]), /^Error: ketText writes real amplitudes only$/);
   assert.equal(percent(0.1296), '13%'); assert.equal(percent(0.5000000000000001), '50%'); assert.equal(percent(0.125), '13%');
+  assert.equal(percent(0.01), '1%'); assert.equal(percent(0.99), '99%');
   assert.equal(percent(0.004), 'under 1%'); assert.equal(percent(0.996), 'over 99%'); assert.equal(percent(0), '0%'); assert.equal(percent(1), '100%');
   assert.equal(dec(0.36), '0.36'); assert.equal(dec(0.5000000000000001), '0.5'); assert.equal(dec(0.5392), '0.5392');
   assert.equal(rootText(0.36), '√0.36 = 0.60'); assert.equal(rootText(0.64), '√0.64 = 0.80');
@@ -361,7 +372,17 @@ test('branch cards: the shown chances add up to the shown total, and the after c
   assert.equal(branch(preset('agree').state, 2, 1).left, '|11⟩');
   assert.equal(branch(preset('separate').state, 1, 1).left, '0.50|00⟩ + 0.50|01⟩ + 0.50|10⟩ + 0.50|11⟩');
   const none = branch(q.basis(3, 0), 1, 1);
-  assert.equal(none.possible, false); assert.deepEqual(none.rows, []);
+  assert.equal(none.possible, false); assert.deepEqual(none.rows, []); assert.equal(none.sum, '0%');
+  assert.equal(branch(preset('agree').state, 0, 0).sum, '50%');
+  assert.equal(sumLine(b, 0), 'Chance (rounded): 13% + 23% = 36%');
+  assert.equal(sumLine(none, 1), 'Chance: 0%. No string has q1 = 1, so this never happens.');
+  assert.equal(keepLine(b), 'Keep these strings and divide each amplitude by √0.36 = 0.60.');
+});
+
+test('plot texts: the group labels, the legend and the full plot', () => {
+  assert.equal(gaveText(1, 0), 'q1 gave 0'); assert.equal(gaveText(2, 1), 'q2 gave 1');
+  assert.equal(legend(2), 'Each dot is one copy of the state. q2 is measured first, then the other two qubits. The dot goes in the column of the full string the copy gave; the measured bit is underlined.');
+  assert.equal(FULL, ' The plot is full. Press Clear to start again.');
 });
 
 test('readout: odds and both leftovers before any copy; counts, predictions and the last copy after', () => {
@@ -371,8 +392,9 @@ test('readout: odds and both leftovers before any copy; counts, predictions and 
   assert.equal(intro(sg.state, 0),
     'Start state: 0.36|000⟩ + 0.48|011⟩ + 0.48|101⟩ − 0.64|110⟩. Measuring q0 gives 0 with chance 36% and 1 with chance 64%. If it gives 0, q1 q2 are left in 0.60|00⟩ + 0.80|11⟩. If it gives 1, they are left in 0.60|01⟩ − 0.80|10⟩.');
   assert.match(intro(preset('separate').state, 1), /left in that same state, so q1's result changes nothing for q0 q2\.$/);
-  assert.match(intro(q.tensor(q.tensor(q.plus(), q.minus()), q.plus()), 1), /that same state times −1, a global phase no measurement can see/);
+  assert.match(intro(q.tensor(q.tensor(q.plus(), q.minus()), q.plus()), 1), /If it gives 1, they are left in that same state times −1, a global phase no measurement can see, so q1's result changes nothing for q0 q2\.$/);
   assert.equal(intro(q.basis(3, 2), 1), 'Start state: |010⟩. Measuring q1 gives 1 every time. It leaves q0 q2 in |00⟩.');
+  assert.equal(intro(q.basis(3, 2), 2), 'Start state: |010⟩. Measuring q2 gives 0 every time. It leaves q0 q1 in |01⟩.');
   assert.match(intro(preset('separate').state, 0, preset('separate').start), /^Start state: q0 = \|\+⟩, q1 = 0\.6\|0⟩ \+ 0\.8\|1⟩, q2 = \|\+⟩, each set on its own\. /);
   const s = preset('signed').state;
   assert.equal(report(s, 0, []), intro(s, 0));
@@ -383,7 +405,19 @@ test('readout: odds and both leftovers before any copy; counts, predictions and 
     'Start state: S. 4 copies. q0 gave 0 in 2 and 1 in 2; the Born rule predicts about 1.4 and 2.6. '
     + 'Full strings: 000 in 1, 011 in 1, 101 in 1, 110 in 1; predicted about 0.5, 0.9, 0.9, 1.6. '
     + 'Last copy: q0 gave 0 (chance 36%), which left q1 q2 in 0.60|00⟩ + 0.80|11⟩; then q1 q2 gave 11 (chance 64%).');
+  // Uneven counts, so no two numbers can be swapped unseen: q2 gives 1 on 011 and 101, 0 on 000 and 110.
+  const un: Copy[] = [3, 5, 5, 5, 5, 6, 6, 6, 0, 0].map((x) => ({ first: (x % 2) as Bit, string: x }));
+  assert.equal(report(s, 2, un, 'S'),
+    'Start state: S. 10 copies. q2 gave 0 in 5 and 1 in 5; the Born rule predicts about 5.4 and 4.6. '
+    + 'Full strings: 000 in 2, 110 in 3, 011 in 1, 101 in 4; predicted about 1.3, 4.1, 2.3, 2.3. '
+    + 'Last copy: q2 gave 0 (chance 54%), which left q0 q1 in 0.49|00⟩ − 0.87|11⟩; then q0 q1 gave 00 (chance 24%).');
+  assert.match(report(s, 0, [{ first: 0, string: 3 }, { first: 0, string: 0 }, { first: 1, string: 5 }], 'S'), /q0 gave 0 in 2 and 1 in 1; the Born rule predicts about 1\.1 and 1\.9\. /);
 });
 
 import { guess as auditGuess } from "./partial-measurement.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "36%"));
+test("audit: prediction has an independent expected answer", () => assert.deepEqual(auditGuess, {
+  // 0.36² + 0.48² = 0.1296 + 0.2304.
+  question: 'Start state "Uneven, with a minus sign": 0.36|000⟩ + 0.48|011⟩ + 0.48|101⟩ − 0.64|110⟩. Measure only q0. What is the chance of 0?',
+  choices: ["36%", "50%", "64%"], answer: 0,
+  why: 'Pick that state and q0 in the lab. The strings that start with 0 have amplitudes 0.36 and 0.48. Square each, then add: 0.1296 + 0.2304 = 0.36.',
+}));

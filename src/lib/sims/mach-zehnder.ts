@@ -164,4 +164,4 @@ export function layout(w: number, n = SHOTS): Layout {
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "With phase 0° and no path marker, what is the chance of D1?", choices: ["0%", "50%", "100%"], answer: chances(0,1)[1]===0 ? 0 : 1, why: "The matched Hadamards undo each other."});
+export const guess = makeGuess({question: "With phase 0° and no path marker, what is the chance of D1?", choices: ["0%", "50%", "100%"], answer: chances(0,1)[1]===0 ? 0 : 1, why: 'Leave "Mark which path" off and press "0°": the two ways to D1 have amplitudes +1/2 and −1/2, so they cancel and D1 never clicks.'});

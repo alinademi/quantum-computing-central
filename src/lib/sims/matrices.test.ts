@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, matMul, matVec } from '../quantum.ts';
 import { guess, matrixVector, matrixMultiply, transpose, identity, determinant2, inverse2, parseMatrix2, mathLab, type IntMatrix, type Fraction } from './matrices.ts';
+import { runMathLab } from './math-lab.ts';
 
 test('all worked examples, including order of products and singular matrix counterexample',()=>{
   const a=parseMatrix2('1,1;0,1','A'),b=parseMatrix2('1,0;1,1','B'),v=[2n,3n];
@@ -70,6 +71,53 @@ test('shape, number and input errors; rectangular products require compatible di
   assert.throws(()=>parseMatrix2('1,2;3','A'),/2 by 2/);
   assert.throws(()=>parseMatrix2('1,2.5;3,4','A'),/whole number/);
   assert.throws(()=>mathLab.run({a:'1,2;3,4',b:'1,2;3,4',v:'3'}),/two whole numbers/);
+});
+
+// Expected rows and messages: a separate exact calculation, not this lab's code.
+test('Every row, label and alternate text on uneven inputs', () => {
+  const cases: [Record<string, string>, [string, string][]][] = [
+    [{ a: '2,-3;4,5', b: '-1,7;0,6', v: '3,-2' }, [
+      ['Av (column)', '[12, 2]ᵀ'],
+      ['AB', '[[-2, -4]; [-4, 58]]'],
+      ['BA', '[[26, 38]; [24, 30]]'],
+      ['Identity I', '[[1, 0]; [0, 1]]'],
+      ['Transpose of A', '[[2, 4]; [-3, 5]]'],
+      ['Determinant of A', '22'],
+      ['Inverse of A', '[[5/22, 3/22]; [-2/11, 1/11]]'],
+    ]],
+    [{ a: '2,-3;-4,6', b: '1,2;3,4', v: '1,5' }, [
+      ['Av (column)', '[-13, 26]ᵀ'],
+      ['AB', '[[-7, -8]; [14, 16]]'],
+      ['BA', '[[-6, 9]; [-10, 15]]'],
+      ['Identity I', '[[1, 0]; [0, 1]]'],
+      ['Transpose of A', '[[2, -4]; [-3, 6]]'],
+      ['Determinant of A', '0'],
+      ['Inverse of A', 'No inverse: determinant is zero.'],
+    ]],
+    [{ a: '1,4;2,3', b: '0,-1;2,5', v: '7,1' }, [
+      ['Av (column)', '[11, 17]ᵀ'],
+      ['AB', '[[8, 19]; [6, 13]]'],
+      ['BA', '[[-2, -3]; [12, 23]]'],
+      ['Identity I', '[[1, 0]; [0, 1]]'],
+      ['Transpose of A', '[[1, 2]; [4, 3]]'],
+      ['Determinant of A', '-5'],
+      ['Inverse of A', '[[-3/5, 4/5]; [2/5, -1/5]]'],
+    ]],
+  ];
+  for (const [input, rows] of cases) assert.deepEqual(runMathLab(mathLab, input).map(r => [r.label, r.value]), rows);
+});
+
+test('Each refused input gets its own message, with the true limit', () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ a: '1,2', b: '1,0;1,1', v: '2,3' }, 'Matrix A: enter a 2 by 2 matrix like 1,2;3,4 (semicolon between rows).'],
+    [{ a: '1,1;0,1', b: '1,2,3;4,5,6', v: '2,3' }, 'Matrix B: enter a 2 by 2 matrix like 1,2;3,4 (semicolon between rows).'],
+    [{ a: '1,x;0,1', b: '1,0;1,1', v: '2,3' }, 'Matrix A row 1, column 2: enter a signed whole number with at most nine digits.'],
+    [{ a: '1,1;0,1', b: '1,0;1.5,1', v: '2,3' }, 'Matrix B row 2, column 1: enter a signed whole number with at most nine digits.'],
+    [{ a: '1,1;0,1', b: '1,0;1,1', v: '1' }, 'Vector v: enter two whole numbers separated by a comma.'],
+    [{ a: '1,1;0,1', b: '1,0;1,1', v: '1,2,3' }, 'Vector v: enter two whole numbers separated by a comma.'],
+    [{ a: '1,1;0,1', b: '1,0;1,1', v: '1,1234567890' }, 'Vector entry 2: enter a signed whole number with at most nine digits.'],
+  ];
+  for (const [input, message] of cases) assert.throws(() => runMathLab(mathLab, input), { name: 'InputError', message });
 });
 
 test('guess agrees with the independently calculated starting example', () => {

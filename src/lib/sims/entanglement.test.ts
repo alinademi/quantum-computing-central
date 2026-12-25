@@ -303,6 +303,7 @@ test('score text: 200%, 150%, and "just over 150%" for a score that rounds to 15
   assert.equal(e.scoreText(2), '200%'); assert.equal(e.scoreText(1.5), '150%');
   assert.equal(e.scoreText(1.5 + 1e-4), 'just over 150%'); assert.equal(e.scoreText(1.5 - 1e-4), 'just under 150%');
   assert.equal(e.scoreText(e.score('quantum', 0.01)), '160%');
+  assert.equal(e.scoreText(2 - 1e-4), 'just under 200%');
 });
 
 test('slider percent to p, and amplitudes as text', () => {
@@ -318,14 +319,14 @@ test('kets: |00>, |11>, the Bell pair, and in between', () => {
 
 test('split text: the product |00> splits as |0> times |0>; the Bell pair is entangled; the coin pair is not', () => {
   const zero = e.splitText('quantum', 0), bell = e.splitText('quantum', 0.5), coin = e.splitText('coin', 0.5);
-  assert.match(zero, /1 × 0 = 0/); assert.match(zero, /splits as \|0⟩ for A times \|0⟩ for B/); assert.match(zero, /Not entangled/);
+  assert.equal(zero, 'Split test: amplitude of 00 × amplitude of 11 is 1 × 0 = 0, and amplitude of 01 × amplitude of 10 is 0 × 0 = 0. Equal, so it splits as |0⟩ for A times |0⟩ for B. Not entangled.');
   assert.match(e.splitText('quantum', 1), /\|1⟩ for A times \|1⟩ for B/);
   assert.match(bell, /0\.71 × 0\.71 ≈ 0\.50/); assert.match(bell, /Entangled\.$/);
   assert.match(coin, /not entangled/);
 });
 
 test('source text: equal amplitudes for the Bell pair, plain odds for the coin', () => {
-  assert.match(e.sourceText('quantum', 0.5), /equal amplitudes for 00 and 11, so a 0\/1 measurement gives either with equal chance/);
+  assert.equal(e.sourceText('quantum', 0.5), 'Started as 00, then a Hadamard gate on A and a CNOT from A to B. This is the Bell pair: equal amplitudes for 00 and 11, so a 0/1 measurement gives either with equal chance.');
   assert.match(e.sourceText('quantum', 0.25), /00 with chance 75% and 11 with chance 25%/);
   assert.match(e.sourceText('coin', 0.5), /plain odds, not amplitudes/);
   assert.equal(e.sourceText('coin', 0), 'Each pair starts as 00: the coin always picks 00. These are plain odds, not amplitudes.');
@@ -353,3 +354,77 @@ test('text never uses an em dash', () => {
 
 import { guess as auditGuess } from "./entanglement.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+
+// Whole texts. Every number below is worked by hand from the amplitudes sqrt(1 - p) and sqrt(p).
+const hits = (n: number, agreed: number): e.Pair[] => Array.from({ length: n }, (_, i) => (i < agreed ? [0, 0] : [0, 1]));
+const T = (n: number, agreed: number) => e.tally(hits(n, agreed));
+
+test('state line: "=" for exact amplitudes, "≈" for rounded ones', () => {
+  assert.equal(e.ketLine('quantum', 0), '|ψ⟩ = |00⟩'); assert.equal(e.ketLine('quantum', 1), '|ψ⟩ = |11⟩');
+  assert.equal(e.ketLine('quantum', 0.5), '|ψ⟩ = (|00⟩ + |11⟩)/√2');
+  assert.equal(e.ketLine('quantum', 0.36), '|ψ⟩ = 0.80|00⟩ + 0.60|11⟩'); // sqrt(0.64) = 0.8, sqrt(0.36) = 0.6
+  assert.equal(e.ketLine('quantum', 0.25), '|ψ⟩ ≈ 0.87|00⟩ + 0.50|11⟩'); assert.equal(e.ketLine('quantum', 0.75), '|ψ⟩ ≈ 0.50|00⟩ + 0.87|11⟩');
+  assert.equal(e.ketLine('coin', 0.5), '|00⟩ or |11⟩');
+  for (const p of [0.01, 0.99]) assert.equal(e.ketLine('coin', p), '|00⟩ or |11⟩');
+  assert.equal(e.ketLine('coin', 0), '|00⟩'); // the coin always picks 00
+  assert.equal(e.ketLine('coin', 1), '|11⟩'); // the coin always picks 11
+});
+
+test('source and split lines, whole, at the ends, at an exact split and at a rounded one', () => {
+  assert.equal(e.sourceText('quantum', 0), 'Started as 00, with no gates. Amplitude 1 for 00, so the 0/1 test always gives 00.');
+  assert.equal(e.sourceText('quantum', 1), 'Started as 00, then an RY gate on A, a turn of the qubit by 180°, then a CNOT from A to B. Amplitude 1 for 11, so the 0/1 test always gives 11.');
+  // 2 asin(0.6) = 73.74 degrees.
+  assert.equal(e.sourceText('quantum', 0.36), 'Started as 00, then an RY gate on A, a turn of the qubit by about 73.7°, then a CNOT from A to B. Rounded amplitudes 0.80 for 00 and 0.60 for 11, so a 0/1 measurement gives 00 with chance 64% and 11 with chance 36%.');
+  assert.equal(e.sourceText('coin', 1), 'Each pair starts as 11: the coin always picks 11. These are plain odds, not amplitudes.');
+  assert.equal(e.sourceText('coin', 0.36), 'Each pair starts as 00 or 11, picked by a coin: 00 with chance 64%, 11 with chance 36%. These are plain odds, not amplitudes.');
+  const tail = 'and amplitude of 01 × amplitude of 10 is 0 × 0 = 0. Not equal, so no state for A times a state for B makes this pair. Entangled.';
+  assert.equal(e.splitText('quantum', 0.36), `Split test: amplitude of 00 × amplitude of 11 is 0.80 × 0.60 = 0.48, ${tail}`);
+  assert.equal(e.splitText('quantum', 0.25), `Split test: amplitude of 00 × amplitude of 11 is 0.87 × 0.50 ≈ 0.43, ${tail}`); // sqrt(3)/4 = 0.433
+  assert.equal(e.splitText('quantum', 0.75), `Split test: amplitude of 00 × amplitude of 11 is 0.50 × 0.87 ≈ 0.43, ${tail}`);
+  assert.equal(e.splitText('coin', 0.36), 'Each pick, |0⟩|0⟩ or |1⟩|1⟩, already has one state per qubit. The results are linked only by the shared coin, so the pair is not entangled.');
+});
+
+test('readout, whole: before pairs, one test only, both tests, a lucky batch, full panels', () => {
+  const made = 'Started as 00, then an RY gate on A, a turn of the qubit by about 73.7°, then a CNOT from A to B.';
+  const over = 'Over 150%, which no unentangled pair can reach: this pair is entangled.', not = 'Not over 150%, the most any unentangled pair can reach.';
+  const coin = 'Coin pair. Each pair starts as 00 or 11, picked by a coin: 00 with chance 50%, 11 with chance 50%.';
+  // P(agree, +/-) = 1/2 + 0.8 * 0.6 = 0.98.
+  assert.equal(e.readout('quantum', 0.36, T(0, 0), T(0, 0)), `Quantum pair 0.80|00⟩ + 0.60|11⟩. ${made} Born rule: 100% + 98% = 198%. ${over} Press a Make button to measure pairs.`);
+  assert.equal(e.readout('quantum', 0.36, T(3, 3), T(0, 0)), `Quantum pair 0.80|00⟩ + 0.60|11⟩. ${made} 0/1 test: 3 of 3 agreed. +/− test: no pairs yet. Born rule: 100% + 98% = 198%.`);
+  assert.equal(e.readout('coin', 0.5, T(0, 0), T(4, 1)), `${coin} 0/1 test: no pairs yet. +/− test: 1 of 4 agreed. Born rule: 100% + 50% = 150%.`);
+  assert.equal(e.readout('quantum', 0.36, T(3, 3), T(3, 2)), `Quantum pair 0.80|00⟩ + 0.60|11⟩. ${made} 0/1 test: 3 of 3 agreed. +/− test: 2 of 3 agreed. Measured score: 100% + 67% ≈ 167%. Born rule: 100% + 98% = 198%. ${over}`);
+  assert.equal(e.readout('coin', 0.5, T(3, 3), T(3, 2)), `${coin} 0/1 test: 3 of 3 agreed. +/− test: 2 of 3 agreed. Measured score: 100% + 67% ≈ 167%. Born rule: 100% + 50% = 150%. ${not} Going over 150% here is luck in a small batch; with independent repetitions the sample score tends toward the Born rule value.`);
+  assert.equal(e.readout('coin', 0.5, T(100, 100), T(100, 44)), `${coin} 0/1 test: 100 of 100 agreed. +/− test: 44 of 100 agreed. Measured score: 100% + 44% = 144%. Born rule: 100% + 50% = 150%. ${not} Both panels are full. Press Clear to start again.`);
+  assert.doesNotMatch(e.readout('coin', 0.5, T(100, 100), T(99, 44)), /full/); assert.doesNotMatch(e.readout('coin', 0.5, T(99, 99), T(100, 44)), /full/);
+  assert.doesNotMatch(e.readout('coin', 0.5, T(2, 2), T(2, 1)), /luck/); // exactly 150%
+});
+
+test('a rounded sum shows "≈", and a pair just off the Bell pair does not score 200%', () => {
+  const none = T(0, 0), born = (p: number) => /Born rule: [^.]*\./.exec(e.readout('quantum', p, none, none))![0];
+  assert.equal(born(0.49), 'Born rule: 100% + over 99% = just under 200%.'); // 1/2 + sqrt(0.2499) = 0.9999
+  assert.equal(born(0.25), 'Born rule: 100% + 93% ≈ 193%.'); // 1/2 + sqrt(3)/4 = 0.933
+  assert.equal(born(0.01), 'Born rule: 100% + 60% ≈ 160%.'); // 1/2 + sqrt(0.0099) = 0.5995
+  assert.equal(born(0.2), 'Born rule: 100% + 90% = 190%.'); // 1/2 + 0.4
+});
+
+test('scores and shares away from 150% are plain percents', () => {
+  assert.equal(e.scoreText(1.44), '144%'); assert.equal(e.scoreText(1), '100%');
+  assert.equal(e.measured(T(3, 1)), '33%');
+  assert.equal(e.oneKet([q.c(0.6), q.c(0.8)]), '0.60|0⟩ + 0.80|1⟩');
+});
+
+test('the guess: the coin pair matches half the time, and the reason names the lab setting', () => {
+  assert.deepEqual([...auditGuess.choices], ['0%', '50%', '100%']);
+  assert.equal(auditGuess.answer, 1);
+  assert.equal(auditGuess.question, 'For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?');
+  assert.equal(auditGuess.why, 'Whichever state the coin picks, the +/− test then gives two separate 50/50 results, so they match half the time. In the lab, choose the coin pair at p = 50%.');
+});
+
+test('at the slider ends 1 and 99 the percent is plain, and a coin that never picks 11 never does', () => {
+  assert.equal(e.percent(e.fromPercent(1)), '1%');
+  assert.equal(e.percent(e.fromPercent(99)), '99%');
+  assert.equal(e.percent(0.0099), 'under 1%');
+  assert.equal(e.percent(0.9901), 'over 99%');
+  assert.deepEqual(e.shoot('coin', 0, '01', () => 0), [0, 0]);
+  assert.deepEqual(e.shoot('coin', 1, '01', () => 1 - Number.EPSILON), [1, 1]);
+});

@@ -48,7 +48,7 @@ const lines = [
 
 export const nameReason = {
   title: 'Name the reason',
-  task: 'These lines prove that no plan made in advance wins the CHSH game more than 3/4 of the time. The players win when a ⊕ b = x AND y: x and y are the questions, a and b the answers, and ⊕ is addition mod 2. For each line, pick what allows it. After each check you see what rests on your pick.',
+  task: 'These lines prove that no plan made in advance wins the CHSH game with a chance above 3/4. The questions are x and y, the answers a and b. a ⊕ b is 0 when the two answers are equal and 1 when they differ. x AND y is 1 only when both questions are 1. So the players win when a ⊕ b = x AND y. The shared plan is λ, and p(λ) is the chance of that plan. a(x, λ) is Alice’s answer, set by her question x and the plan; b(y, λ) is Bob’s. Parity means even or odd. Mod 2 keeps only that: 0 for even, 1 for odd. For each line, pick what allows it. After each check you see what rests on your pick.',
   reasons: menu.map(reason => reason.name),
   without: menu.map(reason => reason.without),
   lines,

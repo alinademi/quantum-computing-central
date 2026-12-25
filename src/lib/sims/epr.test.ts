@@ -216,3 +216,47 @@ test('words: results and settings', () => {
 
 import { guess as auditGuess } from "./epr.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Never"));
+
+// The readout after a batch. cells = [up up, up down, down up, down down], Alice first. Numbers below are worked by hand.
+const START_Q = 'Quantum theory: each pair started in the singlet state.';
+const START_H = "Hidden answers: each pair started with a random card of set answers for Z and X, Bob's the opposite of Alice's.";
+test('readout, same axis: all results opposite, and what follows from Alice\'s result', () => {
+  assert.equal(e.report('quantum', 'Z', 'Z', [0, 90, 110, 0]),
+    `${START_Q} Alice measured Z, Bob measured Z, 200 pairs: opposite results 200 times (100%), the same 0 times. Theory: 100% opposite. Every time, Alice's result told her Bob's, though nothing touched his particle. Given her Z result, quantum theory gives his qubit a state that is sure for Z, with amplitudes of equal size for up and down along X. Bob alone: 110 up, 90 down; theory 50% up, whatever Alice measures.`);
+  assert.equal(e.report('hidden', 'X', 'X', [0, 90, 110, 0]),
+    `${START_H} Alice measured X, Bob measured X, 200 pairs: opposite results 200 times (100%), the same 0 times. Model: 100% opposite. Every time, Alice's result told her Bob's, though nothing touched his particle. For these two settings, the odds of this model equal those of quantum theory. Bob alone: 110 up, 90 down; model 50% up, whatever Alice measures.`);
+});
+test('readout, different axes: uneven counts land in the right places', () => {
+  // 20 + 50 + 30 + 100 = 200 pairs; opposite 50 + 30 = 80 = 40%; Bob up 20 + 30 = 50.
+  assert.equal(e.report('quantum', 'X', 'Z', [20, 50, 30, 100]),
+    `${START_Q} Alice measured X, Bob measured Z, 200 pairs: opposite results 80 times (40%), the same 120 times. Theory: 50% opposite. Alice's X result tells nothing about Bob's Z result. Given her X result, quantum theory gives his qubit a state that is sure for X, with amplitudes of equal size for up and down along Z. Bob alone: 50 up, 150 down; theory 50% up, whatever Alice measures.`);
+  assert.equal(e.report('hidden', 'Z', 'X', [20, 50, 30, 100]),
+    `${START_H} Alice measured Z, Bob measured X, 200 pairs: opposite results 80 times (40%), the same 120 times. Model: 50% opposite. Alice's Z result tells nothing about Bob's X result. For these two settings, the odds of this model equal those of quantum theory. Bob alone: 50 up, 150 down; model 50% up, whatever Alice measures.`);
+});
+test('pair() draws from the source it is given: two Born rule draws, or one card', () => {
+  const count = (src: e.Source) => { let k = 0; const p = e.pair(src, 'Z', 'X', () => { k++; return 0.3; }); return [k, p.a, p.b]; };
+  // 0.3 < 1/2 twice: up, up. Card floor(0.3 * 4) = 1 is Z up, X down, so Bob's X answer is up.
+  assert.deepEqual(count('quantum'), [2, 0, 0]);
+  assert.deepEqual(count('hidden'), [1, 0, 0]);
+});
+test('the born rule conjugates the axis state: a complex state has the right odds', () => {
+  // Alice's half of (|0>|0> + i|1>|1>)/sqrt2 along X, result up, leaves Bob in (|0> + i|1>)/sqrt2: 50/50 along X, and its phase is +i.
+  const s = [q.c(S2), q.c(0), q.c(0), q.c(0, S2)], bob = e.bobAfter(s, X, 0);
+  close(e.aliceChance(s, X, 0), 0.5); close(e.chance(bob, X, 0), 0.5);
+  const ratio = q.mul(bob[1], q.conj(bob[0])); close(ratio.re, 0); close(ratio.im, 0.5);
+});
+test('the guess: question, choices and a reason that names the lab setting', () => {
+  assert.deepEqual([...auditGuess.choices], ['Never', 'Half the time', 'Always']);
+  assert.equal(auditGuess.answer, 0);
+  assert.equal(auditGuess.question, 'For a singlet, if both measure Z, how often do their results agree?');
+  assert.equal(auditGuess.why, 'The singlet holds only up down and down up. In the lab, with both sides set to Z, no pair lands in a "same" box.');
+});
+
+test('a result with chance 0 never comes up, not even for a random draw of exactly 0', () => {
+  for (const s of e.SETTINGS) assert.deepEqual(e.quantumPair(s, s, () => 0), { a: 0, b: 1 });
+});
+
+test('same axis: "every time" is said only when no pair had equal results', () => {
+  assert.match(e.report('quantum', 'Z', 'Z', [0, 60, 40, 0]), /Every time, Alice's result told her Bob's/);
+  assert.doesNotMatch(e.report('quantum', 'Z', 'Z', [1, 59, 40, 0]), /Every time/);
+});

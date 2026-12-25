@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import type { C } from '../quantum.ts';
 import { checkLabs,close,state,value } from './gate-lab-checks.ts';
 const {run,last}=await checkLabs(['gate-teleportation', 'mbqc']);
 test('magic-state injection and one-way measurement: corrected branches attain target fidelity; omission can fail',()=>{
@@ -29,7 +30,7 @@ test('all injection branches agree with scalar amplitude derivation',async()=>{
 
 test('every step prints the right texts, states and chances for every setting',async()=>{
  const q=await import('../quantum.ts'),{lab}=await import('./gate-teleportation.ts');
- const r=Math.SQRT1_2,w=q.c(r,r),amps:Record<string,[q.C,q.C]>={'+':[q.c(r),q.c(r)],'0':[q.c(1),q.c(0)],'1':[q.c(0),q.c(1)],'+i':[q.c(r),q.c(0,r)],'−':[q.c(r),q.c(-r)]};
+ const r=Math.SQRT1_2,w=q.c(r,r),amps:Record<string,[C,C]>={'+':[q.c(r),q.c(r)],'0':[q.c(1),q.c(0)],'1':[q.c(0),q.c(1)],'+i':[q.c(r),q.c(0,r)],'−':[q.c(r),q.c(-r)]};
  assert.deepEqual(lab.controls.map(c=>[c.label,c.options.map(o=>o.label).join()]),[['Data state','+,0,1,+i,−'],['Apply S correction?','Yes,No']]);
  for(const [input,[a,b]] of Object.entries(amps))for(const correct of ['Yes','No']){
   const out=lab.run({input,correct}),start='|'+input+'⟩ and T|+⟩ magic state',wa=q.mul(w,a),wb=q.mul(w,b);

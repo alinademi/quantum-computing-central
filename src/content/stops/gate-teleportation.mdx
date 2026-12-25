@@ -39,7 +39,7 @@ Since $K_m^\dagger K_m=I/2$, each outcome has probability 1/2 for every input, a
 
 The general rule of [Gottesman and Chuang, equations 2 to 4](https://arxiv.org/pdf/quant-ph/9908010#page=3) works for each n-qubit gate U for which $UPU^\dagger$ is Clifford for every Pauli string P. Prepare n Bell pairs with U applied to one half, then teleport the data through them. The usual Pauli correction P becomes $UPU^\dagger$, an easier Clifford gate. T qualifies: $TXT^\dagger=e^{-i\pi/4}SX$ and $TZT^\dagger=Z$. The one-qubit circuit above is a smaller version for T.
 
-Starting from stabilizer states, Clifford gates alone cannot create this resource: its Bloch vector (1/√2, 1/√2, 0) is not a pure stabilizer direction. In architectures where logical Clifford operations are relatively cheap, T injection moves the non-Clifford cost into offline preparation and magic-state distillation, when distillation is used, as in [Bravyi and Kitaev, section III](https://arxiv.org/pdf/quant-ph/0403025#page=4).
+Starting from stabilizer states, Clifford gates alone cannot create this resource: its Bloch vector (1/√2, 1/√2, 0) is not a pure stabilizer direction. In architectures where logical Clifford operations are relatively cheap, T injection moves the non-Clifford cost into offline preparation and magic-state distillation, when distillation is used, as in Bravyi and Kitaev ([injection, section III](https://arxiv.org/pdf/quant-ph/0403025#page=4); [distillation, section VI](https://arxiv.org/pdf/quant-ph/0403025#page=9)).
 
 </Depth>
 

@@ -76,3 +76,7 @@ In the second pass over the ten lessons: the dimension is the number of states i
 ## Not checked
 
 Mermin 1990 was not read (no free copy); the square was read in de Wolf. The page makes no claim about experiments or about measurements that are only nearly sharp, so that debate (Meyer, Kent, Clifton; SEP) was not audited. Native screen-reader checks: not run, see #587.
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The magic square was checked over all 512 × 512 pairs of answer sheets.

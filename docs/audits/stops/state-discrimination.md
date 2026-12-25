@@ -77,3 +77,7 @@ The strongest attack that failed: one-sided never-wrong measurements (a₀ = 1, 
 | sd-18 | Kid: with "not sure", and an arrow named only when you are certain, you are never wrong but sometimes unsure | PROVEN | Proofs 1 and 5 |
 | sd-19 | Student: with c = cos γ each state is 45° − γ/2 from its own basis direction, so the chance is cos²(45° − γ/2) = ½(1 + sin γ) | PROVEN | cos² x = ½(1 + cos 2x); the two basis directions are 90° apart and set evenly around the states |
 | sd-20 | Guess: at 45° never wrong names the state with chance 1 − 1/√2, about 29% | PROVEN | Proof 5 |
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The lab output was checked at every whole degree from 0 to 90 for the three measurements. Small errors were planted in the lab code, one at a time, to see if its tests fail.

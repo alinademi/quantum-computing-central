@@ -69,3 +69,7 @@ In the second pass over the ten lessons: "independent of which question is asked
 ## Not checked
 
 The page makes no claim about experiments, so none was checked. Native screen-reader checks: not run, see #587.
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The signs of the game and a quantum win on all four questions were computed again.

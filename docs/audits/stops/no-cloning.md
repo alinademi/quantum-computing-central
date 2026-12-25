@@ -72,3 +72,7 @@ The strongest attack that failed: a machine with workspace whose end states depe
 | nc-18 | Lab: a real count below 0.05 reads "<0.1" | PROVEN | Test failed before the fix; sin²(0.5°) × 100 = 0.0076 |
 | nc-19 | Kid: a machine that copies 0 and 1 treats the 0 part and the 1 part each on its own, so no 01 or 10 appears for + | PROVEN | Proof 1 (linearity) |
 | nc-20 | Guess: the +/− copier copies + exactly, and reading both gives each string with chance 1/4 | PROVEN | \|+⟩\|+⟩ has four amplitudes 1/2 |
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The lab output was checked at all 361 angles for both copiers.

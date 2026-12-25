@@ -96,3 +96,7 @@ Nothing the earlier audit accepted is refuted in its math. Its rows U02 and U04 
 | un-25 | Lab: "by less than the rounded numbers show" when both round to the same text | PROVEN | Test over all 65,160 states |
 | un-26 | Kid: no sound can sit at one exact moment and also have one exact pitch | PROVEN | A nonzero wave with a single frequency has constant size over all time |
 | un-27 | Guess: at \|+i⟩ both spreads are 1 | PROVEN | ⟨Z⟩ = ⟨X⟩ = 0 and Z² = X² = I |
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The lab output was checked at all 65,160 states. Small errors were planted in the lab code, one at a time, to see if its tests fail.

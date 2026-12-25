@@ -87,3 +87,7 @@ Nothing the earlier audit accepted is refuted in its math. It passed F1 to F4 wi
 | ob-21 | Amplitude line: 0 and ±1 only when exact, "≈0" and "≈±1" when close | PROVEN | Test over all 131,949 settings against tan 2u = 2b/(a − d) |
 | ob-22 | Guess reason: (2/√5)² = 4/5 with Surprise and \|0⟩ | PROVEN | ob-07 |
 | ob-23 | Guess: Surprise and \|1⟩ give 2 with chance (1/√5)² = 1/5. It replaces ob-22 | PROVEN | ob-07 |
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The lab output was checked at all 131,949 settings. Small errors were planted in the lab code, one at a time, to see if its tests fail.

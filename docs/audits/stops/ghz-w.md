@@ -91,3 +91,7 @@ In the second pass over the ten lessons: the wording of a pure state, "two state
 ## Not checked
 
 The journal texts of the three papers (the arXiv versions were read). Whether 3/4 is the exact limit from W to GHZ: the page does not say it. Native screen-reader checks: not run, see #587.
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The reduced states, the three-qubit classes and the proofs in this ledger were worked out again.

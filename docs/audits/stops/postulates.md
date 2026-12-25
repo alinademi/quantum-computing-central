@@ -78,3 +78,7 @@ The strongest attack that failed: a linear map that keeps the norm of all basis 
 | po-22 | Guess: with the change "Not unitary: A's 0 and 1 both go to 0", \|+⟩ and \|0⟩ give a total of 200% | PROVEN | (1/√2 + 1/√2)² = 2 |
 | po-23 | Lab: a real count below 0.05 reads "<0.1", and ties round up | PROVEN | Tests failed before the fix |
 | po-24 | Kid: after a clean measurement the qubit is in the state for the result it gave | SOURCE-VERIFIED (postulate) | po-05; de Wolf PDF p. 16 (4) |
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The lab output was checked at 164,836 settings. Small errors were planted in the lab code, one at a time, to see if its tests fail.

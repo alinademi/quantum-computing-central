@@ -99,3 +99,7 @@ EV06 and EV07 of the earlier audit accepted the wording of F3 and of ev-16. The 
 | ev-27 | Two anticommuting Pauli strings: no state gives a sure result for both | PROVEN | If Aψ = aψ and Bψ = bψ with a, b = ±1, then 0 = (AB + BA)ψ = 2abψ, so ψ = 0 |
 | ev-28 | Guess: ⟨X⟩ at RY(60°) is √3/2, about 0.87 | PROVEN | ev-22 |
 | ev-29 | Lab: the note on two equal printed numbers stands exactly when they are equal | PROVEN | Test over every angle, both observables and 14 run lengths |
+
+## Independent review, 2026-12-25, revision e77d23e9bbb850aae48f619d2aab17690df6700d
+
+PASS. The review is the `Review:` line for this revision on [#653](https://github.com/alinademi/quantum-computing-central/issues/653). The lab output was checked at 25,074,900 settings. Small errors were planted in the lab code, one at a time, to see if its tests fail.

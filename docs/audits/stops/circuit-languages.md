@@ -9,10 +9,10 @@ L = `src/content/stops/circuit-languages.mdx`, S = `src/lib/sims/circuit-languag
 | cl-01 | Circuit languages and libraries describe operations, measurement and sometimes classical control in different forms (L3, L17, L23) | Definition | SOURCE-VERIFIED | None found | Official pages of the four tools |
 | cl-02 | Qiskit prints q0 rightmost; Cirq measurement columns and this lab put q0 first (L6, L23, L29) | Convention, for the measurement mapping of this example | SOURCE-VERIFIED | X on q0: Qiskit 01, lab 10 | Qiskit "Bit-ordering in the Qiskit SDK"; Cirq `Result.measurements`; recorded SDK run in `docs/audits/sdk-6/output.txt` |
 | cl-03 | The Bell program gives (\|00⟩ + \|11⟩)/√2, so 00 and 11 with chance 1/2 each (L23, L29) | Example, ideal | PROVEN | By hand and in the lab | Proof 1 |
-| cl-04 | OpenQASM template: `include "stdgates.inc"`, `qubit[2] q`, `reset q`, `c = measure q` (S6) | Program text | SOURCE-VERIFIED | Each line against the specification; no SDK here | OpenQASM 3.0 pages; Cross et al., PDF p. 14 (stdgates.inc) |
-| cl-05 | Qiskit and Cirq templates build the circuit (S7, S8) | Program text | SOURCE-VERIFIED | Each call against the official docs. They build a circuit and do not run it | Qiskit "Construct circuits"; Cirq "Circuits", `cirq.measure` |
-| cl-06 | C says that the button gives a "Complete program"; for Q# it is `operation Example()`, and the template is `operation Bell()` (S9, S48, C) | Program text | FALSE | "Every Q# program must have an entry point". Neither name is `Main` and neither has `@EntryPoint()` | F1; Q# overview |
-| cl-07 | Q# allocates with `use`, resets before release, returns `Result` values (S9, L31) | Program text | SOURCE-VERIFIED | "allocates" and "returns" are now "can": an operation needs neither | Q# overview; `ResetAll` |
+| cl-04 | OpenQASM template: `include "stdgates.inc"`, `qubit[2] q`, `reset q`, `c = measure q` (S3) | Program text | SOURCE-VERIFIED | Each line against the specification; no SDK here | OpenQASM 3.0 pages; Cross et al., PDF p. 14 (stdgates.inc) |
+| cl-05 | Qiskit and Cirq templates build the circuit (S4, S5) | Program text | SOURCE-VERIFIED | Each call against the official docs. They build a circuit and do not run it | Qiskit "Construct circuits"; Cirq "Circuits", `cirq.measure` |
+| cl-06 | C says that the button gives a "Complete program"; for Q# it is `operation Example()`, and the template is `operation Bell()` (S6, S48, C) | Program text | FALSE | "Every Q# program must have an entry point". Neither name is `Main` and neither has `@EntryPoint()` | F1; Q# overview |
+| cl-07 | Q# allocates with `use`, resets before release, returns `Result` values (S6, L31) | Program text | SOURCE-VERIFIED | "allocates" and "returns" are now "can": an operation needs neither | Q# overview; `ResetAll` |
 | cl-08 | `qc.draw()`, `print(circuit)`, `qasm3.dumps(qc)` (L31) | API | SOURCE-VERIFIED | None found | Qiskit "Construct circuits" and `qasm3`; Cirq "Circuits" |
 | cl-09 | OpenQASM 3 has real-time classical control, loops and timing (L31) | Capability of the language, not of each device | SOURCE-VERIFIED | The form `if (c[0] == 1)` is in the paper | Cross et al., PDF pp. 20, 22, 26 |
 | cl-10 | The lab parses only H, X, Z and CNOT on two qubits (L23, L29, C) | Restricted parser | PROVEN | 43 typed inputs, 4 languages | See Lab |
@@ -53,7 +53,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 ## Findings
 
-- F1, P2, S9, S48, C: cl-06. Both are now `Main`. Fixed in 69669ac11aae256fbbf87aa057f88349352e2c80.
+- F1, P2, S6, S48, C: cl-06. Both are now `Main`. Fixed in 69669ac11aae256fbbf87aa057f88349352e2c80.
 - F2, P2, L17, L23: cl-11, and kid level jargon ("wire ordering", "mathematical circuit is equivalent"). Fixed in the same commit.
 - F3, P2, S39: cl-12. The error now also shows the text of the line (at most 40 characters), the allowed qubits and two statements that work. CNOT on one qubit has its own message. Fixed in the same commit.
 - F4, P3: "1 gates"; "c1c0" in the readout; the Guess reason did not name the control; "register ownership" was not explained; the help text called the rewritten circuit "a valid program"; "adding Z" changes nothing on its own (Proof 2); the Qiskit link was a redirect; the bit order claims had no link; two links opened the start of a long paper. Fixed in the same commit.

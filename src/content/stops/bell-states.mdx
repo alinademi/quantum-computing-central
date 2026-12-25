@@ -17,7 +17,7 @@ Picture two special dice made together. Each die has two faces, 0 and 1. One die
 
 To make the four pairs, start with two definite marks: 00, 01, 10 or 11. First split the first mark into two equal wave parts, one with 0 and one with 1. If the first mark was 1, the part with 1 gets a minus sign. Then flip the second mark, but only in the part where the first is 1. To find out which pair you have, do the same steps backwards: the conditional flip, then the splitting step, which now joins the two parts again. Then read both marks. Each pair gives back the two marks it was made from.
 
-In the lab, q0 is the first qubit and q1 the second. H is the splitting step and CNOT is the conditional flip. Φ+, Φ−, Ψ+ and Ψ− are the names of the four pairs. Z is the 0/1 way of reading, and X is the second way: H on each qubit, then read 0 or 1.
+In the lab, q0 is the first qubit and q1 the second. H is the splitting step and CNOT is the conditional flip. Φ+, Φ−, Ψ+ and Ψ− are the names of the four pairs. Z is the 0/1 way of reading, and X is the second way: H on each qubit, then read 0 or 1. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 The dice picture breaks because the pair has one shared wave, not one wave for each die. Reading each die on its own never tells you for sure which of the four pairs you had. The backwards steps do, because the conditional flip acts on both qubits together.
 

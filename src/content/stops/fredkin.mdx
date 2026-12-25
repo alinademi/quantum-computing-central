@@ -15,7 +15,7 @@ import Guess from '../../components/stop/Guess.astro';
 
 Imagine two boxes and a lever. A box can hold a ball or be empty. When the lever is off, the boxes stay where they are. When it is on, the boxes change places. If one box has a ball and the other is empty, the ball moves to the other side. If both have a ball, or both are empty, nothing seems to happen. No ball is ever added or lost. Use the same lever again and everything is back.
 
-Write 1 for a ball or a lever that is on, and 0 for an empty box or a lever that is off. The number of 1s never changes. This is the Fredkin gate: the lever is its control, and the two boxes are its targets. It can be done in one step, or in three smaller steps that each flip one mark under a condition. In the lab, q0 is the lever, and a control of + is a lever in a wave with equal parts for off and on.
+Write 1 for a ball or a lever that is on, and 0 for an empty box or a lever that is off. The number of 1s never changes. This is the Fredkin gate: the lever is its control, and the two boxes are its targets. It can be done in one step, or in three smaller steps that each flip one mark under a condition. In the lab, q0 is the lever, and a control of + is a lever in a wave with equal parts for off and on. The three smaller steps are a CNOT, a Toffoli and a CNOT. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 The picture breaks here. A real lever is off or on. With the control in +, the boxes change places in one part of the wave and stay in the other. The lever and the boxes then share one wave, and none of them has a state of its own. If the two boxes hold the same, nothing links them.
 

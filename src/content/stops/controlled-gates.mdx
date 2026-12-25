@@ -28,7 +28,7 @@ The lab has six rules:
 
 All of them can be built from CNOT and gates on one qubit. For CZ, mix the two wave parts of the target with H, do the CNOT, and mix again. For CY, turn the target’s 1 part back by a quarter turn, do the CNOT, then turn it forward by a quarter turn. For CP, turn the 1 part of each qubit by half the angle, do the CNOT, turn the target’s 1 part back by half the angle, and do the CNOT again. To run a rule when the control is 0, flip the control, do the usual rule, then flip the control back.
 
-In the lab, q0 is the control and q1 is the target. The starts + and − have two equal wave parts, with the same sign or with opposite signs. The gates S, P and RZ shift timing, RY changes how the target’s wave is shared between 0 and 1, and a small † marks the reverse of a gate.
+In the lab, q0 is the control and q1 is the target. The starts + and − have two equal wave parts, with the same sign or with opposite signs. The gates S, P and RZ shift timing, RY changes how the target’s wave is shared between 0 and 1, and a small † marks the reverse of a gate. A matrix is the table of numbers that describes a gate, and a matrix row is one row of it. The direct matrix is written down from the rule, and the built matrix comes from the steps. The lab checks that the two agree.
 
 The picture breaks because the rule acts on a shared wave, not on a known switch value.
 

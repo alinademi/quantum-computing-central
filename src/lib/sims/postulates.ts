@@ -244,5 +244,5 @@ export const guess = makeGuess({
   question: `Set A to |+⟩, B to |0⟩ and choose “${changeLabel.merge}”. What do the |amplitude|² values add up to after the change?`,
   choices: ['0%', '100%', '200%'],
   answer: [0,100,200].indexOf(Math.round(100*total(change('merge',join(qubit(Math.SQRT1_2),qubit(0)))))),
-  why: 'This change adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate, and the results are not odds.'
+  why: 'Press |+⟩ under “Qubit A” and |0⟩ under “Qubit B”, then pick this change: the total under “After change” reads 200%. This change adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate, and the results are not odds.'
 });

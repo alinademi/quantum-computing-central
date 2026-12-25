@@ -50,12 +50,14 @@ No new source.
 
 **Later work.** One web search on 2026-12-25 for the error and disturbance debate up to 2026. It gave the 2013 and 2014 papers of both sides and one entry in the list of accepted papers of Reviews of Modern Physics. The body of that review was not read. Nothing found ends the debate or refutes either theorem.
 
+**Pages opened again, 2026-12-25.** The cited page of every SOURCE-VERIFIED row was opened a second time. PDF page first, printed page in brackets where it differs. No page was wrong: BLW p. 1 (the scope of Robertson's relation) and p. 3 (eqs. 3 and 4, both errors finite), Ozawa p. 2 (eqs. 7 to 10) and p. 4 (eqs. 20 to 22, Section V), Stanford Section 6.1, Zwiebach pp. 3 to 5, Wilde PDF pp. 89 and 90.
+
 ## Lab
 
 - All 181 × 360 = 65,160 whole-degree states, against sin and cos: averages, spreads, product, bound and verdict agree within 1e-9.
 - In 12,176 of them the lab said "The product is above the bound" next to two equal rounded numbers, for example 0.02 and 0.02 at tilt 1°, turn 60°. It also printed "ΔX = ≈1" (F4).
 - Browser: 12 states times 10, 100 and 400 copies, before and after the fixes, at 1280 px: the ideal column, the copies column and the captions match, 0 console errors. The sliders stop at their ends. There are no text fields.
-- Planted errors: `mutall.mjs` made 234 changes in S, one at a time. The first run left 41 unseen, the last run 29. What is left: order of two arguments that gives the same size; `<` against `<=` at a number no setting reaches; the choice of the Guess answer written with two tests where one is enough; the sign of a difference that is never negative.
+- Planted errors: `mutall.mjs` made 234 changes in S, one at a time. The first run left 41 unseen, the last run 27. What is left: order of two arguments that gives the same size; `<` against `<=` at a number no setting reaches; the Guess answer found with two tests where one is enough; the sign of a difference that is never negative.
 
 ## Findings
 
@@ -67,6 +69,8 @@ No new source.
 | F4 | P2 | S `verdict`: "above the bound" next to the same number; "= ≈1" | `4cd491ab` |
 | F5 | P3 | L50 to L56: used for mixed states, stated for pure ones; the Guess reason named no control and spoke of repeated measurements of one copy | `2077d621`, `4cd491ab` |
 | F6 | P2 (tests) | Captions built in T were seen by no test; the notes on noisy batches and the verdicts were tested by their first words | `4cd491ab`, `1c264568` |
+| F7 | P2 | Kid: "make many copies of a qubit" reads against the no-cloning lesson; "localized in time" and "single exact frequency" in plain words | `ef53d3f2` |
+| F8 | P2 | The starting lab showed the answer to the Guess | `a800882d` |
 
 Nothing the earlier audit accepted is refuted in its math. Its rows U02 and U04 did not say that F1 and F2 were missing.
 
@@ -76,7 +80,7 @@ Nothing the earlier audit accepted is refuted in its math. Its rows U02 and U04 
 - The curriculum row names "Busch, Lahti and Werner 2014". The lesson links their 2013 paper, which has the theorem. The 2014 review was not read.
 - The journal text of Ozawa (Physical Review A 67, 042105) was not compared with the arXiv copy.
 
-## Changed claims, 2026-12-25, revision 1c264568a132610a233b8b52600e368c594b6b48
+## Changed claims, 2026-12-25, revision a800882d1efb86588dd8925d4537a35a19b4a023
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -88,3 +92,5 @@ Nothing the earlier audit accepted is refuted in its math. Its rows U02 and U04 
 | un-23 | Engineer: the relation holds for mixed states | PROVEN | Proof 1 |
 | un-24 | A light mode's two quadratures behave like position and momentum | SOURCE-VERIFIED | Ozawa, Section V: a = X + iY with [X, Y] = i/2. In these units the floor in question is 1/4 |
 | un-25 | Lab: "by less than the rounded numbers show" when both round to the same text | PROVEN | Test over all 65,160 states |
+| un-26 | Kid: no sound can sit at one exact moment and also have one exact pitch | PROVEN | A nonzero wave with a single frequency has constant size over all time |
+| un-27 | Guess: at \|+i⟩ both spreads are 1 | PROVEN | ⟨Z⟩ = ⟨X⟩ = 0 and Z² = X² = I |

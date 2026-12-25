@@ -10,9 +10,9 @@
 
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
-| ns-01 | Any physical action by Alice alone, averaged over its results, leaves every measurement of Bob unchanged (2, 3, 6, 18, 28, 36-52) | Theorem; any state of A and B, any CPTP map on A, nothing sent | PROVEN; SOURCE-VERIFIED | 500 random mixed states with sizes 1 to 3, random maps that also change the size of A, 1 to 4 results: largest change 7e-16 | P1; Aaronson 6.1.3; Watrous 9.4 | F1 |
+| ns-01 | Any physical action by Alice alone, averaged over its results, leaves every measurement of Bob unchanged (2, 3, 6, 18, 28, 36-52) | Theorem; any state of A and B, any CPTP map on A, nothing sent | PROVEN; SOURCE-VERIFIED | 500 random mixed states with sizes 1 to 3, random maps that also change the size of A, 1 to 4 results: largest change 7e-16 | P1; Aaronson 6.1.3, PDF p. 49, for a shared entangled pure state, proof left as homework; Watrous 9.4, PDF p. 286 (280), the remark; the general claim rests on P1 | F1 |
 | ns-02 | So entanglement alone sends no message, at any speed (3, 18) | Consequence | PROVEN | Tried actions that depend on Alice's result, and extra systems on her side: both are maps on her side | P1 | none |
-| ns-03 | Every such action has Kraus operators with ΣK†K = I (42) | Standard theorem | SOURCE-VERIFIED | none needed | Watrous 10.3, statements 1 and 3, PDF p. 317 | none |
+| ns-03 | Every such action has Kraus operators with ΣK†K = I (42) | Standard theorem | SOURCE-VERIFIED | none needed | Watrous 10.3, statements 1 and 3, PDF p. 317 (311) | none |
 | ns-04 | Keeping one of her results can change Bob's conditional state (52) | Theorem | PROVEN | Largest change seen in ns-01 for one kept result: 0.38 | P2 | none |
 | ns-05 | Bell pair: matching 0/1 results, each side a fair coin (16, 26) | Born rule | PROVEN | By hand | P2 | none |
 | ns-06 | 0/1 or +/− by Alice leaves Bob the same mixed state I/2; without her measurement too (28, 54) | Theorem | PROVEN | By hand | P2 | none |
@@ -35,7 +35,7 @@
 
 The joint odds of the four pairs of bases agree with a table made by hand (1/2 on the diagonal for equal bases, 1/4 everywhere for different ones). In the browser all 6 settings were filled to 300 pairs, with the phone on and off: counts and percents add up, "100%" rows had no exception, and Clear and a change of Bob's basis start over. The lab has no text input.
 
-`mutall` made 194 one-place changes. Before the last tests 37 went unseen; now 34 do. They are: arguments that may be swapped; the branch for "Alice does nothing", which gives Bob the same odds as a measurement, and that is the theorem; his chance of 1 against his chance of 0, both 1/2; guards for chance 0; a start size in a loop that ends at the same grid; a heading drawn on the canvas; and the fixed words of the Guess. None changes the page.
+`mutall` made 194 one-place changes. Before the last tests 37 went unseen; now 30 do. They are: arguments that may be swapped; the branch for "Alice does nothing", which gives Bob the same odds as a measurement, and that is the theorem; his chance of 1 against his chance of 0, both 1/2; guards for chance 0; a start size in a loop that ends at the same grid; and a heading drawn on the canvas. None changes the page.
 
 ## Findings
 
@@ -46,6 +46,8 @@ The joint odds of the four pairs of bases agree with a table made by hand (1/2 o
 | F3 | P2 | line 56 | False without the word "quantum" (ns-11). | c7f64bb800b7a013fe2e6763b8927f7ddbe387ec |
 | F4 | P2 | `NoSignal.astro` | The whole readout was built in the page file, where no test saw it. | 0b26a420f47f0ac2e8acae3fc6ff8a0677fa9258 |
 | F5 | P3 | `docs/references.md` | The Watrous link opened at the equivalence proof for channels, not at reduced states. | d943db4b2daac8d03bd6af1be6aa1c2e1870e693 |
+| F6 | P2 | kid | The kid level spoke of one state only. Scope: every shared state, and what a kept or told result can change. | 87ade13483c3fab4479a255df0ce3b1730711d29 |
+| F7 | P3 | sim | The Guess reason did not use the labels on the page. | eace1c7d8a35c8fc6db1ec02079fdd6fd96b27e6 |
 
 ## Source manifest
 
@@ -53,12 +55,16 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
-| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=48 | file as served on 2026-12-25 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | 6.1.3, PDF p. 48-49: the theorem, and the note on a kept result |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=48 | file as served on 2026-12-25 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | 6.1.3, PDF p. 48 (heading) and 49: the theorem, and the note on a kept result |
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=285 | v1, the only version | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | 9.4, PDF p. 285-286: reduced state of a Bell pair and the remark on faster-than-light communication; 10.3, PDF p. 317 |
 
-## Changed claims, 2026-12-25, revision 8311c43f040b604f21452af3e74b400e47822489
+**Pages opened again, 2026-12-25.** The cited page of every SOURCE-VERIFIED row was opened a second time. PDF page first, printed page in brackets where it differs. Corrected: Aaronson states the theorem on p. 49, only its heading is on p. 48, and gives no proof. Watrous has the example on p. 285 (279) and the remark on p. 286 (280).
+
+## Changed claims, 2026-12-25, revision eace1c7d8a35c8fc6db1ec02079fdd6fd96b27e6
 
 New: the general rule at kid and student level (P1), the comparison of both records, the example "only 0s where she read 0" (P2), and the word "quantum" (P1). The Watrous link moved to p. 285.
+
+In the second pass over the ten lessons: other shared states can give Bob other odds, but nothing Alice does to her side alone changes them while he keeps every result (P1); and where both measured 0 or 1 and she read 0, he has only 0s (P2).
 
 ## Not checked
 

@@ -12,11 +12,11 @@
 |---|---|---|---|---|---|---|
 | gw-01 | GHZ and W, as given and as prepared (3, 29, 31, 39-49) | Definition, circuit | PROVEN | Rebuilt by hand | P1 | none |
 | gw-02 | Both are entangled across every one-against-two cut (15, 33) | Theorem | PROVEN | Looked for a cut of rank 1: none | P1 | none |
-| gw-03 | Local steps and talk, without extra shared entanglement, never turn one copy of GHZ into W or back, not even by luck (3, 6, 21, 35, 51) | Theorem; single copy, exact target | PROVEN; SOURCE-VERIFIED | 20,000 steps of hill climbing over local 2 by 2 matrices. GHZ to W reached fidelity 0.9998, so "as close as you like" is true and only the exact target is out of reach. W to GHZ stopped at 0.75 | P2-P4, P8; Dür et al., Sec. III and App. A | F6 |
-| gw-04 | "Same kind" holds exactly when the states are related by invertible A, B, C (51) | Theorem, pure states | PROVEN; SOURCE-VERIFIED | Both directions, and states with a separate qubit | P2; Dür et al., App. A, Theorem | none |
-| gw-05 | One kind for two entangled qubits; six classes for three (51) | Theorem, labeled qubits | PROVEN; SOURCE-VERIFIED | Went through every rank pattern and every shape of the range | P5; Dür et al., Sec. III | none |
+| gw-03 | Local steps and talk, without extra shared entanglement, never turn one copy of GHZ into W or back, not even by luck (3, 6, 21, 35, 51) | Theorem; single copy, exact target | PROVEN; SOURCE-VERIFIED | 20,000 steps of hill climbing over local 2 by 2 matrices. GHZ to W reached fidelity 0.9998, so "as close as you like" is true and only the exact target is out of reach. W to GHZ stopped at 0.75 | P2-P4, P8; Dür et al., p. 4 (fewest product terms), p. 6 (Sec. III.C, inequivalent even with lucky local steps), App. A p. 9-10 | F6 |
+| gw-04 | "Same kind" holds exactly when the states are related by invertible A, B, C (51) | Theorem, pure states | PROVEN; SOURCE-VERIFIED | Both directions, and states with a separate qubit | P2; Dür et al., result on p. 3, theorem on p. 9, proof to p. 10 | none |
+| gw-05 | One kind for two entangled qubits; six classes for three (51) | Theorem, labeled qubits | PROVEN; SOURCE-VERIFIED | Went through every rank pattern and every shape of the range | P5; Dür et al., Sec. II.B p. 3 (two qubits), Sec. III p. 3-6 (six classes) | none |
 | gw-06 | Fewest product terms: 2 for GHZ, 3 for W; local steps never raise the number (35, 53) | Theorem | PROVEN | Tried to write W with 2 terms: its range holds one product vector only | P3 | F3 |
-| gw-07 | 3-tangle: 1 for GHZ, 0 for the W class, nonzero on the GHZ class, no growth on average over local measurement branches (53) | Theorem; pure states | PROVEN; the match with the residual tangle SOURCE-VERIFIED | 4,000 random measurements of 1 to 5 outcomes on random states, GHZ and W: largest average gain 9e-15 | P6, P7; Coffman et al., (16)-(22) | F4 |
+| gw-07 | 3-tangle: 1 for GHZ, 0 for the W class, nonzero on the GHZ class, no growth on average over local measurement branches (53) | Theorem; pure states | PROVEN; the match with the residual tangle SOURCE-VERIFIED | 4,000 random measurements of 1 to 5 outcomes on random states, GHZ and W: largest average gain 9e-15 | P6, P7; Dür et al., (22) p. 6, App. B p. 10; Coffman et al., (16)-(22) p. 8-9 | F4 |
 | gw-08 | "Nonzero rank-deficient local steps ... can only move to lower classes" (53) | Theorem as stated for any state | FALSE | Counterexample: project A on 0 in the state 0 tensor Bell pair. The class stays the same | P4 | F5 |
 | gw-09 | Loss of C: the two density matrices; the first separable, the second entangled with concurrence 2/3 (17, 19, 55-65) | Theorem | PROVEN | 2,000 random ways to mix the second: each has average concurrence 2/3 | P9 | F4 |
 | gw-10 | C measures 0/1: GHZ leaves 00 or 11; W leaves a Bell pair with chance 2/3 (33, 65) | Born rule | PROVEN | By hand | P1 | none |
@@ -52,7 +52,7 @@
 
 All 4 settings were run in the browser at 200 runs each against a table made by hand: chances, pairs, the words for the link, and the match chances (1, 1/2), (1, 1/2); (1, 1), (1, 0); (0, 1), (1, 1/2); (1/3, 5/6) twice. All agree, "always" and "never" rows had no exception, and the box holds 200. The lab has no text input.
 
-`mutall` made 208 one-place changes. Before the last tests 49 went unseen; now 32 do. They are: the same sum or product in another order, `<` against `<=` at a value never reached, a guard for chance 0 that no branch needs, `Math.abs` around a difference of equal numbers, and the fixed words of the Guess. None changes a number, a verdict or an answer on the page.
+`mutall` made 208 one-place changes. Before the last tests 49 went unseen; now 28 do. They are: the same sum or product in another order, `<` against `<=` at a value never reached, a guard for chance 0 that no branch needs, `Math.abs` around a difference of equal numbers, and one operator in the Guess. None changes a number, a verdict or an answer on the page.
 
 ## Findings
 
@@ -65,6 +65,8 @@ All 4 settings were run in the browser at 200 runs each against a table made by 
 | F5 | P2 | line 53 | False for a state whose qubit is already separate (gw-08). | d8663b1dac5527c8827abb3ae2421c7726c1b463 |
 | F6 | P2 | line 51 | The page never said that the theorem is about exact conversion, though GHZ comes as close to W as you like. | 270e2964b0388043b2115196d447026c73ad5a5a |
 | F7 | P2 | `GhzW.astro`, `ghz-w.test.ts` | Lines built in the page file were seen by no test, and wrong words in the readout passed. | ca5477b9c0d6ef291ac8f944eea31e45c2018864 |
+| F8 | P3 | kid, engineer | "Pure state" was not in the words of the earlier lessons; "this holds" pointed at the wrong sentence; "Haar-uniform" had no meaning. | 4d4ad844a51ff989786c27f671d16adb6eb60fa5 |
+| F9 | P3 | sim | The Guess reason did not use the labels on the page. | df013c1608689061726ec02c85f4fc1b68cad037 |
 
 ## Source manifest
 
@@ -72,15 +74,19 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
-| dur-2000-three | https://arxiv.org/abs/quant-ph/0005115 | v2, 8 June 2000, the newest | `98bdc1f9c3d9b87652d46b54229e7791cd940e0a861d825bc8da4004604a9cd3` | Sec. III (p. 3-6): six classes, minimal product terms, range argument, (15), (20), (22); W class of zero measure; App. A Theorem (p. 9); App. B (p. 10); Table I (p. 12) |
+| dur-2000-three | https://arxiv.org/abs/quant-ph/0005115 | v2, 8 June 2000, the newest | `98bdc1f9c3d9b87652d46b54229e7791cd940e0a861d825bc8da4004604a9cd3` | Sec. II.B (p. 3): one kind for two qubits; Sec. III (p. 3-6): six classes, minimal product terms, range argument, (15), (20), (22); W class of zero measure; App. A Theorem (p. 9); App. B (p. 10); Table I (p. 12) |
 | coffman-2000-distributed | https://arxiv.org/abs/quant-ph/9907047v2 | v2, 24 July 1999, the newest | `5baa5c51c776fea5f13857d5fdfe77d795082c17b07906dbdc02fd86a27e885e` | (16)-(22), p. 8-9: residual tangle and its polynomial |
-| wootters-1998-formation | https://arxiv.org/abs/quant-ph/9709029 | v2, 13 September 1997, the newest | `2e26284a8da19bbb3ecca9f2e139dab01ba4f22fafa538a3c3e07bef9a90dead` | (3), (5)-(6) and the four-state decomposition |
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=54 | v1, the only version | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF p. 54: both states |
+| wootters-1998-formation | https://arxiv.org/abs/quant-ph/9709029 | v2, 13 September 1997, the newest | `2e26284a8da19bbb3ecca9f2e139dab01ba4f22fafa538a3c3e07bef9a90dead` | (6), (7) and (10) on p. 4: the concurrence; p. 9: no decomposition has a smaller average concurrence |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=54 | v1, the only version | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF p. 54 (48): both states |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=73 | file as served on 2026-12-25 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | 10.1.2, p. 73-74: loss of one qubit, the rings, W |
 
-## Changed claims, 2026-12-25, revision 270e2964b0388043b2115196d447026c73ad5a5a
+**Pages opened again, 2026-12-25.** The cited page of every SOURCE-VERIFIED row was opened a second time. PDF page first, printed page in brackets where it differs. Corrected: the one kind for two entangled qubits is in Section II.B, not in Section III, and Wootters defines the concurrence in (6), (7) and (10), not in (3) and (5). Dür et al. write out the average proof in App. B only for the square root of the 3-tangle and leave the other powers to the reader; P7 covers it.
+
+## Changed claims, 2026-12-25, revision df013c1608689061726ec02c85f4fc1b68cad037
 
 The new sentences are the kid sentence with Carol's message, the plain student argument (P3, P4), the formula of the 3-tangle with the definition of the concurrence (P6, P9), the rank-one sentence limited to GHZ and W (P4), and "as close to W as you like, with a chance that goes to 0" (P8). The site gives P8 as its own small result, not as a claim from a paper.
+
+In the second pass over the ten lessons: the wording of a pure state, "two states are the same kind exactly when" (P2), "all directions equally likely" for Haar-uniform, and the Guess reason (2/3 and |00⟩, P1).
 
 ## Not checked
 

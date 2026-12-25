@@ -13,7 +13,7 @@ L = `src/content/stops/state-discrimination.mdx`, S = `src/lib/sims/state-discri
 | sd-05 | Kid: allow "not sure" and you are never wrong (L20) | Claim | FALSE as written | Measure 0 or 1 and call "not sure" by a coin: a third answer, still sometimes wrong. It must also name an arrow only when certain | F4 |
 | sd-06 | \|0⟩ and \|+⟩: plain 75%, best about 85%, never wrong at most 1 − c, about 29% (L30 to L34) | Example; fair coin | PROVEN | By hand: 3/4, (2+√2)/4, 1 − 1/√2 | Proofs 3 to 5 |
 | sd-07 | Helstrom: ½ + ½‖p₀ρ₀ − p₁ρ₁‖₁, reached by the projector on the positive eigenspace; more outcomes or helpers do not help (L40 to L46) | Theorem; any two states, any priors | PROVEN; the page gave no derivation, which the Scope asks for | 1,500 pure pairs in dimension 2 to 4 and 400 mixed pairs in dimension 3 with random POVMs: never above | Proof 2; TQI Theorem 3.4 (PDF p. 136); F1 |
-| sd-08 | Pure pair: ½(1+√(1−4p₀p₁c²)); equal priors ½(1+D), D = √(1−c²) (L48 to L54) | Theorem | PROVEN | Own eigenvalue code agrees within 2e-15, priors 0 and 1 too | Proof 3; Clarke et al. eq. 1; Barnett and Croke eq. 12 |
+| sd-08 | Pure pair: ½(1+√(1−4p₀p₁c²)); equal priors ½(1+D), D = √(1−c²) (L48 to L54) | Theorem | PROVEN | Own eigenvalue code agrees within 2e-15, priors 0 and 1 too | Proof 3; Clarke et al. eq. 1, p. 2; Barnett and Croke eq. 12, p. 6 |
 | sd-09 | Normal form \|0⟩, cos γ\|0⟩+sin γ\|1⟩; best basis at γ/2 ± 45°; R_Y(90° − γ), then a standard measurement (L54) | Theorem; equal priors | PROVEN | γ = 0 and 90° | Proof 4 |
 | sd-10 | On a qubit never wrong forces E₀ = a₀\|ψ₁⊥⟩⟨ψ₁⊥\| and E₁ = a₁\|ψ₀⊥⟩⟨ψ₀⊥\|; best a₀ = a₁ = 1/(1+c); P_? = c (L56 to L60) | Theorem; equal priors | PROVEN | Grid of all a₀, a₁ in steps of 0.005 for 21 overlaps: never above 1 − c. Unequal priors give more: p₀ = 0.9, c = 0.5 gives 0.675 > 0.5, so "equal priors" is needed; the page says it | Proof 5; Clarke et al. eq. 2 |
 | sd-11 | It is the Ivanovic, Dieks and Peres limit (L62) | History | SOURCE-VERIFIED | None found | Clarke et al., p. 2 |
@@ -35,10 +35,12 @@ All opened logged out on 2026-12-25, HTTP 200. Title and authors on each body ma
 
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
-| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv:2507.11536v1 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF pp. 95 to 97 and 347 to 349; reader links `#page=95` and `#page=347` |
-| watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | Author PDF of the 2018 book | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | PDF pp. 136 and 137, Theorem 3.4 and proof; the author's errata list (`53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054`) has nothing on it |
-| clarke-2001-idp | https://arxiv.org/pdf/quant-ph/0007063 | quant-ph/0007063v1 | `ae63ef99a292b364192b733435b9cbfb7fa617e5243e5edbb00938734901b92e` | p. 2, eqs. 1 and 2, equal priors stated |
-| barnett-2008-discrimination | https://arxiv.org/pdf/0810.1970 | arXiv:0810.1970v1 | `42d4f08e589dc5fbfb9c984d79569325ac2f65e394e1bd9ac59333782c64cf79` | eqs. 12 and 37 to 40 |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv:2507.11536v1 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF pp. 95 to 97 (89 to 91) and 347 to 349 (341 to 343), the formula on the last; reader links `#page=95` and `#page=347` |
+| watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | Author PDF of the 2018 book | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | PDF pp. 136 and 137 (128 and 129), Theorem 3.4 and proof; the author's errata list (`53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054`) has nothing on it |
+| clarke-2001-idp | https://arxiv.org/pdf/quant-ph/0007063 | quant-ph/0007063v1 | `ae63ef99a292b364192b733435b9cbfb7fa617e5243e5edbb00938734901b92e` | p. 2: eq. 1 and the three names; p. 3: eq. 2 and the equal priors |
+| barnett-2008-discrimination | https://arxiv.org/pdf/0810.1970 | arXiv:0810.1970v1 | `42d4f08e589dc5fbfb9c984d79569325ac2f65e394e1bd9ac59333782c64cf79` | eq. 12 on p. 6, eqs. 37 to 40 on p. 12 |
+
+**Pages opened again, 2026-12-25.** The cited page of every SOURCE-VERIFIED row was opened a second time. PDF page first, printed page in brackets where it differs. Corrected: eq. 2 of Clarke et al. and its equal priors are on p. 3, not on p. 2.
 
 ## Lab
 
@@ -52,6 +54,9 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F2, P2, L30 to L34: the worked example used c but never gave its value. Fixed in the same commit.
 - F3, P2, L62: false for a prior of 0, where nothing improves; "for equal priors" is now in the sentence. Same commit.
 - F4, P3, L20: a third answer alone does not make you never wrong. Fixed in 553ad456da9f4ecf457f15a556ab95e418da9bc2.
+- F5, P2, L kid: "Bloch arrows" and "half a turn on the Bloch sphere" need another lesson; the arrows are now explained in plain words. Fixed in fa3f3dd5528d851e483a14b1953f92160c46deed.
+- F6, P2, L student: the formula for the best guess had no reason at that level, and "never be wrong" lost the fair coin. Fixed in fa3f3dd5528d851e483a14b1953f92160c46deed.
+- F7, P2, S: the starting lab showed the answer to the Guess. Fixed in b8d042d731c251405ded1d32ba30155936ee85f6.
 
 The strongest attack that failed: one-sided never-wrong measurements (a₀ = 1, a₁ = 0). They reach ½(1−c²), at most 1 − c for equal priors.
 
@@ -60,7 +65,7 @@ The strongest attack that failed: one-sided never-wrong measurements (a₀ = 1, 
 - Screen reader (#587). Other browsers than Chromium.
 - The 1987 and 1988 papers of Ivanovic, Dieks and Peres were not opened; the credit rests on Clarke et al., who cite all three.
 
-## Changed claims, 2026-12-25, revision 553ad456da9f4ecf457f15a556ab95e418da9bc2
+## Changed claims, 2026-12-25, revision b8d042d731c251405ded1d32ba30155936ee85f6
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -69,3 +74,5 @@ The strongest attack that failed: one-sided never-wrong measurements (a₀ = 1, 
 | sd-16 | For \|0⟩ and \|+⟩ the overlap is 1/√2, about 0.71 | PROVEN | Direct |
 | sd-17 | For equal priors both optimal joint measurements improve with n when 0 < c < 1 | PROVEN | Proof 6 |
 | sd-18 | Kid: with "not sure", and an arrow named only when you are certain, you are never wrong but sometimes unsure | PROVEN | Proofs 1 and 5 |
+| sd-19 | Student: with c = cos γ each state is 45° − γ/2 from its own basis direction, so the chance is cos²(45° − γ/2) = ½(1 + sin γ) | PROVEN | cos² x = ½(1 + cos 2x); the two basis directions are 90° apart and set evenly around the states |
+| sd-20 | Guess: at 45° never wrong names the state with chance 1 − 1/√2, about 29% | PROVEN | Proof 5 |

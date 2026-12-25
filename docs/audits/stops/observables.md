@@ -10,14 +10,14 @@ L = `src/content/stops/observables.mdx`, S = `src/lib/sims/observables.ts`, T = 
 
 | ID | Exact claim and place | Type, hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| ob-01 | An observable is a Hermitian matrix; an ideal measurement gives an eigenvalue, with Born odds on its eigenspaces (L2, L3, L6, L27, L41 to L45) | Postulate, finite dimension | SOURCE-VERIFIED | Repeated eigenvalue: one result, not two. The page says "eigenspaces" | Watrous, PDF pp. 410 and 411 |
+| ob-01 | An observable is a Hermitian matrix; an ideal measurement gives an eigenvalue, with Born odds on its eigenspaces (L2, L3, L6, L27, L41 to L45) | Postulate, finite dimension | SOURCE-VERIFIED | Repeated eigenvalue: one result, not two. The page says "eigenspaces" | Watrous, PDF pp. 410 and 411 (404 and 405) |
 | ob-02 | Myth: multiplying by A gives a vector, not a result (L5, L6, L57) | Model | PROVEN | Eigenvector input: Av = λv is still a vector | (1, 2) for Surprise on \|0⟩, length √5 |
 | ob-03 | Kid: the results "are not just the numbers on the grid's diagonal" (L19) | Claim about every qubit matrix | FALSE as written | Z and \|1⟩⟨1\|, two of the four lab presets: every result is on the diagonal | F1 |
 | ob-04 | Kid: each result has states that give it every time; a superposition of states for different results gives one of them at random (L21) | Theorem | PROVEN | Repeated eigenvalue: "one or more states" | Eigenvectors; Born rule |
 | ob-05 | Kid: "clean projective measurement", "space of states for the result" (L23) | True, but with words that have no meaning at this level | FALSE as a kid text | - | F2 |
 | ob-06 | Eigenvalues real; odds add to 1; a repeat gives the same result (L29 to L31) | Theorem; the repeat is ideal and comes right away | PROVEN | Degenerate diag(1, 1, −1): the sum over the two basis vectors is needed, and the page has it | Proof 1 |
 | ob-07 | (1, 2; 2, −2): 2 and −3, (2, 1)/√5 and (1, −2)/√5, odds 4/5 and 1/5 from \|0⟩ (L35) | Example | PROVEN | By hand: trace −1, determinant −6 | Direct |
-| ob-08 | Spectral form, p_k = ⟨ψ\|Π_k\|ψ⟩, state Π_kψ/√p_k for p_k > 0 (L39 to L49) | Theorem and ideal (Lüders) update | PROVEN, SOURCE-VERIFIED | p_k = 0 is excluded on the page; ψ was not said to be a unit vector | Proof 1; Wilde PDF pp. 87 and 88; F5 |
+| ob-08 | Spectral form, p_k = ⟨ψ\|Π_k\|ψ⟩, state Π_kψ/√p_k for p_k > 0 (L39 to L49) | Theorem and ideal (Lüders) update | PROVEN, SOURCE-VERIFIED | p_k = 0 is excluded on the page; ψ was not said to be a unit vector | Proof 1; Watrous PDF pp. 410 and 411 (404 and 405) for the general form; Wilde PDF pp. 87 and 88 for one qubit; F5 |
 | ob-09 | "Hermiticity makes this a measurement" (L51) | Reason | Sufficient, not necessary | diag(1, i) is not Hermitian and its odds still add to 1. The needed part is the orthonormal eigenbasis | Proof 2; F5 |
 | ob-10 | (1, 1; 0, 2) has eigenvectors \|0⟩ and \|+⟩; odds for \|0⟩ add to 3/2 (L51) | Counterexample | PROVEN | Over all states the sum runs from 1 − 1/√2 to 1 + 1/√2 | Proof 2 |
 | ob-11 | Z, (I − Z)/2 and ħZ/2 are one measurement, with the six labels given (L53) | Theorem | PROVEN | The order flips for \|1⟩⟨1\|: \|0⟩ reads 0. The page has it | Same projectors |
@@ -46,12 +46,14 @@ All opened 2026-12-25, HTTP 200, logged out. Copies are kept outside git and can
 
 Both reader links open at the named part. No new source.
 
+**Pages opened again, 2026-12-25.** The cited page of every SOURCE-VERIFIED row was opened a second time. PDF page first, printed page in brackets where it differs. Corrected: Wilde pp. 87 and 88 treats Z and one-qubit bases only, so the general form of ob-08 needs Watrous pp. 410 and 411. The measurement postulate is on p. 3 of Zwiebach's Lecture 9.
+
 ## Lab
 
 - All 729 matrices times all 181 angles (131,949 settings). The odds were worked out here from the average alone, P = (⟨A⟩ − lo)/(hi − lo). Eigenvalues, odds and amplitudes agree within 1e-12.
 - In 816 of the 260,640 amplitudes shown, a real one read 0.00, next to the words "Each chance is \|amplitude\|²". Example: rows (−2, −2) and (−2, −1), angle 38: amplitude −0.0003, odds "under 1%" (F4).
 - Browser: 77 settings with 100 copies each, before and after the fixes, at 1280 px: eigenvalues, odds and counts match, 0 console errors. The run stops at 300 copies. The sliders stop at their ends. There are no text fields.
-- Planted errors: `mutall.mjs` made 322 changes in S, one at a time. The first run (after the first new tests) left 69 unseen, the last run 47. What is left: order of two arguments that gives the same value; `<` against `<=` at a number no setting reaches; clean-up of rounding dust with no visible effect; the text of an error the page never reaches; a second formula that gives the same numbers (S lines 78 to 82).
+- Planted errors: `mutall.mjs` made 322 changes in S, one at a time. The first run (after the first new tests) left 69 unseen, the last run 46. What is left: order of two arguments that gives the same value; `<` against `<=` at a number no setting reaches; clean-up of rounding dust with no visible effect; the text of an error the page never reaches; a second formula that gives the same numbers (S lines 78 to 82).
 
 ## Findings
 
@@ -63,6 +65,8 @@ Both reader links open at the named part. No new source.
 | F4 | P2 | S `calcText`: a real amplitude shown as 0.00 and one below 1 as 1.00; the Guess reason named no control | `6a678be7` |
 | F5 | P3 | L51 reason; "coherence" with no meaning given; "every vector"; unit state not said | `75ab6be4`, `6a678be7` |
 | F6 | P2 (tests) | Texts built in T were seen by no test; preset names, one copy with the larger result, wide piles and the complex projector were not tested | `6a678be7`, `1c264568` |
+| F7 | P3 | "Ideal" (kid) and "eigenspace" (student) had no meaning where they were used; POVM not named as in the other lessons | `d0c490c9` |
+| F8 | P2 | The starting lab showed the answer to the Guess | `05b78d61` |
 
 Nothing the earlier audit accepted is refuted in its math. It passed F1 to F4 without a remark.
 
@@ -71,7 +75,7 @@ Nothing the earlier audit accepted is refuted in its math. It passed F1 to F4 wi
 - Screen readers: not run, see #587.
 - N&C is not cited here and was not read.
 
-## Changed claims, 2026-12-25, revision 1c264568a132610a233b8b52600e368c594b6b48
+## Changed claims, 2026-12-25, revision 05b78d61aebc75bd844d6988ed24e96969a1c045
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -81,3 +85,4 @@ Nothing the earlier audit accepted is refuted in its math. It passed F1 to F4 wi
 | ob-20 | Hermiticity is enough; diag(1, i) has an orthonormal eigenbasis but not all real eigenvalues; without such a basis the odds fail for some states | PROVEN | Proof 2 |
 | ob-21 | Amplitude line: 0 and ±1 only when exact, "≈0" and "≈±1" when close | PROVEN | Test over all 131,949 settings against tan 2u = 2b/(a − d) |
 | ob-22 | Guess reason: (2/√5)² = 4/5 with Surprise and \|0⟩ | PROVEN | ob-07 |
+| ob-23 | Guess: Surprise and \|1⟩ give 2 with chance (1/√5)² = 1/5. It replaces ob-22 | PROVEN | ob-07 |

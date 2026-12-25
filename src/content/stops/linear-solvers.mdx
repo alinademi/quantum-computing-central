@@ -13,7 +13,7 @@ import InverseCurve from '../../components/tools/InverseCurve.astro';
 
 <Depth level="kid">
 
-Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. Older quantum solvers carefully read the squashing amount before undoing it. Newer methods either use a series of corrections or slowly change an easy problem into the desired one. With fast access to the problem and a wave output, they can improve the cost of high accuracy and very strong squashing. In the lab, change the smallest squashing factor and the number of correction terms. Compare a simple series and a faster approximation built from wave-like polynomial terms with the true answer. The lab shows the approximation, not all the work needed to run it on a quantum device. The drawing picture breaks: the quantum method changes amplitudes of a wave, not lines on paper.
+Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. Older quantum solvers carefully read the squashing amount before undoing it. Newer methods either use a series of corrections or slowly change an easy problem into the desired one. With fast access to the problem and a wave output, they can improve the cost of high accuracy and very strong squashing. In the lab, change the smallest squashing factor and the number of correction terms. Compare a simple series and a series of wave-like polynomial terms, which often needs fewer terms, with the true answer. The lab shows the approximation, not all the work needed to run it on a quantum device. The drawing picture breaks: the quantum method changes amplitudes of a wave, not lines on paper.
 
 </Depth>
 
@@ -21,7 +21,7 @@ Imagine a machine that squashes some directions of a drawing more than others. Y
 
 [HHL](/learn/hhl/) estimates eigenvalues and applies reciprocals. Childs, Kothari and Somma instead use inverse approximations, exponentially improving precision cost. Adiabatic solvers improve query cost in the block-encoding model. [QSVT](/learn/qsvt/) can implement bounded inverse polynomials.
 
-The lab compares a geometric polynomial and a Chebyshev expansion of a longer geometric series. At x = 1, one geometric term gives an exact reciprocal. At x = 1/2, one term leaves 75% relative error and four leave about 32%. Increase the number of terms and compare errors and normalized solution fidelities. For smallest eigenvalue a and largest 1, condition number κ = 1/a. A small a makes inversion harder. Quantum implementation needs bounded scaled polynomials, fast matrix and state access, and success resources.
+The lab compares a geometric polynomial and a Chebyshev expansion of a longer geometric series. At x = 1, one geometric term gives an exact reciprocal. At x = 1/2, one term leaves 75% relative error and four leave about 32%. Increase the number of terms and compare errors and normalized solution fidelities. The lab’s Chebyshev series copies a fixed approximation, so its error stops falling: at x = 1/2 with 32 terms, the geometric error is about 0.01% and the Chebyshev error about 0.18%. For smallest eigenvalue a and largest 1, condition number κ = 1/a. A small a makes inversion harder. Quantum implementation needs bounded scaled polynomials, fast matrix and state access, and success resources.
 
 </Depth>
 

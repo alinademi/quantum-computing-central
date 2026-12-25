@@ -41,7 +41,7 @@ All 51,876 settings (6 starts, 3 axes, 1,441 angles, 2 steps) were set in Chromi
 
 The text of this readout is now made in `src/lib/sims/bloch-gate-text.ts`, with its own tests. The pauli page uses the same component: its 72 settings were read and compared too, with no mismatch. All Guess choices were clicked on both pages. The page was opened again: the start screen shows none of the choices as the answer, each choice gave the right verdict, and the settings named in the reason show the answer.
 
-Planted changes by script in `rotations.ts`: 44 with the old Guess, 19 of them not seen before. With the new Guess: 39, of which 3 are not seen. The 3 were run again over the 180 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: they changed only the control labels of the lab file, which the page does not use. In `bloch-gate-text.ts`: 18 changes, 2 not seen. One was a no-op and was removed. The other is "less than" against "at most" at a distance of 10⁻¹⁰ from a whole number: no whole degree gives that distance.
+Planted changes by script in `rotations.ts`: 44 with the old Guess, 19 of them not seen before. With the new Guess: 39, of which 3 are not seen. The 3 were run again over the 180 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: they changed only the control labels of the lab file, which the page does not use. In `bloch-gate-text.ts`, after F8: 28 changes, 4 not seen. The 4 were run again over 51,948 readouts (every whole degree from −720° to 720°, all starts and axes, both steps, and the 72 pauli settings): none changed a text. After F8 828 settings (23 angles) were read from the page at 320 and at 1280 px and compared with own numbers: each value fits and "≈" stands before the rounded ones only.
 
 ## Findings
 
@@ -54,6 +54,7 @@ Planted changes by script in `rotations.ts`: 44 with the old Guess, 19 of them n
 | F6 | P3 | `rotations.mdx:18`, readout | Kid level did not say which level line is X and which is Y; the readout said "Z odds", not explained at that level | a4e50d70cae7659336fc52e36c2d1a719b25233a |
 | F5 | P3 | `src/lib/sims/rotations.test.ts` | Bloch rows and Guess text not tested | 7024d492462eb95115e19bf632985fee9fb68bea |
 | F7 | P2 | `rotations.ts` | The student and engineer texts say that 90° about Y takes 0 to the +X arrow, which was the answer of the Guess | 83247d588ddc2a8a5c2073ce9364816ceaa449c1 |
+| F8 | P3 | `bloch-gate-text.ts` | The readout showed rounded amplitudes and coordinates such as 0.707107 and 0.866 with no sign for rounding, and an exact half as 0.500; only the note said that numbers with decimals may be rounded | f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d |
 
 The earlier audit called the readout fixed (R09). F3 is new evidence: its test looked at the numbers, not at the text on the page.
 
@@ -71,7 +72,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -79,5 +80,5 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ro-03b | A quarter turn is 90° and a half turn 180°; in the lab Z is the vertical line, X the front-back line, Y the left-right line (kid) | PROVEN | The drawing puts +z up, +x to the front and +y to the right |
 | ro-04b | Right thumb along the axis, curled fingers show the way a positive angle turns the arrow (student) | PROVEN | P2: about z, x goes to y; about y, z goes to x; about x, y goes to z |
 | ro-09b | ρ = ψψ† = (I + r·σ)/2, P = n·σ, the gate sends ρ to RρR†, and the meaning of δ and ε (engineer) | PROVEN | P2; Uψ(Uψ)† = Uψψ†U† |
-| ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal chance of 1. 0, 1 and −1 are exact; numbers with decimals may be rounded | PROVEN; tested at every whole degree | Lab |
+| ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal chance of 1. "≈" stands before a rounded amplitude or coordinate, once per number; all others are exact | PROVEN; tested at every whole degree | A sine or cosine at a whole or half degree is 0, 1/2 or 1 in size, or irrational (Niven) |
 | ro-12b | Guess: from 0, 120° about Y gives 1 with a chance of 75% | PROVEN; tested | sin² 60° = 3/4; also (1 − cos 120°)/2 |

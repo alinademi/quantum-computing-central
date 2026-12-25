@@ -20,7 +20,7 @@
 | pa-08 | Hermitian, unitary, XY = iZ, YX = -iZ and cyclic (32) | Theorem | PROVEN, SOURCE-VERIFIED | All six ordered products, exact integers | P1; de Wolf PDF p. 210 (printed 198): anticommutation | none |
 | pa-09 | R_P(theta) = e^(-i theta P/2), R_P(pi) = -iP; the factor is global for a gate without a control (34) | Theorem | PROVEN | theta against theta/2; sign | P2 | none |
 | pa-10 | X: (x,-y,-z); Y: (-x,y,-z); Z: (-x,-y,z) (34) | Theorem | PROVEN | 100,000 random complex states, gap below 1e-12 | P3 | F2 |
-| pa-11 | Lab: amplitudes, Bloch coordinates, odds, counts; Guess: plus, Y, H: always 1 | Gate simulation, samples | PROVEN; tested | See Lab | Lab | F3, F5 |
+| pa-11 | Lab: amplitudes, Bloch coordinates, odds, counts; Guess: plus, Y, H: always 1 | Gate simulation, samples | PROVEN; tested | See Lab | Lab | F3, F5, F6 |
 
 ## Proofs
 
@@ -45,9 +45,10 @@ The change-by-change script made 45 changes; 10 are not seen. The 10 were run ag
 | F3 | P2 | `src/lib/sims/pauli.ts:14` | The Guess reason did not name the settings that show it | 5c1063b5d2359b15ba83f388f1e6f4d7b3eb7191 |
 | F4 | P3 | `pauli.mdx:6, 26` | "Z then H gives 1" is a measurement result; no limit of the word NOT | 3be5f1654bca11571eb294db9446040be24740ec |
 | F5 | P2 | `pauli.ts` | The myth and the student text say that Z and then H on plus gives 1, which was the answer of the Guess | f31eb4341fa485b7175ad4a17529c7382a8fa44c |
+| F6 | P3 | `bloch-gate-text.ts` | The readout showed rounded amplitudes and coordinates such as 0.707107 and 0.866 with no sign for rounding, and an exact half as 0.500; only the note said that numbers with decimals may be rounded | f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d |
 
 
-`BlochGateStudy.astro` is shared with the lesson on rotations. Its readout wrote "-1.000" for the exact value −1 and did not say which amplitude belongs to 0 and which to 1; 7573bdee6bb62e465eb960e96518a2178a212f61 repaired both. It said "Z odds", which the kid level does not explain; since a4e50d70cae7659336fc52e36c2d1a719b25233a it says "Ideal chance of 1" (P3).
+`BlochGateStudy.astro` is shared with the lesson on rotations. Its readout wrote "-1.000" for the exact value −1 and did not say which amplitude belongs to 0 and which to 1; 7573bdee6bb62e465eb960e96518a2178a212f61 repaired both. It said "Z odds", which the kid level does not explain; since a4e50d70cae7659336fc52e36c2d1a719b25233a it says "Ideal chance of 1" (P3). Since f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d it marks rounded values with "≈" (F6).
 
 ## Source manifest
 
@@ -65,7 +66,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
+## Changed claims, 2026-12-25, revision f8f343ed0a0a03ec3f8ae6ec4f2dd0e401357d2d
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -76,3 +77,4 @@ All are teaching texts used for standard results; every formula is also proved a
 | pa-08b | XY = iZ = -YX, YZ = iX = -ZY, ZX = iY = -XZ (engineer) | PROVEN | P1 |
 | pa-10b | The averages of Y and Z after X are minus those before, the average of X stays (engineer) | PROVEN | P3 |
 | pa-11b | Guess: plus, Y, H gives 1 every time | PROVEN; tested | Y (1, 1) = (-i, i); H then gives 0 for 0 and -i for 1 |
+| pa-11c | In the readout "≈" stands before a rounded amplitude or coordinate, once per number; all others are exact | PROVEN; tested | All 72 settings read again on the page and compared with own numbers |

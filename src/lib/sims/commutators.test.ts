@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import { type GMatrix, g, multiply, parseGaussianMatrix as M } from './conjugate-transpose.ts';
-import { guess, commutators, isEigenvector, mathLab } from './commutators.ts';
+import { guess, commutators, equalMatrices, isEigenvector, mathLab } from './commutators.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 const X=M('0 1;1 0'), Y=M('0 -i;i 0'), Z=M('1 0;0 -1'), I=M('1 0;0 1'), O=M('0 0;0 0');
@@ -120,4 +120,33 @@ test('lab shows the hand-worked rows for X and Z, and for a shared eigenvector',
   const both=Object.fromEntries(mathLab.run({a:'0 1;1 0',b:'2 1;1 2',v:'1;1'}).map(r=>[r.label,r.value]));
   assert.equal(both['Commute?'],'Yes');assert.equal(both['Anticommute?'],'No');
   assert.match(both['v a common eigenvector?'],/^Yes/);
+});
+
+test('lab prints each answer about a shared basis and a shared eigenvector',()=>{
+  const answer=(a:string,b:string,v:string,label:string)=>mathLab.run({a,b,v}).find(r=>r.label===label)!.value;
+  const basis=(a:string,b:string)=>answer(a,b,'1;0','Common eigenbasis?');
+  const yes='Yes, a common orthonormal eigenbasis exists.',unknown='They commute, but that alone does not prove an eigenbasis exists.';
+  assert.equal(basis('1 0;0 1','0 1;1 0'),yes);
+  // The myth of the lesson: I commutes with N, but N has no eigenbasis. Either order.
+  assert.equal(basis('1 0;0 1','0 1;0 0'),unknown);
+  assert.equal(basis('0 1;0 0','1 0;0 1'),unknown);
+  assert.equal(basis('0 1;1 0','1 0;0 -1'),'No complete common eigenbasis.');
+  // (1, 0) is an eigenvector of Z only, whichever input holds Z.
+  assert.equal(answer('1 0;0 -1','0 1;1 0','1;0','v a common eigenvector?'),'No');
+  assert.equal(answer('0 1;1 0','1 0;0 -1','1;0','v a common eigenvector?'),'No');
+  assert.equal(answer('1 0;0 1','0 1;1 0','1;1','v a common eigenvector?'),'Yes');
+});
+
+test('each wrong shape gets its own message',()=>{
+  const sizes={name:'InputError',message:'A and B must be square matrices of the same size.'};
+  for(const [a,b] of [['1 2 3;4 5 6','1 0;0 1'],['1 0;0 1','1 2 3;4 5 6'],['1 0;0 1','1'],['1 2','1 2']])assert.throws(()=>mathLab.run({a,b,v:'1;0'}),sizes,a+' and '+b);
+  assert.throws(()=>commutators([],[]),sizes);
+  const entries={name:'InputError',message:'Enter a column vector with as many entries as the matrix has rows.'};
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',b:'1 0;0 1',v:'1;0;0'}),entries);
+  assert.throws(()=>isEigenvector(M('1 2 3;4 5 6'),M('1;0')),entries);
+  assert.throws(()=>isEigenvector(X,M('1 0;0 1')),entries);
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',b:'1 0;0 1',v:'0;0'}),{name:'InputError',message:'The zero vector is not an eigenvector.'});
+  for(const [key,start] of [['a','Matrix A, row 1'],['b','Matrix B, row 1'],['v','Vector v, row 1']])
+    assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
+  assert.ok(!equalMatrices(M('1'),M('1;0'))&&!equalMatrices(M('1'),M('1 0'))&&equalMatrices(X,X));
 });

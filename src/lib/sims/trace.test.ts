@@ -86,3 +86,8 @@ test('lab defaults, malformed and rectangular input, large exact shear',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "5");
 });
+
+test('lab shows the hand-worked products and the matrix in new coordinates',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'1 2;3 4',b:'0 1;0 0',t:'1'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'AB':'[0, 1] [0, 3]','BA':'[3, 4] [0, 0]','Trace of AB':'3','Trace of BA':'3','New basis columns S':'[1, 1] [0, 1]','Same map in new coordinates S⁻¹AS':'[-2, -4] [3, 7]'}))assert.equal(shown[label],value,label);
+});

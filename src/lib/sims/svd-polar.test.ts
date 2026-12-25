@@ -103,3 +103,13 @@ test('invalid inputs; lab returns the actual matrix products',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "2, 0");
 });
+
+test('lab shows the hand-worked factors of 0 2;1 0, and the shown U, Σ and V† multiply back to it',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'0 2;1 0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'Singular values (approx.)':'2, 1','Σ (approx.)':'[2, 0] [0, 1]','Positive polar factor P (approx.)':'[1, 0] [0, 2]','Canonical partial isometry W (approx.)':'[0, 1] [1, 0]'}))assert.equal(shown[label],value,label);
+  // U and V may change sign together, so check what must hold instead of one choice.
+  const m=(label:string)=>{const [a,b,d,e]=shown[label].match(/-?[\d.]+/g)!.map(Number);return [[c(a),c(b)],[c(d),c(e)]];};
+  const u=m('U (approx.)'),vd=m('V† (approx.)');
+  assert.deepEqual(matMul(matMul(u,m('Σ (approx.)')),vd).map(r=>r.map(z=>z.re+0)),[[0,2],[1,0]]);
+  assert.ok(matrixGap(matMul(dagger(u),u),I)<svdTolerance&&matrixGap(matMul(vd,dagger(vd)),I)<svdTolerance);
+});

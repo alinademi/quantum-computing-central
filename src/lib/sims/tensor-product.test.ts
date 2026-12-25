@@ -104,3 +104,8 @@ test('zero vector, exact huge entries, lab defaults and invalid shape',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[10, 14, 15, 21]ᵀ");
 });
+
+test('lab shows the hand-worked matrix product and shape',()=>{
+  const shown=Object.fromEntries(mathLab.run({u:'1;2',v:'3;i',a:'1 2',b:'0 1;i 0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'A ⊗ B':'[0, 1, 0, 2] [i, 0, 2i, 0]','Shape of A ⊗ B':'2 rows × 4 columns','(A ⊗ B)(u ⊗ v)':'[5i, 15i]ᵀ'}))assert.equal(shown[label],value,label);
+});

@@ -108,3 +108,17 @@ test('density and measurement effects: trace one and a bound by identity are dis
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "No");
 });
+
+test('lab shows hand-worked rows: a positive definite matrix, a projector and a matrix that is not Hermitian',()=>{
+  const cases:[string,string,Record<string,string>][]=[
+    ['2 i;-i 2','1 i',{'Hermitian?':'Yes','v†Av (exact)':'2','Positive semidefinite?':'Yes','Positive definite?':'Yes','Diagonal entries (exact)':'2, 2','Determinant (exact)':'3','Eigenvalues (approx.)':'3, 1',
+      'Can A be one of two measurement effects?':'No: A and I − A must both be positive semidefinite.'}],
+    ['1 0;0 0','0 1',{'v†Av (exact)':'0','Positive semidefinite?':'Yes','Positive definite?':'No','Determinant (exact)':'0','Eigenvalues (approx.)':'1, 0',
+      'Can A be one of two measurement effects?':'Yes: A and I − A are both positive semidefinite.'}],
+  ];
+  for(const [a,v,rows] of cases){
+    const shown=Object.fromEntries(mathLab.run({a,v}).map(r=>[r.label,r.value]));
+    for(const [label,value] of Object.entries(rows))assert.equal(shown[label],value,a+' '+label);
+  }
+  assert.match(mathLab.run({a:'1 2;3 4',v:'1 1'}).find(r=>r.label==='Hermitian?')!.value,/^No/);
+});

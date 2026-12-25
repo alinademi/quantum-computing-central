@@ -112,7 +112,7 @@ test('lab displays computed norms and supports or rejects shape appropriately',(
 });
 
 test('a comma is refused, and the hint does not give it a meaning',()=>{
-  for(const a of ['1,2','1,2;3,4'])assert.throws(()=>mathLab.run({a}),/put a space, not a comma/);
+  for(const a of ['1,2','1,2;3,4'])assert.throws(()=>mathLab.run({a}),/comma/);
   assert.doesNotMatch(mathLab.controls[0].hint??'',/comma|1,2/);
 });
 

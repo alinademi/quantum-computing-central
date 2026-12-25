@@ -142,3 +142,8 @@ test('Given a tiny time, then small parts show as plain decimals, not in e notat
   assert.equal(value('99 0; 0 -1','e^(−iHt)'),'[1 - 0.0000099i, 0] [0, 1 + 0.0000001i]');
   assert.equal(value('0 1; 1 0','cos(t)I'),'[1, 0.0000001i] [0.0000001i, 1]');
 });
+
+test('lab shows the hand-worked square on both paths',()=>{
+  const shown=Object.fromEntries(mathLab.run({h:'1 2;2 1',t:'1'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'H² via eigenvalues (approx.)':'[5, 4] [4, 5]','H² via matrix multiplication (exact)':'[5, 4] [4, 5]'}))assert.equal(shown[label],value,label);
+});

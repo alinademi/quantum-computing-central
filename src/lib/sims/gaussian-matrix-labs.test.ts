@@ -36,7 +36,7 @@ const message = (lab: MathLab, key: string, value: string): string => {
 };
 
 test('Given a comma in a matrix or vector, then every lab refuses it and says to use a space', () => {
-  for (const [name, lab, key] of inputs)
+  for (const [name, lab, key] of [...inputs, ['svd-polar', svdPolar, 'a'] as const])
     for (const value of ['1,1', '1,0;0,1', '1, 0; 0, 1'])
       assert.match(message(lab, key, value), /put a space, not a comma, between entries. Write a complex number as 1\+2i/, name + ' ' + key);
   assert.match(message(eigen, 'a', '2,1;1,2'), /with a space between entries/);

@@ -137,3 +137,12 @@ test('numbers show as plain decimals with nine places: tiny, zero, unit imaginar
     [0,-1,'-i'],[2,1,'2 + i'],[0,-2.5e-7,'-0.00000025i'],[100,-1e-10,'100'],[-1.5,-3,'-1.5 - 3i'],[1e-10,-1.0000000001,'-i']];
   for(const [re,im,text] of shown)assert.equal(formatApprox(c(re,im)),text);
 });
+
+test('lab shows the hand-worked rows for X and for a matrix with unequal products',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'0 1;1 0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'Eigenvalue 1 (approx.)':'1','Projector 1 (approx.)':'[0.5, 0.5] [0.5, 0.5]','Eigenvalue 2 (approx.)':'-1','Projector 2 (approx.)':'[0.5, -0.5] [-0.5, 0.5]',
+    'U (columns are eigenvectors, approx.)':'[0.707106781, 0.707106781] [0.707106781, -0.707106781]','D (diagonal, approx.)':'[1, 0] [0, -1]','Rebuilt A from weighted projectors (approx.)':'[0, 1] [1, 0]','U†AU (approx.)':'[1, 0] [0, -1]'}))assert.equal(shown[label],value,label);
+  const other=Object.fromEntries(mathLab.run({a:'1 1;0 2'}).map(r=>[r.label,r.value]));
+  assert.equal(other['AA† (exact)'],'[2, 2] [2, 4]');
+  assert.equal(other['A†A (exact)'],'[1, 1] [1, 5]');
+});

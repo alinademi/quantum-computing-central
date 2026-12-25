@@ -112,3 +112,12 @@ test('complex eigenvector checks use both real and imaginary coordinates',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "No");
 });
+
+test('lab shows the hand-worked rows for X and Z, and for a shared eigenvector',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'0 1;1 0',b:'1 0;0 -1',v:'1;0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'AB':'[0, -1] [1, 0]','BA':'[0, 1] [-1, 0]','Commutator [A,B] = AB − BA':'[0, -2] [2, 0]','Anticommutator {A,B} = AB + BA':'[0, 0] [0, 0]',
+    'Commute?':'No','Anticommute?':'Yes','v a common eigenvector?':'No'}))assert.equal(shown[label],value,label);
+  const both=Object.fromEntries(mathLab.run({a:'0 1;1 0',b:'2 1;1 2',v:'1;1'}).map(r=>[r.label,r.value]));
+  assert.equal(both['Commute?'],'Yes');assert.equal(both['Anticommute?'],'No');
+  assert.match(both['v a common eigenvector?'],/^Yes/);
+});

@@ -1235,6 +1235,8 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
 | vandersypen-2005-nmr | Vandersypen and Chuang | 2005 | NMR techniques for quantum control and computation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.76.1037 | arXiv:quant-ph/0404064 | - | - |
 | vandewetering-2020-zx | van de Wetering | 2020 | ZX-calculus for the working quantum computer scientist | arXiv | Review | Graduate | - | arXiv:2012.13966 | - | - |
+| debeaudrap-2022-extraction | de Beaudrap, Kissinger and van de Wetering | 2022 | Circuit Extraction for ZX-Diagrams Can Be #P-Hard | 49th International Colloquium on Automata, Languages, and Programming (ICALP 2022), LIPIcs 229 | Paper | Research | - | arXiv:2202.09194 | https://arxiv.org/pdf/2202.09194v1#page=9 | arXiv v1 read, Theorem 3.1; proceedings copy not read |
+| nishimura-2002-uniform | Nishimura and Ozawa | 2002 | Computational complexity of uniform quantum circuit families and quantum Turing machines | Theoretical Computer Science | Paper | Research | 10.1016/s0304-3975(01)00111-6 | arXiv:quant-ph/9906095 | https://arxiv.org/pdf/quant-ph/9906095v3#page=25 | arXiv v3 read, Theorem 5.2 and Remark 1; journal version not read |
 | vandewetering-amy-2023-hard | van de Wetering and Amy | 2023 | Optimising quantum circuits is generally hard | arXiv | Preprint | Research | - | arXiv:2310.05958 | https://arxiv.org/abs/2310.05958v3 | Preprint; v3 of 12 August 2024 |
 | vatan-2004-optimal | Vatan and Williams | 2004 | Optimal quantum circuits for general two-qubit gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.69.032315 | arXiv:quant-ph/0308006 | - | - |
 | vazirani-2004-cs294 | Vazirani | 2004 | CS 294-2 Quantum Computation, Fall 2004: Lecture Notes | UC Berkeley | Lecture notes | University | - | - | https://people.eecs.berkeley.edu/~vazirani/f04quantum/quantum.html | - |
@@ -2149,15 +2151,16 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | solovay-kitaev | kuperberg-2023-solovay | Theorem 1.1, improved length exponent (2025 revision of 2023 preprint) | https://arxiv.org/abs/2306.13158v2 |
 | solovay-kitaev | dawson-2005-solovay | Sections 3–5, recurrence and commutator construction | https://arxiv.org/abs/quant-ph/0505030 |
 | gate-teleportation | watrous-2025-understanding | Controlling error propagation: Implementing gates with magic states | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#implementing-gates-with-magic-states |
-| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/abs/quant-ph/0403025 |
-| gate-teleportation | gottesman-1999-gate | Full paper | https://arxiv.org/abs/quant-ph/9908010 |
+| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/pdf/quant-ph/0403025#page=4 |
+| gate-teleportation | gottesman-1999-gate | Section II, equations 2 to 4: any gate whose Pauli corrections are Clifford | https://arxiv.org/pdf/quant-ph/9908010#page=3 |
 | who-builds | doe-qis-centers | The five US national research centers | https://science.osti.gov/Initiatives/QIS/QIS-Centers |
 | who-builds | darpa-qbi | Companies a US program is assessing | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative |
-| zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/abs/2012.13966 |
-| zx-calculus | coecke-2011-zx | Sections 6–7, spider theorem and phases | https://arxiv.org/abs/0906.4725 |
+| zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/pdf/2012.13966#page=18 |
+| zx-calculus | coecke-2011-zx | Theorem 7.11, spider fusion with phases | https://arxiv.org/pdf/0906.4725#page=51 |
 | qtm | deutsch-1985-universal | Section 2, quantum computer model | https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=5 |
 | qtm | molina-2019-qtm | Introduction: Yao's result in both directions (pp. 1–2) | https://arxiv.org/pdf/1808.01701v1#page=1 |
 | qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
+| qtm | nishimura-2002-uniform | Theorem 5.2 and Remark 1: same power with bounded error | https://arxiv.org/pdf/quant-ph/9906095v3#page=25 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |

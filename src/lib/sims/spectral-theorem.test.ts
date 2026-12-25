@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, add, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, formatApprox, mathLab } from './spectral-theorem.ts';
+import { guess, isNormal, isHermitian, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, formatApprox, mathLab } from './spectral-theorem.ts';
 
 // Independent coordinate oracles, not the spectral implementation's helpers.
 const gap=(a:Matrix,b:Matrix)=>{
@@ -145,4 +145,28 @@ test('lab shows the hand-worked rows for X and for a matrix with unequal product
   const other=Object.fromEntries(mathLab.run({a:'1 1;0 2'}).map(r=>[r.label,r.value]));
   assert.equal(other['AA† (exact)'],'[2, 2] [2, 4]');
   assert.equal(other['A†A (exact)'],'[1, 1] [1, 5]');
+});
+
+test('lab prints the answer for a matrix that is not normal, and only three rows',()=>{
+  // The last two are not normal only in the imaginary parts of AA† and A†A.
+  for(const a of ['0 1;0 0','1 1;0 2','1 1;i 0','i 1;1 0']){
+    const rows=mathLab.run({a});
+    assert.equal(rows.length,3,a);
+    assert.equal(rows[2].value,'No: a unitary diagonalization is impossible.',a);
+  }
+  assert.ok(!isHermitian(parseSpectralMatrix('i 0;0 1')));
+  assert.equal(formatApprox(c(0,2)),'2i');
+});
+
+test('each wrong input gets its own message, and the printed checks are the computed ones',()=>{
+  const shape={name:'InputError',message:'Matrix A: enter a 2 by 2 matrix.'},range={name:'InputError',message:'Matrix A: keep each real and imaginary part between -100 and 100.'};
+  for(const a of ['5','1 2','1;2'])assert.throws(()=>mathLab.run({a}),shape,a);
+  for(const part of [101n,-101n])for(const z of [g(part),g(0n,part)])
+    assert.throws(()=>isNormal([[z,g(0n)],[g(0n),g(0n)]]),range);
+  for(const part of [100n,-100n])for(const z of [g(part),g(0n,part)])
+    assert.ok(isNormal([[z,g(0n)],[g(0n),g(0n)]]));
+  const text='100 99;99 98',a=parseSpectralMatrix(text),s=spectralDecomposition(a)!;
+  const gaps=[matrixGap(fromSpectrum(s),toNumeric(a)),matrixGap(matMul(dagger(s.u),matMul(toNumeric(a),s.u)),s.d)];
+  assert.ok(gaps.every(x=>x>0),'choose an input with rounding errors');
+  assert.deepEqual(mathLab.run({a:text}).filter(r=>r.label.startsWith('max')).map(r=>r.value),gaps.map(checkErrorText));
 });

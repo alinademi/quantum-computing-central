@@ -125,5 +125,5 @@ test('Guess: an ignored X byproduct ruins |0⟩',async()=>{
  const {guess}=await import('./mbqc.ts');
  assert.deepEqual(guess,{question:'One edge, input |+⟩, angle 0°, and the result is 1. You ignore the byproduct. What is the squared fidelity of the raw output to the wanted state H|+⟩?',
   choices:['0','1/2','1'],answer:0,
-  why:'Set First measurement angle to 0 and Interpret Pauli correction to No, then open the step If result 1. The wanted state is H|+⟩ = |0⟩, and the extra X makes it |1⟩, which is orthogonal. With input 0 the same X does no harm, because it leaves |+⟩ unchanged.'});
+  why:'Set First measurement angle (degrees) to 0 and Interpret Pauli correction to No, then open the step If result 1. The wanted state is H|+⟩ = |0⟩, and the extra X makes it |1⟩, which is orthogonal. With input 0 the same X does no harm, because it leaves |+⟩ unchanged.'});
 });

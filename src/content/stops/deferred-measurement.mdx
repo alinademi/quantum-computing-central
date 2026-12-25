@@ -1,6 +1,6 @@
 ---
 description: "Compare early measurement with a quantum-controlled replacement, including when the measured wire is used again."
-answer: "In a finite ideal circuit, every mid-circuit measurement with finitely many outcomes can move to the end. Classical conditions become quantum controls, and helper qubits keep the results that are still needed. The joint odds of all results stay the same."
+answer: "In a finite ideal circuit, every mid-circuit measurement with finitely many outcomes can move to the end. Classical conditions become quantum controls, and helper qubits keep the results that are still needed. The odds of every combination of results stay the same."
 myth:
   claim: "Deferring measurement leaves exactly the same joint state as measuring early."
   truth: "The final results and the states that go with them agree. Before the last measurement, the deferred circuit can still hold a superposition that an early measurement has already ended."
@@ -19,13 +19,13 @@ There is one catch. The part that holds the number may be needed again for somet
 
 In the lab, the number sits in q0, the control. q1, the target, is flipped if the number is 1. With "Use q0 again?" set to Yes, q0 goes through one more step, called H, which splits and joins the parts of its wave. The spare slot is then a third qubit, q2, called the helper.
 
-The picture breaks because the slot is not a written number. Until it is read, the parts of the wave for 0 and for 1 are both still there, each one tied to the slot. Early reading leaves only one part. So the two ways agree on the final answers, but not on everything in between. The lab shows this with a different kind of reading, called XX or ZXX.
+The picture breaks because the slot is not a written number. Until it is read, the parts of the wave for 0 and for 1 are both still there, each one tied to the slot. Early reading leaves only one part. So the two ways agree on the final answers, but not on everything in between. The lab shows this with a different kind of reading, called XX or ZXX. Its average can differ between the two ways. The "maximum probability gap" is the largest difference between their final odds, and it is 0.
 
 </Depth>
 
 <Depth level="student">
 
-A finite ideal circuit can have a [mid-circuit measurement](/learn/mid-circuit/) and gates that depend on its result. The [deferred-measurement principle](https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#the-principle-of-deferred-measurement) says that you can move every such measurement to the end. Replace "if the result is 1, apply this gate" by a [controlled gate](/learn/controlled-gates/). The joint odds of all results stay the same. For each result, the other qubits are also left in the same state.
+A finite ideal circuit can have a [mid-circuit measurement](/learn/mid-circuit/) and gates that depend on its result. The [deferred-measurement principle](https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#the-principle-of-deferred-measurement) says that you can move every such measurement to the end. Replace "if the result is 1, apply this gate" by a [controlled gate](/learn/controlled-gates/). The joint odds stay the same: the chance of every combination of results. For each result, the other qubits are also left in the same state.
 
 Take q0 in |+⟩ and q1 in |0⟩. Early way: measure q0, and flip q1 if the result is 1. You get 00 or 11, each with chance 1/2. Deferred way: a CNOT gives (|00⟩ + |11⟩)/√2, and measuring both qubits at the end gives 00 or 11, each with chance 1/2.
 
@@ -43,7 +43,7 @@ Write the state before the measurement as $\sum_m|m\rangle|\psi_m\rangle$, where
 
 If the measured qubit is used again, a CNOT first copies its label into a fresh helper: $\sum_m|m\rangle|m\rangle_R|\psi_m\rangle$. This is not cloning, because it copies only the basis label. Later gates use $R$ only as a control, so its label does not change and it can be measured at the end. Tracing out $R$ removes the terms $|m\rangle\langle m'|$ with $m\ne m'$, exactly as an unread measurement does. Without the helper these terms stay: a CNOT leaves $|+\rangle|+\rangle$ unchanged and H on q0 gives 0 with certainty, where the early circuit gives $1/2$.
 
-The same works for every measurement with finitely many outcomes on a finite-dimensional system. Give outcome $m$ the Kraus operators $K_{m,r}$, with $\sum_{m,r}K_{m,r}^\dagger K_{m,r}=I$. The map
+The same works for every measurement with finitely many outcomes on a finite-dimensional system. Give outcome $m$ the [Kraus operators](/learn/channels/) $K_{m,r}$, with $\sum_{m,r}K_{m,r}^\dagger K_{m,r}=I$. The map
 
 $$
 V|\psi\rangle=\sum_{m,r}|m\rangle_R|r\rangle_EK_{m,r}|\psi\rangle

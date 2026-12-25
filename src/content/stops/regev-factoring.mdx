@@ -1,9 +1,9 @@
 ---
-description: "Explore how a multidimensional modular relation can yield a factoring relation."
-answer: "Regev's factoring approach uses multidimensional modular exponentiation, Fourier samples and lattice postprocessing to reduce per-run gate cost compared with standard Shor constructions, under stated assumptions."
+description: "See how products of powers of several numbers lead to the factors of N."
+answer: "Regev's factoring algorithm uses powers of several numbers at once, where Shor's uses one. For very large n-bit numbers one quantum run needs fewer gates, order n^1.5 in place of n² up to log factors. It needs about √n runs and a classical step that joins them. The first proof rests on an unproved assumption, and a later version has none."
 myth:
-  claim: "Regev's algorithm simply factors every integer with fewer total resources."
-  truth: "It trades several quantum runs and more workspace against per-run gate cost; assumptions and implementation costs matter."
+  claim: "Regev's algorithm factors every number with fewer total resources than Shor's."
+  truth: "It saves gates per run, not in all runs together. The first version needs more qubits, and concrete cost counts so far favor Shor's algorithm in total."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';

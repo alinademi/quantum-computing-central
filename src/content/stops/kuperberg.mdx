@@ -1,9 +1,9 @@
 ---
-description: "Combine dihedral coset phase states to cancel label bits."
-answer: "Kuperberg's algorithm combines phase states for the dihedral hidden subgroup problem in a quantum sieve, achieving subexponential time and memory in the input bit length for ideal oracle access."
+description: "Combine pairs of qubits with known labels until one of them shows a bit of a hidden shift."
+answer: "Kuperberg's algorithm solves the dihedral hidden subgroup problem for ideal access to the function. It makes many qubits with random known labels and pairs them, round after round, until a label shows one bit of the secret. For a secret of n bits, time and memory are 2 to a power of order √n. This is less than exponential and more than polynomial."
 myth:
   claim: "Pairing two phase states always produces the desired difference."
-  truth: "A measurement chooses sum or difference; the sieve needs suitable labels and successful branches."
+  truth: "A measurement gives the sum or the difference by chance. The sieve needs well-chosen labels and keeps only the useful results."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';

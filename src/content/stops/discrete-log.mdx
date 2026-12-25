@@ -1,9 +1,9 @@
 ---
-description: "Recover a tiny discrete logarithm from two-dimensional Fourier samples."
-answer: "Shor's discrete-log algorithm exploits an abelian hidden subgroup to find s in h=g^s for a cyclic subgroup with efficient reversible group operations and canonical polynomial-length element encodings, threatening Diffie-Hellman and elliptic-curve cryptography."
+description: "Find a secret exponent in a small cyclic group from pairs of Fourier samples."
+answer: "Shor's discrete-log algorithm finds the secret s in h = g^s, where the powers of g repeat after r steps. Each run gives a pair of numbers tied to s by one equation, and a few runs are enough. If the group operations are efficient circuits, the time is polynomial in the length of r. A large fault-tolerant quantum computer could break Diffie-Hellman and elliptic-curve cryptography this way."
 myth:
-  claim: "Larger elliptic-curve keys retain the same exponential protection against Shor’s algorithm as against generic classical attacks."
-  truth: "Shor’s cost is polynomial in key length under efficient group access; concrete fault-tolerant resource costs may still be large."
+  claim: "Larger elliptic-curve keys keep the same exponential protection against Shor's algorithm as against generic classical attacks."
+  truth: "Shor's cost grows only like a power of the key length. The concrete cost on a fault-tolerant machine may still be large."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';

@@ -15,41 +15,25 @@ import { guess } from '../../lib/sims/phase-estimation.ts';
 
 A wheel turns by the same secret amount each time you press a button. How big is one turn?
 
-If the turn is small, one press shows almost nothing. So press 2 times, 4 times, 8 times. The small turn grows, and you can see it better. But after a full round the wheel looks the same as before. So you need the few presses too: they tell you the rough size, and the many presses tell you the fine part.
+After many presses a small turn grows and is easy to see. But full rounds do not show, so you need the few presses too.
 
-A quantum computer does all these numbers of presses at once. Each number of presses has its own small wave, and the wave is turned by the wheel's angle. A last step mixes the waves. They add up at the number that fits the secret turn, and they mostly cancel at the others.
+A quantum computer tries many numbers of presses at once, each with its own wave. A last step mixes the waves, and they add up at the best mark on a round scale. If the turn is exactly on a mark, you read it every time. Between two marks, you usually read a mark close by. So repeat. Each extra qubit doubles the marks and the presses.
 
-The result is a mark on a scale, like a ruler bent into a circle. If the secret turn is exactly on a mark, you read that mark every time. If it lies between two marks, you usually read a mark close by, but sometimes one that is farther away. So it is good to do it again and compare.
+This helps to find hidden repeats that break some codes, the energy of molecules, and answers to large sets of equations.
 
-More qubits put more marks on the scale. But each extra qubit doubles the number of presses.
-
-This helps to find hidden repeats in numbers, which can break some secret codes. It also helps to find the energy of molecules and to solve some large sets of equations.
-
-In the lab, "Control bits" is the number of qubits for the scale: 2 bits give 4 marks, 3 bits give 8. The eigenphase is the secret turn, as a part of a full round. Each bar is the chance to read one mark. "Phase grid spacing" is the distance between two marks. "Base-U calls" counts the presses.
-
-The picture breaks because nobody can look at the quantum wheel. One turn alone cannot be seen. It shows only when waves with different numbers of turns meet.
+The picture breaks because one quantum wheel alone shows nothing. The turn appears only when waves meet.
 
 </Depth>
 
 <Depth level="student">
 
-An eigenstate |u⟩ of a gate U only gets a phase: U|u⟩ = e^(2πiφ)|u⟩. We measure φ in full turns, from 0 up to 1, so φ = 0.25 is a quarter turn. On |u⟩ alone this is a global phase, and no measurement can show it. [Phase kickback](/learn/phase-kickback/) moves it to control qubits, where it can be seen.
+An eigenstate |u⟩ of U only gets a phase: U|u⟩ = e^(2πiφ)|u⟩, with φ in turns. [Phase kickback](/learn/phase-kickback/) moves it to t control qubits. The part |k⟩, for k from 0 to 2ᵗ − 1, gets U k times, which is k · φ turns. The inverse [QFT](/learn/qft/) finds the y that fits, and y/2ᵗ is the estimate.
 
-**Step 1: collect the phase.** Take t control qubits, each in |+⟩. Together they hold all numbers k from 0 to 2ᵗ − 1 with equal amplitudes. The control bit with value 1 switches U on, the bit with value 2 switches U², the next one U⁴, and so on. So the part k gets U exactly k times, and its phase is k · φ turns. The target |u⟩ does not change.
+**Example.** φ = 0.25, t = 2: the parts turn by 0°, 90°, 180°, 270°. This fits y = 1 exactly, so you always read 1. For φ = 0.7, 4φ = 2.8, and you read 3 with chance about 88%.
 
-**Step 2: read it.** The inverse [quantum Fourier transform](/learn/qft/) compares this pattern with the pattern of each number y, which has k · y/2ᵗ turns. If φ = y/2ᵗ, all parts line up and you read y for sure.
+**Limits.** The nearest y has a chance of at least 4/π², about 40%. One full turn equals 0, so count errors around the circle. You need 2ᵗ − 1 controlled uses of U and a target close to the eigenstate.
 
-**Example.** Let φ = 0.25 and t = 2. The parts k = 0, 1, 2, 3 are turned by 0°, 90°, 180°, 270°. For y = 1, part k is turned back by k · 90°. All four parts are at 0°, and the chance is 1. For y = 0 nothing is turned back, and the four directions cancel. So do y = 2 and y = 3.
-
-**Between the marks.** Now φ = 0.7 and t = 2. Then 2ᵗφ = 2.8. You read 3, which means 0.75, with a chance of about 88%. The other three numbers share the rest. With t = 3 you have 5.6. You read 6, again 0.75, with about 58%, and 5, which is 0.625, with about 26%. The nearest number always has a chance of at least 4/π², about 40%. Phases lie on a circle, and 1 turn is the same as 0. So count the distance around the circle.
-
-**How to be more sure.** Repeat, and take a value that most runs are close to. Or use more control qubits than you need. To be within 1/2ⁿ of φ, take n + 3 of them: a larger error then has a chance below 7%.
-
-**What it costs.** You need U with a control, and its powers. If you have only U itself, you use it 1 + 2 + 4 + ... = 2ᵗ − 1 times. So one more bit doubles the work.
-
-**The target matters.** If the target is a superposition of eigenstates, with amplitudes c₁, c₂ and so on, a run gives an estimate of the phase φⱼ with chance |cⱼ|². So you need a target with a large part of the eigenstate you want.
-
-**Where it is used.** In [Shor's algorithm](/learn/shor/) the phase gives a hidden period. In [chemistry](/learn/electronic-structure/) it gives the energy of a molecule. [HHL](/learn/hhl/) uses it for linear equations. [Iterative phase estimation](/learn/iterative-qpe/) does the same with one control qubit that is used again and again.
+It is the core of [Shor](/learn/shor/), [chemistry](/learn/electronic-structure/) and [HHL](/learn/hhl/).
 
 </Depth>
 
@@ -91,7 +75,7 @@ $$
 
 For $\varepsilon=0.01$ these are 6 extra qubits. The same bound is in [Cleve et al. (1997), Appendix C](https://arxiv.org/pdf/quant-ph/9708016v1#page=17). The tail falls only like $1/K$. So rare large errors weigh much in an average: for a phase in the middle between two grid values the root mean square error is of order $2^{-t/2}$, while most runs are within a few times $2^{-t}$.
 
-**Cost.** If powers of $U$ are built by repeating it, there are $M-1$ controlled uses of $U$, which is $O(2^n/\varepsilon)$ with the size above. Repeating is cheaper: $t=n+1$ fails with probability below $1/3$, and the target stays $|u\rangle$. After $O(\log(1/\varepsilon))$ runs, take a value that more than half of the results are within $2^{-n}$ of. With probability at least $1-\varepsilon$ it is within $2\cdot2^{-n}$ of $\phi$. This takes $O(2^n\log(1/\varepsilon))$ uses. In some problems $U^{2^j}$ has its own short circuit, as for the modular multiplication in [order finding](/learn/order-finding/). Then the gate count can be polynomial in $t$. The inverse transform adds $O(t^2)$ gates.
+**Cost.** If powers of $U$ are built by repeating it, there are $M-1$ controlled uses of $U$, which is $O(2^n/\varepsilon)$ with the size above. Repeating is cheaper: $t=n+1$ fails with probability below $1/3$, and the target stays $|u\rangle$. After $O(\log(1/\varepsilon))$ runs, take a value that more than half of the results are within $2^{-n}$ of. With probability at least $1-\varepsilon$ it is within $2\cdot2^{-n}$ of $\phi$. This takes $O(2^n\log(1/\varepsilon))$ uses. In some problems $U^{2^j}$ has its own short circuit, as for the modular multiplication in [order finding](/learn/order-finding/). Then the gate count can be polynomial in $t$. The inverse transform adds $O(t^2)$ gates. [Iterative phase estimation](/learn/iterative-qpe/) uses one control qubit again and again.
 
 **General target.** For $\sum_jc_j|u_j\rangle$ with orthonormal eigenstates, the reading $y$ has probability $\sum_j|c_j|^2p_j(y)$, where $p_j$ belongs to $\phi_j$. The eigenstates keep the terms apart, so they do not interfere. After the reading, the amplitude of $|u_j\rangle$ is proportional to $c_j$ times the amplitude of $y$ for $\phi_j$. If all phases are on the grid, only the eigenstates with $\phi_j=y/M$ are left.
 
@@ -100,6 +84,8 @@ For $\varepsilon=0.01$ these are 6 extra qubits. The same bound is in [Cleve et 
 **What it does not say.** This is not a general speedup for eigenvalues of a matrix that is written down. The cost of building the controlled powers and of preparing a good target must be added.
 
 </Depth>
+
+In the lab, "Control bits" is the number of qubits for the scale: 2 bits give 4 marks, 3 bits give 8. The eigenphase is the secret turn, as a part of a full turn. Each bar is the chance to read one mark. "Phase grid spacing" is the distance between two marks. "Base-U calls" counts the uses of U, if its powers are built by repeating it.
 
 <Lab title="Estimate an eigenphase" intro="Choose the number of control bits and a phase, on the grid or off it. Compare the chances of the integers, then measure one fresh register at a time." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the controlled powers and the target are made. The lab starts from the ideal phases on the controls. Base-U calls count uses of U if its powers are built by repeating it, not elementary gates.">
   <Guess {...guess} />

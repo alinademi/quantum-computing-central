@@ -61,7 +61,7 @@ This is the [Hadamard test](/learn/hadamard-test/) with $U=\mathrm{SWAP}$. The r
 
 **Equality test.** Equal pure states always give 0. Other pairs pass $k$ independent runs with chance $((1+F)/2)^k$. This is $2^{-k}$ only for $F=0$. If it is promised that unequal states have $|\langle\psi|\varphi\rangle|\le c<1$, the error is one-sided and at most $((1+c^2)/2)^k$. Without such a promise no fixed $k$ is enough.
 
-**Mixed states and correlated inputs.** For a joint input $\tau$, $p(0)=(1+\operatorname{tr}(\mathrm{SWAP}\,\tau))/2$. For independent mixed states $\tau=\rho\otimes\sigma$ this is $(1+\operatorname{tr}(\rho\sigma))/2$. The number $\operatorname{tr}(\rho\sigma)$ is not their Uhlmann fidelity in general, and equal mixed states can give 1: for $\rho=\sigma=I/2$, $p(1)=1/4$. If the inputs are not independent, the result says little about the two parts. The singlet $(|01\rangle-|10\rangle)/\sqrt2$ always gives 1, although both of its qubits have the reduced state $I/2$.
+**Mixed states and correlated inputs.** For a joint input $\tau$, $p(0)=(1+\operatorname{tr}(\mathrm{SWAP}\,\tau))/2$. For independent mixed states $\tau=\rho\otimes\sigma$ this is $(1+\operatorname{tr}(\rho\sigma))/2$. The number $\operatorname{tr}(\rho\sigma)$ is not their Uhlmann fidelity in general, and equal mixed states can give 1: for $\rho=\sigma=I/2$, $p(1)=1/4$. If the inputs are not independent, the formula with $\rho$ and $\sigma$ fails. The singlet $(|01\rangle-|10\rangle)/\sqrt2$ always gives 1, although each of its qubits has the reduced state $I/2$.
 
 **Gates.** For two registers of $n$ qubits, the controlled swap is $n$ [controlled swaps](/learn/fredkin/) of single qubits with the same control, not one elementary gate.
 

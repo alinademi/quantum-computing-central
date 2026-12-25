@@ -48,6 +48,7 @@ test('Given each setting, then every title, note, start, label and row reads as 
   assert.deepEqual(steps.map(s=>s.title),['Start state','H on q0','Controlled SWAP on q0, q1, q2','H on q0','Measure only helper q0'],at);
   assert.equal(steps[3].note,'Started as '+start+', after H: Measure q0 only. Its chance of 0 minus its chance of 1 equals the squared overlap of the two states.');
   assert.deepEqual(steps[3].diagram!.measureWires,[0]);
+  if(theta==='180')q.probs(steps[0].state!).forEach((p,i)=>close(p,i===(a==='1'?3:1)?(a==='0'||a==='1'?1:.5):i===3&&a[0]==='+'?.5:0));
   const end=steps[4];
   assert.equal(end.note,'Every shot starts from a fresh pair of states and a fresh helper. An estimate below 0 comes from the randomness of the shots. The exact squared overlap is never negative.');
   assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['2 × chance of 0 − 1',shown],['Squared overlap, computed directly',shown]],at);

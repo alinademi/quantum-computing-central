@@ -56,7 +56,7 @@ The strongest attack that failed: leaving out small angles, to break the bound 2
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
-- UNRESOLVED as an own proof: the exact circuit with O(n(log n)² log log n) gates. It is cited with its theorem. Next step: go through section 7 and the multiplication step of that paper.
+- No own proof of the exact circuit with O(n(log n)² log log n) gates. It is a deep published theorem. The page reports it with authors, theorem and place, so its status is SOURCE-VERIFIED (science rules, Science).
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
 ## Changed claims, 2026-12-25, revision 1e4310e55609313bb7a83e82bb0e68d45339d91f
@@ -69,3 +69,11 @@ The strongest attack that failed: leaving out small angles, to break the bound 2
 | qf-13 | Formula for L equal amplitudes; N = 16, every third place: about 84% at 0, 5 and 11 | PROVEN | Proof 4; test |
 | qf-14 | Almost every list needs Ω(2^n) gates on two qubits to load exactly | PROVEN | Proof 5 |
 | qf-15 | Guess: 000, 010, 100, 110 | PROVEN | Proof 4 with r = 4, N = 8 |
+
+### After the ten lessons were joined
+
+Checked again with another script: the circuit against the definition for every basis state with 1 to 5 qubits; the error without the gates k > m for 3 to 7 qubits, every m and 12 random states each, at most 0.15 of the bound 2πn/2^m; and the readings 0, 5 and 11 of the example, 0.842216 together. Cleve and Watrous p. 3 and Coppersmith PDF p. 7 were opened again and hold their claims.
+
+The lab paragraph now says what the inverse transform is. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+Another script changed each number in the lab file by +1 and by −1, 8 of the 32 changes inside lists, and ran each one over all settings, 260 steps and 261560 draws (0, 1/2 and 1 − 2^−53 among them). 29 changed a text, number, Guess or draw, and the tests saw all 29. The other 3 changed none.

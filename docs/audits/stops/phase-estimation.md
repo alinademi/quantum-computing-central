@@ -52,7 +52,7 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F1, P2, L17, L23, L25, L31: Scope items without what a reader needs: a worked example with numbers, what a phase near 1 does, the reason for 4/π² and for the register size with its source, the need for a control, for powers and for an eigenstate, the phase of U itself, repeats and rare large errors, and the lab words for the kid. Fixed in 58cbc08c228cbede1fd16445b4ec11f90ffbeb31. The kid and student texts were then cut to the 80 to 150 words that `algorithms-coverage.test.ts` asks for: details moved to the engineer text, and the lab words to a paragraph above the lab, in 8a2ffc86d185da8f0ee3c297c33beca3ff0b4b5f.
 - F2, P2, S: pe-10. New Guess: two control bits and phase 0.95. Fixed in 58cbc08c228cbede1fd16445b4ec11f90ffbeb31.
 - F3, P3, `docs/references.md`: the link to Cleve and others opens at the section. Fixed in 17978b3e86fb24974642b615986c2e20746403dc.
-- Not fixed here, P3, `src/components/tools/PhaseGrid.astro` (shared by six lessons): rounded chances have no "≈", and line 16 speaks of Monte Carlo means and option values on this page too.
+- P2, `src/components/tools/PhaseGrid.astro` (shared by six lessons): rounded chances had no "≈", and line 16 spoke of Monte Carlo means and option values on this page too. Fixed after the join in 9335d76e3a836e3a51c6643394c55157d46c2d43.
 
 The strongest attack that failed: phases between two grid values on 1 to 8 bits, to find a nearest value with a chance below 4/π².
 
@@ -71,3 +71,11 @@ The strongest attack that failed: phases between two grid values on 1 to 8 bits,
 | pe-14 | Root mean square error of order 2^(−t/2) in the middle between two values | PROVEN | Proof 7 |
 | pe-15 | e^(iα)U moves the estimate by α/2π | PROVEN | Proof 5 |
 | pe-16 | Guess: 0 | PROVEN | 4 · 0.95 = 3.8, so d = −0.2 for y = 0 |
+
+### After the ten lessons were joined
+
+Checked again with another script: 1010 phases with 1 to 10 control qubits. The nearest value never falls below 4/π² (smallest 0.4052851), and P(|d| > K)(2K − 1) stays below 0.398 for K = 1 to 64. The register size holds for nine values of ε, with 6 extra qubits for 0.01. The root mean square error at a tie is 0.375 times 2^(−t/2). Cleve and others pp. 10, 11, 17 and 18 were opened again. The page now says "the same tail bound", because the register size in that appendix is stated for another error (see the slip above).
+
+`PhaseGrid.astro` is used by phase-estimation, quantum-counting, amplitude-estimation, qpca, mc-speedup and option-pricing. All six have a historical record in coverage.json; no reviewed lesson tracks the file. Rounded chances now carry "≈", and the note on decoded values stands only where a lab decodes them, with the right number of decimals. Before, 120 of the 300 chances on this page were rounded with no mark. `chance-text.test.ts` runs all settings of the six labs; with the old component 1 of its 4 tests fails. In Chromium all 20 settings of this page agree with the closed form, 300 chances, and the other five labs ran in all 382 settings with no console error. Fixed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+Another script changed each number in the lab file by +1 and by −1, 24 of the 34 changes inside lists, and ran each one over all settings, 220 steps and 221320 draws (0, 1/2 and 1 − 2^−53 among them). 25 changed a text, number, Guess or draw, and the tests saw all 25. The other 9 changed none.

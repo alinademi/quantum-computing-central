@@ -64,7 +64,7 @@ All opened logged out on 2026-12-25, HTTP 200. No copy is in Git, because no lic
 
 A separate Python script drove the comparison with the built page in Chromium: all 32 settings, every row and the reason line, 0 differences, no console error. Odd orders: 4 mod 21, 11 mod 35, 4 mod 33. Halfway −1: 5 mod 21, 2 and 8 mod 33. Shared factor: 8 settings. The four rounds of "Finish the example" were checked by hand again and not changed.
 
-The old lab file fails 2 of the 4 new tests. One script made 92 single changes; 17 are not seen by the tests. They were run over all 32 settings and changed no text or number: orders of the two arguments of a gcd, parts of the check for proper factors that never differ for these N, and the two Guess branches that do not run. Adding 1 to each of the 24 numbers leaves 5 unseen: 3 compare a gcd of an odd N with 2 in place of 1, 2 are in the Guess branches that do not run.
+The old lab file fails 2 of the 4 new tests. One script made 92 single changes; 17 are not seen by the tests. They were run over all 32 settings and changed no text or number: orders of the two arguments of a gcd, parts of the check for proper factors that never differ for these N, and the two Guess branches that do not run. Another script changed each number in the lab file by +1 and by −1, 30 of the 48 changes inside lists, and ran each one over all settings, 56 steps (this lab has no draws). 39 changed a text, number, Guess or draw, and the tests saw all 39. The other 9 changed none.
 
 ## Findings of the whole-lesson audit
 
@@ -94,3 +94,7 @@ The strongest attack that failed: every odd N < 1200 with at least two primes an
 | sh-15 | Number field sieve: about exp(c n^(1/3)(log n)^(2/3)), heuristic; faster growth than any power of n | SOURCE-VERIFIED for the formula, PROVEN for the growth | Shor p. 15; n^(1/3) grows faster than any multiple of log n |
 | sh-16 | 2019 and 2025 estimates for RSA-2048 with their conditions | SOURCE-VERIFIED | Manifest |
 | sh-17 | The first version is from 1994 | SOURCE-VERIFIED | Shor p. 1 |
+
+### After the ten lessons were joined
+
+A paragraph now explains each lab label. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.

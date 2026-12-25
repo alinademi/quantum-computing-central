@@ -78,3 +78,9 @@ The strongest attack that failed: the best classical play for n = 2 and 3 over a
 - Screen reader (#587). Browsers other than Chromium.
 - Simon’s own paper (1994, 1997): only copies on course sites were found, so this audit did not use them. The earlier audit read one.
 - The proof of Koiran, Nesme and Portier was not redone. Their Theorem 1 was read with its conditions.
+
+### After the ten lessons were joined
+
+Checked again with another script. The sum of 1/(2^j − 1) is 1.606695, so the mean is below n + 0.6067; the product of (1 − 2^(−j)) is above 0.288788. The failure bound holds for every list of up to 4 samples in 1 to 3 dimensions. The classical bound holds for every set of T queries with n = 2 to 4, and the query list of the upper bound contains a pair for every s for n = 1 to 8. 2^20 doors take 1283.4 on average. The lab paragraph now says what "Readout" shows. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+Another script changed each number in the lab file by +1 and by −1, 18 of the 36 changes inside lists, and ran each one over all settings, 63 steps and 63378 draws (0, 1/2 and 1 − 2^−53 among them). 30 changed a text, number, Guess or draw, and the tests saw all 30. The other 6 changed none. This gives the same counts as the run above.

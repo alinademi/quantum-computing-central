@@ -67,3 +67,9 @@ The strongest attack that failed: every one-query classical plan on all four fun
 
 - Screen reader (#587). Browsers other than Chromium.
 - Tapp 1997: no text of his was looked for.
+
+### After the ten lessons were joined
+
+Read again with other eyes; the proofs hold. The student level says that a call is a query. The lab paragraph now says what "Readout" shows. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+Another script changed each number in the lab file by +1 and by −1, 36 of the 46 changes inside lists, and ran each one over all settings, 24 steps and 24144 draws (0, 1/2 and 1 − 2^−53 among them). 41 changed a text, number, Guess or draw, and the tests saw all 41. The other 5 changed none. This gives the same counts as the run above.

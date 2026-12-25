@@ -43,11 +43,11 @@ All opened logged out on 2026-12-25, HTTP 200. No copy is in Git, because no lic
 
 A separate Python script with an exact sum drove the comparison with the built page in Chromium: all 36 settings, every row, 0 differences, no console error. Chance of a convergent with the right denominator for N = 35, a = 2: 0, 0.114756 and 0.292343 with 4, 6 and 8 bits.
 
-The old lab file has no function for the "≈" mark, so the new test file does not load with it. With that one function added, 3 of the 5 new tests fail. One script made 61 single changes; 3 are not seen by the tests: `<` to `<=` in the old size check, and two notes that no page shows. They were run over all 36 settings with 53 draws each and changed no text, number, zero or draw. Adding 1 to each of the 11 numbers: all are seen.
+The old lab file fails 2 of the 5 new tests, and the old tool had no "≈". One script made 56 single changes; 3 are not seen by the tests: `<` to `<=` in the line of the Guess, and two notes that no page shows. The first was run over all 36 settings with 53 draws each and changed no text, number, zero or draw. The notes are not on the page. Another script changed each number in the lab file by +1 and by −1, 4 of the 22 changes inside lists, and ran each one over all settings, 72 steps and 36216 draws (0, 1/2 and 1 − 2^−53 among them). 16 changed a text, number, Guess or draw, and the tests saw all 16. The other 6 changed none.
 
 ## Findings
 
-- F1, P2, S: of-13. New Guess: 64/256 for order 12. Fixed in dc23a06c520e30e7cbe9fca768be8dd7206d8da1.
+- F1, P2, S: of-13. First new Guess: 64/256 for order 12, in dc23a06c520e30e7cbe9fca768be8dd7206d8da1. That is the same fraction as 4/16 in the start readout, so it was changed again to 85/256 in 9335d76e3a836e3a51c6643394c55157d46c2d43.
 - F2, P2, S: of-10. Only outcomes with a chance above 0 are listed. Fixed in dc23a06c520e30e7cbe9fca768be8dd7206d8da1.
 - F3, P2, L31, L33: of-07. Fixed in dc23a06c520e30e7cbe9fca768be8dd7206d8da1.
 - F4, P2, `src/components/tools/ModularOrbit.astro`: of-11. Fixed in dc23a06c520e30e7cbe9fca768be8dd7206d8da1.
@@ -74,3 +74,9 @@ The strongest attack that failed: every N < 70, every order and every s, to find
 | of-19 | A kept candidate is a multiple of r | PROVEN | Proof 6 |
 | of-20 | U^(2^j) is one multiplication by a constant found by repeated squaring | PROVEN | U^m multiplies by a^m |
 | of-21 | A polynomial-time classical method would also factor N | PROVEN for a randomized method | The reduction in shor |
+
+### After the ten lessons were joined
+
+The page now sets its register rule beside the one of phase-estimation. t = 2n asks only for the nearest value, and a miss is repeated. For 2n + 1 correct bits the error is at most 2^(−2n−1) < 1/(2N²) because N < 2^n, so Legendre applies, and two fractions with denominators below N cannot both be that close, because 2·2^(−2n−1) < 1/N². Checked with 5817 cases, N below 24, every r and s, at both ends of the allowed error: the last convergent with a denominator below N is s/r each time.
+
+The cost line now has its reason: a product mod N is O(n) additions mod N of O(n) gates each. A paragraph explains each lab label. The mark for rounded chances moved to `chance-text.ts`. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.

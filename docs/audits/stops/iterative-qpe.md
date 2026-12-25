@@ -41,7 +41,7 @@ All opened logged out on 2026-12-25, HTTP 200. No copy is in Git, because no lic
 
 A separate Python script with a sum over the full register drove the comparison with the built page in Chromium: 20 settings, 70 steps, every shown chance within the rounding to whole percents, no console error. Best result for 0.95 with 3 bits is 0, chance 0.577521. Without the turn back, 0.375 with 3 bits gives 3 with chance 0.0732 and 7 with 0.4268.
 
-The old lab file fails 3 of the 6 new tests. One script made 105 single changes in the lab file (condition, operator, index, text, argument); 12 are not seen by the tests. They were run over all 20 settings, 480 more register and phase pairs and 53 draws per step. 11 changed no text, number, zero or draw. One, dropping `Math.round`, moves values by less than 1e-14 and makes no zero positive in any setting; it flips one draw that lies on a boundary. Adding 1 to each of the 41 numbers leaves 11 unseen: 4 in the shortcut for exact phases or the wrap of a phase below 1, 3 in which round and value the Guess reads, 4 in the two Guess branches that do not run.
+The old lab file fails 3 of the 6 new tests. One script made 105 single changes in the lab file (condition, operator, index, text, argument); 12 are not seen by the tests. They were run over all 20 settings, 480 more register and phase pairs and 53 draws per step. 11 changed no text, number, zero or draw. One, dropping `Math.round`, moves values by less than 1e-14 and makes no zero positive in any setting; it flips one draw that lies on a boundary. Another script changed each number in the lab file by +1 and by −1, 16 of the 82 changes inside lists, and ran each one over all settings, 70 steps and 70420 draws (0, 1/2 and 1 − 2^−53 among them). 61 changed a text, number, Guess or draw, and the tests saw all 61. The other 21 changed none. For this lab the run also had 540 more register and phase pairs.
 
 ## Findings
 
@@ -70,3 +70,7 @@ The strongest attack that failed: superposed targets with random weights and off
 | iq-14 | t(t − 1)/2 controlled phases more with t controls | PROVEN | One for each pair of controls in the inverse QFT |
 | iq-15 | Kitaev: repeats that grow like log(t/ε), final error 2^(−(t+2)); can fail on the grid | PROVEN; SOURCE-VERIFIED | Proof 4. At φ = 1/8, j = 0, sine and cosine are both 0.7071 to four digits, so all readings can come out wrong with a chance above 0. A first draft said "never certain, not even on the grid". That was false: for φ = 0 the cosine reading is sure, and the worst sine reading leaves an error of 1/8, which the method allows. Corrected in 27cc519c16b3a7a40e1ba4153afafa8b5399d42f |
 | iq-16 | 0.95 with three bits is nearest to 0 on the circle | PROVEN | 0.05 away, against 0.075 for 7/8 |
+
+### After the ten lessons were joined
+
+A paragraph now explains each lab label. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43. The rule for extra bits is the one of phase-estimation, because the odds are the same.

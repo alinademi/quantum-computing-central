@@ -66,7 +66,7 @@ The strongest attack that failed: all 896 bent functions of 4 bits with all 16 s
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
-- UNRESOLVED as an own proof: the number theory under hs-07 (class group action, cost of one evaluation under GRH) and Kuperberg's theorem. They are reported with place and assumptions. Next step: a separate ticket for a proof of the evaluation bound, if the site wants more than a cited theorem.
+- No own proof of the number theory under hs-07 (class group action, cost of one evaluation under GRH) or of Kuperberg's theorem. Both are deep published theorems. The page reports them with authors, theorem, place and assumptions, so their status is SOURCE-VERIFIED (science rules, Science).
 - The papers on the IACR archive named above.
 
 ## Changed claims, 2026-12-25, revision e4899c0e8e69471ae3e19f17ec42478b1a482829
@@ -80,3 +80,11 @@ The strongest attack that failed: all 896 bent functions of 4 bits with all 16 s
 | hs-15 | One-point f needs Ω(2^(n/2)) queries | PROVEN | Proof 5 |
 | hs-16 | Student example, s = 01; AND needs three ordinary queries to be sure | PROVEN | Proof 6; Lab |
 | hs-17 | Guess: 25% | PROVEN | (1/2)² |
+
+### After the ten lessons were joined
+
+Checked again with another script: the page example and all four shifts of AND, and the four Legendre steps with exact transforms for p = 3, 5, 7, 11, 13, 17 (all shifts) and 31, 61, 101 (four shifts each). The chance is (1 − 1/p)² each time. The cited pages were opened again: van Dam p. 1, 3, 5, 6; Rötteler p. 9, 10, 12; Childs and others 2013 p. 6; Childs, Jao and Soukharev p. 11; Kuperberg p. 7. Each holds its claim. Rötteler counts one query to g and one to the dual, as the page does.
+
+The page now says what an isogeny, the endomorphism ring, its discriminant and the class group are (53593a6ff830250d71655c5936909c0ce2d4e38a); these are definitions, as in section 2 of Childs, Jao and Soukharev. Two long paragraphs were split.
+
+Another script changed each number in the lab file by +1 and by −1, 26 of the 44 changes inside lists, and ran each one over all settings, 36 steps and 36216 draws (0, 1/2 and 1 − 2^−53 among them). 39 changed a text, number, Guess or draw, and the tests saw all 39. The other 5 changed none.

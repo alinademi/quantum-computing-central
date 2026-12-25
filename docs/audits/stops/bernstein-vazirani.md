@@ -66,3 +66,9 @@ The strongest attack that failed: the best classical play for n ≤ 3, and 400 r
 
 - Screen reader (#587). Browsers other than Chromium.
 - With an unknown b, a classical method needs one more query to learn b too. This is not on the page.
+
+### After the ten lessons were joined
+
+Checked again with another script: the chance (1 − 2d/N)² for every string t and the same 876 functions as in deutsch-jozsa. No difference. The lab paragraph now says what "Readout" shows. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+Another script changed each number in the lab file by +1 and by −1, 20 of the 28 changes inside lists, and ran each one over all settings, 84 steps and 84504 draws (0, 1/2 and 1 − 2^−53 among them). 21 changed a text, number, Guess or draw, and the tests saw all 21. The other 7 changed none. This gives the same counts as the run above.

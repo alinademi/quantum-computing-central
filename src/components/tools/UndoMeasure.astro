@@ -2,25 +2,28 @@
 import { stableId } from '../../lib/uid.ts';
 // Two stories, one toy measurement (a qubit, a one-qubit pointer, n air molecules): each dot is one simulated run drawn with
 // the Born rule from the odds that story predicts, so the reader sees which tests could tell "collapse" from "only gates" apart.
-import { SHOTS, AIR, PER, TESTS, TEST_NAME, STORY_NAME, COLLAPSE_SCOPE, testSteps, chanceTexts, gapText, overlapText, report, valueText } from '../../lib/sims/measurement-problem.ts';
+import {
+  SHOTS, AIR, TESTS, TEST_NAME, STORIES, STORY_NAME, STORY_TEXT, START_STEP, POINTER_STEP, airStep, AIR_LABEL, AIR_HINT, CAPTION, NOTE,
+  testSteps, chanceTexts, gapText, overlapText, report, valueText,
+} from '../../lib/sims/measurement-problem.ts';
 const uid = stableId('um-', Astro.url.pathname);
 const n0 = AIR.start, ov = overlapText(n0), [a0, b0] = chanceTexts('read', n0);
 ---
 <qce-undo-measure class="tool">
   <ol class="steps">
-    <li>The qubit started as 0, then a Hadamard gate: equal amplitudes for 0 and 1.</li>
-    <li>A pointer, started at 0, records the qubit with a CNOT gate: it reads 0 where the qubit is 0 and 1 where it is 1.</li>
-    <li data-step-air>No air molecules bump into the pointer.</li>
+    <li>{START_STEP}</li>
+    <li>{POINTER_STEP}</li>
+    <li data-step-air>{airStep(n0)}</li>
     <li data-step-test>{testSteps.read}</li>
   </ol>
 
   <div class="air">
     <div class="row">
-      <label for={`${uid}-n`}>Air molecules that bump into the pointer</label>
+      <label for={`${uid}-n`}>{AIR_LABEL}</label>
       <output for={`${uid}-n`} class="doto">{n0}</output>
     </div>
     <input id={`${uid}-n`} type="range" min={AIR.min} max={AIR.max} step={AIR.step} value={n0} aria-valuetext={valueText(n0)} />
-    <p class="hint">Each molecule keeps a weak record of the reading: its two possible states overlap {PER}. The overlaps multiply.</p>
+    <p class="hint">{AIR_HINT}</p>
   </div>
 
   <fieldset class="tests">
@@ -29,8 +32,7 @@ const n0 = AIR.start, ov = overlapText(n0), [a0, b0] = chanceTexts('read', n0);
   </fieldset>
 
   <dl class="stories">
-    <div><dt>{STORY_NAME.collapse}</dt><dd>The pointer's record is a collapse: the state jumps to one reading, with Born odds. {COLLAPSE_SCOPE}</dd></div>
-    <div><dt>{STORY_NAME.unitary}</dt><dd>Only gates act until the final test. Its measurement is the first time the Born rule is used.</dd></div>
+    {STORIES.map((s) => <div><dt>{STORY_NAME[s]}</dt><dd>{STORY_TEXT[s]}</dd></div>)}
   </dl>
 
   <dl class="stats">
@@ -42,11 +44,7 @@ const n0 = AIR.start, ov = overlapText(n0), [a0, b0] = chanceTexts('read', n0);
 
   <figure>
     <canvas aria-hidden="true"></canvas>
-    <figcaption>
-      Each dot is one simulated run of steps 1 to 4 in that story, its result drawn at random with the story's Born rule odds.
-      In each story, the top row holds the runs that gave 0 and the bottom row the runs that gave 1. The short upright line marks the count the story predicts.
-      A new setting starts a new batch.
-    </figcaption>
+    <figcaption>{CAPTION}</figcaption>
   </figure>
 
   <div class="tool-controls">
@@ -54,16 +52,12 @@ const n0 = AIR.start, ov = overlapText(n0), [a0, b0] = chanceTexts('read', n0);
   </div>
 
   <p class="tool-readout" aria-live="polite">{report('read', n0)}</p>
-  <p class="note">
-    A toy model with ideal, noise-free parts, one start state and real amplitudes only. The pointer is one qubit standing in for a meter made of many atoms,
-    and each air molecule is one qubit. A collapse after the air instead of at the pointer gives the same odds as story A.
-    The tool shows what each story predicts. It does not say which one is true.
-  </p>
+  <p class="note">{NOTE}</p>
 </qce-undo-measure>
 
 <script>
   import {
-    SHOTS, PER, STORIES, STORY_NAME, testSteps, chances, chanceTexts, gapText, overlapText, report, valueText, rowLabel, shot, rate, layout, cell, tickX,
+    SHOTS, PER, STORIES, STORY_NAME, airStep, testSteps, chances, chanceTexts, gapText, overlapText, report, valueText, rowLabel, shot, rate, layout, cell, tickX,
     type Layout, type Story, type Test, type Bit,
   } from '../../lib/sims/measurement-problem.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
@@ -140,8 +134,7 @@ const n0 = AIR.start, ov = overlapText(n0), [a0, b0] = chanceTexts('read', n0);
       const show = () => {
         out.textContent = String(n);
         slider.setAttribute('aria-valuetext', valueText(n));
-        $('[data-step-air]').textContent = n === 0 ? 'No air molecules bump into the pointer.'
-          : `${n} air ${n === 1 ? 'molecule bumps' : 'molecules bump'} into the pointer. Each keeps a weak record of the reading.`;
+        $('[data-step-air]').textContent = airStep(n);
         $('[data-step-test]').textContent = testSteps[test];
         const o = overlapText(n), ov = $('[data-ov]');
         ov.replaceChildren();

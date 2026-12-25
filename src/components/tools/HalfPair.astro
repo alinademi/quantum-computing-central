@@ -2,57 +2,55 @@
 import { stableId } from '../../lib/uid.ts';
 // Makes a two-qubit pair, shows its 4 by 4 density matrix and the partial trace over B, then measures only A on fresh pairs
 // with Born rule draws from the whole pair: the piles match the odds that A's 2 by 2 matrix gives, as the theory says.
-import { report, sumsText, pair, density, degrees, fromPercent, BATCH, CAP } from '../../lib/sims/partial-trace.ts';
-import { pct } from '../../lib/draw.ts';
+import {
+  report, sumsText, pair, density, degrees, fromPercent, percent, TESTS, START, P_LABEL, CNOT_LABEL, testLabel, valueText, MATRIX_CAPTION, PILES_HINT, NOTE,
+} from '../../lib/sims/partial-trace.ts';
 const uid = stableId('hpr-', Astro.url.pathname);
-const P0 = 50, p0 = fromPercent(P0);
-const valueText = (p: number) => `${pct(p)} chance of 1 on A in the 0/1 test: RY(${degrees(p)})`;
+const p0 = fromPercent(START);
 ---
 <qce-half-pair class="tool">
   <div class="setup">
     <div class="control">
       <div class="row">
-        <label for={`${uid}-p`}>p, the chance A reads 1 in the 0/1 test</label>
-        <span class="doto" data-value>{pct(p0)}</span>
+        <label for={`${uid}-p`}>{P_LABEL}</label>
+        <span class="doto" data-value>{percent(p0)}</span>
       </div>
-      <input id={`${uid}-p`} type="range" min="0" max="100" step="1" value={P0} aria-valuetext={valueText(p0)} />
+      <input id={`${uid}-p`} type="range" min="0" max="100" step="1" value={START} aria-valuetext={valueText(p0)} />
       <p class="hint">p sets the gate on A: RY(<span data-angle>{degrees(p0)}</span>). At 50% it does to 0 what a Hadamard gate does.</p>
     </div>
     <fieldset>
       <legend>Last step</legend>
-      <label><input type="radio" name={`${uid}-l`} value="linked" checked /> A CNOT from A to B</label>
-      <label><input type="radio" name={`${uid}-l`} value="free" /> No CNOT</label>
+      <label><input type="radio" name={`${uid}-l`} value="linked" /> {CNOT_LABEL}</label>
+      <label><input type="radio" name={`${uid}-l`} value="free" checked /> No CNOT</label>
     </fieldset>
   </div>
 
   <figure>
     <canvas data-matrix aria-hidden="true"></canvas>
     <figcaption>
-      <span>The trace cuts the pair's matrix into four 2 by 2 blocks and adds each block's two diagonal entries: that sum is one entry of A's matrix. A filled dot is an entry the trace adds. A ring is an entry it skips: B's bit differs between the row and the column. Dot area follows the entry's size. Here each entry is the amplitude of the row's ket times that of the column's ket.</span>
-      <span data-sums>{sumsText(density(pair(p0, true)))}</span>
+      <span>{MATRIX_CAPTION}</span>
+      <span data-sums>{sumsText(density(pair(p0, false)))}</span>
     </figcaption>
   </figure>
 
   <div class="tool-controls">
-    <button type="button" class="btn btn-sm" data-test="z">0/1 test, {BATCH} pairs</button>
-    <button type="button" class="btn btn-sm" data-test="x">+/− test, {BATCH} pairs</button>
-    <button type="button" class="btn btn-sm" data-test="y">+i/−i test, {BATCH} pairs</button>
+    {TESTS.map((t) => <button type="button" class="btn btn-sm" data-test={t}>{testLabel(t)}</button>)}
     <button type="button" class="btn btn-sm btn-line" data-clear>Clear</button>
   </div>
-  <p class="hint">Each pair is fresh. A is measured and B is left alone. Changing a setting reuses the random draws for a different preparation, not a second measurement of the same pair. Matrix and ket entries are rounded. The dots are results: a solid dot is the first result of the test, a ring is the second. The two percents above each test are the Born rule odds from A's 2 by 2 matrix. Most pairs a test holds: {CAP}.</p>
+  <p class="hint">{PILES_HINT}</p>
 
   <canvas data-piles aria-hidden="true"></canvas>
 
-  <p class="tool-readout" aria-live="polite">{report(p0, true, [])}</p>
-  <p class="note">A simulation of ideal qubits. The tool reaches one family of pairs: started as 00, a gate RY on A, then a CNOT or not. All amplitudes are real, and A's state stays in the x-z plane or on its z axis. Every result is drawn with the Born rule odds for the whole pair. Changing the pair clears the piles.</p>
+  <p class="tool-readout" aria-live="polite">{report(p0, false, [])}</p>
+  <p class="note">{NOTE}</p>
 </qce-half-pair>
 
 <script>
   import {
-    pair, density, traceB, kept, oddsPair, result, fromPercent, degrees, num, tidy, report, sumsText,
-    pileGrid, TESTS, NAMES, TEST_NAMES, BATCH, CAP, type Test, type Bit,
+    pair, density, traceB, kept, oddsPair, result, fromPercent, degrees, num, percent, report, sumsText, valueText,
+    pileGrid, TESTS, NAMES, TEST_NAMES, testLabel, BATCH, CAP, type Test, type Bit,
   } from '../../lib/sims/partial-trace.ts';
-  import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot, pct } from '../../lib/draw.ts';
+  import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   /** Pairs per ms while measuring; ms a new dot stays enlarged. */
   const RATE = 0.06, POP = 300;
@@ -68,7 +66,7 @@ const valueText = (p: number) => `${pct(p)} chance of 1 on A in the 0/1 test: RY
       const radios = [...this.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
       const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-test]')];
 
-      let p = fromPercent(+slider.value), linked = true;
+      let p = fromPercent(+slider.value), linked = radios.some((r) => r.checked && r.value === 'linked');
       let groups: Record<Test, Dot[]> = { z: [], x: [], y: [] };
       let shots: { test: Test; u: number }[] = [], pending: Test[] = [];
       let mc: CanvasRenderingContext2D | null = null, mw = 0, mh = 0, pc: CanvasRenderingContext2D | null = null, pw = 0, ph = 0;
@@ -146,7 +144,7 @@ const valueText = (p: number) => `${pct(p)} chance of 1 on A in the 0/1 test: RY
         TESTS.forEach((t, gi) => {
           const cx = gi * L.gw + L.gw / 2, odds = oddsPair(s, t);
           ctx.fillStyle = col.ink; ctx.fillText(TEST_NAMES[t], cx, 14);
-          ctx.fillStyle = col.ink2; ctx.fillText(`${pct(tidy(odds[0]))} / ${pct(tidy(odds[1]))}`, cx, 28);
+          ctx.fillStyle = col.ink2; ctx.fillText(odds.map((o) => percent(o).replace('about ', '≈')).join(' / '), cx, 28);
           [0, 1].forEach((b) => {
             const px = L.xs[gi][b], x0 = px - (grid.cols * grid.pitch) / 2;
             const ds = groups[t].filter((d) => d.bit === b);
@@ -169,13 +167,13 @@ const valueText = (p: number) => `${pct(p)} chance of 1 on A in the 0/1 test: RY
         buttons.forEach((b) => {
           const t = b.dataset.test as Test, full = room(t) <= 0;
           b.setAttribute('aria-disabled', String(full));
-          b.textContent = full ? `${TEST_NAMES[t]} test full` : `${TEST_NAMES[t]} test, ${BATCH} pairs`;
+          b.textContent = full ? `${TEST_NAMES[t]} test full` : testLabel(t);
         });
       }
       const say = () => { readout.textContent = report(p, linked, shots); readout.setAttribute('aria-busy', 'false'); };
       function showPair() {
-        valueEl.textContent = pct(p); angleEl.textContent = degrees(p);
-        slider.setAttribute('aria-valuetext', `${pct(p)} chance of 1 on A in the 0/1 test: RY(${degrees(p)})`);
+        valueEl.textContent = percent(p); angleEl.textContent = degrees(p);
+        slider.setAttribute('aria-valuetext', valueText(p));
         sumsEl.textContent = sumsText(density(pair(p, linked)));
         paintMatrix();
       }

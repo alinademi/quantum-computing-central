@@ -271,7 +271,8 @@ test('pick: result k takes a share p(k) of the draws u, and never a result with 
     n.forEach((x, k) => { assert.ok(Math.abs(x - N * p[k]) <= 1, `d ${d} step ${deg} result ${k}: ${x} vs ${N * p[k]}`); if (p[k] === 0) assert.equal(x, 0); });
   }
   assert.equal(s.pick([0, 1, 0], 0.9999999999999999), 1);
-  assert.equal(s.pick([0.5, 0.5 - 1e-13, 0], 0.9999999999999999), 1); // float dust can not reach a zero-chance result
+  assert.equal(s.pick([0.5, 0.5], 0.5), 1); assert.equal(s.pick([0.5, 0.5], 0.4999), 0); // a draw equal to a running total goes to the next result
+  assert.equal(s.pick([0.5, 0.5 - 1e-13, 0], 0.9999999999999999), 1); // the odds add to 1 − 10⁻¹³: the draw is scaled to that total, so it still ends on result 1
 });
 
 test('tally: counts add to n, and a copy moves only when the odds pass its draw', () => {
@@ -317,10 +318,10 @@ test('words: the readout names the start state, the gates, the odds and the coun
   assert.match(r, /For 0 and 2, the 3 contributions add head to tail back to 0 and cancel\./);
   assert.match(r, /This batch of 120 copies: 0 gave 0, 120 gave 1, 0 gave 2\.$/);
   assert.match(s.readout(2, 90, true), /Hadamard gate/);
-  assert.match(s.readout(2, 30, false), /both results have the same chance, 50%/);
+  assert.match(s.readout(2, 30, false), /both results have the same chance, 1\/2 \(50%\), whatever the step\.$/);
   // d = 4 and d = 6: start state, equal amplitudes, the certain result and the cancelling results.
   const r4 = s.readout(4, 180, true, [0, 0, 120, 0]);
-  assert.match(r4, /^A qudit with 4 levels, d = 4\. Started as 0, a Fourier gate gives 4 equal amplitudes of size about 0\.50\./);
+  assert.match(r4, /^A qudit with 4 levels, d = 4\. Started as 0, a Fourier gate gives 4 equal amplitudes of size 1\/2\./);
   assert.match(r4, /gives 2 every time: the 4 contributions to the amplitude for 2 line up\./);
   assert.match(r4, /For 0, 1 and 3, the 4 contributions add head to tail back to 0 and cancel\./);
   assert.match(r4, /This batch of 120 copies: 0 gave 0, 0 gave 1, 120 gave 2, 0 gave 3\.$/);
@@ -328,11 +329,11 @@ test('words: the readout names the start state, the gates, the odds and the coun
   assert.match(r6, /^A qudit with 6 levels, d = 6\. Started as 0, a Fourier gate gives 6 equal amplitudes of size about 0\.41\./);
   assert.match(r6, /gives 5 every time/);
   assert.match(r6, /For 0, 1, 2, 3 and 4, the 6 contributions add head to tail back to 0 and cancel\./);
-  assert.match(s.readout(6, 25, false), /all 6 results have the same chance, 17%, whatever the step/);
-  assert.match(s.readout(4, 45, true), /0 with chance \d+%.*3 with chance \d+%\. The contributions only partly line up\./);
-  assert.equal(s.valueText(3, 1, false), '1 degree. Measured right away: each result 33%.');
-  assert.match(s.readout(4, 30, false), /all 4 results have the same chance, 25%, whatever the step/);
-  assert.match(s.readout(3, 60, true), /0 with chance 44%, 1 with chance 44%, 2 with chance 11%/);
+  assert.match(s.readout(6, 25, false), /all 6 results have the same chance, 1\/6 \(about 17%\), whatever the step/);
+  assert.match(s.readout(4, 45, true), /0 with chance about \d+%.*3 with chance about \d+%\. The contributions only partly line up\./);
+  assert.equal(s.valueText(3, 1, false), '1 degree. Measured right away: each result about 33%.');
+  assert.match(s.readout(4, 30, false), /all 4 results have the same chance, 1\/4 \(25%\), whatever the step/);
+  assert.match(s.readout(3, 60, true), /0 with chance about 44%, 1 with chance about 44%, 2 with chance about 11%\. The contributions only partly line up\.$/);
   for (const d of LEVELS) for (const deg of [0, 45, 60, 72, 90, 120, 180, 359]) for (const undo of [true, false]) {
     const counts = s.tally(Array.from({ length: s.SHOTS }, (_, i) => (i + 0.5) / s.SHOTS), s.odds(d, deg, undo));
     for (const t of [s.readout(d, deg, undo, counts), s.valueText(d, deg, undo), s.circuitText(deg, undo)]) {
@@ -351,14 +352,14 @@ test('words: names of systems and gates', () => {
   assert.match(s.gateName(2, 180)!, /Pauli Z/);
   assert.equal(s.gateName(4, 100), null);
   assert.equal(s.valueText(3, 120, true), '120 degrees, the clock gate Z. Gives 1 every time.');
-  assert.equal(s.valueText(3, 60, true), '60 degrees. Most likely 0 or 1, 44% each.');
+  assert.equal(s.valueText(3, 60, true), '60 degrees. Most likely 0 or 1, about 44% each.');
   assert.equal(s.valueText(4, 10, false), '10 degrees. Measured right away: each result 25%.');
   assert.deepEqual(s.likeliest([0.2, 0.4, 0.4]), [1, 2]);
   assert.match(s.circuitText(120, false), /phase step of 120°, then measure/);
 });
 
 test('computed Guess and exact qutrit phase discrimination (orthogonal clock states)',()=>{
-  assert.equal(s.guess.choices[s.guess.answer],'1 every time');
+  assert.equal(s.guess.choices[s.guess.answer],'2 every time');
   assert.deepEqual(s.odds(3,120,true),[0,1,0]);
   assert.deepEqual(s.odds(3,120,false),[1/3,1/3,1/3]);
   for(const d of LEVELS) for(let deg=0;deg<=360;deg++){
@@ -371,7 +372,7 @@ test('computed Guess and exact qutrit phase discrimination (orthogonal clock sta
   }
 });
 
-test('Given equal initial basis odds, a coherent pure qudit and a maximally mixed qudit interfere differently',()=>{
+test('Given equal initial basis odds, a coherent pure qudit and a fully mixed qudit interfere differently',()=>{
   for(const d of ALL){
     // Matrices independently constructed from their entries, not from the simulator's state preparation.
     const pure:q.Matrix=Array.from({length:d},()=>Array.from({length:d},()=>q.c(1/d)));
@@ -391,4 +392,78 @@ test('Given equal initial basis odds, a coherent pure qudit and a maximally mixe
     closeM(q.matMul(q.matMul(q.dagger(F),pure),F),zero);
     closeM(q.matMul(q.matMul(q.dagger(F),mixed),F),mixed);
   }
+});
+
+test('Guess: Z² on a qutrit gives 2, and the start readout does not give it away', () => {
+  // Independent: F†Z²F|0⟩ has amplitude (1/3) sum_j w^{j(2-k)} for k, which is 1 for k = 2 and 0 for 0 and 1.
+  const amp = (k: number) => [0, 1, 2].map((j) => q.expi((2 * Math.PI * j * (2 - k)) / 3)).reduce(q.add, q.c(0));
+  closeC(amp(2), q.c(3)); closeC(amp(0), q.c(0)); closeC(amp(1), q.c(0));
+  assert.equal(s.guess.question, 'For a qutrit, start at 0, use a Fourier gate, take a phase step of 240°, then apply the inverse Fourier gate. What will the measurement give?');
+  assert.deepEqual(s.guess.choices, ['0 every time', '1 every time', '2 every time', 'All three equally likely']);
+  assert.equal(s.guess.why, 'Under Levels pick d = 3, set Phase step to 240°, and under Before measuring pick Inverse Fourier gate. The three contributions line up for result 2 and cancel for 0 and 1.');
+  assert.ok(!s.readout(s.START.d, s.START.deg, s.START.undo).includes('2 every time'));
+  assert.ok(!s.valueText(s.START.d, s.START.deg, s.START.undo).includes('2 every time'));
+});
+
+test('every readout to its end, one of each kind', () => {
+  assert.equal(s.readout(3, 120, true, [0, 120, 0]), 'A qutrit, d = 3. Started as 0, a Fourier gate gives 3 equal amplitudes of size about 0.58. The phase step of 120° turns the amplitude of level j by j × 120°: the clock gate Z. Then the inverse Fourier gate gives 1 every time: the 3 contributions to the amplitude for 1 line up. For 0 and 2, the 3 contributions add head to tail back to 0 and cancel. This batch of 120 copies: 0 gave 0, 120 gave 1, 0 gave 2.');
+  assert.equal(s.readout(2, 180, true), 'A qubit, d = 2. Started as 0, a Fourier gate gives 2 equal amplitudes of size about 0.71 (for a qubit, the Fourier gate and its inverse are both the Hadamard gate). The phase step of 180° turns the amplitude of level j by j × 180°: the clock gate Z, for a qubit the Pauli Z gate. Then the inverse Fourier gate gives 1 every time: the 2 contributions to the amplitude for 1 line up. For 0, the 2 contributions add head to tail back to 0 and cancel.');
+  assert.equal(s.readout(5, 216, false), 'A qudit with 5 levels, d = 5. Started as 0, a Fourier gate gives 5 equal amplitudes of size about 0.45. The phase step of 216° turns the amplitude of level j by j × 216°: Z³, the clock gate 3 times. Measured right away, the 5 amplitudes still have equal size, so all 5 results have the same chance, 1/5 (20%), whatever the step.');
+  assert.equal(s.readout(2, 0, false), 'A qubit, d = 2. Started as 0, a Fourier gate gives 2 equal amplitudes of size about 0.71 (for a qubit, the Fourier gate and its inverse are both the Hadamard gate). The phase step of 0° turns the amplitude of level j by j × 0°: no change at all. Measured right away, the 2 amplitudes still have equal size, so both results have the same chance, 1/2 (50%), whatever the step.');
+  // cos²(30°) = 3/4 and cos²(45°) = 1/2 are exact; cos²(0.5°) = 0.99992.
+  assert.equal(s.readout(2, 60, true), 'A qubit, d = 2. Started as 0, a Fourier gate gives 2 equal amplitudes of size about 0.71 (for a qubit, the Fourier gate and its inverse are both the Hadamard gate). The phase step of 60° turns the amplitude of level j by j × 60°. Then the inverse Fourier gate gives 0 with chance 75%, 1 with chance 25%. The contributions only partly line up.');
+  assert.match(s.readout(2, 1, true), / gives 0 with chance over 99\.9%, 1 with chance under 0\.1%\. /);
+  assert.equal(s.valueText(2, 90, true), '90 degrees. Most likely 0 or 1, 50% each.');
+  assert.equal(s.valueText(2, 60, true), '60 degrees. Most likely 0, 75%.');
+  assert.equal(s.valueText(4, 270, false), '270 degrees, Z³, the clock gate 3 times. Measured right away: each result 25%.');
+  assert.equal(s.circuitText(120, false), 'Circuit: start at level 0, a Fourier gate, a phase step of 120°, then measure.');
+  assert.equal(s.circuitText(90, true), 'Circuit: start at level 0, a Fourier gate, a phase step of 90°, an inverse Fourier gate, then measure.');
+  assert.equal(s.gateName(2, 180), 'the clock gate Z, for a qubit the Pauli Z gate');
+  assert.equal(s.KEY, 'Before the last gate, this is a picture of amplitudes, not something you can measure. Each ring belongs to one result, and the ring is size 1. The thick blue arrow with a big dot at its tip is the amplitude for that result. After the inverse Fourier gate it is the sum of d thin contributions, drawn head to tail. Each dot in the piles below is one fresh copy, measured once, with Born-rule odds |amplitude|². Under each pile: the result, then how many copies gave it. The percents under the rings are rounded. The dashed line marks the Born-rule prediction for 120 copies. Each copy keeps its own random draw, so a dot moves only when the odds change. Before the inverse Fourier gate, this tool prepares only pure states with equal-size amplitudes and evenly stepped phases. A pure qudit state can have any d amplitudes whose |amplitude|² add to 1.');
+});
+
+test('for d >= 3 the shift and the clock are unitary but not Hermitian; for d = 2 they are both', () => {
+  for (const d of ALL) for (const m of [s.shift(d), s.clock(d)]) {
+    const gap = Math.max(...m.flatMap((row, i) => row.map((x, j) => q.abs(q.sub(x, q.dagger(m)[i][j])))));
+    assert.equal(gap < 1e-12, d === 2);
+    closeM(q.dagger(m), s.power(m, d - 1));
+  }
+});
+
+test('gate names at every clock step, and the slider text of a qubit and of a full turn', () => {
+  assert.deepEqual([0, 60, 120, 180, 240, 300, 360].map((deg) => s.gateName(6, deg)), ['no change at all', 'the clock gate Z', 'Z², the clock gate 2 times', 'Z³, the clock gate 3 times', 'Z⁴, the clock gate 4 times', 'Z⁵, the clock gate 5 times', 'no change at all']);
+  assert.equal(s.valueText(2, 180, true), '180 degrees, the clock gate Z, for a qubit the Pauli Z gate. Gives 1 every time.');
+  assert.equal(s.valueText(3, 360, true), '360 degrees, no change at all. Gives 0 every time.');
+});
+
+test('layout worked by hand: one row, three rows of rings, and two rows of piles', () => {
+  const near = (a: number[], b: number[]) => { assert.equal(a.length, b.length); a.forEach((x, i) => close(x, b[i], 1e-9)); };
+  const wide = s.layout(700, 3);
+  near(wide.rings.at.flat(), [230, 60, 350, 60, 470, 60]); near(wide.rings.labelY, [128, 128, 128]);
+  near([wide.rings.R, wide.h, wide.piles.pitch, wide.piles.cols, wide.piles.rows, wide.piles.top, wide.piles.base, wide.piles.labelY, ...wide.piles.x, ...wide.piles.dy], [54, 276, 9, 12, 10, 150, 240, 252, 176, 296, 416, 0, 0, 0]);
+  const phone = s.layout(288, 5);
+  near(phone.rings.at.flat(), [84, 60, 204, 60, 84, 196, 204, 196, 144, 332]); near(phone.rings.labelY, [128, 128, 264, 264, 400]);
+  near([phone.h, phone.piles.pitch, phone.piles.cols, phone.piles.rows, phone.piles.base, ...phone.piles.x], [584, 7, 7, 18, 548, 4.3, 61.9, 119.5, 177.1, 234.7]);
+  // From 400 px on, a pile may be 156 px tall, not 132: 18 rows of 8.25 px.
+  near([s.layout(400, 6).piles.pitch, s.layout(400, 6).piles.rows], [8.25, 18]);
+  const two = s.layout(240, 5);
+  near([two.h, two.piles.pitch, two.piles.cols, two.piles.rows, two.piles.base, ...two.piles.x, ...two.piles.dy], [770.5, 8.75, 8, 15, 553.25, 5, 85, 165, 45, 125, 0, 0, 0, 181.25, 181.25]);
+});
+
+test('layout limits: 50px per result keeps one row of piles, a pile may fill its box exactly, and dots never go under 3px', () => {
+  assert.deepEqual(s.layout(250, 5).piles.dy, [0, 0, 0, 0, 0]); assert.deepEqual(s.layout(200, 4).piles.dy, [0, 0, 0, 0]);
+  const under = s.layout(249, 5).piles.dy; // 3 piles, then 2 below them
+  assert.deepEqual(under.map((y) => y > 0), [false, false, false, true, true]);
+  // 28px holds 5 dots of 5.5px a row, 4 of any larger step. 120 dots in rows of 5 are 24 rows, and 24 × 5.5 = 132.
+  assert.deepEqual(s.pileGrid(28, 132, 120), { cols: 5, rows: 24, pitch: 5.5 });
+  assert.deepEqual(s.pileGrid(9, 10, 999), { cols: 3, rows: 333, pitch: 3 }); // nothing fits: the smallest step
+});
+
+test('pick scales a draw to the total of the odds', () => {
+  assert.equal(s.pick([1, 1], 0.4), 0); assert.equal(s.pick([1, 1], 0.5), 1); assert.equal(s.pick([3, 1], 0.7), 0); assert.equal(s.pick([3, 1], 0.8), 1);
+});
+
+test('the largest draw gives the last possible result, never one past the end', () => {
+  // d = 2, step 92°: P(0) = cos² 46° = 0.4826, so a draw just under 1 gives 1.
+  assert.equal(s.pick(s.odds(2, 92, true), 1 - 2 ** -53), 1);
 });

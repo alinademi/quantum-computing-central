@@ -3,7 +3,7 @@ import { stableId } from '../../lib/uid.ts';
 // Decoherence: a qubit started as 0, then a Hadamard gate, is bumped by n particles that each keep a faint record of 0 versus 1,
 // then a phase phi and a second Hadamard test its interference. Honest physics: each dot is one Born-rule shot of the exact
 // formula p(0) = (1 + r cos phi)/2, with r = cos^n(theta/2) the overlap of the particles' two states, checked against the full state in the tests.
-import { BUMPS, STRENGTH, PER, SHOTS, report, bumpsValueText, strengthValueText, stripesText, recordText, overlap } from '../../lib/sims/decoherence.ts';
+import { BUMPS, STRENGTH, SHOTS, NOTES, report, bumpsValueText, strengthValueText, stripesText, recordText, overlap } from '../../lib/sims/decoherence.ts';
 const uid = stableId('fst-', Astro.url.pathname);
 const r0 = overlap(BUMPS.start, STRENGTH.start);
 ---
@@ -14,7 +14,7 @@ const r0 = overlap(BUMPS.start, STRENGTH.start);
       <span class="key">
         <span class="k0">read 0</span><span class="k1">read 1</span><span class="kt">theory</span><span class="kc">coin flip</span>
       </span>
-      <span>Each column is {PER} shots at one phase φ, from 0° to 360°. Each shot is a fresh qubit: started as 0, then a Hadamard gate, the bumps, the phase φ and a second Hadamard, then measured. Dots that read 0 stack up from the bottom; rings that read 1 hang down from the top. The up and down of the dots as φ turns are the stripes. The dashed line is what a plain coin flip gives: half read 0.</span>
+      <span>{NOTES.picture}</span>
     </figcaption>
   </figure>
 
@@ -30,7 +30,7 @@ const r0 = overlap(BUMPS.start, STRENGTH.start);
     </div>
     <input id={`${uid}-n`} data-n type="range" min={BUMPS.min} max={BUMPS.max} step={BUMPS.step} value={BUMPS.start}
       aria-valuetext={bumpsValueText(BUMPS.start, STRENGTH.start, false)} aria-describedby={`${uid}-n-hint`} />
-    <p class="hint" id={`${uid}-n-hint`}>Each particle, such as an air molecule or a bit of light, bumps the qubit once, between the two Hadamard gates.</p>
+    <p class="hint" id={`${uid}-n-hint`}>{NOTES.particles}</p>
   </div>
 
   <div class="control">
@@ -40,17 +40,17 @@ const r0 = overlap(BUMPS.start, STRENGTH.start);
     </div>
     <input id={`${uid}-s`} data-s type="range" min={STRENGTH.min} max={STRENGTH.max} step={STRENGTH.step} value={STRENGTH.start}
       aria-valuetext={strengthValueText(STRENGTH.start)} aria-describedby={`${uid}-s-hint`} />
-    <p class="hint" id={`${uid}-s-hint`}>How far a bump turns its particle if the qubit is 1. If the qubit is 0, the particle is left alone. At 180°, one bump leaves a full record.</p>
+    <p class="hint" id={`${uid}-s-hint`}>{NOTES.strength}</p>
   </div>
 
   <div class="tool-controls">
     <label class="switch"><input type="checkbox" role="switch" data-undo aria-describedby={`${uid}-u-hint`} /><span class="track" aria-hidden="true"></span>Undo every bump</label>
     <button class="btn btn-line" type="button" data-send>Send {SHOTS} new shots</button>
   </div>
-  <p class="hint" id={`${uid}-u-hint`}>Undo runs each bump backwards, last first. That needs full control of every particle, which is hopeless in practice for real surroundings. It works here because the model is ideal.</p>
+  <p class="hint" id={`${uid}-u-hint`}>{NOTES.undo}</p>
 
   <p class="tool-readout" aria-live="polite">{report(BUMPS.start, STRENGTH.start, false)}</p>
-  <p class="note">A simulation of ideal qubits in a toy model. Each particle starts as 0, and a bump is a controlled turn of that particle, with the qubit in control. Real surroundings bump in many other ways, and can also flip the qubit or take its energy; these bumps only record 0 versus 1, so the qubit's own odds of 0 and 1 stay even. Each shot is a Born-rule draw from your browser's random numbers. A shot keeps its draw when you move a slider, so dots flip instead of re-rolling.</p>
+  <p class="note">{NOTES.model}</p>
 </qce-fading-stripes>
 
 <script>

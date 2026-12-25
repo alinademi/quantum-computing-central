@@ -32,7 +32,9 @@ W = (|001⟩ + |010⟩ + |100⟩)/√3: amplitude 1/√3 on each string with exa
 
 Neither separates across any one qubit versus the other two: both are genuinely three-way [entangled](/learn/entanglement/). Let Carol measure 0/1. From GHZ, Alice and Bob are left with |00⟩ or |11⟩: not entangled. From W, Carol's 0 comes from |010⟩ and |100⟩, so its chance is |1/√3|² + |1/√3|² = 2/3. Then Alice and Bob share the Bell pair (|01⟩ + |10⟩)/√2.
 
-Dür, Vidal and Cirac proved that local actions plus talk, without extra shared entanglement, cannot turn one GHZ into one W or back, not even with a small chance. One clue: GHZ is a sum of 2 product states, but W needs at least 3. No local step, lucky or not, can raise that number, so GHZ cannot become W. For a successful branch, each local operation combines into a linear map on that qubit. If all three maps are invertible, their inverses prove that the number cannot change. Otherwise a map has rank at most one, separating its qubit from the others. So W cannot become GHZ.
+Dür, Vidal and Cirac proved that local actions plus talk, without extra shared entanglement, cannot turn one GHZ into one W or back, not even with a small chance. One clue: GHZ is a sum of 2 product states, but W needs at least 3. A lucky run of local steps multiplies each qubit's part by some 2 by 2 matrix. A sum of 2 product states then stays a sum of at most 2, so GHZ cannot become W.
+
+Now the way back. If all three matrices can be undone, the smallest possible number of product states stays the same: 3 for W, but GHZ has 2. If one matrix cannot be undone, it sends its qubit to one fixed state, whatever came in. That qubit is then separate from the others, and GHZ has no separate qubit. So W cannot become GHZ.
 </Depth>
 
 <Depth level="engineer">

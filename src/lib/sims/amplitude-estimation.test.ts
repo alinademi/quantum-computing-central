@@ -15,7 +15,7 @@ function chances(p: number, K: number, sign = 1): number[] {
 }
 const est = (y: number, K: number) => Math.sin(Math.PI * y / K) ** 2;
 // sin²(πk/64) for k = 0 to 32, four places, from a separate table; the grids of 8, 16 and 32 are part of it.
-const grid64 = '0 0.0024 0.0096 0.0215 0.0381 0.0590 0.0843 0.1135 0.1464 0.1828 0.2222 0.2643 0.3087 0.3549 0.4025 0.4510 0.5 0.5490 0.5975 0.6451 0.6913 0.7357 0.7778 0.8172 0.8536 0.8865 0.9157 0.9410 0.9619 0.9785 0.9904 0.9976 1'.split(' ');
+const grid64 = '0.0000 0.0024 0.0096 0.0215 0.0381 0.0590 0.0843 0.1135 0.1464 0.1828 0.2222 0.2643 0.3087 0.3549 0.4025 0.4510 0.5000 0.5490 0.5975 0.6451 0.6913 0.7357 0.7778 0.8172 0.8536 0.8865 0.9157 0.9410 0.9619 0.9785 0.9904 0.9976 1.0000'.split(' ');
 // Chance within 0.1, 0.05 and 0.02 for 3, 4, 5 and 6 phase bits, from a separate program.
 const within: Record<string, string> = {
   '0.1': '0.954307 0.909149 0 0.896837 0.646392 0 0.947908 0.888244 0.773147 0.962345 0.906488 0.817173',
@@ -30,14 +30,14 @@ test('estimation lab, all 72 settings: chances, labels, rows and texts', () => {
     const K = 2 ** t, steps = lab.run({ p, t: String(t), eps }), s = steps[0], d = s.distribution!;
     assert.equal(steps.length, 1); assert.equal(d.p.length, K);
     chances(+p, K).forEach((q, y) => assert.ok(Math.abs(d.p[y] - q) < 1e-10, p + ' ' + K + ' ' + y));
-    assert.deepEqual(d.labels, Array.from({ length: K }, (_, y) => { const e = grid64[Math.min(y, K - y) * 64 / K]; return y + ' → ' + (e.includes('.') && e !== '0.5' ? '≈ ' : '') + e; }));
+    assert.deepEqual(d.labels, Array.from({ length: K }, (_, y) => y + ' → ' + grid64[Math.min(y, K - y) * 64 / K]));
     const ok = within[p]?.split(' ')[3 * i + j] ?? '1';
     assert.deepEqual(s.rows, [{ label: 'Actual probability', value: p }, { label: 'Chance within tolerance', value: (ok.includes('.') ? '≈ ' : '') + ok }, { label: 'Controlled Grover applications', value: String(K - 1) }]);
     assert.equal(s.title, 'Decode each phase sample');
     assert.equal(s.note, 'Labels show the phase bin and probability estimate. The estimate is random.');
   }));
   assert.equal(lab.run({ p: '0.1', t: '3' })[0].rows![1].value, '≈ 0.954307');
-  for (const v of [{ p: '0.3', t: '3' }, { p: '0.1', t: '7' }, { p: '0.1', t: '3', eps: '0.5' }]) assert.throws(() => lab.run(v), /^Error: invalid amplitude-estimation setting$/);
+  for (const v of [{ p: '0.3', t: '3', eps: '0.1' }, { p: '0.1', t: '7', eps: '0.1' }, { p: '0.1', t: '3', eps: '0.5' }]) assert.throws(() => lab.run(v), /^Error: invalid amplitude-estimation setting$/);
 });
 
 test('numbers in the lesson: p = 0.1 with 8 and 64 grid values', () => {

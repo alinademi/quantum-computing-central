@@ -44,7 +44,7 @@ const formatVector=(v:HermitianVector):string=>'('+formatG(v.first)+', '+formatR
 export const mathLab:MathLab={
   controls:[{key:'a',label:'Complex matrix H',initial:'2 i; -i 2',hint:'Enter a b; c d. Use whole numbers or complex integers like 2-i; each part from -1000 to 1000.'}],
   run:({a})=>{
-    const A=parseGaussianMatrix(a, "Complex matrix H");
+    const A=parseGaussianMatrix(a, "Complex matrix H", 1000n, 2);
     if(A.length!==2||A[0].length!==2)throw new InputError('Enter a matrix with two rows and two columns.');
     const rows=[{label:'H†',value:formatMatrix(adjoint(A))},{label:'Hermitian?',value:isHermitian(A)?'Yes':'No'}];
     if(!isHermitian(A))return [...rows,{label:'Eigenvalue guarantee',value:'Only Hermitian matrices are solved in this lab.'}];

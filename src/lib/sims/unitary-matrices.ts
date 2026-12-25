@@ -40,7 +40,7 @@ export const mathLab: MathLab = {
   run: ({ a, d, x, y }) => {
     if (!/^\d{1,4}$/.test(d.trim()) || BigInt(d) < 1n || BigInt(d) > 1000n)
       throw new InputError('Enter a whole denominator from 1 to 1000.');
-    const A = parseGaussianMatrix(a, "Numerator matrix A"), X = parseGaussianMatrix(x, "Vector x"), Y = parseGaussianMatrix(y, "Vector y"), D = BigInt(d);
+    const A = parseGaussianMatrix(a, "Numerator matrix A"), X = parseGaussianMatrix(x, "Vector x", 1000n, 3, 1), Y = parseGaussianMatrix(y, "Vector y", 1000n, 3, 1), D = BigInt(d);
     const s = unitaryStudy(A, D, X, Y);
     return [
       { label: 'U = A/d', value: matrixOver(A, D) },

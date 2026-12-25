@@ -1802,7 +1802,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | dirac-notation | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
 | dirac-notation | dewolf-notes | Appendix A.10, Dirac notation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 |
 | inner-product | watrous-2025-understanding | Inner products | https://arxiv.org/pdf/2507.11536v1#page=79 |
-| inner-product | zwiebach-2013-805 | Linear Algebra notes, Section 4, Inner products | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=14 |
+| inner-product | zwiebach-2013-805 | Linear Algebra notes, Section 5, Gram-Schmidt | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=18 |
 | inner-product | dewolf-notes | Appendix A.3, Inner product and norms for vectors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=206 |
 | outer-product | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |
 | outer-product | dewolf-notes | Appendix A.10, Dirac notation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 |
@@ -1820,7 +1820,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | unitary-matrices | watrous-2025-understanding | Unitary operations | https://arxiv.org/pdf/2507.11536v1#page=24 |
 | unitary-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
 | hermitian-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
-| hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
+| hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values: Hermitian matrices | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=208 |
 | projectors | watrous-2025-understanding | Projection matrices | https://arxiv.org/pdf/2507.11536v1#page=85 |
 | projectors | zwiebach-2013-805 | Linear Algebra notes, Section 5, Orthonormal basis and orthogonal projectors | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=18 |
 | projectors | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |

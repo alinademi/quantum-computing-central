@@ -46,10 +46,10 @@ test('lab parses valid integers and rejects nonrectangular, oversized and incomp
   assert.equal(rows.find(r=>r.label==='AB')?.value,'[5i]');
   assert.equal(rows.find(r=>r.label==='(AB)†')?.value,'[-5i]');
   assert.equal(rows.find(r=>r.label==='B†A†')?.value,'[-5i]');
-  assert.deepEqual(parseGaussianMatrix('-1000,1000 +2; 0 1,-2'),[[g(-1000n,1000n),g(2n)],[g(0n),g(1n,-2n)]]);
+  assert.deepEqual(parseGaussianMatrix('-1000+1000i +2; 0 1-2i'),[[g(-1000n,1000n),g(2n)],[g(0n),g(1n,-2n)]]);
   assert.deepEqual(parseGaussianMatrix('i 2-i; -i 1'),[[g(0n,1n),g(2n,-1n)],[g(0n,-1n),g(1n)]]);
   assert.throws(()=>runMathLab(mathLab,{a:'1',b:'bad'}),/Matrix B, row 1, column 1/);
-  for(const input of ['','1 2; 3','1.5','1001','1,1001','1 2 3 4','1;1;1;1']) assert.throws(()=>parseGaussianMatrix(input));
+  for(const input of ['','1 2; 3','1.5','1001','1+1001i','1,1','1 2 3 4','1;1;1;1']) assert.throws(()=>parseGaussianMatrix(input));
   assert.throws(()=>runMathLab(mathLab,{a:'1 2',b:'1 2'}),/columns/);
   assert.throws(()=>adjoint([]),/matrix/);
 });

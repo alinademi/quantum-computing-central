@@ -74,7 +74,7 @@ test('independent SVD and polar identities across random complex inputs',()=>{
 });
 
 test('complex Schmidt coefficient construction uses the conjugate right singular vectors',()=>{
-  const a=get('1 0,1;2,1 -1'),n=toNumeric(a),s=svd2(a);
+  const a=get('1 i;2+i -1'),n=toNumeric(a),s=svd2(a);
   const magnitude=Math.sqrt(norm2(n.flat()));
   let psi:State=n.flat().map(()=>c(0));
   for(let j=0;j<2;j++){

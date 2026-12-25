@@ -77,7 +77,7 @@ test('time evolution agrees with independent power series, composes and is unita
   // Repeated eigenvalue at a scalar Hamiltonian and large permitted inputs.
   for(const t of [-10,0,10]){
     close(timeEvolution(get('100 0;0 100'),t),scaleMatrix(expi(-100*t),I));
-    const H=get('100 100,-100;100,100 -100'), u=timeEvolution(H,t);
+    const H=get('100 100-100i;100+100i -100'), u=timeEvolution(H,t);
     close(matMul(dagger(u),u),I);
   }
 });
@@ -87,7 +87,7 @@ test('hypotheses matter: defective matrix, non-Hermitian H, and a varying H',()=
   close(matMul(J,J),scaleMatrix(c(0),I));
   close(seriesExp(J),matrixSum(I,J)); // Replacing the sole eigenvalue 0 by 1 is not enough.
   assert.throws(()=>matrixFunction(j,z=>z),/normal matrix/);
-  const nonHermitian=get('0,1 0;0 0,1');
+  const nonHermitian=get('i 0;0 i');
   assert.throws(()=>timeEvolution(nonHermitian,1),/conjugate transpose/);
   close(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),scaleMatrix(c(Math.E),I));
   assert.ok(gap(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),I)>1);

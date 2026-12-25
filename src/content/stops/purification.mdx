@@ -29,7 +29,7 @@ Say a coin prepares qubit A as 0 with chance 80% and 1 with chance 20%: a [mixed
 
 Build a pair. Start as 00. Turn the first qubit so its amplitudes are $\sqrt{0.8} \approx 0.89$ for 0 and $\sqrt{0.2} \approx 0.45$ for 1, then flip the second if the first is 1. The pair is $\sqrt{0.8}\,|00\rangle + \sqrt{0.2}\,|11\rangle$, one exact state. Yet every test on A alone gives the same odds as that plain 80/20 coin over $|0\rangle$ and $|1\rangle$: 80/20 in the 0/1 test, 50/50 in the +/− test. This is a purification; the second qubit is the partner.
 
-Any mixed state of finite size has one. Write it as odds over states that a single test can tell apart for sure (its eigenstates). Give the partner one such state for each chance above zero, and put √chance in front of each matched pair. So the partner needs at least as many levels as there are chances above zero: two here.
+Any mixed state of finite size has one. Write it as odds over states that a single test can tell apart for sure (its eigenstates). Give the partner one such state for each chance above zero, and put √chance in front of each matched pair. The partner needs at least as many levels as the state has eigenvalues (these chances) above zero, counted with repeats (its rank), and that many is enough: two here.
 
 This is mathematics, not history. A coin made A here, and no partner was ever there. The purification says only that a pure pair with the same A is possible.
 

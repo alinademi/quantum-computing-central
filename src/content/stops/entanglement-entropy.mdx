@@ -15,7 +15,7 @@ import HalfEntropy from '../../components/tools/HalfEntropy.astro';
 
 Think of a two-piece puzzle. Together, the pieces make a clear picture. One piece alone tells you little.
 
-Entanglement entropy counts how little one half tells you, in bits. One bit is the surprise of a fair coin flip.
+Entanglement entropy counts how little one half tells you, in bits. Either half gives the same count. One bit is the surprise of a fair coin flip.
 
 Start two qubits as 00, then use a Hadamard gate and a CNOT to make a Bell pair. The pair is in one exact state. Yet one qubit alone gives a fair coin flip in any basis: 1 bit, called one ebit. If each qubit has an exact state of its own, the count is 0 bits: measure one the right way and nothing surprises you. A gate on one qubit alone does not change this count.
 
@@ -29,7 +29,7 @@ Start as 00, then a Hadamard gate on the first qubit and a [CNOT](/learn/cnot/):
 
 Entropy scores odds: add p × log2(1/p) over the odds, in bits. A fair coin gives ½ + ½ = 1 bit. Odds of 90% and 10% give about 0.47. A chance of 0 adds nothing.
 
-Write a finite-dimensional pure pair in [Schmidt form](/learn/schmidt/): square each coefficient to get weights adding to 1. The entanglement entropy is the entropy of the weights, the same for A and B. A product has one weight, 100%: entropy 0. Two qubits reach at most 1 bit, from weights of 50% and 50%. A gate on one qubit alone leaves the weights alone. Measuring A in any basis (a test with two results) gives an average surprise per shot never below this entropy; the basis of A's Schmidt terms reaches it.
+Write a finite-dimensional pure pair in [Schmidt form](/learn/schmidt/): square each coefficient to get weights adding to 1. The entanglement entropy is the entropy of the weights, the same for A and B. A product has one weight, 100%: entropy 0. Two qubits reach at most 1 bit, from weights of 50% and 50%. A gate on one qubit alone leaves the weights alone. Measuring A in any basis (for a qubit, a test with two results) gives an average surprise per shot never below this entropy; the basis of A's Schmidt terms reaches it.
 
 This needs the pair to be pure: a coin that picks 00 or 11 also gives A 1 bit, with no entanglement.
 

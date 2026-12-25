@@ -100,7 +100,7 @@ test('modulus 1, every label, and every message',()=>{
     'Arithmetic':'Exact integers. Modulus 1 has only residue 0, also its multiplicative identity.',
   });
   assert.deepEqual(controls(),[['Integer a','2','Try a negative number, such as -2.'],['Integer b','48','Used in the sum, product and gcd.'],['Modulus N','21','A whole number from 1 to 256.']]);
-  for(const N of ['0','-1','257','x','','1.5','1'+'0'.repeat(50)])assert.equal(refusal({N}),'Modulus N must be a whole number from 1 to 256.');
+  for(const N of ['0','-1','-021','257','x','','1.5','1'+'0'.repeat(50)])assert.equal(refusal({N}),'Modulus N must be a whole number from 1 to 256.');
   assert.equal(table({N:'0'.repeat(45)+'21'})['a mod N'],'2');
   assert.equal(table({N:'+0256',a:'257'})['a mod N'],'1');
   for(const key of ['a','b']){

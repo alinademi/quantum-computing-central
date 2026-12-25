@@ -193,6 +193,9 @@ test('every row for a length that is not a power of two, every label, and every 
     'Scalar normalization multiplications per transform': '3',
     'Numerical precision': 'Rounded to 8 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).',
   });
+  const five = table({ x: '1,1,1,1,1' });
+  assert.equal(five['Input squared length (exact)'], '5');
+  assert.equal(five['DFT squared length'], '≈ 5');
   assert.equal(Object.keys(table({})).at(-1), 'Numerical precision');
   // A single entry is its own transform. Rounding noise of either sign prints as 0, not as -0 or - 0i.
   assert.equal(table({ x: '-2i' })['Direct DFT coefficients (positive exponent)'], '≈ [0 - 2i]');

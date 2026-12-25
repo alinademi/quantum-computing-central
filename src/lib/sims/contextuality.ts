@@ -257,9 +257,12 @@ export const dotIn = (k: number, side: number, cols: number): [number, number] =
   return [((k % cols) + 0.5) * pitch, side - (Math.floor(k / cols) + 0.5) * pitch];
 };
 
+/** The best sheets, with Alice's last cell flipped so that the two agree everywhere. */
+const agreed = copy(BEST_ALICE);
+agreed[2][2] = BEST_BOB[2][2];
 export const guess = makeGuess({
-  question: 'With all nine question pairs equally likely, what can the best fixed classical plan achieve?',
-  choices: ['6 wins in 9', '8 wins in 9', '9 wins in 9'],
-  answer: winCount(BEST_ALICE, BEST_BOB) === 8 ? 1 : winCount(BEST_ALICE, BEST_BOB) === 9 ? 2 : 0,
-  why: 'Use the best fixed sheets: eight of nine pairs win. The ideal quantum strategy wins all nine.',
+  question: 'In the starting sheets only row 3, column 3 differs. Flip Alice’s sign there, so both sheets agree. How many of the nine asks then win?',
+  choices: ['6', '8', '9'],
+  answer: [6, 8, 9].indexOf(winCount(agreed, BEST_BOB)),
+  why: 'In Alice’s sheet, press row 3, column 3: 6 of the 9 asks win. Her row 3 now multiplies to −1, so she breaks her rule each time she is asked row 3. Signs that agree everywhere cannot keep all six rules.',
 });

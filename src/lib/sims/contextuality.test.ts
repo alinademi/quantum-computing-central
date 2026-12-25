@@ -265,7 +265,11 @@ test('board layout: dots stay inside their cell, and a full cell still fits', ()
 });
 
 test('Guess and weighted-question counterexample to a distribution-free 8/9 bound', () => {
-  assert.equal(ms.guess.choices[ms.guess.answer], '8 wins in 9');
+  // By hand: row 3 becomes −1, −1, −1, product −1, so its three asks lose; the other six still win.
+  assert.deepEqual(ms.guess.choices, ['6', '8', '9']);
+  assert.equal(ms.guess.choices[ms.guess.answer], '6');
+  assert.equal(ms.guess.question, 'In the starting sheets only row 3, column 3 differs. Flip Alice’s sign there, so both sheets agree. How many of the nine asks then win?');
+  assert.equal(ms.guess.why, 'In Alice’s sheet, press row 3, column 3: 6 of the 9 asks win. Her row 3 now multiplies to −1, so she breaks her rule each time she is asked row 3. Signs that agree everywhere cannot keep all six rules.');
   const pairs = ms.pairWins(ms.BEST_ALICE, ms.BEST_BOB).flat();
   assert.equal(pairs.filter(Boolean).length, 8);
   // Concentrate all probability on a legal winning pair: the same fixed plan wins every round.

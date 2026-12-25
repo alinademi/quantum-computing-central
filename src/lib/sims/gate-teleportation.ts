@@ -7,8 +7,8 @@ export const lab:Lab={
  bs.forEach((b,k)=>{const corrected=k&&v.correct==='Yes'?apply(b.state,gate('S')):b.state;const data=[corrected[k],corrected[2+k]];out.push(stateStep('If result '+k,(k&&v.correct==='Yes')?'Result 1 (probability 1/2): S corrects the T† branch up to global phase.':k?'Result 1 (probability 1/2): no correction, so T† up to global phase.':'Result 0 (probability 1/2): the data already has T applied.',data,[row('Fidelity |⟨Tψ|φ⟩|²',fidelity(target,data))],{outcome:'magic qubit = '+k,p:b.p}))});return out.map(step=>({...step,start:'|'+v.input+'⟩ and T|+⟩ magic state'}))}
 };
 export const guess=makeGuess({
- question:'Input |+⟩, result 1, no S correction: what is the squared fidelity to the desired output?',
+ question:'Input |0⟩, result 1, and you forget the S correction. What is the squared fidelity to the wanted output T|0⟩?',
  choices:['0','1/2','1'],
- answer:[0,.5,1].findIndex(x=>Math.abs(x-Number(lab.run({input:'+',correct:'No'}).at(-1)!.rows![0].value))<1e-12),
- why:'Set input + and correction No, inspect result 1: the relative phases differ by 90°, giving squared overlap 1/2.'
+ answer:[0,.5,1].findIndex(x=>Math.abs(x-Number(lab.run({input:'0',correct:'No'}).at(-1)!.rows![0].value))<1e-12),
+ why:'Set Data state to 0 and Apply S correction? to No, then open the step If result 1. T† and T change only the phase of |1⟩, and |0⟩ has no |1⟩ part, so both give |0⟩ up to global phase. With + the same mistake costs half.'
 });

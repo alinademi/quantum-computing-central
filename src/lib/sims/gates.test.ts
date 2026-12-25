@@ -86,4 +86,5 @@ test('the text of the unitary check: exact 0, rounding, and a real error', () =>
   assert.equal(unitaryText(0), '0');
   assert.equal(unitaryText(9e-16), '0, apart from computer rounding below 10⁻¹⁵');
   assert.equal(unitaryText(0.25), '0.25');
+  assert.equal(unitaryText(1e-6), '0.000001');
 });

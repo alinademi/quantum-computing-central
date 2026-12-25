@@ -94,6 +94,8 @@ test('the first lab prints the final and lowest probability, the time scale and 
  for(const [gap,time,end,low] of FINALS){
   const t=avoidedText(time,gap),scale={1:2,.5:8,.25:32}[gap as 1|.5|.25];
   assert.equal(t.read,`Started in the ground state at s = 0. Minimum gap ${gap}, total time T = ${time}. Ground-state probability at the end: ${end}. Lowest of the 11 plotted points: ${low}. Rough time scale, 2/(minimum gap)² = ${scale}.`);
+  // Own integrator with 2000 and 4000 steps: the end values differ by 4.272e-9 (6000 steps would give 5.064e-9).
+  if(time===12.5&&gap===1)assert.equal(t.check,'Computed with 2000 short steps. Twice as many steps change the final probability by ≈ 4.3 × 10⁻⁹. This is a check, not an error bound.');
   assert.match(t.check,new RegExp(`^Computed with ${time<=50?2000:time===192?7680:12000} short steps\\. Twice as many steps change the final probability by ≈ \\d\\.\\d × 10⁻(⁷|⁸|⁹|¹⁰)\\. This is a check, not an error bound\\.$`));
   assert.equal(avoidedSteps(time),time<=50?2000:time===192?7680:12000);
   assert.deepEqual(t.path,avoidedPath(time,gap));assert.equal(t.rows.length,11);

@@ -80,6 +80,8 @@ test('every readout keeps its own row and sign, for both costs and a slope error
   assert.deepEqual(show('unequal-wells','2','1/2','-2'),['-8','-24','-26','15','101925','Increased']);
   // Fractions everywhere: slope 2/3, used 2/3 + 1/2 = 7/6, next 1/3 - (2/5)(7/6) = -2/15, cost 4/225 < 1/9.
   assert.deepEqual(show('quadratic','1/3','2/5','1/2'),['1/9','2/3','7/6','-2/15','4/225','Decreased']);
+  // The same start with step 2: next 1/3 - 7/3 = -2, cost 4 > 1/9.
+  assert.deepEqual(show('quadratic','1/3','2','1/2'),['1/9','2/3','7/6','-2','4','Increased']);
   // One step from the small hill between the valleys to the lower valley.
   assert.deepEqual(show('unequal-wells','2','1/24','0'),['-8','-24','-24','3','-27','Decreased']);
 });

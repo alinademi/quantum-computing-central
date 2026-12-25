@@ -65,6 +65,7 @@ The last run changed S in 381 places, one at a time; `time-evolution.test.ts` ra
 | P2 | L:16 to 22 | Kid level: eigenstate, relative phase, T, ħω, ⟨H⟩ and the X basis stand in the lab and were not explained | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5) |
 | P2 | T; C:62 | 8 changes that alter a shown text or a draw were seen by no test; the note was in no test | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
 | P2 | S:276 at 87e42735 | The note, new in this audit, said that a chance with "about" is rounded to a whole percent. False: under 1% and over 99% it has one decimal (start \|0⟩, tilt 5°, 0.50 T: "about 0.8%") | [555e5057](https://github.com/alinademi/quantum-computing-central/commit/555e505708350b678305b485b1154495c748ed4c) |
+| P2 | T; S:209 at 87e42735 | No test had a small energy that is not 0: with the limit for "0" at 0.04 in place of 0.005 all tests passed. Now cos 88° must read "≈ 0.03 × ħω/2" | [555e5057](https://github.com/alinademi/quantum-computing-central/commit/555e505708350b678305b485b1154495c748ed4c) |
 
 ## Changed claims, 2026-12-25, revision 555e505708350b678305b485b1154495c748ed4c
 

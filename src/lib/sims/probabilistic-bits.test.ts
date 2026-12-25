@@ -211,5 +211,5 @@ test("audit: prediction has an independent expected answer", () => {
   assert.deepEqual(auditGuess.choices, ["25", "50", "75"]);
   assert.equal(auditGuess.choices[auditGuess.answer], "25");
   // The reason names the right pile and the right product.
-  assert.match(auditGuess.why, /^With "Chance of 1" at 25%.*in the "Gave 1" pile marks the expected count, 100 times 0\.25 = 25;/);
+  assert.equal(auditGuess.why, 'With "Chance of 1" at 25%, press "Flip 100". The dashed line in the "Gave 1" pile marks the expected count, 100 times 0.25 = 25; your count is random, so it lands near the line but is not promised to touch it.');
 });

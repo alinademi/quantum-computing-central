@@ -51,13 +51,7 @@ $$
 
 the one-slit band times $\cos^2$ fringes. The $\cos^2$ factor peaks at $y = m\lambda L/d$: nominal stripe positions, spaced $\lambda L/d$ apart. The band factor shifts the true side peaks: the first one sits about 1% of a spacing closer to the center at $d = 0.10$ mm, and about 9% at $d = 0.04$ mm. Where $\cos(\phi/2) = 0$ the amplitudes cancel exactly, even where one path alone gives a nonzero density. A stripe goes missing where it meets a zero of the band. $P(y)$ is a relative density: only an interval has a chance.
 
-The stripes come from the last term, the cross term, of
-
-$$
-|\psi_1 + \psi_2|^2 = |\psi_1|^2 + |\psi_2|^2 + 2\,\mathrm{Re}(\psi_1^*\psi_2),
-$$
-
-where $\psi^*$ is $\psi$ with the sign of $i$ flipped and $\mathrm{Re}$ keeps the part without $i$. Now let a marker at the slits end in state $|m_1\rangle$ or $|m_2\rangle$. The overlap $\langle m_1|m_2\rangle$ of the two states is 1 if they are equal and 0 if one reading always tells them apart. The joint state is $\psi_1|m_1\rangle + \psi_2|m_2\rangle$, so the cross term becomes $2\,\mathrm{Re}(\psi_1^*\psi_2\langle m_1|m_2\rangle)$. The visibility of the stripes, their depth measured against the one-slit band, is $|\langle m_1|m_2\rangle|$: 1 for stripes that go down to zero, 0 for none. For a real overlap $\gamma = \langle m_1|m_2\rangle$ with $0 \le \gamma \le 1$,
+Multiplied out, $|\psi_1 + \psi_2|^2$ is $|\psi_1|^2 + |\psi_2|^2$ plus a cross term, $2\,\mathrm{Re}(\psi_1^*\psi_2)$, which makes the stripes. Here $\psi^*$ is $\psi$ with the sign of $i$ flipped and $\mathrm{Re}$ keeps the part without $i$. Now let a marker at the slits end in state $|m_1\rangle$ or $|m_2\rangle$. The overlap $\langle m_1|m_2\rangle$ of the two states is 1 if they are equal and 0 if one reading always tells them apart. The joint state is $\psi_1|m_1\rangle + \psi_2|m_2\rangle$, so the cross term becomes $2\,\mathrm{Re}(\psi_1^*\psi_2\langle m_1|m_2\rangle)$. The visibility of the stripes, their depth measured against the one-slit band, is $|\langle m_1|m_2\rangle|$: 1 for stripes that go down to zero, 0 for none. For a real overlap $\gamma = \langle m_1|m_2\rangle$ with $0 \le \gamma \le 1$,
 
 $$
 P(y) \propto \operatorname{sinc}^2\beta\,(1 + \gamma\cos\phi).

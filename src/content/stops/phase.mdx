@@ -42,7 +42,7 @@ On the [Bloch sphere](/learn/bloch/), changing the relative phase turns the poin
 
 A one-qubit state is $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2 + |\beta|^2 = 1$.
 
-**Global phase.** For any real $\gamma$, the state $e^{i\gamma}|\psi\rangle$ gives $|\langle a|e^{i\gamma}\psi\rangle|^2 = |\langle a|\psi\rangle|^2$ for every outcome $a$ of an ideal measurement in any basis, and no gate $U$ removes the factor: $U e^{i\gamma}|\psi\rangle = e^{i\gamma} U|\psi\rangle$. For a general measurement ([POVM](/learn/povm/)) with one matrix $E_a$ per outcome, the probability $\langle\psi|E_a|\psi\rangle$ is also unchanged because the phases cancel. No experiment tells the two apart, so they are the same physical state. When $\alpha\ne 0$, pull out its phase (otherwise use the phase of $\beta$):
+**Global phase.** For any real $\gamma$, the state $e^{i\gamma}|\psi\rangle$ gives $|\langle a|e^{i\gamma}\psi\rangle|^2 = |\langle a|\psi\rangle|^2$ for every outcome $a$ of an ideal measurement in any basis, and the factor passes through every gate $U$ unchanged: $U e^{i\gamma}|\psi\rangle = e^{i\gamma} U|\psi\rangle$. For a general measurement ([POVM](/learn/povm/)) with one matrix $E_a$ per outcome, the probability $\langle\psi|E_a|\psi\rangle$ is also unchanged because the phases cancel. No experiment tells the two apart, so they are the same physical state. When $\alpha\ne 0$, pull out its phase (otherwise use the phase of $\beta$):
 
 $$
 |\psi\rangle = e^{i\gamma}\left(\cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle\right)

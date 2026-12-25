@@ -43,13 +43,13 @@ Three limits. The test gives the size of the overlap, not its phase. Every run n
 
 <Depth level="engineer">
 
-Let $|\psi\rangle$ and $|\varphi\rangle$ be normalized states of the same dimension, prepared independently, so that the input is the product $|\psi\rangle|\varphi\rangle$. Before the measurement the state is
+Let $|a\rangle$ and $|b\rangle$ be normalized states of the same dimension, prepared independently, so that the input is the product $|a\rangle|b\rangle$. Before the measurement the state is
 
 $$
-\tfrac12|0\rangle\bigl(|\psi\rangle|\varphi\rangle+|\varphi\rangle|\psi\rangle\bigr)+\tfrac12|1\rangle\bigl(|\psi\rangle|\varphi\rangle-|\varphi\rangle|\psi\rangle\bigr)
+\tfrac12|0\rangle\bigl(|a\rangle|b\rangle+|b\rangle|a\rangle\bigr)+\tfrac12|1\rangle\bigl(|a\rangle|b\rangle-|b\rangle|a\rangle\bigr)
 $$
 
-([Buhrman et al., Section 2](https://arxiv.org/pdf/quant-ph/0102001v1#page=3)). The two brackets have squared length $2\pm2F$ with $F=|\langle\psi|\varphi\rangle|^2$, so
+([Buhrman et al., Section 2](https://arxiv.org/pdf/quant-ph/0102001v1#page=3)). The two brackets have squared length $2\pm2F$ with $F=|\langle a|b\rangle|^2$, so
 
 $$
 p(0)=\frac{1+F}{2},\qquad p(1)=\frac{1-F}{2}.
@@ -59,7 +59,7 @@ This is the [Hadamard test](/learn/hadamard-test/) with $U=\mathrm{SWAP}$. The r
 
 **Estimate.** If $f_0$ is the fraction of zeros in $N$ independent runs, $2f_0-1$ is unbiased, has standard error $\sqrt{(1-F^2)/N}$ and can be negative. By Hoeffding's inequality, $N\ge2\ln(2/\delta)/\epsilon^2$ runs miss $F$ by $\epsilon$ or more with chance at most $\delta$. Each run uses one fresh pair.
 
-**Equality test.** Equal pure states always give 0. Other pairs pass $k$ independent runs with chance $((1+F)/2)^k$. This is $2^{-k}$ only for $F=0$. If it is promised that unequal states have $|\langle\psi|\varphi\rangle|\le c<1$, the error is one-sided and at most $((1+c^2)/2)^k$. Without such a promise no fixed $k$ is enough.
+**Equality test.** Equal pure states always give 0. Other pairs pass $k$ independent runs with chance $((1+F)/2)^k$. This is $2^{-k}$ only for $F=0$. If it is promised that unequal states have $|\langle a|b\rangle|\le c<1$, the error is one-sided and at most $((1+c^2)/2)^k$. Without such a promise no fixed $k$ is enough.
 
 **Mixed states and correlated inputs.** For a joint input $\tau$, $p(0)=(1+\operatorname{tr}(\mathrm{SWAP}\,\tau))/2$. For independent mixed states $\tau=\rho\otimes\sigma$ this is $(1+\operatorname{tr}(\rho\sigma))/2$. The number $\operatorname{tr}(\rho\sigma)$ is not their Uhlmann fidelity in general, and equal mixed states can give 1: for $\rho=\sigma=I/2$, $p(1)=1/4$. If the inputs are not independent, the formula with $\rho$ and $\sigma$ fails. The singlet $(|01\rangle-|10\rangle)/\sqrt2$ always gives 1, although each of its qubits has the reduced state $I/2$.
 

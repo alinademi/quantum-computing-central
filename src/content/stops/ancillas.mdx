@@ -19,7 +19,7 @@ Say you want to flip an answer mark only when three other marks are all yes, and
 
 Why must the page be returned as it was? A note about your marks is a record. While the record exists, the waves in a quantum machine that should meet and cancel no longer do. The answer to a later question can then be wrong, even if you never look at the page. Throwing the page away does not help. You have to undo the note.
 
-In the lab, q0, q1 and q2 are the three marks to check, called controls. The helper is q3, and the answer mark is the target q4. "+" and "+i" are equal waves for 0 and 1. A step that checks two marks and flips a third is a Toffoli gate. "Bell pair with q5" means that the helper is linked to one more qubit, q5, that the circuit never touches. "Borrowed register overlap" tells how well the helper, with its link, is back as it was: 1 is perfect. "Whole-state fidelity" compares everything with the finished perfect job, so it can be below 1 until the last step.
+In the lab, q0, q1 and q2 are the three marks to check, called controls. The helper is q3, and the answer mark is the target q4. "+" and "+i" are equal waves for 0 and 1. A step that checks two marks and flips a third is a Toffoli gate. CCCX is the whole job: flip the target only if all three controls are 1. "Protocol" picks all four steps, or only the first three. "Bell pair with q5" means that the helper is linked to one more qubit, q5, that the circuit never touches. "Borrowed register overlap" tells how well the helper, with its link, is back as it was: 1 is perfect. "Whole-state fidelity" compares everything with the finished perfect job, so it can be below 1 until the last step.
 
 The picture breaks because a qubit is not a page. It can be linked to other qubits, and those links must come back too.
 
@@ -29,13 +29,13 @@ The picture breaks because a qubit is not a page. It can be linked to other qubi
 
 An ancilla, or helper, is an extra qubit in a [circuit](/learn/circuits/). A **clean** helper starts at |0⟩ and is returned to |0⟩. A **dirty**, or borrowed, helper may start in any state, also entangled with qubits outside your circuit. It must be returned with the same state and the same links.
 
-**A clean helper.** Flip a target t only if a, b and c are all 1, with helper d = 0 and three [Toffoli](/learn/toffoli/) gates:
+**A clean helper.** Flip a target t only if a, b and c are all 1. The lab calls this CCCX. It can be done with helper h = 0 and three [Toffoli](/learn/toffoli/) gates:
 
-1. XOR ab into d. Now d = ab.
-2. XOR dc into t. Now t has changed by abc.
-3. XOR ab into d again. Now d = 0.
+1. XOR ab into h. Now h = ab.
+2. XOR hc into t. Now t has changed by abc.
+3. XOR ab into h again. Now h = 0.
 
-**A dirty helper.** If d is unknown, step 2 changes t by (d ⊕ ab)c. Step 3 restores d. A fourth gate XORs dc into t. The total change is (d ⊕ ab)c ⊕ dc = abc, whatever d was. This is a common trade: any idle qubit can serve as a dirty helper, but the circuit needs more gates.
+**A dirty helper.** If h is unknown, step 2 changes t by (h ⊕ ab)c. Step 3 restores h. A fourth gate XORs hc into t. The total change is (h ⊕ ab)c ⊕ hc = abc, whatever h was. This is a common trade: any idle qubit can serve as a dirty helper, but the circuit needs more gates.
 
 **Why a record does damage.** Put a data qubit in |+⟩. H turns it into |0⟩, so you read 0 every time. Now let a CNOT write the data bit into a clean helper before the H. The state is (|00⟩ + |11⟩)/√2, and after H on the data qubit you read 0 only half of the time. Nobody looked at the helper, but its record is enough. A second CNOT before the H clears the helper, and you read 0 every time again. This is the idea of [uncomputation](/learn/uncomputation/).
 
@@ -57,12 +57,12 @@ It is enough that the circuit returns every pure helper state for every data sta
 **Example.** The gates are
 
 $$
-(a,b\to d),\quad(d,c\to t),\quad(a,b\to d),\quad(d,c\to t).
+(a,b\to h),\quad(h,c\to t),\quad(a,b\to h),\quad(h,c\to t).
 $$
 
-The target changes by $(d\oplus ab)c\oplus dc=abc$ and $d$ is restored. This holds on every basis state with no extra phase, so $U=V\otimes I$ exactly, with $V$ the three-controlled X. For $d=0$ the first three gates are enough. This sequence needs the fourth one for a dirty helper. For $m\ge3$ controls and $m-2$ borrowed qubits, the same trick takes $4(m-2)$ Toffolis ([Barenco et al., Lemma 7.2](https://arxiv.org/pdf/quant-ph/9503016v1#page=18), and the note after its proof), against $2m-3$ with $m-2$ clean helpers.
+The target changes by $(h\oplus ab)c\oplus hc=abc$ and $h$ is restored. This holds on every basis state with no extra phase, so $U=V\otimes I$ exactly, with $V$ the three-controlled X. For $h=0$ the first three gates are enough. This sequence needs the fourth one for a dirty helper. For $m\ge3$ controls and $m-2$ borrowed qubits, the same trick takes $4(m-2)$ Toffolis ([Barenco et al., Lemma 7.2](https://arxiv.org/pdf/quant-ph/9503016v1#page=18), and the note after its proof), against $2m-3$ with $m-2$ clean helpers.
 
-**What the lab reports.** Let $p_c$ be the probability of $c=1$ and $p_d$ the probability of helper 1. For its start states, stopping after three gates leaves an extra flip of $t$ by $dc$. The overlap of the helper with its start state is then $1-2p_cp_d(1-p_d)$, and the squared fidelity $|\langle\psi|\phi\rangle|^2$ of the whole state with the ideal one is $(1-p_cp_d)^2$. With $c=1$ and a helper in a Bell pair these are 1/2 and 1/4. For the Bell pair the first number is the overlap of q3 and q5 together with the Bell pair. After all four gates both numbers are 1.
+**What the lab reports.** Let $p_c$ be the probability of $c=1$ and $p_h$ the probability of helper 1. For its start states, stopping after three gates leaves an extra flip of $t$ by $hc$. The overlap of the helper with its start state is then $1-2p_cp_h(1-p_h)$, and the squared fidelity $|\langle\psi|\phi\rangle|^2$ of the whole state with the ideal one is $(1-p_cp_h)^2$. With $c=1$ and a helper in a Bell pair these are 1/2 and 1/4. For the Bell pair the first number is the overlap of q3 and q5 together with the Bell pair. After all four gates both numbers are 1.
 
 **Leftover records.** If the helper ends in $|g_x\rangle$ for data $x$, the state is $\sum_xa_x|x\rangle|g_x\rangle$. Each coherence of the data between $x$ and $x'$ is multiplied by $\langle g_{x'}|g_x\rangle$. Orthogonal records remove it completely. For one data qubit in $|+\rangle$, H then gives
 

@@ -1,10 +1,10 @@
 // Put the steps in order (#629): o = a AND b AND c with two helpers that must end at 0.
 // Every order is run on all 8 inputs at build time, so no message is typed by hand.
-const wires = ['a', 'b', 'c', 's', 't', 'o'];
+const wires = ['a', 'b', 'c', 'h', 'k', 'o'];
 const gates = {
-  A: { text: 'Toffoli: controls a and b, target s', controls: [0, 1], target: 3 },
-  B: { text: 'Toffoli: controls s and c, target t', controls: [3, 2], target: 4 },
-  C: { text: 'CNOT: control t, target o', controls: [4], target: 5 },
+  A: { text: 'Toffoli: controls a and b, target h', controls: [0, 1], target: 3 },
+  B: { text: 'Toffoli: controls h and c, target k', controls: [3, 2], target: 4 },
+  C: { text: 'CNOT: control k, target o', controls: [4], target: 5 },
 };
 type Card = keyof typeof gates;
 const cardsUsed = 'AABBC';
@@ -21,7 +21,7 @@ function message(order: string): string {
     const i = bit.findIndex((v, k) => v !== want[k]);
     if (i >= 0) return `Not yet. With a=${a}, b=${b} and c=${c}, ${wires[i]} ends as ${bit[i]}, but it must end as ${want[i]}.`;
   }
-  return 'Right. For all 8 inputs, s and t end at 0 and o is a AND b AND c.';
+  return 'Right. For all 8 inputs, h and k end at 0 and o is a AND b AND c.';
 }
 
 const orders = (rest: string): string[] => rest === '' ? [''] :
@@ -29,10 +29,10 @@ const orders = (rest: string): string[] => rest === '' ? [''] :
 
 export const orderSteps = {
   title: 'Put the steps in order',
-  task: 'Make o = a AND b AND c. The inputs are a, b and c. The helpers s and t and the output o start at 0. At the end, s and t must be 0 again. Use only these five gates, each card once. A Toffoli flips its target when both of its controls are 1. A CNOT flips its target when its control is 1.',
+  task: 'Make o = a AND b AND c. The inputs are a, b and c. The helpers h and k and the output o start at 0. At the end, h and k must be 0 again. Use only these five gates, each card once. A Toffoli flips its target when both of its controls are 1. A CNOT flips its target when its control is 1.',
   cards: Object.fromEntries(Object.entries(gates).map(([key, gate]) => [key, gate.text])),
   start: 'CBABA',
   answer: 'ABCBA',
   results: Object.fromEntries(orders(cardsUsed).map(order => [order, message(order)])),
-  why: 'Put a AND b into s, then use s to put a AND b AND c into t. Copy t into o. Then undo t while s still holds a AND b, and undo s last. The second Toffoli of each pair undoes the first, because its controls still hold the same values. No other order of these cards works.',
+  why: 'Put a AND b into h, then use h to put a AND b AND c into k. Copy k into o. Then undo k while h still holds a AND b, and undo h last. The second Toffoli of each pair undoes the first, because its controls still hold the same values. No other order of these cards works.',
 };

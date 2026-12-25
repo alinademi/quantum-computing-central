@@ -54,13 +54,13 @@ This works for all four inputs, because a and b did not change between the two T
 
 <Depth level="engineer">
 
-Let $f$ and $g$ be functions of the bit string $x$, and let the reversible circuit $W$ act on $x$ and on a blank workspace as $W|x,0\rangle=|x,g(x),f(x)\rangle$ for every $x$. Here $f(x)$ is the result, $m$ bits long, and $g(x)$ is garbage. The construction of Bennett (1973; steps in [Preskill notes, chapter 6, p. 17](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17), credit in [Li and Vitányi, p. 5](https://arxiv.org/pdf/quant-ph/9703022v1#page=5)) XORs the result into a separate register $y$ and runs $W^\dagger$:
+Let $f$ and $g$ be functions of the bit string $x$, and let the reversible circuit $W$ act on $x$ and on helpers that start at 0 as $W|x,0\rangle=|x,g(x),f(x)\rangle$ for every $x$. Here $f(x)$ is the result, $m$ bits long, and $g(x)$ is garbage, a record of the work that nobody needs. The construction of Bennett (1973; steps in [Preskill notes, chapter 6, p. 17](https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17), credit in [Li and Vitányi, p. 5](https://arxiv.org/pdf/quant-ph/9703022v1#page=5)) XORs the result into a separate register $y$ and runs $W^\dagger$:
 
 $$|x,0\rangle|y\rangle\to|x,g(x),f(x)\rangle|y\rangle\to|x,g(x),f(x)\rangle|y\oplus f(x)\rangle\to|x,0\rangle|y\oplus f(x)\rangle.$$
 
 By linearity this holds for every superposition of $x$ and $y$, so it is exactly the bit [oracle](/learn/oracles/) of $f$. It costs the gates of $W$ and of $W^\dagger$ plus $m$ CNOTs. The CNOTs copy orthogonal basis labels, not unknown states. In place of the copy, any step that leaves the basis labels on the wires of $W$ unchanged is allowed, such as gates controlled by these wires, or phases.
 
-**Garbage and interference.** Start $n$ data qubits in $|+\rangle^{\otimes n}$ and leave a record: $2^{-n/2}\sum_x|x\rangle|r(x)\rangle$, with basis labels $r(x)$. Then apply H to each data qubit. Each $x$ brings the amplitude $2^{-n/2}\cdot2^{-n/2}$ to the data value $0^n$. Amplitudes add only for equal $r$, so with $n_r$ inputs of record $r$
+**Records and interference.** Start $n$ data qubits in $|+\rangle^{\otimes n}$ and leave a record: $2^{-n/2}\sum_x|x\rangle|r(x)\rangle$, with basis labels $r(x)$. Then apply H to each data qubit. Each $x$ brings the amplitude $2^{-n/2}\cdot2^{-n/2}$ to the data value $0^n$. Amplitudes add only for equal $r$, so with $n_r$ inputs of record $r$
 
 $$P(0^n)=\sum_r\left(\frac{n_r}{2^n}\right)^2 .$$
 
@@ -68,7 +68,7 @@ This is 1 only if $r$ is constant. A kept copy of $f(x)$ counts as a record exac
 
 **Without the inverse.** The data are in the mixed state $\rho=\operatorname{tr}_{\rm rest}|\Psi\rangle\langle\Psi|$, where $\Psi$ is the whole state. No operation on the other qubits alone changes $\rho$: not a reset, not a discard, not a measurement whose result is ignored. A measurement whose result is used can help. Here, apply H to q2 and measure it before the data gates. The result 1 leaves an extra phase $(-1)^{ab}$ on the data, and one more CZ on them removes it.
 
-**When $W$ is not exact.** Take one input $x$, and suppose that $W|x,0\rangle$ is a superposition in which measuring the result wires would give $f(x)$ with probability $p_x<1$. After the copy and $W^\dagger$, the wanted state $|x,0\rangle|y\oplus f(x)\rangle$ has amplitude $p_x$. So the result is right and the workspace is blank with probability $p_x^2$ only.
+**When $W$ is not exact.** Take one input $x$, and suppose that $W|x,0\rangle$ is a superposition in which measuring the result wires would give $f(x)$ with probability $p_x<1$. After the copy and $W^\dagger$, the wanted state $|x,0\rangle|y\oplus f(x)\rangle$ has amplitude $p_x$. So the result is right and all helpers are back at 0 with probability $p_x^2$ only.
 
 </Depth>
 

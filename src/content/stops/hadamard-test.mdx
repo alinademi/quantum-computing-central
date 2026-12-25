@@ -31,7 +31,7 @@ Take a gate U and a state |ψ⟩ that you can prepare many times. The number z =
 2. Apply U to the data, [controlled](/learn/controlled-gates/) by the helper. The state is now (|0⟩|ψ⟩ + |1⟩U|ψ⟩)/√2.
 3. Apply H to the helper and measure only the helper.
 
-The chance of 0 is (1 + Re z)/2. So if you write +1 for 0 and −1 for 1, the average estimates Re z, the real part. For the imaginary part, apply S† to the helper just before the last H. Then the chance of 0 is (1 + Im z)/2. With S in place of S† the sign would be wrong.
+The chance of 0 is (1 + Re z)/2. So if you write +1 for 0 and −1 for 1, the average estimates Re z, the real part. For the imaginary part, apply S† to the helper just before the last H. It multiplies the |1⟩ part by −i. Then the chance of 0 is (1 + Im z)/2. With S in place of S† the sign would be wrong.
 
 Example: |ψ⟩ = |+⟩ and U = P(90°), which multiplies the |1⟩ part by i. Then z = (1 + i)/2. Both parts are 1/2, so each test gives 0 with chance 3/4.
 

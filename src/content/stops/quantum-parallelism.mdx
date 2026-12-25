@@ -61,7 +61,7 @@ $$
 
 A standard-basis measurement returns $(x,f(x))$ with probability $|a_x|^2$. For uniform $a_x$ this is $2^{-n}$. It is the same as drawing $x$ from $|a_x|^2$ and calling $f$ once. The [Schmidt rank](/learn/schmidt/) between input and output is the number of different values of $f$ on the inputs with $a_x\ne0$, so the state is a product exactly when $f$ is constant there.
 
-**How much one call can tell.** Let $N=2^n$, so $f$ is a table of $N$ bits. The oracle acts as $I$ if the target is $|+\rangle$ and as the phase oracle if it is $|-\rangle$. So for any fixed start state, with any extra workspace, the state after one call is
+**How much one call can tell.** Let $N=2^n$, so $f$ is a table of $N$ bits. The oracle acts as $I$ if the target is $|+\rangle$ and as the phase oracle if it is $|-\rangle$. So for any fixed start state, with any number of extra qubits, the state after one call is
 
 $$
 |v\rangle+\sum_x(-1)^{f(x)}|v_x\rangle,

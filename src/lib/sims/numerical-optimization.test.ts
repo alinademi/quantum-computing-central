@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
-import { guess, cost,slope,gradientStep,parseRational,mathLab } from './numerical-optimization.ts';
+import { guess, cost,slope,gradientStep,parseRational,readable,mathLab } from './numerical-optimization.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 
 const F=(n:bigint,d=1n)=>fraction(n,d);
@@ -69,6 +69,31 @@ test('lab handles exact bounded inputs, both cost choices and step errors',()=>{
   assert.deepEqual(parseRational('−1000/1000','x'),F(-1n));
   for(const text of ['','1.2','bad','1/0','1001','1/1001'])assert.throws(()=>parseRational(text,'x'));
   for(const eta of ['-1','0'])assert.throws(()=>runMathLab(mathLab,{kind:'quadratic',x:'2',eta,noise:'0'}));
+});
+
+test('every readout keeps its own row and sign, for both costs and a slope error',()=>{
+  const show=(kind:string,x:string,eta:string,noise:string)=>runMathLab(mathLab,{kind,x,eta,noise}).slice(0,6).map(r=>r.value);
+  // Worked by hand. x = -3, slope -6, used -6 + 1/2 = -11/2, next -3 + 11/8 = -13/8.
+  assert.deepEqual(show('quadratic','-3','1/4','1/2'),['9','-6','-11/2','-13/8','169/64','Decreased']);
+  // W(2) = 48-128+72 = -8, W'(2) = 24·1·(-1) = -24, used -26, next 2 + 26/2 = 15.
+  // W(15) = 225·(675-240+18) = 101925.
+  assert.deepEqual(show('unequal-wells','2','1/2','-2'),['-8','-24','-26','15','101925','Increased']);
+  // One step from the small hill between the valleys to the lower valley.
+  assert.deepEqual(show('unequal-wells','2','1/24','0'),['-8','-24','-24','3','-27','Decreased']);
+});
+test('long exact results are shown as short rounded numbers, and size errors name the limit',()=>{
+  const show=(x:string,eta:string)=>runMathLab(mathLab,{kind:'unequal-wells',x,eta,noise:'0'}).map(r=>r.value);
+  // W(1000) = 10⁶·(3000000-16000+18); W'(1000) = 12000·999·997 = 11952036000.
+  const huge=show('1000','1000');
+  assert.equal(huge[0],'≈ 2.984018 × 10¹²');
+  assert.equal(huge[1],'11952036000');
+  assert.equal(huge[3],'≈ -1.195204 × 10¹³');
+  assert.equal(huge[4],'≈ 6.121937 × 10⁵²');
+  // x = 1/1000: W = 18·10⁻⁶ - 16·10⁻⁹ + 3·10⁻¹² = 0.000017984003.
+  assert.equal(show('1/1000','1')[0],'≈ 0.00001798400');
+  assert.equal(readable(F(1n,3000000000000n)),'≈ 3.333333 × 10⁻¹³');
+  assert.equal(readable(F(-1234567n,1000001n)),'≈ -1.234566');
+  for(const text of ['5000','99999','1/99999'])assert.throws(()=>parseRational(text,'x'),/-1000 to 1000/);
 });
 
 test('guess agrees with the independently calculated starting example', () => {

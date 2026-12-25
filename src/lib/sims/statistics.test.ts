@@ -126,7 +126,7 @@ test('calculator precision, valid and invalid inputs',()=>{
   const d=defaults(mathLab),rows=runMathLab(mathLab,d);
   assert.equal(rows[0].value,'1');
   assert.equal(rows[1].value,'1/2');
-  assert.equal(rows[2].value,'√(1/40)');
+  assert.equal(rows[2].value,'√(1/40) ≈ 0.158114');
   assert.equal(rows[3].value,'0');
   assert.equal(rows[4].value,'[0.691502, 1.000000] (outward rounded)');
   assert.equal(rows[5].value,'1/512 (exact)');
@@ -140,6 +140,42 @@ test('calculator precision, valid and invalid inputs',()=>{
   for(const p0 of ['','1/0','2','1.1','-0.3','1e-2','0.123456789'])assert.throws(()=>runMathLab(mathLab,{...d,p0}));
   for(const n of ['0','501','1.2','-2'])assert.throws(()=>runMathLab(mathLab,{...d,n}));
   for(const k of ['-1','11','2.5'])assert.throws(()=>runMathLab(mathLab,{...d,k}));
+});
+
+test('every readout keeps its own row and follows the confidence choice',()=>{
+  const show=(n:string,k:string,p0:string,confidence:string)=>runMathLab(mathLab,{n,k,p0,confidence}).map(r=>r.label.replace(/^(\d+%).*/,'$1')+': '+r.value.replace(/\..*this level.*|\. This is not proof.*|\. The count.*/,''));
+  // n=10, k=1, p₀=1/2. Tails: P(K<=1)=11/1024, so p = 22/1024 = 11/512 = 0.0215: rejected at 5%, kept at 1%.
+  // Interval ends solve P(K>=1)=α/2 and P(K<=1)=α/2: 1-0.975^(1/10) = 0.0025285, 1-0.995^(1/10) = 0.0005011.
+  const five=show('10','1','1/2','95'),one=show('10','1','1/2','99'),ten=show('10','1','1/2','90');
+  assert.deepEqual(five.slice(0,4),['Observed fraction of ones (sample mean): 1/10','Observed fraction minus the claimed probability: -2/5',
+    'Standard error if p₀ is true: √(1/40) ≈ 0.158114','Plug-in standard error estimate: √(9/1000) ≈ 0.0948683']);
+  assert.match(five[4],/^95%: \[0\.002528, 0\.44/);assert.match(one[4],/^99%: \[0\.000501, 0\.54/);assert.match(ten[4],/^90%: \[0\.005116, 0\.39/);
+  for(const rows of [five,one,ten])assert.equal(rows[5],'Equal-tailed two-sided p-value: 11/512 (exact)');
+  assert.deepEqual([ten[6],five[6],one[6]],['Significance level α: 1/10','Significance level α: 1/20','Significance level α: 1/100']);
+  assert.match(five[7],/: Reject/);assert.match(ten[7],/: Reject/);assert.match(one[7],/: Do not reject/);
+});
+test('rounded p-values and long fractions match independent sums',()=>{
+  const d={n:'100',k:'60',p0:'1/2',confidence:'95'};
+  // 2·Σ_{j>=60} C(100,j)/2^100 = 0.0568879..., summed here with factorials.
+  const fact=(m:number):bigint=>m<2?1n:BigInt(m)*fact(m-1);
+  let sum=0n;for(let j=60;j<=100;j++)sum+=fact(100)/(fact(j)*fact(100-j));
+  assert.equal(Math.round(Number(2n*sum*10n**9n/2n**100n)/1e3),56888);
+  assert.equal(runMathLab(mathLab,d)[5].value,'≈ 0.056888 (rounded to 6 decimal places)');
+  // n=20, k=20, p₀=1/2: p = 2^-19 = 0.0000019073... stays above the small-value cut-off and rounds up.
+  assert.equal(runMathLab(mathLab,{...d,n:'20',k:'20'})[5].value,'1/524288 (exact)');
+  // One shot, no ones, p₀ = 1-10⁻⁸... has p = 2·10⁻⁸.
+  assert.equal(runMathLab(mathLab,{...d,n:'1',k:'0',p0:'0.99999999'})[5].value,'1/50000000 (exact)');
+  // 24 ones in 24 shots at p₀ = 0.6: p = 2·0.6^24 = 0.0000094769...
+  assert.equal(runMathLab(mathLab,{...d,n:'24',k:'24',p0:'0.6'})[5].value,'≈ 0.000009 (rounded to 6 decimal places)');
+  const long=runMathLab(mathLab,{...d,n:'499',k:'60',p0:'0.12345678'}).map(r=>r.value);
+  assert.equal(long[1],'≈ -0.00321630');assert.equal(long[2],'≈ 0.0147263');
+  assert.equal(runMathLab(mathLab,{...d,n:'500',k:'499',p0:'0.99999999'})[2].value,'≈ 0.00000447214');
+  // 1/3 against 33333332/99999999 differs by 1/99999999.
+  assert.equal(runMathLab(mathLab,{...d,n:'3',k:'1',p0:'33333332/99999999'})[1].value,'1/99999999');
+  assert.equal(runMathLab(mathLab,{...d,n:'499',k:'166',p0:'33266533/99999999'})[1].value,'≈ -0.000000002665');
+});
+test('shot count errors name the real limit',()=>{
+  for(const n of ['501','1000','99999'])assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),n}),/1 to 500 shots/);
 });
 
 test('guess agrees with the independently calculated starting example', () => {

@@ -2086,12 +2086,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | parity-measurement | watrous-2025-understanding | Repetition code revisited: Pauli observables for the repetition code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code |
 | parity-measurement | watrous-2025-understanding | Repetition codes: Bit-flip errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#bit-flip-errors |
 | hadamard-test | childs-notes | Section 16.1, The Hadamard test | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75 |
-| hadamard-test | cleve-1997-revisited | Section 1, Eq. (1.2) and Fig. 2 | https://arxiv.org/abs/quant-ph/9708016 |
-| swap-test | dewolf-notes | Section 16.6, Example 4: Quantum fingerprinting (SWAP-test) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=151 |
+| hadamard-test | cleve-1997-revisited | Section 1, Eq. (1.2) and Fig. 2: the same circuit when the data is an eigenstate of U | https://arxiv.org/pdf/quant-ph/9708016v1#page=3 |
+| swap-test | dewolf-notes | Section 16.6, Fig. 16.3: the SWAP-test | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=153 |
 | swap-test | childs-notes | Section 15.3, The swap test | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=73 |
-| swap-test | buhrman-2001-fingerprinting | Section 3, pp. 3–4, Fig. 1 | https://arxiv.org/abs/quant-ph/0102001 |
+| swap-test | buhrman-2001-fingerprinting | Section 2, pp. 3–4, Fig. 1 | https://arxiv.org/pdf/quant-ph/0102001v1#page=3 |
 | reversible | watrous-2025-understanding | Classical computations on quantum computers | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations |
 | reversible | preskill-1998-ph229-ch6 | Section 6.1.5: compute, copy the output, run backward | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17 |
+| reversible | reeb-2014-landauer | Theorem 3: Landauer's bound as an equality, with its assumptions | https://arxiv.org/pdf/1306.4352v3#page=9 |
 | oracles | watrous-2025-understanding | The query model of computation: Query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/query-model-of-computation#query-gates |
 | oracles | watrous-2025-understanding | Description of Grover's algorithm: Phase query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description#phase-query-gates |
 | oracles | cleve-1997-revisited | Section 3, Eq. (3.4), phase kickback | https://arxiv.org/abs/quant-ph/9708016 |

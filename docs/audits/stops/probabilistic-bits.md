@@ -17,7 +17,7 @@
 | pb-07 | "flip hundreds and watch the counts close in on the dashed lines" (L:63) | Claim about counts | FALSE | exact mean distance of the count from the line at 25%: 3.44 after 100 flips, 7.72 after 500, 10.92 after 1000. It grows | proof 3; finding 2 |
 | pb-08 | Pure qubit: complex amplitudes, squared sizes add up to 1, Born rule (L:35, 51-57) | Postulate | SOURCE-VERIFIED | mixed state: excluded by "pure" | Watrous PDF pp. 18-19 (state vectors), 23 (Born rule) |
 | pb-09 | Amplitudes can cancel, chances cannot (L:6, 23, 35) | Theorem | PROVEN | sums of nonnegative numbers | a sum of numbers at least 0 is 0 only if each is 0; 1/2 - 1/2 = 0 |
-| pb-10 | Memoryless classical steps: stochastic matrices; closed qubit steps: unitary; open steps can be noisy (L:57) | Model | SOURCE-VERIFIED | steps with memory, and noise: both excluded | Watrous PDF pp. 16-17, 24 (unitary matrices), 293 (channels, with noise) |
+| pb-10 | Memoryless classical steps: stochastic matrices; closed qubit steps: unitary; open steps can be noisy (L:57) | Model | SOURCE-VERIFIED | steps with memory, and noise: both excluded | Watrous PDF pp. 16-17, 24 (unitary matrices), 293 (channels, with noise); de Wolf notes, PDF pp. 18-19 (printed 6-7), for the word "closed" |
 | pb-11 | H on ket 0 gives 50/50; a second H gives ket 0 every time (L:59) | Theorem, ideal gates | PROVEN | recomputed with own code | proof 4 |
 | pb-12 | A coin-set qubit gives 50/50 after one H or two (L:59) | Theorem | PROVEN | each case computed alone | proof 4 |
 | pb-13 | The reason given: "each case alone gives 50/50, so nothing cancels" (L:59) | Reason for pb-12 | FALSE | after two H, start 0 gives 0 with chance 1 and start 1 gives 1 with chance 1. Neither case is 50/50, and inside each case amplitudes do cancel | proof 4; finding 1 |
@@ -52,6 +52,7 @@ Two wrong versions of the page tool (swapped vector after a flip, swapped piles)
 |---|---|---|---|---|---|
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1#page=10 | arXiv v1 | 200 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | PDF pp. 10-12 (probability vectors, measuring), 16-17 (stochastic matrices), 18-20 (state vectors, plus and minus), 23 (measuring quantum states, Born rule), 24 (unitary matrices), 293 (channels, noise) |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | file served on 2026-12-25 | 200 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | PDF p. 14 (amplitudes, Born rule) |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=18 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF pp. 18-19 (printed 6-7): only linear operations "in a closed system", and they must be unitary |
 
 Retrieved 2026-12-25 without login. The working copy is outside Git; the URL re-fetches it.
 

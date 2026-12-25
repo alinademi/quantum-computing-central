@@ -1,6 +1,6 @@
 ---
 description: "How modes of light with continuous values x and p can compute, what Gaussian operations can and cannot do, and why finite energy sets limits."
-answer: "Continuous-variable quantum computing uses modes, for example of light. In each mode one measures quantities such as x and p that can take any real value. Displacing, rotating, squeezing and beam splitters are Gaussian operations. From Gaussian start states and with x and p measurements they can be simulated efficiently on a classical computer. Something non-Gaussian, such as a cubic phase, a Kerr gate or a special start state, is needed for more."
+answer: "Continuous-variable quantum computing uses modes, for example of light. In each mode one measures quantities such as x and p that can take any real value. Displacing, rotating, squeezing and beam splitters are Gaussian operations. From Gaussian start states and with x and p measurements they can be simulated efficiently on a classical computer. Something non-Gaussian, such as a cubic phase (a phase that grows like x³), a Kerr gate or a special start state, is needed for more."
 myth:
   claim: "A value that can be any real number lets one measurement read out unlimited information."
   truth: "The energy is finite, so every state has some spread in x and in p. A mode with one photon on average can carry at most 2 bits per use, if sender and reader share no entanglement."
@@ -37,7 +37,7 @@ A **beam splitter** mixes two modes and also keeps the bell shape.
 
 **Example.** Squeeze vacuum with r = ln 2. The variance of x becomes 1/8 and that of p becomes 2. Now move by 1 along x and rotate by 90°. The means are now 0 for x and 1 for p, and the two variances have changed places.
 
-**Gaussian is not enough.** Start from Gaussian states, use only these operations and measure only x or p. Later steps may depend on earlier results. Then a classical computer can follow the means and variances efficiently. So this gives no large speedup. You need something **non-Gaussian**: a cubic phase, a Kerr gate (its strength depends on the number of photons), counting photons, or a start state that is not Gaussian.
+**Gaussian is not enough.** Start from Gaussian states, use only these operations and measure only x or p. Later steps may depend on earlier results. Then a classical computer can follow the means and variances efficiently. So this gives no large speedup. You need something **non-Gaussian**: a cubic phase (it adds a phase that grows like x³), a Kerr gate (its strength depends on the number of photons), counting photons, or a start state that is not Gaussian.
 
 **Limit.** A state with one exact value of x would need infinite energy. Real squeezing is finite. It is often given in decibels: r = 1 means that the variance is e² ≈ 7.4 times smaller than in vacuum, about 8.7 dB. Every encoded value therefore has some blur, and errors must be corrected.
 

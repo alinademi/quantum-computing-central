@@ -1,40 +1,80 @@
 ---
 description: "Use one oracle call to decide whether a promised Boolean function is constant or balanced."
-answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n ≥ 1 bits from one that is exactly balanced, under that promise, versus 2^(n−1)+1 worst-case queries for an exact deterministic classical answer."
+answer: "The Deutsch-Jozsa algorithm takes a function of n bits that is promised to be constant or exactly balanced, and tells which with one quantum query and no error. A classical method that is never wrong can need 2^(n−1) + 1 queries. If a small error is allowed, a few random queries are enough."
 myth:
   claim: "Deutsch–Jozsa gives an exponential query advantage over randomized classical algorithms."
-  truth: "The exponential separation is for exact deterministic classical queries; bounded-error randomized sampling uses constant queries."
+  truth: "The exponential gap needs a classical method that is never wrong. With 11 random queries a classical method errs less than once in 1000 times, for any number of bits."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/deutsch-jozsa.ts';
-import { guess } from '../../lib/sims/deutsch-jozsa.ts';
+import { lab, guess } from '../../lib/sims/deutsch-jozsa.ts';
 
 <Depth level="kid">
 
-Picture a huge vending machine with a button for each secret code. Every code returns either a black or white token. Someone promises that either every button returns the same color, or exactly half return black and half white. Ordinary presses can take half the buttons plus one to be sure. If an occasional wrong answer is allowed, three random presses already give at least a three-in-four chance of being right. A quantum machine uses just one coherent query: it combines the effects of all the codes as waves. When all colors match, the waves meet in one place; when they split evenly, that place goes dark. Try the unusual case where only one button differs: the promise is broken, and the result no longer settles the question. The picture breaks here: a real machine answers one press at a time. This is the Deutsch-Jozsa test for many input bits.
+Imagine a machine with a button for each secret code, perhaps a million of them. Each button gives a black or a white token. Somebody makes a promise: either all buttons give the same color, or exactly half give black and half give white. Which of the two is it?
+
+With ordinary presses, two different colors settle it at once. But if you see the same color again and again, you must press half of the buttons and one more to be sure. If you accept a small risk, it is quick. Press three buttons at random, and if the colors agree, say "all the same". You are right at least three times out of four. With more presses the risk gets as small as you like.
+
+A quantum machine needs one use, with no risk. You send in one wave with an equal part for every button. The machine turns the part of a button upside down if its token is black. Then you bring all the parts together and read a code. If all parts still match, they add up at the code with only zeros, and you read that code every time. If half of them are upside down, they cancel there, and you never read it.
+
+The promise matters. If only one button gives black, neither case is true, and you may read only zeros or something else.
+
+In the lab, "Input bits" is the length of a code: with 3 bits there are 8 codes. "Function" says which codes give 1, the black token. "Constant 0" and "Constant 1" give the same answer for all. "Parity" gives 1 if the code has an odd number of 1s. "Threshold half" gives 1 for the second half of the list, the codes that start with 1. "Only zero marked" gives 1 only for the code with only zeros, so it breaks the promise. The last wire is the target, a second wave that lets the machine turn parts upside down. "Oracle U_f" is the machine, used once. "Number of ones" counts the codes that give 1. "Ideal zero-string probability" is the chance to read only zeros.
+
+The picture breaks because a real machine answers one press at a time. Pressing all buttons at once is not the same: the quantum machine gives one reading, not a list of tokens.
 
 </Depth>
 
 <Depth level="student">
 
-[Deutsch](/learn/deutsch/) handles two inputs. Here there are N = 2ⁿ possible input strings and a promise: f is constant or returns 1 for exactly half of them. We want one bit of information about the whole function, not the truth table.
+[Deutsch](/learn/deutsch/) handles one input bit. Here f takes n bits and gives one, so there are N = 2ⁿ inputs. The promise: f is constant, or it is balanced, which means that it is 1 for exactly half of the inputs. The task is to tell which.
 
-Prepare the input register in equal superposition and the helper in |−⟩. One coherent [oracle](/learn/oracles/) call writes the function into signs of the input amplitudes. Apply [Hadamard](/learn/hadamard/) to every input qubit. The amplitude for all zeros is the average of those signs. Constant signs add, giving all zeros with certainty. Half plus and half minus cancel, making all zeros impossible. For three input bits there are eight possible inputs, so a deterministic classical algorithm needs at most five queries and sometimes needs all five. Three independent random queries have error at most 1/4 under the promise. Test the promise-breaking setting in the lab.
+**Classical, always right.** In the worst case you need N/2 + 1 calls. After N/2 equal answers, the other half can still be the same or all different. One more equal answer rules out balanced. For three bits, N = 8 and you may need five calls.
+
+**Classical, small risk.** Call f on k random inputs. Say "balanced" if you see both values, and "constant" if not. For a constant f this is always right. For a balanced f it is wrong only if all k answers agree: all 0 or all 1, each with chance (1/2)ᵏ. So the error is at most 2 · (1/2)ᵏ. For k = 3 this is 1/4, and for k = 11 it is less than 1/1000, for any n.
+
+**Quantum, one call, always right.**
+
+1. Start the n input qubits in |0⟩ and the target in |1⟩, and apply [H](/learn/hadamard/) to each. All N inputs now have the same amplitude, 1/√N, and the target is |−⟩.
+2. Call the [oracle](/learn/oracles/) once. By [phase kickback](/learn/phase-kickback/), each input x gets the sign (−1)^f(x).
+3. Apply H to each input qubit. Every x passes on 1/√N of its amplitude to the string 00…0, always with a plus sign. So the amplitude of 00…0 is the sum of the N signs divided by N: their average.
+4. Measure the inputs. If f is constant, the average is 1 or −1, and you always read 00…0. If f is balanced, the signs cancel, the average is 0, and you never read it.
+
+Take two bits and f(x) = 1 for 01 and 10. The signs are +, −, −, + and their average is 0. So you never read 00, and you know that f is balanced.
+
+**If the promise is broken.** Let f be 1 on w of the N inputs. The average sign is 1 − 2w/N, and its square is the chance to read 00…0. For N = 4 and w = 1 this is (1/2)² = 1/4. Now one reading settles little. If you read 00…0, f is not balanced. If you read anything else, f is not constant.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $n\geq1$, with $N=2^n$, the final input amplitude at $z$ is $N^{-1}\sum_x(-1)^{f(x)+x\cdot z}$, with the dot product mod 2. At $z=0$ this is $1-2w/N$, where w is the number of ones. It is ±1 for a constant function and 0 for a balanced one. The lab includes an off-promise function to show why the conclusion then fails. This is a query-complexity statement, not a gate-count claim.
+For $n\ge1$, $N=2^n$ and $f:\{0,1\}^n\to\{0,1\}$, start in $|0^n\rangle|1\rangle$ and apply H to every qubit, $U_f$, and H to the input qubits. The target is $|-\rangle$ and the input is
 
-The modern exact version ([Cleve et al., 1998](https://arxiv.org/abs/quant-ph/9708016)) uses one quantum query under the constant-or-balanced promise, with O(n) additional single-qubit gates. Exact deterministic classical decision needs 2^(n−1)+1 queries in the worst case; randomized bounded-error sampling needs only O(1) at fixed confidence: k independent uniform queries have error at most 2^(1−k) when deciding balanced as soon as both values appear. Oracle construction is excluded.
+$$
+\sum_z\Bigl(\frac1N\sum_x(-1)^{f(x)+x\cdot z}\Bigr)|z\rangle ,
+$$
+
+where $x\cdot z$ is the sum of the products $x_jz_j$ modulo 2. If $f$ is 1 on $w$ inputs, then
+
+$$
+P(0^n)=\Bigl(1-\frac{2w}{N}\Bigr)^2 .
+$$
+
+This is 1 only for a constant $f$ and 0 only for a balanced $f$. So under the promise one query decides without error. Without the promise, the reading $0^n$ still proves that $f$ is not balanced, and any other reading proves that $f$ is not constant.
+
+**Classical, zero error.** Suppose that a method has seen the same value at $N/2$ or fewer inputs. The constant function and a balanced one both fit, so it cannot stop. So for a constant $f$ every method that is never wrong, deterministic or random, needs at least $N/2+1=2^{n-1}+1$ queries. That many are always enough.
+
+**Classical, bounded error.** Take $k$ independent uniform inputs, and say "balanced" only if both values appear. The error is 0 for a constant $f$ and $2^{1-k}$ for a balanced one. If the $k\le N/2$ inputs are all different, it is smaller for $k\ge2$: $2\binom{N/2}{k}/\binom Nk$. So for any fixed error, a constant number of queries is enough, for every $n$.
+
+The gap of 1 against $2^{n-1}+1$ queries therefore exists only if no error at all is allowed. It is proven, and it counts calls to a black box. The circuit has $2n+1$ H gates and one X besides the oracle. The cost to build the [oracle](/learn/oracles/) is not counted. On real, noisy qubits the quantum answer has some error too.
+
+**History.** Deutsch and Jozsa posed the problem in 1992, and their algorithm called the oracle twice. The version with one call is in [Cleve et al. (1998), Section 3](https://arxiv.org/pdf/quant-ph/9708016v1#page=7), which also states the count of the 1992 algorithm.
 
 </Depth>
 
-<Lab title="Make the zero result disappear" intro="Choose 2–4 input bits and a function; follow the one-query circuit, compare ideal zero-string odds, and sample outcomes, including an off-promise case." model={["Exact simulation", "Sampled from ideal model"]} notShown="Oracle construction. One coherent query versus worst-case exact classical queries under the promise; randomized bounded-error classical queries are constant.">
+<Lab title="Make the zero result disappear" intro="Choose 2 to 4 input bits and a function. Follow the circuit with one query, compare the ideal chance of the string with only zeros, and run shots. One function breaks the promise." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built, and the classical methods. The comparison counts uses of the oracle under the promise: one quantum query, 2^(n−1) + 1 classical queries for an answer that is always right, or a few random ones if a small error is allowed.">
   <Guess {...guess} />
   <GateLab id="deutsch-jozsa" lab={lab} />
 </Lab>

@@ -56,7 +56,6 @@ test('Deutsch-Jozsa all 15 menus: integer oracle and exact Walsh amplitudes at e
   const steps=dj.run({n:String(n),f});inspect(steps,t,N);
   assert.equal(Number(steps.at(-1)!.rows!.find(r=>r.label==='Number of ones')!.value),truth.reduce((x,y)=>x+y,0));
  }
- assert.equal(djGuess.choices[djGuess.answer],'9/16');
 });
 test('Bernstein-Vazirani all 8 masks: physical CNOT actions, strict support at every step',()=>{
  for(let s=0;s<8;s++){
@@ -92,4 +91,25 @@ test('hidden shift all four masks: literal self-dual signs, every gate strict su
   inspect(hs.run({shift:s.toString(2).padStart(2,'0')}),t,4);
  }
  assert.equal(hsGuess.choices[hsGuess.answer],'10');
+});
+const rowsOf=(s:Step)=>(s.rows??[]).map(r=>[r.label,r.value]);
+const menus=(l:typeof dj)=>l.controls.map(c=>[c.key,c.label,c.options.map(o=>o.label)]);
+test('Deutsch-Jozsa: menus, every text and row, and the Guess',()=>{
+ const names=['Constant 0','Constant 1','Parity','Threshold half','Only zero marked'];
+ assert.deepEqual(menus(dj),[['n','Input bits',['2','3','4']],['f','Function',names]]);
+ // Typed by hand: number of ones and squared mean sign.
+ const ones:Record<string,string[]>={'2':['0','4','2','2','1'],'3':['0','8','4','4','1'],'4':['0','16','8','8','1']};
+ const zero:Record<string,string[]>={'2':['1','1','0','0','0.25'],'3':['1','1','0','0','0.5625'],'4':['1','1','0','0','0.765625']};
+ for(const n of ['2','3','4'])names.forEach((f,i)=>{
+  const s=dj.run({n,f}),end=s.at(-1)!,k=+n,wires=list(k);
+  assert.deepEqual(s.map(t=>t.title),['Start state',...list(k+1).map(w=>'H on q'+w),'Oracle U_f on '+list(k+1).map(w=>'q'+w).join(', '),...wires.map(w=>'H on q'+w),'Read input register']);
+  assert.equal(s.at(-2)!.note,'Started as '+'|0⟩ '.repeat(k)+'|1⟩, after H: The target stays in |−⟩.');
+  assert.equal(end.note,'The promise is constant or exactly balanced; otherwise a single result does not decide that property.');
+  assert.deepEqual(rowsOf(end),[['Number of ones',ones[n][i]],['Ideal zero-string probability',zero[n][i]],['Oracle queries','1']]);
+  assert.deepEqual(end.distribution!.labels,list(2**k).map(x=>x.toString(2).padStart(k,'0')));
+  assert.deepEqual(end.measuredWires,wires);assert.deepEqual(s[0].diagram!.measureWires,wires);
+ });
+ assert.equal(djGuess.question,'There are three input bits, and f is 1 only for 000. What is the ideal chance to read 000 at the end?');
+ assert.deepEqual(djGuess.choices,['0','1/8','9/16','1']);assert.equal(djGuess.answer,2);
+ assert.equal(djGuess.why,'Seven plus signs and one minus sign give the amplitude (7 − 1)/8 = 3/4 for 000, and its square is 9/16. This f breaks the promise. In the lab, set "Input bits" to 3 and "Function" to "Only zero marked", and read "Ideal zero-string probability" at the last step.');
 });

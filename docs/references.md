@@ -2173,7 +2173,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | deutsch | aaronson-2018-qclec | Lecture 17.3, Deutsch's Algorithm | https://www.scottaaronson.com/qclec.pdf#page=138 |
 | deutsch | cleve-1997-revisited | Section 2, Deutsch’s Problem: the circuit that never fails | https://arxiv.org/pdf/quant-ph/9708016v1#page=4 |
 | deutsch-jozsa | watrous-2025-understanding | Quantum query algorithms: The Deutsch-Jozsa problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-deutsch-jozsa-problem |
-| deutsch-jozsa | cleve-1997-revisited | Section 3, Deutsch–Jozsa | https://arxiv.org/abs/quant-ph/9708016 |
+| deutsch-jozsa | cleve-1997-revisited | Section 3, Generalisations of Deutsch’s Problem | https://arxiv.org/pdf/quant-ph/9708016v1#page=6 |
 | bernstein-vazirani | watrous-2025-understanding | Quantum query algorithms: The Bernstein-Vazirani problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-bernstein-vazirani-problem |
 | bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=31 |
 | bernstein-vazirani | bernstein-1997-complexity | Section 8.4, the parity problem and Fourier sampling | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |

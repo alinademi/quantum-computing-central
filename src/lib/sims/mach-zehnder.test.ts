@@ -418,3 +418,20 @@ test('Guess: question, choices and why as shown', () => {
 
 import { guess as auditGuess } from "./mach-zehnder.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "0%"));
+
+test('a tray that the dots fill exactly keeps the largest dots', () => {
+  assert.deepEqual(trayGrid(90, 200, 180), { rows: 20, cols: 10, pitch: 9 });
+});
+
+test('the wide drawing at 600 px: unit, trays and height worked out by hand', () => {
+  // 576 px inside. The drawing takes half: 288 / 4.7 per unit. Six rows of 8 px dots fit beside each detector.
+  const L = layout(600), u = 288 / 4.7;
+  close(L.u, u, 1e-9);
+  close(L.ox, 156, 1e-9);
+  close(L.h, 24 + 3 * u, 1e-9);
+  close(L.trays[0].x, 156 + 2.5 * u, 1e-9);
+  close(L.trays[0].w, 432 - 2.5 * u, 1e-9);
+  close(L.trays[0].y, L.oy - u - 33, 1e-9);
+  close(L.trays[1].y, L.oy + u - 33, 1e-9);
+  for (const t of L.trays) assert.deepEqual([t.rows, t.cols, t.pitch], [6, 34, 8]);
+});

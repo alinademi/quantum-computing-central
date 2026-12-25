@@ -300,3 +300,7 @@ test('Guess: question, choices and why as shown', () => {
 
 import { guess as auditGuess } from "./interference.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1"));
+
+test('the pile takes the fewest columns when several give dots of the same size', () => {
+  assert.deepEqual(s.pileGrid(250, 200, 200), { cols: 10, rows: 20, pitch: 10 });
+});

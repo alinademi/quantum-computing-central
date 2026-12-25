@@ -251,3 +251,7 @@ test('the guess: question, choices and a reason that names the lab setting', () 
   assert.equal(auditGuess.question, 'For a singlet, if both measure Z, how often do their results agree?');
   assert.equal(auditGuess.why, 'The singlet holds only up down and down up. In the lab, with both sides set to Z, no pair lands in a "same" box.');
 });
+
+test('a result with chance 0 never comes up, not even for a random draw of exactly 0', () => {
+  for (const s of e.SETTINGS) assert.deepEqual(e.quantumPair(s, s, () => 0), { a: 0, b: 1 });
+});

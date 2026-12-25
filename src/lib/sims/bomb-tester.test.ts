@@ -271,3 +271,11 @@ test('Guess: question, choices and why as shown', () => {
 
 import { guess as auditGuess } from "./bomb-tester.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "25%"));
+
+test('a pile that the dots fill exactly keeps the largest dots', () => {
+  assert.deepEqual(bt.pile(80, 80, 100, 8), { pitch: 8, cols: 10, x0: 0 });
+});
+
+test('splitters with reflectivity 0 send all light straight on', () => {
+  for (const m of bt.splitters(0)) m.forEach((row, i) => row.forEach((x, j) => { close(x.re, i === j ? 1 : 0); close(x.im, 0); }));
+});

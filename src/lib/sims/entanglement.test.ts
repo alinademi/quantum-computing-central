@@ -419,3 +419,12 @@ test('the guess: the coin pair matches half the time, and the reason names the l
   assert.equal(auditGuess.question, 'For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?');
   assert.equal(auditGuess.why, 'Whichever state the coin picks, the +/− test then gives two separate 50/50 results, so they match half the time. In the lab, choose the coin pair at p = 50%.');
 });
+
+test('at the slider ends 1 and 99 the percent is plain, and a coin that never picks 11 never does', () => {
+  assert.equal(e.percent(e.fromPercent(1)), '1%');
+  assert.equal(e.percent(e.fromPercent(99)), '99%');
+  assert.equal(e.percent(0.0099), 'under 1%');
+  assert.equal(e.percent(0.9901), 'over 99%');
+  assert.deepEqual(e.shoot('coin', 0, '01', () => 0), [0, 0]);
+  assert.deepEqual(e.shoot('coin', 1, '01', () => 1 - Number.EPSILON), [1, 1]);
+});

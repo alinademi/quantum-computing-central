@@ -3,7 +3,7 @@ description: "Simulate ideal spin-½ Stern–Gerlach measurements. Chain magnets
 answer: "The Stern-Gerlach experiment sends silver atoms through an uneven magnetic field, and the ideal spin-½ model gives two output beams, spin up or spin down; the original experiment observed two finite-width silver traces. Put ideal magnets in a row and pass on one beam each time, and the odds at each later magnet depend only on the result at the one just before and the angle between them."
 myth:
   claim: "Spin means the electron is a tiny ball spinning like a top."
-  truth: "A top could tilt any way, so the atoms would smear across the screen. The experiment produced two separated traces. Spin is angular momentum built into the electron, not a turning ball."
+  truth: "A top could tilt any way, so the atoms would smear across the screen. The experiment split the beam in two. Spin is angular momentum built into the electron, not a turning ball."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -13,13 +13,13 @@ import SternGerlach from '../../components/tools/SternGerlach.astro';
 
 <Depth level="kid">
 
-Shoot silver atoms, one at a time, through a magnet whose pull is stronger near one pole. Each atom acts like a tiny magnet, so the uneven pull pushes it up or down, depending on how it points.
+Shoot silver atoms, one at a time, through a magnet whose pull is stronger near one pole. Each atom acts like a tiny magnet, because one of its electrons has a property called spin. So the uneven pull pushes the atom up or down, depending on how it points.
 
-Tiny compass needles could point any way, so they would smear out in a line on the screen. The atoms don't. The ideal model has two spin outcomes, up or down; the real traces have finite width.
+Tiny compass needles could point any way, so they would smear out in a line on the screen. The atoms don't. They make two marks, one up and one down. The real marks were blurry, but there were two.
 
 Now imagine more magnets, all perfect. Keep only the up atoms and send them through a second magnet. If it stands upright, they all go up again. Turn it on its side, and half go left, half go right. Keep one side, then add a third, upright magnet: half come out down! The sideways magnet wiped out the first answer.
 
-Here the compass picture breaks: a needle can point any way, but an atom only ever answers up or down.
+Here the compass picture breaks: a needle can point any way, but at each magnet an atom gives only one of two answers.
 
 </Depth>
 
@@ -27,7 +27,7 @@ Here the compass picture breaks: a needle can point any way, but an atom only ev
 
 In 1922 Otto Stern and Walther Gerlach sent silver atoms through an uneven magnetic field. In the modern interpretation, the ground-state silver atom's unpaired electron gives a spin magnetic moment (neglecting hyperfine structure), so the field gradient separates the beams. Electron spin was proposed in 1925, after the experiment.
 
-Classical physics expected a smear. The silver deposit showed two finite-width traces, now understood as the two spin outcomes. This spin is a [qubit](/learn/qubit/): up is 0, down is 1.
+Classical physics expected a smear. The silver deposit showed two traces, each with some width and apart in the middle, now understood as the two spin outcomes. This spin is a [qubit](/learn/qubit/): up is 0, down is 1.
 
 Now a thought experiment: put ideal magnets in a row (the 1922 setup had one). Magnet 1 is upright (Z) and lets only the up beam through, so each atom starts as 0.
 

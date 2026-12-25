@@ -119,3 +119,7 @@ Tests: a wider script changed, one at a time, each condition, comparison, + − 
 - The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
 - Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.
 - F10, P3: "azimuth" is in no lesson this one builds on. The student level now says it is the angle φ around the z axis. Lesson text: a3145b4aeedad10d9a9c890d37aec435e332cad5.
+
+## Independent review, 2026-12-25, revision 2f68940568a63b3b753e0d1a63047d1344768f29
+
+PASS. The review is the `Review:` line for this revision on [#647](https://github.com/alinademi/quantum-computing-central/issues/647). The lesson was reviewed in three rounds, and errors were planted in the lab code to see if its tests fail.

@@ -96,3 +96,7 @@ Tests: a wider script changed, one at a time, each condition, comparison, + − 
 - Now: 15 of 149 pass. Nine are text that no input changes (control labels, hints, quiz text, the precision note). One gives the same distance in the other order. Four are in the test for a definite matrix: with a positive determinant, one positive diagonal entry forces the other. In the last, the reader never gives v more than one row.
 - The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
 - Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.
+
+## Independent review, 2026-12-25, revision 2f68940568a63b3b753e0d1a63047d1344768f29
+
+PASS. The review is the `Review:` line for this revision on [#647](https://github.com/alinademi/quantum-computing-central/issues/647). The lesson was reviewed in three rounds, and errors were planted in the lab code to see if its tests fail; the values were recomputed with another method, direct arithmetic.

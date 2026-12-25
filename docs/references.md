@@ -2225,9 +2225,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | shor | watrous-2025-understanding | Shor's algorithm: Factoring by order finding | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#factoring-by-order-finding |
 | shor | dewolf-notes | Section 5.2, Reduction from factoring to period-finding | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=49 |
 | shor | shor-1997-algorithms | Sections 4–5, original factoring algorithm | https://arxiv.org/abs/quant-ph/9508027 |
-| discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm | https://arxiv.org/abs/quant-ph/9508027 |
-| discrete-log | roetteler-2017-ecc | Section 3 and resource estimates | https://arxiv.org/abs/1706.06752 |
-| discrete-log | haner-2026-ecdlog | Sections II.B–II.C and Tables I–III, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |
+| discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm, p. 19 | https://arxiv.org/pdf/quant-ph/9508027v2#page=19 |
+| discrete-log | roetteler-2017-ecc | Resource estimates, p. 4 | https://arxiv.org/pdf/1706.06752v3#page=4 |
+| discrete-log | haner-2026-ecdlog | Sections II.B and II.C, p. 6, and Table I, p. 8: modeled resources per attempt | https://arxiv.org/pdf/2609.05625v1#page=6 |
 | abelian-hsp | dewolf-notes | Section 6.2, An efficient quantum algorithm if G is Abelian | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=59 |
 | abelian-hsp | childs-notes | Section 6.1, The abelian HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=33 |
 | abelian-hsp | algorithm-zoo | Abelian Hidden Subgroup | https://quantumalgorithmzoo.org/#abelian_HSP |
@@ -2235,14 +2235,14 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | non-abelian-hsp | moore-2005-strong-fourier | Section 6.2, strong Fourier bound | https://arxiv.org/abs/quant-ph/0501056 |
 | non-abelian-hsp | moore-2005-multiregister | Theorem 1 and Sections 4–5, entangled measurements | https://arxiv.org/abs/quant-ph/0511149 |
 | kuperberg | childs-notes | Chapter 13, Kuperberg's algorithm for the dihedral HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=63 |
-| kuperberg | childs-2010-algebraic | Section VII.F, The Kuperberg sieve | https://arxiv.org/abs/0812.0380 |
-| kuperberg | kuperberg-2005-dihedral | Full paper: dihedral hidden subgroup algorithm | https://arxiv.org/abs/quant-ph/0302112 |
+| kuperberg | childs-2010-algebraic | Section VII.F, The Kuperberg sieve, PDF p. 29 | https://arxiv.org/pdf/0812.0380v1#page=29 |
+| kuperberg | kuperberg-2005-dihedral | Section 3, Algorithm 3.1 and Theorem 3.2, PDF pp. 4 and 5 | https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=4 |
 | pell-number-fields | hallgren-2007-pell | Theorem 2, regulator; Theorem 3 and Section 5, ideal and class group | https://www.cse.psu.edu/~sjh26/pell.pdf#page=12 |
 | pell-number-fields | biasse-2016-classgroups | Theorems 1.1–1.3 and Sections 4–5 | https://fangsong.info/files/pubs/BS_SODA16.pdf#page=2 |
 | pell-number-fields | eisentrager-2014-units | Theorems 5.7–6.1, continuous hidden subgroup | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 |
-| regev-factoring | regev-2025-factoring | Full paper: Regev's algorithm | https://arxiv.org/abs/2308.06572 |
-| regev-factoring | ragavan-2024-factoring | Full paper: space-efficient version of Regev's algorithm | https://arxiv.org/abs/2310.00899 |
-| regev-factoring | pilatte-2024-correctness | Theorems 1.1, 1.2 and 3.18, unconditional modified algorithms | https://arxiv.org/abs/2404.16450 |
+| regev-factoring | regev-2025-factoring | Statement of the result and Theorem 1.1, pp. 2 and 3 | https://arxiv.org/pdf/2308.06572v3#page=2 |
+| regev-factoring | ragavan-2024-factoring | Table 1, qubits and gates compared, PDF p. 6 | https://arxiv.org/pdf/2310.00899v5#page=6 |
+| regev-factoring | pilatte-2024-correctness | Theorems 1.1 and 1.2, p. 2, unconditional modified algorithms | https://arxiv.org/pdf/2404.16450v3#page=2 |
 | grover | watrous-2025-understanding | Grover's algorithm: Description of Grover's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description |
 | grover | grover-1996-search | Section 3, the algorithm, p. 3 | https://arxiv.org/pdf/quant-ph/9605043v3#page=3 |
 | grover | bennett-1997-strengths | Section 3, query lower bound, pp. 7 and 8 | https://arxiv.org/pdf/quant-ph/9701001v1#page=7 |

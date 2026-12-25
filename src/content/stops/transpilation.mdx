@@ -1,9 +1,9 @@
 ---
 description: "Follow optimization, placement, routing, native translation and scheduling on a three-qubit line."
-answer: "Transpilation rewrites a logical circuit for a particular target, potentially optimizing gates, mapping wires, routing interactions and translating into native operations."
+answer: "Transpilation rewrites a circuit so that a given device can run it. It places the qubits on the device, adds SWAP gates to bring distant qubits together, translates every gate into native gates, removes gates that are not needed, and gives each gate a time. The result does the same as the original, up to a global phase and a known order of the qubits."
 myth:
   claim: "A transpiler finds the globally best possible circuit."
-  truth: "It generally uses heuristics; outcomes depend on the optimization objective, target and algorithm."
+  truth: "It mostly uses rules of thumb. Finding the fewest SWAPs is NP-hard, so no fast method is known for all circuits. Qiskit's router makes random choices, so two runs on the same circuit can give different results."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,25 +13,61 @@ import { lab, guess } from '../../lib/sims/transpilation.ts';
 
 <Depth level="kid">
 
-Imagine sending instructions to a small factory. First choose which workbench receives each part. Many factories only let neighboring benches pass parts to each other, so a distant pair must exchange positions with others before they can interact. Replace any instructions the factory does not understand with equivalent actions it does understand. Remove unnecessary pairs of actions, and put independent tasks into the same round when possible. This process translates a design into a legal set of factory steps. It may find a good plan without finding the best possible one. The picture breaks because a quantum factory moves whole quantum states using reversible swaps, not copies of physical parts.
+Imagine sending instructions to a small factory. First choose which workbench gets each part. In many factories only neighboring benches can work together, so two parts that are far apart must first be moved closer. Replace any instruction that the factory does not know with steps it does know. Remove pairs of steps that undo each other, and put independent tasks into the same round. This turns a design into a list of steps that the factory can run. It may be a good plan without being the best one.
+
+The lab does this for a small program on three qubits. A site is a place on the device, and the three sites stand in a line. The placement says which qubit goes to which site: with q0 q2 q1, qubit q2 sits in the middle. H and CNOT are steps of the program: H uses one qubit, CNOT joins two. A SWAP makes two neighbors trade places. RZ, SX and CZ are the only steps that this device knows, and they are called native. A layer is a round, and the depth is the number of rounds. At the end the lab compares two tables of numbers, called matrices, one for the program and one for the final steps. A largest difference of 0 means that they do the same.
+
+The picture breaks because a SWAP exchanges the states of two qubits. Nothing is copied, and no part travels.
 
 </Depth>
 
 <Depth level="student">
 
-A transpiler takes a logical [circuit](/learn/circuits/) and makes it executable on a chosen target. Layout assigns logical wires to physical qubits. Routing inserts SWAPs when a gate needs distant sites. In our three-site line, a remote CNOT uses a swap, a neighboring CNOT and an inverse swap. Placing q0 and q2 next to each other instead avoids both swaps. Optimization uses [identities](/learn/circuit-identities/), such as canceling identical adjacent CNOTs. Translation replaces each logical gate with [native operations](/learn/native-gates/). Scheduling assigns legal layers or physical times. The lab restores the initial layout, then numerically compares the full matrix up to global phase. Real transpilers may keep a final permutation, use different heuristics, and optimize for different cost or error objectives.
+A transpiler takes a [circuit](/learn/circuits/) and makes it run on a chosen device. It has five jobs:
+
+- **Placement** (or layout): choose a physical site for each qubit of the circuit.
+- **Routing:** a two-qubit gate needs linked sites. If they are not linked, add SWAPs, which exchange the states of two neighbors. A SWAP is three CNOTs: CNOT(a,b), CNOT(b,a), CNOT(a,b).
+- **Translation:** write each gate in the [native gates](/learn/native-gates/) of the device.
+- **Optimization:** use [circuit identities](/learn/circuit-identities/) to remove gates. For example, two equal CNOTs in a row cancel.
+- **Scheduling:** give each gate a layer or a time.
+
+**Worked example.** The program is H on q0, CNOT(q0,q2), and then CNOT(q1,q2) twice. The device is a line of three sites with the native gates RZ, SX and CZ.
+
+1. Optimize: the two equal CNOTs cancel. H and one CNOT are left.
+2. Place q0, q2, q1 on the sites 0, 1, 2. Now q0 and q2 are neighbors.
+3. Route: no SWAP is needed.
+4. Translate: H becomes RZ, SX, RZ, which is 3 gates. The CNOT becomes H on its target, CZ, and H on its target again, which is 3 + 1 + 3 = 7 gates. Together 10.
+5. Schedule: the H on q0 and the first H on the target share layers 1 to 3, CZ is layer 4, and the last H takes layers 5 to 7. The depth is 7.
+
+With the placement q0, q1, q2 the CNOT joins the two ends of the line. The lab then uses a SWAP, a CNOT between neighbors and a second SWAP that puts the qubits back.
+
+**Is it still the same circuit?** The lab compares the full matrices, up to a global phase. A real transpiler often does not swap back. It keeps the new order of the qubits and remembers it, so that each result is read from the right place.
+
+**Limit.** The order of the jobs and the rules differ between tools. The result depends on the device and on what you want to be small: gates, layers or errors.
 
 </Depth>
 
 <Depth level="engineer">
 
-A transpiler (see the [Qiskit transpiler stages](https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages)) can choose an initial logical-to-physical layout, insert routing operations, translate to a native gate set and schedule under target constraints. It may track a final permutation instead of restoring the initial layout; this lab restores it. Exact unitary preservation can be checked by full-matrix comparison up to one common global phase, whereas cost minimization is a separate problem. Optimization passes cancel inverse pairs, merge consecutive rotations about one axis, and resynthesize blocks, before or after routing. Searching every layout and route is generally impractical, so algorithms such as [SABRE (Li, Ding and Xie, 2019)](https://arxiv.org/abs/1809.02573) use heuristic search.
+**What must stay the same.** Let U be the unitary of the program, and let $P_{in}$ and $P_{out}$ be the permutation matrices that send the program's qubits to their sites at the start and at the end. An exact compilation V on the same number of sites satisfies
 
-A [universal gate set](/learn/universal/) allows a compiler to translate gates, but connectivity and scheduling still constrain how the translated operations run.
+$$
+V=e^{i\alpha}\,P_{out}\,U\,P_{in}^{-1}
+$$
+
+for one common phase α. The lab restores the placement, so $P_{out}=P_{in}$, and it checks every matrix entry. That works for a few qubits only, since n qubits give $4^n$ entries. If $P_{out}\ne P_{in}$, the compiler must record it, because it says which site holds which result.
+
+**Routing cost.** On basis states a SWAP is $(a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a)$: three CNOTs that alternate their direction. On a line, the lab's route for a CNOT between the two ends is SWAP, CNOT, SWAP. It is one legal route, not the cheapest. With the sites 0, 1 and 2 in a line, the four gates CNOT(0,1), CNOT(1,2), CNOT(0,1), CNOT(1,2) turn (a,b,c) into (a,b,a⊕c), which is the CNOT from site 0 to site 2 with no SWAP at all.
+
+**Order of the stages.** As of 25 December 2026, the [Qiskit documentation](https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages) lists init, layout, routing, translation, optimization and scheduling, and scheduling runs only if you ask for it. The lab cancels gates first, as an init stage may do, and does not optimize again after the translation. A [typical flow in tket](https://arxiv.org/pdf/2003.10611v2#page=13) also starts with optimization that ignores the device and then meets the device's constraints (Sivarajah and others, 2020, Section 5). Typical optimization passes cancel inverse pairs, merge turns about one axis and rebuild small blocks.
+
+**Why rules of thumb.** Even the question "is there a placement that needs no SWAP?" is NP-complete, if the circuit and the coupling map are both part of the input and gates may not be rewritten. Proof: a placement is easy to check. Now take any graph with $n\ge3$ sites as the coupling map, where each link works in both directions, and the circuit CNOT(0,1), CNOT(1,2), …, CNOT(n−1,0). It runs without a SWAP exactly if the graph has a closed tour through all sites that uses only links, a Hamiltonian cycle, and finding out if a graph has one is NP-complete ([Erickson, Algorithms, Section 12.11](https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf#page=24)). So finding the fewest SWAPs is NP-hard: a method that is fast for every input would prove P = NP. This is about the worst case. Tools use heuristics such as SABRE ([Li, Ding and Xie, 2019, Section IV.B](https://arxiv.org/pdf/1809.02573v2#page=5)), which picks each SWAP by a score of how close it brings the next pairs. It does not promise the fewest.
+
+A [universal](/learn/universal/) native set makes translation possible for every gate, up to a global phase. It says nothing about links or timing.
 
 </Depth>
 
-<Lab title="Compile for a line of qubits" intro="Choose the initial placement and cancellation pass, then compare the routing, translation and scheduling costs." model={["Exact simulation", "Sampled from ideal model", "Classical demo"]} notShown="Backend calibration, physical noise or a general optimizing compiler; the sampled states follow the routed circuit, not individual native operations; the comparison counts ideal gates and layers for one line.">
+<Lab title="Compile for a line of qubits" intro="Choose where the qubits start and whether equal neighboring CNOTs cancel. Then follow the program to native gates and compare the counts." model={["Exact simulation", "Sampled from ideal model", "Classical demo"]} notShown="Backend calibration, physical noise or a general optimizing compiler; the sampled states follow the routed circuit, not individual native operations; the comparison counts ideal gates and layers for one line.">
   <Guess {...guess} />
   <GateLab id="transpilation" lab={lab} />
 </Lab>

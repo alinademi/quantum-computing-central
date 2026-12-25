@@ -16,11 +16,11 @@ const first='OpenQASM 3';
   <details><summary>Complete program (illustrative)</summary><pre data-code></pre></details>
   <canvas aria-hidden="true"></canvas>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">This restricted editor accepts up to 12 H, X, Z or CNOT statements on two qubits, initialized to 00. It adds the fixed declarations and final measurements. It does not execute Python, Q#, or a general OpenQASM program. Each dot is one fresh simulated shot; the diagram reads left to right.</p>
+  <p class="note">This restricted editor accepts up to 12 H, X, Z or CNOT statements on two qubits, initialized to 00. It adds the fixed declarations and final measurements. It does not execute Python, Q#, or a general OpenQASM program. The Qiskit and Cirq programs only build a circuit; to get results, you also need lines that run it on a simulator or a device. Each dot is one fresh simulated shot; the diagram reads left to right.</p>
 </qce-circuit-code>
 <script>
-  import { programOps,gateStatement,compileStatements } from '../../lib/sims/circuit-languages.ts';
-  import { idealProbabilityText,type Op } from '../../lib/sims/gate-lab.ts';
+  import { programOps,gateStatement,compileStatements,readout as readoutText } from '../../lib/sims/circuit-languages.ts';
+  import type { Op } from '../../lib/sims/gate-lab.ts';
   import { sample,probs } from '../../lib/quantum.ts';
   import { fit,palette,dot,pct,onResize,onTheme,onSeen } from '../../lib/draw.ts';
   class CircuitCode extends HTMLElement {
@@ -54,12 +54,12 @@ const first='OpenQASM 3';
         try{
           const result=compileStatements(lang.value,source.value);ops=result.ops;const p=probs(result.state);counts=sample(p,100,Math.random);
           source.removeAttribute('aria-invalid');$('[data-code]').textContent=result.code;drawCircuit(ops);
-          readout.textContent='Started as |00⟩. '+ops.length+' gates; 100 shots (q0 first): '+counts.map((n,i)=>i.toString(2).padStart(2,'0')+' '+n+' (ideal '+idealProbabilityText(p[i])+')').join('; ')+'. Qiskit counts strings use c1c0 for the shown q0→c0, q1→c1 mapping.';draw();
+          readout.textContent=readoutText(ops.length,counts,p);draw();
         }catch(e){source.setAttribute('aria-invalid','true');readout.textContent=(e instanceof Error?e.message:'Invalid gate statements.')+' The previous valid circuit is still shown.';}
       };
       const load=()=>{
         source.value=ops.map(o=>gateStatement(lang.value,o)).join('\n');
-        $('[data-help]').textContent='Syntax examples: '+gateStatement(lang.value,programOps('Bell pair')[0])+' and '+gateStatement(lang.value,programOps('Bell pair')[1])+'. Switching language or loading an example replaces the editor with a valid program.';
+        $('[data-help]').textContent='Syntax examples: '+gateStatement(lang.value,programOps('Bell pair')[0])+' and '+gateStatement(lang.value,programOps('Bell pair')[1])+' Switching language rewrites the last circuit you built. Loading an example replaces it.';
         build();
       };
       lang.addEventListener('change',load);preset.addEventListener('change',()=>{ops=programOps(preset.value);load();});$('[data-run]').addEventListener('click',build);

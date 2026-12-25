@@ -44,14 +44,17 @@ One-place changes of the lab file: 108 tried, 4 passed the tests: the order of a
 
 On the joined build every step of all 80 settings (480 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
+A rounded difference, 1.41421, has no "≈" on this branch. The display file of #657 (`gate-lab-text.ts`) was run on every row value of this lab: it prints "≈ 1.41421" and leaves 0, 0.5, 1 and 2 as they are.
+
 ## Findings
 
 - **C1, P2, S, fixed in `07e2084df2474e1e380bc115e83419f5d5a5ac8e`.** The student text gave away the Guess. It now asks about +i, where the same test sees no difference.
 - P3, fixed in `d42b85b005ba49efeabddf89796e34560b7d75d5`: "amplitudes and their phases" at kid level, and a reading link that held only HXH = Z.
 - **C2, P2, L24 and L32, fixed in `6253e581d057565e7b6b2ab461d36c509b50ca62`.** The page listed HXH = Z and the turned CNOT with no reason. Both now have one.
 - **C3, P2, kid and student level, fixed in the same commit.** The comparison rows of the lab (fidelity, amplitude difference, entry difference, chance after H) were explained at no level.
+- **C4, P3, kid level, fixed in `aa24c10b6c3411bfaa0b0bbc768c9dd1897c6e7d`.** The starts +, − and +i and the rows "max amplitude difference" and "Counterexample difference" were not explained.
 
-## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
+## Changed claims, 2026-12-25, revision 1f513f7293b8585f61fcc30eeb10e2e4ac9ba430
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -60,6 +63,7 @@ On the joined build every step of all 80 settings (480 steps) was opened in Chro
 | ci-15 | HXH on 0 goes 0, +, +, 0, and on 1 goes 1, −, −(−), −1; that is Z (student) | PROVEN | Proof 1 |
 | ci-16 | A CNOT with H on both wires on both sides is CZ with H on the control wire, which is the CNOT turned around (student, engineer) | PROVEN | Proof 2 |
 | ci-17 | Fidelity 1 means equal up to a global phase and 0 means orthogonal; amplitude difference 0 means exactly equal; entry difference 0 means equal for every input, and it is 2 for Z and I (kid, student) | PROVEN; tested | Cauchy-Schwarz; Proof 3; the entries 1 and −1 |
+| ci-18 | + is equal parts of 0 and 1, − has the 1 part upside down, +i has it a quarter-turn ahead; the max amplitude difference is the largest gap between the wave numbers; the counterexample difference is not 0 (kid) | PROVEN | Definitions; Proof 3 |
 
 ## Not checked
 

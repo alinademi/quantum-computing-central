@@ -16,7 +16,7 @@ L = `src/content/stops/two-qubit-gates.mdx`, S = `src/lib/sims/two-qubit-gates.t
 | tq-08 | ECR is an echo: two opposite cross-resonance pulses and a flip (L18, L24) | Source | SOURCE-VERIFIED | Looked for one pulse only: the figure shows two halves and the echo pulse | Sheldon et al., Fig. 1(a), PDF p. 1 |
 | tq-09 | C = 2\|ad − bc\| is 0 exactly for product states and 1 for maximal entanglement (L34) | Theorem; pure, normalized, two qubits | PROVEN | 20,000 random states against 2√det ρ_A | Proof 5 |
 | tq-10 | RZZ on 00 adds only a global phase; at 90° on ++ the concurrence is 1 (L34) | Example | PROVEN | By hand | Proof 3 |
-| tq-11 | Trapped ions use MS-like gates, some superconducting devices ECR, tunable couplers exchange and fSim-like gates (L18, L26) | Hardware, no numbers | SOURCE-VERIFIED | No claim of "all" or "best" | Kirchmair et al., Sections 2 to 4, PDF pp. 2, 7 and 8; Sheldon et al.; Foxen et al., Figs. 3 and 4, PDF pp. 4 and 5; Krantz et al., PDF pp. 31 to 33 and 37 to 38 |
+| tq-11 | "Trapped ions use MS-like gates, some superconducting devices ECR, tunable couplers exchange and fSim-like gates" (L18, L26) | Hardware, present tense, no date | SOURCE-VERIFIED for past uses only; not shown for today, and withdrawn | Checked 2026-12-25: IBM's page of processor types has only Nighthawk and Heron, its page of retired processors has Eagle, and its QPU page gives "Heron and Nighthawk: CZ, Eagle: ECR" | IBM pages in the manifest; finding T6; new text in tq-23 to tq-25 |
 | tq-12 | A controlled gate is block-diagonal by control; exchange gates couple only 01 and 10 (L36) | Definition | PROVEN | Matrix entries | Direct |
 | tq-13 | Lab: eight families, matrices, inverse, second use, concurrence (L40 to L43, S) | Exact calculation | PROVEN | See Lab | Lab |
 | tq-14 | Guess: RZZ at 90° on ++ (S) | Guess | FALSE as a question | The myth line and L34 give the answer in the same words | Finding T1 |
@@ -39,6 +39,9 @@ L = `src/content/stops/two-qubit-gates.mdx`, S = `src/lib/sims/two-qubit-gates.t
 | sheldon-2016-cr | https://arxiv.org/pdf/1603.04821v1 | v1, 15 Mar 2016 | 2026-12-25 | `386feedc3dcefe08052455359e05c56db7ac5341e4e19808de98e894abdb1449` | 200 | Fig. 1(a), PDF p. 1 |
 | foxen-2020-fsim | https://arxiv.org/pdf/2001.08343v2 | v2, 3 Feb 2020 | 2026-12-25 | `91c063faa7ac86b08e5f45982195e3512023e41f35da0daac80ed70fff368095` | 200 | Eq. (1), PDF p. 1; Fig. 3, p. 4; Fig. 4, p. 5 |
 | IBM ECRGate | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | page of 2026-12-25 | 2026-12-25 | `daf7306b621e847662939ef9b0af4e3fe9e4e90e383befbd6c1c1bf7bed7dcef` | 200 | (IX − XY)/√2 and both printed matrices |
+| IBM QPU information | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information | page of 2026-12-25 | 2026-12-25 | `5de0b5479d1fa54a8e1bf72b740df0730a13420e8f8a853b775d86274020db32` | 200 | "2Q error (Heron and Nighthawk: CZ, Eagle: ECR)" |
+| IBM retired QPUs | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/retired-qpus | page of 2026-12-25 | 2026-12-25 | `29bc6819f05ee44a79e6bee9622484268ae6ff21130be387d58a4ee149c81b63` | 200 | "Retired processor families": Eagle |
+| IBM processor types | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/processor-types | page of 2026-12-25 | 2026-12-25 | `d2629b0ee67424fe59b0a35e253696ab211335a0905cacfc59cad6ae20c38a07` | 200 | Nighthawk and Heron only |
 
 Title and author on each body match the registry. Not committed: no license to redistribute was checked.
 
@@ -52,6 +55,8 @@ One-place changes of the final lab file: 140 tried, 8 passed the tests: three or
 
 On the joined build every step of all 1,792 settings (5,376 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
+A rounded concurrence, for example 0.707107, has no "≈" on this branch. The display file of #657 (`gate-lab-text.ts`) was run on every row value of this lab: it prints "≈ 0.707107", "≈ 0.92388" and "≈ 0.382683", and leaves 0, 0.5 and 1 as they are.
+
 ## Findings
 
 - **T1, P2, S, fixed in `82126a0bf20836d8ea759c3ee7dfb55f440c5ea2`.** The page answered its own Guess. It now asks what iSWAP does to ++.
@@ -60,8 +65,10 @@ On the joined build every step of all 1,792 settings (5,376 steps) was opened in
 - P3, fixed in `7d0cab123752b5bff6a8dc9ad652b8f20e51fbd8`: "amplitudes" at kid level.
 - **T4, P2, L24, fixed in `567e6a2df1029a7ceb30e5b0ce899793acd917fe` and `9258b6a9123c7e61d64c107bd35327ab5596f0dc`.** The student level named RXX, RZZ and fSim without saying what they do to a state. The lab shows a concurrence that only the engineer level defined. Cross-resonance and tunable couplers were names only.
 - **T5, P2, kid level and S, fixed in `567e6a2df1029a7ceb30e5b0ce899793acd917fe`.** The lab words θ, φ, Inverse, † and concurrence were not explained there, and a lab note said "exact adjoint". The answer did not name the gates of the Scope.
+- **T6, P2, answer, kid, student and engineer level, fixed in `045563d7512d672d8dc8ccad4d7e2dedf7ca2dbe` and `f4158b6a265533c98219826108405e9051576068`.** Hardware use stood in the present tense with no date. Eagle, the IBM family with ECR, is retired. Each use now has a date or the past tense.
+- **T7, P3, fixed in `045563d7512d672d8dc8ccad4d7e2dedf7ca2dbe` and `aa24c10b6c3411bfaa0b0bbc768c9dd1897c6e7d`.** "Krantz et al." had no year, and the starts ++, +0 and 0+ were not explained at kid level.
 
-## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
+## Changed claims, 2026-12-25, revision 1f513f7293b8585f61fcc30eeb10e2e4ac9ba430
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -73,8 +80,12 @@ On the joined build every step of all 1,792 settings (5,376 steps) was opened in
 | tq-20 | fSim(θ, φ) on 01 gives cos θ on 01 and −i sin θ on 10, and e^(−iφ) on 11 (student) | SOURCE-VERIFIED; tested | tq-05 |
 | tq-21 | The concurrence 2\|ad − bc\| is 0 for a product state and 1 for a maximally entangled one (kid, student) | PROVEN | Proof 5 |
 | tq-22 | Cross-resonance drives one qubit at the frequency of the other; a tunable coupler switches the link on and off (student) | SOURCE-VERIFIED | Krantz et al., PDF pp. 37 and 36 (printed the same) |
+| tq-23 | IBM's Eagle processors used ECR; on 25 December 2026 IBM's pages give CZ for Heron and Nighthawk and have Eagle among the retired families (kid, student, engineer) | SOURCE-VERIFIED, checked 2026-12-25 | IBM QPU information, retired QPUs, processor types |
+| tq-24 | The MS gate was proposed for trapped ions in 1999, and a 2009 experiment ran it on two calcium ions (kid, student) | SOURCE-VERIFIED | Sørensen and Mølmer, arXiv v2 of 26 Jan 1999; Kirchmair et al., PDF p. 1, abstract: two ⁴⁰Ca⁺ ions |
+| tq-25 | A 2020 experiment made fSim gates with superconducting qubits and a tunable coupler (student) | SOURCE-VERIFIED | Foxen et al., PDF p. 1, abstract, and Fig. 1 |
+| tq-26 | A + in the start state is a qubit with equal parts for 0 and 1 (kid) | PROVEN | Definition |
 
 ## Not checked
 
 - Screen reader (#587).
-- Which machines use which gate today. The page says "some" and gives no date.
+- Which gates machines other than IBM's use today. The page dates each use and makes no such claim.

@@ -52,6 +52,7 @@ The change-by-change script made 279 changes; 26 were not seen. Each was run ove
 | F4 | P2 | `controlled-gates.mdx:26`, `controlled-gates.ts:74` | The text above the lab gave the Guess and its answer | 0b8a0b3e295ecf6244b19fbd637215be5ec5a304 |
 | F5 | P3 | `controlled-gates.mdx:34, 42`, `controlled-gates.ts:69` | Barenco link to the first page and no word on the sign of the angles; Euler link to a page without that proof; a sentence on test tolerances; "matrix gap"; a chance without % | 0b8a0b3e295ecf6244b19fbd637215be5ec5a304 |
 | F6 | P3 | `controlled-gates.mdx`, kid level | "Direct matrix" and "built matrix" are lab words that the kid level did not explain | a6f75537c40f567572e7eadfc736bfd84556cbb9 |
+| F7 | P3 | `controlled-gates.mdx`, engineer level | Only Lemma 4.3 was cited. The two CNOTs, the phase on the control and the joined result are Lemmas 5.1 and 5.2 and Corollary 5.3 | 6db205bed966af7db00df30fa46dd4b2a397c1dc |
 
 ## Source manifest
 
@@ -69,7 +70,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The least number of CNOTs for a given U: the page claims only that two are enough.
 
-## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
+## Changed claims, 2026-12-25, revision 1f513f7293b8585f61fcc30eeb10e2e4ac9ba430
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -79,3 +80,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | cg-08b | The lab's U: turns by λ, θ, φ about Z, Y, Z, and phase (φ + λ)/2 | PROVEN; tested | P4 |
 | cg-09b | Guess: CZ on \|+⟩\|1⟩, then H on the control: 100% | PROVEN; tested | P3 |
 | cg-10 | A matrix is the table of numbers that describes a gate; the direct one is written from the rule, the built one comes from the steps, and they agree (kid) | PROVEN; tested | P2, P4; Lab |
+| cg-11 | The construction is Barenco et al., Lemmas 4.3, 5.1 and 5.2 and Corollary 5.3 (engineer) | SOURCE-VERIFIED | PDF pp. 9 to 11 |

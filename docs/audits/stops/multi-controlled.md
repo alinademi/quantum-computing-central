@@ -24,7 +24,16 @@ L = `src/content/stops/multi-controlled.mdx`, S = `src/lib/sims/multi-controlled
 1. By induction the j-th helper holds the AND of the first j+1 controls, as it starts at 0 and a Toffoli adds the product of its two controls. The last Toffoli adds (AND of k−1 controls)·a_(k−1) to t. The compute steps, run backward, give every helper 0 again, since t is not one of their wires. That is (k−2) + 1 + (k−2) = 2k−3 Toffolis. The circuit permutes basis states, so the result holds for every superposition.
 2. Let w wires of m be 1. A parity over S is (1 − (−1)^(|S ∩ W|))/2. The signed sum over nonempty S is −½[Σ(−1)^|S| − 1] + ½[Σ(−1)^(|S|+|S∩W|) − 1]. For m ≥ 1 the first sum is 0. The second is ∏ over wires, 2 for a wire in W and 0 for each other wire: 2^m if w = m, else 0. The total is 2^(m−1) if w = m, else 0. So the phases ±π/2^(m−1) add up to π only for all ones. Counts: Σ over s of C(m,s)·2(s−1) with s ≥ 1 = m2^m − 2(2^m − 1) = (m−2)2^m + 2.
 3. Linear size, exact, no helper. Take one of the m = n+1 wires as t and read the other n as a number x. Let c = 2^−(n+1) of a full turn. (a) If t = 1, add the phase cx: one controlled phase per bit. (b) Add 1 to x modulo 2^n. (c) If t = 1, add the phase −cx. (d) Subtract 1 from x. (e) Add the phase c on t. For t = 0 nothing is left. For t = 1 and x < 2^n − 1 the phase is cx − c(x+1) + c = 0. For x = 2^n − 1 it is cx − 0 + c = c2^n, half a turn. So this is the multi-controlled Z, and H on the target on both sides gives C^kX. Steps (a), (c) and (e) cost O(n).
-   Step (b) may borrow t. Split x into a low part of h = ⌊n/2⌋+1 bits and a high part. Compute AND(low) into a borrowed wire b, with high wires borrowed: Barenco et al., Lemma 7.2, 4(h−2) Toffolis for h ≥ 3. With b borrowed: flip all high bits if b = 1, take b from the high part, change b by AND(low), add b, change b back, and undo the flips. The high part gains AND(low) for b = 0 and for b = 1. Adding a bit b costs O(n) with the low wires borrowed, because x − g − (NOT g) = x + 1 for any g, with an adder that needs no helper. Then add 1 to the low part the same way: T(n) = T(⌊n/2⌋+1) + O(n) = O(n).
+   Step (b) may borrow t. Split x into a low part of h = ⌊n/2⌋+1 bits and a high part. Compute AND(low) into a borrowed wire b, with high wires borrowed: Barenco et al., Lemma 7.2, 4(h−2) Toffolis for h ≥ 3. With b borrowed: flip all high bits if b = 1, take b from the high part, change b by AND(low), add b, change b back, and undo the flips. The high part gains AND(low) for b = 0 and for b = 1. Adding a bit b costs O(n) with the low wires borrowed, because x − g − (NOT g) = x + 1 for any g, with an adder that needs no helper. The adder, b := a + b modulo 2^n for n ≥ 2, with bit 0 the lowest, is this gate list:
+   1. CNOT a_i → b_i for i = 1 to n−1.
+   2. CNOT a_i → a_(i+1) for i = n−2 down to 1.
+   3. Toffoli (a_i, b_i) → a_(i+1) for i = 0 to n−2.
+   4. For i = n−1 down to 1: CNOT a_i → b_i, then Toffoli (a_(i−1), b_(i−1)) → a_i.
+   5. CNOT a_i → a_(i+1) for i = 1 to n−2.
+   6. CNOT a_i → b_i for i = 0 to n−1.
+
+   After line 3, a_i holds a_i ⊕ c_i, with c_i the carry into bit i, because c_(i+1) = a_i ⊕ (a_i ⊕ b_i)(a_i ⊕ c_i). Line 4 puts b_i ⊕ c_i on b_i and undoes line 3, line 5 undoes line 2, and line 6 gives b_i ⊕ c_i ⊕ a_i, the sum bit. That is 2n − 2 Toffolis and 5n − 6 CNOTs, and no helper. The subtraction is the list run backward.
+   Then add 1 to the low part the same way: T(n) = T(⌊n/2⌋+1) + O(n) = O(n).
 4. Lower bound: with fewer than k CNOTs the k+1 wires fall into two groups that no gate links, so the circuit is a product over the groups. C^kX with k ≥ 1 is not. This is Barenco et al., Lemma 7.7.
 
 ## Source manifest
@@ -40,7 +49,7 @@ Title and author on each body match the registry. Not committed: no license to r
 
 ## Lab
 
-A separate Python script recomputed the state after every gate, every count and every printed row for all 54 settings. No difference. It also ran the circuits above: one clean helper with 2n−3 Toffolis for n = 3 to 15, the helper back at 0 (every input up to 4,096 of them, else edge inputs and 1,500 random ones); Proof 3 for 2 to 13 wires (every input up to 1,024 of them, else the same kind of sample); the borrowed ladder with 4(m−2) Toffolis for m = 3 to 7. With 15 gates per Toffoli the circuit of Proof 3 takes about 536 gates per control for 512 controls. The shown phase ladder is far smaller at the sizes of this lab: only the growth is linear.
+A separate Python script recomputed the state after every gate, every count and every printed row for all 54 settings. No difference. It also ran the circuits above: one clean helper with 2n−3 Toffolis for n = 3 to 15, the helper back at 0 (every input up to 4,096 of them, else edge inputs and 1,500 random ones); Proof 3 for 2 to 13 wires (every input up to 1,024 of them, else the same kind of sample); the borrowed ladder with 4(m−2) Toffolis for m = 3 to 7. The circuit of Proof 3, with the adder listed there, was counted again: 274,623 gates for 512 controls and 551,891 for 1,024, about 536 and 539 per control. A Toffoli counts as 15 gates, and each X, H, CNOT and phase gate as one. Another adder or another split gives another constant. The shown phase ladder is far smaller at the sizes of this lab: only the growth is linear.
 
 In Chromium, on the built candidate at 390 px: every step of all 54 settings (1,332) had the expected title, note, rows and percentages, and each Guess choice gave the right verdict. No console errors. The page check at its set widths found 0 problems.
 
@@ -61,8 +70,9 @@ On the joined build every step of all 54 settings (1,332 steps) was opened in Ch
 - **M6, P2, L26, fixed in `2ac8e8dde9460a0a0e42ef3a1c83a4d312d2a117`.** The student level named "parities of subsets" and did not say what a parity is or why the phases work. The answer named neither helpers nor cost, which are the Scope.
 - **M7, P2, kid level, fixed in the same commit.** The lab words (helper, clean ladder, phase ladder, First +) were not explained there.
 - **M8, P3, S, fixed in the same commit.** One thing had three names (helper, scratch, ancilla); the lesson now says helper, and names ancilla once. A CNOT that undoes a CNOT was called "CNOT†"; it is a CNOT. The setting values and the Guess words have tests in `1862cc870dd182974cf6b944c146bd3d36a66706`.
+- **M9, P3, fixed in `fbbb0bc0ab43ffcd2f3e0a5210aaee8956a09259` and `1f513f7293b8585f61fcc30eeb10e2e4ac9ba430`.** Three results had no link to their page (Claudon et al., Proposition 1, p. 4; Barenco et al., Corollary 7.6 and Lemma 7.7, pp. 21 and 22), Barenco et al. had no year, and the answer did not say that the helpers are clean.
 
-## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
+## Changed claims, 2026-12-25, revision 1f513f7293b8585f61fcc30eeb10e2e4ac9ba430
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -77,7 +87,7 @@ On the joined build every step of all 54 settings (1,332 steps) was opened in Ch
 | mc-21 | The phase ladder at student level: a phase gate on the parity of every group of wires, forward for odd size and back for even size; for two controls 7 groups of 45°, 180° for 111 and 0 for 110 | PROVEN | Proof 2 with m = 3. For 111: 4 odd groups have parity 1, 3 even groups parity 0. For 110: 2 − 2 + 0 |
 | mc-22 | Two controls take 10 CNOTs and 7 phase gates, three take 34 and 15; the number of groups about doubles with each control | PROVEN; tested | (m−2)2^m + 2 and 2^m − 1 for m = 3 and 4 |
 | mc-23 | H on the target before and after turns the job into a sign on the part with all wires at 1 | PROVEN | HXH = Z; Proof 2 |
-| mc-24 | Answer: for k at least 2, a common way takes k − 2 helpers and 2k − 3 Toffolis | PROVEN | Proof 1 |
+| mc-24 | Answer: for k at least 2, a common way takes k − 2 clean helpers, which start and end at 0, and 2k − 3 Toffolis | PROVEN | Proof 1 |
 
 ## Not checked
 

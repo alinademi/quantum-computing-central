@@ -98,3 +98,39 @@ test('stabilizer X and Z bit products are XOR, up to a separately tracked phase'
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "2");
 });
+
+// Every readout, against values worked out by hand.
+test('every lab readout for one and three free bits, and for no solution',()=>{
+  const values=(rows:string,right:string)=>runMathLab(mathLab,{rows,right}).map(r=>r.value);
+  assert.deepEqual(values('110;101','10'),['101 | 0; 011 | 1','2','3','2','010','111','010 XOR any subset of the listed basis vectors']);
+  assert.deepEqual(values('1100','1'),['1100 | 1','1','2, 3, 4','8','1000','1100; 0010; 0001','1000 XOR any subset of the listed basis vectors']);
+  assert.deepEqual(values('11;11','01'),['11 | 0; 00 | 1','1','2','0','None: a zero coefficient row has right side 1.']);
+});
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('a unique solution, every label, and every message',()=>{
+  assert.deepEqual(table({rows:'10;01',right:'10'}),{'Reduced augmented matrix [A|b]':'10 | 1; 01 | 0','Rank of A':'2',
+    'Free columns (counted from left, starting at 1)':'None','Number of solutions':'1','Unique solution':'10'});
+  assert.deepEqual(Object.keys(table({})),['Reduced augmented matrix [A|b]','Rank of A','Free columns (counted from left, starting at 1)','Number of solutions','One solution','Null-space basis','Every solution']);
+  assert.equal(table({rows:'0',right:'1'})['Solution'],'None: a zero coefficient row has right side 1.');
+  assert.deepEqual(controls(),[['Coefficient matrix A','110;101','One bit string per row, separated by semicolons. At most 12 rows and columns.'],['Right side b','10','One bit per equation, no separators.']]);
+  // A semicolon after the last row adds no row.
+  for(const rows of ['110;101;',' 110 ; 101 ; '])assert.deepEqual(table({rows}),table({}));
+  for(const v of [{rows:''},{rows:';'},{rows:'110;;101'},{rows:'110;101;;'},{rows:';110;101'},{rows:'110;12'},{right:''},{right:'1,0'}] as Record<string,string>[])
+    assert.equal(refusal(v),'Each row and the right side must be one or more bits, 0 or 1.');
+  assert.equal(refusal({rows:'110;10'}),'Every row needs the same number of bits.');
+  for(const right of ['1','100'])assert.equal(refusal({right}),'The right side needs one bit for each equation.');
+  const twelve=Array.from({length:12},(_,i)=>'0'.repeat(i)+'1'+'0'.repeat(11-i)).join(';');
+  assert.equal(table({rows:twelve,right:'100000000001'})['Unique solution'],'100000000001');
+  assert.equal(refusal({rows:twelve+';000000000000',right:'0'.repeat(13)}),'Use at most 12 rows and 12 columns.');
+  assert.equal(refusal({rows:'0'.repeat(13),right:'0'}),'Use at most 12 rows and 12 columns.');
+  const wrong=[[[],[]],[[[]],[0]],[[[1]],[0,1]],[[[1],[1,0]],[0,0]],[[[2]],[0]],[[[1]],[2]]] as unknown as [Bit[][],Bit[]][];
+  for(const [A,b] of wrong)assert.equal(failure(()=>solveGF2(A,b)),'Enter equal-length bit rows and one right-side bit for each row.');
+  assert.deepEqual(guess,{question:'How many solutions does the starting system over GF(2) have?',choices:['4','2','1'],answer:1,
+    why:'The starting two independent rows have rank 2 and three columns; the consistent system has one free bit, giving two solutions.'});
+});

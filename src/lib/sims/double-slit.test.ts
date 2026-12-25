@@ -160,6 +160,35 @@ test('stripeGap marks nominal stripe positions: the one-slit band pulls the true
   }
 });
 
+test('true first side peak: about 1% of a spacing inside the nominal place at d = 0.10 mm, about 9% at 0.04 mm', () => {
+  // Own closed form, lengths in mm: (sin(b)/b)^2 cos^2(pi d y / 0.5) with b = pi 0.02 y / 0.5.
+  for (const [d, want] of [[0.1, 0.0135], [0.04, 0.0869]]) {
+    const gap = 0.5 / d, b = (y: number) => (Math.PI * 0.02 * y) / 0.5;
+    const own = (y: number) => (Math.sin(b(y)) / b(y)) ** 2 * Math.cos((Math.PI * d * y) / 0.5) ** 2;
+    const grid = Array.from({ length: 8001 }, (_, i) => gap * (0.6 + i / 10000));
+    const top = (f: (y: number) => number) => grid.reduce((m, y) => (f(y) > f(m) ? y : m));
+    close((gap - top(own)) / gap, want, 5e-4);
+    close(top((y) => intensity(y, d, 1)), top(own), gap / 5000);
+  }
+});
+
+test('the shared factor left out of the two amplitudes has the same size at every y, but its phase changes', () => {
+  // Paths added up over both slits with the exact path length sqrt(L^2 + (y - x)^2), against the page formula.
+  const L = 1000, lam = 5e-4, a = 0.02, n = 200;
+  for (const d of [0.04, 0.1, 0.2]) {
+    const field = (y: number) => {
+      let re = 0, im = 0;
+      for (const c of [d / 2, -d / 2]) for (let i = 0; i < n; i++) {
+        const ph = ((2 * Math.PI) / lam) * (Math.hypot(L, y - (c - a / 2 + ((i + 0.5) * a) / n)) - L);
+        re += Math.cos(ph) / n / Math.SQRT2; im += Math.sin(ph) / n / Math.SQRT2;
+      }
+      return { re, im };
+    };
+    for (let y = -50; y <= 50; y += 1.7) close(q.abs2(field(y)), intensity(y, d, 1), 0.004);
+    assert.ok(Math.abs(q.arg(field(20)) - q.arg(field(0))) > 0.05);
+  }
+});
+
 // ---- Marking the slit
 
 test('full mark: no stripes; the pattern is the one-slit band and does not depend on d', () => {
@@ -260,9 +289,11 @@ test('shots show stripes without a mark and none with a mark', () => {
 
 test('spread: a bell curve cut at 2.4, centered on 0', () => {
   const rand = q.rng(3);
-  let sum = 0;
-  for (let k = 0; k < 20000; k++) { const v = spread(rand); assert.ok(Math.abs(v) <= 2.4); sum += v; }
+  let sum = 0, squares = 0;
+  for (let k = 0; k < 20000; k++) { const v = spread(rand); assert.ok(Math.abs(v) <= 2.4); sum += v; squares += v * v; }
   assert.ok(Math.abs(sum / 20000) < 0.03);
+  // A standard bell curve cut at c = 2.4 has mean square 1 - 2 c f(c) / (area inside) = 1 - 4.8 x 0.022395 / 0.983605 = 0.8907.
+  assert.ok(Math.abs(squares / 20000 - 0.8907) < 0.04, String(squares / 20000));
 });
 
 test('rate: 6 photons a second at first, faster as dots land, capped at 9,600', () => {
@@ -275,14 +306,32 @@ test('rate: 6 photons a second at first, faster as dots land, capped at 9,600', 
 test('readout: no mark names the stripe gap from stripeGap; a mark says the stripes vanish', () => {
   assert.equal(mm(0.1, 2), '0.10 mm'); assert.equal(mm(stripeGap(0.07), 1), '7.1 mm');
   for (const d of spacings) {
-    const free = describe(d, false), marked = describe(d, true);
-    assert.ok(free.includes(`Slits ${d.toFixed(2)} mm apart`) && free.includes(`stripes about ${stripeGap(d).toFixed(1)} mm apart`), free);
-    assert.ok(free.includes('cancel') && !free.includes('vanish'));
-    assert.ok(marked.includes('stripes vanish') && marked.includes('one slit alone') && !marked.includes(' mm apart:'));
+    // wavelength x screen distance / spacing = 0.5 mm x mm / d; 1e-9 keeps a half from rounding down.
+    const gap = (0.5 / d + 1e-9).toFixed(1);
+    assert.equal(describe(d, false), `Slits ${d.toFixed(2)} mm apart, and nothing records which slit each photon takes. The amplitudes for the two paths add, so they build up in some places and cancel in others: bright stripes about ${gap} mm apart.`);
+    assert.equal(describe(d, true), `Slits ${d.toFixed(2)} mm apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band, with a faint band on each side.`);
   }
   assert.ok(describe(0.1, false, 5000).startsWith('5,000 simulated detections in window. '));
   assert.ok(describe(0.1, true, 1).startsWith('1 simulated detection in window. '));
 });
 
 import { guess as auditGuess } from "./double-slit.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "5 mm"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "With slits 0.10 mm apart, about how far apart are the bright stripes?");
+  assert.deepEqual(auditGuess.choices, ["2.5 mm", "5 mm", "10 mm"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "5 mm");
+  // 500 nm = 0.0005 mm, 1 m = 1,000 mm; the reason must name the lab setting and the readout that shows the answer.
+  assert.equal(SPACING_UM.start, 100);
+  close(LAMBDA, 0.0005); close(SCREEN, 1000); close((0.0005 * 1000) / 0.1, 5, 1e-9);
+  assert.equal(auditGuess.why, 'With "Slit spacing" at 0.10 mm, where it starts, the text below it says the bright stripes are about 5.0 mm apart. That is wavelength times screen distance divided by slit spacing: 0.0005 mm × 1,000 mm / 0.10 mm = 5 mm.');
+  assert.ok(describe(0.1, false).includes("bright stripes about 5.0 mm apart"));
+});
+
+test('readout, word for word: no mark adds amplitudes, a mark adds chances and leaves one band with two faint ones', () => {
+  assert.equal(describe(0.1, false), 'Slits 0.10 mm apart, and nothing records which slit each photon takes. The amplitudes for the two paths add, so they build up in some places and cancel in others: bright stripes about 5.0 mm apart.');
+  assert.equal(describe(0.1, true), 'Slits 0.10 mm apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band, with a faint band on each side.');
+  // The faint bands: between the first zero (25 mm) and the edge (50 mm) the marked pattern peaks once, near 36 mm, at about 4.7% of the center.
+  const ysOut = Array.from({ length: 2499 }, (_, i) => 25.01 + i / 100), own = (y: number) => (Math.sin((Math.PI * y) / 25) / ((Math.PI * y) / 25)) ** 2;
+  const peak = ysOut.reduce((m, y) => (intensity(y, 0.1, 0) > intensity(m, 0.1, 0) ? y : m));
+  close(peak, 35.76, 0.02); close(intensity(peak, 0.1, 0), own(peak)); close(own(peak), 0.0472, 1e-4);
+});

@@ -51,6 +51,17 @@ test('every prefix evaluated backwards, recurrence, determinant, reduced denomin
   }
 });
 
+test('no fraction with a denominator up to q_k beats convergent k, for k at least 1', () => {
+  for (let n = -40n; n <= 40n; n++) for (let d = 1n; d <= 40n; d++)
+    convergents(continuedFraction(n,d)).slice(1).forEach(({ numerator:p, denominator:q }) => {
+      for (let v = 1n; v <= q; v++) for (let u = n*v/d-2n; u <= n*v/d+2n; u++)
+        assert.ok(abs(n*q-p*d)*v <= abs(n*v-u*d)*q);
+    });
+  // k = 0 can fail: 1/1 is closer to 2/3 than 0/1.
+  assert.deepEqual(convergents(continuedFraction(2n,3n))[0], f(0n,1n));
+  assert.ok(abs(2n-3n) < 2n);
+});
+
 test('strict Legendre condition for reduced nearby fractions and equality counterexample', () => {
   for (let n = -12n; n <= 12n; n++) for (let d = 1n; d <= 15n; d++) {
     const c = convergents(continuedFraction(n,d));
@@ -115,6 +126,7 @@ test('large exact integer arithmetic, default lab readouts, malformed and out-of
   assert.throws(()=>convergents([1n,0n]));
   assert.throws(()=>closestFraction(1n,2n,0n));
   assert.throws(()=>closestFraction(1n,2n,10_001n));
+  for (const limit of ['0','10001','10,000','x']) assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),limit}),/1 to 10000/);
   const invalidValues: Record<string, string>[] = [{num:'1.5'}, {num:'1'.repeat(41)}, {den:'0'}, {limit:'-1'}, {limit:'10001'}];
   for (const bad of invalidValues)
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));
@@ -122,4 +134,40 @@ test('large exact integer arithmetic, default lab readouts, malformed and out-of
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "1/6");
+});
+
+// Every readout, against values worked out by hand.
+test('every lab readout for an unreduced negative input and for a nearest fraction that is not a convergent', () => {
+  const values = (num: string, den: string, limit: string) => runMathLab(mathLab, { num, den, limit }).map(r => r.value);
+  assert.deepEqual(values('-4','6','3'), ['-2/3','[-1; 3]','-1/1 → -2/3','-2/3','0','Yes']);
+  assert.deepEqual(values('2','7','2'), ['2/7','[0; 3, 2]','0/1 → 1/3 → 2/7','1/2','3/14','No']);
+});
+
+// The whole text of every label, hint, error message and row that a reader can see.
+const failure=(f:()=>unknown):string=>{try{f();}catch(e){return (e as Error).message;}return 'no error';};
+const refusal=(v:Record<string,string>)=>failure(()=>runMathLab(mathLab,{...defaults(mathLab),...v}));
+const table=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,{...defaults(mathLab),...v}).map(r=>[r.label,r.value]));
+const controls=()=>mathLab.controls.map(({label,initial,hint})=>[label,initial,hint]);
+
+test('one term, every label, and every message',()=>{
+  assert.deepEqual(table({num:'21',den:'7',limit:'10'}),{'Exact input in lowest terms':'3/1','Canonical continued fraction':'[3]','Convergents in order':'3/1',
+    'Closest fraction with denominator ≤ 10':'3/1','Exact absolute error':'0','Is the nearest fraction a convergent?':'Yes'});
+  assert.deepEqual(controls(),[['Numerator of x','171','Signed integer, up to 40 digits.'],['Denominator of x','1024','Positive integer, up to 40 digits.'],['Largest allowed denominator','21','Whole number from 1 to 10000.']]);
+  assert.equal(refusal({num:'9'.repeat(40),den:'9'.repeat(40)}),'no error');
+  for(const bad of ['1'.repeat(41),'1.5']){
+    assert.equal(refusal({num:bad}),'Numerator must be an integer of at most 40 digits.');
+    assert.equal(refusal({den:bad}),'Denominator must be an integer of at most 40 digits.');
+  }
+  for(const den of ['0','-3'])assert.equal(refusal({den}),'The denominator must be positive.');
+  for(const limit of ['0','10001','x'])assert.equal(refusal({limit}),'Largest allowed denominator must be a whole number from 1 to 10000.');
+  assert.equal(table({limit:'10000'})['Closest fraction with denominator ≤ 10000'],'171/1024');
+  for(const b of [0n,-1n])assert.equal(failure(()=>floorDiv(1n,b)),'The divisor must be positive.');
+  for(const d of [0n,-1n]){
+    assert.equal(failure(()=>continuedFraction(1n,d)),'The denominator must be positive.');
+    assert.equal(failure(()=>closestFraction(1n,d,5n)),'The denominator must be positive.');
+  }
+  for(const a of [[],[1n,0n],[1n,-2n]])assert.equal(failure(()=>convergents(a)),'Give a first integer and then only positive integers.');
+  for(const limit of [0n,10_001n])assert.equal(failure(()=>closestFraction(1n,2n,limit)),'The largest allowed denominator must be from 1 to 10000.');
+  assert.deepEqual(guess,{question:'Which fraction is closest to 171/1024 among fractions with denominator at most 21?',choices:['1/6','1/5','3/17'],answer:0,
+    why:'With the starting limit 21, 1/6 differs by only 1/3072. Any other fraction with denominator at most 21 is at least 1/126 away from 1/6, so it is farther from the target.'});
 });

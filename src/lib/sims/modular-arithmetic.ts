@@ -11,6 +11,13 @@ export function parseInteger(value: string, label: string, maxDigits = 40): bigi
   return BigInt(s);
 }
 
+/** An integer with a small range: every rejected input gets the range in the message. */
+export function parseWithin(value: string, label: string, low: bigint, high: bigint): bigint {
+  const s = numericInput(value).replace(/^([+-]?)0+(?=\d)/, '$1'), n = /^[+-]?\d{1,40}$/.test(s) ? BigInt(s) : low - 1n;
+  if (n < low || n > high) throw new InputError(label + ' must be a whole number from ' + low + ' to ' + high + '.');
+  return n;
+}
+
 export function mod(a: bigint, N: bigint): bigint {
   if (N <= 0n) throw new InputError('The modulus N must be positive.');
   const r = a % N;
@@ -51,11 +58,10 @@ export const mathLab: MathLab = {
   controls: [
     {key:'a',label:'Integer a',initial:'2',hint:'Try a negative number, such as -2.'},
     {key:'b',label:'Integer b',initial:'48',hint:'Used in the sum, product and gcd.'},
-    {key:'N',label:'Modulus N',initial:'21',hint:'A positive integer from 1 to 256 for the orbit.'},
+    {key:'N',label:'Modulus N',initial:'21',hint:'A whole number from 1 to 256.'},
   ],
   run: values => {
-    const a = parseInteger(values.a,'a'), b = parseInteger(values.b,'b'), N = parseInteger(values.N,'N');
-    if (N < 1n || N > 256n) throw new InputError('Choose a modulus from 1 to 256.');
+    const a = parseInteger(values.a,'a'), b = parseInteger(values.b,'b'), N = parseWithin(values.N,'Modulus N',1n,256n);
     const {gcd:d, steps} = euclid(a,b);
     const unit = gcd(a,N) === 1n;
     const orbit = unit ? orderOrbit(a,N) : null;

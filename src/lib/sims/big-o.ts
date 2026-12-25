@@ -14,6 +14,8 @@ export function counts(n:bigint){
   if(n<1n||n>2n*MAX_SIZE)throw new InputError('Input size must be from 1 to 256 bits.');
   return {linear:n,quadratic:n*n,exponential:2n**n,linearWithFactor:100n*n};
 }
+// A long count also gets its number of digits, so its size can be read at a glance.
+const big=(x:bigint)=>{const s=String(x);return s.length>15?s+' ('+s.length+' digits)':s;};
 export const mathLab:MathLab={
   controls:[{key:'n',label:'Input size n (bits)',initial:'8',hint:'Whole number from 1 to 128 (up to three digits).'}],
   run:({n:text})=>{
@@ -22,7 +24,7 @@ export const mathLab:MathLab={
       {label:'Input size n; then 2n',value:n+'; '+2n*n},
       {label:'Linear n; then 2n',value:here.linear+'; '+doubled.linear},
       {label:'Quadratic n²; then (2n)²',value:here.quadratic+'; '+doubled.quadratic},
-      {label:'Exponential 2ⁿ; then 2²ⁿ',value:here.exponential+'; '+doubled.exponential},
+      {label:'Exponential 2ⁿ; then 2²ⁿ',value:big(here.exponential)+'; '+big(doubled.exponential)},
       {label:'Linear with factor 100n; then 200n',value:here.linearWithFactor+'; '+doubled.linearWithFactor},
       {label:'Precision',value:'Exact counts, not measured time or a prediction for a real algorithm.'},
     ];

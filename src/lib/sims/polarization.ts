@@ -90,6 +90,25 @@ export function run(fs: number[], shots: number, rand: () => number): number[] {
  *  cos^(2n)(90/n). It is 0 for n = 1, 1/4 for n = 2, and goes to 1 as n grows. */
 export const stepped = (n: number): number => malus(90 / n) ** n;
 
+// ---- Text for the lab: filter A is at 0 degrees and C at 90; b is the angle of B, or null when B is out.
+
+/** Percent with one decimal. Tiny but possible odds say "under 0.1%", never "0%". */
+export const pct1 = (p: number): string => p > 0 && p < 0.001 ? 'under 0.1%' : p === 0 || p === 1 ? `${p * 100}%` : `about ${+(p * 100).toFixed(1)}%`;
+
+const stack = (b: number | null): number[] => b === null ? [0, 90] : [0, b, 90];
+
+/** Born rule chance that a lamp photon reaches the screen, as text. */
+export const predicted = (b: number | null): string => pct1(fates(stack(b)).at(-1)!);
+
+/** The sentence under the lab. piles: photons stopped by A, B and C, then photons on the screen. */
+export function readout(b: number | null, piles: number[]): string {
+  const num = (n: number) => n.toLocaleString('en'), n = piles.reduce((t, x) => t + x, 0);
+  const setup = b === null ? 'A at 0° and C at 90°, crossed. B is out.' : `A at 0°, B at ${b}°, C at 90°.`;
+  const stopped = (b === null ? [0, 2] : [0, 1, 2]).map((i) => `${'ABC'[i]} stopped ${num(piles[i])}`).join(', ');
+  const formula = `½${stack(b).slice(1).map((a, i) => ` × cos²${between(stack(b)[i], a)}°`).join('')}`;
+  return `${setup} Of ${num(n)} lamp photons, ${stopped}, and ${num(piles[3])} reached the screen (${n ? pct1(piles[3] / n) : 'no shots yet'}). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ${formula}: ${predicted(b)}.`;
+}
+
 /** Dot grid for a pile of n dots in a w by h box: the largest pitch (up to max) that fits them all. */
 export function pileGrid(w: number, h: number, n: number, max = 6): { pitch: number; cols: number; rows: number } {
   let p = Math.min(max, w, h);
@@ -101,4 +120,4 @@ export function pileGrid(w: number, h: number, n: number, max = 6): { pitch: num
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "How many incident unpolarized photons pass ideal filters at 0°, 45°, 90° on average?", choices: ["None", "1 in 8", "1 in 2"], answer: Math.round(fates([0,45,90]).at(-1)!*8)===1 ? 1 : 0, why: "Each of the three filters passes half of its incident photons."});
+export const guess = makeGuess({question: "How many incident unpolarized photons pass ideal filters at 0°, 45°, 90° on average?", choices: ["None", "1 in 8", "1 in 2"], answer: Math.round(fates([0,45,90]).at(-1)!*8)===1 ? 1 : 0, why: 'Tick "Add filter B" and leave "Angle of filter B" at 45°: the readout predicts about 12.5%, which is 1 in 8. Each of the three filters passes half of the photons that reach it.'});

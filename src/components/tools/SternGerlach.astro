@@ -19,7 +19,7 @@ const start = screenUp(predict(chain('one', 0, 'up')))!;
       <figcaption class="label">Screen, seen along the beam</figcaption>
     </figure>
   </div>
-  <p class="note">A picture, not to scale. Each dot is one atom. Its path at each magnet is drawn at random with the Born rule; the size of each spot is only for looks. Up means spin along that magnet's arrow. In the row, each magnet's up beam is drawn on top. The screen shows where atoms really land.</p>
+  <p class="note">A picture, not to scale. Each dot is one atom. Its path at each magnet is drawn at random with the Born rule; in Classical guess, each atom gets a random direction instead. The size of each spot is only for looks. Up means spin along that magnet's arrow. In the row, each magnet's up beam is drawn on top. The screen shows where atoms land in this ideal model.</p>
 
   <div class="tool-controls">
     <fieldset>
@@ -49,9 +49,9 @@ const start = screenUp(predict(chain('one', 0, 'up')))!;
 </qce-stern-gerlach>
 
 <script>
-  import { chain, predict, screenUp, fire, rad, shortName, turnName, onScreen, portOffset, randomDirection, classicalOffset,
+  import { chain, shoot, report, rad, shortName, turnName, onScreen,
     type Setup, type Port, type Stage, type Fate } from '../../lib/sims/stern-gerlach.ts';
-  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, pct, token } from '../../lib/draw.ts';
+  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token } from '../../lib/draw.ts';
 
   const BATCH = 400, CAP = 8000;
   const FLIGHT = 1100; // ms for an atom to cross from oven to screen
@@ -122,8 +122,7 @@ const start = screenUp(predict(chain('one', 0, 'up')))!;
       // ---- One atom
       const lastTilt = () => stages[stages.length - 1].tilt;
       const newAtom = (t0: number): Atom => {
-        const fate = fire(stages, Math.random);
-        const off = setup === 'classical' ? classicalOffset(randomDirection(Math.random), lastTilt()) : portOffset(fate.ports[fate.ports.length - 1]);
+        const { fate, off } = shoot(setup, stages, Math.random);
         return { fate, off, jx: gauss() * BLUR, jy: gauss() * BLUR, t0 };
       };
       const finish = (a: Atom, t: number) => {
@@ -237,22 +236,9 @@ const start = screenUp(predict(chain('one', 0, 'up')))!;
       const draw = () => { drawChain(); drawScreen(); };
 
       // ---- Readout, at the end of each batch
-      const share = (k: number) => pct(ups + downs ? k / (ups + downs) : 0);
-      const report = () => {
-        const su = screenUp(predict(stages)), theory = su === null ? '' : ` Theory: ${pct(su)} up.`;
-        const result = `${ups} up, ${downs} down (${share(ups)} up)`;
-        const m1 = `Magnet 1 (Z) let ${fired - blocked[0]} of ${fired} atoms through, all up.`;
-        const two = `magnet 2 (${turnName(deg)})`;
-        if (setup === 'classical') return `Classical guess, ${fired} atoms: if each atom were a tiny magnet of the size that makes the two spots, pointing any way, it would land anywhere on the line between the two spots, spread evenly. Real silver atoms never do this. Pick One magnet to see.`;
-        if (setup === 'one') return `One magnet (Z), ${fired} atoms: ${result}, and nothing in between.${theory}`;
-        if (setup === 'two') return `${m1} At ${two}: ${result}.${theory}`;
-        if (su === null) return `${m1} None got through the ${keep} beam of ${two}: for an atom that went up at magnet 1, that beam has a 0% chance.`;
-        const back = downs > 0 ? ' Down atoms are back, though magnet 1 blocked them all.' : '';
-        return `${m1} ${fired - blocked[0] - blocked[1]} got through the ${keep} beam of ${two}. At magnet 3 (Z): ${result}.${theory}${back}`;
-      };
       const done = () => {
         reported = true;
-        readout.textContent = report();
+        readout.textContent = report(setup, deg, keep, { fired, blocked, ups, downs });
         fireBtn.disabled = fired >= CAP;
         fireBtn.textContent = fired >= CAP ? 'The screen is full' : `Fire ${BATCH} more atoms`;
       };

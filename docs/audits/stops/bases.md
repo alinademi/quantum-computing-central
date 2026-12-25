@@ -1,0 +1,76 @@
+# bases: adversarial audit (#651)
+
+[Issue #651](https://github.com/alinademi/quantum-computing-central/issues/651). Audited 2026-12-25 at commit 3b790ae0b47b85df68274a613571dbe073d9abd7. Line numbers refer to `src/content/stops/bases.mdx` at that commit. Earlier audit: [batch-03](../batch-03.md), read only after the attack below.
+
+**Verdict:** no wrong formula or lab number. One P1 (the myth says one shot cannot tell two states apart; it can) and two P2 (an answer that is too strong, Scope and symbols missing below the engineer level), all fixed on the issue branch.
+
+**Scope (curriculum):** measure in X, Y or any basis; results depend on the basis.
+
+## Claim ledger
+
+| ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
+|---|---|---|---|---|---|---|
+| ba-01 | A measurement in another basis is another two-answer question; the result is one of two opposite Bloch points (3, 15, 25, 45) | Ideal projective, two outcomes, one qubit | PROVEN | 20,000 random bases | P1, P2 | none |
+| ba-02 | "the same state gives different odds in different bases" (3) | All pairs of bases | FALSE | \|+i⟩ gives 50/50 in Z and in X; I/2 gives 50/50 in all | Direct | F2 |
+| ba-03 | \|0⟩ and \|+⟩ can both give 0, "so one shot cannot tell them apart" (6) | Basis not named | FALSE | In Z, \|+⟩ gives 1 half the time and \|0⟩ never does. One shot that gives 1 tells them apart for sure | ⟨1\|0⟩ = 0, \|⟨1\|+⟩\|² = ½ | F1 |
+| ba-04 | Arrow picture; ask up or down, left or right; the arrow then points as it said; turn, ask, turn back (15-21) | Ideal | PROVEN | Turn back is needed: without it the qubit is left up or down | P1, P4 | F3 (third basis, any basis and plain words missing) |
+| ba-05 | Z, X and Y bases, places on the sphere (25, 37-43) | Definitions | PROVEN | All six Bloch vectors | P2 | F3 (states not written at this level) |
+| ba-06 | \|0⟩ = (\|+⟩ + \|−⟩)/√2, chance 1/2 each (27) | Exact | PROVEN; SOURCE-VERIFIED | none broke | Vazirani 0.7.1 | none |
+| ba-07 | cos²(a/2) at angle a, for a surface state; p₀ = (1 + r·n)/2, also mixed; I/2 gives 1/2 (29, 45-51) | Unit n | PROVEN | 20,000 random states and axes, worst gap 7e-16. For \|r\| < 1 the cos² form fails; the text limits it | P2 | none |
+| ba-08 | Chance \|⟨b_k\|ψ⟩\|², qubit left in b_k (35) | Ideal projective, possible outcome | SOURCE-VERIFIED postulate | none broke | de Wolf 1.2.2; Watrous p. 81 (PDF p. 87) | none |
+| ba-09 | A POVM need not be an axis or have two outcomes (45) | Existence | PROVEN | Effects I/3 three times | Direct | F4 ("instrument" not explained) |
+| ba-10 | \|+⟩ and \|−⟩: same in Z, told apart in X; global phase changes no p_k (51) | Exact | PROVEN | none broke | P2: r is ±x; ψψ† has no global phase | none |
+| ba-11 | U = \|0⟩⟨b₀\| + \|1⟩⟨b₁\| then Z; H for X, HS† for Y, R_Y(−θ)R_Z(−φ) for an axis; U† after (31, 53) | Up to phases of the rows | PROVEN | Order swapped, or S for S†: fails (S gives \|+i⟩ result 1) | P3 | F3 (S†, R_Y, R_Z not defined) |
+| ba-12 | Lab: odds, angle, circuit line, counts, cap, Guess (56-59) | Sampled from the ideal model | PROVEN against own numbers | See Lab | Lab | F5 |
+
+## Proofs
+
+**P1.** Projectors b_k b_k† sum to I, so the chances sum to 1. After outcome k the state is ⟨b_k\|ψ⟩ b_k / \|⟨b_k\|ψ⟩\|, a phase times b_k.
+
+**P2.** b₀b₀† = ½(I + n·σ), ρ = ½(I + r·σ), and tr(σ_iσ_j) = 2δ_ij, so tr(ρ b₀b₀†) = ½(1 + r·n). For \|r\| = 1, r·n = cos γ and ½(1 + cos γ) = cos²(γ/2). b₁b₁† = I − b₀b₀† = ½(I − n·σ): the opposite point. Orthogonal means p₀ = 0, so r·n = −1.
+
+**P3.** ⟨k\|U = ⟨b_k\|, so \|⟨k\|Uψ⟩\|² = \|⟨b_k\|ψ⟩\|². H = \|0⟩⟨+\| + \|1⟩⟨−\|. The rows of HS† are (1, −i)/√2 = ⟨+i\| and (1, i)/√2 = ⟨−i\|. b₀ = R_Z(φ)R_Y(θ)\|0⟩ up to a phase and b₁ = R_Z(φ)R_Y(θ)\|1⟩ up to a phase, so the inverse R_Y(−θ)R_Z(−φ) sends b_k to \|k⟩ up to a phase. U†\|k⟩ = b_k.
+
+**P4.** A rotation of the sphere takes the pair ±n to ±z (P3), the Z question is asked, and the inverse turns the answer back to ±n.
+
+## Lab
+
+The page was driven in Chromium with all six start states on 19 axes (the three named ones, both poles, near misses such as tilt 89° turn 1°, and uneven ones such as tilt 37° turn 211°): both odds, the angle and 100 counts agree with own numbers. The cap of 500 holds and the buttons stop. The circuit line was checked by P3 on random axes. No console error.
+
+A script then changed each condition, comparison, + - * /, index, real or imaginary part, order of two arguments and text of the sim, one at a time, and ran the unit tests (this lab, and batch-03-regressions in the second run). 238 changes: 40 were seen by no test at first, 24 at the end. One was a false answer on the page: a single copy that gave the first outcome could be named as the second. The 24 left cannot change what is shown: order of two arguments of min, max or a dot product, edges at 10⁻¹², +180° for −180°, a chance that is 1/2 for both outcomes, and the fixed key of the Guess. `src/lib/sims/bases.ts` is not changed: the reviewed record of bb84 tracks it. The page check in Chromium (320, 390, 768 and 1280px, light and dark, text at 100% and 200%, all three levels, axe WCAG 2.2 AA tags) found no problem on the build of the fixes.
+
+## Findings
+
+| ID | Severity | Where | Why | Fix |
+|---|---|---|---|---|
+| F1 | P1 | line 6 | ba-03. The myth teaches a false reason. | cd2c4ec3144c42b32837c59b38a3a4d8fc585d34: "Measured the usual way, ... a 0 does not tell you which one you had." |
+| F2 | P2 | line 3 | ba-02. | cd2c4ec3144c42b32837c59b38a3a4d8fc585d34: "can give". |
+| F3 | P2 | lines 15, 25, 31, 53 | Scope: Y and any basis were missing for kids, any basis and the Y recipe for students. \|±⟩ and \|±i⟩ were not written out for students; S†, R_Y and R_Z were not defined for engineers. | cd2c4ec3144c42b32837c59b38a3a4d8fc585d34 |
+| F4 | P3 | lines 17, 29, 45 | "Ideal projective measurement" for kids; "ideal" missing for students; "instrument" unexplained. | cd2c4ec3144c42b32837c59b38a3a4d8fc585d34 |
+| F5 | P3 | `bases.test.ts` | See Lab. | a963df5e35f35ef9d5bcf89b545f70bf003fdfe1 |
+
+Left, P3: the Guess reason says "The squared overlap with \|+⟩ is one half." It is true, but names no lab setting. The text lives in `bases.ts`, see Lab.
+
+## Changed claims, 2026-12-25, revision a963df5e35f35ef9d5bcf89b545f70bf003fdfe1
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| ba-02b | The same state can give different odds in different bases (3) | PROVEN | \|0⟩ in Z and X |
+| ba-03b | Measured the usual way, \|0⟩ and \|+⟩ can both give 0, so a 0 does not tell you which one you had (6) | PROVEN | Chances 1 and ½, both above 0 |
+| ba-04b | Front or back is a third question, and any slanted line will do (15) | PROVEN | P2: every unit n is a basis |
+| ba-05b | \|±⟩ and \|±i⟩ written out; any pair of opposite points is a basis (25) | PROVEN | P2 |
+| ba-11b | Y: turn the amplitude of 1 by −90° (S† = diag(1, −i)), then H; 0 means \|+i⟩ (31, 53). R_P(α) = e^(−iαP/2) turns the sphere by α about P (53) | PROVEN | P3; −i = e^(−iπ/2); project convention |
+
+## Source manifest
+
+Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Title and authors were read in each body. Copies are kept outside git; the same URLs return them.
+
+| Key | URL | SHA-256 | Places checked |
+|---|---|---|---|
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | PDF p. 16, 17, section 1.2.2: measuring in basis B, collapse |
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF p. 87: projective measurements |
+| vazirani-2009-cs294 | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf | `7aad17d5a269dd498197df26ded513d59126afcf50348fd45d01f232bfa555e8` | PDF p. 5 to 7, sections 0.7.1 and 0.9: X basis, general basis |
+
+## Not checked
+
+Native screen readers (#587). No errata search: textbook facts, the same in three sources.

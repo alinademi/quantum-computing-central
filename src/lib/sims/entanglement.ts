@@ -170,8 +170,12 @@ export function scoreText(x: number): string {
   const r = Math.round(x * 100 + 1e-9);
   if (r === 150 && x > UNENTANGLED_MAX + DUST) return 'just over 150%';
   if (r === 150 && x < UNENTANGLED_MAX - DUST) return 'just under 150%';
+  if (r === 200 && x < 2 - DUST) return 'just under 200%';
   return `${r}%`;
 }
+
+/** "≈" before a sum shown rounded to a whole percent, else "=". */
+const sumSign = (x: number, shown: string) => (shown.startsWith('just') || Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 ? '=' : '≈');
 
 /** Measured agreement as a whole percent of the pairs, or a dash before any pair. */
 export const measured = (t: Tally): string => (t.pairs ? `${Math.round((100 * t.agreed) / t.pairs)}%` : '–');
@@ -247,7 +251,7 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
   const title = src === 'coin' ? 'Coin pair' : pairKet(p) === '(|00⟩ + |11⟩)/√2' ? 'Bell pair' : `Quantum pair ${pairKet(p)}`;
   const who = `${title}. ${startText(src, p)}`;
   const e01 = agreeChance(src, p, '01'), epm = agreeChance(src, p, 'pm'), e = score(src, p);
-  const born = `Born rule: ${percent(e01)} + ${percent(epm)} = ${scoreText(e)}`;
+  const born = `Born rule: ${percent(e01)} + ${percent(epm)} ${sumSign(e, scoreText(e))} ${scoreText(e)}`;
   const verdict = e > UNENTANGLED_MAX + DUST
     ? 'Over 150%, which no unentangled pair can reach: this pair is entangled.'
     : 'Not over 150%, the most any unentangled pair can reach.';
@@ -256,7 +260,7 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
   let txt = `${who}. ${part('01', t01)}. ${part('pm', tpm)}.`;
   if (t01.pairs && tpm.pairs) {
     const m = t01.agreed / t01.pairs + tpm.agreed / tpm.pairs;
-    txt += ` Measured score: ${measured(t01)} + ${measured(tpm)} = ${Math.round(m * 100)}%. ${born}. ${verdict}`;
+    txt += ` Measured score: ${measured(t01)} + ${measured(tpm)} ${sumSign(m, '')} ${Math.round(m * 100)}%. ${born}. ${verdict}`;
     if (e <= UNENTANGLED_MAX + DUST && m > UNENTANGLED_MAX + DUST) txt += ' Going over 150% here is luck in a small batch; with independent repetitions the sample score tends toward the Born rule value.';
   } else txt += ` ${born}.`;
   if (t01.pairs >= CAP && tpm.pairs >= CAP) txt += ' Both panels are full. Press Clear to start again.';

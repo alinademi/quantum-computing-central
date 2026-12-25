@@ -31,6 +31,7 @@ const cases: [Values, string[][], string[][]][] = [
   [{ n: "4", phi: "30" }, [["Coefficient of I", "-0.5 + 0.866025i"], ["Coefficient of e", "-1.5 + 0.866025i"], ["Loop factor", "-1"]], [["Closure type", "two-component link"], ["Bracket", "-1"], ["t = A⁻⁴", "-0.5 − 0.866025i"], ["√t used = A⁻²", "0.5 − 0.866025i"], ["Jones value", "-1"], ["Magnitude", "1"]]],
   [{ n: "5", phi: "72" }, [["Coefficient of I", "1"], ["Coefficient of e", "-1.23607"], ["Loop factor", "1.61803"]], [["Closure type", "knot"], ["Bracket", "0.381966"], ["t = A⁻⁴", "0.309017 + 0.951057i"], ["√t used = A⁻²", "-0.809017 − 0.587785i"], ["Jones value", "-0.381966"], ["Magnitude", "0.381966"]]],
   [{ n: "1", phi: "60" }, [["Coefficient of I", "0.5 + 0.866025i"], ["Coefficient of e", "0.5 − 0.866025i"], ["Loop factor", "1"]], [["Closure type", "knot"], ["Bracket", "1"], ["t = A⁻⁴", "-0.5 + 0.866025i"], ["√t used = A⁻²", "-0.5 − 0.866025i"], ["Jones value", "1"], ["Magnitude", "1"]]],
+  [{ n: "3", phi: "45" }, [["Coefficient of I", "-0.707107 + 0.707107i"], ["Coefficient of e", "2.12132 + 2.12132i"], ["Loop factor", "0"]], [["Closure type", "knot"], ["Bracket", "2.12132 + 2.12132i"], ["t = A⁻⁴", "-1"], ["√t used = A⁻²", "-1i"], ["Jones value", "-3"], ["Magnitude", "3"]]],
 ];
 test('Every row of both steps on uneven settings, knots and links', () => {
   for (const [v, algebra, closure] of cases) {

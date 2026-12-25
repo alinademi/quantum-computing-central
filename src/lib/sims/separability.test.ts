@@ -566,6 +566,8 @@ test('shots whose correlations make the witness exactly 0 are not called below 0
     const w40 = 10 - (2 * x - 10) + (2 * y - 10) - (2 * z - 10);
     const said = s.measuredText(r, { x: pairs(x), y: pairs(y), z: pairs(z) });
     assert.equal(/That is not below 0/.test(said), w40 >= 0, `${x} ${y} ${z}: ${said}`);
+    // The true correlations are 0.4, −0.4 and 0.4, so the error bar squared is 3(1 − 0.16)/160 = 25.2/1600: two bars are passed when w40² > 100.8.
+    assert.equal(/by more than two error bars/.test(said), w40 < 0 && w40 * w40 > 100.8, `${x} ${y} ${z}: ${said}`);
   }
 });
 
@@ -603,6 +605,17 @@ test('madeText, word for word, for both noises and all three gate texts', () => 
   assert.equal(s.madeText('white', 0.4, 0), start + '40%, and otherwise white noise (00, 01, 10 or 11 at random); no gate on B.');
   assert.equal(s.madeText('coin', 0.25, 60), start + '25%, and otherwise coin noise (00 or 11 at random); then a gate RY(60°) on B alone.');
   assert.equal(s.madeText('white', 1, 180), start + '100%, and otherwise white noise (00, 01, 10 or 11 at random); then a gate RY(180°) on B alone, which turns the Bell pair into the singlet (|01⟩ − |10⟩)/√2.');
+});
+
+test('madeText names the singlet at 180° only', () => {
+  for (let b = 0; b <= 180; b++) assert.equal(/singlet/.test(s.madeText('white', 0.5, b)), b === 180, `${b}°`);
+});
+
+test('measuredText: −0.20 with a bar of 0.11 is below 0 by one bar but not by two', () => {
+  // White noise, 60%, 10 pairs a setting: 8, 2 and 8 agree, so W = (1 − 0.6 − 0.6 − 0.6)/4 = −0.2 and the bar is √(3 · 0.64/10)/4 = 0.1095.
+  const pairs = (agree: number): s.Pair[] => Array.from({ length: 10 }, (_, i) => (i < agree ? [0, 0] : [0, 1]));
+  const t = s.measuredText(s.rho('white', 0.6, 0), { x: pairs(8), y: pairs(2), z: pairs(8) });
+  assert.match(t, /reads −0\.20, with an approximate error bar of about 0\.11 .*below 0 by at most two error bars/);
 });
 
 test('measuredText before every setting has a pair, word for word', () => {

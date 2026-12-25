@@ -19,6 +19,8 @@ const cases: [Values, number[], string[][]][] = [
   [{ theta: "0", kind: "distinguishable" }, [0, 1.0, 0], [["Transmission", "1"], ["Bunching probability", "0"]]],
   [{ theta: "90", kind: "indistinguishable" }, [0, 1.0, 0], [["Transmission", "0"], ["Bunching probability", "0"]]],
   [{ theta: "90", kind: "distinguishable" }, [0, 1.0, 0], [["Transmission", "0"], ["Bunching probability", "0"]]],
+  [{ theta: "60", kind: "indistinguishable" }, [0.375, 0.25, 0.375], [["Transmission", "0.25"], ["Bunching probability", "0.75"]]],
+  [{ theta: "60", kind: "distinguishable" }, [0.1875, 0.625, 0.1875], [["Transmission", "0.25"], ["Bunching probability", "0.375"]]],
 ];
 test('Counts, chances and rows for both photon kinds, balanced or not', () => {
   for (const [v, p, rows] of cases) {

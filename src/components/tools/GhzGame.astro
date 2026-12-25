@@ -1,6 +1,7 @@
 ---
 // Each round the referee asks one of four questions: your plan answers from its table, and three simulated ideal qubits in the GHZ state answer with Born rule draws, so a plan loses at least 1 question in 4 while the qubits never lose.
-import { PLAYERS, QUESTIONS, needOdd, answers, expectLine, planWins, readout, score, scoreLine, trio, type Plan } from '../../lib/sims/ghz-paradox.ts';
+import { PLAYERS, QUESTIONS, needOdd, answers, planWins, score, trio, type Plan } from '../../lib/sims/ghz-paradox.ts';
+import { expectLine, readout, scoreLine } from '../../lib/sims/ghz-paradox-words.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
 const START: Plan = [[0, 0], [0, 0], [0, 0]];
 const won = planWins(START), w = score(START);
@@ -77,7 +78,8 @@ const won = planWins(START), w = score(START);
 </qce-ghz-game>
 
 <script>
-  import { MAX, PLAYERS, QUESTIONS, wins, answers, expectLine, onesLine, planWins, readout, score, scoreLine, playRound, tally, trio, type Plan, type Round, type Bit } from '../../lib/sims/ghz-paradox.ts';
+  import { PLAYERS, QUESTIONS, wins, answers, planWins, score, playRound, tally, trio, type Plan, type Round, type Bit } from '../../lib/sims/ghz-paradox.ts';
+  import { MAX, expectLine, onesLine, readout, scoreLine } from '../../lib/sims/ghz-paradox-words.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   /** Rounds a column has room for before the canvas grows; ms between new rounds; ms a new dot stays enlarged. */

@@ -40,7 +40,7 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/79a8091ef4f18d8e3ff76a097e8db33c_MIT8_05F13_Chap_06.pdf | Fall 2013 | 4de0ffc54c76fec10402fbf95df7eefa11a821acd7e1b7b5c4d5cea3aa7448bc | 200 | Sections 2.2 and 2.3, PDF pages 12 to 16 |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | author copy | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | 200 | Section 25.2, PDF pages 208 to 210 |
 
-For ode-M1, not cited in the lesson: https://physics.nist.gov/cgi-bin/cuu/Value?hbar, HTTP 200 on 2026-12-25, SHA-256 `c33c80bcee8c50a8b7a80a8e82ff61b5e9bb71af6ef902f860bf6a7eb9e4ad1e`.
+For ode-M1, not cited in the lesson: https://physics.nist.gov/cgi-bin/cuu/Value?hbar, HTTP 200 on 2026-12-25, SHA-256 `c33c80bcee8c50a8b7a80a8e82ff61b5e9bb71af6ef902f860bf6a7eb9e4ad1e`; and https://plato.stanford.edu/entries/qm-bohm/, section 4, read 2026-12-25, SHA-256 `f1465138a4fc510d93667132d5e58db8a06491ccd3b2fbcb9435a8ff43adb0a4`.
 
 The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: ode-M1. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
@@ -87,7 +87,7 @@ The final run changed the lab file in 77 places, one at a time: conditions, comp
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
-| ode-M1 | ħ is the reduced Planck constant, a fixed number of nature, and the units are chosen so that it is 1 (lines 3, 22, 32, 38) | SOURCE-VERIFIED | Aaronson, qclec 25.2, PDF p. 209: the full equation has ħ, which converts between units of time and energy, and it can be set to 1. He calls ħ Planck's constant; ħ = h/2π is the reduced one: NIST, "reduced Planck constant", an exact value |
+| ode-M1 | ħ is the reduced Planck constant, a fixed number of nature, and the units are chosen so that it is 1 (lines 3, 22, 32, 38) | SOURCE-VERIFIED | Aaronson, qclec 25.2, PDF p. 209: the full equation has ħ, which converts between units of time and energy, and it can be set to 1. He calls ħ Planck's constant; NIST: the name "reduced Planck constant", the symbol ħ and an exact value. The relation ħ = h/2π: Goldstein, Bohmian Mechanics, section 4: "Planck’s constant divided by 2π" |
 
 ## Not checked
 

@@ -18,7 +18,7 @@
 | eu-06 | The sum need not be the principal angle: -1 times -1 is 1, with pi + pi = 2 pi against 0 (5-6, 47, 71) | Counterexample | PROVEN | Recomputed | P3 | none |
 | eu-07 | At zero there is no argument, and 0 times e^(i theta) is 0 for every theta (16, 22, 47, 71) | Theorem | PROVEN | Lab shows "Undefined at zero" | P2 | none |
 | eu-08 | Worked numbers: 2i times i = -2, both angles pi/2, sum pi; e is about 2.718 (18-20, 43-47) | Example | PROVEN | 1 + 1 + 1/2 + 1/6 + ... = 2.71828... | P3 | none |
-| eu-09 | Phase gives the direction of an amplitude; the Fourier transform uses numbers on the unit circle (77) | Model statement | SOURCE-VERIFIED | none broke | de Wolf notes, Appendix B.1, PDF p. 211 (printed 199): magnitude and phase; Aaronson 20.1, p. 160: the Fourier transform. Aaronson 3.3.1, p. 23, has only the global phase | none |
+| eu-09 | Phase gives the direction of an amplitude; the Fourier transform uses numbers on the unit circle (77) | Model statement | SOURCE-VERIFIED | none broke | de Wolf notes, Appendix B.1, PDF p. 211 (printed 199): magnitude, and the angle with the positive horizontal axis; the lesson calls this angle the phase; Aaronson 20.1, p. 160: the Fourier transform. Aaronson 3.3.1, p. 23, has only the global phase | none |
 | eu-10 | Lab: integer parts from -100 to 100, exact product against polar form, wrapped angles (79-81) | Math calculation | Tested within 1e-8 | See Lab | Lab | F1 |
 | eu-11 | Guess: 2i times i is -2 (80) | Example | PROVEN | none broke | P3 | none |
 

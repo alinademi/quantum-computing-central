@@ -11,7 +11,7 @@
 | cr-01 | Any one-qubit channel is a unitary on the qubit and a helper that starts as 0, then the helper is dropped (2-3, 6, 18, 32, 44-51) | Theorem; CPTP linear map, one qubit in and out, helper starts pure and with no link to the qubit | PROVEN | Tried a map with no such form: any one must fail CP or TP. Tried unequal sizes: ruled out by dim W = dim G in line 44 | C1, C3 |
 | cr-02 | One or two helper qubits are enough; levels = Choi rank are enough; at most 4, in general nm for an isometry (18, 32, 53) | Theorem | PROVEN | Random isometries with 1 to 5 discarded levels: Choi rank 1, 2, 3, 4, 4, never 5 | C2, C3 |
 | cr-03 | A noisy step needs no new physics; a certain bit flip is reversible; the helper and its links can hold the lost information (5-6, 16, 20, 24) | Myth and limits | PROVEN | Read "noise is always irreversible" into it: line 6 denies it. p = 1 gives X, a unitary | C1, C6 |
-| cr-04 | A channel is a CPTP linear map with no outcome selected (30) | Definition | SOURCE-VERIFIED; last words PROVEN | A selected branch loses trace, so the last words are needed and are there. A branch ρ to KρK† has trace tr(K†Kρ). This is 1 for every state ρ only if K†K = I; then the outcome is certain and nothing is selected | TQI Definition 2.13, PDF p. 81 (printed 73), and PDF p. 85 (printed 77): completely positive and trace preserving |
+| cr-04 | A channel is a CPTP linear map with no outcome selected (30) | Definition | SOURCE-VERIFIED; last words PROVEN | A selected branch loses trace, so the last words are needed and are there. A selected outcome with Kraus operators K_1 to K_r is ρ to Σ K_jρK_j†, with trace Σ tr(K_jρK_j†) = tr(Eρ), E = Σ K_j†K_j. If this is 1 for every state, then ⟨v∣(E − I)∣v⟩ = 0 for every unit v, so E = I (E − I is Hermitian). Then that outcome has chance 1 for every state, and nothing is selected. One Kraus operator is the case r = 1 | TQI Definition 2.13, PDF p. 81 (printed 73), and PDF p. 85 (printed 77): completely positive and trace preserving |
 | cr-05 | Bit flip with chance p: the helper in its own basis says "flipped" with chance p; another basis changes labels, not the channel (20, 32, 55) | Theorem | PROVEN | All 101 strengths, 181 turns, 6 starts: joint odds match an own Kraus calculation | C4, C6 |
 | cr-06 | The Choi matrix is the channel on the second qubit of the Bell pair, times 2 (3, 22, 34, 63) | Theorem; input first | PROVEN | Factor 2 and order checked on random channels | C2 |
 | cr-07 | Doing nothing: 1 in the four corners. Bit flip p = 0.2: 0.8 in the corners, 0.2 in the four middle entries; start 0 gives 0 with chance 80%, block 0.8 and 0.2 (34) | Worked numbers | PROVEN | Direct 4 by 4 matrices | C6 |
@@ -28,7 +28,7 @@
 | cr-18 | Lab: the Choi rank is the fewest workspace levels; depolarizing needs four Kraus operators for p > 0 (tool; sim `CHANNELS`) | Theorem; workspace starts pure | PROVEN | p = 0 and p = 1 tried for all four channels: 1/1, 1/1, 1/4, 1/2 | C2, C6 |
 | cr-19 | Lab readout: "a shot gives \|0> with chance 94% and \|1> with chance 7%" (sim `describe`, depolarizing, p = 0.13) | Readout | FALSE, fixed | The odds are 93.5% and 6.5%. Whole percents add to 101% on 58 (strength, start) pairs, all depolarizing | c0bf4f89 |
 | cr-20 | Guess: 80% | Model output | PROVEN | cos^2 and sin^2 of the turn cancel in the sum over results | C4, C6 |
-| cr-21 | Reading links: Stinespring p. 303, Choi p. 314, TQI Section 2.2.2 p. 85 | Links | SOURCE-VERIFIED | Opened at each page | manifest |
+| cr-21 | Reading links: Stinespring PDF p. 303 (printed 297), Choi PDF p. 314 (printed 308), TQI Section 2.2.2 PDF p. 85 (printed 77) | Links | SOURCE-VERIFIED | Opened at each page | manifest |
 
 ## Proofs
 
@@ -75,7 +75,7 @@ Retrieved 2026-12-25, logged out, HTTP 200. Copies are kept outside Git; fetch t
 |---|---|---|---|---|
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | title and author on arXiv; not redistributed | PDF pp. 303-304 (Stinespring, W and G sizes), 314-317 (J, Choi state, both conditions, examples, the four equivalent statements) |
 | watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325 | author's page; personal use only | PDF pp. 81, 85-92, 95-97: Definition 2.13, eqs. 2.64-2.66, Prop. 2.20, Cor. 2.21, Thm. 2.22, Cor. 2.24, Cor. 2.27 |
-| TQI errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf, 21 June 2021 | 53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054 | author's page | whole; no entry for Section 2.2.2. Entry 4 (book p. 191) confirms the Choi rank bound used here |
+| TQI errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf, 21 June 2021 | 53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054 | author's page | whole; no entry for Section 2.2.2. Entry 4 (printed p. 191) confirms the Choi rank bound used here |
 
 Theorem 2.22 in the book asks for a nonzero map. A channel is never zero, so nothing is lost.
 

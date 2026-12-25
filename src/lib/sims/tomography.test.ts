@@ -385,7 +385,7 @@ test('presets make the states they say, and the controls find them again', () =>
 });
 
 test('numbers: two decimals, a real minus sign, never −0.00, and 0 or 1 only for 0 and 1', () => {
-  assert.deepEqual([-0.004, -1e-12, 1 + 1e-12, 0.998, -0.99996, 0.0051, 0.994, 1.2].map(t.num), ['−0.004', '0.00', '1.00', '0.998', '−0.99996', '0.01', '0.99', '1.20']);
+  assert.deepEqual([-0.004, -1e-12, -1, 1 + 1e-12, 0.998, -0.99996, 0.0051, 0.994, 1.2].map(t.num), ['−0.004', '0.00', '−1.00', '1.00', '0.998', '−0.99996', '0.01', '0.99', '1.20']);
   assert.equal(t.num(-0.5), '−0.50');
   assert.equal(t.num(1), '1.00');
   assert.equal(t.cnum(q.c(0.25, -0.125)), '0.25 − 0.13i');

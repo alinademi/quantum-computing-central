@@ -601,6 +601,7 @@ test('audit: a coefficient or an amplitude below 1 never shows as 1', () => {
   const st = [q.c(Math.cos(Math.PI / 36)), q.c(0), q.c(0), q.c(Math.sin(Math.PI / 36))];
   assert.match(s.coefficientText(s.schmidt(st)), /^Schmidt coefficients: near 1 and about 0\.09\. /);
   assert.equal(s.basisText(1), 'Result 0 is about 0.9998|0⟩ + 0.02|1⟩. Result 1 is about −0.02|0⟩ + 0.9998|1⟩.');
+  assert.equal(s.basisText(179), 'Result 0 is about −0.9998|0⟩ + 0.02|1⟩. Result 1 is about −0.02|0⟩ − 0.9998|1⟩.');
 });
 
 test('audit: a rounded chance says about, an exact one does not', () => {

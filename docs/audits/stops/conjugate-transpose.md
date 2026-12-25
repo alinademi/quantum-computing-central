@@ -50,16 +50,17 @@ In Chromium: defaults, comma input, wrong shapes, empty, zero, `2 - i`, `j`, 100
 - **F2, P2, L2, L3, L6, L26, L36 and the kid level, fixed in `3cf06a219da3aedd4e5a4f407513b82ebfb53e42`.** The adjoint was used and never defined. Each level now says what it is, and the page keeps it apart from the dagger.
 - P3, L49 "in that order", and row brackets with no explanation: fixed in `2c638b9344a1e62b42c7d27c464130fb7cc5bfca`.
 
-## Changed claims, 2026-12-25, revision 08b2590f953b5acc77865c0a2bf4ca1f5769749e
+## Changed claims, 2026-12-25, revision f2faadeab1cae02da3d3dd3030707adfaa07066d
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | ct-15 | The adjoint takes u to the one vector w with ⟨u∣Av⟩ = ⟨w∣v⟩ for every v; the map with ⟨u∣Av⟩ = ⟨(adjoint of A)u∣v⟩ for all u and v is unique (answer, student, engineer) | PROVEN | Proof 1; Zwiebach eq. 2.57, and ch. 3, eqs. 6.7 and 6.8 |
 | ct-16 | In orthonormal bases of both spaces its matrix is the dagger of the matrix of A; in other bases it need not be (kid, student, engineer) | PROVEN | Proofs 1 and 2 |
-| ct-17 | Kid level: the overlap after a table changes the second arrow is the overlap after the dagger changes the first, if the step arrows have length one and are at right angles | PROVEN | ct-16 in plain words |
+| ct-17 | Kid level: the overlap after a table changes the second arrow can also be had by changing the first arrow with another table; that rule is the adjoint, and its table is the dagger when the step arrows have length one and are at right angles | PROVEN | Proof 1 (exists and is unique), ct-16 |
+| ct-17a | An earlier kid text in `3cf06a219da3aedd4e5a4f407513b82ebfb53e42`: "You get the same overlap if the dagger changes the first arrow instead", with the condition only two sentences later | FALSE | Table A = (0 1; 0 0) with step arrows (1,0) and (1,1). Overlaps of the step arrows are G = (1 1; 1 2). The dagger does the job only if GA = AG, but GA = (0 1; 0 1) and AG = (1 2; 0 0). Fixed in `f2faadeab1cae02da3d3dd3030707adfaa07066d` |
 | ct-18 | u = (1), v = B: ⟨u∣Av⟩ = 5i and ⟨A†u∣v⟩ = i·3 + 2·i = 5i (student) | PROVEN | A†u = (−i, 2)ᵀ; conjugate it, multiply by (3, i) and add |
 | ct-19 | Two 1×2 matrices cannot be multiplied in either order (engineer) | PROVEN | Both orders are 1×2 times 1×2 |
-| ct-20 | Lab: a comma is refused, and each message names the limits of the lab | PROVEN | `src/lib/sims/gaussian-matrix-labs.test.ts`, 22 inputs in 11 labs, plus the comma in svd-polar and eigen. Both tests failed before the fix. The same inputs were typed into all 13 labs in Chromium at 320 px |
+| ct-20 | Lab: a comma is refused, and each message names the limits of the lab | PROVEN | `src/lib/sims/gaussian-matrix-labs.test.ts`, 22 inputs in 11 labs, plus the comma in svd-polar and eigen. Both tests failed before the fix. The same inputs were typed into all 13 labs in Chromium at 320 px. Exception: svd-polar takes only 2 by 2, but its size message still says 3 rows and 3 columns; ticket #647 solves it. The comma message first said only "put a space", which is wrong for a column; fixed in `4f158016eb268656edc4f856bbe47bf4d3fd4f28` with a test |
 
 ## Not checked
 

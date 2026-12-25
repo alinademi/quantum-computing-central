@@ -595,3 +595,11 @@ test('limits of the two draws of a collapse shot: a hit draw equal to the hit ch
   assert.equal(at(p, 0.2), null); assert.equal(at(p - 1e-9, 0.2)?.side, 'left');
   assert.equal(at(0, 0.5)?.side, 'right'); assert.equal(at(0, 0.5 - 1e-9)?.side, 'left');
 });
+
+test('place draws at the ends of what a computer can draw: just under one half, and just under 1', () => {
+  const step = 2 ** -53;
+  // At the start the mass between x and the middle is 2⁻⁵³ at x = −1.874 (from erfc, with the overlap of the packets).
+  close(startOf(0.5 - step), -1.874, 0.2); close(startOf(0.5 + 2 * step), 1.8, 0.4);
+  // One packet: the same table, summed again in other code, gives 7.833 widths. The exact bell curve gives 8.210: near 1 the table runs out of digits.
+  close(packetQuantile(1 - step, 0, 0), 7.833, 1e-6); close(packetQuantile(step, 0, 0), -8.2095, 1e-3);
+});

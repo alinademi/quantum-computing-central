@@ -323,4 +323,9 @@ test('spherePoints: n points on the unit sphere, spread with no lean to one side
 });
 
 import { guess as auditGuess } from "./bloch.ts";
-test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]); assert.equal(auditGuess.answer, 1); });
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]); assert.equal(auditGuess.answer, 1); assert.equal(auditGuess.question, "What is the chance of 0 for a pure state on the equator?"); assert.match(auditGuess.why, /^Press "\|\+⟩" under "Named states": .* z = 0\.00 and the odds are 50% for 0 and 50% for 1\./); });
+
+test("a turn on its way shows whole degrees", () => {
+  // From 10° to 80° around, a third of the way: 10 + 70 / 3 = 33.33.
+  assert.deepEqual(b.between({ theta: 90, phi: 10 }, { theta: 90, phi: 80 }, 1 / 3), { theta: 90, phi: 33 });
+});

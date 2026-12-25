@@ -90,6 +90,7 @@ test('born: amplitudes with total chance below 1 are refused too', () => {
 test('guess: measurement of independently prepared basis state |1> is certain even on fresh copies', () => {
   assert.deepEqual(born(q.ket1()), [0, 1]);
   assert.equal(guess.question, 'Pick the state |1⟩ and choose two fresh copies. What can the three measurements give?');
+  assert.match(guess.why, /^With \|1⟩, the chance of 1 is 100%, even for a fresh copy\./);
   assert.deepEqual(guess.choices, ['All three give 1, every time', 'All three give 0, every time', 'Both 0 and 1 can appear']);
   assert.equal(guess.choices[guess.answer], 'All three give 1, every time');
 });

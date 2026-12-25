@@ -198,6 +198,7 @@ test('percent: known values, and never a false 0% or 100%', () => {
   assert.equal(s.pct(0), '0%'); assert.equal(s.pct(1), '100%'); assert.equal(s.pct(0.5), '50%');
   assert.equal(s.pct(0.75), '75%'); assert.equal(s.pct(0.004), 'under 1%'); assert.equal(s.pct(0.996), 'over 99%');
   assert.equal(s.pct(0.01), '1%'); assert.equal(s.pct(0.99), '99%');
+  assert.equal(s.pct((2 + Math.sqrt(3)) / 4), '93%', 'relative phase 30°: cos²(15°) = 0.93301'); assert.equal(s.pct(0.066987), '7%');
   for (let k = 1; k < 10000; k++) assert.ok(!['0%', '100%'].includes(s.pct(k / 10000)));
   for (const r of degrees) {
     const p0 = s.oddsAfterH(s.prepare(0, r))[0];
@@ -291,4 +292,4 @@ test('Text: controlled RZ(p) = controlled P(p), then P(-p/2) on the control, for
 });
 
 import { guess as auditGuess } from "./phase.ts";
-test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["Always 0", "Always 1", "50/50"]); assert.equal(auditGuess.answer, 1); });
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["Always 0", "Always 1", "50/50"]); assert.equal(auditGuess.answer, 1); assert.match(auditGuess.question, /^The two amplitudes have the same size, and the relative phase is 180°\. Send the qubit through a Hadamard gate, then measure\. What do you read\?$/); assert.match(auditGuess.why, /^Under "Relative phase: turn only the amplitude of 1", press "180°"\. The "Hadamard gate, then measure" batch now gives 1 every time/); });

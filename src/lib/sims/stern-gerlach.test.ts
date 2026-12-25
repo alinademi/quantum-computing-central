@@ -317,4 +317,4 @@ test('report: the theory share is the Born rule value at every setting', () => {
 });
 
 import { guess as auditGuess } from "./stern-gerlach.ts";
-test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["None", "Half", "All"]); assert.equal(auditGuess.answer, 1); });
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["None", "Half", "All"]); assert.equal(auditGuess.answer, 1); assert.match(auditGuess.question, /^Keep the up beam at magnet 1 \(upright\) and the up beam at magnet 2 \(on its side\)\. Of the atoms that reach magnet 3 \(upright\), what share goes up\?$/); assert.match(auditGuess.why, /^Press "Three magnets" and leave "Turn magnet 2" at 90°: theory says 50% up\./); });

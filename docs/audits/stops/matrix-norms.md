@@ -95,3 +95,12 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 12 of 32 changes passed. Found by this: no test read the labels of the rows that only a 2 by 2 matrix gets (P3). Fixed in 59cb90fe.
 - Now: 7 of 32 pass. All 7 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (44 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 9 of 44 passed. No new gap of a wrong result was found. Tests: acbee05c04e5719b30d3c7f3d286e1139d1296b7.
+- Now: 9 of 44 pass. Seven are text that no input changes (control labels, hints, quiz text, the precision note). One gives the same sum in the other order. In the last, both rows of a matrix have the same length.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

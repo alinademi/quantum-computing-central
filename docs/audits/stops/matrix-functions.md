@@ -98,3 +98,12 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 26 of 48 changes passed. Found by this: the squared and unitary checks could be a fixed 0 (F6, P2). Fixed in 0695b17a.
 - Now: 12 of 48 pass. Ten are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other two are in the row "max \|spectral exp − cosine-sine exp\|": it was exactly 0 for every time tried, so no test can tell the real check from a fixed 0. The two matrices themselves are tested against independent values.
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (74 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 19 of 74 passed. No new gap of a wrong result was found. An uneven example now checks all five matrix rows. Tests: d1f075ea58dc37cb417ba87240d3648f7193d2e3.
+- Now: 19 of 74 pass. Ten are text that no input changes (control labels, hints, quiz text, the precision note). Six give the same value with the two inputs in the other order, or compare U†U and UU†, which are both I. In one, the eigenvalues of X are 1 and −1, so t times and t divided by them are equal. The last two are in "max \|spectral exp − cosine-sine exp\|", which was exactly 0 for every time tried.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

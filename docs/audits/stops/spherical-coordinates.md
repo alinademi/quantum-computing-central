@@ -85,4 +85,13 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 35 of 94 changes passed. Found by this: no test read the messages, or saw that they appear at the right limit (F6, P2). Fixed in 72830b74.
 - Now: 16 of 94 pass. Twelve are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other four cannot change a result: an angle of 0 or no angle gives the same on both paths (three), and the polar angle never reaches 360° (one).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
-- Open: for a number with more than four digits before the point, such as `12345` or `00001`, the shared `parseDecimal` says "must be a decimal number with at most six decimal places", which is not the reason. 288 reviewed lessons track that file, so it goes to its own ticket.
+- Open: for a number with more than four digits before the point, such as `12345` or `00001`, the shared `parseDecimal` says "must be a decimal number with at most six decimal places", which is not the reason. 288 reviewed lessons track that file, so it has its own ticket, #650.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (124 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 20 of 124 passed. Leaving out the absolute value of x or y in `toSpherical` passed: a point such as (−2, 0, 0) got radius 0. The lab itself does not send such exact points to it (F7, P2). Fixed in d915cfcccb4910e37ee8866f7cc0620316b32dda.
+- Now: 18 of 124 pass. Twelve are text that no input changes (control labels, hints, quiz text, the precision note). Two give the same value with the two inputs in the other order. Four cannot change a result: an angle of 0 or no angle gives the same on both paths (three), and the polar angle never reaches 360° (one).
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

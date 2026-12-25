@@ -91,5 +91,14 @@ Lesson text: 03ced9b8b2debaf1975cafea977ea83e38ffd814.
 Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (127 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
 
 - Before: 41 of 127 changes passed. Found by this: no test read the answer for a matrix that is not normal, and the two printed checks could be a fixed 0 (F4, P2). Fixed in ec3d2914.
-- Now: 18 of 127 pass. Eight are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other ten cannot change a result: zero prints the same on both paths; the message about a zero gap cannot occur, because equal eigenvalues are handled before (two); for a normal matrix the two off-diagonal entries have equal size, so one of the four zero tests is enough (five); a zero imaginary part returns earlier (two).
+- Now: 18 of 127 pass. Eight are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other ten cannot change a result: zero prints the same on both paths; the message about a zero gap cannot occur, because equal eigenvalues are handled before (two); for a normal matrix the two off-diagonal entries have equal size, so any one of the four zero tests can be dropped (five); a zero imaginary part returns earlier (two).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (259 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 38 of 259 passed. Showing U† in the row for U passed. The row is now checked for `0 -1; 1 0` and for an uneven matrix (F5, P2). Fixed in 6ee78fad7ce3a8f48af030d70906dd241ff67b83.
+- Now: 37 of 259 pass. Eight are text that no input changes (control labels, hints, quiz text, the precision note). Fourteen give the same value with the two inputs in the other order. The other fifteen: zero prints the same on both paths (one); the zero gap message cannot occur, because equal eigenvalues are handled before (two); a projector is Hermitian, so the step without the dagger gives the same columns (one); a zero imaginary part returns earlier (two); and nine are in the test for a scalar matrix. A is normal there, so its two off-diagonal entries have equal size, and it is enough that one of them is fully tested. So any one of the four zero tests can be dropped.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

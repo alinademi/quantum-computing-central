@@ -91,5 +91,14 @@ Lesson text: 021cb049361a1d4cb5a2c27b6dbf0c2e92de75b8.
 Tests: each condition, comparison, printed text and error check in the lab file was changed, one at a time, in a copy (111 changes). Then its own test file and `gaussian-matrix-labs.test.ts` were run; tests of other labs were not.
 
 - Before: 46 of 111 changes passed. Found by this: for `1 1; 0 0` or `1 i; 0 0`, whose columns have equal length, giving two equal singular values passed. So did the wrong product for 2 by 3 and 3 by 2 shapes (F4, P2). Fixed in fbe921ac.
-- Now: 21 of 111 pass. Eight are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). Six are three internal guards and their texts; a Gram matrix of this kind cannot reach them. Seven cannot change a result beyond the stated tolerance: a shape test that another part repeats, two shortcuts for zero and equal values, two ties, and the choice between two formulas for the same vector (two).
+- Now: 21 of 111 pass. Eight are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). Six are three internal guards and their texts; a Gram matrix of this kind cannot reach them. Three change nothing beyond the stated tolerance: a shape test that another part repeats, and two shortcuts for zero and equal values. Four do change the shown U and V: two ties, and the choice between two formulas for the first singular vector (two). They give another valid choice of singular vectors, which the page allows.
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (204 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 25 of 204 passed. Leaving out the complex conjugate in the V† used by the rows passed, because every example read from the rows was real (F5, P2). Fixed in 9485eb51a9a92b73009a0673dcc6fb11a8507070.
+- Now: 24 of 204 pass. Eight are text that no input changes (control labels, hints, quiz text, the precision note). Six are three internal guards and their texts, which no accepted matrix reaches. Three give the same value with the two inputs in the other order. Three change nothing: a shape test that another part repeats, and two shortcuts for zero and for equal values (equal up to rounding). The last four do change the shown U and V: two ties and the choice between two formulas for the first singular vector. They give another valid choice of singular vectors, which the page allows, with the same Σ, P and W.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

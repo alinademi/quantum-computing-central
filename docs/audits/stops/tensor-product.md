@@ -82,3 +82,12 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 29 of 64 changes passed. Found by this: testing only the full size, or only A against u, passed. Then A = 1 by 2, B = 1 by 3, u with 3 entries and v with 2 would break in place of the message (F1, P2). Fixed in 03666c4e.
 - Now: 13 of 64 pass. All 13 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (87 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 14 of 87 passed. Showing the sum of the two lengths as the number of entries passed, because 2 + 2 = 2 × 2 (F2, P2). Fixed in ba36ba994cbfb6b6e2e540a1060d09626790f542.
+- Now: 13 of 87 pass. Twelve are text that no input changes (control labels, hints, quiz text, the precision note). One gives the same product in the other order.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

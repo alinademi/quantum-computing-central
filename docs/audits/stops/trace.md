@@ -80,3 +80,12 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 23 of 45 changes passed. Found by this: no test read the text of the shape messages (F4, P2). Fixed in b201c1e1.
 - Now: 10 of 45 pass. All 10 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (54 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 11 of 54 passed. No gap of a wrong result was found; one row label was not read before. An uneven example now checks all eight rows. Tests: 55a651d6a93feefb2e7241c6e74d648713d48215.
+- Now: 10 of 54 pass. Nine are text that no input changes (control labels, hints, quiz text, the precision note). One gives the same sum in the other order. By hand: showing tr(AB) in the row for tr(BA) also passes, because the two are always equal.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

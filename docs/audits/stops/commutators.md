@@ -80,3 +80,12 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 32 of 80 changes passed. Found by this: showing "Yes, a common orthonormal eigenbasis exists." for I with N, the myth of this lesson, passed; so did testing v against A only (F3, P2). Fixed in ac6974e4.
 - Now: 9 of 80 pass. All 9 are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (123 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 19 of 123 passed. Using the first entry of v in place of its first nonzero entry passed. Then v = (0, 1, 0) would be called an eigenvector of a matrix that moves it to (0, 0, 1) (F4, P2). Fixed in 53d4a5acc5b7988d8d258ae0d598a8c921806244.
+- Now: 19 of 123 pass. Nine are text that no input changes (control labels, hints, quiz text, the precision note). Nine give the same value with the two inputs in the other order. In the last, all rows of a matrix have the same length, so looking at the first is enough.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

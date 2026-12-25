@@ -108,4 +108,14 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Now: 17 of 116 pass. Sixteen are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other one cannot change a result: a zero imaginary part has the plus sign on both paths.
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
 - Student (F9, P3): for the z axis the relative phase is the azimuth φ of the point, so the step from "the phase grows by α" to "the point goes around by α" has its reason; the engineer level proves it for every axis. PROVEN: Rodrigues' formula there, and φ in the Bloch sphere lesson. Lesson text: 4c079cfe.
-- Open: for a number with more than four digits before the point, such as `12345` or `00001`, the shared `parseDecimal` says "must be a decimal number with at most six decimal places", which is not the reason. 288 reviewed lessons track that file, so it goes to its own ticket.
+- Open: for a number with more than four digits before the point, such as `12345` or `00001`, the shared `parseDecimal` says "must be a decimal number with at most six decimal places", which is not the reason. 288 reviewed lessons track that file, so it has its own ticket, #650.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (179 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 22 of 179 passed. No new gap of a wrong result was found. Tests: 4739f58c4daef3b4b8b852b54b615ca6fe853985.
+- Now: 22 of 179 pass. Sixteen are text that no input changes (control labels, hints, quiz text, the precision note). Five give the same value with the two inputs in the other order, or compare U†U and UU†, which are both I. In the last, a zero imaginary part has the plus sign on both paths. By hand: a fixed 0 in the two error rows also passes, because both errors are 0 at ten places; so does showing the vector after V in the row of the rotation formula, because the two are equal.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.
+- F10, P3: "azimuth" is in no lesson this one builds on. The student level now says it is the angle φ around the z axis. Lesson text: a3145b4aeedad10d9a9c890d37aec435e332cad5.

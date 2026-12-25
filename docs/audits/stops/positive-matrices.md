@@ -87,3 +87,12 @@ Tests: each condition, comparison, printed text and error check in the lab file 
 - Before: 38 of 98 changes passed. Found by this: "Yes" for every semidefinite row passed, and so did leaving out each test of a diagonal entry or of the sign of an imaginary part (F2, P2). Fixed in 9ae37fcc.
 - Now: 14 of 98 pass. Nine are fixed text that depends on no input (control labels, hints, quiz text, the precision note, some row labels). The other five cannot change a result: with a positive determinant, one positive diagonal entry forces the other (four), and the reader never gives v more than one row (one).
 - Not tried: changes to the arithmetic other than + and −, and changes in the shared files.
+
+## Changed claims, 2026-12-25, revision 4739f58c4daef3b4b8b852b54b615ca6fe853985
+
+Tests: a wider script changed, one at a time, each condition, comparison, + − × ÷, index, real or imaginary part, dagger or conjugate call, order of two arguments and text of the lab file (149 changes). It ran the lab's own test file and `gaussian-matrix-labs.test.ts`.
+
+- Before: 15 of 149 passed. Taking the trace from the first diagonal entry twice, and showing the diagonal entries in the wrong order, passed (F3, P2). Fixed in bee57744fc4044c9598fc314260ae3eb6f2f80ac.
+- Now: 15 of 149 pass. Nine are text that no input changes (control labels, hints, quiz text, the precision note). One gives the same distance in the other order. Four are in the test for a definite matrix: with a positive determinant, one positive diagonal entry forces the other. In the last, the reader never gives v more than one row.
+- The limits named in the hints are tested: the value at the limit is taken, one past it is refused.
+- Not tried: a value shown in the wrong row or with an added dagger, except for a hand-made list of 35 such errors over the ten labs; and changes in the shared files.

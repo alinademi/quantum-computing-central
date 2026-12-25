@@ -5,7 +5,7 @@ import {
   SHOTS, PER, AIR, STORIES, TESTS, STORY_NAME, COLLAPSE_SCOPE, TEST_NAME, PAD, WIDE,
   turn, overlap, start, record, bump, testGates, project, branches, final, marginal, reduced, rhoSA,
   chances, chanceTexts, gap, shot, rate, rowLabel, sig3, overlapText, percent, gapText, setup, testSteps, predict, verdict, report, valueText,
-  dots, layout, cell, tickX, guess, type Story,
+  dots, layout, cell, tickX, guess, STORY_TEXT, START_STEP, POINTER_STEP, airStep, AIR_LABEL, AIR_HINT, CAPTION, NOTE, type Story, type Test,
 } from './measurement-problem.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -254,8 +254,8 @@ test('rate: the first runs land one by one (6 a second), then faster, never abov
 
 test('sig3: up to 3 significant digits, no trailing zeros, no e-notation over the whole slider', () => {
   assert.equal(sig3(1), '1'); assert.equal(sig3(0.9), '0.9'); assert.equal(sig3(0.81), '0.81'); assert.equal(sig3(0.6561), '0.656');
-  assert.equal(sig3(0.12157665), '0.122'); assert.equal(sig3(0), '0');
-  for (const n of ALL_N) { assert.ok(!/e/.test(sig3(overlap(n)))); assert.ok(!/e/.test(gapText(n))); }
+  assert.equal(sig3(0.12157665), '0.122'); assert.equal(sig3(36.45), '36.5');
+  for (const n of ALL_N) assert.ok(!/e/.test(sig3(overlap(n))) && !/e/.test(sig3(gap(n) * 100)));
 });
 
 test('overlapText: "=" only when exact (0.9, 0.81, 0.729), else "≈"', () => {
@@ -267,16 +267,94 @@ test('overlapText: "=" only when exact (0.9, 0.81, 0.729), else "≈"', () => {
   assert.deepEqual(overlapText(AIR.max), { eq: '≈', value: '0.0018' });
 });
 
-test('percent: whole numbers, 0.905 shows 91%, no false 0% or 100%', () => {
-  assert.equal(percent(0.5), '50%'); assert.equal(percent(1), '100%'); assert.equal(percent(0), '0%');
-  assert.equal(percent(0.905), '91%'); assert.equal(percent(0.95), '95%');
-  assert.equal(percent(0.999), 'over 99%'); assert.equal(percent(0.001), 'under 1%');
-  for (const n of ALL_N) { const p = percent(chances('undo', 'unitary', n)[0]); assert.ok(n === 0 ? p === '100%' : p !== '100%', p); }
+// Exact shown numbers from whole-number arithmetic: 0.9^n = 9^n / 10^n.
+/** num/den in decimal with `d` decimals, an exact half up; exact says if nothing was cut off. */
+function decimal(num: bigint, den: bigint, d: number): { text: string; exact: boolean } {
+  const k = 10n ** BigInt(d), r = (2n * num * k + den) / (2n * den), s = r.toString().padStart(d + 1, '0');
+  const text = d === 0 ? s : `${s.slice(0, -d)}.${s.slice(-d)}`.replace(/\.?0+$/, '');
+  return { text, exact: r * den === num * k };
+}
+/** The same with 3 significant digits. */
+function three(num: bigint, den: bigint): string {
+  let d = 0;
+  while (num * 10n ** BigInt(d) < 100n * den && d < 30) d++;
+  const { text, exact } = decimal(num, den, d);
+  return exact ? text : `about ${text}`;
+}
+const NINE = (n: number) => 9n ** BigInt(n), TEN = (n: number) => 10n ** BigInt(n);
+/** Story B's chance of 0 after the undo, (1 + 0.9^n)/2, as text. */
+function chanceB(n: number): string {
+  const num = 50n * (TEN(n) + NINE(n)), den = TEN(n), one = decimal(num, den, 1), whole = decimal(num, den, 0);
+  if (one.exact) return `${one.text}%`;
+  return whole.text === '50' ? `${three(num, den)}%` : `about ${whole.text}%`;
+}
+
+test('every shown chance, overlap and gap for 0 to 60 molecules, against exact fractions: "about" only when rounded', () => {
+  for (const n of ALL_N) {
+    assert.deepEqual(chanceTexts('undo', n), ['50%', chanceB(n)], `n=${n}`);
+    assert.deepEqual(chanceTexts('undoAll', n), ['50%', '100%']); assert.deepEqual(chanceTexts('read', n), ['50%', '50%']);
+    assert.equal(gapText(n), `${three(50n * NINE(n), TEN(n))}%`, `n=${n}`);
+    const v = three(NINE(n), TEN(n));
+    assert.deepEqual(overlapText(n), v.startsWith('about ') ? { eq: '≈', value: v.slice(6) } : { eq: '=', value: v }, `n=${n}`);
+    if (n) assert.equal(valueText(n), `${n} ${n === 1 ? 'molecule' : 'molecules'}. The air's two possible records overlap ${v}.`);
+  }
+  assert.deepEqual([0, 1, 2, 3, 10, 43, 44, 60].map((n) => chanceTexts('undo', n)[1]), ['100%', '95%', '90.5%', 'about 86%', 'about 67%', 'about 51%', 'about 50.5%', 'about 50.1%']);
+  assert.deepEqual([0, 1, 2, 3, 4, 60].map(gapText), ['50%', '45%', '40.5%', 'about 36.5%', 'about 32.8%', 'about 0.0899%']);
+  assert.equal(percent(0.5), '50%'); assert.equal(percent(1), '100%'); assert.equal(percent(0.8645), 'about 86%');
 });
 
-test('gapText: v/2 as a percent: 50% with no air, 45% at 1, 40.5% at 2, under 0.1% at the end of the slider', () => {
-  assert.equal(gapText(0), '50%'); assert.equal(gapText(1), '45%'); assert.equal(gapText(2), '40.5%');
-  assert.equal(gapText(AIR.max), '0.0899%');
+test('the readout, word for word, at every number of molecules and for every test', () => {
+  const steps: Record<Test, string> = {
+    read: 'Test: measure the qubit and read the pointer.',
+    undo: "Test: undo the pointer's record with a second CNOT, apply a Hadamard gate to the qubit, then measure it.",
+    undoAll: "Test: undo each molecule's record, then the pointer's, apply a Hadamard gate to the qubit, then measure it.",
+  };
+  for (const n of ALL_N) for (const t of TESTS) {
+    const air = n === 0 ? 'no air molecules' : n === 1 ? '1 air molecule' : `${n} air molecules`;
+    const start = `Started as 0, then a Hadamard gate: equal amplitudes for 0 and 1. The pointer recorded the qubit, then ${air} bumped into the pointer.`;
+    const says = t === 'read' ? 'Both stories predict the pointer reads 0 half the time and 1 half the time, and the qubit always matches it.'
+      : `Story A, collapse at the pointer, predicts 50% give 0. Story B, no collapse until the end, predicts ${t === 'undo' ? chanceB(n) : '100%'}.`;
+    const end = t === 'read' ? 'Reading the pointer cannot tell the stories apart.'
+      : n === 0 && t === 'undo' ? 'With no air, the undo gives 0 every time if nothing collapsed, but only half the time after a collapse.'
+      : n === 0 ? 'With no air there is nothing more to undo, so this is the plain undo: 100% versus 50%.'
+      : t === 'undo' ? `The air's records shrink the gap to ${three(50n * NINE(n), TEN(n))}%. No test on the qubit and pointer alone can show a bigger one.`
+      : 'This test acts on the air too, so the full gap of 50% comes back. For a real pointer in air, undoing every record is hopeless in practice.';
+    assert.equal(setup(n), start); assert.equal(testSteps[t], steps[t]);
+    assert.equal(report(t, n), `${start} ${steps[t]} ${says} ${end}`);
+    const what = t === 'read' ? 'the pointer read 0' : 'the qubit gave 0';
+    assert.equal(report(t, n, { collapse: [97, 103], unitary: [150, 50] }),
+      `${start} ${steps[t]} ${says} Out of 200 runs each, ${what} 97 times in story A and 150 times in story B. ${end}`);
+  }
+});
+
+test('fixed words of the tool', () => {
+  assert.deepEqual(TEST_NAME, { read: 'Read the pointer', undo: 'Undo the pointer, then test the qubit', undoAll: 'Undo the air and the pointer, then test the qubit' });
+  assert.deepEqual(STORY_NAME, { collapse: 'Story A: collapse at the pointer', unitary: 'Story B: no collapse until the end' });
+  assert.equal(COLLAPSE_SCOPE, 'An ideal, instant collapse at the pointer. Other collapse models need not match this.');
+  assert.deepEqual(STORY_TEXT, {
+    collapse: "The pointer's record is a collapse: the state jumps to one reading, with the odds the amplitudes give (|amplitude|², the Born rule). An ideal, instant collapse at the pointer. Other collapse models need not match this.",
+    unitary: 'Only gates act until the final test. Its measurement is the first time the Born rule is used.',
+  });
+  assert.equal(START_STEP, 'The qubit started as 0, then a Hadamard gate: equal amplitudes for 0 and 1.');
+  assert.equal(POINTER_STEP, 'A pointer, started at 0, records the qubit with a CNOT gate: it reads 0 where the qubit is 0 and 1 where it is 1.');
+  assert.deepEqual([0, 1, 2].map(airStep), ['No air molecules bump into the pointer.',
+    '1 air molecule bumps into the pointer. Each keeps a weak record of the reading.', '2 air molecules bump into the pointer. Each keeps a weak record of the reading.']);
+  assert.equal(AIR_LABEL, 'Air molecules that bump into the pointer');
+  assert.equal(AIR_HINT, 'Each molecule keeps a weak record of the reading: its two possible states overlap 0.9. Overlap 1 means no record: the two states are the same. Overlap 0 means a full record: a test can always tell them apart. The overlaps multiply.');
+  assert.equal(CAPTION, "Each dot is one simulated run of steps 1 to 4 in that story, its result drawn at random with the story's Born rule odds. In each story, the top row holds the runs that gave 0 and the bottom row the runs that gave 1. The short upright line marks the count the story predicts. A new setting starts a new batch.");
+  assert.equal(NOTE, 'A toy model with ideal, noise-free parts, one start state and real amplitudes only. The pointer is one qubit standing in for a meter made of many atoms, and each air molecule is one qubit. A collapse after the air instead of at the pointer gives the same odds as story A. The tool shows what each story predicts. It does not say which one is true.');
+});
+
+test('project, reduced: a complex, uneven state keeps its phases, and an impossible result has chance 0', () => {
+  // 0.6|00> + 0.48i|01> + 0.64|11>. Qubit 1 reads 1 with chance 0.2304 + 0.4096 = 0.64, leaving (0.6i|01> + 0.8|11>).
+  const s = [q.c(0.6), q.c(0, 0.48), q.c(0), q.c(0.64)], one = project(s, 1, 1);
+  close(one.p, 0.64);
+  [q.c(0), q.c(0, 0.6), q.c(0), q.c(0.8)].forEach((a, i) => { close(one.state[i].re, a.re); close(one.state[i].im, a.im); });
+  const none = project(q.basis(2, 0), 0, 1);
+  assert.equal(none.p, 0); assert.deepEqual(none.state, [q.c(0), q.c(0), q.c(0), q.c(0)]);
+  // With no air the reduced state is the outer product: entry (01, 11) is 0.48i times 0.64, entry (11, 01) its conjugate.
+  const rho = reduced(s);
+  close(rho[1][3].im, 0.3072); close(rho[3][1].im, -0.3072); close(rho[0][1].im, -0.288); close(rho[0][3].re, 0.384);
 });
 
 test('every readout names the start state, the test, both stories and the verdict, with no banned words', () => {
@@ -293,7 +371,7 @@ test('every readout names the start state, the test, both stories and the verdic
 
 test('predictions in words match the numbers', () => {
   assert.ok(predict('undo', 0).includes('predicts 50% give 0') && predict('undo', 0).includes('predicts 100%'));
-  assert.ok(predict('undo', 2).includes('predicts 91%'));
+  assert.ok(predict('undo', 2).includes('predicts 90.5%'));
   assert.ok(predict('undoAll', 30).includes('predicts 100%'));
   assert.ok(predict('read', 7).includes('half the time') && predict('read', 7).includes('always matches'));
 });
@@ -318,7 +396,7 @@ test('names and labels: two stories, three tests, row labels per test', () => {
 test('valueText says the molecules and the overlap', () => {
   assert.equal(valueText(0), 'No molecules, so no air records.');
   assert.equal(valueText(1), "1 molecule. The air's two possible records overlap 0.9.");
-  assert.equal(valueText(20), "20 molecules. The air's two possible records overlap 0.122.");
+  assert.equal(valueText(20), "20 molecules. The air's two possible records overlap about 0.122.");
 });
 
 test('the slider: whole molecules from 0 to 60, starting with no air', () => {
@@ -368,10 +446,6 @@ test('chanceTexts: story A and B never show the same text when their chances dif
     assert.equal(a === b, pa === pb, `${test} n=${n}: ${a} vs ${b}`);
     assert.ok(predict(test, n).includes(a) && predict(test, n).includes(b) || test === 'read');
   }
-  assert.deepEqual(chanceTexts('undo', 43), ['50%', '51%']);
-  assert.deepEqual(chanceTexts('undo', 44), ['50%', '50.5%']);
-  assert.deepEqual(chanceTexts('undo', 60), ['50%', '50.1%']);
-  assert.deepEqual(chanceTexts('undo', 2), ['50%', '91%']);
 });
 
 
@@ -379,4 +453,20 @@ test('computed Guess follows exact H-CNOT-CNOT-H cancellation with no air', () =
   assert.equal(guess.choices[guess.answer], '100%');
   // H²=CNOT²=I, hence system starts and ends in |0>.
   assert.deepEqual(chances('undo','unitary',0), [1,0]);
+  assert.deepEqual(guess.choices, ['0%', '50%', '100%']);
+  assert.equal(guess.question, 'Leave "Air molecules that bump into the pointer" at 0 and choose "Undo the pointer, then test the qubit". In story B, no collapse until the end, how often does the qubit give 0?');
+  assert.equal(guess.why, 'With no air molecules, "Undo the pointer, then test the qubit" takes the whole record back. In story B the two contributions to the amplitude for 1 then cancel, so the qubit gives 0 every time. After the collapse of story A nothing can cancel, and it gives 0 half the time.');
+});
+
+test('layout: the exact places at one narrow and one wide width', () => {
+  // 300 px: 276 inside, dots every 6.9 px, 40 across, 5 rows: 34.5 px a row of dots.
+  const a = layout(300); close(a.blocks[0].grids[0].pitch, 6.9); assert.equal(a.blocks[0].grids[0].rows, 5);
+  assert.deepEqual(a.blocks.map((b) => [b.x, b.w]), [[12, 276], [12, 276]]);
+  close(a.blocks[0].h, 22 + 2 * (18 + 34.5) + 8); close(a.blocks[1].y, 12 + 135 + 20); close(a.h, 24 + 135 + 20 + 135);
+  close(a.blocks[0].grids[0].y, 52); close(a.blocks[0].grids[1].y, 52 + 34.5 + 8 + 18);
+  // 800 px: two blocks of 378 px, dots every 9 px, 42 across, 5 rows.
+  const b = layout(800);
+  assert.deepEqual(b.blocks.map((x) => [x.x, x.y, x.w]), [[12, 12, 378], [410, 12, 378]]);
+  close(b.blocks[0].grids[0].pitch, 9); assert.equal(b.blocks[0].grids[0].rows, 5); close(b.h, 24 + 22 + 2 * (18 + 45) + 8);
+  assert.equal(layout(WIDE).blocks[1].y, PAD); assert.ok(layout(WIDE - 1).blocks[1].y > PAD);
 });

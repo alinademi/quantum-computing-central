@@ -150,3 +150,31 @@ test('each wrong shape gets its own message',()=>{
     assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
   assert.ok(!equalMatrices(M('1'),M('1;0'))&&!equalMatrices(M('1'),M('1 0'))&&equalMatrices(X,X));
 });
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries.
+  assert.deepEqual(mathLab.run({a:'1 2+i;i 3',b:'2 1;1-i -1',v:'1;0'}).slice(0,8).map(r=>[r.label,r.value]),[
+    ['AB','[5-i, -1-i] [3-i, -3+i]'],
+    ['BA','[2+i, 7+2i] [1-2i, -i]'],
+    ['Commutator [A,B] = AB − BA','[3-2i, -8-3i] [2+i, -3+2i]'],
+    ['Anticommutator {A,B} = AB + BA','[7, 6+i] [4-3i, -3]'],
+    ['Commute?','No'],
+    ['Anticommute?','No'],
+    ['v a common eigenvector?','No'],
+    ['Common eigenbasis?','No complete common eigenbasis.'],
+  ]);
+  // By hand: this matrix sends (0, 1, 0) to (0, 0, 1), and (0, 1, 1) to itself. The first entry of v is 0.
+  const swap='0 0 0;0 0 1;0 1 0',shared=(v:string)=>mathLab.run({a:swap,b:swap,v}).find(r=>r.label==='v a common eigenvector?')!.value;
+  assert.equal(shared('0;1;0'),'No');
+  assert.equal(shared('0;1;1'),'Yes');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('Up to 3 by 3'));
+  assert.ok(hint('b').includes('from -1000 to 1000'));
+  assert.ok(hint('v').includes('Must be nonzero'));
+  for(const input of [{b:'1000 -1000;1000i -1000i'},{a:'1 0 0;0 1 0;0 0 1',b:'1 0 0;0 1 0;0 0 1',v:'1;0;0'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{b:'1001 0;0 0'},{b:'0 0;0 -1001i'},{a:'1 0 0 0;0 1 0 0;0 0 1 0;0 0 0 1'},{v:'0;0'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
+});

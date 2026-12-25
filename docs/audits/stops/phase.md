@@ -101,3 +101,11 @@ The cited page of every source row above was opened again on 2026-12-25. No row 
 ## Independent review, 2026-12-25, revision 0391d8645abbc8af6fe2ba0a00311b8af69ba2bf
 
 PASS. The review is the `Review:` line for this revision on [#649](https://github.com/alinademi/quantum-computing-central/issues/649). The lab output at all 361 × 361 slider settings was computed again with separate formulas, with no mismatch. Errors were planted in the lab code to see if its tests fail.
+
+## Changed claims, 2026-12-25, revision d3c84e8c4c86012181602c000bddc565f3d7fa9b
+
+P3 of the review of #649, fixed in this commit (#655): the kid level used "basis" and did not say what it is.
+
+| ID | New text | Status | Evidence |
+|---|---|---|---|
+| ph-04d | The right gate first, then the measurement, is a way to measure in another basis, which means another pair of answers (kid) | PROVEN | As ph-04c. A basis of one qubit is a pair of perpendicular states, and a measurement in it has one answer for each of the two |

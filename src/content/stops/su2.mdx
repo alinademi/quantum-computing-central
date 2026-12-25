@@ -65,7 +65,7 @@ $$
 =(a\cdot b)I+i(a\times b)\cdot\sigma.
 $$
 
-Here the cross product follows the right-handed xyz axes. In particular, $(\hat n\cdot\sigma)^2=I$ for any unit vector $\hat n$. The exponential series splits into even and odd powers, giving
+Here $a\cdot b=a_xb_x+a_yb_y+a_zb_z$, and the cross product is $a\times b=(a_yb_z-a_zb_y,\ a_zb_x-a_xb_z,\ a_xb_y-a_yb_x)$, which follows the right-handed xyz axes. In particular, $(\hat n\cdot\sigma)^2=I$ for any unit vector $\hat n$. The exponential series splits into even and odd powers, giving
 
 $$
 V(\hat n,\alpha)=e^{-i\alpha\hat n\cdot\sigma/2}
@@ -93,9 +93,9 @@ $$
 
 This is the right-handed axis-angle rotation formula (Rodrigues' formula). It leaves the component along $\hat n$ fixed and rotates the perpendicular plane by $\alpha$. It preserves lengths and orientation.
 
-The group $SO(3)=\{R\in\mathbb R^{3\times3}:R^TR=I,\det R=1\}$ consists of all proper rotations of real three-dimensional space. Every such matrix fixes some unit axis (it has eigenvalue one, by its odd dimension, orthogonality and determinant one), and acts as a rotation in that axis's perpendicular plane. Thus every member of $SO(3)$ is obtained by the formula above. The map from $SU(2)$ to $SO(3)$ respects multiplication because conjugating by two matrices in sequence equals conjugating by their product in that order.
+The group $SO(3)=\{R\in\mathbb R^{3\times3}:R^TR=I,\det R=1\}$ consists of all proper rotations of real three-dimensional space. Every such matrix fixes some unit axis (it has eigenvalue one: $\det(R-I)=\det(R)\det(I-R^T)=\det(I-R)=-\det(R-I)$ in dimension three, so $\det(R-I)=0$), and acts as a rotation in that axis's perpendicular plane. Thus every member of $SO(3)$ is obtained by the formula above. The map from $SU(2)$ to $SO(3)$ respects multiplication because conjugating by $V$ and then by $W$ equals conjugating by $WV$.
 
-If $V,W\in SU(2)$ give the same rotation on every real vector, then $W^\dagger V$ commutes with $X,Y,Z$. Commuting with $Z$ forces it to be diagonal; commuting with $X$ makes its diagonal entries equal. It is a scalar matrix of determinant one, so $W^\dagger V=\pm I$. Conversely, $V$ and $-V$ give identical conjugations. The map is exactly two-to-one, called the double cover of $SO(3)$ by $SU(2)$.
+If $V,W\in SU(2)$ give the same rotation on every real vector, then $W^\dagger V$ commutes with $X,Y,Z$ (the order of the product does not matter). Commuting with $Z$ forces it to be diagonal; commuting with $X$ makes its diagonal entries equal. It is a scalar matrix of determinant one, so $W^\dagger V=\pm I$. Conversely, $V$ and $-V$ give identical conjugations. The map is exactly two-to-one, called the double cover of $SO(3)$ by $SU(2)$.
 
 For a continuous fixed-axis rotation starting at $I$ with no added global phase, $V(\hat n,2\pi)=-I$ and $V(\hat n,4\pi)=I$, whereas both angles give the identity rotation in $SO(3)$. The sign is a global phase for an unconditional single-qubit operation; it is not by itself a change of the Bloch point.
 

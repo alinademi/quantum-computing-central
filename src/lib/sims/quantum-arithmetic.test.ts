@@ -56,5 +56,44 @@ test('every arithmetic control setting has the correct coherent state and interp
    }
   }
  }
- assert.equal(guess.choices[guess.answer],'100');
+ assert.equal(guess.choices[guess.answer],'3 or 4, each with chance 1/2');
+});
+
+test('Given every menu setting, then the last step shows ordinary arithmetic, all gates and the right words',async()=>{
+ const {lab}=await import('./quantum-arithmetic.ts'),[A,B,M]=lab.controls;
+ assert.deepEqual(lab.controls.map(c=>[c.key,c.label,c.options.map(o=>o.value),c.options.map(o=>o.label)]),[
+  ['a','A (two bits)',['11','00','01','10','+1','0+'],['11','00','01','10','+1','0+']],['b','B (two bits)',['01','00','10','11'],['01','00','10','11']],
+  ['mode','Task',['Add with Cuccaro','Add with carry','Add with QFT','Compare A < B'],['Add with Cuccaro','Add with carry','Add with QFT','Compare A < B']]]);
+ // Gate lists written from the papers: MAJ and UMA of Cuccaro Figs. 1, 2(a) and 4, Draper p. 6, and the three cases of a < b.
+ const maj=(c:number,b:number,a:number)=>['CNOT on q'+a+', q'+b,'CNOT on q'+a+', q'+c,'Toffoli on q'+c+', q'+b+', q'+a];
+ const uma=(c:number,b:number,a:number)=>['Toffoli on q'+c+', q'+b+', q'+a,'CNOT on q'+a+', q'+c,'CNOT on q'+c+', q'+b];
+ const qft=['H on q2','CP(90°) on q3, q2','CP(45°) on q4, q2','H on q3','CP(90°) on q4, q3','H on q4','SWAP on q2, q4'];
+ const gates:Record<string,string[]>={
+  'Add with Cuccaro':[...maj(4,3,1),...maj(1,2,0),'CNOT on q0, q5',...uma(1,2,0),...uma(4,3,1)],
+  'Add with carry':['Carry into high bit on q1, q3, q4, q2','Toffoli on q1, q4, q3','CNOT on q1, q4','Toffoli on q0, q3, q2','CNOT on q0, q3'],
+  'Compare A < B':['X on q0','Controlled X (01) on q0, q2, q4','X† on q0','X on q0','X on q2','X on q1','Controlled X (0001) on q0, q2, q1, q3, q4','X† on q1','X† on q2','X† on q0','X on q1','Controlled X (1101) on q0, q2, q1, q3, q4','X† on q1']};
+ // a = 2 a1 + a0 on q0 q1, sum y = 4 y2 + 2 y1 + y0 on q2 q3 q4: angle 360° a y / 8, one gate for each pair that is not a full turn.
+ gates['Add with QFT']=[...qft,'CP(180°) on q0, q3','CP(90°) on q0, q4','CP(180°) on q1, q2','CP(90°) on q1, q3','CP(45°) on q1, q4',...[...qft].reverse().map(x=>x.replace('CP(','CP(-'))];
+ const note:Record<string,string>={'Add with Cuccaro':'Read sum q5 q2 q3 (carry-out then two sum bits); q0 q1 preserve A and q4 returns to 0.','Add with carry':'The rightmost three bits contain the sum; A is unchanged.','Add with QFT':'The rightmost three bits contain the sum; A is unchanged.','Compare A < B':'The flag is q4; both inputs are preserved.'};
+ for(const a of A.options)for(const b of B.options)for(const m of M.options){
+  const steps=lab.run({a:a.value,b:b.value,mode:m.value}),end=steps.at(-1)!,compare=m.value==='Compare A < B',cuccaro=m.value==='Add with Cuccaro';
+  assert.equal(steps[0].title,'Start state');assert.equal(steps.length,gates[m.value].length+1);
+  const titles=steps.slice(1).map(s=>s.title);
+  if(m.value==='Add with QFT')assert.deepEqual([titles.slice(0,7),[...titles.slice(7,12)].sort(),titles.slice(12)],[gates[m.value].slice(0,7),[...gates[m.value].slice(7,12)].sort(),gates[m.value].slice(12)]);
+  else assert.deepEqual(titles,gates[m.value]);
+  assert.ok(end.note.endsWith(': '+note[m.value]),end.note);
+  const inputs=({'+1':[1,3],'0+':[0,1]} as Record<string,number[]>)[a.value]??[parseInt(a.value,2)],p=new Map<number,number>();
+  for(const x of inputs){const r=compare?+(x<parseInt(b.value,2)):x+parseInt(b.value,2);p.set(r,(p.get(r)??0)+1/inputs.length);}
+  const name=(r:number)=>r.toString(2).padStart(compare?1:3,'0');
+  assert.deepEqual(end.rows!.map(r=>[r.label,r.value]),[['Read result wires',compare?'q4':cuccaro?'q5 q2 q3':'q2 q3 q4'],
+   ...[...p].sort((x,y)=>x[0]-y[0]).flatMap(([r,v])=>[['P(result '+name(r)+')',String(v)],['Arithmetic prediction '+name(r),String(v)]]),
+   ['Output probability gap','0'],...(cuccaro?[['Helper q4 P(0)','1']]:[])]);
+ }
+});
+
+test('Given the Guess, then 0 + 3 and 1 + 3 share the runs, and the reason names the controls',async()=>{
+ const {guess}=await import('./quantum-arithmetic.ts');
+ assert.equal(guess.question,'A is 0+: the numbers 0 and 1 with equal amplitudes. B is 3. You add once and read the sum. What do you see?');
+ assert.deepEqual(guess.choices,['3 or 4, each with chance 1/2','3 and 4 together, in every run','4 in every run']);assert.equal(guess.answer,0);
+ assert.equal(guess.why,'The adder makes both sums, one for each value of A, but one measurement gives one of them. In the lab, set "A (two bits)" to 0+ and "B (two bits)" to 11, go to the last step and read P(result 011) and P(result 100).');
 });

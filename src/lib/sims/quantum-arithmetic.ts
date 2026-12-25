@@ -51,6 +51,6 @@ export const lab:Lab={
  }
 };
 
-const guessState=lab.run({a:'11',b:'01',mode:'Add with Cuccaro'}).at(-1)!.state!;
-const guessedSum=measurementDistribution(guessState,[5,2,3]).p.findIndex(p=>p>1-1e-12);
-export const guess=makeGuess({question:'If A is 11 and B is 01, which sum will the three output bits contain?',choices:['100','000','011'],answer:[4,0,3].indexOf(guessedSum),why:'Three plus one is four; the extra high output bit captures the carry rather than losing it.'});
+const guessed=measurementDistribution(lab.run({a:'0+',b:'11',mode:'Add with Cuccaro'}).at(-1)!.state!,[5,2,3]).p;
+const oneOfTwo=[3,4].every(k=>Math.abs(guessed[k]-.5)<1e-12);
+export const guess=makeGuess({question:'A is 0+: the numbers 0 and 1 with equal amplitudes. B is 3. You add once and read the sum. What do you see?',choices:['3 or 4, each with chance 1/2','3 and 4 together, in every run','4 in every run'],answer:oneOfTwo?0:-1,why:'The adder makes both sums, one for each value of A, but one measurement gives one of them. In the lab, set "A (two bits)" to 0+ and "B (two bits)" to 11, go to the last step and read P(result 011) and P(result 100).'});

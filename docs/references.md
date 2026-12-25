@@ -2103,9 +2103,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | uncomputation | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | aaronson-2018-qclec | Section 17.2, Quantum Garbage Collection | https://www.scottaaronson.com/qclec.pdf#page=135 |
 | uncomputation | preskill-1998-ph229-ch6 | Section 6.1.5: compute, copy the output, run backward | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17 |
-| quantum-arithmetic | vedral-1996-arithmetic | Section III.A, carry workspace | https://arxiv.org/abs/quant-ph/9511018 |
-| quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1–4 | https://arxiv.org/abs/quant-ph/0410184 |
-| quantum-arithmetic | draper-2000-adder | Sections 3 and 5, Fourier-based addition | https://arxiv.org/abs/quant-ph/0008033 |
+| quantum-arithmetic | vedral-1996-arithmetic | Section III.A, Plain adder: carries in helpers, then undone | https://arxiv.org/pdf/quant-ph/9511018v1#page=3 |
+| quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1 to 4: MAJ, UMA and the adder with one helper | https://arxiv.org/pdf/quant-ph/0410184v1#page=2 |
+| quantum-arithmetic | draper-2000-adder | Section 5, Quantum Addition: the phases that add | https://arxiv.org/pdf/quant-ph/0008033v1#page=6 |
 | universal | dewolf-notes | Section 2.2, Universality of various sets of elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
 | universal | barenco-1995-elementary | Section VIII, exact synthesis | https://arxiv.org/abs/quant-ph/9503016 |
 | universal | boykin-1999-universal | Section 3 and Appendix B, density of H and T | https://arxiv.org/abs/quant-ph/9906054 |

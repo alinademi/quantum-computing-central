@@ -15,5 +15,5 @@ export function coordinate(x: number): string {
 export const amplitude = (a: C) => minus(complex(a)).replace(/^(−?)1i$/, '$1i');
 export function blochReadout(start: string, action: string, state: State): string {
   const [x, y, z] = bloch(state).map(coordinate);
-  return `Started as |${start}⟩, after ${action}: amplitude for 0 is ${amplitude(state[0])}, amplitude for 1 is ${amplitude(state[1])}. Bloch arrow (x, y, z) is (${x}, ${y}, ${z}). Ideal Z odds of 1 (rounded): ${pct(displayProbability(probs(state)[1]))}.`;
+  return `Started as |${start}⟩, after ${action}: amplitude for 0 is ${amplitude(state[0])}, amplitude for 1 is ${amplitude(state[1])}. Bloch arrow (x, y, z) is (${x}, ${y}, ${z}). Ideal chance of 1 (rounded): ${pct(displayProbability(probs(state)[1]))}.`;
 }

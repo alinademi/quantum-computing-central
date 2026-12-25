@@ -14,9 +14,9 @@ test('whole values are bare, rounded values keep decimals, minus signs are real 
 
 test('the readout names both amplitudes', () => {
   assert.equal(blochReadout('0', 'RX(90°)', rotations.run({ start: '0', axis: 'X', angle: '90' })[1].state!),
-    'Started as |0⟩, after RX(90°): amplitude for 0 is 0.707107, amplitude for 1 is −0.707107i. Bloch arrow (x, y, z) is (0, −1, 0). Ideal Z odds of 1 (rounded): 50%.');
+    'Started as |0⟩, after RX(90°): amplitude for 0 is 0.707107, amplitude for 1 is −0.707107i. Bloch arrow (x, y, z) is (0, −1, 0). Ideal chance of 1 (rounded): 50%.');
   assert.equal(blochReadout('0', 'Y (half turn)', pauli.run({ start: '0', axis: 'Y', follow: 'Hadamard' })[1].state!),
-    'Started as |0⟩, after Y (half turn): amplitude for 0 is 0, amplitude for 1 is i. Bloch arrow (x, y, z) is (0, 0, −1). Ideal Z odds of 1 (rounded): 100%.');
+    'Started as |0⟩, after Y (half turn): amplitude for 0 is 0, amplitude for 1 is i. Bloch arrow (x, y, z) is (0, 0, −1). Ideal chance of 1 (rounded): 100%.');
 });
 
 test('every whole-degree turn: the inverse gives back exact odds, and no rounded value looks exact', () => {

@@ -18,7 +18,7 @@ const oneQubit = (s: Step) => s.state?.length === 2;
 export const noteText = (s: Step) => shown(oneQubit(s) ? s.note.replace(' Qubit 0 is on the left.', '') : s.note);
 export const readoutText = (s: Step, allWires = false) => {
   const text = readoutLabel(s, allWires);
-  return oneQubit(s) ? text.replace('Hypothetical all-wire readout', 'Readout if measured now') : text;
+  return oneQubit(s) ? text.replace('Hypothetical all-wire readout (standard basis)', 'Readout if measured now (0 or 1)') : text;
 };
 /** A conditional state is sampled directly, not by counting rejected preparations. */
 export const shotText = (s: Step, n: number) => s.condition
@@ -31,7 +31,7 @@ export const statusText = (s: Step, start: string, i: number, total: number, all
   return shown('Start or preparation: '+start+'. Step '+(i+1)+' of '+total+': '+s.title+'. '+summary+'.'+(s.condition?' Conditional on '+s.condition.outcome+'; branch probability '+approx(num(s.condition.p))+'. Only accepted shots are counted.':''));
 };
 /** The note under a lab: only what these steps have. */
-export const modelNote = (steps: Step[]) => ['This is an ideal mathematical model, not a quantum device. The computer keeps about 16 digits, so tiny rounding errors can remain. Details and amplitudes show up to six digits; "≈" marks a rounded detail; a part smaller than 10⁻¹² is shown as 0. Shots use the unrounded chances. Shots at a step with a state act as if you measured in the standard basis at that step; they add no measurement to the circuit.',
+export const modelNote = (steps: Step[]) => ['This is an ideal mathematical model, not a quantum device. The computer keeps about 16 digits, so tiny rounding errors can remain. Details and amplitudes show up to six digits; "≈" marks a rounded detail; a part smaller than 10⁻¹² is shown as 0. Shots use the unrounded chances. Shots at a step with a state act as if you measured for 0 or 1 at that step; they add no measurement to the circuit.',
   steps.some(alternateReadout) ? 'If only some wires are measured, or in another order, the readout follows that list; the hypothetical readout of all wires in standard order is separate.' : '',
   steps.some(s=>s.distribution) ? 'At a step that lists outcomes only, shots draw from the listed outcomes.' : '',
   'Each shot uses a freshly prepared copy.',

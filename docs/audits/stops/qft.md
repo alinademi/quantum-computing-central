@@ -77,3 +77,7 @@ Checked again with another script: the circuit against the definition for every 
 The lab paragraph now says what the inverse transform is. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
 
 Another script changed each number in the lab file by +1 and by −1, 8 of the 32 changes inside lists, and ran each one over all settings, 260 steps and 261560 draws (0, 1/2 and 1 − 2^−53 among them). 29 changed a text, number, Guess or draw, and the tests saw all 29. The other 3 changed none.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: all 30 settings of the lab, the product form and the bit order, the error of left-out phases, and the peaks when r does not divide N.

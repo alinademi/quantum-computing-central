@@ -80,3 +80,7 @@ The strongest attack that failed: every N < 70, every order and every s, to find
 The page now sets its register rule beside the one of phase-estimation. t = 2n asks only for the nearest value, and a miss is repeated. For 2n + 1 correct bits the error is at most 2^(−2n−1) < 1/(2N²) because N < 2^n, so Legendre applies, and two fractions with denominators below N cannot both be that close, because 2·2^(−2n−1) < 1/N². Checked with 5817 cases, N below 24, every r and s, at both ends of the allowed error: the last convergent with a denominator below N is s/r each time.
 
 The cost line now has its reason: a product mod N is O(n) additions mod N of O(n) gates each. A paragraph explains each lab label. The mark for rounded chances moved to `chance-text.ts`. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: all 36 settings of the lab, the last fraction with a denominator below N, and the chance for two runs.

@@ -79,3 +79,7 @@ Checked again with another script: 1010 phases with 1 to 10 control qubits. The 
 `PhaseGrid.astro` is used by phase-estimation, quantum-counting, amplitude-estimation, qpca, mc-speedup and option-pricing. All six have a historical record in coverage.json; no reviewed lesson tracks the file. Rounded chances now carry "≈", and the note on decoded values stands only where a lab decodes them, with the right number of decimals. Before, 120 of the 300 chances on this page were rounded with no mark. `chance-text.test.ts` runs all settings of the six labs; with the old component 1 of its 4 tests fails. In Chromium all 20 settings of this page agree with the closed form, 300 chances, and the other five labs ran in all 382 settings with no console error. Fixed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
 
 Another script changed each number in the lab file by +1 and by −1, 24 of the 34 changes inside lists, and ran each one over all settings, 220 steps and 221320 draws (0, 1/2 and 1 − 2^−53 among them). 25 changed a text, number, Guess or draw, and the tests saw all 25. The other 9 changed none.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: 3,000 random phases against the bound 4/π², the tail bound, ties and the wrap-around. The shared phase chart was checked in all six labs that use it: 402 settings, 13,624 bars.

@@ -88,3 +88,7 @@ Checked again with another script: the page example and all four shifts of AND, 
 The page now says what an isogeny, the endomorphism ring, its discriminant and the class group are (53593a6ff830250d71655c5936909c0ce2d4e38a); these are definitions, as in section 2 of Childs, Jao and Soukharev. Two long paragraphs were split.
 
 Another script changed each number in the lab file by +1 and by −1, 26 of the 44 changes inside lists, and ran each one over all settings, 36 steps and 36216 draws (0, 1/2 and 1 − 2^−53 among them). 39 changed a text, number, Guess or draw, and the tests saw all 39. The other 5 changed none.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: the bent example with its signs, and the Legendre steps. The query bounds were read again at the source pages.

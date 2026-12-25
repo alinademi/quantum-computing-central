@@ -98,3 +98,7 @@ The strongest attack that failed: every odd N < 1200 with at least two primes an
 ### After the ten lessons were joined
 
 A paragraph now explains each lab label. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: the bound 1 − 1/2^(k−1) for every odd N below 600 that is not a prime power, and all 32 settings of the lab. The 2019 and 2025 estimates were read again at the source.

@@ -73,3 +73,7 @@ The strongest attack that failed: all functions up to 3 bits, and the best deter
 Checked again with another script, exact fractions: (1 − 2w/N)² and the general sum for 876 functions with 1 to 5 bits (all of them up to 3 bits), and 2·C(N/2, k)/C(N, k) by listing every choice of k inputs up to N = 16. No difference. The lab paragraph now says what "Readout" shows. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43.
 
 Another script changed each number in the lab file by +1 and by −1, 28 of the 54 changes inside lists, and ran each one over all settings, 150 steps and 150900 draws (0, 1/2 and 1 − 2^−53 among them). 45 changed a text, number, Guess or draw, and the tests saw all 45. The other 9 changed none. This gives the same counts as the run above.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: the bound N/2 + 1 for random methods with zero error, and the error with and without repeated inputs.

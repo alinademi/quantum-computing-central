@@ -74,3 +74,7 @@ The strongest attack that failed: superposed targets with random weights and off
 ### After the ten lessons were joined
 
 A paragraph now explains each lab label. Changed in 9335d76e3a836e3a51c6643394c55157d46c2d43. The rule for extra bits is the one of phase-estimation, because the odds are the same.
+
+## Independent review, 2026-12-25, revision f90d329971abd3b5721e6d1e218a47673e92888d
+
+PASS. The review is the `Review:` line for this revision on [#662](https://github.com/alinademi/quantum-computing-central/issues/662). Tried with separate code: the product over the rounds against the full register. Kitaev's rule was read again at its source page.

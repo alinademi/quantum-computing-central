@@ -75,3 +75,14 @@ test('the start screen and the Guess: the question states two counts that the la
  assert.deepEqual([get(next,'Clean ladder: CNOTs at 6 per Toffoli'),get(next,'Shown phase ladder: CNOTs'),get(next,'Shown phase ladder: phase gates')],['30','98','31']);
  for(const r of first)assert.ok(!r.value.includes('64')&&!r.value.includes('98'));
 });
+test('step 1 names the role of every wire, and the last step says what happened to the helpers',()=>{
+ const roles:Record<string,string>={2:'Controls: q0 to q1. Target: q2. No helper.',3:'Controls: q0 to q2. Target: q3. Helper: q4, starting at 0.',4:'Controls: q0 to q3. Target: q4. Helpers: q5 and q6, starting at 0.'};
+ for(const count of ['2','3','4'])for(const mode of ['Clean scratch','No scratch (phase ladder)','Direct gate']){
+  const steps=run('multi-controlled',{count,mode,pattern:'All 1',target:'0'}),wires=Math.log2(steps[0].state!.length);
+  const want=mode==='Clean scratch'?roles[count]:roles[count].replace(/Helper.*$/,'No helper.');
+  assert.ok(steps[0].note.includes(' '+want+' Compare CNOT counts, not total hardware cost.'),steps[0].note);
+  assert.equal(wires,+count+1+(mode==='Clean scratch'?+count-2:0));
+  const end=steps.at(-1)!.note;
+  if(mode==='Clean scratch')assert.ok(end.endsWith(count==='2'?'Two controls need no helper.':'Every scratch wire returns to 0.'),end);
+ }
+});

@@ -25,7 +25,6 @@
 //   then measure the qubit in the basis {psi, psi-perp}. Outcome index 2j + (0 if it gave psi, 1 if it gave psi-perp).
 // - The slider runs in hundredths, so p is k/100 for whole k from 0 to 100. Angles are whole degrees from 0 to 180.
 import { c, add, sub, mul, scale, conj, abs2, inner, norm2, fromBloch, I, X, Y, Z, matMul, dagger, kron, matVec, draw, type C, type Matrix, type State } from '../quantum.ts';
-import { pct } from '../draw.ts';
 import { makeGuess } from '../guess.ts';
 
 export type Channel = 'bit' | 'phase' | 'depol' | 'damp';
@@ -304,6 +303,9 @@ export function cnum(z: C): string {
 /** The noise strength as text: "0.20". */
 export const strength = (p: number): string => p.toFixed(2);
 
+/** A chance as a percent with at most one decimal, so the two odds add to 100%: 0.935 is "93.5%", not "94%". */
+export const odds = (p: number): string => `${Math.round(p * 1000) / 10}%`;
+
 /** How each channel is named and explained in the tool. */
 export const CHANNELS: Record<Channel, { name: string; phrase: string; sym: string; slider: string; what: string }> = {
   bit: {
@@ -333,7 +335,7 @@ export const degrees = (a: number): string => `${Math.round(a)}°`;
 /** The slider's spoken value. */
 export function valueText(ch: Channel, p: number, i: number): string {
   const s = STARTS[i], U = stinespring(kraus(ch, p));
-  return `${strength(p)}. Started as ${s.name}, a shot gives ${s.name} with chance ${pct(keepFromOutcomes(outcomes(U, i)))}.`;
+  return `${strength(p)}. Started as ${s.name}, a shot gives ${s.name} with chance ${odds(keepFromOutcomes(outcomes(U, i)))}.`;
 }
 
 /** What the Kraus operators look like after the workspace turn, in words. */
@@ -354,17 +356,17 @@ export function describe(ch: Channel, p: number, i: number, alpha: number, got?:
   const chances = outcomes(Ut, i), keep = keepFromOutcomes(chances), fromChoi = keepFromChoi(J, i), rank = choiRank(J);
   const sameJ = maxDiff(J, choiFromKraus(ks)) < 1e-9, sameA = krausOf(Ut).every((A, k) => maxDiff(A, krausOf(U)[k]) < 1e-9);
   const head = `Started as ${s.name}, then ${C.phrase} with ${C.sym} = ${strength(p)}. The circuit adds a workspace of ${workspaceName(N)} that starts as 0, applies a unitary to workspace and qubit together, then drops the workspace.`;
-  const odds = keep === 1 ? `Ideal odds in the ${s.basis} basis: every shot gives ${s.name}.`
+  const said = keep === 1 ? `Ideal odds in the ${s.basis} basis: every shot gives ${s.name}.`
     : keep === 0 ? `Ideal odds in the ${s.basis} basis: every shot gives ${s.other}.`
-    : `Ideal odds in the ${s.basis} basis: a shot gives ${s.name} with chance ${pct(keep)} and ${s.other} with chance ${pct(1 - keep)}.`;
+    : `Ideal odds in the ${s.basis} basis: a shot gives ${s.name} with chance ${odds(keep)} and ${s.other} with chance ${odds(1 - keep)}.`;
   const agree = Math.abs(keep - fromChoi) < 1e-9
     ? `The Choi matrix, read block by block, gives the same chance.`
-    : `The Choi matrix gives a different chance, ${pct(fromChoi)}.`;
+    : `The Choi matrix gives a different chance, ${odds(fromChoi)}.`;
   const turnPart = alpha === 0 ? turnText(N, alpha)
     : `The workspace is turned by ${degrees(alpha)}: the Kraus operators ${sameA ? 'stayed' : 'changed'}, and the Choi matrix ${sameJ ? 'did not change' : 'changed too'}. ${turnText(N, alpha)}`;
   const need = rank === null ? '' : ` The numerical minimum number of workspace levels is ${rank}, the rank of its Choi matrix at tolerance 10⁻⁹.`;
   const tail = got === undefined ? '' : ` This batch of ${n} shots gave ${s.name} ${got} times. Each column groups the shots by the workspace result, a label that depends on how the workspace is measured.`;
-  return `${head} ${odds} ${agree} ${turnPart}${need}${tail}`;
+  return `${head} ${said} ${agree} ${turnPart}${need}${tail}`;
 }
 
 export const guess = makeGuess({

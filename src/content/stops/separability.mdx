@@ -19,7 +19,7 @@ For two qubits there is a paper trick: write the pair's state as a grid of numbe
 
 Take a Bell pair (start as 00, a Hadamard gate on A, a CNOT from A to B) with chance x, else random bits. A negative number appears once x is above one third.
 
-A second check asks each qubit three simple questions on fresh pairs. A certain negative ideal score proves entanglement; a zero or positive score tells nothing. Turning B can make this check miss an entangled pair.
+A second check asks each qubit three simple questions on fresh pairs. A truly negative ideal score proves entanglement; a zero or positive score tells nothing. Turning B can make this check miss an entangled pair.
 
 Where the picture breaks: samples alone do not prove the score is negative. The grid flip is paper work, not something a device does to an unknown state. The trick decides separability for two qubits or a qubit and a three-level system; some higher-dimensional entangled states pass.
 
@@ -57,7 +57,7 @@ $$
 \operatorname{tr}(W\rho_x) = \tfrac14\bigl(1 - x(1 + 2\cos\beta)\bigr).
 $$
 
-For $\cos\beta\le0$ (the lab uses 90° to 180°), it is never negative, yet the eigenvalues of $\rho_x^\Gamma$ do not depend on $\beta$. The lab also uses coin noise $N=(|00\rangle\langle00|+|11\rangle\langle11|)/2$ instead of $I/4$: then the partial transpose eigenvalues are $-x/2,x/2,1/2,1/2$, so any $x>0$ is entangled. Its rotated witness is $1/2-(1+x)\cos^2(\beta/2)/2$.
+For $\cos\beta\le0$ (90° to 180° in the lab), it is never negative, yet the eigenvalues of $\rho_x^\Gamma$ do not depend on $\beta$. The lab also uses coin noise $N=(|00\rangle\langle00|+|11\rangle\langle11|)/2$ instead of $I/4$: then the partial transpose eigenvalues are $-x/2,x/2,1/2,1/2$, so any $x>0$ is entangled. Its rotated witness is $1/2-(1+x)\cos^2(\beta/2)/2$.
 
 </Depth>
 

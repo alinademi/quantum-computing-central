@@ -305,7 +305,7 @@ test('every readout and slider text names the start state and gives the shared o
 
 // Independent answer: |cos(π/6)|² = 3/4.
 test('computed lab guess has the independently derived answer', () => {
-  assert.equal(s.guess.choices[s.guess.answer], '75% in both');
+  assert.equal(s.guess.choices[s.guess.answer], '25%');
 });
 
 // ---- Whole texts, to their last word. The numbers were worked out by hand, not taken from the sim.
@@ -313,7 +313,7 @@ test('computed lab guess has the independently derived answer', () => {
 test('readouts, word for word: both drives, start, conserved, 180°, 360°, exact and rounded chances', () => {
   // cos² 30° = 3/4; Z_H = cos 60° Z + sin 60° Y.
   assert.equal(s.readout('x', 'Z', 60, 41),
-    'Started as 0, driven about the x axis for ωt = 60°, then Z is measured. Schrödinger picture: the Z axis stays put and the state turns 60° about the drive axis, to the point (0.00, −0.87, 0.50). Heisenberg picture: the state stays |0⟩ and the measurement turns 60° the other way, to approximately 0.87 Y + 0.50 Z. Both pictures put the state about 60° from the 0 end of the measurement axis, so P(0) is 75%. Of 100 fresh copies, 41 gave 0 and 59 gave 1.');
+    'Started as 0, driven about the x axis for ωt = 60°, then Z is measured. Schrödinger picture: the Z axis stays put and the state turns 60° about the drive axis, to approximately (0.00, −0.87, 0.50). Heisenberg picture: the state stays |0⟩ and the measurement turns 60° the other way, to approximately 0.87 Y + 0.50 Z. Both pictures put the state about 60° from the 0 end of the measurement axis, so P(0) is 75%. Of 100 fresh copies, 41 gave 0 and 59 gave 1.');
   assert.equal(s.readout('x', 'Y', 0),
     'Started as 0, driven about the x axis for ωt = 0°, then Y is measured. No time has passed, so both pictures show the state |0⟩ and the Y axis as they started. Both pictures put the state about 90° from the +i end of the measurement axis, so P(+i) is 50%.');
   assert.equal(s.readout('x', 'X', 360),
@@ -322,7 +322,7 @@ test('readouts, word for word: both drives, start, conserved, 180°, 360°, exac
     'Started as 0, driven about the axis halfway between x and z for ωt = 180°, then X is measured. Schrödinger picture: the X axis stays put and the state turns 180° about the drive axis, to |+⟩. Heisenberg picture: the state stays |0⟩ and the measurement turns 180° the other way, to approximately Z. Both pictures put the state about 0° from the + end of the measurement axis, so P(+) is 100%. At 180° this drive is a Hadamard gate times −i, a global phase that no measurement can see.');
   // P(+i) = (1 − sin 90°/√2)/2 = 0.146; Y_H = Y cos 90° + (n × Y part): (1/√2)X − (1/√2)Z up to the turn, checked by Rodrigues above.
   assert.equal(s.readout('h', 'Y', 90),
-    'Started as 0, driven about the axis halfway between x and z for ωt = 90°, then Y is measured. Schrödinger picture: the Y axis stays put and the state turns 90° about the drive axis, to the point (0.50, −0.71, 0.50). Heisenberg picture: the state stays |0⟩ and the measurement turns 90° the other way, to approximately 0.71 X − 0.71 Z. Both pictures put the state about 135° from the +i end of the measurement axis, so P(+i) is about 15%.');
+    'Started as 0, driven about the axis halfway between x and z for ωt = 90°, then Y is measured. Schrödinger picture: the Y axis stays put and the state turns 90° about the drive axis, to approximately (0.50, −0.71, 0.50). Heisenberg picture: the state stays |0⟩ and the measurement turns 90° the other way, to approximately 0.71 X − 0.71 Z. Both pictures put the state about 135° from the +i end of the measurement axis, so P(+i) is about 15%.');
   // The two extra sentences belong to one setting each.
   for (const [d, deg] of [['x', 180], ['h', 179], ['h', 360]] as const) assert.ok(!s.readout(d, 'Z', deg).includes('Hadamard'));
   for (const deg of [0, 180, 359]) assert.ok(!s.readout('x', 'Z', deg).includes('full turn'));
@@ -343,9 +343,9 @@ test('names, labels and the Guess, word for word', () => {
   assert.equal(s.vecText([0.5, -0.25, 1]), '(0.50, −0.25, 1.00)');
   assert.equal(s.amp(q.c(0.25, 0.5)), '(0.25 + 0.50i)'); assert.equal(s.ketText([q.c(0, -0.6), q.c(0.8)]), '−0.60i|0⟩ + 0.80|1⟩');
   assert.equal(s.opText([0.6, 0, 0]), '0.60 X'); assert.equal(s.opText([0.0999, 0, 0.995]), '0.10 X + 0.99 Z'); assert.equal(s.opText([-0.6, 0.8, 0]), '−0.60 X + 0.80 Y');
-  assert.equal(s.guess.question, 'With the x drive, Z measurement and a 60° turn, what is P(0) in the two pictures?');
-  assert.deepEqual(s.guess.choices, ['75% in both', '75% only in Schrödinger', '50% in both']);
-  assert.equal(s.guess.why, 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 60°: both pictures give P(0) = 3/4.');
+  assert.equal(s.guess.question, 'With the x drive, Z measurement and a 120° turn, what is P(0), the chance of 0, in both pictures?');
+  assert.deepEqual(s.guess.choices, ['25%', '50%', '75%']);
+  assert.equal(s.guess.why, 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 120°. In both pictures the state is then 120° from the 0 end, so P(0) = cos²(60°) = 1/4.');
 });
 
 test('the camera angles are degrees, and sphere points are spread by the golden angle', () => {
@@ -354,4 +354,9 @@ test('the camera angles are degrees, and sphere points are spread by the golden 
   const p = s.spherePoints(10), turned = Math.atan2(p[1][1], p[1][0]) - Math.atan2(p[0][1], p[0][0]);
   close(((turned * 180) / Math.PI + 360) % 360, 137.50776405003785, 1e-9);
   close(p[0][2], 0.9); close(p[9][2], -0.9);
+});
+
+test('the notes on the page, word for word', () => {
+  assert.equal(s.KEY, "On each sphere, faint dots only draw the sphere: up is |0⟩, right is |+i⟩, and |+⟩ points toward you. The blue arrow with a big filled dot is the state. The red line through the middle is the measurement axis: its ring marks the end for the first result (0, + or +i), and labels name both ends. The faint dark line is the drive axis. Small dots trace where the moving part has been since time 0. Below, blue dots (left pile) gave the first result and grey dots (right pile) gave the second. The dashed line on each pile is the Born rule prediction, the same in both pictures.");
+  assert.equal(s.NOTE, "A simulation of an ideal qubit, started as 0, under a steady drive H = (ħω/2) n·σ, where n is the drive axis, so U = e^(−iHt/ħ). Time is shown as the turn angle ωt. Driven about x, the state only reaches one great circle, through |0⟩, |−i⟩, |1⟩ and |+i⟩. Driven about the tilted axis, it only reaches one smaller circle, through |0⟩ and |+⟩. The spheres and arrows are pictures of the math, not things you can measure. Kets show U|0⟩, global phase included. The displayed coefficients and odds are rounded to two decimal places. Each dot is one fresh copy measured once, with Born rule odds and your browser's random numbers. Both pictures give the same odds, so one batch serves both. Each copy keeps its own random draw, so a dot moves only when the odds pass it.");
 });

@@ -1,6 +1,6 @@
 ---
 description: "Let the state change in time, or let the measurement change instead: the Schrödinger and Heisenberg pictures. Both give the same odds."
-answer: "The Schrödinger and Heisenberg pictures are two ways to write change in time in quantum theory. For closed unitary evolution and observables without explicit time dependence, the Schrödinger picture moves the state and keeps observables fixed. The Heisenberg picture moves observables instead, keeping the initial state fixed. Both give the same odds for every measurement."
+answer: "The Schrödinger and Heisenberg pictures are two ways to write change in time in quantum theory. For an isolated system and observables without explicit time dependence, the Schrödinger picture moves the state and keeps observables fixed. The Heisenberg picture moves observables instead, keeping the initial state fixed. Both give the same odds for every measurement."
 myth:
   claim: "In the Heisenberg picture nothing happens, because the state never changes."
   truth: "The state stays still, but the observables can change in time, by just the amount that gives the same odds as the Schrödinger picture. The odds change exactly as they do there."
@@ -13,11 +13,13 @@ import { guess } from '../../lib/sims/pictures.ts';
 
 <Depth level="kid">
 
-Draw a qubit as an arrow. Started as 0, it points straight up. A measurement picks a line and asks: does the arrow go with this end, or that one? The answer can be random. The odds depend on the angle between the arrow and the end of the measurement axis you call the first result.
+Draw a pure state of an ideal qubit as an arrow. Started as 0, it points straight up. A measurement picks a line and asks: does the arrow go with this end, or that one? The answer can be random. The odds depend on the angle between the arrow and the end of the measurement axis you call the first result.
 
-Now a steady push slowly turns the arrow. You can tell this story two ways. In one, the arrow turns and the line stays put. In the other, the arrow stays put and the line turns the other way. The angle between them is the same in both stories, so the odds are the same too. No test can tell the stories apart.
+Now a steady push slowly turns the arrow. You can tell this story two ways. In one, the arrow turns and the line stays put. This is the Schrödinger picture. In the other, the arrow stays put and the line turns the other way. This is the Heisenberg picture. The angle between them is the same in both stories, so the odds are the same too. No test can tell the stories apart.
 
 It is like a photo of a toy. Turn the toy a quarter turn one way, or walk the camera a quarter turn around it the other way: same photo of the toy (the room behind it would change, so the picture only works for the toy).
+
+In the lab the push is called the drive, and time is shown as the angle ωt that it has turned. Z asks 0 or 1, X asks + or −, and Y asks +i or −i. These three lines are at right angles to each other. What you measure is called an observable. If its line lies along the axis of the drive, it does not move in the Heisenberg picture: we say that it commutes with the drive, and is conserved. P(0) is the chance of 0. A global phase turns both amplitudes together, and no measurement can see it.
 
 The arrow is only a picture. You never see it, only answers.
 
@@ -33,13 +35,15 @@ A qubit started as 0. A steady drive (a Hamiltonian) turns the state on the [Blo
 
 Either way, the angle between the state and the measurement axis is the same, so the odds match. P(0) is cos² of half that angle. After a 60° turn the angle is 60°, and P(0) = cos²(30°) = 75% in both pictures.
 
+If the measured observable [commutes](/learn/commutators/) with the steady Hamiltonian, it does not change in the Heisenberg picture: it is conserved.
+
 The limit: this is for a qubit with no noise. With noise the two pictures still agree, but the change is no longer just a turn.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a finite-dimensional closed system with time-independent $H$, let $U(t) = e^{-iHt/\hbar}$ ([time evolution](/learn/time-evolution/)). The Schrödinger picture moves the state, $|\psi(t)\rangle = U(t)|\psi\rangle$, and keeps each observable $A$ with no explicit time dependence fixed. The Heisenberg picture keeps $|\psi\rangle$ and moves the observable:
+For a finite-dimensional isolated system with time-independent $H$, let $U(t) = e^{-iHt/\hbar}$ ([time evolution](/learn/time-evolution/)). The Schrödinger picture moves the state, $|\psi(t)\rangle = U(t)|\psi\rangle$, and keeps each observable $A$ with no explicit time dependence fixed. The Heisenberg picture keeps $|\psi\rangle$ and moves the observable:
 
 $$
 A_H(t) = U^\dagger(t)\,A\,U(t).

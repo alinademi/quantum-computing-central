@@ -221,7 +221,7 @@ const isPercent = (p: number): string =>
 export const fixed = (p: number): string => p.toFixed(2);
 
 /** Where the state is, in words. */
-const where = (v: Vec): string => nameOf(v) ?? `the point ${vecText(v)}`;
+const where = (v: Vec): string => nameOf(v) ?? `approximately ${vecText(v)}`;
 
 /** What the time slider says to a screen reader. */
 export function valueText(d: Drive, m: Meas, deg: number): string {
@@ -251,10 +251,13 @@ export function readout(d: Drive, m: Meas, deg: number, plus?: number, n = COPIE
   return parts.join(' ');
 }
 
+export const KEY = "On each sphere, faint dots only draw the sphere: up is |0⟩, right is |+i⟩, and |+⟩ points toward you. The blue arrow with a big filled dot is the state. The red line through the middle is the measurement axis: its ring marks the end for the first result (0, + or +i), and labels name both ends. The faint dark line is the drive axis. Small dots trace where the moving part has been since time 0. Below, blue dots (left pile) gave the first result and grey dots (right pile) gave the second. The dashed line on each pile is the Born rule prediction, the same in both pictures.";
+
+export const NOTE = "A simulation of an ideal qubit, started as 0, under a steady drive H = (ħω/2) n·σ, where n is the drive axis, so U = e^(−iHt/ħ). Time is shown as the turn angle ωt. Driven about x, the state only reaches one great circle, through |0⟩, |−i⟩, |1⟩ and |+i⟩. Driven about the tilted axis, it only reaches one smaller circle, through |0⟩ and |+⟩. The spheres and arrows are pictures of the math, not things you can measure. Kets show U|0⟩, global phase included. The displayed coefficients and odds are rounded to two decimal places. Each dot is one fresh copy measured once, with Born rule odds and your browser's random numbers. Both pictures give the same odds, so one batch serves both. Each copy keeps its own random draw, so a dot moves only when the odds pass it.";
+
 export const guess = makeGuess({
-  question: 'With the x drive, Z measurement and a 60° turn, what is P(0) in the two pictures?',
-  choices: ['75% in both', '75% only in Schrödinger', '50% in both'],
-  answer: Math.abs(schrodingerP('x', 'Z', 60) - .75) < 1e-9
-    ? Math.abs(heisenbergP('x', 'Z', 60) - .75) < 1e-9 ? 0 : 1 : 2,
-  why: 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 60°: both pictures give P(0) = 3/4.',
+  question: 'With the x drive, Z measurement and a 120° turn, what is P(0), the chance of 0, in both pictures?',
+  choices: ['25%', '50%', '75%'],
+  answer: [.25, .5, .75].findIndex((p) => [schrodingerP, heisenbergP].every((f) => Math.abs(f('x', 'Z', 120) - p) < 1e-9)),
+  why: 'Set Drive axis to x axis, Measure to Z: 0 or 1, and Time, as the turn angle ωt, to 120°. In both pictures the state is then 120° from the 0 end, so P(0) = cos²(60°) = 1/4.',
 });

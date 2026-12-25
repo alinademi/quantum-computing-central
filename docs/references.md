@@ -2129,9 +2129,9 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | circuit-languages | cross-2022-openqasm | Sections 4 and 5, OpenQASM 3 language, control and timing (PDF pp. 11 to 41) | https://arxiv.org/pdf/2104.14722v2#page=11 |
 | circuit-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | circuit-languages | cirq-docs | Circuits | https://quantumai.google/cirq/build/circuits |
-| classical-simulation | bravyi-2016-clifford | Section I, equations (2)–(4), simulation with T gates | https://arxiv.org/abs/1601.07601 |
-| classical-simulation | markov-2008-tensor | Theorem 4.6, bounded-arity circuit tensor contraction | https://arxiv.org/abs/quant-ph/0511069 |
-| classical-simulation | aaronson-2004-stabilizer | Section III, tableau algorithm | https://arxiv.org/abs/quant-ph/0406196 |
+| classical-simulation | bravyi-2016-clifford | Section I, equations (2)–(4), simulation with T gates (PDF p. 2) | https://arxiv.org/pdf/1601.07601v3#page=2 |
+| classical-simulation | markov-2008-tensor | Theorem 4.6, bounded-arity circuit tensor contraction (PDF p. 12) | https://arxiv.org/pdf/quant-ph/0511069v7#page=12 |
+| classical-simulation | aaronson-2004-stabilizer | Section III, tableau algorithm (PDF p. 4) | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | decomposition | aaronson-2018-qclec | Section 16.1, Complexity of General Unitaries: Counting Argument | https://www.scottaaronson.com/qclec.pdf#page=124 |
 | decomposition | shende-2006-synthesis | Section 1 and appendix A, gate-count bounds | https://arxiv.org/abs/quant-ph/0406176 |
 | decomposition | barenco-1995-elementary | Section VIII, two-level unitary decomposition | https://arxiv.org/abs/quant-ph/9503016 |

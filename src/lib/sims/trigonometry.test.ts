@@ -93,6 +93,17 @@ test('High-precision reference coordinates for negative and nearly complete turn
   }
 });
 
+test('Each readout row shows its own quantity, with the sign of the half angle', () => {
+  // 200° has eight different values; independent 60-digit series, rounded to 10 places.
+  const rows = runMathLab(mathLab, { angle: '200', unit: 'degrees' });
+  assert.deepEqual(rows.slice(0, 8).map(row => [row.label, row.value]), [
+    ['Angle in degrees', '≈ 200°'], ['Angle in radians', '≈ 3.490658504'],
+    ['Horizontal coordinate cos θ', '≈ -0.9396926208'], ['Vertical coordinate sin θ', '≈ -0.3420201433'],
+    ['cos(θ/2)', '≈ -0.1736481777'], ['sin(θ/2)', '≈ 0.984807753'],
+    ['cos²(θ/2) from (1 + cos θ)/2', '≈ 0.0301536896'], ['sin²(θ/2) from (1 − cos θ)/2', '≈ 0.9698463104'],
+  ]);
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ 0.5");
 });

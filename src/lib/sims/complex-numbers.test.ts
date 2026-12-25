@@ -62,6 +62,15 @@ test('Exact large inputs, perfect and imperfect square roots, and invalid contro
     assert.throws(() => parseGaussian(invalid, 'z'), RangeError);
 });
 
+test('Each readout row shows its own quantity, also for purely imaginary numbers', () => {
+  // By hand: 3i + (2 - i) = 2 + 2i and 3i(2 - i) = 6i - 3i² = 3 + 6i.
+  const rows = runMathLab(mathLab, { z: '3i', w: '2-i' });
+  assert.deepEqual(rows.slice(0, 6).map(row => [row.label, row.value]), [
+    ['z + w', '2 + 2i'], ['zw', '3 + 6i'], ['Conjugate of z', '-3i'], ['Conjugate of w', '2 + i'],
+    ['Modulus of z', '3'], ['Modulus of w', '√(5)'],
+  ]);
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "-1 + 7i");
 });

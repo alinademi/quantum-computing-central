@@ -15,7 +15,7 @@ import { lab, guess } from '../../lib/sims/circuits.ts';
 
 Imagine a set of tracks with instructions printed from left to right. An object on a track passes each instruction in order. Some instructions act on a single track; others link two tracks. A meter gives a recorded answer, either at the end or along the way. If two instructions use the same track, changing their order can change the answer, just as folding a piece of paper and then cutting it is different from cutting and then folding.
 
-On two tracks, try an instruction that creates a balanced wave on the first track, then an instruction that flips the second according to the first. From 00 this makes a linked pair whose recorded answers agree. Reverse the order and the second track stays 0. You can write what the whole circuit does as one table, with a column for each start: 00, 01, 10 and 11. To fill a column, follow that start through the instructions in order and write down the numbers that come out, one for each of 00, 01, 10 and 11. The lab shows this table, which is called the matrix of the circuit.
+On two tracks, try an instruction that creates a balanced wave on the first track, called H, then one that flips the second according to the first, called CNOT. From 00 this makes a linked pair whose recorded answers agree. Reverse the order and the second track stays 0. One circuit in the lab has RZ in between: it changes only how the parts of the wave line up, so here the chances of 00, 01, 10 and 11 stay the same. You can write what the whole circuit does as one table, with a column for each start: 00, 01, 10 and 11. To fill a column, follow that start through the instructions in order and write down the numbers that come out, one for each of 00, 01, 10 and 11. The lab shows this table, which is called the matrix of the circuit.
 
 Quantum circuits draw qubits as tracks. The picture breaks because no little object is physically travelling along the printed wire. The wire shows which part of a joint quantum state each instruction acts on.
 
@@ -41,7 +41,7 @@ $$
 CX_{01}(H\otimes I)=\frac{1}{\sqrt2}\begin{pmatrix}1&0&1&0\\0&1&0&1\\0&1&0&-1\\1&0&-1&0\end{pmatrix},
 $$
 
-with rows and columns in the order 00, 01, 10, 11. Another [bit order](/learn/multi-qubit/) gives another matrix for the same drawing. [Qiskit](https://arxiv.org/pdf/2507.11536v1#page=74), and the Watrous course in Learn more, put the top qubit q0 rightmost, so their matrix for this circuit has its rows and columns reordered: 01 and 10 trade places. A meter signifies a computational-basis measurement after that matrix acts; its outcomes obey the Born rule.
+with rows and columns in the order 00, 01, 10, 11. Another [bit order](/learn/multi-qubit/) gives another matrix for the same drawing. Qiskit ([Watrous, printed page 68](https://arxiv.org/pdf/2507.11536v1#page=74)) and the Watrous course in Learn more put the top qubit q0 rightmost, so their matrix for this circuit has its rows and columns reordered: 01 and 10 trade places. A meter signifies a computational-basis measurement after that matrix acts; its outcomes obey the Born rule.
 
 </Depth>
 

@@ -34,7 +34,7 @@
 
 All 64 plans were set by clicking: score, the four won or lost rows and the list of lost questions agree with a separate count. The odds of all 32 question and answer pairs agree with (1 + (−1)^s E)/8 within 1e-12. The quantum team won 200 of 200. The grid stops at 200. The lab has no text input.
 
-`mutall` made 129 one-place changes; 12 go unseen (13 before the last test). They are: q0 against q1 in "some player got a 1", which is the same on the four promised questions; a cache; a player index in a chance that is 1/2 for each player; `*` against `/` by a factor of 1; a helper used only in tests whose sum is always 0; a cap at 3 with its arguments swapped; and the fixed words of the Guess. None changes the page.
+`mutall` made 129 one-place changes in `ghz-paradox.ts` and `ghz-paradox-words.ts`, run against both test files; 12 go unseen. They are: q0 against q1 in "some player got a 1", which is the same on the four promised questions; a cache; a player index in a chance that is 1/2 for each player; `*` against `/` by a factor of 1; a helper used only in tests whose sum is always 0; a cap at 3 with its arguments swapped; and the fixed words of the Guess. None changes the page.
 
 ## Findings
 
@@ -43,7 +43,7 @@ All 64 plans were set by clicking: score, the four won or lost rows and the list
 | F1 | P2 | line 29 | "X basis" and "Y basis" are in none of the lessons this one builds on, and the results had no link to the answers 0 and 1. The reason why the sum always fits was missing. | 7c3fdc0f25450518ce554809cc0d6639dee5916a |
 | F2 | P2 | line 52 | The engineer level used X and Y without saying what they do, so the four signs could not be checked. | 552d26e212ee229a9d46345a94e3a64b65e10afa |
 | F3 | P3 | line 33 | A sentence cut in three by semicolons. | 552d26e212ee229a9d46345a94e3a64b65e10afa |
-| F4 | P2 | `GhzGame.astro` | The readout and three lines were built in the page file, where no test saw them. | 84c7828abb35af7ddb0d35f41dd5e83fbc748e1d |
+| F4 | P2 | `GhzGame.astro` | The readout and three lines were built in the page file, where no test saw them. They are now in `src/lib/sims/ghz-paradox-words.ts`; `ghz-paradox.ts`, which secret-sharing also uses, is unchanged. | 84c7828abb35af7ddb0d35f41dd5e83fbc748e1d, 83d8dd71daeff4bf1f3707b3d627fbd0f68b3f66 |
 
 ## Source manifest
 

@@ -106,10 +106,10 @@ Searched for errata and newer work: arXiv listings and one web search for 2026 p
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The values for 1, 2 and 3 crossings were worked out by hand. Small open points are listed above.
 
-## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+## Changed claims, 2026-12-25, revision f5566ecc5eb8a785a037bb31315d2a575997ab96
 
 Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
-| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | `src/lib/sims/jones-polynomial.test.ts`. A script changed the lab code in 84 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 42 changes passed, now 22 do. Of those left, 8 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 9 swap two arguments whose order does not matter; 5 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `jones-polynomial.test.ts` and, because they use the same code, `algorithms-applications.test.ts`, `algorithms-round3-b4.test.ts`, `algorithms-round4.test.ts`, `batch12-audit.test.ts`, `gate-lab-contracts.test.ts`. A script changed the lab code in 84 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 42 changes passed, now 22 do. Of those left, 8 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 9 swap two arguments whose order does not matter; 5 are in the tolerance check of the guess, with the same answer. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

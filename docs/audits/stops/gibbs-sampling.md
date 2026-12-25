@@ -81,10 +81,10 @@ G8 replaces G7 on lines 25 and 35. The lab distance row (G15) now shows pλ^s wi
 
 PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The closed form was compared with a separate chain on all 90 settings. Small open points are listed above.
 
-## Changed claims, 2026-12-25, revision 95789100231f1fa03633f54c96bd04a4d226c31b
+## Changed claims, 2026-12-25, revision f5566ecc5eb8a785a037bb31315d2a575997ab96
 
 Tests only. The lesson and the lab did not change ([#652](https://github.com/alinademi/quantum-computing-central/issues/652)).
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
-| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | `src/lib/sims/gibbs-sampling.test.ts`. A script changed the lab code in 94 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 33 changes passed, now 12 do. Of those left, 11 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 1 are guards that a check before them already makes, comparisons where both forms give the same result, or loop limits. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |
+| lab-tests | The lab tests notice every change tried by the script that alters a number, a verdict or an answer | PROVEN | Tests run, all in `src/lib/sims/`: `gibbs-sampling.test.ts` and, because they use the same code, `algorithms-round3-b3.test.ts`, `algorithms-round4.test.ts`, `algorithms-simulation.test.ts`, `batch10-physics-audit.test.ts`, `gate-lab-contracts.test.ts`. A script changed the lab code in 94 places, one at a time: a condition, a comparison, a sign, an index, a part, an argument order or a text. Before the new tests 33 changes passed (this lab had no test file of its own, so only the others ran), now 12 do. Of those left, 11 are fixed texts that no input changes (labels, hints, the question and its answers, notes) or messages that only a direct call can reach; 1 reads the ground chance in place of the excited one for the guess, and both are 1/2 at β = 0. Each change left was also run over every menu setting: apart from the fixed notes, the numbers, verdicts and texts stayed the same. Expected values come from a separate calculation. |

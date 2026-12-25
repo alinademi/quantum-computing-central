@@ -53,3 +53,9 @@ Fetched on 2026-12-24 with `curl`, client name `research-reader`, logged out. Pa
 **Not checked:** the journal versions; the security proof behind the rate; no real device; screen readers (#587).
 
 **Join:** Needs decoy-states, entanglement-swapping and bell-measurement (all on main). qkd-hacking and qkd could link `/learn/mdi-qkd/` (not edited here). Coverage ID and lesson counts are left to the join.
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#309](https://github.com/alinademi/quantum-computing-central/issues/309).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

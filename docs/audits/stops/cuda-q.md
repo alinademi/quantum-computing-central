@@ -54,3 +54,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`.
 | cuda-q-docs-0-17 | https://nvidia.github.io/cuda-quantum/0.17.0/using/backends/backends.html | 129826 | `9402bf0e8e7784e360cbeb67ef970d4f4cb7415d0c162e3d50c775e1f5c0be8c` | simulators and hardware |
 | cuda-q-docs-0-17 | https://nvidia.github.io/cuda-quantum/0.17.0/using/basics/kernel_intro.html | 127714 | `fad99e392daccf5c834aed3d2652d4fd06dce52186c845b95c75116c75a3135e` | reading pick |
 | nvidia-2025-nvqlink-release | https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing | 79763 | `caeae58abdef3a721b764083fca96d976024b002314ec2a511e1a753f21dd57b` | date, what NVQLink is, CUDA-Q |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#273](https://github.com/alinademi/quantum-computing-central/issues/273).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

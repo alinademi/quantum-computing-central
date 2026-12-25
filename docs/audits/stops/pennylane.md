@@ -56,3 +56,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | pennylane-source-0-45-1 | https://raw.githubusercontent.com/PennyLaneAI/pennylane/v0.45.1/pennylane/devices/default_qubit.py | 47600 | `fe3b5d0bffc81420441e18faaf3f42407036fc7e807ff893ff81b92e90a04054` | lines 368-369 |
 | pennylane-docs | https://docs.pennylane.ai/en/stable/introduction/interfaces.html | 266350 | `7db298d317893795be8a05d8d2f4ed711a734383e9ce32653a3697765bf47bc8` | gradients, `diff_method` |
 | bergholm-2018-pennylane | https://arxiv.org/pdf/1811.04968v4 | 1501955 | `d8d45d8fa978c2aa419f78cc7522da4d78c68a76878d4ec50dc368ecf959588a` | pp. 1-2 |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#270](https://github.com/alinademi/quantum-computing-central/issues/270).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

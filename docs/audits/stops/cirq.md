@@ -60,3 +60,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | cirq-docs | https://quantumai.google/cirq/start/install | 93746 | `6d7b0afa470ff9eb66e9951d5d362ad6321906393375b57bf1c7fca7c67bd962` | install command |
 | qsim-docs | https://quantumai.google/qsim/overview | 71418 | `4fe7f95bae3ec5ae505a9487a3f645e4935d99a598afcf7fef57b1ea5512faca` | what qsim is, Cirq integration |
 | krantz-2019-guide | https://arxiv.org/pdf/1904.06560v5 | 5205132 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | Fig. 5(a), p. 15 |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#269](https://github.com/alinademi/quantum-computing-central/issues/269).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

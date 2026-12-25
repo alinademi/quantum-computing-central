@@ -59,3 +59,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | strawberryfields-repository | https://github.com/XanaduAI/strawberryfields | 281133 | `bff25f5306e67b064a4816cce000749f0e290f3bd3de16e3d584859dbb02d257` | archive notice |
 | killoran-2019-strawberry | https://quantum-journal.org/papers/q-2019-03-11-129/pdf/ | 604737 | `2a1ac37dd1c06e134bc95ab7377f22246d3925f08d834ec683c4b65cb8dcb7a7` | p. 1 |
 | smith-2016-quil | https://arxiv.org/pdf/1608.03355v2 | 742692 | `7c4c83af7426e521bbc1b795bb1d13f9fcd306e9e932312d042bea2efb344e25` | pp. 1, 10 |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#272](https://github.com/alinademi/quantum-computing-central/issues/272).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

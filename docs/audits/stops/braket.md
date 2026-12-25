@@ -57,3 +57,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`.
 | braket-simulator-1-43-4 | https://raw.githubusercontent.com/amazon-braket/amazon-braket-default-simulator-python/v1.43.4/src/braket/analog_hamiltonian_simulator/rydberg/constants.py | 2455 | `385f1018a7a33314587463e671d53ec17372933fbfecd4fdf250bbbed1e44e77` | line 26 |
 | braket-simulator-1-43-4 | https://raw.githubusercontent.com/amazon-braket/amazon-braket-default-simulator-python/v1.43.4/src/braket/analog_hamiltonian_simulator/rydberg/rydberg_simulator.py | 8574 | `53b79fc7753236f1ef18266de2dc9f52b15488d54358f74fc0b5f56eeaa671f0` | lines 167-168 |
 | braket-simulator-1-43-4 | https://raw.githubusercontent.com/amazon-braket/amazon-braket-default-simulator-python/v1.43.4/src/braket/analog_hamiltonian_simulator/rydberg/rydberg_simulator_helpers.py | 25075 | `980ec0ce0391a8991794967e5245af70bf1ebaf8ef802d5d8ea6bb15f726f146` | lines 127, 660 |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#271](https://github.com/alinademi/quantum-computing-central/issues/271).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

@@ -62,3 +62,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | azure-estimator-docs | https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation | 54878 | `4c4409dd798fc1c8e516eb6a123950827179787e5a638383fc4082ee7012cd22` | physical qubits and run time |
 | powershell-environment-variables | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables | 77513 | `f9e50996d7e41649cba17799961f763b1557a0f0c64010018993d6a29c034195` | the $Env: form |
 | svore-2018-qsharp | https://arxiv.org/pdf/1803.00652v1 | 179521 | `8b1598a4c813a387c880fc2697f8b354c3c8a23192a25171c4d480113668bac6` | pp. 1, 11 |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#268](https://github.com/alinademi/quantum-computing-central/issues/268).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

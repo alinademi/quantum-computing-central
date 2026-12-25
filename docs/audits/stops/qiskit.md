@@ -64,3 +64,9 @@ Fetched on 2026-12-24, logged out, no cookies, user agent `research-reader/1.0`;
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/install-qiskit | 398421 | `874ca00b1235557c446baf95bff4c32b822e395daf93769f2749c05437a7a5c1` | install command, virtual environment |
 | qiskit-docs | https://quantum.cloud.ibm.com/docs/en/qiskit/primitives | 365716 | `2188540afd9e5d2961a83a8e4e18d7056a7ed86e4c5038c9e0f8a0be6d1c66a0` | Sampler and Estimator |
 | javadiabhari-2024-qiskit | https://arxiv.org/pdf/2405.08810v3 | 16947706 | `bf5f0f6c168ed97cd2af4dac19e0418571b9356b646a8c8001be942e0d89862d` | pp. 1-2, Fig. 1 |
+
+## Independent review, 2026-12-24, revision 2a0eea0d4777bc8dddaa6d3d2051a9d241522b3d
+
+PASS. The review is the `Review:` line for this revision on [#266](https://github.com/alinademi/quantum-computing-central/issues/266).
+
+Lesson read in full. Formulas and lab values recomputed, main numbers and quotes checked in the cited sources, page opened at 320, 390, 768 and 1280 px, light and dark. Browser suite on this revision: 1930 of 1930. Large-text sweeps run at once: seven of eight passed; the 390px light one timed out on /learn/readout-mitigation/ under load and passed when run alone. Not run: screen reader (#587).

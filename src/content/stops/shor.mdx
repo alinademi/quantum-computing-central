@@ -43,7 +43,7 @@ If r is odd or x = N − 1, pick another a. At least half of all a work.
 
 **The reduction.** Pick a at random from 1 to N − 1. If $\gcd(a,N)>1$, it is a factor. Otherwise find the order r. If r is even, put $x=a^{r/2}\bmod N$. Then $x^2\equiv1\pmod N$, and $x\not\equiv1$ because r is the smallest such power. If also $x\not\equiv-1$, N divides $(x-1)(x+1)$ but neither bracket, so
 
-$$1<\gcd(x-1,N)<N,\qquad1<\gcd(x+1,N)<N.$$
+$$1<\gcd(x\pm1,N)<N.$$
 
 A common divisor of the two brackets divides 2, and N is odd. So the two gcds share no factor, and their product is N. If $x\equiv-1$, the gcds are N and 1.
 

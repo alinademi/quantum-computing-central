@@ -36,6 +36,7 @@ test('Given every setting, then the loop, the odds, the benchmark and the fracti
   for (const v of settings) {
     const M = 2 ** +v.t, list = loop(+v.a, +v.N), r = list.length, p = odds(M, r), [first, last] = lab.run(v), name = JSON.stringify(v);
     assert.deepEqual(first.rows, [{ label: 'Successive residues', value: list.join(', ') }, { label: 'Order', value: String(r) }]);
+    assert.deepEqual(lab.run(v).map(s => s.title), ['Modular orbit', 'Read phase sample']);
     assert.deepEqual(last.distribution!.labels, p.map((_, y) => `${y}/${M}`));
     last.distribution!.p.forEach((x, y) => { assert.ok(Math.abs(x - p[y]) < 1e-12, name); assert.equal(x > 0, p[y] > 1e-12, `${name} ${y}`); });
     const [bench, ...peaks] = last.rows!;

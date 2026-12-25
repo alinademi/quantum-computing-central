@@ -128,4 +128,4 @@ export function readout(g: number, r: number, zNow: number, zAfterH: number, n =
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "With relative phase 180°, what does an ideal Hadamard followed by Z measurement read?", choices: ["Always 0", "Always 1", "50/50"], answer: sliderOdds(180)[1]===1 ? 1 : 2, why: 'Under "Relative phase: turn only the amplitude of 1", press "180°". The "Hadamard gate, then measure" batch now gives 1 every time, because the two ways to 0 cancel.'});
+export const guess = makeGuess({question: "The two amplitudes have the same size, and the relative phase is 180°. Send the qubit through a Hadamard gate, then measure. What do you read?", choices: ["Always 0", "Always 1", "50/50"], answer: sliderOdds(180)[1]===1 ? 1 : 2, why: 'Under "Relative phase: turn only the amplitude of 1", press "180°". The "Hadamard gate, then measure" batch now gives 1 every time, because the two ways to 0 cancel.'});

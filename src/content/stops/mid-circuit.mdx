@@ -17,7 +17,7 @@ Imagine a recipe that tells you to open an envelope halfway through. The number 
 
 One use is a reset. Read a qubit, flip it if the answer was 1, and leave it if the answer was 0. Now it is 0 for sure, and it can be used again like a fresh one. Another use is to let the answer choose a step for a different qubit. That choice must be quick, because waiting qubits slowly lose their state.
 
-In the lab, q0 and q1 are two qubits. First a linking step flips q1 only in the part of the wave where q0 is 1. This step is called CNOT. Then q0 is read, and you choose what a 1 does: X, which is a flip, on q1, a reset of q0, or nothing. The branch probability is the chance of the answer named in that step.
+In the lab, q0 and q1 are two qubits. A start of + is a wave with equal parts for 0 and 1, and − is the same blend with the 1 part upside down. First a linking step flips q1 only in the part of the wave where q0 is 1. This step is called CNOT. Then q0 is read, and you choose what a 1 does: X, which is a flip, on q1, a reset of q0, or nothing. The branch probability is the chance of the answer named in that step.
 
 The picture breaks here. Opening an envelope does not change the number inside. Reading a qubit usually changes its wave: only the part that fits the answer stays, also for a linked partner. And a reset gives a plain 0. It does not bring the old wave back.
 

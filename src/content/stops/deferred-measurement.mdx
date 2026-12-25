@@ -17,7 +17,7 @@ Imagine a machine that reads a number, and the number decides its next step. The
 
 There is one catch. The part that holds the number may be needed again for something else. Then first write the number on a spare slot that starts at 0, and let that slot decide the next step. Leave the slot alone until the end, and read it there. If you skip the slot, the odds can come out wrong. So waiting has a price: more slots, and all of them must stay good until the end.
 
-In the lab, the number sits in q0, the control. q1, the target, is flipped if the number is 1. With "Use q0 again?" set to Yes, q0 goes through one more step, called H, which splits and joins the parts of its wave. The spare slot is then a third qubit, q2, called the helper.
+In the lab, the number sits in q0, the control. q1, the target, is flipped if the number is 1. A start of + is a wave with equal parts for 0 and 1, and − is the same blend with the 1 part upside down. With "Use q0 again?" set to Yes, q0 goes through one more step, called H, which splits and joins the parts of its wave. The spare slot is then a third qubit, q2, called the helper.
 
 The picture breaks because the slot is not a written number. Until it is read, the parts of the wave for 0 and for 1 are both still there, each one tied to the slot. Early reading leaves only one part. So the two ways agree on the final answers, but not on everything in between. The lab shows this with a different kind of reading, called XX or ZXX. Its average can differ between the two ways. The "maximum probability gap" is the largest difference between their final odds, and it is 0.
 

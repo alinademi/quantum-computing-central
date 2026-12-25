@@ -473,3 +473,7 @@ test('landing order is a full shuffle: each step picks from all pairs that are l
   assert.deepEqual(order(() => 1 - 1e-12), plain); // the largest draw leaves every pair in place
   assert.deepEqual(order(() => 0.5).at(-1), plain[SHOTS / 2]); // half of all pairs, counted from 0
 });
+
+test('a best guess close to certain keeps one decimal', () => {
+  assert.equal(recordText(overlap(25, 45)), 'best guess right about 99.5%'); // r = cos(22.5°)²⁵, ½(1 + √(1 − r²)) = 99.520%
+});

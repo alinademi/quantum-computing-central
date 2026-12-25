@@ -1243,7 +1243,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/ea-capacity.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "6563f2527b6956f9906c105eb77ead2acf8cc0f1424145f475b926d834a08650",
+      "fingerprint": "bdfb7e41f86bc178eecf59ba6097b71ad5fa3ab77d53b6e8f258e60cb22db45b",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -1325,7 +1325,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/entanglement-swapping.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "5c89765e06f57cad4389f8da05466fe6dbdb739e692d3b8256277af799b5c78d",
+      "fingerprint": "283115990157754b07457144ea0c68833a9899f154be79a3c4bb8103f35f6c33",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3737,7 +3737,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/steering.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "71284eec137cc20bdaadec918ab1b572fbfab2dfffba657551d019c8c641d6e4",
+      "fingerprint": "30f4698321aa2a503ea3d54b610cf772401d1ce8f667630776bbfbd98f780414",
       "layout_fingerprint": "e85f800c62186f6b0b3ca24f4d09dbd221710227343c27f3168c3682ec6b6a01"
     },
     {
@@ -3759,7 +3759,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/strong-subadditivity.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "673392c1cd5a8d03bf45454767b0625425d3323a96928b8d8d6127b69a966231",
+      "fingerprint": "00ab51ea40281282fe118b51a658f42c1dfcdbb6def3ce6011faa21fbbed46d7",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3789,7 +3789,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/superactivation.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "ea503ca85f6d9d108b28fd5bc1e0c6d8adecebbd8056803fcb2ff5e370df3556",
+      "fingerprint": "c05ef3e755b606ac53bd5ac62287618c085965e7dd9ac770bb251b60eee87812",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -3805,7 +3805,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/superdense.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "a2f8560ef419fe664676ccde7d2a2a5b582dff7dd7b0e00f0167056990bff78f",
+      "fingerprint": "89c7729c2a1392bc9340c1d8dffa51d7ed1fb1fc083f3695028c3447295583bc",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {
@@ -4054,7 +4054,7 @@
       "kind": "reviewed",
       "report": "docs/audits/stops/tsirelson.md",
       "revision": "57606578db8407ce165a4a29c690c90b43decbf4",
-      "fingerprint": "7a718cd1dac558a1a693f239a5d86af50b66953511a32bd75a593a96d240d66e",
+      "fingerprint": "821cd94a8d8675e1cee7d79bc4685c15f5ec13863e8cad6847c92e02b47ca238",
       "layout_fingerprint": "8bbefb964c42c95192b7a894246490c39366d4dd53052d838dd76026cf553942"
     },
     {

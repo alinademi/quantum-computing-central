@@ -70,4 +70,5 @@ PASS. The review is the `Review:` line for this revision on [#118](https://githu
 - **What this lesson uses:** outer, combine and isPpt. Their code is the same.
 - **Before and after:** [385-reviewed-labs.mjs](../repairs/385-reviewed-labs.mjs) on both revisions gives the same output for all 24 settings, 7 invalid inputs and the Guess. The output for the seven refreshed lessons has SHA-256 `06fdc89f4507018368a0af4965b7586b04d65a506f7c18854fc458f9d3d8b7c4` on both.
 - **Tests:** 9 of 9 pass in `entanglement-swapping.test.ts`. The page loads with no problem at 320, 390, 768 and 1280 px.
+- **Layout:** the only layout change since the last record is commit `1b11dce55e54ba242d6e7b7cc0901bbe2534316c`: in `Lab.astro` the link label "Experimental source" became "Data source". It shows only when a lab has a `source`, and this lab has none.
 - **Claims:** none changed. The lesson was not read again.

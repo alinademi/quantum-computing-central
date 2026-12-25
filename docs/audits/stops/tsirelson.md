@@ -102,4 +102,5 @@ Reviewed revision of `tsirelson` for [coverage.json](../coverage.json): `2d4b9b3
 - **What this lesson uses:** eigenvalues. Their code is the same.
 - **Before and after:** [385-reviewed-labs.mjs](../repairs/385-reviewed-labs.mjs) on both revisions gives the same output for all 35 settings, 5 invalid inputs and the Guess. The output for the seven refreshed lessons has SHA-256 `06fdc89f4507018368a0af4965b7586b04d65a506f7c18854fc458f9d3d8b7c4` on both.
 - **Tests:** 10 of 10 pass in `tsirelson.test.ts`. The page loads with no problem at 320, 390, 768 and 1280 px.
+- **Layout:** the only layout change since the last record is commit `1b11dce55e54ba242d6e7b7cc0901bbe2534316c`: in `Lab.astro` the link label "Experimental source" became "Data source". It shows only when a lab has a `source`, and this lab has none.
 - **Claims:** none changed. The lesson was not read again.

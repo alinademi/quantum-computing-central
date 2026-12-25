@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/phase-gates.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md), read only after the attack below.
 
-**Verdict:** the math held. Two P2 findings, both fixed: symbols used but defined nowhere on the page or in its Needs (F1), and tests that did not see a wrong lab sentence (F2).
+**Verdict:** the math held. Three P2 findings, all fixed: symbols used but defined nowhere on the page or in its Needs (F1), and tests that did not see a wrong lab sentence (F2). The text also ruled out two choices of the Guess (F5).
 
 **Scope (curriculum):** use Z, S, T and P(φ) to change relative phase without changing computational-basis probabilities. Present at all three levels.
 
@@ -23,7 +23,7 @@
 | pg-11 | On plus: p(0) = cos²(φ/2), p(1) = sin²(φ/2) (32) | Theorem | PROVEN | φ against φ/2 | P2 | none |
 | pg-12 | The phase between P and R_Z is global alone and can matter under a control; example with control plus, target 0 (32) | Theorem, example | PROVEN; SOURCE-VERIFIED in general | Controlled P leaves the pair as it is; controlled R_Z does not | P4; Cross et al. 2022 PDF p. 13 | none |
 | pg-13 | Lab text, rows and odds (36) | Gate simulation, samples | PROVEN; tested | See Lab | Lab | F2, F4 |
-| pg-14 | Guess: plus, T, H gives 1 with a chance of about 15% | Example | PROVEN | (2 − √2)/4 = 0.1464 | P2 | F4 |
+| pg-14 | Guess: plus, T, H gives 1 with a chance of about 15% | Example | PROVEN | (2 − √2)/4 = 0.1464 | P2 | F4, F5 |
 
 Random search: 20,000 random inputs with uneven complex amplitudes and angles from −720° to 720° (own Python code, no lesson code). Largest error of any formula: 2·10⁻¹⁵ (2·10⁻¹⁴ for the power series of the exponential). A search is not a proof; the proofs follow.
 
@@ -39,7 +39,7 @@ Random search: 20,000 random inputs with uneven complex amplitudes and angles fr
 
 ## Lab
 
-All 72 settings and 3 steps (216 screens) were read from the page in Chromium, before and after the fixes, and every title, amplitude, odds, matrix row, note and end row was compared with the own numbers: no wrong value. All four Guess choices were clicked.
+All 72 settings and 3 steps (216 screens) were read from the page in Chromium, before and after the fixes, and every title, amplitude, odds, matrix row, note and end row was compared with the own numbers: no wrong value. All four Guess choices were clicked, again after F5; the settings named in the reason show 15%.
 
 Planted changes by script: 73. Before: 22 not seen, one of them the sentence that explains why H cannot tell two states apart. After: 6 not seen. The 6 were run again over the 216 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there.
 
@@ -53,6 +53,7 @@ From 1 with P(120°) the page showed "≈100%" where the value is exactly 100% (
 | F2 | P2 | `src/lib/sims/phase-gates.test.ts` | Tests did not see changed notes, labels or Guess text | 76b7dd9a3f7a41d02c513b44f98a9fda031e0d2e |
 | F3 | P3 | `phase-gates.mdx:2, 32` | "real φ in radians" missing; "relative coherence" not explained; "its 0/1 odds" gave the odds to an amplitude | 76b7dd9a3f7a41d02c513b44f98a9fda031e0d2e, e366a4e6e7192c5fef56a7fbeb8eec51c6c722b6 |
 | F4 | P3 | `src/lib/sims/phase-gates.ts:17-19, 32`, kid level | Notes used "basis input" and "standard-basis odds"; the Guess reason named no control; the kid level did not explain the lab's start states | 76b7dd9a3f7a41d02c513b44f98a9fda031e0d2e |
+| F5 | P2 | `phase-gates.ts` | The student text says that every lab angle other than 0°, 180° and 360° gives intermediate odds, which ruled out the Guess choices 0% and 100% | 01538760f131e5d4feb84912af810f9ff8d3a43a |
 
 ## Source manifest
 
@@ -69,7 +70,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -77,3 +78,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | pg-08b | R_Z(φ) = diag(e^(−iφ/2), e^(iφ/2)) (engineer) | PROVEN | R_Z(φ) = e^(−iφZ/2) and Z = diag(1, −1) |
 | pg-10b | H alone detects only the real part of a* e^(iφ) b (engineer) | PROVEN | P2 |
 | pg-13b | Kid: the starts plus, minus, plus i, minus i have two amplitudes of the same size that line up in four ways; 0 and 1 have one amplitude. Lab notes say the same in "0/1 odds" | PROVEN; tested | Relative phases 0°, 180°, 90°, −90°; P1 |
+| pg-14b | The Guess choices are 15%, 25%, 50% and 85% | PROVEN; tested | (2 − √2)/4 = 0.1464; 85% is the chance of 0 |

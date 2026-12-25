@@ -35,7 +35,7 @@ All 36 settings and three steps were set in Chromium on the old page and on the 
 
 [Batch-05](../batch-05.md), D08, had asked that a nonzero computed remainder is not printed as a plain 0. New evidence: the exact value is 0 for all six gates (P2), so 2.220e-16 is a property of the binary numbers and not of the gate. The row now says "0, apart from computer rounding below 10⁻¹⁵", which keeps D08 and is readable.
 
-The lab now opens on 0 and not on plus, so the start screen no longer shows the answer of the Guess.
+The lab now opens on 0 and not on plus, so the start screen no longer shows the answer of the Guess. The page text gives the rule (the entire state returns) but not the 50% that the Guess asks for.
 
 The change-by-change script made 69 changes; 13 are not seen. The 13 were run again over these 36 settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
@@ -67,7 +67,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

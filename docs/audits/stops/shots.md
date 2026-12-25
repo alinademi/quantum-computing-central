@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers refer to `src/content/stops/shots.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md), read only after the attack below.
 
-**Verdict:** no wrong formula or number. Four P2: the histogram was missing at every level, the lab answered its own Guess on load, the chance of a 1 was never tied to the angle control, and the kid text used terms it did not explain. Four P3. All fixed on the issue branch.
+**Verdict:** no wrong formula or number. Five P2: the histogram was missing at every level, the lab answered its own Guess on load, the chance of a 1 was never tied to the angle control, and the kid text used terms it did not explain, and the text gave the answer of the Guess. Four P3. All fixed on the issue branch.
 
 **Scope (curriculum):** read the histogram of independent identical runs; standard error scales as 1/√shots for fixed non-deterministic odds, not each realized error. The error rule was at all levels. The word and the use of a histogram were at none (F1).
 
@@ -25,6 +25,7 @@
 | sh-13 | Lab: counts, ideal chance, standard error, table (44-47) | Ideal model, software draws | PROVEN against own numbers | see Lab | Lab | F2, F3, F7 |
 | sh-14 | New: the 95% limit after N zeros is 1 − 0.05^(1/N), just below 3/N for large N | Independent, fixed p, one-sided | PROVEN | N = 1000: 0.0029912 against 0.003 | P2 | added for F6 |
 | sh-15 | New: each count of a histogram with more outcomes is binomial on its own | Independent, same odds | PROVEN | none broke | "This outcome or not" is one Bernoulli trial per shot; P1 | added for F1 |
+| sh-16 | New: the Guess, one quarter of the typical error needs 16 times as many shots | p = 0.5 | PROVEN | 4 times gives only half; at p = 0 or 1 it fails, so the question names p | P1; √(1/400) and √(1/6400) | F9 |
 
 ## Proofs
 
@@ -38,9 +39,9 @@
 
 ## Lab
 
-All 24 settings (six angles, four sizes) were driven in Chromium on the old and the new build: counts, fraction, ideal chance and the four predicted errors agree with numbers from P1 and P4. Old page: the start screen printed "predicted 0.0500" and "predicted 0.0250" for 100 and 400 shots, which is the Guess (F2). It printed the same number 0.00625 as 0.0063 at 90° and as 0.0062 at 30°, with no sign for rounding (F7).
+All 24 settings (six angles, four sizes) were driven in Chromium on the old and the new build: counts, fraction, ideal chance and the four predicted errors agree with numbers from P1 and P4. Old page: the start screen printed "predicted 0.0500" and "predicted 0.0250" for 100 and 400 shots, which is the Guess (F2). It printed the same number 0.00625 as 0.0063 at 90° and as 0.0062 at 30°, with no sign for rounding (F7). The page was opened again: the start screen shows none of the choices as the answer, each choice gave the right verdict, and the settings named in the reason show the answer.
 
-A script changed each condition, comparison, + - * /, index, call and text of `shots.ts`, one at a time. Before: 35 of 99 changes passed the tests. After: 8 of 116. A run over all angles, 20 seeds and six angles outside the list found another result for some of them: one shot was refused, and −180° gave a global minus sign. The tests added for both leave 5. The 5 were run again over 12 angles (the six of the menu and ±360°, ±540°, −180°, 720°), four sizes and 64 batches, with every draw 0, every draw 1/2, every draw 1 − 2^-53 and one seeded stream: none of them changed a text, a number, a count or the Guess there.
+A script changed each condition, comparison, + - * /, index, call and text of `shots.ts`, one at a time. Before: 35 of 99 changes passed the tests. After: 8 of 116. A run over all angles, 20 seeds and six angles outside the list found another result for some of them: one shot was refused, and −180° gave a global minus sign. The tests added for both leave 5. With the new Guess: 6 of 113. The 6 were run again over 12 angles (the six of the menu and ±360°, ±540°, −180°, 720°), four sizes and 64 batches, with every draw 0, every draw 1/2, every draw 1 − 2^-53 and one seeded stream: none of them changed a text, a number, a count or the Guess there.
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation. Size change before the first run keeps "No shots yet".
 
@@ -67,6 +68,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F6 | P3 | lines 26, 32 | sh-08: a reader who puts K/N for p gets error 0. | 1eedff70589a7ddf50c8477fcf1bc3c3692cfb43 |
 | F7 | P3 | lab readouts | Rounded numbers not marked, two roundings of one value; Guess reason named no control. | 91bd7e1dabe6018f194f4af9a6fa4b2ecb3fc906 |
 | F8 | P3 | line 2 | The description called the page an experiment. | 1eedff70589a7ddf50c8477fcf1bc3c3692cfb43 |
+| F9 | P2 | `shots.ts` | The student text gives 0.05 and 0.025 and says that four times as many shots halve the typical error, which was the answer of the Guess | 2d872e65247085038fd187208133dc13c889eb67, 6ddb8cd12857aa57a466797469698ce6fca4c1b8 |
 
 ## Not checked
 
@@ -74,7 +76,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 - Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed.
 - Hoeffding's 1963 paper itself: no lawful free copy was reached. The bound is proved and read in Duchi.
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|
@@ -82,3 +84,4 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | sh-05 | RMS defined: square, average over many batches, root | P1 |
 | sh-08, sh-14 | 0 ones in 100 shots is no proof of p = 0; about 13% of runs at p = 0.02; the 95% limit | P2 |
 | sh-13 | p = sin²(θ/2); 0% at 0°, 50% at 90°, 100% at 180° | P4 |
+| sh-16 | Guess: at p = 0.5, one quarter of the typical error needs 16 times as many shots | P1; √(1/400) = 0.05, √(1/6400) = 0.0125 |

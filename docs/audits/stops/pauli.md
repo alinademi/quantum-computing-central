@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/pauli.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md) (part D), read only after the attack below.
 
-**Verdict:** every matrix, sign, product, turn and lab number held. Three P2 findings, all fixed: the kid level had no global phase and did not say which line belongs to which gate, against the picture in the lab (F1), the half turns were stated without a reason (F2), and the Guess reason named no control (F3).
+**Verdict:** every matrix, sign, product, turn and lab number held. Four P2 findings, all fixed: the kid level had no global phase and did not say which line belongs to which gate, against the picture in the lab (F1), the half turns were stated without a reason (F2), and the Guess reason named no control (F3). The text also gave the answer of the Guess (F5).
 
 **Scope (curriculum):** use X, Y and Z as half turns on the Bloch sphere (up to global phase); X is the quantum NOT.
 
@@ -20,7 +20,7 @@
 | pa-08 | Hermitian, unitary, XY = iZ, YX = -iZ and cyclic (32) | Theorem | PROVEN, SOURCE-VERIFIED | All six ordered products, exact integers | P1; de Wolf PDF p. 210 (printed 198): anticommutation | none |
 | pa-09 | R_P(theta) = e^(-i theta P/2), R_P(pi) = -iP; the factor is global for a gate without a control (34) | Theorem | PROVEN | theta against theta/2; sign | P2 | none |
 | pa-10 | X: (x,-y,-z); Y: (-x,y,-z); Z: (-x,-y,z) (34) | Theorem | PROVEN | 100,000 random complex states, gap below 1e-12 | P3 | F2 |
-| pa-11 | Lab: amplitudes, Bloch coordinates, odds, counts; Guess: always 1 (38 to 41) | Gate simulation, samples | PROVEN; tested | See Lab | Lab | F3 |
+| pa-11 | Lab: amplitudes, Bloch coordinates, odds, counts; Guess: plus, Y, H: always 1 | Gate simulation, samples | PROVEN; tested | See Lab | Lab | F3, F5 |
 
 ## Proofs
 
@@ -32,9 +32,9 @@
 
 ## Lab
 
-All 72 settings (6 states, 3 axes, 2 second operations, 2 steps) were set in Chromium on the old page and on the new build: name of the step, amplitudes, Bloch coordinates, odds and the sum of the counts agree with a separate script. Chance 0 and chance 1 always gave 0 and 100 dots. In the picture x points to the front, y to the right and z up. The start screen shows X on 0, so it does not answer or narrow the Guess.
+All 72 settings (6 states, 3 axes, 2 second operations, 2 steps) were set in Chromium on the old page and on the new build: name of the step, amplitudes, Bloch coordinates, odds and the sum of the counts agree with a separate script. Chance 0 and chance 1 always gave 0 and 100 dots. In the picture x points to the front, y to the right and z up. The start screen shows X on 0, so it does not answer or narrow the Guess. The page was opened again: the start screen shows none of the choices as the answer, each choice gave the right verdict, and the settings named in the reason show the answer.
 
-The change-by-change script made 55 changes; 10 are not seen. The 10 were run again over the 36 menu settings and three steps of `pauli.ts`, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. All are in the search for the index of the Guess answer. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+The change-by-change script made 45 changes; 10 are not seen. The 10 were run again over the 36 menu settings and three steps of `pauli.ts`, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. All are in the search for the index of the Guess answer. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
 ## Findings
 
@@ -44,6 +44,7 @@ The change-by-change script made 55 changes; 10 are not seen. The 10 were run ag
 | F2 | P2 | `pauli.mdx:34` | The main claim of the lesson, the half turns, had no reason; "conjugates the Bloch vector" is the wrong word: the gate conjugates the matrix and turns the vector; R_P was not defined as a rotation | 3be5f1654bca11571eb294db9446040be24740ec |
 | F3 | P2 | `src/lib/sims/pauli.ts:14` | The Guess reason did not name the settings that show it | 5c1063b5d2359b15ba83f388f1e6f4d7b3eb7191 |
 | F4 | P3 | `pauli.mdx:6, 26` | "Z then H gives 1" is a measurement result; no limit of the word NOT | 3be5f1654bca11571eb294db9446040be24740ec |
+| F5 | P2 | `pauli.ts` | The myth and the student text say that Z and then H on plus gives 1, which was the answer of the Guess | f31eb4341fa485b7175ad4a17529c7382a8fa44c |
 
 
 `BlochGateStudy.astro` is shared with the lesson on rotations. Its readout wrote "-1.000" for the exact value −1 and did not say which amplitude belongs to 0 and which to 1; 7573bdee6bb62e465eb960e96518a2178a212f61 repaired both. It said "Z odds", which the kid level does not explain; since a4e50d70cae7659336fc52e36c2d1a719b25233a it says "Ideal chance of 1" (P3).
@@ -64,7 +65,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -74,3 +75,4 @@ All are teaching texts used for standard results; every formula is also proved a
 | pa-03b | X leaves plus as it is, so it does not turn every state into its opposite (student) | PROVEN | X (1, 1) = (1, 1) |
 | pa-08b | XY = iZ = -YX, YZ = iX = -ZY, ZX = iY = -XZ (engineer) | PROVEN | P1 |
 | pa-10b | The averages of Y and Z after X are minus those before, the average of X stays (engineer) | PROVEN | P3 |
+| pa-11b | Guess: plus, Y, H gives 1 every time | PROVEN; tested | Y (1, 1) = (-i, i); H then gives 0 for 0 and -i for 1 |

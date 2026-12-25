@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/rotations.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md), read only after the attack below.
 
-**Verdict:** the math held. Three P2 findings, all fixed: two missing "why" steps (F1, F2) and a readout that gave ">99.9%" for an exact 100% (F3).
+**Verdict:** the math held. Four P2 findings, all fixed: two missing "why" steps (F1, F2) and a readout that gave ">99.9%" for an exact 100% (F3). The text also gave the answer of the Guess (F7).
 
 **Scope (curriculum):** turn the Bloch vector by any angle about the x, y or z axis with RX, RY and RZ. Present at all three levels.
 
@@ -21,7 +21,7 @@
 | ro-09 | r' = cos θ r + sin θ (n × r) + (1 − cos θ) n (n · r) (34 to 37) | Theorem; n a unit vector | PROVEN | Order of the cross product; random r | P2 | F2: the product to expand and its symbols were missing |
 | ro-10 | 0 about Y by π/2 gives +X, about X gives −Y (38) | Example | PROVEN | Signs | P2 | none |
 | ro-11 | The lab varies whole degrees from −720 to 720 (38) and shows state, Bloch coordinates and odds (42) | Gate simulation, samples | FALSE for the odds in 1,048 settings | See Lab | Lab | F3, F5 |
-| ro-12 | Guess: from 0, +90° about Y points to +X | Example | PROVEN | none broke | P2 | F4 |
+| ro-12 | Guess: from 0, 120° about Y gives 1 with a chance of 75% | Example | PROVEN | 87% is the amplitude, 67% is 120/180 | sin² 60° = 3/4 | F4, F7 |
 
 Random search: 20,000 random inputs with uneven complex amplitudes and angles from −720° to 720° (own Python code, no lesson code). Largest error of any formula: 2·10⁻¹⁵ (2·10⁻¹⁴ for the power series of the exponential). A search is not a proof; the proofs follow.
 
@@ -39,9 +39,9 @@ Random search: 20,000 random inputs with uneven complex amplitudes and angles fr
 
 All 51,876 settings (6 starts, 3 axes, 1,441 angles, 2 steps) were set in Chromium, before and after the fixes, and amplitudes, coordinates, odds and counts compared with the own numbers. Before: amplitudes and coordinates right, but 1,048 settings gave "Ideal Z odds of 1 (rounded): >99.9%" where the chance is exactly 100%: 786 of them after the inverse turn from 1, and 262 with RZ on 1. After: no mismatch.
 
-The text of this readout is now made in `src/lib/sims/bloch-gate-text.ts`, with its own tests. The pauli page uses the same component: its 72 settings were read and compared too, with no mismatch. All Guess choices were clicked on both pages.
+The text of this readout is now made in `src/lib/sims/bloch-gate-text.ts`, with its own tests. The pauli page uses the same component: its 72 settings were read and compared too, with no mismatch. All Guess choices were clicked on both pages. The page was opened again: the start screen shows none of the choices as the answer, each choice gave the right verdict, and the settings named in the reason show the answer.
 
-Planted changes by script in `rotations.ts`: 44, of which 19 not seen before and 9 after. Three of the 9 are control labels that the page does not use. The other 6 were run again over the 180 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. In `bloch-gate-text.ts`: 18 changes, 2 not seen. One was a no-op and was removed. The other is "less than" against "at most" at a distance of 10⁻¹⁰ from a whole number: no whole degree gives that distance.
+Planted changes by script in `rotations.ts`: 44 with the old Guess, 19 of them not seen before. With the new Guess: 39, of which 3 are not seen. The 3 were run again over the 180 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: they changed only the control labels of the lab file, which the page does not use. In `bloch-gate-text.ts`: 18 changes, 2 not seen. One was a no-op and was removed. The other is "less than" against "at most" at a distance of 10⁻¹⁰ from a whole number: no whole degree gives that distance.
 
 ## Findings
 
@@ -53,6 +53,7 @@ Planted changes by script in `rotations.ts`: 44, of which 19 not seen before and
 | F4 | P3 | `rotations.mdx:16, 18, 24`, `rotations.ts:10` | Kid level did not link the lines to the lab's X, Y, Z; right-hand rule only named; Guess reason named no control | 7024d492462eb95115e19bf632985fee9fb68bea |
 | F6 | P3 | `rotations.mdx:18`, readout | Kid level did not say which level line is X and which is Y; the readout said "Z odds", not explained at that level | a4e50d70cae7659336fc52e36c2d1a719b25233a |
 | F5 | P3 | `src/lib/sims/rotations.test.ts` | Bloch rows and Guess text not tested | 7024d492462eb95115e19bf632985fee9fb68bea |
+| F7 | P2 | `rotations.ts` | The student and engineer texts say that 90° about Y takes 0 to the +X arrow, which was the answer of the Guess | 83247d588ddc2a8a5c2073ce9364816ceaa449c1 |
 
 The earlier audit called the readout fixed (R09). F3 is new evidence: its test looked at the numbers, not at the text on the page.
 
@@ -70,7 +71,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -79,3 +80,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | ro-04b | Right thumb along the axis, curled fingers show the way a positive angle turns the arrow (student) | PROVEN | P2: about z, x goes to y; about y, z goes to x; about x, y goes to z |
 | ro-09b | ρ = ψψ† = (I + r·σ)/2, P = n·σ, the gate sends ρ to RρR†, and the meaning of δ and ε (engineer) | PROVEN | P2; Uψ(Uψ)† = Uψψ†U† |
 | ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal chance of 1. 0, 1 and −1 are exact; numbers with decimals may be rounded | PROVEN; tested at every whole degree | Lab |
+| ro-12b | Guess: from 0, 120° about Y gives 1 with a chance of 75% | PROVEN; tested | sin² 60° = 3/4; also (1 − cos 120°)/2 |

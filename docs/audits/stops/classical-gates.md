@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/classical-gates.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md) (part C.5), read only after the attack below.
 
-**Verdict:** the truth tables, formulas and NAND circuits held. Four P2 findings, all fixed: the completeness proof had no reason in it (F1), the four-gate XOR was named but not shown (F2), the kid level did not name the gates of the lab (F3), and the lab named an input B for NOT (F4).
+**Verdict:** the truth tables, formulas and NAND circuits held. Five P2 findings, all fixed: the completeness proof had no reason in it (F1), the four-gate XOR was named but not shown (F2), the kid level did not name the gates of the lab (F3), and the lab named an input B for NOT (F4). The text also gave the answer of the Guess (F6).
 
 **Scope (curriculum):** build NOT, AND, OR, XOR and NAND circuits; prove that NAND alone is functionally complete for finite Boolean functions.
 
@@ -18,7 +18,7 @@
 | cg-06 | Constants come from a and not a; functions with no input need a source of constants (32) | Theorem | PROVEN | A circuit of two-input gates with no input wire has no first gate | P3 | none |
 | cg-07 | AND, OR, XOR, NAND lose information if only the output is kept; NOT is reversible (6, 34) | Theorem | PROVEN | 4 inputs, 2 outputs; XOR with one input kept is reversible, so the condition is needed; it is there | P4 | none |
 | cg-08 | An ideal quantum gate is unitary; (a,b,t) to (a,b,t xor f(a,b)) is its own inverse (34) | Theorem | PROVEN, SOURCE-VERIFIED | All 16 functions of two bits, all 8 inputs | P4; de Wolf PDF p. 26 (printed 14); Aaronson pp. 127, 128 | none |
-| cg-09 | Lab: tables, selected inputs, NAND steps; Guess: NAND of 1 and 1 is 0 (38 to 41) | Classical demo | PROVEN; tested | See Lab | Lab | F4, F5 |
+| cg-09 | Lab: tables, selected inputs, NAND steps; Guess: OR and NAND agree for 2 of the 4 input pairs | Classical demo | PROVEN; tested | See Lab | Lab | F4, F5, F6 |
 
 ## Proofs
 
@@ -32,9 +32,9 @@
 
 ## Lab
 
-All 20 settings (5 gates, 4 input pairs) and all three steps were set in Chromium on the old page and on the new build, and compared with values from a separate script: no wrong number on either. For NOT the old text began "Input A: 0, Input B: 0". The start screen shows the NOT table only, so it neither answers nor narrows the Guess.
+All 20 settings (5 gates, 4 input pairs) and all three steps were set in Chromium on the old page and on the new build, and compared with values from a separate script: no wrong number on either. For NOT the old text began "Input A: 0, Input B: 0". The start screen shows the NOT table only, so it neither answers nor narrows the Guess. The page was opened again: the start screen shows none of the choices as the answer, each choice gave the right verdict, and the settings named in the reason show the answer.
 
-The change-by-change script made 121 changes in the lab file; 2 are not seen by the tests. The 2 were run again over these 20 settings, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. They are the unused second digit for NOT, and a label that only the Guess search uses. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+The change-by-change script made 127 changes in the lab file; 1 is not seen by the tests. It was run again over these 20 settings, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: it changed no text, no number, no count and not the Guess there. It is the unused second digit for NOT. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
 The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end: the spoken line of this lab ended in two. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
 
@@ -47,6 +47,7 @@ The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c
 | F3 | P2 | `classical-gates.mdx:16, 18` | The kid level never said NOT, AND, OR, XOR or NAND, and the lab and the Guess use only these names | fdaa05759fb378d16a42f5dd3dca53c7b758004c |
 | F4 | P2 | `src/lib/sims/classical-gates.ts:28` | NOT has one input, and the lab text gave it an input B | c9b7846769dedd990b533e3ed0e3e4ed49c2ee53 |
 | F5 | P3 | `classical-gates.mdx:2, 3, 34`, `classical-gates.ts:29, 30, 39` | "Five gates with two input bits"; the answer left out NAND; "bijection", "deterministic"; the Guess reason did not use the names of the controls | fdaa05759fb378d16a42f5dd3dca53c7b758004c, c9b7846769dedd990b533e3ed0e3e4ed49c2ee53 |
+| F6 | P2 | `classical-gates.ts` | The kid and student texts say that NAND gives 0 only for 11, which was the whole answer of the Guess | 35623f79d9bc0ae607dd8ffe6f3a2d3674f01dc2 |
 
 
 ## Source manifest
@@ -65,7 +66,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -74,3 +75,4 @@ All are teaching texts used for standard results; every formula is also proved a
 | cg-05b | XOR(a,b) is OR(AND(NOT a, b), AND(a, NOT b)), and NAND(NAND(a,t),NAND(b,t)) with t = NAND(a,b); for 1 and 0 the gates give 1, 0, 1, 1 (student, engineer) | PROVEN; tested | P2 |
 | cg-07b | AND cannot be a quantum gate as it stands (engineer) | PROVEN | P4 |
 | cg-09b | Lab start text for NOT names input A only; notes and Guess reason | tested | Lab |
+| cg-09c | Guess: OR and NAND agree for two of the four input pairs, 01 and 10 | PROVEN; tested | OR is 0 1 1 1 and NAND is 1 1 1 0 |

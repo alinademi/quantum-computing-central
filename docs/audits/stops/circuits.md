@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers refer to `src/content/stops/circuits.mdx` at that commit. Earlier audit: [batch-06](../batch-06.md), read only after the attack below.
 
-**Verdict:** no false formula. Three P2: the matrix of the example was shown at no level, the lab used RZ without a word about it, and the first reading link shows another matrix for the same circuit with no warning. Four P3. All fixed on the issue branch.
+**Verdict:** no false formula. Four P2: the matrix of the example was shown at no level, the lab used RZ without a word about it, and the first reading link shows another matrix for the same circuit with no warning, and the text gave the answer of the Guess. Four P3. All fixed on the issue branch.
 
 **Scope (curriculum):** read wires, gates and meters left to right, and match a small circuit to its matrix. The first half was present at all levels. The match to a matrix was only a formula or an instruction, never the numbers (F1).
 
@@ -22,6 +22,7 @@
 | ci-10 | New: the matrix, and 01 and 10 trade places in Qiskit's order (34) | Same drawing, H on the top qubit | PROVEN; SOURCE-VERIFIED | Reordering rows and columns of this matrix gives the matrix of the web page, entry by entry | P3; Watrous PDF p. 74 and the web page | F3 |
 | ci-11 | New: RZ(90°) leaves the four chances as they were (26) | These circuits, all four starts | PROVEN | none broke. With H after RZ it would be false, so the text says "here" | P4 | F2 |
 | ci-12 | Lab: states, chances, gate matrix, whole matrix (38-41) | Exact simulation; software draws | PROVEN against own numbers | see Lab | Lab | F2, F7 |
+| ci-13 | New: the Guess, from 10 CNOT then H gives 01 or 11 | H on q0 | PROVEN | "00 or 11" is the result of the other order from 00 | P1 | F8 |
 
 ## Proofs
 
@@ -35,9 +36,9 @@
 
 ## Lab
 
-All 12 settings and all steps were driven in Chromium. States, chances, gate matrices and whole-circuit matrices agree with matrices from own code. Impossible results got no shots.
+All 12 settings and all steps were driven in Chromium. States, chances, gate matrices and whole-circuit matrices agree with matrices from own code. Impossible results got no shots. The page was opened again: the start screen shows none of the choices as the answer, each choice gave the right verdict, and the settings named in the reason show the answer.
 
-A script changed each condition, comparison, + - * /, index, call and text of `circuits.ts`, one at a time. Before: 10 of 33 changes passed the tests. After: 1 of 35: a changed circuit name inside the Guess falls to the RZ circuit, which has the same chance of 11 (P4). It was run again over these 12 settings and all steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: it changed no text, no number, no count and not the Guess there.
+A script changed each condition, comparison, + - * /, index, call and text of `circuits.ts`, one at a time. Before: 10 of 33 changes passed the tests. After, with the new Guess: 1 of 36, "more than" against "at least" beside the limit 10⁻¹⁰ in the Guess. It was run again over these 12 settings and all steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: it changed no text, no number, no count and not the Guess there.
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation.
 
@@ -65,13 +66,14 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | F5 | P3 | line 6 | The myth had no counterexample. | 240b1a6b4dd9be5ab1beb2e13fd7f3c48e06d0f3 |
 | F6 | P3 | line 18 | ci-07. | 240b1a6b4dd9be5ab1beb2e13fd7f3c48e06d0f3: fill each column by following one start |
 | F7 | P3 | lab, Guess | Rows and columns of the whole matrix had no names; the Guess reason did not name the control. | 8cc1c558b08e033bb999676848bdebe28faaaca0 |
+| F8 | P2 | `circuits.ts` | The student text gives the Bell pair and its column for 00, which was the answer of the Guess | a689fc12ab15d77423b18f2ec9eb6134da976eae |
 
 ## Not checked
 
 - Screen readers by hand: tracked in #587.
 - Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed; `GateLab.astro` was.
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|
@@ -80,3 +82,4 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | ci-10 | Other bit order, other matrix | P3 |
 | ci-11 | RZ(90°) changes phases only; here the chances stay | P4 |
 | ci-07 | A table with one column for each start | P1 |
+| ci-13 | Guess: from 10, CNOT then H on q0 gives 01 or 11 | P1; 10 goes to 11, then to (01 − 11)/√2 |

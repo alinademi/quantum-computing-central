@@ -37,7 +37,7 @@ Random search: 20,000 random inputs with uneven complex amplitudes and angles fr
 
 ## Lab
 
-All 4,392 settings and 4 steps (17,568 screens) were read from the page in Chromium, before and after the fixes, and every amplitude, odds, matrix row, factor and gap compared with the own numbers: no wrong value. All three Guess choices were clicked.
+All 4,392 settings and 4 steps (17,568 screens) were read from the page in Chromium, before and after the fixes, and every amplitude, odds, matrix row, factor and gap compared with the own numbers: no wrong value. All three Guess choices were clicked. The page text gives the rows of H but not the chance that the Guess asks for.
 
 Planted changes by script: 80. Before: 32 not seen. Two of them gave a wrong number on the page: the phase factor with (φ+λ)·2, and with φ−λ. After: 6 not seen. Five swap the two sides of a product or a distance, or put 0 where the right value is always 0. One reads the other entry of the Guess state, and both are 50%. The 6 were run again over the 17,496 menu settings and four steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there.
 
@@ -69,7 +69,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
+## Changed claims, 2026-12-25, revision a166137737eaa65b3aedc0e1de0160c0478f6878
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

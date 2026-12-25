@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { defaults } from './math-lab.ts';
 import { c, norm2, abs2, sub, mul, matVec, matMul, dagger, I, scale, probs, type C } from '../quantum.ts';
 import { g, gadd, gmul, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { toNumeric } from './spectral-theorem.ts';
@@ -190,4 +191,13 @@ test('only a 2 by 2 matrix gets the two rows about a maximizing input',()=>{
   const common=['Singular values (approx.)','Operator norm (approx.)','Trace norm (approx.)','Ordinary trace (exact, if square)','Rank (exact)'];
   assert.deepEqual(labels('3 0;0 -4'),[...common,'A maximizing unit input (approx.)','Length of A times that input (approx.)','Precision']);
   for(const a of ['5','3 4','3;4','1 2 3;4 5 6','1 2;3 4;5 6'])assert.deepEqual(labels(a),[...common,'Precision'],a);
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('from -100 to 100'));
+  assert.ok(hint('a').includes('one to three rows and columns, with at most two in the smaller dimension'));
+  for(const input of [{a:'100 -100;100i -100i'},{a:'1'},{a:'1 2 3;4 5 6'},{a:'1 2;3 4;5 6'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{a:'101 0;0 0'},{a:'0 0;0 -101i'},{a:'1 2 3;4 5 6;7 8 9'},{a:'1 2 3 4'},{a:'1;2;3;4'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

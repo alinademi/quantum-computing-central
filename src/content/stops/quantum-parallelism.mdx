@@ -1,6 +1,6 @@
 ---
 description: "Explore how one quantum query acts once on a superposition of inputs, yet a standard-basis measurement returns just one input-output pair."
-answer: "One coherent oracle call can evaluate a function on a superposition of inputs, but computational-basis measurement returns only one pair, not a general truth table."
+answer: "One use of an oracle for f can act on many inputs x at once and link each x to its own f(x). But reading the qubits in the standard basis gives only one pair (x, f(x)), as if one input had been picked at random. A gain over that comes from a later step in which parts of the state interfere."
 myth:
   claim: "Quantum parallelism means reading all function outputs in a single shot."
   truth: "A basis measurement reveals one input-output pair. Simply reading the queried register is like classical random sampling; quantum query advantages use coherent effects such as interference."
@@ -13,25 +13,75 @@ import { lab, guess } from '../../lib/sims/quantum-parallelism.ts';
 
 <Depth level="kid">
 
-Imagine asking a secret box many questions, each with its own amplitude, in one wave. The box changes the wave so that each question is linked to its answer. In general you cannot pull out a list containing all the answers from one query. Reading the wave once gives you only one question and its answer. Ask again with a freshly prepared wave and you may get a different pair.
+Imagine a box that knows a yes-or-no rule. You can send it many questions at once, all in one wave, where each question has its own part. The box links each question to its answer. It was used only once.
 
-What makes this useful is that waves can be brought together afterward so their contributions reinforce or cancel. The picture breaks here: a quantum box does not answer many separate classical callers. It acts on one shared quantum state.
+That sounds like getting all the answers for one use. But when you read the wave, you get one question and its answer, picked by chance, and the other parts are gone. You could do the same by picking one question at random and asking it. To get another pair, you need a new wave and another use of the box.
+
+Could a clever reading get the whole list? In general no. From a few qubits alone you can never safely read more yes-or-no answers than there are qubits, however many parts the wave has.
+
+What helps is to bring the parts of the wave together before you read, so that they add up or cancel. Then one reading can tell something about many answers together. With two questions, it can tell if both have the same answer, but not what the answers are.
+
+In the lab, q0 and q1 hold the question and q2 holds the answer. "+" means equal parts of 0 and 1, so with both on + all four questions are in the wave. The functions are rules: "zero" always says 0 and "one" always says 1, "copy x1" repeats q1, "NOT x1" says the opposite of q1, AND says 1 if both are 1, and XOR says 1 if exactly one is 1. The "bit oracle" is the box. The list f(00) to f(11) is worked out by an ordinary computer. It is not read from the qubits. The lab stops before the step where waves meet.
+
+The picture breaks because the box does not answer many separate callers. It acts once, on one shared state.
 
 </Depth>
 
 <Depth level="student">
 
-Prepare two input qubits with equal amplitudes for the four bit strings and a target in |0⟩. A single [oracle](/learn/oracles/) call links each input to the function value, preserving the four amplitudes. A standard-basis measurement gives one input-output pair selected at random, each with chance 1/4. A fresh preparation is needed for each shot.
+Put two [input qubits](/learn/multi-qubit/) in |+⟩ and a target in |0⟩. The four inputs then have amplitude 1/2 each. One [oracle](/learn/oracles/) call links each input to its value. For XOR:
 
-The truth table in this tool is supplied by the simulator for comparison, not read out of the quantum state. Changing the initial [multi-qubit state](/learn/multi-qubit/) changes the odds. Simply measuring these pairs gives the same distribution as sampling a classical input and evaluating the function. A quantum query advantage can come from using coherent interference before measurement; just querying a superposition does not establish one.
+(|00⟩ + |01⟩ + |10⟩ + |11⟩)|0⟩/2 becomes (|00, 0⟩ + |01, 1⟩ + |10, 1⟩ + |11, 0⟩)/2.
+
+All four values are in the state after one call. This is called quantum parallelism. But a standard-basis measurement gives one pair, each with chance 1/4, and the other parts are lost. Picking an input at random and calling f once gives exactly the same pairs with the same chances. With other start states the chances change, but not this fact.
+
+**Input and answer are linked.** If f has different values on the inputs in the superposition, the inputs and the target are [entangled](/learn/entanglement/). If f has the same value on all of them, they are not.
+
+**Using the superposition.** Take f with one input bit. Put the input in |+⟩ and the target in |−⟩ = (|0⟩ − |1⟩)/√2. By [phase kickback](/learn/phase-kickback/), one call leaves the input in
+
+((−1)^f(0) |0⟩ + (−1)^f(1) |1⟩)/√2.
+
+If f(0) = f(1), this is |+⟩ up to a sign for the whole state, and H turns it into |0⟩. If they differ, it is |−⟩ up to such a sign, and H gives |1⟩. So one call tells if the two values are equal. Calling f on one plain input cannot tell that, because the other value stays unknown. This is [Deutsch's algorithm](/learn/deutsch/). You learn one fact about both values, and neither value itself.
+
+The target matters. With target |0⟩ and f(0) ≠ f(1), the input is entangled with the target, and H gives 0 or 1 with equal chance. The interference is gone.
+
+**A limit.** The [Holevo bound](/learn/holevo-bound/) says that n qubits, not entangled with anything the reader already holds, give at most n bits of information. The number of amplitudes, 2^n, does not count.
+
+The lab prints the truth table next to the state. The simulator works it out separately. It is not read out of the qubits.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a uniform input on n qubits, $U_f 2^{-n/2}\sum_x|x,0\rangle=2^{-n/2}\sum_x|x,f(x)\rangle$. Measuring in the computational basis yields each pair with probability $2^{-n}$. The [Holevo bound](/learn/holevo-bound/) limits the accessible classical information encoded in an ensemble of n-qubit states to at most n bits without a shared entanglement resource, not one bit per basis amplitude. Count all qubits in the encoding: the joint oracle register above contains n input qubits plus the output qubit.
+Let $f:\{0,1\}^n\to\{0,1\}$. By linearity, one call of the bit oracle gives
 
-In the exact modern form of [Deutsch's algorithm](/learn/deutsch/), use a one-bit input in |+⟩ and a target in |−⟩. [Phase kickback](/learn/phase-kickback/) makes the input proportional to $(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle$. H followed by measurement returns $f(0)\oplus f(1)$ exactly from one ideal query. The result is a property of the function, not a list of outputs. This is how interference leverages quantum parallelism. Deutsch's 1985 original had an inconclusive outcome; [Cleve et al., section 2](https://arxiv.org/abs/quant-ph/9708016) gave the exact refinement (1997 preprint, 1998 publication). Under classical black-box access, exact parity requires two queries: one leaves the other bit undetermined. This comparison counts queries, not runtime.
+$$
+U_f\sum_xa_x|x\rangle|0\rangle=\sum_xa_x|x\rangle|f(x)\rangle .
+$$
+
+A standard-basis measurement returns $(x,f(x))$ with probability $|a_x|^2$. For uniform $a_x$ this is $2^{-n}$. It is the same as drawing $x$ from $|a_x|^2$ and calling $f$ once. The [Schmidt rank](/learn/schmidt/) between input and output is the number of different values of $f$ on the inputs with $a_x\ne0$, so the state is a product exactly when $f$ is constant there.
+
+**How much one call can tell.** Let $N=2^n$, so $f$ is a table of $N$ bits. The oracle acts as $I$ if the target is $|+\rangle$ and as the phase oracle if it is $|-\rangle$. So for any fixed start state, with any number of extra qubits, the state after one call is
+
+$$
+|v\rangle+\sum_x(-1)^{f(x)}|v_x\rangle,
+$$
+
+where the $N+1$ vectors $|v\rangle$ and $|v_x\rangle$ do not depend on $f$. All possible states lie in a space of dimension at most $N+1$. The [Holevo bound](/learn/holevo-bound/) then limits the information about $f$ to $\log_2(N+1)$ bits, not $N$. And for a uniformly random $f$, any measurement names the whole table with probability at most
+
+$$
+\frac{N+1}{2^N}.
+$$
+
+One classical call reaches $2/2^N$. The quantum value can be reached ([van Dam (1998), Eq. (12) with k = 1](https://arxiv.org/pdf/quant-ph/9805006v3#page=5)). For $n=1$ it is 3/4 against 1/2, and for $n=2$ it is 5/16 against 1/8. If something is known about $f$, for example that it is constant, one call can name the whole table.
+
+**Interference.** For $n=1$, [phase kickback](/learn/phase-kickback/) with input $|+\rangle$ and target $|-\rangle$ leaves the input in
+
+$$
+\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}.
+$$
+
+H and a measurement return $f(0)\oplus f(1)$ exactly, with one ideal query. This is the modern form of [Deutsch's algorithm](/learn/deutsch/). Deutsch's 1985 original gave no answer with probability 1/2. [Cleve et al., Section 2](https://arxiv.org/pdf/quant-ph/9708016v1#page=5) gave the exact version (1997 preprint, 1998 publication), and Tapp found a similar one independently. A classical method that is always right needs two queries, since one leaves the other value open. This comparison counts queries, not run time.
 
 </Depth>
 

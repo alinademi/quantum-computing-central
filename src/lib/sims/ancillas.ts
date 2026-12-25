@@ -21,11 +21,11 @@ export const lab:Lab={
  controls:[choice('scratch','Borrowed q3 start',['+','0','1','+i','Bell pair with q5']),choice('data','First control q0',['+','0','1']),choice('b','Second control q1',['1','0','+']),choice('c','Third control q2',['1','0','+']),choice('target','Target q4',['0','1']),choice('mode','Protocol',['All four Toffolis','First three only (clean-helper circuit)'])],
  run:v=>{
   const bell=v.scratch==='Bell pair with q5',scratch=bell?'0':v.scratch;
-  let start=product(v.data,v.b??'1',v.c??'1',scratch,v.target,...(bell?['0']:[]));
+  let start=product(v.data,v.b,v.c,scratch,v.target,...(bell?['0']:[]));
   if(bell)start=apply(apply(start,gate('H',3)),cx(3,5));
   const helper=bell?[c(Math.SQRT1_2),c(0),c(0),c(Math.SQRT1_2)]:ket(scratch);
   const target=apply(start,op('Ideal CCCX',control(X,3),0,1,2,4));
-  const label='|'+v.data+'⟩|'+(v.b??'1')+'⟩|'+(v.c??'1')+'⟩, target |'+v.target+'⟩, borrowed q3 '+(bell?'in Bell pair with q5':'|'+scratch+'⟩');
+  const label='|'+v.data+'⟩|'+v.b+'⟩|'+v.c+'⟩, target |'+v.target+'⟩, borrowed q3 '+(bell?'in Bell pair with q5':'|'+scratch+'⟩');
   const complete=v.mode==='All four Toffolis';
   const note=complete?'The triple-controlled flip is correct and the borrowed register is restored.':v.scratch==='0'?'With a clean |0⟩ helper these three Toffolis already give CCCX (compute, use, uncompute). The fourth is the price of an unknown borrowed helper.':'Without the fourth Toffoli the target receives an extra flip controlled by the original helper and third control. It can give a wrong answer or alter correlations.';
   const steps=sequence(start,complete?borrowedOps:borrowedOps.slice(0,3),note,label);
@@ -34,6 +34,6 @@ export const lab:Lab={
  }
 };
 
-const bellComplete=lab.run({scratch:'Bell pair with q5',data:'1',b:'1',c:'1',target:'0',mode:'All four Toffolis'}).at(-1)!;
-const overlap=Number(bellComplete.rows!.find(r=>r.label.startsWith('Borrowed register overlap'))!.value);
-export const guess=makeGuess({question:'How much of the original Bell-paired helper is restored by all four Toffolis?',choices:['All (squared fidelity 1)','Half (squared fidelity 1/2)','None (squared fidelity 0)'],answer:[1,.5,0].findIndex(p=>Math.abs(overlap-p)<1e-12),why:'The four gates implement the intended flip and the identity on the helper, including its reference.'});
+const dirtyOne=lab.run({scratch:'1',data:'1',b:'1',c:'1',target:'0',mode:'First three only (clean-helper circuit)'}).at(-1)!.state!;
+const targetOne=dirtyOne.reduce((t,z,i)=>t+(i&1?abs2(z):0),0);
+export const guess=makeGuess({question:'All three controls are 1 and the target is 0, so a correct circuit ends with target 1. You run only the first three gates, but the helper starts at 1 instead of 0. What does the target read?',choices:['0 every time','0 or 1 with equal chance','1 every time'],answer:[0,.5,1].findIndex(p=>Math.abs(p-targetOne)<1e-12),why:'The first gate turns the helper from 1 to 0, so the second gate does not flip the target. The third gate only restores the helper. In the lab, set "Borrowed q3 start" to 1, "First control q0" to 1 and "Protocol" to First three only (clean-helper circuit), and compare it with All four Toffolis.'});

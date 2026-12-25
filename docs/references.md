@@ -567,6 +567,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | bonnetain-2020-offline-simon | Bonnetain et al. | 2020 | Quantum Attacks without Superposition Queries: the Offline Simon's Algorithm | arXiv | Paper | Research | - | arXiv:2002.12439 | https://arxiv.org/abs/2002.12439 | - |
 | bouchard-2020-hom | Bouchard et al. | 2020 | Two-photon interference: the Hong–Ou–Mandel effect | Reports on Progress in Physics | Review | University | 10.1088/1361-6633/abcd7a | arXiv:2006.09335 | - | - |
 | bouland-2019-rcs | Bouland et al. | 2018 | On the complexity and verification of quantum random circuit sampling | Nature Physics | Paper | Research | 10.1038/s41567-018-0318-2 | arXiv:1803.04402 | https://arxiv.org/abs/1803.04402 | arXiv title: "Quantum Supremacy and the Complexity of Random Circuit Sampling" |
+| bouland-2021-inverse-free | Bouland and Giurgica-Tiron | 2021 | Efficient Universal Quantum Compilation: An Inverse-free Solovay-Kitaev Algorithm | arXiv | Preprint | Research | - | arXiv:2112.02040 | https://arxiv.org/abs/2112.02040v1 | v1 read, 3 December 2021; no journal version named on arXiv on 25 December 2026 |
 | boykin-1999-universal | Boykin et al. | 1999 | On Universal and Fault-Tolerant Quantum Computing | arXiv | Paper | Graduate | - | arXiv:quant-ph/9906054 | https://arxiv.org/abs/quant-ph/9906054 | - |
 | boykin-2003-encryption | Boykin and Roychowdhury | 2003 | Optimal encryption of quantum bits | Physical Review A | Paper | Research | 10.1103/PhysRevA.67.042317 | arXiv:quant-ph/0003059 | - | - |
 | brakerski-2021-quantumness | Brakerski et al. | 2021 | A Cryptographic Test of Quantumness and Certifiable Randomness from a Single Quantum Device | Journal of the ACM | Paper | Research | 10.1145/3441309 | arXiv:1804.00640 | https://arxiv.org/abs/1804.00640 | - |
@@ -1231,6 +1232,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | ursin-2007-144km | Ursin et al. | 2007 | Entanglement-based quantum communication over 144 km | Nature Physics | Paper | Research | 10.1038/nphys629 | arXiv:quant-ph/0607182 | - | arXiv title: "Free-Space distribution of entanglement and single photons over 144 km" |
 | vanapeldoorn-2020-sdp | van Apeldoorn et al. | 2020 | Quantum SDP-Solvers: Better upper and lower bounds | Quantum | Paper | Research | 10.22331/q-2020-02-14-230 | arXiv:1705.01843 | https://quantum-journal.org/papers/q-2020-02-14-230/ | - |
 | van-apeldoorn-2019-improved-sdp | van Apeldoorn and Gilyén | 2019 | Improvements in Quantum SDP-Solving with Applications | ICALP | Paper | Research | 10.4230/LIPIcs.ICALP.2019.99 | arXiv:1804.05058 | https://arxiv.org/abs/1804.05058 | - |
+| vandam-1998-interrogation | van Dam | 1998 | Quantum oracle interrogation: getting all information for almost half the price | Proceedings of the 39th Annual Symposium on Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1998.743486 | arXiv:quant-ph/9805006 | https://arxiv.org/abs/quant-ph/9805006v3 | v3 read 25 December 2026 |
 | vandam-2006-shift | van Dam, Hallgren and Ip | 2006 | Quantum Algorithms for Some Hidden Shift Problems | SIAM Journal on Computing | Paper | Research | 10.1137/S009753970343141X | arXiv:quant-ph/0211140 | https://arxiv.org/abs/quant-ph/0211140 | - |
 | vandenberg-2023-pec | van den Berg et al. | 2023 | Probabilistic error cancellation with sparse Pauli–Lindblad models on noisy quantum processors | Nature Physics | Paper | Research | 10.1038/s41567-023-02042-2 | arXiv:2201.09866 | - | - |
 | vandersypen-2001-shor | Vandersypen et al. | 2001 | Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance | Nature | Paper | Research | 10.1038/414883a | arXiv:quant-ph/0112176 | - | - |
@@ -2088,30 +2090,31 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | parity-measurement | watrous-2025-understanding | Repetition code revisited: Pauli observables for the repetition code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code |
 | parity-measurement | watrous-2025-understanding | Repetition codes: Bit-flip errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#bit-flip-errors |
 | hadamard-test | childs-notes | Section 16.1, The Hadamard test | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75 |
-| hadamard-test | cleve-1997-revisited | Section 1, Eq. (1.2) and Fig. 2 | https://arxiv.org/abs/quant-ph/9708016 |
-| swap-test | dewolf-notes | Section 16.6, Example 4: Quantum fingerprinting (SWAP-test) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=151 |
+| hadamard-test | cleve-1997-revisited | Section 1, Eq. (1.2) and Fig. 2: the same circuit when the data is an eigenstate of U | https://arxiv.org/pdf/quant-ph/9708016v1#page=3 |
+| swap-test | dewolf-notes | Section 16.6, Fig. 16.3: the SWAP-test | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=153 |
 | swap-test | childs-notes | Section 15.3, The swap test | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=73 |
-| swap-test | buhrman-2001-fingerprinting | Section 3, pp. 3–4, Fig. 1 | https://arxiv.org/abs/quant-ph/0102001 |
+| swap-test | buhrman-2001-fingerprinting | Section 2, pp. 3–4, Fig. 1 | https://arxiv.org/pdf/quant-ph/0102001v1#page=3 |
 | reversible | watrous-2025-understanding | Classical computations on quantum computers | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations |
 | reversible | preskill-1998-ph229-ch6 | Section 6.1.5: compute, copy the output, run backward | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17 |
+| reversible | reeb-2014-landauer | Theorem 3: Landauer's bound as an equality, with its assumptions | https://arxiv.org/pdf/1306.4352v3#page=9 |
 | oracles | watrous-2025-understanding | The query model of computation: Query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/query-model-of-computation#query-gates |
 | oracles | watrous-2025-understanding | Description of Grover's algorithm: Phase query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description#phase-query-gates |
-| oracles | cleve-1997-revisited | Section 3, Eq. (3.4), phase kickback | https://arxiv.org/abs/quant-ph/9708016 |
+| oracles | cleve-1997-revisited | Section 3, Eq. (3.5), phase kickback for n input bits | https://arxiv.org/pdf/quant-ph/9708016v1#page=7 |
 | quantum-parallelism | dewolf-notes | Section 2.3, Quantum parallelism | https://arxiv.org/pdf/1907.09415v6#page=28 |
 | quantum-parallelism | dewolf-notes | Section 15.2, Holevo's theorem: quantum encodings and their limits | https://arxiv.org/pdf/1907.09415v6#page=140 |
-| quantum-parallelism | cleve-1997-revisited | Section 2, exact Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |
+| quantum-parallelism | cleve-1997-revisited | Section 2, exact Deutsch circuit | https://arxiv.org/pdf/quant-ph/9708016v1#page=5 |
 | ancillas | childs-notes | Section 1.3, Universal gate sets (ancilla qubits) | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |
-| ancillas | aaronson-2018-qclec | Section 4.2, Quantum Circuit Notation (ancilla qubits) | https://www.scottaaronson.com/qclec.pdf#page=29 |
+| ancillas | barenco-1995-elementary | Lemma 7.2 and the note after its proof, borrowed qubits in any start state | https://arxiv.org/pdf/quant-ph/9503016v1#page=18 |
 | ancillas | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | aaronson-2018-qclec | Section 17.2, Quantum Garbage Collection | https://www.scottaaronson.com/qclec.pdf#page=135 |
 | uncomputation | preskill-1998-ph229-ch6 | Section 6.1.5: compute, copy the output, run backward | https://www.preskill.caltech.edu/ph229/notes/chap6.pdf#page=17 |
-| quantum-arithmetic | vedral-1996-arithmetic | Section III.A, carry workspace | https://arxiv.org/abs/quant-ph/9511018 |
-| quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1–4 | https://arxiv.org/abs/quant-ph/0410184 |
-| quantum-arithmetic | draper-2000-adder | Sections 3 and 5, Fourier-based addition | https://arxiv.org/abs/quant-ph/0008033 |
+| quantum-arithmetic | vedral-1996-arithmetic | Section III.A, Plain adder: carries in helpers, then undone | https://arxiv.org/pdf/quant-ph/9511018v1#page=3 |
+| quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1 to 4: MAJ, UMA and the adder with one helper | https://arxiv.org/pdf/quant-ph/0410184v1#page=2 |
+| quantum-arithmetic | draper-2000-adder | Section 5, Quantum Addition: the phases that add | https://arxiv.org/pdf/quant-ph/0008033v1#page=6 |
 | universal | dewolf-notes | Section 2.2, Universality of various sets of elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
-| universal | barenco-1995-elementary | Section VIII, exact synthesis | https://arxiv.org/abs/quant-ph/9503016 |
-| universal | boykin-1999-universal | Section 3 and Appendix B, density of H and T | https://arxiv.org/abs/quant-ph/9906054 |
+| universal | barenco-1995-elementary | Section 8: every gate from one-qubit gates and CNOT | https://arxiv.org/pdf/quant-ph/9503016v1#page=27 |
+| universal | boykin-1999-universal | Section 3, A Proof of Universality: H and T come near every one-qubit gate | https://arxiv.org/pdf/quant-ph/9906054v1#page=4 |
 | pauli-strings | watrous-2025-understanding | Pauli operations: Pauli operations on multiple qubits | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables#pauli-operations-on-multiple-qubits |
 | pauli-strings | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | pauli-rotations | whitfield-2011-simulation | Section 4.2, Quantum circuit primitives | https://arxiv.org/abs/1001.3855 |

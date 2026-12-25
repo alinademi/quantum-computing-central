@@ -46,7 +46,7 @@ All 101 chances for all pairs of the six named states and 32,000 random recipes 
 
 Rounded odds, lengths and purities now say "about". After that change 90,000 readouts (30,000 random recipes in three bases) were compared again with own numbers in Python, 0 differences, and the page gave the same text at 900 of them.
 
-The last run changed S in 349 places, one at a time; `density-matrix.test.ts` ran (only this file). The tests see 314 (262 of 319 before). Each of the other 35 was then run over the 5 recipes with all 101 chances, a grid of angles and 20,000 random recipes, in three bases, and 360 turns of the ball. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a product, `<` against `<=` at a limit that is not reached, and terms of the camera that are always 0.
+The last run changed S in 349 places, one at a time; `density-matrix.test.ts` ran (only this file). The tests see 314 (262 of 319 before). Each of the other 35 was then run over the 5 recipes with all 101 chances, a grid of angles and 20,000 random recipes, in three bases, with 100 fixed draws each, and 360 turns of the ball. Draws at the ends of the range (0, 2⁻⁵³, 10⁻⁹, 1 − 10⁻⁹, 1 − 10⁻¹⁵, 1 − 2⁻⁵³), at ½ and at each limit, with the numbers next to them, ran too. Over these settings and draws, none of the 35 changed a text, number, chance, draw or place in the drawing that was compared (numbers to 9 decimals). They are: the other order of a product, `<` against `<=` at a limit that this run did not reach, and terms of the camera that are always 0.
 
 ## Findings
 

@@ -45,7 +45,7 @@ All 101 settings of p were rebuilt: nine chances each, the readout, the three re
 
 Rounded amplitudes and odds now say "about". After that change all 101 readouts and recipe texts were compared again with own numbers in Python and on the page, 0 differences.
 
-The last run changed S in 368 places, one at a time; `mixed-states.test.ts` ran (only this file). The tests see 308 (220 before). Each of the other 60 was then run over all 101 values of p, with 0, 1, 10 and 100 shots. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): `<` against `<=` at a limit that is not reached, conditions that hold at every p, conjugates of real numbers, the other order of a product, and two descriptions of tests that are never shown.
+The last run changed S in 368 places, one at a time; `mixed-states.test.ts` ran (only this file). The tests see 308 (220 before). Each of the other 60 was then run over all 101 values of p, with 0 shots and with 1, 10 and 100 fixed random shots in each box. Draws at the ends of the range (0, 2⁻⁵³, 10⁻⁹, 1 − 10⁻⁹, 1 − 10⁻¹⁵, 1 − 2⁻⁵³), at ½ and at each limit, with the numbers next to them, ran too. Over these settings and draws, none of the 60 changed a text, number, chance, draw or place in the drawing that was compared (numbers to 9 decimals). They are: `<` against `<=` at a limit that this run did not reach, conditions that hold at every p, conjugates of real numbers, the other order of a product, and two descriptions of tests that are never shown.
 
 ## Findings
 

@@ -51,7 +51,7 @@ The arXiv pages were read on 2026-12-25 for later versions and withdrawal notes:
 
 All 4,514 settings (0 to 60 particles, 37 strengths, undo on and off) with all 25 phases were rebuilt: 0 differences in the numbers before and after. Before the fix the percents were rounded without a word (45.3% as "45%", an exact 12.5% as "13%"), and the reason of the Guess named no control. After the fix: 0 differences in 22,570 texts, and the page gave the same texts at all 4,514 settings. Hostile slider values stay in range. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels: no overflow, no console error, no automatic WCAG 2.2 AA finding. The controls work by keyboard, and the smallest is 44px.
 
-The last run changed S in 247 places, one at a time; `decoherence.test.ts` and `notation-guesses.test.ts` ran (only these two). The tests see 217 (186 of 233 before). Each of the other 30 was then run over 0 to 60 particles, 181 strengths, undo on and off, all 25 phases, and canvases from 180 to 1100px. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a product, sum, minimum or maximum, `<` against `<=` at a limit that is not reached, and a second guard for the same zero.
+The last run changed S in 247 places, one at a time; `decoherence.test.ts` and `notation-guesses.test.ts` ran (only these two). The tests see 217 (186 of 233 before). Each of the other 30 was then run over 0 to 60 particles, 181 strengths, undo on and off, all 25 phases, with 20 fixed draws per phase, and canvases from 180 to 1100px. Draws at the ends of the range (0, 2⁻⁵³, 10⁻⁹, 1 − 10⁻⁹, 1 − 10⁻¹⁵, 1 − 2⁻⁵³), at ½ and at each limit, with the numbers next to them, ran too. Over these settings and draws, none of the 30 changed a text, number, chance, draw or place in the drawing that was compared (numbers to 9 decimals). They are: the other order of a product, sum, minimum or maximum, `<` against `<=` at a limit that this run did not reach, and a second guard for the same zero.
 
 ## Findings
 
@@ -64,6 +64,7 @@ The last run changed S in 247 places, one at a time; `decoherence.test.ts` and `
 | P3 | L:56 | No link for the bound of dc-09 | [b3c0120d](https://github.com/alinademi/quantum-computing-central/commit/b3c0120dc934e81260e577ac4ebf26a433c63ac6) |
 | P3 | L:3, 30 | "Maximally mixed" and "completely mixed" now say "fully mixed" | [35fc3d5f](https://github.com/alinademi/quantum-computing-central/commit/35fc3d5ffafe8a691d691d45be4031e01e0ff4f8) |
 | P2 | T | 2 changes of the order in which the dots land were seen by no test | [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
+| P3 | S:165 | No test had a best guess between 99% and 99.9% | [f55827a8](https://github.com/alinademi/quantum-computing-central/commit/f55827a80b8619b65d33ba9b1518125904d12512) |
 
 ## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
 

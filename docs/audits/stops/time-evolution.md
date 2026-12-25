@@ -49,7 +49,7 @@ All 145,524 settings (4 starts, 181 tilts, 201 times) were rebuilt: state, point
 
 The texts for the energy and the chance to read 1 now say "≈" or "about" when they are rounded. After that change 60,604 texts were compared again with own numbers in Python, 0 differences, and the page gave the same text at 432 settings.
 
-The last run changed S in 381 places, one at a time; `time-evolution.test.ts` ran (only this file). The tests see 347 (268 before). Each of the other 34 was then run over 4 starts, 181 tilts, 201 times, both measurements, with shot counts at 15 of the tilts. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a sum, product or limit, `<` against `<=` at a limit that is not reached, a second route to the same cos 45°, and guards in the Guess.
+The last run changed S in 381 places, one at a time; `time-evolution.test.ts` ran (only this file). The tests see 347 (268 before). Each of the other 34 was then run over 4 starts, 181 tilts, 201 times, both measurements, with shot counts from 492 fixed draws at 15 of the tilts. Draws at the ends of the range (0, 2⁻⁵³, 10⁻⁹, 1 − 10⁻⁹, 1 − 10⁻¹⁵, 1 − 2⁻⁵³), at ½ and at each limit, with the numbers next to them, ran too. Over these settings and draws, none of the 34 changed a text, number, chance, draw or place in the drawing that was compared (numbers to 9 decimals). They are: the other order of a sum, product or limit, `<` against `<=` at a limit that this run did not reach, a second route to the same cos 45°, and guards in the Guess.
 
 ## Findings
 
@@ -64,10 +64,11 @@ The last run changed S in 381 places, one at a time; `time-evolution.test.ts` ra
 | P2 | S:209, 233 | A rounded energy or chance was shown as exact | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5) |
 | P2 | L:16 to 22 | Kid level: eigenstate, relative phase, T, ħω, ⟨H⟩ and the X basis stand in the lab and were not explained | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5) |
 | P2 | T; C:62 | 8 changes that alter a shown text or a draw were seen by no test; the note was in no test | [9ded3dd3](https://github.com/alinademi/quantum-computing-central/commit/9ded3dd3386dfd0cef64f168ac7b445a6c6b46f5), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
+| P2 | S:276 at 87e42735 | The note, new in this audit, said that a chance with "about" is rounded to a whole percent. False: under 1% and over 99% it has one decimal (start \|0⟩, tilt 5°, 0.50 T: "about 0.8%") | [555e5057](https://github.com/alinademi/quantum-computing-central/commit/555e505708350b678305b485b1154495c748ed4c) |
 
-## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
+## Changed claims, 2026-12-25, revision 555e505708350b678305b485b1154495c748ed4c
 
-The student level writes the phase factor of an eigenstate and says that, of the energies, only the gap matters. The engineer level says the same for a fixed measurement, defines n·σ, S and γ, explains the time-ordered product and says that the mean energy can change when H does. The kid level explains the words of the lab. The lab marks rounded energies and chances.
+The student level writes the phase factor of an eigenstate and says that, of the energies, only the gap matters. The engineer level says the same for a fixed measurement, defines n·σ, S and γ, explains the time-ordered product and says that the mean energy can change when H does. The kid level explains the words of the lab. The lab marks rounded energies and chances, and its note says when a chance keeps one decimal.
 
 ## Not checked
 

@@ -47,7 +47,7 @@ All 2166 settings (2 drives, 3 measurements, 361 angles) were rebuilt from the s
 
 The point of the state now says that it is rounded. After that change all 2166 readouts and slider texts were compared again with own numbers in Python, 0 differences, and the page gave the same text at 722 settings.
 
-The last run changed S in 265 places, one at a time; `pictures.test.ts` ran (only this file). The tests see 237 (194 of 258 before). Each of the other 28 was then run over all 2166 settings, with 0, 100 and a random number of first results. They change no text, number, chance, draw or place in the drawing (numbers compared to 9 decimals): the other order of a sum, product, inner product or limit, `<` against `<=` at a limit that is not reached, float dust, and the tolerance in the Guess.
+The last run changed S in 265 places, one at a time; `pictures.test.ts` ran (only this file). The tests see 237 (194 of 258 before). Each of the other 28 was then run over all 2166 settings, with 100 fixed draws each, and with 0 and 100 first results. Draws at the ends of the range (0, 2⁻⁵³, 10⁻⁹, 1 − 10⁻⁹, 1 − 10⁻¹⁵, 1 − 2⁻⁵³), at ½ and at each limit, with the numbers next to them, ran too. Over these settings and draws, none of the 28 changed a text, number, chance, draw or place in the drawing that was compared (numbers to 9 decimals). They are: the other order of a sum, product, inner product or limit, `<` against `<=` at a limit that this run did not reach, float dust, and the tolerance in the Guess.
 
 ## Findings
 
@@ -63,10 +63,11 @@ The last run changed S in 265 places, one at a time; `pictures.test.ts` ran (onl
 | P2 | L:16 to 34 | Kid level: the names of the two pictures, drive, observable, "commutes" and "conserved" were not explained; the student level did not say when an observable stays | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66) |
 | P3 | S:220; L:3, 40 | Rounded coordinates shown as exact; "closed" where the other lessons say "isolated" | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66) |
 | P2 | T; C:77, 78 | 2 changes that alter a shown text or a draw were seen by no test; the key and the note were in no test | [085ed23e](https://github.com/alinademi/quantum-computing-central/commit/085ed23ec76f4eac7f348fed4c02f8a3273b4b66), [e11ea360](https://github.com/alinademi/quantum-computing-central/commit/e11ea360a251313426e94a66c881f10143253509) |
+| P3 | L:38 at 87e42735 | "Conserved" was said of any observable that commutes with H. It also needs to have no time dependence of its own | [742704ff](https://github.com/alinademi/quantum-computing-central/commit/742704ffd763ae2310603ebbdc71e1d3733bdd59) |
 
-## Changed claims, 2026-12-25, revision e33818e0de80fd3e1994bac431068a17bef794ad
+## Changed claims, 2026-12-25, revision 742704ffd763ae2310603ebbdc71e1d3733bdd59
 
-Observables can change, not always do. The student level says where the turn picture stops. The engineer level names the Hadamard gate, keeps the sign of a Pauli, says why n Paulis are enough and defines the adjoint channel. The lab says "about" for a rounded chance. Kids get the names of both pictures and the words of the lab. The student level says that an observable that commutes with the Hamiltonian is conserved. The Guess asks for a 120° turn.
+Observables can change, not always do. The student level says where the turn picture stops. The engineer level names the Hadamard gate, keeps the sign of a Pauli, says why n Paulis are enough and defines the adjoint channel. The lab says "about" for a rounded chance. Kids get the names of both pictures and the words of the lab. The student level says that an observable that commutes with the Hamiltonian, and has no time dependence of its own, is conserved. The Guess asks for a 120° turn.
 
 ## Not checked
 

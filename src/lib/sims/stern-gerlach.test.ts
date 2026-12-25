@@ -269,5 +269,52 @@ test('labels name the turn of magnet 2', () => {
   assert.equal(sg.turnName(180), 'upside down'); assert.equal(sg.turnName(30), 'turned 30°');
 });
 
+test('two turned magnets in a row: only the angle between them counts', () => {
+  // up at 45 degrees, then a magnet at 105 degrees: 60 degrees apart, so 3/4 up. After down it is 1/4.
+  close(sg.screenUp(sg.predict([{ tilt: sg.rad(45), keep: 'up' }, { tilt: sg.rad(105), keep: 'both' }]))!, 0.75);
+  close(sg.screenUp(sg.predict([{ tilt: sg.rad(45), keep: 'down' }, { tilt: sg.rad(105), keep: 'both' }]))!, 0.25);
+});
+
+test('classical guess: the spot is the part of the direction along the magnet arrow', () => {
+  close(sg.classicalOffset([0, 0, 1], sg.rad(60)), 0.5);
+  close(sg.classicalOffset([1, 0, 0], sg.rad(30)), 0.5);
+  close(sg.classicalOffset([-0.6, 0, 0.8], sg.rad(90)), -0.6);
+  close(sg.classicalOffset([0, 1, 0], sg.rad(30)), 0);
+});
+
+test('shoot: a spin lands on one of two spots, a classical magnet at its own height', () => {
+  const list = (...us: number[]) => { let i = 0; return () => us[i++]; };
+  assert.deepEqual(sg.shoot('one', sg.chain('one', 0, 'up'), list(0.9)), { fate: { ports: ['up'], blockedAt: -1 }, off: 1 });
+  assert.deepEqual(sg.shoot('one', sg.chain('one', 0, 'up'), list(0.1)), { fate: { ports: ['down'], blockedAt: -1 }, off: -1 });
+  assert.deepEqual(sg.shoot('two', sg.chain('two', Math.PI, 'up'), list(0.9, 0.9)), { fate: { ports: ['up', 'down'], blockedAt: -1 }, off: -1 });
+  assert.equal(sg.shoot('two', sg.chain('two', 1, 'up'), list(0.1)).fate.blockedAt, 0);
+  // z = 2u - 1: u = 0.8 lands at 0.6 above the middle, u = 0.3 at 0.4 below it.
+  const hi = sg.shoot('classical', sg.chain('classical', 0, 'up'), list(0.8, 0)), lo = sg.shoot('classical', sg.chain('classical', 0, 'up'), list(0.3, 0));
+  close(hi.off, 0.6); close(lo.off, -0.4);
+  assert.deepEqual([hi.fate, lo.fate], [{ ports: ['up'], blockedAt: -1 }, { ports: ['down'], blockedAt: -1 }]);
+});
+
+test('report: every number and beam name, for each setup', () => {
+  assert.equal(sg.report('classical', 90, 'up', { fired: 400, blocked: [0], ups: 210, downs: 190 }), 'Classical guess, 400 atoms: if each atom were a tiny magnet of the size that makes the two spots, pointing any way, it would land anywhere on the line between the two spots, spread evenly. Real silver atoms do not do this. Pick One magnet to see.');
+  assert.equal(sg.report('one', 90, 'up', { fired: 400, blocked: [0], ups: 180, downs: 220 }), 'One magnet (Z), 400 atoms: 180 up, 220 down (45% up), and nothing in between. Theory: 50% up.');
+  assert.equal(sg.report('two', 60, 'up', { fired: 400, blocked: [190, 0], ups: 147, downs: 63 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. At magnet 2 (turned 60°): 147 up, 63 down (70% up). Theory: 75% up.');
+  assert.equal(sg.report('three', 60, 'down', { fired: 400, blocked: [190, 150, 0], ups: 12, downs: 48 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. 60 got through the down beam of magnet 2 (turned 60°). At magnet 3 (Z): 12 up, 48 down (20% up). Theory: 25% up. Down atoms are back, though magnet 1 blocked them all.');
+  assert.equal(sg.report('three', 0, 'up', { fired: 400, blocked: [190, 0, 0], ups: 210, downs: 0 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. 210 got through the up beam of magnet 2 (upright, Z). At magnet 3 (Z): 210 up, 0 down (100% up). Theory: 100% up.');
+  assert.equal(sg.report('three', 180, 'up', { fired: 400, blocked: [190, 210, 0], ups: 0, downs: 0 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. None got through the up beam of magnet 2 (upside down): for an atom that went up at magnet 1, that beam has a 0% chance.');
+});
+
+test('report: a thin beam can let no atom through by chance; no share is claimed then', () => {
+  assert.equal(sg.report('three', 15, 'down', { fired: 400, blocked: [190, 210, 0], ups: 0, downs: 0 }), 'Magnet 1 (Z) let 210 of 400 atoms through, all up. 0 got through the down beam of magnet 2 (turned 15°). At magnet 3 (Z): no atom arrived this time. Theory: 2% up.');
+});
+
+test('report: the theory share is the Born rule value at every setting', () => {
+  for (const setup of ['two', 'three'] as sg.Setup[]) for (const keep of ['up', 'down'] as sg.Port[]) for (const d of degs) {
+    const p = Math.cos((d * Math.PI) / 360) ** 2, share = setup === 'three' && keep === 'down' ? 1 - p : p;
+    if (setup === 'three' && share < 1e-12) continue;
+    const got = Number(sg.report(setup, d, keep, { fired: 9, blocked: [3, 3, 0], ups: 1, downs: 2 }).match(/Theory: (\d+)% up/)![1]);
+    assert.equal(got, Math.round(share * 100), `${setup} ${keep} ${d}`);
+  }
+});
+
 import { guess as auditGuess } from "./stern-gerlach.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Half"));
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["None", "Half", "All"]); assert.equal(auditGuess.answer, 1); assert.match(auditGuess.question, /^Keep the up beam at magnet 1 \(upright\) and the up beam at magnet 2 \(on its side\)\. Of the atoms that reach magnet 3 \(upright\), what share goes up\?$/); assert.equal(auditGuess.why, 'Press "Three magnets" and leave "Turn magnet 2" at 90°: theory says 50% up. After the sideways magnet, up and down at an upright magnet have equal odds again.'); });

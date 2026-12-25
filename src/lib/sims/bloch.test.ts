@@ -104,6 +104,13 @@ test('angles() reads back the slider angles, except phi at the poles, which is 0
   }
 });
 
+test('angles() gives phi 0 at both poles, whatever the global phase', () => {
+  for (const g of [0.7, 2, -1.1]) {
+    assert.deepEqual(b.angles([q.expi(g), q.c(0)]), { theta: 0, phi: 0 });
+    assert.deepEqual(b.angles([q.c(0), q.expi(g)]), { theta: 180, phi: 0 });
+  }
+});
+
 test('at the poles phi changes nothing: at the top the state is exactly |0⟩, at the bottom e^{iφ}|1⟩, the same up to a global phase', () => {
   for (let p = 0; p < 360; p += 5) {
     assert.deepEqual(b.stateAt(0, p), q.ket0());
@@ -169,6 +176,7 @@ test('each copy gives 0 exactly when its draw is below P(0); p0 = 1 gives all 0,
   }
   assert.equal(b.zerosIn(b.results(us, 1)), b.COPIES);
   assert.equal(b.zerosIn(b.results(us, 0)), 0);
+  assert.deepEqual(b.results([0, 0.5], 0), [1, 1], 'a draw of exactly 0 still gives 1 when P(0) is 0');
 });
 
 test('fixed draws: raising P(0) only turns 1s into 0s, never back', () => {
@@ -229,6 +237,7 @@ test('percents: known values, they add to 100, and a real chance never shows as 
   assert.deepEqual(b.percents(0), ['0%', '100%']);
   assert.deepEqual(b.percents(0.5), ['50%', '50%']);
   assert.deepEqual(b.percents(0.75), ['75%', '25%']);
+  assert.deepEqual([b.percents(0.99), b.percents(0.01)], [['99%', '1%'], ['1%', '99%']]);
   assert.deepEqual(b.percents(b.odds(1, 0)[0]), ['over 99%', 'under 1%']);
   assert.deepEqual(b.percents(b.odds(179, 0)[0]), ['under 1%', 'over 99%']);
   for (let t = 1; t < 180; t++) {
@@ -253,8 +262,10 @@ test('describe: where the point is, the odds from its height, and the counts', (
     'The point is 90° down from |0⟩ and 90° around from |+⟩, on the equator: the state |+i⟩. Its height is z = 0.00, so the odds are 50% for 0 and 50% for 1.');
   assert.equal(b.describe(0, 45, 100),
     'The point is at the top: the state |0⟩. Here φ does not appear in the state at all. Its height is z = 1.00, so the odds are 100% for 0 and 0% for 1. Of 100 fresh copies, each measured once, all 100 gave 0.');
-  assert.match(b.describe(180, 10, 0), /global phase.*z = −1\.00.*0% for 0 and 100% for 1.*all 100 gave 1\./);
-  assert.match(b.describe(150, 0), /on the bottom half/);
+  assert.equal(b.describe(180, 10, 0),
+    'The point is at the bottom: the state |1⟩. Here φ only adds a global phase, which no measurement can see. Its height is z = −1.00, so the odds are 0% for 0 and 100% for 1. Of 100 fresh copies, each measured once, all 100 gave 1.');
+  assert.equal(b.describe(150, 0),
+    'The point is 150° down from |0⟩ and 0° around from |+⟩, on the bottom half. Its height is z ≈ −0.87, so the odds are 7% for 0 and 93% for 1.');
 });
 
 // ---- Gliding between presets
@@ -312,4 +323,20 @@ test('spherePoints: n points on the unit sphere, spread with no lean to one side
 });
 
 import { guess as auditGuess } from "./bloch.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["0%", "50%", "100%"]); assert.equal(auditGuess.answer, 1); assert.equal(auditGuess.question, "What is the chance of 0 for a pure state on the equator?"); assert.equal(auditGuess.why, 'Press "|+⟩" under "Named states": the readout says the point is on the equator, so its height is z = 0.00 and the odds are 50% for 0 and 50% for 1. Then move "φ, around from |+⟩ toward |+i⟩": the odds stay 50%.'); });
+
+test('describe: the height has "=" only when two decimals are exact, else "≈"', () => {
+  // Niven's theorem: for whole degrees the cosine is a fraction only at multiples of 60 and 90 degrees.
+  const exact: Record<number, string> = { 0: '1.00', 60: '0.50', 90: '0.00', 120: '−0.50', 180: '−1.00' };
+  for (let t = 0; t <= 180; t++) for (const phi of [0, 45, 359]) {
+    const c = Math.cos(t * Math.PI / 180), shown = (c < 0 && t !== 90 ? '−' : '') + Math.abs(c).toFixed(2);
+    const want = exact[t] ? `z = ${exact[t]}` : `z ≈ ${shown}`;
+    assert.ok(b.describe(t, phi).includes(` Its height is ${want}, so the odds are `), `${t}: ${b.describe(t, phi)}`);
+  }
+  assert.ok(b.describe(5, 0).includes('z ≈ 1.00') && b.describe(175, 0).includes('z ≈ −1.00'));
+});
+
+test("a turn on its way shows whole degrees", () => {
+  // From 10° to 80° around, a third of the way: 10 + 70 / 3 = 33.33.
+  assert.deepEqual(b.between({ theta: 90, phi: 10 }, { theta: 90, phi: 80 }, 1 / 3), { theta: 90, phi: 33 });
+});

@@ -16,11 +16,11 @@ import PhaseDials from '../../components/tools/PhaseDials.astro';
 
 Picture each amplitude as an arrow, like a clock hand. A longer arrow makes its result more likely. The way it points is its phase.
 
-Start a qubit as 0, then send it through a Hadamard gate. Now it has two arrows, one for 0 and one for 1, the same length and pointing the same way.
+Start an ideal qubit, one with no errors, as 0, then send it through a Hadamard gate. Now it has two arrows, one for 0 and one for 1, the same length and pointing the same way.
 
-Turn both arrows together and nothing you can measure changes, ever. That is a global phase. Turn only one arrow and the angle between them changes. That is a relative phase.
+Turn both arrows by the same angle and nothing you can measure changes, ever. That is a global phase. Turn only one arrow and the angle between them changes. That is a relative phase.
 
-Measure right away and you still get 0 half the time. But add one more Hadamard gate first. It adds the two arrows to make the arrow for 0. Same way: they add up, and you always get 0. Opposite ways: they cancel, and you never get 0.
+Measure right away and you still get 0 half the time. But add one more Hadamard gate first. It adds the two arrows, then shrinks the sum a little, to make the arrow for 0. Same way: they add up, and you always get 0. Opposite ways: they cancel, and you never get 0. The right gate first, then the measurement: that is a way to measure in another basis.
 
 The arrows are only a picture. You never see them, only results.
 
@@ -28,11 +28,11 @@ The arrows are only a picture. You never see them, only results.
 
 <Depth level="student">
 
-A qubit started as 0, then a Hadamard gate, has amplitudes of about 0.71 for 0 and 0.71 for 1. Each is a complex number: a size and, if nonzero, an angle called its phase. The chance of a result is |amplitude|², which depends only on the size.
+An ideal qubit started as 0, then a Hadamard gate, has amplitudes of about 0.71 for 0 and 0.71 for 1. Each is a complex number: a size and, if nonzero, an angle called its phase. The chance of a result is |amplitude|², which depends only on the size.
 
 **Global phase.** Turn both amplitudes by the same angle, say 180° (both times −1). No chance changes, now or after any gates, so no experiment tells them apart: it is the same state.
 
-**Relative phase.** Turn only the amplitude for 1 by 180°, to get 0.71 and −0.71: the state |−⟩. Measured right away, it still gives 50/50. But a second Hadamard gate adds the two to make the amplitude for 0. For |+⟩ they add up: 0 every time. For |−⟩ they cancel: 1 every time. That is [interference](/learn/interference/).
+**Relative phase.** Turn only the amplitude for 1 by 180°, to get 0.71 and −0.71: the state |−⟩. Measured right away, it still gives 50/50. But a second Hadamard gate makes a new amplitude for 0: it adds the two and multiplies by about 0.71 (1/√2). For |+⟩ that is 0.71 × (0.71 + 0.71) ≈ 1: 0 every time. For |−⟩ it is 0.71 × (0.71 − 0.71) = 0: they cancel, so 1 every time. That is [interference](/learn/interference/). A Hadamard gate, then the usual measurement, measures in [another basis](/learn/bases/): |+⟩ or |−⟩ instead of |0⟩ or |1⟩.
 
 On the [Bloch sphere](/learn/bloch/), changing the relative phase turns the point around the axis through |0⟩ and |1⟩. Global phase does not move it.
 
@@ -42,7 +42,7 @@ On the [Bloch sphere](/learn/bloch/), changing the relative phase turns the poin
 
 A one-qubit state is $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2 + |\beta|^2 = 1$.
 
-**Global phase.** For any real $\gamma$, the state $e^{i\gamma}|\psi\rangle$ gives $|\langle a|e^{i\gamma}\psi\rangle|^2 = |\langle a|\psi\rangle|^2$ for every rank-one projective outcome $a$, and no gate removes the factor: $U e^{i\gamma}|\psi\rangle = e^{i\gamma} U|\psi\rangle$. For general POVM effects $E_a$, the probability $\langle\psi|E_a|\psi\rangle$ is also unchanged because the phases cancel. No experiment tells the two apart, so they are the same physical state. When $\alpha\ne 0$, pull out its phase (otherwise use the phase of $\beta$):
+**Global phase.** For any real $\gamma$, the state $e^{i\gamma}|\psi\rangle$ gives $|\langle a|e^{i\gamma}\psi\rangle|^2 = |\langle a|\psi\rangle|^2$ for every outcome $a$ of an ideal measurement in any basis, and the factor passes through every gate $U$ unchanged: $U e^{i\gamma}|\psi\rangle = e^{i\gamma} U|\psi\rangle$. For a general measurement ([POVM](/learn/povm/)) with one matrix $E_a$ per outcome, the probability $\langle\psi|E_a|\psi\rangle$ is also unchanged because the phases cancel. No experiment tells the two apart, so they are the same physical state. When $\alpha\ne 0$, pull out its phase (otherwise use the phase of $\beta$):
 
 $$
 |\psi\rangle = e^{i\gamma}\left(\cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle\right)
@@ -50,13 +50,13 @@ $$
 
 Drop $e^{i\gamma}$, and $\theta$ and $\varphi$ are the Bloch angles.
 
-**Relative phase.** $\varphi = \arg\beta - \arg\alpha$. Changing it turns the Bloch vector about the $z$ axis: the $Z$-basis odds $\cos^2\frac{\theta}{2}$ and $\sin^2\frac{\theta}{2}$ stay, but odds in other bases can change. If $\alpha$ or $\beta$ is 0 (a pole), there is no relative phase. Start at $|0\rangle$, apply $H$, then $P(\varphi) = \mathrm{diag}(1, e^{i\varphi})$ ([phase gates](/learn/phase-gates/)), then $H$ again:
+**Relative phase.** $\varphi = \arg\beta - \arg\alpha$, up to whole turns of $2\pi$. Changing it turns the Bloch vector about the $z$ axis: the $Z$-basis odds $\cos^2\frac{\theta}{2}$ and $\sin^2\frac{\theta}{2}$ stay, but odds in other bases can change. If $\alpha$ or $\beta$ is 0 (a pole), there is no relative phase. Start at $|0\rangle$, apply $H$, then $P(\varphi) = \mathrm{diag}(1, e^{i\varphi})$ ([phase gates](/learn/phase-gates/)), then $H$ again:
 
 $$
 \Pr(0) = \left|\frac{1 + e^{i\varphi}}{2}\right|^2 = \cos^2\frac{\varphi}{2}
 $$
 
-So $\varphi = 0$ ($|+\rangle$) always gives 0 and $\varphi = \pi$ ($|-\rangle$) always gives 1. This $X$-basis test sees only $\cos\varphi$, so $\varphi$ and $-\varphi$ give the same odds. The $Y$ basis distinguishes their probabilities when $\sin\varphi\ne0$ (not necessarily a single shot): measured in the $Y$ basis, this state gives $|{+i}\rangle = (|0\rangle + i|1\rangle)/\sqrt{2}$ with probability $(1 + \sin\varphi)/2$ ([other bases](/learn/bases/)).
+So $\varphi = 0$ ($|+\rangle$) always gives 0 and $\varphi = \pi$ ($|-\rangle$) always gives 1. This is a measurement in the $X$ basis, $|+\rangle$ and $|-\rangle$. It sees only $\cos\varphi$, so $\varphi$ and $-\varphi$ give the same odds. The $Y$ basis, $|{\pm i}\rangle = (|0\rangle \pm i|1\rangle)/\sqrt{2}$, gives them different odds when $\sin\varphi\ne0$: before the second $H$, the state gives $|{+i}\rangle$ with probability $(1 + \sin\varphi)/2$ ([other bases](/learn/bases/)).
 
 A phase on a whole gate is global too: $R_z(\varphi) = e^{-i\varphi/2}P(\varphi)$ acts just like $P(\varphi)$. Control that gate, though, and its phase turns relative on the control qubit ([phase kickback](/learn/phase-kickback/)).
 

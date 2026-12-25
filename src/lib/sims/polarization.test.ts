@@ -36,6 +36,10 @@ test('linear(theta) is RY(2 theta)|0>, so its Bloch vector is (sin 2theta, 0, co
   }
 });
 
+test('whole quarter turns are exact, with no rounding dust', () => {
+  assert.deepEqual([0, 90, 180, 270, -90].map((a) => pol.linear(a).map((x) => x.re + 0)), [[1, 0], [0, 1], [-1, 0], [0, -1], [0, -1]]);
+});
+
 test('orthogonal polarizations are 90 degrees apart, not 180', () => {
   for (const a of angles) close(q.abs(q.inner(pol.linear(a), pol.linear(a + 90))), 0);
 });
@@ -179,6 +183,10 @@ test('passes draws with the right chance, including for unpolarized photons', ()
   }
 });
 
+test('pileGrid keeps the largest pitch when it just fits: 10 by 10 dots of 6 px in 60 by 60', () => {
+  assert.deepEqual(pol.pileGrid(60, 60, 100), { pitch: 6, cols: 10, rows: 10 });
+});
+
 test('pileGrid fits n dots in the box', () => {
   for (const w of [30, 46, 80, 140]) for (const h of [60, 120, 200]) for (const n of [0, 1, 50, 300, 620, 1820]) {
     const g = pol.pileGrid(w, h, n);
@@ -189,4 +197,24 @@ test('pileGrid fits n dots in the box', () => {
 
 
 import { guess as auditGuess } from "./polarization.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.question, "How many incident unpolarized photons pass ideal filters at 0°, 45°, 90° on average?");
+  assert.deepEqual(auditGuess.choices, ["None", "1 in 8", "1 in 2"]);
+  assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8");
+  assert.equal(auditGuess.why, 'Tick "Add filter B" and leave "Angle of filter B" at 45°: the readout predicts about 12.5%, which is 1 in 8. Each of the three filters passes half of the photons that reach it.');
+});
+
+test('lab text: percents keep tiny chances apart from zero', () => {
+  assert.deepEqual([0, 0.0003, 0.001, 0.125, 0.09375, 1].map(pol.pct1), ['0%', 'under 0.1%', 'about 0.1%', 'about 12.5%', 'about 9.4%', '100%']);
+});
+
+// By hand: 1/2 x cos^2(30) x cos^2(60) = 1/2 x 3/4 x 1/4 = 3/32 = 9.375%.
+test('lab text: the prediction and formula for B out, B at 30, 120 and 90 degrees', () => {
+  assert.equal(pol.readout(null, [510, 0, 490, 0]), 'A at 0° and C at 90°, crossed. B is out. Of 1,000 lamp photons, A stopped 510, C stopped 490, and 0 reached the screen (0%). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ½ × cos²90°: 0%.');
+  assert.equal(pol.readout(30, [500, 124, 282, 94]), 'A at 0°, B at 30°, C at 90°. Of 1,000 lamp photons, A stopped 500, B stopped 124, C stopped 282, and 94 reached the screen (about 9.4%). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ½ × cos²30° × cos²60°: about 9.4%.');
+  assert.equal(pol.readout(120, [0, 0, 0, 0]), 'A at 0°, B at 120°, C at 90°. Of 0 lamp photons, A stopped 0, B stopped 0, C stopped 0, and 0 reached the screen (no shots yet). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ½ × cos²60° × cos²30°: about 9.4%.');
+  assert.equal(pol.readout(90, [5, 5, 0, 0]), 'A at 0°, B at 90°, C at 90°. Of 10 lamp photons, A stopped 5, B stopped 5, C stopped 0, and 0 reached the screen (0%). Ideal lamp photons are unpolarized, so A passes half. Born rule prediction: ½ × cos²90° × cos²0°: 0%.');
+  // The number that the Guess reason names: 1/2 x 1/2 x 1/2 = 12.5%.
+  assert.ok(pol.readout(45, [0, 0, 0, 0]).endsWith('Born rule prediction: ½ × cos²45° × cos²45°: about 12.5%.'));
+  assert.deepEqual([null, 0, 1, 45, 135, 180].map(pol.predicted), ['0%', '0%', 'under 0.1%', 'about 12.5%', 'about 12.5%', '0%']);
+});

@@ -123,9 +123,9 @@ export function readout(g: number, r: number, zNow: number, zAfterH: number, n =
     const who = gw === 0 ? `This is ${name}.` : gw === 180 ? `This is −1 times ${name}, the same state as ${name}.` : `This is ${name} times a global phase, the same state as ${name}.`;
     parts.push(`${who} A Hadamard gate sends it to ${name === '|+⟩' ? 0 : 1} every time.`);
   }
-  if (wrapDeg(r) === 90 || wrapDeg(r) === 270) parts.push('After a Hadamard gate, 90° and 270° give the same odds. Their Y-basis probabilities differ.');
+  if (wrapDeg(r) === 90 || wrapDeg(r) === 270) parts.push('After a Hadamard gate, 90° and 270° give the same odds. A measurement that asks |+i⟩ or |−i⟩ would tell them apart every time.');
   return parts.join(' ');
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "With relative phase 180°, what does an ideal Hadamard followed by Z measurement read?", choices: ["Always 0", "Always 1", "50/50"], answer: sliderOdds(180)[1]===1 ? 1 : 2, why: 'Under "Relative phase: turn only the amplitude of 1", press "180°". The "Hadamard gate, then measure" batch now gives 1 every time, because the two ways to 0 cancel.'});
+export const guess = makeGuess({question: "The two amplitudes have the same size, and the relative phase is 180°. Send the qubit through a Hadamard gate, then measure. What do you read?", choices: ["Always 0", "Always 1", "50/50"], answer: sliderOdds(180)[1]===1 ? 1 : 2, why: 'Under "Relative phase: turn only the amplitude of 1", press "180°". The "Hadamard gate, then measure" batch now gives 1 every time, because the two ways to 0 cancel.'});

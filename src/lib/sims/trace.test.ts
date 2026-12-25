@@ -86,3 +86,42 @@ test('lab defaults, malformed and rectangular input, large exact shear',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "5");
 });
+
+test('lab shows the hand-worked products and the matrix in new coordinates',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'1 2;3 4',b:'0 1;0 0',t:'1'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'AB':'[0, 1] [0, 3]','BA':'[3, 4] [0, 0]','Trace of AB':'3','Trace of BA':'3','New basis columns S':'[1, 1] [0, 1]','Same map in new coordinates S⁻¹AS':'[-2, -4] [3, 7]'}))assert.equal(shown[label],value,label);
+});
+
+test('each wrong input gets its own message',()=>{
+  assert.throws(()=>trace(M('1 2')),{name:'InputError',message:'Trace needs a square matrix with at least one row.'});
+  for(const bad of ['1 2','1;2','5'])
+    assert.throws(()=>shearBasis(M(bad),1n),{name:'InputError',message:'The basis change in this lab needs a 2 by 2 matrix.'});
+  for(const key of ['a','b'])for(const bad of ['1 2','1;2','5'])
+    assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:bad}),{name:'InputError',message:'This lab needs two 2 by 2 matrices.'});
+  for(const [key,start] of [['a','Matrix A, row 1'],['b','Matrix B, row 1'],['t','Basis tilt t']])
+    assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries.
+  assert.deepEqual(mathLab.run({a:'1 2+i;i 3',b:'2 1;1-i -1',t:'-2'}).slice(0,8).map(r=>[r.label,r.value]),[
+    ['Trace of A','4'],
+    ['AB','[5-i, -1-i] [3-i, -3+i]'],
+    ['BA','[2+i, 7+2i] [1-2i, -i]'],
+    ['Trace of AB','2'],
+    ['Trace of BA','2'],
+    ['New basis columns S','[1, -2] [0, 1]'],
+    ['Same map in new coordinates S⁻¹AS','[1+2i, 6-3i] [i, 3-2i]'],
+    ['Trace of S⁻¹AS','4'],
+  ]);
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('2 by 2'));
+  assert.ok(hint('b').includes('from -1000 to 1000'));
+  assert.ok(hint('t').includes('up to nine digits'));
+  for(const input of [{b:'1000 -1000;1000i -1000i'},{t:'999999999'},{t:'-999999999'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{b:'1001 0;0 0'},{b:'0 0;0 -1001i'},{t:'1000000000'},{a:'1 0 0;0 1 0;0 0 1'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
+});

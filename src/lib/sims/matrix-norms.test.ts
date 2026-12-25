@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { defaults } from './math-lab.ts';
 import { c, norm2, abs2, sub, mul, matVec, matMul, dagger, I, scale, probs, type C } from '../quantum.ts';
 import { g, gadd, gmul, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { toNumeric } from './spectral-theorem.ts';
@@ -111,6 +112,11 @@ test('lab displays computed norms and supports or rejects shape appropriately',(
   for(const s of ['','1 2 3;4 5 6;7 8 9','101','2.5'])assert.throws(()=>mathLab.run({a:s}));
 });
 
+test('a comma is refused, and the hint does not give it a meaning',()=>{
+  for(const a of ['1,2','1,2;3,4'])assert.throws(()=>mathLab.run({a}),/comma/);
+  assert.doesNotMatch(mathLab.controls[0].hint??'',/comma|1,2/);
+});
+
 test('submultiplicativity and accumulated unitary gate error bound',()=>{
   const a=get('1 2;3 4'),b=get('2 i; -i 1');
   assert.ok(matrixNorms(multiply(a,b)).operator<=matrixNorms(a).operator*matrixNorms(b).operator+svdTolerance);
@@ -156,6 +162,42 @@ test('trace distance equals the optimal two-outcome probability difference',()=>
   }
 });
 
+test('each readout row shows its own quantity',()=>{
+  // Values from a separate 50-digit program using the 2 by 2 minors.
+  const rows=mathLab.run({a:'2-i 3;4 -i'}),value=(i:number)=>rows[i].value;
+  assert.equal(value(0),'4.868327201, 2.701738379');
+  assert.equal(value(1),'4.868327201');
+  assert.equal(value(2),'7.570065579');
+  assert.equal(value(3),'2-2i');
+  assert.equal(value(4),'2');
+  assert.equal(value(6),'4.868327201');
+  // The displayed input is fixed only up to a phase, so check what it does.
+  const v=value(5).slice(1,-2).split(', ').map(s=>{
+    const [,re,sign,im]=/^([\d.-]+)(?: ([+-]) ([\d.]+)i)?$/.exec(s)!;
+    return c(Number(re),Number((sign??'')+(im??0)));
+  });
+  near(norm2(v),1);
+  near(Math.sqrt(norm2(matVec(toNumeric(get('2-i 3;4 -i')),v))),4.868327201);
+  // Rank one with two rows, so the rank is not the number of rows.
+  assert.deepEqual(mathLab.run({a:'1 2 3;2 4 6'}).slice(0,5).map(r=>r.value),
+    ['8.366600265, 0','8.366600265','8.366600265','Undefined for a non-square matrix.','1']);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "4");
+});
+
+test('only a 2 by 2 matrix gets the two rows about a maximizing input',()=>{
+  const labels=(a:string)=>mathLab.run({a}).map(r=>r.label);
+  const common=['Singular values (approx.)','Operator norm (approx.)','Trace norm (approx.)','Ordinary trace (exact, if square)','Rank (exact)'];
+  assert.deepEqual(labels('3 0;0 -4'),[...common,'A maximizing unit input (approx.)','Length of A times that input (approx.)','Precision']);
+  for(const a of ['5','3 4','3;4','1 2 3;4 5 6','1 2;3 4;5 6'])assert.deepEqual(labels(a),[...common,'Precision'],a);
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('from -100 to 100'));
+  assert.ok(hint('a').includes('one to three rows and columns, with at most two in the smaller dimension'));
+  for(const input of [{a:'100 -100;100i -100i'},{a:'1'},{a:'1 2 3;4 5 6'},{a:'1 2;3 4;5 6'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{a:'101 0;0 0'},{a:'0 0;0 -101i'},{a:'1 2 3;4 5 6;7 8 9'},{a:'1 2 3 4'},{a:'1;2;3;4'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { defaults } from './math-lab.ts';
 import { g, gadd, gmul, adjoint, multiply, type GMatrix } from './conjugate-transpose.ts';
-import { parseSpectralMatrix, spectralDecomposition, spectralTolerance } from './spectral-theorem.ts';
+import { parseSpectralMatrix, spectralDecomposition, spectralTolerance, matrixGap, toNumeric, checkErrorText } from './spectral-theorem.ts';
+import { matMul, dagger } from '../quantum.ts';
 import { guess, positiveStatus, quadraticForm, complement, isEffect, mathLab } from './positive-matrices.ts';
 
 const get=(s:string)=>parseSpectralMatrix(s);
@@ -107,4 +109,79 @@ test('density and measurement effects: trace one and a bound by identity are dis
 
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "No");
+});
+
+test('lab shows hand-worked rows: a positive definite matrix, a projector and a matrix that is not Hermitian',()=>{
+  const cases:[string,string,Record<string,string>][]=[
+    ['2 i;-i 2','1 i',{'Hermitian?':'Yes','v†Av (exact)':'2','Positive semidefinite?':'Yes','Positive definite?':'Yes','Diagonal entries (exact)':'2, 2','Determinant (exact)':'3','Eigenvalues (approx.)':'3, 1',
+      'Can A be one of two measurement effects?':'No: A and I − A must both be positive semidefinite.'}],
+    ['1 0;0 0','0 1',{'v†Av (exact)':'0','Positive semidefinite?':'Yes','Positive definite?':'No','Determinant (exact)':'0','Eigenvalues (approx.)':'1, 0',
+      'Can A be one of two measurement effects?':'Yes: A and I − A are both positive semidefinite.'}],
+  ];
+  for(const [a,v,rows] of cases){
+    const shown=Object.fromEntries(mathLab.run({a,v}).map(r=>[r.label,r.value]));
+    for(const [label,value] of Object.entries(rows))assert.equal(shown[label],value,a+' '+label);
+  }
+  assert.match(mathLab.run({a:'1 2;3 4',v:'1 1'}).find(r=>r.label==='Hermitian?')!.value,/^No/);
+});
+
+test('lab prints each answer of every yes or no row',()=>{
+  const requires='Requires a nonzero positive semidefinite A.';
+  const cases:[string,string,string,string,string,string][]=[
+    // A, Hermitian, semidefinite, definite, density row, effect
+    ['0 0;0 0','Yes','Yes','No',requires,'Yes'],['1 0;0 1','Yes','Yes','Yes','[1, 0] [0, 1] / 2','Yes'],
+    ['1 -1;-1 1','Yes','Yes','No','[1, -1] [-1, 1] / 2','No'],['1 2;2 1','Yes','No','No',requires,'No'],
+    ['-1 0;0 0','Yes','No','No',requires,'No'],['0 0;0 -1','Yes','No','No',requires,'No'],['-1 0;0 -1','Yes','No','No',requires,'No'],
+  ];
+  for(const [a,hermitian,psd,pd,density,effect] of cases){
+    const shown=Object.fromEntries(mathLab.run({a,v:'1 0'}).map(r=>[r.label,r.value]));
+    assert.deepEqual([shown['Hermitian?'],shown['Positive semidefinite?'],shown['Positive definite?'],shown['Density matrix A / trace(A)']],[hermitian,psd,pd,density],a);
+    assert.equal(shown['Can A be one of two measurement effects?'],effect==='Yes'?'Yes: A and I − A are both positive semidefinite.':'No: A and I − A must both be positive semidefinite.',a);
+  }
+  // Not Hermitian: a triangle, a wrong sign of the imaginary part, and a complex diagonal entry in each place.
+  for(const a of ['2 1;0 2','2 i;i 2','2+i 0;0 2','2 0;0 2+i']){
+    const rows=mathLab.run({a,v:'1 0'});
+    assert.deepEqual(rows.filter((_,j)=>j!==1).map(r=>r.value),['No: not positive semidefinite.','No','No'],a);
+  }
+});
+
+test('each wrong input gets its own message, and the printed check is the computed one',()=>{
+  const shape={name:'InputError',message:'Enter a 2 by 2 matrix.'},pair={name:'InputError',message:'Enter two entries for the test vector, separated by a space.'};
+  for(const bad of [[[g(1n),g(0n)]],[[g(1n)],[g(1n)]]])assert.throws(()=>positiveStatus(bad),shape);
+  assert.throws(()=>quadraticForm(parseSpectralMatrix('1 0;0 1'),[g(1n)]),{name:'InputError',message:'Enter a vector with two entries.'});
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',v:'1'}),pair);
+  assert.throws(()=>mathLab.run({a:'1 0;0 1',v:'x'}),/^InputError: Test vector v, row 1/);
+  const a=parseSpectralMatrix('2 i;-i 2'),s=spectralDecomposition(a)!;
+  const gap=matrixGap(matMul(dagger(s.u),matMul(toNumeric(a),s.u)),s.d);
+  assert.ok(gap>0,'choose an input with a rounding error');
+  assert.equal(mathLab.run({a:'2 i;-i 2',v:'1 0'}).find(r=>r.label==='max |U†AU − D|')!.value,checkErrorText(gap));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries; the eigenvalues are 5/2 ± √21/2.
+  assert.deepEqual(mathLab.run({a:'3 1-2i;1+2i 2',v:'1+i 2'}).slice(0,9).map(r=>[r.label,r.value]),[
+    ['Hermitian?','Yes'],
+    ['v†Av (exact)','10'],
+    ['Positive semidefinite?','Yes'],
+    ['Positive definite?','Yes'],
+    ['Diagonal entries (exact)','3, 2'],
+    ['Determinant (exact)','1'],
+    ['Eigenvalues (approx.)','4.791287847, 0.208712153'],
+    ['Density matrix A / trace(A)','[3, 1-2i] [1+2i, 2] / 5'],
+    ['Can A be one of two measurement effects?','No: A and I − A must both be positive semidefinite.'],
+  ]);
+  // By hand: the traces are 2 + 1 = 3, 1 + 0 = 1 and 0 + 1 = 1.
+  for(const [a,diagonal,density] of [['2 1;1 1','2, 1','[2, 1] [1, 1] / 3'],['1 0;0 0','1, 0','[1, 0] [0, 0] / 1'],['0 0;0 1','0, 1','[0, 0] [0, 1] / 1']]){
+    const shown=Object.fromEntries(mathLab.run({a,v:'1 0'}).map(r=>[r.label,r.value]));
+    assert.deepEqual([shown['Diagonal entries (exact)'],shown['Density matrix A / trace(A)']],[diagonal,density],a);
+  }
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('between -100 and 100'));
+  assert.ok(hint('v').includes('between -1000 and 1000'));
+  for(const input of [{a:'100 100i;-100i -100'},{v:'1000 -1000'},{v:'1000i -1000i'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{a:'101 0;0 0'},{a:'0 101i;-101i 0'},{v:'1001 0'},{v:'0 -1001i'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

@@ -35,7 +35,7 @@ A zero eigenvalue is allowed, but a zero eigenvector is not. A repeated eigenval
 
 <Depth level="engineer">
 
-For $A\in\mathbb C^{n\times n}$ with $n\geq1$, a pair $(\lambda,v)$ consists of an eigenvalue $\lambda\in\mathbb C$ and eigenvector $v\in\mathbb C^n\setminus\{0\}$ exactly when $Av=\lambda v$. The eigenspace of λ is $\ker(A-\lambda I)$; it includes zero, although zero is never an eigenvector. The characteristic polynomial has degree n and therefore at least one complex root by the fundamental theorem of algebra. Such a nonzero solution exists if and only if $\det(A-\lambda I)=0$.
+For $A\in\mathbb C^{n\times n}$ with $n\geq1$, a pair $(\lambda,v)$ consists of an eigenvalue $\lambda\in\mathbb C$ and eigenvector $v\in\mathbb C^n\setminus\{0\}$ exactly when $Av=\lambda v$. The eigenspace of λ is $\ker(A-\lambda I)$; it includes zero, although zero is never an eigenvector. Such a nonzero solution exists if and only if $\det(A-\lambda I)=0$. The characteristic polynomial $\det(A-\lambda I)$ has degree n and therefore at least one complex root by the fundamental theorem of algebra.
 
 For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the characteristic polynomial is
 
@@ -43,7 +43,7 @@ $$
 \det(A-\lambda I)=\lambda^2-(a+d)\lambda+ad-bc=(a-\lambda)(d-\lambda)-bc.
 $$
 
-With real entries let $t=a+d$, $\Delta=t^2-4(ad-bc)$. Then $\lambda=(t\pm\sqrt\Delta)/2$, using the nonnegative real root if $\Delta\ge0$, and $i\sqrt{-\Delta}$ if $\Delta<0$. For $b\ne0$, $(b,\lambda-a)^T$ is a nonzero eigenvector; for $b=0,c\ne0$, use $(\lambda-d,c)^T$. A diagonal matrix admits the coordinate vectors as eigenvectors. In particular a scalar matrix $A=aI$ makes every nonzero vector an eigenvector for a.
+With real entries let $t=a+d$ (the trace) and $\Delta=t^2-4(ad-bc)$ (the discriminant). Then $\lambda=(t\pm\sqrt\Delta)/2$, using the nonnegative real root if $\Delta\ge0$, and $i\sqrt{-\Delta}$ if $\Delta<0$. For $b\ne0$, $(b,\lambda-a)^T$ is a nonzero eigenvector; for $b=0,c\ne0$, use $(\lambda-d,c)^T$. A diagonal matrix admits the coordinate vectors as eigenvectors. In particular a scalar matrix $A=aI$ makes every nonzero vector an eigenvector for a.
 
 The example above gives $t=4$, $\Delta=4$ and $\lambda=3,1$. A repeated root need not give two independent eigenvectors: $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only the eigenvalue 1 and a one-dimensional eigenspace. For $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, the roots are $\pm i$, so restricting to real eigenvectors would miss them. A singular square matrix has eigenvalue 0.
 

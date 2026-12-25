@@ -74,9 +74,9 @@ export const mathLab: MathLab = {
   run:({a})=>{
     const result=eigenpairs(parseReal2(a));
     return [
-      {label:'Trace',value:String(result.trace)},
-      {label:'Determinant',value:String(result.determinant)},
-      {label:'Discriminant',value:String(result.delta)},
+      {label:'Trace t = a + d',value:String(result.trace)},
+      {label:'Determinant ad − bc',value:String(result.determinant)},
+      {label:'Discriminant Δ = t² − 4(ad − bc)',value:String(result.delta)},
       ...result.pairs.map((pair,index)=>({label:'Eigenvalue and vector '+(index+1),value:formatRadical(pair.lambda)+'; '+formatVector(pair.vector)})),
       {label:'Eigenvectors',value:result.scalar?'Every nonzero vector': result.pairs.length===1?'All nonzero multiples of the listed vector':'All nonzero multiples of either listed vector'},
       {label:'Precision',value:'Exact; square roots are left symbolic'},

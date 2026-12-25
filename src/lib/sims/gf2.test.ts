@@ -121,7 +121,7 @@ test('a unique solution, every label, and every message',()=>{
   assert.deepEqual(controls(),[['Coefficient matrix A','110;101','One bit string per row, separated by semicolons. At most 12 rows and columns.'],['Right side b','10','One bit per equation, no separators.']]);
   // A semicolon after the last row adds no row.
   for(const rows of ['110;101;',' 110 ; 101 ; '])assert.deepEqual(table({rows}),table({}));
-  for(const v of [{rows:''},{rows:';'},{rows:'110;;101'},{rows:'110;12'},{right:''},{right:'1,0'}])
+  for(const v of [{rows:''},{rows:';'},{rows:'110;;101'},{rows:'110;12'},{right:''},{right:'1,0'}] as Record<string,string>[])
     assert.equal(refusal(v),'Each row and the right side must be one or more bits, 0 or 1.');
   assert.equal(refusal({rows:'110;10'}),'Every row needs the same number of bits.');
   for(const right of ['1','100'])assert.equal(refusal({right}),'The right side needs one bit for each equation.');

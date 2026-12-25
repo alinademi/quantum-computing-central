@@ -128,7 +128,7 @@ test('every row for addition, every label, and every message',()=>{
   assert.deepEqual(mathLab.controls[4].options,names);assert.deepEqual(mathLab.controls[5].options,names);
   for(const N of ['0','65','x'])assert.equal(refusal({N}),'Modulus N must be a whole number from 1 to 64.');
   assert.equal(table({N:'64'})['Order of a / group size'],'16 / 32'); // 3 has order 2^(6-2) modulo 2^6
-  for(const v of [{a:'2'},{b:'2'}])assert.equal(refusal(v),'For multiplication choose a and b coprime to N. Otherwise select addition.');
+  for(const v of [{a:'2'},{b:'2'}] as Record<string,string>[])assert.equal(refusal(v),'For multiplication choose a and b coprime to N. Otherwise select addition.');
   assert.equal(refusal({a:'x'}),'a must be an integer of at most 40 digits.');assert.equal(refusal({b:'x'}),'b must be an integer of at most 40 digits.');
   const M=residueGroup(8n,'multiply');
   assert.equal(failure(()=>generatedSubgroup(M,2n)),'Choose an element of the group.');

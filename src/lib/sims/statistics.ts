@@ -89,12 +89,22 @@ export function confidenceInterval(n:number,k:number,alpha:Rational):{lower:bigi
 function gridText(x:bigint):string {
   return (x/GRID)+'.'+(x%GRID).toString().padStart(6,'0');
 }
+/** Six digits, never in e-notation: inputs keep every nonzero value above 10⁻¹¹ in size. */
+const decimal=(x:number):string=>Math.abs(x)<1e-6?x.toFixed(12).replace(/0+$/,''):x.toPrecision(6);
+const toNumber=(v:Rational):number=>Number(v.num)/Number(v.den);
+/** Long fractions are shown rounded so they can be read. */
+function fractionValue(v:Rational):string {
+  const exact=formatFraction(v);
+  return exact.length<=12?exact:'≈ '+decimal(toNumber(v));
+}
 function radical(v:Rational):string {
-  return v.num===0n?'0':'√('+formatFraction(v)+')';
+  if(v.num===0n)return '0';
+  const exact=formatFraction(v),rounded='≈ '+decimal(Math.sqrt(toNumber(v)));
+  return exact.length<=12?'√('+exact+') '+rounded:rounded;
 }
 function pText(p:Rational):string {
   const exact=formatFraction(p);
-  if(exact.length<=32)return exact+' (exact)';
+  if(exact.length<=12)return exact+' (exact)';
   if(p.num*GRID<p.den)return '0 < p-value < 0.000001';
   // Print nearest grid point, but do not imply a probability smaller than one is exact one.
   const nearest=(2n*p.num*GRID+p.den)/(2n*p.den);
@@ -113,19 +123,19 @@ export const mathLab:MathLab={
     {key:'confidence',label:'Confidence level',initial:'95',options:[{value:'90',label:'90%'},{value:'95',label:'95%'},{value:'99',label:'99%'}]},
   ],
   run:values=>{
-    const n=Number(parseInteger(values.n,'Number of shots',3)),k=Number(parseInteger(values.k,'Count of ones',3));
+    const n=Number(parseInteger(values.n,'Number of shots',9)),k=Number(parseInteger(values.k,'Count of ones',9));
     const p0=parseProbability(values.p0),alpha=fraction(100n-BigInt(values.confidence),100n);
     const phat=estimate(n,k),p=equalTailPValue(n,k,p0),interval=confidenceInterval(n,k,alpha);
     return [
       {label:'Observed fraction of ones (sample mean)',value:formatFraction(phat)},
-      {label:'Observed fraction minus the claimed probability',value:formatFraction(fraction(phat.num*p0.den-p0.num*phat.den,phat.den*p0.den))},
-      {label:'Standard error if p₀ is true (exact)',value:radical(samplingVariance(n,p0))},
-      {label:'Plug-in standard error estimate (exact)',value:radical(samplingVariance(n,phat))},
+      {label:'Observed fraction minus the claimed probability',value:fractionValue(fraction(phat.num*p0.den-p0.num*phat.den,phat.den*p0.den))},
+      {label:'Standard error if p₀ is true',value:radical(samplingVariance(n,p0))},
+      {label:'Plug-in standard error estimate',value:radical(samplingVariance(n,phat))},
       {label:values.confidence+'% Clopper-Pearson confidence interval',value:'['+gridText(interval.lower)+', '+gridText(interval.upper)+'] (outward rounded)'},
       {label:'Equal-tailed two-sided p-value',value:pText(p)},
       {label:'Significance level α',value:formatFraction(alpha)},
       {label:'Decision for H₀: p = p₀',value:rejectNull(p,alpha)?'Reject at this level. The count is unusually extreme under the claim.':'Do not reject at this level. This is not proof of the claim.'},
-      {label:'Precision and assumptions',value:'Exact rational tails; each confidence endpoint is rounded outward by less than 0.000001. Assumes a fixed shot count and independent shots sharing one fixed probability.'},
+      {label:'Precision and assumptions',value:'Tails are calculated with exact fractions; numbers marked ≈ are rounded. Each confidence endpoint is rounded outward by less than 0.000001. Assumes a fixed shot count and independent shots sharing one fixed probability.'},
     ];
   },
 };

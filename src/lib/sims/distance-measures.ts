@@ -127,7 +127,10 @@ export function stateChance(s: St, mu: number): number {
   if (delta === 180) return (1 - r) / 2;
   return clean01((1 - r) / 2 + r * Math.cos(delta * RAD / 2) ** 2);
 }
-export const stateGap = (a: St, b: St, mu: number): number => Math.abs(stateChance(a, mu) - stateChance(b, mu));
+export const stateGap = (a: St, b: St, mu: number): number => {
+  const g = Math.abs(stateChance(a, mu) - stateChance(b, mu));
+  return g < 1e-14 ? 0 : g; // roundoff of two equal odds
+};
 export const stateGuessChance = (a: St, b: St, mu: number): number => bestGuess(stateGap(a, b, mu));
 export const stateSaysAOnPlus = (a: St, b: St, mu: number): boolean => stateChance(a, mu) >= stateChance(b, mu);
 
@@ -200,6 +203,16 @@ export const pct = (p: number): string => {
   return `${(v > 0 && v < 1) || (v > 99 && v < 100) ? v.toFixed(1) : Math.round(v)}%`;
 };
 
+/** "= 0.500", "≈ 0.707", "< 0.001" or "> 0.999": "=" only before an exact value. */
+export const rel = (x: number): string => {
+  const t = num(x);
+  return /[<>]/.test(t) ? `${t[0]} ${t.slice(1)}` : `${Math.abs(x - Number(t)) < 1e-12 ? '=' : '≈'} ${t}`;
+};
+/** The same numbers inside a sentence: "0.500", "about 0.707", "under 0.001". */
+const words = (shown: string, isExact: boolean) => (/[<>]/.test(shown) ? shown.replace('<', 'under ').replace('>', 'over ') : isExact ? shown : `about ${shown}`);
+const sayNum = (x: number) => words(num(x), rel(x)[0] === '=');
+const sayPct = (p: number) => words(pct(p), Math.abs(100 * p - Math.round(100 * p)) < 1e-10);
+
 const KETS: Record<number, string> = { 0: '|0⟩', 90: '|+⟩', 180: '|1⟩', 270: `|${MINUS}⟩` };
 
 /** A name for the start state, so every readout says what A and B are. */
@@ -239,15 +252,23 @@ export function describe(a: St, b: St, mu: number, best: boolean, right?: number
   const bound =
     a.len === 100 && b.len === 100
       ? 'Both are pure, so T is at the top of its range.'
-      : `By Fuchs-van de Graaf, T lies between ${num(lo)} and ${num(hi)}.`;
-  const axis = best ? `the best axis (${Math.round(mu)}°)` : `your axis (${Math.round(mu)}°)`;
+      : `By Fuchs-van de Graaf, this F allows T from 1 − √F ${rel(lo)} to √(1 − F) ${rel(hi)}.`;
+  const deg = `${Math.abs(mu - Math.round(mu)) < 1e-9 ? '' : 'about '}${Math.round(mu) % 360}°`;
+  const axis = best ? `the best axis (${deg})` : `your axis (${deg})`;
   const rule = stateSaysAOnPlus(a,b,mu) ? 'A on +' : `A on ${MINUS}`;
+  const mine = sayPct(stateGuessChance(a,b,mu)), top = sayPct(bestGuess(t));
   const verdict = best || g >= t - Number.EPSILON
-    ? `No axis does better. Say ${rule}: right with chance ${pct(bestGuess(t))}.`
+    ? `No axis does better. Say ${rule}: right with chance ${top}.`
     : num(g) === num(t)
-    ? `That matches T to 3 decimals. Say ${rule}: right with chance ${pct(stateGuessChance(a,b,mu))}.`
-    : `That is below T. Say ${rule}: right with chance ${pct(stateGuessChance(a,b,mu))}, where the best axis gives ${pct(bestGuess(t))}.`;
-  return `${head} T = ${num(t)}, F = ${num(f)}. ${bound} Along ${axis}, A gives + with chance ${pct(pa)} and B with chance ${pct(pb)}, a gap of ${num(g)}. ${verdict}${shots}`;
+    ? `That matches T to 3 decimals. Say ${rule}: right with chance ${mine}.`
+    : `That is below T. Say ${rule}: right with chance ${mine}, ${mine === top ? 'a little less than the best axis gives' : `where the best axis gives ${top}`}.`;
+  return `${head} T ${rel(t)}, F ${rel(f)}. ${bound} Along ${axis}, A gives + with chance ${sayPct(pa)} and B with chance ${sayPct(pb)}, a gap of ${sayNum(g)}. ${verdict}${shots}`;
 }
 
-export const guess=makeGuess({question:'For the starting states 0 and +, what is the largest possible gap in the two measurement probabilities?',choices:['50%','About 71%','100%'],answer:[0.5,Math.SQRT1_2,1].findIndex(x=>Math.abs(x-traceDistance(vecOf(START.a),vecOf(START.b)))<1e-10),why:'At the starting pair the best tilted axis gives a gap equal to the trace distance, 1/√2. The ordinary 0/1 axis gives just 50%.'});
+const COIN = [0.5, 0.75, 1];
+export const guess = makeGuess({
+  question: 'A is |0⟩. B is the center of the ball, the completely mixed state. A fair coin picks one of them and you measure it once. How often can your best guess be right?',
+  choices: ['50%: the mixed state is pure noise', '75%', '100%: the two states are different'],
+  answer: COIN.findIndex((x) => Math.abs(x - bestGuess(stateMetrics(PRESETS[3].a, PRESETS[3].b).t)) < 1e-10),
+  why: 'Press “Pure state and the center”. The trace distance is 0.500, so the best guess is right with chance ½ + ½T = 75%. Measure 0 or 1: A always gives 0, B gives 0 half the time.',
+});

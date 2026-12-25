@@ -279,7 +279,7 @@ test('readout: an own axis rounded from a non-integer best axis that matches T t
   assert.ok(d.gap(u, v, own) < d.traceDistance(u, v));
   assert.equal(d.num(d.gap(u, v, own)), d.num(d.traceDistance(u, v)));
   const s = d.describe(a, b, own, false);
-  assert.match(s, /That matches T to 3 decimals\. Say A on \+: right with chance/);
+  assert.match(s, /That matches T to 3 decimals\. Say A on \+: right with chance about 89%\.$/);
   assert.ok(!/below T/.test(s));
   // A clearly worse axis still says "below T".
   assert.match(d.describe(a, b, own + 60, false), /That is below T/);
@@ -365,10 +365,10 @@ test('readout: names the start states, gives T and F, and agrees with the number
   const [a, b] = [d.START.a, d.START.b], u = d.vecOf(a), v = d.vecOf(b), mu = d.bestAxis(u, v);
   const s = d.describe(a, b, mu, true, 86);
   assert.match(s, /A started as \|0⟩, B as \|\+⟩\./);
-  assert.match(s, /T = 0\.707/); assert.match(s, /F = 0\.500/);
+  assert.match(s, /T ≈ 0\.707/); assert.match(s, /F = 0\.500/);
   assert.match(s, /best axis \(315°\)/);
-  assert.match(s, /A gives \+ with chance 85% and B with chance 15%/);
-  assert.match(s, /right with chance 85%/);
+  assert.match(s, /A gives \+ with chance about 85% and B with chance about 15%/);
+  assert.match(s, /right with chance about 85%/);
   assert.match(s, /86 guesses were right/);
   assert.match(s, /Both are pure/);
   // Another axis: the gap is smaller and the readout says the best axis does better.
@@ -378,7 +378,7 @@ test('readout: names the start states, gives T and F, and agrees with the number
   assert.match(d.describe(a, a, 0, true), /same state/);
   assert.match(d.describe({ angle: 0, len: 0 }, { angle: 99, len: 0 }, 0, true), /same state/);
   // A mix: the range is named.
-  assert.match(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 0, true), /between 0\.293 and 0\.707/);
+  assert.match(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 0, true), /from 1 − √F ≈ 0\.293 to √\(1 − F\) ≈ 0\.707\./);
   // No em or en dashes anywhere in the words.
   for (const p of d.PRESETS) for (const mu2 of [0, 50]) {
     const text = d.describe(p.a, p.b, mu2, mu2 === 0) + p.name + d.nameOf(p.a) + d.nameOf(p.b) + d.angleText(30) + d.lenText(40);
@@ -409,8 +409,36 @@ test('tiny nonzero Bloch separation and PSD square root are not snapped to zero'
   assert.ok(d.boundsOnT(f)[1] > 0);
 });
 
-test('distance Guess is independently the gap between |0⟩ and H|0⟩, not a sampled count', () => {
-  assert.equal(d.guess.choices[d.guess.answer], 'About 71%');
+// Expected numbers worked out by hand: T = |r − s|/2, F = (1 + r·s + √((1 − r²)(1 − s²)))/2, "+" chance (1 + r·m)/2.
+test('whole readouts, to the end: "=" only before exact numbers, "about" for rounded ones, ties say so', () => {
+  const S = (angle: number, len: number): d.St => ({ angle, len }), P = d.PRESETS;
+  const pure = 'Both are pure, so T is at the top of its range.', none = 'No axis does better.';
+  assert.equal(d.describe(P[0].a, P[0].b, 315, true, 86), `A started as |0⟩, B as |+⟩. T ≈ 0.707, F = 0.500. ${pure} Along the best axis (315°), A gives + with chance about 85% and B with chance about 15%, a gap of about 0.707. ${none} Say A on +: right with chance about 85%. In the 100 copies shown, 86 guesses were right.`);
+  assert.equal(d.describe(P[1].a, P[1].b, 0, true), `A started as |0⟩, B as |1⟩. T = 1, F = 0. ${pure} Along the best axis (0°), A gives + with chance 100% and B with chance 0%, a gap of 1. ${none} Say A on +: right with chance 100%.`);
+  assert.equal(d.describe(P[3].a, P[3].b, 0, true), `A started as |0⟩, B as the center I/2 (completely mixed). T = 0.500, F = 0.500. By Fuchs-van de Graaf, this F allows T from 1 − √F ≈ 0.293 to √(1 − F) ≈ 0.707. Along the best axis (0°), A gives + with chance 100% and B with chance 50%, a gap of 0.500. ${none} Say A on +: right with chance 75%.`);
+  // cos² 22.5° for both: no gap at 45°, and rounding dust does not show as a tiny gap.
+  assert.ok(d.describe(P[0].a, P[0].b, 45, false).endsWith('Along your axis (45°), A gives + with chance about 85% and B with chance about 85%, a gap of 0. That is below T. Say A on +: right with chance 50%, where the best axis gives about 85%.'));
+  // Two different chances that round to the same percent: 71.6% and 72.2%.
+  assert.ok(d.describe(S(40, 60), S(200, 30), 200, false).endsWith('Along your axis (200°), A gives + with chance about 22% and B with chance 65%, a gap of about 0.432. That is below T. Say A on −: right with chance about 72%, a little less than the best axis gives.'));
+  // A best axis of 359.98° is about 0°, never 360°.
+  const a = S(0, 37), b = S(1, 1), mu = d.bestStateAxis(a, b);
+  assert.ok(mu > 359.9 && mu < 360);
+  assert.match(d.describe(a, b, mu, true), /Along the best axis \(about 0°\)/);
+  // One degree from opposite, and two nearly equal states: never a false 0 or 1.
+  assert.equal(d.describe(S(0, 100), S(179, 100), 359.5, true), `A started as |0⟩, B as the pure state at 179°. T > 0.999, F < 0.001. ${pure} Along the best axis (about 0°), A gives + with chance over 99.9% and B with chance under 0.1%, a gap of over 0.999. ${none} Say A on +: right with chance over 99.9%.`);
+  assert.match(d.describe(S(0, 1), S(1, 1), 270.5, true), /T < 0\.001, F > 0\.999\. By Fuchs-van de Graaf, this F allows T from 1 − √F < 0\.001 to √\(1 − F\) < 0\.001\./);
+  assert.equal(d.describe(P[0].a, P[0].a, 0, true, 34), 'A started as |0⟩, B as |0⟩. They are the same state: T = 0, F = 1. No measurement tells A from B, and the ideal chance of a right guess is 50%. In the 100 copies shown, 34 guesses were right.');
+});
+
+test('distance Guess: |0⟩ against the center, from diag(1, 0) − I/2 with eigenvalues ±1/2', () => {
+  assert.equal(d.guess.choices[d.guess.answer], '75%');
+  close(1 / 2 + (1 / 2) * ((1 / 2 + 1 / 2) / 2), 0.75); // ½ + ½T with T = half the sum of |±½|
+  close((1 + 1 / 2) / 2, 0.75); // say A on 0: right every time for A, half the time for B
+  assert.doesNotMatch(d.describe(d.START.a, d.START.b, 315, true), /75%/);
+  assert.match(d.guess.why, new RegExp(d.PRESETS[3].name));
+});
+
+test('the start pair: T is √(−det) of |0⟩⟨0| − H|0⟩⟨0|H, not a sampled count', () => {
   const rho = q.ket0().map(x => q.ket0().map(y => q.mul(x,q.conj(y))));
   const h = q.matVec(q.H,q.ket0());
   const sigma = h.map(x => h.map(y => q.mul(x,q.conj(y))));

@@ -112,3 +112,7 @@ Outside this ticket: `gate-synthesis.mdx`, line 54, gives Kuperberg's exponent f
 | s2-23 | "there is a limit on how long the list has to be. Each time the error gets ten times smaller, the limit on the length grows by a smaller share than before." | PROVEN | The limit grows by the factor (1 + 1/k)ᶜ, which falls as k grows, for every k > 0 and c > 0 |
 
 - Engineer (32), replaces s2-21: the Clifford+T sentence is now about turns about Z and cites Ross and Selinger (https://arxiv.org/pdf/1403.2975, v3, 15 June 2016, SHA-256 `4792f897a1326cb5e039e167d13620d5d7d8c0ef82a3de6ce891a9ab4ed74a70`), p. 1. SOURCE-VERIFIED: typical T count 3 log₂(1/ε) + O(log log(1/ε)), expected time O(polylog(1/ε)) "under the above-mentioned number-theoretic hypothesis".
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The proof of the exponent 1.13746, which is in a preprint, was checked by hand and with a 600-digit run (orders 2, 5, 8, 15, 28, 51); the lesson was sent back once for a kid sentence, then passed. Small open points are listed above.

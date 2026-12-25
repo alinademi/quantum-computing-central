@@ -101,3 +101,7 @@ Searched for errata and newer work: arXiv listings and one web search for 2026 p
 
 - jp-11 (32): "at t = e^(2πi/k) with quantum cost polynomial in braid length, strand count, k and inverse additive error". SOURCE-VERIFIED: AJL Theorems 1.1 and 1.2.
 - Lab: one crossing reads "1 crossing" in the sketch and the status. Test added; it failed before.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The values for 1, 2 and 3 crossings were worked out by hand. Small open points are listed above.

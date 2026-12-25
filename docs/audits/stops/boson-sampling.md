@@ -95,3 +95,7 @@ Also opened for newer results: arXiv 2608.19314 and 2604.14323 (first pages). Se
 
 - Curriculum row: "output odds are squared matrix permanents over factorials". PROVEN: the square of the size of the amplitude on line 32.
 - Lab: the badge adds "Ideal probabilities", and the status line has no sentence that starts with a small letter.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The anticoncentration proof (P4) was rebuilt by hand for the complex case, with separate exact moments and a separate simulation of 3 to 6 modes with 1 to 4 million samples; it still rests on an unreviewed preprint. Small open points are listed above.

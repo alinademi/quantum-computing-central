@@ -102,3 +102,7 @@ The first finding reopens a row of batch-10 ("O(d) calls with controlled phase/r
 
 - Kid (16): "using the bigger operation three times" replaces "three signal uses". PROVEN: q2-04.
 - Row q2-08 now says FALSE "as a statement of what is needed", not "as an access statement". The old list was enough, but it asked for more access than Corollary 18 needs.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). Definition 15, Corollaries 18 and 69 and Lemma 19 were read, and the lab's polynomial was derived by hand. Small open points are listed above.

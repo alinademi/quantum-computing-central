@@ -88,3 +88,7 @@ Theorem 2.22 in the book asks for a nonzero map. A channel is never zero, so not
 
 - Native screen readers: not run (#587).
 - The online course page itself was not opened. "The IBM course" was checked in the author's own edition of it on arXiv.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The lab was compared with a separate sweep of 16,968 settings. Small open points are listed above.

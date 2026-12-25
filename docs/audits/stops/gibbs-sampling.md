@@ -76,3 +76,7 @@ G8 replaces G7 on lines 25 and 35. The lab distance row (G15) now shows pλ^s wi
 - G10 (33): "unless BQP = QMA, no quantum sampler takes polynomial time for every Hamiltonian and temperature. No general exponential speedup is proven." SOURCE-VERIFIED: S1 v2, p. 4, efficient thermalization for an arbitrary Hamiltonian "would allow one to solve QMA-complete problems in polynomial time".
 - Line 35: a rejected move is undone "by repeated measurements, with probability as close to 1 as wanted". SOURCE-VERIFIED: S1 p. 4, "a success probability exponentially close to 1". The old "is undone" was too strong.
 - Lab: the start label says that the two chain rows start in the ground level. Test added; it failed before.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The closed form was compared with a separate chain on all 90 settings. Small open points are listed above.

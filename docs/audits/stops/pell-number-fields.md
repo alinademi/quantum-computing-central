@@ -93,3 +93,7 @@ Earlier audits: I agree with batch 08 and the #4 follow-up. They did not flag F1
 
 - PN10 (24, 32): units are the numbers invertible within the order. PROVEN (definition). For D = 5, (1+√5)/2 is a unit of the larger ring of integers and is not in Z[√5].
 - Lab: the row is "Norm-one ln period" and the status says "norm-one natural-log period". The test on that row failed before.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The solutions were compared with a separate brute force search for seven values of D. Small open points are listed above.

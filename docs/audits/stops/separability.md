@@ -107,3 +107,7 @@ One web search for an erratum to the 1996 theorem found none.
 
 - Lab: the rounded witness is called "ideal value ... rounded", not "exact value". A matrix entry that is not 0 but is below 0.005 in size reads "≈0", not "0.00" or "-0.00". Tests changed or added, one over every lab setting; they failed before.
 - Lesson lines 22 and 60: wording only.
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). Both closed forms were derived by hand, and all zero settings were found by proof. Small open points are listed above.

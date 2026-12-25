@@ -91,3 +91,7 @@ Earlier audit (batch 08, NH1-NH8): I agree with all of its rows. It did not cons
 
 - NA20 (33): "No general quantum-versus-classical time separation is proven." SOURCE-VERIFIED as in the ledger row.
 - NA21 (37): the lab intro says "ideal weak Fourier probabilities, rounded to whole percents".
+
+## Independent review, 2026-12-25, revision f1367954fc2d6f35889dcce989078b36a8676eaa
+
+PASS. The review is the `Review:` line for this revision on [#644](https://github.com/alinademi/quantum-computing-central/issues/644). The Fourier chances were worked out by hand, and both cited theorems were read. Small open points are listed above.

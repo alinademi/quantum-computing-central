@@ -52,5 +52,5 @@ export const lab:Lab={
 };
 
 const guessed=measurementDistribution(lab.run({a:'0+',b:'11',mode:'Add with Cuccaro'}).at(-1)!.state!,[5,2,3]).p;
-const oneOfTwo=[3,4].every(k=>Math.abs(guessed[k]-.5)<1e-12);
-export const guess=makeGuess({question:'A is 0+: the numbers 0 and 1 with equal amplitudes. B is 3. You add once and read the sum. What do you see?',choices:['3 or 4, each with chance 1/2','3 and 4 together, in every run','4 in every run'],answer:oneOfTwo?0:-1,why:'The adder makes both sums, one for each value of A, but one measurement gives one of them. In the lab, set "A (two bits)" to 0+ and "B (two bits)" to 11, go to the last step and read P(result 011) and P(result 100).'});
+const pairs=[[3,4],[4,5],[3,5]];
+export const guess=makeGuess({question:'A is 0+ and B is 11. You add once and read the sum. Which numbers can you get?',choices:pairs.map(p=>p.join(' or ')+', each with chance 1/2'),answer:pairs.findIndex(p=>p.every(k=>Math.abs(guessed[k]-.5)<1e-12)),why:'The + is in the last place of A, so A is 00 and 01 at once: the numbers 0 and 1. B is 3, so the two sums are 3 and 4, and one measurement gives one of them. In the lab, set "A (two bits)" to 0+ and "B (two bits)" to 11, go to the last step and read P(result 011) and P(result 100).'});

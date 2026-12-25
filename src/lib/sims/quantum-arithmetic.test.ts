@@ -57,6 +57,8 @@ test('every arithmetic control setting has the correct coherent state and interp
   }
  }
  assert.equal(guess.choices[guess.answer],'3 or 4, each with chance 1/2');
+ // Every choice has the right form, and only one has the right numbers.
+ for(const [i,c] of guess.choices.entries()){const [x,y]=c.match(/\d/g)!.map(Number),p=lab.run({a:'0+',b:'11',mode:'Add with Cuccaro'}).at(-1)!.rows!;assert.equal([x,y].every(k=>p.some(r=>r.label==='P(result '+k.toString(2).padStart(3,'0')+')'&&Math.abs(Number(r.value)-.5)<1e-12)),i===guess.answer,c);}
 });
 
 test('Given every menu setting, then the last step shows ordinary arithmetic, all gates and the right words',async()=>{
@@ -93,7 +95,7 @@ test('Given every menu setting, then the last step shows ordinary arithmetic, al
 
 test('Given the Guess, then 0 + 3 and 1 + 3 share the runs, and the reason names the controls',async()=>{
  const {guess}=await import('./quantum-arithmetic.ts');
- assert.equal(guess.question,'A is 0+: the numbers 0 and 1 with equal amplitudes. B is 3. You add once and read the sum. What do you see?');
- assert.deepEqual(guess.choices,['3 or 4, each with chance 1/2','3 and 4 together, in every run','4 in every run']);assert.equal(guess.answer,0);
- assert.equal(guess.why,'The adder makes both sums, one for each value of A, but one measurement gives one of them. In the lab, set "A (two bits)" to 0+ and "B (two bits)" to 11, go to the last step and read P(result 011) and P(result 100).');
+ assert.equal(guess.question,'A is 0+ and B is 11. You add once and read the sum. Which numbers can you get?');
+ assert.deepEqual(guess.choices,['3 or 4, each with chance 1/2','4 or 5, each with chance 1/2','3 or 5, each with chance 1/2']);assert.equal(guess.answer,0);
+ assert.equal(guess.why,'The + is in the last place of A, so A is 00 and 01 at once: the numbers 0 and 1. B is 3, so the two sums are 3 and 4, and one measurement gives one of them. In the lab, set "A (two bits)" to 0+ and "B (two bits)" to 11, go to the last step and read P(result 011) and P(result 100).');
 });

@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/groups.ts';
 
 <Depth level="kid">
 
-Imagine a clock with six positions, from 0 to 5. You can move by any number of spots. Combine two moves to get another allowed move. Grouping three moves into a pair, then the third, does not change their total. Moving zero does nothing, and there is always a move that undoes each move. A collection with all four rules is called a group.
+Imagine a clock with six positions, from 0 to 5. You can move by 0 to 5 spots. Six spots is a full trip, so it counts as zero. Combine two moves to get another allowed move. Grouping three moves into a pair, then the third, does not change their total. Moving zero does nothing, and there is always a move that undoes each move. A collection with all four rules is called a group.
 
 With repeated one-spot moves you can reach every clock position. But repeated two-spot moves visit 0, 2, 4, then 0 again. Those three moves make a smaller group inside the big one: they obey the same rules. You can build the whole big group from one move, and the smaller group from one different move.
 

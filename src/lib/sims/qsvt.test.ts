@@ -23,7 +23,7 @@ test('Every step, state and row on uneven settings', () => {
 });
 
 test('A setting outside the menu is refused, one field at a time', () => {
-  for (const bad of [{ a: '0.3' }, { b: '0.25' }, { phi: '0.4' }]) assert.throws(() => lab.run({ ...defaults(lab), ...bad }), /invalid singular-value menu/);
+  for (const bad of [{ a: '0.3' }, { b: '0.25' }, { phi: '0.4' }] as Values[]) assert.throws(() => lab.run({ ...defaults(lab), ...bad }), /invalid singular-value menu/);
 });
 
 test('The guess answer is minus one: 4(1/2)^3 - 3(1/2)', () => assert.equal(guess.choices[guess.answer], '−1'));

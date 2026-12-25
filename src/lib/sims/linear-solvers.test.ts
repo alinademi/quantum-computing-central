@@ -29,7 +29,7 @@ test('Every state and row on uneven settings, from exact fractions', () => {
 });
 
 test('Settings outside the stated range are refused', () => {
-  for (const bad of [{ a: '0.3' }, { d: '3' }, { input: '2' }]) assert.throws(() => lab.run({ ...defaults(lab), ...bad }), /unknown inverse approximation setting/);
+  for (const bad of [{ a: '0.3' }, { d: '3' }, { input: '2' }] as Values[]) assert.throws(() => lab.run({ ...defaults(lab), ...bad }), /unknown inverse approximation setting/);
   for (const [x, d] of [[NaN, 1], [1.5, 1], [-1.5, 1], [0.5, 1.5], [0.5, 0]]) assert.throws(() => inversePolynomial(x, d), /invalid inverse polynomial setting/);
   for (const a of [NaN, 0, -1, 1.5]) assert.throws(() => chebyshevBase(a), /invalid spectral gap/);
   for (const [b, d] of [[1.5, 1], [0, 1], [100001, 1], [5, 0.5], [5, 0]]) assert.throws(() => chebyshevCoefficients(b, d), /invalid Chebyshev terms/);

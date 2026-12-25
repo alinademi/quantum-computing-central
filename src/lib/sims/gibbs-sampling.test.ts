@@ -24,6 +24,6 @@ test('Every row and both chances on uneven settings', () => {
 });
 
 test('Settings outside the menu are refused, one field at a time', () => {
-  for (const bad of [{ beta: '3' }, { delta: '3' }, { steps: '3' }]) assert.throws(() => lab.run({ ...defaults(lab), ...bad }), /unsupported menu/);
+  for (const bad of [{ beta: '3' }, { delta: '3' }, { steps: '3' }] as Values[]) assert.throws(() => lab.run({ ...defaults(lab), ...bad }), /unsupported menu/);
   for (const [b, g, s] of [[-1, 1, 1], [NaN, 1, 1], [1, -1, 1], [1, NaN, 1], [1, 1, -1], [1, 1, 1.5]]) assert.throws(() => thermalWalk(b, g, s), /invalid thermal walk/);
 });

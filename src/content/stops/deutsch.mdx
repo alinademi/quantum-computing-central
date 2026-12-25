@@ -9,41 +9,32 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab, guess } from '../../lib/sims/deutsch.ts';
+import { lab } from '../../lib/sims/deutsch.ts';
+import { guess } from '../../lib/sims/deutsch.ts';
 
 <Depth level="kid">
 
-Imagine a sealed box with two buttons, left and right. Each button means red or blue. You do not have to find the two colors. You only want to know: do both buttons have the same color, or different colors?
+Imagine a sealed box with two buttons. Each button means red or blue. Do both have the same color, or different colors?
 
-With an ordinary box, you press a button and a lamp shows its color. After one press you know one color, but the other button can still have either color. So you can only guess the answer. To be sure, you must press both.
+With an ordinary box, one press shows one color. The other button can still have either color, so you can only guess. To be sure, you must press both.
 
-With a quantum box, one use is enough. You send in a wave with two equal parts, one for each button. The box does not light a lamp. If a button means blue, the box turns the part of that button upside down. Then you bring the two parts together. If both parts were turned, or none, they still match. If only one was turned, they are opposites. The last step shows which it is, every time. You learn "same" or "different", but not the colors.
+A quantum box needs one use. You send in a wave with two equal parts, one for each button. If a button means blue, the box turns its part upside down. Then the two parts meet. If both were turned, or none, they match. If only one was turned, they are opposites. The last step shows which, every time. You learn "same" or "different", but not the colors.
 
-In the lab, colors are numbers: 0 for red and 1 for blue. "Truth table f(0) f(1)" gives the color of the left button and then of the right one, so 01 is red and blue. The wave with the two parts is on q0. "H" makes the two parts, and a second H brings them together. "Oracle U_f" is the box, used once. The box also needs a second wave on q1, called the target. This wave lets it turn parts upside down. "f(0) XOR f(1)" is 0 for the same color and 1 for different colors. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
-
-The picture breaks because a real box with a lamp cannot do this, even if you press both buttons at once. It has to be a box that takes both parts in one wave and keeps no record of the buttons.
+The picture breaks because an ordinary box cannot do this. The quantum box takes both parts in one wave and keeps no record of them.
 
 </Depth>
 
 <Depth level="student">
 
-A function f of one bit has two values, f(0) and f(1). So there are four such functions. Two are constant: the values are equal (00 and 11). Two are balanced: the values differ (01 and 10). The task is to tell which kind f is.
+There are four functions f of one bit. f is constant if f(0)=f(1) (00, 11), and balanced if not (01, 10). Which is it?
 
-**Classical.** One call gives one value. The other value can still be 0 or 1, so f can still be constant or balanced. If all four functions are equally likely, every plan with one call is right half of the time, like a coin. To be sure you need two calls.
+**Classical.** After one call the other value is still open, so a sure answer takes two calls.
 
-**Quantum.** The [oracle](/learn/oracles/) is a gate that turns |x, y⟩ into |x, y ⊕ f(x)⟩. One call is enough:
+**Quantum.** Start the input in |0⟩, the target in |1⟩, and apply [H](/learn/hadamard/) to both. This makes the target |−⟩=(|0⟩−|1⟩)/√2. One [oracle](/learn/oracles/) call XORs f(x) into it. If f(x)=1, this swaps |0⟩ and |1⟩, so x gets a minus sign ([phase kickback](/learn/phase-kickback/)). A last H makes the two inputs [interfere](/learn/interference/).
 
-1. Start the input q0 in |0⟩ and the target q1 in |1⟩. [H](/learn/hadamard/) on both gives |+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2.
-2. Call the oracle once. If f(x) = 1, it swaps |0⟩ and |1⟩ in the target, and |−⟩ becomes −|−⟩. So the part of the input with value x gets the sign (−1)^f(x), and the target does not change. This is [phase kickback](/learn/phase-kickback/). The input is now ((−1)^f(0) |0⟩ + (−1)^f(1) |1⟩)/√2.
-3. H on the input. It turns |+⟩ into |0⟩ and |−⟩ into |1⟩. Measure the input: 0 means constant and 1 means balanced.
+For 01 the signs are + and −. The input is |−⟩, H gives |1⟩: balanced. For 11 both are −. H gives −|0⟩, and you read 0: constant.
 
-For f(0) = 0 and f(1) = 1 the signs are + and −. The input is |−⟩, H gives |1⟩, and you read 1 every time. For f(0) = f(1) = 1 both signs are −. The input is −|+⟩, and the minus sign of a whole state cannot be seen. H gives 0 every time, the same as for f(0) = f(1) = 0.
-
-So you learn f(0) ⊕ f(1), one fact about both values, and neither value itself.
-
-**The target matters.** With target |0⟩ there is no sign. If f is balanced, the target then holds a record of the input: the two are [entangled](/learn/entanglement/), and the last H gives 0 or 1 with equal chance. So a 0 would not tell you that f is constant.
-
-**One limit.** The gain is one call in place of two, no more. [Deutsch-Jozsa](/learn/deutsch-jozsa/) extends the puzzle to many input bits.
+**Limits.** You learn only f(0)⊕f(1). With target |0⟩ the target keeps a record of x, and a balanced f gives 0 or 1 at random. [Deutsch-Jozsa](/learn/deutsch-jozsa/) takes more input bits.
 
 </Depth>
 
@@ -64,6 +55,8 @@ After H the amplitude of $|z\rangle$ is $\frac12\bigl[(-1)^{f(0)}+(-1)^{f(1)+z}\
 **History.** The algorithm in [Deutsch (1985)](https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=14) also makes one call. With probability 1/2 it gives the right answer, and otherwise it reports that it failed. No classical method with one call can do even that: after one value both answers are still possible, so a method that is never wrong can never answer. [Cleve, Ekert, Macchiavello and Mosca](https://arxiv.org/pdf/quant-ph/9708016v1#page=5) gave the version above, which never fails (1997 preprint, 1998 publication). By their account, Tapp found a similar algorithm independently in 1997.
 
 </Depth>
+
+In the lab, "Truth table f(0) f(1)" lists the two values, for example 01. The input is q0 and the target is q1. "Oracle U_f" is the box, used once. "f(0) XOR f(1)" is 0 for equal values and 1 for different ones. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="Test one hidden rule" intro="Choose any of the four truth tables. Follow the H gates, one oracle call and the last H, then compare the ideal chances of the input or run shots." model={["Exact simulation", "Sampled from ideal model"]} notShown="How the oracle is built. The comparison counts uses of the oracle: one quantum query, or two classical queries for an answer that is always right.">
   <Guess {...guess} />

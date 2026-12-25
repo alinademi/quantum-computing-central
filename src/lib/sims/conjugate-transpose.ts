@@ -55,7 +55,7 @@ export const formatMatrix = (a: GMatrix): string => a.map(row => '[' + row.map(f
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'a', label: 'Matrix A', initial: 'i 2', hint: 'Whole numbers or complex integers like 2-i. Space between entries, semicolon between rows.' },
+    { key: 'a', label: 'Matrix A', initial: 'i 2', hint: 'Whole numbers or complex integers like 2-i. Space between entries, semicolon between rows. A comma does not separate entries: 1,2 means 1+2i.' },
     { key: 'b', label: 'Matrix B', initial: '3; i', hint: 'Use at most three rows and columns; keep each part from -1000 to 1000.' },
   ],
   run: ({a,b}) => {

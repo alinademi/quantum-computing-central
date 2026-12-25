@@ -81,3 +81,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | or-17 | A query bound holds for black-box use; it does not apply to an algorithm that looks inside the circuit; a gap in queries does not by itself give a gap in run time | PROVEN as a statement on the model; SOURCE-VERIFIED | de Wolf, printed p. 17 |
 | or-18 | Guess: 25% | PROVEN | (−1/2)² = 1/4 |
 | or-19 | Lab notes for target 0: the value, "not linked" for a constant f, "entangled" for the other four functions on ++ | PROVEN | Proof 2; the test computes the purity from the state |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: all 90 settings of the lab, the controlled phase oracle, and the gate counts.

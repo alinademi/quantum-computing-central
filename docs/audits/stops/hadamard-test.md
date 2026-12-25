@@ -76,3 +76,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | ht-16 | With the preparation, controlled U and their inverses, amplitude estimation needs O(1/ε) uses at fixed confidence | PROVEN from the bound in the lesson it links to | Brassard et al. bound 2π√(p(1 − p))/M + π²/M² with p = p(0) |
 | ht-17 | Guess: \|−⟩, X, imaginary part: chance 50% | PROVEN | X\|−⟩ = −\|−⟩, z = −1 |
 | ht-18 | "A result of 0 leaves the data along \|ψ⟩ + U\|ψ⟩", with no word on which test (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | FALSE for the imaginary test | There it is \|ψ⟩ − iU\|ψ⟩. Replaced by ht-15 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: all 120 settings of the lab, the data left over in both tests for 600 random gates and states, and the shot counts.

@@ -89,3 +89,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | rv-19 | 00, 01 and 10 at 1/3 each lose about 1.58 bits | PROVEN | Proof 5 |
 | rv-20 | Guess: Fredkin sends 110 to 101 | PROVEN | Proof 1 |
 | rv-21 | "XOR f(x) into an extra bit" for any function f (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | FALSE if f(x) has more than one bit | It needs one extra bit for each bit of f(x). Replaced by rv-13 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: all 64 settings of the lab, and the counts of stored results. The conditions of Landauer's principle were checked at the source.

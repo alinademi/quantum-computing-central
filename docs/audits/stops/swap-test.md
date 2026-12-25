@@ -80,3 +80,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | st-17 | ρ = σ = I/2 gives p(1) = 1/4 | PROVEN | tr(I/4) = 1/2 |
 | st-18 | The swap test is the Hadamard test with U = SWAP | PROVEN | Same circuit |
 | st-19 | Guess: \|+⟩ and \|1⟩: chance 75% | PROVEN | F = 1/2 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: all 140 settings of the lab, and mixed states. The one-sided bound was checked at the source.

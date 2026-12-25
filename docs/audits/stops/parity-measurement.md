@@ -72,3 +72,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | pm-15 | XX and ZZ commute, and the pair of results stands for one Bell state | PROVEN | Proof 3 |
 | pm-16 | The bit-flip code uses ZZI and IZZ, which locate at most one flip and say nothing about the encoded state | PROVEN | Proof 3 |
 | pm-17 | Guess: \|+⟩\|−⟩ with result even, then X on both: the bits agree with chance 0% | PROVEN | The state is (\|00⟩ − \|11⟩)/√2, and H on both gives (\|01⟩ + \|10⟩)/√2 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: all 32 settings of the lab, and the XX average with and without the record in the helper.

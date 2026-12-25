@@ -105,3 +105,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | un-16 | For an inexact W: amplitude p_x, probability p_x² | PROVEN | Proof 4 |
 | un-17 | Myth: 5 of 8 on average after a reset, every run after uncomputing | PROVEN | Proofs 2, 3 |
 | un-18 | Both Guesses: 62.5% | PROVEN | Proof 2 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: the chance 5/8 when the helper is reset, discarded, or measured with the result ignored, and the repair by the result of an X-basis measurement. All 30 orders of the ordering tool were tried too.

@@ -92,3 +92,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 - Screen reader (#587). Browsers other than Chromium.
 - The journal texts behind a paywall (Barenco, Boykin). The free preprints were read.
 - That the second lab finds the best list of all: it is a bounded search with rounded keys. The page says "the best list it finds".
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: the angle of 62.8°, the counting argument, and all words of at most 4 gates against the second Guess.

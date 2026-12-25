@@ -86,3 +86,7 @@ The one-change-at-a-time run was repeated on the lab file with the new Guess: 17
 | qa-19 | One register cannot hold both numbers; two's complement uses the same circuit if a and b both have m bits, and a shorter a first gets its sign bit repeated; −2 is 10 and 110 | PROVEN | Proof 1 |
 | qa-20 | Guess: A in 0+ and B in 11 give 3 or 4, not 4 or 5 and not 3 or 5, each with chance 1/2 | PROVEN | 0 + 3 and 1 + 3, amplitudes 1/√2; the test checks every choice against the lab rows |
 | qa-21 | "Signed numbers in two's complement are added by the same circuit", with no word on the length of a (page at 512084a6f69da0ae0738a66d2544f7d71217c93b) | FALSE | n = 2, m = 3: a = 10 (−2) and b = 000 give 010 (2), not 110 (−2). Wrong for 16 of 32 inputs, all with the sign bit of a set. Replaced by qa-19 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: the adder and the comparator on all inputs for 1 to 5 bits, signed numbers on 14,508 inputs, and the gate counts of the phase adder.

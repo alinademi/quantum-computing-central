@@ -76,3 +76,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | qp-14 | With target 0 and different values, H gives 0 or 1 with equal chance | PROVEN | Proof 4 |
 | qp-15 | Deutsch's original gave no answer with chance 1/2; Tapp independently | SOURCE-VERIFIED | Cleve et al., p. 5 |
 | qp-16 | Guess: 25% | PROVEN | Only \|11, 1⟩ has answer 1 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: the span of the states after one call, the bound of log₂(N + 1) bits, and the guessing chances for a random f.

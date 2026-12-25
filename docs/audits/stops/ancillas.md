@@ -78,3 +78,7 @@ Another script changed each number written in the lab file, one at a time: plus 
 | an-15 | A helper back at 0 can be measured and used again; reading, resetting or dropping a record does not repair the data; using a \|±⟩ result can | PROVEN; SOURCE-VERIFIED for reuse | Proof 4; Watrous |
 | an-16 | Tree against ladder: 2r − 1 and 2k − 3 layers, 5 and 13 for 8 controls | PROVEN | Proof 5 |
 | an-17 | Guess: 0 every time | PROVEN | h = 1, a = b = c = 1: (1 ⊕ 1)·1 = 0 |
+
+## Independent review, 2026-12-25, revision 6c7aaf27cea527af1e1fd42b109e054b74216acf
+
+PASS. The review is the `Review:` line for this revision on [#659](https://github.com/alinademi/quantum-computing-central/issues/659). Tried with separate code: all 540 settings of the lab at every step, and the two chance formulas. The counts were checked at the source page.

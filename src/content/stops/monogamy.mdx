@@ -26,11 +26,13 @@ The pizza picture breaks here: the qubit is not cut into pieces. What is limited
 
 <Depth level="student">
 
-Start three qubits as 000. A Hadamard gate on Alice, then a CNOT from Alice to Bob, gives them the [Bell pair](/learn/entanglement/) (|00⟩ + |11⟩)/√2, Carol still 0. If all three measure 0/1, or all three measure +/− (a Hadamard gate, then 0/1), Bob matches Alice every time in both tests. Carol matches half the time in both: nothing links her to Alice.
+Start three qubits as 000. A Hadamard gate on Alice, then a CNOT from Alice to Bob, gives them the [Bell pair](/learn/entanglement/) (|00⟩ + |11⟩)/√2, Carol still 0. If all three measure 0/1, or all three measure +/− (a Hadamard gate, then 0/1), Bob matches Alice every time in both tests. Carol matches only half the time, in both tests. Her qubit is still 0, whatever Alice gets.
+
+This holds for any two qubits that are maximally entangled: the pair is in a definite joint state of its own, so neither qubit has a link of any kind to a third, not even a shared list.
 
 Add a gate on Bob and Carol only, moving Bob's 1 toward Carol. At the halfway angle, 45°, each matches Alice 75% of the time in 0/1 and about 85% in +/−.
 
-The tangle scores a pair from 0 (no entanglement) to 1 (a maximally entangled two-qubit state). For three qubits, Alice's two tangles add up to at most 1: first 1 and 0, then 0.5 and 0.5, then 0 and 1.
+The tangle scores a pair from 0 (no entanglement) to 1 (a maximally entangled two-qubit state). For three qubits, Alice's two tangles add up to at most 1. Here they are 1 and 0 with the gate at 0°, 0.5 and 0.5 at 45°, and 0 and 1 at 90°.
 
 In the [GHZ state](/learn/ghz-w/), (|000⟩ + |111⟩)/√2, Bob and Carol both match Alice every time in 0/1, but only half the time in +/−. Each pair looks like a shared list, which any number can hold: every pair tangle is 0. Yet GHZ is entangled. Its link needs all three: in +/−, the three results always hold an even number of −.
 
@@ -46,7 +48,7 @@ $$
 \tau_{AB}+\tau_{AC}+\tau_{ABC} = 4\det\rho_A \le 1,
 $$
 
-with $\tau_{ABC}\ge 0$ the three-way tangle, the same for any qubit as focus. So $\tau_{AB}+\tau_{AC}\le 1$. For a mixed state, CKW Eq. 14 gives $\tau_{AB}+\tau_{AC}\le\tau^{\min}_{A(BC)}\le 1$, where the right-hand tangle is the minimum ensemble average of $4\det\rho_A$ over pure-state decompositions of the whole state. The three-way tangle identity above is stated for pure states; the mixed-state bound uses the convex roof. If $\tau_{AB}=1$, then $\rho_{AB}$ is pure, so $\rho_{ABC}=\rho_{AB}\otimes\rho_C$: Carol shares no correlation of any kind with Alice.
+with $\rho_A$ the reduced state of A alone and $\tau_{ABC}\ge 0$ the three-way tangle, the same for any qubit as focus. So $\tau_{AB}+\tau_{AC}\le 1$. For a mixed state, their Eq. 14 gives $\tau_{AB}+\tau_{AC}\le\tau^{\min}_{A(BC)}\le 1$, where the right-hand tangle is the minimum ensemble average of $4\det\rho_A$ over pure-state decompositions of the whole state. The three-way tangle identity above is stated for pure states; the mixed-state bound uses the convex roof. If $\tau_{AB}=1$, then $\rho_{AB}$ is pure: any two independent two-qubit states have a product state among their combinations, so a mixture can always be written with a product state in it, and its tangle is below 1. Whatever the rest of the world holds, a pure pair is a separate factor, so $\rho_{ABC}=\rho_{AB}\otimes\rho_C$: Carol shares no correlation of any kind with Alice.
 
 The tool starts as $|000\rangle$, then $H$ on A, a CNOT from A to B, and a rotation by $t$ on B and C that turns $|10\rangle$ into $\cos t\,|10\rangle+\sin t\,|01\rangle$:
 
@@ -56,7 +58,7 @@ $$
 
 An $X$ on A, a local unitary that changes no tangle, gives the family $\alpha|100\rangle+\beta|010\rangle+\gamma|001\rangle$, where $\tau_{AB}=4|\alpha|^2|\beta|^2$ and $\tau_{AC}=4|\alpha|^2|\gamma|^2$. Here $\tau_{AB}=\cos^2 t$, $\tau_{AC}=\sin^2 t$, $\tau_{ABC}=0$, and $\rho_A=I/2$ throughout. For these three tangles, in order, GHZ gives $0,0,1$ and W, $(|100\rangle+|010\rangle+|001\rangle)/\sqrt3$, gives $\tfrac49,\tfrac49,0$.
 
-The rule is about the tangle (squared concurrence) of qubits, not of every entanglement measure: for any number of qubits, the sum of the pair tangles with a fixed qubit is at most its tangle with all the others (Osborne and Verstraete, 2006). The analogous convex-roof linear-entropy inequality fails for some higher-dimensional systems. The square matters. Entanglement of formation does not obey this monogamy inequality: at $t=45^\circ$ each pair has $E\approx0.601$ ebit, and $2\times0.601>1$. At $45^\circ$ the concurrences add up to $\sqrt2>1$.
+The rule is about the tangle (squared concurrence) of qubits, not of every entanglement measure: for any number of qubits, the sum of the pair tangles with a fixed qubit is at most its tangle with all the others (Osborne and Verstraete, 2006). Extended to three-level systems in the same way (the smallest average of $2(1-\operatorname{tr}\rho_A^2)$), it can fail: in the fully antisymmetric state of three such systems each pair scores 1, but one system with the other two scores only 4/3 ([Ou, 2006](https://arxiv.org/abs/quant-ph/0612127v3)). The square matters. Entanglement of formation does not obey this monogamy inequality: at $t=45^\circ$ each pair has $E\approx0.601$ ebit, and $2\times0.601>1$. At $45^\circ$ the concurrences add up to $\sqrt2>1$.
 
 </Depth>
 

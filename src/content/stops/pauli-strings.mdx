@@ -13,7 +13,7 @@ import { lab, guess } from '../../lib/sims/pauli-strings.ts';
 
 <Depth level="kid">
 
-Imagine a row of three arrows. A row of instructions has one mark above each arrow: leave it alone, or turn it half a circle around one of three axes. Now take two such rows and carry them out one after the other. Does the order matter? In the quantum version, look at each place. If both marks there are active and they differ, swapping the order gives a minus sign. Two minus signs cancel. So an even count means that both orders do the same. An odd count leaves one minus sign on the whole wave, and measuring that wave alone cannot show it.
+Imagine a row of three arrows. A row of instructions has one mark above each arrow: leave it alone, or turn it half a circle around one of three axes. In the lab these marks are the letters I (leave it alone), X, Y and Z. Now take two such rows and carry them out one after the other. Does the order matter? In the quantum version, look at each place. If both marks there are active and they differ, swapping the order gives a minus sign. Two minus signs cancel. So an even count means that both orders do the same. An odd count leaves one minus sign on the whole wave, and measuring that wave alone cannot show it.
 
 The picture breaks because a plain arrow keeps no such sign: for plain arrows these half turns give the same result in either order. The marks also act on one shared wave, which can describe linked arrows together. Rows like these are building blocks too: add them up with the right weights, and you get every other operation on the same arrows.
 
@@ -21,7 +21,9 @@ The picture breaks because a plain arrow keeps no such sign: for plain arrows th
 
 <Depth level="student">
 
-A [Pauli](/learn/pauli/) string assigns one of I, X, Y or Z to every qubit. XZI means X on the first, Z on the second, and identity on the third. It is short for the [tensor product](/learn/tensor-product/) $X\otimes Z\otimes I$. To swap the order of two strings, count sites having two different letters, neither I. Each gives a minus sign because those local matrices anticommute. Even count: the strings [commute](/learn/commutators/). Odd count: they anticommute. For example $X\otimes Z$ and $Z\otimes X$ commute because both sites give a sign change; $X\otimes Z$ and $Z\otimes Z$ anticommute because only the first site gives one. Even when the order gives a minus sign, the two output states differ only by global phase, invisible to measurement alone.
+A [Pauli](/learn/pauli/) string assigns one of I, X, Y or Z to every qubit. XZI means X on the first, Z on the second, and identity on the third. It is short for the [tensor product](/learn/tensor-product/) $X\otimes Z\otimes I$.
+
+To swap the order of two strings, count sites having two different letters, neither I. Each gives a minus sign because those local matrices anticommute. Even count: the strings [commute](/learn/commutators/). Odd count: they anticommute. For example $X\otimes Z$ and $Z\otimes X$ commute because both sites give a sign change; $X\otimes Z$ and $Z\otimes Z$ anticommute because only the first site gives one. Even when the order gives a minus sign, the two output states differ only by global phase, invisible to measurement alone. The lab shows this as an output overlap of 1.
 
 Each string is also an [observable](/learn/observables/), a quantity you can measure. The string of only I always gives +1; every other string has the two possible results +1 and −1. And every matrix on the same qubits is a weighted sum of strings. In the lab, compare both matrix products.
 

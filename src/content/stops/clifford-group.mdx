@@ -23,7 +23,7 @@ The picture breaks because these marks stand for mathematical operations on a qu
 
 Clifford gates map [Pauli strings](/learn/pauli-strings/) to signed Pauli strings when conjugating them: apply the gate backward, then the Pauli, then the gate forward. [H](/learn/hadamard/) exchanges X and Z and sends Y to −Y. S sends X to Y and Y to −X. [CNOT](/learn/cnot/) spreads X on the control to XX and Z on the target to ZZ; X on the target and Z on the control stay as they are. H, S and CNOT generate all Clifford operations up to global phase. T is outside this set: it sends X halfway between X and Y rather than to one signed Pauli.
 
-Clifford circuits can entangle qubits into Bell states. Even so, the signed-Pauli rule makes many of them [efficient to simulate](/learn/gottesman-knill/) on an ordinary computer. The circuit must start in a [stabilizer state](/learn/stabilizer-states/), a state that H, S and CNOT can make from |0⟩ on every qubit. It must measure only Pauli strings. Later gates may depend on earlier results if that rule is itself fast to compute.
+Clifford circuits can entangle qubits into Bell states. The lab measures this with the concurrence: 0 means no entanglement, and 1 is a Bell state or one just as entangled. Even so, the signed-Pauli rule makes many of them [efficient to simulate](/learn/gottesman-knill/) on an ordinary computer. The circuit must start in a [stabilizer state](/learn/stabilizer-states/), a state that H, S and CNOT can make from |0⟩ on every qubit. It must measure only Pauli strings. Later gates may depend on earlier results if that rule is itself fast to compute.
 
 </Depth>
 

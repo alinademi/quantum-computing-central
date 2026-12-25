@@ -163,8 +163,8 @@ export function totalText(t: number): string {
   return `${s.endsWith('.0') ? s.slice(0, -2) : s}%`;
 }
 
-/** An expected count: whole numbers as they are, else one decimal ("37.5"). */
-export const about = (x: number): string => String(Math.round(x * 10) / 10);
+/** An expected count: whole numbers as they are, else one decimal ("37.5"). A real count never reads "0". The 1e-9 keeps ties like 0.75 from rounding down. */
+export const about = (x: number): string => (x > 0 && x < 0.05 - 1e-9 ? '<0.1' : String(Math.round(x * 10 + 1e-9) / 10));
 
 /** Name of a one-qubit state set by b: |0⟩, |1⟩, |+⟩, |−⟩, or its ket. */
 export function name(b: number): string {
@@ -182,6 +182,24 @@ export const changeName: Record<Change, string> = {
   cnot: 'a CNOT with A as control',
   merge: "sending A's 0 and 1 both to 0",
 };
+
+/** The label of each change in the tool. The Guess names a change by it. */
+export const changeLabel: Record<Change, string> = {
+  none: 'No change',
+  h: 'Hadamard gate on A',
+  cnot: 'CNOT: A controls, B is the target',
+  merge: "Not unitary: A's 0 and 1 both go to 0",
+};
+
+/** The slider's spoken value: "0.600. Qubit A is 0.800|0⟩ + 0.600|1⟩." */
+export const valueText = (q: string, b: number): string => `${amp(b)}. Qubit ${q} is ${ket(qubit(b))}.`;
+
+/** True when the pair after change k can be measured: the step is unitary and its result is a state. */
+export const canMeasure = (out: State, k: Change): boolean => allowed(k) && isState(out);
+
+/** The Chance column and its total: percents when they are odds, else empty cells and "no odds". */
+export const chanceCells = (out: State, k: Change): { cells: string[]; total: string } =>
+  canMeasure(out, k) ? { cells: born(out).map(pct), total: '100%' } : { cells: ['', '', '', ''], total: 'no odds' };
 
 /** "Started as A = |+⟩ and B = |0⟩" */
 export const startText = (bA: number, bB: number): string => `Started as A = ${name(bA)} and B = ${name(bB)}`;
@@ -223,8 +241,8 @@ export function shotsText(bA: number, bB: number, k: Change, shots: readonly num
 }
 
 export const guess = makeGuess({
-  question: 'Set A to |+⟩, B to |0⟩ and choose Merge. What is the total squared-amplitude weight?',
+  question: `Set A to |+⟩, B to |0⟩ and choose “${changeLabel.merge}”. What do the |amplitude|² values add up to after the change?`,
   choices: ['0%', '100%', '200%'],
   answer: [0,100,200].indexOf(Math.round(100*total(change('merge',join(qubit(Math.SQRT1_2),qubit(0)))))),
-  why: 'Merge adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate or a probability distribution.'
+  why: 'This change adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate, and the results are not odds.'
 });

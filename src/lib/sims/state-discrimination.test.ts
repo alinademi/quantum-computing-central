@@ -437,3 +437,65 @@ test('first Guess agrees with independent exact Helstrom value at 45 degrees', (
   assert.equal(sd.guess.choices[sd.guess.answer], '85%');
   assert.equal(sd.eig2([[q.c(1e-13),q.c(0)],[q.c(0),q.c(-1e-13)]]).deg,0);
 });
+
+test('proj uses the conjugate: |v><v| for a complex v', () => {
+  // v = (0.6, 0.8i): off-diagonal entry 0.6 · (0.8i)* = −0.48i.
+  const P = sd.proj([q.c(0.6), q.c(0, 0.8)]);
+  close(P[0][0].re, 0.36); close(P[1][1].re, 0.64); close(P[1][1].im, 0);
+  close(P[0][1].im, -0.48); close(P[1][0].im, 0.48); close(P[0][1].re, 0);
+});
+
+test('grid() picks the biggest dots, up to the limit', () => {
+  assert.deepEqual(sd.grid(100, 100, 100), { pitch: 9, cols: 10, rows: 10 });
+  assert.deepEqual(sd.grid(20, 80, 100), { pitch: 4, cols: 5, rows: 20 });
+});
+
+test('batch shuffle can leave the order alone, and counts after a shuffle include "not sure"', () => {
+  const same = sd.batch(() => 0.999999);
+  assert.ok(same.every((s, i) => s.sent === (i < 200 ? 0 : 1)));
+  assert.ok(sd.describe('sure', 45, [[58, 0, 142], [0, 60, 140]]).endsWith('This batch of 400 shots: 118 right, 0 wrong, 282 not sure.'));
+  assert.equal(sd.countText(118, 400), '118 of 400 shots');
+  assert.equal(sd.countText(0, 0), '');
+});
+
+test('small and near-sure percents keep one digit', () => {
+  assert.deepEqual(sd.split(0.0001), ['<0.1%', '>99.9%']);
+  assert.deepEqual(sd.split(0.999), ['99.9%', '0.1%']);
+  assert.deepEqual(sd.split(0.29), ['29%', '71%']);
+  assert.deepEqual(sd.oddsText(sd.rates('sure', 1)), { right: '<0.1%', wrong: '0%', unsure: '>99.9%' });
+  assert.equal(sd.valueText(0), '0 degrees, overlap 1');
+});
+
+test('the words of each measurement at 0°, 45° and 90°', () => {
+  const text = (s: sd.Strategy, g: number) => [sd.strategyText(s, g), sd.recipeText(s, g)];
+  const says = ' 0 means say |ψ₀⟩, 1 means say |ψ₁⟩.', none = 'In a circuit: no gate, just the standard measurement.' + says;
+  const three = 'This POVM uses three possible answer labels, including “not sure”. A circuit builds it with one helper qubit, a gate on both qubits, then a measurement of both.';
+  assert.deepEqual(text('best', 0), ['Best guess: the states are the same, so no measurement beats a coin flip. Right 50%, wrong 50%.',
+    'In a circuit: here every measurement does equally well. The tool uses an RY(90°) gate, then the standard measurement.' + says]);
+  assert.deepEqual(text('best', 45), ['Best guess (Helstrom): measure in the basis set evenly around the two states. Right 85%, wrong 15%, never “not sure”. No measurement is right more often.',
+    'In a circuit: an RY(45°) gate turns the best basis into 0 and 1, then the standard measurement reads it.' + says]);
+  assert.deepEqual(text('best', 90), ['Best guess: the states are orthogonal, so measuring 0 or 1 tells them apart. Right 100%.',
+    'In a circuit: here the best basis is 0 and 1, so no gate is needed, just the standard measurement.' + says]);
+  assert.deepEqual(text('sure', 0), ['Never wrong: the states are the same, so it says “not sure” every time.', three]);
+  assert.deepEqual(text('sure', 45), ['Never wrong: it names the state 29% of the time and says “not sure” 71% of the time, and it is never wrong. No never-wrong measurement names the state more often.', three]);
+  assert.deepEqual(text('sure', 90), ['Never wrong: the states are orthogonal, so it names the state every time.', 'Here the measurement reduces to the ordinary 0/1 measurement, and “not sure” has chance zero.']);
+  assert.deepEqual(text('plain', 0), ['Plain 0 or 1: both states give 0 every time, so it always says |ψ₀⟩. Right 50%, wrong 50%.', none]);
+  assert.deepEqual(text('plain', 45), ['Plain 0 or 1: right 75%, wrong 25%. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right 85%.', none]);
+  assert.deepEqual(text('plain', 90), ['Plain 0 or 1: here it is the best measurement. Right 100%.', none]);
+});
+
+test('the picture: which way each part of the measurement points', () => {
+  const at = (s: sd.Strategy, g: number) => sd.parts(s, g).map((p) => [p.said, Math.round(p.deg * 1e6) / 1e6]);
+  assert.deepEqual(at('best', 40), [[0, -25], [1, 65]]);
+  assert.deepEqual(at('sure', 40), [[0, -50], [1, 90], [2, 20]]);
+  assert.deepEqual(at('sure', 90), [[0, 0], [1, 90]]);
+  assert.deepEqual(at('plain', 40), [[0, 0], [1, 90]]);
+});
+
+test('the readout after a batch, the names and the Guess, word for word', () => {
+  assert.equal(sd.describe('sure', 60, [[90, 0, 110], [0, 104, 96]]),
+    'Each shot started as |ψ₀⟩ = |0⟩ or |ψ₁⟩ = 0.50|0⟩ + 0.87|1⟩, each half the time. They are 60° apart, with overlap 0.50. Never wrong: it names the state 50% of the time and says “not sure” 50% of the time, and it is never wrong. No never-wrong measurement names the state more often. This batch of 400 shots: 194 right, 0 wrong, 206 not sure.');
+  assert.deepEqual(sd.NAMES, { best: 'Best guess', sure: 'Never wrong', plain: 'Plain 0 or 1' });
+  assert.deepEqual(sd.guess, { question: 'At the starting 45° angle, approximately how often is Best guess right?', choices: ['75%', '85%', '100%'], answer: 1,
+    why: 'The best basis gives (1 + 1/√2)/2, about 85%. The plain 0/1 basis gives 75%.' });
+});

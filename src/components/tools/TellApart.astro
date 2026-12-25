@@ -58,7 +58,7 @@ const kinds = [
 </qce-tell-apart>
 
 <script>
-  import { BATCH, EACH, table, rates, oddsText, describe, recipeText, valueText, overlap, num, parts, batch, tally, totals, kind, grid, say as pick, type Strategy, type Shot, type Sent, type Said } from '../../lib/sims/state-discrimination.ts';
+  import { BATCH, EACH, countText, table, rates, oddsText, describe, recipeText, valueText, overlap, num, parts, batch, tally, totals, kind, grid, say as pick, type Strategy, type Shot, type Sent, type Said } from '../../lib/sims/state-discrimination.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   const TAU = Math.PI * 2, RAD = Math.PI / 180;
@@ -97,7 +97,7 @@ const kinds = [
         const t = oddsText(rates(strat, gamma)), n = totals(counts());
         (['right', 'wrong', 'unsure'] as const).forEach((k) => {
           $(`[data-p="${k}"]`).textContent = t[k];
-          $(`[data-n="${k}"]`).textContent = shown ? `${n[k]} of ${shown} shots` : '';
+          $(`[data-n="${k}"]`).textContent = countText(n[k], shown);
         });
         draw();
       };

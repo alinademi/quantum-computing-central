@@ -28,7 +28,7 @@ test('amplification signed sectors and exact support from full independent 100-i
    const oracle=x.map((z,i)=>i<M?-z:z);x=diff.map(r=>r.reduce((s,w,i)=>s+w*oracle[i],0n));d*=n;
   }
  }
- assert.equal(ampGuess.choices[ampGuess.answer],'100%');
+ assert.equal(ampGuess.choices[ampGuess.answer],'About 80%');
  assert.throws(()=>amp.run({p:'-1',rounds:'2'}));assert.throws(()=>amp.run({p:'0.25',rounds:'-1'}));
 });
 

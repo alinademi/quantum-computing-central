@@ -3289,7 +3289,7 @@ No stop is left empty. Weak spots:
 - `multi-controlled`, `pauli-rotations`: only one section of a research paper. No free source at Intermediate level found.
 - `topological-model`: Nayak et al. and the Freedman–Larsen–Wang research proof; no introductory pick.
 - `single-qubit-unitary`: current picks include OpenQASM 2, OpenQASM 3 and its official specification; the original one-pick gap is obsolete.
-- `decomposition`: current Barenco pick names Section VIII, two-level decomposition; the old missing-pick note is obsolete.
+- `decomposition`: current Barenco pick names Section 8, two-level decomposition; the old missing-pick note is obsolete.
 - One pick only: `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.
 
 ### Algorithms, theory

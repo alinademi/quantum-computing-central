@@ -2151,18 +2151,17 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | solovay-kitaev | kuperberg-2023-solovay | Theorem 1.1, improved length exponent (2025 revision of 2023 preprint) | https://arxiv.org/abs/2306.13158v2 |
 | solovay-kitaev | dawson-2005-solovay | Sections 3–5, recurrence and commutator construction | https://arxiv.org/abs/quant-ph/0505030 |
 | gate-teleportation | watrous-2025-understanding | Controlling error propagation: Implementing gates with magic states | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#implementing-gates-with-magic-states |
-| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/pdf/quant-ph/0403025#page=4 |
-| gate-teleportation | gottesman-1999-gate | Section II, equations 2 to 4: any gate whose Pauli corrections are Clifford | https://arxiv.org/pdf/quant-ph/9908010#page=3 |
+| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/pdf/quant-ph/0403025v2#page=4 |
+| gate-teleportation | gottesman-1999-gate | Section II, equations 2 to 4: any gate whose Pauli corrections are Clifford | https://arxiv.org/pdf/quant-ph/9908010v1#page=3 |
 | who-builds | doe-qis-centers | The five US national research centers | https://science.osti.gov/Initiatives/QIS/QIS-Centers |
 | who-builds | darpa-qbi | Companies a US program is assessing | https://www.darpa.mil/research/programs/quantum-benchmarking-initiative |
-| zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/pdf/2012.13966#page=18 |
-| zx-calculus | coecke-2011-zx | Theorem 7.11, spider fusion with phases | https://arxiv.org/pdf/0906.4725#page=51 |
+| zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/pdf/2012.13966v1#page=18 |
+| zx-calculus | coecke-2011-zx | Theorem 7.11, spider fusion with phases | https://arxiv.org/pdf/0906.4725v3#page=51 |
 | qtm | deutsch-1985-universal | Section 2, quantum computer model | https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf#page=5 |
 | qtm | molina-2019-qtm | Introduction: Yao's result in both directions (pp. 1–2) | https://arxiv.org/pdf/1808.01701v1#page=1 |
 | qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
-| qtm | nishimura-2002-uniform | Theorem 5.2 and Remark 1: same power with bounded error | https://arxiv.org/pdf/quant-ph/9906095v3#page=25 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
-| mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |
+| mbqc | briegel-2009-mbqc | Sections 1 and 5: the model, and which resource states are universal | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |
 | adiabatic | aaronson-2018-qclec | Section 26.2, The Adiabatic Algorithm | https://www.scottaaronson.com/qclec.pdf#page=223 |
 | adiabatic | aharonov-2007-adiabatic | Section 3, circuit-to-adiabatic simulation | https://arxiv.org/abs/quant-ph/0405098 |

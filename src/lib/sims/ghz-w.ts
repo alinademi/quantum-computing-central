@@ -185,6 +185,13 @@ export const pairLine = (k: Kind, b: Basis, r: Bit): string => {
   return `Alice and Bob now share ${ketText(pair)}: ${linkText[link(pair)]}.`;
 };
 
+/** The line under Carol's result: its chance and how many runs gave it. */
+export const oddsLine = (p: number, n: number): string => `Chance ${chanceText(p)}. ${n} ${n === 1 ? 'run' : 'runs'}.`;
+
+/** The line above a strip: how often Alice and Bob matched, and the exact chance p that they do. */
+export const matchLine = (cell: Cell, p: number): string =>
+  cell.runs ? `Matched ${cell.same} of ${cell.runs}, expected ${chanceText(p)}.` : `Expected to match ${chanceText(p)}.`;
+
 /** The take-home sentence for a state and Carol's basis, from the exact pairs. */
 export function lesson(k: Kind, b: Basis): string {
   const [l0, l1] = ([0, 1] as Bit[]).map((r) => link(afterCarol(k, b, r).pair));

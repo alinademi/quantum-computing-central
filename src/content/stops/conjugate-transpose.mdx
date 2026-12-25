@@ -1,9 +1,9 @@
 ---
-description: "Flip and conjugate a complex matrix, then see why taking the adjoint of a product reverses the order."
-answer: "The dagger of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. In orthonormal bases it represents the adjoint. For compatible products, (AB)† = B†A†."
+description: "Flip and conjugate a complex matrix, then see why taking the dagger of a product reverses the order."
+answer: "The dagger of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. In orthonormal bases it is the matrix of the adjoint, the map that moves A to the other side of an inner product. For compatible products, (AB)† = B†A†."
 myth:
   claim: "Taking the dagger always undoes a matrix."
-  truth: "The matrix [2] has adjoint [2], not its inverse [1/2]. Being equal to the inverse is a special property of unitary matrices."
+  truth: "The dagger of [2] is [2], not the inverse [1/2]. Being equal to the inverse is a special property of unitary matrices."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -17,15 +17,19 @@ Picture a table of numbers. Make its rows into columns. Some numbers have an ima
 
 Take the row (i, 2). Its dagger is the column with -i above 2. Take another table, the column with 3 above i. Multiplying the first table by the second gives 5i. Taking the dagger gives -5i. You get the same answer if you dagger each table and multiply in the **opposite** order.
 
+The dagger also has a meaning. Take two arrows and find how much they overlap after a table changes the second one. You get the same overlap if the dagger changes the first arrow instead. The rule that does this job is called the adjoint. The dagger table does it when your step arrows have length one and are at right angles to each other.
+
 This is a picture of the arrangement of the numbers, not an ordinary mirror. The sign switch matters for complex numbers. A dagger does not always undo the action of a table.
 
 </Depth>
 
 <Depth level="student">
 
-For a matrix A with real or complex entries, the dagger A† takes the transpose and conjugates each entry. In orthonormal bases (unit, mutually perpendicular basis vectors), this is the matrix of the adjoint. Transpose alone only moves the entries; conjugation changes the sign of each imaginary part.
+For a matrix A with real or complex entries, the dagger A† takes the transpose and conjugates each entry. Transpose alone only moves the entries; conjugation changes the sign of each imaginary part.
 
-Let $A=(i,2)$ and $B=(3,i)^T$. Then $A^\dagger=(-i,2)^T$ and $B^\dagger=(3,-i)$. Their original product is the one-entry matrix $AB=(5i)$. Taking its dagger gives $(-5i)$. The reversed product $B^\dagger A^\dagger=(-5i)$ agrees exactly, whereas $A^\dagger B^\dagger$ has a different shape.
+The adjoint of a map A is the map that does the same job from the other side of an [inner product](/learn/inner-product/). The inner product $\langle u|v\rangle$ conjugates the entries of u, multiplies them by the matching entries of v and adds. The adjoint takes u to the one vector w with $\langle u|Av\rangle=\langle w|v\rangle$ for every v. In orthonormal bases (unit, mutually perpendicular basis vectors), the matrix of the adjoint is A†, so $w=A^\dagger u$. In other bases it can be a different matrix.
+
+Let $A=(i,2)$ and $B=(3,i)^T$. Then $A^\dagger=(-i,2)^T$ and $B^\dagger=(3,-i)$. Their original product is the one-entry matrix $AB=(5i)$. Taking its dagger gives $(-5i)$. The reversed product $B^\dagger A^\dagger=(-5i)$ agrees exactly, whereas $A^\dagger B^\dagger$ has a different shape. The adjoint rule holds too: with the one-entry vector $u=(1)$ and $v=B$, $\langle u|Av\rangle=5i$ and $\langle A^\dagger u|v\rangle=\overline{(-i)}\cdot3+2\cdot i=5i$.
 
 In general $(AB)^\dagger=B^\dagger A^\dagger$ whenever A has as many columns as B has rows. A real matrix has no imaginary part to change, so its dagger is just its transpose. Even a square matrix's dagger need not be its inverse.
 
@@ -33,7 +37,7 @@ In general $(AB)^\dagger=B^\dagger A^\dagger$ whenever A has as many columns as 
 
 <Depth level="engineer">
 
-For $A\in\mathbb C^{m\times n}$, viewed as a map between spaces with the standard [inner product](/learn/inner-product/), $A^\dagger\in\mathbb C^{n\times m}$ is defined by $(A^\dagger)_{jk}=\overline{A_{kj}}$. Thus $A^\dagger=(\overline A)^T$, $(A^\dagger)^\dagger=A$, and $\langle u|Av\rangle=\langle A^\dagger u|v\rangle$ for $u\in\mathbb C^m$ and $v\in\mathbb C^n$.
+For $A\in\mathbb C^{m\times n}$, viewed as a map between spaces with the standard [inner product](/learn/inner-product/), $A^\dagger\in\mathbb C^{n\times m}$ is defined by $(A^\dagger)_{jk}=\overline{A_{kj}}$. Thus $A^\dagger=(\overline A)^T$, $(A^\dagger)^\dagger=A$, and $\langle u|Av\rangle=\langle A^\dagger u|v\rangle$ for $u\in\mathbb C^m$ and $v\in\mathbb C^n$. The map with this property for all u and v is unique. It is the adjoint of A. In orthonormal bases of both spaces, its matrix is the dagger of the matrix of A. In other bases it need not be.
 
 If $B\in\mathbb C^{n\times p}$, then
 

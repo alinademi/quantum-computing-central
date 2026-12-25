@@ -33,7 +33,9 @@
 
 All 24 settings were set in Chromium on the new build: every amplitude agrees with numbers written in the test script. The built page was opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no axe finding, no math error.
 
-The change-by-change script made 38 changes; one was not seen (the method name in the setting used by the Guess, which selects the same operator). It was run over all settings: nothing changes.
+The change-by-change script made 38 changes; one was not seen (the method name in the setting used by the Guess, which selects the same operator). Over the 24 settings and 103 draws (0, 1/2, 1 − 2^−53 and 100 fixed random ones) per step it changed no text, number or draw.
+
+On the joined build every step of all 24 settings (72 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 ## Findings
 
@@ -44,6 +46,7 @@ The change-by-change script made 38 changes; one was not seen (the method name i
 | F3 | P2 | `fredkin.mdx:26, 32` | Neither level follows a single input through the three gates | d01cec4ea411ee5e249e2204c8bfad935a4a2db0 |
 | F4 | P2 | `fredkin.mdx:26`, `fredkin.ts:12` | The text above the lab gave the Guess and its answer | d01cec4ea411ee5e249e2204c8bfad935a4a2db0 |
 | F5 | P3 | `fredkin.mdx:3, 6, 16, 36` | The answer left out the number of 1s; myth without the state; red and blue balls do not show a count; lab words not named at the kid level | d01cec4ea411ee5e249e2204c8bfad935a4a2db0 |
+| F6 | P3 | `fredkin.mdx`, kid level | The gate names of the three steps and the matrix rows were not explained | a6f75537c40f567572e7eadfc736bfd84556cbb9 |
 
 ## Source manifest
 
@@ -61,7 +64,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Fredkin and Toffoli 1982: no lawful free copy (docs/references.md); no claim of the page rests on it.
 - Universality of Fredkin with constants: not claimed on the page and outside the Scope.
 
-## Changed claims, 2026-12-25, revision d01cec4ea411ee5e249e2204c8bfad935a4a2db0
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -71,3 +74,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | fr-06b | The control stays unentangled exactly when xy = 0 or the two target states are the same (engineer) | PROVEN | P3 |
 | fr-07b | Lab note: each outcome has as many 1s as the start string it came from | PROVEN; tested | P1 |
 | fr-10b | Guess: + and 10 give 010 and 101 | PROVEN; tested | P3 |
+| fr-11 | The three smaller steps are a CNOT, a Toffoli and a CNOT (kid) | PROVEN; tested | P2 |

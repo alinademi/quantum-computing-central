@@ -33,7 +33,7 @@ L = `src/content/stops/two-qubit-gates.mdx`, S = `src/lib/sims/two-qubit-gates.t
 
 | Key | URL | Version | Read | SHA-256 | HTTP | Places checked |
 |---|---|---|---|---|---|---|
-| krantz-2019-guide | https://arxiv.org/pdf/1904.06560v5 | v5, 7 Jul 2021 | 2026-12-25 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | 200 | PDF p. 32 (Eq. (110), iSWAP with −i), 31 to 33 (IV.E), 37 and 38 (IV.G); printed the same |
+| krantz-2019-guide | https://arxiv.org/pdf/1904.06560v5 | v5, 7 Jul 2021 | 2026-12-25 | `7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d` | 200 | PDF p. 32 (Eq. (110), iSWAP with −i), 31 to 33 (IV.E), 36 (couplers that switch the interaction on and off), 37 and 38 (IV.G; p. 37: qubit 1 driven at the frequency of qubit 2); printed the same |
 | sorensen-1999-ions | https://arxiv.org/pdf/quant-ph/9810039v2 | v2, 26 Jan 1999 | 2026-12-25 | `cbd3194cb9d2b82fdabcfb850bde4718ac96ab406f95d1c7b4e44d06978a2586` | 200 | PDF p. 2 and Eq. (5) |
 | kirchmair-2009-ion-entanglement | https://arxiv.org/pdf/0810.0670v2 | v2, 8 Sep 2009 | 2026-12-25 | `8497631d9ede46d3ea7badf27ac35fb5358fbcb95a01ed4f3f715c857057034e` | 200 | Sections 2, 3 and 4 start on PDF pp. 2, 7 and 8 |
 | sheldon-2016-cr | https://arxiv.org/pdf/1603.04821v1 | v1, 15 Mar 2016 | 2026-12-25 | `386feedc3dcefe08052455359e05c56db7ac5341e4e19808de98e894abdb1449` | 200 | Fig. 1(a), PDF p. 1 |
@@ -48,7 +48,9 @@ A separate Python script recomputed every state, matrix entry, concurrence and r
 
 In Chromium, on the built candidate at 390 px: every step of all 1,792 settings (5,376) had the expected title, note, rows and percentages, and each Guess choice gave the right verdict. No console errors. The page check at its set widths found 0 problems.
 
-One-place changes of the lab file: 140 tried, 12 passed the tests. Four are Guess words. The other eight (order inside |ad − bc|, unused inputs of the Guess, and the two choices that the Guess does not take) were each run over all 1,792 settings with 103 draws, 0, 1/2 and 1 − 2^−53 included: none changed a text, a number or a draw.
+One-place changes of the final lab file: 140 tried, 8 passed the tests: three orders of arguments inside |ad − bc|, three unused inputs of the Guess, and the two choices that the Guess does not take. Over the 1,792 settings and 103 draws (0, 1/2, 1 − 2^−53 and 100 fixed random ones) per step, none changed a text, a number or a draw.
+
+On the joined build every step of all 1,792 settings (5,376 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 ## Findings
 
@@ -56,8 +58,10 @@ One-place changes of the lab file: 140 tried, 12 passed the tests. Four are Gues
 - **T2, P2, L32, fixed in `ea3bd4922106cc8eb1e19c9466e7893439169905`.** The page's iSWAP has i. The review it cites, and its own fSim at 90° and 0, have −i. A reader who compared them found a clash with no word about it.
 - **T3, P2, L24, fixed in `d76877255fe16864dbb3412968a04c83e652fca4`.** Student level had no worked numbers for any gate.
 - P3, fixed in `7d0cab123752b5bff6a8dc9ad652b8f20e51fbd8`: "amplitudes" at kid level.
+- **T4, P2, L24, fixed in `567e6a2df1029a7ceb30e5b0ce899793acd917fe` and `9258b6a9123c7e61d64c107bd35327ab5596f0dc`.** The student level named RXX, RZZ and fSim without saying what they do to a state. The lab shows a concurrence that only the engineer level defined. Cross-resonance and tunable couplers were names only.
+- **T5, P2, kid level and S, fixed in `567e6a2df1029a7ceb30e5b0ce899793acd917fe`.** The lab words θ, φ, Inverse, † and concurrence were not explained there, and a lab note said "exact adjoint". The answer did not name the gates of the Scope.
 
-## Changed claims, 2026-12-25, revision 7310c85eef3d7d3997fb971fb458489536ebba05
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -65,6 +69,10 @@ One-place changes of the lab file: 140 tried, 12 passed the tests. Four are Gues
 | tq-16 | That gate is the inverse of the one here, and equals fSim at θ = 90°, φ = 0 | PROVEN | Proof 1 |
 | tq-17 | √SWAP on 01 gives (1+i)/2 on 01 and (1−i)/2 on 10, each with chance 1/2 | PROVEN | Proof 2 |
 | tq-18 | Guess: iSWAP makes ++ maximally entangled, SWAP leaves it as it is | PROVEN | Proof 1; literal values in the test |
+| tq-19 | RXX(θ) on 00 gives cos(θ/2) on 00 and −i sin(θ/2) on 11; RZZ(θ) multiplies 00 and 11 by e^(−iθ/2), 01 and 10 by e^(iθ/2) (student) | PROVEN; tested | Proof 3 |
+| tq-20 | fSim(θ, φ) on 01 gives cos θ on 01 and −i sin θ on 10, and e^(−iφ) on 11 (student) | SOURCE-VERIFIED; tested | tq-05 |
+| tq-21 | The concurrence 2\|ad − bc\| is 0 for a product state and 1 for a maximally entangled one (kid, student) | PROVEN | Proof 5 |
+| tq-22 | Cross-resonance drives one qubit at the frequency of the other; a tunable coupler switches the link on and off (student) | SOURCE-VERIFIED | Krantz et al., PDF pp. 37 and 36 (printed the same) |
 
 ## Not checked
 

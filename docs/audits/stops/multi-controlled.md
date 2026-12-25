@@ -44,7 +44,11 @@ A separate Python script recomputed the state after every gate, every count and 
 
 In Chromium, on the built candidate at 390 px: every step of all 54 settings (1,332) had the expected title, note, rows and percentages, and each Guess choice gave the right verdict. No console errors. The page check at its set widths found 0 problems.
 
-One-place changes of the lab file: 197 tried, 10 passed the tests. Five of the ten are Guess words. Each of the other five was run over the 54 settings: none changed a title, note or row. One of them (the order of a rounding step in the phase) moved 94 of the 1,333 compared items, and in the six that were opened only the draw exactly at 1/2 moved, between two outcomes with chance 1/2 each. That is the last bit of a float, and no text shows it.
+One-place changes of the final lab file: 199 tried, 5 passed the tests. Each of the 5 was run over the 54 settings (1,332 steps) with 103 draws (0, 1/2, 1 − 2^−53 and 100 fixed random ones) per step. Four changed no text, number or draw: the order of two factors, and three + against − where the added index is always 0 for 2 to 4 controls.
+
+The fifth is + against − before the last remainder in the phase, `(units % 2d + 2d) % 2d`. The phase is then the same angle less a full turn. It moves the last bits of the stored numbers in 680 steps, by at most 4.5e-16, and no shown text, amplitude or percentage. With 1,003 draws per step (the same three edge draws and 1,000 fixed random ones) all 94 steps in which a draw moves were looked at: each moves only at the draw exactly 1/2, between two outcomes with chance 1/2 each, and no draw lands on an impossible outcome. No shown number, verdict or answer depends on it, so there is no test for it.
+
+On the joined build every step of all 54 settings (1,332 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 ## Findings
 
@@ -54,8 +58,11 @@ One-place changes of the lab file: 197 tried, 10 passed the tests. Five of the t
 - **M4, P2, L16 and L32, fixed in `62096368e9445c583c7945c965dd44ff35474035`.** Fewer helpers do not have to mean more gates: one clean helper is enough for 2k−3.
 - **M5, P2, S, fixed in `e578c0ded19e265da11be8ebb043b364a4fc3d8f`.** The lab asked the reader to inspect the scratch bits but never said which wires they are. With two controls it said that every scratch wire returns to 0, and there is none.
 - P3, fixed in `e006302463ef7b33d148c06f6449a43921568750`: "amplitudes" at kid level.
+- **M6, P2, L26, fixed in `2ac8e8dde9460a0a0e42ef3a1c83a4d312d2a117`.** The student level named "parities of subsets" and did not say what a parity is or why the phases work. The answer named neither helpers nor cost, which are the Scope.
+- **M7, P2, kid level, fixed in the same commit.** The lab words (helper, clean ladder, phase ladder, First +) were not explained there.
+- **M8, P3, S, fixed in the same commit.** One thing had three names (helper, scratch, ancilla); the lesson now says helper, and names ancilla once. A CNOT that undoes a CNOT was called "CNOT†"; it is a CNOT. The setting values and the Guess words have tests in `1862cc870dd182974cf6b944c146bd3d36a66706`.
 
-## Changed claims, 2026-12-25, revision 7310c85eef3d7d3997fb971fb458489536ebba05
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -67,6 +74,10 @@ One-place changes of the lab file: 197 tried, 10 passed the tests. Five of the t
 | mc-18 | Depth O(log³ k), exact, one borrowed helper returned to its state | SOURCE-VERIFIED | Claudon et al., Proposition 1, p. 4. Not proved again here |
 | mc-19 | Lab: the role of every wire, and "Two controls need no helper." | PROVEN | Test "step 1 names the role of every wire" |
 | mc-20 | Guess: 64 more | PROVEN | (m−2)2^m+2 is 34 for m = 4 and 98 for m = 5 |
+| mc-21 | The phase ladder at student level: a phase gate on the parity of every group of wires, forward for odd size and back for even size; for two controls 7 groups of 45°, 180° for 111 and 0 for 110 | PROVEN | Proof 2 with m = 3. For 111: 4 odd groups have parity 1, 3 even groups parity 0. For 110: 2 − 2 + 0 |
+| mc-22 | Two controls take 10 CNOTs and 7 phase gates, three take 34 and 15; the number of groups about doubles with each control | PROVEN; tested | (m−2)2^m + 2 and 2^m − 1 for m = 3 and 4 |
+| mc-23 | H on the target before and after turns the job into a sign on the part with all wires at 1 | PROVEN | HXH = Z; Proof 2 |
+| mc-24 | Answer: for k at least 2, a common way takes k − 2 helpers and 2k − 3 Toffolis | PROVEN | Proof 1 |
 
 ## Not checked
 

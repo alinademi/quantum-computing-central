@@ -34,11 +34,13 @@
 
 All 5184 settings were set in Chromium on the new build: every amplitude and the last row agree with numbers written in the test script. The unit tests now also check both printed matrices against closed forms in all settings.
 
-An exact chance of 12.5% shows as 12% in 8 settings and as 13% in 4 others: `pct` in `src/lib/draw.ts` rounds a stored value just below or at the half. The list says "rounded". The file is shared and was not changed here.
+An exact chance of 12.5% shows as 12% in 8 settings and as 13% in 4 others: `pct` in `src/lib/draw.ts` rounds a stored value just below or at the half. These counts are for the last step. The list says "rounded". The file is shared and was not changed here; the rounding has its own ticket, #650. In 261 places over all steps, an exact 100% shows as "≈100%", because the stored value is a last bit below 1. That is in the shared lab display.
+
+On the joined build every step of all 5184 settings (29,376 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 The built page was opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no axe finding, no math error.
 
-The change-by-change script made 279 changes; 26 were not seen. Each was run over all 5184 settings: no number, text, control or answer changes. They sit in the guard for the exact zeros (`exactEulerSupport`), in unused angles of the Guess setting, and at limits that no value reaches.
+The change-by-change script made 279 changes; 26 were not seen. Each was run over all 5184 settings with 103 draws (0, 1/2, 1 − 2^−53 and 100 fixed random ones) per step: none changed a text, a number or a draw. They sit in the guard for the exact zeros (`exactEulerSupport`), in unused angles of the Guess setting, and at limits that no value reaches.
 
 ## Findings
 
@@ -49,6 +51,7 @@ The change-by-change script made 279 changes; 26 were not seen. Each was run ove
 | F3 | P2 | `controlled-gates.ts:68`, `controlled-gates.mdx:34` | The three angles of the lab's U and its phase (φ + λ)/2 were nowhere on the page; labels "U phi" beside φ in the text | 0b8a0b3e295ecf6244b19fbd637215be5ec5a304 |
 | F4 | P2 | `controlled-gates.mdx:26`, `controlled-gates.ts:74` | The text above the lab gave the Guess and its answer | 0b8a0b3e295ecf6244b19fbd637215be5ec5a304 |
 | F5 | P3 | `controlled-gates.mdx:34, 42`, `controlled-gates.ts:69` | Barenco link to the first page and no word on the sign of the angles; Euler link to a page without that proof; a sentence on test tolerances; "matrix gap"; a chance without % | 0b8a0b3e295ecf6244b19fbd637215be5ec5a304 |
+| F6 | P3 | `controlled-gates.mdx`, kid level | "Direct matrix" and "built matrix" are lab words that the kid level did not explain | a6f75537c40f567572e7eadfc736bfd84556cbb9 |
 
 ## Source manifest
 
@@ -66,7 +69,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The least number of CNOTs for a given U: the page claims only that two are enough.
 
-## Changed claims, 2026-12-25, revision 0b8a0b3e295ecf6244b19fbd637215be5ec5a304
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -75,3 +78,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | cg-07b | Two CNOTs are enough for every one-qubit U; steps of ABC = I and AXBXC = V | PROVEN | P4; Barenco p. 11, Corollary 5.3 |
 | cg-08b | The lab's U: turns by λ, θ, φ about Z, Y, Z, and phase (φ + λ)/2 | PROVEN; tested | P4 |
 | cg-09b | Guess: CZ on \|+⟩\|1⟩, then H on the control: 100% | PROVEN; tested | P3 |
+| cg-10 | A matrix is the table of numbers that describes a gate; the direct one is written from the rule, the built one comes from the steps, and they agree (kid) | PROVEN; tested | P2, P4; Lab |

@@ -2,7 +2,7 @@
 
 [Issue #658](https://github.com/alinademi/quantum-computing-central/issues/658). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/toffoli.mdx` at that commit. Earlier audit: [batch-06](../batch-06.md), stop 4, read only after the attack below.
 
-**Verdict:** every formula and lab number held. Three P2, all fixed: the answer named neither AND nor SWAP (F1), XOR was not defined (F2), and the universality theorems were named but not stated, with a link into the middle of a proof (F3).
+**Verdict:** every formula and lab number held. Four P2, all fixed: the answer named neither AND nor SWAP (F1), XOR was not defined (F2), the text above the lab answered the Guess (F5), and the universality theorems were named but not stated, with a link into the middle of a proof (F3).
 
 **Scope (curriculum):** swap two qubits with three CNOTs, and use Toffoli (CCNOT) as a reversible AND.
 
@@ -31,7 +31,9 @@
 
 All 16 settings were set in Chromium on the new build and each step was compared in the unit tests with bit arithmetic. The built page was opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no axe finding, no math error.
 
-The change-by-change script made 28 changes; the tests see all 28.
+The change-by-change script made 28 changes on the final files; the tests see all 28.
+
+On the joined build every step of all 16 settings (56 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 ## Findings
 
@@ -41,6 +43,8 @@ The change-by-change script made 28 changes; the tests see all 28.
 | F2 | P2 | `toffoli.mdx:24` | XOR used and not defined; no reason why the plain AND is not reversible | 1cb63bee2f703ab7d176b6cddf5032e2434faf42 |
 | F3 | P2 | `toffoli.mdx:32`, `docs/references.md` | Theorems named, not stated; the link opened page 5, inside the proof, and the theorem is on page 2; "Section 3, Theorem 1.1" (it stands in Section 1); preprint not marked | 1cb63bee2f703ab7d176b6cddf5032e2434faf42 |
 | F4 | P3 | `toffoli.mdx:18, 40`, `toffoli.ts:6, 10` | Gate names missing at the kid level, no example there; Guess reason names no control; "ideal probability 1" for a result that comes every time | 1cb63bee2f703ab7d176b6cddf5032e2434faf42 |
+| F5 | P2 | `toffoli.ts:10` | The kid text says that a target started at 0 ends at 1 if both controls are on. That is the answer to the Guess on 110. It now asks about 111 | d882daa3ace66647c57f820c34c0a5b91a4a77b8 |
+| F6 | P3 | `toffoli.mdx`, kid level | q0, q1, q2 and the matrix rows were not explained | d882daa3ace66647c57f820c34c0a5b91a4a77b8 |
 
 ## Source manifest
 
@@ -63,7 +67,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - CNOT and T counts of Toffoli: the page makes no claim about them, and they are outside the Scope.
 - The proof of Shi's theorem and Kitaev's theorem were read or cited, not rebuilt (reported theorems). Batch-06 records a density proof of its own; it was not run again here.
 
-## Changed claims, 2026-12-25, revision 1cb63bee2f703ab7d176b6cddf5032e2434faf42
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -71,3 +75,5 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | to-02b | From an AND output of 0 you cannot tell which of three inputs it had; writing the AND can entangle the three qubits (student) | PROVEN | 00, 01, 10 all give 0; \|++0⟩ gives (\|000⟩ + \|010⟩ + \|100⟩ + \|111⟩)/2, where the target 1 goes only with 11 |
 | to-05b | Shi, Theorem 1 and Aharonov, Theorem 2, stated with their conditions; real gates cannot approach S | SOURCE-VERIFIED; PROVEN | P3 |
 | to-06b | On, off becomes on, on, then off, on (kid) | PROVEN | P1 |
+| to-08b | Guess: 111 gives 110; the target holds AND only if it starts at 0, and from 1 it ends as NAND | PROVEN; tested | P1, P2: 1⊕ab |
+| to-09 | In the lab, q0 and q1 are the controls and q2 the target; SWAP uses only q0 and q1 (kid) | PROVEN; tested | The gate list of the lab |

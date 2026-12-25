@@ -73,16 +73,17 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F4, P3, S: rounded odds stood after "=" with no mark. They now carry ≈. Fixed in the same commit.
 - F5, P2, L18: phase estimation, a Scope item, was missing at the kid level, and "the switch" had no introduction. Fixed in the same commit.
 - F6, P3: the reader link opened the abstract, not Eq. (1.2). Fixed in 7a0c5553a0353a44556df18f3cff8b030f04c3b5.
+- F7, P2, kid and student level: the lab prints "Target eigenstate?", φ, "Mixed", exp(iφ) and Re⟨u\|U\|u⟩, and these levels did not say what they mean. Fixed in 137a9fd9a015b05e1d0cc6c8c4788d950ffb8ae2.
 
 The strongest attack that failed: a target that is not an eigenstate but still leaves the control pure (Proof 2).
 
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
-- `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were read and run, not changed. The shared lab shows ideal odds as whole percents (12.5% reads 13%), under the heading "ideal probability (rounded)". That is in shared files and was left alone.
+- `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were read and run, not changed. The shared lab shows ideal odds as whole percents, under the heading "ideal probability (rounded)". No chance in this lab falls on a half percent. The rounding is in shared files, was left alone, and has its own ticket, #650.
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision 02df3f6128aec8b21e2db4bb123f549eadc4bb6c
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -93,3 +94,5 @@ The strongest attack that failed: a target that is not an eigenstate but still l
 | pk-18 | Controlled U^(2^k) puts 2^k φ on its control; an inverse Fourier transform gives an estimate of φ | PROVEN for the phase; the estimate is the subject of phase-estimation | Proof 1 for U^(2^k); Cleve et al., section 5, PDF p. 10 |
 | pk-19 | Guess: P(180°), target \|1⟩, gives 1 with chance 100% | PROVEN | sin²(90°) = 1 |
 | pk-20 | Kid: if the swap gives a new shape, the routes no longer fully add or cancel | PROVEN | Re z is strictly between −1 and 1 when \|z\| < 1, so p(1) is not 0 or 1 |
+| pk-21 | The chance of 1 after H is sin²(φ/2) for an eigenstate and (1 − Re⟨u\|U\|u⟩)/2 for any normalized target (student, as the lab prints it) | PROVEN | Proofs 1 and 3 |
+| pk-22 | φ = 180° is the shape upside down; "Mixed" means that the control is linked to the target and has no pure state of its own (kid) | PROVEN | Proofs 1 and 2 |

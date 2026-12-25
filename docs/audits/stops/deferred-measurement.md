@@ -46,16 +46,17 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F3, P2, L22, S: XX and ZXX were used and explained nowhere on the page. Fixed in the same commit.
 - F4, P2, S: the label in dm-09. It now says "no helper (not safe in general)". Fixed in the same commit.
 - F5, P2, L22: the price (helpers, two-qubit gates, longer life, no reuse) stood only at the engineer level, and only in part. Fixed in the same commit.
+- F6, P3: "joint odds" was not explained, the kid level did not explain the gap row, and "Kraus operators" had no link. Fixed in 669edecb7aa9e77183abf9a614c2ecf8d6d733bc.
 
 The strongest attack that failed: a second measurement that depends on the first result, on a qubit that is used again (Proof 1, Proof 2).
 
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
-- `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were read and run, not changed. The shared lab shows ideal odds as whole percents (12.5% reads 13%), under the heading "ideal probability (rounded)". That is in shared files and was left alone.
+- `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were read and run, not changed. The shared lab shows ideal odds as whole percents, under the heading "ideal probability (rounded)". Here an exact 12.5% shows as 13%. The rounding is in shared files, was left alone, and has its own ticket, #650.
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision 02df3f6128aec8b21e2db4bb123f549eadc4bb6c
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -64,3 +65,4 @@ The strongest attack that failed: a second measurement that depends on the first
 | dm-13 | Deferring gives up the qubits that early measurement and reset would save | PROVEN by construction | A deferred result needs its own register until the end |
 | dm-14 | Guess: \|+⟩\|0⟩, no helper, gives q0 = 0 with chance 50%, and 100% for \|+⟩\|+⟩ | PROVEN | (\|00⟩ + \|10⟩ + \|01⟩ − \|11⟩)/2; dm-05 |
 | dm-15 | Later measurements that depend on m, and classical processing, are covered | PROVEN | Proof 2 |
+| dm-16 | The joint odds are the chances of every combination of results; the largest gap between the two ways is 0 (answer, kid, student) | PROVEN; tested | Proof 1 |

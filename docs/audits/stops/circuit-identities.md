@@ -40,19 +40,26 @@ A separate Python script recomputed every state, the counts, fidelities, matrix 
 
 In Chromium, on the built candidate at 390 px: every step of all 80 settings (480) had the expected title, note, rows and percentages, and each Guess choice gave the right verdict. No console errors. The page check at its set widths found 0 problems.
 
-One-place changes of the lab file: 108 tried, 8 passed the tests. Four are Guess words. The other four (order of arguments in a fidelity and in two gaps, and the name of the identity in the Guess input) were each run over all 80 settings with 103 draws, 0, 1/2 and 1 − 2^−53 included: none changed a text, a number or a draw.
+One-place changes of the lab file: 108 tried, 4 passed the tests: the order of arguments in a fidelity and in two gaps, and the name of the identity in the Guess input. Over the 80 settings and 103 draws (0, 1/2, 1 − 2^−53 and 100 fixed random ones) per step, none changed a text, a number or a draw.
+
+On the joined build every step of all 80 settings (480 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 ## Findings
 
 - **C1, P2, S, fixed in `07e2084df2474e1e380bc115e83419f5d5a5ac8e`.** The student text gave away the Guess. It now asks about +i, where the same test sees no difference.
 - P3, fixed in `d42b85b005ba49efeabddf89796e34560b7d75d5`: "amplitudes and their phases" at kid level, and a reading link that held only HXH = Z.
+- **C2, P2, L24 and L32, fixed in `6253e581d057565e7b6b2ab461d36c509b50ca62`.** The page listed HXH = Z and the turned CNOT with no reason. Both now have one.
+- **C3, P2, kid and student level, fixed in the same commit.** The comparison rows of the lab (fidelity, amplitude difference, entry difference, chance after H) were explained at no level.
 
-## Changed claims, 2026-12-25, revision 7310c85eef3d7d3997fb971fb458489536ebba05
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | ci-13 | De Wolf, Chapter 1, Exercises 3 and 4, have HXH = Z and the CNOT turned by Hadamards | SOURCE-VERIFIED | PDF p. 23, printed 11 |
 | ci-14 | Guess: on +i both odds are 0.5 and the fidelity is 0 | PROVEN | Proof 3; literal values in the test |
+| ci-15 | HXH on 0 goes 0, +, +, 0, and on 1 goes 1, −, −(−), −1; that is Z (student) | PROVEN | Proof 1 |
+| ci-16 | A CNOT with H on both wires on both sides is CZ with H on the control wire, which is the CNOT turned around (student, engineer) | PROVEN | Proof 2 |
+| ci-17 | Fidelity 1 means equal up to a global phase and 0 means orthogonal; amplitude difference 0 means exactly equal; entry difference 0 means equal for every input, and it is 2 for Z and I (kid, student) | PROVEN; tested | Cauchy-Schwarz; Proof 3; the entries 1 and −1 |
 
 ## Not checked
 

@@ -35,7 +35,9 @@
 
 All 16 settings were set in Chromium on the new build: each amplitude and chance of the last step agrees with numbers written in the test script, not taken from the lab. In one setting 10,000 shots were drawn: 0 for both impossible outcomes. The built page was opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no axe finding, no math error.
 
-The change-by-change script made 74 changes; 4 were not seen. Two were names of controls, now tested. The other two ('drop left' in the X test, `2*agree` to `2/agree` at agree = 1) were run over all settings: no number, text or answer changes.
+The change-by-change script made 74 changes; 4 were not seen. Two were names of controls, now tested. The script then ran again on the final files: 74 changes, 2 not seen ('drop left' in the X test, and `2*agree` to `2/agree` at agree = 1). Over the 16 settings and 103 draws (0, 1/2, 1 − 2^−53 and 100 fixed random ones) per step, neither changed a text, a number or a draw.
+
+On the joined build every step of all 16 settings (72 steps) was opened in Chromium at 390 px: title, note and rows are those of the lab file, each Guess choice gives the right verdict, and there is no console error.
 
 ## Findings
 
@@ -46,6 +48,7 @@ The change-by-change script made 74 changes; 4 were not seen. Two were names of 
 | F3 | P2 | `bell-states.mdx:32` | The lab shows X-basis agreement; the engineer level had no rule for it | 3706570ef25d90d40fbf1473a4fa5d7ff9be98ab |
 | F4 | P2 | `bell-states.ts:10`, `bell-states.mdx:26` | The text above the lab gave the answer of the Guess | 3706570ef25d90d40fbf1473a4fa5d7ff9be98ab |
 | F5 | P3 | `bell-states.ts:6`, `bell-states.mdx:6, 38` | "P(agree)" and "q0 P(1)" as labels, chances without %, a note for Z that was never shown, a Guess reason that names no control, a myth without a counterexample, no lab words at the kid level | 3706570ef25d90d40fbf1473a4fa5d7ff9be98ab |
+| F6 | P3 | `bell-states.mdx`, kid level | The lab prints matrix rows, and the kid level did not say what they are | a6f75537c40f567572e7eadfc736bfd84556cbb9 |
 
 ## Source manifest
 
@@ -61,7 +64,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision 3706570ef25d90d40fbf1473a4fa5d7ff9be98ab
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -71,3 +74,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | be-03b | Chance \|⟨β_ab\|ψ⟩\|²; the qubits are left in \|ab⟩ (engineer) | PROVEN | P2 |
 | be-07b | Every result of measuring each qubit on its own fits at least two Bell states (kid, student, engineer) | PROVEN | P4 |
 | be-10b | Guess: label 01 (Ψ+) agrees in X with chance 100% | PROVEN; tested | P3 with a = 0 |
+| be-11 | A matrix row is one row of the table of numbers that describes a gate (kid) | PROVEN | Definition |

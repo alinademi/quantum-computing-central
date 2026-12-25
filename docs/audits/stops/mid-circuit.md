@@ -48,16 +48,17 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 - F4, P2, L16, L22: "while the circuit runs" needs a time limit, which only the engineer level had. Now at every level, with the numbers of Córcoles et al. at the engineer level. Fixed in the same commit.
 - F5, P3, S: the step for a result did not say that its state is before the action, and the last title said "feed-forward" also for "Do nothing". Fixed in the same commit.
 - F6, P3: one reading pick was about the next lesson, and one opened an abstract. Fixed in 7a0c5553a0353a44556df18f3cff8b030f04c3b5 and 02df3f6128aec8b21e2db4bb123f549eadc4bb6c.
+- F7, P3, kid level: "branch probability" was not explained, and "density matrix" and "reduced state" had no link. Fixed in 669edecb7aa9e77183abf9a614c2ecf8d6d733bc and 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d.
 
 The strongest attack that failed: a joint state whose other part changes on average after a reset (Proof 3).
 
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
-- `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were read and run, not changed. The shared lab shows ideal odds as whole percents (12.5% reads 13%), under the heading "ideal probability (rounded)". That is in shared files and was left alone.
+- `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were read and run, not changed. The shared lab shows ideal odds as whole percents, under the heading "ideal probability (rounded)". No chance in this lab falls on a half percent. The rounding is in shared files, was left alone, and has its own ticket, #650.
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision 02df3f6128aec8b21e2db4bb123f549eadc4bb6c
+## Changed claims, 2026-12-25, revision 05e7b44330ecd9b4deeb01a18e17986ab64f0b8d
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -66,3 +67,4 @@ The strongest attack that failed: a joint state whose other part changes on aver
 | mc-13 | A qubit that was reset can be used again, so a circuit may need fewer qubits | PROVEN by example | Córcoles et al., PDF pp. 2 and 3: one pointer qubit for all bits of the phase |
 | mc-14 | Measuring and resetting twice took 1.4 μs with reset error 0.01; median echo coherence times about 60 and 42 μs | SOURCE-VERIFIED | Córcoles et al., PDF pp. 4 and 8 |
 | mc-15 | Teleportation ends with two results that choose the last gates | PROVEN in the lesson teleportation | [Its ledger](teleportation.md) |
+| mc-16 | The branch probability is the chance of the result named in that step (kid) | PROVEN | Born rule; tested |

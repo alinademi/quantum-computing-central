@@ -27,7 +27,7 @@ An eigenvector is a nonzero vector that, when multiplied by a square matrix A, b
 
 For example, let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Multiplication gives $A(1,1)^T=(3,3)^T$ and $A(1,-1)^T=(1,-1)^T$. These are eigenvectors for the eigenvalues 3 and 1. But $A(1,0)^T=(2,1)^T$ is not a multiple of $(1,0)^T$.
 
-To find eigenvalues, solve $\det(A-\lambda I)=0$. This works because we need $(A-\lambda I)v=0$ for some nonzero v. For our example, the equation is $(2-\lambda)^2-1=0$, giving 3 and 1. Then solve for a nonzero vector in each case.
+To find eigenvalues, solve $\det(A-\lambda I)=0$. The determinant (det) of a two-by-two matrix with rows (a, b) and (c, d) is $ad-bc$. This works because we need $(A-\lambda I)v=0$ for some nonzero v, and a square matrix sends some nonzero vector to zero exactly when its determinant is 0. For our example, the equation is $(2-\lambda)^2-1=0$, giving 3 and 1. Then solve for a nonzero vector in each case.
 
 A zero eigenvalue is allowed, but a zero eigenvector is not. A repeated eigenvalue need not give enough independent eigenvectors for a basis, as the myth example shows.
 

@@ -61,6 +61,8 @@ Bodies kept outside Git in `<scratchpad>/papers-644/pell-number-fields/`, retrie
 
 S1-S4 have the same SHA-256 as the bodies recorded in the #4 follow-up (2026-12-22), so the bytes did not change.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab comparison
 
 - My values: Chebyshev recurrence on the fundamental pairs (3,2), (2,1), (9,4), (5,2), (8,3), (649,180), period acosh(x₁), rounded to 6 significant digits. Fundamental pairs were found independently by continued fractions (`pell.py`).

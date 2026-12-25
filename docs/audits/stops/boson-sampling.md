@@ -16,7 +16,7 @@ Goal: break each claim. A row says which attack was tried.
 | bs-06 | ½sin²2θ for each bunched output, cos²2θ for split, cos⁴θ + sin⁴θ if distinguishable (30) | Theorem | PROVEN | 0°, 45°, 90° and a sum test | P1 |
 | bs-07 | Sum over all routes, then square; the sum is a permanent (16, 24) | Theorem | PROVEN | Distinct inputs only; line 32 says so | P2 |
 | bs-08 | Amplitude Per(U_s)/√(∏ s_j!) with rows repeated by output (32) | Theorem, distinct single-photon inputs | PROVEN | Looked for a wrong factorial, a transpose, a missing square root: 35 random networks, all outputs, error 7 × 10⁻¹⁶ | P2 |
-| bs-09 | Exact generic permanent evaluation is #P-hard (24, 32) | Theorem, reported | SOURCE-VERIFIED | "Generic" means over all matrices | Aaronson-Arkhipov Theorem 27 (Valiant) |
+| bs-09 | Exact generic permanent evaluation is #P-hard (24, 32) | Theorem, reported | SOURCE-VERIFIED | "Generic" means over all matrices. Theorem 27 is about 0/1 matrices, and that is enough for hardness over all matrices | Aaronson-Arkhipov Theorem 27 (Valiant), PDF p. 30; for most Gaussian matrices, section 9.1, pp. 76-78 |
 | bs-10 | An efficient exact classical sampler collapses the hierarchy (32) | Theorem, reported | SOURCE-VERIFIED | Needs worst-case networks; stated as a sampler for the problem | Aaronson-Arkhipov Theorem 1, Corollary 30 |
 | bs-11 | Approximate hardness "in their sufficiently dilute random-interferometer regime (m polynomially larger than n²)" (32, old text) | Theorem, reported | FALSE as a report of the paper | m = n^2.5 is polynomially larger than n², but the paper's proof needs m of order n⁵ log² n | Theorem 35, Theorem 36, proof of Theorem 3; fixed, F1 |
 | bs-12 | It "additionally assumes" permanent anticoncentration (32) | Assumption of the 2013 paper | SOURCE-VERIFIED; stale without the 2026 proof | A July 2026 preprint proves it | P4; fixed, F2 |
@@ -24,7 +24,7 @@ Goal: break each claim. A row says which attack was tried.
 | bs-14 | Dilution alone is not a hardness theorem (32) | Logic | PROVEN | The identity network is dilute and trivial | Direct |
 | bs-15 | Clifford and Clifford 2018: O(n·2ⁿ + mn²) (32) | Theorem, reported; arithmetic operations | SOURCE-VERIFIED | Checked that mn² and not m²n | Theorem 1, p. 2 |
 | bs-16 | Clifford and Clifford 2024: better average cost when m is proportional to n (32) | Theorem, reported; Haar average | SOURCE-VERIFIED | m = n: O(n · 1.69ⁿ) | v2 Theorems 1 and 5 |
-| bs-17 | Bouland et al.: average-case hardness of probabilities at very small additive error, not of sampling (32) | Theorem, reported | SOURCE-VERIFIED | Error e^(−O(n log n)); m ≥ 2.1n; sampler hardness rests on their Conjecture 1 | v2 Theorem 1, Conjecture 1 |
+| bs-17 | Bouland et al.: average-case hardness of probabilities at very small additive error, not of sampling (32) | Theorem, reported | SOURCE-VERIFIED | Error e^(−O(n log n)); m ≥ 2.1n; sampler hardness rests on their Conjecture 1 | v2 Theorem 1, p. 5 (formal: Theorem 6, p. 14); Conjecture 1, p. 8 |
 | bs-18 | Lim: efficient approximate sampling at fixed uniform loss, averaged over Haar networks (32) | Theorem, reported, preprint | SOURCE-VERIFIED | Degree may depend on the loss; not for a given network | v1 Theorem 1 |
 | bs-19 | Gaussian boson sampling uses another input (24) | Definition | PROVEN | Squeezed light, not single photons | Definition |
 | bs-20 | Lab numbers, plot, Guess (38-41) | Numeric | PROVEN | All 12 settings and 2,400 draws | Lab check |
@@ -45,7 +45,7 @@ Goal: break each claim. A row says which attack was tried.
 4. |per G_n|² has the law of γ₁|C_n|². So E exp(−s|per G_n|²) ≤ E 1/(1 + sΠ_n) ≤ (1/s)E(1/Π_n) = 1/(s(n−1)!), since E(1/γ_k) = 1/(k−1).
 5. Markov with s = 1/(ε²n!): P(|per G_n| ≤ ε√n!) ≤ e·n·ε². Taking ε = √(δ/(en)) gives the 2013 conjecture with a polynomial p(n, 1/δ) = √(en/δ), up to any constant for a strict bound.
 
-Random test: 20,000 matrices for each n = 2 to 7; the bound in 5 and the comparison in 4 hold within the noise. This removes one of the two assumptions. Average-case hardness of Gaussian permanents stays a conjecture. The paper is a preprint with one version and no peer review; a preprint of 24 December 2026 (arXiv:2612.40968) still lists anticoncentration as a conjecture.
+Random test: 20,000 matrices for each n = 2 to 7; the bound in 5 and the comparison in 4 hold within the noise. This removes one of the two assumptions. Average-case hardness of Gaussian permanents stays a conjecture. The paper is a preprint with one version and no peer review; a preprint of 24 December 2026 (arXiv:2612.40968v1, p. 6) lists anticoncentration as a conjecture and says on the same page that a proof "has recently been reported".
 
 ## Lab check
 
@@ -65,7 +65,7 @@ A note on F1: the wider range may well be true. The relative entropy of a trunca
 |---|---|---|---|
 | bs-c1 | Approximate hardness for Haar networks assumes average-case Gaussian permanent hardness and anticoncentration | SOURCE-VERIFIED | Aaronson-Arkhipov Theorems 3 and 7, Conjectures 5 and 6, Fig. 2 |
 | bs-c2 | The 2013 proof takes m of order n⁵ log² n at fixed error; the authors expect order n² to be enough | SOURCE-VERIFIED | Proof of Theorem 3 (section 5.2), remark after Theorem 35, "Number of modes m" in section 6 |
-| bs-c3 | Koehler and Leung (July 2026 preprint) give a proof of anticoncentration; average-case hardness is still a conjecture | PROVEN (first part), SOURCE-VERIFIED (second) | P4; arXiv:2612.40968 abstract and arXiv:2411.04566 abstract for the open part |
+| bs-c3 | Koehler and Leung (July 2026 preprint) give a proof of anticoncentration; average-case hardness is still a conjecture | PROVEN (first part), SOURCE-VERIFIED (second) | P4; for the open part arXiv:2411.04566v2, p. 6 ("This still falls short of proving PGC", the permanent-of-Gaussians conjecture), and arXiv:2612.40968v1, p. 6 (hardness of the multiplicative estimate remains a conjecture) |
 
 ## Source manifest
 
@@ -77,12 +77,16 @@ Read on 2026-12-25, HTTP 200, logged out, arXiv. Copies stay outside Git; fetch 
 | koehler-2026-permanent | https://arxiv.org/pdf/2607.20329 | v1, 22 July 2026 | 1497f9cf7fe2c23b8d8032e2120b9a39c7d9701d41c2a3d5835974762f27bf73 | Theorem 1.1, sections 1 to 3 |
 | clifford-2017-boson | https://arxiv.org/pdf/1706.01260 | v2, 17 October 2017 | c7db3d91513e410397a4a51acbaa273077a883cc9654479b2bd3d76009820c67 | Theorem 1 |
 | clifford-2024-boson | https://arxiv.org/pdf/2005.04214 | v2, 26 May 2020 | d69b306d0a847a3a0b7a6a09c1be1839529aa08aa7b3f01192c2d37d424fa9d9 | Abstract, Theorems 1, 5 |
-| bouland-2026-boson | https://arxiv.org/pdf/2312.00286 | v2, 19 March 2025 | 4d46b65898ed3992d95c8988dc8344b37e6af8a798d9f914e2eae72745564202 | pp. 2-5, Theorem 1, Conjecture 1 |
+| bouland-2026-boson | https://arxiv.org/pdf/2312.00286 | v2, 19 March 2025 | 4d46b65898ed3992d95c8988dc8344b37e6af8a798d9f914e2eae72745564202 | pp. 2-5, Theorem 1 (p. 5), Conjecture 1 (p. 8), Theorem 6 (p. 14) |
 | lim-2026-loss | https://arxiv.org/pdf/2611.01434 | v1, 1 November 2026 | 148712797e3b1e45da2c0fc9e265be339cf68215946dead4368141e591a00639 | Sections I to IV.A, Theorem 1 |
 | harrow-2017-supremacy | https://arxiv.org/pdf/1809.07442 | as served | 7f3b354ebe89a52f0c647bb7bb74a28db929c07d8d4cda7434781f311a3fba38 | Section "Boson sampling" exists |
 | hangleiter-2023-sampling | https://arxiv.org/pdf/2206.04079 | v4, 10 March 2023 | 60bc08ffad5d775f2b04d503beeca2067a87a3399a5830a6499b9731eb78785b | Section II.C is "Boson sampling" |
 
 Also opened for newer results: arXiv 2608.19314 and 2604.14323 (first pages). Searched the arXiv listing for boson sampling with hardness, and for permanent with anticoncentration, newest first.
+
+For bs-c3, bodies read on 2026-12-25, not cited in the lesson: https://arxiv.org/pdf/2411.04566v2, 4 September 2025, SHA-256 `74d710e93a3b15998b488c1a4ce79940e8f446eb5da57b8bc40b8acfd00ee75c`; https://arxiv.org/pdf/2612.40968v1, 24 December 2026, SHA-256 `461b28cbb7ec4bb30171f3ac9a13775b5b36bf7d2ac7d22219728af4a3190e05`. Both are preprints.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: bs-09, bs-17, bs-c3 and the note on the preprint of 24 December 2026 under Proofs. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Not checked
 

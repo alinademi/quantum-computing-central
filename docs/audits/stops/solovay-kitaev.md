@@ -34,7 +34,7 @@
 
 | ID | New claim (32) | Status | Evidence |
 |---|---|---|---|
-| s2-20 | "In a preprint, Kuperberg ... improves the exponent to 1.44042…+δ for any fixed d and any fixed positive δ. For one qubit, a July 2026 preprint by Yehuda (Corollary 7.1) lowers it to 1.13746…+δ. These bounds hold for every such alphabet." | PROVEN, SOURCE-VERIFIED | P5. Yehuda v1, Corollary 7.1, p. 11: A = A⁻¹ in SU(2), finite, dense; exponent above log 2/log x0 = 1.137466951…, x0³ = x0² + x0 + 1. Bouland, Shyaka and Zhang (2 October 2026), p. 1, name the same two results as the best for sets with inverses |
+| s2-20 | "In a preprint, Kuperberg ... improves the exponent to 1.44042…+δ for any fixed d and any fixed positive δ. For one qubit, a July 2026 preprint by Yehuda (Corollary 7.1) lowers it to 1.13746…+δ. These bounds hold for every such alphabet." | PROVEN, SOURCE-VERIFIED | P5. Yehuda v1, Corollary 7.1, p. 11: A = A⁻¹ in SU(2), finite, dense; exponent above log 2/log x0 = 1.137466951…, x0³ = x0² + x0 + 1. Bouland, Shyaka and Zhang (2 October 2026), p. 2, name the same two results as the best for sets with inverses |
 | s2-21 | "for Clifford and T, number-theoretic methods find sequences of length O(log(1/ε)), with running times that rest on unproven number-theory assumptions" | SOURCE-VERIFIED | Kuperberg v2, Section 2.2, p. 3: "For certain special gate sets and G = SU(2)", length O(n) for n bits, "randomized polynomial time modulo heuristic hypotheses in number theory". Its references there include Ross and Selinger, Clifford+T. Agrees with gate-synthesis, row gs-16 |
 
 Registry row added: `yehuda-2026-almost-laws`.
@@ -87,6 +87,8 @@ Fetched 2026-12-25 with `curl`, logged out, all HTTP 200, kept outside Git. No l
 | not in the registry | https://arxiv.org/pdf/2610.03655 (v1, 2 October 2026; Bouland, Shyaka, Zhang) | `f6dc8a67db27b29d5f3a4eb9f34f5b43375e44282d489bf0f297555b47056d7b` | pp. 1 to 3 |
 
 Currency search, 2026-12-25: two web searches for later exponents, plus the paper of October 2026 above. Nothing lower than Yehuda's was found for a general one-qubit alphabet with inverses. This does not show that none exists.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: s2-20. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Findings
 

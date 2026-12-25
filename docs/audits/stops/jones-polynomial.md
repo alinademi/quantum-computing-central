@@ -10,7 +10,7 @@ Goal: break each claim. A row says which attack was tried.
 |---|---|---|---|---|---|
 | jp-01 | Description: a small knot-polynomial example with two-strand bracket algebra (2) | Scope | PROVEN | Lab runs nothing else | Lab check |
 | jp-02 | Quantum algorithms approximate normalized values by unitary crossings and amplitude estimates; some such problems are BQP-complete (3, 24) | Theorem, reported | SOURCE-VERIFIED | Looked for a dropped condition: root of unity, additive error and plat closure are all in line 32 | AJL Theorems 1.1, 1.2; Aharonov-Arad Theorem 1.1 |
-| jp-03 | Myth and truth (5, 6): no efficient exact full polynomial | Complexity | SOURCE-VERIFIED | Exact value at the fifth root is #P-hard, so the claim is not known for any efficient machine; not a proof that it is impossible | jp-16 |
+| jp-03 | Myth and truth (5, 6): no efficient exact full polynomial | Complexity | SOURCE-VERIFIED | Exact value at the fifth root is #P-hard, so the claim is not known for any efficient machine; not a proof that it is impossible | Aharonov, Jones and Landau, pp. 2-3; Kuperberg, p. 1; jp-16 |
 | jp-04 | Weights give a quantity unchanged by knot moves (16, 22) | Theorem | PROVEN | Move I alone breaks the bracket; the writhe factor repairs it | P1 |
 | jp-05 | Crossing B = AI + A⁻¹e, e² = δe, δ = −A² − A⁻² (24, 30) | Definition, A ≠ 0 | PROVEN | Tried the mirror choice Ae + A⁻¹I: it is the negative crossing and gives other values | P1, P2 |
 | jp-06 | Closure bracket δu + v (30) | Theorem | PROVEN | δ = 0 (45°), t = 1 (0°, 90°), n even: all hold | P1; state sum over all 2ⁿ smoothings |
@@ -18,7 +18,7 @@ Goal: break each claim. A row says which attack was tried.
 | jp-08 | t = A⁻⁴ (30, readout) | Definition | FALSE for even n | n = 2: phases 0° and 90° both show t = 1, values −2 and 2 | P3; fixed, F2 |
 | jp-09 | One crossing closes to an unknot with value 1 (24, Guess) | Example | PROVEN | All seven phases give 1 | P1 with n = 1 |
 | jp-10 | The braid sketch shows the n positive crossings that are calculated (36, 38; `BraidEvaluation.astro:19`) | Figure | FALSE | The drawn top strand ran upper left to lower right: a negative crossing. Its value differs from the readout at 8 of 35 settings | P2; fixed, F1 |
-| jp-11 | AJL cost polynomial in crossings, strands and inverse additive error (32) | Theorem, reported; t = e^(2πi/k), cost also polynomial in k | SOURCE-VERIFIED | The k dependence is there as "suitable root parameters" (vague, P3) | AJL Theorems 1.1, 1.2, pp. 2-3 |
+| jp-11 | AJL cost polynomial in crossings, strands and inverse additive error (32) | Theorem, reported; t = e^(2πi/k), cost also polynomial in k | SOURCE-VERIFIED | The k dependence is there as "suitable root parameters" (vague, P3) | AJL Theorems 1.1, 1.2, p. 3 |
 | jp-12 | Plat scale d^(m/2−1), trace scale d^(m−1) (32) | Theorem, unknot = 1 | PROVEN | Off-by-one test: identity braid gives d^(m/2−1) and d^(m−1), so both ratios are 1 | P4; Kuperberg Theorem 1.1 has the same plat scale with bridge number m/2 |
 | jp-13 | Plat problem at e^(2πi/5) is BQP-complete as a promise problem on the magnitude (32) | Theorem, reported | SOURCE-VERIFIED | k = 5 is inside k > 4, k ≠ 6, 10. A magnitude is enough: P5 | Aharonov-Arad Theorem 1.1, Theorem 3.1, footnote 1; Freedman-Larsen-Wang Theorem 2.2 |
 | jp-14 | Trace problem at that root is DQC1-complete (32) | Theorem, reported | SOURCE-VERIFIED | Precision |D^(n−1)|/poly(n,m), D = 2cos(6π/5), so |D| = d | Shor-Jordan section 6 and Eq. (11) |
@@ -26,7 +26,7 @@ Goal: break each claim. A row says which attack was tried.
 | jp-16 | Exact evaluation at that root is #P-hard (32) | Theorem, reported | SOURCE-VERIFIED | Exact values decide the promise |V| < a or > b | Kuperberg v2 Theorem 1.2 and p. 1 (r = 5 is non-lattice) |
 | jp-17 | Hadamard test needs O(1/ε²) shots at fixed confidence (32) | Theorem | PROVEN | Complex value: two runs at ε/√2 each | ±1 outcomes have variance at most 1; Chebyshev |
 | jp-18 | "Classical exhaustive bracket expansion is exponential in crossings" (32, old text) | Cost | PROVEN for that method, but a weak baseline | The lab itself is linear in n | P6; fixed, F3 |
-| jp-19 | No unconditional separation is known (32) | Open question | SOURCE-VERIFIED | BQP ≠ BPP would imply P ≠ PSPACE, which is open | Standard |
+| jp-19 | No unconditional separation is known (32) | Open question | SOURCE-VERIFIED | BQP ≠ BPP would imply P ≠ PSPACE, which is open | de Wolf notes, PDF pp. 123-124; Aaronson notes, PDF pp. 205-206 |
 | jp-20 | 104-crossing run on H2-2: 16 qubits, 340 two-qubit gates, 4,000 shots per circuit (32) | Experiment | SOURCE-VERIFIED; outcome was missing | Relative error was 75%, or 43% with the shot-level method | Laakkonen v2 Fig. 6 and p. 6; fixed, F4 |
 | jp-21 | A practical crossover is a projection (32) | Reported | SOURCE-VERIFIED | Data stop at 600 crossings; the crossover is put near 2,800 | Laakkonen sections IV.C and IV.D |
 | jp-22 | Rounding: six digits, plot labels five, tests 10⁻⁹ (36) | Numeric | PROVEN | Largest error over 35 settings 5.1 × 10⁻¹⁵ | Lab check |
@@ -90,6 +90,12 @@ Read on 2026-12-25, HTTP 200, logged out, arXiv or author page. Copies stay outs
 | childs-notes | https://www.cs.umd.edu/~amchilds/qa/qa.pdf | as served | 6e3a32f0aede35e954d665c909fec41f716b955f041957e723e2724ae3efabd1 | PDF p. 75, sections 16.1, 16.2 |
 
 Searched for errata and newer work: arXiv listings and one web search for 2026 papers on classical or quantum algorithms for the Jones polynomial. Nothing found that changes a claim.
+
+For jp-19: de Wolf notes, PDF pp. 123-124 (printed 111-112): BQP is inside PSPACE, so a proof that a BQP problem is hard for every classical computer would prove P ≠ PSPACE, which is open. Aaronson notes, PDF pp. 205-206, say the same. Files: https://homepages.cwi.nl/~rdewolf/qcnotes.pdf, SHA-256 `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1`; https://www.scottaaronson.com/qclec.pdf, SHA-256 `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f`. Not cited in the lesson.
+
+Pages of the other places: Aharonov and Arad, Theorem 1.1 and footnote 1, p. 3, Theorem 3.1, p. 12. Freedman, Larsen and Wang, Theorem 2.2, p. 9. Shor and Jordan, section 6, p. 13, Eq. (11), p. 14. Kuperberg, Theorem 1.2, p. 2. Laakkonen, p. 6, pp. 10-11.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: jp-03, jp-11 and jp-19. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Not checked
 

@@ -90,6 +90,8 @@ Retrieved 2026-12-25, logged out, HTTP 200. Copies are kept outside Git; fetch t
 
 One web search for an erratum to the 1996 theorem found none.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Changed claims, 2026-12-25, revision 02e52968ab58b9e98c2999a47c5e7980668b6329
 
 - sp-18: a shot witness of exactly 0 is called "not below 0". Evidence: S9 and the test "shots whose correlations make the witness exactly 0", which failed before the fix.

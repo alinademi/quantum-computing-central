@@ -75,6 +75,8 @@ Copies are outside Git (no redistribution license checked). Fetch again from the
 
 Searched on 2026-12-25 for errata of S1 and S2 and for later optimal solvers: no erratum found; S4 and S5 found. Neither changes a statement on the page.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Not checked
 
 - The proofs of the lower bounds (S3 §3, S4, S5) were read only at the statement level here. Batch-10 rebuilt the first.

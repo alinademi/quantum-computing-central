@@ -160,6 +160,35 @@ test('stripeGap marks nominal stripe positions: the one-slit band pulls the true
   }
 });
 
+test('true first side peak: about 1% of a spacing inside the nominal place at d = 0.10 mm, about 9% at 0.04 mm', () => {
+  // Own closed form, lengths in mm: (sin(b)/b)^2 cos^2(pi d y / 0.5) with b = pi 0.02 y / 0.5.
+  for (const [d, want] of [[0.1, 0.0135], [0.04, 0.0869]]) {
+    const gap = 0.5 / d, b = (y: number) => (Math.PI * 0.02 * y) / 0.5;
+    const own = (y: number) => (Math.sin(b(y)) / b(y)) ** 2 * Math.cos((Math.PI * d * y) / 0.5) ** 2;
+    const grid = Array.from({ length: 8001 }, (_, i) => gap * (0.6 + i / 10000));
+    const top = (f: (y: number) => number) => grid.reduce((m, y) => (f(y) > f(m) ? y : m));
+    close((gap - top(own)) / gap, want, 5e-4);
+    close(top((y) => intensity(y, d, 1)), top(own), gap / 5000);
+  }
+});
+
+test('the shared factor left out of the two amplitudes has the same size at every y, but its phase changes', () => {
+  // Paths added up over both slits with the exact path length sqrt(L^2 + (y - x)^2), against the page formula.
+  const L = 1000, lam = 5e-4, a = 0.02, n = 200;
+  for (const d of [0.04, 0.1, 0.2]) {
+    const field = (y: number) => {
+      let re = 0, im = 0;
+      for (const c of [d / 2, -d / 2]) for (let i = 0; i < n; i++) {
+        const ph = ((2 * Math.PI) / lam) * (Math.hypot(L, y - (c - a / 2 + ((i + 0.5) * a) / n)) - L);
+        re += Math.cos(ph) / n / Math.SQRT2; im += Math.sin(ph) / n / Math.SQRT2;
+      }
+      return { re, im };
+    };
+    for (let y = -50; y <= 50; y += 1.7) close(q.abs2(field(y)), intensity(y, d, 1), 0.004);
+    assert.ok(Math.abs(q.arg(field(20)) - q.arg(field(0))) > 0.05);
+  }
+});
+
 // ---- Marking the slit
 
 test('full mark: no stripes; the pattern is the one-slit band and does not depend on d', () => {

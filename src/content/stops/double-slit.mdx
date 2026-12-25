@@ -37,19 +37,19 @@ Slits closer together make stripes farther apart. Labs have built these stripes 
 
 <Depth level="engineer">
 
-For two identical slits with equal coherent illumination, far from the slits (the Fraunhofer limit, small angles), the amplitude to reach screen point $y$ through slit 1 or slit 2 is, up to one constant factor,
+For two identical slits with equal coherent illumination, far from the slits (the Fraunhofer limit, small angles), the amplitude to reach screen point $y$ through slit 1 or slit 2 is, up to a factor that both paths share and whose size is the same at every $y$,
 
 $$
 \psi_{1,2}(y) = \tfrac{1}{\sqrt{2}}\,\operatorname{sinc}\,\beta\;e^{\mp i\phi/2},
 $$
 
-with $\beta = \pi a y/(\lambda L)$ and $\phi = 2\pi d y/(\lambda L)$, for slit width $a$, spacing $d$, wavelength $\lambda$ and screen distance $L$. Here $\operatorname{sinc}\beta = (\sin\beta)/\beta$, with value 1 at $\beta = 0$. With the paths coherent and indistinguishable, the Born rule gives $P(y) \propto |\psi_1 + \psi_2|^2$, which works out to
+with $\beta = \pi a y/(\lambda L)$ and $\phi = 2\pi d y/(\lambda L)$, for slit width $a$, spacing $d$, wavelength $\lambda$ and screen distance $L$. Here $i^2 = -1$, $e^{i\theta} = \cos\theta + i\sin\theta$, and $\operatorname{sinc}\beta = (\sin\beta)/\beta$, with value 1 at $\beta = 0$. With the paths coherent and indistinguishable, the Born rule gives $P(y) \propto |\psi_1 + \psi_2|^2$, which works out to
 
 $$
 P(y) \propto \operatorname{sinc}^2\beta\,\cos^2(\phi/2),
 $$
 
-the one-slit band times $\cos^2$ fringes. The $\cos^2$ factor peaks at $y = m\lambda L/d$: nominal stripe positions, spaced $\lambda L/d$ apart. The band factor can shift the true peaks a little. Where $\cos(\phi/2) = 0$ the amplitudes cancel exactly, even where one path alone gives a nonzero density. A stripe goes missing where it meets a zero of the band. $P(y)$ is a relative density: only an interval has a chance.
+the one-slit band times $\cos^2$ fringes. The $\cos^2$ factor peaks at $y = m\lambda L/d$: nominal stripe positions, spaced $\lambda L/d$ apart. The band factor shifts the true side peaks: the first one sits about 1% of a spacing closer to the center at $d = 0.10$ mm, and about 9% at $d = 0.04$ mm. Where $\cos(\phi/2) = 0$ the amplitudes cancel exactly, even where one path alone gives a nonzero density. A stripe goes missing where it meets a zero of the band. $P(y)$ is a relative density: only an interval has a chance.
 
 Now let a marker at the slits end in state $|m_1\rangle$ or $|m_2\rangle$. The joint state is $\psi_1|m_1\rangle + \psi_2|m_2\rangle$, so the cross term becomes $2\,\mathrm{Re}(\psi_1^*\psi_2\langle m_1|m_2\rangle)$ and the modulation visibility relative to the common diffraction envelope is $|\langle m_1|m_2\rangle|$. For a real overlap $\gamma = \langle m_1|m_2\rangle$ with $0 \le \gamma \le 1$,
 

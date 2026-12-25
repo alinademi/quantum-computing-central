@@ -129,3 +129,26 @@ test('each wrong shape gets its own message',()=>{
   for(const [key,start] of [['u','Vector u, row 1'],['v','Vector v, row 1'],['a','Matrix A, row 1'],['b','Matrix B, row 1']])
     assert.throws(()=>mathLab.run({...defaults(mathLab),[key]:'x'}),(e:Error)=>e.message.startsWith(start));
 });
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from the entries.
+  assert.deepEqual(mathLab.run({u:'1;2-i;3i',v:'2;1+i',a:'1 i 2',b:'1 2;-i 3'}).slice(0,6).map(r=>[r.label,r.value]),[
+    ['u ⊗ v (column, first factor slowest)','[2, 1+i, 4-2i, 3+i, 6i, -3+3i]ᵀ'],
+    ['Number of entries','3 × 2 = 6'],
+    ['A ⊗ B','[1, 2, i, 2i, 2, 4] [-i, 3, 1, 3i, -2i, 6]'],
+    ['Shape of A ⊗ B','2 rows × 6 columns'],
+    ['(A ⊗ B)(u ⊗ v)','[-8+36i, -2+26i]ᵀ'],
+    ['(Au) ⊗ (Bv)','[-8+36i, -2+26i]ᵀ'],
+  ]);
+  assert.equal(mathLab.run({u:'1;2;3',v:'1;2;3',a:'1',b:'1'})[1].value,'3 × 3 = 9');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('v').includes('Up to three entries'));
+  assert.ok(hint('v').includes('from -1000 to 1000'));
+  assert.ok(hint('a').includes('Up to 3 by 3'));
+  for(const input of [{v:'1000;-1000i;-1000'},{a:'1 0 0;0 1 0;0 0 1'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{v:'1001'},{v:'-1001i'},{v:'1;2;3;4'},{a:'1 2 3 4'},{a:'1;2;3;4'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
+});

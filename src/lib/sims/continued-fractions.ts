@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Exact simple continued fractions of rational numbers and nearest bounded fractions.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
-import { absInteger, mod, parseInteger } from './modular-arithmetic.ts';
+import { absInteger, mod, parseInteger, parseWithin } from './modular-arithmetic.ts';
 import { fraction, type Fraction } from './matrices.ts';
 
 export const MAX_DENOMINATOR = 10_000n;
@@ -66,7 +66,7 @@ export const mathLab: MathLab = {
   ],
   run: values => {
     const num = parseInteger(values.num, 'Numerator'), den = parseInteger(values.den, 'Denominator');
-    const limit = parseInteger(values.limit, 'Largest denominator');
+    const limit = parseWithin(values.limit, 'Largest allowed denominator', 1n, MAX_DENOMINATOR);
     const a = continuedFraction(num, den), c = convergents(a), best = closestFraction(num, den, limit);
     const err = fraction(absInteger(num * best.denominator - best.numerator * den), den * best.denominator);
     return [
@@ -86,5 +86,5 @@ export const guess = makeGuess({
   question: "Which fraction is closest to 171/1024 among fractions with denominator at most 21?",
   choices: guessChoices,
   answer: guessChoices.findIndex(choice => choice === guessValue),
-  why: "With the starting limit 21, 1/6 differs by only 1/3072; any other reduced fraction is at least 1/126 away from 1/6, so is farther from the target.",
+  why: "With the starting limit 21, 1/6 differs by only 1/3072. Any other fraction with denominator at most 21 is at least 1/126 away from 1/6, so it is farther from the target.",
 });

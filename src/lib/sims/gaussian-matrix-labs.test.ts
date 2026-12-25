@@ -27,7 +27,7 @@ const inputs: [string, MathLab, string, number, number, number][] = [
   ['hermitian-matrices', hermitianMatrices, 'a', 1000, 2, 2],
   ['spectral-theorem', spectralTheorem, 'a', 100, 2, 2], ['matrix-functions', matrixFunctions, 'h', 100, 2, 2],
   ['positive-matrices', positiveMatrices, 'a', 100, 2, 2], ['positive-matrices', positiveMatrices, 'v', 1000, 1, 2],
-  ['matrix-norms', matrixNorms, 'a', 100, 3, 3],
+  ['svd-polar', svdPolar, 'a', 100, 2, 2], ['matrix-norms', matrixNorms, 'a', 100, 3, 3],
 ];
 const message = (lab: MathLab, key: string, value: string): string => {
   try { runMathLab(lab, { ...defaults(lab), [key]: value }); }

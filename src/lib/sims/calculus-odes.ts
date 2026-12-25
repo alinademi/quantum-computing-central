@@ -29,7 +29,7 @@ const vectorText=(state:State):string=>'['+state.map(z=>rounded(z.re)+(z.im<0&&r
 export const mathLab:MathLab={
   controls:[
     {key:'t',label:'Scalar time t',initial:'2',hint:'Whole-number time with at most nine digits.'},
-    {key:'qt',label:'Qubit time (ħ = 1, H = X)',initial:'1.5707963267948966',hint:'Decimal time between -100 and 100 (up to 30 characters); Ht has angle in radians.'},
+    {key:'qt',label:'Qubit time (reduced Planck constant ħ = 1, H = X)',initial:'1.5707963267948966',hint:'Decimal number from −100 to 100, up to 30 characters. The angle t is in radians; the starting value is π/2.'},
   ],
   run:({t,qt})=>{
     const classical=scalarSolution(parseInteger(t,'Scalar time')),quantum=qubitSolution(parseTime(qt));

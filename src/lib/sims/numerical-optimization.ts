@@ -6,11 +6,11 @@ import { fractionText } from './derivatives.ts';
 
 export type Objective='quadratic'|'unequal-wells';
 export function parseRational(text:string,label:string):Fraction{
-  const parts=numericInput(text).match(/^([+-]?\d{1,4})(?:\/(\d{1,4}))?$/);
+  const parts=numericInput(text).match(/^([+-]?)(\d+)(?:\/(\d+))?$/);
   if(!parts)throw new InputError(label+': enter a whole number or fraction like 1/4.');
-  const n=BigInt(parts[1]),d=BigInt(parts[2]??'1');
-  if(n<-1000n||n>1000n||d<1n||d>1000n)throw new InputError(label+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');
-  return fraction(n,d);
+  const [,sign,top,bottom='1']=parts;
+  if(Number(top)>1000||Number(bottom)<1||Number(bottom)>1000)throw new InputError(label+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');
+  return fraction(BigInt(sign+top),BigInt(bottom));
 }
 const add=(a:Fraction,b:Fraction):Fraction=>fraction(a.numerator*b.denominator+b.numerator*a.denominator,a.denominator*b.denominator);
 const scale=(a:Fraction,b:Fraction):Fraction=>fraction(a.numerator*b.numerator,a.denominator*b.denominator);
@@ -35,23 +35,32 @@ export function gradientStep(kind:Objective,x:Fraction,eta:Fraction,error:Fracti
   return {trueSlope,estimatedSlope,next,before,after,trend:change<0n?'Decreased':change>0n?'Increased':'Unchanged'};
 }
 
+/** Short exact values as they are; longer ones rounded to 7 digits so they can be read. */
+export function readable(f:Fraction):string{
+  const exact=fractionText(f);
+  if(exact.length<=12)return exact;
+  const value=Number(f.numerator)/Number(f.denominator),[digits,power]=value.toExponential(6).split('e');
+  if(Math.abs(Number(power))<=6)return '≈ '+value.toPrecision(7);
+  return '≈ '+digits+' × 10'+[...power.replace('+','')].map(d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join('');
+}
+
 export const mathLab:MathLab={
   controls:[
     {key:'kind',label:'True cost D(x)',initial:'quadratic',options:[{value:'quadratic',label:'x² (one valley)'},{value:'unequal-wells',label:'3x⁴ − 16x³ + 18x² (two unequal valleys)'}]},
-    {key:'x',label:'Starting point x',initial:'2',hint:'Enter a whole number or fraction like 1/2.'},
-    {key:'eta',label:'Step size η',initial:'1/4',hint:'Positive whole number or fraction.'},
-    {key:'noise',label:'Error added to the slope',initial:'0',hint:'Signed whole number or fraction. All input numerators/denominators at most 1000 in size.'},
+    {key:'x',label:'Starting point x',initial:'2',hint:'Whole number or fraction like 1/2, not a decimal. Numbers up to 1000 in size.'},
+    {key:'eta',label:'Step size η',initial:'1/4',hint:'Positive whole number or fraction. Numbers up to 1000.'},
+    {key:'noise',label:'Error added to the slope',initial:'0',hint:'Whole number or fraction, may be negative like −1/2. Numbers up to 1000 in size.'},
   ],
   run:({kind,x,eta,noise})=>{
     const r=gradientStep(kind as Objective,parseRational(x,'Starting point'),parseRational(eta,'Step size'),parseRational(noise,'Slope error'));
     return [
-      {label:'True starting cost',value:fractionText(r.before)},
-      {label:'True slope',value:fractionText(r.trueSlope)},
-      {label:'Slope used for the update',value:fractionText(r.estimatedSlope)},
-      {label:'Next point',value:fractionText(r.next)},
-      {label:'True cost at next point',value:fractionText(r.after)},
+      {label:'True starting cost',value:readable(r.before)},
+      {label:'True slope',value:readable(r.trueSlope)},
+      {label:'Slope used for the update',value:readable(r.estimatedSlope)},
+      {label:'Next point',value:readable(r.next)},
+      {label:'True cost at next point',value:readable(r.after)},
       {label:'True cost change',value:r.trend},
-      {label:'Precision',value:'Exact rational arithmetic; added error is a chosen value, not sampled shots.'},
+      {label:'Precision',value:'Calculated with exact fractions. A long result is shown rounded to 7 digits (≈). The added error is a value you choose, not sampled shots.'},
     ];
   }
 };

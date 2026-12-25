@@ -1,6 +1,6 @@
 ---
 description: "Recover exact fractions and nearby fractions with small denominators using continued fractions."
-answer: "A simple continued fraction repeatedly takes the floor, subtracts it and inverts the nonzero remainder. Its convergents give increasingly accurate approximations, ending exactly for rational inputs. A sufficiently close reduced fraction can be recovered this way in Shor's order-finding step."
+answer: "A simple continued fraction repeatedly takes the floor of a number (the largest whole number not above it), subtracts it and inverts the nonzero remainder. Its convergents give increasingly accurate approximations, ending exactly for rational inputs. A sufficiently close reduced fraction can be recovered this way in Shor's order-finding step."
 myth:
   claim: "Every best approximation with a limited denominator is one of the convergents."
   truth: "For 2/7, the convergents are 0/1, 1/3 and 2/7. With denominator at most 2 the closest fraction is 1/2, which is not a convergent."
@@ -29,7 +29,7 @@ $$
 a_0+\frac{1}{a_1+\frac{1}{a_2+\cdots}}.
 $$
 
-For a rational number x, start with its floor $a_0=\lfloor x\rfloor$. If the remainder $x-a_0$ is zero, stop. Otherwise invert the remainder and repeat. For example $7/3=[2;3]$. For negative numbers use the floor, not rounding toward zero: $-7/3=[-3;1,2]$. This process ends for any rational input.
+For a rational number x, start with its floor $a_0=\lfloor x\rfloor$ (the largest whole number not above x; the brackets mean floor). If the remainder $x-a_0$ is zero, stop. Otherwise invert the remainder and repeat. For example $7/3=[2;3]$. For negative numbers use the floor, not rounding toward zero: $-7/3=[-3;1,2]$. This process ends for any rational input.
 
 Every finite prefix, read as a fraction, is called a convergent. For instance,
 
@@ -37,7 +37,7 @@ $$
 \frac{171}{1024}=[0;5,1,84,2].
 $$
 
-Its convergents are $0/1,1/5,1/6,85/509,171/1024$. One of them, $1/6$, differs from the input by just $1/3072$. The final convergent equals the input. For a general denominator bound, restricting yourself to convergents need not give the closest fraction: for $2/7=[0;3,2]$ and denominator at most 2, $1/2$ is the closest, a fraction missing from the convergents. In Shor’s order finding, the denominator of a sufficiently close convergent proposes the order. If reducing the fraction makes its denominator too small, verify the candidate and use more samples as needed.
+Its convergents are $0/1,1/5,1/6,85/509,171/1024$. One of them, $1/6$, differs from the input by just $1/3072$. The final convergent equals the input. After the first one, each convergent is a best choice for its size: no fraction with the same or a smaller denominator is closer to the input. For a general denominator bound, restricting yourself to convergents need not give the closest fraction: for $2/7=[0;3,2]$ and denominator at most 2, $1/2$ is the closest, a fraction missing from the convergents. In Shor's order finding, a measurement gives a fraction that is likely to be close to $s/r$, where r is the unknown order and s is an unknown whole number. The denominator of a sufficiently close convergent proposes the order. If reducing the fraction makes its denominator too small, verify the candidate and use more samples as needed.
 
 </Depth>
 
@@ -52,11 +52,11 @@ p_k=a_kp_{k-1}+p_{k-2},\qquad
 q_k=a_kq_{k-1}+q_{k-2}.
 $$
 
-Its kth convergent is $p_k/q_k$ with positive denominator and is reduced, since $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$. Convergents satisfy $|x-p_k/q_k|<1/q_k^2$ (de Wolf §5.4). For a rational x use the canonical expansion. A sufficient condition in the reverse direction is [Legendre's theorem](https://crypto.stanford.edu/pbc/notes/contfrac/converge.html): any reduced $p/q$, $q>0$, satisfying $|x-p/q|<1/(2q^2)$ is a convergent. Integer shifts preserve the error and denominator, so this holds for negative x as well. The strict inequality matters: for $x=1/2$, $p/q=1/1$ has error exactly $1/(2q^2)=1/2$ but is not a convergent of $[0;2]$.
+Its kth convergent is $p_k/q_k$ with positive denominator and is reduced, since $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$. For a rational x, take the canonical expansion. Then $|x-p_k/q_k|<1/q_k^2$ for every convergent (de Wolf §5.4). The other ending can fail this: for $[a_0-1;1]$ the first convergent has error exactly 1. Also, for $k\ge1$, no fraction with denominator at most $q_k$ is closer to x than $p_k/q_k$. The first convergent can fail this: for $x=2/3$, $1/1$ is closer than $0/1$. A sufficient condition in the reverse direction is [Legendre's theorem](https://crypto.stanford.edu/pbc/notes/contfrac/converge.html): any reduced $p/q$, $q>0$, satisfying $|x-p/q|<1/(2q^2)$ is a convergent. The linked page states this for $x\ge0$. Adding an integer to x and to $p/q$ keeps the error and the denominator, so it holds for negative x as well. The strict inequality matters: for $x=1/2$, $p/q=1/1$ has error exactly $1/(2q^2)=1/2$ but is not a convergent of $[0;2]$.
 
 For an arbitrary integer denominator bound $D>0$ and rational x, an exact nearest fraction $p/q$ with $1\le q\le D$ can be found by comparing the absolute errors for $p=\lfloor qx\rfloor$ and $p=\lfloor qx\rfloor+1$ for each q. One of those numerators minimizes the error for that q. The lab enumerates denominators for small D, compares errors by exact integer cross-products, and breaks ties by the smaller reduced denominator, then smaller fraction. This is not the efficient algorithm used in large instances of Shor.
 
-In [order finding](/learn/order-finding/) (de Wolf §§5.3–5.4; Aaronson §21.1), suppose the measured fraction $y/Q$ is close to $s/r$, where r is the unknown order and $0\le s<r$. If $\gcd(s,r)=1$ and $|y/Q-s/r|<1/(2r^2)$, Legendre's theorem places $s/r$ among the convergents. For example, with modulus 21 and base 2 the order is 6; $171/1024$ is within $1/72$ of $1/6$, so the reduced candidate is a convergent. Verify a candidate denominator q by computing $a^q\bmod N$. A result of 1 only implies q is a multiple of the order, so minimality still matters. If s and r are not coprime, the denominator can be too small: $341/1024$ is near $2/6=1/3$, but $2^3\bmod21=8$. One sample does not promise to recover the order.
+In [order finding](/learn/order-finding/) (de Wolf §§5.3–5.4; Aaronson §21.1), a quantum measurement returns an integer $y$ from 0 to $Q-1$, where $Q$ is the number of possible outcomes. The goal is the unknown order $r$ of a base $b$ modulo $N$. Suppose the measured fraction $y/Q$ is close to $s/r$ with $0\le s<r$. If $\gcd(s,r)=1$ and $|y/Q-s/r|<1/(2r^2)$, Legendre's theorem places $s/r$ among the convergents. For example, with modulus 21 and base 2 the order is 6; the outcome $y=171$ with $Q=1024$ gives $171/1024$, which is within $1/72$ of $1/6$, so the reduced candidate is a convergent. Verify a candidate denominator q by computing $b^q\bmod N$. A result of 1 only implies q is a multiple of the order, so minimality still matters. If s and r are not coprime, the denominator can be too small: $341/1024$ is near $2/6=1/3$, but $2^3\bmod21=8$. One sample does not promise to recover the order.
 
 </Depth>
 

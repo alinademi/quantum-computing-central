@@ -64,8 +64,8 @@ function principalVector(gram:GMatrix,s1:number):C[]{
 }
 
 export function svd2(a:GMatrix){
-  const [m,n]=checkShape(a);
-  if(m!==2||n!==2)throw new InputError('This decomposition calculator needs a 2 by 2 matrix.');
+  if(a.length!==2||a.some(row=>row.length!==2))throw new InputError('This decomposition calculator needs a 2 by 2 matrix.');
+  checkShape(a);
   const gram=multiply(adjoint(a),a),[first,second]=gramValues(gram), sigma=diagonal(first,second);
   const rank=Number(first>0)+Number(second>0), v1=principalVector(gram,first);
   const v2=perpendicular(v1),v=columns(v1,v2);
@@ -93,7 +93,7 @@ export const mathLab:MathLab={
     {key:'a',label:'Matrix A',initial:'0 2; 0 0',hint:'Enter 2 by 2 integers or complex integers (2-i); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
   ],
   run:({a:text})=>{
-    const a=parseSvdMatrix(text),s=svd2(a),vh=dagger(s.v);
+    const a=parseGaussianMatrix(text, "Matrix A", 100n, 2),s=svd2(a),vh=dagger(s.v);
     return [
       {label:'Singular values (approx.)',value:numbers(s.values)},
       {label:'Rank (exact)',value:String(s.rank)},

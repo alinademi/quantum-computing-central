@@ -38,7 +38,7 @@ export const mathLab:MathLab={
       {label:'u ⊗ v (column, first factor slowest)',value:columnText(uv)},
       {label:'Number of entries',value:U.length+' × '+V.length+' = '+uv.length},
       {label:'A ⊗ B',value:formatMatrix(ab)},
-      {label:'Shape of A ⊗ B',value:ab.length+' rows × '+ab[0].length+' columns'},
+      {label:'Shape of A ⊗ B',value:ab.length+(ab.length===1?' row':' rows')+' × '+ab[0].length+(ab[0].length===1?' column':' columns')},
       ...(compatible?[
         {label:'(A ⊗ B)(u ⊗ v)',value:columnText(multiply(ab,uv))},
         {label:'(Au) ⊗ (Bv)',value:columnText(vectorTensor(multiply(A,U),multiply(B,V)))},

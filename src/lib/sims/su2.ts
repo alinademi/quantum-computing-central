@@ -1,6 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Axis-angle SU(2) matrices and the corresponding 3D rotations.
 import { defaults, runMathLab, InputError, parseDecimal, type MathLab } from './math-lab.ts';
+import { plainDecimal } from './plain-decimal.ts';
 import { c, mul, sub, expi, abs, matMul, dagger, matVec, fromBloch, bloch, type Matrix, type C } from '../quantum.ts';
 import type { Point3 } from './spherical-coordinates.ts';
 
@@ -43,7 +44,7 @@ export function rotationStudy(axis: Point3, alpha: number, theta: number, phi: n
   return { n, v, u, start, r, transformedV, transformedU, rV, rU, rRot, unitaryError, rotationError };
 }
 
-const fmt = (x:number) => Number(x.toFixed(10)).toString();
+const fmt = (x:number) => plainDecimal(x, 10);
 const ztext = (z:C) => fmt(z.re) + (z.im<0&&fmt(z.im)!=='0'?' - ':' + ') + fmt(Math.abs(z.im))+'i';
 const matrixText = (u:Matrix) => '≈ '+u.map(row=>'['+row.map(ztext).join(', ')+']').join(' ; ');
 const ketText = (s:C[]) => '≈ ['+s.map(ztext).join(', ')+']ᵀ';

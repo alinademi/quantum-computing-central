@@ -41,6 +41,8 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy, as served on 2026-12-25 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | 200 | Section 3.1, 3.2 (PDF pages 35, 36) |
 | aaronson-2004-stabilizer | https://arxiv.org/pdf/quant-ph/0406196v5 | arXiv v5, the latest listed | ef9e472536b380b60c365ca6a03b92680a43d725cfe5f8189a8325fc16bc11ef | 200 | Section III, tableau and rowsum (PDF pages 4, 5) |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab comparison
 
 The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 6,536 settings: every system up to 3 by 3 and 1,500 random ones up to 12 by 12. Solutions were found by trying all strings, and the reduced matrix was rebuilt from the row space. 0 differences. In a real browser at 320px, 14 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 5 of 7 at the audited commit went unnoticed by the tests. The first repair did not read "None" for the free columns nor the unique solution; the final run is below.

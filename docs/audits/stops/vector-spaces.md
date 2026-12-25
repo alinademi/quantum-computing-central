@@ -40,9 +40,11 @@ A separate Python program checked 20625 settings: 20000 random ones, many forced
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=1 | notes dated 21 October 2013 | 200 | 5f2fe91126099299450537ee22b80e758278e1ec95b47d6d027a2988b6607fdf | Section 1, PDF pp. 1-5; p. 4: a basis exists, all bases have the same length |
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 205, all of A.1; pp. 15-16 |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 205, all of A.1; PDF pp. 15-16 |
 
 Retrieved 2026-12-25 without login. Working copies are outside Git; the URLs above re-fetch them. Licenses: zwiebach-2013-805, CC BY-NC-SA 4.0 (MIT OpenCourseWare course page); dewolf-notes, arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
 
 ## Findings
 

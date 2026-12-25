@@ -17,8 +17,8 @@ Checks ran in Python 3.12 with integers, exact exponents modulo N, and 50-digit 
 | df-07 | Counts: N² and N(N−1) direct, (N/2)log₂N and N log₂N by radix two, then N scalings (L:52, 81) | Theorem; unit-cost complex arithmetic, root factors given, products with 1 counted | PROVEN | N = 1 and 2 checked; "one product per pair of outputs" fits each level | P3 |
 | df-08 | O(N²) against O(N log N); these are arithmetic counts, not times (L:81) | Upper bounds, same model | PROVEN | No claim that N log N is the least possible, so no lower bound is needed | P3; de Wolf 4.2 |
 | df-09 | The FFT uses fewer operations (L:3) | Comparison | PROVEN | Compared with nothing named; now "than direct sums on long lists". For powers of two it holds at every length | P3 |
-| df-10 | Zero padding changes the transform; other FFTs exist for other lengths (L:81) | Fact | SOURCE-VERIFIED | (1) padded to (1,0) gives (1,1)/√2, not (1) | de Wolf 4.2 names both |
-| df-11 | For N = 2^n the same F_N acts on amplitudes; measuring gives no list (L:87) | Physics, ideal | SOURCE-VERIFIED | One measurement returns one index | de Wolf 4.4, PDF page 43 |
+| df-10 | Zero padding changes the transform; other FFTs exist for other lengths (L:81) | Fact | SOURCE-VERIFIED; the change PROVEN | (1) padded to (1,0) gives (1,1)/√2, not (1): this proves that padding changes the transform | de Wolf 4.2, PDF p. 42, names padding and the other FFTs, not the change |
+| df-11 | For N = 2^n the same F_N acts on amplitudes; measuring gives no list (L:87) | Physics, ideal | SOURCE-VERIFIED | One measurement returns one index | de Wolf 4.4, PDF pages 43, 44 |
 | df-12 | Lab readouts, Guess and its reason (L:89; S) | Numerical, 8 decimals | PROVEN | See below. Before the fix, small values read "-4.83e-8" and a whole number read "133936.9999999999" | Lab comparison |
 
 ## Proofs
@@ -35,8 +35,10 @@ All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay o
 
 | Key | URL | Version | SHA-256 | Places read |
 |---|---|---|---|---|
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy, stamped arXiv 1907.09415v6, 27 Aug 2026 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | Sections 4.1, 4.2 (PDF pages 41, 42), start of 4.4 (PDF page 43) |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy, stamped arXiv 1907.09415v6, 27 Aug 2026 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | Sections 4.1, 4.2 (PDF pages 41, 42), start of 4.4 (PDF pages 43, 44) |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | author copy, served with date 23 September 2020 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | Section 20.1 (PDF pages 159, 160), same sign and scale |
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: df-10 and df-11. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Lab comparison
 

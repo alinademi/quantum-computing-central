@@ -7,15 +7,15 @@ L = `src/content/stops/tensor-product.mdx`, S = `src/lib/sims/tensor-product.ts`
 | ID | Exact claim and place | Type, hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
 | tp-01 | The product has multiplied dimension mn; its basis is the pairs of basis vectors (L3, L33, L51) | Theorem; positive finite dimensions | PROVEN | Tried dimension 1 and unequal sizes | Proof 1 |
-| tp-02 | (u⊗v) has entry u_j v_k at place jn+k, first factor slow (L3, L16, L26, L51) | Definition in fixed bases | PROVEN | Tried m ≠ n, where jm+k would go wrong; the page has jn+k | Proof 1; Watrous p. 38 has the same column |
+| tp-02 | (u⊗v) has entry u_j v_k at place jn+k, first factor slow (L3, L16, L26, L51) | Definition in fixed bases | PROVEN | Tried m ≠ n, where jm+k would go wrong; the page has jn+k | Proof 1; Watrous PDF p. 38 (printed 32) has the same column |
 | tp-03 | (2,3)⊗(5,7) = (10,14,15,21); two lists of three give nine entries, not six (L6, L16, L28 to L31) | Example | PROVEN | Redone by hand | 2·5, 2·7, 3·5, 3·7 |
 | tp-04 | Kronecker product: entry A_ij B_kl at row ip+k, column jq+l; size mp by nq; two 2 by 2 grids give 4 by 4 (L16, L35, L53 to L59) | Definition | PROVEN | Built by blocks, without the index formula, for all sizes 1 to 3 | Proof 1; de Wolf A.6 |
 | tp-05 | X⊗I as shown, 01 to 11; I⊗X sends 01 to 00; order matters (L35 to L43) | Example | PROVEN | Column 1 of each matrix read by hand | Proof 2 |
 | tp-06 | 0⊗1 is 01, q0 on the left (L18, L33, L61) | Convention | PROVEN | Watrous numbers qubits the other way round; the first factor is on the left in both | science-rules, Conventions |
 | tp-07 | n qubits have 2ⁿ labels and amplitudes; each qubit doubles the list (L3, L18, L45, L61) | Theorem; pure states | PROVEN | A mixed state would need 4ⁿ matrix entries; the page says pure state each time | Proof 1, used n times |
-| tp-08 | Squared norms multiply; unit times unit is unit (L45, L51) | Theorem | PROVEN | 729 shape sets with complex integers, exact | Proof 3; Watrous p. 51; Zwiebach eq. 1.28 |
+| tp-08 | Squared norms multiply; unit times unit is unit (L45, L51) | Theorem | PROVEN | 729 shape sets with complex integers, exact | Proof 3; Watrous PDF p. 51 (printed 45); Zwiebach eq. 1.28 |
 | tp-09 | The product map is bilinear and extends to the whole space by linear combinations (L51) | Theorem | PROVEN | Checked that the definition is linear in each factor alone, not in the pair | Proof 1; Zwiebach eqs. 1.2 and 1.3 |
-| tp-10 | (A⊗B)(u⊗v) = Au⊗Bv, and (A⊗B)(C⊗D) = AC⊗BD if A fits C and B fits D (L59) | Theorem; matching inner sizes | PROVEN | All 729 shape sets with sizes 1 to 3, exact, no failure | Proof 4; de Wolf p. 209 |
+| tp-10 | (A⊗B)(u⊗v) = Au⊗Bv, and (A⊗B)(C⊗D) = AC⊗BD if A fits C and B fits D (L59) | Theorem; matching inner sizes | PROVEN | All 729 shape sets with sizes 1 to 3, exact, no failure | Proof 4; de Wolf PDF p. 209 (printed 197) |
 | tp-11 | The size condition does not follow from the full sizes: 1×2, 1×3, 3×1, 2×1 (L59) | Counterexample | PROVEN | 1×6 times 6×1 exists; 2 ≠ 3 and 3 ≠ 2 | Direct |
 | tp-12 | A zero factor gives zero; zero is not a state (L61) | Theorem | PROVEN | The reverse holds too | Proof 3 |
 | tp-13 | w00 w11 = w01 w10 for products; the Bell vector breaks it, so it is no product; the two-case reason at student level (L20, L45, L61) | Theorem | PROVEN | All 256 vectors with entries 0, 1, −1, i: the rule holds for exactly the 70 products | Proof 5 |
@@ -38,6 +38,8 @@ L = `src/content/stops/tensor-product.mdx`, S = `src/lib/sims/tensor-product.ts`
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | arXiv:1907.09415v6 stamp, 27 Aug 2026 | 2026-12-25 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | 200 | A.6, PDF pp. 208 and 209; reader link `#page=208` |
 
 Title and author on each body match the registry. Not committed: no license to redistribute was checked. Fetch them again from the URLs.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
 
 ## Lab
 

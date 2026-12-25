@@ -36,17 +36,19 @@ A separate Python program with integer arithmetic checked 20000 random settings 
 
 | Key | URL | Version | HTTP | SHA-256 | Places checked |
 |---|---|---|---|---|---|
-| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 205, A.1; p. 206, A.3 (norm); pp. 15-16 (norm 1, global phase) |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 | arXiv:1907.09415v6 stamp, 27 August 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | PDF p. 205, A.1; PDF p. 206, A.3 (norm); PDF pp. 15-16 (norm 1, global phase) |
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane | web page served on 2026-12-25 | 200 | 791c441fae32903392b9eea627f3a5804248b1d9e077c3fcbd69f6a9c064285c | equal vectors with other start points, triangle method, magnitude, zero vector |
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions | web page served on 2026-12-25 | 200 | b6e3ce7213d4e7a676ddce5d85584fe939833c8692ac6f1e8bea8f5fb6de1d62 | three entries, operations, magnitude |
 
 Retrieved 2026-12-25 without login. OpenStax states CC BY-NC-SA 4.0. Working copies are outside Git; the URLs above re-fetch them. License of dewolf-notes: arXiv non-exclusive distribution license 1.0 (arXiv:1907.09415), not free to redistribute.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Findings
 
 1. **P2, fixed in 6ebf586a14e4d965f65fb8a1d575bd1780d4144d.** L:6, 30, 44 use i and the magnitude of a complex number, and the lab takes entries such as 3-2i. The lesson has no Needs and did not define them. The student level now says it and works out (1, i).
 
-P3, fixed later: the last reading pick opens de Wolf A.1 (p. 205); the complex length is in A.3, one page later.
+P3, fixed later: the last reading pick opens de Wolf A.1 (PDF p. 205); the complex length is in A.3, one page later.
 
 ## Changed claims, 2026-12-25, revision 0d22c0d647818f4bc923ba1df34159cd5a6cb061
 
@@ -63,7 +65,7 @@ Other browsers than Chromium, screen readers (#587) and the full online link rep
 Repairs after the review of #645. Line numbers refer to this revision.
 
 - P2, fixed in 1eafbfccb4067af0c4ad0f9c2df9da0d803b2ab7 (line 28): "their number field". A number field is a finite extension of the rationals, so the real and the complex numbers are not number fields. The line now names the scalars.
-- P3, fixed in 286e2f68a13ea0c848b380d9c414d1a8e5a18932: the kid level (line 20) says that a complex number is made of two ordinary numbers. The de Wolf reading link now opens A.3, p. 206, with the length for complex entries. It replaces A.1, because a lesson has at most three links and vector-spaces keeps A.1.
+- P3, fixed in 286e2f68a13ea0c848b380d9c414d1a8e5a18932: the kid level (line 20) says that a complex number is made of two ordinary numbers. The de Wolf reading link now opens A.3, PDF p. 206, with the length for complex entries. It replaces A.1, because a lesson has at most three links and vector-spaces keeps A.1.
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

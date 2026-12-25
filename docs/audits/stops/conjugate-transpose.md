@@ -38,6 +38,8 @@ L = `src/content/stops/conjugate-transpose.mdx`, S = `src/lib/sims/conjugate-tra
 
 Not committed. Fetch them again from the URLs. The OCW lecture notes page lists no errata, and one web search for errata of the Zwiebach notes found none.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab
 
 A separate Python script with integer pairs built A†, B†, AB, (AB)† and B†A† and compared them with the printed text of 11,241 random legal inputs, shapes 1 to 3, parts up to ±1000. All were equal. 759 pairs with the wrong shapes were refused.

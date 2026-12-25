@@ -39,6 +39,8 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 |---|---|---|---|---|---|
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy, as served on 2026-12-25 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | 200 | Section 6.1.1 (PDF pages 57, 58); Section 20.1 (PDF page 185) |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab comparison
 
 The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 4,416 settings: every N from 1 to 64, both operations, every residue a (some shifted below 0) with a varied b, and all 256 Pauli pairs against products of 2 by 2 matrices. 0 differences; a and b that are not coprime to N are refused as the text says. In a real browser at 320px, 12 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 8 of 13 at the audited commit went unnoticed by the tests; the final run is below.

@@ -47,6 +47,8 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | author copy, as served on 2026-12-25 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | 200 | Section 21.1 (PDF pages 170 to 172) |
 | lynn-continued-fractions | https://crypto.stanford.edu/pbc/notes/contfrac/converge.html | undated page | 77028fc81b3e48483f35d293e8dee86be2ee817bf0fafb3453933e9954048ffb | 200 | Convergence, Intermediate Convergents, Bounds (both theorems and their proofs) |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab comparison
 
 The script `check.py` recomputed every row of the lab from its own formulas and compared the text exactly. 5,146 settings: all n/d with abs(n) ≤ 60 and d ≤ 40 with varied limits, 300 outcomes y/1024, 40-digit inputs, ties and zero. 0 differences. In a real browser at 320px, 14 settings, hostile input included (empty, zero, negative, too large, letters, commas, decimals), gave the same text as the calculation, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. Wrong results were planted in the lab one at a time: 3 of 7 at the audited commit went unnoticed by the tests; after the first repair 1 did, and it changes no result: when the closest fraction has the same denominator as a convergent, it is a convergent (P4 for k ≥ 1, where no tie is possible; for k = 0, if the integer above is closer then a_1 = 1 and it is the next convergent; a tie goes to the smaller).

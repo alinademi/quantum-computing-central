@@ -145,3 +145,11 @@ Found: the practice block below the lab used ⊕, "mod 2", AND, "Parity", a(x, �
 ## Independent review, 2026-12-25, revision 40243891e10e023d38a7cfa87237778251a8a3ea
 
 PASS. The review is the `Review:` line for this revision on [#651](https://github.com/alinademi/quantum-computing-central/issues/651). The lab output was computed again at all 28,398,241 dial settings for both plans, with no mismatch. Small errors were planted in the lab code, one at a time, to see if its tests fail.
+
+## Changed claims, 2026-12-25, revision ad4b3a5390d68ded905c3e2f8d1bc5af8b7d7581
+
+P3 of the review of #651, fixed in this commit (#655): "bound" is a hard word for a beginner. A test fails if it comes back.
+
+| ID | New text | Status | Evidence |
+|---|---|---|---|
+| bt-34 | Practice, reason 2: an average is never above the largest value; this carries a limit for each plan over to any mix of plans | PROVEN | If w(λ) ≤ 3/4 for each λ, then Σ p(λ) w(λ) ≤ 3/4 Σ p(λ) = 3/4. Same meaning as before |

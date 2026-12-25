@@ -8,18 +8,18 @@ Checks ran in Python 3.12 with exact Gaussian integers, or complex floats where 
 
 | ID | Claim (file:line) | Type and hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
-| st-01 | A is normal exactly when it has an orthonormal eigenbasis, exactly when A = UDU† (L:3, 24, 34; S:104) | Theorem; complex, square, finite n ≥ 1 | PROVEN | All 6561 matrices with entries in {−1,0,1}+i{−1,0,1}, plus 6000 random ones: AA† = A†A held exactly when the squared entries sum to the squared eigenvalue sizes. No break | P1; de Wolf p. 207; Zwiebach 5, p. 13; Watrous p. 192 |
+| st-01 | A is normal exactly when it has an orthonormal eigenbasis, exactly when A = UDU† (L:3, 24, 34; S:104) | Theorem; complex, square, finite n ≥ 1 | PROVEN | All 6561 matrices with entries in {−1,0,1}+i{−1,0,1}, plus 6000 random ones: AA† = A†A held exactly when the squared entries sum to the squared eigenvalue sizes. No break | P1; de Wolf PDF p. 207 (printed 195); Zwiebach 5, p. 13; Watrous PDF p. 192 (printed 186) |
 | st-02 | A is the sum of λ P_λ, with the listed projector rules (L:24, 36-43) | Theorem; A normal | PROVEN | Repeated, zero and complex eigenvalues tried. No break | P2 |
 | st-03 | "It is the sum of its distinct eigenvalues times the orthogonal projectors" (L:3) | Answer; no condition on "It" | FALSE as written | A = (1 1; 0 2): the orthogonal projectors onto its eigenlines are (1 0; 0 0) and (1/2)(1 1; 1 1), and 1·P + 2·Q = (2 1; 1 1), not A | F2, repaired |
 | st-04 | For every rule that passes the test "you can turn the coordinate lines to find directions along which the action only stretches, shrinks or reverses arrows" (L:16) | Universal claim over normal rules, in the arrow picture | FALSE | The quarter turn R = (0 −1; 1 0) is real, RR† = R†R = I, and R² = −I. A real direction would need λ² = −1 | F1, repaired |
 | st-05 | "The picture breaks for complex numbers" (L:18) | Limit of the picture | FALSE as a full warning | The quarter turn has only real numbers, and the picture still breaks | F1, repaired |
 | st-06 | A complete set of perpendicular directions: split, scale, add gives the rule (L:16, 24) | Theorem | PROVEN | Scale numbers 0 and complex tried. No break | P2 |
 | st-07 | Swap example: directions, eigenvalues, P₊ − P₋ = X, unitary with these columns (L:18, 26) | Worked example | PROVEN | Recomputed exactly | P3 |
-| st-08 | (1 1; 0 2): eigenvectors (1,0) and (1,1), not perpendicular, not normal, still diagonalizable (L:5-6, 47) | Counterexample | PROVEN | Rescaling and repeated eigenvalue tried: the eigenlines are fixed, so no other choice helps | P3; de Wolf p. 207 has the same matrix |
-| st-09 | N = (0 1; 0 0): N² = 0, one eigenline, no eigenbasis, not normal (L:18, 28, 47) | Counterexample | PROVEN | Complex eigenvectors tried: Nv = λv gives λ²v = 0 | P3; de Wolf p. 208 |
+| st-08 | (1 1; 0 2): eigenvectors (1,0) and (1,1), not perpendicular, not normal, still diagonalizable (L:5-6, 47) | Counterexample | PROVEN | Rescaling and repeated eigenvalue tried: the eigenlines are fixed, so no other choice helps | P3; de Wolf PDF p. 207 (printed 195) has the same matrix |
+| st-09 | N = (0 1; 0 0): N² = 0, one eigenline, no eigenbasis, not normal (L:18, 28, 47) | Counterexample | PROVEN | Complex eigenvectors tried: Nv = λv gives λ²v = 0 | P3; de Wolf PDF p. 208 (printed 196) |
 | st-10 | The projector for a repeated eigenvalue is unique; for λI it is I (L:24, 45) | Theorem | PROVEN | Other bases of the eigenspace give the same projector | P2 |
 | st-11 | Hermitian and unitary matrices are normal (L:34) | Theorem | PROVEN | None can fail: both products are A², or both are I | Definition |
-| st-12 | Phase estimation uses the eigenbasis of the unitary (L:51) | Use | SOURCE-VERIFIED | Looked for a promise about accuracy: none is made | Watrous pp. 191-195 |
+| st-12 | Phase estimation uses the eigenbasis of the unitary (L:51) | Use | SOURCE-VERIFIED | Looked for a promise about accuracy: none is made | Watrous PDF pp. 191-195 (printed 185-189) |
 | st-13 | Lab text, readouts, limits and Guess (L:53-56; S:95-131) | Model output, 2 by 2, parts from −100 to 100 | PROVEN for the exact rows; numeric rows within the printed tolerance | 12561 inputs and hostile text | Lab comparison; T |
 
 ## Proofs
@@ -57,6 +57,8 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1, the only version listed on 2026-12-25 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | 191-195: definition of normal, the N example, the theorem, the phase estimation problem |
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf | MIT OCW, Lecture Notes 5, file date 2014-03-13 | `a23d810eaa01e7ed5fda352d9d3df5596f3e434bdc05bfe4e65e562ecd2b1d00` | 12-14: unitary diagonalization, Section 6, theorem 6.74 and proof |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy; the file carries the stamp arXiv:1907.09415v6, 27 Aug 2026; 239 pages | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | 207-208: A.5, normal iff unitarily diagonalizable, both counterexamples |
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
 
 ## Not checked
 

@@ -11,7 +11,7 @@
 | ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
 |---|---|---|---|---|---|---|
 | su-01 | Every 2 by 2 unitary is a phase times an SU(2) matrix; two choices, V and -V (3, 26, 48-55) | Theorem | PROVEN | Both square roots on 5,000 random unitaries: determinant 1 each time | P1 | F4 |
-| su-02 | V(n, α) = e^(-iα n·σ/2) = cos(α/2) I - i sin(α/2) n·σ; unitary, determinant 1 (28-33, 69-75) | Theorem; real unit n, real α | PROVEN; SOURCE-VERIFIED up to the sign convention | Compared with a power-series exponential on 5,000 random axes and angles; largest gap 1e-13 | P2; Wilde (3.64), (3.68)-(3.70); Branson node279 | none |
+| su-02 | V(n, α) = e^(-iα n·σ/2) = cos(α/2) I - i sin(α/2) n·σ; unitary, determinant 1 (28-33, 69-75) | Theorem; real unit n, real α | PROVEN; SOURCE-VERIFIED up to the sign convention | Compared with a power-series exponential on 5,000 random axes and angles; largest gap 1e-13 | P2 for a general axis; Wilde (3.64), PDF p. 83, and (3.68)-(3.70), PDF p. 84, and Branson node279 for the axes X, Y and Z only | none |
 | su-03 | Without a unit axis the cosine-sine form fails: (2, 0, 0) at π gives -2iX, with product 4I (75) | Counterexample | PROVEN | The exponential itself stays unitary (it is -I there); the text speaks only of the form, so it is right | (-2iX)†(-2iX) = 4I | none |
 | su-04 | Turning |+> by π/2 about z gives e^(-iπ/4)(|0> + i|1>)/√2, Bloch vector (1,0,0) to (0,1,0) (16, 35-42) | Example | PROVEN | Sign: +y, not -y | V = diag(e^(-iπ/4), e^(iπ/4)) | none |
 | su-05 | 360° gives -I, 720° gives I; both leave the Bloch vector alone; with a phase, diag(1, e^(iα)) returns to I at 2π (3-6, 18, 42, 100) | Theorem; fixed axis, no added phase | PROVEN; SOURCE-VERIFIED | Looked for "every full turn gives -I": the text limits it to SU(2) and shows the counterexample | P2; Branson, last sentence | F1 |
@@ -64,11 +64,13 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 
 | Key | URL | Version | SHA-256 | Places checked |
 |---|---|---|---|---|
-| wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=83 | v8, 14 July 2019, still the newest version | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | 3.3.5: (3.64), (3.66), (3.68)-(3.70), Figure 3.4 |
+| wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=83 | v8, 14 July 2019, still the newest version | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | 3.3.5: (3.64), (3.66), PDF p. 83; (3.68)-(3.70), Figure 3.4, PDF p. 84 |
 | aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf#page=54 | file as served on 2026-12-25 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | 7.1.1 and Figure 7.3: every gate is a 3D rotation about the axis of its eigenvectors |
 | branson-2003-quantum | https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html | page dated 2013-04-22 | `ba59652a2172ec42d90cf2562e4132b71a63147b4c1e9927e84ba9b7103215f4` | the three matrices; last sentence: identity at 720 degrees, minus the identity at 360 |
 
 These are textbook results, proved above. No errata list was found or needed for these pages.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: su-02. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Changed claims, 2026-12-25, revision 62019cbf096828ffaf093f2da69b755ffcb03183
 

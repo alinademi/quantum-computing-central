@@ -40,6 +40,8 @@ All fetched on 2026-12-25, logged out, free to read, HTTP 200. The copies stay o
 
 Watrous calls the cost of the number field sieve exponential although it is below c^n for every c > 1. The page therefore states its own meaning and says that some texts use the word more widely.
 
+No row of this ledger has the status SOURCE-VERIFIED, so the check of cited pages on 2026-12-25 opened none.
+
 ## Lab comparison
 
 All 128 settings were rebuilt by repeated adding and doubling and compared as text: 0 differences. In a real browser at 320 and 1280px, 15 inputs, hostile input included (empty, zero, negative, decimal, letters, commas, too long), gave the calculator's text, with no console error and no overflow. Each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all levels. Of 10 wrong results planted in the lab, the old tests missed 3; the final run is below.

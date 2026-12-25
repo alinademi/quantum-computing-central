@@ -37,6 +37,8 @@ All fetched on 2026-12-25, logged out, free to read. The copies stay outside git
 | strang-2016-calculus | https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems | web text as served, CC BY-NC-SA | 6c7d05674c7140fbdc618e51bba3a6ae7cc71d80fe6568afa9f891ed7d806d71 | 200 | Local and global extrema, critical points, the saddle example |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy, arXiv:1907.09415v6 on its first page | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | 200 | Section 19.4.1, PDF page 181 |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab comparison
 
 960 settings in a real browser: both costs, 12 starting points from −1000 to 1000, 8 step sizes from 1/1000 to 1000, 5 slope errors. All 5,760 values agree with exact fractions (rounded ones within their 7 digits). Empty, letters, decimals, 1/0, 1001, 5000, −1001/2 and steps of zero or below are refused with a fitting message. In the browser the lab gave the same results on the candidate and on the audited build, no console error was seen, and each Guess choice gave the right verdict. The rebuilt page had no problem at 320, 390, 768 and 1280px, light and dark, at 100% and 200% text, on all three levels. 21 wrong labs were planted one at a time: 9 passed the tests at the audited commit, among them the sign of the slope, the sign of the slope error and a lab that always used x². The final run is below.

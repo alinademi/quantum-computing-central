@@ -16,8 +16,8 @@ L = `src/content/stops/svd-polar.mdx`, S = `src/lib/sims/svd-polar.ts`.
 | sv-08 | A = WP with P = √(A†A), W = UJV†, W†W the projector onto (ker A)^⊥ (L3, L20, L37, L49 to L57) | Theorem, any shape | PROVEN | Same 552 matrices: WP = A, P² = A†A, (W†W)² = W†W, trace = rank | Proof 3 |
 | sv-09 | The example has P = (0 0; 0 2), W = (0 1; 0 0) (L37) | Example | PROVEN | WP by hand | Direct |
 | sv-10 | Square invertible: W = AP⁻¹ is the only unitary factor. Square singular: W extends to a unitary, never uniquely; for zero any unitary works (L37, L57) | Theorem | PROVEN | Tried 1 by 1 zero: every phase works, so still not unique | Proof 3 |
-| sv-11 | A PSD matrix has one PSD square root (L57) | Theorem | PROVEN | Tried the zero matrix, with nilpotent roots: not PSD | Proof 3; TQI p. 35 |
-| sv-12 | N&C Theorem 2.3 calls A = UJ, positive factor on the right, "left" (L57) | Naming | SOURCE-VERIFIED (batch 02, SV3 and SV5) | Not read again: paid book, no lawful free copy opened. Many other texts call this form "right" | Batch 02 |
+| sv-11 | A PSD matrix has one PSD square root (L57) | Theorem | PROVEN | Tried the zero matrix, with nilpotent roots: not PSD | Proof 3; TQI PDF p. 35 (printed 27) |
+| sv-12 | A = U√(A†A), positive factor on the right, is called the left polar decomposition (L57) | Naming | SOURCE-VERIFIED | Other texts call this form "right" (sv-21) | Wilde, Theorem A.0.1, PDF p. 740. Before 2026-12-25 the row named Nielsen and Chuang, Theorem 2.3, from batch 02; that paid book was not opened again |
 | sv-13 | A state with coefficient matrix A is Σ s_k u_k ⊗ conj(v_k), with Σ s_k² = 1 (L20, L39, L59 to L65, L69) | Theorem; unit state | PROVEN | Left out the conjugate: wrong in 307 of 552 matrices, so the bar is needed | Proof 4; TQI eqs. 1.162 to 1.164 |
 | sv-14 | Kid picture: turn, stretch, turn; a phase is not a turn of arrows (L16 to L20) | Analogy | PROVEN | Different slot counts are covered in the text | Proof 1 |
 | sv-15 | Lab: 2 by 2 SVD, polar factors, exact rank; Guess 2, 0 (L71 to L74, S66 to S119) | Numerical calculation | PROVEN | See Lab | Lab |
@@ -38,9 +38,12 @@ The spectral theorem for Hermitian matrices is the one imported result (batch 02
 |---|---|---|---|---|---|---|
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | arXiv:1907.09415v6 stamp, 27 Aug 2026 | 2026-12-25 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | 200 | A.5, PDF pp. 207 and 208: the SVD for any m by n matrix with U m by m and V n by n; reader link `#page=207` |
 | watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | Author's free copy of the 2018 book | 2026-12-25 | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | 200 | PDF p. 35 (square root), 36 and 37 (Theorem 1.6, eq. 1.153, Corollary 1.7), 38 (eqs. 1.157 and 1.158), 39 (Schmidt); reader links `#page=36`, `#page=38` |
-| watrous-tqi errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf | 21 Jun 2021 | 2026-12-25 | `53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054` | 200 | All 15 items; the first is for page 107, so none touches Section 1.1 |
+| wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=740 | v8, 14 July 2019 | 2026-12-25 | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | 200 | Appendix A, PDF p. 740: Theorem A.0.1, left A = U√(A†A) and right A = √(AA†)V; reader link in the text of L57 |
+| watrous-tqi errata | https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf | 21 Jun 2021 | 2026-12-25 | `53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054` | 200 | All 15 items; the first is for printed page 107, so none touches Section 1.1 |
 
 Title and author on each body match the registry. Not committed: no license to redistribute was checked. Fetch them again from the URLs.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: sv-12. It named a paid book that was not opened; the row and the lesson now name Wilde, Theorem A.0.1, PDF p. 740.
 
 ## Lab
 
@@ -68,7 +71,7 @@ In Chromium: defaults, zero, X, Y, all ones, (3 0; 4 0), near-singular, empty, l
 ## Not checked
 
 - Screen reader (#587).
-- The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened. Row sv-12 rests on the earlier read.
+- The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened. No row above rests on them.
 
 ## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
@@ -106,3 +109,11 @@ Tests: a wider script changed, one at a time, each condition, comparison, + − 
 ## Independent review, 2026-12-25, revision 2f68940568a63b3b753e0d1a63047d1344768f29
 
 PASS. The review is the `Review:` line for this revision on [#647](https://github.com/alinademi/quantum-computing-central/issues/647). The lesson was reviewed in three rounds, and errors were planted in the lab code to see if its tests fail; the values were recomputed with another method, Newton iteration.
+
+## Changed claims, 2026-12-25, revision 4c203de00c81f58294dffec52c50c6052f8578d3
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| sv-12b | For a square A, Wilde calls A = U√(A†A) the left polar decomposition; the lesson linked no source it had opened for this name before (L57) | SOURCE-VERIFIED | Wilde, arXiv:1106.1445v8, Theorem A.0.1, PDF p. 740: "a left polar decomposition" |
+
+The lesson already has its three reading picks, the most the reference check allows, so Wilde is linked in the text only, like SciPy. Its source row is wilde-qit.

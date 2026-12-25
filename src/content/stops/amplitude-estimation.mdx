@@ -1,9 +1,9 @@
 ---
-description: "Estimate a probability from a Grover rotation, with explicit query cost."
-answer: "Amplitude estimation estimates the success probability p of a reversible quantum preparation using controlled amplification operations or related estimation protocols; at fixed confidence, additive error ε requires O(1/ε) coherent queries rather than Θ(1/ε²) independent samples in the worst case."
+description: "Estimate the chance that a quantum circuit gives a good result, by phase estimation on one round of amplitude amplification."
+answer: "Amplitude estimation estimates the chance p that a quantum circuit gives a good result. One round of amplitude amplification turns the state by an angle that depends only on p, and phase estimation reads this angle. For an error of at most ε at a fixed confidence it needs order 1/ε uses of the circuit and its inverse. Counting good results of independent runs needs order 1/ε² runs in the worst case."
 myth:
   claim: "Amplitude estimation gives an exponential Monte Carlo speedup."
-  truth: "The generic additive-error query improvement is quadratic, not exponential; coherent preparation, inversion, good-state tests and their implementation costs matter."
+  truth: "The gain is quadratic: order 1/ε uses of the circuit in place of order 1/ε² samples. The circuit must also run backward, and one use can cost much more than one classical sample."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import { guess } from '../../lib/sims/amplitude-estimation.ts';
@@ -13,25 +13,78 @@ import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Think of a factory where a machine makes a good part with some unknown chance. Normally you estimate the chance by running many trials and counting good parts. A quantum algorithm asks a different question. If the factory is a coherent circuit that can be run and undone, the good and bad pieces of its wave form a little angle. The algorithm can measure that angle by making it build up over several controlled turns. This is like judging a tiny turn by seeing many turns together. The factory picture breaks: no parts are counted; only a wave angle is measured. In the lab, the estimates gather near the true chance. To make the error about ten times smaller, ordinary sampling may need a hundred times more trials; this ideal quantum method needs about ten times more coherent work. It cannot work from ordinary samples alone.
+A machine makes a good part with a secret chance. How big is it? Ordinarily you make many parts and count the good ones. For an error ten times smaller you need about a hundred times more parts.
+
+A quantum machine that can also run backward has a better way. Its result is a wave with a good piece and a bad piece. Draw it as an arrow. The better the chance, the more it leans toward good. One round turns the arrow by twice this lean. After many rounds the turn is easy to read on a round scale. It tells the chance. For an error ten times smaller you need only about ten times more rounds.
+
+Now and then the answer is far off. Repeat, and take the middle one.
+
+The picture breaks because the arrow is only a drawing of a wave, and no parts are counted.
 
 </Depth>
 
 <Depth level="student">
 
-Suppose a reversible preparation puts probability p on a good flag. Repeating and measuring preparations gives a Bernoulli sample each time. To estimate p to additive error ε in the worst case using ordinary independent samples, the cost scales as 1/ε² at fixed confidence.
+**The turn.** A circuit A gives a good result with chance p. One round of [amplitude amplification](/learn/amplitude-amplification/) turns its state by 2θ, where sin²θ = p. So the turn tells p.
 
-With coherent access, [amplitude amplification](/learn/amplitude-amplification/) provides a rotation whose angle is set by p. Apply [phase estimation](/learn/phase-estimation/) to it. If its positive phase is θ/π with sin²θ = p, decode a grid result y/M as sin²(πy/M). The other phase gives the same decoding. For example, p=1/2 and M=8 give bins 2 or 6, both decoding to 1/2 exactly. An ideal standard version achieves error of order 1/M with constant success probability using order M coherent queries. Change M in the lab and inspect the full distribution, not merely the best estimate. Preparation, inversion and controlled calls all matter.
+**Read it.** [Phase estimation](/learn/phase-estimation/) with t control qubits gives an integer y below M = 2ᵗ. The estimate of p is sin²(πy/M). It is the same for y and M − y.
+
+**Example.** p = 0.1 has θ ≈ 18.4°. With M = 8 one step is 180°/8 = 22.5°, so y = 1 is nearest. It or its partner 7 comes out with a chance of about 91%. Both give sin²(22.5°) ≈ 0.146. For M = 64 the most likely estimate is about 0.113.
+
+**Cost.** With M − 1 rounds the error shrinks like 1/M, with n samples only like 1/√n.
+
+**Limits.** A, its inverse and the test must be circuits. Samples alone are not enough.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\pi y/M)$. The [amplitude-estimation error bound (BHMT, Theorem 12)](https://arxiv.org/abs/quant-ph/0005055) with probability at least $8/\pi^2$ is $2\pi\sqrt{p(1-p)}/M+\pi^2/M^2$ for the standard construction with M phase bins (p=0, and p=1 on an even grid, are exact). The lab calculates the full finite-register distribution, including the two conjugate phase peaks. With t phase bits and M = 2ᵗ bins, controlled powers use M−1 Grover applications, each requiring access to coherent controlled preparation, inversion and a flag reflection, plus the initial preparation. The simulator computes ideal probabilities numerically and rounds decoded labels. At fixed confidence the worst-case additive error ε costs O(1/ε) such queries versus Θ(1/ε²) independent Bernoulli samples.
+Let $A$ be a unitary circuit, $\Pi$ the projector onto the good results, and $p=\|\Pi A|0\rangle\|^2$. For $0<p<1$ let $\sin\theta=\sqrt p$ with $0<\theta<\pi/2$, and let $|G\rangle$ and $|B\rangle$ be the normalized good and bad parts of $A|0\rangle$. As in [amplitude amplification](/learn/amplitude-amplification/), one round is $Q=A(2|0\rangle\langle0|-I)A^\dagger(I-2\Pi)$.
+
+**The odds of a reading.** In the plane of $|B\rangle$ and $|G\rangle$, $Q$ is a rotation by $2\theta$. Its eigenstates there are
+
+$$
+|g_\pm\rangle=\frac{|B\rangle\mp i|G\rangle}{\sqrt2},\qquad Q|g_\pm\rangle=e^{\pm2i\theta}|g_\pm\rangle,\qquad A|0\rangle=\frac{e^{i\theta}|g_+\rangle+e^{-i\theta}|g_-\rangle}{\sqrt2}.
+$$
+
+So the phases are $\theta/\pi$ and $1-\theta/\pi$ in turns, each with weight $\frac12$. With $M=2^t$ grid values, [phase estimation](/learn/phase-estimation/) reads $y$ with probability
+
+$$
+\frac12\left(p_{\theta/\pi}(y)+p_{1-\theta/\pi}(y)\right),\qquad p_\phi(y)=\frac{\sin^2(\pi d)}{M^2\sin^2(\pi d/M)},\quad d=M\phi-y,
+$$
+
+with $p_\phi(y)=1$ if $d$ is a multiple of $M$. The estimate is $\widehat p=\sin^2(\pi y/M)$. It is the same for $y$ and $M-y$, so it does not matter which phase was read.
+
+For $p=0$ the phase is 0, and for $p=1$ it is $\frac12$. Then the estimate is always right (for $p=1$ because $M$ is even). The sign of $Q$ counts, because $Q$ is used under a control: with $-Q$ the formula estimates $1-p$.
+
+**Error.** Let the reading be at most $k$ grid steps from the phase. For $k=1$ this has probability at least $8/\pi^2\approx0.81$. For $k\ge2$ it has probability more than $1-\frac1{2k-1}$, by the tail bound in the phase estimation lesson. Then the angle $\widetilde\theta=\pi y/M$, or $\pi-\pi y/M$ for the other phase, is off by $\Delta\le k\pi/M$. From $\sin^2\widetilde\theta-\sin^2\theta=\sin(\widetilde\theta-\theta)\sin(\widetilde\theta+\theta)$ the error is at most $\Delta(\sin2\theta+\Delta)$. With $\sin2\theta=2\sqrt{p(1-p)}$,
+
+$$
+|\widehat p-p|\le\frac{2\pi k\sqrt{p(1-p)}}M+\frac{k^2\pi^2}{M^2}.
+$$
+
+This is [Brassard et al. (2002), Theorem 12](https://arxiv.org/pdf/quant-ph/0005055v1#page=19), which states the slightly smaller chance $1-\frac1{2(k-1)}$ for $k\ge2$.
+
+**Confidence.** The chance of an error of more than $k$ steps falls only like $1/k$. So take the median of several runs, not the mean. With $O(\log(1/\delta))$ runs the median keeps the bound for $k=1$ with probability at least $1-\delta$: it can break it only if at least half of the runs do.
+
+**Cost.** Each $Q$ uses $A$, $A^\dagger$ and the test once. One run takes $M-1$ controlled $Q$ and one more $A$. This makes $2M-1$ uses of $A$ and $A^\dagger$ together. Only the two reflections need the control, because $A$ and $A^\dagger$ cancel when both are off. Since $2\sqrt{p(1-p)}\le1$, $M\ge4/\varepsilon$ is enough for an error $\varepsilon\le\frac13$, for every $p$. For a fixed chance of success, say $2/3$:
+
+- **Error $\varepsilon$, worst case, $\varepsilon\le\frac14$:** $\Theta(1/\varepsilon)$ uses of $A$ and $A^\dagger$. Independent runs of $A$ need $\Theta(1/\varepsilon^2)$.
+- **Error $\varepsilon p$, with $p\ge p_0>0$, $p_0$ known and $\varepsilon\le1$:** $O\left(\frac1{\varepsilon\sqrt{p_0}}\right)$ uses. Independent runs need $O\left(\frac1{\varepsilon^2p_0}\right)$.
+
+No method that uses only $A$, $A^\dagger$ and the test beats the order $1/\varepsilon$ of the first line: it would also estimate the mean of a list of bits too fast ([Nayak and Wu 1998, Corollary 1.12](https://arxiv.org/pdf/quant-ph/9804066v2#page=5)). The $1/\varepsilon^2$ is the cost of telling a coin with chance $\frac12-\varepsilon$ from one with $\frac12+\varepsilon$.
+
+**Averages.** Let a circuit make $\sum_x\sqrt{q_x}\,|x\rangle$ for a probability distribution $q$, and then turn an extra qubit to 1 with probability $v(x)$, where $0\le v(x)\le1$. The chance of a 1 is $p=\sum_xq_xv(x)$, the mean of $v$. So the same method estimates a mean. If $v$ is not bounded but its variance is at most a known $\sigma^2$, order $\sigma/\varepsilon$ uses are enough for $\varepsilon<4\sigma$, up to logarithmic factors ([Montanaro 2015, Theorem 5](https://arxiv.org/pdf/1504.06987v3#page=12)). See [Monte Carlo speedup](/learn/mc-speedup/).
+
+**Without the Fourier transform.** One can also run plain amplification with different numbers of rounds, measure only good or bad, and fit $\theta$. This needs no controlled $Q$. Suzuki et al. (2020) use a maximum likelihood fit. They show the $1/\varepsilon$ cost by numerical tests and [leave a proof open](https://arxiv.org/pdf/1904.10246v2#page=12). Two methods have a proof. [Aaronson and Rall (2020), Theorem 3](https://arxiv.org/pdf/1908.10846v3#page=11) estimate $\sqrt p$ up to a factor $1\pm\varepsilon$ with order $\frac1{\varepsilon\sqrt p}\log\frac1\delta$ uses. [Grinko et al. (2021), Theorem 1](https://arxiv.org/pdf/1912.05559v3#page=4) have error $\varepsilon$ with fewer than $\frac{50}\varepsilon\ln\left(\frac2\delta\log_2\frac\pi{4\varepsilon}\right)$ rounds, where $\delta$ is the chance to fail.
+
+**What you need.** All these counts assume a coherent $A$ and its inverse. A box that only gives samples is not enough. A 2025 preprint by Tang and Wright proves that with $A$ alone, on a space of dimension $d$, the worst case is $\Omega(\min(d,1/\varepsilon^2))$ uses ([Theorem 1.5](https://arxiv.org/pdf/2507.23787v2#page=3)). The rounds must also run one after the other. With at most $D\le1/\varepsilon$ rounds in a row, the known methods need order $1/(D\varepsilon^2)$ uses in total ([Giurgica-Tiron et al. 2020, p. 4](https://arxiv.org/pdf/2012.03348v1#page=4)). And $A$ itself can be long, for example if it must first load a distribution (see [state preparation](/learn/state-prep/)). These numbers count uses, not gates or time.
 
 </Depth>
 
-<Lab title="Estimate a success chance" intro="Choose p and phase-register size; compute the chance of estimates within a given error." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="Controlled amplification circuit or data preparation. Query bound assumes coherent preparation/inverse and marking, versus independent classical Bernoulli samples.">
+In the lab, "True probability" is p, and "Phase bits" is t. Each bar is the chance of one integer y. The list below the bars gives the estimate for each y. "Chance within tolerance" is the chance that one run is off by at most the "Error tolerance". "≈" marks a rounded value. The chances in the list are rounded to six digits.
+
+<Lab title="Estimate a success chance" intro="Choose the true chance p, 3 to 6 phase bits and an error tolerance. See the ideal chance of each integer, the estimate that it stands for, and how often one run is close enough. Then draw one simulated measurement." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="The circuit A, its test and the controlled rounds. The costs count uses of a coherent A and its inverse, not gates or time.">
   <Guess {...guess} />
   <PhaseGrid mode="amplitude-estimation" />
 </Lab>

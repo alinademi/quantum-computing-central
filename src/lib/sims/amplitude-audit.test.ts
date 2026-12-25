@@ -57,12 +57,12 @@ test('every counting and AE setting: independent controlled branches, exact supp
    assert.equal(odds[y]>0,support(p,K,y));
    near(odds[y],expected[y]);near(decoded(y,K),decodedRef);
    assert.equal(odds[y],odds[(K-y)%K]);mass+=odds[y];
-   near(+s.distribution!.labels[y].split(' → ')[1],decodedRef*(isCount?16:1),isCount?.00051:.000051);
+   near(+s.distribution!.labels[y].split(' → ')[1].replace('≈ ',''),decodedRef*(isCount?16:1),isCount?.00051:.000051);
    if(!isCount&&Math.abs(decodedRef-p)<=+v.eps)ok+=expected[y];
   }near(mass,1);assert.equal(+row(s,'Controlled Grover applications'),K-1);
-  if(!isCount)near(+row(s,'Chance within tolerance'),ok,1e-6);
+  if(!isCount)near(+row(s,'Chance within tolerance').replace('≈ ',''),ok,1e-6);
  }
- assert.equal(countGuess.choices[countGuess.answer],'4');assert.equal(aeGuess.choices[aeGuess.answer],'2 and 6');
+ assert.equal(countGuess.choices[countGuess.answer],'4');assert.equal(aeGuess.choices[aeGuess.answer],'0.5');
  assert.throws(()=>count.run({M:'17',t:'3'}));assert.throws(()=>ae.run({p:'0.5',t:'3',eps:'-1'}));
 });
 

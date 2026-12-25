@@ -6,7 +6,7 @@ import { fractionText } from './derivatives.ts';
 
 export type Objective='quadratic'|'unequal-wells';
 export function parseRational(text:string,label:string):Fraction{
-  const parts=numericInput(text).match(/^([+-]?)0*(\d+)(?:\/0*(\d+))?$/);
+  const parts=numericInput(text).match(/^([+-]?)(\d+)(?:\/(\d+))?$/);
   if(!parts)throw new InputError(label+': enter a whole number or fraction like 1/4.');
   const [,sign,top,bottom='1']=parts;
   if(Number(top)>1000||Number(bottom)<1||Number(bottom)>1000)throw new InputError(label+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');

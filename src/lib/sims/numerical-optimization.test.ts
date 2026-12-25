@@ -125,6 +125,11 @@ test('every label and every message',()=>{
   assert.equal(refusal({x:'-1000',noise:'-1000'}),'no error');
   assert.deepEqual(parseRational('-0000000000003/00000000006','x'),F(-1n,2n));
   assert.deepEqual(parseRational('000','x'),F(0n));
+  assert.deepEqual(table({x:'+2'}),table({x:'2'}));
+  // A long row of zeros that ends in a letter is refused at once: 40,000 steps, not 40,000 squared.
+  const start=performance.now();
+  for(const bad of ['0'.repeat(40000)+'x','1/'+'0'.repeat(40000)+'x'])assert.equal(refusal({x:bad}),'Starting point: enter a whole number or fraction like 1/4.');
+  assert.ok(performance.now()-start<5000);
   for(const eta of ['0','-1/2'])assert.equal(refusal({eta}),'Choose a positive step size.');
   for(const f of [cost,slope])assert.equal(failure(()=>f('cubic' as 'quadratic',F(1n))),'Choose a listed cost.');
   // Results of 12 characters stay exact. Powers of ten appear only above 10⁶ and below 10⁻⁶.

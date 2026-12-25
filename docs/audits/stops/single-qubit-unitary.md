@@ -39,7 +39,9 @@ Random search: 20,000 random inputs with uneven complex amplitudes and angles fr
 
 All 4,392 settings and 4 steps (17,568 screens) were read from the page in Chromium, before and after the fixes, and every amplitude, odds, matrix row, factor and gap compared with the own numbers: no wrong value. All three Guess choices were clicked.
 
-Planted changes by script: 80. Before: 32 not seen. Two of them gave a wrong number on the page: the phase factor with (φ+λ)·2, and with φ−λ. After: 6 not seen. Five swap the two sides of a product or a distance, or put 0 where the right value is always 0. One reads the other entry of the Guess state, and both are 50%. No page text changes.
+Planted changes by script: 80. Before: 32 not seen. Two of them gave a wrong number on the page: the phase factor with (φ+λ)·2, and with φ−λ. After: 6 not seen. Five swap the two sides of a product or a distance, or put 0 where the right value is always 0. One reads the other entry of the Guess state, and both are 50%. The 6 were run again over the 17,496 menu settings and four steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there.
+
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end, no word on other wires for one qubit. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
 
 ## Findings
 
@@ -49,6 +51,7 @@ Planted changes by script: 80. Before: 32 not seen. Two of them gave a wrong num
 | F2 | P2 | `single-qubit-unitary.mdx:36` | U(2), SU(2), det and atan2 were used and defined neither here nor in the Needs; no reason for abs(det V) = 1 | 581d50fb9867ec35eb26cc7e5fc44a6d85eb4b78, 15a71bc363a7dc95e5998df302072c304b1f2d4c |
 | F3 | P2 | `src/lib/sims/single-qubit-unitary.test.ts` | Phase factor row, labels and Guess text not tested | 581d50fb9867ec35eb26cc7e5fc44a6d85eb4b78 |
 | F4 | P3 | lines 18, 26, 32, `single-qubit-unitary.ts:10, 14` | Kid level said "unitary" and did not name the lab's angles; the common phase −i not given; no link for Qiskit; the row "Global phase relating U and Euler" did not say which way; Guess reason named no control | 581d50fb9867ec35eb26cc7e5fc44a6d85eb4b78, 4df167b8b3d642e18174e6e380100003b38f5af1 |
+| F5 | P3 | line 18, lab rows | The rows marked Euler and the factor f were not explained at the kid level | a4e50d70cae7659336fc52e36c2d1a719b25233a |
 
 ## Source manifest
 
@@ -66,7 +69,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision e366a4e6e7192c5fef56a7fbeb8eec51c6c722b6
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
@@ -75,4 +78,4 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 | su-07b | Qiskit uses this matrix (engineer, now with a link) | SOURCE-VERIFIED | Qiskit UGate page, matrix and Euler form |
 | su-10b | U(2) is the set of 2×2 unitary matrices, SU(2) those with determinant 1, the determinant of rows (p, q), (r, s) is ps − qr, abs(det V)² = det(V†V) = 1, and exactly one θ in [0, π] fits (engineer) | PROVEN | P1; cos(θ/2) falls strictly from 1 to 0 on [0, π] |
 | su-11b | Row "Phase factor f in U = f × Euler" | PROVEN; tested at all 729 angle choices and 3 presets | P3 |
-| su-03b | Kid: the three angles are λ, θ and φ, in the order of the turns, and U is the same gate as one grid of numbers | PROVEN up to the shared phase named in the sentence before | P3 |
+| su-03b | Kid: the three angles are λ, θ and φ, in the order of the turns, and U is the same gate as one grid of numbers, a matrix; the Euler rows are the matrix of the three turns together, and f is the shared phase between the two | PROVEN up to the shared phase named in the sentence before | P3 |

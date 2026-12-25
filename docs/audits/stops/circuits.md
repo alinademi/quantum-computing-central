@@ -37,9 +37,11 @@
 
 All 12 settings and all steps were driven in Chromium. States, chances, gate matrices and whole-circuit matrices agree with matrices from own code. Impossible results got no shots.
 
-A script changed each condition, comparison, + - * /, index, call and text of `circuits.ts`, one at a time. Before: 10 of 33 changes passed the tests. After: 1 of 35: a changed circuit name inside the Guess falls to the RZ circuit, which has the same chance of 11 (P4). Run over all 12 settings, it changes no text and no number.
+A script changed each condition, comparison, + - * /, index, call and text of `circuits.ts`, one at a time. Before: 10 of 33 changes passed the tests. After: 1 of 35: a changed circuit name inside the Guess falls to the RZ circuit, which has the same chance of 11 (P4). It was run again over these 12 settings and all steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: it changed no text, no number, no count and not the Guess there.
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation.
+
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
 
 ## Source manifest
 
@@ -50,7 +52,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1, v1 of 15 July 2025, the only version listed | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | 74, 75, 76, 77; printed 68, 69, 70, 71 |
 | watrous-2025-understanding, web edition | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits | b02d6bd5365b40ef2de2a05cdf6b56ebfb5f4a1356dfc04b842f1e1c5a5d4a6b (the page is built anew, so the bytes can differ) | sections Quantum circuits and Qiskit's qubit ordering convention for circuits |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf, file of 8 September 2026, stamped arXiv:1907.09415v6 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | 26 and 27; printed 14 and 15 |
-| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf, file of 23 September 2020 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | 29 and 30; printed 29 and 30 |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf, file of 21 September 2020 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | 29 and 30; printed 29 and 30 |
 
 ## Findings
 
@@ -67,9 +69,9 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 ## Not checked
 
 - Screen readers by hand: tracked in #587.
-- Shared files (`gate-lab.ts`, `GateLab.astro`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed.
+- Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed; `GateLab.astro` was.
 
-## Changed claims, 2026-12-25, revision 240b1a6b4dd9be5ab1beb2e13fd7f3c48e06d0f3
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|

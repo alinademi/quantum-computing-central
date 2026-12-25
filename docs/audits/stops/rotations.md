@@ -41,7 +41,7 @@ All 51,876 settings (6 starts, 3 axes, 1,441 angles, 2 steps) were set in Chromi
 
 The text of this readout is now made in `src/lib/sims/bloch-gate-text.ts`, with its own tests. The pauli page uses the same component: its 72 settings were read and compared too, with no mismatch. All Guess choices were clicked on both pages.
 
-Planted changes by script in `rotations.ts`: 44, of which 19 not seen before and 9 after. The 9 were run over all settings: no lab text, state, odds or Guess changes. Three are control labels that the page does not use. In `bloch-gate-text.ts`: 18 changes, 2 not seen. One was a no-op and was removed. The other is "less than" against "at most" at a distance of 10⁻¹⁰ from a whole number: no whole degree gives that distance.
+Planted changes by script in `rotations.ts`: 44, of which 19 not seen before and 9 after. Three of the 9 are control labels that the page does not use. The other 6 were run again over the 180 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. In `bloch-gate-text.ts`: 18 changes, 2 not seen. One was a no-op and was removed. The other is "less than" against "at most" at a distance of 10⁻¹⁰ from a whole number: no whole degree gives that distance.
 
 ## Findings
 
@@ -51,6 +51,7 @@ Planted changes by script in `rotations.ts`: 44, of which 19 not seen before and
 | F2 | P2 | `rotations.mdx:34` | "Multiplication yields" did not say what is multiplied. ρ, σ, δ and ε had no meaning on the page | 7024d492462eb95115e19bf632985fee9fb68bea |
 | F3 | P2 | `BlochGateStudy.astro:58` | ">99.9%" for an exact 100%. Also: "-1.000" for an exact −1, "1.000" for cos 1° = 0.99985, and no word on which amplitude belongs to 0 and which to 1 | 7573bdee6bb62e465eb960e96518a2178a212f61 |
 | F4 | P3 | `rotations.mdx:16, 18, 24`, `rotations.ts:10` | Kid level did not link the lines to the lab's X, Y, Z; right-hand rule only named; Guess reason named no control | 7024d492462eb95115e19bf632985fee9fb68bea |
+| F6 | P3 | `rotations.mdx:18`, readout | Kid level did not say which level line is X and which is Y; the readout said "Z odds", not explained at that level | a4e50d70cae7659336fc52e36c2d1a719b25233a |
 | F5 | P3 | `src/lib/sims/rotations.test.ts` | Bloch rows and Guess text not tested | 7024d492462eb95115e19bf632985fee9fb68bea |
 
 The earlier audit called the readout fixed (R09). F3 is new evidence: its test looked at the numbers, not at the text on the page.
@@ -69,12 +70,12 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision e366a4e6e7192c5fef56a7fbeb8eec51c6c722b6
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | ro-02b | RY(θ) takes 0 to cos(θ/2) 0 + sin(θ/2) 1. A 360° turn multiplies both amplitudes by cos 180° = −1, so the matrix is −I; 720° gives I (student) | PROVEN | P1: sin 180° = 0, so R_P(2π) = cos 180° I for each axis |
-| ro-03b | A quarter turn is 90° and a half turn 180°; in the lab Z is the vertical line, X and Y are the two horizontal ones (kid) | PROVEN | The drawing puts +z up |
+| ro-03b | A quarter turn is 90° and a half turn 180°; in the lab Z is the vertical line, X the front-back line, Y the left-right line (kid) | PROVEN | The drawing puts +z up, +x to the front and +y to the right |
 | ro-04b | Right thumb along the axis, curled fingers show the way a positive angle turns the arrow (student) | PROVEN | P2: about z, x goes to y; about y, z goes to x; about x, y goes to z |
 | ro-09b | ρ = ψψ† = (I + r·σ)/2, P = n·σ, the gate sends ρ to RρR†, and the meaning of δ and ε (engineer) | PROVEN | P2; Uψ(Uψ)† = Uψψ†U† |
-| ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal Z odds. 0, 1 and −1 are exact; numbers with decimals may be rounded | PROVEN; tested at every whole degree | Lab |
+| ro-11b | Readout: amplitude for 0, amplitude for 1, Bloch arrow, ideal chance of 1. 0, 1 and −1 are exact; numbers with decimals may be rounded | PROVEN; tested at every whole degree | Lab |

@@ -40,7 +40,7 @@
 
 All 24 settings (six angles, four sizes) were driven in Chromium on the old and the new build: counts, fraction, ideal chance and the four predicted errors agree with numbers from P1 and P4. Old page: the start screen printed "predicted 0.0500" and "predicted 0.0250" for 100 and 400 shots, which is the Guess (F2). It printed the same number 0.00625 as 0.0063 at 90° and as 0.0062 at 30°, with no sign for rounding (F7).
 
-A script changed each condition, comparison, + - * /, index, call and text of `shots.ts`, one at a time. Before: 35 of 99 changes passed the tests. After: 8 of 116. Each of the 8 was run over all angles, 20 seeds and six angles outside the list. Two gave another result: one shot was refused, and −180° gave a global minus sign. Tests for both were added and see them. The other 6 change nothing.
+A script changed each condition, comparison, + - * /, index, call and text of `shots.ts`, one at a time. Before: 35 of 99 changes passed the tests. After: 8 of 116. A run over all angles, 20 seeds and six angles outside the list found another result for some of them: one shot was refused, and −180° gave a global minus sign. The tests added for both leave 5. The 5 were run again over 12 angles (the six of the menu and ±360°, ±540°, −180°, 720°), four sizes and 64 batches, with every draw 0, every draw 1/2, every draw 1 − 2^-53 and one seeded stream: none of them changed a text, a number, a count or the Guess there.
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation. Size change before the first run keeps "No shots yet".
 
@@ -71,10 +71,10 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 ## Not checked
 
 - Screen readers by hand: tracked in #587.
-- Shared files (`gate-lab.ts`, `GateLab.astro`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed.
+- Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed.
 - Hoeffding's 1963 paper itself: no lawful free copy was reached. The bound is proved and read in Duchi.
 
-## Changed claims, 2026-12-25, revision 240b1a6b4dd9be5ab1beb2e13fd7f3c48e06d0f3
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|

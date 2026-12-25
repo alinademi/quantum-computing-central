@@ -2,7 +2,7 @@
 
 [Issue #657](https://github.com/alinademi/quantum-computing-central/issues/657). Audited 2026-12-25 at commit b111bcd636ddf0db43a858ec0d0ceebf51ec9a4e. Line numbers in the first table refer to `src/content/stops/hadamard.mdx` at that commit. Earlier audit: [batch-05](../batch-05.md) (part D), read only after the attack below.
 
-**Verdict:** every formula and every lab number held. Two P2 findings, both fixed: "a qubit does not point anywhere in space" is false for an electron spin (F1), and the Guess reason named no control exactly (F2).
+**Verdict:** every formula and every lab number held. Three P2 findings, all fixed: "a qubit does not point anywhere in space" is false for an electron spin (F1), the Guess reason named no control exactly (F2), and the flat drawing used the names of two questions of the lesson on bases the other way (F4).
 
 **Scope (curriculum):** use H to turn 0 into plus and back, exchanging the Z and X bases. Present at all three levels.
 
@@ -36,7 +36,7 @@
 
 All 360 slider values were set in Chromium on the old page and on the new build: every percent and word of the odds, the sum of each pile, the certain piles and the mirror sentence agree with a separate script. The four preset buttons set 0, 90, 180 and -90. The start screen shows the piles for 0, so it does not answer or rule out a choice of the Guess.
 
-The change-by-change script made 219 changes. Not seen at the end: 43. Each was run over all 360 angles, with counts 0, 1, 2, 99 and 100, and over the box sizes of the page: no number, text or dot changes. They are guards against input the page cannot give, special cases where the general formula gives the same, and the search for the Guess index. Five more changed only the grid of dots; 486a8b7cbce5d48dec8fa71649bfd9fd33e7ffc8 closes them, each tried again by hand. One change makes the loop of the grid endless, so its test run never ends. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+The change-by-change script made 219 changes. Not seen at the end: 43. They were run again over all 360 angles, with 100 copies at each of the draws 0, 1/2 and 1 − 2^-53, counts 0, 1, 2, 99 and 100, and 606 box sizes (width 20 to 120, height 60 to 180): none of them changed a text, a number, a count, a grid or the Guess there. They are guards against input the page cannot give, special cases where the general formula gives the same, and the search for the Guess index. Five more changed only the grid of dots; 486a8b7cbce5d48dec8fa71649bfd9fd33e7ffc8 closes them, each tried again by hand. One change makes the loop of the grid endless, so its test run never ends. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
 ## Findings
 
@@ -45,7 +45,7 @@ The change-by-change script made 219 changes. Not seen at the end: 43. Each was 
 | F1 | P2 | `hadamard.mdx:22` | ha-10 | 8179e1e46ff824768f8d042f8cb72466e80180a0 |
 | F2 | P2 | `src/lib/sims/hadamard.ts:165` | The Guess reason said "to see the piles" and not which of the four | 2f2c9a8609d89b5b698a221a877d62dc7d8f794c |
 | F3 | P3 | `hadamard.mdx:20, 54, 56`, `hadamard.ts:129`, `HadamardMirror.astro:185` | The kid level did not say which question the lab calls Z and which X; no reason for the Bloch rule; the state after "measuring in X" this way; rounded percents without "about"; a hyphen for a minus sign | 8179e1e46ff824768f8d042f8cb72466e80180a0, 19063040802e6ef6896da5d5a4a5dc7c4cce81ca, 2f2c9a8609d89b5b698a221a877d62dc7d8f794c |
-
+| F4 | P2 | `hadamard.mdx:18, 22` | "Left or right?" is the X question here, but the Y question in the lesson on bases, and the Pauli lesson draws plus in front. No word said that this drawing is another view | a4e50d70cae7659336fc52e36c2d1a719b25233a |
 
 ## Source manifest
 
@@ -62,10 +62,11 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision 50ad34c9d285d16efcf9492b16b854c4cde2c26a
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
+| ha-12 | This flat drawing looks at the arrow from the side; on the whole ball plus is in front and minus at the back (kid) | PROVEN | The circle is the slice y = 0 with x to the right; the ball of the other lessons has x to the front, y to the right, z up |
 | ha-10b | The arrow need not be a direction in the space around you (kid) | PROVEN | P4 |
 | ha-02b | An ideal Z measurement leaves 0 or 1; one more H gives plus or minus, the state an ideal X measurement leaves (engineer) | PROVEN | P2 |
 | ha-07b | H sends (x, y, z) to (z, -y, x) because x, y, z are the averages of X, Y, Z and HXH = Z, HYH = -Y, HZH = X (engineer) | PROVEN | P3 |

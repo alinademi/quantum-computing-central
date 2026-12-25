@@ -41,9 +41,9 @@ Random search: 20,000 random inputs with uneven complex amplitudes and angles fr
 
 All 72 settings and 3 steps (216 screens) were read from the page in Chromium, before and after the fixes, and every title, amplitude, odds, matrix row, note and end row was compared with the own numbers: no wrong value. All four Guess choices were clicked.
 
-Planted changes by script: 73. Before: 22 not seen, one of them the sentence that explains why H cannot tell two states apart. After: 6 not seen. Each of the 6 was run over all settings: text, state, odds, controls and Guess are the same as in the real lab.
+Planted changes by script: 73. Before: 22 not seen, one of them the sentence that explains why H cannot tell two states apart. After: 6 not seen. The 6 were run again over the 216 menu settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there.
 
-One left as it is: from 1 with P(120°) the page shows "≈100%" where the value is exactly 100%. This comes from the shared lab code, which marks a rounded end value. It is true but untidy.
+From 1 with P(120°) the page showed "≈100%" where the value is exactly 100% (P3, shared lab code). The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end, no word on other wires for one qubit. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
 
 ## Findings
 
@@ -69,7 +69,7 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Copies are kept outside gi
 - Native screen readers (#587).
 - The full live replay of all reference links.
 
-## Changed claims, 2026-12-25, revision e366a4e6e7192c5fef56a7fbeb8eec51c6c722b6
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

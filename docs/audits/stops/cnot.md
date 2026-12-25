@@ -34,11 +34,13 @@
 
 All 24 inputs and all three steps were driven in Chromium. States, chances, "Entangled?" and concurrence agree with own amplitudes; impossible results show 0% and got no shots. The old intro said "compare concurrence 1 after one CNOT with 0 after two", and the Guess asked for that number (F2). Concurrence was explained only at the engineer level (F5).
 
-A script changed each condition, comparison, + - * /, index, call and text of `cnot.ts`, one at a time. Before: 12 of 41 changes passed the tests. After: 6 of 42. Each of the 6 was run over all 24 settings: no difference in any text or number.
+A script changed each condition, comparison, + - * /, index, call and text of `cnot.ts`, one at a time. Before: 12 of 41 changes passed the tests. After: 6 of 42. The 6 were run again over these 24 settings and three steps, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there.
 
 The browser test looked for the old concurrence label and failed; it follows the new one since b33c4400ca5fbb3526bd076fb752941d03272119.
 
 Browser: the new build at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%, all three levels: no console error, no overflow, no automated accessibility violation.
+
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
 
 ## Source manifest
 
@@ -48,7 +50,7 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 |---|---|---|---|
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1, v1 of 15 July 2025, the only version listed | 152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344 | 67; printed 61 (matrix, control first) |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf, file of 8 September 2026, stamped arXiv:1907.09415v6 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | 21 and 22; printed 9 and 10 |
-| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf, file of 23 September 2020 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | 38 and 56; printed 38 and 56 |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf, file of 21 September 2020 | 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f | 38 and 56; printed 38 and 56 |
 | wootters-1998-formation (evidence only) | https://arxiv.org/pdf/quant-ph/9709029v2 | 2e26284a8da19bbb3ecca9f2e139dab01ba4f22fafa538a3c3e07bef9a90dead | 4; printed 4, eq. 7 |
 
 ## Findings
@@ -65,9 +67,9 @@ All opened logged out on 2026-12-25, HTTP 200. Working copies are kept outside G
 ## Not checked
 
 - Screen readers by hand: tracked in #587.
-- Shared files (`gate-lab.ts`, `GateLab.astro`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed.
+- Shared files (`gate-lab.ts`, `quantum.ts`, `draw.ts`) only through this lab, not line by line. They were not changed; `GateLab.astro` was.
 
-## Changed claims, 2026-12-25, revision 240b1a6b4dd9be5ab1beb2e13fd7f3c48e06d0f3
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | Claim | New wording, in short | Evidence |
 |---|---|---|

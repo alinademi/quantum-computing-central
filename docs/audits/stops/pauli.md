@@ -34,7 +34,7 @@
 
 All 72 settings (6 states, 3 axes, 2 second operations, 2 steps) were set in Chromium on the old page and on the new build: name of the step, amplitudes, Bloch coordinates, odds and the sum of the counts agree with a separate script. Chance 0 and chance 1 always gave 0 and 100 dots. In the picture x points to the front, y to the right and z up. The start screen shows X on 0, so it does not answer or narrow the Guess.
 
-The change-by-change script made 55 changes; 10 are not seen. Each was run over all settings: nothing changes (all are in the search for the index of the Guess answer). The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+The change-by-change script made 55 changes; 10 are not seen. The 10 were run again over the 36 menu settings and three steps of `pauli.ts`, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. All are in the search for the index of the Guess answer. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
 
 ## Findings
 
@@ -46,7 +46,7 @@ The change-by-change script made 55 changes; 10 are not seen. Each was run over 
 | F4 | P3 | `pauli.mdx:6, 26` | "Z then H gives 1" is a measurement result; no limit of the word NOT | 3be5f1654bca11571eb294db9446040be24740ec |
 
 
-Left as it is, because `BlochGateStudy.astro` is shared with the lesson on rotations: the readout writes "-1.000" for the exact value −1, and it does not say that the first amplitude belongs to 0 and the second to 1.
+`BlochGateStudy.astro` is shared with the lesson on rotations. Its readout wrote "-1.000" for the exact value −1 and did not say which amplitude belongs to 0 and which to 1; 7573bdee6bb62e465eb960e96518a2178a212f61 repaired both. It said "Z odds", which the kid level does not explain; since a4e50d70cae7659336fc52e36c2d1a719b25233a it says "Ideal chance of 1" (P3).
 
 ## Source manifest
 
@@ -64,7 +64,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision 50ad34c9d285d16efcf9492b16b854c4cde2c26a
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

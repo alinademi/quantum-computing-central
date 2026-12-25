@@ -34,7 +34,9 @@
 
 All 20 settings (5 gates, 4 input pairs) and all three steps were set in Chromium on the old page and on the new build, and compared with values from a separate script: no wrong number on either. For NOT the old text began "Input A: 0, Input B: 0". The start screen shows the NOT table only, so it neither answers nor narrows the Guess.
 
-The change-by-change script made 121 changes in the lab file; 2 are not seen by the tests. Both were run over all 20 settings: no text or number changes (the unused second digit for NOT, and a label that only the Guess search uses). The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+The change-by-change script made 121 changes in the lab file; 2 are not seen by the tests. The 2 were run again over these 20 settings, with three shots at each of the draws 0, 1/2 and 1 − 2^-53: none of them changed a text, a number, a count or the Guess there. They are the unused second digit for NOT, and a label that only the Guess search uses. The page was built and opened at 320, 390, 768 and 1280 px, light and dark, text at 100% and 200%: no console error, no overflow, no axe finding.
+
+The texts of the shared gate lab were repaired in 75195c66a2f571f04bfaaee186c02c0253945a04 and a4e50d70cae7659336fc52e36c2d1a719b25233a (`gate-lab-text.ts`, tested): a true minus, i in place of 1i, commas between matrix entries, "≈" before a rounded detail, 100% for an exact 100%, one period at the end: the spoken line of this lab ended in two. The page was opened again at 320 and 1280 px, with the first and with the last choice of every menu, and a script read every step.
 
 ## Findings
 
@@ -63,7 +65,7 @@ All are teaching texts used for standard results; every formula is also proved a
 
 - Native screen readers (#587).
 
-## Changed claims, 2026-12-25, revision 50ad34c9d285d16efcf9492b16b854c4cde2c26a
+## Changed claims, 2026-12-25, revision a4e50d70cae7659336fc52e36c2d1a719b25233a
 
 | ID | New claim | Status | Evidence |
 |---|---|---|---|

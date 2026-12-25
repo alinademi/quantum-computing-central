@@ -70,7 +70,7 @@ $$
 U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle.
 $$
 
-For $n=1$ and input $|+\rangle$, the first qubit becomes $(-1)^{f(0)}\bigl(|0\rangle+(-1)^{f(0)\oplus f(1)}|1\rangle\bigr)/\sqrt2$, and H turns it into $|f(0)\oplus f(1)\rangle$ up to a global phase. This is [Deutsch's problem](/learn/deutsch/) with one query and no error; a classical method needs two queries ([Cleve et al., §2](https://arxiv.org/pdf/quant-ph/9708016v1#page=4)). [Deutsch-Jozsa](/learn/deutsch-jozsa/) does the same with $n$ input qubits. In [phase estimation](/learn/phase-estimation/), a controlled $U^{2^k}$ puts the phase $2^k\phi$ on its own control qubit, and an inverse quantum Fourier transform turns these phases into an estimate of $\phi$.
+For $n=1$ and input $|+\rangle$, the first qubit becomes $(-1)^{f(0)}\bigl(|0\rangle+(-1)^{f(0)\oplus f(1)}|1\rangle\bigr)/\sqrt2$, and H turns it into $|f(0)\oplus f(1)\rangle$ up to a global phase. This is [Deutsch's problem](/learn/deutsch/) with one query and no error; a classical method that is always right needs two ([Cleve et al., §2](https://arxiv.org/pdf/quant-ph/9708016v1#page=4)). [Deutsch-Jozsa](/learn/deutsch-jozsa/) does the same with $n$ input qubits, for an $f$ that is promised to be constant or balanced. In [phase estimation](/learn/phase-estimation/), a controlled $U^{2^k}$ puts the phase $2^k\phi$ on its own control qubit, and an inverse quantum Fourier transform turns these phases into an estimate of $\phi$.
 
 </Depth>
 

@@ -238,11 +238,12 @@ test('odds text: adds to 100, never a false 0% or 100%', () => {
   assert.deepEqual(b.oddsText(1 - 1e-16), ['over 99%', 'under 1%']);
   assert.deepEqual(b.oddsText(0.995), ['over 99%', 'under 1%']);
   assert.deepEqual(b.oddsText(0.004), ['under 1%', 'over 99%']);
-  assert.deepEqual(b.oddsText(0.125), ['13%', '87%']);
+  assert.deepEqual(b.oddsText(0.125), ['about 13%', 'about 87%']);
   for (let k = 1; k < 10000; k++) {
     const [x, y] = b.oddsText(k / 10000);
     for (const t of [x, y]) { assert.notEqual(t, '0%'); assert.notEqual(t, '100%'); }
-    if (/^\d+%$/.test(x)) assert.equal(parseInt(x) + parseInt(y), 100);
+    const [m, l] = [x, y].map(t => /^(about )?(\d+)%$/.exec(t));
+    if (m && l) { assert.equal(+m[2] + +l[2], 100); assert.deepEqual([!m[1], !l[1]], [k % 100 === 0, k % 100 === 0]); }
   }
 });
 
@@ -363,3 +364,11 @@ test('Guess: question, choices and why as shown', () => {
 
 import { guess as auditGuess } from "./bases.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));
+
+test('an exact half rounds one way: 62.5% is "about 63%" and "about 37%" at every axis that gives it', () => {
+  // cos² of half the angle: |+⟩ with sin(tilt) cos(turn) = 1/4 gives 5/8; with −1/4, 3/8; with ±3/4, 7/8 and 1/8.
+  for (const [tilt, turn] of [[15, 15], [30, 60], [75, 285], [105, 285], [126, 72]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 63% b₀, about 37% b₁\./);
+  for (const [tilt, turn] of [[15, 165], [30, 120], [126, 252], [105, 105]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 38% b₀, about 62% b₁\./);
+  for (const [tilt, turn] of [[60, 30], [60, 330], [120, 330]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 88% b₀, about 12% b₁\./);
+  for (const [tilt, turn] of [[60, 150], [120, 150], [120, 210]]) assert.match(b.describe('+', { tilt, turn }, [0, 0]), /Odds: about 13% b₀, about 87% b₁\./);
+});

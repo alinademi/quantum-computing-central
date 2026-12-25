@@ -136,15 +136,16 @@ export const room = (total: number, want: number): number => Math.max(0, Math.mi
 /** Expected count of an outcome with chance p over n shots: n p. The tool marks it on each pile. */
 export const expected = (n: number, p: number): number => n * p;
 
-/** Whole-percent odds of b0 and b1. They add to 100, and never show a false 0% or 100%. */
+/** Whole-percent odds of b0 and b1, with "about" when they are rounded. They add to 100, and never show a false 0% or 100%. */
 export function oddsText(p0: number): [string, string] {
   const p = p0;
   if (p === 1) return ['100%', '0%'];
   if (p === 0) return ['0%', '100%'];
   if (p > 0.99) return ['over 99%', 'under 1%'];
   if (p < 0.01) return ['under 1%', 'over 99%'];
-  const a = Math.round(p * 100);
-  return [`${a}%`, `${100 - a}%`];
+  // The nudge undoes float error, so an exact half always rounds up for b0: 62.5% shows as about 63% and 37%.
+  const a = Math.round(p * 100 + 1e-9), about = Math.abs(p * 100 - a) < 1e-9 ? '' : 'about ';
+  return [`${about}${a}%`, `${about}${100 - a}%`];
 }
 
 /** Degrees as text: "90°", or "about 55°" when not a whole number. */

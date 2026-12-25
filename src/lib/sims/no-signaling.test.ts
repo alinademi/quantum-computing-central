@@ -263,6 +263,7 @@ test('tidy removes float dust only', () => {
 
 test('Guess and exact Bell joint distribution table; impossible conditionals explicitly rejected', () => {
   assert.equal(ns.guess.choices[ns.guess.answer],'Still 50/50');
+  assert.equal(ns.guess.why, 'Under “Alice, with her half of each pair”, pick “does nothing”, “measures 0/1” and “measures +/−” in turn, and press “Send 100 pairs” each time. Bob’s ideal 0/1 odds stay 50/50 in every setting; his counts vary a little by chance.');
   const bell=ns.bellPair();
   for(const a of ['z','x'] as const) for(const b of ['z','x'] as const) {
     const expected=a===b?[[0.5,0],[0,0.5]]:[[0.25,0.25],[0.25,0.25]];

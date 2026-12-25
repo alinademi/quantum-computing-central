@@ -167,5 +167,5 @@ export const guess = makeGuess({
   question: 'On a Bell pair, Alice changes from 0/1 to +/− while Bob measures 0/1. What happens to Bob’s own odds?',
   choices: ['Now mostly 0', 'Now mostly 1', 'Still 50/50'],
   answer: [1, 0, 0.5].findIndex(p => Math.abs(bobOdds(bellPair(), 'x', 'z')[0] - p) < 1e-9),
-  why: 'Send pairs with Alice doing nothing, measuring 0/1, or measuring +/−. Bob’s ideal 0/1 odds stay 50/50 in every setting.',
+  why: 'Under “Alice, with her half of each pair”, pick “does nothing”, “measures 0/1” and “measures +/−” in turn, and press “Send 100 pairs” each time. Bob’s ideal 0/1 odds stay 50/50 in every setting; his counts vary a little by chance.',
 });

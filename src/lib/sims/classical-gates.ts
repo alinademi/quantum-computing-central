@@ -37,9 +37,10 @@ export const lab: Lab = {
   },
 };
 
+const same = ['00', '01', '10', '11'].filter(s => boolean('OR', +s[0], +s[1]) === boolean('NAND', +s[0], +s[1])).length;
 export const guess = makeGuess({
-  question: 'What does NAND output if both input bits are 1?',
-  choices: ['0', '1', 'It depends on the last output'],
-  answer: ['0', '1'].indexOf(String(boolean('NAND', 1, 1))),
-  why: 'AND gives 1 for 11 and NAND flips that result. In the lab, set "Logic gate" to NAND and "Input A" and "Input B" to 1, then go to step 2.',
+  question: 'OR and NAND get the same two input bits. For how many of the four input pairs do they give the same output?',
+  choices: ['0', '1', '2', '3'],
+  answer: same,
+  why: 'OR gives 0 only for 00, and NAND gives 0 only for 11. So they agree on 01 and 10. In the lab, set "Logic gate" to OR and then to NAND, and compare the two tables of step 1.',
 });

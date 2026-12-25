@@ -3,7 +3,7 @@ description: "Prepare and decode all four Bell states, then compare which outcom
 answer: "The four Bell states form an orthonormal basis of maximally entangled two-qubit states. H and CNOT can prepare and decode them."
 myth:
   claim: "The two bits in a Bell state always have the same outcome in every basis."
-  truth: "The correlations depend on the Bell state and measurement bases; each single-qubit reduced state is maximally mixed."
+  truth: "Which results agree depends on the Bell state and on the basis. Φ− = (|00⟩ − |11⟩)/√2 always agrees in the Z basis and always disagrees in the X basis."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,29 +13,58 @@ import { lab, guess } from '../../lib/sims/bell-states.ts';
 
 <Depth level="kid">
 
-Picture two special dice made together. Each die by itself has unpredictable answers, but the pair can have a reliable pattern. In one case the two answers always agree. In another they always disagree. There are two quantum versions of each pattern, distinguished by the way their waves will add or cancel if you run the preparation backwards before reading them.
+Picture two special dice made together. Each die has two faces, 0 and 1. One die alone gives 0 or 1 with equal chance, but the pair has a pattern. There are four such pairs, called Bell states. Read both dice in the ordinary 0/1 way: in two of the four, the answers always agree, and in the other two they always disagree. So the 0/1 way sorts the four pairs into two groups, and cannot tell the two pairs in one group apart. They differ in how their waves add or cancel, and a second way of reading shows it. A pair that always agrees in the first way can always disagree in the second.
 
-To make the four patterns, start with two definite marks. Split the first into two equal wave contributions with the appropriate sign, then flip the second mark in the part of the wave where the first is 1. To read the original labels, reverse this: do the conditional flip, then the wave-splitting instruction again. The dice picture breaks because the pair is described as one wave, not two separate ones. Reading either part by itself gives two equally likely answers, whichever pair of opposite reading directions you choose, and separate readings in one fixed way cannot identify all four patterns.
+To make the four pairs, start with two definite marks: 00, 01, 10 or 11. First split the first mark into two equal wave parts, one with 0 and one with 1. If the first mark was 1, the part with 1 gets a minus sign. Then flip the second mark, but only in the part where the first is 1. To find out which pair you have, do the same steps backwards: the conditional flip, then the splitting step, which now joins the two parts again. Then read both marks. Each pair gives back the two marks it was made from.
+
+In the lab, q0 is the first qubit and q1 the second. H is the splitting step and CNOT is the conditional flip. Φ+, Φ−, Ψ+ and Ψ− are the names of the four pairs. Z is the 0/1 way of reading, and X is the second way: H on each qubit, then read 0 or 1.
+
+The dice picture breaks because the pair has one shared wave, not one wave for each die. Reading each die on its own never tells you for sure which of the four pairs you had. The backwards steps do, because the conditional flip acts on both qubits together.
 
 </Depth>
 
 <Depth level="student">
 
-The four Bell states are entangled two-qubit states made using H on the first qubit and [CNOT](/learn/cnot/). Started as 00, there are equal amplitudes for 00 and 11, so a measurement gives either with equal chance, never 01 or 10. Started as 10, the 11 amplitude has the opposite sign. Started as 01 or 11, the nonzero amplitudes are for 01 and 10, with plus or minus signs.
+The four Bell states are entangled two-qubit states. Each one comes from a different start: apply [H](/learn/hadamard/) to the first qubit, then a [CNOT](/learn/cnot/) with the first qubit as control.
 
-Their agreement depends on the measurement basis: Φ− agrees in Z but disagrees in X. The four states form a basis. Reverse the preparation, CNOT then [H](/learn/hadamard/), and measure both wires: each Bell state gives its distinct original label with certainty. This is a Bell-basis measurement.
+- 00 gives Φ+ = (|00⟩ + |11⟩)/√2
+- 01 gives Ψ+ = (|01⟩ + |10⟩)/√2
+- 10 gives Φ− = (|00⟩ − |11⟩)/√2
+- 11 gives Ψ− = (|01⟩ − |10⟩)/√2
+
+Take the start 10. H turns the first qubit into (|0⟩ − |1⟩)/√2, so the pair is (|00⟩ − |10⟩)/√2. CNOT flips the second qubit in the part where the first is 1, which gives (|00⟩ − |11⟩)/√2.
+
+Measure both qubits in the Z basis (0 or 1). Φ+ and Φ− give 00 or 11 with equal chance, so the results agree. Ψ+ and Ψ− give 01 or 10, so they disagree. The sign does not show. To measure in the X basis, put H on each qubit and then measure 0 or 1. For Φ− the two parts then give (|01⟩ + |10⟩)/√2: the results always disagree. So agreement depends on the state and on the basis. One qubit alone gives 0 or 1 with equal chance in both bases.
+
+To find out which Bell state you have, run the circuit backwards: CNOT, then H on the first qubit, then measure both. Φ− goes to (|00⟩ − |10⟩)/√2 and then to |10⟩, the start it came from. Each of the four gives its own start with certainty. This is a measurement in the Bell basis. It needs a gate on both qubits: if you measure each qubit on its own, every result fits at least two of the four states.
 
 </Depth>
 
 <Depth level="engineer">
 
-For input $|a,b\rangle$, the circuit produces $(|0,b\rangle+(-1)^a|1,1\oplus b\rangle)/\sqrt2$. These are $\Phi^\pm$ for $b=0$, $\Psi^\pm$ for $b=1$. Each partial trace is $I/2$. The inverse, CNOT then H, maps the Bell basis to the computational basis. Merely measuring in Z cannot distinguish the two signs.
+For input $|a,b\rangle$, H on the first qubit gives $(|0,b\rangle+(-1)^a|1,b\rangle)/\sqrt2$, and CNOT gives
 
-The maximal mixing of each reduced state is a signature of maximal pure-state [entanglement](/learn/entanglement/) between the two qubits.
+$$
+|\beta_{ab}\rangle=\tfrac{1}{\sqrt2}\bigl(|0,b\rangle+(-1)^a|1,1\oplus b\rangle\bigr).
+$$
+
+These are $\Phi^+,\Psi^+,\Phi^-,\Psi^-$ for $ab=00,01,10,11$. The circuit $U$ is unitary, so it maps the orthonormal basis $|ab\rangle$ to an orthonormal basis: the Bell basis. In each state the terms $|0,b\rangle$ and $|1,1\oplus b\rangle$ differ in both qubits, so each [partial trace](/learn/partial-trace/) is $I/2$. That is the largest mixing a qubit can have, and for a pure pair it means maximal [entanglement](/learn/entanglement/).
+
+The inverse $U^\dagger$ is CNOT, then H. On any state $|\psi\rangle$, $U^\dagger$ followed by a measurement of both qubits gives $ab$ with probability $|\langle ab|U^\dagger|\psi\rangle|^2=|\langle\beta_{ab}|\psi\rangle|^2$. This is the Bell-basis measurement. It leaves the qubits in $|ab\rangle$, not in $|\beta_{ab}\rangle$.
+
+Agreement is read from $ZZ=Z\otimes Z$ and $XX=X\otimes X$, whose value is $+1$ when the two results agree and $-1$ when they disagree. Acting on the two terms,
+
+$$
+ZZ|\beta_{ab}\rangle=(-1)^b|\beta_{ab}\rangle,\qquad XX|\beta_{ab}\rangle=(-1)^a|\beta_{ab}\rangle.
+$$
+
+So Z on both qubits shows only $b$, and X on both shows only $a$. $\Psi^-$ is special: $(V\otimes V)|\Psi^-\rangle=\det(V)|\Psi^-\rangle$ for every one-qubit unitary $V$, so its results disagree in every basis, as long as both qubits are measured in the same one.
+
+Measuring the qubits one by one cannot replace the CNOT. A result of such a measurement projects on a product vector $|x\rangle|y\rangle$. Write $\langle\beta_{ab}|x,y\rangle=(u+(-1)^av)/\sqrt2$, where $u$ and $v$ are the amplitudes of $|x,y\rangle$ for $|0,b\rangle$ and $|1,1\oplus b\rangle$. Its squared size is at most $(|u|+|v|)^2/2\le1/2$: with $|x_0|=\cos s$, $|x_1|=\sin s$ and $t$ in the same way for $y$, $|u|+|v|$ is $\cos(s-t)$ or $\sin(s+t)$. The four squared sizes add to 1, so at least two are not zero, and at least two Bell states can give that result.
 
 </Depth>
 
-<Lab title="Prepare and decode the Bell basis" intro="Choose a Bell label, decode it or compare its correlations when measuring both wires in Z and X." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Prepare and decode the Bell basis" intro="Choose the start bits and step through the circuit. Decode the Bell state, or only prepare it and see how often the two outcomes agree in Z or in X." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="bell-states" lab={lab} />
 </Lab>

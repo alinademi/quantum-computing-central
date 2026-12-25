@@ -1,6 +1,6 @@
 ---
 description: "Compare the gate costs of flipping a target only when several controls are on, with and without helper qubits."
-answer: "A multi-controlled gate acts only when all its controls are 1. It is built from smaller gates, with or without spare qubits called helpers. For k controls, k at least 2, a common way takes k − 2 clean helpers and 2k − 3 Toffoli gates."
+answer: "A multi-controlled gate acts only when all its controls are 1. It is built from smaller gates, with or without spare qubits called helpers. For k controls, k at least 2, a common way takes k − 2 clean helpers, which start and end at 0, and 2k − 3 Toffoli gates."
 myth:
   claim: "Adding a control is free: the gate still looks like one instruction."
   truth: "An abstract multi-controlled gate may require many simpler hardware operations; the cost depends on helpers and the available gate set."

@@ -41,7 +41,7 @@ const approx = (x: number) => '≈ ' + x.toFixed(10).replace(/\.?0+$/, '').repla
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'angle', label: 'Angle', initial: '90', hint: 'Enter a decimal angle within two full turns (up to 16 decimal places). In radians, you can also use π or π/2.' },
+    { key: 'angle', label: 'Angle', initial: '90', hint: 'Enter a decimal angle within two full turns (up to 16 decimal places). In radians, you can also use π, π/2 or 3π/2, but not 1.5π.' },
     { key: 'unit', label: 'Unit', initial: 'degrees', options: [
       { value: 'degrees', label: 'Degrees' }, { value: 'radians', label: 'Radians' },
     ] },

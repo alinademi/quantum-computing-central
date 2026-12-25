@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { planOf, type Plan, type Round } from './ghz-paradox.ts';
-import { scoreLine, expectLine, onesLine, readout } from './ghz-paradox-words.ts';
+import { guess, scoreLine, expectLine, onesLine, readout } from './ghz-paradox-words.ts';
 
 test('the lines beside the teams: score, expected wins and how often each player answered 1', () => {
   assert.equal(scoreLine(3), 'Your plan wins 3 of 4. Every plan loses 1 or 3 of them.');
@@ -31,4 +31,10 @@ test('the readout: which questions the plan loses, both teams\' wins, and the la
   const many = (n: number) => readout(Array.from({ length: n }, (): Round => ({ q: 0, a: [0, 0, 0] })), plan);
   assert.match(many(200), /won\. The grid is full\. Press Clear to start again\.$/);
   assert.doesNotMatch(many(199), /full/);
+});
+
+test('the Guess: always answering 1 wins three of the four questions', () => {
+  // By hand: the sum is always 3, odd. Questions 011, 101, 110 need odd, 000 needs even.
+  assert.deepEqual(guess, { question: 'All three players answer 1 to every question. How many of the four questions does this plan win?', choices: ['1 of 4', '2 of 4', '3 of 4'], answer: 2,
+    why: 'Under “Classical team: your plan”, make every answer 1. Three 1s make an odd sum, so the plan wins 0 1 1, 1 0 1 and 1 1 0, and loses only 0 0 0. No plan wins all four.' });
 });

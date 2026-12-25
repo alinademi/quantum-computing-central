@@ -1,7 +1,8 @@
 // What the GHZ game tool says: the lines beside the teams and the readout. No DOM.
 // Apart from ghz-paradox.ts, because the secret-sharing lesson uses that file too.
 import { pct } from '../draw.ts';
-import { BASIS, PLAYERS, QUESTIONS, about, answers, needOdd, planWins, score, sumText, tally, trio, wins, type Plan, type Round, type Tally } from './ghz-paradox.ts';
+import { makeGuess } from '../guess.ts';
+import { BASIS, PLAYERS, QUESTIONS, about, answers, needOdd, planOf, planWins, score, sumText, tally, trio, wins, type Plan, type Round, type Tally } from './ghz-paradox.ts';
 
 /** Most rounds the tool holds. */
 export const MAX = 200;
@@ -28,3 +29,12 @@ export function readout(rounds: readonly Round[], plan: Plan): string {
   txt += `The GHZ qubits, measured in ${q.map((b) => BASIS[b]).join(', ')}, gave ${trio(s.a)}, ${sumText(s.a)}: ${wins(q, s.a) ? 'won' : 'lost'}.`;
   return t.n >= MAX ? txt + ' The grid is full. Press Clear to start again.' : txt;
 }
+
+/** The plan that always answers 1. */
+const allOnes = planOf(63);
+export const guess = makeGuess({
+  question: 'All three players answer 1 to every question. How many of the four questions does this plan win?',
+  choices: ['1 of 4', '2 of 4', '3 of 4'],
+  answer: score(allOnes) - 1,
+  why: 'Under “Classical team: your plan”, make every answer 1. Three 1s make an odd sum, so the plan wins 0 1 1, 1 0 1 and 1 1 0, and loses only 0 0 0. No plan wins all four.',
+});

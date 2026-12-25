@@ -17,9 +17,9 @@ Picture a qubit as an arrow. Up means |0⟩, down means |1⟩, right means |+⟩
 
 You can ask an arrow two questions: "up or down?" and "left or right?". The up arrow answers "up" every time. Asked "left or right?", it gives either answer with equal chance.
 
-For arrows in this flat circle, a Hadamard gate (H) flips the arrow over a diagonal mirror. In the full three-dimensional picture it is a half turn about that diagonal. Up goes to right, down goes to left, and the other way back. So the qubit that started as 0 now answers "right" every time, and "up or down?" gives either answer with equal chance. H swaps the two questions. Flip again without measuring in between and the arrow points up once more.
+For arrows in this flat circle, a Hadamard gate (H) flips the arrow over a diagonal mirror. In the full three-dimensional picture it is a half turn about that diagonal. Up goes to right, down goes to left, and the other way back. So the qubit that started as 0 now answers "right" every time, and "up or down?" gives either answer with equal chance. H swaps the two questions. (The lab calls "up or down?" the Z measurement and "left or right?" the X measurement.) Flip again without measuring in between and the arrow points up once more.
 
-The picture breaks here: a qubit does not point anywhere in space. The arrow draws two amplitudes, and H adds and subtracts them. Amplitudes can cancel, which an arrow cannot show.
+The picture breaks here: the arrow need not be a direction in the space around you. It draws two amplitudes, and H adds and subtracts them. Amplitudes can cancel, which an arrow cannot show.
 
 </Depth>
 
@@ -51,9 +51,9 @@ $$
 |\langle 0|H|\psi\rangle|^2 = |\langle {+}|\psi\rangle|^2.
 $$
 
-So for an ideal qubit, a Z measurement after H has the odds of an X measurement before it. That is how a device that only measures Z measures in X ([bases](/learn/bases/)). The states $|{+}\rangle$ and $|{-}\rangle$ differ only in [relative phase](/learn/phase/): Z gives both 50/50, but H, then Z, gives 0 for one and 1 for the other.
+So for an ideal qubit, a Z measurement after H has the odds of an X measurement before it. That is how a device that only measures Z measures in X ([bases](/learn/bases/)). The qubit is then left in $|0\rangle$ or $|1\rangle$; one more H turns that into $|{+}\rangle$ or $|{-}\rangle$, the state an ideal X measurement leaves. The states $|{+}\rangle$ and $|{-}\rangle$ differ only in [relative phase](/learn/phase/): Z gives both 50/50, but H, then Z, gives 0 for one and 1 for the other.
 
-On the [Bloch sphere](/learn/bloch/), $(x, y, z) \mapsto (z, -y, x)$: a half turn about the axis halfway between $x$ and $z$. As a matrix, $H$ is that half-turn rotation, $-i(X+Z)/\sqrt{2}$, times the global phase $i$, which the sphere does not show.
+On the [Bloch sphere](/learn/bloch/), H sends $(x, y, z)$ to $(z, -y, x)$, because $x$, $y$ and $z$ are the averages of X, Y and Z, and $HXH = Z$, $HYH = -Y$, $HZH = X$. This is a half turn about the axis halfway between $x$ and $z$. As a matrix, $H$ is that half-turn rotation, $-i(X+Z)/\sqrt{2}$, times the global phase $i$, which the sphere does not show.
 
 </Depth>
 

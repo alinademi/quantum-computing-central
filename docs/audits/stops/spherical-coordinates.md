@@ -67,7 +67,7 @@ Errata: the OpenStax list for this book (https://openstax.org/apps/cms/api/errat
 
 - Native screen readers (#587); JavaScript engines other than V8.
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: 11bbba8f25298ace793cb11d07219e7f3d49f5d3.
 
@@ -76,4 +76,4 @@ Lesson text: 11bbba8f25298ace793cb11d07219e7f3d49f5d3.
 | sc-13 | Kid: a qubit is the quantum version of a bit; its state is drawn as a spot on the Bloch sphere, not a place in space | SOURCE-VERIFIED | Watrous, arXiv:2507.11536v1, PDF p. 275, qubit states as points on a sphere |
 | sc-14 | Azimuth angles are angles around the z axis | PROVEN | Definition at the student level |
 
-- The number format moved to one shared line in `math-lab.ts` (f87b7344); shown values are the same.
+- The number format moved to one shared line in `plain-decimal.ts` (f87b7344, 7f6ca163); shown values are the same.

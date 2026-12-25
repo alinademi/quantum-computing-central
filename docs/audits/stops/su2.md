@@ -86,7 +86,7 @@ These are textbook results, proved above. No errata list was found or needed for
 - Native screen readers (#587); JavaScript engines other than V8.
 - The curriculum source row (Sakurai and Napolitano 3.3, Nielsen and Chuang 4.2) is not a reader link and was not opened.
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: 49e559d7a667988b17d06cfbace53e977db69f2d.
 
@@ -98,4 +98,4 @@ Lesson text: 49e559d7a667988b17d06cfbace53e977db69f2d.
 | su-24 | Student: every matrix in SU(2) has this form | PROVEN | Shown at the engineer level |
 
 - F7, P2, found and fixed here: the Scope asks why each one-qubit unitary turns the sphere, and only the engineer level said why.
-- The number format moved to one shared line in `math-lab.ts` (f87b7344); shown values are the same.
+- The number format moved to one shared line in `plain-decimal.ts` (f87b7344, 7f6ca163); shown values are the same.

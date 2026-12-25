@@ -73,7 +73,7 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | matrix-functions-r01 | The recipe needs enough special directions to split every input; perpendicular ones make each part easy to find | PROVEN | P2. For perpendicular unit directions the part along v is (v†x)v |
 | matrix-functions-r02 | The recipe with perpendicular eigenspaces requires a normal matrix | PROVEN | P2 |
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: 4d07c40aa21f0c6aeede203c5eb3f901aa203340.
 

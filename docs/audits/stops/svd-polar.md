@@ -70,7 +70,7 @@ In Chromium: defaults, zero, X, Y, all ones, (3 0; 4 0), near-singular, empty, l
 - Screen reader (#587).
 - The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened. Row sv-12 rests on the earlier read.
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: 021cb049361a1d4cb5a2c27b6dbf0c2e92de75b8.
 

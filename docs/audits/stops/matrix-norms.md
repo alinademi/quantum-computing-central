@@ -76,7 +76,7 @@ Errata: the 15 entries of Watrous's list (21 June 2021, https://cs.uwaterloo.ca/
 - Native screen readers (#587); JavaScript engines other than V8.
 - The same comma reading in the svd-polar lab: its hint has the same gap, but that lesson is not in this part.
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: 0b293748eba5ff53b9a11945128ac46b596827a2.
 

@@ -58,7 +58,7 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.
 - Screen readers: tracked in #587.
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: d2776a719f99d1188c7fff85d31adb3bd3baf4c2.
 

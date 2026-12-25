@@ -59,7 +59,7 @@ No P1 or P2. The strongest attack was the exact search in tp-10 and tp-13.
 - Screen reader (#587).
 - The Nielsen and Chuang sections and the Microsoft Katas named in the curriculum row were not opened.
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: ca5ace1fc404fb7433aa9a713d46461374b5fd81.
 

@@ -72,7 +72,7 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | spectral-theorem-r02 | A quarter turn passes the test and moves every drawn arrow off its line; its two scale numbers square to −1 | PROVEN | P4; the lab shows i and −i for `0 -1; 1 0` |
 | spectral-theorem-r03 | Answer: when A is normal, then it is the sum of its distinct eigenvalues times the orthogonal projectors | PROVEN | P2 |
 
-## Changed claims, 2026-12-25, revision 18739ff1f3bfcf499f7a892fc8a870a613a7accc
+## Changed claims, 2026-12-25, revision 7f6ca163d8f1b2a13bb9d47b614ccba0a7ef3b26
 
 Lesson text: 03ced9b8b2debaf1975cafea977ea83e38ffd814.
 

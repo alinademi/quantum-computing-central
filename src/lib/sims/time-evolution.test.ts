@@ -394,7 +394,7 @@ test('rotate about a general axis, the fixed view, and evenly spread sphere poin
 });
 
 test('the notes on the page, word for word', () => {
-  assert.equal(te.NOTE, "The sphere is a picture of the state, not something you can see. The vermilion line is the axis of H: its filled end is the eigenstate with energy +ħω/2, its open end the one with −ħω/2. The large blue dot is the state at time t, the small ring is where it started, and the dotted circle is its path. Time counts in periods T = h/ΔE, the time for one full turn, where ΔE = ħω is the gap between the two energies. This tool keeps the axis of H in the x-z plane and starts only from |0⟩, |1⟩, |+⟩ and |−⟩; any steady one-qubit H with two different energies turns the point about its own axis. If the two energies are equal, H has no axis and adds only a global phase. Displayed amplitudes, coordinates and coefficients are rounded to two decimal places. A chance with \"about\" is rounded to a whole percent. Units: t is counted in periods T, and ħ is kept as a symbol, not set to 1. In the strip, each column is 12 fresh copies run for that time and measured once, with Born rule odds: filled dots gave 1, open dots gave 0, and the dashed line is 12 × the chance of 1. In the X basis, 0 means |+⟩ and 1 means |−⟩. Each copy keeps its own random draw, so a change of setting flips dots instead of re-rolling them.");
+  assert.equal(te.NOTE, "The sphere is a picture of the state, not something you can see. The vermilion line is the axis of H: its filled end is the eigenstate with energy +ħω/2, its open end the one with −ħω/2. The large blue dot is the state at time t, the small ring is where it started, and the dotted circle is its path. Time counts in periods T = h/ΔE, the time for one full turn, where ΔE = ħω is the gap between the two energies. This tool keeps the axis of H in the x-z plane and starts only from |0⟩, |1⟩, |+⟩ and |−⟩; any steady one-qubit H with two different energies turns the point about its own axis. If the two energies are equal, H has no axis and adds only a global phase. Displayed amplitudes, coordinates and coefficients are rounded to two decimal places. A chance with \"about\" is rounded to a whole percent, or to one decimal under 1% and over 99%. Units: t is counted in periods T, and ħ is kept as a symbol, not set to 1. In the strip, each column is 12 fresh copies run for that time and measured once, with Born rule odds: filled dots gave 1, open dots gave 0, and the dashed line is 12 × the chance of 1. In the X basis, 0 means |+⟩ and 1 means |−⟩. Each copy keeps its own random draw, so a change of setting flips dots instead of re-rolling them.");
 });
 
 test('a rounded chance or energy says so, an exact one does not', () => {
@@ -407,4 +407,12 @@ test('a rounded chance or energy says so, an exact one does not', () => {
   assert.equal(te.energyText(te.energy('0', 60)), '0.50 × ħω/2'); assert.equal(te.energyText(te.energy('0', 0)), '1.00 × ħω/2');
   assert.equal(te.energyText(te.energy('0', 50)), '≈ 0.64 × ħω/2'); assert.equal(te.energyText(te.energy('0', 40)), '≈ 0.77 × ħω/2');
   assert.equal(te.onesIn([0.2, 0.5, 0.8], 0.5), 1); // a draw equal to the chance gives 0
+});
+
+test('the note on rounding fits the readout: one decimal under 1% and over 99%, whole percents between', () => {
+  // Start 0, tilt 5°, half a turn: P(1) = sin² 5° = 0.7596%. Start 1: 1 − sin² 5° = 99.2404%. Tilt 30°, 0.3 T: sin² 30° · sin² 54° = 16.36%.
+  assert.match(te.describe('0', 5, 0.5, 'Z'), /the chance to read 1 is about 0\.8% now/);
+  assert.match(te.describe('1', 5, 0.5, 'Z'), /the chance to read 1 is about 99\.2% now/);
+  assert.match(te.describe('0', 30, 0.3, 'Z'), /the chance to read 1 is about 16% now/);
+  assert.equal(te.energyText(Math.cos((88 * Math.PI) / 180)), '≈ 0.03 × ħω/2'); // cos 88° = 0.0349
 });

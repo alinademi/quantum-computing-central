@@ -343,7 +343,7 @@ export function storyText(story: Story, last: { x0: number; landing: Landing } |
 export function sizeVerdict(story: Story, k: number): string {
   const n = 10 ** k, v = coherence(n);
   if (story !== 'collapse')
-    return `For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the selected collapse model says otherwise.`;
+    return `For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the collapse model says otherwise, for large objects.`;
   return `GRW: with ${k === 0 ? '1 particle' : `${tenTo(k)} particles`} on paths kept far apart (much more than 10⁻⁷ m) for ${APART} second, at least one hit occurs in ${percent(hitChance(n), true)} of shots, so the stripes keep ${percent(v, true)} of their strength (the coherence multiplier). Standard quantum mechanics keeps 100% in this model.`;
 }
 
@@ -378,7 +378,7 @@ export const NOTE = `A simulation. Each shot sends one object at two slits with 
 
 export const guess = makeGuess({
   question: `In the story Collapse (GRW), take an object of 10¹⁶ particles whose two paths stay far apart for 1 second. How much of their strength do the stripes keep in this model?`,
-  choices: ['Nothing', 'About 37%', 'All of it'],
+  choices: ['Under 1%', 'About 37%', 'Over 99%'],
   answer: coherence(1e16) < 0.01 ? 0 : coherence(1e16) > 0.99 ? 2 : 1,
   why: `Choose Collapse (GRW) and move "${SIZE_LABEL}" to 10 to the power 16 particles. The stripes keep the chance that no particle is hit during that second. One hit a second is expected on average, and then the chance of no hit at all is about 36.8%.`,
 });

@@ -15,7 +15,9 @@ import FadingStripes from '../../components/tools/FadingStripes.astro';
 
 Start a qubit as 0, then a Hadamard gate. Now it has equal amplitudes for 0 and 1, so a measurement gives either with equal chance. A second Hadamard makes it 0 every time: the two contributions to the amplitude for 1 cancel. That canceling is interference.
 
-Now let particles of air or light bump it between the gates. Each bump leaves a faint mark on the particle: one mark for 0, another for 1. Bump by bump, the surroundings build a record, even if nobody reads it. Random changes of phase can also weaken the stripes on average. The bigger the record, the weaker the canceling, so the odds after the second gate move toward a fair coin flip in this equal-amplitude example. That is decoherence.
+Between the gates you can also turn the phase of one amplitude. As the turn, φ, grows to a full circle, the odds of 0 swing from always to never and back. Side by side they look like light and dark stripes.
+
+Now let particles of air or light bump it between the gates. Each bump leaves a faint mark on the particle: one mark for 0, another for 1. Bump by bump, the surroundings build a record, even if nobody reads it. Random changes of phase can also weaken the stripes on average. The bigger the record, the weaker the canceling and the fainter the stripes, so the odds after the second gate move toward a fair coin flip in this equal-amplitude example. That is decoherence.
 
 Think of a secret leaking to a crowd. The picture breaks here: the bumps alone pick no answer. The qubit and the crowd share one quantum state. Undo every bump and the canceling comes back. With real air you would have to catch every particle, which is hopeless in practice.
 
@@ -53,7 +55,7 @@ $$
 
 so the fringe visibility is $V = r$ (eq. 5). At $\theta = 180°$ one bump on a fresh particle acts like a CNOT: a full record.
 
-The environment alone predicts a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard, with best chance $\tfrac12(1 + D)$, $D = \sqrt{1 - r^2}$. Englert's bound $V^2 + D^2 \le 1$ (1996) for fringe visibility and optimal which-way distinguishability holds with equality here, for this balanced pure-state model.
+The environment alone predicts a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard, with best chance $\tfrac12(1 + D)$, $D = \sqrt{1 - r^2}$. Englert's bound $V^2 + D^2 \le 1$ (1996; see [Schwindt, Kwiat and Englert, eq. 1](https://arxiv.org/pdf/quant-ph/9908072v1#page=1)) for fringe visibility and optimal which-way distinguishability holds with equality here, for this balanced pure-state model.
 
 At $r = 0$, $\rho = I/2$: no measurement on the qubit alone tells it from a 50/50 mix. Yet $|\Psi\rangle$ is pure: the mixture is improper, and the coherence sits in the joint state. After complete dephasing, when the environment is inaccessible and no relevant coupling remains, no operation on the qubit alone can recover arbitrary unknown input coherence: distinct inputs such as $|+\rangle$ and $|-\rangle$ have become the same $I/2$. Preparing a known coherent state is not recovery. An operation that reaches the environment too, such as running each bump backwards, does bring the fringe back in the ideal model. With many uncontrolled particles that is hopeless in practice.
 

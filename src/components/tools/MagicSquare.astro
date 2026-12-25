@@ -120,7 +120,7 @@ const checks = {
 <script>
   import {
     BATCH, CAP, BEST_ALICE, BEST_BOB, LINES, copy, sign, product, rowKept, colKept, differ, playRound,
-    roundWords, batchWords, sheetWords, winCount, ninths, cellCols, dotIn, type Mode, type Round, type Sheet, type Sign,
+    roundWords, playedWords, flipWords, bestWords, sheetWords, cellCols, dotIn, type Mode, type Round, type Sheet, type Sign,
   } from '../../lib/sims/contextuality.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
@@ -230,8 +230,7 @@ const checks = {
       function finish() {
         if (told) return;
         told = true;
-        const tail = rounds.length > batch.length ? ` On the board so far: ${rounds.filter((r) => r.won).length} won of ${rounds.length}.` : '';
-        readout.textContent = (batch.length === 1 ? roundWords(mode, batch[0]) : batchWords(mode, batch, sheet.alice, sheet.bob)) + tail;
+        readout.textContent = playedWords(mode, batch, rounds, sheet.alice, sheet.bob);
       }
       function tick() {
         raf = 0;
@@ -279,15 +278,13 @@ const checks = {
         const r = +b.dataset.r!, c = +b.dataset.c!;
         sheet[k][r][c] = (sheet[k][r][c] === 1 ? -1 : 1) as Sign;
         clear(); renderSheets();
-        const wc = winCount(sheet.alice, sheet.bob);
-        readout.textContent = `${WHO[k]}'s sheet, row ${r + 1}, column ${c + 1} is now ${sign(sheet[k][r][c])}. ` +
-          `With these sheets ${wc} of the 9 asks win, so the exact win chance is ${ninths(wc)}. Board cleared: play to test them.`;
+        readout.textContent = flipWords(k, r, c, sheet.alice, sheet.bob);
       }));
 
       $('[data-best]').addEventListener('click', () => {
         sheet.alice = copy(BEST_ALICE); sheet.bob = copy(BEST_BOB);
         clear(); renderSheets();
-        readout.textContent = `Back to the best plan: the sheets differ only in row 3, column 3, so 8 of the 9 asks win, an exact win chance of ${ninths(8)}. Board cleared.`;
+        readout.textContent = bestWords();
       });
 
       const size = () => { ({ ctx, w, h } = fit(canvas)); paint(); };

@@ -228,6 +228,23 @@ export function batchWords(mode: Mode, batch: Round[], a: Sheet, b: Sheet): stri
   return `${head}${where} With these sheets ${w} of the 9 asks win, so the exact win chance is ${ninths(w)}.`;
 }
 
+/** The readout after a press: the round or the batch, then the whole board when it holds more than this batch. */
+export function playedWords(mode: Mode, batch: Round[], board: Round[], a: Sheet, b: Sheet): string {
+  const tail = board.length > batch.length ? ` On the board so far: ${board.filter((r) => r.won).length} won of ${board.length}.` : '';
+  return (batch.length === 1 ? roundWords(mode, batch[0]) : batchWords(mode, batch, a, b)) + tail;
+}
+
+/** The readout after a flip of cell (r, c) on one player's sheet. */
+export function flipWords(who: 'alice' | 'bob', r: number, c: number, a: Sheet, b: Sheet): string {
+  const w = winCount(a, b);
+  return `${who === 'alice' ? 'Alice' : 'Bob'}'s sheet, ${cellWords(r, c)} is now ${sign((who === 'alice' ? a : b)[r][c])}. ` +
+    `With these sheets ${w} of the 9 asks win, so the exact win chance is ${ninths(w)}. Board cleared: play to test them.`;
+}
+
+/** The readout after "Back to the best plan". */
+export const bestWords = (): string =>
+  `Back to the best plan: the sheets differ only in ${cellList(differ(BEST_ALICE, BEST_BOB))}, so ${winCount(BEST_ALICE, BEST_BOB)} of the 9 asks win, an exact win chance of ${ninths(winCount(BEST_ALICE, BEST_BOB))}. Board cleared.`;
+
 // ---- The round board: a 3x3 grid of cells, one dot per round in the cell of the row and column asked
 
 /** Columns of dots per cell, for a board whose fullest cell holds n dots: room for at least `room`,

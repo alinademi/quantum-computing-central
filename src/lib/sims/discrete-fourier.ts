@@ -1,9 +1,9 @@
 import { makeGuess } from '../guess.ts';
 // Normalized positive-exponent DFT and independent radix-two FFT.
 // Count only sum operations before normalization, with twiddle factors supplied.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseComplexParts, type MathLab } from './math-lab.ts';
 import { c, add, sub, mul, scale, expi, norm2, abs, type C } from '../quantum.ts';
-import { parseComplex, lengthSquared } from './vectors.ts';
+import { lengthSquared } from './vectors.ts';
 
 export const isPowerOfTwo = (n: number) => Number.isSafeInteger(n) && n > 0 && (BigInt(n) & (BigInt(n) - 1n)) === 0n;
 
@@ -55,7 +55,8 @@ export function radixTwoFFT(x: C[], inverse = false) {
   return { values, multiplies, adds, normalization: n };
 }
 
-const fmt = (x: number) => Number(x.toFixed(10)).toString();
+// Plain decimals, at the stated tolerance: toString would write small values as 4.83e-8.
+const fmt = (x: number) => x.toFixed(8).replace(/\.?0+$/, '').replace(/^-0$/, '0');
 const ztext = (z: C) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
 const list = (x: C[]) => '≈ [' + x.map(ztext).join(', ') + ']';
 export const maxDifference = (a: C[], b: C[]) => Math.max(...a.map((z, j) => abs(sub(z, b[j]))));
@@ -67,8 +68,7 @@ export const mathLab: MathLab = {
   run: ({ x }) => {
     const parts = x.split(',');
     if (parts.length > 16) throw new InputError('Enter at most 16 entries separated by commas.');
-    const exact = parts.map((value, j) => parseComplex(value, 'Entry ' + (j + 1)));
-    if (exact.flat().some(x => x < -100n || x > 100n)) throw new InputError('All real and imaginary parts must be between −100 and 100.');
+    const exact = parts.map((value, j) => parseComplexParts(value, 'Entry ' + (j + 1), 9, false, 100n));
     const input = exact.map(([re, im]) => c(Number(re), Number(im)));
     const dft = directDFT(input), back = directDFT(dft.values, true);
     const rows = [
@@ -94,7 +94,7 @@ export const mathLab: MathLab = {
     }
     rows.push(
       { label: 'Scalar normalization multiplications per transform', value: String(dft.normalization) },
-      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).' },
+      { label: 'Numerical precision', value: 'Rounded to 8 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).' },
     );
     return rows;
   },

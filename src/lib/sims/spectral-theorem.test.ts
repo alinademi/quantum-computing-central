@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { defaults } from './math-lab.ts';
 import { c, add, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, mathLab } from './spectral-theorem.ts';
+import { guess, isNormal, isHermitian, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, formatApprox, mathLab } from './spectral-theorem.ts';
 
 // Independent coordinate oracles, not the spectral implementation's helpers.
 const gap=(a:Matrix,b:Matrix)=>{
@@ -130,4 +131,72 @@ test('numerical check reads zero exactly and uses compact scientific notation', 
 });
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 0] [0, -1]");
+});
+
+test('numbers show as plain decimals with nine places: tiny, zero, unit imaginary and signs',()=>{
+  const shown:[number,number,string][]=[[1e-7,-2e-9,'0.0000001 - 0.000000002i'],[-1e-7,0,'-0.0000001'],[-1e-10,1e-10,'0'],
+    [0,-1,'-i'],[2,1,'2 + i'],[0,-2.5e-7,'-0.00000025i'],[100,-1e-10,'100'],[-1.5,-3,'-1.5 - 3i'],[1e-10,-1.0000000001,'-i']];
+  for(const [re,im,text] of shown)assert.equal(formatApprox(c(re,im)),text);
+});
+
+test('lab shows the hand-worked rows for X and for a matrix with unequal products',()=>{
+  const shown=Object.fromEntries(mathLab.run({a:'0 1;1 0'}).map(r=>[r.label,r.value]));
+  for(const [label,value] of Object.entries({'Eigenvalue 1 (approx.)':'1','Projector 1 (approx.)':'[0.5, 0.5] [0.5, 0.5]','Eigenvalue 2 (approx.)':'-1','Projector 2 (approx.)':'[0.5, -0.5] [-0.5, 0.5]',
+    'U (columns are eigenvectors, approx.)':'[0.707106781, 0.707106781] [0.707106781, -0.707106781]','D (diagonal, approx.)':'[1, 0] [0, -1]','Rebuilt A from weighted projectors (approx.)':'[0, 1] [1, 0]','U†AU (approx.)':'[1, 0] [0, -1]'}))assert.equal(shown[label],value,label);
+  const other=Object.fromEntries(mathLab.run({a:'1 1;0 2'}).map(r=>[r.label,r.value]));
+  assert.equal(other['AA† (exact)'],'[2, 2] [2, 4]');
+  assert.equal(other['A†A (exact)'],'[1, 1] [1, 5]');
+});
+
+test('lab prints the answer for a matrix that is not normal, and only three rows',()=>{
+  // The last two are not normal only in the imaginary parts of AA† and A†A.
+  for(const a of ['0 1;0 0','1 1;0 2','1 1;i 0','i 1;1 0']){
+    const rows=mathLab.run({a});
+    assert.equal(rows.length,3,a);
+    assert.equal(rows[2].value,'No: a unitary diagonalization is impossible.',a);
+  }
+  assert.ok(!isHermitian(parseSpectralMatrix('i 0;0 1')));
+  assert.equal(formatApprox(c(0,2)),'2i');
+});
+
+test('each wrong input gets its own message, and the printed checks are the computed ones',()=>{
+  const shape={name:'InputError',message:'Matrix A: enter a 2 by 2 matrix.'},range={name:'InputError',message:'Matrix A: keep each real and imaginary part between -100 and 100.'};
+  for(const a of ['5','1 2','1;2'])assert.throws(()=>mathLab.run({a}),shape,a);
+  for(const part of [101n,-101n])for(const z of [g(part),g(0n,part)])
+    assert.throws(()=>isNormal([[z,g(0n)],[g(0n),g(0n)]]),range);
+  for(const part of [100n,-100n])for(const z of [g(part),g(0n,part)])
+    assert.ok(isNormal([[z,g(0n)],[g(0n),g(0n)]]));
+  const text='100 99;99 98',a=parseSpectralMatrix(text),s=spectralDecomposition(a)!;
+  const gaps=[matrixGap(fromSpectrum(s),toNumeric(a)),matrixGap(matMul(dagger(s.u),matMul(toNumeric(a),s.u)),s.d)];
+  assert.ok(gaps.every(x=>x>0),'choose an input with rounding errors');
+  assert.deepEqual(mathLab.run({a:text}).filter(r=>r.label.startsWith('max')).map(r=>r.value),gaps.map(checkErrorText));
+});
+
+test('every row of an uneven complex example matches a separate calculation',()=>{
+  // Values from a separate Python program that builds them from A = 3I + (1+i)H, H = (1 2-i; 2+i -1), H² = 6I.
+  assert.deepEqual(mathLab.run({a:'4+i 3+i;1+3i 2-i'}).slice(0,11).map(r=>[r.label,r.value]),[
+    ['AA† (exact)','[27, 12-6i] [12+6i, 15]'],
+    ['A†A (exact)','[27, 12-6i] [12+6i, 15]'],
+    ['Normal?','Yes: the products agree.'],
+    ['Eigenvalue 1 (approx.)','5.449489743 + 2.449489743i'],
+    ['Projector 1 (approx.)','[0.704124145, 0.40824829 - 0.204124145i] [0.40824829 + 0.204124145i, 0.295875855]'],
+    ['Eigenvalue 2 (approx.)','0.550510257 - 2.449489743i'],
+    ['Projector 2 (approx.)','[0.295875855, -0.40824829 + 0.204124145i] [-0.40824829 - 0.204124145i, 0.704124145]'],
+    ['U (columns are eigenvectors, approx.)','[0.839121055, -0.486518945 + 0.243259472i] [0.486518945 + 0.243259472i, 0.839121055]'],
+    ['D (diagonal, approx.)','[5.449489743 + 2.449489743i, 0] [0, 0.550510257 - 2.449489743i]'],
+    ['Rebuilt A from weighted projectors (approx.)','[4 + i, 3 + i] [1 + 3i, 2 - i]'],
+    ['U†AU (approx.)','[5.449489743 + 2.449489743i, 0] [0, 0.550510257 - 2.449489743i]'],
+  ]);
+  // By hand: (1, -i) and (1, i), each over √2, belong to i and -i. Each column of U is one of them.
+  const turn=mathLab.run({a:'0 -1;1 0'});
+  assert.equal(turn.find(r=>r.label.startsWith('U (columns'))!.value,'[0.707106781, 0.707106781] [-0.707106781i, 0.707106781i]');
+  assert.equal(turn.find(r=>r.label.startsWith('D (diagonal'))!.value,'[i, 0] [0, -i]');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('a').includes('between -100 and 100'));
+  for(const input of [{a:'100 0;0 -100'},{a:'100i 0;0 -100i'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{a:'101 0;0 0'},{a:'-101 0;0 0'},{a:'101i 0;0 0'},{a:'-101i 0;0 0'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

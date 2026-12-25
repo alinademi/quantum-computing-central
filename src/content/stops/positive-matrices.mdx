@@ -1,6 +1,6 @@
 ---
 description: "Identify positive semidefinite matrices by their eigenvalues and learn why quantum states and measurement effects need them."
-answer: "A finite square complex matrix is positive semidefinite when it is Hermitian and every eigenvalue is nonnegative. Equivalently, every complex vector gives a real nonnegative quadratic form with it."
+answer: "A finite square complex matrix is positive semidefinite when it is Hermitian and every eigenvalue is nonnegative. Equivalently, v†Av is a real nonnegative number for every complex vector v."
 myth:
   claim: "A positive semidefinite matrix must have nonnegative entries."
   truth: "The matrix with rows (1, -1) and (-1, 1) has eigenvalues 2 and 0. Despite negative entries it is positive semidefinite."
@@ -27,13 +27,13 @@ A positive semidefinite (PSD) matrix is a finite square complex Hermitian matrix
 
 The Hermitian matrix with rows (1, -1) and (-1, 1) has eigenvalues 2 and 0, so it is PSD but not positive definite. The matrix with rows (1, 2) and (2, 1) has eigenvalues 3 and -1, so it is not PSD even though all its entries are positive.
 
-A useful test is that $v^\dagger Av$ must be a nonnegative real number for every complex column $v$ of matching size. The second matrix gives $v^\dagger Av=-2$ on $v=(1,-1)^T$, so it fails. A PSD matrix of [trace](/learn/trace/) one (its diagonal entries add to one) is a density matrix. Every quantum measurement effect $E$ must be PSD and fit within the identity: $I-E$ must also be PSD so the remaining effects can supply the other probabilities.
+A useful test is that $v^\dagger Av$ must be a nonnegative real number for every complex column $v$ of matching size. The second matrix gives $v^\dagger Av=-2$ on $v=(1,-1)^T$, so it fails. A PSD matrix of [trace](/learn/trace/) one (its diagonal entries add to one) is a density matrix, the matrix form of a quantum state. A measurement effect $E$ is the matrix for one possible result: in a state given by a unit column $v$, that result has probability $v^\dagger Ev$. So $E$ must be PSD. It must also fit within the identity: $I-E$ must be PSD too, so that the remaining effects can supply the other probabilities.
 
 </Depth>
 
 <Depth level="engineer">
 
-For finite $A\in\mathbb C^{n\times n}$, $n\ge1$, positive semidefiniteness ($A\succeq0$) means $A=A^\dagger$ with all eigenvalues in $[0,\infty)$. Equivalently, $v^\dagger Av\in[0,\infty)$ for every $v\in\mathbb C^n$, or $A=B^\dagger B$ for some $B\in\mathbb C^{n\times n}$ (Watrous, Section 1.1.2). For the quadratic-form criterion without a Hermiticity assumption, set $K=(A-A^\dagger)/(2i)$, which is Hermitian. If every quadratic form of $A$ is real, then $v^\dagger Kv=0$ for every $v$; applying this to eigenvectors of $K$ gives $K=0$, hence $A=A^\dagger$. In a Hermitian eigenbasis the quadratic form is the sum of the eigenvalues weighted by the squared magnitudes of the components. Taking $v$ along each eigenvector tests each eigenvalue. Taking the nonnegative square roots in the spectral decomposition gives a factor $B$ with $B^\dagger B=A$; conversely, $B^\dagger B$ is Hermitian and $v^\dagger B^\dagger Bv=\|Bv\|^2\ge0$. Positive definiteness requires all eigenvalues strictly positive. The zero matrix is PSD, not positive definite.
+For finite $A\in\mathbb C^{n\times n}$, $n\ge1$, positive semidefiniteness ($A\succeq0$) means $A=A^\dagger$ with all eigenvalues in $[0,\infty)$. Equivalently, the quadratic form $v^\dagger Av$ lies in $[0,\infty)$ for every $v\in\mathbb C^n$, or $A=B^\dagger B$ for some $B\in\mathbb C^{n\times n}$ (Watrous, Section 1.1.2). For the quadratic-form criterion without a Hermiticity assumption, set $K=(A-A^\dagger)/(2i)$, which is Hermitian. If every quadratic form of $A$ is real, then $v^\dagger Kv=0$ for every $v$; applying this to eigenvectors of $K$ gives $K=0$, hence $A=A^\dagger$. By the [spectral theorem](/learn/spectral-theorem/), a Hermitian matrix has an orthonormal eigenbasis. In it the quadratic form is the sum of the eigenvalues weighted by the squared magnitudes of the components. Taking $v$ along each eigenvector tests each eigenvalue. Keeping that basis and replacing each eigenvalue by its nonnegative square root gives a factor $B$ with $B^\dagger B=A$; conversely, $B^\dagger B$ is Hermitian and $v^\dagger B^\dagger Bv=\|Bv\|^2\ge0$. Positive definiteness requires all eigenvalues strictly positive. The zero matrix is PSD, not positive definite.
 
 In particular, for a Hermitian $2\times2$ matrix $A$,
 
@@ -45,7 +45,7 @@ $$
 
 Necessity comes from the coordinate vectors and the determinant (the product of both eigenvalues). For sufficiency, the eigenvalues are real, their sum $a+b$ is nonnegative, and their product $ab-|z|^2$ is nonnegative. Thus neither can be negative. Over the real numbers, testing only real vectors does not force symmetry: $A=\begin{pmatrix}1&1\\-1&1\end{pmatrix}$ has $x^TAx=x_1^2+x_2^2>0$ for every real $x\ne0$, yet it is not Hermitian and $v^\dagger Av=2+2i$ for $v=(1,i)^T$. Hermiticity is essential: $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has only eigenvalue zero but is not Hermitian, and gives $v^\dagger Nv=i$ on $v=(1,i)^T$.
 
-A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$, where the [trace](/learn/trace/) tr adds the diagonal entries. A nonzero PSD matrix can be divided by its positive trace to satisfy both. In a POVM (positive operator-valued measure), each effect $E_j\succeq0$ and their sum is $I$, so $E_j\preceq I$. Positivity alone is not enough: $2I$ is PSD but would give $\operatorname{tr}(\rho\,2I)=2$, outside the allowed probability range.
+A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$, where the [trace](/learn/trace/) tr adds the diagonal entries. A nonzero PSD matrix can be divided by its positive trace to satisfy both. In a POVM (positive operator-valued measure), each effect $E_j\succeq0$ and their sum is $I$, so $E_j\preceq I$, which means $I-E_j\succeq0$. In state $\rho$, result $j$ has probability $\operatorname{tr}(\rho E_j)$. Positivity alone is not enough: $2I$ is PSD but would give $\operatorname{tr}(\rho\,2I)=2$, outside the allowed probability range.
 
 </Depth>
 

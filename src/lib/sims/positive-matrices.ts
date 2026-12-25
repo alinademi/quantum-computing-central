@@ -35,7 +35,7 @@ export const isEffect=(a:GMatrix):boolean=>positiveStatus(a).psd&&positiveStatus
 export const mathLab:MathLab={
   controls:[
     {key:'a',label:'Matrix A',initial:'1 -1; -1 1',hint:'Spaces between entries, semicolon between rows. Integers or complex integers (2-i), each part between -100 and 100.'},
-    {key:'v',label:'Test vector v',initial:'1 -1',hint:'Two complex integer entries separated by a space.'},
+    {key:'v',label:'Test vector v',initial:'1 -1',hint:'Two complex integer entries separated by a space, each part between -1000 and 1000.'},
   ],
   run:({a:text,v:vec})=>{
     const a=parseSpectralMatrix(text), row=parseGaussianMatrix(vec, "Test vector v", 1000n, 1, 2);

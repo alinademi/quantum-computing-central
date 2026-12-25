@@ -140,6 +140,67 @@ test('negative angle range errors use the same Unicode minus as the hints',()=>{
   for(const key of ['alpha','phi','gamma'])
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:'-721'}),/between −720 and 720/);
 });
+test('very small values show as plain decimals, not in e notation',()=>{
+  // Independent values: half of 0.00001 degrees is 0.0000000872... radians.
+  const rows=runMathLab(mathLab,{...defaults(mathLab),alpha:'0.00001'}).map(row=>row.value);
+  assert.equal(rows[1],'≈ [1 - 0.0000000873i, 0 + 0i] ; [0 + 0i, 1 + 0.0000000873i]');
+  assert.equal(rows[6],'≈ [0.7071067812 - 0.0000000617i, 0.7071067812 + 0.0000000617i]ᵀ');
+  assert.equal(rows[9],'≈ (1, 0.0000001745, 0)');
+});
+test('each readout row shows its own quantity',()=>{
+  // Values from a separate program: cosine-sine form, ket product and Rodrigues' formula written out by entries.
+  const rows=runMathLab(mathLab,{axis:'1, 2, 2',alpha:'100',theta:'60',phi:'30',gamma:'40'});
+  assert.deepEqual(rows.slice(0,14).map(row=>[row.label,row.value]),[
+    ['Unit rotation axis','≈ (0.3333333333, 0.6666666667, 0.6666666667)'],
+    ['SU(2) rotation matrix V','≈ [0.6427876097 - 0.5106962954i, -0.5106962954 - 0.2553481477i] ; [0.5106962954 - 0.2553481477i, 0.6427876097 + 0.5106962954i]'],
+    ['Determinant of V','≈ 1 + 0i'],
+    ['Matrix U including extra global phase','≈ [0.8206731275 + 0.0219598519i, -0.2270814337 - 0.5238772806i] ; [0.5553506847 + 0.1326612214i, 0.1641346255 + 0.8043919704i]'],
+    ['Determinant of U','≈ 0.1736481777 + 0.984807753i'],
+    ['Initial ket','≈ [0.8660254038 + 0i, 0.4330127019 + 0.25i]ᵀ'],
+    ['Ket after V','≈ [0.3993694534 - 0.6805190307i, 0.5929370912 + 0.1606969024i]ᵀ'],
+    ['Ket after U','≈ [0.7433639516 - 0.2645980855i, 0.350922186 + 0.5042335847i]ᵀ'],
+    ['Initial Bloch vector','≈ (0.75, 0.4330127019, 0.5)'],
+    ['Bloch vector after V','≈ (0.2548873235, 0.9353648173, 0.2452042228)'],
+    ['Bloch vector after U','≈ (0.2548873235, 0.9353648173, 0.2452042228)'],
+    ['Bloch vector from 3D rotation formula','≈ (0.2548873235, 0.9353648173, 0.2452042228)'],
+    ['3D rotation error (vector distance)','≈ 0'],
+    ['Unitarity error (largest entry of U†U − I)','≈ 0'],
+  ]);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (1, 0, 0)");
+});
+
+test('each wrong input gets its own message',()=>{
+  const refuse=(run:()=>unknown,message:string)=>assert.throws(run,{name:'InputError',message});
+  const z:Point3=[0,0,1];
+  refuse(()=>normalizeAxis([0,1] as unknown as Point3),'Enter three finite axis coordinates.');
+  refuse(()=>normalizeAxis([0,NaN,1]),'Enter three finite axis coordinates.');
+  refuse(()=>normalizeAxis([0,0,0]),'The rotation axis needs a nonzero length.');
+  refuse(()=>su2Matrix(z,NaN),'The rotation angle must be finite.');
+  refuse(()=>rotateVector(z,NaN,z),'Angle and vector coordinates must be finite.');
+  refuse(()=>rotateVector(z,1,[0,NaN,1]),'Angle and vector coordinates must be finite.');
+  for(const [theta,phi,gamma] of [[NaN,0,0],[-0.1,0,0],[3.2,0,0],[1,NaN,0],[1,0,NaN]])
+    refuse(()=>rotationStudy(z,1,theta,phi,gamma),'The initial polar angle must be from 0 to pi; azimuth and phase must be finite.');
+  assert.ok(Math.abs(rotationStudy(z,1,0,0,0).r[2]-1)<1e-9&&Math.abs(rotationStudy(z,1,Math.PI,0,0).r[2]+1)<1e-9);
+  const start={axis:'0, 0, 1',alpha:'360',theta:'90',phi:'0',gamma:'0'};
+  for(const axis of ['1, 2','1, 2, 3, 4'])refuse(()=>mathLab.run({...start,axis}),'Enter exactly three axis coordinates separated by commas.');
+  refuse(()=>mathLab.run({...start,axis:'0, 0, 0'}),'The rotation axis needs a nonzero length.');
+  refuse(()=>mathLab.run({...start,axis:'0, 101, 0'}),'Axis coordinate 2 must be between −100 and 100.');
+  refuse(()=>mathLab.run({...start,alpha:'721'}),'Rotation angle must be between −720 and 720.');
+  refuse(()=>mathLab.run({...start,theta:'181'}),'Polar angle must be between 0 and 180.');
+  refuse(()=>mathLab.run({...start,phi:'721'}),'Azimuth must be between −720 and 720.');
+  refuse(()=>mathLab.run({...start,gamma:'721'}),'Global phase must be between −720 and 720.');
+});
+
+test('the limits named in the hints are the real ones',()=>{
+  const hint=(key:string)=>mathLab.controls.find(x=>x.key===key)!.hint??'';
+  const run=(input:Record<string,string>)=>mathLab.run({...defaults(mathLab),...input});
+  assert.ok(hint('axis').includes('from −100 to 100, not all zero'));
+  assert.ok(hint('theta').includes('From 0° to 180°'));
+  assert.ok(hint('alpha').includes('From −720° to 720°'));
+  assert.ok(hint('phi').includes('From −720° to 720°'));
+  assert.ok(hint('gamma').includes('From −720° to 720°'));
+  for(const input of [{axis:'100, −100, 100'},{theta:'0'},{theta:'180'},{alpha:'720'},{alpha:'−720'},{phi:'720'},{phi:'−720'},{gamma:'720'},{gamma:'−720'}] as Record<string,string>[])assert.ok(run(input).length>0,JSON.stringify(input));
+  for(const input of [{axis:'100.1, 0, 0'},{axis:'0, −100.1, 0'},{axis:'0, 0, 0'},{theta:'-0.1'},{theta:'180.1'},{alpha:'720.1'},{alpha:'−720.1'},{phi:'720.1'},{phi:'−720.1'},{gamma:'720.1'},{gamma:'−720.1'}] as Record<string,string>[])assert.throws(()=>run(input),{name:'InputError'},JSON.stringify(input));
 });

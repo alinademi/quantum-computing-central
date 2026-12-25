@@ -2,7 +2,7 @@
 description: "Use two angles to place a point on a sphere, then convert between these angles and Cartesian coordinates."
 answer: "On the unit sphere, θ measures the angle down from the positive z axis and φ measures the angle around from the positive x axis toward positive y. The point is (sin θ cos φ, sin θ sin φ, cos θ). At either pole the angle φ is not defined by the point. These are the angles used for a pure qubit's Bloch vector."
 myth:
-  claim: "Two different azimuth angles must give two different points on a sphere."
+  claim: "Two different azimuth angles (angles around the z axis) must give two different points on a sphere."
   truth: "At the north pole θ = 0, the point is (0, 0, 1) for both φ = 0 and φ = π/2, and indeed for every azimuth."
 ---
 import Depth from '../../components/stop/Depth.astro';
@@ -13,11 +13,11 @@ import { mathLab, guess } from '../../lib/sims/spherical-coordinates.ts';
 
 <Depth level="kid">
 
-Imagine a ball of radius one centered at the origin of a space grid. The positive z axis points up, the positive x axis points along the equator at the starting mark, and the positive y axis points a quarter of a turn around the equator from there.
+Imagine a ball of radius one centered at the origin of a space grid. The positive z axis points up, the positive x axis points to a starting mark on the equator, and the positive y axis points to the spot a quarter of a turn around the equator from there, counterclockwise as seen from above.
 
 The first angle, theta ($\theta$), tells us how far down from the top a spot is. The second angle, phi ($\phi$), tells us how far around the equator its direction points. With both angles at $90^\circ$, we are on the equator at $(0,1,0)$, the end of the positive y axis.
 
-At the top or bottom, turning around the equator does not change the spot. So the second angle cannot be read from a pole. We use the same map to draw a qubit on the Bloch sphere, but the point on that map is not the location of a real qubit in space.
+At the top or bottom, turning around the equator does not change the spot. So the second angle cannot be read from a pole. A qubit is the quantum version of a bit. We use the same map, called the Bloch sphere, to draw its state as a spot on a ball, but the spot is not the location of a real qubit in space.
 
 </Depth>
 
@@ -36,19 +36,19 @@ $$
 
 For the unit sphere $R=1$. When $\theta=\pi/2$ and $\phi=\pi/2$, this gives $(0,1,0)$. When $\theta=\pi/3$ and $\phi=\pi/4$, it gives $(\sqrt6/4,\sqrt6/4,1/2)$. Both points are at distance one from the origin.
 
-At the north pole $\theta=0$ or the south pole $\theta=\pi$, any azimuth gives the same point. If $R=0$, the point is the origin and neither angle has a defined direction. The Bloch sphere uses $R=1$ for pure qubits.
+At the north pole $\theta=0$ or the south pole $\theta=\pi$, any azimuth gives the same point. If $R=0$, the point is the origin and neither angle has a defined direction. The [Bloch sphere](/learn/bloch/), the map of one-qubit states, uses $R=1$ for pure states.
 
 </Depth>
 
 <Depth level="engineer">
 
-For any real Cartesian vector $(x,y,z)$ set $R=\sqrt{x^2+y^2+z^2}$ and $h=\sqrt{x^2+y^2}$. For $R>0$ the polar angle is determined by the right triangle with sides $h$ and $z$:
+For any real Cartesian vector $(x,y,z)$ set $R=\sqrt{x^2+y^2+z^2}$ and $h=\sqrt{x^2+y^2}$. For $(u,v)\ne(0,0)$, the two-argument arctangent $\operatorname{atan2}(v,u)$ is the angle in $(-\pi,\pi]$ from the positive u axis to the point $(u,v)$: its cosine is $u/\sqrt{u^2+v^2}$ and its sine is $v/\sqrt{u^2+v^2}$. For $R>0$ the polar angle has cosine $z/R$ and sine $h/R$, so, because $h\ge0$,
 
 $$
 \theta=\operatorname{atan2}(h,z)\in[0,\pi].
 $$
 
-For $h>0$ the azimuth is $\phi=\operatorname{atan2}(y,x)$ taken modulo $2\pi$ in $[0,2\pi)$. The two-argument arctangent selects the correct quadrant. For $h=0$ and $R>0$, $\phi$ is undefined and $\theta$ is $0$ or $\pi$. At $R=0$, both angles are undefined. These restrictions matter: replacing the two-argument arctangent by $\arctan(y/x)$ loses quadrant information, and the ratio itself is undefined when $x=0$.
+For $h>0$ the azimuth is $\phi=\operatorname{atan2}(y,x)$ taken modulo $2\pi$ in $[0,2\pi)$. This selects the correct quadrant. For $h=0$ and $R>0$, $\phi$ is undefined and $\theta$ is $0$ or $\pi$. At $R=0$, both angles are undefined. These restrictions matter: replacing the two-argument arctangent by $\arctan(y/x)$ loses quadrant information, and the ratio itself is undefined when $x=0$.
 
 The forward map is
 
@@ -66,13 +66,13 @@ x^2+y^2+z^2 &=R^2[\sin^2\theta(\cos^2\phi+\sin^2\phi)+\cos^2\theta]\\
 \end{aligned}
 $$
 
-For a normalized pure qubit, remove its global phase to write it as
+The link to a qubit uses [amplitudes](/learn/superposition/), the [complex conjugate](/learn/complex-numbers/) $\bar a$ and [Euler's formula](/learn/euler-formula/) $e^{i\phi}=\cos\phi+i\sin\phi$. For a normalized pure qubit, remove its global phase (a common factor $e^{i\gamma}$) to write it as
 
 $$
 |\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle.
 $$
 
-With amplitudes $a,b$, the Bloch vector has entries $2\operatorname{Re}(\bar a b)$, $2\operatorname{Im}(\bar a b)$ and $|a|^2-|b|^2$. The double-angle formulas turn these into $\sin\theta\cos\phi$, $\sin\theta\sin\phi$ and $\cos\theta$. Thus the Bloch map uses the same unit sphere, with half angles in the ket. At $\theta=0$ the azimuth vanishes from the ket, and at $\theta=\pi$ it contributes only a global phase.
+With amplitudes $a,b$, the [Bloch vector](/learn/bloch/) has entries $2\operatorname{Re}(\bar a b)$, $2\operatorname{Im}(\bar a b)$ and $|a|^2-|b|^2$. The double-angle formulas $\sin\theta=2\sin(\theta/2)\cos(\theta/2)$ and $\cos\theta=\cos^2(\theta/2)-\sin^2(\theta/2)$ turn these into $\sin\theta\cos\phi$, $\sin\theta\sin\phi$ and $\cos\theta$. Thus the Bloch map uses the same unit sphere, with half angles in the ket. At $\theta=0$ the azimuth vanishes from the ket, and at $\theta=\pi$ it contributes only a global phase.
 
 See OpenStax Calculus Volume 3, section 2.7 (the names of the two angle symbols there are swapped relative to our convention), and Watrous's General Formulation of Quantum Information, the section on qubit states as points on a sphere.
 

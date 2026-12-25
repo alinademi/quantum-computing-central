@@ -37,7 +37,7 @@ Example: |ψ⟩ = |+⟩ and U = P(90°), which multiplies the |1⟩ part by i. T
 
 The results are random. After N shots, the typical error (one standard deviation) is at most 1/√N. So 1/ε² shots are enough to make it at most ε, and four times as many shots halve it.
 
-There are two limits. First, you need the controlled gate. A box that only applies U is not enough: U and −U do the same to every state, but their z have opposite signs. Second, each shot needs a fresh copy of |ψ⟩. A result of 0 leaves the data along |ψ⟩ + U|ψ⟩, and a result of 1 along |ψ⟩ − U|ψ⟩. The data stay as they were only if |ψ⟩ is an eigenstate of U, as in [phase kickback](/learn/phase-kickback/).
+There are two limits. First, you need the controlled gate. A box that only applies U is not enough: U and −U do the same to every state, but their z have opposite signs. Second, each shot needs a fresh copy of |ψ⟩. In the test for the real part, a result of 0 leaves the data along |ψ⟩ + U|ψ⟩, and a result of 1 along |ψ⟩ − U|ψ⟩. In the test for the imaginary part, −iU takes the place of U. In both tests the data stay as they were only if |ψ⟩ is an eigenstate of U, as in [phase kickback](/learn/phase-kickback/).
 
 </Depth>
 
@@ -53,7 +53,7 @@ So $p(0)=\tfrac14\lVert(I+U)|\psi\rangle\rVert^2=\tfrac14(2+2\operatorname{Re}z)
 
 **Phase of U.** $C(e^{i\alpha}U)$ gives $e^{i\alpha}z$. As operations on the data alone, $U$ and $e^{i\alpha}U$ are the same, so no circuit that uses $U$ only in that way can tell their $z$ apart. The control is what fixes the phase.
 
-**State left over.** The data end in $(I\pm U)|\psi\rangle$, normalized. For $U|\psi\rangle=e^{i\varphi}|\psi\rangle$ they stay in $|\psi\rangle$, and $p(0)=\cos^2(\varphi/2)$ in the real test. For every other $|\psi\rangle$ they change.
+**State left over.** In the real test the data end in $(I\pm U)|\psi\rangle$, normalized, and in the imaginary test in $(I\mp iU)|\psi\rangle$. The upper sign belongs to the result 0. For $U|\psi\rangle=e^{i\varphi}|\psi\rangle$ they stay in $|\psi\rangle$, and $p(0)=\cos^2(\varphi/2)$ in the real test. For every other $|\psi\rangle$ they change.
 
 **Cost.** The mean of $N$ independent shots is unbiased and has variance $(1-E^2)/N$. This is zero only for $E=\pm1$, when every shot gives the same result. By Hoeffding's inequality, $N\ge2\ln(2/\delta)/\epsilon^2$ shots miss $E$ by $\epsilon$ or more with chance at most $\delta$. For $\delta=0.05$ this is about $7.4/\epsilon^2$. Each shot uses one fresh $|\psi\rangle$ and one $C(U)$, and $|z|$ needs both parts. The $1/\epsilon^2$ belongs to independent shots. It is not a lower bound for all quantum methods: if the preparation, $C(U)$ and their inverses can be used coherently, [amplitude estimation](/learn/amplitude-estimation/) needs $O(1/\epsilon)$ uses at fixed confidence.
 

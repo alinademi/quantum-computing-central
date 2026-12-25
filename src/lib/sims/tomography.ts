@@ -223,10 +223,12 @@ export const num = (x: number): string => {
 };
 /** A complex number to two decimals, like "0.25 − 0.13i". */
 export const cnum = (z: C): string => (Math.abs(z.im) < 0.005 ? num(z.re) : `${num(z.re)} ${z.im < 0 ? '−' : '+'} ${Math.abs(z.im).toFixed(2)}i`);
-/** A distance: three decimals when small, so a shrinking error stays visible. */
-export const dist = (x: number): string => (x < 0.1 ? x.toFixed(3) : x.toFixed(2));
-/** An eigenvalue to two decimals; a negative one too small to show says "just below 0" so it never reads as "0.00" or "−0.00". */
-export const eigText = (x: number): string => (x < 0 && x > -0.005 ? 'just below 0' : num(x));
+/** A distance: three decimals when small, so a shrinking error stays visible; a real one never shows as 0. */
+export const dist = (x: number): string => (x > DUST && x < 0.0005 ? 'under 0.001' : x < 0.1 ? x.toFixed(3) : x.toFixed(2));
+/** The length of the rebuilt vector: one that rounds to 1.00 but is not 1 says on which side it lies. */
+export const lenText = (l: number): string => (num(l) !== '1.00' || Math.abs(l - 1) <= DUST ? num(l) : l > 1 ? 'just above 1' : 'just under 1');
+/** An eigenvalue to two decimals; one too small to show says "just below 0" or "just above 0". Within the 1e-12 tolerance it is 0. */
+export const eigText = (x: number): string => (Math.abs(x) <= DUST || Math.abs(x) >= 0.005 ? num(x) : x < 0 ? 'just below 0' : 'just above 0');
 /** "(0.50, −0.12, 0.00)" */
 export const vecText = (v: Vec3): string => `(${v.map(num).join(', ')})`;
 
@@ -254,7 +256,7 @@ export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   if (!chosen.some(Boolean)) return `${made} Pick at least one basis to measure in. With no data, the whole ball is possible.`;
   if (shots === 0) return `${made} Press Run: every copy is measured once, in one of ${chosenText(chosen)}, and the counts rebuild the state.`;
   const v = truthVec(t), a = estimate(tally), l = len(a), n = Math.max(...tally.total);
-  const parts = [`${made} ${n} shots in ${chosen.filter(Boolean).length > 1 ? 'each of ' : ''}${chosenText(chosen)} (${shots} copies in all).`, `Rebuilt Bloch vector ${vecText(a)}, length ${num(l)}.`];
+  const parts = [`${made} ${n} shots in ${chosen.filter(Boolean).length > 1 ? 'each of ' : ''}${chosenText(chosen)} (${shots} copies in all).`, `Rebuilt Bloch vector ${vecText(a)}, length ${lenText(l)}.`];
   if (isState(a)) parts.push('That is a state, inside the ball or on its surface (numerical tolerance 10⁻¹²).');
   else parts.push(`The length is above 1, so the rebuilt matrix is not a state: it has a negative eigenvalue (${eigText(eigenvalues(a)[1])}), a negative chance for some measurement. Rounded to the nearest state, on the surface at ${vecText(roundVec(a))}.`);
   const missing = AXES.filter((_, k) => !chosen[k]);
@@ -275,5 +277,5 @@ export const guess = makeGuess({
   question: 'Can measuring only in the Z basis tell apart the states |+⟩ and |−⟩, even with many copies?',
   choices: ['No', 'Yes, with enough copies'],
   answer: Number(Math.abs(chancePlus(truthVec(PRESETS[1].t), 2) - chancePlus(truthVec({theta: 90, phi: 180, r: 100}), 2)) > 1e-12),
-  why: 'Choose |+⟩ and leave only Z checked. Both |+⟩ and |−⟩ have the same ideal Z odds (50% each) so those shots cannot tell the two states apart.',
+  why: 'Press |+⟩ and leave only “Z basis” checked, then turn φ to 180° for |−⟩. Both states give +1 with chance 50%, so Z shots cannot tell them apart.',
 });

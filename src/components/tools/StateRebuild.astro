@@ -104,7 +104,7 @@ const BATCHES = [10, 100, 1000];
 <script>
   import {
     AXES, SHOWN, MAX_SHOTS, PRESETS, presetAt, truthVec, rhoOfVec, estimate, eigenvalues, isState, roundVec, traceDistance,
-    rmsError, sameShots, consistentSet, emptyTally, addShots, shoot, describe, vecText, num, eigText, cnum, dist, len,
+    rmsError, sameShots, consistentSet, emptyTally, addShots, shoot, describe, vecText, num, lenText, eigText, cnum, dist, len,
     camera, project, spherePoints, segment, wrap, type Truth, type Chosen, type Tally, type Shot, type Vec3,
   } from '../../lib/sims/tomography.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
@@ -308,7 +308,7 @@ const BATCHES = [10, 100, 1000];
         if (have) {
           const [hi, lo] = eigenvalues(a), ok = isState(a), rounded = roundVec(a);
           cell('vec').textContent = vecText(a);
-          cell('len').textContent = `${num(len(a))}, ${ok ? 'in the ball (including surface)' : 'outside the ball'}`;
+          cell('len').textContent = `${lenText(len(a))}, ${ok ? 'in the ball (including surface)' : 'outside the ball'}`;
           cell('eig').textContent = `${num(hi)} and ${eigText(lo)}${ok ? '' : ' (negative: not a state)'}`;
           cell('round').textContent = ok ? 'same, no rounding needed' : vecText(rounded);
           cell('dist').textContent = dist(traceDistance(rounded, v));

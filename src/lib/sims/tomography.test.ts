@@ -395,7 +395,10 @@ test('numbers: two decimals, a real minus sign, never −0.00', () => {
   assert.equal(t.vecText([1, -0.001, 0.5]), '(1.00, 0.00, 0.50)');
   assert.equal(t.eigText(-0.0004), 'just below 0');
   assert.equal(t.eigText(-0.05), '−0.05');
-  assert.equal(t.eigText(0.0004), '0.00');
+  assert.equal(t.eigText(0.0004), 'just above 0');
+  assert.deepEqual([0, -5e-13, 0.0051, 0.9999].map(t.eigText), ['0.00', '0.00', '0.01', '1.00']);
+  assert.deepEqual([0, 0.0004, 0.0006, 0.0999, 0.1].map(t.dist), ['0.000', 'under 0.001', '0.001', '0.100', '0.10']);
+  assert.deepEqual([1, 1 + 1e-13, 1.004, 0.996, 1.006, 0.6].map(t.lenText), ['1.00', '1.00', 'just above 1', 'just under 1', '1.01', '0.60']);
   assert.equal(t.chosenText([true, true, true]), 'X, Y and Z');
   assert.equal(t.chosenText([true, false, true]), 'X and Z');
   assert.equal(t.chosenText([false, true, false]), 'Y');

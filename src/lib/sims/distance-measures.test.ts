@@ -467,3 +467,51 @@ test('every integer-angle pair of orthogonal pure states gives exact ideal endpo
     close(d.stateChance(a,m),d.chanceOf(d.plusProjector(d.axisVec(m)),rho));
   }
 });
+
+// Reference written from the definitions with plain sines and cosines, not from the lab's formulas.
+test('a grid of settings, center and opposite states included: T, F, best axis, both odds, the rule and the words', () => {
+  const p2 = (s: d.St) => [(s.len / 100) * Math.sin(s.angle * RAD), (s.len / 100) * Math.cos(s.angle * RAD)];
+  const states = [0, 1, 60, 90, 180, 250, 270, 359].flatMap((angle) => [0, 1, 50, 100].map((len) => ({ angle, len })));
+  for (const a of states) for (const b of states) {
+    const [ax, az] = p2(a), [bx, bz] = p2(b), id = JSON.stringify([a, b]);
+    const T = Math.hypot(ax - bx, az - bz) / 2, F = (1 + ax * bx + az * bz + Math.sqrt((1 - (a.len / 100) ** 2) * (1 - (b.len / 100) ** 2))) / 2;
+    const m = d.stateMetrics(a, b), mu = d.bestStateAxis(a, b);
+    close(m.t, T, 1e-12); close(m.f, F, 1e-12);
+    const plus = (x: number, z: number, deg: number) => (1 + x * Math.sin(deg * RAD) + z * Math.cos(deg * RAD)) / 2;
+    if (T < 1e-12) { assert.deepEqual([m.t, m.f, mu], [0, 1, 0], id); continue; }
+    assert.ok(mu >= 0 && mu < 360, id);
+    // Along the best axis A gives "+" more often, by exactly T.
+    close(d.stateChance(a, mu) - d.stateChance(b, mu), T, 1e-12);
+    assert.ok(d.stateSaysAOnPlus(a, b, mu), id);
+    for (const deg of [0, 45, 180, 200, 301]) {
+      const pa = plus(ax, az, deg), pb = plus(bx, bz, deg), g = Math.abs(pa - pb);
+      close(d.stateChance(a, deg), pa, 1e-12); close(d.stateChance(b, deg), pb, 1e-12); close(d.stateGap(a, b, deg), g, 1e-12);
+      const words = d.describe(a, b, deg, false);
+      if (g > 1e-12) { assert.equal(d.stateSaysAOnPlus(a, b, deg), pa > pb, id); assert.ok(words.includes(pa > pb ? 'Say A on +:' : 'Say A on −:'), id); }
+      else assert.equal(d.stateGap(a, b, deg), 0, id);
+      if (Math.abs(g - T) < 1e-13) assert.ok(words.includes('No axis does better.') || words.includes('That matches T to 3 decimals.'), id);
+      else if (T - g > 0.001) assert.ok(words.includes('That is below T.'), id);
+      assert.equal(words.includes('Both are pure'), a.len === 100 && b.len === 100, id);
+    }
+  }
+  for (let len = 0; len <= 100; len++) assert.deepEqual(d.stateMetrics({ angle: 7, len }, { angle: 7, len }), { t: 0, f: 1 });
+  for (let angle = 0; angle < 360; angle++) assert.deepEqual(d.stateMetrics({ angle, len: 0 }, { angle: 7, len: 0 }), { t: 0, f: 1 });
+  // An axis of your own that is exactly the best one.
+  assert.ok(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 0, false).endsWith('Along your axis (0°), A gives + with chance 100% and B with chance 50%, a gap of 0.500. No axis does better. Say A on +: right with chance 75%.'));
+  assert.ok(d.describe(d.PRESETS[3].a, d.PRESETS[3].b, 180, false).endsWith('Along your axis (180°), A gives + with chance 0% and B with chance 50%, a gap of 0.500. No axis does better. Say A on −: right with chance 75%.'));
+});
+
+test('percent and slider words, preset names, and the whole Guess', () => {
+  assert.deepEqual([0, 0.0004, 0.0005, 0.004, 0.0099, 0.01, 0.6, 0.99, 0.991, 0.9994, 0.9995, 0.9999, 1].map(d.pct),
+    ['0%', '<0.1%', '0.1%', '0.4%', '1.0%', '1%', '60%', '99%', '99.1%', '99.9%', '>99.9%', '>99.9%', '100%']);
+  assert.deepEqual([0, 0.0004, 0.25, 0.707106781, 0.9996, 1].map(d.rel), ['= 0', '< 0.001', '= 0.250', '≈ 0.707', '> 0.999', '= 1']);
+  assert.deepEqual([0, 40, 100].map(d.lenText), ['0 percent, the completely mixed state', '40 percent, a mix', '100 percent, a pure state']);
+  assert.deepEqual(d.PRESETS.map((p) => p.name), ['|0⟩ and |+⟩', '|0⟩ and |1⟩', 'Two pure states 60° apart', 'Pure state and the center', '|0⟩ and a mix']);
+  assert.deepEqual(d.guess, {
+    question: 'A is |0⟩. B is the center of the ball, the completely mixed state. A fair coin picks one of them and you measure it once. How often can your best guess be right?',
+    choices: ['50%: the mixed state is pure noise', '75%', '100%: the two states are different'],
+    answer: 1,
+    why: 'Press “Pure state and the center”. The trace distance is 0.500, so the best guess is right with chance ½ + ½T = 75%. Measure 0 or 1: A always gives 0, B gives 0 half the time.',
+  });
+  assert.deepEqual([-360, -1, 0, 720, 361].map(d.wrap), [0, 359, 0, 0, 1]);
+});

@@ -47,3 +47,35 @@ test('invalid sample-size, probability and batch settings are rejected rather th
  for(const batches of [0,-1,1.5,NaN,Infinity])assert.throws(()=>shotStudy(90,()=>.5,batches),RangeError);
  assert.throws(()=>shotStudy(Infinity,()=>.5),RangeError);
 });
+
+import { shown, batchText, rowText } from './shots.ts';
+test('shot texts, controls and Guess: every word, with numbers worked out by hand',()=>{
+ for(const [x,t] of [[0,'0'],[1,'1'],[.05,'0.05'],[.0125,'0.0125'],[.00625,'0.00625'],[.003125,'0.003125'],[1/3,'≈ 0.3333'],[.25-1e-9,'≈ 0.25'],[2/3,'≈ 0.6667']] as const)assert.equal(shown(x),t);
+ const row={n:400,p:.25,ones:91,error:.02,predicted:Math.sqrt(3)/80,batches:64,fractions:[]};
+ assert.equal(batchText(60,row),'Started as |0⟩, after RY(60°). One batch of 400 fresh shots: 309 zeros and 91 ones. Fraction of ones: 0.2275. Ideal chance of a 1: 0.25. Predicted standard error: ≈ 0.02165.');
+ assert.equal(rowText(row),'RMS error of 64 batches: 0.02 · predicted standard error: ≈ 0.02165');
+ // 30°: p = (2 − √3)/4 = 0.066987..., and √(p(1−p)) = sin(30°)/2 = 1/4, so the standard error is 1/(4√n).
+ const [r]=shotStudy(30,()=>.5,1);
+ assert.equal(batchText(30,r),'Started as |0⟩, after RY(30°). One batch of 100 fresh shots: 100 zeros and 0 ones. Fraction of ones: 0. Ideal chance of a 1: ≈ 0.06699. Predicted standard error: 0.025.');
+ assert.equal(rowText(r),'RMS error of 1 batches: ≈ 0.06699 · predicted standard error: 0.025');
+ // All results equal, chance 1: exact values, no ≈.
+ const one=shotStudy(180,()=>.5,3)[3];
+ assert.equal(batchText(180,one),'Started as |0⟩, after RY(180°). One batch of 6400 fresh shots: 0 zeros and 6400 ones. Fraction of ones: 1. Ideal chance of a 1: 1. Predicted standard error: 0.');
+ // Same chance written with other angles.
+ for(const [angle,p] of [[300,.25],[-60,.25],[240,.75],[-120,.75],[270,.5],[-90,.5],[45,(2-Math.SQRT2)/4]] as const)close(shotStudy(angle,()=>.5,1)[0].p,p,1e-15);
+ for(const [angle,p] of [[60,.25],[-60,.25],[300,.25],[90,.5],[270,.5],[120,.75],[240,.75]] as const)assert.equal(shotStudy(angle,()=>.5,1)[0].p,p);
+ assert.throws(()=>stderr(-1,100),{message:'Expected a probability in [0,1] and a positive integer shot count'});
+ assert.throws(()=>shotStudy(Infinity,()=>.5),{message:'Expected a finite preparation angle'});
+ assert.throws(()=>shotStudy(90,()=>.5,0),{message:'Expected a positive integer batch count'});
+ assert.equal(lab.controls[0].label,'RY angle from |0⟩ (degrees)');
+ const s=lab.run({angle:'60'})[0];
+ assert.equal(s.title,'Prepared copies');assert.equal(s.rows![0].label,'Probability of 1');
+ assert.equal(s.note,'Each shot: start at |0⟩, RY(θ), measure. The predicted standard error is for the fraction of ones.');
+ close(s.state![0].re,Math.sqrt(3)/2);close(s.state![1].re,.5);
+ assert.deepEqual(lab.run({angle:'180'})[0].state,q.basis(1,1));
+ // The same state |1⟩ from the other side; one shot is a legal batch, and at p = 1/2 its error is always 1/2.
+ for(const angle of ['-180','-540'])assert.deepEqual(lab.run({angle})[0].state,q.basis(1,1));
+ assert.equal(stderr(.5,1),.5);
+ assert.deepEqual(guess,{question:'At p = 0.5, how does the predicted standard error change from 100 to 400 shots?',choices:['Half as large','A quarter as large','No change'],answer:0,
+  why:'The variance falls to a quarter, so its square root falls to a half. Keep the RY angle at 90 and press “Run 64 batches at each size”: the table predicts 0.05 for 100 shots and 0.025 for 400.'});
+});

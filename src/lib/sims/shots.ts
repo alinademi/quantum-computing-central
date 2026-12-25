@@ -30,5 +30,11 @@ export function shotStudy(angle:number,rand:()=>number,batches=64){
  });
 }
 
+// Four significant digits; ≈ marks a value that this rounding changed.
+export const shown=(x:number)=>{const t=Number(x.toPrecision(4));return (Math.abs(t-x)>1e-12?'≈ ':'')+t;};
+export type ShotRow=ReturnType<typeof shotStudy>[number];
+export const batchText=(angle:number,r:ShotRow)=>'Started as |0⟩, after RY('+angle+'°). One batch of '+r.n+' fresh shots: '+(r.n-r.ones)+' zeros and '+r.ones+' ones. Fraction of ones: '+shown(r.ones/r.n)+'. Ideal chance of a 1: '+shown(r.p)+'. Predicted standard error: '+shown(r.predicted)+'.';
+export const rowText=(r:ShotRow)=>'RMS error of '+r.batches+' batches: '+shown(r.error)+' · predicted standard error: '+shown(r.predicted);
+
 const halfRatio=stderr(.5,shotSizes[1])/stderr(.5,shotSizes[0]);
-export const guess=makeGuess({question:'At p = 0.5, how does the predicted standard error change from 100 to 400 shots?',choices:['Half as large','Four times smaller','No change'],answer:Math.abs(halfRatio-.5)<1e-12?0:halfRatio<.3?1:2,why:'The variance falls by a factor of four, so its square root falls by a factor of two.'});
+export const guess=makeGuess({question:'At p = 0.5, how does the predicted standard error change from 100 to 400 shots?',choices:['Half as large','A quarter as large','No change'],answer:[1/2,1/4,1].indexOf(halfRatio),why:'The variance falls to a quarter, so its square root falls to a half. Keep the RY angle at 90 and press “Run 64 batches at each size”: the table predicts '+shown(stderr(.5,100))+' for 100 shots and '+shown(stderr(.5,400))+' for 400.'});

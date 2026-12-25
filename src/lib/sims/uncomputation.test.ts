@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {sample,rng} from '../quantum.ts';
 
 import { checkLabs,close } from './gate-lab-checks.ts';
+import { stepDistribution } from './gate-lab.ts';
 import {interference} from './uncomputation.ts';
 const {last,labs,run}=await checkLabs(['uncomputation']);
 test('junk record spoils interference: 5/8 instead of 1, with residual outcomes equally likely',()=>{interference(true).forEach((x,i)=>close(x,i===0?1:0));interference(false).forEach((x,i)=>close(x,i===0?5/8:1/8));close(last('uncomputation',{clear:'Yes'}).distribution!.p[0],1);close(last('uncomputation',{clear:'No'}).distribution!.p[0],5/8);});
@@ -19,6 +20,8 @@ test('Given each setting, then only a circuit without any record of AND gives 00
   assert.deepEqual(end.distribution!.labels,['00','01','10','11']);end.distribution!.p.forEach((x,i)=>close(x,p[i]));
   assert.deepEqual(end.rows,[{label:'Probability of 00',value:kept?'0.625':'1'}]);
   assert.deepEqual(end.measuredWires,[0,1]);
+  for(const s of steps.slice(0,-1))assert.deepEqual(s.diagram!.measureWires,[0,1],s.title);
+  stepDistribution(steps.at(-2)!)!.p.forEach((x,i)=>close(x,p[i]));
   assert.ok(steps.every(s=>s.start==='|+⟩ |+⟩ |0⟩ |'+answer+'⟩'));
   assert.deepEqual(steps.map(s=>s.title),['Start state','Toffoli on q0, q1, q2','CNOT on q2, q3',...(clear==='Yes'?['Toffoli on q0, q1, q2']:[]),'CZ on q0, q1','H on q0','H on q1','Measure data only']);
   const note={'Yes−':'The helper is back at 0 and q3 holds no record, so all four inputs interfere again.','No−':'The helper still holds the AND of the inputs. Inputs with different records do not interfere.','Yes0':'The helper is back at 0, but q3 keeps a copy of the AND. This copy is a record too.','No0':'The helper and q3 both hold the AND of the inputs.'}[clear+answer]!;

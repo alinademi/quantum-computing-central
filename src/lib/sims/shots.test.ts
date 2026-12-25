@@ -31,7 +31,7 @@ test('shot study is independently checked by deterministic threshold draws and e
   const r=shotStudy(theta,()=>ones?0:1-Number.EPSILON,1);
   for(const row of r){assert.equal(row.ones,ones?row.n:0);assert.equal(row.predicted,0);assert.equal(row.error,0);}
  }
- assert.equal(guess.choices[guess.answer],'Half as large');
+ assert.equal(guess.choices[guess.answer],'16 times');
  assert.deepEqual(lab.controls[0].options.map(o=>o.value),shotAngles);
  for(const [angle,expected] of [['90',.5],['30',(2-Math.sqrt(3))/4],['60',.25],['120',.75],['0',0],['180',1]] as const){
   const rows=lab.run({angle})[0].rows!;
@@ -76,6 +76,8 @@ test('shot texts, controls and Guess: every word, with numbers worked out by han
  // The same state |1⟩ from the other side; one shot is a legal batch, and at p = 1/2 its error is always 1/2.
  for(const angle of ['-180','-540'])assert.deepEqual(lab.run({angle})[0].state,q.basis(1,1));
  assert.equal(stderr(.5,1),.5);
- assert.deepEqual(guess,{question:'At p = 0.5, how does the predicted standard error change from 100 to 400 shots?',choices:['Half as large','A quarter as large','No change'],answer:0,
-  why:'The variance falls to a quarter, so its square root falls to a half. Keep the RY angle at 90 and press “Run 64 batches at each size”: the table predicts 0.05 for 100 shots and 0.025 for 400.'});
+ assert.deepEqual(guess,{question:'You want a typical error one quarter as large. How many times as many shots do you need?',choices:['4 times','8 times','16 times'],answer:2,
+  why:'Four times as many shots halve the typical error, and four times as many again halve it once more. Keep the RY angle at 90 and press “Run 64 batches at each size”: the table predicts 0.05 for 100 shots and 0.0125 for 1600.'});
+ // By hand: √(1/4 / 100) = 0.5/10 = 0.05 and √(1/4 / 1600) = 0.5/40 = 0.0125, one quarter of it, with 1600/100 = 16.
+ assert.deepEqual([0,2].map(i=>shotStudy(90,()=>0,1)[i].predicted),[.05,.0125]);
 });

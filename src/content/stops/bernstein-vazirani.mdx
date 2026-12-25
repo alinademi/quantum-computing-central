@@ -9,39 +9,30 @@ import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab, guess } from '../../lib/sims/bernstein-vazirani.ts';
+import { lab } from '../../lib/sims/bernstein-vazirani.ts';
+import { guess } from '../../lib/sims/bernstein-vazirani.ts';
 
 <Depth level="kid">
 
-Imagine a row of switches and a sealed box with a lamp. Inside the box is a secret list: only some of the switches count. You set the switches, and the lamp tells whether the number of switches that are on and count is odd or even. You want to find the secret list.
+Imagine a row of switches and a box with a lamp. Only some switches count, and the list is secret. The lamp tells whether the number of switches that count and are on is odd or even.
 
-With ordinary questions, turn on one switch alone. If the lamp says "odd", that switch counts. Then try the next one. Three switches take three questions, and you cannot do it with fewer: there are eight possible lists, and two yes-or-no answers can only split them into four groups.
+With ordinary questions, turn on one switch alone: "odd" means that it counts. Three switches take three questions. Two are not enough: there are eight possible lists.
 
-A quantum box needs one use. You send in one wave with an equal part for every setting of the switches. The box turns the part of a setting upside down if the answer is "odd". Each secret list makes its own pattern of upside-down parts, and a last step turns each pattern into its own reading: the list itself. To read out which pattern is in a wave like this is called Fourier sampling.
+A quantum box needs one use. You send in a wave with an equal part for every setting. The box turns a part upside down if its answer is "odd". Each secret list makes its own pattern of upside-down parts, and a last step turns the pattern into the list. Finding the pattern in such a wave is called Fourier sampling.
 
-In the lab, "Hidden string" is the secret list: 101 means that the first and the third switch count. "H" makes the wave and also does the last step. Each CNOT is there for one switch that counts, and all the CNOTs together are one use of the box. For 000 no switch counts, so the box does nothing. The last wire, q3, is the target, a second wave that lets the box turn parts upside down. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
-
-The picture breaks because a box with a lamp answers one setting at a time. The quantum box lights no lamp and keeps no record of the setting. And this works only if the box really follows a rule of this kind.
+The picture breaks because a box with a lamp answers one setting at a time. The quantum box keeps no record of the setting.
 
 </Depth>
 
 <Depth level="student">
 
-A secret string s of n bits defines f(x) = s·x. This is 1 if x and s share an odd number of positions with a 1, and 0 if not. For s = 101 and x = 110 they share only the first position, so f(x) = 1. The task is to find s.
+A secret string s of n bits defines f(x)=s·x: 1 if s and x share an odd number of 1s, else 0. For s=101 and x=110 they share one, so f(x)=1.
 
-**Classical.** Ask 100, then 010, then 001: each answer is one bit of s. That takes n calls. Fewer cannot always work: k calls give at most 2ᵏ different lists of answers, and there are 2ⁿ secrets.
+**Classical.** Ask 100, 010 and 001: each answer is one bit of s. Fewer than n calls cannot always work: k calls give at most 2ᵏ lists of answers, for 2ⁿ secrets.
 
-**Quantum, one call.** The circuit is the one of [Deutsch-Jozsa](/learn/deutsch-jozsa/):
+**Quantum.** Use the [Deutsch-Jozsa](/learn/deutsch-jozsa/) circuit. One [oracle](/learn/oracles/) call gives each x the sign (−1)^(s·x). For s=11 the input becomes (|00⟩−|01⟩−|10⟩+|11⟩)/2, which is |−⟩|−⟩, and [H](/learn/hadamard/) on each qubit gives |11⟩. In general, a 1 in s makes |−⟩, which H turns into |1⟩, and a 0 leaves |+⟩, which becomes |0⟩. This is Fourier sampling.
 
-1. Put every input qubit in |+⟩ and the target in |−⟩ = (|0⟩ − |1⟩)/√2.
-2. Call the [oracle](/learn/oracles/) once. By [phase kickback](/learn/phase-kickback/), each x gets the sign (−1)^(s·x).
-3. Apply [H](/learn/hadamard/) to every input qubit and measure. You read s.
-
-**Why it is s.** Take s = 11. For x = 00, 01, 10, 11 the values f(x) are 0, 1, 1, 0, so the input is (|00⟩ − |01⟩ − |10⟩ + |11⟩)/2. This is |−⟩|−⟩, and H turns each |−⟩ into |1⟩: you read 11. In general, the signs of s are |−⟩ on each qubit where s has a 1, and |+⟩ on each qubit where it has a 0. H turns |−⟩ into |1⟩ and |+⟩ into |0⟩. So every secret has its own pattern of signs, and H turns the pattern into the secret. This is a first example of Fourier sampling.
-
-The lab builds the oracle from CNOT gates. Each 1 in s gives one CNOT from that input qubit to the target.
-
-**What can go wrong.** The gain is 1 call against n calls, so it is not exponential. A call is not one gate: the oracle may need many gates. And f must have this form for every x. If f is wrong on some inputs, other strings can come out. If the box always flips its answer, so that f(x) = s·x ⊕ 1, only the sign of the whole state changes, and you still read s.
+**Limits.** The gain is 1 call against n, not exponential, and f must have this form. One call can take many gates.
 
 </Depth>
 
@@ -70,6 +61,8 @@ where $N=2^n$ and $d_t$ is the number of inputs with $f(x)\ne t\cdot x$. These s
 **History.** [Bernstein and Vazirani (1997), Section 8.4](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47) use two calls to $f$, the second to undo the first. The version with one call is in [Cleve et al. (1998), Section 3](https://arxiv.org/pdf/quant-ph/9708016v1#page=7). To get more than 1 against $n$, Bernstein and Vazirani nest the problem in itself. This recursive Fourier sampling takes polynomial time on a quantum computer, but classical methods with a small error need $n^{\Omega(\log n)}$ queries, more than any polynomial ([de Wolf, Section 2.4.2](https://arxiv.org/pdf/1907.09415v6#page=31)). [Simon's problem](/learn/simon/) has an exponential gap.
 
 </Depth>
+
+In the lab, "Hidden string" is the secret s: 101 means that the first and the third bit count. The last wire, q3, is the target. Each CNOT is there for one 1 in s, and all the CNOTs together are one use of the oracle. For 000 there is no CNOT, because this oracle does nothing. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
 
 <Lab title="Decode a secret string" intro="Pick a hidden string and follow the gates of the oracle to the final reading." model={["Exact simulation", "Sampled from ideal model"]} notShown="The classical method, and oracles for other functions. The comparison counts uses of the oracle: one quantum query, or n classical queries. One query is not one gate.">
   <Guess {...guess} />

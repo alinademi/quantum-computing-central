@@ -195,12 +195,13 @@ export function ketOf(kind: Kind): string {
   return 'a random real state';
 }
 
-/** An amplitude for display: 2 decimals, a real minus sign, and no "-0.00". */
+/** An amplitude for display: 2 decimals and a real minus sign. Only an exact 0 or 1 shows as 0 or 1. */
 export function amp(x: number): string {
   if (Math.abs(x) < DUST) return '0';
-  if (Math.abs(1 - Math.abs(x)) < DUST) return x < 0 ? '−1' : '1';
+  const minus = x < 0 ? '−' : '';
+  if (Math.abs(1 - Math.abs(x)) < DUST) return `${minus}1`;
   const t = Math.abs(x).toFixed(2);
-  return (x < 0 && t !== '0.00' ? '−' : '') + t;
+  return t === '0.00' ? 'near 0' : t === '1.00' ? `near ${minus}1` : minus + t;
 }
 
 /** Percent for readouts. Never shows a real chance as 0% or 100%. */
@@ -213,6 +214,13 @@ export function percent(p: number): string {
   return `${v < 1 || v > 99 ? v.toFixed(1) : Math.round(v + 1e-9)}%`;
 }
 
+/** True when x has at most two decimals, so that showing two of them rounds nothing. */
+const twoDecimals = (x: number): boolean => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;
+/** A chance in a sentence: "50%", "about 48%", "under 0.1%". */
+export const chanceWord = (p: number): string => (twoDecimals(p) || !/^\d/.test(percent(p)) ? percent(p) : `about ${percent(p)}`);
+/** A coefficient in a sentence: "0.80", "about 0.71". */
+const coefficient = (x: number): string => (twoDecimals(x) ? amp(x) : `about ${amp(x)}`);
+
 /** A real one-qubit vector as a ket: "0.87|0⟩ + 0.50|1⟩", "|1⟩", "−0.50|0⟩ + 0.87|1⟩". */
 export function ketText(v: State): string {
   const terms = v.map((x, k) => ({ x: x.re, k })).filter(({ x }) => Math.abs(x) >= DUST);
@@ -224,18 +232,22 @@ export function ketText(v: State): string {
 }
 /** What the two results mean in the basis turned by deg degrees. */
 export const basisText = (deg: number): string => {
-  const b = turnedBasis(deg);
-  return `Result 0 is ${ketText(b[0])}. Result 1 is ${ketText(b[1])}.`;
+  const b = turnedBasis(deg), about = deg % 90 === 0 ? '' : 'about ';
+  return `Result 0 is ${about}${ketText(b[0])}. Result 1 is ${about}${ketText(b[1])}.`;
 };
 
 /** The Schmidt coefficients as shown: "0.80, 0.60", or just "1" for a product state (no second term). */
 export const lambdaText = (sd: Schmidt): string => (sd.rank === 1 ? amp(sd.lambda[0]) : `${amp(sd.lambda[0])}, ${amp(sd.lambda[1])}`);
 
+/** The entropy as shown: 0 for a product, 1 for two equal coefficients, else 2 decimals. */
+export const entropyText = (sd: Schmidt): string =>
+  sd.rank === 1 ? '0' : sd.lambda[0] - sd.lambda[1] < DUST ? '1' : entropy(sd.lambda).toFixed(2);
+
 /** The state's Schmidt coefficients, rank and entropy in words. */
 export function coefficientText(sd: Schmidt): string {
-  const e = entropy(sd.lambda).toFixed(2);
+  const e = entropyText(sd);
   if (sd.rank === 1) return 'Schmidt coefficient: 1. Schmidt rank 1: a product state, with no entanglement (entropy 0 bits).';
-  return `Schmidt coefficients: ${amp(sd.lambda[0])} and ${amp(sd.lambda[1])}. Schmidt rank 2: entangled (entropy ${e} bits).`;
+  return `Schmidt coefficients: ${coefficient(sd.lambda[0])} and ${coefficient(sd.lambda[1])}. Schmidt rank 2: entangled (entropy ${e === '1' ? '1 bit' : `about ${e} bits`}).`;
 }
 
 /** The verdict for one pair of settings, from the Born rule chances. */
@@ -244,11 +256,11 @@ export function verdict(ch: Chances, sd: Schmidt): string {
   if (off === 0) {
     if (sd.rank === 1) return 'A and B agree on every pair, and every pair is the same one: these are Schmidt bases, with a single term.';
     const [p, q] = [ch[0], ch[3]];
-    return `A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances ${percent(p)} and ${percent(q)}: the coefficients ${amp(Math.sqrt(p))} and ${amp(Math.sqrt(q))}, since a pair's chance is |coefficient|².`;
+    return `A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances ${chanceWord(p)} and ${chanceWord(q)}: the coefficients are ${coefficient(Math.sqrt(p))} and ${coefficient(Math.sqrt(q))}, since a pair's chance is |coefficient|².`;
   }
   if (same === 0) return 'A and B differ on every pair. Turn B by 90° and they agree on every pair: these are Schmidt bases, with B\'s two results named the other way round.';
   const near = off < 0.01 ? ' (very close)' : '';
-  return `A and B differ on ${percent(off)} of pairs, so these are not Schmidt bases${near}. Turn the bases to find settings where they agree on every pair.`;
+  return `A and B differ on ${chanceWord(off)} of pairs, so these are not Schmidt bases${near}. Turn the bases to find settings where they agree on every pair.`;
 }
 
 /** Full readout for the tool's live region. It names the start state. */
@@ -263,7 +275,7 @@ export function readout(kind: Kind, state: State, degA: number, degB: number, sh
 
 export const guess = makeGuess({
   question: 'For the lopsided pair, which choices give the same result on A and B every time, in the ideal model?',
-  choices: ['A: 0°, B: 0°', 'A: 0°, B: 45°', 'A: 45°, B: 45°'],
-  answer: [[0, 0], [0, 45], [45, 45]].findIndex(([a, b]) => differ(jointChances(lopsidedState(), turnedBasis(a), turnedBasis(b))) === 0),
-  why: 'At 0° on A and 45° on B, the two matched pairs have ideal chances 64% and 36%. The other two pairs have chance zero.',
+  choices: ['A: 45°, B: 0°', 'A: 0°, B: 45°', 'A: 45°, B: 45°'],
+  answer: [[45, 0], [0, 45], [45, 45]].findIndex(([a, b]) => differ(jointChances(lopsidedState(), turnedBasis(a), turnedBasis(b))) === 0),
+  why: 'Set “Turn A\'s basis” to 0° and “Turn B\'s basis” to 45°: the two matched pairs have ideal chances 64% and 36%, and the other two have 0%. With 45° on A and 0° on B, the results still differ on 2% of pairs.',
 });

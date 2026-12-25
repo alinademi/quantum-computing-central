@@ -2000,7 +2000,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | purification | watrous-2025-understanding | Hughston–Jozsa–Wootters theorem | https://arxiv.org/pdf/2507.11536v1#page=366 |
 | entanglement-entropy | aaronson-2018-qclec | Section 11.2.1, Entanglement Entropy | https://www.scottaaronson.com/qclec.pdf#page=79 |
 | entanglement-entropy | wilde-qit | Section 11.2.1, Marginal Entropies of a Pure Bipartite State | https://arxiv.org/pdf/1106.1445v8#page=325 |
-| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 14–16) | https://arxiv.org/abs/quant-ph/9511030v1 |
+| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 15–16) | https://arxiv.org/pdf/quant-ph/9511030v1#page=5 |
 | separability | horodecki-1996-ppt | Theorem 3, low-dimensional PPT criterion (p. 8) | https://arxiv.org/abs/quant-ph/9605038v2 |
 | separability | peres-1996-separability | Equations 1–7, partial transpose and example (pp. 2–3) | https://arxiv.org/abs/quant-ph/9604005 |
 | separability | watrous-tqi | Section 6.2.3, Bound entanglement and partial transposition | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360 |

@@ -395,7 +395,13 @@ test('presets: unit vectors with real amplitudes, made from 00 by the gates the 
   // Lopsided: 0.8|00> + 0.6|11> after the CNOT, then a Hadamard gate on B gives 0.8|0>|+> + 0.6|1>|->.
   const direct = q.tensor(q.ket0(), q.plus()).map((a, i) => q.add(q.scale(a, 0.8), q.scale(q.tensor(q.ket1(), q.minus())[i], 0.6)));
   closeS(s.lopsidedState(), direct);
-  assert.deepEqual(s.makeState('bell'), s.bellState());
+  assert.deepEqual(s.makeState('bell'), s.bellState()); assert.deepEqual(s.KINDS, ['lopsided', 'bell', 'product', 'random']);
+  closeS(s.makeState('lopsided'), [q.c(0.8 * S2), q.c(0.8 * S2), q.c(0.6 * S2), q.c(-0.6 * S2)]);
+  closeS(s.makeState('product'), [q.c(S2), q.c(S2), q.c(0), q.c(0)]);
+  // cos 30 |00> + sin 30 |11> at turns 0, and without hidden settings the same state.
+  closeS(s.makeState('random', { phi: 30, ta: 0, tb: 0 }), [q.c(Math.sqrt(3) / 2), q.c(0), q.c(0), q.c(0.5)]);
+  closeS(s.makeState('random'), [q.c(Math.sqrt(3) / 2), q.c(0), q.c(0), q.c(0.5)]);
+  assert.throws(() => s.schmidt([q.c(1), q.c(0)]), /expected two qubits/);
 });
 
 test('random states: hidden settings are the Schmidt angle and the Schmidt turns', () => {
@@ -439,10 +445,11 @@ test('percent never shows a real chance as 0% or 100%', () => {
   assert.equal(s.percent(1e-30), 'under 0.1%');
 });
 
-test('amp: 2 decimals, a real minus sign, no -0.00', () => {
+test('amp: 2 decimals, a real minus sign, and only an exact 0 or 1 shows as 0 or 1', () => {
   assert.equal(s.amp(0), '0'); assert.equal(s.amp(1), '1'); assert.equal(s.amp(-1), '−1');
   assert.equal(s.amp(0.8), '0.80'); assert.equal(s.amp(-0.6), '−0.60'); assert.equal(s.amp(S2), '0.71');
-  assert.equal(s.amp(-0.001), '0.00'); assert.equal(s.amp(1e-17), '0');
+  assert.equal(s.amp(-0.001), 'near 0'); assert.equal(s.amp(0.0021), 'near 0'); assert.equal(s.amp(1e-17), '0');
+  assert.equal(s.amp(0.9962), 'near 1'); assert.equal(s.amp(-0.9962), 'near −1'); assert.equal(s.amp(0.006), '0.01'); assert.equal(s.amp(-0.994), '−0.99');
 });
 
 test('ketText and basisText', () => {
@@ -451,8 +458,9 @@ test('ketText and basisText', () => {
   assert.equal(s.ketText(s.turnedBasis(30)[1]), '−0.50|0⟩ + 0.87|1⟩');
   assert.equal(s.ketText(s.turnedBasis(135)[0]), '−0.71|0⟩ + 0.71|1⟩');
   assert.equal(s.ketText(s.turnedBasis(90)[1]), '−|0⟩');
+  assert.equal(s.basisText(120), 'Result 0 is about −0.50|0⟩ + 0.87|1⟩. Result 1 is about −0.87|0⟩ − 0.50|1⟩.');
   assert.equal(s.basisText(0), 'Result 0 is |0⟩. Result 1 is |1⟩.');
-  assert.equal(s.basisText(30), 'Result 0 is 0.87|0⟩ + 0.50|1⟩. Result 1 is −0.50|0⟩ + 0.87|1⟩.');
+  assert.equal(s.basisText(30), 'Result 0 is about 0.87|0⟩ + 0.50|1⟩. Result 1 is about −0.50|0⟩ + 0.87|1⟩.');
 });
 
 test('every readout names the start state, the coefficients and the settings, for every state and setting', () => {
@@ -492,9 +500,12 @@ test('verdicts: matched, swapped, and not matched', () => {
 });
 
 test('coefficientText: rank, coefficients and entropy', () => {
-  assert.equal(s.coefficientText(s.schmidt(s.lopsidedState())), 'Schmidt coefficients: 0.80 and 0.60. Schmidt rank 2: entangled (entropy 0.94 bits).');
-  assert.ok(s.coefficientText(s.schmidt(BELL)).includes('entropy 1.00 bits'));
-  assert.ok(s.coefficientText(s.schmidt(s.productState())).includes('rank 1: a product state'));
+  assert.equal(s.coefficientText(s.schmidt(s.lopsidedState())), 'Schmidt coefficients: 0.80 and 0.60. Schmidt rank 2: entangled (entropy about 0.94 bits).');
+  assert.equal(s.coefficientText(s.schmidt(BELL)), 'Schmidt coefficients: about 0.71 and about 0.71. Schmidt rank 2: entangled (entropy 1 bit).');
+  assert.equal(s.coefficientText(s.schmidt(s.productState())), 'Schmidt coefficient: 1. Schmidt rank 1: a product state, with no entanglement (entropy 0 bits).');
+  // phi = 30: cos 30 = 0.8660, sin 30 = 1/2 exactly, entropy h(1/4) = 2 - (3/4) log2 3 = 0.8113.
+  assert.equal(s.coefficientText(s.schmidt(s.randomState({ phi: 30, ta: 17, tb: 101 }))), 'Schmidt coefficients: about 0.87 and 0.50. Schmidt rank 2: entangled (entropy about 0.81 bits).');
+  assert.deepEqual([s.lopsidedState(), BELL, s.productState()].map((x) => s.entropyText(s.schmidt(x))), ['0.94', '1', '0']);
 });
 
 test('shot counts in the readout add up', () => {
@@ -559,6 +570,41 @@ test('audit: almost-degenerate non-diagonal state retains orthogonality and reco
   assert.ok(Math.abs(q.inner(got.a[0], q.plus()).re) > 0.999);
 });
 
-test('audit: Guess independently follows 0.8|0+> + 0.6|1->', () => {
+test('audit: Guess independently follows 0.8|0+> + 0.6|1->, and no choice is the start setting, which the readout already rules out', () => {
+  assert.deepEqual(s.guess.choices, ['A: 45°, B: 0°', 'A: 0°, B: 45°', 'A: 45°, B: 45°']);
   assert.equal(s.guess.choices[s.guess.answer], 'A: 0°, B: 45°');
+  assert.equal(s.guess.question, 'For the lopsided pair, which choices give the same result on A and B every time, in the ideal model?');
+  assert.equal(s.guess.why, 'Set “Turn A\'s basis” to 0° and “Turn B\'s basis” to 45°: the two matched pairs have ideal chances 64% and 36%, and the other two have 0%. With 45° on A and 0° on B, the results still differ on 2% of pairs.');
+  // At 45, 0 the amplitudes are (0.8 + 0.6)/2 = 0.7 and (0.8 - 0.6)/2 = 0.1: 0.49, 0.01, 0.01, 0.49.
+  [0.49, 0.01, 0.01, 0.49].forEach((p, i) => close(s.jointChances(s.lopsidedState(), s.turnedBasis(45), s.turnedBasis(0))[i], p));
+  // At 45, 45: rows (1, 1)/sqrt2 and (-1, 1)/sqrt2 on both sides give half the pairs different.
+  close(s.differ(s.jointChances(s.lopsidedState(), s.turnedBasis(45), s.turnedBasis(45))), 0.5);
+});
+
+test('audit: whole readouts, to the last word', () => {
+  const x = s.lopsidedState(), A = 'Started as 00, then an RY gate on A (to 0.8 for 0 and 0.6 for 1), a CNOT from A to B, and a Hadamard gate on B, which gives 0.8|0⟩|+⟩ + 0.6|1⟩|−⟩. Schmidt coefficients: 0.80 and 0.60. Schmidt rank 2: entangled (entropy about 0.94 bits).';
+  const more = 'Turn the bases to find settings where they agree on every pair.';
+  assert.equal(s.readout('lopsided', x, 0, 0, [0, 0, 0, 0]), `${A} A's basis is turned 0°, B's 0°. A and B differ on 50% of pairs, so these are not Schmidt bases. ${more} No pairs sent yet.`);
+  assert.equal(s.readout('lopsided', x, 90, 135, [4, 0, 0, 6]), `${A} A's basis is turned 90°, B's 135°. A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances 36% and 64%: the coefficients are 0.60 and 0.80, since a pair's chance is |coefficient|². Pairs sent: 10. 10 agreed (4 as 00, 6 as 11), 0 differed (0 as 01, 0 as 10).`);
+  // B off by 1 degree: c01 = -0.8 sin 1, c10 = -0.6 sin 1 (up to sign), so sin^2(1 degree) = 0.0003 of pairs differ.
+  assert.equal(s.readout('lopsided', x, 0, 46, [0, 0, 0, 0]), `${A} A's basis is turned 0°, B's 46°. A and B differ on under 0.1% of pairs, so these are not Schmidt bases (very close). ${more} No pairs sent yet.`);
+  // B off by 10 degrees: sin^2(10 degrees) = 0.0302.
+  assert.equal(s.readout('lopsided', x, 0, 55, [1, 2, 3, 4]), `${A} A's basis is turned 0°, B's 55°. A and B differ on about 3% of pairs, so these are not Schmidt bases. ${more} Pairs sent: 10. 5 agreed (1 as 00, 4 as 11), 5 differed (2 as 01, 3 as 10).`);
+  assert.equal(s.readout('lopsided', x, 0, 135, [0, 0, 0, 0]), `${A} A's basis is turned 0°, B's 135°. A and B differ on every pair. Turn B by 90° and they agree on every pair: these are Schmidt bases, with B's two results named the other way round. No pairs sent yet.`);
+  assert.equal(s.readout('bell', s.bellState(), 20, 20, [0, 0, 0, 0]), "Started as 00, then a Hadamard gate on A and a CNOT from A to B, which gives (|00⟩ + |11⟩)/√2. Schmidt coefficients: about 0.71 and about 0.71. Schmidt rank 2: entangled (entropy 1 bit). A's basis is turned 20°, B's 20°. A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances 50% and 50%: the coefficients are about 0.71 and about 0.71, since a pair's chance is |coefficient|². No pairs sent yet.");
+  assert.equal(s.readout('product', s.productState(), 0, 45, [1, 0, 0, 0]), "Started as 00, then a Hadamard gate on B, which gives |0⟩|+⟩. Schmidt coefficient: 1. Schmidt rank 1: a product state, with no entanglement (entropy 0 bits). A's basis is turned 0°, B's 45°. A and B agree on every pair, and every pair is the same one: these are Schmidt bases, with a single term. Pairs sent: 1. 1 agreed (1 as 00, 0 as 11), 0 differed (0 as 01, 0 as 10).");
+  assert.equal(s.readout('random', s.randomState({ phi: 40, ta: 0, tb: 0 }), 0, 0, [0, 0, 0, 0]), "Started as 00, then an RY gate on A, a CNOT from A to B, and an RY gate on each qubit, all with random settings, which gives a random real state. Schmidt coefficients: about 0.77 and about 0.64. Schmidt rank 2: entangled (entropy about 0.98 bits). A's basis is turned 0°, B's 0°. A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances about 59% and about 41%: the coefficients are about 0.77 and about 0.64, since a pair's chance is |coefficient|². No pairs sent yet.");
+});
+
+test('audit: a rounded chance says about, an exact one does not', () => {
+  assert.deepEqual([0, 1, 0.5, 0.02, 0.1 + 0.2, 0.0302, 0.625, 0.0003, 0.9998].map(s.chanceWord), ['0%', '100%', '50%', '2%', '30%', 'about 3%', 'about 63%', 'under 0.1%', 'over 99.9%']);
+});
+
+test('audit: a random pair at its own Schmidt bases never differs, and an antidiagonal pair keeps rank 2', () => {
+  for (let ta = 0; ta < 180; ta += 5) for (let tb = 0; tb < 180; tb += 5) {
+    const x = s.randomState({ phi: 10, ta, tb }), t = s.schmidtTurns(x), ch = s.jointChances(x, s.turnedBasis(t.a), s.turnedBasis(t.b));
+    assert.deepEqual([ch[1], ch[2]], [0, 0], `${ta} ${tb}`);
+    const sd = s.schmidt(x);
+    close(sd.lambda[0], Math.cos(Math.PI / 18)); close(sd.lambda[1], Math.sin(Math.PI / 18)); assert.equal(sd.rank, 2);
+  }
 });

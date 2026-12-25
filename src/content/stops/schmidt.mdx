@@ -3,7 +3,7 @@ description: "Learn the Schmidt decomposition of bipartite pure states and how i
 answer: "The Schmidt decomposition writes any finite-dimensional pure state of two parts as a short sum of matched pairs from orthonormal bases. In those bases the two results always match, and the coefficients show how entangled the state is."
 myth:
   claim: "Whether a state is entangled depends on the basis you write it in."
-  truth: "It does not. The Schmidt coefficients stay the same when you change basis on either side, and a state is entangled exactly when it has more than one. A new basis changes how the state looks, not how entangled it is."
+  truth: "It does not. For a pure state of two parts, the Schmidt coefficients stay the same when you change basis on either side, and the state is entangled exactly when it has more than one. A new basis changes how the state looks, not how entangled it is."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,13 +13,13 @@ import SchmidtBases from '../../components/tools/SchmidtBases.astro';
 
 <Depth level="kid">
 
-Alice and Bob each hold one qubit of a pair in one shared pure state. Each has a dial that sets the question they ask their qubit. For most settings their answers sometimes disagree.
+Alice and Bob each hold one qubit of a pair. The pair as a whole is in one exact state. Each has a dial that sets the question they ask their qubit. For most settings their answers sometimes disagree.
 
 Here is the surprise. For any such pair, there is a setting for each dial where the answers match every time: Alice's first answer comes with Bob's first, her second with his second. How often each match happens depends on the pair.
 
 That short list of matches is the Schmidt decomposition. A Bell pair (started as 00, then a Hadamard gate on A and a CNOT) matches at many settings. A lopsided pair has a special matching setting on each dial, and one match is more likely. Swapping the answer names on both sides gives another matching setting. If only one match is left, the qubits are not entangled.
 
-Where the dial picture breaks: the disagreements are not noise or static. They come from the shared state and the two settings, and the right settings remove them.
+Where the dial picture breaks: the disagreements are not noise or static. They come from the shared state and the two settings, and the right settings remove them. One dial is also too simple: some pairs need a question that takes two dials on each side.
 
 </Depth>
 
@@ -31,6 +31,8 @@ That is the Schmidt decomposition: any finite-dimensional pure state of two part
 
 The number of terms is the Schmidt rank. Rank 1 is a product state. Two equal coefficients, as in a Bell pair, are the most entangled two qubits can be. A basis change on one side never changes the coefficients.
 
+This needs a pure state of two parts. With three parts there is no such sum in general. Take a qubit |0⟩ beside a Bell pair. In a three-way matched sum each part alone would have the same list of chances. Here the list is 100% for the first part and 50%, 50% for the others.
+
 </Depth>
 
 <Depth level="engineer">
@@ -41,11 +43,13 @@ $$
 |\psi\rangle = \sum_{i=1}^{r} \lambda_i\,|a_i\rangle|b_i\rangle,
 $$
 
-with $|a_i\rangle = \sum_j (u_i)_j|j\rangle$ and $|b_i\rangle = \sum_k (v_i)_k^{*}|k\rangle$, the complex conjugate of $v_i$. The rank $r \le \min(m, n)$ is the Schmidt rank, and $\sum_i \lambda_i^2 = 1$. The positive coefficients are unique up to order. When they are distinct, the corresponding Schmidt vectors are unique up to simultaneous reordering and $|a_i\rangle \to e^{i\theta_i}|a_i\rangle$, $|b_i\rangle \to e^{-i\theta_i}|b_i\rangle$. Vectors that complete either basis outside the nonzero terms are not fixed. When a $\lambda$ repeats, A's vectors for it can be any orthonormal basis of that eigenspace, and B's follow: $|b_i\rangle = \lambda_i^{-1}(\langle a_i|\otimes I)|\psi\rangle$. Example: $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle) = \tfrac{1}{\sqrt2}(|{+}{+}\rangle + |{-}{-}\rangle)$.
+with $|a_i\rangle = \sum_j (u_i)_j|j\rangle$ and $|b_i\rangle = \sum_k (v_i)_k^{*}|k\rangle$, the complex conjugate of $v_i$. The rank $r \le \min(m, n)$ is the Schmidt rank, and $\sum_i \lambda_i^2 = 1$. The positive coefficients are unique up to order. When they are distinct, the corresponding Schmidt vectors are unique up to simultaneous reordering and $|a_i\rangle \to e^{i\theta_i}|a_i\rangle$, $|b_i\rangle \to e^{-i\theta_i}|b_i\rangle$. Outside the nonzero terms, any orthonormal vectors can complete either basis. When a $\lambda$ repeats, A's vectors for it can be any orthonormal basis of the eigenspace of $\rho_A$ (below) for $\lambda^2$, and B's follow: $|b_i\rangle = \lambda_i^{-1}(\langle a_i|\otimes I)|\psi\rangle$. Example: $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle) = \tfrac{1}{\sqrt2}(|{+}{+}\rangle + |{-}{-}\rangle)$.
 
-Since $\rho_A = MM^\dagger = \sum_i \lambda_i^2\,|a_i\rangle\langle a_i|$, and $\rho_B = M^T M^{*} = \sum_i \lambda_i^2\,|b_i\rangle\langle b_i|$, the $\lambda_i^2$ are the shared nonzero eigenvalues of both [reduced states](/learn/partial-trace/). Completing the two sets to orthonormal bases and measuring A and B gives the pair $(i, j)$ with chance $|\lambda_i|^2$ if $i = j$ and 0 otherwise.
+Since $\rho_A = MM^\dagger = \sum_i \lambda_i^2\,|a_i\rangle\langle a_i|$, and $\rho_B = M^T M^{*} = \sum_i \lambda_i^2\,|b_i\rangle\langle b_i|$, the $\lambda_i^2$ are the shared nonzero eigenvalues of both [reduced states](/learn/partial-trace/). Completing the two sets to orthonormal bases and measuring A and B gives the pair $(i, j)$ with chance $\lambda_i^2$ if $i = j \le r$ and 0 otherwise.
 
 The state is a product exactly when $r = 1$. For two qubits (padding with a zero coefficient if needed), $\lambda_1\lambda_2 = |\det M| = |\psi_{00}\psi_{11} - \psi_{01}\psi_{10}|$, the test from [entanglement](/learn/entanglement/). A unitary on each side, $U \otimes V$, maps the bases and keeps every $\lambda_i$. Two pure states of the same spaces with the same coefficients differ only by such a pair. So the coefficients carry a pure state's entanglement, such as its [entropy](/learn/entanglement-entropy/) $-\sum_i \lambda_i^2 \log_2 \lambda_i^2$.
+
+Three or more parts have no such form in general. A sum $\sum_i \lambda_i|a_i\rangle|b_i\rangle|c_i\rangle$ with orthonormal sets gives each part alone the same nonzero eigenvalues $\lambda_i^2$. But in $|0\rangle\otimes\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$ the first part has the eigenvalue 1, and the other two have $\tfrac12, \tfrac12$.
 
 Example: $0.8|0\rangle|{+}\rangle + 0.6|1\rangle|{-}\rangle$ has $\lambda = (0.8, 0.6)$ and entropy about 0.94 bits. The Lab uses real amplitudes and bases only.
 

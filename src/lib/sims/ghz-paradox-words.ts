@@ -7,8 +7,8 @@ import { BASIS, PLAYERS, QUESTIONS, about, answers, needOdd, planOf, planWins, s
 /** Most rounds the tool holds. */
 export const MAX = 200;
 
-/** The line under the table of questions. */
-export const scoreLine = (w: number): string => `Your plan wins ${w} of 4. Every plan loses 1 or 3 of them.`;
+/** The line under the table of questions. The rule for every plan waits for the first change of plan: at the start it would rule out an answer to the Guess. */
+export const scoreLine = (w: number, changed: boolean): string => `Your plan wins ${w} of 4.${changed ? ' Every plan loses 1 or 3 of them.' : ''}`;
 
 /** The line under the classical team's wins: what a plan that wins w questions should win in n rounds. */
 export const expectLine = (n: number, w: number): string =>

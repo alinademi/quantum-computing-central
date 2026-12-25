@@ -40,7 +40,7 @@ const won = planWins(START), w = score(START);
         ))}
       </tbody>
     </table></ScrollTable>
-    <p data-score>{scoreLine(w)}</p>
+    <p data-score>{scoreLine(w, false)}</p>
   </div>
 
   <div class="qteam">
@@ -107,6 +107,7 @@ const won = planWins(START), w = score(START);
 
       const plan: Plan = [[0, 0], [0, 0], [0, 0]];
       bits.forEach((x) => { plan[+x.dataset.p!][+x.dataset.b!] = +x.querySelector('[data-v]')!.textContent! as Bit; });
+      let changed = plan.flat().some(Boolean);
       let shots: Shot[] = [], queue = 0, last = 0, raf = 0, seen = false, won = planWins(plan);
       let g = layout(0, 0);
 
@@ -148,7 +149,7 @@ const won = planWins(START), w = score(START);
           row.querySelector('[data-say]')!.textContent = trio(answers(plan, QUESTIONS[k]));
           row.querySelector('[data-res]')!.textContent = won[k] ? 'won ✓' : 'lost ✗';
         });
-        $('[data-score]').textContent = scoreLine(w);
+        $('[data-score]').textContent = scoreLine(w, changed);
         $('[data-cw]').textContent = `${t.classical} of ${t.n}`;
         $('[data-ce]').textContent = expectLine(t.n, w);
         $('[data-qw]').textContent = `${t.quantum} of ${t.n}`;
@@ -182,7 +183,7 @@ const won = planWins(START), w = score(START);
 
       bits.forEach((x) => x.addEventListener('click', () => {
         const p = +x.dataset.p!, b = +x.dataset.b!, v = (1 - plan[p][b]) as Bit;
-        plan[p][b] = v;
+        plan[p][b] = v; changed = true;
         x.querySelector('[data-v]')!.textContent = String(v);
         count(); paint();
         if (!raf) say(`${PLAYERS[p]} now says ${v} when asked ${b}. `);

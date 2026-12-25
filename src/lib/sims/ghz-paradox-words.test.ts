@@ -4,7 +4,8 @@ import { planOf, type Plan, type Round } from './ghz-paradox.ts';
 import { guess, scoreLine, expectLine, onesLine, readout } from './ghz-paradox-words.ts';
 
 test('the lines beside the teams: score, expected wins and how often each player answered 1', () => {
-  assert.equal(scoreLine(3), 'Your plan wins 3 of 4. Every plan loses 1 or 3 of them.');
+  assert.equal(scoreLine(1, false), 'Your plan wins 1 of 4.'); // at the start: nothing that rules out an answer to the Guess
+  assert.equal(scoreLine(3, true), 'Your plan wins 3 of 4. Every plan loses 1 or 3 of them.');
   assert.equal(expectLine(0, 3), 'its plan wins 3 of 4 questions');
   assert.equal(expectLine(1, 1), 'its plan wins 1 of 4 questions, so expect about 0.3');
   assert.equal(expectLine(50, 3), 'its plan wins 3 of 4 questions, so expect about 37.5');

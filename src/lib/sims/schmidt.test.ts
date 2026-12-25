@@ -596,6 +596,13 @@ test('audit: whole readouts, to the last word', () => {
   assert.equal(s.readout('random', s.randomState({ phi: 40, ta: 0, tb: 0 }), 0, 0, [0, 0, 0, 0]), "Started as 00, then an RY gate on A, a CNOT from A to B, and an RY gate on each qubit, all with random settings, which gives a random real state. Schmidt coefficients: about 0.77 and about 0.64. Schmidt rank 2: entangled (entropy about 0.98 bits). A's basis is turned 0°, B's 0°. A and B agree on every pair, so these are Schmidt bases. The two matched pairs have chances about 59% and about 41%: the coefficients are about 0.77 and about 0.64, since a pair's chance is |coefficient|². No pairs sent yet.");
 });
 
+test('audit: a coefficient or an amplitude below 1 never shows as 1', () => {
+  // cos 5° = 0.996195, sin 5° = 0.087156; cos 1° = 0.999848.
+  const st = [q.c(Math.cos(Math.PI / 36)), q.c(0), q.c(0), q.c(Math.sin(Math.PI / 36))];
+  assert.match(s.coefficientText(s.schmidt(st)), /^Schmidt coefficients: near 1 and about 0\.09\. /);
+  assert.equal(s.basisText(1), 'Result 0 is about 0.9998|0⟩ + 0.02|1⟩. Result 1 is about −0.02|0⟩ + 0.9998|1⟩.');
+});
+
 test('audit: a rounded chance says about, an exact one does not', () => {
   assert.deepEqual([0, 1, 0.5, 0.02, 0.1 + 0.2, 0.0302, 0.625, 0.0003, 0.9998].map(s.chanceWord), ['0%', '100%', '50%', '2%', '30%', 'about 3%', 'about 63%', 'under 0.1%', 'over 99.9%']);
 });

@@ -62,10 +62,13 @@ export const gap = (a: Matrix, b: Matrix): number =>
 
 // ---- Numbers as text
 
-/** "0.75", "−0.50": a fixed number of decimals, a real minus sign, never "−0". */
-export const num = (x: number, digits = 2): string => {
-  const t = x.toFixed(digits);
-  return Number(t) === 0 ? (0).toFixed(digits) : t.replace('-', '−');
+/** "0.75", "−0.50": two decimals, a real minus sign, never "−0". More decimals when two would show 0 or 1 for a value that is not. */
+export const num = (x: number): string => {
+  const near = [-1, 0, 1].find((k) => Math.abs(x - k) < 0.005);
+  if (near !== undefined && Math.abs(x - near) < 1e-9) return near.toFixed(2).replace('-', '−');
+  let d = 2;
+  while (near !== undefined && Number(x.toFixed(d)) === near) d++;
+  return x.toFixed(d).replace('-', '−');
 };
 /** Up to 4 decimals. Exact for every weight, eigenvalue and trace total here: with whole-percent sliders each is a multiple of 1/400. */
 export const exact = (x: number): string => String(Number(x.toFixed(4))).replace('-', '−');
@@ -300,7 +303,7 @@ export function describe(kind: Kind, v: number, theta: number, sample?: ReturnTy
   else if (ops && !verdict.keeps) parts.push(`The ideal chance to survive is ${chanceText(out.trace)}, and the survivors, rescaled to trace 1, sit at (x, z) ${isPoint(out.point)}.`);
   else {
     const r = Math.hypot(...out.point), t = num(r);
-    parts.push(`Out comes the point (x, z) ${isPoint(out.point)}, ${r > 1 - 1e-9 ? 'at distance 1 from the center: still a pure state' : t === '1.00' ? 'at distance just under 1 from the center: not quite pure' : `at distance ${Math.abs(r - Number(t)) < 1e-9 ? '' : 'about '}${t} from the center`}.`);
+    parts.push(`Out comes the point (x, z) ${isPoint(out.point)}, ${r > 1 - 1e-9 ? 'at distance 1 from the center: still a pure state' : `at distance ${Math.abs(r - Number(t)) < 1e-9 ? '' : 'about '}${t} from the center`}.`);
   }
 
   const eig = pairEigenvalues(kind, v);

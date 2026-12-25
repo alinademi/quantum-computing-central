@@ -16,12 +16,19 @@ export function chance(p: number): string {
   return `about ${v.toFixed(1)}%`;
 }
 
+/** Two decimals, or more when two would show 1.00 for an amplitude below 1. */
+const size = (x: number): string => {
+  let d = 2;
+  while (d < 9 && Number(x.toFixed(d)) === 1) d++;
+  return x.toFixed(d);
+};
+
 /** A real state: "|0⟩", "about 0.89|00⟩ + 0.45|11⟩". A real amplitude too small for two decimals is named after the sum. */
 export function ket(s: State): string {
   const terms = s.map((a, i) => ({ x: a.re, name: `|${i.toString(2).padStart(Math.log2(s.length), '0')}⟩` })).filter((t) => Math.abs(t.x) > DUST);
   if (terms.length === 1) return `${terms[0].x < 0 ? '−' : ''}${terms[0].name}`;
   const big = terms.filter((t) => Math.abs(t.x) >= 0.005), small = terms.filter((t) => Math.abs(t.x) < 0.005);
-  const sum = big.map((t, i) => `${i ? (t.x < 0 ? ' − ' : ' + ') : t.x < 0 ? '−' : ''}${Math.abs(t.x).toFixed(2)}${t.name}`).join('');
+  const sum = big.map((t, i) => `${i ? (t.x < 0 ? ' − ' : ' + ') : t.x < 0 ? '−' : ''}${size(Math.abs(t.x))}${t.name}`).join('');
   return `about ${sum}${small.map((t) => `, with under 0.005 on ${t.name}`).join('')}`;
 }
 

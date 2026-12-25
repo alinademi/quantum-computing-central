@@ -507,8 +507,9 @@ test('hermitianEigenvalues: the sum is the trace, the sum of squares is tr(M²),
 
 // ---- Words
 
-test('num uses a real minus sign and never shows −0', () => {
-  assert.equal(num(-0.5), '−0.50'); assert.equal(num(0.5), '0.50'); assert.equal(num(-0.0001), '0.00'); assert.equal(num(0.1234, 3), '0.123');
+test('num uses a real minus sign, never shows −0, and shows 0 or 1 only for 0 and 1', () => {
+  assert.equal(num(-0.5), '−0.50'); assert.equal(num(0.5), '0.50'); assert.equal(num(0.1234), '0.12');
+  assert.deepEqual([0, -0, 1e-12, -1 - 1e-12, 1, -0.0001, 0.004, 0.0051, 0.99619, -0.99996, 0.994].map(num), ['0.00', '0.00', '0.00', '−1.00', '1.00', '−0.0001', '0.004', '0.01', '0.996', '−0.99996', '0.99']);
   assert.equal(pointText([0, -1]), '(0.00, −1.00)');
 });
 
@@ -612,10 +613,10 @@ test('whole readouts, to the end: "=" only before exact numbers, no real chance 
   const low = (x: string) => `None is negative, so the map is completely positive, but they add to ${x}, not 1: the trace is not kept.`;
   const cases: [Kind, number, number, string][] = [
     ['flip', 25, 0, `Started as 0 with no gate, the qubit is |0⟩. Bit flip, p = 25%. 2 operators: K₀ = √0.75 · I, K₁ = √0.25 · X. ${KEEP}Out comes the point (x, z) = (0.00, 0.50), at distance 0.50 from the center. ${PAIR}0.75, 0.25, 0, 0. None is negative: a state.`],
-    ['flip', 1, 60, `${at(60)}Bit flip, p = 1%. 2 operators: K₀ = √0.99 · I, K₁ = √0.01 · X. ${KEEP}Out comes the point (x, z) ≈ (0.87, 0.49), at distance just under 1 from the center: not quite pure. ${PAIR}0.99, 0.01, 0, 0. None is negative: a state.`],
+    ['flip', 1, 60, `${at(60)}Bit flip, p = 1%. 2 operators: K₀ = √0.99 · I, K₁ = √0.01 · X. ${KEEP}Out comes the point (x, z) ≈ (0.87, 0.49), at distance about 0.995 from the center. ${PAIR}0.99, 0.01, 0, 0. None is negative: a state.`],
     ['damp', 36, 90, `Started as 0, then an RY turn of 90°, the qubit is |+⟩. Amplitude damping, γ = 36%. 2 operators: K₀ = diag(1, √0.64), K₁ = √0.36 · |0⟩⟨1|. ${KEEP}Out comes the point (x, z) = (0.80, 0.36), at distance about 0.88 from the center. ${PAIR}0.82, 0.18, 0, 0. None is negative: a state.`],
     ['drop', 100, 175, `${at(175)}Damping, drop left out, γ = 100%. One operator: K₀ = diag(1, √0). ${kept('0.00', 'The ideal chance to survive is 0.19%, and the survivors, rescaled to trace 1, sit at (x, z) = (0.00, 1.00). ')}${PAIR}0.5, 0, 0, 0. ${low('0.5')}`],
-    ['drop', 1, 5, `${at(5)}Damping, drop left out, γ = 1%. One operator: K₀ = diag(1, √0.99). ${kept('0.99', 'The ideal chance to survive is >99.99%, and the survivors, rescaled to trace 1, sit at (x, z) ≈ (0.09, 1.00). ')}${PAIR}0.995, 0, 0, 0. ${low('0.995')}`],
+    ['drop', 1, 5, `${at(5)}Damping, drop left out, γ = 1%. One operator: K₀ = diag(1, √0.99). ${kept('0.99', 'The ideal chance to survive is >99.99%, and the survivors, rescaled to trace 1, sit at (x, z) ≈ (0.09, 0.996). ')}${PAIR}0.995, 0, 0, 0. ${low('0.995')}`],
     ['drop', 100, 180, `Started as 0, then an RY turn of 180°, the qubit is |1⟩. Damping, drop left out, γ = 100%. One operator: K₀ = diag(1, √0). ${kept('0.00', 'Nothing survives this map for this start state. ')}${PAIR}0.5, 0, 0, 0. ${low('0.5')}`],
     ['shrink', -33, 0, `Started as 0 with no gate, the qubit is |0⟩. Shrink the ball, λ = −0.33. 4 operators: K₀ = √0.0025 · I, K₁ = √0.3325 · X, K₂ = √0.3325 · Y, K₃ = √0.3325 · Z. ${KEEP}Out comes the point (x, z) = (0.00, −0.33), at distance 0.33 from the center. ${PAIR}0.3325, 0.3325, 0.3325, 0.0025. None is negative: a state.`],
     ['shrink', -34, 270, `Started as 0, then an RY turn of 270°, the qubit is |−⟩. Shrink the ball, λ = −0.34. No set of operators in Kraus form gives this map, because it is not completely positive: the weight on "do nothing" would be −0.005, below 0. Out comes the point (x, z) = (0.34, 0.00), at distance 0.34 from the center. ${PAIR}0.335, 0.335, 0.335, −0.005. The lowest is negative, so the pair would predict an impossible negative probability. No physical process does this, even though one qubit alone comes out as a state.`],

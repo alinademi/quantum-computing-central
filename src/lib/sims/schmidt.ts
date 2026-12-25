@@ -219,13 +219,13 @@ const twoDecimals = (x: number): boolean => Math.abs(x * 100 - Math.round(x * 10
 /** A chance in a sentence: "50%", "about 48%", "under 0.1%". */
 export const chanceWord = (p: number): string => (twoDecimals(p) || !/^\d/.test(percent(p)) ? percent(p) : `about ${percent(p)}`);
 /** A coefficient in a sentence: "0.80", "about 0.71". */
-const coefficient = (x: number): string => (twoDecimals(x) ? amp(x) : `about ${amp(x)}`);
+const coefficient = (x: number): string => (twoDecimals(x) || amp(x) === 'near 1' ? amp(x) : `about ${amp(x)}`);
 
 /** A real one-qubit vector as a ket: "0.87|0⟩ + 0.50|1⟩", "|1⟩", "−0.50|0⟩ + 0.87|1⟩". */
 export function ketText(v: State): string {
   const terms = v.map((x, k) => ({ x: x.re, k })).filter(({ x }) => Math.abs(x) >= DUST);
   return terms.map(({ x, k }, n) => {
-    const mag = Math.abs(1 - Math.abs(x)) < DUST ? '' : Math.abs(x).toFixed(2);
+    const mag = Math.abs(1 - Math.abs(x)) < DUST ? '' : Math.abs(x).toFixed(Math.abs(x) > 0.995 ? 4 : 2);
     const sign = x < 0 ? (n ? ' − ' : '−') : n ? ' + ' : '';
     return `${sign}${mag}|${k}⟩`;
   }).join('');

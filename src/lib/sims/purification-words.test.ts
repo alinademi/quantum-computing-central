@@ -15,9 +15,9 @@ test('a ket: an exact basis state has no number, a rounded one says about, a tin
   assert.equal(ket(real(1, 0)), '|0⟩'); assert.equal(ket(real(0, -1)), '−|1⟩'); assert.equal(ket(real(0, 1, 0, 0)), '|01⟩');
   assert.equal(ket(real(Math.sqrt(0.8), 0, 0, Math.sqrt(0.2))), 'about 0.89|00⟩ + 0.45|11⟩');
   assert.equal(ket(real(-0.6, -0.8)), 'about −0.60|0⟩ − 0.80|1⟩');
-  assert.equal(ket(real(0.99999, -0.0049)), 'about 1.00|0⟩, with under 0.005 on |1⟩');
-  assert.equal(ket(real(0.00001, 1)), 'about 1.00|1⟩, with under 0.005 on |0⟩');
-  assert.equal(ket(real(0.005, 0.99999)), 'about 0.01|0⟩ + 1.00|1⟩');
+  assert.equal(ket(real(0.99999, -0.0049)), 'about 0.99999|0⟩, with under 0.005 on |1⟩');
+  assert.equal(ket(real(0.0049, -0.99999)), 'about −0.99999|1⟩, with under 0.005 on |0⟩');
+  assert.equal(ket(real(0.005, 0.99999)), 'about 0.01|0⟩ + 0.99999|1⟩');
   assert.equal(ket(real(1e-17, 1)), '|1⟩');
 });
 

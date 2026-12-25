@@ -216,17 +216,20 @@ const sameTruth = (a: Truth, b: Truth) => a.r === b.r && (a.r === 0 || (a.theta 
 /** The name of the preset these settings match, or null. At the center θ and φ do not matter; at a pole φ does not. */
 export const presetAt = (t: Truth): string | null => PRESETS.find((p) => sameTruth(p.t, t))?.name ?? null;
 
-/** Minus sign U+2212, two decimals, never "-0.00". */
+/** Minus sign U+2212, two decimals, never "-0.00". More decimals when two would show 0 or 1 for a value that is not. */
 export const num = (x: number): string => {
-  const s = Math.abs(x).toFixed(2);
-  return (x < 0 && s !== '0.00' ? '−' : '') + s;
+  const a = Math.abs(x), near = Math.round(a);
+  if (Math.abs(a - near) <= 1e-9) return (x < 0 && near ? '−' : '') + near.toFixed(2);
+  let d = 2;
+  while (Number(a.toFixed(d)) === near) d++;
+  return (x < 0 ? '−' : '') + a.toFixed(d);
 };
 /** A complex number to two decimals, like "0.25 − 0.13i". */
-export const cnum = (z: C): string => (Math.abs(z.im) < 0.005 ? num(z.re) : `${num(z.re)} ${z.im < 0 ? '−' : '+'} ${Math.abs(z.im).toFixed(2)}i`);
+export const cnum = (z: C): string => (Math.abs(z.im) <= 1e-9 ? num(z.re) : `${num(z.re)} ${z.im < 0 ? '−' : '+'} ${num(Math.abs(z.im))}i`);
 /** A distance: three decimals when small, so a shrinking error stays visible; a real one never shows as 0. */
 export const dist = (x: number): string => (x > DUST && x < 0.0005 ? 'under 0.001' : x < 0.1 ? x.toFixed(3) : x.toFixed(2));
 /** The length of the rebuilt vector: one that rounds to 1.00 but is not 1 says on which side it lies. */
-export const lenText = (l: number): string => (num(l) !== '1.00' || Math.abs(l - 1) <= DUST ? num(l) : l > 1 ? 'just above 1' : 'just under 1');
+export const lenText = (l: number): string => (l.toFixed(2) !== '1.00' || Math.abs(l - 1) <= DUST ? num(l) : l > 1 ? 'just above 1' : 'just under 1');
 /** An eigenvalue to two decimals; one too small to show says "just below 0" or "just above 0". Within the 1e-12 tolerance it is 0. */
 export const eigText = (x: number): string => (Math.abs(x) <= DUST || Math.abs(x) >= 0.005 ? num(x) : x < 0 ? 'just below 0' : 'just above 0');
 /** "(0.50, −0.12, 0.00)" */

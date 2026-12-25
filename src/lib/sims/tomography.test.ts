@@ -384,19 +384,19 @@ test('presets make the states they say, and the controls find them again', () =>
   assert.equal(t.presetAt({ theta: 90, phi: 0, r: 99 }), null);
 });
 
-test('numbers: two decimals, a real minus sign, never −0.00', () => {
-  assert.equal(t.num(-0.004), '0.00');
+test('numbers: two decimals, a real minus sign, never −0.00, and 0 or 1 only for 0 and 1', () => {
+  assert.deepEqual([-0.004, -1e-12, 1 + 1e-12, 0.998, -0.99996, 0.0051, 0.994, 1.2].map(t.num), ['−0.004', '0.00', '1.00', '0.998', '−0.99996', '0.01', '0.99', '1.20']);
   assert.equal(t.num(-0.5), '−0.50');
   assert.equal(t.num(1), '1.00');
   assert.equal(t.cnum(q.c(0.25, -0.125)), '0.25 − 0.13i');
-  assert.equal(t.cnum(q.c(0.25, 0.001)), '0.25');
+  assert.equal(t.cnum(q.c(0.25, 0.001)), '0.25 + 0.001i'); assert.equal(t.cnum(q.c(0.25, 1e-12)), '0.25');
   assert.equal(t.dist(0.0456), '0.046');
   assert.equal(t.dist(0.456), '0.46');
-  assert.equal(t.vecText([1, -0.001, 0.5]), '(1.00, 0.00, 0.50)');
+  assert.equal(t.vecText([1, -0.001, 0.5]), '(1.00, −0.001, 0.50)');
   assert.equal(t.eigText(-0.0004), 'just below 0');
   assert.equal(t.eigText(-0.05), '−0.05');
   assert.equal(t.eigText(0.0004), 'just above 0');
-  assert.deepEqual([0, -5e-13, 0.0051, 0.9999].map(t.eigText), ['0.00', '0.00', '0.01', '1.00']);
+  assert.deepEqual([0, -5e-13, 0.0051, 0.9999].map(t.eigText), ['0.00', '0.00', '0.01', '0.9999']);
   assert.deepEqual([0, 0.0004, 0.0006, 0.0999, 0.1].map(t.dist), ['0.000', 'under 0.001', '0.001', '0.100', '0.10']);
   assert.deepEqual([1, 1 + 1e-13, 1.004, 0.996, 1.006, 0.6].map(t.lenText), ['1.00', '1.00', 'just above 1', 'just under 1', '1.01', '0.60']);
   assert.equal(t.chosenText([true, true, true]), 'X, Y and Z');
@@ -515,7 +515,7 @@ test('whole readouts, to the end', () => {
   const err = (d: string, raw: string) => `Trace distance from the rounded state to the truth: ${d}. The raw matrix is not a state, so its error is a half trace-norm error: ${raw}.`;
   const cases: [Truth, Chosen, t.Tally, string][] = [
     [T(90, 0, 100), ALL, { plus: [100, 53, 45], total: [100, 100, 100] }, `Each fresh copy is made as |+⟩ (started as 0, then a Hadamard gate). 100 shots in each of X, Y and Z (300 copies in all). Rebuilt Bloch vector (1.00, 0.06, −0.10), length 1.01. ${out('just below 0', '(0.99, 0.06, −0.10)')} True Bloch vector (1.00, 0.00, 0.00). ${err('0.058', '0.058')}`],
-    [T(0, 0, 100), ALL, { plus: [501, 500, 1000], total: [1000, 1000, 1000] }, `Each fresh copy is made as |0⟩ (started as 0). 1000 shots in each of X, Y and Z (3000 copies in all). Rebuilt Bloch vector (0.00, 0.00, 1.00), length just above 1. ${out('just below 0', '(0.00, 0.00, 1.00)')} True Bloch vector (0.00, 0.00, 1.00). ${err('0.001', '0.001')}`],
+    [T(0, 0, 100), ALL, { plus: [501, 500, 1000], total: [1000, 1000, 1000] }, `Each fresh copy is made as |0⟩ (started as 0). 1000 shots in each of X, Y and Z (3000 copies in all). Rebuilt Bloch vector (0.002, 0.00, 1.00), length just above 1. ${out('just below 0', '(0.002, 0.00, 0.999998)')} True Bloch vector (0.00, 0.00, 1.00). ${err('0.001', '0.001')}`],
     [T(60, 40, 100), ALL, { plus: [8, 7, 7], total: [10, 10, 10] }, `Each fresh copy is made as Tilted pure state (started as 0, then an RY(60°) gate, then a phase gate P(40°)). 10 shots in each of X, Y and Z (30 copies in all). Rebuilt Bloch vector (0.60, 0.40, 0.40), length 0.82. ${IN} True Bloch vector (0.66, 0.56, 0.50). Trace distance from the rebuilt state to the truth: 0.098.`],
     [T(0, 0, 60), ALL, { plus: [5, 5, 8], total: [10, 10, 10] }, `Each fresh copy is made as Mix, 80% 0 (a source that makes 0 with chance 80%, else 1). 10 shots in each of X, Y and Z (30 copies in all). Rebuilt Bloch vector (0.00, 0.00, 0.60), length 0.60. ${IN} True Bloch vector (0.00, 0.00, 0.60). Trace distance from the rebuilt state to the truth: 0.000.`],
     [T(0, 0, 100), [true, false, true], { plus: [7, 0, 10], total: [10, 0, 10] }, `Each fresh copy is made as |0⟩ (started as 0). 10 shots in each of X and Z (20 copies in all). Rebuilt Bloch vector (0.40, 0.00, 1.00), length 1.08. ${out('−0.04', '(0.37, 0.00, 0.93)')} Y not measured. Even with the missing value at 0 the point is outside the ball, so no state matches these numbers exactly. True Bloch vector (0.00, 0.00, 1.00). ${err('0.19', '0.20')}`],
@@ -530,7 +530,7 @@ test('whole readouts, to the end', () => {
 });
 
 test('words at the edges: complex entries', () => {
-  assert.deepEqual([q.c(0.25, 0.5), q.c(-0.25, -0.01), q.c(0, 0.006), q.c(1, -0.004)].map(t.cnum), ['0.25 + 0.50i', '−0.25 − 0.01i', '0.00 + 0.01i', '1.00']);
+  assert.deepEqual([q.c(0.25, 0.5), q.c(-0.25, -0.01), q.c(0, 0.006), q.c(1, -0.004)].map(t.cnum), ['0.25 + 0.50i', '−0.25 − 0.01i', '0.00 + 0.01i', '1.00 − 0.004i']);
   assert.deepEqual([-30, 360, 725].map(t.wrap), [330, 0, 5]);
 });
 

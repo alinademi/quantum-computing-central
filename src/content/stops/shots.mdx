@@ -1,6 +1,6 @@
 ---
-description: "Repeat a qubit experiment at different shot counts to compare the measured fraction with its predicted odds."
-answer: "A shot is one execution of a preparation and measurement circuit, yielding one sample from its outcome distribution."
+description: "What one shot is, how to read the counts from many shots, and why four times as many shots halve the typical error."
+answer: "A shot is one run of a circuit from preparation to measurement. It gives one sample from the outcome distribution. With N independent shots, the typical error of a measured fraction shrinks like 1/√N, unless the chance is exactly 0 or 1."
 myth:
   claim: "Ten times as many shots gives ten times the accuracy."
   truth: "For independent shots at a fixed probability strictly between 0 and 1, reducing standard error tenfold requires a hundred times as many shots."
@@ -13,23 +13,27 @@ import ShotNoiseStudy from '../../components/tools/ShotNoiseStudy.astro';
 
 <Depth level="kid">
 
-Imagine a bag containing equal numbers of two kinds of marble. Draw one, record its kind, then put it back and shake the bag. With four draws you may not get two of each. Across many hundred-draw batches, the fractions have a smaller typical spread around half. A particular larger batch can still be farther away. The more draws you make, the less the fraction tends to wobble.
+Imagine a bag with equal numbers of two kinds of marble. Draw one, record its kind, then put it back and shake the bag. Stack the records in two piles, one for each kind. This picture is called a histogram, and a taller pile means you saw that kind more often. With four draws the two piles may not be equal. In batches of a hundred draws, the share of each kind usually sits closer to half. A particular larger batch can still be farther away.
 
-There is a useful rule: four times as many independent draws at the same probability halves the root-mean-square error, and a hundred times as many cuts it to one tenth. The picture breaks because a quantum shot means preparing a fresh qubit, applying its instructions and measuring it. The marble analogy models the random draws, not the complex amplitudes that determine their probabilities.
+There is a useful rule. Four times as many independent draws from the same bag make the typical miss half as big. A hundred times as many make it one tenth. If every marble is the same kind, there is no miss at all. The lab calls the typical miss that the rule gives the predicted standard error, and the typical miss of the 64 batches it really draws the RMS error.
+
+Here is where the picture breaks. You cannot put a measured qubit back in the bag. Each shot prepares a fresh qubit, applies the same instructions and measures it once. The bag stands only for the chances of the results, not for the numbers in the qubit that set those chances.
 
 </Depth>
 
 <Depth level="student">
 
-Each shot runs the preparation and [measurement](/learn/measurement/) again. If a qubit has predicted probability p of giving 1, N independent shots give a count K of ones. The estimate K/N is random and can differ from p. Its typical spread, the standard error, is √(p(1−p)/N).
+Each shot runs the preparation and [measurement](/learn/measurement/) again on a fresh qubit. Count the results and draw one pile or bar for each result: that is a histogram. The share of shots in a pile estimates the chance of that result. If a qubit has probability p of giving 1, N independent shots give a count K of ones. The estimate K/N is random and can differ from p. Its typical spread, the standard error, is √(p(1−p)/N). Typical has an exact meaning here, the root mean square (RMS): square the error of each batch, average over many batches, then take the square root.
 
-At p = 0.5, 100 shots give a standard error of 0.05 (five percentage points); 400 shots give 0.025. For p = 0 or 1 there is no sampling spread. Four times more shots halves the typical error, so the law is 1/√N. More shots do not guarantee a closer answer in every single run. Try repeated independent batches and compare the measured errors to these [probability](/learn/probability/) predictions.
+At p = 0.5, 100 shots give a standard error of 0.05 (five percentage points); 400 shots give 0.025. The formula divides by √N, so four times as many shots halve the typical error. This holds for every p except 0 and 1, where there is no spread at all. More shots do not guarantee a closer answer in every single run.
+
+In a real run p is unknown, so people put K/N in its place. That fails near the ends. If 100 shots give no 1 at all, the formula then says standard error 0. But a qubit with p = 0.02 gives no 1 in about 13% of such runs. The lab repeats independent batches and compares their RMS error with the [probability](/learn/probability/) formula.
 
 </Depth>
 
 <Depth level="engineer">
 
-For independent identically prepared and measured ideal qubits, $K\sim\mathrm{Binomial}(N,p)$ and $\hat p=K/N$. The expectation is $p$ and variance is $p(1-p)/N$. Thus $\operatorname{sd}(\hat p)=\sqrt{p(1-p)/N}$. This follows by writing $K=\sum_{j=1}^{N}X_j$ for independent Bernoulli variables: $E[X_j]=E[X_j^2]=p$ and $\operatorname{Var}(X_j)=p-p^2$. Hence the variance of $K/N$ is the sum of the individual variances divided by $N^2$. The standard error is the root mean square error about the true $p$ and is zero for deterministic outcomes. A standard deviation is not a guaranteed error bound.
+For independent identically prepared and measured ideal qubits, $K\sim\mathrm{Binomial}(N,p)$ and $\hat p=K/N$. The expectation is $p$ and variance is $p(1-p)/N$. Thus $\operatorname{sd}(\hat p)=\sqrt{p(1-p)/N}$. This follows by writing $K=\sum_{j=1}^{N}X_j$ for independent Bernoulli variables: $E[X_j]=E[X_j^2]=p$ and $\operatorname{Var}(X_j)=p-p^2$. Hence the variance of $K/N$ is the sum of the individual variances divided by $N^2$. The standard error is the root mean square error about the true $p$ and is zero for deterministic outcomes. A standard deviation is not a guaranteed error bound. In a histogram with more than two outcomes, the count of each outcome on its own is binomial too, with that outcome's probability as $p$.
 
 A rigorous (conservative) probability bound for independent shots is Hoeffding's inequality:
 $$
@@ -37,11 +41,13 @@ $$
 $$
 For $0<\delta<1$, taking $N\ge\lceil\ln(2/\delta)/(2\epsilon^2)\rceil$ is sufficient for failure probability at most $\delta$, not necessarily the minimum number of shots.
 
-If outcomes are correlated or probabilities drift, the binomial model may be inaccurate. Independent shots with fixed noisy probability can still be binomial, but may estimate a different probability from the ideal circuit. Increasing N reduces independent sampling noise, not systematic error. Each simulated shot starts from the same ideal preparation. The tool compares the root mean square of errors across 64 separate batches with the predicted standard error for each N; the measured RMS is itself random.
+This bound needs no estimate of $p$. The formula for the standard error does, and with $\hat p=0$ or $1$ in place of $p$ it gives zero. That does not show that $p$ is exactly 0 or 1. If all $N$ shots give 0, the one-sided 95% upper confidence limit on $p$ is the solution of $(1-p)^N=0.05$, that is $1-0.05^{1/N}$, which is just below $3/N$ for large $N$.
+
+If outcomes are correlated or probabilities drift, the binomial model may be inaccurate. Independent shots with fixed noisy probability can still be binomial, but may estimate a different probability from the ideal circuit. Increasing N reduces independent sampling noise, not systematic error. Each simulated shot starts from the same ideal preparation $R_Y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$, so $p=\sin^2(\theta/2)$. The tool compares the root mean square of errors across 64 separate batches with the predicted standard error for each N; the measured RMS is itself random.
 
 </Depth>
 
-<Lab title="Repeat the experiment" intro="Choose the preparation angle, run fresh shots and compare observed frequencies with the predicted probability and standard error." model="Sampled from ideal model">
+<Lab title="Repeat the experiment" intro="The RY angle sets the chance of a 1: 0% at 0°, 50% at 90°, 100% at 180°. Run batches of fresh shots, then compare the typical (RMS) error of each batch size with the predicted standard error." model="Sampled from ideal model">
   <Guess {...guess} />
   <ShotNoiseStudy />
 </Lab>

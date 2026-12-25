@@ -30,5 +30,10 @@ export function shotStudy(angle:number,rand:()=>number,batches=64){
  });
 }
 
-const halfRatio=stderr(.5,shotSizes[1])/stderr(.5,shotSizes[0]);
-export const guess=makeGuess({question:'At p = 0.5, how does the predicted standard error change from 100 to 400 shots?',choices:['Half as large','Four times smaller','No change'],answer:Math.abs(halfRatio-.5)<1e-12?0:halfRatio<.3?1:2,why:'The variance falls by a factor of four, so its square root falls by a factor of two.'});
+// Four significant digits; ≈ marks a value that this rounding changed.
+export const shown=(x:number)=>{const t=Number(x.toPrecision(4));return (Math.abs(t-x)>1e-12?'≈ ':'')+t;};
+export type ShotRow=ReturnType<typeof shotStudy>[number];
+export const batchText=(angle:number,r:ShotRow)=>'Started as |0⟩, after RY('+angle+'°). One batch of '+r.n+' fresh shots: '+(r.n-r.ones)+' zeros and '+r.ones+' ones. Fraction of ones: '+shown(r.ones/r.n)+'. Ideal chance of a 1: '+shown(r.p)+'. Predicted standard error: '+shown(r.predicted)+'.';
+export const rowText=(r:ShotRow)=>'RMS error of '+r.batches+' batches: '+shown(r.error)+' · predicted standard error: '+shown(r.predicted);
+
+export const guess=makeGuess({question:'The chance of a 1 is 50%. You want a typical error one quarter as large. How many times as many shots do you need?',choices:['8 times','16 times','64 times'],answer:[8,16,64].findIndex(k=>Math.abs(stderr(.5,100*k)/stderr(.5,100)-1/4)<1e-12),why:'Four times as many shots halve the typical error, and four times as many again halve it once more. Keep “RY angle from |0⟩ (degrees)” at 90 and press “Run 64 batches at each size”: the table predicts 0.05 for 100 shots and 0.0125 for 1600.'});

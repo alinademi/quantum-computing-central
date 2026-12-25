@@ -7,24 +7,26 @@ import { shotSizes, shotAngles } from '../../lib/sims/shots.ts';
     <label>Show one batch of <select data-size>{shotSizes.map(n=><option value={n}>{n}</option>)}</select> shots</label>
     <button class="btn btn-sm" type="button" data-run>Run 64 batches at each size</button>
   </div>
-  <canvas aria-hidden="true"></canvas>
-  <p data-counts></p>
-  <p>Batch fractions (one dot per batch of independent shots)</p>
-  <canvas data-batches aria-hidden="true"></canvas>
-  <dl data-table></dl>
-  <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">Each dot is a fresh measurement, grouped by its result. The second picture uses the same 0-to-1 axis for every batch size; its dashed line is the ideal model probability. The table reports the root mean square error of 64 separate batches about the true probability and the predicted standard error (numbers rounded). They need not agree perfectly. Every simulated shot starts from the same ideal preparation; hardware noise is not modeled.</p>
+  <div class="results" data-results hidden>
+    <p>Histogram of one batch (one dot per shot, one pile per result)</p>
+    <canvas aria-hidden="true"></canvas>
+    <p>Fraction of ones in each batch (one dot per batch of independent shots)</p>
+    <canvas data-batches aria-hidden="true"></canvas>
+    <dl data-table></dl>
+  </div>
+  <p class="tool-readout" aria-live="polite">No shots yet. Press “Run 64 batches at each size”.</p>
+  <p class="note">The second picture uses the same 0-to-1 axis for every batch size; its dashed line is the ideal chance of a 1. The table compares the root mean square (RMS) error of 64 separate batches, measured from the ideal chance, with the predicted standard error. They need not agree perfectly. The sign ≈ marks a rounded number. Every simulated shot starts from the same ideal preparation; hardware noise is not modeled.</p>
 </qce-shot-noise-study>
 <script>
-  import { shotStudy } from '../../lib/sims/shots.ts';
-  import { fit, palette, dot, onResize, onTheme, onSeen, pct } from '../../lib/draw.ts';
+  import { shotStudy, batchText, rowText, type ShotRow } from '../../lib/sims/shots.ts';
+  import { fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
   class ShotNoiseStudy extends HTMLElement {
     connectedCallback(){
       const $=<T extends Element>(s:string)=>this.querySelector<T>(s)!;
       const angle=$<HTMLSelectElement>('[data-angle]'),size=$<HTMLSelectElement>('[data-size]'),canvas=$<HTMLCanvasElement>('canvas');
-      let results=shotStudy(+angle.value,Math.random),seen=true;
+      let results:ShotRow[]=[],seen=true;
       const draw=()=>{
-        if(!seen)return;
+        if(!seen||!results.length)return;
         const {ctx,w,h}=fit(canvas),p=palette(),r=results.find(r=>r.n===+size.value)!;
         ctx.clearRect(0,0,w,h);
         const half=w/2, pitch=Math.min(6,Math.sqrt((half-12)*(h-20)/r.n)*.9),cols=Math.max(1,Math.floor((half-12)/pitch)),base=h-22;
@@ -43,20 +45,23 @@ import { shotSizes, shotAngles } from '../../lib/sims/shots.ts';
         });
       };
       const update=()=>{
+        if(!results.length)return;
+        $<HTMLElement>('[data-results]').hidden=false;
         const r=results.find(r=>r.n===+size.value)!;
-        $('[data-counts]').textContent='Started as |0⟩, after RY('+angle.value+'°): '+r.ones+' ones of '+r.n+' shots; predicted '+pct(r.p)+'.';
-        $('[data-table]').replaceChildren(...results.map(v=>{const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=v.n+' shots';dd.textContent='Measured RMS '+v.error.toFixed(4)+' · predicted '+v.predicted.toFixed(4);div.append(dt,dd);return div;}));
-        $('.tool-readout').textContent='Started as |0⟩, after RY('+angle.value+'°). '+r.n+' shots: '+r.ones+' ones. Predicted standard error '+r.predicted.toFixed(4)+'.';draw();
+        $('[data-table]').replaceChildren(...results.map(v=>{const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=v.n+' shots';dd.textContent=rowText(v);div.append(dt,dd);return div;}));
+        $('.tool-readout').textContent=batchText(+angle.value,r);draw();
       };
       const run=()=>{results=shotStudy(+angle.value,Math.random);update();};
       angle.addEventListener('change',run);size.addEventListener('change',update);$('[data-run]').addEventListener('click',run);
-      onResize(this,draw);onTheme(draw);onSeen(this,v=>{seen=v;if(v)draw();});update();
+      onResize(this,draw);onTheme(draw);onSeen(this,v=>{seen=v;if(v)draw();});
     }
   }
   customElements.define('qce-shot-noise-study',ShotNoiseStudy);
 </script>
 <style>
   qce-shot-noise-study{display:grid;gap:var(--s3);min-width:0}
+  .results{display:grid;gap:var(--s3);min-width:0}
+  .results[hidden]{display:none}
   .controls{display:flex;flex-wrap:wrap;align-items:end;gap:var(--s2)}
   label{display:grid;gap:var(--s1);flex:1 1 8rem;min-width:0}
   select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);min-height:2.75rem}

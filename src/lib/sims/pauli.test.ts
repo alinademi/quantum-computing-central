@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { guess } from './pauli.ts';
+import { guess, lab } from './pauli.ts';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 import { unitaryError } from './gates.ts';
@@ -35,8 +35,34 @@ test('Pauli lab independent Bloch-coordinate and probability oracle for every na
       }
     }
   }
+  // By hand: Y sends (1, 1)/√2 to (−i, i)/√2. H adds to 0 and subtracts to −i, so the odds are 0 and 1.
+  assert.deepEqual(q.probs(run('pauli',{start:'+',axis:'Y',follow:'Hadamard'})[2].state!).map(p=>Math.round(p*1e12)/1e12), [0,1]);
   assert.equal(guess.choices[guess.answer], 'Always 1');
   const f=run('pauli',{start:'+',axis:'Z',follow:'Hadamard'})[2].state!;
   assert.equal(q.abs2(f[0]),0); // no forbidden shot even for u=0
   assert.deepEqual(q.sample(q.probs(f),1,()=>0),[0,1]);
+});
+
+test('controls, titles, notes and Guess text of the Pauli lab', () => {
+  assert.deepEqual(lab.controls.map(c=>[c.key,c.label,c.options.map(o=>o.value).join(' | ')]), [['start','Start state','0 | 1 | + | − | +i | −i'],['axis','Pauli gate','X | Y | Z'],['follow','Second operation','Repeat Pauli | Hadamard']]);
+  for (const axis of ['X','Y','Z']) for (const [follow,name,end] of [
+    ['Repeat Pauli',axis,'Two equal Pauli gates with no intervening measurement cancel.'],
+    ['Hadamard','H','H combines the amplitudes: some phase changes alter the resulting Z odds.'],
+  ]) assert.deepEqual(run('pauli',{start:'+i',axis,follow}).map(s=>[s.title,s.note]), [
+    ['Start state','Started as |+i⟩. Qubit 0 is on the left.'],
+    [`${axis} on q0`,`Started as |+i⟩, after ${axis}: the state below is before measurement.`],
+    [`${name} on q0`,`Started as |+i⟩, after ${name}: ${end}`],
+  ]);
+  assert.equal(guess.question, 'Start in |+⟩. Apply Y and then H. What does a Z measurement (0 or 1) give?');
+  assert.deepEqual(guess.choices, ['Always 0','Always 1','50% for each']);
+  assert.equal(guess.why, 'Y turns the arrow of |+⟩ to the opposite side, to |−⟩. H then turns |−⟩ into |1⟩. In the lab, set "Start state" to |+⟩, "Axis" to Y, "Second operation" to Hadamard and "Show state" to After second gate.');
+});
+test('amplitudes of all six states after X, Y and Z, with the signs and factors i written out by hand', () => {
+  const r = Math.SQRT1_2, c = q.c;
+  const want: Record<string,Record<string,q.State>> = {
+    X: { '0':[c(0),c(1)], '1':[c(1),c(0)], '+':[c(r),c(r)], '−':[c(-r),c(r)], '+i':[c(0,r),c(r)], '−i':[c(0,-r),c(r)] },
+    Y: { '0':[c(0),c(0,1)], '1':[c(0,-1),c(0)], '+':[c(0,-r),c(0,r)], '−':[c(0,r),c(0,r)], '+i':[c(r),c(0,r)], '−i':[c(-r),c(0,r)] },
+    Z: { '0':[c(1),c(0)], '1':[c(0),c(-1)], '+':[c(r),c(-r)], '−':[c(r),c(r)], '+i':[c(r),c(0,-r)], '−i':[c(r),c(0,r)] },
+  };
+  for (const axis of ['X','Y','Z']) for (const start of g.kets) state(run('pauli',{start,axis})[1].state!, want[axis][start]);
 });

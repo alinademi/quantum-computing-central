@@ -3,7 +3,7 @@ description: "Try X, Y and Z on six qubit states and see how each rotates the Bl
 answer: "The Pauli X, Y and Z gates are three basic one-qubit gates. Each corresponds to a half turn around a Bloch sphere axis, up to global phase."
 myth:
   claim: "Z does nothing because the 0/1 odds stay the same."
-  truth: "From |+⟩, Z then H gives 1 with certainty, while H alone gives 0."
+  truth: "From |+⟩, Z then H and then a measurement gives 1 with certainty, while H alone and then a measurement gives 0."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,25 +13,29 @@ import { guess } from '../../lib/sims/pauli.ts';
 
 <Depth level="kid">
 
-Picture an arrow fixed at the center of a ball. Spin the ball halfway around a line through its center and the arrow changes direction unless it lies along that line. There are three special lines: one left to right, one front to back, and one top to bottom. A half turn around each line is a different operation. The turn around the left-to-right line flips an arrow pointing up to one pointing down, and vice versa.
+Picture an arrow fixed at the center of a ball. Spin the ball halfway around a line through its center and the arrow changes direction unless it lies along that line. There are three special lines: one front to back, one left to right, and one top to bottom. A half turn around each line is a different operation.
 
-The gates for these turns are called X, Y and Z. X swaps the up and down states, so it flips the value of a qubit prepared as 0 or 1. Repeat any one of the turns without measuring in between and the arrow returns. The picture breaks because the arrow is a way of drawing an ideal qubit's amplitudes; there is no little spinning object inside the qubit.
+The gates for these turns are called X (around the front-to-back line), Y (around the left-to-right line) and Z (around the top-to-bottom line). X swaps the up and down states, so it flips the value of a qubit prepared as 0 or 1. It is the quantum version of NOT. Y swaps up and down too, but it also flips an arrow that points to the front, and X does not. Z leaves up and down alone. Repeat any one of the turns without measuring in between and the arrow returns.
+
+The picture breaks because the arrow is a way of drawing an ideal qubit's amplitudes; there is no little spinning object inside the qubit. The arrow also leaves something out: a gate can turn both amplitudes by the same angle, called a global phase. The arrow does not show it, and no measurement of the qubit does either.
 
 </Depth>
 
 <Depth level="student">
 
-The ideal Pauli gates X, Y and Z act as half turns of the [Bloch sphere](/learn/bloch/) around its x, y and z axes. As matrices they differ from those rotations by an overall phase. X is the quantum NOT: it exchanges the 0 and 1 amplitudes. Z leaves the 0 amplitude unchanged and changes the sign of the 1 amplitude. Y exchanges them, multiplying the new 0 amplitude by −i and the new 1 amplitude by i.
+The ideal Pauli gates X, Y and Z act as half turns of the [Bloch sphere](/learn/bloch/) around its x, y and z axes. As matrices they differ from those rotations only by a global phase, which no measurement of the qubit can see. X is the quantum NOT: it exchanges the 0 and 1 amplitudes. Z leaves the 0 amplitude unchanged and changes the sign of the 1 amplitude. Y exchanges them, multiplying the new 0 amplitude by −i and the new 1 amplitude by i.
 
-For an ideal qubit, all three gates undo themselves: applying X, Y or Z twice without measuring in between gives exactly the original amplitudes. Start in |0⟩ and X gives |1⟩. Start in |+⟩ and Z gives |−⟩. Z never changes the 0/1 odds; X and Y swap them. But Z followed by H on |+⟩ gives 1 with certainty, while H alone on |+⟩ gives 0.
+For an ideal qubit, all three gates undo themselves: applying X, Y or Z twice without measuring in between gives exactly the original amplitudes. Start in |0⟩ and X gives |1⟩. Start in |+⟩ and Z gives |−⟩. NOT is meant for 0 and 1 only: X leaves |+⟩ as it is, so it does not turn every state into its opposite. Z never changes the 0/1 odds; X and Y swap them. But on |+⟩, Z followed by H makes a measurement give 1 with certainty, while H alone makes it give 0.
 
 </Depth>
 
 <Depth level="engineer">
 
-X has rows $(0,1)$ and $(1,0)$; Y has rows $(0,-i)$ and $(i,0)$; Z is diagonal with entries $(1,-1)$. Each is Hermitian and unitary, and $X^2=Y^2=Z^2=I$. For distinct Paulis, $XY=iZ$ and $YX=-iZ$ (cyclic permutations give the other products).
+X has rows $(0,1)$ and $(1,0)$; Y has rows $(0,-i)$ and $(i,0)$; Z is diagonal with entries $(1,-1)$. Each is Hermitian and unitary, and $X^2=Y^2=Z^2=I$. Two different Paulis anticommute: $XY=iZ=-YX$, $YZ=iX=-ZY$ and $ZX=iY=-XZ$.
 
-With $R_P(\theta)=e^{-i\theta P/2}$, we have $R_P(\pi)=-iP$. The factor is global phase for this unconditional gate. Each Pauli conjugates the Bloch vector by a half turn about its axis: X sends $(x,y,z)$ to $(x,-y,-z)$, Y to $(-x,y,-z)$, and Z to $(-x,-y,z)$. This connects the [gate](/learn/gates/) matrix with the Bloch picture.
+The rotation by an angle $\theta$ about the axis of $P$ is $R_P(\theta)=e^{-i\theta P/2}$. Since $P^2=I$, it equals $\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,P$, so $R_P(\pi)=-iP$. The factor $-i$ is a global phase as long as the gate has no control qubit.
+
+The Bloch coordinates are the averages $x=\langle X\rangle$, $y=\langle Y\rangle$ and $z=\langle Z\rangle$. After the gate X, the average of $Y$ is $\langle XYX\rangle=-\langle Y\rangle$ and that of $Z$ is $\langle XZX\rangle=-\langle Z\rangle$, while $\langle X\rangle$ stays. So X sends $(x,y,z)$ to $(x,-y,-z)$, a half turn about the x axis. In the same way Y gives $(-x,y,-z)$ and Z gives $(-x,-y,z)$. This connects the [gate](/learn/gates/) matrix with the Bloch picture.
 
 </Depth>
 

@@ -25,16 +25,22 @@ export function nandTrace(name: string, a: number, b: number) {
 export const viaNand=(name:string,a:number,b:number)=>nandTrace(name,a,b).out;
 export const lab: Lab = {
   controls: [choice('gate','Logic gate',['NOT','AND','OR','XOR','NAND']), choice('a','Input A',['0','1']), choice('b','Input B',['0','1'],v=>v.gate!=='NOT')],
-  run: ({gate,a,b}) => [
-    details('Truth table','The output for each possible input; the selected inputs are shown in the next step.', (gate==='NOT'?['0','1']:['00','01','10','11']).map(s=>row(s,boolean(gate,+s[0],+(s[1]??'0'))))),
-    details('Selected inputs','Each gate gives one deterministic classical bit.',[row('A',a),...(gate==='NOT'?[]:[row('B',b)]),row(gate,boolean(gate,+a,+b))]),
-    details('NAND only','The same result, calculated using only NAND gates in order.',[...nandTrace(gate,+a,+b).trace.map((t,i)=>row('Gate '+(i+1),'NAND('+t.a+', '+t.b+') = '+t.out)),row('Output',viaNand(gate,+a,+b))])
-  ],
+  run: ({gate,a,b}) => {
+    const not=gate==='NOT';
+    // NOT has one input, so the start text must not name Input B.
+    const start='Logic gate: '+gate+', Input A: '+a+(not?'':', Input B: '+b);
+    return [
+      details('Truth table','Each line shows '+(not?'input A':'input A, input B')+' and then the output bit. The next step uses the inputs you chose.', (not?['0','1']:['00','01','10','11']).map(s=>row(s,boolean(gate,+s[0],+(s[1]??'0'))))),
+      details('Selected inputs','The same inputs always give the same output bit.',[row('A',a),...(not?[]:[row('B',b)]),row(gate,boolean(gate,+a,+b))]),
+      details('NAND only','The same result, calculated using only NAND gates in order.',[...nandTrace(gate,+a,+b).trace.map((t,i)=>row('Gate '+(i+1),'NAND('+t.a+', '+t.b+') = '+t.out)),row('Output',viaNand(gate,+a,+b))])
+    ].map(step=>({...step,start}));
+  },
 };
 
+const same = ['00', '01', '10', '11'].filter(s => boolean('OR', +s[0], +s[1]) === boolean('NAND', +s[0], +s[1])).length;
 export const guess = makeGuess({
-  question: 'What does NAND output if both input bits are 1?',
-  choices: ['0', '1', 'It depends on the last output'],
-  answer: ['0', '1'].indexOf(String(boolean('NAND', 1, 1))),
-  why: 'Set the gate to NAND and both inputs to 1. AND gives 1 and NAND flips that result.',
+  question: 'OR and NAND get the same two input bits. For how many of the four input pairs do they give the same output?',
+  choices: ['0', '1', '2', '3'],
+  answer: same,
+  why: 'OR gives 0 only for 00, and NAND gives 0 only for 11. So they agree on 01 and 10. In the lab, set "Logic gate" to OR and then to NAND, and compare the two tables of step 1.',
 });

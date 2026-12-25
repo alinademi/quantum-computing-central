@@ -26,6 +26,14 @@ test('all 25,938 combinations on the degree slider match a real-space rotation a
   state(steps[2].state!,steps[0].state!);
   // The displayed odds must match half of 1 minus the independent z coordinate.
   close(q.probs(steps[1].state!)[1],(1-expected[2])/2,3e-12);
+  if(angle%30===0)for(const [k,v3] of [[0,[x,y,z]],[1,expected],[2,[x,y,z]]] as const){
+   const rows=steps[k].rows!.slice(-3);
+   assert.deepEqual(rows.map(r=>r.label),['Bloch x','Bloch y','Bloch z']);
+   rows.forEach((r,i)=>close(Number(r.value),v3[i],1e-6));
+  }
  }
- assert.equal(guess.choices[guess.answer],'+X');
+ assert.match(lab.run({start:'0',axis:'Y',angle:'90'})[2].note,/: The inverse turn returns the state\.$/);
+ assert.deepEqual({...guess},{question:'Start in |0⟩ and rotate around Y by 120°. What is the chance of reading 1?',choices:['67%','75%','87%'],answer:1,why:'The amplitude for 1 is sin(120°/2) = sin 60° = √3/2, and its square is 3/4. To see it, keep Start state at |0⟩, set Axis to Y and set Angle (degrees) to 120°.'});
+ // By hand: the arrow ends at height z = cos 120° = −1/2, so the chance of 1 is (1 − z)/2 = 3/4.
+ assert.equal(guess.choices[guess.answer],(1+1/2)/2*100+'%');
 });

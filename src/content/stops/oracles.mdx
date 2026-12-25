@@ -40,7 +40,7 @@ Take AND of two bits. The bit oracle is one [Toffoli](/learn/toffoli/) gate: |11
 
 **From bit to phase.** Start the target in |−⟩ = (|0⟩ − |1⟩)/√2. If f(x) = 1, the XOR swaps |0⟩ and |1⟩, and |−⟩ becomes −|−⟩. So x gets the sign and the target stays |−⟩. This is [phase kickback](/learn/phase-kickback/). With target |0⟩ there is no sign. Instead, each x is linked to its own f(x): if f is not constant on the inputs you put in, they are now [entangled](/learn/entanglement/) with the target.
 
-**From phase to bit.** The phase oracle alone is not enough. The function f and its opposite, with every answer flipped, give signs that differ by −1 on the whole state, and no measurement can show that. A phase oracle that is switched on by a control qubit can do it.
+**From phase to bit.** The phase oracle alone is not enough. The function f and its opposite, with every answer flipped, give signs that differ by −1 on the whole state. This is a global phase, and no measurement can show it. A phase oracle that is switched on by a control qubit can do it.
 
 **Queries are not gates.** One use of the oracle is one query. To build the oracle, compute f with Toffoli and CNOT gates and [helper qubits](/learn/ancillas/), XOR the answer into y, and run the computation backward, so that the helpers return to 0. For some functions this takes a huge number of gates. So "few queries" does not mean "fast".
 

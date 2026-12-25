@@ -143,3 +143,35 @@ test('input errors name the entry and the limits of this lab', () => {
   assert.throws(() => labRows('1,101'), /Entry 2: use real and imaginary parts from -100 to 100/);
   assert.throws(() => labRows('1/2'), /Entry 1: .*parts from -100 to 100/);
 });
+
+test('every readout matches values worked out by hand for lists with no symmetry', () => {
+  // Rows of F4 by hand: (2+i)/2, (1-4i)/2, (-6-i)/2, (7+4i)/2. Squared lengths 1+4+9+17 = 31.
+  assert.deepEqual(labRows('1, 2i, -3, 4-i'), {
+    'Transform length N': '4',
+    'Direct DFT coefficients (positive exponent)': '≈ [1 + 0.5i, 0.5 - 2i, -3 - 0.5i, 3.5 + 2i]',
+    'Inverse DFT of the coefficients (recovers input)': '≈ [1 + 0i, 0 + 2i, -3 + 0i, 4 - 1i]',
+    'Input squared length (exact)': '31',
+    'DFT squared length': '≈ 31',
+    'Largest inverse reconstruction error': '≈ 0',
+    'Direct DFT complex multiplications': '16',
+    'Direct DFT complex additions': '12',
+    'FFT coefficients': '≈ [1 + 0.5i, 0.5 - 2i, -3 - 0.5i, 3.5 + 2i]',
+    'Largest DFT versus FFT error': '≈ 0',
+    'FFT complex multiplications': '4',
+    'FFT complex additions or subtractions': '8',
+    'Scalar normalization multiplications per transform': '4',
+    'Numerical precision': 'Rounded to 8 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).',
+  });
+  // N = 3: 1/√3 = 0.57735027, half of it 0.28867513, and no FFT rows.
+  const three = labRows('0,1,0');
+  assert.equal(three['Direct DFT coefficients (positive exponent)'], '≈ [0.57735027 + 0i, -0.28867513 + 0.5i, -0.28867513 - 0.5i]');
+  assert.equal(three['Inverse DFT of the coefficients (recovers input)'], '≈ [0 + 0i, 1 + 0i, 0 + 0i]');
+  assert.equal(three['Direct DFT complex multiplications'], '9');
+  assert.equal(three['Direct DFT complex additions'], '6');
+  assert.ok(!('FFT coefficients' in three));
+  // N = 1: the identity, with no FFT step.
+  const one = labRows('5-3i');
+  assert.equal(one['Direct DFT coefficients (positive exponent)'], '≈ [5 - 3i]');
+  assert.equal(one['FFT complex multiplications'], '0');
+  assert.equal(one['FFT complex additions or subtractions'], '0');
+});

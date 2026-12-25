@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, add, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
-import { g, type GMatrix } from './conjugate-transpose.ts';
-import { parseSpectralMatrix, toNumeric, spectralTolerance } from './spectral-theorem.ts';
+import { g, multiply, type GMatrix } from './conjugate-transpose.ts';
+import { parseSpectralMatrix, toNumeric, matrixGap, checkErrorText, spectralTolerance } from './spectral-theorem.ts';
 import { runMathLab } from './math-lab.ts';
 import { guess, matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
 
@@ -146,4 +146,28 @@ test('Given a tiny time, then small parts show as plain decimals, not in e notat
 test('lab shows the hand-worked square on both paths',()=>{
   const shown=Object.fromEntries(mathLab.run({h:'1 2;2 1',t:'1'}).map(r=>[r.label,r.value]));
   for(const [label,value] of Object.entries({'H² via eigenvalues (approx.)':'[5, 4] [4, 5]','H² via matrix multiplication (exact)':'[5, 4] [4, 5]'}))assert.equal(shown[label],value,label);
+});
+
+test('the three printed checks are the computed ones',()=>{
+  const text='100 100;100 100',h=parseSpectralMatrix(text),u=timeEvolution(h,10),x=parseSpectralMatrix('0 1;1 0');
+  const h2='99 37;37 5',a=parseSpectralMatrix(h2);
+  const unitary=matrixGap(matMul(dagger(u),u),I),square=matrixGap(matrixFunction(a,z=>mul(z,z)),toNumeric(multiply(a,a)));
+  assert.ok(unitary>0&&square>0,'choose inputs with rounding errors');
+  const shown=(h:string,t:string,label:string)=>mathLab.run({h,t}).find(r=>r.label===label)!.value;
+  assert.equal(shown(text,'10','max |U†U − I|'),checkErrorText(unitary));
+  assert.equal(shown(h2,'1','max |spectral H² − exact H²|'),checkErrorText(square));
+  for(const t of [1,2,0.7,10])
+    assert.equal(shown(text,String(t),'max |spectral exp − cosine-sine exp|'),checkErrorText(matrixGap(matrixFunction(x,z=>expi(t*z.re)),pauliXExponential(t))));
+});
+
+test('each wrong input gets its own message',()=>{
+  assert.throws(()=>matrixFunction(parseSpectralMatrix('0 1;0 0'),z=>z),{name:'InputError',message:'This spectral calculation requires a normal matrix (AA† = A†A).'});
+  for(const h of ['0 1;0 0','i 0;0 1'])
+    assert.throws(()=>mathLab.run({h,t:'1'}),{name:'InputError',message:'For this time evolution, H must equal its conjugate transpose.'});
+  for(const t of [NaN,Infinity,10.5,-10.5])
+    assert.throws(()=>timeEvolution(parseSpectralMatrix('0 1;1 0'),t),{name:'InputError',message:'Enter a time between -10 and 10.'});
+  assert.throws(()=>pauliXExponential(NaN),{name:'InputError',message:'The angle must be finite.'});
+  assert.throws(()=>mathLab.run({h:'5',t:'1'}),{name:'InputError',message:'Hermitian matrix H: enter a 2 by 2 matrix.'});
+  assert.throws(()=>mathLab.run({h:'0 1;1 0',t:'11'}),{name:'InputError',message:'Time: enter a decimal between -10 and 10.'});
+  assert.throws(()=>mathLab.run({h:'0 1;1 0',t:'x'}),{name:'InputError',message:'Time: enter a decimal number of at most 24 characters.'});
 });

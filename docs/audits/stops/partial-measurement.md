@@ -1,0 +1,73 @@
+# partial-measurement: adversarial audit (#651)
+
+[Issue #651](https://github.com/alinademi/quantum-computing-central/issues/651). Audited 2026-12-25 at commit 3b790ae0b47b85df68274a613571dbe073d9abd7. Line numbers in the first table refer to `src/content/stops/partial-measurement.mdx` at that commit. Earlier audit: [batch-03](../batch-03.md), section "Partial measurement", read only after the attack below.
+
+**Verdict:** FIX. No wrong number. Two P2, both fixed: the kid level said that the odds of the kept strings grow while they "keep their amplitudes", and the Guess named a setting that the lab does not have.
+
+**Scope (curriculum):** measure one qubit of many and work out the odds and the state left behind. Present at all three levels.
+
+## Claim ledger
+
+| ID | Exact claim (lines) | Type, hypotheses | Status | Attack tried and result | Evidence | Finding |
+|---|---|---|---|---|---|---|
+| pm-01 | The chance of a result is the sum of abs(amplitude)^2 over the strings that match it (2, 3, 30, 38 to 42) | Theorem; ideal standard measurement, unit pure state | PROVEN, SOURCE-VERIFIED | 500 random complex states, n = 2 to 5, any qubit: gap below 1e-15 | P1; Watrous PDF p. 56; Aaronson p. 38 | none |
+| pm-02 | After it only those strings are left, divided by the square root of the chance (3, 6, 32, 44) | Ideal projective update, chance above 0 | PROVEN, SOURCE-VERIFIED | A result with chance 0: the page excludes it at the engineer level, and the answer says "possible result" | P1; Watrous PDF pp. 56, 57 | none |
+| pm-03 | "Strings that do not match are dropped; the odds of the others grow"; "the strings left keep their amplitudes" (18, 22) | Same rule in plain words | FALSE together | The odds are the squared amplitudes: 0.36 becomes 0.6, not 0.36 | P1 | F1 |
+| pm-04 | Equal 00 and 11: 0 or 1 with equal chance; 0 leaves only 00 (20) | Worked example | PROVEN | none broke | P1 | none |
+| pm-05 | The other qubits can stay in superposition (6, 32) | Existence | PROVEN | "Can" is needed: with 00 and 11 the other qubit does end in one string | P1, pm-04 | none |
+| pm-06 | No string is picked until you measure, in standard quantum theory (22) | Interpretation, named as such | FALSE for a lone string | The state 000 always gives 000 | P1 | F3 |
+| pm-07 | 0.36, 0.48, 0.48, -0.64: q0 gives 0 with 36%, 1 with 64%; 0.6, 0.8 and 0.6, -0.8 are left (30, 32) | Worked example | PROVEN | Exact fractions: 9/25 and 16/25; the signs hold. The total 0.36 equals the first amplitude, so a reader with the wrong rule gets the right number | P1 | F3 |
+| pm-08 | Qubits set up on their own: the rest is left as it was, whatever q0 gives (32) | Product state | PROVEN | Complex phases, a certain qubit | P2 | none |
+| pm-09 | P_r is a projector on qubit k; the odds are the squared length of P_r psi; with qubit k first, the rest is left in phi_r over its length (38 to 44) | Theorem | PROVEN, SOURCE-VERIFIED | Middle qubit, not only the first | P1; Watrous PDF p. 56 | none |
+| pm-10 | The example with sqrt 3, -1, i, 1 over sqrt 6: 2/3 and 1/3, and the two states left (46) | Worked example | PROVEN, SOURCE-VERIFIED | Own complex numbers: 0.6667, (0.8660, -0.5) and 0.3333, (0.7071 i, 0.7071) | Watrous PDF p. 57 | none |
+| pm-11 | Relative phases survive (48) | Theorem | PROVEN | The factor is real and positive | P1 | none |
+| pm-12 | Qubit k first, then the rest, gives x with chance abs(alpha_x)^2 (49) | Theorem, chance of x_k above 0 | PROVEN | Zero branches; any order | P1 | none |
+| pm-13 | The rest is left the same for all possible results, up to a phase, exactly when the state is a product across the cut; else it is entangled (50) | Theorem, both directions | PROVEN | 500 states, 323 of them products, some with a certain qubit: no mismatch with the 2 by 2 minors | P2 | none |
+| pm-14 | Averaged over the result, any measurement on the rest has the same statistics; no message (51) | Theorem | PROVEN | Off-diagonal entries too, not only the odds: gap below 1e-15 | P3 | none |
+| pm-15 | An entangled part has no state vector of its own (52) | Theorem, pure whole | PROVEN, SOURCE-VERIFIED | A product part does have one; the page says "entangled" | P3; Watrous PDF p. 58 | none |
+| pm-16 | Lab text, cards, dots, Guess (56 to 59) | Samples of the ideal model | PROVEN; tested | See Lab | Lab | F2 |
+
+## Proofs
+
+**P1.** P_r keeps the strings with bit k = r. P_0 and P_1 are projectors, orthogonal to each other, and add up to the identity. The kets are orthonormal, so the squared length of P_r psi is the sum of abs(alpha_x)^2 over x_k = r; the two add up to 1. If it is p > 0, P_r psi / sqrt p has length 1, and every kept amplitude is divided by the same positive number. A later full measurement gives x with chance p abs(alpha_x)^2 / p. If p = 0, every alpha_x in the sum is 0. For several qubits, use the product of their projectors: it keeps the strings that match all the results, and the same lines hold.
+
+**P2.** Write psi = 0 phi_0 + 1 phi_1 with qubit k first. If psi = (a_0 0 + a_1 1) b, then phi_r = a_r b, so each possible result leaves b up to a phase. Other way: if one phi_r is 0, psi is a product. If both are not 0 and phi_1/abs(phi_1) = e^(ig) phi_0/abs(phi_0), then phi_1 = c phi_0 and psi = (0 + c 1) phi_0, a product. A pure state that is no product across the cut is entangled across it, by definition.
+
+**P3.** The state of the rest is rho = sum over r of phi_r phi_r*. After the measurement, not told the result, it is the sum of p_r times (phi_r/sqrt p_r)(phi_r/sqrt p_r)*, the same matrix, and rho fixes the odds of every measurement on the rest. If rho were one ket, phi_0 and phi_1 would be along one line, and by P2 psi would be a product.
+
+## Lab
+
+Old page, in Chromium: the 3 states and 3 qubits (9 cases, 18 cards). State line, each row (string, amplitude, chance, after), sum, state left, predicted counts and the full plot of 200 copies were compared with a separate script. No difference. The sums of the rounded chances match the rounded totals in all 18 cards. In 1,800 copies no string with chance 0 came up. The same on the new build: no difference.
+
+Mutation script: 249 changes, 62 not seen. After the new tests 29 of 247 are left, and none can change a number on the page: tests against a limit with "below" changed to "at most" or the like, where no value sits on the limit or both sides give the same (19); an inner product or a minimum with its two sides swapped, where only the size or the real part is used (3); special cases for chance 0 that the general line also gets right (2); the test for "=" or "≈" before a root, where one half is enough for every root on the page (2); and the branch with the words "a phase", which real amplitudes cannot reach (3). The texts of the cards, the plot labels and the "full" line were built in the page, where no unit test saw them. They are now in the lab file, wording unchanged, and tested.
+
+## Findings
+
+| ID | Severity | Where | Why | Fix |
+|---|---|---|---|---|
+| F1 | P2 | `partial-measurement.mdx:22` | "Keep their amplitudes" against "the odds of the others grow" | 409d45eb71a037271ef560720de60ba097a32ae7 |
+| F2 | P2 | `src/lib/sims/partial-measurement.ts:282` | "The uneven signed preset" is no label in the lab (it is "Uneven, with a minus sign"); "Square and add 0.36 and 0.48" can be read as the square of the sum, and "amplitudes whose first bit is zero" is about strings. Texts and edges without tests | e851195e67d0e5ca7f7e97fb7d3d466004f1ac39, 4f9821142aa5fba73aca094abfe092962612ad6d |
+| F3 | P3 | `partial-measurement.mdx:22, 30, 44` | The lone string; the total that equals the first amplitude; the answer speaks of "some qubits" but the engineer level only did one | 409d45eb71a037271ef560720de60ba097a32ae7, fd9c9055be0acf6d70583ed84438ca38e527c491 |
+
+## Source manifest
+
+Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for both. Copies are kept outside git; the same URLs return them.
+
+| Key | URL | Version | SHA-256 | Places checked |
+|---|---|---|---|---|
+| watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | v1, 498 pages | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | PDF pp. 55 to 58 |
+| aaronson-2018-qclec | https://www.scottaaronson.com/qclec.pdf | 260 pages | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | p. 38, section 5.3, eq. (5.1) |
+
+## Not checked
+
+- The MS Katas page named in the curriculum (the lesson does not link to it). Native screen readers (#587).
+
+## Changed claims, 2026-12-25, revision 4f9821142aa5fba73aca094abfe092962612ad6d
+
+| ID | New claim | Status | Evidence |
+|---|---|---|---|
+| pm-03b | The strings left still have amplitudes, all scaled up by the same factor (kid) | PROVEN | P1: the factor is 1/sqrt p, at least 1 |
+| pm-06b | When several strings have an amplitude, none is picked until you measure, in standard quantum theory (kid) | Interpretation, named as such | Watrous PDF p. 55: the vector gives chances, not a string |
+| pm-07b | It is only by chance that the total 0.36 equals the first amplitude (student) | PROVEN | 0.48 and 0.64 in place of these give 0.64, not 0.48 |
+| pm-02b | For several measured qubits: keep the strings that match all the results (engineer) | PROVEN | P1, last line |
+| pm-16b | Guess: in "Uneven, with a minus sign", q0 gives 0 with 36%: 0.1296 + 0.2304 = 0.36 | PROVEN | P1, exact fractions 9/25 |

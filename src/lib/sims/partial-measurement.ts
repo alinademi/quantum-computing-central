@@ -245,6 +245,19 @@ export function branch(s: State, k: number, r: Bit, n = size(s)): Branch {
   return { r, p, possible: true, sum, root: rootText(p), rows, left: ketText(leftover(s, k, r, n)) };
 }
 
+/** The chance line of a branch card. */
+export const sumLine = (b: Branch, k: number): string =>
+  b.possible ? `Chance (rounded): ${b.sum}` : `Chance: 0%. No string has q${k} = ${b.r}, so this never happens.`;
+/** The rescaling line of a branch card. */
+export const keepLine = (b: Branch): string => `Keep these strings and divide each amplitude by ${b.root}.`;
+/** Label of one half of the plot. */
+export const gaveText = (k: number, r: number): string => `q${k} gave ${r}`;
+/** The line under the plot. */
+export const legend = (k: number): string =>
+  `Each dot is one copy of the state. q${k} is measured first, then the other two qubits. The dot goes in the column of the full string the copy gave; the measured bit is underlined.`;
+/** Added to the readout when the plot holds MAX_COPIES. */
+export const FULL = ' The plot is full. Press Clear to start again.';
+
 /**
  * What the readout says before any copy is measured: the start state, the odds and both possible leftovers.
  * `start` names the start state; by default it is the state written out.
@@ -279,4 +292,10 @@ export function report(s: State, k: number, copies: readonly Copy[], start = ket
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "In the uneven signed preset, what is the chance q0 reads 0?", choices: ["36%", "50%", "64%"], answer: Math.round(100*odds(preset("signed").state,0)[0])===36 ? 0 : 2, why: "Square and add 0.36 and 0.48, the amplitudes whose first bit is zero."});
+const uneven = preset("signed"), choices = ["36%", "50%", "64%"];
+export const guess = makeGuess({
+  question: `Start state "${uneven.name}": ${uneven.start}. Measure only q0. What is the chance of 0?`,
+  choices,
+  answer: choices.indexOf(percent(odds(uneven.state, 0)[0])),
+  why: "Pick that state and q0 in the lab. The strings that start with 0 have amplitudes 0.36 and 0.48. Square each, then add: 0.1296 + 0.2304 = 0.36.",
+});

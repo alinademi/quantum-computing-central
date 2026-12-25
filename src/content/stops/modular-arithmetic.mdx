@@ -49,21 +49,21 @@ $$
 \gcd(x,y)=\gcd(y,x\bmod y).
 $$
 
-Indeed the common divisors of $x,y$ are precisely those of $y,x-qy$. The nonnegative remainder is strictly less than $y$, so repeated division terminates at a pair $(d,0)$ with $d=\gcd(a,b)$, including the case $(0,0)$. In the 48 and 18 example the successive pairs are $(18,12),(12,6),(6,0)$. The positive divisor hypothesis matters for the remainder operation: division modulo zero is undefined (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, Sections 8.2 and 8.6).
+Indeed the common divisors of $x,y$ are precisely those of $y,x-qy$. The nonnegative remainder is strictly less than $y$, so repeated division terminates at a pair $(d,0)$ with $d=\gcd(a,b)$, including the case $(0,0)$. In the 48 and 18 example the successive pairs are $(18,12),(12,6),(6,0)$. The step needs $y>0$ because a remainder on division by zero is undefined. See Lehman, Leighton and Meyer, *Mathematics for Computer Science*, Section 8.2 for Euclid's algorithm and Section 8.6 for congruence. That book uses moduli above 1; here $N=1$ is allowed too.
 
-For an integer $a$ and positive modulus $N$, the multiplicative order is
+For an integer $a$ and positive modulus $N$, the multiplicative order (Watrous, Shor's algorithm, Some basic number theory) is
 
 $$
 \operatorname{ord}_N(a)=\min\{r\in\mathbb Z_{>0}:a^r\equiv1\pmod N\}.
 $$
 
-It exists exactly when $\gcd(a,N)=1$ (Watrous, Shor's algorithm, Some basic number theory). If $a^r\equiv1\pmod N$, any common divisor of $a$ and $N$ divides 1, proving necessity. Conversely, Bézout's identity gives integers $s,t$ with $sa+tN=1$ when $\gcd(a,N)=1$, so $s$ is an inverse of $a$ modulo $N$. The $N+1$ powers $a^0,a^1,\ldots,a^N$ have only $N$ possible residues. So two of them agree, $a^u\equiv a^v\pmod N$ with $0\le u<v\le N$, and multiplication by $s^u$ gives $a^{v-u}\equiv1\pmod N$. Hence the order exists and is at most $v-u\le N$. For $N=1$ the sole residue 0 is also the residue of 1, so its order is 1. We start every modular power sequence with the identity residue $1\bmod N$ at exponent zero.
+It exists exactly when $\gcd(a,N)=1$. If $a^r\equiv1\pmod N$, any common divisor of $a$ and $N$ divides 1, proving necessity. Conversely, let $\gcd(a,N)=1$. Euclid's divisions, solved backward, write the gcd as $sa+tN=1$ with integers $s,t$ (Bézout's identity), so $s$ is an inverse of $a$ modulo $N$. The $N+1$ powers $a^0,a^1,\ldots,a^N$ have only $N$ possible residues. So two of them agree, $a^u\equiv a^v\pmod N$ with $0\le u<v\le N$, and multiplication by $s^u$ gives $a^{v-u}\equiv1\pmod N$. Hence the order exists and is at most $v-u\le N$. For $N=1$ the sole residue 0 is also the residue of 1, so its order is 1. We start every modular power sequence with the identity residue $1\bmod N$ at exponent zero.
 
 If $N=21,a=2$, the first return occurs at $r=6$. This is the least period of $a^x\bmod N$ for nonnegative integers $x$: $a^{x+r}\equiv a^xa^r\equiv a^x\pmod N$, and any period must return to the initial residue at $x=0$. For $a=2,N=4$, the sequence instead eventually stays at zero, showing why periodicity after a transient does not give multiplicative order.
 
 </Depth>
 
-Used in [order finding](/learn/order-finding/) and [Shor's algorithm](/learn/shor/), where the order of a modular power is the hidden number to recover.
+Used in [order finding](/learn/order-finding/) and [Shor's algorithm](/learn/shor/), where the order of a number modulo N is the hidden number to recover.
 
 <Lab title="Wrap, divide and find an order" intro="Choose two integers and a positive modulus. See exact residues, Euclid's divisions, and the modular power cycle if it exists." model="Math calculation">
   <Guess {...guess} />

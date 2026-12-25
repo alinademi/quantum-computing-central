@@ -2,7 +2,7 @@
 import { stableId } from '../../lib/uid.ts';
 // Measure one qubit of three: its odds are the summed |amplitude|² of the strings that agree, and the state left is those
 // strings divided by √P. Each dot is one simulated copy: that qubit is drawn first, then the rest from the state it left.
-import { PRESETS, QUBITS, branch, intro, ketText, restNames } from '../../lib/sims/partial-measurement.ts';
+import { PRESETS, QUBITS, branch, sumLine, keepLine, gaveText, legend, intro, ketText, restNames } from '../../lib/sims/partial-measurement.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
 const uid = stableId('pm-', Astro.url.pathname);
 const START = PRESETS.find((p) => p.id === 'signed')!, K = 0;
@@ -43,8 +43,8 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
             ))}
           </tbody>
         </table></ScrollTable>
-        <p data-sum>Chance (rounded): {b.sum}</p>
-        <p data-keep>Keep these strings and divide each amplitude by {b.root}.</p>
+        <p data-sum>{sumLine(b, K)}</p>
+        <p data-keep>{keepLine(b)}</p>
         <p data-left>Left behind: <span data-rest>{restNames(K, QUBITS)}</span> in <code>{b.left}</code></p>
       </section>
     ))}
@@ -57,11 +57,11 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
   </div>
 
   <figure>
-    <div class="groups" aria-hidden="true"><span data-g0>q{K} gave 0</span><span data-g1>q{K} gave 1</span></div>
+    <div class="groups" aria-hidden="true"><span data-g0>{gaveText(K, 0)}</span><span data-g1>{gaveText(K, 1)}</span></div>
     <canvas aria-hidden="true"></canvas>
     <figcaption>
-      <span class="key"><span class="k0" data-k0>q{K} gave 0</span><span class="k1" data-k1>q{K} gave 1</span><span class="kl">Born rule prediction</span></span>
-      <span data-legend>Each dot is one copy of the state. q{K} is measured first, then the other two qubits. The dot goes in the column of the full string the copy gave; the measured bit is underlined.</span>
+      <span class="key"><span class="k0" data-k0>{gaveText(K, 0)}</span><span class="k1" data-k1>{gaveText(K, 1)}</span><span class="kl">Born rule prediction</span></span>
+      <span data-legend>{legend(K)}</span>
     </figcaption>
   </figure>
 
@@ -70,7 +70,7 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
 </qce-partial-measure>
 
 <script>
-  import { PRESETS, QUBITS, MAX_COPIES, preset, branch, columns, intro, report, ketText, restNames, measureCopy, roomFor,
+  import { PRESETS, QUBITS, MAX_COPIES, preset, branch, sumLine, keepLine, gaveText, legend, FULL, columns, intro, report, ketText, restNames, measureCopy, roomFor,
     bits, type Bit, type Copy, type PresetId } from '../../lib/sims/partial-measurement.ts';
   import { abs2 } from '../../lib/quantum.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token } from '../../lib/draw.ts';
@@ -191,8 +191,8 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
           card.querySelector('table')!.hidden = !b.possible;
           card.querySelector<HTMLElement>('[data-keep]')!.hidden = !b.possible;
           card.querySelector<HTMLElement>('[data-left]')!.hidden = !b.possible;
-          card.querySelector('[data-sum]')!.textContent = b.possible ? `Chance (rounded): ${b.sum}` : `Chance: 0%. No string has q${k} = ${b.r}, so this never happens.`;
-          card.querySelector('[data-keep]')!.textContent = `Keep these strings and divide each amplitude by ${b.root}.`;
+          card.querySelector('[data-sum]')!.textContent = sumLine(b, k);
+          card.querySelector('[data-keep]')!.textContent = keepLine(b);
           card.querySelector('[data-rest]')!.textContent = rest;
           card.querySelector('[data-left] code')!.textContent = b.left;
         });
@@ -205,7 +205,7 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
 
       function say() {
         let t = report(state(), k, shots, preset(id).start);
-        if (shots.length >= MAX_COPIES) t += ' The plot is full. Press Clear to start again.';
+        if (shots.length >= MAX_COPIES) t += FULL;
         readout.textContent = t;
       }
 
@@ -245,10 +245,10 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
         $('[data-ket]').textContent = `|ψ⟩ ≈ ${ketText(p.state)}`;
         $('[data-about]').textContent = p.about;
         for (const r of [0, 1]) {
-          $(`[data-g${r}]`).textContent = `q${k} gave ${r}`;
-          $(`[data-k${r}]`).textContent = `q${k} gave ${r}`;
+          $(`[data-g${r}]`).textContent = gaveText(k, r);
+          $(`[data-k${r}]`).textContent = gaveText(k, r);
         }
-        $('[data-legend]').textContent = `Each dot is one copy of the state. q${k} is measured first, then the other two qubits. The dot goes in the column of the full string the copy gave; the measured bit is underlined.`;
+        $('[data-legend]').textContent = legend(k);
         clear(); cardsFor(); size();
         readout.textContent = intro(p.state, k, p.start);
       }

@@ -50,6 +50,12 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 The strongest attack that failed: random start states with extra workspace for 1, 2 and 3 input bits, to find more than N + 1 dimensions over all f. The rank was 3, 5 and 9.
 
+## After the ten lessons were joined
+
+"Any number of extra qubits" in place of "workspace". The numbers and the proof are the same. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 54 settings, 108 steps, 864 amplitudes and chances, 216 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 38 changes, 2 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 2 changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
@@ -58,7 +64,7 @@ The strongest attack that failed: random start states with extra workspace for 1
 - The full proof of the Holevo bound. It is reported from de Wolf's notes; the lesson that proves it is `holevo-bound`.
 - The scan of Holevo 1973 was not opened again. Batch 06 read it.
 
-## Changed claims, 2026-12-25, revision c18c460c6646453f0481101ff5df12b1d1bd15f5
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

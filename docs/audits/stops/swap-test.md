@@ -19,7 +19,7 @@ L = `src/content/stops/swap-test.mdx`, S = `src/lib/sims/swap-test.ts`.
 
 ## Proofs
 
-1. Before the measurement the state is ½\|0⟩(\|ψφ⟩ + \|φψ⟩) + ½\|1⟩(\|ψφ⟩ − \|φψ⟩). ⟨ψφ\|φψ⟩ = ⟨ψ\|φ⟩⟨φ\|ψ⟩ = F, so the brackets have squared length 2 ± 2F and p(0) = (1 + F)/2. F = 1 exactly for equal states up to a phase (Cauchy-Schwarz), so p(1) > 0 exactly for different ones. k independent runs all give 0 with chance ((1 + F)/2)^k, which grows with F.
+1. Write ψ and φ for the states a and b of the page. Before the measurement the state is ½\|0⟩(\|ψφ⟩ + \|φψ⟩) + ½\|1⟩(\|ψφ⟩ − \|φψ⟩). ⟨ψφ\|φψ⟩ = ⟨ψ\|φ⟩⟨φ\|ψ⟩ = F, so the brackets have squared length 2 ± 2F and p(0) = (1 + F)/2. F = 1 exactly for equal states up to a phase (Cauchy-Schwarz), so p(1) > 0 exactly for different ones. k independent runs all give 0 with chance ((1 + F)/2)^k, which grows with F.
 2. For ρ = (I + r·σ)/2 and the same with s, tr(ρ_rρ_s) = (1 + r·s)/2. The state cos(θ/2)\|0⟩ + e^(iφ)sin(θ/2)\|1⟩ has direction (sin θ cos φ, sin θ sin φ, cos θ).
 3. The ±1 results have mean F and variance 1 − F². Hoeffding as in the Hadamard test: 2ln(2/δ)/ε² runs.
 4. ⟨SWAP⟩ = tr(SWAP τ) is linear in the joint input τ, and tr(SWAP(ρ⊗σ)) = Σ ρ_ijσ_ji = tr(ρσ). For the singlet SWAP is −1, so p(0) = 0, while both reduced states are I/2 and tr(ρσ) = 1/2 would give 3/4.
@@ -39,7 +39,7 @@ All opened logged out on 2026-12-25, HTTP 200. Title and authors on each body ma
 
 A separate script with its own closed forms drove the page in Chromium: all 140 settings, step by step to the end, with 100 shots at the end. The odds agree with the hand values within the page's rounding, a real 0 is shown as 0%, and there was no console error. The controls are selects, so there is no text field to attack.
 
-One script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file: 63 changes, 1 not seen. Each unseen change was then run over every setting of the lab, with the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, with numbers compared to 1e-9 and every text compared. None changed a number, a text, the Guess or a draw. They are: the order of the two states in the squared overlap, which is symmetric.
+One script changed each condition, comparison, + − × ÷, index, real or imaginary part, order of two arguments and text of the lab file, one at a time, in a copy, and ran the lab's own test file: 66 changes, 5 not seen. Each unseen change was then run over every setting of the lab, with the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, with numbers compared to 1e-9 and every text compared. None changed a number, a text, the Guess or a draw. They are: the order of the two states in the squared overlap, which is symmetric, and four in the line that finds the Guess answer (the two wrong choices and a < at a limit that no choice meets).
 
 ## Findings
 
@@ -54,18 +54,24 @@ The earlier audit marks "section 3" of Buhrman et al. as checked at the source. 
 
 The strongest attack that failed: joint inputs that look like equal states qubit by qubit. The singlet breaks the formula only because the inputs are not independent, a condition the page already had.
 
+## After the ten lessons were joined
+
+The kid level says what a matrix row is, because the lab shows them. The engineer level calls the states a and b, as the answer, the student level and the lab do (φ is the azimuth there). Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0 and 512084a6f69da0ae0738a66d2544f7d71217c93b. The Guess offered 25%, 50%, 75% and 100%, and the text rules out all but 75%, because the two states are neither equal nor orthogonal. The choices are now 62.5%, 75% and about 85% (the value without the square). Changed in a444f9e5624134efe245655e36bb06e5aef05268.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 140 settings, 700 steps, 4760 amplitudes and chances, 280 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 66 changes, 5 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 5 changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
 - `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were run, not changed. The shared lab shows ideal odds as whole percents (37.5% reads 38%), under the heading "ideal probability (rounded)".
 
-## Changed claims, 2026-12-25, revision 2b08b9d75a99d337ed19ef11b995fe9604891661
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | st-11 | One result 1 in an ideal test proves the pure states different; a 0 proves nothing | PROVEN | Proof 1 |
 | st-12 | k zeros in a row: ((1 + F)/2)^k; 1/2^k only for F = 0; about 90% for F = 0.98, k = 10 | PROVEN | Proof 1; 0.99¹⁰ ≈ 0.904 |
-| st-13 | With \|⟨ψ\|φ⟩\| ≤ c < 1 for unequal states, the error is at most ((1 + c²)/2)^k; without a promise no fixed k is enough | PROVEN | Proof 1; F can be as close to 1 as you like |
+| st-13 | With \|⟨a\|b⟩\| ≤ c < 1 for unequal states, the error is at most ((1 + c²)/2)^k; without a promise no fixed k is enough | PROVEN | Proof 1; F can be as close to 1 as you like |
 | st-14 | \|0⟩ and ½\|0⟩ + (√3/2)\|1⟩: F = 1/4, chance 5/8, polar angle 120° | PROVEN | cos 60° = 1/2 |
 | st-15 | The pair is left entangled unless the states were equal | PROVEN | Proof 5 |
 | st-16 | Joint input τ: p(0) = (1 + tr(SWAP τ))/2; the singlet always gives 1 | PROVEN | Proof 4 |

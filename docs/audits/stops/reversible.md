@@ -58,6 +58,12 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 The strongest attack that failed: random memory and bath states with a random unitary, to find Q below k_BTΔS. The smallest Q/(k_BT) − ΔS found was 0.153, and the identity held to 2e-15.
 
+## After the ten lessons were joined
+
+"Helper bits" in place of "work bits" and "workspace", and their leftovers are records. NAND, NOT a, "Erasure" and "controlled SWAP", which the lab shows, are named at the kid level. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0 and 512084a6f69da0ae0738a66d2544f7d71217c93b.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 64 settings, 256 steps, 1536 amplitudes and chances, 320 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The four heat rows read ≈ 2.8710 × 10⁻²¹, ≈ 7.3688 × 10⁻²², ≈ 3.8280 × 10⁻²³ and ≈ 9.5699 × 10⁻²⁴. The one-change-at-a-time run was repeated on the lab file with the new display: 81 changes, 7 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 7 changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
@@ -66,13 +72,13 @@ The strongest attack that failed: random memory and bath states with a random un
 - Bennett 1973 was not opened. The method was read in Preskill, the credit in Li and Vitányi.
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision 2b08b9d75a99d337ed19ef11b995fe9604891661
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | rv-13 | (x, y) to (x, y ⊕ f(x)) is reversible for every f of finitely many bits; x to f(x) alone only for a bijection | PROVEN | Proof 1 |
 | rv-14 | Toffoli and constants give NAND and copies, so every finite Boolean calculation | PROVEN | Proof 2 |
-| rv-15 | t NAND and copy gates need 2t Toffoli gates and m CNOTs, with clean work bits | PROVEN | Proof 2 |
+| rv-15 | t NAND and copy gates need 2t Toffoli gates and m CNOTs, with clean helper bits | PROVEN | Proof 2 |
 | rv-16 | T = 2^k equal steps: at most k + 1 stored results, 3^k = T^(log₂3) steps | PROVEN and SOURCE-VERIFIED | Proof 2; a full search with 1 to 4 stored results reaches 1, 3, 7 and 15 steps; Preskill, pp. 18 and 19 |
 | rv-17 | Equality only for ΔS = 0; larger baths come as close as you like if the final memory state has full rank | PROVEN for the first part, SOURCE-VERIFIED for both | Proof 3; Reeb and Wolf, Corollary 4 and Proposition 8 |
 | rv-18 | For a reversible gate the bound is zero, which says nothing about real hardware | PROVEN | Proof 3 |

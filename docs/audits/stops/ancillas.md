@@ -20,8 +20,8 @@ L = `src/content/stops/ancillas.mdx`, S = `src/lib/sims/ancillas.ts`.
 ## Proofs
 
 1. If U returns |0⟩ and |1⟩ on the helper, linearity gives U|ψ⟩|h⟩ = h₀(V₀|ψ⟩)|0⟩ + h₁(V₁|ψ⟩)|1⟩, with V₀ and V₁ linear. For |h⟩ = |+⟩ this is a multiple of |+⟩ on the helper only if V₀|ψ⟩ = V₁|ψ⟩. If this holds for every |ψ⟩, U = V ⊗ I. V ⊗ I then acts as the identity on the helper and on everything it is linked to. CZ has V₀ = I and V₁ = Z, so it returns |0⟩ and |1⟩ but is not of this form.
-2. After the gates, t changes by (d ⊕ ab)c ⊕ dc = abc, and d by ab ⊕ ab = 0, on every basis state with factor 1. For d = 0 the last term is 0. For m controls: let P be the palindrome of Toffolis that adds x₁...x_(m−1) to the top helper, 2m − 5 gates. P is its own inverse. G adds (top helper)·x_m to t. Then G, P, G, P changes t by x₁...x_m and restores all helpers: 2 + 2(2m − 5) = 4(m − 2) gates. Checked on all basis states for m = 3 to 7. The clean ladder has 2(m − 2) + 1 = 2m − 3 gates.
-3. After three gates the state is the ideal one with an extra flip of t by dc. For a basis value of t the flipped part is orthogonal, so the overlap with the ideal is 1 − P(d = 1, c = 1) = 1 − p_c p_d, to be squared. The helper loses its coherence in the part with c = 1: 1 − p_c + p_c(p_d² + (1 − p_d)²) = 1 − 2p_c p_d(1 − p_d). The Bell pair has the same formula with p_d = 1/2. 200 random data and helper states with a random basis target agree to 2e-15.
+2. After the gates, t changes by (h ⊕ ab)c ⊕ hc = abc, and h by ab ⊕ ab = 0, on every basis state with factor 1. For h = 0 the last term is 0. For m controls: let P be the palindrome of Toffolis that adds x₁...x_(m−1) to the top helper, 2m − 5 gates. P is its own inverse. G adds (top helper)·x_m to t. Then G, P, G, P changes t by x₁...x_m and restores all helpers: 2 + 2(2m − 5) = 4(m − 2) gates. Checked on all basis states for m = 3 to 7. The clean ladder has 2(m − 2) + 1 = 2m − 3 gates.
+3. After three gates the state is the ideal one with an extra flip of t by hc. For a basis value of t the flipped part is orthogonal, so the overlap with the ideal is 1 − P(h = 1, c = 1) = 1 − p_c p_h, to be squared. The helper loses its coherence in the part with c = 1: 1 − p_c + p_c(p_h² + (1 − p_h)²) = 1 − 2p_c p_h(1 − p_h). The Bell pair has the same formula with p_h = 1/2. 200 random data and helper states with a random basis target agree to 2e-15.
 4. H on the data of (|0⟩|g₀⟩ + |1⟩|g₁⟩)/√2 gives the part |0⟩(|g₀⟩ + |g₁⟩)/2, so p(0) = (1 + Re⟨g₀|g₁⟩)/2. An operation on the helper alone does not change the averaged data state. If g_x = |x⟩ is measured in the |±⟩ basis, the data is (|0⟩ ± |1⟩)/√2, and Z on the result − gives |+⟩ again.
 5. For k = 2^r controls a tree makes k/2 + k/4 + ... + 2 = k − 2 ANDs in r − 1 layers, one Toffoli flips t, and r − 1 layers undo the ANDs: 2(k − 2) + 1 = 2k − 3 gates in 2r − 1 layers. In the ladder each gate shares a helper with the next one, so no two run together: 2k − 3 layers. For k = 8: 5 and 13.
 
@@ -52,6 +52,12 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 The strongest attack that failed: random complex states of all six qubits, with the helper entangled with everything, to find a link that the four gates change. The error was 0.
 
+## After the ten lessons were joined
+
+The helper bit is h, as in uncomputation, in place of d. CCCX and the menu "Protocol", which the lab uses, are explained. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 540 settings, 2430 steps, 93312 amplitudes and chances, 4860 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 113 changes, 10 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 10 changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
@@ -59,14 +65,14 @@ The strongest attack that failed: random complex states of all six qubits, with 
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 - `multi-controlled` on its own branch (#658) was read, not changed. This page says "clean" and "helper" as it does there.
 
-## Changed claims, 2026-12-25, revision c18c460c6646453f0481101ff5df12b1d1bd15f5
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
 | an-11 | Returning every pure helper state for every data state forces U = V ⊗ I; returning 0 and 1 is not enough | PROVEN | Proof 1 |
 | an-12 | 4(m − 2) Toffolis with m − 2 borrowed qubits, m ≥ 3, against 2m − 3 with clean ones | PROVEN; SOURCE-VERIFIED | Proof 2; Barenco et al., Lemma 7.2 |
-| an-13 | 1 − 2p_c p_d(1 − p_d) and (1 − p_c p_d)²; 1/2 and 1/4 for the Bell pair | PROVEN | Proof 3 |
+| an-13 | 1 − 2p_c p_h(1 − p_h) and (1 − p_c p_h)²; 1/2 and 1/4 for the Bell pair | PROVEN | Proof 3 |
 | an-14 | A copy in a helper makes H read 0 half of the time; undoing it first gives 0 every time; p(0) = (1 + Re⟨g₀\|g₁⟩)/2 | PROVEN | Proof 4 |
 | an-15 | A helper back at 0 can be measured and used again; reading, resetting or dropping a record does not repair the data; using a \|±⟩ result can | PROVEN; SOURCE-VERIFIED for reuse | Proof 4; Watrous |
 | an-16 | Tree against ladder: 2r − 1 and 2k − 3 layers, 5 and 13 for 8 controls | PROVEN | Proof 5 |
-| an-17 | Guess: 0 every time | PROVEN | d = 1, a = b = c = 1: (1 ⊕ 1)·1 = 0 |
+| an-17 | Guess: 0 every time | PROVEN | h = 1, a = b = c = 1: (1 ⊕ 1)·1 = 0 |

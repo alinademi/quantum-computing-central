@@ -77,13 +77,19 @@ All fixed in a40ce52303e85f16535e916e8da9c7013576586f.
 
 The strongest attack that failed: random records on up to 5 qubits and random inexact circuits W, to break the two formulas.
 
+## After the ten lessons were joined
+
+The kid level says what a matrix row is, because the lab shows them. "Helpers" in place of "workspace"; garbage is a record of the work. In the ordering tool the two helpers are h and k in place of s and t, because t is the target in the lessons next to it. Read h for s and k for t in the claims uncomputation-r01 to r05 above: the gates are the same, and the test runs all 30 orders on 8 inputs again. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0 and 512084a6f69da0ae0738a66d2544f7d71217c93b.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 4 settings, 30 steps, 416 amplitudes and chances, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
 - Bennett 1973 itself: no lawful free copy was opened. The construction is proved above, the credit rests on Li and Vitányi.
 - The shared lab shows ideal chances as whole percents (62.5% reads 63%), under the heading "ideal probability (rounded)". The row "Probability of 00" shows 0.625.
 
-## Changed claims, 2026-12-25, revision a40ce52303e85f16535e916e8da9c7013576586f
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

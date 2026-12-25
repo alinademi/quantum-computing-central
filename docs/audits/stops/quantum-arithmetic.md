@@ -55,6 +55,12 @@ All fixed in f8e3b7672e267a433b807d6466926c81aa91e9bd.
 
 The strongest attack that failed: equal numbers, both values of the flag and of the carry-out wire, and all inputs up to 5 bits, for circuits rebuilt from the papers.
 
+## After the ten lessons were joined
+
+The kid level says what a matrix row is, because the lab shows them. The carries are "leftover records", and q4 is named the helper. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0 and 512084a6f69da0ae0738a66d2544f7d71217c93b.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 96 settings, 1296 steps, 52224 amplitudes and chances, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
@@ -62,7 +68,7 @@ The strongest attack that failed: equal numbers, both values of the flag and of 
 - MS Katas RippleCarryAdder, named in the curriculum row, was not opened. No claim rests on it.
 - The shared lab shows ideal chances as whole percents, under the heading "ideal probability (rounded)".
 
-## Changed claims, 2026-12-25, revision f8e3b7672e267a433b807d6466926c81aa91e9bd
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

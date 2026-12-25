@@ -49,12 +49,18 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 The strongest attack that failed: random complex U in dimension 1 to 4 with random pure and mixed data, for both parts and for S in place of S†.
 
+## After the ten lessons were joined
+
+The kid level says what a matrix row is, because the lab shows them. The student level says what S† does. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0 and 512084a6f69da0ae0738a66d2544f7d71217c93b.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 120 settings (the menu keeps the angle for X and Z, so 60 of them differ), 660 steps, 2400 amplitudes and chances, 240 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 74 changes, 3 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 3 changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
 - `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were run, not changed. The shared lab shows ideal odds as whole percents (37.5% reads 38%), under the heading "ideal probability (rounded)".
 
-## Changed claims, 2026-12-25, revision 2b08b9d75a99d337ed19ef11b995fe9604891661
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

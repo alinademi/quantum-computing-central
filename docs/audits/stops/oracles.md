@@ -56,13 +56,19 @@ One script changed each condition, comparison, + − × ÷, index, real or imagi
 
 The strongest attack that failed: random complex inputs with random targets, to find a third target state that gives signs with no link. The purity formula in Proof 2 held to 2e-15.
 
+## After the ten lessons were joined
+
+Helpers "keep a record", not a trace; "polynomially many helpers" in place of "workspace"; the kid level names the oracle, "Bit flip" and "Phase flip" as in the menu; the student level says what CZ does here and what a global phase is. Changed in 9e1a0ca46f464bc7c0baeda802dd49ab6cb550f0 and 512084a6f69da0ae0738a66d2544f7d71217c93b.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 90 settings, 215 steps, 1380 amplitudes and chances, 450 detail rows, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such. The one-change-at-a-time run was repeated on the lab file with the new display: 200 changes, 6 not seen. Over all settings and the draws 0, 0.1, 0.25, 0.5, 0.7, 0.9 and 1 − 2⁻⁵³, none of the 6 changed a number, a text, the Guess or a draw.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.
 - `src/lib/draw.ts`, `gate-lab.ts` and `GateLab.astro` were run, not changed. The shared lab shows ideal odds as whole percents (12.5% reads 13%), under the heading "ideal probability (rounded)".
 - Nielsen and Chuang, named in the curriculum row, is a paid book and was not opened. No claim rests on it.
 
-## Changed claims, 2026-12-25, revision c18c460c6646453f0481101ff5df12b1d1bd15f5
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

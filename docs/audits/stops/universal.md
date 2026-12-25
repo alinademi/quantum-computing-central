@@ -64,6 +64,24 @@ All fixed in 88eb2ab0b29e304201c2d0dd3ec2b891a39ed4b9.
 
 The strongest attack that failed: a rational angle for the turn made of H and T. Its number u is not an algebraic integer.
 
+## Changed claims, 2026-12-25, revision 512084a6f69da0ae0738a66d2544f7d71217c93b
+
+| ID | New or changed claim | Status | Evidence |
+|---|---|---|---|
+| uv-13 | The product of T and HTH turns by about 62.8° about (c, s, c), never a fraction of a full turn; with H before and after, a second axis | PROVEN | Proof 2 |
+| uv-14 | H, S, CNOT reach finitely many gates for fixed n; H and Toffoli never come near S on the same qubits | PROVEN | Proof 4 |
+| uv-15 | One more qubit marks the real and imaginary part, and then H and Toffoli are enough | SOURCE-VERIFIED | Aharonov, pp. 2 and 3 |
+| uv-16 | The inverse condition in Solovay-Kitaev is not needed | SOURCE-VERIFIED (preprint) | Bouland and Giurgica-Tiron, p. 2 |
+| uv-17 | At least (4ⁿ − 1)/15 gates for almost all unitaries, exact, no extra qubits | PROVEN | Proof 6 |
+| uv-18 | A measurement chance changes by at most 2ε; for one qubit the Frobenius distance is √2 times the operator distance | PROVEN | Proofs 5 and 7 |
+| uv-19 | Guess: for 17° about y and at most four gates, no gate at all is nearest | PROVEN | The test multiplies all 120 lists of 1 to 4 gates |
+
+## After the ten lessons were joined
+
+The kid level says what a matrix row is, because the lab shows them. Changed in 512084a6f69da0ae0738a66d2544f7d71217c93b.
+
+The shared lab display changed with #657, so the page was run again in Chromium with another script, which has its own state vectors: 36 settings, 108 steps, 432 amplitudes and chances, 0 differences. Rounded details carry "≈", and minus signs and powers of ten are printed as such.
+
 ## Not checked
 
 - Screen reader (#587). Browsers other than Chromium.

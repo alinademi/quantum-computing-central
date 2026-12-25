@@ -68,6 +68,14 @@ test('after a Hadamard gate: r and 360 - r give the same odds, and P(0) falls fr
   for (let r = 1; r <= 180; r++) assert.ok(s.oddsAfterH(s.prepare(0, r))[0] < s.oddsAfterH(s.prepare(0, r - 1))[0]);
 });
 
+test('slider odds: both chances are (1 + cos r)/2 and (1 - cos r)/2, and match the gate simulation, at every whole degree', () => {
+  for (const r of degrees) {
+    const [p0, p1] = s.sliderOdds(r), sim = s.oddsAfterH(s.prepare(123, r));
+    close(p0, (1 + Math.cos(rad(r))) / 2, 2e-12); close(p1, (1 - Math.cos(rad(r))) / 2, 2e-12);
+    close(p0, sim[0], 3e-12); close(p1, sim[1], 3e-12);
+  }
+});
+
 // ---- Global phase cannot be seen
 
 test('global phase: no odds change, right away or after a Hadamard gate, for every slider pair', () => {
@@ -189,6 +197,7 @@ test('pile grid: every dot fits in the box, with the pitch capped', () => {
 test('percent: known values, and never a false 0% or 100%', () => {
   assert.equal(s.pct(0), '0%'); assert.equal(s.pct(1), '100%'); assert.equal(s.pct(0.5), '50%');
   assert.equal(s.pct(0.75), '75%'); assert.equal(s.pct(0.004), 'under 1%'); assert.equal(s.pct(0.996), 'over 99%');
+  assert.equal(s.pct(0.01), '1%'); assert.equal(s.pct(0.99), '99%');
   for (let k = 1; k < 10000; k++) assert.ok(!['0%', '100%'].includes(s.pct(k / 10000)));
   for (const r of degrees) {
     const p0 = s.oddsAfterH(s.prepare(0, r))[0];
@@ -282,4 +291,4 @@ test('Text: controlled RZ(p) = controlled P(p), then P(-p/2) on the control, for
 });
 
 import { guess as auditGuess } from "./phase.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Always 1"));
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["Always 0", "Always 1", "50/50"]); assert.equal(auditGuess.answer, 1); });

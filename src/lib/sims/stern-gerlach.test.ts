@@ -317,4 +317,4 @@ test('report: the theory share is the Born rule value at every setting', () => {
 });
 
 import { guess as auditGuess } from "./stern-gerlach.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Half"));
+test("audit: prediction has an independent expected answer", () => { assert.deepEqual(auditGuess.choices, ["None", "Half", "All"]); assert.equal(auditGuess.answer, 1); });

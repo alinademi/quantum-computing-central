@@ -21,7 +21,7 @@ Ideal quantum gates describe a family of these interactions. iSWAP exchanges the
 
 <Depth level="student">
 
-There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP. RXX and RZZ are Ising (XX and ZZ) interaction rotations; RZZ changes phases and can entangle a |++⟩ input. fSim can put 01 into a superposition of 01 and 10, and adds a phase to 11. Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with a maximally entangling operation at 90° for a suitable input, such as 00. It does not entangle every input. ECR is an echoed cross-resonance entangler: on 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
+There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP: it turns |01⟩ into (1+i)/2 |01⟩ + (1−i)/2 |10⟩, so each label then has chance 1/2. RXX and RZZ are Ising (XX and ZZ) interaction rotations; RZZ changes phases and can entangle a |++⟩ input. fSim can put 01 into a superposition of 01 and 10, and adds a phase to 11. Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with a maximally entangling operation at 90° for a suitable input, such as 00. It does not entangle every input. ECR is an echoed cross-resonance entangler: on 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
 
 Different hardware makes different interactions natural: trapped ions use MS-like gates, some cross-resonance superconducting devices use ECR, and tunable couplers support exchange and fSim-like operations. The lab models ideal matrices, not actual pulse errors.
 

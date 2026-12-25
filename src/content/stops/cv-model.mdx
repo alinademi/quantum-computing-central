@@ -1,9 +1,9 @@
 ---
-description: "Squeeze, displace and rotate a Gaussian mode of light, and inspect its continuous measurement uncertainty."
-answer: "Continuous-variable quantum computation encodes information in modes with continuous observables, rather than only finite-dimensional qubits."
+description: "How modes of light with continuous values x and p can compute, what Gaussian operations can and cannot do, and why finite energy sets limits."
+answer: "Continuous-variable quantum computing uses modes, for example of light. In each mode one measures quantities such as x and p that can take any real value. Displacing, rotating, squeezing and beam splitters are Gaussian operations. From Gaussian start states and with x and p measurements they can be simulated efficiently on a classical computer. Something non-Gaussian, such as a cubic phase, a Kerr gate or a special start state, is needed for more."
 myth:
-  claim: "A continuous observable provides unlimited readable classical information in one measurement."
-  truth: "Quantum measurement uncertainty, finite energy and finite precision limit accessible information."
+  claim: "A value that can be any real number lets one measurement read out unlimited information."
+  truth: "The energy is finite, so every state has some spread in x and in p. A mode with one photon on average can carry at most 2 bits per use, if sender and reader share no entanglement."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -13,25 +13,61 @@ import GaussianQuadrature from '../../components/tools/GaussianQuadrature.astro'
 
 <Depth level="kid">
 
-Imagine a spot of light described not by two possible values but by a cloud of possible measurement results. The cloud has a center and width in two directions. An optical device can move the center, rotate the cloud or squeeze it narrower in one direction while spreading it in the other. Light modes can perform calculations by passing through such devices and connecting to other modes. To build more general transformations or a universal encoded computer, those simple changes alone are insufficient; an extra non-Gaussian resource such as a nonlinear operation is needed. The picture breaks because the cloud is not a swarm of light particles: it illustrates measurement uncertainty. Real light has limited energy, so no squeeze is perfect and a single reading never gives unlimited information.
+A normal quantum bit gives one of two answers. A beam of light can also be measured in another way: the answer is a number that can be anywhere on a line.
+
+Picture a cloud on a map. The middle of the cloud shows the most likely answers, and its width shows how much the answers jump around. Some optical tools move the cloud. Some turn it. Some squeeze it: it gets thinner one way and longer the other way. Other tools mix two beams of light.
+
+With only these simple tools and simple clouds, an ordinary computer can follow everything that happens. For a full quantum computer you need more: a tool that bends the cloud into a different shape, or light that already has a different shape.
+
+The picture breaks here: the cloud is not a swarm of light particles. It shows how uncertain the answers are. And real light has limited energy, so no cloud can be squeezed to a perfectly thin line. One reading never holds endless information.
 
 </Depth>
 
 <Depth level="student">
 
-In continuous-variable computation, modes of light provide continuous quantum observables called quadratures, x and p, rather than two-level qubits. Vacuum has equal quadrature uncertainty. Squeezing reduces one variance and increases the other, displacement shifts the means without changing covariance, and rotation turns both the mean and uncertainty ellipse. Optical beam splitters can couple modes. For example, squeezing by r = ln 2 gives variances 1/8 and 2; displace by 1 along x and rotate 90°, and the means become 0 and 1 while the variances swap. Gaussian inputs, Gaussian operations and quadrature measurements with efficient classical control admit efficient classical descriptions at controlled numerical precision. A non-Gaussian resource such as Kerr nonlinearity lets ideal controls build more general transformations. A cubic phase gate is another non-Gaussian resource at the level of polynomial Hamiltonian control. The [uncertainty principle](/learn/uncertainty/) limits simultaneous precision, and finite energy and measurement precision matter. This lab models only a single pure Gaussian mode.
+A **mode** is one way light can vibrate, for example one beam with one color. For each mode you can measure two quantities, x and p, called **quadratures**. The result is a real number, not just 0 or 1. The two do not commute, so the [uncertainty principle](/learn/uncertainty/) limits them. With the units of this page, Δx·Δp is never below 1/2.
+
+**Gaussian states.** The empty mode, called **vacuum**, has mean 0 and variance 1/2 in both x and p. Its results follow a bell curve, also called a Gaussian. Three operations keep that shape:
+
+- **Displacement** moves the means. The variances stay the same.
+- **Squeezing** by r multiplies one variance by e⁻²ʳ and the other by e²ʳ.
+- **Rotation** turns the means and the whole ellipse of uncertainty.
+
+A **beam splitter** mixes two modes and also keeps the bell shape.
+
+**Example.** Squeeze vacuum with r = ln 2. The variance of x becomes 1/8 and that of p becomes 2. Now move by 1 along x and rotate by 90°. The means are now 0 for x and 1 for p, and the two variances have changed places.
+
+**Gaussian is not enough.** Start from Gaussian states, use only these operations and measure only x or p. Later steps may depend on earlier results. Then a classical computer can follow the means and variances efficiently. So this gives no large speedup. You need something **non-Gaussian**: a cubic phase, a Kerr gate (its strength depends on the number of photons), counting photons, or a start state that is not Gaussian.
+
+**Limit.** A state with one exact value of x would need infinite energy. Real squeezing is finite. It is often given in decibels: r = 1 means that the variance is e² ≈ 7.4 times smaller than in vacuum, about 8.7 dB. Every encoded value therefore has some blur, and errors must be corrected.
+
+The lab shows one mode with these three operations.
 
 </Depth>
 
 <Depth level="engineer">
 
-Use dimensionless quadratures $[x,p]=i$, vacuum covariance $I/2$, and symmetric covariance $V_{jk}=\langle\{R_j-\bar R_j,R_k-\bar R_k\}\rangle/2$. Squeezing gives variances $e^{-2r}/2$ and $e^{2r}/2$. Rotation O maps $V\mapsto OVO^T$ and $\bar R\mapsto O\bar R$; displacement shifts $\bar R$ and leaves V unchanged. Here $\det V=1/4$ and $\Delta x\Delta p=\sqrt{1/4+V_{xp}^2}\ge1/2$ for this pure single-mode Gaussian model. Gaussian light modes with Gaussian inputs, linear optics, squeezing and Gaussian measurements are efficiently described by means and covariance, with controlled numerical precision and efficient feedback. Gaussian controls generate only degree-at-most-two polynomial Hamiltonians. Adding a cubic phase resource $e^{i\gamma x^3}$ or Kerr evolution generates the polynomial Hamiltonian Lie algebra ([Lloyd and Braunstein](https://arxiv.org/abs/quant-ph/9810082)); turning these formal commutators into operation approximations requires suitable self-adjoint domains and convergence on the chosen states. Gaussian controls plus Kerr can also approximate universal qubit gates in finite photon-number encodings. This is not uniform approximation of every unitary on the full infinite-dimensional mode. Physical finite energy and measurement precision limit idealized operations.
+**Conventions.** $[x,p]=i$ ($\hbar=1$). Put $R=(x,p)^T$ with means $\bar R$, and let $V_{jk}=\tfrac12\langle\Delta R_j\Delta R_k+\Delta R_k\Delta R_j\rangle$ with $\Delta R=R-\bar R$. Vacuum has $V=I/2$. Some texts use $\hbar=2$, with vacuum variance 1.
 
-Unlike a [qudit](/learn/qudits/) or a two-level [photonic qubit](/learn/photonic/), the ideal CV mode spans an infinite-dimensional Hilbert space; its [universal gate set](/learn/universal/) requires specifying the transformation class or encoded subspace and the approximation criterion.
+**Gaussian unitaries.** They come from Hamiltonians of degree at most 2 in x and p, and act as $\bar R\mapsto S\bar R+d$, $V\mapsto SVS^T$. Here S is real and symplectic: $S\Omega S^T=\Omega$ with $\Omega=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ for each mode. Squeezing is $S=\operatorname{diag}(e^{-r},e^r)$, and rotation is $S=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$. A beam splitter applies one rotation to $(x_1,x_2)$ and the same rotation to $(p_1,p_2)$. Because $\det S=1$, a pure one-mode Gaussian state keeps $\det V=1/4$, so
+
+$$
+\Delta x\,\Delta p=\sqrt{\tfrac14+V_{xp}^2}\ \ge\ \tfrac12 .
+$$
+
+**Classical simulation.** For n modes the state is given by $2n$ means and a $2n\times2n$ matrix V. [Bartlett, Sanders, Braunstein and Nemoto (2002), Theorem 2](https://arxiv.org/pdf/quant-ph/0109047v2#page=4) show that a circuit can be simulated efficiently if it starts from displaced squeezed states, uses Gaussian unitaries and measurements of x or p, and lets later Gaussian operations depend on the results. Real numbers are kept to finite precision. Entanglement is allowed. Photon counting is not covered: squeezed light, beam splitters and photon counters give [Gaussian boson sampling](/learn/gbs/).
+
+**Beyond Gaussian.** A commutator with a polynomial of degree 2 or less never raises the degree. So Gaussian gates only make Gaussian gates. One Hamiltonian of higher degree changes this, for example a cubic phase $e^{i\gamma x^3}$ or a Kerr term $(x^2+p^2)^2$. Together with the Gaussian ones, repeated commutators give every Hermitian polynomial in the x and p of all modes ([Lloyd and Braunstein, pp. 4-5](https://arxiv.org/pdf/quant-ph/9810082v1#page=4)). This is what "universal" means here: approximate evolution under any polynomial Hamiltonian. It does not mean every unitary on the full infinite-dimensional space with one uniform error. The commutators are formal. An approximation needs self-adjoint Hamiltonians and convergence on the states you use.
+
+A Kerr gate also gives qubit gates. Store a qubit in one photon shared by two modes. Phase shifters and beam splitters do every one-qubit gate. For CZ, take one mode from each qubit. Apply a 50:50 beam splitter, the phase $e^{i(\pi/2)n^2}$ in each arm (n is the photon number), and the inverse beam splitter. Two photons, one in each mode, get phase 1, and a single photon gets i. Undo the i with phase shifters, and only the two-photon case has a minus sign.
+
+**Finite energy.** An eigenstate of x cannot be normalized. Squeezed vacuum with $\Delta x^2=e^{-2r}/2$ has $\sinh^2r$ photons on average, and this grows without limit as r grows. The squeezing in decibels is $10\log_{10}e^{2r}\approx8.69\,r$. Codes for one mode, such as [GKP](/learn/bosonic-codes/), therefore use approximate states. A mode with mean photon number $\bar n$ carries at most $(\bar n+1)\log_2(\bar n+1)-\bar n\log_2\bar n$ bits per use without shared entanglement. This is the largest entropy a mode with that mean can have, and the [Holevo bound](/learn/holevo-bound/) limits the information by the entropy. That is 2 bits for $\bar n=1$.
+
+A mode has infinitely many levels, unlike a [qudit](/learn/qudits/) or a [photonic qubit](/learn/photonic/). A claim of [universality](/learn/universal/) must say which operations or which encoded qubits it means.
 
 </Depth>
 
-<Lab title="Transform a Gaussian mode" intro="Change squeezing, displacement and rotation; inspect the means, covariance and uncertainty product." model={["Exact simulation", "Sampled from ideal model"]} notShown="Non-Gaussian resources, detector noise or hardware; only ideal Gaussian transformations of one mode.">
+<Lab title="Transform a Gaussian mode" intro="Change squeezing, displacement and rotation. Read the means, the variances and the uncertainty product, and measure fresh copies." model={["Exact simulation", "Sampled from ideal model"]} notShown="Non-Gaussian operations, beam splitters or more than one mode, detector noise and lost light.">
   <Guess {...guess} />
   <GaussianQuadrature />
 </Lab>

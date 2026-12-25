@@ -38,6 +38,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | beullens-2022-ibm-note | Beullens | 2022 | Breaking Rainbow takes a weekend on a laptop | IBM Research blog | Docs | University | - | - | https://research.ibm.com/blog/breaking-rainbow-quantum-safe | Published 13 October 2022; an account of the paper, not the paper; read 24 December 2026 |
 | bichsel-2020-silq | Bichsel et al. | 2020 | Silq: a high-level quantum language with safe uncomputation and intuitive semantics | Proceedings of the 41st ACM SIGPLAN Conference on Programming Language Design and Implementation | Paper | Research | 10.1145/3385412.3386007 | - | https://files.sri.inf.ethz.ch/website/papers/pldi20-silq.pdf | pp. 1-3 |
 | bidel-2019-airborne | Bidel et al. | 2019 | Absolute airborne gravimetry with a cold atom sensor | arXiv | Paper | Research | - | arXiv:1910.06666 | - | - |
+| biamonte-2008-adiabatic | Biamonte and Love | 2008 | Realizable Hamiltonians for universal adiabatic quantum computers | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.012352 | arXiv:0704.1287 | https://arxiv.org/abs/0704.1287v2 | v2 p. 1; journal text not read |
 | biamonte-2017-qml | Biamonte et al. | 2017 | Quantum machine learning | Nature | Review | Graduate | 10.1038/nature23474 | arXiv:1611.09347 | https://arxiv.org/abs/1611.09347v2 | journal text not read |
 | bilyk-2022-cryptanalysis | Bilyk, Doliskani and Gong | 2022 | Cryptanalysis of Three Quantum Money Schemes | arXiv | Paper | Research | - | arXiv:2205.10488 | - | - |
 | bip-360-p2mr | Beast et al. | 2024 | BIP 360: Pay-to-Merkle-Root (P2MR) | Bitcoin Improvement Proposals | Docs | Research | - | - | https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki | Draft, version 0.13.0 |
@@ -1412,6 +1413,7 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | poulin-2005-subsystem | Poulin | 2005 | Stabilizer Formalism for Operator Quantum Error Correction | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.230504 | arXiv:quant-ph/0508131 | https://arxiv.org/abs/quant-ph/0508131 | - |
 | aliferis-2007-bs | Aliferis and Cross | 2007 | Subsystem Fault Tolerance with the Bacon-Shor Code | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.220502 | arXiv:quant-ph/0610063 | https://arxiv.org/abs/quant-ph/0610063 | Abstract: lower bound 1.94e-4 on the threshold for adversarial stochastic noise (read from the arXiv abstract) |
 | aliferis-2007-thesis | Aliferis | 2007 | Level Reduction and the Quantum Threshold Theorem | California Institute of Technology | Thesis | Research | - | arXiv:quant-ph/0703230 | https://arxiv.org/pdf/quant-ph/0703230v2#page=99 | PhD thesis, arXiv v2 (2011); Ch. 5.3.3.2 Eqs. 5.17-5.19, independent check of published Bacon-Shor threshold recurrence |
+| bravyi-2006-ising | Bravyi | 2006 | Universal quantum computation with the ν=5∕2 fractional quantum Hall state | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.042313 | arXiv:quant-ph/0511178 | https://arxiv.org/abs/quant-ph/0511178v1 | v1 pp. 1-2; journal text not read |
 | bravyi-2010-tradeoffs | Bravyi, Poulin and Terhal | 2010 | Tradeoffs for Reliable Quantum Information Storage in 2D Systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.104.050503 | arXiv:0909.5200 | https://arxiv.org/abs/0909.5200 | Abstract: k d^2 = O(n) for local 2D codes |
 | bravyi-2010-stability | Bravyi, Hastings and Michalakis | 2010 | Topological quantum order: stability under local perturbations | Journal of Mathematical Physics | Paper | Research | 10.1063/1.3490195 | arXiv:1001.0344 | https://arxiv.org/abs/1001.0344v1 | Theorem 1: zero temperature, weak static local perturbations |
 | tillich-2014-hgp | Tillich and Zemor | 2014 | Quantum LDPC Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2013.2292061 | arXiv:0903.0566 | https://arxiv.org/abs/0903.0566 | arXiv title: "Quantum LDPC codes with positive rate and minimum distance proportional to n^{1/2}" |
@@ -2166,13 +2168,13 @@ Rules (under AGENTS.md, the [science rules](science-rules.md) and the [audit ref
 | mbqc | briegel-2009-mbqc | Introduction, and "Entanglement as a resource for computational power" (pp. 9–10) | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |
 | adiabatic | aaronson-2018-qclec | Section 26.2, The Adiabatic Algorithm | https://www.scottaaronson.com/qclec.pdf#page=223 |
-| adiabatic | aharonov-2007-adiabatic | Section 3, circuit-to-adiabatic simulation | https://arxiv.org/abs/quant-ph/0405098 |
-| adiabatic | jansen-2007-adiabatic | Theorems 3–4, gap and derivative bounds | https://arxiv.org/abs/quant-ph/0603175 |
-| topological-model | nayak-2008-anyons | Full review | https://arxiv.org/abs/0707.1889 |
-| topological-model | freedman-2002-universal | Section 2, braid representations and density | https://arxiv.org/abs/quant-ph/0001108 |
-| cv-model | lloyd-1999-cv | Full paper | https://arxiv.org/abs/quant-ph/9810082 |
-| cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/abs/quant-ph/0410100 |
-| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/abs/quant-ph/0109047v2 |
+| adiabatic | aharonov-2007-adiabatic | Theorem 1.1, equal power up to polynomial cost; proof in Section 3 | https://arxiv.org/pdf/quant-ph/0405098v2#page=3 |
+| adiabatic | jansen-2007-adiabatic | Theorem 3, a proved bound with gap and derivatives | https://arxiv.org/pdf/quant-ph/0603175v3#page=4 |
+| topological-model | nayak-2008-anyons | Section IV, computing with anyons: Ising braids, then Fibonacci anyons | https://arxiv.org/pdf/0707.1889v2#page=52 |
+| topological-model | freedman-2002-universal | Theorem 4.1, density of the braids | https://arxiv.org/pdf/quant-ph/0001108v2#page=17 |
+| cv-model | lloyd-1999-cv | Pages 4-5, the Kerr step to all polynomials | https://arxiv.org/pdf/quant-ph/9810082v1#page=4 |
+| cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/pdf/quant-ph/0410100v1#page=48 |
+| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/pdf/quant-ph/0109047v2#page=4 |
 | deutsch | watrous-2025-understanding | Quantum query algorithms: Deutsch's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm |
 | deutsch | aaronson-2018-qclec | Lecture 17.3, Deutsch's Algorithm | https://www.scottaaronson.com/qclec.pdf#page=138 |
 | deutsch | cleve-1997-revisited | Section 2, exact modern Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |

@@ -2,12 +2,12 @@
  <div class="tool-controls"><label>Minimum gap <select data-gap><option>1</option><option>0.5</option><option>0.25</option></select></label><label>Total evolution time (ħ = 1) <select data-time><option>1</option><option>5</option><option selected>12.5</option><option>49</option><option>192</option><option>300</option></select></label></div>
  <canvas aria-hidden="true"></canvas>
  <p class="tool-readout" aria-live="polite"></p>
- <p data-compare></p><details><summary>Numerical path values</summary><dl></dl></details>
- <p class="note">Plot, not shot counts: points show numerical ground-state probabilities for H(s) = (2s−1)Z − (minimum gap/2)X. The instantaneous gap is smallest at the middle. The three trial times in the comparison sentence illustrate inverse-square scaling, not guaranteed thresholds; finite-time interference can be nonmonotonic.</p>
+ <details><summary>All path values and three runs to compare</summary><dl></dl><p data-compare></p><p data-check></p></details>
+ <p class="note">The plot shows computed probabilities, not shots, for H(s) = (2s−1)Z − (minimum gap/2)X. The gap is smallest in the middle, at s = 0.5. The rough time scale is no guarantee, and a longer run can sometimes end a little worse.</p>
 </qce-adiabatic-path>
 <script>
- import {avoidedPath,adiabaticScale,avoidedSteps} from '../../lib/sims/adiabatic.ts';
- import {fit,palette,onResize,onSeen,onTheme,dot,pct} from '../../lib/draw.ts';
+ import {avoidedPath,avoidedText,compareText} from '../../lib/sims/adiabatic.ts';
+ import {fit,palette,onResize,onSeen,onTheme,dot} from '../../lib/draw.ts';
  class AdiabaticPath extends HTMLElement{
   connectedCallback(){
    const input=this.querySelector<HTMLSelectElement>('[data-time]')!,gap=this.querySelector<HTMLSelectElement>('[data-gap]')!,canvas=this.querySelector('canvas')!,read=this.querySelector('.tool-readout')!,dl=this.querySelector('dl')!;let samples=avoidedPath(+input.value,+gap.value),seen=true;
@@ -17,8 +17,8 @@
     ctx.textAlign='left';ctx.fillText('Ground-state probability',left,13);ctx.fillText('0',left,bottom+18);ctx.textAlign='right';ctx.fillText('s = 1',right,bottom+18);
     ctx.strokeStyle=p.signal;ctx.lineWidth=2;ctx.beginPath();samples.forEach((v,i)=>i?ctx.lineTo(x(v.s),y(v.ground)):ctx.moveTo(x(v.s),y(v.ground)));ctx.stroke();samples.forEach(v=>dot(ctx,x(v.s),y(v.ground),3,p.signal));
    };
-   const benchmarks=[[1,12.5],[.5,49],[.25,192]].map(([d,t])=>'minimum gap '+d+', T '+t+': '+pct(Math.min(1,avoidedPath(t,d).at(-1)!.ground)));this.querySelector('[data-compare]')!.textContent='Compare near-99% final success: '+benchmarks.join('; ')+'.';
-   const update=()=>{samples=avoidedPath(+input.value,+gap.value);const steps=avoidedSteps(+input.value),fine=avoidedPath(+input.value,+gap.value,2*steps),delta=Math.abs(samples.at(-1)!.ground-fine.at(-1)!.ground);const min=Math.min(...samples.map(v=>v.ground));read.textContent='Started in the ground state at s = 0 (starting gap '+samples[0].gap.toFixed(4)+'). Minimum gap '+gap.value+'. T = '+input.value+': final ground-state probability '+pct(Math.min(1,samples.at(-1)!.ground))+', smallest plotted probability '+pct(Math.min(1,min))+'. Rough time scale 2/minimum gap² = '+adiabaticScale(+gap.value)+'. Doubling '+steps+' midpoint steps changes final probability by '+delta.toExponential(2)+' (numerical convergence check, not an error bound).';dl.replaceChildren(...samples.map(v=>{const d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent='s = '+v.s.toFixed(1);dd.textContent='Ground '+v.ground.toFixed(6)+'; instantaneous gap '+v.gap.toFixed(4);d.append(dt,dd);return d;}));draw();};
+   this.querySelector('[data-compare]')!.textContent=compareText();
+   const update=()=>{const t=avoidedText(+input.value,+gap.value);samples=t.path;read.textContent=t.read;this.querySelector('[data-check]')!.textContent=t.check;dl.replaceChildren(...t.rows.map(v=>{const d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=v.s;dd.textContent=v.value;d.append(dt,dd);return d;}));draw();};
    input.addEventListener('change',update);gap.addEventListener('change',update);onResize(this,draw);onTheme(draw);onSeen(this,v=>{seen=v;if(v)draw();});update();
   }
  }

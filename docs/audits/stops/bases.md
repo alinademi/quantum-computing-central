@@ -37,7 +37,7 @@
 
 The page was driven in Chromium with all six start states on 19 axes (the three named ones, both poles, near misses such as tilt 89° turn 1°, and uneven ones such as tilt 37° turn 211°): both odds, the angle and 100 counts agree with own numbers. The cap of 500 holds and the buttons stop. The circuit line was checked by P3 on random axes. No console error.
 
-A script then changed each condition, comparison, + - * /, index, real or imaginary part, order of two arguments and text of the sim, one at a time, and ran the unit tests (this lab, and batch-03-regressions in the second run). 238 changes: 40 were seen by no test at first, 24 at the end. One was a false answer on the page: a single copy that gave the first outcome could be named as the second. The 24 left cannot change what is shown: order of two arguments of min, max or a dot product, edges at 10⁻¹², +180° for −180°, a chance that is 1/2 for both outcomes, and the fixed key of the Guess. `src/lib/sims/bases.ts` is not changed: the reviewed record of bb84 tracks it. The page check in Chromium (320, 390, 768 and 1280px, light and dark, text at 100% and 200%, all three levels, axe WCAG 2.2 AA tags) found no problem on the build of the fixes.
+A script then changed each condition, comparison, + - * /, index, real or imaginary part, order of two arguments and text of the sim, one at a time, and ran the unit tests (this lab, and batch-03-regressions in the second run). 238 changes: 40 were seen by no test at first, 24 at the end. One was a false answer on the page: a single copy that gave the first outcome could be named as the second. The 24 left cannot change what is shown: order of two arguments of min, max or a dot product, edges at 10⁻¹², +180° for −180°, a chance that is 1/2 for both outcomes, and the fixed key of the Guess.  The page check in Chromium (320, 390, 768 and 1280px, light and dark, text at 100% and 200%, all three levels, axe WCAG 2.2 AA tags) found no problem on the build of the fixes.
 
 ## Findings
 
@@ -48,8 +48,7 @@ A script then changed each condition, comparison, + - * /, index, real or imagin
 | F3 | P2 | lines 15, 25, 31, 53 | Scope: Y and any basis were missing for kids, any basis and the Y recipe for students. \|±⟩ and \|±i⟩ were not written out for students; S†, R_Y and R_Z were not defined for engineers. | cd2c4ec3144c42b32837c59b38a3a4d8fc585d34 |
 | F4 | P3 | lines 17, 29, 45 | "Ideal projective measurement" for kids; "ideal" missing for students; "instrument" unexplained. | cd2c4ec3144c42b32837c59b38a3a4d8fc585d34 |
 | F5 | P3 | `bases.test.ts` | See Lab. | a963df5e35f35ef9d5bcf89b545f70bf003fdfe1 |
-
-Left, P3: the Guess reason says "The squared overlap with \|+⟩ is one half." It is true, but names no lab setting. The text lives in `bases.ts`, see Lab.
+| F6 | P2 | `bases.ts`, Guess; `BasisMeter.astro` | The Guess reason said "The squared overlap with \|+⟩ is one half." It is true, but names no lab setting. The spoken text of the sliders was built in the component, where no unit test saw it. | 8bd71ac01feef9d307bb3d62bfda3e16ee2bb5f0: both, with tests. bb84 uses `bases.ts` too; its record has a scoped refresh. |
 
 ## Changed claims, 2026-12-25, revision a963df5e35f35ef9d5bcf89b545f70bf003fdfe1
 
@@ -74,3 +73,15 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Title and authors were rea
 ## Not checked
 
 Native screen readers (#587). No errata search: textbook facts, the same in three sources.
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: the answer used "projective" and "orthonormal", explained only for engineers (P2); the kid text said "in the ideal case" with no meaning (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| ba-01b | An ideal measurement in another basis asks another two-answer question; the result is one of two opposite points on the Bloch sphere (answer) | PROVEN | P1, P2 |
+| ba-04c | After an ideal measurement, one with no errors, it points the way it said (kid) | PROVEN | P1, P4 |
+| ba-12b | Guess reason: \|0⟩ = (\|+⟩ + \|−⟩)/√2, so the amplitude of \|+⟩ is 1/√2 and its chance is 1/2 | PROVEN | ba-06 |
+
+Lab: the spoken text of both sliders was checked in Chromium at 7 axes. Script, with `batch-03-regressions.test.ts`: 241 changes, 24 not seen, for the reasons above. A second script put a mark at the end of every text piece of the sim, one at a time. 63 pieces, all seen.

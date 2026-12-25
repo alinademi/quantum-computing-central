@@ -13,7 +13,7 @@ L = `src/content/stops/epr.mdx`, S = `src/lib/sims/epr.ts`, C = `src/components/
 | ep-05 | h δ(x1 − x2 + x0) = ∫ e^{(2πi/h)(x1−x2+x0)p} dp; x1 − x2 = −x0, p1 + p2 = 0; these commute (L42 to L46) | Theorem; formal, distributions | PROVEN | Signs and the factor h worked out again | Proof 1. The page calls it idealized and not normalizable |
 | ep-06 | They wrote it as this integral (L46) | History | SOURCE-VERIFIED | The 1935 paper was not read again. Batch 03 read eq. (9) in a scan. Reid et al., eq. (3), gives the same function with x0 of the other sign, which only renames the constant | [Batch 03](../batch-03.md), EPR rows |
 | ep-07 | Bohm's spin version, 1951 (L18, L28, L50) | History | SOURCE-VERIFIED | Textbook of 1951, §§22.15 to 22.18; the 1957 paper with Aharonov came later | Fine §3.1 |
-| ep-08 | H on qubit 0, then CNOT, on 11 gives the singlet; same form along every axis (L50 to L56) | Theorem | PROVEN | 5,000 random complex unitaries U: U ⊗ U keeps it up to a phase | (U ⊗ U) multiplies |01⟩ − |10⟩ by det U |
+| ep-08 | H on qubit 0, then CNOT, on 11 gives the singlet; same form along every axis (L50 to L56) | Theorem | PROVEN | 5,000 random complex unitaries U: U ⊗ U keeps it up to a phase | (U ⊗ U) multiplies \|01⟩ − \|10⟩ by det U |
 | ep-09 | Axes θ apart: both up, or both down, with ½ sin²(θ/2) each; same axis always opposite; each side alone 50/50 (L30, L56) | Theorem; ideal | PROVEN | 5,000 random pairs of axes | Proof 2 |
 | ep-10 | ⟨σz⟩² + ⟨σx⟩² ≤ 1, so none is sure of both (L20, L34, L56) | Theorem; pure or mixed qubit | PROVEN | 5,000 random complex states | Bloch vector length ≤ 1 |
 | ep-11 | Four equal cards give every joint chance for Z and X (L58; C note) | Theorem | PROVEN | All four settings, with fractions | Same axis [0, ½, ½, 0], other [¼, ¼, ¼, ¼] for both |
@@ -65,3 +65,15 @@ The readout was built in C, where no test could see it. It is now built in S, wo
 ## Not checked
 
 No screen reader run (#587). The original papers of 1935, 1951, 1957 and 1964 were not read again.
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: the student text said "local models" and "settings", not explained there (P2); kids never met the term "hidden variables" from the Scope (P3); "always opposite" was told with no "ideal" (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| ep-18b | The Bell test rules out such models, if no signal can pass between the two sides and the axes (questions) are picked independently of the hidden variables (answers) (kid, student) | PROVEN | Proof 3 for the theory; the tests are in [bell-test](bell-test.md) |
+| ep-17b | The hidden answers that a particle carries are called hidden variables (kid) | Definition | ep-20 |
+| ep-22 | Along the same axis the results are always opposite in the ideal case (kid, student) | PROVEN | ⟨Ψ⁻\|σ_n ⊗ σ_n\|Ψ⁻⟩ = −1 |
+
+Lab unchanged; the Guess is now tested whole (`bfdcd2a14c026082c772aa1b7a7c617394f2ddd8`). `mutall.mjs`: 128 changes, 21 not seen, for the reasons above. A second script put a mark at the end of every text piece of the sim, one at a time. 42 pieces, 3 not seen at first; the one left is an inner key where both sources give the same odds.

@@ -71,3 +71,14 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for both. Copies are kept o
 | pm-07b | It is only by chance that the total 0.36 equals the first amplitude (student) | PROVEN | 0.48 and 0.64 in place of these give 0.64, not 0.48 |
 | pm-02b | For several measured qubits: keep the strings that match all the results (engineer) | PROVEN | P1, last line |
 | pm-16b | Guess: in "Uneven, with a minus sign", q0 gives 0 with 36%: 0.1296 + 0.2304 = 0.36 | PROVEN | P1, exact fractions 9/25 |
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: the answer needed "projective", "normalized" and "register", explained nowhere before the engineer level (P2); "superposition" was used with no basis (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| pm-01b | An ideal 0 or 1 measurement of some qubits of a group in a pure state: a possible result has the sum of \|amplitude\|² of the strings that match, and only those are left, rescaled (answer, description) | PROVEN | P1. A pure state has length 1, so "normalized" is not lost |
+| pm-17 | The other qubits can stay in a superposition of several strings; in the example, of 00 and 11 (myth, student) | PROVEN | 0.6 and 0.8 are both not 0 |
+
+Lab unchanged; one test now holds a whole text (`bfdcd2a14c026082c772aa1b7a7c617394f2ddd8`). Script: 247 changes, 29 not seen, the same as above. A second script put a mark at the end of every text piece of the sim, one at a time. 90 pieces, 2 not seen at first: the global phase text is now tested whole; "a phase" is for complex states, and the lab has only real ones.

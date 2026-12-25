@@ -71,3 +71,14 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Title and authors were rea
 ## Not checked
 
 Native screen readers (#587). The pilot-wave source was not opened again: the sentence did not change. No errata search: textbook facts.
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: the student text did not say that the arms are coherent, a condition in the Scope (P2); the kid text and the myth did not say "no light lost" or "ideal" (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| mz-01c | Matched splitters, right phase, paths that stay in step (coherent), nothing records which path, ideal device: every photon leaves by the other detector (answer, myth, kid) | PROVEN | P1; interference P2 and P3 for the two conditions |
+| mz-06b | The arms are matched and coherent, and no light is lost (student) | Assumption, now stated | P1 |
+
+Lab unchanged. Script, with `batch-03-regressions.test.ts`: 202 changes, 29 not seen, the same as above. A second script put a mark at the end of every text piece of the sim, one at a time. 33 pieces, 1 not seen: an error text that the page never shows.

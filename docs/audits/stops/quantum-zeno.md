@@ -87,3 +87,14 @@ The Itano 2006 paper (sections 5 and 6) lists the objections to the 1990 test: t
 | qz-07b | In some other systems frequent checks speed change up; it depends on the system and the time between checks | SOURCE-VERIFIED | Fischer 2001 p. 1 and Figs. 3 to 5 |
 | qz-18b | Section 4.3 of the notes uses the two names this way | SOURCE-VERIFIED | Notes p. 32 |
 | qz-20b | Guess: after 64 even checks about 4% end at 1 (3.7%); with one check at the end, all | PROVEN | P1: (1 - 0.92577)/2 = 0.03712 |
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: the answer said "projective", explained only for engineers (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| qz-21 | The effect is the slowing of a quantum change by frequent measurement; checked often with ideal 0 or 1 measurements, the qubit almost always reads 0 (answer) | PROVEN for this turn | P1 |
+| qz-22 | These ideal checks, with no errors, leave the qubit in the state it just answered (kid) | PROVEN | The projection rule |
+
+Lab unchanged. Script: 103 changes, 10 not seen, the same as above, with and without `batch-03-regressions.test.ts`. A second script put a mark at the end of every text piece of the sim, one at a time. 38 pieces, all seen.

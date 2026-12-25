@@ -33,7 +33,7 @@ L = `src/content/stops/bell-test.mdx`, S = `src/lib/sims/bell-test.ts`, C = `src
 | ID | Exact claim and place | Type, hypotheses | Status | Attack and result | Evidence |
 |---|---|---|---|---|---|
 | bt-01 | A local plan wins at most 75% on average, when the four question pairs have chance 1/4 each and do not depend on the plan (L2, L3, L6, L18, L20, L30, L32, L42, L50, L62; N) | Theorem | PROVEN | All 16 plans win 1 or 3 of the 4 pairs. Dropping a condition breaks it: only (0,0) asked wins 100%; a plan that depends on the pair wins 100%; Bob who sees x wins 100% | Proof 1; de Wolf §17.2 |
-| bt-02 | P_win = 1/2 + S/8, and 1/4 ≤ P_win ≤ 3/4 is |S| ≤ 2 (L45 to L50) | Theorem; same conditions | PROVEN | 300 random dial settings in the tests; both ends reached by plans | Proof 1 |
+| bt-02 | P_win = 1/2 + S/8, and 1/4 ≤ P_win ≤ 3/4 is \|S\| ≤ 2 (L45 to L50) | Theorem; same conditions | PROVEN | 300 random dial settings in the tests; both ends reached by plans | Proof 1 |
 | bt-03 | The pair wins cos² 22.5° = (2+√2)/4 at 0°, 45°, 22.5°, −22.5°, on every question pair; E = cos 2(α−β) (L2, L3, L6, L22, L34, L52 to L58) | Theorem; ideal | PROVEN | Own state vector: 0.85355339 on all four | Proof 2 |
 | bt-04 | No quantum strategy beats this, whatever the state (L58) | Theorem; any finite dimension, mixed states, any two-outcome measurements | PROVEN | 20,000 random complex states and observables reach 2.655; all dials in steps of 2.5° reach 2.8284, none more | Proof 3; de Wolf §17.2 reports it |
 | bt-05 | Each side alone is a fair coin whatever the other dial, so no message passes (L22, L34, L58) | Theorem | PROVEN | The kid and student levels left out "whatever the other dial", which is what makes the "so" true | Proof 2; P3, F5 |
@@ -101,3 +101,15 @@ The readout was built in C, where no test could see it. It is now built in S and
 ### Not checked
 
 No screen reader run (#587). The journal texts of the three 2015 papers and the papers of 1964 and 1969 were not read. The detection efficiencies of the 2015 tests are not on the page and were not checked.
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: "no signal can pass" was told in other words in each lesson (P3). Lab: "S = 2.83" for 2√2 (P3), and the Guess reason named no button (P2). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| bt-21b | The most careful tests keep the sides so far apart that no signal, even at light speed, can pass between them in time (kid, student) | SOURCE-VERIFIED | As bt-21 |
+| bt-24b | Lab: "S ≈" when the shown number is rounded, "S =" when it is exact | PROVEN | 9 dial settings checked in Chromium against own numbers: 2√2 ≈ 2.83, 2, 1/2, 0 |
+| bt-25 | Guess reason: with "an entangled pair" and "Best angles" the readout predicts 85.4%; no fixed local plan can win more than 75% on average | PROVEN | Proofs 1 and 2 |
+
+Lab commit `e3723796d81e1c94d22b97827bd0fbb5c768e11e`. `mutall.mjs`: 252 changes, 39 not seen, and 35 with `batch-03-regressions.test.ts`, for the reasons above. A second script put a mark at the end of every text piece of the sim, one at a time. 49 pieces, 3 not seen at first: the Guess is now tested whole; the one left is an inner key where both ways give the same chance.

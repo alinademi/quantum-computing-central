@@ -76,3 +76,15 @@ Searched on 2026-12-25 for an erratum or correction of both papers: none found. 
 ## Not checked
 
 Native screen readers (#587). The 1995 experiment (kwiat-1995-ifm) was not read, no lawful free copy is registered; the lesson does not cite it.
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: kids never met the term "interaction-free measurement" from the Scope (P2); the student text did not say "ideal, tuned" (P3); the lab showed a rounded turn with no "about", so 12.9° and 25.7° did not look like a double (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| bo-01c | In a perfect maze (kid), or an ideal, tuned interferometer (student), the dark detector never beeps without a live bomb | PROVEN | P1 |
+| bo-09c | A dark click with a live bomb is called an interaction-free measurement (kid) | SOURCE-VERIFIED as a name | bo-09 |
+| bo-11b | Lab: 90/N and 180/N degrees, with "about" when rounded | PROVEN | All 100 values of N checked in Chromium against own numbers |
+
+Lab commits `ab2715efb5360a244f9d4914620f0a04f155d2b8` and `8e16b140f3624347957f93c864295e8ed7c39890`. Script, with `batch-03-regressions.test.ts`: 222 changes, 23 not seen; the new one is `<` for `<=` at a rounding error of exactly 10⁻⁹. A second script put a mark at the end of every text piece of the sim, one at a time. 98 pieces, 4 not seen: two error texts the page never shows, one inner key where both ways give the same answer, and the fixed key of the Guess.

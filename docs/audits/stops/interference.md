@@ -77,3 +77,15 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200. Title and authors were rea
 ## Not checked
 
 Native screen readers (#587). No errata search: textbook facts, the same in two sources.
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: the kid text let a bump and any dip cancel (P2, a condition dropped); the myth used two terms before they are explained (P2); "ideal" was missing at two levels (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| in-01c | When two ways to a result stay in step and nothing tells them apart, their amplitudes add, and can cancel (description, myth) | PROVEN from the rule in in-02 | P1, P2, P3 |
+| in-04b | A bump and an equally deep dip cancel, for the pond and for the amplitudes (kid) | PROVEN | a + b = 0 only when b = −a |
+| in-02d | Coherent means that the ways stay in step: the angle between them is the same in every run (student) | Definition | P3 shows why it is needed |
+
+Lab unchanged. Script, with `batch-03-regressions.test.ts`: 157 changes, 23 not seen, the same as above. A second script put a mark at the end of every text piece of the sim, one at a time. 50 pieces, all seen.

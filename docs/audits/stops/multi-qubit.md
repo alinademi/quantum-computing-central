@@ -66,3 +66,16 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for both. Copies are kept o
 | ID | New claim | Status | Evidence |
 |---|---|---|---|
 | mq-06b | A pure state is not the same as a random mix of bit patterns (kid) | PROVEN | P2. For a single pattern the two agree, but one pattern is not a random mix |
+
+## Changed claims, 2026-12-25, revision 8e16b140f3624347957f93c864295e8ed7c39890
+
+The lessons from interference to bell-test were read again as one set, at each level, and against the ten lessons before them. Found: "standard basis" stood in the answer and the student text with no meaning there or in the lesson it needs, and the student text used "pure" with no meaning (P2); "endianness" from the Scope was missing for students, and the Guess reason said "dimension" (P3). Text commit: `6e72e0be9935e894346fd9e88cb43f39c5f77717`.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| mq-03b | For a pure state, an ideal measurement of every qubit as 0 or 1 (the standard basis) gives one string, with chance \|amplitude\|² (answer, student) | PROVEN | mq-03 |
+| mq-05b | A pure state is one definite quantum state; a mixed state, a random mix of different states, is not one such vector (answer, student) | PROVEN | mq-05: rank 1 against rank above 1 |
+| mq-09b | The choice of which qubit is which digit is called endianness (student) | Definition | The engineer text gives both names |
+| mq-14b | Guess reason: each additional qubit doubles the number of rows | PROVEN | 2^(n+1) = 2 × 2^n |
+
+Commits `bfdcd2a14c026082c772aa1b7a7c617394f2ddd8` and `8b6cdc4ee15a09cb7d2c3381c3036b4c0c652a6e`. Script: 178 changes, 18 not seen, the same as above, with and without `batch-03-regressions.test.ts`. A second script put a mark at the end of every text piece of the sim, one at a time. 46 pieces, 2 not seen at first: "are 0." is now tested whole; the other is the fixed key of the Guess.

@@ -300,15 +300,18 @@ export const tenTo = (k: number): string => (k <= 3 ? (10 ** k).toLocaleString('
 /** Size in words for a slider: "1 particle", "1,000 particles", "10 to the power 16 particles". */
 export const sizeText = (k: number): string => (k === 0 ? '1 particle' : k <= 3 ? `${tenTo(k)} particles` : `10 to the power ${k} particles`);
 
-/** A chance as a percent with at most one decimal; never shows a real chance as 0% or 100%.
- *  open: the true value is known to lie strictly between 0 and 1, even if it rounds to 0 or 1 in floating point
- *  (e^{-10000}, say). */
+/** A chance as a percent with at most one decimal, "about" in front when it is rounded, an exact half up; never shows a
+ *  real chance as 0% or 100%. open: the true value is known to lie strictly between 0 and 1, even if it rounds to 0 or 1
+ *  in floating point (e^{-10000}, say). */
 export function percent(p: number, open = false): string {
-  const v = Math.round(p * 1000) / 10;
+  const v = Math.round(p * 1000 + 1e-9) / 10;
   if ((p > 0 || open) && v === 0) return '<0.1%';
   if ((p < 1 || open) && v === 100) return '>99.9%';
-  return `${v}%`;
+  return `${Math.abs(v - p * 100) < 1e-9 ? '' : 'about '}${v}%`;
 }
+
+/** The share of dots in the bright bands with no stripes. By symmetry it is within e^{-50} of 1/2. */
+export const NO_STRIPES = 'about 50%';
 
 /** The start state, said in every readout: a gate's or a slit's effect depends on what goes in. */
 export const startText = (k: number): string =>
@@ -320,17 +323,17 @@ const side = (x: number): string => (x < 0 ? 'left' : 'right');
 export function storyText(story: Story, last: { x0: number; landing: Landing } | null): string {
   switch (story) {
     case 'rule':
-      return 'No story: only the rule. A dot lands where |amplitude|² says, and nothing is said about what happens on the way. Four of the five stories change no number. The collapse story changes the numbers for large objects.';
+      return 'No story: only the rule. A dot lands where |amplitude|² says, and nothing is said about what happens on the way. Four of the five stories change no number. The collapse story changes the odds, by an amount that matters only for large objects.';
     case 'copenhagen':
       return 'Copenhagen-style story: the wave is a tool for working out the odds, not a picture of a path. The screen is described in everyday terms, and it shows one result. Views of this kind differ in the details.';
     case 'many-worlds':
-      return 'Many-worlds story: the wave never collapses, which gives up one result per run. The screen and you join the superposition, with different recorded spots in different decohered branches. The filled dot is this branch; the rings stand for a few of the others, drawn as equal slices of the weight, a picture and not a count of worlds. Each recorded alternative has weight given by its squared norm; Everettians argue that the weight acts as a chance, but critics doubt it.';
+      return 'Many-worlds story: the wave never collapses, which gives up one result per run. The screen and you join the superposition, with a different recorded spot in each branch. The filled dot is this branch; the rings stand for a few of the others, drawn as equal slices of the weight, a picture and not a count of worlds. The |amplitude|² rule gives each branch its weight. Defenders of this story argue that the weight acts as a chance, but critics doubt it.';
     case 'pilot-wave':
       return `Pilot-wave story: the object always has a place, steered by the wave, which went through both slits.${last ? (slitOf(last.x0) === 'middle' ? ' This numerical trajectory lies on the symmetry line.' : ` This one came through the ${slitOf(last.x0)} slit.`) : ''} The theory takes its starting place to be random with |ψ|² odds (quantum equilibrium), so the dots follow the Born rule. In this mirror-image setup no path crosses the middle line.`;
     case 'collapse':
       return last?.landing.hit
         ? `Collapse story (GRW): the wave really collapses, at random moments. This object was hit while the paths were apart, which left it on the ${last.landing.hit.side} path, so this dot belongs to that path's own broad band, with no stripes.`
-        : `Collapse story (GRW): the wave really collapses, at random moments. ${last ? 'This object got no hit on the way, so its whole wave reached the screen. ' : ''}The detector's record moves a huge number of particles, so the idealized far-apart GRW model can amplify localization of the record.`;
+        : `Collapse story (GRW): the wave really collapses, at random moments. ${last ? 'This object got no hit on the way, so its whole wave reached the screen. ' : ''}The detector's record moves a huge number of particles, so in this model a hit comes there almost at once and leaves one record.`;
     case 'qbism':
       return 'QBism story: the wave is one agent\'s belief, the odds that agent holds for what comes next. The dot is that agent\'s experience, and the belief is updated. QBism treats the state as a guide for an agent, not as a thing out there.';
   }
@@ -340,8 +343,8 @@ export function storyText(story: Story, last: { x0: number; landing: Landing } |
 export function sizeVerdict(story: Story, k: number): string {
   const n = 10 ** k, v = coherence(n);
   if (story !== 'collapse')
-    return `For this prepared model with no retained path record, standard quantum mechanics preserves the modeled coherence at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the selected collapse model says otherwise.`;
-  return `GRW: with ${tenTo(k)} particles on paths kept far apart (much more than 10⁻⁷ m) for ${APART} second, at least one hit occurs in ${percent(hitChance(n), true)} of shots, so this far-apart approximation retains ${percent(v, true)} of the ideal coherence. Standard quantum mechanics predicts a 100% multiplier in this prepared model.`;
+    return `For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the selected collapse model says otherwise.`;
+  return `GRW: with ${k === 0 ? '1 particle' : `${tenTo(k)} particles`} on paths kept far apart (much more than 10⁻⁷ m) for ${APART} second, at least one hit occurs in ${percent(hitChance(n), true)} of shots, so the stripes keep ${percent(v, true)} of their strength (the coherence multiplier). Standard quantum mechanics keeps 100% in this model.`;
 }
 
 /** The whole readout. counts: dots so far and how many landed in the bright bands. */
@@ -352,9 +355,30 @@ export function describe(
   const pred = brightShare(strength(story, 10 ** k), shares);
   const where = last ? ` The last dot landed ${bright(last.landing.x) ? 'in a bright band' : 'between bright bands'}, ${side(last.landing.x)} of the middle.` : '';
   const tally = counts.shots
-    ? ` ${counts.shots.toLocaleString('en')} dots so far: ${percent(counts.inBright / counts.shots)} in the bright bands; this story predicts ${percent(pred)}. With no stripes it would be ${percent(shares.p0)}.`
-    : ` This story predicts ${percent(pred)} of the dots in the bright bands (with no stripes: ${percent(shares.p0)}). Fire some shots.`;
+    ? ` ${counts.shots.toLocaleString('en')} ${counts.shots === 1 ? 'dot' : 'dots'} so far: ${percent(counts.inBright / counts.shots)} in the bright bands; this story predicts ${percent(pred)}. With no stripes it would be ${NO_STRIPES}.`
+    : ` This story predicts ${percent(pred)} of the dots in the bright bands (with no stripes: ${NO_STRIPES}). Fire some shots.`;
   return `${startText(k)} ${storyText(story, last)}${where}${tally} ${sizeVerdict(story, k)}`;
 }
 
-export const guess = makeGuess({question:'Choose Collapse: 10¹⁶ particles, paths far apart for 1 second. About how much of the original coherence remains in this model?',choices:['0%','37%','100%'],answer:coherence(1e16)<0.01?0:coherence(1e16)>0.99?2:1,why:'Select Collapse and move the size slider to 10¹⁶ particles. The chance of no hit during the assumed second is e⁻¹, about 37%, so that is the remaining coherence multiplier.'});
+// ---- Fixed words of the tool
+
+/** What the marks of a story mean, under the picture. */
+export const KEYS: Record<Story, string> = {
+  rule: '',
+  collapse: 'Squares: dots from objects that got a hit. Red ring: where the last hit came. The red bracket is the 1 second the thought experiment keeps the paths apart (drawn on the first stretch of the flight; picture only).',
+  copenhagen: '',
+  'many-worlds': 'Filled dot: this branch. Rings: a few of the other branches, drawn as equal slices of the weight.',
+  'pilot-wave': 'Blue lines: the paths of the last shots. Each starts at a slit and ends at its dot.',
+  qbism: '',
+};
+export const CAPTION = 'Top: the wall with two slits. Below it, the wave on its way to the screen, drawn as dots; each row is scaled to its own biggest dot. Bottom: the screen, one dot for each shot. The picture is a model, not to scale, with slits as two starting packets.';
+export const SIZE_LABEL = 'Size of the object';
+export const SIZE_HINT = `In this model, standard quantum mechanics keeps the stripes at any size if nothing keeps a record of the path. The collapse model predicts that the stripes fade as the object gets bigger. The slider changes the numbers only for the collapse story. ${FAR_APART}`;
+export const NOTE = `A simulation. Each shot sends one object at two slits with equal amplitudes for the two. The picture is in model units: two starting packets at the slits, spreading freely, with the wave drawn as dots and the screen's odds worked out by computer from the Born rule, |amplitude|². The collapse numbers are in real units: GRW's original rate, one hit per particle about every 10¹⁶ seconds on average, and hit width 10⁻⁷ m, with the thought experiment that the two paths stay far more than that apart for 1 second, so that a hit leaves effectively one path. In 2026 a search for X-rays excluded these numbers for a related model with smooth random noise in place of sudden hits (CSL). With no hit the whole wave reaches the screen. Each shot has one random number for where it lands. The stories that keep the standard rules read it the same way, so switching between them never moves a dot: that shows they agree on the odds, not that a hidden number sits behind a Copenhagen-style dot. In the pilot-wave story the number is the starting place. The picture holds ${CAP.toLocaleString('en')} dots. The view stops at the edge; a dot past it is counted but not drawn (fewer than 1 in 1,000). Dots are drawn by your browser's random numbers. The model is one dimension across the screen, and the pilot-wave paths are a sketch of that model, not of a real wall.`;
+
+export const guess = makeGuess({
+  question: `In the story Collapse (GRW), take an object of 10¹⁶ particles whose two paths stay far apart for 1 second. How much of their strength do the stripes keep in this model?`,
+  choices: ['Nothing', 'About 37%', 'All of it'],
+  answer: coherence(1e16) < 0.01 ? 0 : coherence(1e16) > 0.99 ? 2 : 1,
+  why: `Choose Collapse (GRW) and move "${SIZE_LABEL}" to 10 to the power 16 particles. The stripes keep the chance that no particle is hit during that second. One hit a second is expected on average, and then the chance of no hit at all is about 36.8%.`,
+});

@@ -152,12 +152,10 @@ export const TEST_NAME: Record<Test, string> = {
 /** Row label in the picture: what result r of this test means. */
 export const rowLabel = (test: Test, r: Bit): string => (test === 'read' ? `reads ${r}` : `gives ${r}`);
 
-/** A number with at most 3 significant digits, no trailing zeros, never in e-notation for this tool's range. */
-export const sig3 = (x: number): string => {
-  if (x === 0) return '0';
-  const s = String(Number(x.toPrecision(3)));
-  return s.includes('e') ? x.toFixed(8).replace(/0+$/, '') : s;
-};
+/** A number with at most 3 significant digits and no trailing zeros. An exact half goes up: 36.45 reads 36.5. For 0.001 and more. */
+export const sig3 = (x: number): string => String(Number((x * (1 + 1e-12)).toPrecision(3)));
+/** "about " in front of a shown value that is rounded, nothing in front of an exact one. */
+const about = (shown: string, x: number): string => (Math.abs(Number(shown) - x) < 1e-9 ? shown : `about ${shown}`);
 
 /** The overlap as the tool shows it, and "=" or "≈" before it: "= 0.81" at 2 molecules, "≈ 0.122" at 20. */
 export function overlapText(n: number): { eq: '=' | '≈'; value: string } {
@@ -165,30 +163,24 @@ export function overlapText(n: number): { eq: '=' | '≈'; value: string } {
   return { eq: Math.abs(Number(value) - v) < 1e-12 ? '=' : '≈', value };
 }
 
-/** Whole-percent chance. A real but tiny chance never shows as 0%, a chance under 1 never as 100%. */
+/** A chance as a percent, for chances from 1/2 to 1: exact to one decimal ("90.5%"), or a rounded whole percent ("about 86%"). */
 export function percent(p: number): string {
-  if (p <= 0) return '0%';
-  if (p >= 1) return '100%';
-  if (p < 0.005) return 'under 1%';
-  if (p >= 0.995) return 'over 99%';
-  // The tiny nudge undoes float error, so 0.905 stored as 0.90499999... still shows 91%.
-  return `${Math.round(p * 100 + 1e-9)}%`;
+  const tenth = Math.round(p * 1000) / 10;
+  return Math.abs(tenth - p * 100) < 1e-9 ? `${tenth}%` : `about ${Math.round(p * 100)}%`;
 }
 
 /**
- * The two stories' chances as shown, [story A, story B]. Whole percents, unless they would read the same while the chances
- * differ (the air's records shrink B toward A): then both get 3 significant figures, "50%" and "50.5%".
+ * The two stories' chances as shown, [story A, story B]. If B is not 1/2 but would round to 50% (the air's records shrink B
+ * toward A), it gets 3 significant figures: "50%" and "about 50.5%".
  */
 export function chanceTexts(test: Test, n: number): [string, string] {
   const a = chances(test, 'collapse', n)[0], b = chances(test, 'unitary', n)[0];
-  const pa = percent(a), pb = percent(b);
-  if (pa !== pb || a === b) return [pa, pb];
-  const f = (x: number) => `${sig3(x * 100)}%`;
-  return [f(a), f(b)];
+  const pb = percent(b);
+  return [percent(a), pb === 'about 50%' ? `${about(sig3(b * 100), b * 100)}%` : pb];
 }
 
-/** The gap as a percent with up to 3 significant digits: "50%", "40.5%", "0.0899%". */
-export const gapText = (n: number): string => `${sig3(gap(n) * 100)}%`;
+/** The gap as a percent with up to 3 significant digits: "50%", "40.5%", "about 0.0899%". */
+export const gapText = (n: number): string => `${about(sig3(gap(n) * 100), gap(n) * 100)}%`;
 
 const molecules = (n: number) => (n === 0 ? 'no air molecules' : n === 1 ? '1 air molecule' : `${n} air molecules`);
 
@@ -236,7 +228,7 @@ export function report(test: Test, n: number, got?: Record<Story, readonly [numb
 export const valueText = (n: number): string => {
   if (n === 0) return 'No molecules, so no air records.';
   const o = overlapText(n);
-  return `${n} ${n === 1 ? 'molecule' : 'molecules'}. The air's two possible records overlap ${o.value}.`;
+  return `${n} ${n === 1 ? 'molecule' : 'molecules'}. The air's two possible records overlap ${o.eq === '=' ? '' : 'about '}${o.value}.`;
 };
 
 // ---- Picture layout, in CSS pixels
@@ -280,4 +272,26 @@ export const cell = (g: Grid, k: number): [number, number] =>
 /** Where a row of `count` dots ends, for the tick that marks the predicted count. */
 export const tickX = (g: Grid, count: number): number => g.x + (count / g.rows) * g.pitch;
 
-export const guess=makeGuess({question:'With no air bumps, choose Undo the record. In the unitary story, what is the ideal chance of reading 0?',choices:['0%','50%','100%'],answer:Math.round(chances('undo','unitary',0)[0]*2),why:'With the air at zero and Undo selected, the record can interfere again. The unitary story returns to 0, while the collapse story gives 50%.'});
+// ---- Fixed words of the tool
+
+/** What each story says, under its name. */
+export const STORY_TEXT: Record<Story, string> = {
+  collapse: `The pointer's record is a collapse: the state jumps to one reading, with the odds the amplitudes give (|amplitude|², the Born rule). ${COLLAPSE_SCOPE}`,
+  unitary: 'Only gates act until the final test. Its measurement is the first time the Born rule is used.',
+};
+export const START_STEP = 'The qubit started as 0, then a Hadamard gate: equal amplitudes for 0 and 1.';
+export const POINTER_STEP = 'A pointer, started at 0, records the qubit with a CNOT gate: it reads 0 where the qubit is 0 and 1 where it is 1.';
+/** Step 3 for n molecules. */
+export const airStep = (n: number): string => (n === 0 ? 'No air molecules bump into the pointer.'
+  : `${n} air ${n === 1 ? 'molecule bumps' : 'molecules bump'} into the pointer. Each keeps a weak record of the reading.`);
+export const AIR_LABEL = 'Air molecules that bump into the pointer';
+export const AIR_HINT = `Each molecule keeps a weak record of the reading: its two possible states overlap ${PER}. Overlap 1 means no record: the two states are the same. Overlap 0 means a full record: a test can always tell them apart. The overlaps multiply.`;
+export const CAPTION = "Each dot is one simulated run of steps 1 to 4 in that story, its result drawn at random with the story's Born rule odds. In each story, the top row holds the runs that gave 0 and the bottom row the runs that gave 1. The short upright line marks the count the story predicts. A new setting starts a new batch.";
+export const NOTE = 'A toy model with ideal, noise-free parts, one start state and real amplitudes only. The pointer is one qubit standing in for a meter made of many atoms, and each air molecule is one qubit. A collapse after the air instead of at the pointer gives the same odds as story A. The tool shows what each story predicts. It does not say which one is true.';
+
+export const guess = makeGuess({
+  question: `Leave "${AIR_LABEL}" at 0 and choose "${TEST_NAME.undo}". In story B, no collapse until the end, how often does the qubit give 0?`,
+  choices: ['0%', '50%', '100%'],
+  answer: chances('undo', 'unitary', 0)[0] * 2,
+  why: `With no air molecules, "${TEST_NAME.undo}" takes the whole record back. In story B the two contributions to the amplitude for 1 then cancel, so the qubit gives 0 every time. After the collapse of story A nothing can cancel, and it gives 0 half the time.`,
+});

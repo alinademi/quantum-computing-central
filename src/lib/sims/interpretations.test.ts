@@ -7,7 +7,7 @@ import {
   VIEW, offView, branches, startOf,
   LAMBDA, R_C, APART, SIZES, noHitOne, coherence, hitChance, meanWait, hitTime, APART_PICTURE,
   STORIES, CAP, BATCH, newShot, land, strength, pattern, brightBands, brightShares, brightShare,
-  tenTo, sizeText, percent, startText, storyText, sizeVerdict, describe, FAR_APART, guess,
+  tenTo, sizeText, percent, startText, storyText, sizeVerdict, describe, FAR_APART, guess, NO_STRIPES, KEYS, CAPTION, SIZE_LABEL, SIZE_HINT, NOTE,
   type Story, type Shot,
 } from './interpretations.ts';
 
@@ -187,6 +187,13 @@ test('cdf tables: rise from 0 to 1, never fall, and quantile undoes the CDF', ()
   for (const u of [0.001, 0.2, 0.5, 0.77, 0.999]) close(cdfAt(screen, quantile(screen, u)), u, 1e-12);
   assert.equal(cdfAt(screen, screen.lo - 1), 0); assert.equal(cdfAt(screen, screen.hi + 1), 1);
   assert.ok(quantile(screen, 0) >= screen.lo && quantile(screen, 1 - 1e-12) <= screen.hi);
+});
+
+test('cdfTable scales a density of any size to end at 1; only the last row of rowTables is the screen table', () => {
+  const flat = cdfTable(() => 3, 0, 2, 4);
+  close(flat.total, 6); assert.deepEqual([...flat.F], [0, 0.25, 0.5, 0.75, 1]); close(quantile(flat, 0.375), 0.75);
+  const rows = rowTables(200, screen);
+  assert.equal(rows[ROWS], screen); close(quantile(rows[0], 0.25), LEFT, 0.05); assert.ok(rows[ROWS - 1] !== screen);
 });
 
 test('the standard bell curve table gives the known quantiles', () => {
@@ -446,10 +453,16 @@ test('collapse landings over every shot number: a share e^{-N lambda} of the dot
 
 test('tenTo, sizeText and percent', () => {
   assert.equal(tenTo(0), '1'); assert.equal(tenTo(3), '1,000'); assert.equal(tenTo(4), '10⁴'); assert.equal(tenTo(16), '10¹⁶'); assert.equal(tenTo(20), '10²⁰');
-  assert.equal(sizeText(0), '1 particle'); assert.equal(sizeText(2), '100 particles'); assert.equal(sizeText(16), '10 to the power 16 particles');
-  assert.equal(percent(0), '0%'); assert.equal(percent(1), '100%'); assert.equal(percent(0.5), '50%'); assert.equal(percent(0.8007), '80.1%');
+  assert.equal(sizeText(0), '1 particle'); assert.equal(sizeText(2), '100 particles'); assert.equal(sizeText(3), '1,000 particles'); assert.equal(sizeText(4), '10 to the power 4 particles'); assert.equal(sizeText(16), '10 to the power 16 particles');
+  assert.equal(percent(0), '0%'); assert.equal(percent(1), '100%'); assert.equal(percent(0.5), '50%'); assert.equal(percent(0.8007), 'about 80.1%');
   assert.equal(percent(1e-16), '<0.1%'); assert.equal(percent(1 - 1e-16), '>99.9%'); assert.equal(percent(0, true), '<0.1%'); assert.equal(percent(1, true), '>99.9%');
-  assert.equal(percent(0.3679), '36.8%');
+  assert.equal(percent(0.3679), 'about 36.8%');
+  // Every tally a visitor can reach, 0 to 3,000 dots, against whole-number arithmetic: tenths of a percent, exact halves up.
+  for (let n = 100; n <= CAP; n += 100) for (let m = 0; m <= n; m++) {
+    const r = Math.floor((2000 * m + n) / (2 * n)), exact = r * n === 1000 * m;
+    const want = m > 0 && r === 0 ? '<0.1%' : m < n && r === 1000 ? '>99.9%' : `${exact ? '' : 'about '}${r / 10}%`;
+    if (percent(m / n) !== want) assert.equal(percent(m / n), want, `${m} of ${n}`);
+  }
 });
 
 test('every readout names the start state, uses the right numbers and avoids banned words', () => {
@@ -468,6 +481,7 @@ test('every readout names the start state, uses the right numbers and avoids ban
   // The tally: the dots so far, and what fraction is in bright bands.
   assert.ok(describe('rule', 0, { shots: 200, inBright: 160 }, sh).includes('200 dots so far: 80% in the bright bands'));
   assert.ok(describe('rule', 0, { shots: 1000, inBright: 800 }, sh).includes('1,000 dots so far'));
+  assert.ok(describe('rule', 0, { shots: 1, inBright: 1 }, sh).includes(' 1 dot so far: 100% in the bright bands'));
 });
 
 test('stories keep their facts straight', () => {
@@ -499,7 +513,10 @@ test('picture only: the APART seconds are drawn up to the time the packets start
 });
 
 test('computed Guess and midline boundaries for the symmetric wave',()=>{
-  assert.equal(guess.choices[guess.answer],'37%');
+  assert.equal(guess.choices[guess.answer],'About 37%');
+  assert.deepEqual(guess.choices,['Nothing','About 37%','All of it']);
+  assert.equal(guess.question,'In the story Collapse (GRW), take an object of 10¹⁶ particles whose two paths stay far apart for 1 second. How much of their strength do the stripes keep in this model?');
+  assert.equal(guess.why,'Choose Collapse (GRW) and move "Size of the object" to 10 to the power 16 particles. The stripes keep the chance that no particle is hit during that second. One hit a second is expected on average, and then the chance of no hit at all is about 36.8%.');
   close(coherence(1e16),1/Math.E);
   assert.equal(startOf(0.5),0);
   const tab=waveTable(0);
@@ -508,4 +525,67 @@ test('computed Guess and midline boundaries for the symmetric wave',()=>{
     assert.equal(startOf(u),quantile(tab,u));
   }
   assert.deepEqual(path([tab,screenTable()],0.5),[0,0]);
+});
+
+// ---- Every word a visitor reads
+
+const RULE = 'No story: only the rule. A dot lands where |amplitude|² says, and nothing is said about what happens on the way. Four of the five stories change no number. The collapse story changes the odds, by an amount that matters only for large objects.';
+const COPENHAGEN = 'Copenhagen-style story: the wave is a tool for working out the odds, not a picture of a path. The screen is described in everyday terms, and it shows one result. Views of this kind differ in the details.';
+const WORLDS = 'Many-worlds story: the wave never collapses, which gives up one result per run. The screen and you join the superposition, with a different recorded spot in each branch. The filled dot is this branch; the rings stand for a few of the others, drawn as equal slices of the weight, a picture and not a count of worlds. The |amplitude|² rule gives each branch its weight. Defenders of this story argue that the weight acts as a chance, but critics doubt it.';
+const PILOT = ['Pilot-wave story: the object always has a place, steered by the wave, which went through both slits.', " The theory takes its starting place to be random with |ψ|² odds (quantum equilibrium), so the dots follow the Born rule. In this mirror-image setup no path crosses the middle line."];
+const QBISM = "QBism story: the wave is one agent's belief, the odds that agent holds for what comes next. The dot is that agent's experience, and the belief is updated. QBism treats the state as a guide for an agent, not as a thing out there.";
+const RECORD = "The detector's record moves a huge number of particles, so in this model a hit comes there almost at once and leaves one record.";
+
+test('every story text, word for word', () => {
+  const none = { x: 3, hit: null }, t = storyText;
+  assert.equal(t('rule', null), RULE); assert.equal(t('copenhagen', null), COPENHAGEN); assert.equal(t('many-worlds', null), WORLDS); assert.equal(t('qbism', null), QBISM);
+  assert.equal(t('pilot-wave', null), PILOT.join(''));
+  assert.equal(t('pilot-wave', { x0: -1, landing: none }), PILOT.join(' This one came through the left slit.'));
+  assert.equal(t('pilot-wave', { x0: 1, landing: none }), PILOT.join(' This one came through the right slit.'));
+  assert.equal(t('pilot-wave', { x0: 0, landing: none }), PILOT.join(' This numerical trajectory lies on the symmetry line.'));
+  const start = 'Collapse story (GRW): the wave really collapses, at random moments. ';
+  assert.equal(t('collapse', null), start + RECORD);
+  assert.equal(t('collapse', { x0: 1, landing: none }), `${start}This object got no hit on the way, so its whole wave reached the screen. ${RECORD}`);
+  for (const side of ['left', 'right'] as const)
+    assert.equal(t('collapse', { x0: 1, landing: { x: 3, hit: { side, at: 0.1 } } }), `${start}This object was hit while the paths were apart, which left it on the ${side} path, so this dot belongs to that path's own broad band, with no stripes.`);
+});
+
+test('every size verdict, word for word, with numbers from e^{-N/10^16}', () => {
+  // [hit, kept] by hand: N lambda t = 10^(k-16). Up to k = 12 a hit is rarer than 1 in 2,000.
+  const shown = (k: number): [string, string] => k <= 12 ? ['<0.1%', '>99.9%']
+    : ({ 13: ['about 0.1%', 'about 99.9%'], 14: ['about 1%', 'about 99%'], 15: ['about 9.5%', 'about 90.5%'], 16: ['about 63.2%', 'about 36.8%'] } as Record<number, [string, string]>)[k] ?? ['>99.9%', '<0.1%'];
+  const size = (k: number) => ['1', '10', '100', '1,000'][k] ?? `10${[...String(k)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('')}`;
+  for (let k = 0; k <= 20; k++) {
+    const [hit, kept] = shown(k);
+    assert.equal(sizeVerdict('collapse', k), `GRW: with ${size(k)} particles on paths kept far apart (much more than 10⁻⁷ m) for 1 second, at least one hit occurs in ${hit} of shots, so the stripes keep ${kept} of their strength (the coherence multiplier). Standard quantum mechanics keeps 100% in this model.`.replace('with 1 particles', 'with 1 particle'));
+    const head = 'For this prepared model with no retained path record, standard quantum mechanics keeps the full stripes at any size.', tail = ' Only the selected collapse model says otherwise.';
+    assert.equal(sizeVerdict('rule', k), head + tail);
+    for (const s of ['copenhagen', 'many-worlds', 'pilot-wave', 'qbism'] as const) assert.equal(sizeVerdict(s, k), `${head} This story agrees.${tail}`);
+  }
+});
+
+test('the whole readout, before and after shots', () => {
+  const sh = brightShares(screen), start = 'Each shot: one object, made of 1 particle, reaches the two slits with equal amplitudes for the two.';
+  assert.equal(NO_STRIPES, 'about 50%');
+  assert.equal(describe('rule', 0, { shots: 0, inBright: 0 }, sh), `${start} ${RULE} This story predicts about 80.1% of the dots in the bright bands (with no stripes: about 50%). Fire some shots. ${sizeVerdict('rule', 0)}`);
+  const said = (x: number, inBright: number) => describe('qbism', 4, { shots: 2000, inBright }, sh, { x0: 1, landing: { x, hit: null } });
+  const big = 'Each shot: one object, made of 10⁴ particles, reaches the two slits with equal amplitudes for the two.';
+  // The stripes are 2 pi / k = 18.87 wide: x = -18.9 is the top of a bright band, x = 9.4 the bottom of a dark one.
+  assert.equal(said(-18.9, 29), `${big} ${QBISM} The last dot landed in a bright band, left of the middle. 2,000 dots so far: about 1.5% in the bright bands; this story predicts about 80.1%. With no stripes it would be about 50%. ${sizeVerdict('qbism', 4)}`);
+  assert.equal(said(9.4, 1601), `${big} ${QBISM} The last dot landed between bright bands, right of the middle. 2,000 dots so far: about 80.1% in the bright bands; this story predicts about 80.1%. With no stripes it would be about 50%. ${sizeVerdict('qbism', 4)}`);
+});
+
+test('fixed words of the tool', () => {
+  assert.deepEqual(STORIES.map((s) => s.name), ['No story, only the rule', 'Collapse (GRW)', 'Copenhagen-style', 'Many worlds', 'Pilot wave (Bohm)', 'QBism']);
+  assert.deepEqual(KEYS, {
+    rule: '', copenhagen: '', qbism: '',
+    collapse: 'Squares: dots from objects that got a hit. Red ring: where the last hit came. The red bracket is the 1 second the thought experiment keeps the paths apart (drawn on the first stretch of the flight; picture only).',
+    'many-worlds': 'Filled dot: this branch. Rings: a few of the other branches, drawn as equal slices of the weight.',
+    'pilot-wave': 'Blue lines: the paths of the last shots. Each starts at a slit and ends at its dot.',
+  });
+  assert.equal(CAPTION, 'Top: the wall with two slits. Below it, the wave on its way to the screen, drawn as dots; each row is scaled to its own biggest dot. Bottom: the screen, one dot for each shot. The picture is a model, not to scale, with slits as two starting packets.');
+  assert.equal(SIZE_LABEL, 'Size of the object');
+  assert.equal(FAR_APART, 'The collapse numbers assume the two paths stay far apart, much more than 10⁻⁷ m. Closer paths lose fewer stripes.');
+  assert.equal(SIZE_HINT, 'In this model, standard quantum mechanics keeps the stripes at any size if nothing keeps a record of the path. The collapse model predicts that the stripes fade as the object gets bigger. The slider changes the numbers only for the collapse story. The collapse numbers assume the two paths stay far apart, much more than 10⁻⁷ m. Closer paths lose fewer stripes.');
+  assert.equal(NOTE, "A simulation. Each shot sends one object at two slits with equal amplitudes for the two. The picture is in model units: two starting packets at the slits, spreading freely, with the wave drawn as dots and the screen's odds worked out by computer from the Born rule, |amplitude|². The collapse numbers are in real units: GRW's original rate, one hit per particle about every 10¹⁶ seconds on average, and hit width 10⁻⁷ m, with the thought experiment that the two paths stay far more than that apart for 1 second, so that a hit leaves effectively one path. In 2026 a search for X-rays excluded these numbers for a related model with smooth random noise in place of sudden hits (CSL). With no hit the whole wave reaches the screen. Each shot has one random number for where it lands. The stories that keep the standard rules read it the same way, so switching between them never moves a dot: that shows they agree on the odds, not that a hidden number sits behind a Copenhagen-style dot. In the pilot-wave story the number is the starting place. The picture holds 3,000 dots. The view stops at the edge; a dot past it is counted but not drawn (fewer than 1 in 1,000). Dots are drawn by your browser's random numbers. The model is one dimension across the screen, and the pilot-wave paths are a sketch of that model, not of a real wall.");
 });

@@ -95,3 +95,8 @@ test('Controls validate domain and include zero input and perpendicular input ca
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[2] ; [2]");
 });
+
+test('Given v = (1, i) and x = (1, 0), when the lab runs, then every shown row matches the hand calculation', () => {
+  assert.deepEqual(runMathLab(mathLab, { v: '1; i', x: '1; 0' }).slice(0, 9).map(r => r.value), ['[1/2, -i/2] ; [i/2, 1/2]', 'Yes', 'Yes',
+    '[1/2] ; [i/2]', '[1/2] ; [i/2]', '[1/2] ; [-i/2]', '0', '1/2', '1/2']);
+});

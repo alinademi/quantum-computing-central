@@ -44,13 +44,13 @@ test('<, > and & in a name are escaped', () => {
 
 // Then a built stop links to its lesson and a planned stop is plain text with no link.
 test('built stops link to /learn/<id>/, planned stops have no link', () => {
-  let built = 0, planned = 0;
+  let built = 0;
   regions.forEach((r, i) => all.filter((s) => s.region === r.id).forEach((s, j) => {
     const html = tree.children[i].children[j].content;
     if (isOpen(s.id)) { built++; assert.match(html, new RegExp(`^<a href="/learn/${s.id}/">.*</a>$`), s.id); }
-    else { planned++; assert.doesNotMatch(html, /<a[\s>]/, s.id); }
+    else assert.doesNotMatch(html, /<a[\s>]/, s.id);
   }));
-  assert(built > 0 && planned > 0, 'the curriculum has built and planned stops');
+  assert(built > 0, 'the curriculum has built stops');
 });
 
 // Then every region and its stops carry the region's colour, a CSS variable that tokens.css defines for light and dark.

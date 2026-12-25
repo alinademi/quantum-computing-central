@@ -192,7 +192,7 @@ test("audit: prediction has an independent expected answer", () => {
   assert.equal(auditGuess.question, "Generate 32 bits twice with the same exposed seed. How many match?");
   assert.deepEqual(auditGuess.choices, ["None", "About 16", "All 32"]);
   assert.equal(auditGuess.choices[auditGuess.answer], "All 32");
-  assert.match(auditGuess.why, /^Press "Generate again": the readout says all 32 bits of the weak LCG match last time, .* so only about half match\.$/);
+  assert.equal(auditGuess.why, 'Press "Generate again": the readout says all the bits of the weak LCG match last time, because the seed in "Exposed LCG seed" fixes them. The browser crypto bits have no exposed seed, so only about half match.');
 });
 
 // Seed 42, computed apart from the sim with exact integers: X -> (1103515245 X + 12345) mod 2^31, bit = 1 when X >= 2^30.
@@ -204,11 +204,11 @@ test('the bits of seed 42 match an exact integer calculation', () => assert.equa
 test('lab text: ones, matches, usual range and seed', () => {
   const p = bitsOf(SEED42), q = bitsOf('1'.repeat(12) + '0'.repeat(20)), low = bitsOf('1'.repeat(10) + '0'.repeat(22));
   assert.equal(readout({ kind: 'flip' }, 42, q, p), '32 bits in each row. Browser crypto: 12 ones. Weak LCG, seed 42: 16 ones. Fair coins usually give 11 to 21 ones in 32, and both rows do, so counting alone cannot tell them apart.');
-  assert.match(readout({ kind: 'flip' }, 42, low, p), /Browser crypto: 10 ones\. .*A count outside that happens now and then\.$/);
-  assert.match(readout({ kind: 'flip' }, 42, p, low), /seed 42: 10 ones\. .*A count outside that happens now and then\.$/);
+  assert.equal(readout({ kind: 'flip' }, 42, low, p), '32 bits in each row. Browser crypto: 10 ones. Weak LCG, seed 42: 16 ones. Fair coins usually give 11 to 21 ones in 32. A count outside that happens now and then.');
+  assert.equal(readout({ kind: 'flip' }, 42, p, low), '32 bits in each row. Browser crypto: 16 ones. Weak LCG, seed 42: 10 ones. Fair coins usually give 11 to 21 ones in 32. A count outside that happens now and then.');
   // q and low differ in 2 places, so 30 match.
   assert.equal(readout({ kind: 'again', prevQ: low, prevP: p }, 42, q, p), 'Generate again, 32 bits. Weak LCG, seed 42: all 32 bits are the same as last time, because the seed fixes them. Browser crypto: 30 of 32 match last time. Its hidden state was not reset. Independent fair bits typically match 11 to 21 times.');
-  assert.match(readout({ kind: 'seed' }, 42, q, p), /^Seed 42: 16 ones in 32\./);
+  assert.equal(readout({ kind: 'seed' }, 42, q, p), 'Seed 42: 16 ones in 32. Each seed fixes its own list of bits. Go back to an earlier seed and you get its bits again.');
   assert.match(readout({ kind: 'flip' }, 42, lcgBits(1, MAX_BITS), lcgBits(42, MAX_BITS)), /The rows are full\./);
 });
 
@@ -217,6 +217,6 @@ test('lab text: the usual range 11 to 21 includes both ends, for each row, and a
   const inside = ', and both rows do, so counting alone cannot tell them apart.', outside = '. A count outside that happens now and then.';
   for (const [a, b, end] of [[11, 21, inside], [21, 11, inside], [22, 16, outside], [16, 22, outside], [10, 16, outside], [16, 10, outside]] as const)
     assert.equal(readout({ kind: 'flip' }, 7, k(a), k(b)), `32 bits in each row. Browser crypto: ${a} ones. Weak LCG, seed 7: ${b} ones. Fair coins usually give 11 to 21 ones in 32${end}`);
-  assert.match(readout({ kind: 'again', prevQ: k(5), prevP: k(9) }, 7, k(5), k(10)), /seed 7: 31 of 32 bits are the same .* Browser crypto: 32 of 32 match/);
+  assert.equal(readout({ kind: 'again', prevQ: k(5), prevP: k(9) }, 7, k(5), k(10)), 'Generate again, 32 bits. Weak LCG, seed 7: 31 of 32 bits are the same as last time, because the seed fixes them. Browser crypto: 32 of 32 match last time. Its hidden state was not reset. Independent fair bits typically match 11 to 21 times.');
   assert.ok(readout({ kind: 'flip' }, 7, lcgBits(1, MAX_BITS), lcgBits(7, MAX_BITS)).endsWith('. The rows are full. Press Generate again, or change the seed.'));
 });

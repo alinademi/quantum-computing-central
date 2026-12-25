@@ -79,4 +79,4 @@ export function readout(act: Act, seed: number, q: Bit[], p: Bit[]): string {
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "Generate 32 bits twice with the same exposed seed. How many match?", choices: ["None", "About 16", "All 32"], answer: matches(lcgBits(1,32),lcgBits(1,32))===32 ? 2 : 1, why: 'Press "Generate again": the readout says all 32 bits of the weak LCG match last time, because the seed in "Exposed LCG seed" fixes them. The browser crypto bits have no exposed seed, so only about half match.'});
+export const guess = makeGuess({question: "Generate 32 bits twice with the same exposed seed. How many match?", choices: ["None", "About 16", "All 32"], answer: matches(lcgBits(1,32),lcgBits(1,32))===32 ? 2 : 1, why: 'Press "Generate again": the readout says all the bits of the weak LCG match last time, because the seed in "Exposed LCG seed" fixes them. The browser crypto bits have no exposed seed, so only about half match.'});

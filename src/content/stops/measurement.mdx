@@ -15,7 +15,7 @@ import MeasureAgain from '../../components/tools/MeasureAgain.astro';
 <Depth level="kid">
 Slap your hand on a spinning coin and it shows heads or tails. Measuring a qubit is a bit like that. You get one answer, 0 or 1, never something in between.
 
-The qubit's amplitudes set the odds. A qubit that started as 0 and then went through a Hadamard gate gives 0 half the time and 1 half the time. You can know the odds, but not which answer you will get.
+The qubit's amplitudes set the odds. A qubit that started as 0 and then went through a Hadamard gate gives 0 half the time and 1 half the time. When both answers have a chance, you can know the odds, but not which answer you will get.
 
 Then the qubit keeps its answer. On an ideal qubit, measure it again right away and you get the same answer every time.
 
@@ -37,7 +37,7 @@ $$
 \Pr(j) = |\langle j|\psi\rangle|^2, \qquad \Pr(0) = |\alpha|^2, \quad \Pr(1) = |\beta|^2.
 $$
 
-This is the Born rule. For $\tfrac{1+2i}{3}|0\rangle - \tfrac{2}{3}|1\rangle$ it gives $5/9$ and $4/9$. For a mixed state $\rho$ it is $\Pr(j) = \langle j|\rho|j\rangle$. A general measurement ([POVM](/learn/povm/)) can have more than two outcomes, leave a different state, or not repeat.
+This is the Born rule. For $\tfrac{1+2i}{3}|0\rangle - \tfrac{2}{3}|1\rangle$ it gives $5/9$ and $4/9$. For a [mixed state](/learn/mixed-states/) with density matrix $\rho$ it is $\Pr(j) = \langle j|\rho|j\rangle$, a diagonal entry of $\rho$. A general measurement ([POVM](/learn/povm/)) can have more than two outcomes, leave a different state, or not repeat.
 
 After an outcome $j$ of positive probability, the ideal Lüders post-measurement state is
 
@@ -45,7 +45,7 @@ $$
 \frac{P_j|\psi\rangle}{\lVert P_j|\psi\rangle \rVert}, \qquad P_j = |j\rangle\langle j|,
 $$
 
-which is $|j\rangle$ up to a global phase. Since $P_j^2 = P_j$, measuring again right away, with no gate in between, gives $j$ with probability 1. One measurement does not read out $\alpha$ or $\beta$: it yields one classical bit. An ideal measurement in this basis changes a superposition with both amplitudes nonzero; an eigenstate of the measured basis is unchanged.
+which is $|j\rangle$ up to a global phase. Since $P_j^2 = P_j$, measuring again right away, with no gate in between, gives $j$ with probability 1. One measurement does not read out $\alpha$ or $\beta$: it yields one classical bit. An ideal measurement in this basis changes a superposition with both amplitudes nonzero; a state of the measured basis is unchanged.
 
 The odds depend only on $|\alpha|$ and $|\beta|$. A global phase, $e^{i\theta}|\psi\rangle$, changes no odds in any measurement. A relative phase does not show here either: $|+\rangle$ and $|-\rangle$ both give 50/50, yet a measurement in another basis tells them apart ([Measuring in other bases](/learn/bases/)).
 

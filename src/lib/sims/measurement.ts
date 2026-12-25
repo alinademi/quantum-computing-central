@@ -113,3 +113,28 @@ export function chance(x: number, p: number): string {
   const exact = Math.abs(Math.abs(x) - Number(Math.abs(x).toFixed(3))) < 1e-9 && Math.abs(p * 100 - Math.round(p * 100)) < 1e-6;
   return `${head} ${exact ? '=' : '≈'} ${txt}`;
 }
+
+/** An expected percent: "about 54%". "over 99%" and the exact 100% take no "about". A match chance is never under 1/2. */
+const aboutPercent = (p: number): string => { const x = percent(p); return p >= 1 || !/^\d/.test(x) ? x : `about ${x}`; };
+
+/** The notes under the three tallies, after `runs` runs. */
+export function expected(s: State, mode: Mode, runs: number): { zeros: string; ones: string; matches: string } {
+  const [p0, p1] = born(s);
+  return {
+    zeros: `expected about ${about(runs * p0)}`,
+    ones: `expected about ${about(runs * p1)}`,
+    matches: mode === 'same' ? 'expected all' : `expected ${aboutPercent(matchChance(s, mode))}`,
+  };
+}
+
+/** The sentence under the lab. */
+export function readout(s: State, mode: Mode, t: Tally): string {
+  const [p0, p1] = born(s);
+  if (!t.runs) return `The qubit is ${ket(s)}. Born rule: 0 with chance ${percent(p0)}, 1 with chance ${percent(p1)}. Press Run to measure.`;
+  const first = `${t.runs} ${t.runs === 1 ? 'run' : 'runs'}. First results: ${t.zeros} gave 0 and ${t.ones} gave 1. The Born rule odds predict about ${about(t.runs * p0)} and ${about(t.runs * p1)}. `;
+  if (mode === 'same') return first + (t.matches === t.repeats
+    ? `${t.repeats === 2 ? 'Both' : `All ${t.repeats}`} repeats matched their first result: once measured, the qubit's state is just that result.`
+    : `${t.matches} of ${t.repeats} repeats matched their first result.`);
+  return `${first}Fresh copies matched the first result ${t.matches} of ${t.repeats} times (${percent(t.matches / t.repeats)}); ${expected(s, mode, t.runs).matches}. ` +
+    (p0 * p1 === 0 ? 'This state always gives the same result, so even fresh copies agree.' : 'Each fresh copy is a new random draw.');
+}

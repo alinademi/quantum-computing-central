@@ -444,6 +444,8 @@ test('layout worked by hand: one row, three rows of rings, and two rows of piles
   const phone = s.layout(288, 5);
   near(phone.rings.at.flat(), [84, 60, 204, 60, 84, 196, 204, 196, 144, 332]); near(phone.rings.labelY, [128, 128, 264, 264, 400]);
   near([phone.h, phone.piles.pitch, phone.piles.cols, phone.piles.rows, phone.piles.base, ...phone.piles.x], [584, 7, 7, 18, 548, 4.3, 61.9, 119.5, 177.1, 234.7]);
+  // From 400 px on, a pile may be 156 px tall, not 132: 18 rows of 8.25 px.
+  near([s.layout(400, 6).piles.pitch, s.layout(400, 6).piles.rows], [8.25, 18]);
   const two = s.layout(240, 5);
   near([two.h, two.piles.pitch, two.piles.cols, two.piles.rows, two.piles.base, ...two.piles.x, ...two.piles.dy], [770.5, 8.75, 8, 15, 553.25, 5, 85, 165, 45, 125, 0, 0, 0, 181.25, 181.25]);
 });

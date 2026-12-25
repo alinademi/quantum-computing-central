@@ -516,5 +516,8 @@ test('a sure flip or a full decay gives the opposite state every time, for every
 test('the Guess offers three chances, and the camera turns by degrees', () => {
   assert.deepEqual(guess.choices, ['70%', '50%', '100%']);
   closeV(camera(90, 0).toward, [0, 1, 0]); closeV(camera(90, 0).right, [-1, 0, 0]);
+  // By hand at yaw 90, tilt 30: right (-1, 0, 0), up (0, -1/2, h), toward (0, h, 1/2) with h = sqrt(3)/2.
+  const h = Math.sqrt(3) / 2, at = project([0.2, 0.4, 0.6], camera(90, 30));
+  closeV([at.x, at.y, at.depth], [-0.2, -0.2 + 0.6 * h, 0.4 * h + 0.3]);
   closeV(camera(0, 30).toward, [Math.sqrt(3) / 2, 0, 0.5]); closeV(camera(0, 30).up, [-0.5, 0, Math.sqrt(3) / 2]);
 });

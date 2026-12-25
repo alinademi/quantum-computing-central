@@ -1,6 +1,6 @@
 ---
 description: "Simulate ideal spin-½ Stern–Gerlach measurements. Chain magnets and compare the two spin outcomes and their probabilities."
-answer: "The Stern-Gerlach experiment sends silver atoms through an uneven magnetic field, and the ideal spin-½ model gives two output beams, spin up or spin down; the original experiment observed two finite-width silver traces. Put magnets in a row, and the odds at each later magnet depend only on the result at the one just before and the angle between them."
+answer: "The Stern-Gerlach experiment sends silver atoms through an uneven magnetic field, and the ideal spin-½ model gives two output beams, spin up or spin down; the original experiment observed two finite-width silver traces. Put ideal magnets in a row and pass on one beam each time, and the odds at each later magnet depend only on the result at the one just before and the angle between them."
 myth:
   claim: "Spin means the electron is a tiny ball spinning like a top."
   truth: "A top could tilt any way, so the atoms would smear across the screen. The experiment produced two separated traces. Spin is angular momentum built into the electron, not a turning ball."
@@ -17,7 +17,7 @@ Shoot silver atoms, one at a time, through a magnet whose pull is stronger near 
 
 Tiny compass needles could point any way, so they would smear out in a line on the screen. The atoms don't. The ideal model has two spin outcomes, up or down; the real traces have finite width.
 
-Now keep only the up atoms and send them through a second magnet. If it stands upright, they all go up again. Turn it on its side, and half go left, half go right. Keep one side, then add a third, upright magnet: half come out down! The sideways magnet wiped out the first answer.
+Now imagine more magnets, all perfect. Keep only the up atoms and send them through a second magnet. If it stands upright, they all go up again. Turn it on its side, and half go left, half go right. Keep one side, then add a third, upright magnet: half come out down! The sideways magnet wiped out the first answer.
 
 Here the compass picture breaks: a needle can point any way, but an atom only ever answers up or down.
 
@@ -29,7 +29,7 @@ In 1922 Otto Stern and Walther Gerlach sent silver atoms through an uneven magne
 
 Classical physics expected a smear. The silver deposit showed two finite-width traces, now understood as the two spin outcomes. This spin is a [qubit](/learn/qubit/): up is 0, down is 1.
 
-Put magnets in a row. Magnet 1 is upright (Z) and lets only the up beam through, so each atom starts as 0.
+Now a thought experiment: put ideal magnets in a row (the 1922 setup had one). Magnet 1 is upright (Z) and lets only the up beam through, so each atom starts as 0.
 
 - Magnet 2 upright: 100% up again.
 - Magnet 2 on its side (X): 50% each way.
@@ -59,7 +59,7 @@ $$
 
 Started as $|0\rangle$ (the up beam of a $Z$ magnet), the atom goes up with amplitude $\langle{\uparrow_n}|0\rangle = \cos\tfrac{\theta}{2}$, so with probability $\cos^2\tfrac{\theta}{2}$. In general, a spin up along $\hat{m}$ goes up along $\hat{n}$ with probability $(1 + \hat{m} \cdot \hat{n})/2$.
 
-Each magnet leaves its kept beam in that eigenstate, so only the last result matters. The down beam of an $X$ magnet is $(|0\rangle - |1\rangle)/\sqrt{2}$ up to a global phase, and a $Z$ magnet then gives each result with probability $|1/\sqrt{2}|^2 = \tfrac12$. No state has a definite value for both, since a common eigenvector would be annihilated by $[\sigma_z, \sigma_x] = 2i\sigma_y$, which is invertible. A nonzero commutator alone would not suffice in higher dimension.
+Each magnet leaves its kept beam in that eigenstate, so only the last result matters. This needs the other beam blocked, or the result recorded: if the two beams were rejoined perfectly, with no trace of which one the atom took, the state from before that magnet would come back. The down beam of an $X$ magnet is $(|0\rangle - |1\rangle)/\sqrt{2}$ up to a global phase, and a $Z$ magnet then gives each result with probability $|1/\sqrt{2}|^2 = \tfrac12$. No state has a definite value for both, since a common eigenvector would be annihilated by $[\sigma_z, \sigma_x] = 2i\sigma_y$, which is invertible. A nonzero commutator alone would not suffice in higher dimension.
 
 Oven atoms are unpolarized, the [mixed state](/learn/mixed-states/) $\rho = I/2$, so the first magnet splits them $\tfrac12$ each way along any axis. Turning a magnet is [measuring in another basis](/learn/bases/).
 

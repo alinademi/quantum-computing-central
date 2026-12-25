@@ -77,3 +77,11 @@ test('integer values beyond Number safe range stay exact, and invalid inputs are
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "6");
 });
+
+// Every readout, against values worked out by hand.
+test('every lab readout for a unit, a non-unit and the largest modulus',()=>{
+  const values=(v:Record<string,string>)=>runMathLab(mathLab,v).map(r=>r.value);
+  assert.deepEqual(values(defaults(mathLab)),['2','6','8','12','2 = 0 × 48 + 2; 48 = 24 × 2 + 0','2','1','6','1 → 2 → 4 → 8 → 16 → 11 → 1','Exact integers.']);
+  assert.deepEqual(values({a:'-2',b:'0',N:'4'}),['2','0','2','0','No divisions needed.','2','2','Undefined: a and N are not coprime.','No return to the multiplicative identity.','Exact integers.']);
+  assert.equal(values({a:'3',b:'0',N:'256'})[7],'64');
+});

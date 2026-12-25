@@ -98,3 +98,11 @@ test('stabilizer X and Z bit products are XOR, up to a separately tracked phase'
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "2");
 });
+
+// Every readout, against values worked out by hand.
+test('every lab readout for one and three free bits, and for no solution',()=>{
+  const values=(rows:string,right:string)=>runMathLab(mathLab,{rows,right}).map(r=>r.value);
+  assert.deepEqual(values('110;101','10'),['101 | 0; 011 | 1','2','3','2','010','111','010 XOR any subset of the listed basis vectors']);
+  assert.deepEqual(values('1100','1'),['1100 | 1','1','2, 3, 4','8','1000','1100; 0010; 0001','1000 XOR any subset of the listed basis vectors']);
+  assert.deepEqual(values('11;11','01'),['11 | 0; 00 | 1','1','2','0','None: a zero coefficient row has right side 1.']);
+});

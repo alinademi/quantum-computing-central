@@ -98,3 +98,12 @@ test('calculator examples and rejected memberships or invalid input',()=>{
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "3");
 });
+
+// Every readout, against values worked out by hand.
+test('every lab readout for a group that is not cyclic and one that is',()=>{
+  const values=(v:Record<string,string>)=>runMathLab(mathLab,v).map(r=>r.value).slice(0,-1);
+  const d=defaults(mathLab);
+  assert.deepEqual(values(d),['{1, 3, 5, 7}','1','3, 5','7','3','{1, 3}','2 / 4','No. No single element generates the whole group.','iZ','−iZ','No','X','{I, X}','2 / 16']);
+  // -2 is 7 modulo 9, and Pauli number 5 is iX.
+  assert.deepEqual(values({N:'9',operation:'multiply',a:'2',b:'-2',A:'5',B:'5'}),['{1, 2, 4, 5, 7, 8}','1','2, 7','5','5','{1, 2, 4, 8, 7, 5}','6 / 6','Yes. Some element generates the whole group.','−I','−I','Yes','−iX','{I, iX, −I, −iX}','4 / 16']);
+});

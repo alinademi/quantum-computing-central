@@ -134,3 +134,10 @@ test('large exact integer arithmetic, default lab readouts, malformed and out-of
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "1/6");
 });
+
+// Every readout, against values worked out by hand.
+test('every lab readout for an unreduced negative input and for a nearest fraction that is not a convergent', () => {
+  const values = (num: string, den: string, limit: string) => runMathLab(mathLab, { num, den, limit }).map(r => r.value);
+  assert.deepEqual(values('-4','6','3'), ['-2/3','[-1; 3]','-1/1 → -2/3','-2/3','0','Yes']);
+  assert.deepEqual(values('2','7','2'), ['2/7','[0; 3, 2]','0/1 → 1/3 → 2/7','1/2','3/14','No']);
+});

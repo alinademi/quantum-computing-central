@@ -599,3 +599,12 @@ test('audit: whole readouts, to the last word', () => {
 test('audit: a rounded chance says about, an exact one does not', () => {
   assert.deepEqual([0, 1, 0.5, 0.02, 0.1 + 0.2, 0.0302, 0.625, 0.0003, 0.9998].map(s.chanceWord), ['0%', '100%', '50%', '2%', '30%', 'about 3%', 'about 63%', 'under 0.1%', 'over 99.9%']);
 });
+
+test('audit: a random pair at its own Schmidt bases never differs, and an antidiagonal pair keeps rank 2', () => {
+  for (let ta = 0; ta < 180; ta += 5) for (let tb = 0; tb < 180; tb += 5) {
+    const x = s.randomState({ phi: 10, ta, tb }), t = s.schmidtTurns(x), ch = s.jointChances(x, s.turnedBasis(t.a), s.turnedBasis(t.b));
+    assert.deepEqual([ch[1], ch[2]], [0, 0], `${ta} ${tb}`);
+    const sd = s.schmidt(x);
+    close(sd.lambda[0], Math.cos(Math.PI / 18)); close(sd.lambda[1], Math.sin(Math.PI / 18)); assert.equal(sd.rank, 2);
+  }
+});

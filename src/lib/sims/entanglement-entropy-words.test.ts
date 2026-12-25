@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rad, pairState } from './entanglement-entropy.ts';
+import { rad, pairState, startText } from './entanglement-entropy.ts';
 import { amp, bits, bitsWord, guess, ketLine, readout, surpriseNote, weightsText } from './entanglement-entropy-words.ts';
 
 // Own formulas: E = h(p), and at angle phi the first result has chance (1 + (1 - 2p) cos(phi - alpha))/2.
@@ -44,8 +44,13 @@ test('every setting of the lab: the numbers and the verdict follow the closed fo
     const v = n === 50 ? ', as at every angle' : same ? ', equal to' : word(H) === word(E) ? ', above the entanglement entropy by less than the rounded numbers show. No angle' : ', above the entanglement entropy. No angle';
     assert.ok(t.includes(`At ${f}° A's results give ${word(H)} of average surprise per shot${v}`), `${n} ${a} ${f}: ${t}`);
     assert.equal(surpriseNote(H, E), same ? 'bits, equal to S(A)' : `bits, above S(A)${word(H) === word(E) ? ' by less than the rounded numbers show' : ''}`);
+    if (f === 0) assert.equal(startText(p, rad(a)).split(', then A alone turned by ')[1], a ? `${a}°.` : undefined);
     if (f === 0) assert.ok(weightsText(pairState(p, rad(a))).includes(n === 0 || n === 100 ? 'the entanglement entropy is 0.' : `the entanglement entropy is ${word(E)}`));
   }
+});
+
+test('equal counts still show as shots', () => {
+  assert.ok(readout(0.1, 0, 0, 5, 5).endsWith(' 10 shots on A: 5 gave the first result and 5 the second.'));
 });
 
 test('Guess: half a Bell pair is I/2, so each angle gives h(1/2) = 1 bit', () => {

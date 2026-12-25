@@ -8,12 +8,12 @@ import { lab } from '../../lib/sims/qtm.ts';
     <button class="btn btn-sm" type="button" data-run>Run 100 fresh shots</button>
   </div>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">Each dot is one head position measured after a fresh walk. Positions 0 to 3 form a ring; the direction bit is not measured. This finite quantum walk does not simulate a full quantum Turing machine.</p>
+  <p class="note">Each dot is one head position measured after a fresh walk. Positions 0 to 3 form a ring; the coin is not measured. This finite quantum walk does not simulate a full quantum Turing machine.</p>
 </qce-quantum-head>
 <script>
-  import { lab,headDistribution } from '../../lib/sims/qtm.ts';
+  import { lab,headDistribution,headText } from '../../lib/sims/qtm.ts';
   import { sample } from '../../lib/quantum.ts';
-  import { fit,palette,dot,pct,onResize,onTheme,onSeen } from '../../lib/draw.ts';
+  import { fit,palette,dot,onResize,onTheme,onSeen } from '../../lib/draw.ts';
   class QuantumHead extends HTMLElement {
     connectedCallback(){
       const canvas=this.querySelector('canvas')!,inputs=[...this.querySelectorAll<HTMLSelectElement>('select')];
@@ -31,7 +31,7 @@ import { lab } from '../../lib/sims/qtm.ts';
       const run=()=>{
         const v=Object.fromEntries(inputs.map(i=>[i.dataset.key!,i.value]));
         p=headDistribution(lab.run(v).at(-1)!.state!);counts=sample(p,100,Math.random);
-        this.querySelector('.tool-readout')!.textContent='Started at site '+v.pos+' with coin |'+v.coin+'⟩; after '+v.steps+(v.steps==='1'?' step: ':' steps: ')+p.map((q,i)=>'site '+i+' '+pct(Math.min(1,q))+' ideal, '+counts[i]+'/100 observed').join('; ')+'.';
+        this.querySelector('.tool-readout')!.textContent=headText(v,p,counts);
         draw();
       };
       inputs.forEach(i=>i.addEventListener('change',run));this.querySelector('[data-run]')!.addEventListener('click',run);

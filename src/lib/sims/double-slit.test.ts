@@ -314,4 +314,20 @@ test('readout: no mark names the stripe gap from stripeGap; a mark says the stri
 });
 
 import { guess as auditGuess } from "./double-slit.ts";
-test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "5 mm"));
+test("audit: prediction has an independent expected answer", () => {
+  assert.equal(auditGuess.choices[auditGuess.answer], "5 mm");
+  // 500 nm = 0.0005 mm, 1 m = 1,000 mm; the reason must name the lab setting and the readout that shows the answer.
+  assert.equal(SPACING_UM.start, 100);
+  close(LAMBDA, 0.0005); close(SCREEN, 1000); close((0.0005 * 1000) / 0.1, 5, 1e-9);
+  assert.match(auditGuess.why, /^With "Slit spacing" at 0\.10 mm, where it starts, .* about 5\.0 mm apart\. That is wavelength times screen distance divided by slit spacing: 0\.0005 mm × 1,000 mm \/ 0\.10 mm = 5 mm\.$/);
+  assert.ok(describe(0.1, false).includes("bright stripes about 5.0 mm apart"));
+});
+
+test('readout, word for word: no mark adds amplitudes, a mark adds chances and leaves one band with two faint ones', () => {
+  assert.equal(describe(0.1, false), 'Slits 0.10 mm apart, and nothing records which slit each photon takes. The amplitudes for the two paths add, so they build up in some places and cancel in others: bright stripes about 5.0 mm apart.');
+  assert.equal(describe(0.1, true), 'Slits 0.10 mm apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band, with a faint band on each side.');
+  // The faint bands: between the first zero (25 mm) and the edge (50 mm) the marked pattern peaks once, near 36 mm, at about 4.7% of the center.
+  const ysOut = Array.from({ length: 2499 }, (_, i) => 25.01 + i / 100), own = (y: number) => (Math.sin((Math.PI * y) / 25) / ((Math.PI * y) / 25)) ** 2;
+  const peak = ysOut.reduce((m, y) => (intensity(y, 0.1, 0) > intensity(m, 0.1, 0) ? y : m));
+  close(peak, 35.76, 0.02); close(intensity(peak, 0.1, 0), own(peak)); close(own(peak), 0.0472, 1e-4);
+});

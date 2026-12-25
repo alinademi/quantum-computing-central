@@ -40,7 +40,7 @@ test('every CNOT input matches the analytic coefficient permutation and independ
  // Reversing wires on |10> must leave |10>, not produce |11>.
  const ten=[k[1],k[1],k[0],k[1]],eleven=[k[1],k[1],k[1],k[0]];
  state(g.apply(ten,g.cx(1,0)),ten);state(g.apply(ten,g.cx(0,1)),eleven);
- assert.equal(guess.choices[guess.answer],'One entangled pair');
+ assert.equal(guess.choices[guess.answer],'Always opposite bits');
 });
 
 import { concurrence } from './cnot.ts';
@@ -58,6 +58,8 @@ test('CNOT lab texts and Guess, every word',()=>{
  assert.deepEqual(steps.map(s=>s.note),['Started as |+⟩ |0⟩. Qubit 0 is on the left.','Started as |+⟩ |0⟩, after CNOT: the state below is before measurement.','Started as |+⟩ |0⟩, after CNOT: the second CNOT undid the first, and this is the start state again.']);
  const label='Concurrence (0: not entangled, 1: as entangled as two qubits can be)';
  assert.deepEqual(steps.map(s=>s.rows!.slice(-2)),['0','1','0'].map(c=>[{label:'Entangled?',value:c==='1'?'Yes':'No'},{label,value:c}]));
- assert.deepEqual(guess,{question:'The control is |+⟩ and the target is |0⟩. What does one CNOT give?',choices:['Two separate copies of |+⟩','One entangled pair','The same state as before'],answer:1,
-  why:'Press Next once: “Entangled?” turns to Yes and only |00⟩ and |11⟩ are left. Two separate copies of |+⟩ would give all four results.'});
+ assert.deepEqual(guess,{question:'The control is |+⟩ and the target is |1⟩. After one CNOT you measure both qubits. What do you get?',choices:['Always the same bit from both','Always opposite bits','Any of the four results'],answer:1,
+  why:'The part 01 stays 01 and the part 11 becomes 10, so the two bits always differ. In the lab, keep “Control q0” at +, set “Target q1” to 1 and press Next once: only |01⟩ and |10⟩ are left.'});
+ // By hand: (|01⟩ + |11⟩)/√2 goes to (|01⟩ + |10⟩)/√2.
+ q.probs(cnotLab.run({a:'+',b:'1'})[1].state!).forEach((p,i)=>close(p,[0,1/2,1/2,0][i]));
 });

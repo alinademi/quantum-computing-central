@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|
 | mn-01 | Operator norm = largest singular value = greatest output length for a unit input; trace norm = sum of singular values = tr sqrt(A†A) (2-3, 16, 26, 36-43) | Definition and theorem; finite complex m by n, m, n >= 1 | PROVEN; SOURCE-VERIFIED | Rectangular, rank one, zero and repeated singular values; 4,000 random matrices up to 4 by 4: no unit input beats s1 | P1; Watrous 1.1.3 (1.165)-(1.167), (1.181); Wilde Prop. 9.1.1 | none |
 | mn-02 | diag(3, -4): norms 4 and 7, trace -1; zero: both 0; row (3, 4): both 5, trace undefined (5-6, 18, 28) | Examples | PROVEN | Tried abs(trace) = trace norm: 1 against 7 | P2 | none |
-| mn-03 | Both are norms: positive, zero only at A = 0, scaling by abs(c), triangle inequality (45) | Theorem, same shape, complex c | PROVEN; SOURCE-VERIFIED | Triangle inequality for the trace norm on non-square, non-normal pairs: no failure | P3; Watrous 1.1.3 p. 31; Wilde Properties 9.1.1 to 9.1.3 | none |
+| mn-03 | Both are norms: positive, zero only at A = 0, scaling by abs(c), triangle inequality (45) | Theorem, same shape, complex c | PROVEN; SOURCE-VERIFIED | Triangle inequality for the trace norm on non-square, non-normal pairs: no failure | P3; Watrous 1.1.3, p. 31 (PDF 39) for the three rules and p. 32 (PDF 40), which calls this family norms; Wilde Properties 9.1.1 to 9.1.3 | none |
 | mn-04 | operator norm <= trace norm <= rank times operator norm (47-49) | Theorem | PROVEN; SOURCE-VERIFIED | Rank 0 (0 <= 0 <= 0), rank 1 and equal singular values (equality): holds | P1; Watrous (1.168), (1.169) | none |
 | mn-05 | Hermitian: trace norm = sum of abs(eigenvalues); false in general, N = [[0,2],[0,0]] has eigenvalues 0 and trace norm 2 (51) | Theorem and counterexample | PROVEN | Non-normal matrices break it, as the text says | P2 | none |
 | mn-06 | Length of (U-V)v is at most the operator norm of U-V, and the bound is reached (20, 30, 53) | Theorem, unit v | PROVEN | none broke | P1 | none |
@@ -61,6 +61,8 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 | wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=250 and #page=254 | v8, 14 July 2019, still the newest version | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | 9.1.1: Definition and Proposition 9.1.1, Properties 9.1.1 to 9.1.3; Definition 9.1.2; 9.1.3: Lemma 9.1.1 with its proof |
 
 Errata: the 15 entries of Watrous's list (21 June 2021, https://cs.uwaterloo.ca/~watrous/TQI/TQI.errata.pdf, SHA-256 `53282f3158301a27ee5dde87cf12ea6c463cf308920ff52a47c4b9b5bdbb8054`) do not touch Section 1.1.3. No separate errata list for Wilde was searched.
+
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: mn-03. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
 
 ## Changed claims, 2026-12-25, revision 335c8f4e3589fc749cc9dab70929e23c2e1f67cb
 

@@ -39,6 +39,8 @@ L = `src/content/stops/tensor-product.mdx`, S = `src/lib/sims/tensor-product.ts`
 
 Title and author on each body match the registry. Not committed: no license to redistribute was checked. Fetch them again from the URLs.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab
 
 A Node script drew 3,000 inputs: sizes 1 to 3 by 1 to 3, complex parts up to 1, 3 or 1000, with 2,082 where the local action fits and 918 where it does not. A Python script built each product by blocks, as nested loops over rows, and parsed the printed text back. All rows were equal, with no tolerance.

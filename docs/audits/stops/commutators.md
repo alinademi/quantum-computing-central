@@ -53,6 +53,8 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf | MIT OCW, Lecture Notes 2, file date 2014-03-10 | `ad1304a7c1aea96a536a723bad9a43db4b87334786e13680df49d2c767a39f40` | 12-14: Section 3 |
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf | MIT OCW, Lecture Notes 5, file date 2014-03-13 | `a23d810eaa01e7ed5fda352d9d3df5596f3e434bdc05bfe4e65e562ecd2b1d00` | 16-18: Section 7 |
 
+No row of this ledger has the status SOURCE-VERIFIED, so the check of cited pages on 2026-12-25 opened none.
+
 ## Not checked
 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.

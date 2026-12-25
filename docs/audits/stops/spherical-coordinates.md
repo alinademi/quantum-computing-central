@@ -55,6 +55,8 @@ Fetched 2026-12-25 with `curl`, logged out, HTTP 200 for all. The copies are kep
 
 Errata: the OpenStax list for this book (https://openstax.org/apps/cms/api/errata/?book_title=Calculus%20Volume%203, 1,532 entries, read 2026-12-25) was filtered for section 2.7. The entries concern figures, exercise answers and a mislabeled conversion box, all marked completed. None changes a formula used here.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. Corrected: sc-13. The cited place did not hold the whole claim, or the page was wrong or missing. The claims themselves stand.
+
 ## Changed claims, 2026-12-25, revision 9d05938b95fa40851e0e265eecc7c269ca7a6d1c
 
 | ID | New or changed sentence | Status | Evidence |
@@ -73,7 +75,7 @@ Lesson text: 11bbba8f25298ace793cb11d07219e7f3d49f5d3.
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
-| sc-13 | Kid: a qubit is the quantum version of a bit; its state is drawn as a spot on the Bloch sphere, not a place in space | SOURCE-VERIFIED | Watrous, arXiv:2507.11536v1, PDF p. 275, qubit states as points on a sphere |
+| sc-13 | Kid: a qubit is the quantum version of a bit; its state is drawn as a spot on the Bloch sphere, not a place in space | SOURCE-VERIFIED; "not a place in space" PROVEN | Watrous, arXiv:2507.11536v1, PDF p. 19: a qubit is a bit that can be in a quantum state; PDF p. 275: qubit states as points on a sphere. The point (sin θ cos φ, sin θ sin φ, cos θ) is fixed by the two amplitudes alone, so it stays the same when the qubit is moved |
 | sc-14 | Azimuth angles are angles around the z axis | PROVEN | Definition at the student level |
 
 - The number format moved to one shared line in `plain-decimal.ts` (f87b7344, 7f6ca163); shown values are the same.

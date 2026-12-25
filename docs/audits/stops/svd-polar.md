@@ -42,6 +42,8 @@ The spectral theorem for Hermitian matrices is the one imported result (batch 02
 
 Title and author on each body match the registry. Not committed: no license to redistribute was checked. Fetch them again from the URLs.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25, except for sv-12: Nielsen and Chuang is a paid book and no lawful free copy was found, so that row rests on batch 02, which names no page. No row needed a correction.
+
 ## Lab
 
 8,162 inputs: small matrices with entries 0, ±1 and i, random complex parts up to 100, near-singular ones such as (100 99; 99 98), near-equal singular values, and rank 1 by design. A Python script used 60-digit decimals and formulas the lab does not use: s1 ± s2 = √(‖A‖² ± 2|det A|) with ‖A‖² the sum of the squared entry sizes, P = (A†A + |det A| I)/(s1 + s2), W = AP⁻¹ or A/s1. Worst gaps: singular values 5.0e-10, P 6.9e-10, W 7.1e-10, and UΣV† and WP print A exactly. Rank was right each time. Run again after F3, with the same result.

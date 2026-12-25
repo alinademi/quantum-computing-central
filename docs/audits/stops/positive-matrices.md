@@ -43,6 +43,8 @@ Title and author on each body match the registry. Not committed: no license to r
 
 Section 1.1.3 starts on PDF p. 32, so the lesson's "Section 1.1.2" covers p. 28 too.
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Lab
 
 7,901 inputs: every Hermitian matrix with parts from −3 to 3, 4,000 more with parts up to 100 (half of them with determinant 0 by design), and 1,500 not made Hermitian. A Python script used 60-digit decimals and the closed form (a + d ± √((a−d)² + 4|z|²))/2. All exact rows were equal. Shown eigenvalues were within 5.0e-10, and the sign of each shown value, zero included, always agreed with the PSD and positive definite rows. The effect row agreed with 0 ≤ λ ≤ 1 each time.

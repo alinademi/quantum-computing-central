@@ -54,6 +54,8 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf | MIT OCW, Lecture Notes 3, file date 2014-03-10 | `5f2fe91126099299450537ee22b80e758278e1ec95b47d6d027a2988b6607fdf` | 9-11: Section 2, Changing basis |
 | watrous-2025-understanding | https://arxiv.org/pdf/2507.11536v1 | arXiv v1, the only version listed on 2026-12-25 | `152c46edc5b04d7d5c166dbd4b2a58a20c8df33faffcf5f26bfafa16c0330344` | 263: The trace of a matrix |
 
+No row of this ledger has the status SOURCE-VERIFIED, so the check of cited pages on 2026-12-25 opened none.
+
 ## Not checked
 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.

@@ -58,6 +58,8 @@ Fetched on 2026-12-25 with `curl`, logged out. All answered HTTP 200. Pages are 
 | zwiebach-2013-805 | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf | MIT OCW, Lecture Notes 5, file date 2014-03-13 | `a23d810eaa01e7ed5fda352d9d3df5596f3e434bdc05bfe4e65e562ecd2b1d00` | 12-14: unitary diagonalization, Section 6, theorem 6.74 and proof |
 | dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | author copy; the file carries the stamp arXiv:1907.09415v6, 27 Aug 2026; 239 pages | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | 207-208: A.5, normal iff unitarily diagonalizable, both counterexamples |
 
+The cited pages of the rows marked SOURCE-VERIFIED were opened again on 2026-12-25. No row needed a correction.
+
 ## Not checked
 
 - Nielsen and Chuang, named in the curriculum row, was not read: no free lawful copy is linked. No claim rests on it alone.

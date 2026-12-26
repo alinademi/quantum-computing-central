@@ -33,7 +33,8 @@ test('Given a latest check, then its kind says how far the review went', () => {
 });
 
 test('Given a lesson added after the rounds, then no count says it was reviewed before it was', () => {
-  const added: Lesson = { ...log.lessons[0], round: null, record: 'queued', latest_check: null, latest_kind: null,
+  const { full_read: _read, follow_up: _follow, ...first }: Lesson = log.lessons[0]; // a new lesson has no full read yet
+  const added: Lesson = { ...first, round: null, record: 'queued', latest_check: null, latest_kind: null,
     checked_commit: null, changed_since_check: null, first_audit: '2027-01-05', dec22: null };
   const got = factsOf([...log.lessons, added]);
   assert.deepEqual(

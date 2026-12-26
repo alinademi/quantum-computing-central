@@ -46,7 +46,7 @@ One step in the proof of Theorem 3 of Boyer and others, p. 4, is too short. The 
 
 A separate script drove the pages in Chromium, on the audited site and on the new build. It compared all 72 settings of this lab: both amplitudes, every chance, the arrow and the plotted points with own numbers, not taken from the lab code. 0 differences above 6e-6 (the page shows five digits), no console error.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `grover.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `grover.test.ts`, `batch08-group5.test.ts`. 28 changes and 60 changes of numbers: 4 were seen by no test.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `grover.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `grover.test.ts`, `batch08-group5.test.ts`. On the code with the refusals (b6d28330): 48 changes, 0 unseen, and 86 changes of numbers, 4 unseen, all in the lines of the Guess.
 
 A second script ran each of these 4 over all 72 settings of the lab: every step, text and number, the Guess, refused inputs, and 217296 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 72 settings and 217296 draws, none changed a text, number or draw.
 
@@ -64,7 +64,7 @@ On the audited S the new Guess test fails and the test of the 72 settings passes
 - F4, P2, C11, C34: rounded amplitudes and chances looked exact, and the words "sector" and "good weight" are not on the page. Fixed in 8d18e37ac24d5649a03141d8d53c2a779cdd9f5c.
 - F5, P3, `docs/references.md`: two reader links open at the section now. Fixed in 5c71279d34a19f0b4dbc64480a3cc6ffcb9296b0.
 - F6, P2, kid and student: nothing said that no quantum method needs a smaller order of looks. Added. Fixed in 9a8abc4d71256b872166891c82818a9ecd530b5d.
-- F7, P3, S: the lab ran values that are not in the menus. Now refused, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1. The counts of changes under Lab are from before this line.
+- F7, P3, S: the lab ran values that are not in the menus. Now refused, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1.
 
 The strongest attack that failed: a search over N up to 299 and all M for a number of rounds from the rule whose chance is below 1 − M/N or below M/N.
 
@@ -75,7 +75,7 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 - Costs for a real cipher. The lesson links to `grover-symmetric` and gives no key-length numbers.
 - Zalka's section 4 was read, not proved again.
 
-## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
+## Changed claims, 2026-12-25, revision de750cc6ed95c9ab1c8696a65bd186678a86f7ea
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -93,4 +93,4 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 | gr-22 | Lab paragraph: the bad amplitude is the part on the items without a mark | PROVEN | `grover-rotation-text.ts`; test |
 | gr-11, gr-14 | Second check with other code: full lists for all 0 < M < N ≤ 64 (2016 pairs) | PROVEN | P_k is never below 1 − M/N (gap 1e-16). The formula of the mean holds, and the least mean over 40 values of m from 1/sin 2θ up is 0.278 |
 | gr-23 | Kid: four times as many prizes need half the rounds; no quantum method needs far fewer looks | PROVEN; SOURCE-VERIFIED | 785 and 392 rounds for 1 and 4 of a million; the lower bound of the engineer level |
-| gr-24 | Student: no quantum method that uses only the oracle has a smaller order | SOURCE-VERIFIED | Same bound; Scope line of the curriculum against each level |
+| gr-24 | Student: no quantum method that uses only the oracle needs a smaller order of rounds | SOURCE-VERIFIED | Same bound; Scope line of the curriculum against each level |

@@ -71,7 +71,7 @@ The strongest attack that failed: whether "Regev's actual relation lattice is th
 
 Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for the concrete-cost qualifier at kid and student level; reopened here with Regev's own sentence and Ekerå and Gärtner as new evidence.
 
-## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
+## Changed claims, 2026-12-25, revision de750cc6ed95c9ab1c8696a65bd186678a86f7ea
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for t
 | rf-29 | Ekerå and Gärtner: the version that saves no qubits may have an advantage per run, not overall, if idle quantum memory is cheap | SOURCE-VERIFIED | EG p. 1 and p. 19. The page left this out before |
 | rf-30 | Kid: "So far Shor's way still looks better in practice" | SOURCE-VERIFIED | EG p. 1; KRV p. 1 |
 | rf-31 | Summary lines: gain per run, not in all runs together; cost counts so far favor Shor in total | SOURCE-VERIFIED | rf-06; EG p. 1; KRV p. 1 |
-| rf-32 | Kid: about 50 runs for 2000 binary digits | PROVEN from the theorem | √n + 4 = 48.7 for n = 2000 (Regev, Theorem 1.1) |
+| rf-32 | Kid: about 50 runs for a number with 600 digits | PROVEN from the theorem | n is 1990 to 1994 bits, √n + 4 ≈ 48.6 (Regev, Theorem 1.1) |
 | rf-33 | Kid and student: the first version needs more qubits than Shor's and an unproved assumption; later versions need fewer qubits, and one (Pilatte) no assumption | SOURCE-VERIFIED | Regev Theorem 1.1; Ragavan and Vaikuntanathan Table 1; Pilatte Theorem 1.1, sources as in the manifest; Scope line of the curriculum against each level |
 
 ## Not checked

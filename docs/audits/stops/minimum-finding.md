@@ -46,9 +46,9 @@ A limit of the first source: Theorem 1 is stated for different values, and p. 2 
 
 A separate script drove the page in Chromium: all 40 settings, 200 steps, 1600 outcomes, every amplitude, chance, row and 100 shots at each step. The expected values are exact fractions in Python. 0 differences and no console error, on the audited page and on the new one. "≈" stands before every rounded detail value and before no exact one.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `minimum-finding.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `minimum-finding.test.ts`, `amplitude-audit.test.ts`. 52 changes and 90 changes of numbers: 9 were seen by no test.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `minimum-finding.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `minimum-finding.test.ts`, `amplitude-audit.test.ts`. On the code with the refusals (b6d28330): 44 changes, 2 unseen, and 88 changes of numbers, 4 unseen, all in the list for the Guess.
 
-A second script ran each of these 9 over all 40 settings of the lab: every step, text and number, the Guess, refused inputs, and 100600 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 40 settings and 100600 draws, none changed a text, number or draw.
+A second script ran each of these 6 over all 40 settings of the lab: every step, text and number, the Guess, refused inputs, and 100600 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 40 settings and 100600 draws, none changed a text, number or draw.
 
 With the lab file of `55a30b23`, these tests fail: 1 of 3 in `minimum-finding.test.ts`, 1 of 4 in `amplitude-audit.test.ts`.
 
@@ -59,7 +59,7 @@ With the lab file of `55a30b23`, these tests fail: 1 of 3 in `minimum-finding.te
 - F3, P2, L37: mf-14. A paragraph above the lab explains the labels and rows. Fixed in ceed44ce961083032ee9e67a695c718ba21e3426.
 - F4, P3, `docs/references.md`: two links open at the page. Fixed in e230218876961950c1101f4b4589e0cb40815243.
 - F5, P2, kid and student: Grover adaptive search was only at engineer level. Added at both. Fixed in ad235cb35e9e550a435fa95721631e43f32f6665.
-- F6, P3, S: an index such as "01" ran. Now only the menu values run, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1. The counts of changes under Lab are from before this line.
+- F6, P3, S: an index such as "01" ran. Now only the menu values run, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1.
 
 The strongest attack that failed: lists with many equal values, to make the total cost larger than 2C√N or a chance different from 1/r.
 

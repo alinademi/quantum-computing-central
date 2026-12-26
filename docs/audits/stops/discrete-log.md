@@ -75,7 +75,7 @@ The strongest attack that failed: both sign conventions of F and of the transfor
 
 Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the character sum"; refuted here (dl-04). Nothing else is reopened.
 
-## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
+## Changed claims, 2026-12-25, revision de750cc6ed95c9ab1c8696a65bd186678a86f7ea
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|

@@ -1,9 +1,9 @@
 ---
-description: "Recover a tiny discrete logarithm from two-dimensional Fourier samples."
-answer: "Shor's discrete-log algorithm exploits an abelian hidden subgroup to find x in h=g^x for a cyclic subgroup with efficient reversible group operations and canonical polynomial-length element encodings, threatening Diffie-Hellman and elliptic-curve cryptography."
+description: "Find a secret exponent in a small cyclic group from pairs of Fourier samples."
+answer: "Shor's discrete-log algorithm finds the secret s in h = g^s, where the powers of g repeat after r steps. Each run gives a pair of numbers tied to s by one equation, and a few runs are enough. If the group operations are efficient circuits, the time is polynomial in the length of r. A large fault-tolerant quantum computer could break Diffie-Hellman and elliptic-curve cryptography this way."
 myth:
-  claim: "Larger elliptic-curve keys retain the same exponential protection against Shor’s algorithm as against generic classical attacks."
-  truth: "Shor’s cost is polynomial in key length under efficient group access; concrete fault-tolerant resource costs may still be large."
+  claim: "Larger elliptic-curve keys keep the same exponential protection against Shor's algorithm as against generic classical attacks."
+  truth: "Shor's cost grows only like a power of the key length. The concrete cost on a fault-tolerant machine may still be large."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -14,27 +14,74 @@ import { guess } from '../../lib/sims/discrete-log.ts';
 
 <Depth level="kid">
 
-Imagine a dial with moves that never stop cycling. You know the starting mark and the jump rule. Someone makes a secret number of jumps and shows you the final mark. Your job is to recover the number of jumps within one cycle. This is the discrete logarithm problem. Going forward is simple; going backward can be very difficult for certain large mathematical dials. Shor's other algorithm, besides factoring, uses a two-dimensional pattern of related jumps. Instead of testing each possible answer, it measures information about the pattern of repeats. In the lab, select a secret and inspect the allowed pairs of frequencies. One pair may be useless, but others tell you the secret. With a powerful enough quantum computer this would break Diffie-Hellman key sharing and elliptic-curve security systems, which use similar hard backward puzzles. The dial picture breaks: the quantum method never turns the dial step by step.
+Imagine a dial with many marks. You know the starting mark and one fixed jump. Someone makes a secret number of jumps and shows you the final mark. How many jumps were made?
+
+This is the discrete logarithm problem. Going forward is simple. Going back is very hard on the big number dials that are used for secret keys: the marks look mixed up.
+
+Shor found a quantum way. It does not test one answer after another. Each run measures a pattern of repeats and gives a pair of numbers. Some pairs tell nothing, but others tell the secret. In the lab, pick a secret and see which pairs can come out.
+
+A large quantum computer with few errors would break Diffie-Hellman key sharing and elliptic-curve keys. Both rest on such puzzles.
+
+The picture breaks because the quantum method never turns the dial step by step.
 
 </Depth>
 
 <Depth level="student">
 
-In a cyclic group of known order r, take generator g and target h = gˢ. The discrete logarithm is s modulo r. We can query the joint function F(a,b) = gᵃ h⁻ᵇ. Because h = gˢ, two input pairs with the same a − sb modulo r yield the same output.
+**The problem.** The powers of g repeat after r steps. For h = gˢ, find s modulo r.
 
-In particular, moving by (s,1) leaves F unchanged. On uniformly superposed inputs, measuring F leaves a uniform coset; ignoring F gives a mixture with the same Fourier odds. Fourier sampling constrains the measured frequencies (u,v) by su + v ≡ 0 (mod r). For prime r, any nonzero u gives s by ordinary modular inversion. The lab enumerates a tiny example: change the secret and inspect the surviving frequency pairs. This is [Shor's](/learn/shor/) discrete-log algorithm, an [abelian hidden subgroup](/learn/abelian-hsp/) problem. It breaks Diffie-Hellman and elliptic-curve cryptography given a large fault-tolerant computer.
+**The pattern.** Let F(a,b) = gᵃh⁻ᵇ = gᵃ⁻ˢᵇ. Two pairs give the same F exactly when a − sb agrees modulo r.
+
+**One run.** Prepare all pairs equally and compute F. Its value picks a line of pairs (k + sb, b). The [Fourier transform](/learn/qft/) modulo r on both registers gives output (u,v) a turn of (ua + vb)/r. Here that is uk/r + b(su + v)/r. The r turns add up if su + v ≡ 0 (mod r). Otherwise they cancel.
+
+**Solve.** For prime r, any u ≠ 0 gives s = −v/u mod r. Example: r = 5, s = 2, u = 1 gives v = 3.
+
+**What it breaks.** With a large, fault-tolerant quantum computer: Diffie-Hellman and elliptic-curve cryptography.
+
+[Shor's](/learn/shor/) factoring is a similar [hidden subgroup](/learn/abelian-hsp/) problem.
 
 </Depth>
 
 <Depth level="engineer">
 
-For discrete logarithm s in $h=g^s$ with g of order r, Shor uses $F(a,b)=g^a h^{-b}$. Over $\mathbb Z_r^2$, the hidden kernel is generated by $(s,1)$: $F(a+s,b+1)=F(a,b)$. The positive Fourier convention makes observed $(u,v)$ satisfy $su+v\equiv0\pmod r$. For prime r and u≠0, $s=-v/u\bmod r$. The lab enumerates one coset and applies the character sum (the Fourier phases added over the coset) for a small prime-order subgroup, explicitly not a full cryptanalytic implementation. This group problem includes elliptic-curve groups.
+Let g generate a cyclic group of order r, and let $h=g^s$ with $0\le s<r$. Shor uses $F(a,b)=g^ah^{-b}$ on $\mathbb Z_r^2$, the pairs of numbers modulo r.
 
-With unique, polynomial-length group encodings and efficient reversible group operations, abelian Fourier sampling and polynomial classical postprocessing solve discrete logs in polynomial time. If r is unknown, order finding obtains it first. For composite r, combine independent relations by the extended Euclidean algorithm until the first coordinates together with r have gcd 1; an individual nonzero coordinate need not be invertible. Classical generic-group algorithms take Θ(√r) operations for constant success on a random secret in a prime-order group (baby-step giant-step or Pollard rho upper bound, and generic lower bounds); finite-field index calculus can be faster, while generic attacks on prime-order elliptic-curve subgroups remain square-root in this model. No unconditional separation for explicit groups is proved. This threatens discrete-log-based Diffie–Hellman key exchange and elliptic-curve cryptography given sufficiently large fault-tolerant circuits. For example, [Roetteler et al. (2017)](https://arxiv.org/abs/1706.06752) estimated 2,330 logical qubits and 1.26 × 10¹¹ Toffoli gates for P-256, not a physical-qubit budget or a demonstrated attack. Newer [Häner et al. (September 2026 preprint)](https://arxiv.org/abs/2609.05625v1) estimate 1,457 logical qubits and about 39 million Toffolis for secp256k1, a different 256-bit curve. Their proposed trapped-ion architecture estimates 19,397 physical qubits and about 25.7 days per attempt, with estimated single-run success of 40.7% using a conservative algorithmic bound or 63.3% using heuristic postprocessing. These are model projections, not achieved hardware.
+**The hidden pattern.** $F(a,b)=F(a',b')$ exactly when $a-sb\equiv a'-sb'\pmod r$. So F does not change if $(s,1)$ is added to the input. The multiples of $(s,1)$ are the hidden subgroup.
+
+**One run.** Prepare all $r^2$ inputs equally and compute F. When its value $g^k$ is seen or ignored, the inputs are uniform on the line $\{(k+sb,b):b\in\mathbb Z_r\}$. The transform modulo r on each register gives the pair $(u,v)$ the amplitude
+
+$$
+r^{-3/2}\sum_{b=0}^{r-1}e^{2\pi i(u(k+sb)+vb)/r}=r^{-3/2}e^{2\pi iuk/r}\sum_{b=0}^{r-1}e^{2\pi ib(su+v)/r}.
+$$
+
+The last sum is r if $su+v\equiv0\pmod r$ and 0 otherwise. So each of the r solutions has chance exactly 1/r, for every k. The opposite sign in the transform gives the same rule.
+
+**From pairs to s.**
+
+- **Prime r.** Every $u\ne0$ gives $s=-v/u\bmod r$. One run works with chance $1-1/r$.
+- **Any r, one sample.** It gives s directly when $\gcd(u,r)=1$. This has chance $\varphi(r)/r$, the share of the numbers from 1 to r that have no factor in common with r.
+- **Any r, two samples.** If $\gcd(u_1,u_2,r)=1$, the extended Euclidean algorithm gives c and d with $cu_1+du_2\equiv1\pmod r$, and $s\equiv-(cv_1+dv_2)$. This has chance $\prod_{p\mid r}(1-1/p^2)>6/\pi^2\approx0.61$, over the primes p that divide r.
+
+**With powers of 2.** The exact chances need the transform modulo r. [Shor (1997), Section 6](https://arxiv.org/pdf/quant-ph/9508027v2#page=19) uses transforms of a size q that is a power of 2, with $p<q<2p$ for the group modulo a prime p, and rounds. In his proof a run is "good" with chance at least 1/480, and a constant number of good runs gives s.
+
+**What it needs.** Each group element must have one label of polynomial length, and the group operations must be efficient reversible circuits. Then the whole method takes polynomial time in $\log r$. If r is unknown, [order finding](/learn/order-finding/) gives it first. Elliptic-curve groups are included.
+
+**Classical methods.** Baby-step giant-step finds s with $O(\sqrt r)$ group operations: store $g^j$ for $j<m=\lceil\sqrt r\rceil$, then look for $hg^{-im}$ in the table, and $s=im+j$. In a group of prime order r, let an algorithm see the elements only as random labels. It may ask T questions in total. Each asks for the label of a chosen power of g, or of a product of chosen powers of two elements whose labels it names. Then it finds a random s with chance at most $((3T+2)^2/2+1)/r$ ([Boneh and Shoup, Theorem 16.3](https://toc.cryptobook.us/book.pdf#page=709), after Shoup 1997). So order $\sqrt r$ is the best possible for such generic algorithms.
+
+Real groups have more structure. For numbers modulo a large prime, index calculus is faster, by a heuristic estimate. For well-chosen elliptic curves no better way than about $\sqrt r$ steps is known. Nobody has proved that classical methods must be slow for any of these explicit groups.
+
+**What it would break.** With s, one can compute the shared key of Diffie-Hellman and the private key of elliptic-curve cryptography. This needs a large fault-tolerant quantum computer. Two estimates for 256-bit curves:
+
+- [Roetteler et al. (2017)](https://arxiv.org/pdf/1706.06752v3#page=4), for the curve P-256: 2,330 logical qubits and about 1.26 × 10¹¹ Toffoli gates. This counts no physical qubits.
+- [Häner et al. (September 2026 preprint)](https://arxiv.org/pdf/2609.05625v1#page=4), for the curve secp256k1: 1,457 logical qubits and about 39 million Toffoli gates. On their proposed trapped-ion machine, with two-qubit gate noise $10^{-4}$, that is 19,397 physical qubits and about 25.7 days per attempt. The estimated chance that one attempt works is 40.7% if it starts from a proven bound, and 63.3% if it starts from a heuristic estimate.
+
+Both are calculations, not runs on a device.
 
 </Depth>
 
-<Lab title="Read the modular relation" intro="Choose prime group order 3, 5 or 7 and secret exponent 0–2. Inspect the ideal Fourier odds and sample pairs; any nonzero first coordinate determines the secret." model="Sampled from ideal model" notShown="Coherent group operation construction or general DLP solving; Fourier odds assume a known prime-order kernel coset. Polynomial quantum gate claims assume efficient cyclic-group arithmetic, versus classical discrete-log algorithms.">
+In the lab, "Prime group order" is r and "Secret exponent" is s. Each outcome is a pair u, v. The lab lists the exact chance of every pair, and builds no circuit.
+
+<Lab title="Read the modular relation" intro="Choose a prime group order and a secret exponent. See which pairs u, v are possible, and run shots to sample them. A pair whose first number is not 0 tells the secret." model="Sampled from ideal model" notShown="The group operations as a circuit, the transform as gates, and the last step from a pair to the secret. The chances assume that the group order is known. The speed claim compares polynomial quantum time, for a group with efficient operations, with the known classical methods.">
   <Guess {...guess} />
   <GateLab id="discrete-log" lab={lab} />
 </Lab>

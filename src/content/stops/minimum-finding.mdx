@@ -1,9 +1,9 @@
 ---
-description: "Use a selected threshold to search for better values in a list."
-answer: "The Dürr-Høyer algorithm repeatedly uses Grover search for values below the current threshold, finding an unordered-list minimum with bounded error in O(√N) oracle queries."
+description: "Find the smallest value in an unsorted list by searching again and again for a lower one."
+answer: "Quantum minimum finding (Dürr and Høyer, 1996) keeps the best value found so far and uses Grover search to look for a lower one. It finds the smallest of N unsorted values with order √N lookups and a fixed chance of success. Any classical method needs order N lookups."
 myth:
-  claim: "Grover alone marks the minimum without knowing its value."
-  truth: "The algorithm marks values below a current candidate, searches, then updates that threshold."
+  claim: "One Grover search finds the minimum."
+  truth: "Grover search needs a yes or no test for each item, and nobody knows the minimum in advance. So the test is \"lower than the best value so far\", and the search repeats with a new best value."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,27 +14,71 @@ import { guess } from '../../lib/sims/minimum-finding.ts';
 
 <Depth level="kid">
 
-Imagine a long row of sealed envelopes, each containing a number. Pick one envelope and remember its number. Now search for an envelope containing a smaller number. If you find one, replace your remembered number and search again. Your target changes every time you improve the answer. Soon there may be very few smaller numbers left, which makes the search harder. Grover quantum search helps find a smaller number. The full method uses queries that grow like the square root of the number of envelopes. In the lab, pick a starting number and see which positions beat it. Try starting at a minimum: no position can improve it. The difficult part of the full algorithm is knowing how to schedule searches when you do not know how many better choices remain. The picture breaks: the quantum search never opens envelopes one by one.
+Many sealed envelopes hold numbers. You want the smallest. Ordinarily you must open them all.
+
+A quantum computer needs fewer looks. Open one and remember its number. Let a quantum search look for any smaller number. If it finds one, remember it and search again. Each time fewer smaller numbers are left, so the next search is harder. Still, for a hundred times more envelopes the work grows only about ten times.
+
+A search that finds nothing does not prove that nothing is there. So you set a limit and stop. The answer can be wrong, but more work makes this rarer.
+
+The same loop can look for the best value of a cost, such as the cheapest plan. This is Grover adaptive search.
+
+The picture breaks because the quantum search opens no single envelope. One step asks about all of them at once, and a measurement shows only one.
 
 </Depth>
 
 <Depth level="student">
 
-Find a minimum index using a value oracle. Start from random candidate y and mark indices with strictly smaller values. Use [Grover search](/learn/grover/) to look for one of them, then measure and check it. If it is better, replace y and search again.
+**The loop.** Pick a random item. Its value is the threshold. Let [Grover search](/learn/grover/) mark all lower values. Measure an index, look up its value, and keep it if lower. Repeat.
 
-In the lab, index 5 has value 3: indices 3 and 6 both have value 1, so both are marked. Once either minimum is selected no index is marked. Before that happens, the number of marks changes with the threshold, so the search cannot assume it knows the best round count. A randomized search schedule is needed, as in [amplitude amplification](/learn/amplitude-amplification/). Dürr and Høyer's capped procedure has bounded error and query budget of order √N; it does not assume a failed trial proves no better value exists. The lab shows a single threshold search.
+**One search.** Let a share sin²θ of the list be marked. After j rounds the chance of a lower value is sin²((2j + 1)θ). In the lab, index 1 holds 4, and 3 of the 8 values are lower. A random pick finds one with chance 3/8. One round makes it 27/32 ≈ 0.84.
+
+**Unknown share.** The best j is unknown. Pick j at random from a range that grows after each miss, as in [amplitude amplification](/learn/amplitude-amplification/).
+
+**Cost.** Order √N lookups for a fixed chance of success. Classically it takes order N.
+
+**Limit.** A miss proves nothing, so set a time limit.
+
+**Grover adaptive search** is this loop for the best value of a cost function.
 
 </Depth>
 
 <Depth level="engineer">
 
-It uses an oracle for the predicate $f(i)<f(y)$ for current candidate y, and compares measured candidates classically. Conditional on a successful search with a symmetric initial state, each lower-valued index has equal chance. For m marks, j Grover rounds have success $\sin^2((2j+1)\arcsin\sqrt{m/N})$. With unknown m>0, expected verified search cost is O(√(N/m)). [Dürr and Høyer (1996)](https://arxiv.org/abs/quant-ph/9607014) cap the adaptive procedure at O(√N) cost for success at least 1/2; repeating c independent runs and keeping the best yields success at least $1-2^{-c}$. The uncapped process reaches a minimum in expected O(√N) queries, but then has no improving mark; the cap is essential. Fixed rounds at every threshold are not that algorithm.
+Let $f$ give a value for each index $0,\dots,N-1$. The oracle is a lookup $O_f|i\rangle|z\rangle=|i\rangle|z\oplus f(i)\rangle$. The goal is an index with the smallest value. Equal values are allowed.
 
-Classical exact minimum in an unstructured list needs N−1 comparisons in the comparison model (or N reads in the worst case of a value oracle); bounded-error oracle minimum needs Ω(N) classical queries in the worst case. The quantum O(√N) bound assumes reversible random access and a comparator; it does not include building data access or numerical precision costs.
+**The algorithm** ([Dürr and Høyer 1996](https://arxiv.org/pdf/quant-ph/9607014v2#page=1)).
+
+1. Pick $y$ at random.
+2. Search for an $i$ with $f(i)<f(y)$. If a measured $i$ passes this test, set $y=i$.
+3. Repeat step 2 until the time limit, and return $y$.
+
+One round of the search marks all $i$ with $f(i)<f(y)$: look up, compare, and undo the lookup. This takes two lookups.
+
+**One search.** With $t$ lower values and $\sin^2\theta=t/N$, $j$ rounds find one with probability $\sin^2((2j+1)\theta)$, each with the same chance (see [Grover search](/learn/grover/)). Since $t$ is unknown, $j$ is random in a range that grows after each miss. This takes at most $C\sqrt{N/t}$ rounds on average for a constant $C$ ([Boyer et al. 1996, Theorem 3](https://arxiv.org/pdf/quant-ph/9605034v1#page=4)). Dürr and Høyer use $C=\frac92$.
+
+**How often a value becomes the threshold.** Let all values be different, and let an item have rank $r$, so it is the $r$-th smallest. The threshold only goes down, and each new one is a random item among the lower ones. Look at the first threshold with rank at most $r$. It is equally likely to be any of these $r$ items. If it is not our item, our item can no longer be picked. So the item of rank $r$ is ever the threshold with probability exactly $\frac1r$. With equal values, $r$ is the number of items that are not higher, and the same argument holds.
+
+**Total cost.** At rank $r$ there are $r-1$ lower values. So the average number of rounds until $y$ is the minimum is at most
+
+$$
+\sum_{r=2}^N\frac1r\,C\sqrt{\frac N{r-1}}<2C\sqrt N,
+$$
+
+because $\frac1{(s+1)\sqrt s}\le2\left(\frac1{\sqrt s}-\frac1{\sqrt{s+1}}\right)$ and the right side adds up to less than 2. Equal values never make the sum larger. The threshold changes about $\ln N$ times on average, and the tests of measured indices add only $O(\log^2N)$ lookups.
+
+**The time limit.** At the minimum nothing is marked, and the search would run forever. Stop at twice the average bound. By Markov's inequality the result is then right with probability at least $\frac12$. Dürr and Høyer stop at $22.5\sqrt N+1.4\log_2^2N$ steps. They count one step for each round and $\log_2N$ steps for each preparation of the start state, and do not count the tests of measured indices. $c$ runs, keeping the lowest value, fail with probability at most $2^{-c}$. Each run may start from the best value so far.
+
+**It cannot be done with fewer lookups.** Put 0 at one unknown index and 1 at all others. Finding the minimum is then the search problem, so $\Omega(\sqrt N)$ lookups are needed. Classically, $k$ lookups in such a list, with the best guess at the end, succeed with probability at most $\frac{k+1}N$. So a fixed chance of success takes $\Theta(N)$ lookups. To be certain takes all $N$ of them in general.
+
+**Grover adaptive search** is the same loop for optimization: $f$ is a cost function on $n$ bits, and a circuit computes $f(i)$ in place of a stored list. [Gilliam et al. (2021), Algorithm 1](https://arxiv.org/pdf/1912.04088v3#page=2) stop after a chosen number of rounds, time or progress. If this is far below order $\sqrt{2^n}$ rounds, the result is a good value with no promise that it is the best. Order $\sqrt{2^n}$ is still exponential in $n$, and it beats only a search through all inputs. Classical methods that use the structure of $f$ can be faster.
+
+**What you need.** The lookup must act on a superposition. A stored list needs a quantum memory for this ([QRAM](/learn/qram/)), and filling it takes order $N$ steps. If a circuit computes $f$, its cost counts in every lookup. These numbers count lookups, not gates or time.
 
 </Depth>
 
-<Lab title="Lower a threshold" intro="Pick one of eight candidate indices and zero to four Grover rounds; see better indices and ideal probabilities for this single threshold." model={["Exact simulation", "Sampled from ideal model"]} notShown="The adaptive threshold loop and oracle construction; query bound assumes coherent comparison access versus classical linear search.">
+The lab shows one search with a fixed threshold. The eight values stay in place, and an outcome such as |011⟩ is index 3 in binary. "Marked probability" is the chance that a measurement gives a value below the threshold. "Oracle queries" counts the marking steps, one for each round. "≈" marks a rounded value.
+
+<Lab title="Lower a threshold" intro="Pick one of eight items as the current candidate, and 0 to 4 Grover rounds. See which values are lower and how likely this one search finds one of them. More rounds are not always better." model={["Exact simulation", "Sampled from ideal model"]} notShown="The loop that lowers the threshold, the random number of rounds, the time limit and the circuit of the lookup.">
   <Guess {...guess} />
   <GateLab id="minimum-finding" lab={lab} />
 </Lab>

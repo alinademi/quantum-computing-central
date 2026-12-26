@@ -1,9 +1,9 @@
 ---
-description: "Increase a prepared state's success probability with two reflections."
-answer: "Amplitude amplification generalizes Grover's rotations to an arbitrary state preparation A and a good-subspace test, finding a verified success in expected O(1/√p) uses of the preparation, its inverse and the marking test for p>0."
+description: "Raise the chance that a quantum circuit succeeds with two reflections per round: one marks the good results, the other uses the circuit and its inverse."
+answer: "Amplitude amplification raises the success chance p of a quantum circuit whose good results can be recognized. Each round turns the state by the same angle toward its good part. For p > 0, checked repeats find a good result after an expected number of uses of the circuit and its inverse of order 1/√p. Plain repetition needs 1/p runs on average."
 myth:
   claim: "It works even when the starting state has no good amplitude."
-  truth: "Reflections alone cannot amplify a zero initial good component."
+  truth: "If the good part is zero, both reflections leave the state as it is. So the chance stays 0 in every round."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import { guess } from '../../lib/sims/amplitude-amplification.ts';
@@ -13,27 +13,77 @@ import GroverRotation from '../../components/tools/GroverRotation.astro';
 
 <Depth level="kid">
 
-Suppose a machine succeeds one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option: amplitude amplification. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. The arrow picture breaks: it is a drawing of amplitudes, not a real pointer. For a one-in-100 chance, it takes on the order of ten quantum turns rather than about 100 ordinary trials. Too many turns can spoil the gain. If the original chance is one half, ordinary mirror turns leave it at one half; repeated verified attempts can still make success likely. Zero starting chance cannot be amplified this way.
+A machine makes a good part one time in a hundred. Ordinarily you run it 100 times on average.
+
+A quantum machine that can also run backward has a better way. Its result is a wave with a small good and a big bad piece. Draw an arrow that leans a little toward good. One round has two mirror steps. The first flips the good piece. The second runs the machine backward and forward, and mirrors at the starting arrow. Each round turns the arrow equally far.
+
+Seven rounds, 15 runs in all, make a good part almost sure. Too many rounds turn past it.
+
+For parts a hundred times rarer, about ten times more rounds are enough. Look, check, and start again if the part is bad. If the good piece is zero, turning cannot help.
+
+The picture breaks because the arrow is only a drawing of a wave.
 
 </Depth>
 
 <Depth level="student">
 
-Amplitude amplification generalizes [Grover](/learn/grover/): it works even when a reversible preparation A has a nonuniform output with initial success chance p. Split its output into a good part and a bad part. If p is 1/4, imagine an arrow making a 30-degree angle with the bad direction. The good probability is the square of its vertical component.
+[Grover](/learn/grover/) starts from equal amplitudes. Here the start state may come from any circuit A without measurements, if a test recognizes its good results.
 
-Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. For p = 1/4, one round gives certain success. For p = 1/2, every ordinary round leaves probability 1/2. Try smaller p in the lab; the needed round count grows roughly like 1/√p. Check each result and repeat if needed: verified repeats push overall success close to 1. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
+**Angle.** A gives a good result with chance p. Draw the good part up and the bad part right: an arrow at angle θ, with sin²θ = p. One round flips the good part, then mirrors at the start state. The mirror needs A and its inverse. Together they turn the arrow by 2θ. After j rounds the chance is sin²((2j+1)θ).
+
+**Example.** For p = 1/4, θ = 30°. One round gives 90°, a certain success. For p = 1/10, two rounds give about 92°, a chance of about 99.9%.
+
+**Limits.** p = 0 and p = 1/2 stay. Too many rounds overshoot. Check the result, and repeat if it is bad. The uses of A grow like 1/√p, not like 1/p.
+
+[Amplitude estimation](/learn/amplitude-estimation/) measures θ.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, where $\theta=\arcsin\sqrt p$. With good projector $\Pi_G$, the round is $Q=A(2|0\rangle\langle0|-I)A^\dagger(I-2\Pi_G)$. It gives angle $(2j+1)\theta$ after j iterations and success probability $\sin^2((2j+1)\theta)$. This requires coherent reversible preparation, its adjoint and a good-state reflection, not just access to ordinary independent samples. At p=0 success stays zero, while at p=1 success stays one.
+Let $A$ be a unitary circuit and $\Pi$ the projector onto the good results. Then $p=\|\Pi A|0\rangle\|^2$ is the success chance. For $0<p<1$ let $\sin\theta=\sqrt p$ with $0<\theta<\pi/2$, and let $|G\rangle$ and $|B\rangle$ be the normalized good and bad parts:
 
-For known $0<p\le1/2$, select integer j nearest $\pi/(4\arcsin\sqrt p)-1/2$; success is at least 1−p. For p>1/2, j=0 already succeeds with probability above 1/2. Repeated verified attempts reach high overall success with expected O(1/√p) coherent calls versus Θ(1/p) ordinary independent trials. [Brassard et al. (2002)](https://arxiv.org/abs/quant-ph/0005055) give an expected O(1/√p) cost even for unknown p using randomized round counts and increasing search scales (p>0; with p=0 such a search never succeeds). Amplitude amplification is a query improvement, not free preparation or an arbitrary classical algorithm speedup.
+$$
+A|0\rangle=\cos\theta\,|B\rangle+\sin\theta\,|G\rangle .
+$$
+
+$|G\rangle$ may be a superposition of many good results. All of them grow together, and their ratios stay as $A$ made them.
+
+**One round** is
+
+$$
+Q=A\,(2|0\rangle\langle0|-I)\,A^\dagger\,(I-2\Pi).
+$$
+
+The factor $I-2\Pi$ keeps $|B\rangle$ and flips $|G\rangle$. It is a mirror at $|B\rangle$. The rest is $2A|0\rangle\langle0|A^\dagger-I$, a mirror at $A|0\rangle$. An angle $\alpha$ above $|B\rangle$ becomes $-\alpha$, and then $2\theta+\alpha$. So for every $j\ge0$
+
+$$
+Q^jA|0\rangle=\cos((2j+1)\theta)|B\rangle+\sin((2j+1)\theta)|G\rangle,\qquad P_j=\sin^2((2j+1)\theta).
+$$
+
+For $p=0$ the state does not change, and for $p=1$ only its sign does. The chance stays 0 or 1. [Grover's algorithm](/learn/grover/) is the case where $A$ prepares the uniform superposition and $p=M/N$.
+
+**Known p.** Take $k=\lfloor\pi/(4\theta)\rfloor$, an integer nearest to $\pi/(4\theta)-\frac12$. Then $(2k+1)\theta$ is at most $\theta$ away from $\pi/2$, so $P_k\ge1-p$. For $p>1/2$ this gives $k=0$ and $P_0=p$. So $P_k\ge\max(p,1-p)\ge\frac12$, with $2k+1\le\frac{\pi}{2\sqrt p}+1$ uses of $A$ and $A^\dagger$ ([Brassard et al. 2002, Theorem 2](https://arxiv.org/pdf/quant-ph/0005055v1#page=7)).
+
+If you check each result and start again after a bad one, $r$ tries all fail with probability at most $2^{-r}$, and the expected number of uses is $O(1/\sqrt p)$. Plain repetition needs $1/p$ runs on average. No method that uses only $A$, $A^\dagger$ and the test needs a smaller order than $1/\sqrt p$ for all such problems, because of the [search lower bound](/learn/bbbv/).
+
+**Known p, with certainty.** Take $k=\lceil\pi/(4\theta)-\frac12\rceil$ and the angle $\theta'=\pi/(4k+2)\le\theta$. Add a qubit that is 1 with probability $\sin^2\theta'/\sin^2\theta$, and call a result good only if this qubit is 1 too. Now the start angle is $\theta'$, and $k$ rounds turn it to $(2k+1)\theta'=\pi/2$. This needs the exact value of $p$ ([Theorem 4](https://arxiv.org/pdf/quant-ph/0005055v1#page=11)).
+
+**Unknown p.** Choose the number of rounds at random from a range, check the result, and enlarge the range after each failure. This finds a good result with an expected number of uses in $\Theta(1/\sqrt p)$ if $p>0$. If $p=0$ it runs forever ([Theorem 3](https://arxiv.org/pdf/quant-ph/0005055v1#page=8)).
+
+**Fixed-point versions** do not overshoot. Grover (2005) replaces both sign flips by phases of $\pi/3$. Then one round with three uses of $A$ or $A^\dagger$ turns a failure chance $\varepsilon$ into $\varepsilon^3$ ([Section 3](https://arxiv.org/pdf/quant-ph/0503205v1#page=3)). Repeated inside itself, $q$ uses give $\varepsilon^q$. This is as slow as plain repetition: the square root is lost. Yoder, Low and Chuang (2014) choose a different phase in each round. If $p\ge w$ for a known $w$, the failure chance is at most $\delta^2$ after $O(\log(2/\delta)/\sqrt w)$ uses ([p. 2](https://arxiv.org/pdf/1409.3305v2#page=2)).
+
+**Oblivious version.** Suppose $A|0\rangle|\varphi\rangle=\sin\theta\,|0\rangle V|\varphi\rangle+\cos\theta\,|\Phi^\perp\rangle$ for every input $|\varphi\rangle$, where $V$ is unitary, $\theta$ does not depend on $|\varphi\rangle$, and the helper qubits of $|\Phi^\perp\rangle$ are never all 0. Then the mirrors may act on the helper alone, and the input can stay unknown. $j$ rounds again give the angle $(2j+1)\theta$ ([Berry et al. 2013, Lemma 3.6](https://arxiv.org/pdf/1312.1414v2#page=9)). [Linear combinations of unitaries](/learn/lcu/) use this.
+
+**What you need.** The test must be a coherent reflection, and $A$ must run without measurements. A measurement whose result is used later can be replaced by gates and extra qubits. A classical random method can be made [reversible](/learn/reversible/) and used as $A$, at the cost of that circuit.
+
+The inverse matters: without $A^\dagger$ the gain is lost in general. A 2025 preprint by Tang and Wright proves that with $A$ alone, on a space of dimension $d$, making $|G\rangle$ takes $\Omega(\min(d,1/p))$ uses for some $A$ ([Theorem 1.4](https://arxiv.org/pdf/2507.23787v2#page=3)). All these numbers count uses, not gates or time.
 
 </Depth>
 
-<Lab title="Choose the initial chance" intro="Choose good-state weight and rounds; inspect the signed amplitudes and ideal success probability, with decimal readouts rounded." model="Exact simulation" notShown="Preparation or oracle synthesis. The comparison counts coherent preparation, inverse and marking queries versus repeated classical trials, not gate time.">
+In the lab, "Initial good probability" is p. The first picture shows the state as an arrow. Its height is the good amplitude, and the square of the height is the success probability. The bad amplitude is the part to the right.
+
+<Lab title="Choose the initial chance" intro="Choose the good probability at the start and the rounds. Follow the good and the bad amplitude, with their signs, and the ideal success probability after each round." model="Exact simulation" notShown="How the circuit A or the test is built. Each round uses A once, its inverse once and the test once. The start uses A once more.">
   <Guess {...guess} />
   <GroverRotation mode="amplitude-amplification" />
 </Lab>

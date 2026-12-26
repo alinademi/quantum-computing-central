@@ -16,5 +16,6 @@ export const lab:Lab={controls:[choice('p','Initial good probability',['0.1','0.
   steps.push(stateStep('Amplification '+j,'Two reflections rotate the state in the bad/good plane.',state(),[row('Good probability',probability()),row('Rotation prediction',groverChance(p,j))]));
  }return steps;
 }};
-const success=lab.run({p:'0.25',rounds:'1'}).at(-1)!.rows!.find(r=>r.label==='Good probability')!.value;
-export const guess=makeGuess({question:'Starting with good probability 1/4, what is the chance of success after one round?',choices:['25%','50%','100%'],answer:['0.25','0.5','1'].indexOf(success),why:'Select 0.25 and one round. The starting angle is 30°, and the rotation takes it to 90°.'});
+const after=Number(lab.run({p:'0.01',rounds:'5'}).at(-1)!.rows!.find(r=>r.label==='Good probability')!.value);
+const guesses=[.06,.8,1];
+export const guess=makeGuess({question:'The good probability starts at 1/100. What is it after five rounds?',choices:['About 6%','About 80%','About 100%'],answer:guesses.findIndex(x=>Math.abs(x-after)<.01),why:'Choose Initial good probability 0.01 and Rounds 5. The start angle is about 5.7°. Five rounds turn it to 11 times that, about 63°. The square of the sine is about 0.8.'});

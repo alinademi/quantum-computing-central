@@ -1,9 +1,9 @@
 ---
-description: "Combine dihedral coset phase states to cancel label bits."
-answer: "Kuperberg's algorithm combines phase states for the dihedral hidden subgroup problem in a quantum sieve, achieving subexponential time and memory in the input bit length for ideal oracle access."
+description: "Combine pairs of qubits with known labels until one of them shows a bit of a hidden shift."
+answer: "Kuperberg's algorithm solves the dihedral hidden subgroup problem for ideal access to the function. It makes many qubits with random known labels and pairs them, round after round, until a label shows one bit of the secret. For a secret of n bits, time and memory are 2 to a power of order √n. This is less than exponential and more than polynomial."
 myth:
   claim: "Pairing two phase states always produces the desired difference."
-  truth: "A measurement chooses sum or difference; the sieve needs suitable labels and successful branches."
+  truth: "A measurement gives the sum or the difference by chance. The sieve needs well-chosen labels and keeps only the useful results."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -14,27 +14,74 @@ import { guess } from '../../lib/sims/kuperberg.ts';
 
 <Depth level="kid">
 
-Imagine a secret number encoded in a compass angle. Each compass has a different multiplier, printed on its handle. Put two compasses together in a special machine and you get a new compass whose multiplier is either the sum or the difference of the old ones. A little measurement tells you which happened. By finding pairs with useful matching digits, you can gradually build a compass whose angle exposes one bit of the secret. Try two labels in the lab and step through both outcomes. You cannot choose which outcome occurs, but you learn the resulting multiplier. A full sieve needs many compasses, but the number grows slower than exponentially in the number of secret bits, in the original sieve. Unlike real compass needles, these phases cannot simply be read out to reveal the secret. Related methods threaten some isogeny-based cryptography, such as CSIDH; this lab shows only one pairing.
+One mirror line of a polygon with many corners is secret. A number stands for it. Imagine many compasses. Each compass has its own multiplier, printed on the handle. Its needle turns by the multiplier times the secret. One look at it gives only a yes or a no. But for one special multiplier this tells whether the secret is even or odd.
+
+A machine joins two compasses into one. The new multiplier is the sum or the difference of the old ones. Chance decides which, and you are told.
+
+So you choose pairs with care, keep the useful results, and pair them again. This sieve needs very many compasses, but far fewer than there are possible secrets.
+
+Some newer secret codes, such as CSIDH, must be large enough to resist this method.
+
+The picture breaks because a real quantum state has no needle that you could see.
 
 </Depth>
 
 <Depth level="student">
 
-The [dihedral hidden subgroup problem](/learn/non-abelian-hsp/) hides a reflection parameter s. Its coset states can be Fourier transformed to produce qubits with relative phases 2πks/N, with labels k known but s unknown.
+**The states.** The [dihedral hidden subgroup problem](/learn/non-abelian-hsp/) hides a number s below N. Each query gives a qubit |0⟩ + |1⟩ with |1⟩ turned by ks/N of a turn. The label k is random but known.
 
-Combine phase states labelled k and l. Apply [CNOT](/learn/cnot/) and measure the second qubit. The measured bit labels the first state k + l or k − l modulo N. Each branch has probability one half. With N=16, k=3 and l=5, the sum branch has label 8, revealing the parity of s, and the difference branch has label 14. Compare both branches; label zero reveals nothing. For powers of two, matching labels creates differences with more trailing zeros. A label N/2 encodes the parity of s. Kuperberg’s original construction uses subexponential time and memory; a polynomial-time algorithm is not ruled out. The technique attacks commutative isogeny actions such as CSIDH, including action evaluation costs, not SIDH.
+**One pair.** Take labels k and l. Apply [CNOT](/learn/cnot/) and measure the second qubit. The first then has the label k + l (result 0) or k − l (result 1), modulo N, each with chance 1/2.
+
+**The goal.** Label N/2 turns |1⟩ by half a turn only if s is odd, which a measurement tells. For N = 16, labels 3 and 5 give 8 or 14.
+
+**The sieve.** For N = 2ⁿ, pair labels with equal last bits and keep the differences. About √n rounds reach N/2. The cost, 2 to a multiple of √n, is less than exponential.
+
+**Use.** It attacks [isogeny cryptography](/learn/other-pqc/) such as CSIDH, which needs large enough keys.
 
 </Depth>
 
 <Depth level="engineer">
 
-The product of two phase states has four terms. CNOT from the first to second, then measurement 0, gives label k+l; measurement 1 gives k−l up to global phase. For N=2^n, progressively matching low label bits can produce label N/2, whose phase is $(-1)^s$. [Kuperberg's original sieve](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=4), Algorithm 3.1 and Theorem 3.2, uses $2^{O(\sqrt{\log N})}$ queries, time and quantum memory for powers-of-two N with ideal oracle access and bounded error. N is the number of rotations; the dihedral group has 2N elements. Sections 5 and 7 of the paper extend the same asymptotic bound to general cyclic N and finite abelian hidden shifts. The lab demonstrates one combination, not the full sieve.
+The dihedral group with 2N elements is the symmetry group of a polygon with N corners. The hidden subgroup is one reflection, given by a number s modulo N. One query and a Fourier transform give a random label k and the qubit
 
-For generic dihedral hidden shift, classical collision search uses O(√N) ideal injective-oracle queries for constant success by a birthday strategy. The original quantum sieve improves this to subexponential resources in log N, including substantial quantum memory; later variants trade time for space. [Childs–Jao–Soukharev (2014)](https://arxiv.org/abs/1012.4019v3) reduced ordinary-curve isogeny finding to an abelian hidden shift and obtained subexponential quantum time under GRH. The approach is relevant to [CSIDH](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=21), which uses a commutative class-group action; costs depend on evaluating that action and group computations. This is distinct from SIDH, which uses different public-key information.
+$$
+|\psi_k\rangle=\frac{|0\rangle+e^{2\pi iks/N}|1\rangle}{\sqrt2}.
+$$
+
+**One pair.** With $\omega=e^{2\pi i/N}$, a CNOT from the first to the second qubit gives
+
+$$
+\frac12\left[\left(|0\rangle+\omega^{(k+l)s}|1\rangle\right)|0\rangle+\omega^{ls}\left(|0\rangle+\omega^{(k-l)s}|1\rangle\right)|1\rangle\right].
+$$
+
+So a measurement of the second qubit leaves $|\psi_{k+l}\rangle$ after 0 and $|\psi_{k-l}\rangle$ after 1, up to a global phase. Each result has chance 1/2.
+
+**The goal.** For $N=2^n$, the label $N/2$ gives the phase $(-1)^s$. A Hadamard gate and a measurement then read the last bit of s. The other bits follow in the same way from a smaller dihedral group.
+
+**The sieve.** Take $m\approx\sqrt n$. In each of m rounds, pair states whose labels agree in m more low bits, and keep only the results 1. The difference then has m more zeros at the end. Pairing halves the number of states, and dropping the sums halves it again. So each round keeps about one state in four, and a start with about $8^m$ states leaves about $2^m$. The top bit was never used for a choice, so about half of these have the label $N/2$, and the others have the label 0, which says nothing about s.
+
+This is Algorithm 3.1 of [Kuperberg (2005)](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=4). [Theorem 3.2](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=5) gives $2^{O(\sqrt{\log N})}$ queries and time for ideal access to f and bounded error. The states must be stored, so it needs as much quantum memory. [Section 5](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=8) covers every N, and [Theorem 7.1](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=12) covers hidden shifts in abelian groups: two functions with $g(x)=f(x+s)$.
+
+**Less quantum memory.**
+
+- [Regev (2004)](https://arxiv.org/pdf/quant-ph/0406151v1#page=2) needs only polynomial space, with time $2^{O(\sqrt{\log N\log\log N})}$.
+- [Kuperberg (2011)](https://arxiv.org/pdf/1112.3333v1#page=1) needs quantum time $2^{O(\sqrt{\log N})}$, as much classical space, and only $O(\log N)$ quantum space.
+
+No polynomial-time algorithm is known, and none is ruled out.
+
+**Classical methods.** Let $g(x)=f(x+s)$, where f takes no value twice. Look up f and g at about $\sqrt N$ random places each. An equal value $f(a)=g(b)$ gives $s=a-b$. If f could repeat a value, it would not.
+
+This order is the best possible. Let s be random, and let the values of f be random labels, all different. One query to f and one to g together test one value of s. So $q_f$ and $q_g$ queries test at most $q_fq_g$ values. Without a hit, all the values not tested stay equally likely. Then the chance to name s, with one guess at the end, is at most $(q_fq_g+1)/N$. So any fixed chance of success needs order $\sqrt N$ queries. Kuperberg gives this order in a [remark after Theorem 1.1](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=2), without a proof.
+
+**Use against cryptography.** An isogeny is a structure-preserving map between two elliptic curves. For ordinary curves, a commutative group moves the curves around by isogenies. Finding the group element between two given curves is a hidden shift problem. [Childs, Jao and Soukharev (2014), Theorem 5.4](https://arxiv.org/pdf/1012.4019v3#page=11) solve it in subexponential quantum time. Their proof assumes the generalized Riemann hypothesis.
+
+[CSIDH (2018)](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=22) is a key exchange with such a commutative group, so the sieve applies to it. How large its keys must be is disputed. The authors matched CSIDH-512 to [NIST category I](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=2), the strength of AES-128. [Peikert (2020)](https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf#page=1) estimated that about $2^{16}$ quantum evaluations of the group action and $2^{40}$ bits of classical memory with quantum access find the key, and wrote that this "strongly invalidates" the claim. The answer depends on what one evaluation costs. SIDH, another scheme with isogenies, uses no commutative group action, so [this attack says nothing about it](https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf#page=4). In 2022 another attack [found its secret keys](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23), on an [ordinary computer](https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf#page=2).
 
 </Depth>
 
-<Lab title="Combine two phase states" intro="Pick labels and hidden shift; inspect each measurement branch and its probability." model={["Exact simulation", "Sampled from ideal model"]} notShown="A full sieve, oracle synthesis or memory scaling. Resource bounds assume dihedral phase-state access and compare with classical birthday-style collision queries.">
+In the lab, N is 16. "Hidden shift" is the secret s, and "First label" and "Second label" are k and l. The steps show the two states, the CNOT, the two results, and the state after each result. "New label mod 16" is the label that this result gives.
+
+<Lab title="Combine two phase states" intro="Choose the hidden shift and two labels. Follow one pair through the CNOT and the measurement, and compare the two results." model={["Exact simulation", "Sampled from ideal model"]} notShown="The full sieve, its memory, and how the states are made. The costs count uses of ideal states and compare with a classical search for equal values.">
   <Guess {...guess} />
   <GateLab id="kuperberg" lab={lab} />
 </Lab>

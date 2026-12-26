@@ -52,7 +52,7 @@ Chailloux, Naya-Plasencia and Schrottenloher 2017 was not read: the copy in HAL 
 
 A separate script drove the page in Chromium: all 20 settings, 100 steps, 1600 outcomes, every amplitude, chance, row and 100 shots at each step. The expected values are exact fractions in Python. 0 differences and no console error, on the audited page and on the new one.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `collision-finding.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `collision-finding.test.ts`, `audit09-walks.test.ts`, `algorithms-round3-b2.test.ts`. On the code with the refusals (b6d28330): 61 changes, 2 unseen, and 88 changes of numbers, 9 unseen, all in the line of the Guess.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `collision-finding.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `collision-finding.test.ts`, `audit09-walks.test.ts`, `algorithms-round3-b2.test.ts`. On the code with the refusals (b6d28330): 61 changes, 2 unseen, and 90 changes of numbers, 9 unseen, all in the line of the Guess. The script made 88 of these 90; the two of .5 (to .6 and to .4) were made by hand, and a test sees both.
 
 A second script ran each of these 11 over all 20 settings of the lab: every step, text and number, the Guess, refused inputs, and 50300 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 20 settings and 50300 draws, none changed a text, number or draw.
 

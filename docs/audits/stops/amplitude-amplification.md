@@ -47,9 +47,9 @@ A slip in Brassard and others, Eq. (9), p. 9: the bound ½(1 − 1/(2M√a)) fai
 
 A separate script drove the pages in Chromium, on the audited site and on the new build. It compared all 42 settings of this lab: both amplitudes, every chance, the arrow and the plotted points with own numbers, not taken from the lab code. 0 differences above 6e-6 (the page shows five digits), no console error.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `amplitude-amplification.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `amplitude-amplification.test.ts`, `amplitude-audit.test.ts`, `algorithms-round3-b1.test.ts`. 79 changes and 114 changes of numbers: 4 were seen by no test.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `amplitude-amplification.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `amplitude-amplification.test.ts`, `amplitude-audit.test.ts`, `algorithms-round3-b1.test.ts`. 79 changes and 120 changes of numbers: 7 were seen by no test. The script made 114 of these 120; the six of .06, .8 and .01 (last digit up or down) were made by hand, and three of them are unseen, all in the Guess: .06 to .07, .06 to .05 and .01 to .02.
 
-A second script ran each of these 4 over all 42 settings of the lab: every step, text and number, the Guess, refused inputs, and 90540 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 42 settings and 90540 draws, none changed a text, number or draw.
+A second script ran each of these 7 over all 42 settings of the lab: every step, text and number, the Guess, refused inputs, and 90540 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 42 settings and 90540 draws, none changed a text, number or draw.
 
 With the lab file of `55a30b23`, these tests fail: 1 of 3 in `amplitude-amplification.test.ts`, 1 of 4 in `amplitude-audit.test.ts`.
 

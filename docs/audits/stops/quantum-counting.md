@@ -88,3 +88,7 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 | qc-21 | The method with a Fourier transform is from Brassard, Høyer and Tapp (1998) | SOURCE-VERIFIED | PDF p. 8: algorithm Count, step 4 applies F_P, and Theorem 5 gives the bound for M ≤ N/2 |
 | qc-22 | θ̃ = ±πy/K plus a multiple of π is off by at most π/K for the two next values on the circle | PROVEN | sin² is even and has period π. Own check with ae-25: 98952 readings, 0 outside; the old wording fails for 24733 of them |
 | qc-23 | 16 × 0.0804 ≈ 1.29 | PROVEN | 1.2864; exact 1.28689 |
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the error bounds for k = 1 to 5 against exact sums. All 18 settings of the lab were computed again.

@@ -88,3 +88,7 @@ Earlier audit: batch 08 AH1 to AH7 agree with this audit. Nothing is reopened.
 
 - Screen reader (#587). Browsers other than Chromium. The new page in a browser: see the ticket's final checks.
 - The efficient QFT over ℤ_N for N not a power of 2 is used as known (Childs §6); not rebuilt here.
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the amplitude of an outcome and the argument that each new sample at least doubles the group. The known cases were read again at the source pages. All 18 settings of the lab were computed again.

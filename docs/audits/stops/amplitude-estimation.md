@@ -92,3 +92,7 @@ The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from
 | ae-23 | p = 0.1: θ ≈ 18.4°, M = 8 gives 1 or 7 in about 91% and sin²(22.5°) ≈ 0.146; M = 64: about 0.113 | PROVEN | Test |
 | ae-24 | Guess: only 0.5 is always right on the four grids | PROVEN | Proof 7; test |
 | ae-25 | θ̃ = ±πy/M plus a multiple of π is off by at most kπ/M | PROVEN | sin² is even and has period π. Own check: M = 4, 8, 16, 32, 64, p = 1/400 to 399/400, both phases, every y: 98952 readings, 0 outside this bound or the bound on p; the old wording fails for 24733 of them |
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the error bounds for k = 1 to 5 against exact sums. All 72 settings of the lab were computed again.

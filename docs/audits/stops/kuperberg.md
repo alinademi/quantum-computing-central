@@ -104,3 +104,7 @@ Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the
 - Screen reader (#587). Browsers other than Chromium. The new page in a browser: see the ticket's final checks.
 - The full proof of Theorem 7.1 (a sketch in the paper) and of Childs, Jao and Soukharev, Theorem 5.4; reported as research theorems.
 - ePrint 2026/2215 (no requests to eprint.iacr.org).
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the formula for one pair, the size of the sieve by simulation, and the classical bound by a full search over adaptive methods for N = 5 to 12. All 64 settings of the lab were computed again.

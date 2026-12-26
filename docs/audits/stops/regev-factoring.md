@@ -96,3 +96,7 @@ Earlier audit: batch 08 and the Pilatte follow-ups agree. They did not ask for t
 - Screen reader (#587). Browsers other than Chromium. The new page in a browser: see the ticket's final checks.
 - Pilatte's analytic estimates (reported research theorem; batch 08 marks their foundations UNRESOLVED, unchanged here).
 - The journal text of Regev (J. ACM) against arXiv v3, and the journal version of Ekerå and Gärtner.
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the lattice and its useless part. Theorem 1.1 and every later version were read again at the source page. All 27 settings of the lab were computed again.

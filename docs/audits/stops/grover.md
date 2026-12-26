@@ -94,3 +94,7 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 | gr-11, gr-14 | Second check with other code: full lists for all 0 < M < N ≤ 64 (2016 pairs) | PROVEN | P_k is never below 1 − M/N (gap 1e-16). The formula of the mean holds, and the least mean over 40 values of m from 1/sin 2θ up is 0.278 |
 | gr-23 | Kid: four times as many prizes need half the rounds; no quantum method needs far fewer looks | PROVEN; SOURCE-VERIFIED | 785 and 392 rounds for 1 and 4 of a million; the lower bound of the engineer level |
 | gr-24 | Student: no quantum method that uses only the oracle needs a smaller order of rounds | SOURCE-VERIFIED | Same bound; Scope line of the curriculum against each level |
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the bound at the best number of rounds for every M and N up to 400, and the random number of rounds. All 72 settings of the lab were computed again.

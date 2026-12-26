@@ -90,3 +90,7 @@ The strongest attack that failed: the lower bound with a small label set. It fai
 | cf-25 | Memory needed for one collision: open in general | SOURCE-VERIFIED | Magniez and Zur, preprint v2 of 2026, p. 3 (PDF p. 5) |
 | cf-26 | Guess: 1/2 | PROVEN | sin²(135°) = 1/2; test |
 | cf-27 | Kid and student: the order is optimal in the worst case, with a small chance of failure allowed; check, and repeat if needed | SOURCE-VERIFIED | Lower bound of the engineer level (bounded error, worst case); Scope line of the curriculum against each level |
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the numbers 257, 78 and 1178, and the best table size. The conditions of the lower bound were read again at the source. All 20 settings of the lab were computed again.

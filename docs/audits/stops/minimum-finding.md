@@ -82,3 +82,7 @@ The strongest attack that failed: lists with many equal values, to make the tota
 | mf-22 | Index 1: 3/8, and 27/32 after one round | PROVEN | Test |
 | mf-23 | Guess: one round | PROVEN | sin²(3 · 30°) = 1, sin²(150°) = sin²(210°) = 1/4; test |
 | mf-24 | Kid and student: the same loop for the best value of a cost function is Grover adaptive search | SOURCE-VERIFIED | Gilliam and others, p. 1 and Algorithm 1 on p. 2; Scope line of the curriculum against each level |
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the chance 1/r with equal values, and the sum below 2C√N. All 40 settings of the lab were computed again.

@@ -101,3 +101,7 @@ Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the c
 - Screen reader (#587). Browsers other than Chromium. The new page in a browser: see the ticket's final checks.
 - Shoup's 1997 paper itself; the textbook form of his theorem was read and its proof rebuilt.
 - Pollard rho is heuristic; the page names only baby-step giant-step for the upper bound.
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: both signs of the transform, and the chances for one and two samples for every order up to 40. The generic lower bound and all numbers of the two estimates were read again at the source. All 9 settings of the lab were computed again.

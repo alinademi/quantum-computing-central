@@ -89,3 +89,7 @@ The strongest attack that failed: random A with complex numbers and a good space
 | aa-21 | Student: bad part to the right, good part up, sin²θ = p | PROVEN | Definition of θ |
 | aa-13, aa-15, aa-17 | Second check with other code | PROVEN | Extra qubit: 36 random circuits, chance 1 up to 5.2e-15. Phases of π/3: ε, ε³, ε⁹ on the same circuits. Oblivious version: 9 random cases, 1 to 4 rounds, gap 7.6e-15 |
 | aa-22 | Kid: parts a hundred times rarer need about ten times more rounds | PROVEN | Best rounds: 7 for p = 0.01, 78 for p = 0.0001; Scope line of the curriculum against each level |
+
+## Independent review, 2026-12-25, revision dc05d6a911de796816f6fb15602bef430ca385e9
+
+PASS. The review is the `Review:` line for this revision on [#663](https://github.com/alinademi/quantum-computing-central/issues/663). Tried with separate code: the rotation and the exact version. All 42 settings of the lab were computed again.

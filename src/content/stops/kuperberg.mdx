@@ -14,11 +14,11 @@ import { guess } from '../../lib/sims/kuperberg.ts';
 
 <Depth level="kid">
 
-Imagine many compasses and one secret number. Each compass has its own multiplier, printed on the handle. Its needle is turned by the multiplier times the secret. You cannot read the needle well: one look gives only a yes or a no. But one special multiplier makes this answer tell whether the secret is even or odd.
+One mirror line of a polygon with many corners is secret. A number stands for it. Imagine many compasses. Each compass has its own multiplier, printed on the handle. Its needle turns by the multiplier times the secret. One look at it gives only a yes or a no. But for one special multiplier this tells whether the secret is even or odd.
 
 A machine joins two compasses into one. The new multiplier is the sum or the difference of the old ones. Chance decides which, and you are told.
 
-So you choose pairs with care, keep the useful results, and pair them again. This sieve uses up most compasses. It needs very many of them, but far fewer than there are possible secrets.
+So you choose pairs with care, keep the useful results, and pair them again. This sieve needs very many compasses, but far fewer than there are possible secrets.
 
 Some newer secret codes, such as CSIDH, must be large enough to resist this method.
 
@@ -30,11 +30,13 @@ The picture breaks because a real quantum state has no needle that you could see
 
 **The states.** The [dihedral hidden subgroup problem](/learn/non-abelian-hsp/) hides a number s below N. Each query gives a qubit |0⟩ + |1⟩ with |1⟩ turned by ks/N of a turn. The label k is random but known.
 
-**One pair.** Take labels k and l. Apply [CNOT](/learn/cnot/) and measure the second qubit. After result 0 the first qubit has the label k + l, after result 1 the label k − l, modulo N. Each has chance 1/2.
+**One pair.** Take labels k and l. Apply [CNOT](/learn/cnot/) and measure the second qubit. The first then has the label k + l (result 0) or k − l (result 1), modulo N, each with chance 1/2.
 
-**The goal.** Label N/2 turns |1⟩ by half a turn only if s is odd. A measurement tells. Label 0 tells nothing. For N = 16, labels 3 and 5 give 8 or 14.
+**The goal.** Label N/2 turns |1⟩ by half a turn only if s is odd, which a measurement tells. For N = 16, labels 3 and 5 give 8 or 14.
 
-**The sieve.** For N = 2ⁿ, pair labels with equal last bits and keep the differences. About √n rounds reach N/2. The cost grows like 2 to a multiple of √n, which is less than exponential.
+**The sieve.** For N = 2ⁿ, pair labels with equal last bits and keep the differences. About √n rounds reach N/2. The cost, 2 to a multiple of √n, is less than exponential.
+
+**Use.** It attacks isogeny cryptography such as CSIDH, which needs large enough keys.
 
 </Depth>
 
@@ -56,7 +58,7 @@ So a measurement of the second qubit leaves $|\psi_{k+l}\rangle$ after 0 and $|\
 
 **The goal.** For $N=2^n$, the label $N/2$ gives the phase $(-1)^s$. A Hadamard gate and a measurement then read the last bit of s. The other bits follow in the same way from a smaller dihedral group.
 
-**The sieve.** Take $m\approx\sqrt n$. In each of m rounds, pair states whose labels agree in m more low bits, and keep only the results 1. The difference then has m more zeros at the end. Pairing halves the number of states, and dropping the sums halves it again. So each round keeps about one state in four, and a start with about $8^m$ states leaves about $2^m$. The top bit was never used for a choice, so about half of these have the label $N/2$, and the others have the label 0.
+**The sieve.** Take $m\approx\sqrt n$. In each of m rounds, pair states whose labels agree in m more low bits, and keep only the results 1. The difference then has m more zeros at the end. Pairing halves the number of states, and dropping the sums halves it again. So each round keeps about one state in four, and a start with about $8^m$ states leaves about $2^m$. The top bit was never used for a choice, so about half of these have the label $N/2$, and the others have the label 0, which says nothing about s.
 
 This is Algorithm 3.1 of [Kuperberg (2005)](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=4). [Theorem 3.2](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=5) gives $2^{O(\sqrt{\log N})}$ queries and time for ideal access to f and bounded error. The states must be stored, so it needs as much quantum memory. [Section 5](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=8) covers every N, and [Theorem 7.1](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=12) covers hidden shifts in abelian groups: two functions with $g(x)=f(x+s)$.
 
@@ -67,11 +69,13 @@ This is Algorithm 3.1 of [Kuperberg (2005)](https://www.math.ucdavis.edu/static/
 
 No polynomial-time algorithm is known, and none is ruled out.
 
-**Classical methods.** Look up f and g at about $\sqrt N$ random places each. An equal value in both lists gives s. No classical method needs fewer queries than order $\sqrt N$ on average ([Theorem 1.1](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=2)).
+**Classical methods.** Let $g(x)=f(x+s)$, where f takes no value twice. Look up f and g at about $\sqrt N$ random places each. An equal value $f(a)=g(b)$ gives $s=a-b$. If f could repeat a value, it would not.
+
+This order is the best possible. Let s be random, and let the values of f be random labels, all different. One query to f and one to g together test one value of s. So $q_f$ and $q_g$ queries test at most $q_fq_g$ values. Without a hit, all the values not tested stay equally likely. Then the chance to name s, with one guess at the end, is at most $(q_fq_g+1)/N$. So any fixed chance of success needs order $\sqrt N$ queries. Kuperberg gives this order in a [remark after Theorem 1.1](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=2), without a proof.
 
 **Use against cryptography.** An isogeny is a structure-preserving map between two elliptic curves. For ordinary curves, a commutative group moves the curves around by isogenies. Finding the group element between two given curves is a hidden shift problem. [Childs, Jao and Soukharev (2014), Theorem 5.4](https://arxiv.org/pdf/1012.4019v3#page=11) solve it in subexponential quantum time. Their proof assumes the generalized Riemann hypothesis.
 
-[CSIDH (2018)](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=22) is a key exchange with such a commutative group, so the sieve applies to it. How large its keys must be is disputed. The authors matched CSIDH-512 to [NIST category I](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=2), the strength of AES-128. [Peikert (2020)](https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf#page=1) estimated that about $2^{16}$ quantum evaluations of the group action and $2^{40}$ bits of classical memory with quantum access find the key, and wrote that this "strongly invalidates" the claim. The answer depends on what one evaluation costs. SIDH, another scheme with isogenies, uses no commutative group action, so [this attack says nothing about it](https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf#page=4).
+[CSIDH (2018)](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=22) is a key exchange with such a commutative group, so the sieve applies to it. How large its keys must be is disputed. The authors matched CSIDH-512 to [NIST category I](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=2), the strength of AES-128. [Peikert (2020)](https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf#page=1) estimated that about $2^{16}$ quantum evaluations of the group action and $2^{40}$ bits of classical memory with quantum access find the key, and wrote that this "strongly invalidates" the claim. The answer depends on what one evaluation costs. SIDH, another scheme with isogenies, uses no commutative group action, so [this attack says nothing about it](https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf#page=4). In 2022 another attack [found its secret keys](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23), on an [ordinary computer](https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf#page=2).
 
 </Depth>
 

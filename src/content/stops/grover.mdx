@@ -14,13 +14,13 @@ import { guess } from '../../lib/sims/grover.ts';
 
 <Depth level="kid">
 
-There are eight closed boxes and one prize. Ordinarily you open them one by one, 4.5 boxes on average.
+Eight closed boxes hide one prize. Opening one by one takes 4.5 boxes on average.
 
-A quantum search starts with a wave that is spread evenly over the boxes. Each box has the same small arrow. Step one turns the arrow of the prize box upside down. This alone changes no chance. Step two mirrors each arrow at the average of all arrows. Now the prize arrow is longer and the others are shorter. These two steps are one round.
+A quantum search starts with a wave spread evenly over the boxes. Each box has the same small arrow. Step one turns the arrow of the prize box upside down. This alone changes no chance. Step two mirrors each arrow at the average arrow. Now the prize arrow is longer, the others shorter. Both steps are one round.
 
-After one round the chance of the prize is about 78%, after two about 95%. After three it falls to about 33%: the wave has turned too far. So stop in time, look, and check the box.
+After one round the chance of the prize is about 78%, after two about 95%. After three it falls to about 33%: the wave has turned too far. So stop in time and check the box.
 
-With a million boxes, 785 rounds are enough, not half a million tries. More prizes need fewer rounds.
+With a million boxes, 785 rounds are enough, not half a million tries. Four times as many prizes need half the rounds. No quantum method needs far fewer looks.
 
 The picture breaks because no box is opened during the rounds.
 
@@ -28,13 +28,13 @@ The picture breaks because no box is opened during the rounds.
 
 <Depth level="student">
 
-**Setup.** M of N items are marked. An [oracle](/learn/oracles/) recognizes them, and [phase kickback](/learn/phase-kickback/) turns its yes into a minus sign. Start with equal amplitudes, for example with [H](/learn/hadamard/) on each qubit.
+**Setup.** An [oracle](/learn/oracles/) recognizes M marked items among N, and [phase kickback](/learn/phase-kickback/) turns its yes into a minus sign. Start with equal amplitudes, as from [H](/learn/hadamard/) on each qubit.
 
-**One round.** The oracle flips the marked amplitudes. Then diffusion replaces each amplitude a by 2m − a, where m is the mean. This is [interference](/learn/interference/).
+**One round.** The oracle flips the marked amplitudes. Diffusion then replaces each amplitude a by 2m − a, where m is the mean. This is [interference](/learn/interference/).
 
-**Example.** N = 8, M = 1. In units of 1/√8, all amplitudes are 1. After the flip the mean is 3/4. So the marked one becomes 5/2 and the others 1/2. The chance is (5/2)²/8 ≈ 78%. Round two gives 11/4 and −1/4, about 95%. Round three overshoots: about 33%.
+**Example.** N = 8, M = 1. In units of 1/√8, all amplitudes are 1. After the flip the mean is 3/4. So the marked one becomes 5/2, the others 1/2. The chance is (5/2)²/8 ≈ 78%. Round two gives 11/4 and −1/4, about 95%. Round three overshoots, about 33%.
 
-**Rounds.** About 0.79·√(N/M) if M is small. If a quarter is marked, one round is certain. If half is marked, no round helps. Measure, then check the item.
+**Rounds.** About 0.79·√(N/M) if M is small. With a quarter marked, one round is certain. With half marked, no round helps. Measure, then check the item. No quantum method that uses only the oracle has a smaller order.
 
 [Amplitude amplification](/learn/amplitude-amplification/) allows other start states.
 

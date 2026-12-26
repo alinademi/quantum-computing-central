@@ -66,6 +66,8 @@ Check script (in words): for each setting, the coset {(sb mod r, b)}, the sum Σ
 - F4, P3: the hardware assumption of Häner et al. (two-qubit noise 10⁻⁴) added. Composite r: the chance φ(r)/r for one sample and ∏(1 − 1/p²) > 6/π² for two added. The generic lower bound is now stated, not only named.
 - F5, P3, S: row "Nonzero relation probability ≈ 0.666667" is now "Chance that u is not 0", exact "2/3". Empty strings are refused.
 - F6, P3: "find x" in the answer is now "find s"; kid "pairs of frequencies" is now "pairs of numbers".
+- F7, P2, student: nothing on what the algorithm breaks. Added. Fixed in 097a1e8cf9f485f1ea33e707988a4e723daf8227.
+- F8, P3, engineer: "T group operations" was not what Theorem 16.3 counts, and 40.7% read like a proven bound. Fixed in 097a1e8cf9f485f1ea33e707988a4e723daf8227.
 
 All fixed in 4be773b18507e9e23615e697bf02e48ce8a6d968.
 
@@ -73,7 +75,7 @@ The strongest attack that failed: both sign conventions of F and of the transfor
 
 Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the character sum"; refuted here (dl-04). Nothing else is reopened.
 
-## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -81,7 +83,7 @@ Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the c
 | dl-23 | Engineer: the amplitude formula, chance exactly 1/r for every k, same rule for the other sign | PROVEN | Proof 1 |
 | dl-24 | Shor §6 used power-of-2 transforms with p < q < 2p and rounding; a run is good with chance at least 1/480; constantly many good runs | SOURCE-VERIFIED | Shor pp. 20, 22, 23 |
 | dl-25 | One sample works with chance φ(r)/r; two with ∏(1 − 1/p²) > 6/π² ≈ 0.61 | PROVEN | Proof 2 |
-| dl-26 | Baby-step giant-step O(√r); bound ((3T + 2)²/2 + 1)/r for T group operations on random labels | PROVEN and SOURCE-VERIFIED | Proof 3; B&S PDF p. 709 |
+| dl-26 | Baby-step giant-step O(√r); bound ((3T + 2)²/2 + 1)/r on random labels. T counts all questions: labels of a chosen power of g, and products of chosen powers of two named elements | PROVEN and SOURCE-VERIFIED | Proof 3; B&S PDF p. 709 |
 | dl-27 | Index calculus faster "heuristically" | SOURCE-VERIFIED | B&S PDF p. 707 |
 | dl-28 | Häner et al. assume two-qubit gate noise 10⁻⁴ | SOURCE-VERIFIED | Häner p. 5 |
 | dl-29 | Lab: row "Chance that u is not 0" = (r − 1)/r; Guess answer 1 | PROVEN | 3 is invertible mod 7, v ≡ −2·3 ≡ 1 |
@@ -90,6 +92,9 @@ Earlier audit: batch 08 accepted "The lab enumerates one coset and applies the c
 | dl-32 | Engineer: for well-chosen elliptic curves no better way than about √r steps is known | SOURCE-VERIFIED | B&S PDF p. 631 and p. 636, with the exceptions named there |
 | dl-33 | Lab texts say "line" as the page does, not "kernel coset" | Wording | The page never defined the old words |
 | dl-34 | Summary lines: time polynomial in the length of r; "a few runs are enough" | PROVEN | Proof 2; dl-07 |
+| dl-35 | Student: a large fault-tolerant quantum computer breaks Diffie-Hellman and elliptic-curve cryptography | PROVEN | dl-14; Scope line of the curriculum against each level |
+| dl-36 | T counts labeling queries and group operation queries. One group operation query takes two labels and two exponents | SOURCE-VERIFIED | B&S PDF p. 709, the two query types above the theorem and "at most T queries to the group oracle" |
+| dl-37 | 40.7% is an estimate that starts from Mosca's proven lower bound, 63.3% one that starts from Ekerå's heuristic | SOURCE-VERIFIED | Häner p. 7: "the single-run success probability estimate is 40.7%" |
 
 ## Not checked
 

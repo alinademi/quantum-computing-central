@@ -14,7 +14,7 @@ L = `src/content/stops/kuperberg.mdx`, S = `src/lib/sims/kuperberg.ts`.
 | ku-06 | Original sieve: 2^{O(√log N)} queries, time and quantum memory, N a power of 2, Algorithm 3.1 and Theorem 3.2 (L5, L17, L25, L31) | Research theorem | SOURCE-VERIFIED | PDF p. 2 (printed 171) Theorem 1.1 and the space remark; PDF p. 5 (174) Theorem 3.2, O(8^{√n}) queries and time | SIAM |
 | ku-07 | The sieve itself, its constants (missing) | Learner can follow | FALSE as missing | The page said only "progressively matching low label bits"; no level said why the count is subexponential | F2 |
 | ku-08 | Sections 5 and 7: general cyclic N and abelian hidden shifts, same bound (L31) | Research theorem | SOURCE-VERIFIED | PDF p. 8 (177): Algorithm 5.1, O(8^{√log₂N}) for all N; PDF p. 12 (181) Theorem 7.1, 2^{O(√n)} for finitely generated abelian groups | SIAM |
-| ku-09 | Classical birthday search, O(√N) queries (L33) | Theorem | PROVEN | Kuperberg p. 2: any classical algorithm needs at least 2N^{1/2} queries on average, so the order is tight | Proof 2 |
+| ku-09 | Classical birthday search, O(√N) queries (L33) | Theorem, f takes no value twice | PROVEN | The order is tight. The lower bound is Proof 4, not Theorem 1.1. Kuperberg p. 2 states "at least 2N^{1/2} queries on average" in a remark after that theorem, without a proof | Proofs 2 and 4 |
 | ku-10 | "later variants trade time for space" (L33) | Claim | P2 as vague | Regev 2004 (Sources of the curriculum) and Kuperberg 2011 were not stated | F2 |
 | ku-11 | A polynomial-time algorithm is not ruled out (L25) | Open problem | SOURCE-VERIFIED | Regev 2004 p. 1: "no efficient solution to the dihedral HSP is known"; CSIDH p. 22 (printed 21) list of algorithms; arXiv search of 2026 papers found none | Search |
 | ku-12 | Childs, Jao and Soukharev: subexponential time under GRH (L33) | Research theorem | SOURCE-VERIFIED | arXiv v3 Theorem 5.4: L_q(1/2, √3/2) under GRH | CJS |
@@ -27,8 +27,9 @@ L = `src/content/stops/kuperberg.mdx`, S = `src/lib/sims/kuperberg.ts`.
 ## Proofs
 
 1. With ω = e^{2πi/N}, |ψ_k⟩|ψ_l⟩ = ½(|00⟩ + ω^{ls}|01⟩ + ω^{ks}|10⟩ + ω^{(k+l)s}|11⟩). CNOT from the first to the second qubit swaps |10⟩ and |11⟩. Result 0 leaves (|0⟩ + ω^{(k+l)s}|1⟩)/√2, result 1 leaves ω^{ls}(|0⟩ + ω^{(k−l)s}|1⟩)/√2; each branch has norm² 1/2 for every s. Label 0 gives |0⟩ + |1⟩, which does not depend on s. Label N/2 gives |0⟩ + (−1)^s|1⟩, and a measurement in the ± basis reads the parity. For odd k and l, (k + l) + (k − l) = 2k ≡ 2 (mod 4), so exactly one of them is divisible by 4.
-2. Query f at A random points and g at A random points; a collision f(a) = g(b) gives s = b − a (or a − b, by the convention). Each of the A² pairs collides with chance 1/N, so A of order √N gives a constant chance. Kuperberg p. 2 (printed 171) states the matching classical lower bound.
+2. Query f at A random points and g at A random points; a collision f(a) = g(b) gives s = b − a (or a − b, by the convention). Each of the A² pairs collides with chance 1/N, so A of order √N gives a constant chance. This needs that f takes no value twice.
 3. Sieve count (Kuperberg §3.1): with m = ⌈√(n − 1)⌉, pairing halves the list and keeping only the difference branch halves it again, so |L_{j+1}| ≈ |L_j|/4. From |L₀| = Θ(8^m) this leaves Θ(2^m) after m rounds. The top bit of k was never used for a decision, so it is an unbiased bit and about half of the final states have label N/2. Kuperberg proves this with |L_j| ≥ C_{m−j} 2^{3m−2j} and a Chernoff bound (PDF pp. 5 to 6).
+4. Classical lower bound. Let g(x) = f(x + s), let s be uniform on N values, and let the values of f be random labels, all different. Fix the random choices of the method. As long as no label was seen twice through a pair f(a) = g(b), the answers are random different labels and do not depend on s, so the places of all queries are fixed in advance. The pair (a, b) hits exactly for s = a − b. So q_f queries to f and q_g to g hit for D ≤ q_f·q_g values of s. For the other N − D values all answers have the same distribution, so one guess at the end is right for at most one of them on average. The chance of success is at most (D + 1)/N ≤ (q_f·q_g + 1)/N ≤ (q²/4 + 1)/N for q queries in total. Success 2/3 needs q of at least about 1.63√N. Averages over random choices keep the bound. The constant 2 of Kuperberg's remark is not used: when f and g are asked in turn at places that give new differences each time, a random s is found after about (4/3)√N queries on average.
 
 ## Source manifest
 
@@ -43,6 +44,8 @@ All fetched logged out on 2026-12-25 with User-Agent "quantum-lesson-check", HTT
 | childs-2014-isogeny (as linked) | https://arxiv.org/pdf/1012.4019v3 | arXiv v3 | `5a3dc1dc9dec1aaa39fb0932325dd380b77e71fd845f8507cd6cab3d624895f0` | p. 1 abstract (GRH only); p. 11 Theorem 5.4 |
 | castryck-2018-csidh | https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf | author repository copy | `791ecb62db780df01bd7ec627a96f9e2316d2f6adf9079f299a0cdaad57e6d89` | PDF p. 1 is a cover page; PDF p. 2 (printed 1) abstract (NIST category I); PDF p. 21 (20) §7.2; PDF p. 22 (21) Kuperberg, Regev, Kuperberg 2011, hidden-shift view |
 | peikert-2020-csidh (new row) | https://web.eecs.umich.edu/~cpeikert/pubs/csidh-sieve.pdf | version of 23 February 2020 | `d4785e2863eebe97eb3a2909e02d669d138b2080c6e96e42c70d8d4fd2e89675` | p. 1 abstract: about 2¹⁶ evaluations, 2⁴⁰ bits, "strongly invalidates"; p. 4 no implication for SIDH |
+| alagic-2025-ir8545 | https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf | March 2025 | `d802f4849a52d18001533cef86e0950f31350643cc06881ee62b2382e1ea0e9d` | PDF p. 23 (printed 16) §3.4: SIKE follows SIDH; in mid-2022 the secret isogeny was found from the public key |
+| sutherland-2022-sidh | https://math.mit.edu/~drew/CastryckDecruSikeAttack.pdf | 1 August 2022 | `33f7725edc2d36ab1feb407cb79ed7bfdc523c84740a751a1d00d2a6c5911546` | p. 2: SIDH, a classical computer, SIKEp434 in less than an hour |
 
 Search on 2026-12-25 (arXiv API, newest first): `abs:dihedral AND abs:"hidden subgroup"` and `abs:CSIDH`; one web search. Newest relevant: a cyclotomic generalization of the sieve (September 2026, not about the dihedral case) and an ePrint concrete estimate of CSIDH-type attacks (2026/2215), which was not opened, because this audit sends no requests to eprint.iacr.org. Neither gives a polynomial algorithm.
 
@@ -62,6 +65,10 @@ With the lab file of `55a30b23`, these tests fail: 2 of 3 in `kuperberg.test.ts`
 - F2, P2, L31, L33: no sketch of why the sieve is subexponential, and "later variants trade time for space" without Regev 2004 (a curriculum source) or Kuperberg 2011. Engineer now gives the round count (about 8^m states, one in four kept per round, about 2^m left) and both later algorithms with their costs.
 - F3, P2, L33: CSIDH costs were not dated and the dispute not named. Added: the CSIDH authors (2018, NIST level 1 for CSIDH-512) against Peikert (2020).
 - F4, P3, S: inputs outside the menus are refused.
+- F5, P2, student: nothing on isogeny cryptography. Added. Fixed in db602d923f2faaf7f10ee07170226fdcaa589dda.
+- F6, P2, engineer: the classical lower bound was cited to Theorem 1.1, which does not state it, and the page did not say that f takes no value twice. The page now proves the bound and cites the remark as a remark. Fixed in db602d923f2faaf7f10ee07170226fdcaa589dda.
+- F7, P2, kid: the polygon and its hidden mirror line (the dihedral problem) were not named. Added. Fixed in db602d923f2faaf7f10ee07170226fdcaa589dda.
+- F8, P3, engineer: no word on the 2022 attack that broke SIDH. Added with two sources. Fixed in db602d923f2faaf7f10ee07170226fdcaa589dda.
 
 Fixed in c25ac8c4cc6c3c67753404d61f1318089dc58fe0.
 
@@ -69,7 +76,7 @@ The strongest attack that failed: the sign and phase of the difference branch. R
 
 Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the page; this audit adds it as a curriculum source.
 
-## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -82,9 +89,15 @@ Earlier audit: batch 08 agrees on the math. It did not ask for Regev 2004 on the
 | ku-24 | Guess: 7 + 5 = 12 = 1100₂ (two zeros), 7 − 5 = 2 = 10₂ (one zero). For different odd labels the difference wins only if the last two bits agree | PROVEN | Test, all pairs of 1, 3, 5, 7 |
 | ku-25 | Engineer: the state after the CNOT; Hadamard and measurement read the last bit of s | PROVEN | Proof 1. Second check: all k, l, s for N = 16 and N = 12 |
 | ku-26 | Engineer: one state in four per round; 8^m leave about 2^m; about half have label N/2 | PROVEN (count) | Proof 3. Own simulation from 4 · 8^m labels: m = 2, 3, 4 left 15.0, 32.0 and 57.5 on average (4 · 2^m is 16, 32, 64), with a share of 0.49, 0.52 and 0.44 at N/2 |
-| ku-27 | Classical: no fewer than order √N queries on average | SOURCE-VERIFIED | Kuperberg PDF p. 2, Theorem 1.1 |
+| ku-27 | Classical: any fixed chance of success needs order √N queries | PROVEN | Proof 4. This row first named Theorem 1.1 as the source, which was wrong: the theorem is about the quantum algorithm |
 | ku-28 | SIDH uses no commutative group action, so the attack says nothing about it | SOURCE-VERIFIED | Peikert p. 4, footnote 2 |
 | ku-29 | Summary lines: 2 to a power of order √n for time and memory, n bits, ideal access | SOURCE-VERIFIED | ku-06 |
+| ku-30 | The chance to name a random s is at most (q_f·q_g + 1)/N | PROVEN | Proof 4. Own check of all sets of up to 3 places each for N = 5, 7, 8 and 9: never above the bound |
+| ku-31 | If f takes a value twice, an equal value need not give s | PROVEN | f constant: every pair is equal |
+| ku-32 | Student: CSIDH needs keys large enough against the sieve | SOURCE-VERIFIED | ku-13, ku-14; Scope line of the curriculum against each level |
+| ku-33 | Kid: the secret number stands for one mirror line of a polygon | SOURCE-VERIFIED | Kuperberg PDF p. 2, slope of a hidden reflection |
+| ku-34 | SIDH: secret keys found in 2022 on an ordinary computer | SOURCE-VERIFIED | NIST IR 8545 PDF p. 23; Sutherland p. 2 |
+| ku-35 | Label 0 says nothing about s, now at engineer level | PROVEN | Proof 1 |
 
 ## Not checked
 

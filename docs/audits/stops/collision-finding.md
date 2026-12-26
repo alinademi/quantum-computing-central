@@ -63,6 +63,8 @@ With the lab file of `55a30b23`, these tests fail: 1 of 3 in `collision-finding.
 - F1, P2, L25, L31, L33: cf-02, cf-10, cf-15. The page now has the exact cost, the step from telling apart to finding, more inputs per label, hash lengths, and the cost of the memory with both sides. Fixed in c3b470194e9b45afc453046b06d20135d6df049d.
 - F2, P3, L17: the kid text gives numbers for a million drawers, classical and quantum. Fixed in c3b470194e9b45afc453046b06d20135d6df049d.
 - F3, P3, L31, L37, S line 13, `docs/references.md`: links open at the page; a paragraph above the lab explains the rows; the reason of the Guess names the controls. Fixed in c3b470194e9b45afc453046b06d20135d6df049d and 6ac4e9a8af141b8febc5d244984c5aa0279c26ed.
+- F4, P2, kid and student: nothing said that the bound allows a small chance of failure and is for the worst function. Added. Fixed in fb339a729b8b5563cb7b3d04fb4d2b47e8cca16f.
+- F5, P3, S: the lab ran values that are not in the menus. Now refused, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1. The counts of changes under Lab are from before this line.
 
 The strongest attack that failed: the lower bound with a small label set. It fails there, and the lesson states the condition of at least N labels.
 
@@ -72,7 +74,7 @@ The strongest attack that failed: the lower bound with a small label set. It fai
 - The proofs of the quantum lower bounds of Kutin, Shi and Zhandry were not redone; the statements were read at the source.
 - Whether BHT or the 2017 algorithm wins at equal total cost: UNRESOLVED. It depends on the price of quantum-readable memory and of quantum steps. The lesson says that it is disputed.
 
-## Changed claims, 2026-12-25, revision c3b470194e9b45afc453046b06d20135d6df049d
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -87,3 +89,4 @@ The strongest attack that failed: the lower bound with a small label set. It fai
 | cf-24 | 2017 algorithm without quantum-readable memory: 2^(2h/5), with a large classical memory | SOURCE-VERIFIED in two later papers; the 2017 paper itself was not read | Bonnetain and others, p. 6; Magniez and Zur, p. 2 |
 | cf-25 | Memory needed for one collision: open in general | SOURCE-VERIFIED | Magniez and Zur, preprint v2 of 2026, p. 3 (PDF p. 5) |
 | cf-26 | Guess: 1/2 | PROVEN | sin²(135°) = 1/2; test |
+| cf-27 | Kid and student: the order is optimal in the worst case, with a small chance of failure allowed; check, and repeat if needed | SOURCE-VERIFIED | Lower bound of the engineer level (bounded error, worst case); Scope line of the curriculum against each level |

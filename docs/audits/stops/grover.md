@@ -63,6 +63,8 @@ On the audited S the new Guess test fails and the test of the 72 settings passes
 - F3, P2, L25, S8: gr-10. New Guess: two of eight marked, two rounds. Fixed in 8d18e37ac24d5649a03141d8d53c2a779cdd9f5c.
 - F4, P2, C11, C34: rounded amplitudes and chances looked exact, and the words "sector" and "good weight" are not on the page. Fixed in 8d18e37ac24d5649a03141d8d53c2a779cdd9f5c.
 - F5, P3, `docs/references.md`: two reader links open at the section now. Fixed in 5c71279d34a19f0b4dbc64480a3cc6ffcb9296b0.
+- F6, P2, kid and student: nothing said that no quantum method needs a smaller order of looks. Added. Fixed in 9a8abc4d71256b872166891c82818a9ecd530b5d.
+- F7, P3, S: the lab ran values that are not in the menus. Now refused, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1. The counts of changes under Lab are from before this line.
 
 The strongest attack that failed: a search over N up to 299 and all M for a number of rounds from the rule whose chance is below 1 − M/N or below M/N.
 
@@ -73,7 +75,7 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 - Costs for a real cipher. The lesson links to `grover-symmetric` and gives no key-length numbers.
 - Zalka's section 4 was read, not proved again.
 
-## Changed claims, 2026-12-25, revision d2449a3c8292dd52663b29930d8aac217f099f0b
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -90,3 +92,5 @@ The strongest attack that failed: a search over N up to 299 and all M for a numb
 | gr-21 | Guess: 25% | PROVEN | sin² 150° = 1/4; test |
 | gr-22 | Lab paragraph: the bad amplitude is the part on the items without a mark | PROVEN | `grover-rotation-text.ts`; test |
 | gr-11, gr-14 | Second check with other code: full lists for all 0 < M < N ≤ 64 (2016 pairs) | PROVEN | P_k is never below 1 − M/N (gap 1e-16). The formula of the mean holds, and the least mean over 40 values of m from 1/sin 2θ up is 0.278 |
+| gr-23 | Kid: four times as many prizes need half the rounds; no quantum method needs far fewer looks | PROVEN; SOURCE-VERIFIED | 785 and 392 rounds for 1 and 4 of a million; the lower bound of the engineer level |
+| gr-24 | Student: no quantum method that uses only the oracle has a smaller order | SOURCE-VERIFIED | Same bound; Scope line of the curriculum against each level |

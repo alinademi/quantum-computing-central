@@ -60,6 +60,7 @@ On the audited S the new Guess test fails and the test of the 42 settings passes
 - F1, P2, L24, L30, L32: the rotation had no reason; the exact version, the fixed-point versions, the oblivious version and the need for the inverse were missing; aa-05. Fixed in 4938dc8ff3fd29e79f2fcfd786e3fbe00daaa578.
 - F2, P2, L24, S20: aa-09. New Guess: chance 0.01, five rounds. Fixed in 4938dc8ff3fd29e79f2fcfd786e3fbe00daaa578.
 - F3, P3, `docs/references.md`: two reader links open at the section now. Fixed in 5c71279d34a19f0b4dbc64480a3cc6ffcb9296b0.
+- F4, P2, kid: one example, but not how the number of rounds grows. Added. Fixed in fd5e4f81fe4e23898466482976621f80dd5def75.
 
 The strongest attack that failed: random A with complex numbers and a good space of more than one dimension, to find a chance that is not sin²((2j+1)θ).
 
@@ -70,7 +71,7 @@ The strongest attack that failed: random A with complex numbers and a good space
 - The proof of Theorem 1.4 of Tang and Wright was not checked step by step. The lesson calls it a preprint.
 - The optimal phases of Yoder, Low and Chuang were checked by numbers against their formula (difference at most 1.1e-14), not proved again.
 
-## Changed claims, 2026-12-25, revision d2449a3c8292dd52663b29930d8aac217f099f0b
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -87,3 +88,4 @@ The strongest attack that failed: random A with complex numbers and a good space
 | aa-20 | Guess: about 80% | PROVEN | 0.7957; test |
 | aa-21 | Student: bad part to the right, good part up, sin²θ = p | PROVEN | Definition of θ |
 | aa-13, aa-15, aa-17 | Second check with other code | PROVEN | Extra qubit: 36 random circuits, chance 1 up to 5.2e-15. Phases of π/3: ε, ε³, ε⁹ on the same circuits. Oblivious version: 9 random cases, 1 to 4 rounds, gap 7.6e-15 |
+| aa-22 | Kid: parts a hundred times rarer need about ten times more rounds | PROVEN | Best rounds: 7 for p = 0.01, 78 for p = 0.0001; Scope line of the curriculum against each level |

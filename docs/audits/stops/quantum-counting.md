@@ -57,6 +57,9 @@ On the audited S the new Guess test fails, and the test of the 18 settings passe
 - F3, P2, S: nothing said that the counts are rounded. First a "≈" went into each label (6c1bd735412f2a21759b2fb0a30765414b437b1f). The labels are plain numbers again since 32e6f945, and the note in the lab says that they are rounded to three decimal places. `algorithms-round3-b5.test.ts` is unchanged against main. `amplitude-audit.test.ts` keeps its tolerances and now also checks that each count has exactly three decimals.
 - F4, P3, `docs/references.md`: the 1998 link opens at the theorem, and the 2002 paper is a reader link too. Fixed in 5c71279d34a19f0b4dbc64480a3cc6ffcb9296b0.
 - F5, P3, P (shared by six lessons): rounded chances had no "≈", and the note spoke of Monte Carlo means and option values on this page too. Fixed in P by ticket #662. Its note now says the rounding, so the paragraph above the lab no longer says it too (129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9). Checked again in Chromium, all 18 settings, 336 chances: "≈" stands exactly where the shown chance differs from the exact one, and each count is right to three decimals.
+- F6, P2, engineer: Brassard, Høyer and Tapp (1998) stood under "Without the Fourier transform", but their method uses it. Moved to the paragraph on the error. Fixed in ac9219ce02fe2f3b0beb69450c26b0584d493007.
+- F7, P3, engineer: the angle bound was false as written when the reading passes 0. Example: the phase 1 − θ/π just below 1 and y = 0 gave the angle π. The angle is now taken up to sign and multiples of π. The final bound is the same. Fixed in ac9219ce02fe2f3b0beb69450c26b0584d493007.
+- F8, P3, student: 16 × 0.080 is 1.28, not 1.29. Now 16 × 0.0804 ≈ 1.29. Fixed in ac9219ce02fe2f3b0beb69450c26b0584d493007.
 
 The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 against exact sums. The smallest margin over the promised chance was 0.00099, at N = 7, M = 5, K = 64.
 
@@ -66,7 +69,7 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 - Journal versions. The free copies above were read.
 - The proofs of the lower bound of Nayak and Wu and of Theorem 1 of Aaronson and Rall were not checked step by step.
 
-## Changed claims, 2026-12-25, revision 129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -82,3 +85,6 @@ The strongest attack that failed: the bounds of Theorem 13 with its k = 1, 2, 3 
 | qc-19 | Labels are plain numbers with three decimals, and the note in the lab says so | PROVEN | Test, all labels |
 | qc-20 | K here is the M of the phase estimation lesson | Notation | Both pages define it as 2^t |
 | qc-11 and the error bound | Second check with other code: N = 3, 6, 10, 16, 21, 64, all M, K = 3, 4, 8, 12, 16, 32 | PROVEN | Least chance inside the bound 0.8140, above 8/π² = 0.8106. −Q gives the chances of N − M marked items for every even K |
+| qc-21 | The method with a Fourier transform is from Brassard, Høyer and Tapp (1998) | SOURCE-VERIFIED | PDF p. 8: algorithm Count, step 4 applies F_P, and Theorem 5 gives the bound for M ≤ N/2 |
+| qc-22 | θ̃ = ±πy/K plus a multiple of π is off by at most π/K for the two next values on the circle | PROVEN | sin² is even and has period π. Own check with ae-25: 98952 readings, 0 outside; the old wording fails for 24733 of them |
+| qc-23 | 16 × 0.0804 ≈ 1.29 | PROVEN | 1.2864; exact 1.28689 |

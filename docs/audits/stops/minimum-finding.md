@@ -58,6 +58,8 @@ With the lab file of `55a30b23`, these tests fail: 1 of 3 in `minimum-finding.te
 - F2, P2, L25 and S lines 10 and 11: the student text gave the answer of the Guess. New Guess: the number of rounds that makes a lower value certain. Fixed in ceed44ce961083032ee9e67a695c718ba21e3426.
 - F3, P2, L37: mf-14. A paragraph above the lab explains the labels and rows. Fixed in ceed44ce961083032ee9e67a695c718ba21e3426.
 - F4, P3, `docs/references.md`: two links open at the page. Fixed in e230218876961950c1101f4b4589e0cb40815243.
+- F5, P2, kid and student: Grover adaptive search was only at engineer level. Added at both. Fixed in ad235cb35e9e550a435fa95721631e43f32f6665.
+- F6, P3, S: an index such as "01" ran. Now only the menu values run, with a test. Fixed in b6d283304a4724cd3e773330908fce12b71a24e1. The counts of changes under Lab are from before this line.
 
 The strongest attack that failed: lists with many equal values, to make the total cost larger than 2C√N or a chance different from 1/r.
 
@@ -66,7 +68,7 @@ The strongest attack that failed: lists with many equal values, to make the tota
 - Screen reader (#587). Browsers other than Chromium.
 - The proof of the constant 9/2 in Boyer and others was not redone; own numbers stay below it.
 
-## Changed claims, 2026-12-25, revision ceed44ce961083032ee9e67a695c718ba21e3426
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -79,3 +81,4 @@ The strongest attack that failed: lists with many equal values, to make the tota
 | mf-21 | Grover adaptive search: same loop, stop rule chosen by the user, no promise far below √(2^n) rounds | SOURCE-VERIFIED; the last part PROVEN | Gilliam and others, Algorithm 1, p. 2; Proof 4 with N = 2^n for a cost function used as a black box |
 | mf-22 | Index 1: 3/8, and 27/32 after one round | PROVEN | Test |
 | mf-23 | Guess: one round | PROVEN | sin²(3 · 30°) = 1, sin²(150°) = sin²(210°) = 1/4; test |
+| mf-24 | Kid and student: the same loop for the best value of a cost function is Grover adaptive search | SOURCE-VERIFIED | Gilliam and others, p. 1 and Algorithm 1 on p. 2; Scope line of the curriculum against each level |

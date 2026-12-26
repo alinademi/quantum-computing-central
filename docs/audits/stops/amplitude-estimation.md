@@ -67,6 +67,7 @@ With the lab file of `55a30b23`, these tests fail: 2 of 4 in `amplitude-estimati
 - F2, P2, L24 and S lines 11 to 13: ae-06, ae-12. New Guess: which true probability is always estimated exactly. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb.
 - F3, P3, S line 9: a rounded chance in the status line now carries "≈", and in the list too since ticket #662 changed the shared phase grid. The labels stay plain numbers, and the note in the lab says that they are rounded to four decimal places. The text above the lab no longer says it too. Fixed in 38452f5920082ebfb6e0cb3d615e2c02f4faa9bb and 129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9. Checked again in Chromium, all 72 settings, 2160 chances: "≈" stands exactly where the shown chance differs from the exact one.
 - F4, P3, `docs/references.md`: three links open at the page. Fixed in 2899a6db8f746cf0748d34a458f41bb1ccf4a7c3.
+- F5, P3, engineer: the angle bound was false as written when a reading passes 0. The angle is now taken up to sign and multiples of π. The final bound is the same. Fixed in 0abbbd76549c20b3c10ff157924963e6250bca8c.
 
 The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from 1 to 128, to find an error above the bound more often than Theorem 12 allows.
 
@@ -75,7 +76,7 @@ The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from
 - Screen reader (#587). Browsers other than Chromium.
 - The proof of the lower bounds of Nayak and Wu and of Tang and Wright, and the proofs of the QFT-free methods, were not redone; the statements were read at the source.
 
-## Changed claims, 2026-12-25, revision 129ca7dd2c5aed4bcd1f66b43c5704438e88f3e9
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -90,3 +91,4 @@ The strongest attack that failed: values of p from 1e-9 to 1 − 1e-9 and M from
 | ae-22 | At most D rounds in a row: known methods need order 1/(Dε²) | SOURCE-VERIFIED | Giurgica-Tiron and others, p. 4 |
 | ae-23 | p = 0.1: θ ≈ 18.4°, M = 8 gives 1 or 7 in about 91% and sin²(22.5°) ≈ 0.146; M = 64: about 0.113 | PROVEN | Test |
 | ae-24 | Guess: only 0.5 is always right on the four grids | PROVEN | Proof 7; test |
+| ae-25 | θ̃ = ±πy/M plus a multiple of π is off by at most kπ/M | PROVEN | sin² is even and has period π. Own check: M = 4, 8, 16, 32, 64, p = 1/400 to 399/400, both phases, every y: 98952 readings, 0 outside this bound or the bound on p; the old wording fails for 24733 of them |

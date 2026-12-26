@@ -59,6 +59,8 @@ With the lab file of `55a30b23`, these tests fail: 3 of 3 in `abelian-hsp.test.t
 - F2, P2, L33: no word on groups given only as a black box (Cheung and Mosca, via Childs §6.2) or on non-abelian groups (Ettinger, Høyer and Knill: 4 log\|G\| + 2 calls, exponential processing; link to non-abelian HSP). Added.
 - F3, P2, S: the Guess was answered by the student text. New Guess: step 4, offset 1; the wrong choice 1, 5, 9 is the coset itself.
 - F4, P3: kid "commuting moves" and a double space; the sampling sentence reworded (ah-05); empty offset refused.
+- F5, P2, kid and student: Kitaev's stabilizer problem was only at engineer level. Added at both. Fixed in 6672894539eba10d025a6e927601ac06cac1cea6.
+- F6, P3, engineer: the base of the logarithm in 4 log\|G\| + 2 was not given. It is 2. Fixed in 6672894539eba10d025a6e927601ac06cac1cea6.
 
 Fixed in 0fabfe119f5731f9282c0316f8afa31a77264a72.
 
@@ -66,7 +68,7 @@ The strongest attack that failed: functions equal on several cosets, which break
 
 Earlier audit: batch 08 AH1 to AH7 agree with this audit. Nothing is reopened.
 
-## Changed claims, 2026-12-25, revision f6300bb5b9f6b64c4785c48223426c3d94467640
+## Changed claims, 2026-12-25, revision b6d283304a4724cd3e773330908fce12b71a24e1
 
 | ID | New or changed claim | Status | Evidence |
 |---|---|---|---|
@@ -79,6 +81,8 @@ Earlier audit: batch 08 AH1 to AH7 agree with this audit. Nothing is reopened.
 | ah-24 | Engineer: characters of a product of ℤ_N, \|G\| of them; H is where every χ in H⊥ equals 1 | PROVEN | Proof 1. Second check with own sums: 910 chances for all subgroups with up to two generators of ℤ₁₂, ℤ₄×ℤ₆, ℤ₃×ℤ₃ and ℤ₂×ℤ₂×ℤ₄ |
 | ah-25 | Kid: one color at random, clues, a rhythm of 12 beads; the picture breaks at several directions | PROVEN as a picture | Proof 1 for ℤ₁₂ |
 | ah-26 | Lab texts and the myth say "equals 1 on H", not "trivial" | Wording | The page never defined the old word |
+| ah-27 | Kid and student: which moves (elements) leave an object fixed is a case of the same problem | SOURCE-VERIFIED | Kitaev p. 3, the Abelian Stabilizer Problem; Scope line of the curriculum against each level |
+| ah-28 | 4 log₂\|G\| + 2 calls | SOURCE-VERIFIED, base PROVEN | The paper writes "log". With m calls its Lemmas 2 and 3 bound the squared error by \|G\|²/2^m. For m = 4 log₂\|G\| + 2 this is 1/(4\|G\|²), which gives the stated chance; for a larger base the same step fails |
 
 ## Not checked
 

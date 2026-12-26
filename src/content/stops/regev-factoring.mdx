@@ -13,11 +13,13 @@ import LatticeRelations from '../../components/tools/LatticeRelations.astro';
 
 <Depth level="kid">
 
-Shor's way to split a number uses one knob. Each notch multiplies the value on a number clock. After enough notches the value is back at one.
+Shor splits a number with one knob. Each notch multiplies the value on a number clock, until it is back at one.
 
-Regev uses several knobs, each with its own multiplier. Take two knobs and squared paper. Mark each pair of knob turns that brings the value back to one. The marks form a repeating pattern of points. Quantum runs give rough clues about this pattern. An ordinary computer joins the clues, finds a point near the start, and uses it to split the number.
+Regev uses several knobs with different multipliers. For two knobs, mark on squared paper each pair of turns that brings the value back to one. They form a repeating pattern. Quantum runs give rough clues about it. An ordinary computer joins them, finds a mark near the start, and uses it to split the number.
 
-With several knobs, small turns are enough. So for very large numbers one run needs fewer steps than Shor's. But it takes many runs, and more memory. So far Shor's way still looks better in practice.
+Small turns are enough. So for very large numbers one run needs fewer steps than Shor's. But it takes about 50 runs for 2000 binary digits.
+
+The first version needs more memory than Shor's, and an unproved guess about numbers. Later versions need less memory, and one needs no guess. So far Shor's way looks better in practice.
 
 The picture breaks because the real pattern has many more directions than paper has.
 
@@ -25,13 +27,13 @@ The picture breaks because the real pattern has many more directions than paper 
 
 <Depth level="student">
 
-**Many bases.** [Shor](/learn/shor/) uses powers of one base modulo N ([order finding](/learn/order-finding/)). Regev uses several bases at once. The exponent lists with product 1 modulo N form a regular point pattern, a lattice.
+**Many bases.** [Shor](/learn/shor/) uses powers of one base modulo N ([order finding](/learn/order-finding/)). Regev uses several at once. The exponent lists with product 1 modulo N form a lattice, a regular point pattern.
 
-**The runs.** Each quantum run gives a rough Fourier sample of the lattice. A classical method, lattice reduction, finds short points.
+**The runs.** Each quantum run gives a rough Fourier sample of it. Classical lattice reduction finds short points.
 
-**The split.** Look for a product x with x² ≡ 1 (mod N), but x not 1 or N − 1. Then the gcds of x − 1 and x + 1 with N are factors. For N = 15 with bases 2 and 11, the exponents (2, 0) give x = 4, and the factors are 3 and 5.
+**The split.** Look for a product x with x² ≡ 1 (mod N), x not 1 or N − 1. Then the gcds of x − 1 and x + 1 with N are factors. For N = 15 and bases 2 and 11, exponents (2, 0) give x = 4 and the factors 3 and 5.
 
-**The cost.** For large n-bit N, one run needs about n^1.5 gates, not n², up to log factors. About √n runs are needed. The first proof uses an unproved assumption, and a later version needs none.
+**The cost.** For large n-bit N, each of about √n runs needs about n^1.5 gates, not n², up to log factors. The first version needs more qubits than Shor's and an unproved assumption. Later versions need fewer qubits, and one needs no assumption.
 
 </Depth>
 

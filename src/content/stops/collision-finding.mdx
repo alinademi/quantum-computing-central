@@ -16,11 +16,11 @@ import { guess } from '../../lib/sims/collision-finding.ts';
 
 Each of many drawers hides a label. Every label is on exactly two drawers. There are at least as many possible labels as drawers. Find two drawers with the same label.
 
-Ordinarily you open random drawers and write down the labels until two agree. For a million drawers this takes about 1200 looks for an even chance.
+Ordinarily you open random drawers until two labels agree. For a million drawers this takes about 1200 looks for an even chance.
 
-The quantum plan has two steps. First open about 100 drawers and write down their labels. Each has a twin somewhere. Then let a quantum search look for any drawer with a label from your list. This takes about 160 more looks.
+The quantum plan has two steps. First open about 100 drawers and write down their labels. Each has a twin somewhere. Then let a quantum search look for any drawer with a label from your list. This takes about 160 more looks. It can fail, so check, and repeat if needed.
 
-The number of looks grows like the cube root of the number of drawers. No quantum method grows more slowly.
+The number of looks grows like the cube root of the number of drawers. No quantum method grows more slowly in the worst case.
 
 The picture breaks because the quantum search opens no single drawer. One step asks about all of them at once.
 
@@ -30,9 +30,9 @@ The picture breaks because the quantum search opens no single drawer. One step a
 
 **The promise.** A function f has N inputs, with N even, and at least N possible labels. Each label that occurs has exactly two inputs. Find such a pair.
 
-**Two steps.** Look up k inputs and store their labels. If two agree, you are done. If not, each stored label has one partner outside the table. So k of the N inputs are marked, and [Grover search](/learn/grover/) finds one in order √(N/k) rounds.
+**Two steps.** Look up k inputs and store their labels. If no two agree, each has one partner outside the table. So k of the N inputs are marked, and [Grover search](/learn/grover/) finds one in order √(N/k) rounds.
 
-**Balance.** A longer table costs more but makes the search shorter. With k of order N^(1/3) both parts are of order N^(1/3). This order is optimal.
+**Balance.** A longer table makes the search shorter. With k of order N^(1/3) both parts are of order N^(1/3). With a small chance of failure allowed, this order is optimal for the worst f.
 
 **Example.** For N = 10⁶ and k = 100 the search takes 78 rounds of two lookups. With the table and a last check this makes 257. Random classical lookups need about 1180 for a chance of 1/2.
 

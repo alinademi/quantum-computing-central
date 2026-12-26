@@ -29,7 +29,7 @@ The picture breaks because no single box is opened.
 
 **Read it.** The round has two eigenstates with the phases θ/π and −θ/π, in full turns. The start state is an equal mix of both. [Phase estimation](/learn/phase-estimation/) with t control qubits gives an integer y from 0 to K − 1, where K = 2ᵗ. The estimate is N·sin²(πy/K). Both signs give the same estimate.
 
-**Example.** N = 16, M = 1: θ/π ≈ 0.080. With K = 16, 16 × 0.080 ≈ 1.29. So y = 1 is most likely, or 15 for the other sign. Both give 16·sin²(11.25°) ≈ 0.61, which rounds to 1. Together their chance is about 77%.
+**Example.** N = 16, M = 1: θ/π ≈ 0.0804. With K = 16, 16 × 0.0804 ≈ 1.29. So y = 1 is most likely, or 15 for the other sign. Both give 16·sin²(11.25°) ≈ 0.61, which rounds to 1. Together their chance is about 77%.
 
 **Limits.** The estimate is usually not an integer. Twice the K roughly halves the error bound and doubles the Grover rounds.
 
@@ -55,13 +55,13 @@ with the value 1 if $d$ is a multiple of $K$. The estimate is $\widetilde M=N\si
 
 For $M=0$ there is one phase, 0, and the estimate is 0. For $M=N$, $Q|\psi\rangle=-|\psi\rangle$. The phase is $\frac12$, so $y=K/2$, and the estimate is $N$. Both are always right. The sign of $Q$ matters here, because $Q$ is used under a control. With $-Q$, which acts the same as $Q$ in a search, the phases move by $\frac12$ and the formula gives an estimate of $N-M$.
 
-**Error.** With probability at least $8/\pi^2\approx0.81$, $y$ is one of the two grid values next to $K\phi$. Then the angle $\widetilde\theta=\pi y/K$, or $\pi-\pi y/K$ for the other phase, is off by $\Delta\le\pi/K$. From $\sin^2\widetilde\theta-\sin^2\theta=\sin(\widetilde\theta-\theta)\sin(\widetilde\theta+\theta)$ the error of the sine squared is at most $\Delta(\sin2\theta+\Delta)$. With $\sin2\theta=2\sqrt{M(N-M)}/N$,
+**Error.** With probability at least $8/\pi^2\approx0.81$, $y$ is one of the two grid values next to $K\phi$. The grid is a circle, so $y=0$ is also next to a phase just below 1. Take $\widetilde\theta=\pi y/K$, or $-\pi y/K$ for the other phase, plus the multiple of $\pi$ that brings it nearest to $\theta$. This changes no $\sin^2$, and $\widetilde\theta$ is off by $\Delta\le\pi/K$. From $\sin^2\widetilde\theta-\sin^2\theta=\sin(\widetilde\theta-\theta)\sin(\widetilde\theta+\theta)$ the error of the sine squared is at most $\Delta(\sin2\theta+\Delta)$. With $\sin2\theta=2\sqrt{M(N-M)}/N$,
 
 $$
 |\widetilde M-M|\le\frac{2\pi\sqrt{M(N-M)}}K+\frac{\pi^2N}{K^2}.
 $$
 
-This is [Brassard et al. (2002), Theorem 13](https://arxiv.org/pdf/quant-ph/0005055v1#page=21), with $k=1$ there. The median of $O(\log(1/\delta))$ runs keeps this bound with probability at least $1-\delta$.
+This is [Brassard et al. (2002), Theorem 13](https://arxiv.org/pdf/quant-ph/0005055v1#page=21), with $k=1$ there. The method, with a Fourier transform as here, is from [Brassard, Høyer and Tapp (1998)](https://arxiv.org/pdf/quant-ph/9805082v1#page=8). The median of $O(\log(1/\delta))$ runs keeps this bound with probability at least $1-\delta$.
 
 **Cost.** If the powers of $Q$ are built by repeating it, one run uses $K-1$ controlled rounds, so $K-1$ controlled uses of the oracle. The list counts oracle uses for a fixed chance of success, say $2/3$.
 
@@ -71,7 +71,7 @@ This is [Brassard et al. (2002), Theorem 13](https://arxiv.org/pdf/quant-ph/0005
 
 The first line follows from the bound with $K$ of order $1/\varepsilon$. No quantum method with only the oracle has a smaller order than $1/\varepsilon$ as long as $\varepsilon\ge1/(2N)$ ([Nayak and Wu 1998, Theorem 1.11](https://arxiv.org/pdf/quant-ph/9804066v2#page=5)). For the other two, a first rough estimate chooses $K$ ([Theorem 15](https://arxiv.org/pdf/quant-ph/0005055v1#page=22) and [Theorem 17](https://arxiv.org/pdf/quant-ph/0005055v1#page=24)). In the last line, rounding gives $M$ when the error is below $\frac12$. If about half of the items are marked, this takes order $N$ uses. Then a classical test of every item is as good.
 
-**Without the Fourier transform.** The idea is from [Brassard, Høyer and Tapp (1998)](https://arxiv.org/pdf/quant-ph/9805082v1#page=8). [Aaronson and Rall (2020), Theorem 1](https://arxiv.org/pdf/1908.10846v3#page=4) reach the order of the second line with plain Grover rounds and measurements, and no controlled $Q$. [Amplitude estimation](/learn/amplitude-estimation/) is the same method for any circuit in place of the uniform start. All these costs assume a coherent oracle. They count its uses, not gates or time.
+**Without the Fourier transform.** [Aaronson and Rall (2020), Theorem 1](https://arxiv.org/pdf/1908.10846v3#page=4) reach the order of the second line with plain Grover rounds and measurements, and no controlled $Q$. [Amplitude estimation](/learn/amplitude-estimation/) is the same method for any circuit in place of the uniform start. All these costs assume a coherent oracle. They count its uses, not gates or time.
 
 </Depth>
 

@@ -57,7 +57,7 @@ with $p_\phi(y)=1$ if $d$ is a multiple of $M$. The estimate is $\widehat p=\sin
 
 For $p=0$ the phase is 0, and for $p=1$ it is $\frac12$. Then the estimate is always right (for $p=1$ because $M$ is even). The sign of $Q$ counts, because $Q$ is used under a control: with $-Q$ the formula estimates $1-p$.
 
-**Error.** Let the reading be at most $k$ grid steps from the phase. For $k=1$ this has probability at least $8/\pi^2\approx0.81$. For $k\ge2$ it has probability more than $1-\frac1{2k-1}$, by the tail bound in the phase estimation lesson. Then the angle $\widetilde\theta=\pi y/M$, or $\pi-\pi y/M$ for the other phase, is off by $\Delta\le k\pi/M$. From $\sin^2\widetilde\theta-\sin^2\theta=\sin(\widetilde\theta-\theta)\sin(\widetilde\theta+\theta)$ the error is at most $\Delta(\sin2\theta+\Delta)$. With $\sin2\theta=2\sqrt{p(1-p)}$,
+**Error.** Let the reading be at most $k$ grid steps from the phase. For $k=1$ this has probability at least $8/\pi^2\approx0.81$. For $k\ge2$ it has probability more than $1-\frac1{2k-1}$, by the tail bound in the phase estimation lesson. The grid is a circle, so a reading can pass 0. Take $\widetilde\theta=\pi y/M$, or $-\pi y/M$ for the other phase, plus the multiple of $\pi$ that brings it nearest to $\theta$. This changes no $\sin^2$, and $\widetilde\theta$ is off by $\Delta\le k\pi/M$. From $\sin^2\widetilde\theta-\sin^2\theta=\sin(\widetilde\theta-\theta)\sin(\widetilde\theta+\theta)$ the error is at most $\Delta(\sin2\theta+\Delta)$. With $\sin2\theta=2\sqrt{p(1-p)}$,
 
 $$
 |\widehat p-p|\le\frac{2\pi k\sqrt{p(1-p)}}M+\frac{k^2\pi^2}{M^2}.

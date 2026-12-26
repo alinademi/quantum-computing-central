@@ -14,11 +14,13 @@ import { guess } from '../../lib/sims/minimum-finding.ts';
 
 <Depth level="kid">
 
-Many sealed envelopes each hold a number. You want the smallest one. Ordinarily you must open them all, because the last one could hold it.
+Many sealed envelopes hold numbers. You want the smallest. Ordinarily you must open them all.
 
-A quantum computer can do better. Open one envelope and remember its number. Now let a quantum search look for any smaller number. If it finds one, remember that one and search again. Each time fewer smaller numbers are left, so the next search is harder. Still, for a hundred times more envelopes the whole work grows only about ten times.
+A quantum computer needs fewer looks. Open one and remember its number. Let a quantum search look for any smaller number. If it finds one, remember it and search again. Each time fewer smaller numbers are left, so the next search is harder. Still, for a hundred times more envelopes the work grows only about ten times.
 
-There is one catch. A search that finds nothing does not prove that nothing is there. So you set a limit and stop. The answer can be wrong, but more work makes this rarer.
+A search that finds nothing does not prove that nothing is there. So you set a limit and stop. The answer can be wrong, but more work makes this rarer.
+
+The same loop can look for the best value of a cost, such as the cheapest plan. This is Grover adaptive search.
 
 The picture breaks because the quantum search opens no single envelope. One step asks about all of them at once, and a measurement shows only one.
 
@@ -26,15 +28,17 @@ The picture breaks because the quantum search opens no single envelope. One step
 
 <Depth level="student">
 
-**The loop.** Pick a random item. Its value is the threshold. Let [Grover search](/learn/grover/) mark all lower values. Measure an index, look up its value, and keep it if it is lower. Repeat.
+**The loop.** Pick a random item. Its value is the threshold. Let [Grover search](/learn/grover/) mark all lower values. Measure an index, look up its value, and keep it if lower. Repeat.
 
 **One search.** Let a share sin²θ of the list be marked. After j rounds the chance of a lower value is sin²((2j + 1)θ). In the lab, index 1 holds 4, and 3 of the 8 values are lower. A random pick finds one with chance 3/8. One round makes it 27/32 ≈ 0.84.
 
-**Unknown share.** You do not know how many values are lower, so you do not know the best j. Pick j at random from a range that grows after each miss, as in [amplitude amplification](/learn/amplitude-amplification/).
+**Unknown share.** The best j is unknown. Pick j at random from a range that grows after each miss, as in [amplitude amplification](/learn/amplitude-amplification/).
 
 **Cost.** Order √N lookups for a fixed chance of success. Classically it takes order N.
 
-**Limit.** A miss proves nothing. So the loop needs a time limit.
+**Limit.** A miss proves nothing, so set a time limit.
+
+**Grover adaptive search** is this loop for the best value of a cost function.
 
 </Depth>
 

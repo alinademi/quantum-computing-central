@@ -64,3 +64,7 @@ test('minimum guess: one round is certain for 2 of 8 marked', () => {
   assert.deepEqual(guess, { question: 'The current candidate is index 5 with value 3. How many Grover rounds make it certain to measure a lower value?', choices: ['1', '2', '3'], answer: 0,
     why: 'Choose Current candidate index 5. Two of the eight values are below 3, so sin²θ = 1/4 and θ = 30°. With Grover rounds 1, the angle 3θ is 90° and the chance is 1. With 2 or 3 rounds it is only 1/4.' });
 });
+
+test('given an index written in another way, when the minimum lab runs, then it refuses', () => {
+  for (const i of ['01', '007', '+1', ' 1']) assert.throws(() => lab.run({ i, j: '1' }), /^Error: invalid minimum-finding setting$/);
+});

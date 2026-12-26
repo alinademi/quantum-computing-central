@@ -50,3 +50,8 @@ test('Grover guess: a quarter marked, the second round undoes the first', () => 
   assert.deepEqual(guess, { question: 'Two of eight items are marked. What is the success probability after two rounds?', choices: ['Still 100%', '50%', '25%'], answer: 2,
     why: 'Choose Input bits 3, Marked items 2 and Rounds 2. The start angle is 30°. One round turns the arrow to 90°, a certain success. The second round turns it on to 150°, and the chance falls to 25%.' });
 });
+
+test('given a value that is not in the menus, when the Grover lab runs, then it refuses', () => {
+  const v = { n: '3', marked: '1', rounds: '2' };
+  for (const bad of [{ n: '6' }, { n: '' }, { n: '3.0' }, { marked: '3' }, { marked: '' }, { marked: '01' }, { rounds: '6' }, { rounds: '' }, { rounds: '1e0' }]) assert.throws(() => lab.run({ ...v, ...bad }), /^Error: invalid Grover setting$/);
+});

@@ -44,3 +44,7 @@ test('collision guess: half of the inputs marked stays half', () => {
   assert.deepEqual(guess, { question: 'With 8 stored distinct outputs and 1 Grover round, what is the marked probability?', choices: ['0', '1/2', '1'], answer: 1,
     why: 'Choose Stored distinct outputs 8 and Grover rounds 1. Half of the 16 inputs are marked, so θ = 45°. One round makes this 135°, and sin² is again 1/2. With half of the inputs marked, no number of rounds helps.' });
 });
+
+test('given a value that is not in the menus, when the collision lab runs, then it refuses', () => {
+  for (const v of [{ k: '3', j: '1' }, { k: '', j: '1' }, { k: '02', j: '1' }, { k: '2', j: '5' }, { k: '2', j: '' }, { k: '2', j: '1.0' }]) assert.throws(() => lab.run(v), /^Error: invalid collision-finding setting$/);
+});

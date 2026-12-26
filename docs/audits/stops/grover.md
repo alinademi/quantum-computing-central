@@ -46,9 +46,9 @@ One step in the proof of Theorem 3 of Boyer and others, p. 4, is too short. The 
 
 A separate script drove the pages in Chromium, on the audited site and on the new build. It compared all 72 settings of this lab: both amplitudes, every chance, the arrow and the plotted points with own numbers, not taken from the lab code. 0 differences above 6e-6 (the page shows five digits), no console error.
 
-One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `grover.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `grover.test.ts`, `batch08-group5.test.ts`. On the code with the refusals (b6d28330): 48 changes, 0 unseen, and 86 changes of numbers, 4 unseen, all in the lines of the Guess.
+One script changed each condition, comparison, + − × ÷, index, order of two arguments and text of `grover.ts`, and each of its numbers (also inside lists and strings) by +1 and by −1, one at a time, in a copy. It ran the tests `grover.test.ts`, `batch08-group5.test.ts`. On the code with the refusals (b6d28330): 48 changes, 0 unseen, and 90 changes of numbers, 6 unseen. The script made 86 of these 90; the four of .5 and .25 (last digit up or down) were made by hand. The 6 are all in the Guess: line 9, rounds 2 to 3 and `.at(-1)` to `.at(-0)`; line 10, in the list [1, .5, .25], 1 to 2, 1 to 0, .5 to .6 and .5 to .4.
 
-A second script ran each of these 4 over all 72 settings of the lab: every step, text and number, the Guess, refused inputs, and 217296 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 72 settings and 217296 draws, none changed a text, number or draw.
+A second script ran each of these 6 over all 72 settings of the lab: every step, text and number, the Guess, refused inputs, and 217296 draws (0, 1/2 and 1 − 2⁻⁵³ for each step, the others random). Over these 72 settings and 217296 draws, none changed a text, number or draw.
 
 With the lab file of `55a30b23`, these tests fail: 1 of 4 in `grover.test.ts`.
 

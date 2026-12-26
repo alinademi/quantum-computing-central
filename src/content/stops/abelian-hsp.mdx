@@ -14,13 +14,13 @@ import { guess } from '../../lib/sims/abelian-hsp.ts';
 
 <Depth level="kid">
 
-Imagine a ring of 12 beads. The colors repeat in a fixed rhythm, for example every three beads, and no color comes twice within one round of the rhythm. How long is the rhythm?
+Imagine a ring of 12 beads. The colors repeat in a fixed rhythm, for example every three beads, and no color comes twice within one round. How long is the rhythm?
 
-A quantum computer can look at all beads in one wave. One color is picked at random, and only the beads of that color are left in the wave. A second step turns the wave into a number. For some numbers the parts of the wave add up. For all others they cancel. Each number that comes out is a clue, and a few clues tell the rhythm.
+A quantum computer can look at all beads in one wave. One color is picked at random, and only the beads of that color are left in the wave. A second step turns the wave into a number. For some numbers the parts of the wave add up. For all others they cancel. Each number is a clue, and a few clues tell the rhythm.
 
-Where the first bead of the color sits does not matter. Try this in the lab.
+Where the first bead of the color sits does not matter.
 
-Simon's secret mask, Shor's factoring and the discrete logarithm all hide such a rhythm.
+Simon's secret mask, Shor's factoring and the discrete logarithm all hide such a rhythm. So does Kitaev's question: which moves leave an object as it was?
 
 The picture breaks because other rhythms run in several directions at once, not around one ring.
 
@@ -28,15 +28,15 @@ The picture breaks because other rhythms run in several directions at once, not 
 
 <Depth level="student">
 
-**The promise.** In an abelian [group](/learn/groups/) the order of moves does not matter. A subgroup H is hidden. A function f gives two elements the same value exactly when they differ by an element of H. A shifted copy c + H is called a coset.
+**The promise.** In an abelian [group](/learn/groups/) the order of moves does not matter. A function f hides a subgroup H: it gives two elements the same value exactly when they differ by an element of H. A shifted copy c + H is a coset.
 
 **Example.** ℤ₁₂ is addition modulo 12, and H = {0, 3, 6, 9}.
 
-**One run.** With all elements prepared equally, compute f. One random coset is left. The [QFT](/learn/qft/) gives the outcome y, and turns the part of element x by xy/12 of a full turn. The four parts add up if 3y/12 is a whole number, so for y = 0, 4, 8. Otherwise they cancel. The shift c turns all parts together, so it changes no chance.
+**One run.** Prepare all elements equally and compute f. One random coset is left. The [QFT](/learn/qft/) gives the outcome y, and turns the part of element x by xy/12 of a full turn. The four parts add up if 3y/12 is a whole number, so for y = 0, 4, 8. Otherwise they cancel. The shift c changes no chance.
 
 **Solve.** Each y is one equation for H. A few runs are enough.
 
-**Cases.** [Simon](/learn/simon/), [Shor](/learn/shor/) through order finding, and the [discrete logarithm](/learn/discrete-log/).
+**Cases.** [Simon](/learn/simon/), [Shor](/learn/shor/) through order finding, the [discrete logarithm](/learn/discrete-log/), and Kitaev's stabilizer problem: which elements leave an object fixed?
 
 </Depth>
 
@@ -77,7 +77,7 @@ the annihilator of H. Each of its members has chance $|H|/|G|$, so $|H^\perp|=|G
 
 **Compared with classical methods.** This depends on the case. For Simon's problem the exponential gap in queries is proven. For factoring, the comparison is with the best known classical methods, not with a proven limit.
 
-**Groups where the order matters.** For every finite group, $4\log|G|+2$ calls of f contain enough information, but the known processing takes exponential time ([Ettinger, Høyer and Knill 1999, Theorem 1](https://arxiv.org/pdf/quant-ph/9901034v1#page=2)). No efficient method is known for all [non-abelian groups](/learn/non-abelian-hsp/).
+**Groups where the order matters.** For every finite group, $4\log_2|G|+2$ calls of f contain enough information, but the known processing takes exponential time ([Ettinger, Høyer and Knill 1999, Theorem 1](https://arxiv.org/pdf/quant-ph/9901034v1#page=2)). No efficient method is known for all [non-abelian groups](/learn/non-abelian-hsp/).
 
 </Depth>
 

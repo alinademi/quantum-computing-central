@@ -28,15 +28,17 @@ The picture breaks because the quantum method never turns the dial step by step.
 
 <Depth level="student">
 
-**The problem.** The powers of g form a cyclic group of order r: they repeat after r steps. For h = gˢ, find s modulo r.
+**The problem.** The powers of g repeat after r steps. For h = gˢ, find s modulo r.
 
-**The pattern.** Let F(a,b) = gᵃh⁻ᵇ = gᵃ⁻ˢᵇ. Two pairs give the same F exactly when their a − sb agree modulo r.
+**The pattern.** Let F(a,b) = gᵃh⁻ᵇ = gᵃ⁻ˢᵇ. Two pairs give the same F exactly when a − sb agrees modulo r.
 
-**One run.** With all pairs prepared equally, compute F. Its value picks a line of r pairs (k + sb, b). The [Fourier transform](/learn/qft/) modulo r on both registers gives output (u,v) a turn of (ua + vb)/r. On the line that is uk/r + b(su + v)/r. The r turns add up if su + v ≡ 0 (mod r). Otherwise they cancel.
+**One run.** Prepare all pairs equally and compute F. Its value picks a line of pairs (k + sb, b). The [Fourier transform](/learn/qft/) modulo r on both registers gives output (u,v) a turn of (ua + vb)/r. Here that is uk/r + b(su + v)/r. The r turns add up if su + v ≡ 0 (mod r). Otherwise they cancel.
 
 **Solve.** For prime r, any u ≠ 0 gives s = −v/u mod r. Example: r = 5, s = 2, u = 1 gives v = 3.
 
-[Shor's](/learn/shor/) factoring is a similar [abelian hidden subgroup](/learn/abelian-hsp/) problem.
+**What it breaks.** With a large, fault-tolerant quantum computer: Diffie-Hellman and elliptic-curve cryptography.
+
+[Shor's](/learn/shor/) factoring is a similar [hidden subgroup](/learn/abelian-hsp/) problem.
 
 </Depth>
 
@@ -64,14 +66,14 @@ The last sum is r if $su+v\equiv0\pmod r$ and 0 otherwise. So each of the r solu
 
 **What it needs.** Each group element must have one label of polynomial length, and the group operations must be efficient reversible circuits. Then the whole method takes polynomial time in $\log r$. If r is unknown, [order finding](/learn/order-finding/) gives it first. Elliptic-curve groups are included.
 
-**Classical methods.** Baby-step giant-step finds s with $O(\sqrt r)$ group operations: store $g^j$ for $j<m=\lceil\sqrt r\rceil$, then look for $hg^{-im}$ in the table, and $s=im+j$. In a group of prime order r, let an algorithm see the elements only as random labels and make T group operations. Then it finds a random s with chance at most $((3T+2)^2/2+1)/r$ ([Boneh and Shoup, Theorem 16.3](https://toc.cryptobook.us/book.pdf#page=709), after Shoup 1997). So order $\sqrt r$ is the best possible for such generic algorithms.
+**Classical methods.** Baby-step giant-step finds s with $O(\sqrt r)$ group operations: store $g^j$ for $j<m=\lceil\sqrt r\rceil$, then look for $hg^{-im}$ in the table, and $s=im+j$. In a group of prime order r, let an algorithm see the elements only as random labels. It may ask T questions in total. Each asks for the label of a chosen power of g, or of a product of chosen powers of two elements whose labels it names. Then it finds a random s with chance at most $((3T+2)^2/2+1)/r$ ([Boneh and Shoup, Theorem 16.3](https://toc.cryptobook.us/book.pdf#page=709), after Shoup 1997). So order $\sqrt r$ is the best possible for such generic algorithms.
 
 Real groups have more structure. For numbers modulo a large prime, index calculus is faster, by a heuristic estimate. For well-chosen elliptic curves no better way than about $\sqrt r$ steps is known. Nobody has proved that classical methods must be slow for any of these explicit groups.
 
 **What it would break.** With s, one can compute the shared key of Diffie-Hellman and the private key of elliptic-curve cryptography. This needs a large fault-tolerant quantum computer. Two estimates for 256-bit curves:
 
 - [Roetteler et al. (2017)](https://arxiv.org/pdf/1706.06752v3#page=4), for the curve P-256: 2,330 logical qubits and about 1.26 × 10¹¹ Toffoli gates. This counts no physical qubits.
-- [Häner et al. (September 2026 preprint)](https://arxiv.org/pdf/2609.05625v1#page=4), for the curve secp256k1: 1,457 logical qubits and about 39 million Toffoli gates. On their proposed trapped-ion machine, with two-qubit gate noise $10^{-4}$, that is 19,397 physical qubits and about 25.7 days per attempt. One attempt works with chance 40.7% by a careful bound, or 63.3% by a heuristic estimate.
+- [Häner et al. (September 2026 preprint)](https://arxiv.org/pdf/2609.05625v1#page=4), for the curve secp256k1: 1,457 logical qubits and about 39 million Toffoli gates. On their proposed trapped-ion machine, with two-qubit gate noise $10^{-4}$, that is 19,397 physical qubits and about 25.7 days per attempt. The estimated chance that one attempt works is 40.7% if it starts from a proven bound, and 63.3% if it starts from a heuristic one.
 
 Both are calculations, not runs on a device.
 

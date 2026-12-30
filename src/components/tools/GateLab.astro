@@ -1,0 +1,387 @@
+---
+// An accessible step-by-step lab shared by circuit stops: each stop supplies its own math and controls.
+import { defaults, complex, stepDistribution, alternateReadout, stepAmplitude, type Lab } from '../../lib/sims/gate-lab.ts';
+import { shown, shownRow, rowLabel, noteText, readoutText, chanceText, modelNote } from '../../lib/sims/gate-lab-text.ts';
+interface Props { id: string; lab: Lab }
+const { id, lab } = Astro.props;
+const initialValues = defaults(lab);
+const initial = lab.run(initialValues);
+const first = initial[0];
+const d = stepDistribution(first);
+---
+<qce-gate-lab class="tool" data-lesson={id}>
+  <div class="tool-controls controls">
+    {[...lab.controls].sort((a, b) => Number(!!a.active) - Number(!!b.active)).map(control => (
+      <label class={control.options.some(o => shown(o.label).length > 14) ? 'wide' : undefined} hidden={control.active?.(initialValues) === false}>{control.label}
+        <select data-control={control.key} disabled={control.active?.(initialValues) === false}>
+          {control.options.map(option => <option value={option.value}>{shown(option.label)}</option>)}
+        </select>
+      </label>
+    ))}
+  </div>
+  <div class="scrubber">
+    <button type="button" class="btn btn-sm" data-back disabled>Back</button>
+    <label>Step <span data-step-count>1 / {initial.length}</span>
+      <input type="range" data-step min="0" max={initial.length - 1} value="0" disabled={initial.length === 1}/>
+    </label>
+    <button type="button" class="btn btn-sm" data-next disabled={initial.length === 1}>Next</button>
+  </div>
+  <details><summary>Jump to a step</summary>
+  <ol class="steps" data-steps aria-label="Sequence of steps">
+    {initial.map((s, i) => <li><button type="button" data-jump={i} aria-current={i === 0 ? 'step' : undefined}>{i+1}. {shown(s.title)}</button></li>)}
+  </ol></details>
+  <div class="diagram" data-diagram hidden tabindex="0" role="region" aria-label="Circuit diagram, scroll to follow all gates"></div>
+  <div class="panel">
+    <h3 data-title>{shown(first.title)}</h3>
+    <p data-note>{noteText(first)}</p>
+    <dl data-details>{first.rows?.map(r => <div><dt>{rowLabel(first, r)}</dt><dd>{shownRow(r.value)}</dd></div>)}</dl>
+    <div data-distribution hidden={!d}>
+      <label data-readout-mode hidden={!alternateReadout(first)}>Readout <select data-readout><option value="measured">Circuit measurement wires</option><option value="all">Hypothetical all-wire readout</option></select></label>
+      <div class="run">
+        <label><span data-shot-label>{first.condition ? 'Accepted shots (postselected)' : 'Fresh shots'}</span> <select data-shot-size><option>100</option><option>1000</option><option>10000</option></select></label>
+        <button type="button" class="btn btn-sm" data-run>{first.condition ? 'Run conditional shots' : 'Run shots'}</button>
+        <p data-shot-condition class="note" hidden={!first.condition}>{first.condition ? 'Samples only runs with ' + first.condition.outcome + '. Rejected runs are not counted.' : ''}</p>
+      </div>
+      <p class="label" data-readout-label>{readoutText(first)}</p>
+      <p class="label">Outcome · amplitude (if shown, rounded) · ideal probability (rounded)</p>
+      <div class="outcomes" data-outcomes tabindex="0" role="region" aria-label="Outcome amplitudes and probabilities">
+        {d?.labels.map((name, i) => <div class="outcome">
+          <span>{name}</span><span>{stepAmplitude(first,i) ? shown(complex(stepAmplitude(first,i)!)) : ''}</span><span>{chanceText(d.p[i])}</span>
+          <div class="meter" aria-hidden="true"><i style={`width: ${d.p[i] * 100}%`}></i></div>
+        </div>)}
+      </div>
+    </div>
+  </div>
+  <div data-shots hidden={!d}>
+    <p data-counts>No shots yet.</p>
+    <canvas data-piles aria-hidden="true" hidden></canvas>
+    <p data-pile-key class="note" hidden>Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.</p>
+  </div>
+  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>{modelNote(initial)}</p>
+  <p data-status class="tool-readout" aria-live="polite"></p>
+</qce-gate-lab>
+
+<script>
+  import { complex, stepDistribution, alternateReadout, stepAmplitude, stepEstimate, describeState, estimateShots, num, displayProbability, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
+  import { shown, shownRow, rowLabel, approx, noteText, readoutText, chanceText, shotText, statusText, modelNote } from '../../lib/sims/gate-lab-text.ts';
+  import { sample } from '../../lib/quantum.ts';
+  import { quiet } from '../../lib/quiet.ts';
+  import { fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
+  // Lazy imports: only the current lab is loaded into the browser.
+  const modules = import.meta.glob<{ lab: Lab }>([
+    '../../lib/sims/classical-gates.ts',
+    '../../lib/sims/gates.ts',
+    '../../lib/sims/pauli.ts',
+    '../../lib/sims/phase-gates.ts',
+    '../../lib/sims/rotations.ts',
+    '../../lib/sims/single-qubit-unitary.ts',
+    '../../lib/sims/shots.ts',
+    '../../lib/sims/cnot.ts',
+    '../../lib/sims/circuits.ts',
+    '../../lib/sims/bell-states.ts',
+    '../../lib/sims/controlled-gates.ts',
+    '../../lib/sims/toffoli.ts',
+    '../../lib/sims/fredkin.ts',
+    '../../lib/sims/multi-controlled.ts',
+    '../../lib/sims/two-qubit-gates.ts',
+    '../../lib/sims/circuit-identities.ts',
+    '../../lib/sims/phase-kickback.ts',
+    '../../lib/sims/mid-circuit.ts',
+    '../../lib/sims/deferred-measurement.ts',
+    '../../lib/sims/parity-measurement.ts',
+    '../../lib/sims/hadamard-test.ts',
+    '../../lib/sims/swap-test.ts',
+    '../../lib/sims/reversible.ts',
+    '../../lib/sims/oracles.ts',
+    '../../lib/sims/quantum-parallelism.ts',
+    '../../lib/sims/ancillas.ts',
+    '../../lib/sims/uncomputation.ts',
+    '../../lib/sims/quantum-arithmetic.ts',
+    '../../lib/sims/universal.ts',
+    '../../lib/sims/pauli-strings.ts',
+    '../../lib/sims/pauli-rotations.ts',
+    '../../lib/sims/clifford-group.ts',
+    '../../lib/sims/clifford-t.ts',
+    '../../lib/sims/circuit-cost.ts',
+    '../../lib/sims/native-gates.ts',
+    '../../lib/sims/transpilation.ts',
+    '../../lib/sims/circuit-languages.ts',
+    '../../lib/sims/classical-simulation.ts',
+    '../../lib/sims/decomposition.ts',
+    '../../lib/sims/two-qubit-synthesis.ts',
+    '../../lib/sims/qubit-routing.ts',
+    '../../lib/sims/stabilizer-states.ts',
+    '../../lib/sims/gottesman-knill.ts',
+    '../../lib/sims/gate-teleportation.ts',
+    '../../lib/sims/zx-calculus.ts',
+    '../../lib/sims/qtm.ts',
+    '../../lib/sims/mbqc.ts',
+    '../../lib/sims/adiabatic.ts',
+    '../../lib/sims/topological-model.ts',
+    '../../lib/sims/cv-model.ts',
+    '../../lib/sims/deutsch.ts',
+    '../../lib/sims/deutsch-jozsa.ts',
+    '../../lib/sims/bernstein-vazirani.ts',
+    '../../lib/sims/simon.ts',
+    '../../lib/sims/hidden-shift.ts',
+    '../../lib/sims/qft.ts',
+    '../../lib/sims/iterative-qpe.ts',
+    '../../lib/sims/discrete-log.ts',
+    '../../lib/sims/abelian-hsp.ts',
+    '../../lib/sims/non-abelian-hsp.ts',
+    '../../lib/sims/kuperberg.ts',
+    '../../lib/sims/minimum-finding.ts',
+    '../../lib/sims/collision-finding.ts',
+    '../../lib/sims/szegedy-walk.ts',
+    '../../lib/sims/qdrift.ts',
+    '../../lib/sims/lcu.ts',
+    '../../lib/sims/electronic-structure.ts',
+    '../../lib/sims/early-ft-qpe.ts',
+    '../../lib/sims/lattice-gauge.ts',
+    '../../lib/sims/gibbs-sampling.ts',
+    '../../lib/sims/hamiltonian-learning.ts',
+    '../../lib/sims/hhl.ts',
+    '../../lib/sims/gradient-estimation.ts',
+    '../../lib/sims/qaoa-variants.ts',
+    '../../lib/sims/dqi.ts',
+    '../../lib/sims/ansatz.ts',
+    '../../lib/sims/adapt-vqe.ts',
+    '../../lib/sims/subspace-methods.ts',
+    '../../lib/sims/quantum-kernels.ts',
+    '../../lib/sims/qnn.ts',
+    '../../lib/sims/quantum-generative.ts',
+    '../../lib/sims/recommendation.ts',
+    '../../lib/sims/quantum-data-advantage.ts',
+    '../../lib/sims/rcs.ts',
+    '../../lib/sims/xeb.ts',
+    '../../lib/sims/iqp.ts',
+    '../../lib/sims/otoc-echoes.ts',
+    '../../lib/sims/simon-attacks.ts',
+    '../../lib/sims/qram.ts',
+  ]);
+  class GateLab extends HTMLElement {
+    async connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const status = $('[data-status]');
+      let lab: Lab;
+      try {
+        const load = modules['../../lib/sims/' + this.dataset.lesson + '.ts'];
+        if (!load) throw Error('Missing lab');
+        lab = (await load()).lab;
+      } catch {
+        status.textContent = 'Could not load this lab. Refresh the page to try again.';
+        return;
+      }
+      const inputs = [...this.querySelectorAll<HTMLSelectElement>('[data-control]')];
+      const slider = $<HTMLInputElement>('[data-step]'), back = $<HTMLButtonElement>('[data-back]'), next = $<HTMLButtonElement>('[data-next]');
+      const stepList = $('[data-steps]'), details = $('[data-details]'), outcomes = $('[data-outcomes]');
+      const dist = $<HTMLElement>('[data-distribution]'), shots = $<HTMLElement>('[data-shots]'), counts = $('[data-counts]');
+      let steps: Step[] = [], index = 0;
+      let measured: {labels:string[];counts:number[];p:number[]} | undefined;
+      let visible=true;
+      const canvas=$<HTMLCanvasElement>('[data-piles]'),key=$<HTMLElement>('[data-pile-key]');
+      const drawPiles=()=>{
+        if(!visible||!measured||canvas.hidden)return;
+        const {labels,counts:got,p:ideal}=measured;
+        const active=labels.map((name,i)=>({name,n:got[i],p:ideal[i]})).filter(r=>displayProbability(r.p)>0||r.n>0);
+        const width=canvas.getBoundingClientRect().width;
+        if(width<40)return;
+        const cols=width>=430?4:2,cell=width/cols,rows=Math.ceil(active.length/cols);
+        const max=Math.max(...got),maxRows=Math.max(1,Math.ceil(Math.sqrt(max)));
+        const pitch=Math.min(7,(cell-12)/maxRows,112/maxRows),nAcross=Math.max(1,Math.floor((cell-12)/pitch));
+        const pileH=Math.ceil(max/nAcross)*pitch,cellH=pileH+34;
+        canvas.style.height=Math.ceil(rows*cellH)+'px';
+        const {ctx,w,h}=fit(canvas),p=palette();ctx.clearRect(0,0,w,h);
+        ctx.font='12px monospace';ctx.textAlign='center';ctx.fillStyle=p.ink;
+        active.forEach((r,i)=>{
+          const col=i%cols,line=Math.floor(i/cols),x=cell*col+cell/2,base=(line+1)*cellH-30;
+          const wide=Math.min(nAcross,r.n)*pitch;
+          for(let j=0;j<r.n;j++)dot(ctx,x-wide/2+((j%nAcross)+.5)*pitch,base-(Math.floor(j/nAcross)+.5)*pitch,Math.max(.4,pitch*.33),p.signal);
+          ctx.fillStyle=p.ink;ctx.fillText(r.name,x,base+12,cell-4);ctx.fillText(String(r.n),x,base+25);
+        });
+      };
+      onResize(this,drawPiles);onTheme(drawPiles);onSeen(this,v=>{visible=v;if(v)drawPiles();});
+      const startLabel = () => {
+        const first=steps.find(s=>s.state);
+        const selection=lab.controls.map(c=>c.label+': '+(values()[c.key]??'')).join(', ');
+        return steps[index]?.start??first?.start??(first?.state?describeState(first.state):selection);
+      };
+      const readout = $<HTMLSelectElement>('[data-readout]');
+      const allWires = () => readout.value === 'all';
+      const speak = () => {
+        status.textContent=statusText(steps[index],startLabel(),index,steps.length,allWires());
+      };
+      const values = (): Values => Object.fromEntries(inputs.map(el => [el.dataset.control!, el.value]));
+      const el = (tag: string, text?: string, cls?: string) => {
+        const e = document.createElement(tag); if (text !== undefined) e.textContent = shown(text); if (cls) e.className = cls; return e;
+      };
+      const diagram = $<HTMLElement>('[data-diagram]');
+      const drawCircuit = (d?: Diagram) => {
+        diagram.hidden = !d || !d.ops.length;
+        diagram.replaceChildren();
+        if (!d || !d.ops.length) return;
+        const svg = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, content?: string) => {
+          const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          Object.entries(attrs).forEach(([k,v]) => e.setAttribute(k,k==='aria-label'?shown(String(v)):String(v)));
+          if (content !== undefined) e.textContent = shown(content);
+          return e;
+        };
+        const x0 = 48, dx = 108, y0 = 38, dy = 40, width = x0 + dx*d.ops.length + 44, height = y0 + dy*d.n;
+        const meterWires=d.measureWires??Array.from({length:d.n},(_,i)=>i);
+        const chart = svg('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':(d.current<0?'Quantum circuit, before the first gate':'Quantum circuit, current gate '+(d.current+1)+' of '+d.ops.length)+'; gates: '+d.ops.map(o=>o.name+' on '+o.wires.map(w=>'q'+w).join(', ')).join('; ')+'; end meters on '+meterWires.map(w=>'q'+w).join(', ')});
+        const y = (w:number) => y0+dy*w;
+        if(d.current>=0) chart.append(svg('rect',{x:x0+dx*d.current,y:0,width:dx,height,fill:'var(--signal)',opacity:0.10,rx:4}));
+        for(let w=0;w<d.n;w++){
+          chart.append(svg('text',{x:5,y:y(w)+4,fill:'currentColor','font-size':12},'q'+w));
+          chart.append(svg('line',{x1:32,y1:y(w),x2:width-8,y2:y(w),stroke:'currentColor','stroke-opacity':0.45}));
+        }
+        d.ops.forEach((o,i)=>{
+          const x=x0+dx*(i+.5), ys=o.wires.map(y), color=i===d.current?'var(--signal)':'currentColor';
+          const title=o.name.includes('spider')?o.name.replace(' spider',''):o.name.length>14?o.name.slice(0,12)+'…':o.name;
+          const full=svg('g',{});
+          full.append(svg('title',{},o.name+' on '+o.wires.map(w=>'q'+w).join(', ')));
+          full.append(svg('text',{x,y:16,'text-anchor':'middle','font-size':11,fill:color},title));
+          if(ys.length>1)full.append(svg('line',{x1:x,y1:Math.min(...ys),x2:x,y2:Math.max(...ys),stroke:color,'stroke-width':2}));
+          const flip=/^(CNOT|Toffoli|Multi-controlled X)/.test(o.name), swap=o.name.startsWith('SWAP')||o.name.startsWith('Controlled SWAP');
+          for(let j=0;j<ys.length;j++){
+            const cy=ys[j], isControl=(flip&&j<ys.length-1)||(swap&&ys.length===3&&j===0);
+            if(isControl){full.append(svg('circle',{cx:x,cy,r:4,fill:color}));continue;}
+            if(flip){full.append(svg('circle',{cx:x,cy,r:10,stroke:color,fill:'var(--paper)','stroke-width':2}),svg('path',{d:'M'+(x-7)+' '+cy+'h14 M'+x+' '+(cy-7)+'v14',stroke:color,'stroke-width':2}));continue;}
+            if(o.name.startsWith('Green spider')||o.name.startsWith('Red spider')){full.append(svg('circle',{cx:x,cy,r:11,fill:o.name.startsWith('Green spider')?'#16804a':'#b42f0c',stroke:color}));continue;}
+            if(swap){full.append(svg('path',{d:'M'+(x-7)+' '+(cy-7)+'l14 14 M'+(x+7)+' '+(cy-7)+'l-14 14',stroke:color,'stroke-width':2}));continue;}
+            full.append(svg('rect',{x:x-13,y:cy-12,width:26,height:24,rx:3,stroke:color,fill:'var(--paper)'}),svg('text',{x,y:cy+4,'text-anchor':'middle','font-size':11,fill:color},o.name.length<=3?o.name:'U'));
+          }
+          chart.append(full);
+        });
+        // Standard-basis meters at the right end mark the optional measurement.
+        for(const w of meterWires){
+          const x=width-24,cy=y(w);
+          chart.append(svg('rect',{x:x-10,y:cy-10,width:20,height:20,rx:2,stroke:'currentColor',fill:'var(--paper)'}),svg('path',{d:'M'+(x-6)+' '+(cy+4)+'a6 6 0 0 1 12 0 M'+x+' '+(cy+4)+'L'+(x+4)+' '+(cy-4),stroke:'currentColor',fill:'none'}));
+        }
+        diagram.append(chart);
+        if(d.current>=0){
+          // Keep the selected gate visible without scrolling the whole page.
+          diagram.scrollLeft=Math.max(0,x0+dx*(d.current+.5)-diagram.clientWidth/2);
+        }
+      };
+      const render = (jumpFocus = false) => {
+        const s = steps[index];
+        slider.max = String(steps.length - 1); slider.value = String(index); slider.disabled = steps.length === 1;
+        if(document.activeElement===back&&index===0&&steps.length>1){next.disabled=false;next.focus({preventScroll:true});}
+        if(document.activeElement===next&&index===steps.length-1&&steps.length>1){back.disabled=false;back.focus({preventScroll:true});}
+        back.disabled = index === 0; next.disabled = index === steps.length - 1;
+        $('[data-step-count]').textContent = (index + 1) + ' / ' + steps.length;
+        slider.setAttribute('aria-valuetext', shown('Step '+(index+1)+': '+s.title));
+        stepList.replaceChildren(...steps.map((step, i) => {
+          const item = el('li'), button = el('button', (i+1)+'. '+step.title) as HTMLButtonElement;
+          button.type = 'button'; if (i === index) button.setAttribute('aria-current', 'step');
+          button.addEventListener('click', () => { index = i; render(true); speak(); }); item.append(button); return item;
+        }));
+        if (jumpFocus) stepList.querySelector<HTMLButtonElement>('[aria-current=step]')?.focus();
+        drawCircuit(s.diagram);
+        $('[data-title]').textContent = shown('Step '+(index+1)+': '+s.title); $('[data-note]').textContent = (s.note.startsWith('Started as ')?'':'Start or preparation: '+shown(startLabel())+'. ')+noteText(s);
+        details.replaceChildren(...(s.rows ?? []).map(r => { const d = el('div'); d.append(el('dt', rowLabel(s, r)), el('dd', shownRow(r.value))); return d; }));
+        $<HTMLElement>('[data-readout-mode]').hidden=!alternateReadout(s);
+        if (!alternateReadout(s)) readout.value='measured';
+        const d = stepDistribution(s,allWires());
+        $('[data-readout-label]').textContent=readoutText(s,allWires());
+        dist.hidden = shots.hidden = !d; counts.textContent = 'No shots yet.'; measured=undefined;canvas.hidden=key.hidden=true;
+        $('[data-shot-label]').textContent=s.condition?'Accepted shots (postselected)':'Fresh shots';
+        $('[data-run]').textContent=s.condition?'Run conditional shots':'Run shots';
+        const condition=$<HTMLElement>('[data-shot-condition]');
+        condition.hidden=!s.condition;
+        condition.textContent=s.condition?'Samples only runs with '+s.condition.outcome+' (branch probability '+approx(num(s.condition.p))+'). Rejected runs are not counted.':'';
+        key.textContent=s.condition?'Each dot is one accepted shot, grouped by its outcome; rejected runs are not shown. The counts are observed, not exact probabilities.':'Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.';
+        $<HTMLElement>('[data-quantum-note]').hidden=!steps.some(s=>s.state||s.distribution);$('[data-quantum-note]').textContent=modelNote(steps);
+        outcomes.replaceChildren(...(d?.labels ?? []).map((name, i) => {
+          const p = displayProbability(d!.p[i]);
+          const item = el('div', undefined, 'outcome'), meter = el('div', undefined, 'meter'), bar = el('i');
+          meter.setAttribute('aria-hidden', 'true'); bar.style.width = p * 100 + '%'; meter.append(bar);
+          item.append(el('span', name), el('span', stepAmplitude(s,i,allWires()) ? complex(stepAmplitude(s,i,allWires())!) : ''), el('span', chanceText(d!.p[i])), meter); return item;
+        }));
+      };
+      const update = (announce=true) => {
+        try {
+          const v=values();
+          for(const input of inputs){
+            const inactive=lab.controls.find(c=>c.key===input.dataset.control)?.active?.(v)===false;
+            input.closest('label')!.hidden=inactive!;input.disabled=inactive;
+          }
+          steps = lab.run(v); index = 0; readout.value='measured'; render(); if(announce)speak();
+        }
+        catch { status.textContent = 'This setting could not be calculated.'; }
+      };
+      inputs.forEach(e => e.addEventListener('change', () => update()));
+      readout.addEventListener('change', () => { render(); speak(); });
+      // A status line that stands follows a drag, so it never names another step.
+      quiet(slider, status);
+      slider.addEventListener('input', () => { index = +slider.value; render(); if (status.textContent) speak(); });
+      slider.addEventListener('change',speak);
+      back.addEventListener('click', () => { if (index > 0) { index--; render(); speak(); } });
+      next.addEventListener('click', () => { if (index < steps.length - 1) { index++; render(); speak(); } });
+      $('[data-run]').addEventListener('click', () => {
+        const s = steps[index], d = stepDistribution(s,allWires());
+        if (!d) return;
+        const n = +$<HTMLSelectElement>('[data-shot-size]').value;
+        const got = sample(d.p, n, Math.random);
+        [...outcomes.children].forEach((item,i)=>{
+          item.querySelector('.observed')?.remove();
+          const observed=el('div',undefined,'observed'),bar=el('div',undefined,'observed-track'),fill=el('i');
+          fill.style.width=got[i]/n*100+'%';bar.append(fill);bar.setAttribute('aria-hidden','true');
+          observed.append(el('span','Observed: '+got[i]+' / '+n+' ('+Number((got[i]/n*100).toFixed(2))+'%)'),bar);
+          item.append(observed);
+        });
+        measured={labels:d.labels,counts:got,p:d.p};canvas.hidden=key.hidden=false;drawPiles();
+        counts.textContent = shown('Started as '+startLabel()+'. '+shotText(s,n)+': '+d.labels.map((v,i)=>v+': '+got[i]).join('; ')+'.');
+        let estimate='';
+        const spec=stepEstimate(s,allWires());
+        if(spec && spec.values.length===d.p.length){
+          const e=estimateShots(d.p,got,spec.values);
+          estimate=shown(' Observed '+spec.label+': '+approx(num(e.sample))+' (ideal '+approx(num(e.exact))+', ideal standard error '+approx(num(e.standardError))+').');
+          counts.textContent+=estimate;
+        }
+        status.textContent=shown('Started as '+startLabel()+'. '+shotText(s,n)+' at step '+(index+1)+'. '+(d.labels.length<=4?d.labels.map((v,i)=>v+' '+got[i]).join(', '):'Counts listed by outcome')+'.'+estimate);
+      });
+      update(false);
+    }
+  }
+  if (!customElements.get('qce-gate-lab')) customElements.define('qce-gate-lab', GateLab);
+</script>
+<style>
+  qce-gate-lab { display:grid; gap:var(--s3); min-width:0 }
+  /* Fixed columns, so a menu that appears moves none before it; long words get two. */
+  .controls { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s3); align-items:start }
+  @media (min-width:360px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)) } .wide { grid-column:span 2 } }
+  @media (min-width:640px) { .controls { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+  .scrubber, .run, [data-shots] { display:flex; flex-wrap:wrap; gap:var(--s3); align-items:end }
+  label { display:grid; gap:var(--s1); color:var(--ink-2); flex:1 1 9rem; min-width:0 }
+  .run { margin-block:var(--s2) var(--s4) }
+  [data-piles] { width:100%;flex:1 1 100%;min-width:0 }
+  [data-counts], [data-pile-key], [data-shot-condition] {flex:1 1 100%;overflow-wrap:anywhere}
+  select { min-height:2.75rem; font:inherit; color:var(--ink); border:1px solid var(--rule); border-radius:var(--r); background:var(--paper); padding:var(--s2); width:100% }
+  input { width:100%; accent-color:var(--signal) }
+  .steps { display:flex; gap:var(--s2); flex-wrap:wrap; padding:0; margin:0; list-style:none }
+  .steps :global(button) { min-height:24px; font:inherit; border:1px dotted var(--rule); padding:var(--s1) var(--s2); color:var(--ink); background:transparent; cursor:pointer; border-radius:var(--r) }
+  .steps :global([aria-current="step"]) { background:var(--signal); color:var(--on-signal); border-style:solid }
+  .diagram { overflow-x:auto; max-width:100%; color:var(--ink); border:1px solid var(--rule); border-radius:var(--r); padding:var(--s2); font-family:var(--mono) }
+  .diagram :global(svg) { display:block; max-width:none }
+  .panel { border-top:1px dotted var(--rule); padding-top:var(--s3); min-width:0; display:grid; gap:var(--s2) }
+  dl { display:grid; gap:var(--s1); margin:0 }
+  dl :global(div) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--s2); border-bottom:1px dotted var(--rule); padding:var(--s1) 0 }
+  dl :global(dt) { min-width:0; overflow-wrap:anywhere; font-family:var(--mono) }
+  dl :global(dd) { margin:0; overflow-wrap:anywhere; white-space:pre-wrap; font-family:var(--mono) }
+  @container (max-width:30rem) { dl :global(div) { grid-template-columns:minmax(0,1fr) } }
+  .outcomes { display:grid; gap:var(--s2); max-height:24rem; overflow-y:auto }
+  /* Up to eight outcomes all show; only a longer list scrolls in its box. */
+  .outcomes:not(:has(:global(.outcome:nth-child(9)))) { max-height:none }
+  .outcomes :global(.outcome) { display:grid; grid-template-columns:minmax(4rem,1fr) minmax(0,2fr) auto; gap:var(--s1) var(--s2); font-family:var(--mono); font-size:.85rem; align-items:center }
+  .outcomes :global(.outcome span) { overflow-wrap:anywhere }
+  .outcomes :global(.meter) { grid-column:1/-1; width:100%; height:var(--s2); background:var(--rule); border-radius:var(--r); overflow:hidden }
+  .outcomes :global(.observed) { grid-column:1/-1; display:grid; gap:var(--s1); color:var(--ink-2) }
+  .outcomes :global(.observed-track) { height:var(--s2); background:var(--rule); overflow:hidden; border-radius:var(--r) }
+  .outcomes :global(.observed-track i) { display:block; height:100%; background:var(--hot) }
+  .outcomes :global(.meter i) { display:block; height:100%; background:var(--signal) }
+  [hidden] { display:none !important }
+  [data-status] {overflow-wrap:anywhere}
+  .note { font-size:.875rem; color:var(--ink-2) }
+</style>

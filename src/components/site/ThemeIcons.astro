@@ -1,0 +1,11 @@
+---
+// The two pictures of the light and dark switch (SiteHeader.astro shows one): a moon offers dark, a sun offers light. The button names itself.
+---
+<svg class="moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z" /></svg>
+<svg class="sun" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" /></svg>
+
+<style>
+  svg { flex: none }
+  /* The header's script says on the button which mode a press gives. */
+  :global([data-to="dark"]) .sun, :global([data-to="light"]) .moon { display: none }
+</style>

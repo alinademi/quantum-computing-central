@@ -1,0 +1,62 @@
+---
+// Top of a lesson, on midnight: breadcrumb, title, direct answer, level word, and where the lesson is on its path.
+// Its lower edge holds the reading level tabs (DepthDial.astro), which StopLayout.astro puts right after it.
+import PageTop from '../site/PageTop.astro';
+import { lines, regionName, href, isOpen, type Stop } from '../../lib/curriculum.ts';
+import type { LineStep } from '../../lib/line-steps.ts';
+// `at` is the one path the top shows; a lesson on no path has none.
+interface Props { stop: Stop; answer: string; at?: LineStep }
+const { stop, answer, at } = Astro.props;
+const firstSteps = at?.name === 'First steps';
+// The path's length is said, and pictured, only when all of it is out.
+const path = at ? lines[at.lineIndex].stops : [];
+const whole = path.every(isOpen);
+---
+<PageTop title={stop.name}>
+  <nav slot="label" aria-label="Breadcrumb">
+    <ol class="crumbs">
+      <li><a href="/map/">All lessons</a></li>
+      <li><a href={`/map/#${stop.id}`}>{regionName(stop.region)}</a></li>
+      <li aria-current="page">{stop.name}</li>
+    </ol>
+  </nav>
+  <p class="answer">{answer}</p>
+  <p class="level label">{stop.level}</p>
+  {at && (
+    <div class="path">
+      <p class:list={['where', { 'first-steps': firstSteps }]}>
+        <span><a href={`/map/?${new URLSearchParams({ line: at.name })}`}>{at.name}</a>, lesson {at.step}{whole && ` of ${at.total}`}</span>
+        {/* A picture of the words before it. */}
+        {whole && <i class="bar" aria-hidden="true" style={`--done: ${100 * at.step / at.total}%`} />}
+        {firstSteps && at.step > 1 && isOpen(path[0]) && <a href={href(path[0])}>Back to step 1</a>}
+      </p>
+    </div>
+  )}
+  {/* Above the tabs on a phone; beside them when there is room (DepthDial.astro). */}
+  <p class="tabs-name" aria-hidden="true">Reading level</p>
+</PageTop>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; font-size: var(--text-s); color: var(--on-brand-2) }
+  .crumbs li + li::before { content: "/"; margin-right: .4rem }
+  .crumbs li a { display: inline-block; padding-block: .125rem; color: var(--on-brand-2) }
+  /* :global(.page-head): these must beat PageTop's own look for a paragraph. */
+  :global(.page-head) .answer { max-width: 30em; line-height: 1.42 }
+  .path { margin-top: var(--s4) }
+  /* The words, the bar, the way back: a line each on a phone, one row where there is room. */
+  /* minmax(0, 1fr): an auto column grows to the bar's 8rem, past a phone with large text. */
+  :global(.page-head) .where { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .75rem; max-width: none; font-weight: 600; color: var(--on-brand) }
+  .bar { width: 8rem; max-width: 100%; height: var(--line); background: linear-gradient(to right, var(--brand-accent) var(--done), color-mix(in srgb, var(--on-brand-2) 55%, var(--brand)) 0) }
+  .where a { display: inline-block; min-height: 1.5rem }
+  /* The room the reading level tabs are pulled up into. */
+  :global(.page-head):has(.answer) { padding-bottom: calc(var(--tabs-h) + var(--s1)) }
+  /* As much room before it as before the path line. */
+  :global(.page-head) .tabs-name { margin-top: var(--s4); font-weight: 600; color: var(--on-brand) }
+  @media (min-width: 40rem) {
+    :global(.page-head):has(.answer) { padding-bottom: calc(var(--tabs-h) + var(--s4)) }
+    :global(.page-head) .tabs-name { display: none }
+    :global(.page-head) .where { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s4) }
+  }
+  /* The bar is nothing without its fill, which paper drops; the words say it. */
+  @media print { .bar { display: none } }
+</style>

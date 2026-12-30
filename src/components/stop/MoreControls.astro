@@ -1,0 +1,13 @@
+---
+// A closed fold for the controls a lab's Try this steps do not need. Native details: while closed, its controls are out of the Tab order and the accessibility tree.
+---
+<details class="more">
+  <summary>More controls</summary>
+  <div class="inner"><slot /></div>
+</details>
+
+<style>
+  /* Native marker kept, so the name stays "More controls". The padding makes the target about 48px tall. */
+  summary { display: list-item; width: fit-content; padding: .65rem .25rem .65rem 0; font-weight: 600; cursor: pointer }
+  .inner { display: grid; gap: var(--s3); padding-top: var(--s1); min-width: 0 }
+</style>

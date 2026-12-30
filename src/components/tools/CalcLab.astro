@@ -1,0 +1,149 @@
+---
+// The same calculator as MathLab, loaded by folder (lib/labs) instead of a list in this file.
+// Each lesson provides the controls and pure calculation; this component never computes the answer.
+import { defaults, runMathLab, type MathLab } from '../../lib/sims/math-lab.ts';
+interface Props { id: string; lab: MathLab }
+const { id, lab } = Astro.props;
+const initial = runMathLab(lab, defaults(lab));
+---
+<qce-calc-lab class="tool" data-lesson={id}>
+  <form aria-label="Math calculation">
+    <div class="tool-controls fields">
+      {lab.controls.map(control => {
+        const inputId = id + '-' + control.key;
+        return (
+          <div class="field">
+            <label for={inputId}>{control.label}</label>
+            {control.options ?
+              <select id={inputId} data-control={control.key} aria-describedby={control.hint ? inputId + '-hint' : undefined}>
+                {control.options.map(option => <option value={option.value} selected={option.value === control.initial}>{option.label}</option>)}
+              </select> :
+              <input id={inputId} type="text" data-control={control.key} value={control.initial} aria-describedby={control.hint ? inputId + '-hint' : undefined} spellcheck="false" autocomplete="off" />
+            }
+            {control.hint && <p id={inputId + '-hint'} class="hint">{control.hint}</p>}
+          </div>
+        );
+      })}
+    </div>
+    <div class="tool-controls">
+      <button type="submit" class="btn btn-sm" data-run disabled>Calculate</button>
+      <button type="reset" class="btn btn-sm btn-line" data-reset disabled>Reset</button>
+    </div>
+  </form>
+  <div class="panel">
+    <p class="label">Result</p>
+    <p data-error role="status" class="tool-readout"></p>
+    <dl data-result>
+      {initial.map(row => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+    </dl>
+    <p data-announce class="visually-hidden" role="status" aria-live="polite" aria-atomic="false"></p>
+  </div>
+  <noscript><p>Enable JavaScript to calculate with your own inputs. The starting example is shown above.</p></noscript>
+</qce-calc-lab>
+
+<script>
+  import { defaults, runMathLab, calculationError, resultAnnouncement, type MathLab, type MathRow } from '../../lib/sims/math-lab.ts';
+  // Each lesson has a one-line file in lib/labs, so adding a lesson changes no shared file.
+  const modules = import.meta.glob<{ mathLab: MathLab }>('../../lib/labs/*.ts');
+
+  class CalcTool extends HTMLElement {
+    private connection?: AbortController;
+
+    async connectedCallback() {
+      this.connection?.abort();
+      const connection = new AbortController();
+      this.connection = connection;
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const error = $<HTMLElement>('[data-error]'), result = $<HTMLDListElement>('[data-result]'), announce = $<HTMLElement>('[data-announce]');
+      let announceTimer = 0;
+      // Speak a result as one text node, set a moment after clearing so a repeated result is spoken again.
+      const say = (text: string) => { window.clearTimeout(announceTimer); announce.textContent = '';
+        if (text) announceTimer = window.setTimeout(() => { announce.textContent = text; }, 100); };
+      connection.signal.addEventListener('abort', () => window.clearTimeout(announceTimer));
+      const form = $<HTMLFormElement>('form'), run = $<HTMLButtonElement>('[data-run]'), reset = $<HTMLButtonElement>('[data-reset]');
+      const inputs = [...this.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-control]')];
+      run.disabled = reset.disabled = true;
+      let lab: MathLab;
+      try {
+        const load = modules['../../lib/labs/' + this.dataset.lesson + '.ts'];
+        if (!load) throw Error('Missing math lab');
+        lab = (await load()).mathLab;
+        if (!lab) throw Error('Missing math lab');
+      } catch {
+        if (!connection.signal.aborted) error.textContent = 'Could not load the calculation. Refresh the page to try again.';
+        return;
+      }
+      if (connection.signal.aborted) return;
+      const starting = defaults(lab);
+
+      const render = (rows: MathRow[]) => {
+        const fragment = document.createDocumentFragment();
+        for (const row of rows) {
+          const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = row.label; dd.textContent = row.value;
+          div.append(dt, dd);
+          fragment.append(div);
+        }
+        result.replaceChildren(fragment);
+      };
+      const calculate = (speak: boolean) => {
+        const values = Object.fromEntries(inputs.map(input => [input.dataset.control!, input.value]));
+        try {
+          const rows = runMathLab(lab, values);
+          error.textContent = '';
+          render(rows);
+          if (speak) say(resultAnnouncement(rows));
+        } catch (e) {
+          result.replaceChildren();
+          say('');
+          error.textContent = calculationError(e);
+        }
+      };
+      const listener = { signal: connection.signal };
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        calculate(true);
+      }, listener);
+      form.addEventListener('input', () => {
+        result.replaceChildren();
+        say('');
+        error.textContent = 'Choose Calculate to update the result.';
+      }, listener);
+      form.addEventListener('reset', event => {
+        event.preventDefault(); // Restore our starting values before calculating.
+        for (const input of inputs) input.value = starting[input.dataset.control!];
+        calculate(true);
+      }, listener);
+      run.disabled = reset.disabled = false;
+      calculate(false); // Also refresh values restored by the browser; nothing is announced on load.
+    }
+
+    disconnectedCallback() {
+      this.connection?.abort();
+    }
+  }
+  if (!customElements.get('qce-calc-lab')) customElements.define('qce-calc-lab', CalcTool);
+</script>
+
+<style>
+  form { display: grid; gap: var(--s3); min-width: 0 }
+  .fields { align-items: start }
+  .field { flex: 1 1 12rem; min-width: 0; display: grid; gap: var(--s1) }
+  label { color: var(--ink-2); overflow-wrap: anywhere }
+  input, select {
+    display: block; width: 100%; min-width: 0; min-height: 2.75rem; border: 1px solid var(--ink-2);
+    border-radius: var(--r); color: var(--ink); background: var(--paper); padding: var(--s2); font: inherit;
+  }
+  input { font-family: var(--mono) }
+  .hint { font-size: .875rem; color: var(--ink-2); overflow-wrap: anywhere }
+  .panel { display: grid; gap: var(--s2); border-top: 1px dotted var(--rule); padding-top: var(--s3); min-width: 0 }
+  dl { display: grid; gap: var(--s1); min-width: 0 }
+  dl :global(div) { display: grid; gap: var(--s1); min-width: 0; padding: var(--s2) 0; border-bottom: 1px dotted var(--rule) }
+  dl :global(dt) { color: var(--ink-2); min-width: 0; overflow-wrap: anywhere }
+  dl :global(dd) { font: 500 .9rem/1.5 var(--mono); min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap }
+  [data-error] { color: var(--ink); overflow-wrap: anywhere }
+  [data-error]:empty { min-height: 0 }
+  @media (min-width: 40rem) {
+    dl :global(div) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s2) }
+  }
+</style>

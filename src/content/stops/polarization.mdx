@@ -1,0 +1,71 @@
+---
+description: "Learn how a single photon’s two transverse polarization modes form a qubit and how ideal polarizers change detection probabilities."
+answer: "The polarization of a single photon with one fixed direction and beam shape (spatial mode) is a qubit. Its two basis states lie across the direction of travel (transverse). It is not a definite oscillating classical electric field. An ideal polarizing filter measures it: a linearly polarized photon at angle θ to the filter's axis passes with probability cos²θ and leaves polarized along the axis."
+myth:
+  claim: "Adding another filter can only block more light."
+  truth: "Two ideal crossed filters block all light, yet a third one at 45° between them lets 1 in 8 unpolarized lamp photons through. A filter does not just sort photons: each photon it passes leaves polarized along its axis."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/polarization.ts';
+import Lab from '../../components/stop/Lab.astro';
+import ThreeFilters from '../../components/tools/ThreeFilters.astro';
+
+<Depth level="kid">
+
+Shake a jump rope up and down, and a wave wiggles along it. Light wiggles too as it travels. For a classical light wave, the direction of the wiggle describes its polarization. A single photon instead has a quantum polarization state.
+
+A polarizing filter, like the ones in some sunglasses, is a bit like a fence with thin slits. Light that wiggles along the slits gets through. Light that wiggles across them is stopped. The slits stand for the filter's pass direction, called its axis. Inside, a real filter is not built like a fence.
+
+Light comes in tiny bits called photons. A photon polarized along a tilted line is never cut into parts: it goes through whole or not at all, at random. The closer its line is to the filter's axis, the better its chance. Here the fence picture breaks: a fence lets part of a tilted rope wave through.
+
+So an ideal filter, one with no flaws, is a measurement. It asks a photon: along my axis, or across it? Such a pair of answers is called a basis. Turn the filter a little, and you measure in another basis.
+
+Two ideal filters with axes at right angles, called crossed filters, stop all lamp light. Slip a third one between them, tilted halfway, and some light gets through! Each photon that passes a filter leaves polarized along that filter's axis. The lab's "Born rule prediction" is the chance worked out by the [rule for measurement odds](/learn/measurement/). In it, cos is the [cosine](/learn/trigonometry/), taken of the angle between two filters. Lamp light is unpolarized: its photons have no set direction of wiggle. The photons that arrive at a filter are called incident.
+
+</Depth>
+
+<Depth level="student">
+
+Polarization is the pattern in which light's electric field swings: along a line, round in a circle, or in between (an ellipse). For a single photon with one fixed direction and beam shape (spatial mode), polarization is a qubit, with horizontal (H) and vertical (V) as basis states. The classical field picture is an analogy, not a definite electric field of that photon. A photon polarized along a line at angle θ from horizontal has amplitude cos θ for H and sin θ for V.
+
+An ideal polarizing filter measures the photon in the basis set by its axis: along it, or across? If θ is now the photon's angle to the axis, it passes with probability cos²θ, which is |amplitude|² for "along", and leaves polarized along the axis. Otherwise the filter absorbs it.
+
+Ideal lamp light is unpolarized: no direction is favored, so half its photons pass a filter at any angle. Set it horizontal, and they leave as H. A vertical filter then stops them all: cos²90° = 0. Put a 45° filter between the two. Each H photon passes it with probability cos²45° = 1/2 and leaves at 45°, so it passes the last with 1/2 too: 1 in 4 of the H photons get through, so 1 in 8 lamp photons.
+
+With many such photons, a share cos²θ of the light passes on average: Malus's law. The quantum part: each photon passes whole or not at all.
+
+</Depth>
+
+<Depth level="engineer">
+
+Fix one spatial mode and propagation direction; its two transverse polarizations span the one-photon polarization subspace. Write $|H\rangle \equiv |0\rangle$ and $|V\rangle \equiv |1\rangle$. Linear polarization at angle $\theta$ from horizontal is
+
+$$
+|\theta\rangle = \cos\theta\,|H\rangle + \sin\theta\,|V\rangle
+$$
+
+An ideal polarizer with axis $\varphi$ is a projective measurement in the basis $\{|\varphi\rangle, |\varphi + 90^\circ\rangle\}$. The photon passes with probability
+
+$$
+p = |\langle \varphi | \theta \rangle|^2 = \cos^2(\theta - \varphi)
+$$
+
+and leaves in $|\varphi\rangle$; on the other outcome an absorbing filter absorbs it (a polarizing beam splitter sends it out the other port). That is Malus's law, one photon at a time.
+
+Orthogonal polarizations sit 90° apart in space but at opposite points of the Bloch sphere, which draws each pure qubit state as a point on a ball. The [rotation](/learn/rotations/) $R_Y(t)$ takes $|0\rangle$ to $\cos(t/2)|0\rangle + \sin(t/2)|1\rangle$, so $|\theta\rangle = R_Y(2\theta)|0\rangle$. Its [Bloch vector](/learn/bloch/) is $(\sin 2\theta, 0, \cos 2\theta)$, so $|45^\circ\rangle = |+\rangle$. Linear states are one circle on the sphere; circular ones sit at $\pm y$, 90° from that circle, and ellipses lie between. A filter turned by 180° is the same filter, since $|\theta + 180^\circ\rangle = -|\theta\rangle$ differs only by a global phase. Relative phase does show: circular polarization, $(|H\rangle + i|V\rangle)/\sqrt{2}$, differs from $|+\rangle$ only by the relative phase factor $i$, yet it passes a 45° filter with probability $\tfrac12$, while $|+\rangle$ always passes.
+
+Ideal unpolarized lamp light is the [mixed state](/learn/mixed-states/) $\rho = I/2$, half the identity matrix. It has no pure polarization, and it passes any polarizer with probability $\langle\varphi|\rho|\varphi\rangle = \tfrac12\langle\varphi|\varphi\rangle = \tfrac12$. With filters at 0°, $\varphi$ and 90°, a lamp photon gets through all three with probability
+
+$$
+P = \tfrac12 \cos^2\varphi \, \sin^2\varphi = \tfrac18 \sin^2 2\varphi
+$$
+
+This peaks at $\tfrac18$ for $\varphi = 45^\circ$ or $135^\circ$; without the middle filter it is 0. The middle filter helps because a photon that passes it is left in $|\varphi\rangle$, whatever it was before. Step the axis from 0° to 90° in $n$ equal steps, and a photon past the first filter gets through the rest with probability $\cos^{2n}(90^\circ/n)$, which goes to 1 as $n$ grows.
+
+</Depth>
+
+<Lab title="Slip a filter between crossed filters" intro="Fire photons at two crossed filters, then put filter B between them and turn it. See which filter stops each photon." model="Sampled from ideal model">
+  <Guess {...guess} />
+  <ThreeFilters />
+</Lab>

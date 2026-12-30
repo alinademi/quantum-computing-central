@@ -1,0 +1,30 @@
+---
+// The midnight top of the simple pages: the page's name, and in the slot a sentence or two about it. It joins the header with no gap.
+// Controls, notes and everything else go on the page under it. A small label above the name goes in the `label` slot.
+// The one thing that may sit beside the name, a search box, goes in the `side` slot.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<header class="page-head midnight">
+  <div class="wrap head">
+    <div class="stack">
+      <slot name="label" />
+      <h1 class="page-name">{title}</h1>
+      <slot />
+    </div>
+    <slot name="side" />
+  </div>
+</header>
+
+<style>
+  .page-head { padding-block: clamp(.875rem, 1.8vw, 1.625rem) clamp(2.125rem, 3.8vw, 3.5rem); margin-bottom: var(--head-gap) }
+  /* A page whose top answers something (a lesson, a word) keeps that room, and a lesson sets its own under it (StopHead). Others are lower. */
+  .page-head:not(:has(:global(.answer))) { padding-block: .8rem clamp(1.75rem, 3vw, 2.75rem) }
+  .page-head :global(p.answer) { font-size: clamp(1.125rem, 1.5vw, 1.3125rem); color: var(--on-brand) }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s6) }
+  .head > .stack { flex: 1 1 21rem; min-width: 0 }
+  .head > :global(:not(.stack)) { flex: 1 1 18rem; min-width: 0; max-width: 31rem }
+  /* The slots are the page's own elements, so these reach them from here. */
+  .page-head :global(p) { max-width: var(--read); color: var(--on-brand-2) }
+  .page-head :global(a) { color: var(--on-brand) }
+</style>

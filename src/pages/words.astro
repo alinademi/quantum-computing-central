@@ -1,0 +1,85 @@
+---
+// Glossary, A to Z: most stop titles are terms, plus the extra words listed in docs/curriculum.md. The URL stays /words/.
+// A lesson title links to its lesson, an extra word to its page in src/content/words/.
+// On top, the words with a page and their short meaning. Search needs JavaScript; without it every term shows.
+import Layout from '../layouts/Layout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import SearchBox from '../components/site/SearchBox.astro';
+import Part from '../components/site/Part.astro';
+import Row from '../components/site/Row.astro';
+import { tryHint } from '../lib/try-names.ts';
+import { regionName, href } from '../lib/curriculum.ts';
+import { fold } from '../lib/glossary.ts';
+import { pageFor, wordUrl } from '../lib/words.ts';
+import { listed, loadWords } from '../lib/word-pages.ts';
+
+const words = await loadWords();
+const entries = listed(words);
+const pageOf = pageFor(words);
+const groups = Map.groupBy(entries, (e) => e.name[0].toUpperCase());
+---
+<Layout title="Glossary" description={`${entries.length} quantum computing terms from A to Z, each linked to a lesson or to a short page of its own.`}>
+  <PageTop title="Glossary">
+    <p class="label" slot="label">A to Z</p>
+    <p class="answer">{entries.length} terms.</p>
+    <div slot="side" class="search" role="search" hidden>
+      <SearchBox id="gq" label="Search the glossary" placeholder={tryHint([['density', 'density-matrix'], ['Bell', 'bell-test'], ['entropy', 'von-neumann-entropy']])} />
+    </div>
+  </PageTop>
+  <div class="wrap page-end">
+    <div class="stack">
+      <p class="read-width at-rest">Most lesson titles are also terms and point to their lesson. The other words have a short page.</p>
+      <nav class="jump" aria-label="Letters">{[...groups.keys()].map((l) => <a class="btn btn-sm btn-line" href={`#letter-${l}`}>{l}</a>)}</nav>
+      <p class="found-line" id="found" aria-live="polite"></p>
+    </div>
+    <Part id="meanings" title={`${words.length} short meanings`} class="meanings">
+      <dl>
+        {words.map((w) => <div data-q={fold(w.data.title)}><dt><a href={wordUrl(w.data.slug)}>{w.data.title}</a></dt><dd>{w.data.definition}</dd></div>)}
+      </dl>
+    </Part>
+    <div class="letters">
+      {[...groups].map(([letter, es]) => (
+        <Part id={`letter-${letter}`} title={letter}>
+          <ul>
+            {es.map((e) => (
+              <Row name={e.name} href={e.stop ? href(e.stop.id) : pageOf(e)} color={e.stop ? `var(--r-${e.stop.region})` : 'var(--ink)'} data-q={fold(e.name)}>
+                <span>{e.stop ? regionName(e.stop.region) : 'Definition'}</span>
+              </Row>
+            ))}
+          </ul>
+        </Part>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { fold } from '../lib/glossary.ts';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const q = $<HTMLInputElement>('#gq'), found = $('#found'), meanings = $<HTMLElement>('.meanings');
+  const items = [...document.querySelectorAll<HTMLElement>('.letters li')], short = [...document.querySelectorAll<HTMLElement>('.meanings dl > div')];
+  const sections = [...document.querySelectorAll<HTMLElement>('.letters section')];
+  const jump = new Map([...document.querySelectorAll<HTMLAnchorElement>('.jump a')].map((a) => [a.hash.slice(1), a]));
+  $<HTMLElement>('.search').hidden = false;
+  function run() {
+    const t = fold(q.value);
+    for (const el of [...items, ...short]) el.hidden = !!t && !el.dataset.q!.includes(t);
+    meanings.hidden = short.every((el) => el.hidden);
+    for (const s of sections) { s.hidden = !s.querySelector('li:not([hidden])'); jump.get(s.id)!.hidden = s.hidden; }
+    $('main').classList.toggle('searching', !!t);
+    const shown = items.filter((el) => !el.hidden).length;
+    found.textContent = shown === 0 ? 'No term matches.' : t ? `${shown} of ${items.length} terms` : `${items.length} terms`;
+  }
+  q.addEventListener('input', run);
+  if (q.value) run(); // a browser may restore typed values on Back
+</script>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: .25rem }
+  .jump a { justify-content: center; min-width: var(--tap); min-height: var(--tap); padding: 0 }
+  dl { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s6) }
+  dl > div { padding-block: var(--s3); border-top: 1px solid var(--rule) }
+  dt a { display: inline-block; min-height: 1.5rem; font-size: var(--text-xl); font-weight: 700 }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); column-gap: var(--s6) }
+  @media (min-width: 64rem) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+</style>

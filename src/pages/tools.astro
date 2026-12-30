@@ -1,0 +1,37 @@
+---
+// Two small tools: four views of a state and gate golf.
+import Layout from '../layouts/Layout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import JumpLinks from '../components/site/JumpLinks.astro';
+import Lab from '../components/stop/Lab.astro';
+import StateViews from '../components/tools/StateViews.astro';
+import GateGolf from '../components/tools/GateGolf.astro';
+---
+<Layout title="Tools" description="Two small quantum tools: see one qubit state as words, ket, density matrix and circuit, and play gate golf to reach a target state with the fewest gates.">
+  <PageTop title="Tools">
+    <p class="label" slot="label">Try it</p>
+    <p class="answer">See one state four ways. Then reach a target state with as few gates as you can.</p>
+  </PageTop>
+  <div class="wrap page-end">
+    <JumpLinks links={[['state-views', 'Four views of a state'], ['gate-golf', 'Gate golf']]} />
+    <div id="state-views">
+      <Lab title="Four views of a state" intro="Add up to 4 gates to a qubit that starts at |0⟩. The words, ket, matrix and circuit all show the same state." model="Exact simulation">
+        <StateViews />
+      </Lab>
+    </div>
+    <div id="gate-golf">
+      <Lab title="Gate golf" intro="Pick a target state. Add gates until your state matches it, with as few gates as you can." model="Exact simulation">
+        <GateGolf />
+      </Lab>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* The circuit drawings of both tools (state-views.ts makes them). */
+  :global(.circuit-box) { overflow-x: auto; max-width: 100%; min-width: 0 }
+  :global(svg.circuit) { max-width: none; fill: none; stroke: var(--ink); stroke-width: 2 }
+  :global(svg.circuit text) { fill: var(--ink); stroke: none; font: 500 12px var(--mono) }
+  :global(svg.circuit rect), :global(svg.circuit circle) { fill: var(--paper) }
+  :global(svg.circuit circle.control) { fill: var(--ink) }
+</style>

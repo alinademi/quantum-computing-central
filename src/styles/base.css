@@ -1,0 +1,144 @@
+/* Base styles shared by every page. Component styles live in each component.
+   Mobile first: min-width breakpoints only (40rem, 64rem). */
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+/* Under 64rem the header sticks (SiteHeader.astro), so a jump or a focus must land below it. The script puts its height in --bar-h; with no script 12rem covers its tallest wrap. */
+html { scroll-padding-top: var(--bar-h, 12rem) }
+@media (min-width: 64rem) { html { scroll-padding-top: auto } }
+/* Not while focus is in the header itself, or in a lesson's reading level tabs: they are already on screen, and the padding would make the browser scroll the page to move them out of that zone. */
+html:has(> body > header:focus-within, .levels:focus-within) { scroll-padding-top: 0 }
+body { overflow-wrap: anywhere; margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text)/1.55 var(--sans); font-feature-settings: "ss01" }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px }
+img, svg, canvas { display: block; max-width: 100% }
+code { font: 500 .92em var(--mono) }
+/* Math never wraps, so a formula too wide for its line scrolls inside its own box, never the page. */
+.katex:has(> math[display="block"]), .katex.wide { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden }
+/* Inline math scrolls only where its first line can keep the text baseline.
+   The padding gives italic overhang and sub- and superscripts room inside the clip; the negative margin keeps line height and position.
+   Not in a table: the table box scrolls instead, and the padding would make it scroll up and down.
+   Safari has no baseline-source yet: there Depth.astro marks a formula that ends past its line as .wide (above). */
+@supports (baseline-source: first) {
+  .katex:not(:has(> math[display="block"]), .lesson-table-scroll *) { display: inline-block; baseline-source: first; max-width: calc(100% + .55em); overflow-x: auto; overflow-y: hidden; padding: .5em .275em; margin: -.5em -.275em }
+}
+math[display="block"] { padding-block: var(--s2); font-size: 1.2em }
+
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding-left: var(--gut-l); padding-right: var(--gut-r) }
+/* Layout helpers: one column, a wrapping row, a line length that is easy to read. */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) }
+.cluster { display: flex; flex-wrap: wrap; align-items: center }
+nav.cluster { min-width: 0; max-width: 100% } /* not on .cluster itself: that would beat .wrap's width on the footer */
+.read-width { max-width: var(--read) }
+/* A page's name; a section's name on the home page, big or small; the sentence or two under either; a band of the page with room around it. */
+.page-name { font-size: clamp(2.125rem, 4.2vw, 3.375rem); line-height: 1.05 }
+.big-title { font-size: clamp(1.75rem, 2.9vw, 2.5rem); line-height: 1.12; letter-spacing: -.03em }
+.small-title { font-size: var(--text-2xl); line-height: 1.2; letter-spacing: -.02em }
+.lead, .page-head p:not(.label) { font-size: var(--text-l); line-height: 1.45 }
+.page-band { padding-block: clamp(2.75rem, 4.6vw, 4.25rem) }
+/* A link that stands on its own line or in a row of links, not inside a sentence. */
+.text-link { display: inline-block; padding-block: .625rem; font-weight: 600; text-underline-offset: .3em }
+/* A whole card that is one link (the home page): its heading is underlined under the pointer. */
+.card-link { text-decoration: none }
+.card-link:hover h3 { text-decoration: underline; text-underline-offset: .3em }
+/* A radio drawn as its own label (reading level, map view): the radio serves the keyboard, the label shows the choice and the focus ring. */
+.radio-label { position: relative; border-radius: var(--r); font-weight: 600; cursor: pointer }
+.radio-label input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.radio-label:has(:focus-visible) { outline: 3px solid var(--signal); outline-offset: 2px }
+.midnight .radio-label:has(:focus-visible) { outline-color: var(--on-brand) }
+/* A part of a lesson after its text: a rule above it. Its heading, and each lab's, look the same. */
+.lesson-part { margin-top: var(--s6); border-top: 2px solid var(--rule); padding-top: var(--s4) }
+/* The site's section heading: after a lesson's text, over a part of a page, and in a glossary word's or a blog post's text. */
+.lesson-part > h2, .lesson-h2, .word-text > h2, .post-text > h2 { font-size: clamp(1.4375rem, 2.1vw, 1.8125rem); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; scroll-margin-top: var(--s4) }
+/* A midnight block (header and page top): white text, and a white focus ring where the copper one would not show. Paper has no midnight, so it prints black. */
+.midnight { background: var(--brand); color: var(--on-brand) }
+.lead b, h1 b { font-weight: inherit; color: var(--brand-accent) }
+.midnight :focus-visible { outline-color: var(--on-brand) }
+@media print { .midnight { --on-brand: #000; --on-brand-2: #000; --brand-accent: #000; background: none } }
+.doto { font-family: var(--dots); font-weight: 700 }
+/* Big live numbers must not jump sideways while they count. Feature settings, not font-variant: a tool's own `font:` shorthand would reset that one. */
+.doto, .tool output, .tool .val { font-feature-settings: "ss01", "tnum" }
+.label { font: 600 var(--text-s)/1.3 var(--sans); letter-spacing: normal; color: var(--ink-2) }
+.skip { position: absolute; left: -999rem; z-index: 9; padding: var(--s2) var(--s3); background: var(--ink); color: var(--paper) }
+.skip:focus { left: var(--s3); top: var(--s3) }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* Buttons: used by pages and tools. A plain .btn is the primary one, filled with --btn; .btn-fill is the second one; .btn-line is the outline one. */
+.btn { min-width: 0; max-width: 100%; white-space: normal; display: inline-flex; align-items: center; gap: .6em; min-height: 3rem; padding: .25em min(1.4rem, 7vw); border: 0; border-radius: var(--r); background: var(--btn); color: var(--on-btn); font: 600 var(--text-m)/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, transform .15s }
+.btn:hover { background: var(--btn-hover) }
+.btn:active { transform: translateY(1px) }
+.btn-fill { background: var(--fill); color: var(--on-brand) }
+.btn-fill:hover { background: var(--fill-hover) }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--ink); color: var(--paper); box-shadow: none }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
+.btn-sm { padding: 0 1rem; font-size: var(--text-s) }
+/* A button that changes its words is as wide as the widest of them (data-wide, one per line), so it keeps its size. */
+.btn[data-wide] { display: inline-grid; place-content: center; justify-items: center; row-gap: 0 }
+.btn[data-wide]::after { content: attr(data-wide); height: 0; overflow: hidden; white-space: pre; visibility: hidden }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); transition: background .2s, color .2s, transform .15s }
+.btn-line:hover, .btn-line[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+
+/* A button that reads as a link. */
+button.text-link { border: 0; padding-inline: 0; background: none; color: inherit; font: 600 var(--text-m) var(--sans); text-decoration: underline; cursor: pointer }
+
+/* Pages with a search box or filter chips. A search shows its results near the box, so what is marked at-rest waits until the box is empty.
+   [hidden] wins over a class that sets display. found-line says how many there are, and takes no room while empty. */
+main:has(.search-box, .chip-row) [hidden] { display: none !important }
+main.searching .at-rest { display: none }
+.found-line { font-weight: 600 }
+.found-line:empty { display: none }
+.page-end { padding-bottom: var(--s6) }
+
+/* Live tools: the shared frame every tool uses. Each tool adds its own scoped styles. */
+.tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; container-type: inline-size }
+.tool canvas { width: 100% }
+.tool-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3) }
+.tool-readout { min-height: 1.6em; max-width: var(--read) }
+/* A lab's words get longer as it is used. data-room holds the shape of the longest, never shown, so nothing below moves later. */
+@media screen and (scripting: enabled) {
+  [data-room] { display: flow-root }
+  [data-room]::before { content: attr(data-room); float: left; width: 100%; margin-right: -100%; visibility: hidden }
+}
+.tool input[type="range"] { min-width: 0; width: 100%; height: 2.75rem; accent-color: var(--signal); cursor: pointer }
+.tool label { font-weight: 600 }
+.tool output { font: 500 var(--text-m) var(--mono) }
+/* Long text wraps anywhere (body); short values, labels and table headers stay whole. */
+.tool output, .tool .val, .tool label, .doto, main th { overflow-wrap: normal }
+/* Under 10em of line (enlarged text on a phone): a value drops below its label, fieldsets may shrink,
+   and a long word in a label or table header may break. Values stay whole. Default text never gets here. */
+@container (max-width: 10em) {
+  .tool .row { flex-wrap: wrap }
+  .tool fieldset { min-inline-size: 0 }
+  .tool label, .tool th { overflow-wrap: anywhere }
+}
+
+/* Windows high contrast drops our fills and shadows, which is all that marks many buttons, choices and switches. So they are
+   marked again here in the reader's own colors, by element, role and state, for every lab. !important: it must beat each tool's own style. */
+@media (forced-colors: active) {
+  .btn, button[data-mode] { border: 1px solid !important }
+  /* Pressed or chosen: filled with the highlight color. forced-color-adjust also stops the plate the browser would put behind the words. */
+  :is([aria-pressed="true"], [aria-checked="true"], [aria-current="step"], label:has(> input:checked:not([role="switch"]))) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important }
+  :is([aria-pressed="true"], [aria-checked="true"], [aria-current="step"], label:has(> input:checked:not([role="switch"]))) * { color: HighlightText !important }
+  label > input { forced-color-adjust: auto }
+  /* A button that draws its line with ::before (the toric code's edges). */
+  button[aria-pressed]::before { forced-color-adjust: none; background: CanvasText !important }
+  /* A switch: the element after the checkbox is its track, ::after its knob. */
+  input[role="switch"] + * { forced-color-adjust: none; background: Canvas !important; box-shadow: inset 0 0 0 2px CanvasText !important }
+  input[role="switch"] + *::after { background: CanvasText !important }
+  input[role="switch"]:checked + * { background: Highlight !important; box-shadow: none !important }
+  input[role="switch"]:checked + *::after { background: HighlightText !important }
+  input[role="switch"]:focus-visible + * { outline-color: CanvasText !important }
+  :is(button, .btn):is(:disabled, [aria-disabled="true"]):not([aria-pressed="true"]) { color: GrayText !important; border-color: GrayText !important; opacity: 1 !important }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+@media (min-width: 40rem) {
+  :root { --gut: min(2rem, 5vw) }
+}

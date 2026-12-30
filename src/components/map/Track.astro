@@ -1,0 +1,56 @@
+---
+// One path: its name, a small picture of it, how many lessons, and its trail (Trail.astro).
+// From 64rem the row is a radio: the trail of the picked path shows. Under 64rem every path of the open topic shows in full.
+import DotLine from '../site/DotLine.astro';
+import Trail from './Trail.astro';
+import { stop as get, lines, isOpen } from '../../lib/curriculum.ts';
+import { lineColor } from '../../lib/line-topic.ts';
+interface Props { index: number; topic: string; picked: boolean }
+const { index, topic, picked } = Astro.props;
+const line = lines[index];
+const stops = line.stops.map(get);
+const out = stops.filter((s) => isOpen(s.id)).length;
+// Counts say what is out, never how many are still to come.
+const count = out === 0 ? 'Coming soon' : `${out} ${out === 1 ? 'lesson' : 'lessons'}${out < stops.length ? ' open' : ''}`;
+---
+<section class="track" data-line={index} data-topic={topic} style={`--c: ${lineColor(line)}`} aria-labelledby={`line-${index}`}>
+  <div class="row">
+    <h3 id={`line-${index}`} tabindex="-1"><label class="radio-label"><input type="radio" name={`path-${topic}`} value={index} checked={picked} autocomplete="on" />{line.name}</label></h3>
+    <div class="dots"><DotLine small aria-hidden="true">{stops.map((s) => <li data-open={String(isOpen(s.id))} />)}</DotLine></div>
+    <span class="count">{count}</span>
+  </div>
+  <div class="body"><Trail stops={stops} path={index} group={line.name} /></div>
+</section>
+
+<style>
+  .track { padding-top: var(--s4) }
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s3); margin-bottom: var(--s3) }
+  h3 { font-size: var(--text-xl); line-height: 1.25; letter-spacing: -.015em }
+  .dots { display: none }
+  .count { color: var(--ink-2); font-size: var(--text-m) }
+  /* Under 64rem the radio is off: the name is a plain heading, and the trail below is always there. */
+  input { display: none }
+  label { cursor: auto; font-weight: 700 }
+  /* So in high contrast it is not filled like a chosen one (base.css). */
+  @media (forced-colors: active) and (max-width: 63.99rem) { h3 > label.radio-label { forced-color-adjust: auto; background: none !important; color: CanvasText !important } }
+
+  @media (min-width: 64rem) {
+    :global(main:not(.searching)) .track { padding-top: 0; border-top: 1px solid var(--rule) }
+    :global(main:not(.searching)) .row { position: relative; align-items: center; gap: var(--s1) var(--s3); min-height: 3.5rem; margin: 0 }
+    :global(main:not(.searching)) h3 { font-size: var(--text-l) }
+    :global(main:not(.searching)) input { display: initial }
+    /* The whole row picks the path. */
+    :global(main:not(.searching)) label { position: static; cursor: pointer }
+    :global(main:not(.searching)) label::after { content: ""; position: absolute; inset: 0 }
+    :global(main:not(.searching)) label:has(:focus-visible) { outline: 0 }
+    :global(main:not(.searching)) .row:has(:focus-visible) { outline: 3px solid var(--signal); outline-offset: -3px; border-radius: var(--r) }
+    :global(main:not(.searching)) .row:hover h3 { text-decoration: underline; text-underline-offset: .3em }
+    :global(main:not(.searching)) .body { display: none }
+    :global(main:not(.searching)) .row:has(:checked) + .body { display: block; padding: var(--s2) 0 var(--s5) }
+    /* Three columns only where the paths have the room, counted in rem so it holds with large text too. */
+    @container (min-width: 34rem) {
+      :global(main:not(.searching)) .row { display: grid; grid-template-columns: 14rem minmax(0, 1fr) auto; gap: var(--s3) }
+      :global(main:not(.searching)) .dots { display: block; min-width: 0 }
+    }
+  }
+</style>

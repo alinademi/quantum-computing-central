@@ -1,0 +1,132 @@
+---
+// All lessons: the topics, their paths and their lessons. Rebuilt from docs/curriculum.md on every build.
+import Layout from '../layouts/Layout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import SearchBox from '../components/site/SearchBox.astro';
+import DotLine from '../components/site/DotLine.astro';
+import PathView from '../components/map/PathView.astro';
+import { regions, stops, lines, stop, isOpen } from '../lib/curriculum.ts';
+import { tryHint } from '../lib/try-names.ts';
+// Readers see counts of what is out, never how many are still to come.
+const out = [...stops.keys()].filter(isOpen).length;
+const all = out === stops.size;
+// The start block reads the First steps line, so the first stop is never written here by hand.
+const start = lines.find((l) => l.name === 'First steps');
+const first = start && stop(start.stops[0]), last = start && stop(start.stops[start.stops.length - 1]);
+const description = all
+  ? `Everything in quantum computing in one place: ${out} lessons in ${regions.length} topics, with paths that show the order to learn them.`
+  : `Quantum computing lessons in one place: ${out} lessons, with paths that show the order to learn them.`;
+---
+<Layout title="All lessons" description={description}>
+  <PageTop title="All lessons">
+    <p>Pick a topic, then a path.</p>
+    <p class="answer">{all ? `${out} lessons in ${regions.length} topics, joined by ${lines.length} paths.` : `${out} lessons.`}</p>
+    <div slot="side" class="search" role="search" hidden>
+      <SearchBox id="q" label="Search lessons" placeholder={tryHint([['Grover', 'grover'], ['entanglement', 'entanglement'], ['crypto', 'crypto-basics']])} />
+    </div>
+  </PageTop>
+  <div class="wrap page-end">
+    {start && first && last && (
+      <section class="start at-rest" aria-labelledby="new-here">
+        <div class="stack">
+          <h2 id="new-here">New here?</h2>
+          <p class="read-width">Start with the {start.name} path: {start.stops.length} lessons in order, from {first.name} to {last.name}.</p>
+          <DotLine small aria-hidden="true">{start.stops.map(() => <li />)}</DotLine>
+        </div>
+        <div class="cluster start-links">
+          <a class="btn" href={`/learn/${first.id}/`}>Start with {first.name}</a>
+          <a class="text-link" href={`/map/?${new URLSearchParams({ line: start.name })}`} data-show-line={start.name}>See the whole path</a>
+        </div>
+      </section>
+    )}
+    <p class="about at-rest">Topics group lessons by subject. Paths show the order to learn them.</p>
+    <p class="found-line" id="found" aria-live="polite"></p>
+    <PathView />
+    <div class="empty" hidden>
+      <p>No lesson matches.</p>
+      <p>Looking for a term? Try the <a href="/words/">Glossary</a>.</p>
+    </div>
+    <p id="coming" popover>Coming soon. Stay tuned.</p>
+  </div>
+</Layout>
+
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
+  const main = $('main'), q = $<HTMLInputElement>('#q'), found = $('#found'), empty = $<HTMLElement>('.empty');
+  const items = $$('.trail > li'), groups = $$('.track, .more'), topics = $$('.topic');
+  $<HTMLElement>('.search').hidden = false;
+  // One lesson can be on several paths, so lessons and path entries are counted apart. A lesson that is not out has no data-q.
+  const total = new Set(items.filter((el) => el.dataset.q).map((el) => el.dataset.stop)).size;
+  function run() {
+    const t = q.value.trim().toLowerCase();
+    for (const el of items) el.classList.toggle('off', !!t && !el.dataset.q?.includes(t));
+    for (const group of [...groups, ...topics]) group.classList.toggle('off', !!t && !group.querySelector('.trail > li:not(.off)'));
+    main.classList.toggle('searching', !!t);
+    const hit = items.filter((el) => t && !el.classList.contains('off'));
+    const lessons = new Set(hit.map((el) => el.dataset.stop)).size;
+    const entries = hit.filter((el) => el.closest('.track')).length;
+    found.textContent = t ? `${lessons} of ${total} lessons (${entries} path entries)` : '';
+    empty.hidden = !t || lessons > 0;
+  }
+  const check = (name: string, value: string) => { $<HTMLInputElement>(`input[name="${name}"][value="${value}"]`).checked = true; };
+  const clear = () => { if (q.value) { q.value = ''; run(); } };
+  // Show one path (name as in the Lines table): its topic, the path itself. Returns what should take the focus.
+  function openPath(name: string | null) {
+    const track = $$('.track').find((el) => el.querySelector('h3')!.textContent!.trim() === name);
+    if (!track) return null;
+    clear();
+    const { line, topic } = track.dataset;
+    check('topic', topic!);
+    check(`path-${topic}`, line!);
+    const radio = track.querySelector('input')!;
+    track.scrollIntoView();
+    return radio.offsetParent ? radio : track.querySelector('h3')!;
+  }
+  // /map/#<lesson id>: its topic and path, the lesson on screen and focused. /map/#no-path is CSS (PathView.astro).
+  function land() {
+    const link = document.getElementById(location.hash.slice(1));
+    const li = link?.matches('.trail .stop') ? link.closest('li') : null;
+    if (!link || !li) return;
+    clear();
+    const track = li.closest<HTMLElement>('.track');
+    check('topic', li.closest('.topic')!.querySelector<HTMLInputElement>('input[name="topic"]')!.value);
+    if (track) check(`path-${track.dataset.topic}`, track.dataset.line!);
+    link.focus({ preventScroll: true });
+    link.scrollIntoView({ block: 'center' });
+  }
+  q.addEventListener('input', run);
+  // A topic above may have just closed: keep the pressed name on screen.
+  $$<HTMLInputElement>('input[name="topic"]').forEach((radio) => radio.addEventListener('change', () => {
+    const topic = radio.closest('.topic')!;
+    if (!matchMedia('(min-width: 64rem)').matches && topic.getBoundingClientRect().top < 0) topic.scrollIntoView();
+  }));
+  $$('[data-show-line]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = openPath(a.dataset.showLine!);
+    if (!target) return;
+    e.preventDefault();
+    target.focus({ preventScroll: true });
+  }));
+  main.classList.add('scripted'); // the script picks the topic and the path from here on, not the #
+  run();
+  openPath(new URLSearchParams(location.search).get('line'))?.focus({ preventScroll: true });
+  land();
+  addEventListener('hashchange', land);
+</script>
+
+<style>
+  .start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); padding: clamp(1.25rem, 2.6vw, 2.25rem) min(2.5rem, 6vw); border-radius: var(--r); background: var(--plate); --c: var(--btn); --hole: var(--plate) }
+  .start > .stack { flex: 1 1 20rem; gap: var(--s2); min-width: 0 }
+  .start h2 { font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem) }
+  .start-links { gap: var(--s2) var(--s4); min-width: 0 }
+  .about { margin-top: var(--s5); max-width: var(--read) }
+  .found-line { margin-top: var(--s3) }
+  .empty { margin-block: var(--s5) }
+  .empty > * + * { margin-top: var(--s3) }
+  :global(main .off) { display: none !important }
+  /* The "Coming soon" pop-up. It opens under the pressed lesson where the browser can anchor it, else in the middle of the screen. */
+  #coming { padding: .75rem 1.125rem; border: 0; border-radius: var(--r); background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 10px 28px var(--shade) }
+  @supports (position-area: block-end) {
+    #coming { position-area: block-end; inset: auto; margin: .5rem; position-try-fallbacks: flip-block }
+  }
+</style>

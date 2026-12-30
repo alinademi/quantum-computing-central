@@ -1,0 +1,34 @@
+---
+// One row of a list: a ring in the topic color, the name, and a note under it (the glossary, a word's lessons, search).
+// With no href it is a plain name, and with no color there is no ring. `big` is a search result: the whole row opens it.
+// The search page fills copies of an empty one, from a <template>.
+import Arrow from './Arrow.astro';
+interface Props { name?: string; href?: string; color?: string; big?: boolean; [attr: string]: unknown }
+const { name, href, color, big, ...rest } = Astro.props;
+const Name = href === undefined ? 'span' : 'a';
+---
+<li class:list={['row', { big, plain: !color }]} style={color && `--c: ${color}`} {...rest}>
+  <span class="ring" aria-hidden="true"></span>
+  <div>
+    <Name class="name" href={href}>{name}</Name>
+    <span class="note"><slot /></span>
+  </div>
+  {big && <Arrow />}
+</li>
+
+<style>
+  .row { display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: center; gap: 0 var(--s3); padding-block: var(--s2) }
+  .ring { align-self: start; width: 1rem; height: 1rem; margin-top: .3rem; border: 4px solid var(--c); border-radius: 50% }
+  .plain .ring { visibility: hidden }
+  .name { display: block; width: fit-content; min-height: 1.5rem; line-height: 1.35; font-weight: 600 }
+  span.name { color: var(--ink-2) }
+  .note { display: block; font-size: var(--text-m); line-height: 1.35; color: var(--ink-2) }
+  /* The search script makes these spans, and pages pass theirs in. */
+  .note > :global(* + *)::before { content: " \00b7  " }
+  .big { position: relative; grid-template-columns: 1.125rem minmax(0, 1fr) auto; padding-block: var(--s3); border-top: 1px solid var(--rule) }
+  .big .ring { width: 1.125rem; height: 1.125rem }
+  .big .name { font-size: var(--text-xl); font-weight: 700; text-decoration: none }
+  /* The link's box covers the row. */
+  .big .name::after { content: ""; position: absolute; inset: 0 }
+  .big:hover .name { text-decoration: underline }
+</style>

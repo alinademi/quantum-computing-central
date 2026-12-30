@@ -1,0 +1,34 @@
+---
+// The lessons of the path the page top shows, beside the lesson from 64rem. The line has the path's topic color, First steps is copper.
+// This lesson is marked.
+import DotLine from '../site/DotLine.astro';
+import { lines, stop, href, isOpen } from '../../lib/curriculum.ts';
+import { lineTopic } from '../../lib/line-topic.ts';
+import type { LineStep } from '../../lib/line-steps.ts';
+interface Props { at: LineStep }
+const { at } = Astro.props;
+const ids = lines[at.lineIndex].stops;
+const color = at.name === 'First steps' ? '--trail' : `--r-${lineTopic(lines[at.lineIndex])}`;
+---
+<nav class="path-list stack" aria-label={`${at.name} path`} style={`--c: var(${color})`}>
+  <p class="name">{at.name}</p>
+  <DotLine down>
+    {ids.map((id, i) => (
+      <li class={i + 1 < at.step ? 'done' : i + 1 === at.step ? 'here' : undefined} data-open={String(isOpen(id))}>
+        {isOpen(id)
+          ? <a href={href(id)} aria-current={i + 1 === at.step ? 'page' : undefined}>{stop(id).name}</a>
+          : <span class="soon">{stop(id).name}<span class="visually-hidden">, coming soon</span></span>}
+      </li>
+    ))}
+  </DotLine>
+  <a class="text-link" href="/map/">See all paths</a>
+</nav>
+
+<style>
+  .path-list { justify-items: start; margin-bottom: var(--s5) }
+  .name { font-size: var(--text-l); font-weight: 700; line-height: 1.3 }
+  li a, .soon { display: block; padding-block: .5rem; text-decoration: none }
+  .soon { color: var(--ink-2) }
+  li a:hover { text-decoration: underline }
+  [aria-current] { font-weight: 700 }
+</style>

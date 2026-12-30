@@ -1,0 +1,74 @@
+---
+// The circle of the trigonometry lab. It draws the angle of the calculator beside it, read by trigonometry.ts.
+import { unitCircle } from '../../lib/unit-circle.ts';
+const start = unitCircle('90', 'degrees');
+---
+<qce-unit-circle class="tool">
+  <svg viewBox="-135 -130 270 260" role="img" aria-label={start.name}>
+    <path class="axis" d="M-120 0H120M0-120V120" />
+    <circle class="ring" r="100" />
+    <polyline class="arc" data-arc points={start.arc} />
+    <path class="head" data-head d={start.head} />
+    <line class="radius" data-radius x2={start.x} y2={start.y} />
+    <line class="cos" data-cos x2={start.x} />
+    <line class="sin" data-sin x1={start.x} x2={start.x} y2={start.y} />
+    <circle class="point" data-point cx={start.x} cy={start.y} r="6" />
+    <text x="124" y="5">x</text>
+    <text x="7" y="-119">y</text>
+    {start.labels.map(l => <text data-label={l.key} class={l.key} x={l.x} y={l.y} text-anchor={l.anchor}>{l.text}</text>)}
+  </svg>
+</qce-unit-circle>
+
+<script>
+  import { unitCircle } from '../../lib/unit-circle.ts';
+
+  class UnitCircle extends HTMLElement {
+    connectedCallback() {
+      const lab = this.closest('.lab')!, svg = this.querySelector('svg')!;
+      const set = (selector: string, values: Record<string, string | number>) => {
+        for (const [key, value] of Object.entries(values)) svg.querySelector(selector)!.setAttribute(key, String(value));
+      };
+      const draw = () => {
+        const read = (key: string) => lab.querySelector<HTMLInputElement>(`[data-control="${key}"]`)!.value;
+        let c;
+        // An angle the calculator cannot read has no picture; its message says why.
+        try { c = unitCircle(read('angle'), read('unit')); } catch { this.hidden = true; return; }
+        this.hidden = false;
+        svg.setAttribute('aria-label', c.name);
+        set('[data-arc]', { points: c.arc });
+        set('[data-head]', { d: c.head });
+        set('[data-radius]', { x2: c.x, y2: c.y });
+        set('[data-cos]', { x2: c.x });
+        set('[data-sin]', { x1: c.x, x2: c.x, y2: c.y });
+        set('[data-point]', { cx: c.x, cy: c.y });
+        for (const l of c.labels) {
+          set(`[data-label="${l.key}"]`, { x: l.x, y: l.y, 'text-anchor': l.anchor });
+          svg.querySelector(`[data-label="${l.key}"]`)!.textContent = l.text;
+        }
+      };
+      // These reach the lab after the calculator's own handlers, so a reset has its starting values back.
+      lab.addEventListener('submit', draw);
+      lab.addEventListener('reset', draw);
+    }
+  }
+  if (!customElements.get('qce-unit-circle')) customElements.define('qce-unit-circle', UnitCircle);
+</script>
+
+<style>
+  /* An angle that cannot be read keeps the picture's room, so nothing below moves. */
+  qce-unit-circle[hidden] { display: block; visibility: hidden }
+  svg { width: 100%; max-width: 20rem; height: auto; justify-self: center; fill: none; stroke-width: 1.5 }
+  .axis { stroke: var(--rule) }
+  .ring, .radius { stroke: var(--ink-2) }
+  .arc { stroke: var(--ink) }
+  .head { fill: var(--ink) }
+  line.cos { stroke: var(--signal); stroke-width: 5 }
+  line.sin { stroke: var(--hot); stroke-width: 5 }
+  .point { fill: var(--ink) }
+  text { font: 600 14px var(--mono); fill: var(--ink) }
+  @media (forced-colors: active) {
+    .axis, .ring, .radius, .arc { stroke: CanvasText }
+    line.cos, line.sin { stroke: Highlight }
+    .head, .point, text { fill: CanvasText }
+  }
+</style>

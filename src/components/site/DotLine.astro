@@ -1,0 +1,44 @@
+---
+// A line with one dot per item: down the page on a phone, across it from 64rem. `small` always runs across (a path's length on a card).
+// `down` runs down at every width (the lesson's side list); there the parent marks its <li>s: class "done" before this lesson, "here" on it.
+// The list's items are the parent's own <li>s. The parent may set --c (the line) and --hole (what is under it).
+interface Props { class?: string; small?: boolean; down?: boolean; [attr: string]: unknown }
+const { class: className, small, down, ...rest } = Astro.props;
+---
+<ol class:list={['dot-line', className, { small, down }]} {...rest}><slot /></ol>
+
+<style>
+  .dot-line { --d: 1rem; --w: var(--line); --ring: 2px; --indent: 1.875rem; display: grid }
+  .dot-line > :global(li) { position: relative; min-width: 0; padding: 0 0 1.25rem calc(var(--w) + var(--indent)) }
+  .dot-line > :global(li)::before { content: ""; position: absolute; z-index: 1; left: calc((var(--w) - var(--d)) / 2); top: 0; width: var(--d); height: var(--d); border: var(--ring) solid var(--c); border-radius: 50%; background: var(--hole, var(--paper)) }
+  .dot-line > :global(li)::after { content: ""; position: absolute; left: 0; top: 0; width: var(--w); height: 100%; background: var(--c) }
+
+  /* In px: a picture of a length, which must not outgrow its card when the text is made larger. */
+  .small { --d: 10px; --w: 1.5px; --ring: 1.5px; display: flex }
+  .small > :global(li) { flex: 0 1 22px; height: var(--d); padding: 0 }
+  .small > :global(li)::before { left: 0 }
+  .small > :global(li)::after { left: calc(var(--d) / 2); top: calc((var(--d) - var(--w)) / 2); width: 100%; height: var(--w) }
+  /* A list that hides some of its items (.off) ends its line at the last one shown. */
+  .small > :global(li:not(:has(~ li:not(.off))))::after { content: none }
+
+  .down { --d: .75rem; --w: 1.5px; --ring: 1.5px; --indent: 1.25rem; margin-left: .375rem }
+  .down > :global(li) { padding-bottom: 0; line-height: 1.3 }
+  /* On the middle of the first line of the name, whose link has .5rem above it. */
+  .down > :global(li)::before { top: calc(.5rem + (1.3em - var(--d)) / 2) }
+  .down > :global(li.done)::before { background: var(--c) }
+  .down > :global(li.here)::before { background: var(--ink); transform: scale(1.5) }
+
+  /* A lesson that is not out yet: dashed, and the page says so in words too. */
+  .dot-line > :global(li[data-open="false"])::before { border: 2px dashed var(--soon); background: var(--hole, var(--paper)) }
+  .small > :global(li[data-open="false"])::after { background: repeating-linear-gradient(90deg, var(--soon) 0 3px, transparent 3px 7px) }
+  .down > :global(li[data-open="false"])::after { background: repeating-linear-gradient(180deg, var(--soon) 0 3px, transparent 3px 7px) }
+
+  @media (min-width: 64rem) {
+    .dot-line:not(.small, .down) { display: flex; flex-wrap: wrap; row-gap: var(--s4) }
+    /* Equal shares, but never narrower than the longest word: a row too full wraps to a second one. */
+    .dot-line:not(.small, .down) > :global(li) { flex: 1 1 0; min-width: min-content; overflow-wrap: normal; padding: calc(var(--d) + var(--s3)) .625rem 0 0 }
+    .dot-line:not(.small, .down) > :global(li)::before { left: 0 }
+    .dot-line:not(.small, .down) > :global(li)::after { left: calc(var(--d) / 2); top: calc((var(--d) - var(--w)) / 2); width: 100%; height: var(--w) }
+    .dot-line:not(.small, .down) > :global(li:last-child)::after { width: calc(100% - var(--d) / 2) }
+  }
+</style>

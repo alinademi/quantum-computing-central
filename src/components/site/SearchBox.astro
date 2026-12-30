@@ -1,0 +1,43 @@
+---
+// The search box in a page's midnight top, the same on every page that has one: a label for screen readers,
+// the box, and a clear button inside it once there is text. The page listens to the box's `input`.
+interface Props { id: string; label: string; placeholder: string }
+const { id, label, placeholder } = Astro.props;
+---
+<div class="search-box">
+  <label class="visually-hidden" for={id}>{label}</label>
+  <div class="field">
+    <input id={id} type="search" placeholder={placeholder} autocomplete="off" />
+    <button type="button" class="x" aria-label="Clear the search query">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // x empties the box and tells the page, as typing would. detail 0 is a keyboard press: only then move focus, so a phone keeps its keyboard closed.
+  for (const x of document.querySelectorAll<HTMLButtonElement>('.search-box .x')) x.addEventListener('click', (e) => {
+    const box = x.parentElement!.querySelector('input')!;
+    box.value = '';
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+    if (e.detail === 0) box.focus();
+  });
+</script>
+
+<style>
+  .search-box { min-width: 0; max-width: 40rem }
+  .field { position: relative }
+  /* It sits on midnight: a white edge and a white focus ring. */
+  input { width: 100%; min-width: 0; min-height: 3rem; padding: 0 3.25rem 0 1rem; border: 1.5px solid var(--on-brand); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 var(--text) var(--sans) }
+  input:focus { outline: 3px solid var(--on-brand); outline-offset: 2px }
+  /* The hint is the only text that says what the box is for: the browser's grey is too pale on dark. */
+  input::placeholder { color: var(--ink-2); opacity: 1 }
+  /* One x: ours, not the browser's too. */
+  input::-webkit-search-cancel-button { appearance: none }
+  .x { position: absolute; top: 50%; right: .25rem; translate: 0 -50%; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--ink-2); cursor: pointer }
+  input:placeholder-shown + .x { display: none }
+  .x:hover { color: var(--ink) }
+  /* The button sits on the box, not on the midnight around it. */
+  .x:focus-visible { outline-color: var(--signal); outline-offset: -3px }
+  svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round }
+</style>

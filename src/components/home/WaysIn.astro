@@ -1,0 +1,54 @@
+---
+// "More ways in": the pages beside the lessons, each with a drawing and a line. Names come from the header's list,
+// the count and the year from the timeline's own. The drawings are decoration: the name and the line say it all.
+import Way from './Way.astro';
+import { link } from '../site/nav.ts';
+import { events } from '../../lib/timeline.ts';
+const way = (href: string, line: string) => ({ href, name: link(href).label, line });
+---
+<section class="wrap ways" aria-labelledby="ways-title">
+  <h2 id="ways-title" class="small-title">More ways in</h2>
+  <ul>
+    <Way {...way('/mindmap/', 'All topics and lessons in one picture')}>
+      <path class="teal" d="M80 45C56 45 56 22 32 22" /><path class="teal" d="M80 45C104 45 104 22 128 22" />
+      <path class="teal" d="M80 45C56 45 56 68 32 68" /><path class="copper" d="M80 45C104 45 104 68 128 68" />
+      <circle class="teal" cx="32" cy="22" r="6" /><circle class="teal" cx="128" cy="22" r="6" />
+      <circle class="teal" cx="32" cy="68" r="6" /><circle class="copper" cx="128" cy="68" r="6" />
+      <circle class="copper" cx="80" cy="45" r="9" />
+    </Way>
+    <Way {...way('/timeline/', `${events.length} turning points, from ${events[0].year} to now`)}>
+      <path class="copper" d="M14 45H146" />
+      <path class="quiet" d="M22 45V24M48 45V66M70 45V24M104 45V66M120 45V24M138 45V66" />
+      {[22, 48, 70, 104, 120, 138].map((x) => <circle class="copper" cx={x} cy="45" r="5.5" />)}
+    </Way>
+    <Way {...way('/tools/', 'See one qubit in several ways, and play gate golf')}>
+      <path class="quiet" d="M14 45H146" />
+      {['H', 'S', 'X'].map((gate, i) => <><rect class="copper" x={34 + 36 * i} y="31" width="28" height="28" rx="4" /><text x={48 + 36 * i} y="51">{gate}</text></>)}
+    </Way>
+    <Way {...way('/blog/', 'What the news means, in plain words')}>
+      <rect class="teal" x="46" y="12" width="68" height="66" rx="4" />
+      <path class="head" d="M56 26H92" />
+      <path class="quiet" d="M56 40H104M56 51H104M56 62H86" />
+    </Way>
+    <Way {...way('/faq/', 'Is it free, how it is checked, how to report a mistake')}>
+      <path class="copper bubble" d="M34 16H126A6 6 0 0 1 132 22V58A6 6 0 0 1 126 64H86L72 78V64H34A6 6 0 0 1 28 58V22A6 6 0 0 1 34 16Z" />
+      <text class="ask" x="80" y="52">?</text>
+    </Way>
+  </ul>
+</section>
+
+<style>
+  .ways { padding-block: 2rem var(--s6) }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: var(--s4) 1.25rem; margin-top: var(--s4) }
+  /* The drawings are in the two line colors of the home page. */
+  path, circle, rect { stroke: var(--c); stroke-width: 1.75 }
+  circle { stroke-width: 2; fill: var(--plate) }
+  rect { fill: var(--paper) }
+  .copper { --c: var(--trail) }
+  .teal { --c: var(--quantum) }
+  .quiet { --c: var(--ink-2) }
+  .head { --c: var(--ink); stroke-width: 3 }
+  .bubble { fill: var(--paper) }
+  text { fill: var(--ink); font-size: 16px; font-weight: 700; text-anchor: middle }
+  .ask { font-size: 34px }
+</style>

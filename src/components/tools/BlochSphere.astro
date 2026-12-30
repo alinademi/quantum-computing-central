@@ -1,0 +1,201 @@
+---
+import { stableId } from '../../lib/uid.ts';
+import MoreControls from '../stop/MoreControls.astro';
+// One qubit state set by two angles, drawn as the point its amplitudes give on the Bloch sphere, plus 100 Born-rule measurements on fresh copies.
+import { room } from '../../lib/room.ts';
+import { NAMED, COPIES, ket, vecText, pointOf, describe, roomReports, odds, percents } from '../../lib/sims/bloch.ts';
+import { START } from './bloch-draw.ts';
+const uid = stableId('bs-', Astro.url.pathname);
+const { theta: T0, phi: P0, yaw: YAW, tilt: TILT } = START;
+const [p0] = percents(odds(T0, P0)[0]);
+const reports = roomReports();
+// Every whole degree of both sliders.
+const kets = Array.from({ length: 181 }, (_, t) => Array.from({ length: 360 }, (_, f) => ket(t, f))).flat();
+---
+<qce-bloch-sphere class="tool">
+  <div class="cols">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" class="btn btn-sm btn-line again">Measure {COPIES} new copies</button>
+    </div>
+
+    <div class="tool-controls">
+      <fieldset>
+        <legend class="label">The state</legend>
+        <div class="slider">
+          <div class="row"><label for={`${uid}-t`}>θ, down from |0⟩</label><output for={`${uid}-t`} data-out="theta">{T0}°</output></div>
+          <input id={`${uid}-t`} name="theta" type="range" min="0" max="180" step="1" value={T0} aria-valuetext={`${T0} degrees. Odds of 0: ${p0}.`} />
+        </div>
+        <div class="slider">
+          <div class="row"><label for={`${uid}-p`}>φ, around from |+⟩ toward |+i⟩</label><output for={`${uid}-p`} data-out="phi">{P0}°</output></div>
+          <input id={`${uid}-p`} name="phi" type="range" min="0" max="359" step="1" value={P0} aria-valuetext={`${P0} degrees.`} />
+        </div>
+        <div class="named">
+          <span class="label" id={`${uid}-n`}>Named states</span>
+          <div class="presets" role="group" aria-labelledby={`${uid}-n`}>
+            {NAMED.map((n) => (
+              <button type="button" data-name={n.name} data-theta={n.theta} data-phi={n.phi} aria-pressed="false">{n.name}<span class="visually-hidden">: θ {n.theta}°, φ {n.phi}°</span></button>
+            ))}
+          </div>
+        </div>
+      </fieldset>
+
+      <dl class="views">
+        <div><dt class="label">State</dt><dd><code data-ket data-room={room(kets)}>{ket(T0, P0)}</code></dd></div>
+        <div><dt class="label">Point (x, y, z)</dt><dd><code data-vec>{vecText(pointOf(T0, P0))}</code></dd></div>
+      </dl>
+
+      <fieldset>
+        <legend class="label">The view</legend>
+        <div class="slider">
+          <div class="row"><label for={`${uid}-y`}>Turn</label><output for={`${uid}-y`} data-out="yaw">{YAW}°</output></div>
+          <input id={`${uid}-y`} name="yaw" type="range" min="0" max="359" step="1" value={YAW} />
+        </div>
+        <MoreControls>
+          <div class="slider">
+            <div class="row"><label for={`${uid}-l`}>Tilt</label><output for={`${uid}-l`} data-out="tilt">{TILT}°</output></div>
+            <input id={`${uid}-l`} name="tilt" type="range" min="-90" max="90" step="1" value={TILT} />
+          </div>
+        </MoreControls>
+      </fieldset>
+    </div>
+  </div>
+
+  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{describe(T0, P0)}</p>
+  <p class="key">Faint dots only draw the sphere; they are not measurements. The large dot is the state. Arcs mark θ, down from |0⟩, and φ, around from |+⟩. Under the sphere, each of the {COPIES} dots is a fresh copy measured once: filled gave 0, open gave 1. Each copy keeps its own random draw, so moving θ flips dots instead of re-rolling them. A named state slides into place only so you can follow it; the path is not a gate. Drag the sphere, or use the view sliders, to turn it. Numbers are rounded.</p>
+</qce-bloch-sphere>
+
+<script>
+  import {
+    COPIES, pointOf, odds, nameAt, results, zerosIn, ket, vecText, percents, describe, between, wrap,
+  } from '../../lib/sims/bloch.ts';
+  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
+  import { drawSphere, onDrag } from './bloch-draw.ts';
+
+  const ROWS = 5, COLS = COPIES / ROWS, GLIDE = 450; // GLIDE: ms for a preset to slide into place
+
+
+  class BlochSphere extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const canvas = $<HTMLCanvasElement>('canvas');
+      const input = (n: string) => $<HTMLInputElement>(`input[name="${n}"]`);
+      const output = (n: string) => $<HTMLOutputElement>(`[data-out="${n}"]`);
+      const tIn = input('theta'), pIn = input('phi'), yIn = input('yaw'), lIn = input('tilt');
+      const presets = [...this.querySelectorAll<HTMLButtonElement>('[data-name]')];
+      const ketEl = $('[data-ket]'), vecEl = $('[data-vec]'), readout = $('.tool-readout');
+      const still = reduceMotion();
+
+      let ctx: CanvasRenderingContext2D | null = null, w = 0, h = 0, col = palette();
+      let theta = +tIn.value, phi = +pIn.value, yaw = +yIn.value, tilt = +lIn.value;
+      // One fixed uniform draw per copy, so the batch stays the same batch while the angles move.
+      let us = Array.from({ length: COPIES }, () => Math.random());
+      let shots = results(us, odds(theta, phi)[0]);
+      let seen = false, anim = 0, pending = 0;
+
+      function draw() {
+        if (!ctx || !w) return;
+        const g = ctx;
+        drawSphere(g, { w, h }, { theta, phi }, { yaw, tilt }, col);
+
+        // The batch: one dot per fresh copy measured once. Filled gave 0, open gave 1.
+        const top = w + 4, pitch = Math.min((w - 16) / COLS, (h - top - 4) / ROWS, 16), r = pitch * 0.36;
+        const x0 = (w - COLS * pitch) / 2 + pitch / 2;
+        g.lineWidth = Math.max(1, pitch * 0.12); g.strokeStyle = col.ink2;
+        shots.forEach((s, i) => {
+          const x = x0 + (i % COLS) * pitch, y = top + (Math.floor(i / COLS) + 0.5) * pitch;
+          if (s === 0) dot(g, x, y, r, col.signal);
+          else { g.beginPath(); g.arc(x, y, r - g.lineWidth / 2, 0, Math.PI * 2); g.stroke(); }
+        });
+      }
+
+      const redraw = () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; draw(); }); };
+
+      // Show the state at whole-degree angles. quiet: skip the spoken readout (while a preset glides).
+      const show = (t: number, p: number, quiet = false) => {
+        theta = t; phi = wrap(p);
+        const p0 = odds(theta, phi)[0], pole = theta === 0 || theta === 180;
+        shots = results(us, p0);
+        tIn.value = String(theta); pIn.value = String(phi);
+        output('theta').textContent = `${theta}°`; output('phi').textContent = `${phi}°`;
+        tIn.setAttribute('aria-valuetext', `${theta} degrees. Odds of 0: ${percents(p0)[0]}.`);
+        pIn.setAttribute('aria-valuetext', `${phi} degrees.${pole ? ' At a pole, φ does not move the point.' : ''}`);
+        ketEl.textContent = ket(theta, phi);
+        vecEl.textContent = vecText(pointOf(theta, phi));
+        const name = nameAt(theta, phi);
+        presets.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.name === name)));
+        if (!quiet) readout.textContent = describe(theta, phi, zerosIn(shots));
+        draw();
+      };
+
+      const showView = () => {
+        yIn.value = String(wrap(Math.round(yaw))); lIn.value = String(Math.round(tilt));
+        output('yaw').textContent = `${yIn.value}°`; output('tilt').textContent = `${lIn.value}°`;
+        yIn.setAttribute('aria-valuetext', `${yIn.value} degrees`);
+        lIn.setAttribute('aria-valuetext', `${Math.abs(+lIn.value)} degrees ${+lIn.value < 0 ? 'below' : 'above'} the equator`);
+      };
+
+      const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
+
+      // Presets slide along the sphere so the eye can follow. The path is only for the eye: it is not a gate.
+      const go = (t: number, p: number) => {
+        stop();
+        if (still || !seen) return show(t, p);
+        const from = { theta, phi }, to = { theta: t, phi: p }, t0 = performance.now();
+        const step = (now: number) => {
+          const f = Math.min(1, (now - t0) / GLIDE), m = between(from, to, f * f * (3 - 2 * f));
+          show(m.theta, m.phi, f < 1);
+          anim = f < 1 ? requestAnimationFrame(step) : 0;
+        };
+        anim = requestAnimationFrame(step);
+      };
+
+      tIn.addEventListener('input', () => { stop(); show(+tIn.value, phi); });
+      pIn.addEventListener('input', () => { stop(); show(theta, +pIn.value); });
+      presets.forEach((b) => b.addEventListener('click', () => go(+b.dataset.theta!, +b.dataset.phi!)));
+      yIn.addEventListener('input', () => { yaw = +yIn.value; showView(); redraw(); });
+      lIn.addEventListener('input', () => { tilt = +lIn.value; showView(); redraw(); });
+      $('.again').addEventListener('click', () => { stop(); us = us.map(() => Math.random()); show(theta, phi); });
+
+      // Drag to turn the view. The view sliders do the same by keyboard.
+      onDrag(canvas, () => ({ yaw, tilt }), (y, t) => { yaw = y; tilt = t; showView(); redraw(); });
+
+      const size = () => { ({ ctx, w, h } = fit(canvas)); draw(); };
+      onResize(canvas, size);
+      onTheme(() => { col = palette(); draw(); });
+      onSeen(this, (v) => { seen = v; });
+      showView(); size(); show(theta, phi);
+    }
+  }
+  customElements.define('qce-bloch-sphere', BlochSphere);
+</script>
+
+<style>
+  qce-bloch-sphere { display: grid; container-type: inline-size }
+  .cols { display: grid; gap: var(--s4); min-width: 0 }
+  .stage { display: grid; gap: var(--s3); align-content: start; min-width: 0 }
+  canvas { aspect-ratio: 4 / 5; max-width: 26rem; justify-self: center; touch-action: pan-y; cursor: grab }
+  canvas:active { cursor: grabbing }
+  .key { font-size: .875rem; color: var(--ink-2); max-width: var(--read) }
+  .tool-controls { display: grid; gap: var(--s4); align-content: start; align-items: start; min-width: 0 }
+  fieldset { display: grid; gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0 }
+  legend { padding: 0; margin-bottom: var(--s2) }
+  .slider { display: grid; gap: var(--s1); min-width: 0 }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  .row output { flex: none; font-size: 1.25rem }
+  .named { display: grid; gap: var(--s2) }
+  .presets { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .presets button { min-width: 3.5rem; min-height: 2.75rem; padding: 0 var(--s3); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .views { display: grid; gap: var(--s3) }
+  .views div { display: grid; gap: var(--s1); min-width: 0 }
+  dd { margin: 0; font-size: 1.0625rem; overflow-wrap: anywhere }
+  .again { justify-self: start }
+  .tool-readout { min-height: 6.4em }
+  @container (min-width: 38rem) {
+    .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5); align-items: start }
+    canvas { max-width: none }
+    .tool-readout { min-height: 4.8em }
+  }
+</style>

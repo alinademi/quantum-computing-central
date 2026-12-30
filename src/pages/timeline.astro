@@ -1,0 +1,18 @@
+---
+// Timeline: the full list of events, oldest first, each with its sources.
+import Layout from '../layouts/Layout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import Timeline from '../components/timeline/Timeline.astro';
+import { events } from '../lib/timeline.ts';
+---
+<Layout title="Timeline" description={`${events.length} turning points in quantum computing, from 1980 to now: ideas, algorithms, hardware and advantage claims with their classical replies, each with its sources.`}>
+  <PageTop title="Timeline">
+    <p class="label" slot="label">1980 to now</p>
+    <p class="answer">{events.length} turning points in quantum computing.</p>
+  </PageTop>
+  <div class="wrap page-end">
+    <Timeline>
+      <p class="read-width">A hollow dot marks a classical reply. Years are the first public version; where a journal year differs, the line says so. An advantage claim is followed by the classical replies we list.</p>
+    </Timeline>
+  </div>
+</Layout>

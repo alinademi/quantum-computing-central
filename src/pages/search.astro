@@ -1,0 +1,93 @@
+---
+// Search the whole site. The index is a static file, loaded on first use. No server.
+// The page is not for search engines: noindex, and not in the sitemap.
+import Layout from '../layouts/Layout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import SearchBox from '../components/site/SearchBox.astro';
+import Row from '../components/site/Row.astro';
+import { regions } from '../lib/curriculum.ts';
+import { tryNames } from '../lib/try-names.ts';
+const topics = Object.fromEntries(regions.map((r) => [r.id, r.name]));
+const tries = tryNames([['qubit', 'qubit'], ['Grover', 'grover'], ['BB84', 'bb84']]);
+const examples = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(tries);
+---
+<Layout title="Search" description="Search the lessons, glossary words, blog posts and site pages of Quantum Computing Central." noindex>
+  <PageTop title="Search">
+    <noscript><p class="answer">Search needs JavaScript. You can look in <a href="/map/">All lessons</a> or the <a href="/words/">Glossary</a>.</p></noscript>
+    <div slot="side" class="search" role="search">
+      <SearchBox id="sq" label="Search the site" placeholder="Type a word or a lesson name" />
+      <p class="tries">Try: {tries.map((t) => <button type="button" class="text-link">{t}</button>)}</p>
+    </div>
+  </PageTop>
+  <div class="wrap page-end">
+    <div class="stack">
+      <p class="found-line" id="status" role="status" hidden>Type a word or a lesson name{examples && `, for example ${examples}`}.</p>
+      <p id="elsewhere" hidden>You can look through <a href="/map/">All lessons</a>.</p>
+      <ol id="results" data-topics={JSON.stringify(topics)}></ol>
+      <div><button type="button" id="show-all" class="text-link" hidden></button></div>
+    </div>
+  </div>
+  <template id="row"><Row big href="" /></template>
+</Layout>
+
+<script>
+  import { label, searchAll, type Hit, type SiteIndex } from '../lib/search-paths.ts';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const q = $<HTMLInputElement>('#sq'), status = $<HTMLElement>('#status'), elsewhere = $<HTMLElement>('#elsewhere'), list = $<HTMLOListElement>('#results');
+  const more = $<HTMLButtonElement>('#show-all'), row = $<HTMLTemplateElement>('#row').content;
+  const topics: Record<string, string> = JSON.parse(list.dataset.topics!);
+  const hint = status.textContent!, SHORT = 10;
+  status.hidden = false;
+
+  let index: SiteIndex | undefined, loading: Promise<void> | undefined, failed = false;
+  // A failed load is forgotten, so the next focus or letter tries again.
+  const load = () => loading ??= fetch('/search-index.json')
+    .then((r) => { if (!r.ok) throw new Error(`search index: ${r.status}`); return r.json(); })
+    .then((data) => { index = data; failed = false; })
+    .catch(() => { failed = true; loading = undefined; })
+    .finally(run);
+
+  // Text only: what was typed and what was found never go into the page as HTML.
+  const item = ({ url, title, kind, topic, color }: Hit) => {
+    const li = row.firstElementChild!.cloneNode(true) as HTMLLIElement, a = li.querySelector('a')!;
+    a.href = url;
+    a.textContent = title;
+    if (topic) {
+      li.classList.remove('plain');
+      li.style.setProperty('--c', color ?? `var(--r-${topic})`);
+    }
+    // Each note has its own span: what it is, then the topic the dot stands for.
+    li.querySelector('.note')!.append(...[label[kind], topic && topics[topic]].filter(Boolean).map((text) => Object.assign(document.createElement('span'), { textContent: text })));
+    return li;
+  };
+
+  // A search starts with the first few; the count says how many there are, and a button shows them all.
+  function run(all = false) {
+    const typed = q.value.trim();
+    const found = typed && index ? searchAll(index, typed) : [];
+    list.replaceChildren(...(all ? found : found.slice(0, SHORT)).map(item));
+    more.hidden = all || found.length <= SHORT;
+    more.textContent = `Show all ${found.length} results`;
+    status.textContent = !typed ? hint
+      : !index ? (failed ? 'Search did not load. Check your connection and type again.' : 'Loading search.')
+      : found.length === 0 ? 'No page matches.'
+      : found.length === 1 ? '1 result' : `${found.length} results`;
+    elsewhere.hidden = !(typed && (failed || (index && !found.length)));
+  }
+
+  q.addEventListener('focus', () => { load(); });
+  q.addEventListener('input', () => { load(); run(); });
+  for (const b of document.querySelectorAll('.tries button')) b.addEventListener('click', () => { q.value = b.textContent!; q.dispatchEvent(new Event('input')); });
+  more.addEventListener('click', () => { run(true); list.querySelectorAll('a')[SHORT].focus(); });
+  q.value = new URLSearchParams(location.search).get('q') ?? q.value;
+  if (q.value) { load(); run(); }
+</script>
+
+<style>
+  .tries { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s4); margin-top: var(--s2) }
+  .tries button { color: var(--on-brand) }
+  /* The footer starts below the screen, so results that come in do not move it. */
+  @media screen and (scripting: enabled) { .page-end { min-height: 100vh } }
+  /* The box is there from the first paint, so it does not push the page down when the script starts. */
+  @media (scripting: none) { .search { display: none } }
+</style>

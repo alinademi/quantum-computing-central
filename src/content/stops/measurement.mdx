@@ -1,0 +1,65 @@
+---
+description: "An ideal standard-basis qubit measurement gives 0 or 1 with Born-rule probabilities. Simulate the measurement and repeat it on the same state or fresh copies."
+answer: "An ideal standard measurement of a qubit gives one result, 0 or 1, according to the Born-rule probabilities. A qubit already in the state |0⟩ (say \"ket 0\") always gives 0, and one in |1⟩ (\"ket 1\") always gives 1. A qubit in a pure state, its simplest kind, keeps two numbers called amplitudes, one for 0 and one for 1. For a pure state the chance of each result is |amplitude|² (the Born rule), and afterwards the qubit's state is just the result it gave."
+myth:
+  claim: "Measuring a qubit shows you its amplitudes."
+  truth: "An ideal standard measurement shows one result, 0 or 1. The state then jumps to that result, so measuring the same qubit again right away gives the same answer and tells you nothing new about the old amplitudes."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import TrySteps from '../../components/stop/TrySteps.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/measurement.ts';
+import MeasureAgain from '../../components/tools/MeasureAgain.astro';
+
+<Depth level="kid">
+Slap your hand on a spinning coin and it shows heads or tails. Measuring a qubit is a bit like that. You get one answer, 0 or 1, never something in between.
+
+In a pure state, its simplest kind, a qubit keeps two numbers called [amplitudes](/learn/superposition/), one for 0 and one for 1. They set the odds: the chance of an answer is the size of its amplitude times itself. That is called the Born rule. A qubit that started as 0 and then went through a step called a [Hadamard gate](/learn/hadamard/) gives 0 half the time and 1 half the time. When both answers have a chance, you can know the odds, but not which answer you will get.
+
+In an ideal measurement, one with no errors, the qubit's state then jumps to the answer it gave. Measure it again right away and you get the same answer every time.
+
+The coin is only a picture. A coin's odds are plain chances. A qubit's odds come from amplitudes, which can add up or cancel out before you measure. Coins never do that.
+
+The lab below uses short names for states, called [kets](/learn/dirac-notation/). |0⟩ names the state that an ideal measurement always reads as 0, and |1⟩ the state it always reads as 1. |+⟩ has equal amplitudes for 0 and 1, so an ideal measurement gives 0 or 1 with equal chance. |−⟩ also gives 0 or 1 with equal chance, but its amplitude for 1 is negative.
+</Depth>
+
+<Depth level="student">
+A pure qubit state is a|0⟩ + b|1⟩, with an amplitude for each result. Measuring it the standard way gives one result, 0 or 1. The chance of each is |amplitude|², the amplitude's size times itself. This is the Born rule.
+
+Take a qubit in the state 0.6|0⟩ + 0.8|1⟩. It gives 0 with chance 0.6 × 0.6 = 0.36 and 1 with chance 0.8 × 0.8 = 0.64: 36% and 64%, which add up to 100%. A minus sign does not change the odds: −0.8 also gives 64%. It still matters elsewhere, for example when you [measure in other bases](/learn/bases/).
+
+After an ideal measurement like this, the state jumps to the result. Get 1, and the state is now |1⟩. Measure again right away and you get 1 every time. The measurement changes a superposition of |0⟩ and |1⟩, but leaves a basis state unchanged. One measurement gives just one bit. To estimate the odds, measure many copies made the same way and count.
+</Depth>
+
+<Depth level="engineer">
+A pure qubit state is $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2 + |\beta|^2 = 1$. An ideal measurement in the standard basis (two outcomes, repeatable, called projective) gives outcome $j$ with probability
+
+$$
+\Pr(j) = |\langle j|\psi\rangle|^2, \qquad \Pr(0) = |\alpha|^2, \quad \Pr(1) = |\beta|^2.
+$$
+
+Here $\langle j|\psi\rangle$ is the amplitude of $|j\rangle$ in $|\psi\rangle$. This is the Born rule. For $\tfrac{1+2i}{3}|0\rangle - \tfrac{2}{3}|1\rangle$ it gives $5/9$ and $4/9$. For a [mixed state](/learn/mixed-states/) with density matrix $\rho$ it is $\Pr(j) = \langle j|\rho|j\rangle$, a diagonal entry of $\rho$. A general measurement ([POVM](/learn/povm/)) can have more than two outcomes, leave a different state, or not repeat.
+
+After an outcome $j$ of positive probability, the ideal Lüders post-measurement state is
+
+$$
+\frac{P_j|\psi\rangle}{\lVert P_j|\psi\rangle \rVert}, \qquad P_j = |j\rangle\langle j|,
+$$
+
+Here $P_j$ keeps only the $|j\rangle$ part of the state, and dividing by the length makes it a unit vector again. The result is $|j\rangle$ up to a global phase. Since $P_j^2 = P_j$, measuring again right away, with no gate in between, gives $j$ with probability 1. One measurement does not read out $\alpha$ or $\beta$: it yields one classical bit. An ideal measurement in this basis changes a superposition with both amplitudes nonzero; a state of the measured basis is unchanged.
+
+The odds depend only on $|\alpha|$ and $|\beta|$. A global phase, $e^{i\theta}|\psi\rangle$, changes no odds in any measurement. A relative phase does not show here either: $|+\rangle$ and $|-\rangle$ both give 50/50, yet a measurement in another basis tells them apart ([Measuring in other bases](/learn/bases/)).
+
+To estimate $p = |\beta|^2$, prepare $n$ identical, independent copies and count the ones. The count $k$ is binomial with mean $np$ and standard deviation $\sqrt{np(1-p)}$, so the estimate $k/n$ has standard deviation $\sqrt{p(1-p)/n}$: for $0 < p < 1$ the error falls like $1/\sqrt{n}$. Two fresh copies agree with probability $p^2 + (1-p)^2$, which is $1/2$ at $p = 1/2$. The same qubit measured twice by this ideal measurement agrees with probability 1.
+</Depth>
+
+<Lab title="Measure, then measure again" intro="Set the amplitude of 1 and run. Check the first results against the Born rule odds, then see if the repeats match the first result." model="Sampled from ideal model">
+  <Guess {...guess} />
+  <TrySteps steps={[
+    'Press "|+⟩". Both results now have a 50% chance.',
+    'Keep "the same qubit twice more" chosen and press "Run 10 times". "Repeats that matched" shows 20 of 20.',
+    'Choose "two fresh copies" and press "Run 10 times". Look at "Repeats that matched". Does every repeat still match?',
+  ]} />
+  <MeasureAgain />
+</Lab>

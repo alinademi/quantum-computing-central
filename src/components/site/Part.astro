@@ -1,0 +1,16 @@
+---
+// A part of a page under its heading.
+interface Props { id: string; title: string; class?: string; [attr: string]: unknown }
+const { id, title, class: className, ...rest } = Astro.props;
+---
+<section id={id} class:list={['part', className]} aria-labelledby={`h-${id}`} {...rest}>
+  <h2 id={`h-${id}`} class="lesson-h2">{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s6) }
+  /* A search hides the parts above, so the one with the results moves up to the box. */
+  :global(main.searching) .part { margin-top: var(--s4) }
+  h2 { overflow-wrap: anywhere }
+</style>

@@ -1,0 +1,97 @@
+---
+// All lessons: the topics, and in each its paths and its "More lessons" (the lessons on no path).
+// One press on a topic shows everything in it. Radios, so it works without JavaScript.
+// From 64rem the topics are a list on the left and the picked one's paths are on the right; under that the topic opens in place
+// and its name stays on top while the reader scrolls inside it.
+import Track from './Track.astro';
+import Trail from './Trail.astro';
+import { regions, lines, stops, isOpen } from '../../lib/curriculum.ts';
+import { lineTopic } from '../../lib/line-topic.ts';
+const start = lines.findIndex((l) => l.name === 'First steps');
+// Readers never see how many are still to come: the number of paths is said only when every lesson is out.
+const all = [...stops.keys()].every(isOpen);
+const topics = regions.map((r) => {
+  const paths = lines.flatMap((l, i) => (lineTopic(l) === r.id ? [i] : []));
+  // A lesson on no path that is not out is not listed: it has no place to show yet.
+  const more = [...stops.values()].filter((s) => s.region === r.id && !s.lines.length && isOpen(s.id));
+  const note = all ? `${paths.length} ${paths.length === 1 ? 'path' : 'paths'}`
+    : more.length || paths.some((i) => lines[i].stops.some(isOpen)) ? '' : 'Coming soon';
+  return { ...r, paths, picked: paths.includes(start) ? start : paths[0], more, note };
+});
+// The topic of First steps is open at the start.
+const first = start < 0 ? topics[0].id : lineTopic(lines[start]);
+---
+{/* With no such lesson out, /map/#no-path shows the normal page. */}
+{topics.some((t) => t.more.length > 0) && <span id="no-path"></span>}
+<p class="back"><a class="text-link" href="/map/">All topics</a></p>
+<div class="topics" role="group" aria-label="Topics" style={`--n: ${topics.length}`}>
+  {topics.map((t) => (
+    <div class="topic" style={`--c: var(--r-${t.id})`}>
+      <label class="radio-label topic-tab">
+        <input type="radio" name="topic" value={t.id} checked={t.id === first} autocomplete="on" />
+        <span class="ring" aria-hidden="true"></span>
+        <span class="name">{t.name}</span>
+        {t.note && <span class="n">{t.note}</span>}
+      </label>
+      <div class="topic-paths">
+        <h2 class="title visually-hidden" id={`topic-${t.id}`}>{t.name}</h2>
+        {t.paths.map((i) => <Track index={i} topic={t.id} picked={i === t.picked} />)}
+        {t.more.length > 0 && (
+          <section class="more" aria-labelledby={`more-${t.id}`}>
+            <h3 id={`more-${t.id}`}>More lessons</h3>
+            <Trail stops={t.more} group={t.name} plain />
+          </section>
+        )}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .topics { margin-top: var(--s4) }
+  .topic { border-top: 1px solid var(--rule) }
+  .topic-tab { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); min-height: 3rem; padding: .625rem .875rem; line-height: 1.3 }
+  .topic-tab:hover { background: var(--plate) }
+  .topic-tab:has(:checked) { position: sticky; top: var(--bar-h, 0px); z-index: 2; background: var(--fill); color: var(--on-brand) }
+  /* The sticky header slid away: the name takes the top. */
+  :global(body:has(> header[data-away]:not(:focus-within))) .topic-tab { top: 0 }
+  .ring { flex: none; width: 1.125rem; height: 1.125rem; border: 5px solid var(--c); border-radius: 50%; background: var(--paper) }
+  /* With large text the count goes under the name, not beside a name squeezed to one letter a line. */
+  .name { flex: 1 1 min(6em, 55%); min-width: 0 }
+  .n { font-size: var(--text-m); font-weight: 400 }
+  .topic-paths { display: none; min-width: 0; padding: 0 0 var(--s5); container-type: inline-size }
+  .topic-tab:has(:checked) + .topic-paths { display: block }
+  /* A jump or a focus must not end under the topic's name. */
+  .topic-paths :global(:is(a, button, li, h3, input)) { scroll-margin-top: 4rem }
+  .more { padding-top: var(--s4) }
+  .more h3 { font-size: var(--text-l); letter-spacing: -.015em; margin-bottom: var(--s3) }
+  .title:not(.visually-hidden), :global(main.searching) .title { font-size: clamp(1.375rem, 1rem + 1vw, 1.625rem); margin-top: var(--s4) }
+  .back { display: none; margin-top: var(--s3) }
+  /* A search shows every topic that has a match, one under the other, each under its name. */
+  :global(main.searching) .topic-tab { display: none }
+  :global(main.searching) .topic-paths { display: block }
+  :global(main.searching) .title { all: revert; display: flex; align-items: center; gap: var(--s2) }
+  /* /map/#no-path: only the lessons on no path. Without JavaScript, /map/#<lesson> shows that lesson's topic the same way.
+     The "All topics" link goes back. */
+  :global(main:not(.searching):has(#no-path:target)) .back,
+  :global(main:not(.scripted):has(.trail .stop:target)) .back { display: block }
+  :global(main:not(.searching):has(#no-path:target)) .topic-tab,
+  :global(main:not(.searching):has(#no-path:target) .track),
+  :global(main:not(.searching):has(#no-path:target)) .topic:not(:has(.more)),
+  :global(main:not(.scripted):has(.trail .stop:target)) .topic-tab,
+  :global(main:not(.scripted):has(.trail .stop:target)) .topic:not(:has(:global(.stop:target))) { display: none }
+  :global(main:not(.searching):has(#no-path:target)) .topic-paths,
+  :global(main:not(.scripted):has(.trail .stop:target)) .topic:has(:global(.stop:target)) .topic-paths { display: block }
+  :global(main:not(.searching):has(#no-path:target)) .title,
+  :global(main:not(.scripted):has(.trail .stop:target)) .topic:has(:global(.stop:target)) .title { all: revert }
+  @media (forced-colors: active) { .topic-tab:has(:checked) .name { text-decoration: underline } }
+  @media (scripting: none) { .topic-tab:has(:checked) { position: static } }
+
+  @media (min-width: 64rem) {
+    .topic-tab:has(:checked) { position: relative; top: 0; border-radius: var(--r) }
+    :global(main:not(.searching):not(:has(#no-path:target)):is(.scripted, :not(:has(.trail .stop:target)))) .topics { display: grid; grid-template-columns: minmax(0, min(17rem, 35%)) minmax(0, 1fr); grid-template-rows: repeat(var(--n), auto) 1fr; column-gap: min(var(--s6), 6%); align-items: start }
+    :global(main:not(.searching):not(:has(#no-path:target)):is(.scripted, :not(:has(.trail .stop:target)))) .topic { display: contents }
+    :global(main:not(.searching):not(:has(#no-path:target)):is(.scripted, :not(:has(.trail .stop:target)))) .topic-tab { grid-column: 1; border-radius: var(--r) }
+    :global(main:not(.searching):not(:has(#no-path:target)):is(.scripted, :not(:has(.trail .stop:target)))) .topic-paths { grid-column: 2; grid-row: 1 / -1 }
+  }
+</style>

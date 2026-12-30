@@ -1,0 +1,17 @@
+---
+// "Just need one thing?": the Glossary and the newest blog post. The Timeline has its card below.
+import { getCollection } from 'astro:content';
+const post = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date)[0];
+---
+<section class="wrap cluster" aria-labelledby="one-title">
+  <h2 id="one-title" class="small-title">Just need one thing?</h2>
+  <ul class="cluster">
+    <li><a class="text-link" href="/words/">Look up a word</a></li>
+    {post && <li><a class="text-link" href={`/blog/${post.id}/`}>{post.data.title}</a></li>}
+  </ul>
+</section>
+
+<style>
+  section { gap: var(--s3) 3rem; padding-block: clamp(2.75rem, 4.6vw, 4.125rem) clamp(1rem, 2vw, 2rem) }
+  ul { gap: var(--s1) 1.875rem }
+</style>

@@ -1,0 +1,73 @@
+---
+// Overview, Core or Deep dive (saved and written in code as kid, student, engineer). CSS shows the matching Depth blocks; the choice is remembered across stops.
+// Tabs on the lower edge of the lesson's midnight top. StopLayout puts them first in the box around the text, so they stick only while it is read.
+const levels = [['kid', 'Overview'], ['student', 'Core'], ['engineer', 'Deep dive']];
+---
+<div class="levels midnight">
+  <fieldset class="dial">
+    <legend class="visually-hidden">Reading level</legend>
+    {/* The legend names the group; this is what is seen beside the tabs. On a phone the lesson top writes it above them (StopHead.astro). */}
+    <span class="name" aria-hidden="true">Reading level</span>
+    <div class="tabs">
+      {levels.map(([value, name]) => <label class="radio-label"><input type="radio" name="depth" value={value} checked={value === 'kid'} />{name}</label>)}
+    </div>
+  </fieldset>
+</div>
+
+<script>
+  const key = 'qce-depth';
+  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="depth"]')];
+  try { const v = localStorage.getItem(key); const r = radios.find((x) => x.value === v); if (r) r.checked = true; } catch {}
+  radios.forEach((r) => r.addEventListener('change', () => { try { localStorage.setItem(key, r.value); } catch {} }));
+
+  const strip = document.querySelector<HTMLElement>('.levels');
+  if (strip) {
+    const root = document.documentElement, head = document.querySelector<HTMLElement>('main .page-head')!, header = document.querySelector<HTMLElement>('body > header')!;
+    const wide = matchMedia('(min-width: 64rem)');
+    // The room the site header takes while it sticks: none when wide, or when it is too tall to stick (SiteHeader.astro).
+    const barH = () => (wide.matches ? 0 : parseFloat(root.style.getPropertyValue('--bar-h')) || 0);
+    const measure = () => requestAnimationFrame(() => { // after the header has measured itself
+      const h = strip.offsetHeight;
+      root.style.setProperty('--tabs-h', h + 'px'); // the lesson top keeps this much room for the tabs
+      strip.toggleAttribute('data-tall', barH() + h > innerHeight * 0.4); // the header's own rule: never fill the window
+    });
+    const watch = new ResizeObserver(measure);
+    watch.observe(strip);
+    watch.observe(header);
+    addEventListener('resize', measure);
+    // Another level has another length: from deep in the text, go back to its start, where the tabs stand on the lesson top.
+    radios.forEach((r) => r.addEventListener('change', () => {
+      const now = strip.getBoundingClientRect(), own = head.getBoundingClientRect().bottom - now.height; // own: the tabs' place when not stuck
+      if (own < Math.max(now.top, 0)) scrollBy(0, own - barH());
+    }));
+  }
+</script>
+
+<style>
+  /* The midnight behind the tabs is the lesson top's, so it shows only once they stick. Pulled up onto the top by its own height; full width on a phone. */
+  .levels { position: sticky; top: var(--bar-h, 0px); z-index: 3; margin: calc(-1 * (var(--tabs-h) + var(--head-gap))) calc(-1 * var(--gut-r)) var(--head-gap) calc(-1 * var(--gut-l)); padding: var(--s2) var(--gut-r) 0 var(--gut-l); transition: top .2s ease-out }
+  /* The sticky header slid away: the tabs take the top. */
+  :global(body:has(> header[data-away]:not(:focus-within))) .levels { top: 0 }
+  .levels[data-tall] { position: static }
+  .dial { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0 }
+  .name { display: none; align-self: center; font-weight: 600 }
+  .tabs { display: flex; flex: 1; flex-wrap: wrap; align-items: flex-end; gap: var(--s1); min-width: 0 }
+  label { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-height: 2.875rem; padding: .25rem var(--s1); border-top: .3125rem solid transparent; border-radius: calc(2 * var(--r)) calc(2 * var(--r)) 0 0; background: var(--brand-2); overflow-wrap: break-word }
+  label:hover { background: color-mix(in srgb, var(--brand-2), var(--on-brand) 12%) }
+  /* The chosen tab is the page's own paper, taller, with a copper edge, and joins the text under it. */
+  label:has(:checked) { min-height: 3.375rem; border-top-color: var(--trail); background: var(--paper); color: var(--ink); font-weight: 700 }
+  @media (min-width: 40rem) {
+    .name { display: block }
+    .tabs { flex: 0 1 auto; gap: var(--s2) }
+    label { flex: 0 0 auto; min-width: 7rem; padding-inline: 1.25rem }
+  }
+  @media (min-width: 64rem) { .levels { top: 0 } }
+  /* With no script the header's height is unknown, so on a narrow screen the tabs scroll away like any block. */
+  @media (max-width: 63.99rem) and (scripting: none) { .levels { position: static } }
+  @media print { .levels { position: static } }
+  /* Paper has no midnight, and forced colors drop it: no tab is filled, and the chosen level is underlined. */
+  @media print, (forced-colors: active) {
+    label, label:hover, label:has(:checked) { background: none; color: var(--on-brand) }
+    label:has(:checked) { text-decoration: underline }
+  }
+</style>

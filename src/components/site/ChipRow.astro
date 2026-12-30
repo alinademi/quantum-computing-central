@@ -1,0 +1,32 @@
+---
+// A row of filter chips: the topics on All lessons, the kinds of event on the timeline.
+// On a phone it is one row that scrolls sideways; from 40rem it wraps. The page styles its own chips.
+interface Props { class?: string; label: string; [attr: string]: unknown }
+const { class: className, label, ...rest } = Astro.props;
+---
+<div class:list={['chip-row', className]} role="group" aria-label={label} {...rest}><slot /></div>
+
+<script>
+  // A partly shown chip stays partly shown on focus: bring a keyboard-focused one wholly in.
+  for (const row of document.querySelectorAll('.chip-row')) row.addEventListener('focusin', (e) => {
+    const chip = e.target as HTMLElement;
+    if (chip.matches(':focus-visible')) chip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+</script>
+
+<style>
+  /* The focus ring sits inside the chip, so the scroll box never clips it. */
+  .chip-row { display: flex; align-items: flex-start; gap: var(--s2); flex-basis: 100%; min-width: 0; max-width: 100%; overflow-x: auto; padding-bottom: var(--s1); scrollbar-width: thin }
+  .chip-row > :global(*) { flex: none; max-width: 100% }
+  .chip-row > :global(:focus-visible) { outline-offset: -4px }
+  /* An outline button that is off only tints under the pointer: ink would look as if it were on. */
+  .chip-row > :global(.btn-line[aria-pressed="false"]:hover) { background: var(--plate); color: var(--ink) }
+  /* Inside a pressed chip the ring takes the text's color, so it still shows on the fill. */
+  .chip-row > :global([aria-pressed="true"]:focus-visible) { outline-color: currentColor }
+  @media (min-width: 40rem) {
+    .chip-row { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0 }
+    .chip-row > :global(*) { flex: 0 1 auto }
+    .chip-row > :global(:focus-visible) { outline-offset: 3px }
+    .chip-row > :global([aria-pressed="true"]:focus-visible) { outline-color: var(--signal) }
+  }
+</style>

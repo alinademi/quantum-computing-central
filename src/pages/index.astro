@@ -1,0 +1,18 @@
+---
+// Home: one start, the live double slit, First steps, four places to go next, how a lesson works, two single things and five more ways in.
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import Path from '../components/home/Path.astro';
+import Goals from '../components/home/Goals.astro';
+import Steps from '../components/home/Steps.astro';
+import OneThing from '../components/home/OneThing.astro';
+import WaysIn from '../components/home/WaysIn.astro';
+---
+<Layout description="Free, hands-on quantum computing lessons. Explore lessons with interactive models and simulations in your browser." jsonLd={[{ '@type': 'WebSite', name: 'Quantum Computing Central', url: new URL('/', Astro.site).href }]}>
+  <Hero />
+  <Path />
+  <Goals />
+  <Steps />
+  <OneThing />
+  <WaysIn />
+</Layout>

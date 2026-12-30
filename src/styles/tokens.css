@@ -1,0 +1,55 @@
+/* Design tokens: every color, font, size and space on the site. Change them here only. */
+:root {
+  --paper: #ffffff; --plate: #eef4f6; --ink: #0a1f2d; --ink-2: #45596a; --rule: #d3dfe4;
+  /* --signal is the copper accent in text and lab marks; --hot is the red one beside it. */
+  --signal: #a34a12; --on-signal: #ffffff; --hot: #8e0c38;
+  --btn: #ffad72; --btn-hover: #ffc397; --on-btn: #081825;
+  --trail: #b8591c; /* the thin path lines */
+  --quantum: #0b7a75; /* teal, beside the copper in drawings */
+  /* The midnight blue of the header and the page tops (--brand-2 is its hover), with white, quiet and copper text on it. The same in both themes; --on-brand is also the white on --fill. */
+  --brand: #0c2231; --brand-2: #1c3d50; --on-brand: #ffffff; --on-brand-2: #b9cad3; --brand-accent: #ffad72;
+  --fill: #12394f; --fill-hover: #1f4f69; /* the second button */
+  --shade: rgb(10 31 45 / .24); /* the shadow under a picture */
+  /* The home sphere, teal on the midnight top: its labels and the state. The same in both themes. */
+  --ball-label: #e6f4f3; --ball-state: #53e5da;
+  --soon: #6c8391; /* dashed lines and dots of a planned lesson */
+  --off: #778e9b; /* a name that cannot be pressed, on --plate: about 3 to 1 */
+  /* Topic colors: dots and lines only, never text. */
+  --r-math: #c2709c; --r-foundations: #6076fc; --r-circuits: #c8331a; --r-algorithms: #047139; --r-theory: #6d8602; --r-information: #a10350;
+  --r-protocols: #0000a3; --r-networks: #786101; --r-hardware: #025d6b; --r-qec: #058ed6; --r-software: #791fc5; --r-industry: #565d78;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --dots: var(--sans); /* the old dot font is gone; lab styles still name this token for their big numbers */
+  --max: 74rem; --read: 39rem; --gut: min(1rem, 5vw);
+  --gut-l: max(var(--gut), env(safe-area-inset-left, 0px)); --gut-r: max(var(--gut), env(safe-area-inset-right, 0px)); /* the gutters, clear of a phone's notch */
+  --tap: 44px; /* the smallest comfortable target */
+  --s1: .25rem; --s2: .5rem; --s3: 1rem; --s4: 1.375rem; --s5: 2.25rem; --s6: 3.5rem; --s7: 5rem;
+  /* Text sizes: notes, small, medium, body, large (leads and lesson text) and two heading steps. Fluid page and section titles are in base.css. */
+  --text-xs: .875rem; --text-s: .9375rem; --text-m: 1rem; --text: 1.0625rem; --text-l: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.375rem;
+  --r: 6px;
+  --line: 2px; /* the path lines and everything drawn like them */
+  --head-gap: clamp(1.5rem, 2.4vw, 2.125rem); /* under a page's midnight top */
+  --tabs-h: 3.875rem; /* the reading level tabs on a lesson top; their script sets the real height */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #081825; --plate: #102736; --ink: #f4f2ea; --ink-2: #a9bcc6; --rule: #26414f;
+    --signal: #ffad72; --on-signal: #081825; --hot: #ff5c7a; --trail: #ffad72; --quantum: #53e5da;
+    --shade: rgb(2 8 14 / .6); --fill: #1c3d50; --fill-hover: #285468; --soon: #7f95a1; --off: #5d7280;
+    --r-math: #b24d8a; --r-foundations: #9aaffe; --r-circuits: #ea6d56; --r-algorithms: #42c070; --r-theory: #adcd4a; --r-information: #ec6e97;
+    --r-protocols: #4a86ad; --r-networks: #f0c630; --r-hardware: #09bfd9; --r-qec: #6bc0ff; --r-software: #9859e1; --r-industry: #9ea4b8;
+    color-scheme: dark;
+  }
+}
+/* Screen only: a saved dark choice must not put pale text on white paper. */
+@media screen {
+  :root[data-theme="dark"] {
+    --paper: #081825; --plate: #102736; --ink: #f4f2ea; --ink-2: #a9bcc6; --rule: #26414f;
+    --signal: #ffad72; --on-signal: #081825; --hot: #ff5c7a; --trail: #ffad72; --quantum: #53e5da;
+    --shade: rgb(2 8 14 / .6); --fill: #1c3d50; --fill-hover: #285468; --soon: #7f95a1; --off: #5d7280;
+    --r-math: #b24d8a; --r-foundations: #9aaffe; --r-circuits: #ea6d56; --r-algorithms: #42c070; --r-theory: #adcd4a; --r-information: #ec6e97;
+    --r-protocols: #4a86ad; --r-networks: #f0c630; --r-hardware: #09bfd9; --r-qec: #6bc0ff; --r-software: #9859e1; --r-industry: #9ea4b8;
+    color-scheme: dark;
+  }
+}

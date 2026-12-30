@@ -1,0 +1,73 @@
+---
+// The midnight top of the home page: one promise, one button to step 1 of First steps, and a qubit on the Bloch sphere, drawn as in its lesson.
+import { START } from '../tools/bloch-draw.ts';
+---
+<section class="hero midnight" aria-labelledby="hero-title">
+  <div class="wrap layout">
+    <div class="hero-in">
+      <h1 id="hero-title" class="page-name">Learn quantum computing <b>one measurement at a time.</b></h1>
+      <p class="lead">New to quantum? Press start. Free. No account. No math to start.</p>
+      <p><a class="text-link" href="/map/">I know the basics, show all lessons</a></p>
+      <p class="actions"><a class="btn" href="/learn/probabilistic-bits/" data-start>Start learning <span aria-hidden="true">→</span></a></p>
+    </div>
+    <figure>
+      <canvas role="img" tabindex="0" aria-label={`A qubit state drawn on the Bloch sphere: 0 at the top, 1 at the bottom, and the state ${START.theta} degrees down from 0, toward |+i⟩. Drag, press or use the arrow keys to turn it.`}></canvas>
+      <figcaption>Up means 0. Down means 1.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import { drawSphere, drawGlobe, onDrag, START } from '../tools/bloch-draw.ts';
+  import { wrap } from '../../lib/sims/bloch.ts';
+  import { fit, token, onResize } from '../../lib/draw.ts';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero canvas')!;
+  // The top is midnight in both themes, so these colors do not change with the theme.
+  const teal = token('--ball-state');
+  const col = { rule: teal, ink2: teal, ink: token('--ball-label'), signal: token('--ball-state'), hot: token('--brand-accent'), plate: token('--brand') };
+  let { theta, phi, yaw, tilt } = START;
+  let ctx: CanvasRenderingContext2D | null = null, w = 0, h = 0;
+  const draw = () => { if (ctx && w) drawSphere(ctx, { w, h }, { theta, phi }, { yaw, tilt }, col, drawGlobe); };
+  // A drag sends more moves than the screen shows frames: draw once a frame.
+  let frame = 0;
+  const turn = (y: number, t: number) => { yaw = wrap(y); tilt = Math.max(-90, Math.min(90, t)); frame ||= requestAnimationFrame(() => { frame = 0; draw(); }); };
+
+  onDrag(canvas, () => ({ yaw, tilt }), turn);
+  // Arrow keys and one press do what a drag does.
+  canvas.addEventListener('keydown', (e) => {
+    const step = ({ ArrowLeft: [15, 0], ArrowRight: [-15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] } as Record<string, number[]>)[e.key];
+    if (!step) return;
+    e.preventDefault();
+    turn(yaw + step[0], tilt + step[1]);
+  });
+  let down = [0, 0];
+  canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('click', (e) => { if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) turn(yaw - 30, tilt); });
+
+  const size = () => { ({ ctx, w, h } = fit(canvas)); draw(); };
+  onResize(canvas, size);
+  size();
+  document.fonts.ready.then(draw); // the labels use the web fonts
+</script>
+
+<style>
+  .hero { padding-block: .75rem var(--s5) }
+  @media screen { .hero { background: radial-gradient(46rem 19rem at 76% 58%, color-mix(in srgb, var(--ball-state) 15%, var(--brand)), var(--brand)) var(--brand) } }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) }
+  h1 { max-width: 9.2em; font-size: clamp(2.375rem, 4.7vw, 4rem) } /* larger than other page names */
+  .lead { max-width: var(--read); margin-top: clamp(1.125rem, 1.8vw, 1.625rem) }
+  .actions { margin-top: var(--s3) }
+  .btn { min-height: 3.375rem; padding-inline: min(1.75rem, 7vw); font-size: 1.1875rem; font-weight: 700 }
+  figure { justify-self: center; width: min(100%, 24rem) }
+  /* A finger going up or down scrolls the page; sideways turns the sphere. */
+  canvas { width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y }
+  canvas:active { cursor: grabbing }
+  figcaption { text-align: center; font-size: var(--text-m); font-weight: 600; line-height: 1.35 }
+  /* The sphere is drawn by script, in light colors for midnight: without script or on paper there is no picture and no line about it. */
+  @media print, (scripting: none) { figure { display: none } }
+  @media (min-width: 64rem) {
+    .layout { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s5) }
+    figure { width: min(34vw, 28rem); align-self: center; margin: -1rem 1rem 0 0 }
+  }
+</style>

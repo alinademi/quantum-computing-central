@@ -1,0 +1,11 @@
+---
+// Links to the parts of a long page. A search hides the parts, or moves them up, so these wait too.
+interface Props { links: string[][] }
+---
+<nav class="jump cluster at-rest" aria-label="Parts">
+  {Astro.props.links.map(([id, name]) => <a class="text-link" href={`#${id}`}>{name}</a>)}
+</nav>
+
+<style>
+  .jump { column-gap: var(--s5) }
+</style>

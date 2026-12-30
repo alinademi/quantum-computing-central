@@ -1,0 +1,27 @@
+---
+// One card of "More ways in": a small drawing, a name and a line, all one link. The shapes come in from the strip.
+interface Props { href: string; name: string; line: string }
+const { href, name, line } = Astro.props;
+---
+<li>
+  <a class="card-link" href={href}>
+    <svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke-linecap="round"><slot /></svg>
+    <h3>{name}</h3>
+    <p>{line}</p>
+  </a>
+</li>
+
+<style>
+  li { min-width: 0; container-type: inline-size }
+  a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1) }
+  svg { width: 100%; height: auto; margin-bottom: var(--s2); background: var(--plate); border: 1px solid var(--rule); border-radius: .75rem }
+  h3 { font-size: var(--text-l); line-height: 1.25; letter-spacing: -.01em }
+  p { color: var(--ink-2) }
+  /* A card as wide as the page (a phone): the drawing sits beside the words. */
+  @container (min-width: 18em) {
+    a { grid-template-columns: 7rem minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s3) }
+    svg { grid-row: 1 / -1; align-self: center; margin: 0 }
+    h3 { grid-row: 2 }
+    p { grid-row: 3 }
+  }
+</style>

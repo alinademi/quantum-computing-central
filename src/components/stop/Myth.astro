@@ -1,0 +1,18 @@
+---
+// Every stop opens by breaking one common myth.
+interface Props { claim: string; truth: string }
+const { claim, truth } = Astro.props;
+---
+<aside class="myth" aria-label="Myth trap">
+  <p class="label">Myth trap</p>
+  <p class="claim"><s>{claim}</s></p>
+  <p class="truth">{truth}</p>
+</aside>
+
+<style>
+  .myth { margin-top: var(--s5); max-width: var(--read) }
+  .label { font-size: var(--text-xl); color: var(--ink) }
+  .claim { margin-top: var(--s2); font-size: clamp(1.1875rem, 1.6vw, 1.375rem); font-weight: 600; line-height: 1.35 }
+  s { text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 3px }
+  .truth { margin-top: var(--s2); font-size: var(--text-l); line-height: 1.6 }
+</style>

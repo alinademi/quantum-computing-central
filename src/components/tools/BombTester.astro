@@ -1,0 +1,267 @@
+---
+import { stableId } from '../../lib/uid.ts';
+// Tests imaginary bombs one photon at a time: each dot is one bomb, each result a Born-rule draw from the exact amplitudes in sims/bomb-tester.ts.
+import { room } from '../../lib/room.ts';
+import { BATCH, CAP, N_MIN, N_MAX, pileNames, longest, describe, diagramText, rounds, runText, turnLabel, turnNote } from '../../lib/sims/bomb-tester.ts';
+const uid = stableId('bt-', Astro.url.pathname);
+const N0 = 10;
+// A dud: the lesson's guess asks what a live bomb does.
+const BOMB0: 'live' | 'dud' = 'dud';
+// Two letters stand for the coloured dot before each name, or the kept room wraps later than the name does.
+const names = (i: number) => (['basic', 'zeno'] as const).flatMap((m) => (['live', 'dud'] as const).map((b) => `nn ${pileNames(m, b)[i]}`));
+const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: pileNames('basic', BOMB0)[i] }));
+---
+<qce-bomb-tester class="tool" data-n={N0}>
+  <div class="setup">
+    <div data-show="basic">
+      <svg class="mz" viewBox="0 0 300 200" role="img" aria-label={diagramText('basic', BOMB0, N0)}>
+        <path class="beam" d="M14 40H220V140M70 40V140H262M220 140V176" />
+        <path class="split" d="M59 29l22 22M209 129l22 22" />
+        <path class="mirror" d="M209 29l22 22M59 129l22 22" />
+        <rect class="det" x="262" y="128" width="24" height="24" rx="4" />
+        <rect class="det" x="208" y="176" width="24" height="20" rx="4" />
+        <g class:list={["bomb", BOMB0]} data-bomb-icon>
+          <path d="M153 130q6-8 12-6" />
+          <circle cx="145" cy="140" r="12" />
+        </g>
+        <text x="6" y="64">photon</text>
+        <text x="286" y="120" text-anchor="end">bright</text>
+        <text x="238" y="192">dark</text>
+        <text x="145" y="172" text-anchor="middle" data-bomb-label>dud</text>
+      </svg>
+    </div>
+    <div data-show="zeno" hidden>
+      <svg class="zn" viewBox="0 0 300 104" role="img" aria-label={diagramText('zeno', BOMB0, N0)}>
+        <text x="119" y="12" text-anchor="middle" data-rounds>{rounds(N0)}</text>
+        <rect class="loop" x="36" y="20" width="166" height="54" rx="8" />
+        <path class="beam" d="M32 47H232" />
+        <rect class="box" x="44" y="29" width="98" height="36" rx="5" />
+        <text x="93" y="52" text-anchor="middle" data-turn>{turnLabel(N0)}</text>
+        <g class:list={["bomb", BOMB0]} data-bomb-icon>
+          <path d="M180 37q6-8 12-6" />
+          <circle cx="172" cy="47" r="12" />
+        </g>
+        <rect class="box" x="232" y="29" width="50" height="36" rx="5" />
+        <path class="meter" d="M243 57a14 14 0 0 1 28 0M257 57l8-14" />
+        <text x="2" y="52">|0⟩</text>
+        <text x="172" y="96" text-anchor="middle" data-bomb-label>dud</text>
+        <text x="257" y="96" text-anchor="middle">0 or 1?</text>
+      </svg>
+      <div class="turns">
+        <div class="row">
+          <label for={`${uid}-n`}>Rounds, N</label>
+          <output for={`${uid}-n`} class="doto">{N0}</output>
+        </div>
+        <input id={`${uid}-n`} type="range" min={N_MIN} max={N_MAX} step="1" value={N0} />
+        <p class="turn-note" data-turn-note>{turnNote(N0)}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-controls">
+    <fieldset>
+      <legend class="label">Bomb</legend>
+      <label><input type="radio" name={`${uid}-bomb`} value="live" /> Live</label>
+      <label><input type="radio" name={`${uid}-bomb`} value="dud" checked /> Dud</label>
+    </fieldset>
+    <fieldset>
+      <legend class="label">Method</legend>
+      <label><input type="radio" name={`${uid}-method`} value="basic" checked /> One pass</label>
+      <label><input type="radio" name={`${uid}-method`} value="zeno" /> Many small turns (Zeno)</label>
+    </fieldset>
+  </div>
+
+  <p><button class="btn btn-sm" type="button" data-run data-wide={[0, BATCH, CAP].map(runText).join('\n')}>{runText(0)}</button></p>
+
+  <div class="piles">
+    {cols.map((c, i) => (
+      <figure class={c.k}>
+        <canvas aria-hidden="true"></canvas>
+        <figcaption><div data-room={room(names(i))}><span data-name>{c.name}</span></div> <b class="doto" data-count>0</b></figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <p class="tool-readout" aria-live="polite" data-room={room([longest('basic', BOMB0, N0)])}>{describe('basic', BOMB0, N0, [0, 0, 0])}</p>
+
+  <p class="note">Each dot is one bomb, tested by one photon. Every result is a random draw that follows the Born rule. The dashed line is where the exact chance says each pile should reach. Ideal parts: no photon is lost. No real bombs: labs test the idea with photons and no bombs.</p>
+</qce-bomb-tester>
+
+<script>
+  import { BATCH, CAP, pileNames, odds, shot, describe, diagramText, rounds, runText, turnLabel, turnNote, valueText, pile, dotAt, type Bomb, type Method } from '../../lib/sims/bomb-tester.ts';
+  import { longest } from '../../lib/sims/bomb-tester.ts';
+  import { keepRoom } from '../../lib/room.ts';
+  import { quiet, tell } from '../../lib/quiet.ts';
+  import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
+
+  const COLOR = ['hot', 'signal', 'ink2'] as const;
+
+  class BombTester extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const $$ = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      const range = $<HTMLInputElement>('input[type="range"]'), out = $<HTMLOutputElement>('output');
+      const run = $<HTMLButtonElement>('[data-run]'), readout = $('.tool-readout');
+      const figs = $$<HTMLElement>('.piles figure').map((f) => ({
+        canvas: f.querySelector('canvas')!, count: f.querySelector('[data-count]')!, name: f.querySelector('[data-name]')!,
+        ctx: null as CanvasRenderingContext2D | null, w: 0, h: 0,
+      }));
+
+      // The radios say the start: a browser may also restore them on Back.
+      let method: Method = 'basic', bomb: Bomb = $<HTMLInputElement>('input[value="dud"]').checked ? 'dud' : 'live', n = +range.value;
+      // results[k] is the result for bomb k: 0 boom, 1 safe proof, 2 other. Only the first `shown` are drawn.
+      const results = new Uint8Array(CAP);
+      let made = 0, shown = 0, raf = 0, seen = false, started = false;
+
+      const counts = () => {
+        const c = [0, 0, 0];
+        for (let k = 0; k < shown; k++) c[results[k]]++;
+        return c;
+      };
+
+      const paint = () => {
+        const p = palette(), exact = odds(method, bomb, n), c = counts();
+        figs.forEach((f, i) => {
+          if (!f.ctx) return;
+          const { ctx, w, h } = f, g = pile(w, h - 5, Math.max(made, 1), 16), r = g.pitch * 0.36;
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = p.rule; ctx.fillRect(0, h - 1, w, 1);
+          for (let k = 0, j = 0; k < shown; k++) {
+            if (results[k] !== i) continue;
+            const [x, y] = dotAt(j++, g, h);
+            dot(ctx, x, y, r, p[COLOR[i]]);
+          }
+          if (shown > 0) {
+            // Where the pile should reach: the exact chance times the bombs tested, in rows of dots.
+            const y = Math.max(1, h - (exact[i] * shown / g.cols) * g.pitch);
+            ctx.strokeStyle = p.ink; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); ctx.setLineDash([]);
+          }
+          f.count.textContent = String(c[i]);
+        });
+      };
+
+      const say = () => tell(readout, describe(method, bomb, n, counts()), shown < made);
+
+      const label = () => { run.textContent = runText(made); };
+
+      const step = () => {
+        raf = 0;
+        shown = reduceMotion() ? made : Math.min(made, shown + 2);
+        paint();
+        say();
+        if (shown < made && seen) raf = requestAnimationFrame(step);
+      };
+      const kick = () => { if (!raf && seen && shown < made) raf = requestAnimationFrame(step); };
+
+      const fire = () => {
+        if (made >= CAP) { made = 0; shown = 0; }
+        const end = Math.min(CAP, made + BATCH);
+        for (; made < end; made++) results[made] = shot(method, bomb, n, Math.random);
+        label();
+        if (reduceMotion() || !seen) { shown = made; paint(); }
+        say(); kick();
+      };
+
+      const setup = () => {
+        const live = bomb === 'live';
+        $$<HTMLElement>('[data-show]').forEach((el) => { el.hidden = el.dataset.show !== method; });
+        $$<SVGGElement>('[data-bomb-icon]').forEach((g) => g.classList.toggle('dud', !live));
+        $$<SVGTextElement>('[data-bomb-label]').forEach((t) => { t.textContent = live ? 'live bomb' : 'dud'; });
+        $('[data-turn]').textContent = turnLabel(n);
+        $('[data-turn-note]').textContent = turnNote(n);
+        $('[data-rounds]').textContent = rounds(n);
+        $('svg.mz').setAttribute('aria-label', diagramText('basic', bomb, n));
+        $('svg.zn').setAttribute('aria-label', diagramText('zeno', bomb, n));
+        out.textContent = String(n);
+        range.setAttribute('aria-valuetext', valueText(n));
+        pileNames(method, bomb).forEach((name, i) => { figs[i].name.textContent = name; });
+      };
+
+      const change = () => {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        made = 0; shown = 0;
+        setup();
+        if (started) fire(); else { paint(); label(); say(); }
+        // After the new words: the old ones leave no hole.
+        keepRoom(readout, longest(method, bomb, n));
+      };
+
+      this.addEventListener('change', (e) => {
+        const t = e.target as HTMLInputElement;
+        if (t.type !== 'radio') return;
+        if (t.value === 'live' || t.value === 'dud') bomb = t.value;
+        else method = t.value as Method;
+        change();
+      });
+      // A drag shows each step's words but speaks none.
+      quiet(range, readout);
+      range.addEventListener('input', () => { n = +range.value; change(); });
+      // The batch may have landed while the slider was held.
+      range.addEventListener('change', say);
+      run.addEventListener('click', () => { started = true; fire(); });
+
+      const size = () => {
+        figs.forEach((f) => { const r = fit(f.canvas); f.ctx = r.ctx; f.w = r.w; f.h = r.h; });
+        paint();
+      };
+      onResize($('.piles'), size);
+      onTheme(paint);
+      onSeen(this, (v) => {
+        seen = v;
+        if (v && !started) { started = true; fire(); }
+        else if (v) kick();
+      });
+      setup();
+      size();
+    }
+  }
+  customElements.define('qce-bomb-tester', BombTester);
+</script>
+
+<style>
+  .setup svg { width: 100%; max-width: 22rem; height: auto; margin-inline: auto; overflow: visible }
+  /* Both pictures stand in one cell, so picking a method moves nothing under them. */
+  .setup { display: grid }
+  .setup > div { grid-area: 1 / 1; align-self: center; display: grid; gap: var(--s3); min-width: 0 }
+  .setup > [hidden] { display: grid; visibility: hidden }
+  svg text { fill: var(--ink); font: 500 15px var(--mono) }
+  .beam { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 7 }
+  .split { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 4 3 }
+  .mirror { stroke: var(--ink); stroke-width: 4; stroke-linecap: round }
+  .det, .box { fill: var(--paper); stroke: var(--ink); stroke-width: 2 }
+  .loop { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .meter { fill: none; stroke: var(--ink); stroke-width: 2 }
+  .bomb circle { fill: var(--hot); stroke: var(--hot); stroke-width: 2 }
+  .bomb path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round }
+  .bomb.dud circle { fill: var(--paper); stroke: var(--ink-2); stroke-dasharray: 4 3 }
+
+  fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0 }
+  legend { float: left; width: 100%; margin-bottom: var(--s2); padding: 0 }
+  .tool-controls { align-items: start; gap: var(--s3) var(--s5) }
+  fieldset label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); cursor: pointer }
+  fieldset label:hover, fieldset label:has(:checked) { border-color: var(--ink) }
+  fieldset input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--signal) }
+
+  .turns { display: grid; gap: var(--s2); width: 100%; max-width: 32rem; margin-inline: auto }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3) }
+  .row output { font: 900 2rem/1 var(--dots) }
+  .turn-note { font: 500 .9375rem var(--mono); color: var(--ink-2) }
+
+  .piles { max-width: 36rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) }
+  .piles { grid-template-rows: repeat(3, auto) }
+  figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; gap: var(--s2); min-width: 0 }
+  canvas { height: 9rem }
+  figcaption { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: .1rem; font-size: .875rem; line-height: 1.3; color: var(--ink-2); overflow-wrap: anywhere }
+  figcaption [data-name]::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; border-radius: 50%; vertical-align: -.05rem }
+  .boom [data-name]::before { background: var(--hot) }
+  .safe [data-name]::before { background: var(--signal) }
+  .other [data-name]::before { background: var(--ink-2) }
+  figcaption b { font-size: 1.5rem; line-height: 1.1; color: var(--ink) }
+  .note { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
+
+  @media (min-width: 40rem) {
+    canvas { height: 11rem }
+    figcaption { font-size: .9375rem }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+// One word's page: definition, notation, example, mistake, lessons and sources.
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageTop from '../../components/site/PageTop.astro';
+import Row from '../../components/site/Row.astro';
+import { stop, regionName, href, isOpen } from '../../lib/curriculum.ts';
+import { loadWords, sources } from '../../lib/word-pages.ts';
+
+export async function getStaticPaths() {
+  return (await loadWords()).map((word) => ({ params: { slug: word.data.slug }, props: { word } }));
+}
+const { word } = Astro.props;
+const { Content } = await render(word);
+const { title, definition, lessons, sources: cited } = word.data;
+const open = lessons.filter(isOpen).map(stop);
+---
+<Layout title={title} description={definition}>
+  <PageTop title={title}>
+    <p class="label" slot="label"><a href="/words/">Glossary</a></p>
+    <p class="answer">{definition}</p>
+  </PageTop>
+  <div class="wrap word page-end">
+    <div class="word-text"><Content /></div>
+    <div>
+      {open.length > 0 && <section aria-labelledby="lessons-h">
+        <h2 id="lessons-h">Lessons</h2>
+        <ul>
+          {open.map((s) => <Row name={s.name} href={href(s.id)} color={`var(--r-${s.region})`}><span>{regionName(s.region)}</span></Row>)}
+        </ul>
+      </section>}
+      <section class="sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">Sources</h2>
+        <ul>
+          {cited.map(({ key, part, link }) => {
+            const s = sources.get(key)!;
+            return <li>{s.authors}{s.year !== '-' && ` (${s.year})`}, {s.title}: <a href={link}>{part}</a></li>;
+          })}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .word { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6) }
+  /* The definition is the page's answer, so it is larger than other leads. */
+  :global(.page-head) p.answer { line-height: 1.35 }
+  .label a { display: inline-block; min-height: 1.5rem }
+  .word-text { max-width: var(--read) }
+  .word-text > :global(*) { padding-top: var(--s3) }
+  .word-text > :global(h2) { padding-top: var(--s5) }
+  .word-text > :global(:first-child) { padding-top: 0 }
+  /* The example sits on pale blue: its heading and everything up to the next one. */
+  .word-text > :global(:is(#example, #example ~ :not(#common-mistake, #common-mistake ~ *))) { padding-inline: var(--s4); background: var(--plate) }
+  .word-text > :global(#example) { margin-top: var(--s5); padding-top: var(--s4) }
+  .word-text > :global(:has(+ #common-mistake)) { padding-bottom: var(--s4) }
+  section h2 { font-size: var(--text-2xl); margin-bottom: var(--s2) }
+  section + .sources { margin-top: var(--s5) }
+  .sources li { padding-block: var(--s2); font-size: var(--text-m); color: var(--ink-2) }
+  .sources a { color: var(--ink) }
+  @media (min-width: 64rem) { .word { grid-template-columns: minmax(0, var(--read)) minmax(0, 21rem); column-gap: var(--s7); align-items: start } }
+</style>

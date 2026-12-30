@@ -1,0 +1,54 @@
+---
+// A plate that holds one live tool, with a title and one line on what to try.
+import { labModels, validLabModels, type LabModel } from '../../lib/lab-model.ts';
+interface Props { title: string; intro: string; model: LabModel | LabModel[]; notShown?: string; source?: string }
+const { title, intro, model, notShown, source } = Astro.props;
+if (!validLabModels(model)) throw new Error('Lab requires a valid model: ' + title);
+const models = Array.isArray(model) ? model : [model];
+if (models.includes('Real data') && !source?.startsWith('https://')) throw new Error('Real data needs a source: ' + title);
+const id = 'lab-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<section class="lab" aria-labelledby={id}>
+  <header>
+    <p class="label">Lab</p>
+    <ul class="models" aria-label="Lab model">{models.map(m => <li title={labModels[m]}>{m}</li>)}</ul>
+    <h2 class="lesson-h2" id={id}>{title}</h2>
+    <p class="intro">{intro}</p>
+    {notShown && <p class="scope"><strong>Not shown:</strong> {notShown}</p>}
+    {source && <p class="scope"><a href={source}>Data source</a></p>}
+  </header>
+  <slot />
+</section>
+
+<script>
+  // A calculator empties its result when an input changes. Its panel keeps the height until it has a result again, so the page does not jump.
+  const panel = (e: Event) => (e.target as Element).closest('qce-calc-lab, qce-math-lab')?.querySelector<HTMLElement>('.panel');
+  for (const type of ['input', 'submit', 'reset']) {
+    // Capture runs before the calculator acts, bubble after it.
+    document.addEventListener(type, (e) => { const p = panel(e); if (p) p.style.minHeight = `${p.getBoundingClientRect().height}px`; }, true);
+    document.addEventListener(type, (e) => { const p = panel(e); if (p?.querySelector('[data-result]:not(:empty)')) p.style.minHeight = ''; });
+  }
+  // A kept height is right only at the width it was measured.
+  let wide = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === wide) return;
+    wide = innerWidth;
+    for (const p of document.querySelectorAll<HTMLElement>(':is(qce-calc-lab, qce-math-lab) .panel')) p.style.minHeight = '';
+  });
+</script>
+
+<style>
+  .lab { display: grid; gap: var(--s5); margin-top: var(--s6); padding: clamp(1.125rem, 2.2vw, 1.875rem); background: var(--plate); min-width: 0 }
+  header { display: grid; gap: var(--s2) }
+  .models { display: flex; flex-wrap: wrap; gap: var(--s1); list-style: none; padding: 0; margin: 0 }
+  .models li { font: 600 var(--text-xs)/1.4 var(--mono); padding: .25rem .5rem; border: 1px solid var(--rule); border-radius: var(--r); color: var(--ink) }
+  .scope { color: var(--ink-2); font-size: var(--text-xs); max-width: 52ch }
+  .intro { color: var(--ink-2); max-width: 34rem }
+  :global(.lab :is(qce-calc-lab, qce-math-lab) .panel) { align-content: start }
+
+  /* Until the reader guesses or uses the lab, a calculator's result is held back. It keeps its room, with words in it, so nothing moves. */
+  @media screen and (scripting: enabled) {
+    :global(.lab:has(qce-guess:not([data-done])) :is(qce-calc-lab, qce-math-lab) [data-result]) { visibility: hidden; position: relative }
+    :global(.lab:has(qce-guess:not([data-done])) :is(qce-calc-lab, qce-math-lab) [data-result]:not(:empty)::before) { content: "Guess first, or use the lab, to see the result."; visibility: visible; position: absolute; inset: 0 0 auto; color: var(--ink-2) }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+// The timeline: every event, oldest first, under its decade, on one line with a dot each (a classical reply is hollow).
+// Chips filter it by kind. Without JavaScript the chips stay hidden and every event shows. The slot sits above the first decade.
+import Part from '../site/Part.astro';
+import ChipRow from '../site/ChipRow.astro';
+import { events, kindLabel, registry } from '../../lib/timeline.ts';
+import { stop, href, isOpen } from '../../lib/curriculum.ts';
+const reg = registry();
+const eras = Map.groupBy(events, (e) => Math.floor(e.year / 10) * 10);
+// A claim and its classical replies are one chip, so a reply is never filtered away from its claim.
+const chips = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'reply']].map((kinds) => ({
+  kinds: kinds.join(' '),
+  word: kinds.length > 1 ? 'Claims and replies' : kindLabel[kinds[0] as keyof typeof kindLabel],
+  count: events.filter((e) => kinds.includes(e.kind)).length,
+}));
+---
+<div class="stack">
+  <ChipRow label="Kind of event" hidden>
+    <button type="button" class="btn btn-sm btn-line" data-kinds="" aria-pressed="true">All</button>
+    {chips.map((c) => <button type="button" class="btn btn-sm btn-line" data-kinds={c.kinds} aria-pressed="false">{c.word} ({c.count})</button>)}
+  </ChipRow>
+  <p class="found-line" id="found" aria-live="polite">{events.length} events</p>
+  <slot />
+</div>
+<div class="timeline">
+  {[...eras].map(([decade, list]) => (
+    <Part id={`years-${decade}`} title={`${decade}s`}>
+      <ol>
+        {list.map((e) => (
+          <li class="ev" data-kind={e.kind}>
+            <span class="dot" aria-hidden="true"></span>
+            <p class="when"><time datetime={String(e.year)}>{e.year}</time></p>
+            <div class="what">
+              <h3>{e.title}</h3>
+              <p class="kind">{kindLabel[e.kind]}</p>
+            </div>
+            <div class="text">
+              <p>{e.line}</p>
+              <p class="meta">
+                {e.lessons.some(isOpen) && (
+                  <span>Learn: {e.lessons.filter(isOpen).map((id, i) => <>{i > 0 && ', '}<a href={href(id)}>{stop(id).name}</a></>)}</span>
+                )}
+                <span>Source: {e.sources.map((k, i) => {
+                  const c = reg.get(k)!;
+                  const text = `${c.authors} ${c.year}`;
+                  return <>{i > 0 && '; '}{c.url ? <a href={c.url} rel="noopener">{text}</a> : text}</>;
+                })}</span>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Part>
+  ))}
+</div>
+
+<script>
+  const $$ = <T extends Element>(s: string) => [...document.querySelectorAll<T & HTMLElement>(s)];
+  const chips = $$<HTMLButtonElement>('.chip-row button'), events = $$('.ev'), eras = $$('.timeline > section');
+  const found = document.querySelector('#found')!;
+  document.querySelector<HTMLElement>('.chip-row')!.hidden = false;
+  for (const chip of chips) chip.addEventListener('click', () => {
+    const kinds = chip.dataset.kinds!.split(' ');
+    for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+    for (const el of events) el.hidden = !!chip.dataset.kinds && !kinds.includes(el.dataset.kind!);
+    for (const era of eras) era.hidden = !era.querySelector('.ev:not([hidden])');
+    const shown = events.filter((el) => !el.hidden).length;
+    found.textContent = shown === events.length ? `${shown} events` : `${shown} of ${events.length} events`;
+  });
+</script>
+
+<style>
+  /* --x: the middle of the line, from the left of the dot's column. */
+  .ev { --x: .6875rem; position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-content: start; gap: var(--s2) 0; min-width: 0; padding-bottom: 1.625rem }
+  .ev::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--x) - var(--line) / 2); border-left: var(--line) solid var(--ink) }
+  /* The line stops at the last dot shown in its decade. */
+  .ev:not(:has(~ .ev:not([hidden])))::before { bottom: auto; height: 1.125rem }
+  .ev > :not(.dot) { grid-column: 2; min-width: 0 }
+  .dot { grid-column: 1; grid-row: 1 / span 3; position: relative; align-self: start; width: 1.125rem; height: 1.125rem; margin: .5625rem 0 0 .125rem; border: var(--line) solid var(--ink); border-radius: 50%; background: var(--ink) }
+  /* A classical reply: hollow, off the line, on a short branch. */
+  [data-kind="reply"] .dot { margin-left: 1.375rem; background: var(--paper) }
+  [data-kind="reply"] .dot::before { content: ""; position: absolute; right: calc(100% + var(--line)); top: calc(50% - var(--line) / 2); width: calc(1.375rem - var(--x)); border-top: var(--line) solid var(--ink) }
+  [data-kind="reply"] > :not(.dot) { padding-left: .5rem }
+  .when { font-size: var(--text-2xl); font-weight: 700; line-height: 2.2rem; letter-spacing: -.02em }
+  h3 { font-size: var(--text-xl); line-height: 1.3; letter-spacing: -.01em }
+  .kind, .meta { font-size: var(--text-m); color: var(--ink-2) }
+  .text { display: grid; gap: var(--s2) }
+  .meta { display: grid; gap: var(--s1) }
+  .meta a { color: var(--ink) }
+  /* Four columns only where the event text has the room, counted in rem so it holds with large text too. */
+  ol { container-type: inline-size }
+  @container (min-width: 60rem) {
+    .ev { --x: calc(6.5rem + .6875rem); grid-template-columns: 6.5rem 3.5rem 18rem minmax(0, 1fr) }
+    .ev::before { left: calc(var(--x) - var(--line) / 2) }
+    .ev > :not(.dot) { grid-row: 1 }
+    .ev > .when { grid-column: 1 }
+    .dot { grid-column: 2; grid-row: 1 }
+    .ev > .what { grid-column: 3; padding-right: var(--s5) }
+    .ev > .text { grid-column: 4 }
+    [data-kind="reply"] > :not(.dot) { padding-left: 0 }
+    [data-kind="reply"] .dot::before { width: calc(1.375rem - .6875rem) }
+  }
+</style>

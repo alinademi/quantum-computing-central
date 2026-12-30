@@ -1,0 +1,147 @@
+---
+import Brand from './Brand.astro';
+import Icons from './ThemeIcons.astro';
+import { current, headerLinks } from './nav.ts';
+---
+<header class="bar cluster midnight">
+  <Brand />
+  <nav class="cluster" aria-label="Main">
+    <div class="links">{headerLinks.map((n) => <a href={n.href} data-start={n.start} aria-current={current(Astro.url.pathname, n.href)}>{n.label}</a>)}</div>
+    <!-- The light and dark switch: here on wide screens, the last row of the Menu on narrower ones. Hidden until the script names it. -->
+    <button type="button" class="mode" data-mode hidden><Icons /></button>
+    <!-- Narrow: the links wait in a native disclosure, so it opens and closes with no script. The script only adds Escape, outside taps and the rest. -->
+    <details class="menu">
+      <summary>
+        <svg class="bars" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+        <svg class="cross" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20" /></svg>
+        <span class="visually-hidden">Menu</span>
+      </summary>
+      <div class="panel">
+        {headerLinks.map((n) => <a href={n.href} data-start={n.start} aria-current={current(Astro.url.pathname, n.href)}>{n.label}</a>)}
+        <button type="button" class="mode" data-mode hidden><Icons /><span class="word"></span></button>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  import { headerScroll } from '../../lib/header-scroll.ts';
+  import { themeKey } from '../../lib/theme-head.mjs';
+  // Below 64rem the header sticks, hides on a scroll down and shows on a scroll up (rules in header-scroll.ts, CSS below).
+  // Below 77rem the links wait in the Menu: the nine of them do not fit on one row.
+  // It is never hidden from assistive tech: it only slides away, and shows again while focus is inside it.
+  const bar = document.querySelector<HTMLElement>('body > header');
+  if (bar) {
+    const wide = matchMedia('(min-width: 64rem)'), inline = matchMedia('(min-width: 77rem)'), root = document.documentElement, menu = bar.querySelector<HTMLDetailsElement>('details')!;
+    let away = false, last = scrollY, queued = false;
+    const update = () => {
+      queued = false;
+      const h = Math.ceil(bar.getBoundingClientRect().height);
+      // shortcut: a header over 40% of the window (big text, a very short window) stops sticking, as it would leave no room to read; use a real measure if this bites.
+      const tall = h > innerHeight * 0.4;
+      root.style.setProperty('--bar-h', (tall ? 0 : h) + 'px'); // base.css keeps jumps and focus clear of it
+      bar.toggleAttribute('data-tall', tall);
+      if (wide.matches || tall || menu.open) { away = false; last = scrollY; } // an open menu keeps the bar in view
+      else ({ away, last } = headerScroll(away, last, scrollY, root.scrollHeight - innerHeight, h));
+      bar.toggleAttribute('data-away', away);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    wide.addEventListener('change', () => { away = false; last = scrollY; update(); });
+    inline.addEventListener('change', () => { menu.open = false; queue(); }); // the Menu goes when the links come out
+    new ResizeObserver(queue).observe(bar); // the header wraps to more rows as the window narrows or the text grows
+    update();
+
+    // The menu is a plain disclosure, not a modal: no focus trap, no scroll lock, no overlay. These only close it, and never move focus except for Escape.
+    const button = menu.querySelector('summary')!, close = () => { menu.open = false; };
+    menu.addEventListener('toggle', queue);
+    menu.addEventListener('click', (e) => { if ((e.target as Element).closest('.panel a')) close(); }); // a tap on a link
+    menu.addEventListener('focusout', (e) => { if (e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) close(); }); // Tab leaves
+    addEventListener('pointerup', (e) => { if (!menu.contains(e.target as Node)) close(); }); // a tap or click outside; pointer events fire on any element in iOS Safari, click does not
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { close(); button.focus(); } });
+    addEventListener('pageshow', (e) => { if (e.persisted) close(); }); // Back must not bring a page back with its menu open
+
+    // The light and dark switch. With no saved choice the device decides; a press saves one.
+    const device = matchMedia('(prefers-color-scheme: dark)');
+    const theme = () => root.dataset.theme ?? (device.matches ? 'dark' : 'light');
+    const switches = bar.querySelectorAll<HTMLButtonElement>('button[data-mode]');
+    const name = () => {
+      const to = theme() === 'dark' ? 'light' : 'dark';
+      for (const b of switches) {
+        b.dataset.to = to; // picks the icon (CSS below)
+        b.setAttribute('aria-label', `Switch to ${to} mode`);
+        b.title = `Switch to ${to} mode`;
+        const word = b.querySelector('.word');
+        if (word) word.textContent = to === 'dark' ? 'Dark mode' : 'Light mode';
+        b.hidden = false;
+      }
+    };
+    name();
+    device.addEventListener('change', name);
+    // No reload, so the reader keeps the lab settings. Canvases read their colors when they draw, so this tells them to draw again (onTheme in draw.ts).
+    const paint = (to: string) => { root.dataset.theme = to; name(); dispatchEvent(new Event('qce-theme')); };
+    switches.forEach((b) => b.addEventListener('click', () => {
+      const next = theme() === 'dark' ? 'light' : 'dark';
+      paint(next);
+      try { localStorage.setItem(themeKey, next); } catch {}
+    }));
+    // Back can bring a page back as it was before the choice changed.
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      try {
+        const saved = localStorage.getItem(themeKey);
+        if ((saved === 'light' || saved === 'dark') && saved !== theme()) paint(saved);
+      } catch {}
+    });
+  }
+
+  // Every [data-start] link (this header's and the home hero's) opens the first reading level, Overview (saved as kid), when no level is stored. The key is the level tabs' own (DepthDial.astro).
+  // auxclick: a middle or right click may open the lesson in a new tab, and then click never fires.
+  const startKid = () => { try { if (localStorage.getItem('qce-depth') === null) localStorage.setItem('qce-depth', 'kid'); } catch {} };
+  document.querySelectorAll('[data-start]').forEach((a) => ['click', 'auxclick'].forEach((type) => a.addEventListener(type, startKid)));
+</script>
+
+<style>
+  /* Solid midnight (.midnight), the same in both themes. The side padding lines the logo and the links up with .wrap (base.css).
+     Phone and tablet: one row (logo and name, Menu), stuck to the top (no script: it just stays). Without room it stays put like any block (data-tall).
+     From 64rem it never sticks, but it stays relative so the open Menu hangs under it. */
+  .bar { justify-content: space-between; gap: var(--s1) var(--s3); padding-block: .4375rem; padding-left: max(var(--gut-l), (100% - var(--max)) / 2); padding-right: max(var(--gut-r), (100% - var(--max)) / 2); position: sticky; top: 0; z-index: 5; transition: transform .2s ease-out }
+  .bar[data-tall] { position: relative } /* still the anchor of the open menu */
+  .bar[data-away]:not(:focus-within) { transform: translateY(-100%) }
+  /* Focus brings it back at once: sliding in would leave the link off screen when the browser scrolls it into view, and the page would jump. */
+  .bar:focus-within { transition: none }
+  nav { justify-content: flex-end; gap: var(--s1) var(--s4); font-size: var(--text-m) }
+  .links { display: none }
+  nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 500; text-decoration: none }
+  nav a:hover { text-decoration: underline; text-underline-offset: .375em }
+  nav a[aria-current] { text-decoration: underline; text-underline-offset: .5em; text-decoration-thickness: 3px }
+
+  /* The two icon buttons. The Menu: three lines, a cross when open; its state comes from <details> itself (a screen reader says "collapsed" or "expanded").
+     The switch: at the end of the bar when wide, the last row of the Menu when narrower (ThemeIcons.astro draws it). */
+  summary, .mode { display: flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); border-radius: var(--r); cursor: pointer }
+  summary { list-style: none }
+  summary::-webkit-details-marker { display: none }
+  summary:hover, nav > .mode:hover { background: var(--brand-2) }
+  .cross, details[open] .bars { display: none }
+  details[open] .cross { display: block }
+  .mode { gap: .625rem; padding: 0; border: 0; background: none; color: inherit; font: inherit }
+  .mode[hidden] { display: none }
+  nav > .mode { margin-inline: -.75rem -.6875rem } /* sits closer to the links, its icon on the right edge */
+  /* The panel hangs under the bar, on the right, and covers the page (nothing moves). A long one scrolls inside the window and keeps the wheel and the touch to itself. */
+  .panel { position: absolute; right: var(--gut-r); top: 100%; z-index: 1; display: flex; flex-direction: column; min-width: 11.25rem; max-width: calc(100% - 2 * var(--gut)); max-height: calc(100dvh - var(--bar-h, 4rem)); overflow-y: auto; overscroll-behavior: contain; padding: .625rem 1.5rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule) }
+  .panel > * { flex: none }
+  .panel :focus-visible { outline-color: var(--signal) }
+  .panel .mode { justify-content: flex-start; margin-top: .375rem; border-top: 1px solid var(--rule); border-radius: 0; font-weight: 600 }
+
+  @media (min-width: 64rem) {
+    .bar, .bar[data-away]:not(:focus-within) { position: relative; transform: none; padding-block: .875rem; gap: var(--s3) }
+  }
+  @media (min-width: 77rem) {
+    .links { display: contents } /* the inline links join the row */
+    .menu { display: none }
+  }
+  @media (max-width: 76.99rem) {
+    nav > .mode { display: none }
+  }
+</style>

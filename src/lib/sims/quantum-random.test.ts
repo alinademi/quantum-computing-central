@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
+import * as lab from './quantum-random.ts';
 import { BATCH, MAX_BITS, LCG, coinState, flip, flips, lcgBit, lcgBits, lcgNext, matches, ones, pOne, readout, usualRange, type Bit } from './quantum-random.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -219,4 +220,15 @@ test('lab text: the usual range 11 to 21 includes both ends, for each row, and a
     assert.equal(readout({ kind: 'flip' }, 7, k(a), k(b)), `32 bits in each row. Browser crypto: ${a} ones. Weak LCG, seed 7: ${b} ones. Fair coins usually give 11 to 21 ones in 32${end}`);
   assert.equal(readout({ kind: 'again', prevQ: k(5), prevP: k(9) }, 7, k(5), k(10)), 'Generate again, 32 bits. Weak LCG, seed 7: 31 of 32 bits are the same as last time, because the seed fixes them. Browser crypto: 32 of 32 match last time. Its hidden state was not reset. Independent fair bits typically match 11 to 21 times.');
   assert.ok(readout({ kind: 'flip' }, 7, lcgBits(1, MAX_BITS), lcgBits(7, MAX_BITS)).endsWith('. The rows are full. Press Generate again, or change the seed.'));
+});
+
+// The room was made from rows of ones alone, which gives the short ending, so most first plays grew a line.
+test('Given any counts and seed, then no first report is longer than the kept room', () => {
+  const n = lab.BATCH, room = lab.longest().length;
+  const rows = Array.from({ length: n + 1 }, (_, k) => Array.from({ length: n }, (_, i): lab.Bit => (i < k ? 1 : 0)));
+  for (let kq = 0; kq <= n; kq++) for (let kp = 0; kp <= n; kp++) for (const seed of [1, 10, 100]) {
+    const words = lab.readout({ kind: 'flip' }, seed, rows[kq], rows[kp]);
+    assert(words.length <= room, `${kq} and ${kp} ones, seed ${seed}: ${words.length} > ${room}`);
+  }
+  for (let seed = 1; seed <= 100; seed++) assert(lab.readout({ kind: 'flip' }, seed, rows[n / 2], rows[n / 2]).length <= room, `seed ${seed}`);
 });

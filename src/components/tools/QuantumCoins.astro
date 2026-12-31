@@ -2,9 +2,8 @@
 import { stableId } from '../../lib/uid.ts';
 // Compare browser cryptographic randomness with an exposed-seed weak LCG.
 import { room } from '../../lib/room.ts';
-import { BATCH, MAX_BITS, readout } from '../../lib/sims/quantum-random.ts';
+import { BATCH, MAX_BITS, longest } from '../../lib/sims/quantum-random.ts';
 const seedId = stableId('qc-seed-', Astro.url.pathname);
-const ONES = Array.from({ length: BATCH }, () => 1 as const);
 ---
 <qce-quantum-coins class="tool">
   <canvas aria-hidden="true"></canvas>
@@ -22,7 +21,7 @@ const ONES = Array.from({ length: BATCH }, () => 1 as const);
       <input id={seedId} type="range" min="1" max="100" step="1" value="42" />
     </div>
   </div>
-  <p class="tool-readout" aria-live="polite" data-room={room([readout({ kind: 'flip' }, 100, ONES, ONES)])}>Top: browser cryptographic random bits (hidden state). Bottom: a weak linear congruential generator (LCG) with an exposed seed. Up to {MAX_BITS} bits each.</p>
+  <p class="tool-readout" aria-live="polite" data-room={room([longest()])}>Top: browser cryptographic random bits (hidden state). Bottom: a weak linear congruential generator (LCG) with an exposed seed. Up to {MAX_BITS} bits each.</p>
   <p class="note">No quantum device is used. The browser's cryptographic generator supplies draws with the ideal |+⟩ measurement odds; the weak LCG restarts from the displayed seed. This compares generators, not quantum and classical randomness. A strong classical generator with hidden state can also produce unpredictable bits.</p>
 </qce-quantum-coins>
 

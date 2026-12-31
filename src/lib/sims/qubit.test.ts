@@ -204,3 +204,11 @@ test('the lines while reading and at the most steps', () => {
   const full = s.report(['half', 'half', 'half'], 50, 50, 100, 3);
   assert(full.endsWith(s.limit(3)) && !full.includes('Try one more half flip.'));
 });
+
+test('Given any run of steps, then no line on the way is longer than the report its room is made from', () => {
+  const runs = (left: number, so: s.Step[] = []): s.Step[][] => [so, ...(left ? (['flip', 'half'] as const).flatMap((k) => runs(left - 1, [...so, k])) : [])];
+  for (const steps of runs(8)) for (const ones of [0, 1, 50, 99, 100]) {
+    const room = s.report(steps, ones, ones, 100, 8).length;
+    assert(s.reading(steps, 100).length <= room, steps.join());
+  }
+});

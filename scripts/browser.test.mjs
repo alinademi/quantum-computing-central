@@ -5374,6 +5374,21 @@ for (const width of [390, 1280]) test(`${width}px typing or picking never moves 
   } finally { await page.close(); }
   assert.deepEqual(bad, []);
 });
+// A lab sizes its canvas after the page has loaded. Measuring before that sees a height no reader keeps.
+// The gate lab loads its data and draws later: its first draw words the step slider.
+async function labReady(page, what, tick) {
+  for (const end = Date.now() + 30_000; ;) {
+    const waiting = await page.evaluate(() => [
+      ...[...document.querySelectorAll('section.lab *')].filter(e => e instanceof HTMLElement && e.localName.includes('-') && !customElements.get(e.localName)).map(e => `${e.localName} not defined`),
+      ...[...document.querySelectorAll('section.lab canvas')].filter(c => c.checkVisibility() && !c.hasAttribute('width')).map(c => `canvas of ${c.closest('.tool')?.localName} not sized`),
+      ...[...document.querySelectorAll('section.lab qce-gate-lab [data-step]:not([aria-valuetext])')].map(() => 'qce-gate-lab not drawn'),
+    ]);
+    if (!waiting.length) return;
+    assert(Date.now() < end, `${what}: the lab never became ready: ${waiting.join(', ')}`);
+    await tick?.();
+    await delay(50);
+  }
+}
 // Given a lab that plays by itself, when it has played, then it is as tall as before: its report has its room from the start.
 const reporting = ['bell-test', 'bomb-tester', 'double-slit', 'epr', 'mach-zehnder', 'interference', 'polarization', 'phase', 'quantum-zeno', 'qubit', 'quantum-random', 'stern-gerlach'];
 for (const width of [320, 390, 768, 1280]) test(`${width}px no lab grows or shrinks by itself`, { timeout: 180_000 }, async () => {
@@ -5383,6 +5398,7 @@ for (const width of [320, 390, 768, 1280]) test(`${width}px no lab grows or shri
       const page = await context.newPage();
       await applyHeaders(page);
       await page.goto(`${origin}/learn/${id}/`, { waitUntil: 'load' });
+      await labReady(page, `${width}px ${id}`);
       await delay(500);
       await page.evaluate(() => {
         const lab = document.querySelector('section.lab'), out = lab.querySelector('.tool-readout');
@@ -5488,6 +5504,8 @@ test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itsel
       document.querySelectorAll('.tool details').forEach(d => { d.open = true; });
       document.querySelectorAll('*').forEach(e => { if (getComputedStyle(e).position === 'sticky') e.style.setProperty('position', 'static', 'important'); });
     });
+    // The clock is fake: a script waiting for a frame needs it to run.
+    await labReady(page, `${width}px ${route}`, () => page.clock.runFor(50));
     await page.evaluate(labControls);
     await delay(100);
     await page.clock.runFor(100);
